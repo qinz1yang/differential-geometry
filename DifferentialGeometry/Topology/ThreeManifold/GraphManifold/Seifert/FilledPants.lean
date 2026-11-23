@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Topology.Combinatorics.FinTwo
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Adapters
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledGluing
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollarRegularity
+public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.UniformSpace.Periodic

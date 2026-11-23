@@ -5,7 +5,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecCertRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecPorts
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingConnected
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Topology.Attachment.Basic
 
 @[expose] public section

@@ -9,7 +9,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierInteriorChart
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollarRegularity
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import Mathlib.RingTheory.SimpleRing.Principal
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi

@@ -8,7 +8,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Topology.Manifold.Collar.InwardHomotopy
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingHalf
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Open
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingBoundary

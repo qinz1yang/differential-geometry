@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingStripCharts
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierCircleCut
 public import DifferentialGeometry.Topology.Manifold.Boundary.Interior
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel

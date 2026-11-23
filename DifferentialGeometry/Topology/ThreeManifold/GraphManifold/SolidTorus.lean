@@ -5,8 +5,8 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePoint
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointCoord
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
 public import DifferentialGeometry.Analysis.Complex.NormSq
 

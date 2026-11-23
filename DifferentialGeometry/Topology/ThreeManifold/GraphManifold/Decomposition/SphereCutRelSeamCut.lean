@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.Connected.OpenPartition
 public import DifferentialGeometry.Topology.Manifold.TorusCollar
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfCollarBoundary
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutRaw
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelAdapterNonsep
