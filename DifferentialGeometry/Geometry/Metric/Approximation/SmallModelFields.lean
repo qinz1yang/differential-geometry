@@ -74,12 +74,6 @@ theorem smallModelBackFunction_smoothOn (f : S.Carrier → ℝ) (U : Set S.Carri
   rintro x ⟨y, hy, rfl⟩
   simpa only [mem_preimage, Diffeomorph.symm_apply_apply] using hy
 
-omit [IsManifold I3 ∞ M] in
-theorem smallModelBackFunction_smooth (f : S.Carrier → ℝ)
-    (hf : ContMDiff I3 𝓘(ℝ, ℝ) ∞ f) :
-    ContMDiff I3 𝓘(ℝ, ℝ) ∞ (smallModelBackFunction S f) :=
-  hf.comp S.diffeo.symm.contMDiff
-
 theorem smallModelBackFunction_gradientNorm (g : SmoothRiemannianMetric I3 M)
     (f : S.Carrier → ℝ) (x : M)
     (hf : MDifferentiableAt I3 𝓘(ℝ, ℝ) f (S.diffeo.symm x)) :

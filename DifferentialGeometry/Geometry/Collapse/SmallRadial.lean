@@ -216,8 +216,7 @@ theorem smallModel_radial_spec_back
       · rw [hm]
         exact hnonzero _ hxO
   · refine ⟨L, hL, hLcut,
-      smallModelBackFunction_smooth (mM := mM) S
-        (fun x => annularCutoff cutoffProfile (radial x)) hcutsm,
+      hcutsm.comp S.diffeo.symm.contMDiff,
       fun x => hcutrange (S.diffeo.symm x), fun x hx => hcutone (S.diffeo.symm x) hx,
       ?_, ?_⟩
     · intro x hx
