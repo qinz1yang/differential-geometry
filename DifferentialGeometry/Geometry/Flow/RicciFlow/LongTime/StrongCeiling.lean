@@ -1,12 +1,252 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassDeep
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceUniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceBand
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RecordHypFar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowSpatialCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceCylinderCloseness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedObservationData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepTransportHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabNoncollapsePort
 
 @[expose] public section
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set TopologicalSpace
+open scoped Manifold ContDiff
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+section Window
+
+variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+  {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+
+private theorem s16i_exists_collar (S : E.PresentedStaticCap fixed D m ε b)
+    (hcan : S.hasCanonicalWindow) {x : standardCapWindow D}
+    (hx : StandardCap.transitionEnd < ‖x.val‖) :
+    ∃ (ys : neckBuffer S.delta) (hys : ys ∈ collarOpen S.delta),
+      S.witness.window x = S.witness.retained ⟨ys.1, hys.1.le, hys.2⟩ := by
+  have hδ : 0 < S.delta⁻¹ := inv_pos.mpr S.neck.delta_pos
+  have hcov : S.witness.window x ∈ range S.witness.retained ∪ range S.witness.cap :=
+    S.witness.cover ▸ mem_univ _
+  rcases hcov with ⟨c, hc⟩ | ⟨z, hz⟩
+  · have hpos : 0 < c.1.2 := by
+      rcases c.2.1.lt_or_eq with h | h
+      · exact h
+      · exfalso
+        have hb := S.witness.boundary_eq (S.witness.attaching.symm c.1.1)
+        rw [Diffeomorph.apply_symm_apply] at hb
+        have he : (⟨(c.1.1, 0), le_rfl, inv_pos.mpr S.neck.delta_pos⟩ :
+            neckRetainedCollar S.delta) = c := Subtype.ext (Prod.ext rfl h)
+        rw [he, hc] at hb
+        exact window_ne_cap_of_transitionEnd_lt_norm S hcan hx _ hb.symm
+    have hmem : c.1 ∈ neckBuffer S.delta :=
+      ⟨by linarith [c.2.2], by linarith [c.2.2]⟩
+    exact ⟨⟨c.1, hmem⟩, ⟨hpos, c.2.2⟩, hc.symm⟩
+  · exact absurd hz.symm (window_ne_cap_of_transitionEnd_lt_norm S hcan hx z)
+
+end Window
+
+namespace RetainedCoreHistory
+
+theorem exists_spliceSurvivor {H : RetainedCoreHistory.{u}} {p₀ p : CutoffParameters}
+    {δbound ρbound : ℝ} {records : ∀ i, GeometricCutoffRecord H.toHistory i p}
+    (hfam : H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records)
+    {k : Fin (H.eventCount + 1)} {s : ℝ} (Gk : (H.stage k).IncomingSlab (H.time k) s)
+    (hinit : Gk.flow.base.metric (H.time k) = H.initialMetric k)
+    {y : (H.stage k).Carrier} {t Dw θw : ℝ} (d : H.WindowDatum records k y t Dw θw)
+    (hfar : StandardCap.transitionEnd < ‖d.x.val‖) {θ : ℝ}
+    (D : IncomingBackwardNeckDeep H.toHistory d.j ((records d.j).neck d.b.1.1)
+      ((records d.j).nominalRadius ⟨d.b.1.1⟩) θ) :
+    ∃ (Sv : H.toHistory.SpliceSurvivor D k d.hl)
+      (_ : H.toHistory.SurvivorNeckPackage k Gk Sv.first Sv.hle) (u : Sv.U)
+      (ys : neckBuffer ((records d.j).static d.b).delta)
+      (hys : ys ∈ collarOpen ((records d.j).static d.b).delta),
+      (Sv.Ψ u).val = y ∧
+      H.toHistory.backwardSurvivorMap Sv.first k Sv.hle d.j.succ
+          (Sv.first_le.trans d.j.castSucc_lt_succ.le) d.hl (Sv.Ψ u) =
+        ((records d.j).static d.b).window d.x ∧
+      ((records d.j).static d.b).witness.window d.x =
+        ((records d.j).static d.b).witness.retained ⟨ys.1, hys.1.le, hys.2⟩ ∧
+      u.1 = ⟨(ys.1.1, (if d.b.1.2 then 1 else -1) * (1 + ys.1.2)),
+        (records d.j).recenter_in_buffer d.b ys⟩ := by
+  obtain ⟨Sv⟩ := ObservedHistory.nonempty_spliceSurvivor D k d.hl
+  obtain ⟨P⟩ := H.toHistory.nonempty_survivorNeckPackage Gk Sv.first Sv.hle hinit
+  obtain ⟨-, -, -, -, -, hcan, -, -⟩ := hfam
+  obtain ⟨ys, hys, hwin⟩ := s16i_exists_collar _ (hcan d.j d.b) hfar
+  let uy : neckBuffer ((records d.j).delta d.b.1.1) :=
+    ⟨(ys.1.1, (if d.b.1.2 then 1 else -1) * (1 + ys.1.2)), (records d.j).recenter_in_buffer d.b ys⟩
+  have hchart : ((records d.j).neck d.b.1.1).chart uy = ((records d.j).static d.b).neck.chart ys :=
+    ((records d.j).recenter_chart d.b ys _).symm
+  have hwx : ((records d.j).static d.b).inclusion
+      (((records d.j).static d.b).witness.retained ⟨ys.1, hys.1.le, hys.2⟩) =
+        ((records d.j).static d.b).window d.x :=
+    (congrArg ((records d.j).static d.b).inclusion hwin).symm
+  have hcross1 : (H.toHistory.event d.j).RegularCrossing
+      (((records d.j).neck d.b.1.1).chart uy).1 (((records d.j).static d.b).window d.x) := by
+    rw [hchart, ← hwx]
+    exact collar_regularCrossing (records d.j) d.b ys hys
+  have hyD : y ∈ H.toHistory.backwardSurvivorDomain d.j.succ k d.hl := ⟨d.A⟩
+  have hcross : (H.toHistory.event d.j).RegularCrossing (((records d.j).neck d.b.1.1).chart uy).1
+      (H.toHistory.backwardSurvivorMap d.j.succ k d.hl d.j.succ le_rfl d.hl ⟨y, hyD⟩) := by
+    rw [H.toHistory.backwardSurvivorMap_eq_point d.j.succ k d.hl d.j.succ le_rfl d.hl ⟨y, hyD⟩ d.A,
+      d.hx]
+    exact hcross1
+  obtain ⟨hu, hΨ⟩ := Sv.maximal uy ⟨y, hyD⟩ hcross
+  refine ⟨Sv, P, ⟨uy, hu⟩, ys, hys, hΨ, ?_, hwin, rfl⟩
+  exact (H.toHistory.event d.j).regularCrossing_right_unique (Sv.crossing ⟨uy, hu⟩) hcross1
+
+end RetainedCoreHistory
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end
+end
+
+section
+
+open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set
+open scoped Manifold ContDiff NNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+open DifferentialGeometry DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
+
+universe u
+
+theorem hwinFar_of_splicePost {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11) {θ : ℝ}
+    (hθ : 1 < θ) {θ₀ : ℝ} (hθ₀ : θ₀ < 1)
+    (hPost : ∀ (r : ℕ) {η : ℝ}, 0 < η → ∀ {L : ℝ}, 0 ≤ L →
+      ∃ D₀ : ℝ, 0 < D₀ ∧
+      ∀ (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) (Ctime : ℝ≥0) (Dw θw : ℝ),
+        0 < Dw → θw < 1 →
+      ∃ (Rw : ℝ) (mw : ℕ), Dw + 1 < Rw ∧
+      ∀ qcan : ℝ, 0 < qcan →
+      ∃ (δmax ρmax εcap : ℝ), 0 < δmax ∧ 0 < ρmax ∧ 0 < εcap ∧
+      ∀ (p₀ : CutoffParameters) (δbound ρbound : ℝ),
+        p₀.modelAccuracy ≤ εcap → Rw ≤ p₀.modelRadius → mw ≤ p₀.modelOrder →
+        δbound ≤ δmax → ρbound ≤ ρmax →
+      ∀ H : RetainedCoreHistory.{u}, Nonempty (InitialIdentification P₀ g₀ H.toHistory) →
+        p₀.recenterConstant * δbound ≤ 1 / 2 →
+      ∀ (p : CutoffParameters) (records : ∀ i, GeometricCutoffRecord H.toHistory i p),
+        H.IsCanonicalCutoffRecordFamily p₀ δbound ρbound records →
+        (∀ i b, ((records i).static b).witness.HasRadialCoordinates) →
+      ∀ (k : Fin (H.eventCount + 1)) (s : ℝ) (Gk : (H.stage k).IncomingSlab (H.time k) s),
+        Gk.flow.base.metric (H.time k) = H.initialMetric k →
+        H.EventSlabsDerivative Ctime qcan k → Gk.DerivativeBoundBefore Ctime qcan s →
+      ∀ (y : (H.stage k).Carrier) (t : ℝ), t ∈ Ioo (H.time k) s →
+      ∀ d : H.WindowDatum records k y t Dw θw, D₀ + 1 ≤ ‖d.x.val‖ →
+        t - H.time d.j.succ ≤ θ₀ * d.scale⁻¹ →
+      ∀ {θ : ℝ} (D : IncomingBackwardNeckDeep H.toHistory d.j ((records d.j).neck d.b.1.1)
+          ((records d.j).nominalRadius ⟨d.b.1.1⟩) θ)
+        (Sv : H.toHistory.SpliceSurvivor D k d.hl)
+        (P : H.toHistory.SurvivorNeckPackage k Gk Sv.first Sv.hle) (u : Sv.U)
+        (ys : neckBuffer ((records d.j).static d.b).delta)
+        (hys : 0 < ys.1.2 ∧ ys.1.2 < (((records d.j).static d.b).delta)⁻¹),
+        ((records d.j).static d.b).witness.window d.x =
+          ((records d.j).static d.b).witness.retained ⟨ys.1, hys.1.le, hys.2⟩ →
+        u.1 = ⟨(ys.1.1, (if d.b.1.2 then 1 else -1) * (1 + ys.1.2)),
+          (records d.j).recenter_in_buffer d.b ys⟩ →
+        |(d.scale)⁻¹ * Gk.flow.scalar t y - (1 - d.scale * (t - H.time d.j.succ))⁻¹| ≤ η ∧
+        ∀ τ ∈ Icc 0 (d.scale * (t - H.time d.j.succ)),
+        ∀ w : neckBuffer ((records d.j).delta d.b.1.1), |w.1.2 - u.1.1.2| ≤ L →
+          ∃ hw : w ∈ Sv.U, ∀ q ≤ r,
+            metricDerivNorm q (localPullMetric (scaleMetric d.scale d.scale_pos
+                (P.gflow (H.time d.j.succ + τ / d.scale))) Sv.Ψ Sv.Ψ_diffeo)
+              (((cylFam τ).restrictOpen
+                (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
+              (((cylFam τ).restrictOpen
+                (neckBuffer ((records d.j).delta d.b.1.1))).restrictOpen Sv.U)
+              ⟨w, hw⟩ < η) :
+    ∃ D₀ CS : ℝ, 0 < D₀ ∧ 1 ≤ CS ∧ HwinFar (RecordHypFar.{u} θ) ε θ₀ D₀ CS := by
+  obtain ⟨η, hη, pp, δ₁, hδ₁, hpt⟩ :=
+    RetainedCoreHistory.far_full_of_splice.{u} hε hε11 hθ hθ₀
+  obtain ⟨Cs, hCs, hW⟩ :=
+    RetainedCoreHistory.exists_uniform_capWindowPoint_spatialCanonicalWitness.{u} hε hε11
+  obtain ⟨D₁, hD₁, hP⟩ := hPost pp hη (L := 2 * (ε⁻¹ + 1)) (by positivity)
+  refine ⟨max D₁ StandardCap.transitionEnd, Cs, lt_max_of_lt_left hD₁, hCs, ?_⟩
+  intro P₀ g₀ Ctime Cgrad Dw θw hDw hθw
+  obtain ⟨Rc, mc, hRc, hW⟩ := hW P₀ g₀ Ctime Cgrad Dw θw hDw hθw
+  obtain ⟨Rp, mp, -, hP⟩ := hP P₀ g₀ Ctime Dw θw hDw hθw
+  refine ⟨max Rc Rp, max (max mc mp) pp, lt_max_of_lt_left hRc, fun qcan hqcan => ?_⟩
+  obtain ⟨δc, ρc, εc, hδc, hρc, hεc, hW⟩ := hW qcan hqcan
+  obtain ⟨δp, ρp, εp, hδp, hρp, hεp, hP⟩ := hP qcan hqcan
+  refine ⟨min (min δc δp) δ₁, min ρc ρp, min εc εp, lt_min (lt_min hδc hδp) hδ₁,
+    lt_min hρc hρp, lt_min hεc hεp, ?_⟩
+  intro p₀ δbound ρbound hacc hrad hord hδb hρb H hId hΛδ p records hrec hdeep k s Gk hinit
+    hderiv hderG hgrad y t ht hRy d hfar hT
+  have hmc : max mc mp ≤ p₀.modelOrder := (le_max_left _ _).trans hord
+  obtain ⟨W, hWc⟩ := hW p₀ δbound ρbound (hacc.trans (min_le_left _ _))
+    ((le_max_left _ _).trans hrad) ((le_max_left _ _).trans hmc)
+    (hδb.trans ((min_le_left _ _).trans (min_le_left _ _))) (hρb.trans (min_le_left _ _))
+    H hId hΛδ p records hrec k s Gk hinit hderiv t ht.1 ht.2
+    (Gk.derivativeBoundBefore_mono ht.2.le hderG) y
+    (RetainedCoreHistory.capWindowPoint_iff_nonempty_windowDatum.mpr ⟨d⟩) hRy
+    (hgrad y t ht hRy)
+  refine ⟨W, hWc, fun _ => ?_⟩
+  have hfar' : StandardCap.transitionEnd < ‖d.x.val‖ := by
+    have := le_max_right D₁ StandardCap.transitionEnd
+    linarith
+  obtain ⟨D⟩ := RecordHypFar.deep hdeep d.j d.b.1.1
+  obtain ⟨Sv, P, u, ys, hys, hyu, -, hwin, hu⟩ :=
+    RetainedCoreHistory.exists_spliceSurvivor hrec Gk hinit d hfar' D
+  obtain ⟨hsc, hpost⟩ := hP p₀ δbound ρbound (hacc.trans (min_le_right _ _))
+    ((le_max_right _ _).trans hrad) ((le_max_right _ _).trans hmc)
+    (hδb.trans ((min_le_left _ _).trans (min_le_right _ _))) (hρb.trans (min_le_right _ _))
+    H hId hΛδ p records hrec (RecordHypFar.radial hdeep) k s Gk hinit hderiv hderG y t ht
+    d (by have := le_max_left D₁ StandardCap.transitionEnd; linarith) hT D Sv P u ys hys hwin hu
+  exact hpt hrec (hδb.trans (min_le_right _ _)) ((le_max_right _ _).trans hord) Gk ht d hT D Sv
+    P u ys hys hyu hu hsc hpost
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem exists_hwinFar_radial {ε : ℝ} (hε : 0 < ε) (hε11 : ε < 1 / 11) {θ : ℝ}
+    (hθ : 1 < θ) {θ₀ : ℝ} (hθ₀ : θ₀ < 1) :
+    ∃ D₀ CS : ℝ, 0 < D₀ ∧ 1 ≤ CS ∧ HwinFar (RecordHypFar.{u} θ) ε θ₀ D₀ CS :=
+  hwinFar_of_splicePost hε hε11 hθ hθ₀ fun r _ hη _ hL =>
+    RetainedCoreHistory.exists_splicePost hθ₀ r hη hL
+
+theorem exists_hwinYoungDeep_theta_of_far_radial {ε : ℝ} (hε : 0 < ε)
+    (hε11 : ε < 1 / 11) {θ : ℝ} (hθ : 1 < θ) :
+    ∃ D₀ θ₀ Cu : ℝ, 0 < D₀ ∧ 0 < θ₀ ∧ θ₀ < 1 ∧ 1 ≤ Cu ∧
+      HwinYoungDeep (RecordHypFar.{u} θ) ε D₀ θ₀ Cu :=
+  exists_hwinYoungDeep_of_far hε hε11 _ fun _ _ hθ₀ =>
+    exists_hwinFar_radial hε hε11 hθ hθ₀
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+
+end
+end
 
 set_option autoImplicit false
 

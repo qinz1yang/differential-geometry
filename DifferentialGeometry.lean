@@ -13864,12 +13864,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceCylinderCloseness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFrame
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceGlue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSplicePost
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceTwoFrame
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceUniform
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurvive
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubArith
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SubMain
