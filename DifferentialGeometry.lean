@@ -15914,7 +15914,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Init
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.InitialTerminalRegionCompletion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.InitialTerminalRegionFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.LocalSurgeryNoncollapsing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NeckFamilyRetainedCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NeckFamilySeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseConservation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.NoncollapseLocalization
