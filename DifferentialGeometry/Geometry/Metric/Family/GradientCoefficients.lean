@@ -22,26 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorDualNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorBilinNormedAddCommGroup :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorBilinNormedSpace :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 private def gramMatrixCLM : (E →L[ℝ] E) →L[ℝ]
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
   ContinuousLinearMap.pi fun i => ContinuousLinearMap.pi fun j =>

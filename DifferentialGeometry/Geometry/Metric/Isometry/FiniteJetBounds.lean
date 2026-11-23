@@ -14,14 +14,6 @@ open scoped ContDiff
 
 variable {E0 : Type*} [NormedAddCommGroup E0] [NormedSpace Real E0]
 
-noncomputable local instance finiteMetricBilinearNormedGroup :
-    NormedAddCommGroup (E0 →L[Real] E0 →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance finiteMetricBilinearNormedSpace :
-    NormedSpace Real (E0 →L[Real] E0 →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
 open DifferentialGeometry.CheegerGromovCompactness.MetricIsometry (isom_next_le isomEnvelope isomBudget isomBudget_le_of_le one_le_isomEnv isomBudget_succ postBilin preBilin raisedKoszulOp isom_second_on)
 
 section

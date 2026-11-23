@@ -13,12 +13,6 @@ open scoped ContDiff
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-noncomputable local instance CompactImageFiniteJetBounds.finiteTransitionBilinearNormedGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance CompactImageFiniteJetBounds.finiteTransitionBilinearNormedSpace :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-
 theorem exists_eventual_finite_isometry_jet_bound_of_compact_image
     (N : ℕ)
     (B C : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ) (Φ : ℕ → E → E)

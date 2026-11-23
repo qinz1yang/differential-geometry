@@ -84,28 +84,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   [IsContMDiffRiemannianBundle IB n FU U]
   [IsContMDiffRiemannianBundle IB n FV V]
 
-local instance homModelNormedAddCommGroup : NormedAddCommGroup (FU →L[ℝ] FV) :=
-  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (E := FU) (F := FV)
-
-local instance homModelNormedSpace : NormedSpace ℝ (FU →L[ℝ] FV) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance homDualModelNormedAddCommGroup :
-    NormedAddCommGroup ((FU →L[ℝ] FV) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (E := FU →L[ℝ] FV) (F := ℝ)
-
-local instance homDualModelNormedSpace : NormedSpace ℝ ((FU →L[ℝ] FV) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance homBilinearModelNormedAddCommGroup :
-    NormedAddCommGroup ((FU →L[ℝ] FV) →L[ℝ] (FU →L[ℝ] FV) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (E := FU →L[ℝ] FV)
-    (F := (FU →L[ℝ] FV) →L[ℝ] ℝ)
-
-local instance homBilinearModelNormedSpace :
-    NormedSpace ℝ ((FU →L[ℝ] FV) →L[ℝ] (FU →L[ℝ] FV) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 theorem contMDiff_hilbertSchmidtInnerSL :
     ContMDiff IB (IB.prod 𝓘(ℝ, (FU →L[ℝ] FV) →L[ℝ] (FU →L[ℝ] FV) →L[ℝ] ℝ)) n
       (fun x => (⟨x, ContinuousLinearMap.hilbertSchmidtInnerBilinear (U := U x) (V := V x)⟩ :

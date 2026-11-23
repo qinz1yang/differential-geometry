@@ -144,24 +144,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {n : ℕ∞ω} [ContMDiffVectorBundle n F V IB]
   [IsContMDiffRiemannianBundle IB n F V]
 
-local instance multilinearDualModelNormedAddCommGroup (k : ℕ) :
-    NormedAddCommGroup (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance multilinearDualModelNormedSpace (k : ℕ) :
-    NormedSpace ℝ (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance multilinearBilinearModelNormedAddCommGroup (k : ℕ) :
-    NormedAddCommGroup (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ]
-      ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance multilinearBilinearModelNormedSpace (k : ℕ) :
-    NormedSpace ℝ (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ]
-      ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 theorem contMDiff_multilinearRiemannianMetric_inner (k : ℕ) :
     ContMDiff IB
       (IB.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ →L[ℝ]

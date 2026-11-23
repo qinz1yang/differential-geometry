@@ -23,22 +23,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable {Idx : Type*} [Fintype Idx]
 
-noncomputable local instance metricBilinNormedGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance metricBilinNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance metricVecBilinNormedGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance metricVecBilinNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] E) :=
-  ContinuousLinearMap.toNormedSpace
-
 private noncomputable def metricSub :
     ((E →L[Real] E →L[Real] Real) × (E →L[Real] E →L[Real] Real)) →L[Real]
       (E →L[Real] E →L[Real] Real) :=

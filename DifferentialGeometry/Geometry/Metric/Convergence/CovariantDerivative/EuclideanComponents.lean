@@ -34,20 +34,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace Real E]
 variable [FiniteDimensional Real E] [CompleteSpace E]
 variable [NeZero (Module.finrank Real E)]
 
-local instance euclideanDualNormedAddCommGroup : NormedAddCommGroup (E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance euclideanDualNormedSpace : NormedSpace Real (E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance euclideanBilinearNormedAddCommGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance euclideanBilinearNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] Real) :=
-  ContinuousLinearMap.toNormedSpace
-
 noncomputable def constantModelVectorFieldSection (v : E) :
     ContMDiffSection 𝓘(Real, E) E (∞ : WithTop ℕ∞)
       (TangentSpace 𝓘(Real, E) : E → Type _) where
