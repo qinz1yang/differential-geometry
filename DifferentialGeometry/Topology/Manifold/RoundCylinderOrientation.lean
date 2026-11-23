@@ -14,10 +14,8 @@ open Set Function Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
-abbrev RoundCylinderOrientation.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev RoundCylinderOrientation.S2 := Metric.sphere (0 : RoundCylinderOrientation.E3) 1
 
-def positiveCylinderReparametrization : RoundCylinderOrientation.S2 × ℝ → RoundCylinderOrientation.S2 × ℝ := Prod.map id Real.exp
+def positiveCylinderReparametrization : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ := Prod.map id Real.exp
 
 theorem positiveCylinderReparametrization_contMDiff :
     ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞ positiveCylinderReparametrization :=
@@ -36,37 +34,37 @@ private theorem exp_mfderiv_bijective (t : ℝ) :
   rw [h]
   exact A.bijective
 
-theorem positiveCylinderReparametrization_mfderiv_bijective (q : RoundCylinderOrientation.S2 × ℝ) :
+theorem positiveCylinderReparametrization_mfderiv_bijective (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :
     Bijective (mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel positiveCylinderReparametrization q) := by
   have hexp : ContMDiff 𝓘(ℝ) 𝓘(ℝ) ∞ Real.exp := Real.contDiff_exp.contMDiff
-  change Bijective (mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel (Prod.map (id : RoundCylinderOrientation.S2 → RoundCylinderOrientation.S2) Real.exp) q)
+  change Bijective (mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel (Prod.map (id : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) Real.exp) q)
   rw [mfderiv_prodMap mdifferentiableAt_id (hexp.mdifferentiableAt (by simp)), mfderiv_id]
   exact Function.bijective_id.prodMap (exp_mfderiv_bijective q.2)
 
-def exponentialPolarMap (q : RoundCylinderOrientation.S2 × ℝ) : RoundCylinderOrientation.E3 := euclideanPolarMap (positiveCylinderReparametrization q)
+def exponentialPolarMap (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) : (EuclideanSpace ℝ (Fin 3)) := euclideanPolarMap (positiveCylinderReparametrization q)
 
 theorem exponentialPolarMap_contMDiff : ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ exponentialPolarMap :=
   (euclideanPolarMap_smooth (n := 2)).comp positiveCylinderReparametrization_contMDiff
 
-theorem exponentialPolarMap_mfderiv_bijective (q : RoundCylinderOrientation.S2 × ℝ) :
+theorem exponentialPolarMap_mfderiv_bijective (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :
     Bijective (mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) exponentialPolarMap q) := by
   have hP : IsLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ euclideanPolarMap
       (positiveCylinderReparametrization q) :=
     PartialDiffeomorph.isLocalDiffeomorphAt DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞
-      (euclideanPolarDiffeomorph (E := RoundCylinderOrientation.E3) (n := 2)) (Real.exp_pos q.2)
+      (euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)) (Real.exp_pos q.2)
   have h := mfderiv_comp q (hP.contMDiffAt.mdifferentiableAt (by simp))
     (positiveCylinderReparametrization_contMDiff.mdifferentiableAt (by simp))
   change Bijective (mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (euclideanPolarMap ∘ positiveCylinderReparametrization) q)
   rw [h]
   exact (hP.mfderivToContinuousLinearEquiv (by simp)).bijective.comp (positiveCylinderReparametrization_mfderiv_bijective q)
 
-def roundCylinderSmoothOrientation (o : Orientation ℝ RoundCylinderOrientation.E3 (Fin (Module.finrank ℝ RoundCylinderOrientation.E3))) :
-    SmoothOrientation DifferentialGeometry.Topology.Manifold.SphereCylinderModel (RoundCylinderOrientation.S2 × ℝ) :=
+def roundCylinderSmoothOrientation (o : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))))) :
+    SmoothOrientation DifferentialGeometry.Topology.Manifold.SphereCylinderModel ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :=
   pullbackSmoothOrientation DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) exponentialPolarMap exponentialPolarMap_contMDiff
-    exponentialPolarMap_mfderiv_bijective (euclideanSmoothOrientation RoundCylinderOrientation.E3 o)
+    exponentialPolarMap_mfderiv_bijective (euclideanSmoothOrientation (EuclideanSpace ℝ (Fin 3)) o)
 
 theorem roundCylinderSmoothOrientation_pushforward
-    (o : Orientation ℝ RoundCylinderOrientation.E3 (Fin (Module.finrank ℝ RoundCylinderOrientation.E3))) (q : RoundCylinderOrientation.S2 × ℝ) :
+    (o : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))))) (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :
     tangentOrientationEquiv (differentialEquivOfBijective DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) exponentialPolarMap
       exponentialPolarMap_mfderiv_bijective q).toLinearEquiv ((roundCylinderSmoothOrientation o).val q) = o :=
   tangentOrientationEquiv_symm

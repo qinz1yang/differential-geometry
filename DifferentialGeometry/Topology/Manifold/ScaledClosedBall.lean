@@ -51,8 +51,6 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev ScaledClosedBall.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev ScaledClosedBall.S2 := Metric.sphere (0 : ScaledClosedBall.E3) 1
 local instance instChartedSpaceScaledClosedBall : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   closedCellChartedSpaceSucc 2
 local instance instIsManifoldScaledClosedBall : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) := closedCellIsManifold 2
@@ -67,9 +65,8 @@ private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace (Euclidean
   BoundaryManifold.isManifold (I := 𝓡∂ 3)
 
 def closedBallUnitHomeomorph {L : ℝ} (hL : 0 < L) :
-    {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} ≃ₜ ClosedCell 3 where
+    {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} ≃ₜ ClosedCell 3 where
   toFun x := ⟨L⁻¹ • x.val, by
-    change ‖L⁻¹ • x.val‖ ≤ 1
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hL)]
     calc L⁻¹ * ‖x.val‖ ≤ L⁻¹ * L := mul_le_mul_of_nonneg_left x.property (by positivity)
       _ = 1 := inv_mul_cancel₀ hL.ne'⟩
@@ -82,10 +79,10 @@ def closedBallUnitHomeomorph {L : ℝ} (hL : 0 < L) :
   continuous_invFun := by fun_prop
 
 @[reducible] def closedBallChartedSpace {L : ℝ} (hL : 0 < L) :
-    ChartedSpace (EuclideanHalfSpace 3) {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} :=
+    ChartedSpace (EuclideanHalfSpace 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} :=
   chartedSpaceOfHomeomorph (closedBallUnitHomeomorph hL)
 
-theorem closedBall_chartAt {L : ℝ} (hL : 0 < L) (x : {x : ScaledClosedBall.E3 // ‖x‖ ≤ L}) :
+theorem closedBall_chartAt {L : ℝ} (hL : 0 < L) (x : {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}) :
     letI := closedBallChartedSpace hL
     chartAt (EuclideanHalfSpace 3) x =
       (closedBallUnitHomeomorph hL).toOpenPartialHomeomorph.trans
@@ -93,12 +90,12 @@ theorem closedBall_chartAt {L : ℝ} (hL : 0 < L) (x : {x : ScaledClosedBall.E3 
 
 theorem closedBall_isManifold {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
-    IsManifold (𝓡∂ 3) ∞ {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} :=
+    IsManifold (𝓡∂ 3) ∞ {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} :=
   isManifoldOfHomeomorph (𝓡∂ 3) (closedBallUnitHomeomorph hL)
 
 def closedBallUnitDiffeomorph {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
-    {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3 := by
+    {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3 := by
   letI := closedBallChartedSpace hL
   exact
     { toEquiv := (closedBallUnitHomeomorph hL).toEquiv
@@ -108,7 +105,7 @@ def closedBallUnitDiffeomorph {L : ℝ} (hL : 0 < L) :
         (closedBallUnitHomeomorph hL) (𝓡∂ 3) ∞ }
 
 @[simp] theorem closedBallUnitDiffeomorph_apply {L : ℝ} (hL : 0 < L)
-    (x : {x : ScaledClosedBall.E3 // ‖x‖ ≤ L}) :
+    (x : {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}) :
     letI := closedBallChartedSpace hL
     (closedBallUnitDiffeomorph hL x).val = L⁻¹ • x.val := rfl
 
@@ -119,7 +116,7 @@ def closedBallUnitDiffeomorph {L : ℝ} (hL : 0 < L) :
 
 theorem closedBall_boundary_eq_sphere {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
-    (𝓡∂ 3).boundary {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} = {x | ‖x.val‖ = L} := by
+    (𝓡∂ 3).boundary {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} = {x | ‖x.val‖ = L} := by
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   rw [← (closedBallUnitDiffeomorph hL).preimage_boundary (by simp),
@@ -134,26 +131,26 @@ theorem closedBall_boundary_eq_sphere {L : ℝ} (hL : 0 < L) :
   · intro h
     rw [h, inv_mul_cancel₀ hL.ne']
 
-private def ambientNormalization {L : ℝ} (hL : 0 < L) : ScaledClosedBall.E3 ≃ₜ ScaledClosedBall.E3 :=
+private def ambientNormalization {L : ℝ} (hL : 0 < L) : (EuclideanSpace ℝ (Fin 3)) ≃ₜ (EuclideanSpace ℝ (Fin 3)) :=
   Homeomorph.smulOfNeZero L⁻¹ (inv_ne_zero hL.ne')
 
 private theorem ambientNormalization_smooth {L : ℝ} (hL : 0 < L) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (ambientNormalization hL) := by
-  change ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : ScaledClosedBall.E3 => L⁻¹ • x)
-  exact (by fun_prop : ContDiff ℝ ∞ (fun x : ScaledClosedBall.E3 => L⁻¹ • x)).contMDiff
+  change ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : (EuclideanSpace ℝ (Fin 3)) => L⁻¹ • x)
+  exact (by fun_prop : ContDiff ℝ ∞ (fun x : (EuclideanSpace ℝ (Fin 3)) => L⁻¹ • x)).contMDiff
 
 private theorem ambientNormalization_symm_smooth {L : ℝ} (hL : 0 < L) :
     ContMDiff (𝓡 3) (𝓡 3) ∞ (ambientNormalization hL).symm := by
-  change ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : ScaledClosedBall.E3 => (L⁻¹)⁻¹ • x)
-  exact (by fun_prop : ContDiff ℝ ∞ (fun x : ScaledClosedBall.E3 => (L⁻¹)⁻¹ • x)).contMDiff
+  change ContMDiff (𝓡 3) (𝓡 3) ∞ (fun x : (EuclideanSpace ℝ (Fin 3)) => (L⁻¹)⁻¹ • x)
+  exact (by fun_prop : ContDiff ℝ ∞ (fun x : (EuclideanSpace ℝ (Fin 3)) => (L⁻¹)⁻¹ • x)).contMDiff
 
 theorem isSmoothEmbedding_closedBall_inclusion {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
-    IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ (Subtype.val : {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} → ScaledClosedBall.E3) := by
+    IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ (Subtype.val : {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} → (EuclideanSpace ℝ (Fin 3))) := by
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   refine ⟨?_, _root_.Topology.IsEmbedding.subtypeVal⟩
-  have hu : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ (Subtype.val : ClosedCell 3 → ScaledClosedBall.E3) :=
+  have hu : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ (Subtype.val : ClosedCell 3 → (EuclideanSpace ℝ (Fin 3))) :=
     isSmoothEmbedding_closedCell_inclusion 2
   obtain ⟨F, hF, hF', hunit⟩ := hu.isImmersion
   let := hF
@@ -165,7 +162,7 @@ theorem isSmoothEmbedding_closedBall_inclusion {L : ℝ} (hL : 0 < L) :
   let h := hunit (d x)
   let c := d.toHomeomorph.toOpenPartialHomeomorph.trans h.domChart
   let c' := a.toOpenPartialHomeomorph.trans h.codChart
-  have hc : c ∈ maximalAtlas (𝓡∂ 3) ∞ {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} := by
+  have hc : c ∈ maximalAtlas (𝓡∂ 3) ∞ {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} := by
     apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
     · exact (contMDiffOn_of_mem_maximalAtlas h.domChart_mem_maximalAtlas).comp
         d.contMDiff.contMDiffOn (fun _ hy => hy.2)
@@ -174,7 +171,7 @@ theorem isSmoothEmbedding_closedBall_inclusion {L : ℝ} (hL : 0 < L) :
       exact hd.comp
         ((contMDiffOn_symm_of_mem_maximalAtlas h.domChart_mem_maximalAtlas).mono
           (fun _ hy => hy.1)) (fun _ _ => mem_univ _)
-  have hc' : c' ∈ maximalAtlas (𝓡 3) ∞ ScaledClosedBall.E3 := by
+  have hc' : c' ∈ maximalAtlas (𝓡 3) ∞ (EuclideanSpace ℝ (Fin 3)) := by
     apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
     · exact (contMDiffOn_of_mem_maximalAtlas h.codChart_mem_maximalAtlas).comp
         (ambientNormalization_smooth hL).contMDiffOn (fun _ hy => hy.2)
@@ -228,14 +225,14 @@ theorem contMDiff_into_boundary
 
 theorem boundary_point_norm {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
-    ∀ b : BoundaryManifold (𝓡∂ 3) {x : ScaledClosedBall.E3 // ‖x‖ ≤ L}, ‖b.val.val‖ = L := by
+    ∀ b : BoundaryManifold (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}, ‖b.val.val‖ = L := by
   let := closedBallChartedSpace hL
   intro b
   exact (Set.ext_iff.mp (closedBall_boundary_eq_sphere hL) b.val).mp b.property
 
 def closedBallBoundaryForward {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
-    BoundaryManifold (𝓡∂ 3) {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} → ScaledClosedBall.S2 := by
+    BoundaryManifold (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
   letI := closedBallChartedSpace hL
   intro b
   refine ⟨L⁻¹ • b.val.val, ?_⟩
@@ -243,13 +240,13 @@ def closedBallBoundaryForward {L : ℝ} (hL : 0 < L) :
     boundary_point_norm hL b, inv_mul_cancel₀ hL.ne']
 
 def closedBallBoundaryInverseBall {L : ℝ} (hL : 0 < L) :
-    ScaledClosedBall.S2 → {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} := fun y =>
+    (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} := fun y =>
   ⟨L • y.val, by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hL, norm_eq_of_mem_sphere, mul_one]⟩
 
 def closedBallBoundaryInverse {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
-    ScaledClosedBall.S2 → BoundaryManifold (𝓡∂ 3) {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} := by
+    (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → BoundaryManifold (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} := by
   letI := closedBallChartedSpace hL
   intro y
   refine ⟨closedBallBoundaryInverseBall hL y, ?_⟩
@@ -264,12 +261,12 @@ theorem closedBallBoundaryForward_smooth {L : ℝ} (hL : 0 < L) :
   let := closedBallChartedSpace hL
   let := closedBall_isManifold hL
   have hi : ContMDiff (𝓡 2) (𝓡∂ 3) ∞
-      (boundaryInclusion (𝓡∂ 3) {x : ScaledClosedBall.E3 // ‖x‖ ≤ L}) := boundaryInclusion_contMDiff
+      (boundaryInclusion (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L}) := boundaryInclusion_contMDiff
   have hb : ContMDiff (𝓡 2) (𝓡 3) ∞
-      (fun b : BoundaryManifold (𝓡∂ 3) {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} => b.val.val) :=
+      (fun b : BoundaryManifold (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} => b.val.val) :=
     (isSmoothEmbedding_closedBall_inclusion hL).isImmersion.contMDiff.comp hi
   have hc : ContMDiff (𝓡 2) 𝓘(ℝ) ∞
-      (fun _ : BoundaryManifold (𝓡∂ 3) {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} => L⁻¹) := contMDiff_const
+      (fun _ : BoundaryManifold (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} => L⁻¹) := contMDiff_const
   exact (hc.smul hb).codRestrict_sphere (fun b => (closedBallBoundaryForward hL b).property)
 
 private theorem closedBallBoundaryInverseBall_smooth {L : ℝ} (hL : 0 < L) :
@@ -285,8 +282,8 @@ private theorem closedBallBoundaryInverseBall_smooth {L : ℝ} (hL : 0 < L) :
   · exact (show Continuous (closedBallBoundaryInverseBall hL) from by
       unfold closedBallBoundaryInverseBall
       fun_prop).continuousAt
-  · change ContMDiffAt (𝓡 2) (𝓡 3) ∞ (fun z : ScaledClosedBall.S2 => L • z.val) y
-    have hc : ContMDiff (𝓡 2) 𝓘(ℝ) ∞ (fun _ : ScaledClosedBall.S2 => L) := contMDiff_const
+  · change ContMDiffAt (𝓡 2) (𝓡 3) ∞ (fun z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => L • z.val) y
+    have hc : ContMDiff (𝓡 2) 𝓘(ℝ) ∞ (fun _ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) => L) := contMDiff_const
     exact (hc.smul (contMDiff_coe_sphere (n := 2))).contMDiffAt
 
 theorem closedBallBoundaryInverse_smooth {L : ℝ} (hL : 0 < L) :
@@ -301,7 +298,7 @@ theorem closedBallBoundaryInverse_smooth {L : ℝ} (hL : 0 < L) :
 def closedBallBoundaryDiffeomorph {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
-    BoundaryManifold (𝓡∂ 3) {x : ScaledClosedBall.E3 // ‖x‖ ≤ L} ≃ₘ⟮𝓡 2, 𝓡 2⟯ ScaledClosedBall.S2 := by
+    BoundaryManifold (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L} ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := by
   letI := closedBallChartedSpace hL
   letI := closedBall_isManifold hL
   exact
@@ -322,10 +319,10 @@ def closedBallBoundaryDiffeomorph {L : ℝ} (hL : 0 < L) :
 @[simp] theorem closedBallBoundaryDiffeomorph_apply {L : ℝ} (hL : 0 < L) :
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
-    ∀ b : BoundaryManifold (𝓡∂ 3) {x : ScaledClosedBall.E3 // ‖x‖ ≤ L},
+    ∀ b : BoundaryManifold (𝓡∂ 3) {x : (EuclideanSpace ℝ (Fin 3)) // ‖x‖ ≤ L},
       (closedBallBoundaryDiffeomorph hL b).val = L⁻¹ • b.val.val := fun _ => rfl
 
-@[simp] theorem closedBallBoundaryDiffeomorph_symm_apply {L : ℝ} (hL : 0 < L) (y : ScaledClosedBall.S2) :
+@[simp] theorem closedBallBoundaryDiffeomorph_symm_apply {L : ℝ} (hL : 0 < L) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     letI := closedBallChartedSpace hL
     letI := closedBall_isManifold hL
     ((closedBallBoundaryDiffeomorph hL).symm y).val.val = L • y.val := rfl
