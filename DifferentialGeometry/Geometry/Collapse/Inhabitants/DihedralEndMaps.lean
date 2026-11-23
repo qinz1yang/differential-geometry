@@ -195,8 +195,6 @@ theorem exists_dihedralEndPositiveLift (q : dihedralEndCarrier) :
     · exact hheight.trans (abs_of_neg (lt_of_not_ge hpos))
 
 def dihedralEndDomain (L : ℝ) : Set dihedralEndCarrier := {q | dihedralEndHeight q < L / 2}
-theorem dihedralEndDomain_open (L : ℝ) : IsOpen (dihedralEndDomain L) :=
-  isOpen_lt dihedralEndHeight_continuous continuous_const
 private theorem dihedralEndRawMap_height_bounds (L : ℝ) (hL : 0 < L) (b : Bool)
     (x : ℝ) (hx : |x| < L / 2) :
     (if b then (1 / 2 : ℝ) else 0) - 1 / 4 <
@@ -322,7 +320,7 @@ theorem exists_dihedralEndPartial (L : ℝ) (hL : 0 < L) (b : Bool)
     simpa only [abs_zero] using half_pos hL
   exact IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
     ((dihedralEndMap_localDiffeomorph L hL b A).isLocalDiffeomorphOn _)
-    (dihedralEndDomain_open L) hne (dihedralEndMap_injOn L hL b A)
+    (isOpen_lt dihedralEndHeight_continuous continuous_const) hne (dihedralEndMap_injOn L hL b A)
 theorem dihedralEndMap_axis (L : ℝ) (hL : 0 < L) (b : Bool)
     (A : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3))
     (q : dihedralEndCarrier) (hq : q ∈ dihedralEndDomain L) :
@@ -666,7 +664,7 @@ theorem exists_dihedralEndMovingPartial (L : ℝ) (hL : 0 < L) (b : Bool)
       jm.target = dihedralEndMovingMap L hL b A σ s '' dihedralEndMovingDomain L σ s ∧
       (jm : dihedralEndCarrier → _) = dihedralEndMovingMap L hL b A σ s := by
   have hU : IsOpen (dihedralEndMovingDomain L σ s) :=
-    (dihedralEndDomain_open L).preimage (dihedralOddShearDiffeomorph σ s).continuous
+    (isOpen_lt dihedralEndHeight_continuous continuous_const).preimage (dihedralOddShearDiffeomorph σ s).continuous
   have hne : (dihedralEndMovingDomain L σ s).Nonempty := by
     let q := dihedralEndProjection
       (sphereCylinderRechartDiffeomorph (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.northPole, 0))

@@ -164,9 +164,6 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffPa
 def coreCollarRegion : Set (H.event i).transition.trace.tubes.core :=
   ⋃ b, range (G.coreCollar b)
 
-theorem isOpen_coreCollarRegion : IsOpen G.coreCollarRegion :=
-  isOpen_iUnion fun b => (G.coreCollar_isOpenEmbedding b).isOpen_range
-
 theorem core_boundary_subset_coreCollarRegion :
     let : ChartedSpace (EuclideanHalfSpace 3) (H.event i).transition.trace.tubes.core :=
       (H.event i).transition.coreCharts
@@ -218,7 +215,8 @@ theorem isCompact_coreCollarRegion_compl : IsCompact G.coreCollarRegionᶜ := by
     rw [← G.cutCore_ambientNeckMap]
     exact isCompact_cutCore G.ambientNeckMap G.ambientNeckMap_isOpenEmbedding
   let : CompactSpace (H.event i).transition.trace.tubes.core := isCompact_iff_compactSpace.mp hc
-  exact G.isOpen_coreCollarRegion.isClosed_compl.isCompact
+  exact (isOpen_iUnion fun b =>
+    (G.coreCollar_isOpenEmbedding b).isOpen_range).isClosed_compl.isCompact
 
 theorem isCompact_component_without_coreCollars
     (x : (H.event i).transition.trace.tubes.core) :
