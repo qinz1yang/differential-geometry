@@ -23614,6 +23614,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralC
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPairModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusPatchDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTamingSteps
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusTripleExterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Homeomorph
