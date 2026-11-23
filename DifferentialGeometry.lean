@@ -10756,7 +10756,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
 public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequenceApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparison
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroComparisonApplications
-public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceDescent
 public import DifferentialGeometry.Geometry.Fibration.EdgeZeroFaceLocal
 public import DifferentialGeometry.Geometry.Fibration.EmbeddedStratumBases
 public import DifferentialGeometry.Geometry.Fibration.EventuallyCircleFibreSaturation
@@ -10839,7 +10838,6 @@ public import DifferentialGeometry.Geometry.Fibration.SlimPlaneField
 public import DifferentialGeometry.Geometry.Fibration.SlimRank
 public import DifferentialGeometry.Geometry.Fibration.SlimRankTiers
 public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
-public import DifferentialGeometry.Geometry.Fibration.SlimRemainderDomain
 public import DifferentialGeometry.Geometry.Fibration.SlimRemainderExclusion
 public import DifferentialGeometry.Geometry.Fibration.SlimSlabs
 public import DifferentialGeometry.Geometry.Fibration.SlimStrictComparisonPackage
@@ -10885,7 +10883,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroSaturation
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBase
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
-public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseProjection
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomain
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeCompactDomainEventually
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeComponents
