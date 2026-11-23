@@ -865,18 +865,15 @@ theorem metricTraceFirstTwoField_zero {s : ℕ}
 def traceNablaShuffle (s : ℕ) : Equiv.Perm (Fin (s + 2 + 1)) :=
   (Equiv.swap 0 2).trans (Equiv.swap 0 1)
 
-private theorem tns_c1 (s : ℕ) : ((1 : Fin (s + 2 + 1)) : ℕ) = 1 := by simp
-private theorem tns_c2 (s : ℕ) : ((2 : Fin (s + 2 + 1)) : ℕ) = 2 := by simp
-
 @[simp] theorem traceNablaShuffle_zero (s : ℕ) : traceNablaShuffle s 0 = 2 := by
-  have h20 : (2 : Fin (s + 2 + 1)) ≠ 0 := by rw [Ne, Fin.ext_iff, tns_c2, Fin.val_zero]; omega
-  have h21 : (2 : Fin (s + 2 + 1)) ≠ 1 := by rw [Ne, Fin.ext_iff, tns_c2, tns_c1]; omega
+  have h20 : (2 : Fin (s + 2 + 1)) ≠ 0 := by rw [Ne, Fin.ext_iff, Fin.val_two, Fin.val_zero]; omega
+  have h21 : (2 : Fin (s + 2 + 1)) ≠ 1 := by rw [Ne, Fin.ext_iff, Fin.val_two, Fin.val_one]; omega
   simp only [traceNablaShuffle, Equiv.trans_apply, Equiv.swap_apply_left,
     Equiv.swap_apply_of_ne_of_ne h20 h21]
 
 @[simp] theorem traceNablaShuffle_one (s : ℕ) : traceNablaShuffle s 1 = 0 := by
-  have h10 : (1 : Fin (s + 2 + 1)) ≠ 0 := by rw [Ne, Fin.ext_iff, tns_c1, Fin.val_zero]; omega
-  have h12 : (1 : Fin (s + 2 + 1)) ≠ 2 := by rw [Ne, Fin.ext_iff, tns_c1, tns_c2]; omega
+  have h10 : (1 : Fin (s + 2 + 1)) ≠ 0 := by rw [Ne, Fin.ext_iff, Fin.val_one, Fin.val_zero]; omega
+  have h12 : (1 : Fin (s + 2 + 1)) ≠ 2 := by rw [Ne, Fin.ext_iff, Fin.val_one, Fin.val_two]; omega
   simp only [traceNablaShuffle, Equiv.trans_apply,
     Equiv.swap_apply_of_ne_of_ne h10 h12, Equiv.swap_apply_right]
 
@@ -886,8 +883,8 @@ private theorem tns_c2 (s : ℕ) : ((2 : Fin (s + 2 + 1)) : ℕ) = 2 := by simp
 theorem traceNablaShuffle_val_ge (s : ℕ) (p : Fin (s + 2 + 1)) (hp : 3 ≤ (p : ℕ)) :
     traceNablaShuffle s p = p := by
   have hp0 : p ≠ 0 := by rw [Ne, Fin.ext_iff, Fin.val_zero]; omega
-  have hp1 : p ≠ 1 := by rw [Ne, Fin.ext_iff, tns_c1]; omega
-  have hp2 : p ≠ 2 := by rw [Ne, Fin.ext_iff, tns_c2]; omega
+  have hp1 : p ≠ 1 := by rw [Ne, Fin.ext_iff, Fin.val_one]; omega
+  have hp2 : p ≠ 2 := by rw [Ne, Fin.ext_iff, Fin.val_two]; omega
   simp only [traceNablaShuffle, Equiv.trans_apply,
     Equiv.swap_apply_of_ne_of_ne hp0 hp2, Equiv.swap_apply_of_ne_of_ne hp0 hp1]
 
@@ -896,14 +893,14 @@ theorem traceNablaShuffle_val (s : ℕ) (p : Fin (s + 2 + 1)) :
       if (p : ℕ) = 0 then 2 else if (p : ℕ) = 1 then 0 else if (p : ℕ) = 2 then 1
         else (p : ℕ) := by
   rcases eq_or_ne (p : ℕ) 0 with h0 | h0
-  · rw [show p = 0 from Fin.ext (by rw [Fin.val_zero]; exact h0), traceNablaShuffle_zero, tns_c2,
+  · rw [show p = 0 from Fin.ext (by rw [Fin.val_zero]; exact h0), traceNablaShuffle_zero, Fin.val_two,
       Fin.val_zero, ite_eq_left rfl]
   · rcases eq_or_ne (p : ℕ) 1 with h1 | h1
-    · rw [show p = 1 from Fin.ext (by rw [tns_c1]; exact h1), traceNablaShuffle_one, Fin.val_zero,
-        tns_c1, ite_eq_right (by omega), ite_eq_left rfl]
+    · rw [show p = 1 from Fin.ext (by rw [Fin.val_one]; exact h1), traceNablaShuffle_one, Fin.val_zero,
+        Fin.val_one, ite_eq_right (by omega), ite_eq_left rfl]
     · rcases eq_or_ne (p : ℕ) 2 with h2 | h2
-      · rw [show p = 2 from Fin.ext (by rw [tns_c2]; exact h2), traceNablaShuffle_two, tns_c1,
-          tns_c2, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left rfl]
+      · rw [show p = 2 from Fin.ext (by rw [Fin.val_two]; exact h2), traceNablaShuffle_two, Fin.val_one,
+          Fin.val_two, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left rfl]
       · rw [traceNablaShuffle_val_ge s p (by omega), ite_eq_right h0, ite_eq_right h1, ite_eq_right h2]
 
 private theorem consPredVal {V : Type*} {n : ℕ} (c : V) (f : Fin n → V) (q : Fin (n + 1))
