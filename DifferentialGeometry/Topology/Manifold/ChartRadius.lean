@@ -64,14 +64,6 @@ theorem isClosed_partialDiffeomorph_image_closedBall [T2Space Y] [FiniteDimensio
   ((isCompact_closedBall (0 : E) r).image_of_continuousOn
     (c.contMDiffOn.continuousOn.mono ((Metric.closedBall_subset_closedBall hr).trans hc))).isClosed
 
-theorem partialDiffeomorphChartRadius_chart
-    (hc : Metric.closedBall 0 2 ⊆ c.source) {v : E} (hv : ‖v‖ < 2) :
-    partialDiffeomorphChartRadius c (c v) = min ‖v‖ (3 / 2) := by
-  have hvs : v ∈ c.source := hc (mem_closedBall_zero_iff.mpr hv.le)
-  have hl : c.symm (c v) = v := c.toPartialEquiv.left_inv hvs
-  unfold partialDiffeomorphChartRadius
-  rw [ite_eq_left ⟨v, mem_ball_zero_iff.mpr hv, rfl⟩, hl]
-
 theorem partialDiffeomorphChartRadius_le (y : Y) :
     partialDiffeomorphChartRadius c y ≤ 3 / 2 := by
   unfold partialDiffeomorphChartRadius
@@ -86,7 +78,12 @@ theorem exists_chart_of_partialDiffeomorphChartRadius_lt
   by_cases hin : y ∈ c '' Metric.ball 0 2
   · obtain ⟨v, hv, rfl⟩ := hin
     have hv2 := mem_ball_zero_iff.mp hv
-    rw [partialDiffeomorphChartRadius_chart hc hv2] at hy ⊢
+    have hchart : partialDiffeomorphChartRadius c (c v) = min ‖v‖ (3 / 2) := by
+      have hvs : v ∈ c.source := hc (mem_closedBall_zero_iff.mpr hv2.le)
+      have hl : c.symm (c v) = v := c.toPartialEquiv.left_inv hvs
+      unfold partialDiffeomorphChartRadius
+      rw [ite_eq_left ⟨v, mem_ball_zero_iff.mpr hv2, rfl⟩, hl]
+    rw [hchart] at hy ⊢
     have hv32 : ‖v‖ < 3 / 2 := by
       by_contra h
       rw [min_eq_right (not_lt.mp h)] at hy
@@ -106,7 +103,12 @@ theorem partialDiffeomorphChartRadius_lt_iff
     exact ⟨v, mem_ball_zero_iff.mpr (by linarith only [h, hrv]), rfl⟩
   · rintro ⟨v, hv, rfl⟩
     have hv' := mem_ball_zero_iff.mp hv
-    rw [partialDiffeomorphChartRadius_chart hc (by linarith only [hv', hr])]
+    have hchart : partialDiffeomorphChartRadius c (c v) = min ‖v‖ (3 / 2) := by
+      have hvs : v ∈ c.source := hc (mem_closedBall_zero_iff.mpr (show ‖v‖ ≤ 2 from by linarith only [hv', hr]))
+      have hl : c.symm (c v) = v := c.toPartialEquiv.left_inv hvs
+      unfold partialDiffeomorphChartRadius
+      rw [ite_eq_left ⟨v, mem_ball_zero_iff.mpr (by linarith only [hv', hr]), rfl⟩, hl]
+    rw [hchart]
     exact lt_of_le_of_lt (min_le_left _ _) hv'
 
 theorem one_le_partialDiffeomorphChartRadius
@@ -123,7 +125,12 @@ theorem not_mem_closedBall_of_one_lt_partialDiffeomorphChartRadius
     (hy : 1 < partialDiffeomorphChartRadius c y) : y ∉ c '' Metric.closedBall 0 1 := by
   rintro ⟨v, hv, rfl⟩
   have hv1 := mem_closedBall_zero_iff.mp hv
-  rw [partialDiffeomorphChartRadius_chart hc (by linarith only [hv1])] at hy
+  have hchart : partialDiffeomorphChartRadius c (c v) = min ‖v‖ (3 / 2) := by
+    have hvs : v ∈ c.source := hc (mem_closedBall_zero_iff.mpr (show ‖v‖ ≤ 2 from by linarith only [hv1]))
+    have hl : c.symm (c v) = v := c.toPartialEquiv.left_inv hvs
+    unfold partialDiffeomorphChartRadius
+    rw [ite_eq_left ⟨v, mem_ball_zero_iff.mpr (by linarith only [hv1]), rfl⟩, hl]
+  rw [hchart] at hy
   exact absurd (lt_of_lt_of_le hy (min_le_left _ _)) (not_lt.mpr hv1)
 
 variable [FiniteDimensional ℝ E]
@@ -154,7 +161,12 @@ theorem continuous_partialDiffeomorphChartRadius [T2Space Y]
         hy32] with y' hy'
       by_cases hin' : y' ∈ c '' Metric.ball 0 2
       · obtain ⟨v, hv, rfl⟩ := hin'
-        rw [partialDiffeomorphChartRadius_chart hc (mem_ball_zero_iff.mp hv)]
+        have hchart : partialDiffeomorphChartRadius c (c v) = min ‖v‖ (3 / 2) := by
+          have hvs : v ∈ c.source := hc (mem_closedBall_zero_iff.mpr (mem_ball_zero_iff.mp hv).le)
+          have hl : c.symm (c v) = v := c.toPartialEquiv.left_inv hvs
+          unfold partialDiffeomorphChartRadius
+          rw [ite_eq_left ⟨v, hv, rfl⟩, hl]
+        rw [hchart]
         refine min_eq_right (not_lt.mp fun hlt => hy' ⟨v, ?_, rfl⟩)
         exact mem_closedBall_zero_iff.mpr hlt.le
       · unfold partialDiffeomorphChartRadius

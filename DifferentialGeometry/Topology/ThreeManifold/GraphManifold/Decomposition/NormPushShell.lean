@@ -265,8 +265,11 @@ def chartRadius (y : Y) : ℝ :=
 variable {c}
 
 theorem chartRadius_chart (hc : Metric.closedBall 0 2 ⊆ c.source)
-    {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ < 2) : chartRadius c (c v) = min ‖v‖ (3 / 2) :=
-  DifferentialGeometry.Topology.Manifold.partialDiffeomorphChartRadius_chart hc hv
+    {v : EuclideanSpace ℝ (Fin 3)} (hv : ‖v‖ < 2) : chartRadius c (c v) = min ‖v‖ (3 / 2) := by
+  have hvs : v ∈ c.source := hc (mem_closedBall_zero_iff.mpr hv.le)
+  have hl : c.symm (c v) = v := c.toPartialEquiv.left_inv hvs
+  unfold chartRadius
+  rw [ite_eq_left ⟨v, mem_ball_zero_iff.mpr hv, rfl⟩, hl]
 
 theorem chartRadius_le (y : Y) : chartRadius c y ≤ 3 / 2 :=
   DifferentialGeometry.Topology.Manifold.partialDiffeomorphChartRadius_le y
