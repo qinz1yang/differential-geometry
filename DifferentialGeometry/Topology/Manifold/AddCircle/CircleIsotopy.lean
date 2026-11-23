@@ -67,17 +67,6 @@ namespace DifferentialGeometry.Topology.Manifold.AddCircle
 def circleLiftHomotopy (F : ℝ → ℝ) (s t : ℝ) : ℝ :=
   F t + Real.smoothTransition (3 * s - 1) * (t - F t)
 
-theorem circleLiftHomotopy_of_le (F : ℝ → ℝ) {s : ℝ} (hs : s ≤ 1 / 3) (t : ℝ) :
-    circleLiftHomotopy F s t = F t := by
-  unfold circleLiftHomotopy
-  rw [Real.smoothTransition.zero_of_nonpos (by linarith), zero_mul, add_zero]
-
-theorem circleLiftHomotopy_of_ge (F : ℝ → ℝ) {s : ℝ} (hs : 2 / 3 ≤ s) (t : ℝ) :
-    circleLiftHomotopy F s t = t := by
-  unfold circleLiftHomotopy
-  rw [Real.smoothTransition.one_of_one_le (by linarith), one_mul]
-  ring
-
 theorem circleLiftHomotopy_add_one {F : ℝ → ℝ} (hper : ∀ t, F (t + 1) = F t + 1) (s t : ℝ) :
     circleLiftHomotopy F s (t + 1) = circleLiftHomotopy F s t + 1 := by
   unfold circleLiftHomotopy
@@ -412,7 +401,9 @@ theorem exists_circleIsotopy_of_preservesOrientation (o : ManifoldOrientation (�
       intro w
       obtain ⟨u, rfl⟩ := QuotientAddGroup.mk_surjective w
       change (circleLiftHomotopy F t u : AddCircle (1 : ℝ)) = ψ (u : AddCircle (1 : ℝ))
-      rw [circleLiftHomotopy_of_le F (by linarith) u, hψF]
+      rw [show circleLiftHomotopy F t u = F u from by
+        unfold circleLiftHomotopy
+        rw [Real.smoothTransition.zero_of_nonpos (by linarith), zero_mul, add_zero], hψF]
     rw [circleIsotopyFamily_apply, hΨ]
     change C (C.symm (f (C (C.symm x)))) = f x
     rw [Diffeomorph.apply_symm_apply, Diffeomorph.apply_symm_apply]
@@ -421,7 +412,10 @@ theorem exists_circleIsotopy_of_preservesOrientation (o : ManifoldOrientation (�
       intro w
       obtain ⟨u, rfl⟩ := QuotientAddGroup.mk_surjective w
       change (circleLiftHomotopy F t u : AddCircle (1 : ℝ)) = (u : AddCircle (1 : ℝ))
-      rw [circleLiftHomotopy_of_ge F (by linarith)]
+      rw [show circleLiftHomotopy F t u = u from by
+        unfold circleLiftHomotopy
+        rw [Real.smoothTransition.one_of_one_le (by linarith), one_mul]
+        ring]
     rw [circleIsotopyFamily_apply, hΨ, Diffeomorph.apply_symm_apply]
 
 end DifferentialGeometry.Topology.Manifold.AddCircle
