@@ -12249,14 +12249,12 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitPersistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitRicciUpperBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitRicciUpperBoundLastSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitScalarCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayNumerics
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTerminalSlabDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTraceDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTraceDistanceLastSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTwinScaleSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
