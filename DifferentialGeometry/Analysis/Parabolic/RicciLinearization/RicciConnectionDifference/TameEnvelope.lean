@@ -168,7 +168,7 @@ private def ki120 : Equiv.Perm (Fin 3) :=
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem slotPerm_smooth
-    (_g₀ : SmoothRiemannianMetric I M) (ρ : Equiv.Perm (Fin 4)) :
+    (ρ : Equiv.Perm (Fin 4)) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel 4 4 ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SBundle.TensorRSModel 4 4 ℝ E)
         (E := fun z : M => Tensor0SBundle.TensorRSSpace 4 4 I z) x
@@ -196,7 +196,7 @@ private def slotPermutationCoefficient
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace 4 4 I x from
           slotPermCLM (I := I) ρ x)
-      contMDiff_toFun := slotPerm_smooth (I := I) (M := M) g₀ ρ }
+      contMDiff_toFun := slotPerm_smooth (I := I) (M := M) ρ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
