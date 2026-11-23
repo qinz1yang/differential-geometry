@@ -13264,7 +13264,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingWire
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainAffine
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainJoin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrict
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongChainRestrictInv
