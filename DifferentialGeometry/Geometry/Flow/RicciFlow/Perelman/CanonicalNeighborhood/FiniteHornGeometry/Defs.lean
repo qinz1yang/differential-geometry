@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ModelWitness.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Predicates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.Interfaces
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.ScalarDifferential
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Metric.ConeChart.Defs
 public import DifferentialGeometry.Geometry.Neck.CylinderReference
 
@@ -204,7 +207,6 @@ structure CanonicalWitness {D : RealTimeInterval}
     |scalarDifferential S t x v| ≤ C2 * S.scalar t x * Real.sqrt (S.scalar t x) *
       Real.sqrt ((S.base.metric t).inner x v v)
   time_derivative : |derivWithin (fun s => S.scalar s x) (Set.Iic t) t| ≤ C2 * S.scalar t x ^ 2
-
 
 abbrev ConeChart (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel M) (U : Set M) :=
   DifferentialGeometry.Geometry.Riemannian.ConeChart.{u, 0, 0, u} 2 g U
