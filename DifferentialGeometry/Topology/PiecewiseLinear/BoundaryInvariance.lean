@@ -31,7 +31,7 @@ theorem isPLBall_geometricLink_iff_mem_boundaryComplex_of_isSubdivision [FiniteD
       by_contra hnot
       exact notMem_space_of_notMem_faces (boundaryComplex_faces_subset (n + 1) K) hs hnot hxs hx
     · intro hsB
-      exact (boundaryComplex (n + 1) K).convexHull_subset_space hsB (openSimplex_subset_convexHull s
+      exact (boundaryComplex (n + 1) K).convexHull_subset_space hsB (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s
           hxs)
   have hspos := Finset.card_pos.mpr (K.nonempty_of_mem_faces hs)
   obtain ⟨k, hk⟩ : ∃ k, s.card = k + 1 := ⟨s.card - 1, by omega⟩

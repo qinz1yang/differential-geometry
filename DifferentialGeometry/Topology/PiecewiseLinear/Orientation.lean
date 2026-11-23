@@ -1224,7 +1224,7 @@ theorem IsRelFace.base_subset_of_mem
     exact face_subset_of_mem_openSimplex_of_mem_convexHull K (hLK hτL)
       (h.subset_faces s hs) (centroid_mem_openSimplex hτ)
       (h.convexHull_subset_of_mem hs
-        (openSimplex_subset_convexHull τ (centroid_mem_openSimplex hτ)))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ (centroid_mem_openSimplex hτ)))
 
 open Classical in
 theorem IsRelFace.base_not_mem_flag
@@ -3001,7 +3001,7 @@ theorem boundaryComplex_simplexComplex_std (n : ℕ)
       (simplexBoundary_faces_subset_simplexComplex (stdVertices n)
         (stdVertices_affineIndependent n)) hsK hnot hx
       (hspace ▸ (boundaryComplex (n + 1) K).convexHull_subset_space hs
-        (openSimplex_subset_convexHull s hx))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx))
   · intro hs
     have hsK : s ∈ K.faces :=
       simplexBoundary_faces_subset_simplexComplex (stdVertices n)
@@ -3011,7 +3011,7 @@ theorem boundaryComplex_simplexComplex_std (n : ℕ)
     exact notMem_space_of_notMem_faces
       (boundaryComplex_faces_subset (n + 1) K) hsK hnot hx
       (hspace.symm ▸ B.convexHull_subset_space hs
-        (openSimplex_subset_convexHull s hx))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx))
 
 noncomputable def classicalConeComplex {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {p : E}
@@ -3602,7 +3602,7 @@ theorem eq_of_faces_subset_of_space_eq
     have hx := centroid_mem_openSimplex_of_mem_faces R s hsR
     have hxL : s.centroid ℝ id ∈ L.space := by
       rw [← hspace]
-      exact K.convexHull_subset_space hsK (openSimplex_subset_convexHull s hx)
+      exact K.convexHull_subset_space hsK (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     obtain ⟨t, htL, hxt⟩ := L.mem_space_iff.mp hxL
     have hst := face_subset_of_mem_openSimplex_of_mem_convexHull R hsR (hLR htL) hx hxt
     exact L.down_closed htL hst (K.nonempty_of_mem_faces hsK)
@@ -3611,7 +3611,7 @@ theorem eq_of_faces_subset_of_space_eq
     have hx := centroid_mem_openSimplex_of_mem_faces R s hsR
     have hxK : s.centroid ℝ id ∈ K.space := by
       rw [hspace]
-      exact L.convexHull_subset_space hsL (openSimplex_subset_convexHull s hx)
+      exact L.convexHull_subset_space hsL (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     obtain ⟨t, htK, hxt⟩ := K.mem_space_iff.mp hxK
     have hst := face_subset_of_mem_openSimplex_of_mem_convexHull R hsR (hKR htK) hx hxt
     exact K.down_closed htK hst (L.nonempty_of_mem_faces hsL)
@@ -7334,7 +7334,7 @@ theorem affineSimplexOrientationSign_pair_cancel
     have hy : orderValueOfCard r f hfcard j ∈ affineSpan ℝ (f : Set E) :=
       mem_affineSpan ℝ (Finset.orderEmbOfFin_mem f hfcard j)
     have hxspan : x ∈ affineSpan ℝ (f : Set E) :=
-      convexHull_subset_affineSpan (f : Set E) (openSimplex_subset_convexHull f hx)
+      convexHull_subset_affineSpan (f : Set E) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull f hx)
     simpa only [direction_affineSpan, vsub_eq_sub] using
       AffineSubspace.vsub_mem_direction hy hxspan
   have hA : A.det ≠ 0 := by
@@ -7582,7 +7582,7 @@ theorem subdivision_carrierFace_spec
         convexHull ℝ ((carrierFace K (s.centroid ℝ id) : Finset E) : Set E) := by
   have hx : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex_of_mem_faces K' s hs
   have hxK : s.centroid ℝ id ∈ K.space :=
-    h.space_eq ▸ K'.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+    h.space_eq ▸ K'.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   exact ⟨carrierFace_mem hxK,
     h.convexHull_subset_of_mem_openSimplex (carrierFace_mem hxK) hs hx (mem_convexHull_carrierFace
         hxK)⟩

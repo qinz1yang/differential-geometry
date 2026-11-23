@@ -293,7 +293,7 @@ theorem LocallyFinitePLPieceIn.isOpen_preimage_of_carrier_class
     intro z τ τ' hτ' hz hzτ' v hv
     by_contra hvτ'
     exact (mem_iInter₂.mp hz v hv).2
-      (mem_iUnion₂.mpr ⟨τ', ⟨hτ', hvτ'⟩, openSimplex_subset_convexHull τ' hzτ'⟩)
+      (mem_iUnion₂.mpr ⟨τ', ⟨hτ', hvτ'⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ' hzτ'⟩)
   have hdisj : Disjoint R (convexHull ℝ (t : Set E)) := by
     rw [Set.disjoint_left]
     intro z hz hzt
@@ -316,7 +316,7 @@ theorem LocallyFinitePLPieceIn.isOpen_preimage_of_carrier_class
       by_contra hcon
       apply hzt
       refine convexHull_mono (Finset.coe_subset.mpr fun u hu => ?_)
-        (openSimplex_subset_convexHull τ hzτ)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hzτ)
       by_contra h
       exact hcon ⟨u, hu, h⟩
     have huG : u ∉ G := fun h => hzR ((hR z).mpr ⟨z.2, τ, hτ, hzτ, u, huτ, hut, h⟩)
@@ -327,7 +327,7 @@ theorem LocallyFinitePLPieceIn.isOpen_preimage_of_carrier_class
     rintro (h | h)
     · obtain ⟨-, τ'', hτ'', hz'τ'', u'', hu''τ'', hu''t, hu''G⟩ := (hR z').mp h
       have h1 := face_subset_of_mem_openSimplex_of_mem_convexHull _ hτ'' hτ' hz'τ''
-        (openSimplex_subset_convexHull τ' hz'τ')
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ' hz'τ')
       exact huG (hG τ' hτ' u'' (h1 hu''τ'') u (hττ' huτ) hu''t hut hu''G)
     · exact hut (face_subset_of_mem_openSimplex_of_mem_convexHull _ hτ' ht hz'τ' h (hττ' huτ))
 

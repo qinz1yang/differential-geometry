@@ -233,8 +233,8 @@ theorem faces_cases_of_simplicialMap_eq
     rw [Fintype.card_coe] at h
     rw [finrank_euclideanSpace_fin] at h2
     omega
-  have hx₁h := openSimplex_subset_convexHull σ₁ hx₁
-  have hx₂h := openSimplex_subset_convexHull σ₂ hx₂
+  have hx₁h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₁ hx₁
+  have hx₂h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₂ hx₂
   have key : (σ₁ ∪ σ₂).card ≤ 4 → ((σ₁ ∪ σ₂) ∩ Bv).card ≤ 3 → False := by
     intro h4 h3
     have hsR : ((σ₁ ∪ σ₂ : Finset _) : Set (EuclideanSpace ℝ (Fin 2))) ⊆ R.vertices := by

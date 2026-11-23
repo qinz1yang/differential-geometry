@@ -12,7 +12,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem carrierFace_centroid {K : Geometry.SimplicialComplex ℝ E} {s : Finset E}
     (hs : s ∈ K.faces) : carrierFace K (s.centroid ℝ id) = s := by
   have hx := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
-  have hxK := K.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+  have hxK := K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   exact face_eq_of_mem_openSimplex K (carrierFace_mem hxK) hs
     (mem_openSimplex_carrierFace hxK) hx
 

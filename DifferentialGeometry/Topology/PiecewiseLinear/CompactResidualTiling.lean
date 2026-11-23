@@ -33,7 +33,7 @@ theorem CompactCutFrame.exists_simplexIndex_four_of_edge
   have hne : e.1.Nonempty := Finset.card_pos.mp (by rw [e.2.2.1]; norm_num)
   have hm := centroid_mem_openSimplex hne
   have hmconv : e.1.centroid ℝ id ∈ convexHull ℝ (e.1 : Set E3) :=
-    openSimplex_subset_convexHull e.1 hm
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e.1 hm
   obtain ⟨σ, ⟨hσ, hσcard⟩, hmσ⟩ := mem_iUnion₂.mp (e.2.2.2 hmconv)
   have heσ : convexHull ℝ (e.1 : Set E3) ⊆ convexHull ℝ (σ : Set E3) :=
     hsub.convexHull_subset_of_mem_openSimplex hσ e.2.1 hm hmσ

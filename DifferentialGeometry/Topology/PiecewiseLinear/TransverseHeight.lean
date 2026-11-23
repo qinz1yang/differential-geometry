@@ -55,7 +55,7 @@ theorem hasPLCrossingAt_fiber_of_transverse_face (K : Geometry.SimplicialComplex
   have hLball : IsPLBall 2 L.space := by
     rw [hLspace]
     exact isPLBall_convexHull_of_affineIndependent _ hT hTcard
-  have hxt := hKT ⟨K.convexHull_subset_space hs (openSimplex_subset_convexHull s hx), rfl⟩
+  have hxt := hKT ⟨K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx), rfl⟩
   have hst : vectorSpan ℝ (s : Set E) ⊔ vectorSpan ℝ (T : Set E) = ⊤ := by
     rw [hspan]
     exact sup_ker_eq_top_of_apply_ne_zero _ ℓ hd hℓd

@@ -55,7 +55,7 @@ theorem not_radial_lt_one_starAvoiding [DecidableEq E] (K : Geometry.SimplicialC
   have hTi : AffineIndependent ℝ ((↑) : (s₁ ∪ t : Finset E) → E) := K.indep hTK
   have hxT : x ∈ convexHull ℝ ((s₁ ∪ t : Finset E) : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_right)
-      (openSimplex_subset_convexHull _ hx)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx)
   have hx₁T : x₁ ∈ convexHull ℝ ((s₁ ∪ t : Finset E) : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_left) hx₁s
   have hx₂T : x₂ ∈ convexHull ℝ ((s₁ ∪ t : Finset E) : Set E) := by
@@ -138,7 +138,7 @@ theorem exists_isPLHomeomorphOn_geometricLink_starAvoiding [FiniteDimensional �
     refine K.convexHull_subset_space hs.2.1 ((convex_convexHull ℝ _) ?_ ?_ (by linarith) hr0.le
       (by ring))
     · exact convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_right)
-        (openSimplex_subset_convexHull _ hx)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx)
     · exact convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_left) hys
 
 theorem exists_isPLHomeomorphOn_geometricLink_of_mem_openSimplex [FiniteDimensional ℝ E]

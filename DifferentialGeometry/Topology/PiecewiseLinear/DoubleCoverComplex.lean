@@ -48,7 +48,7 @@ theorem face_of_mem_openStar {s : Finset E} (hs : s.Nonempty) {x : E}
   · intro w hw
     by_contra hwt
     exact (hx w hw).2 (mem_iUnion₂.mpr
-      ⟨t, ⟨ht, hwt⟩, openSimplex_subset_convexHull t hxt⟩)
+      ⟨t, ⟨ht, hwt⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt⟩)
   · exact ⟨v, hv⟩
 
 open Classical in
@@ -174,7 +174,7 @@ def openStarVertex (v : {v // {v} ∈ K.faces}) :
 
 theorem mem_openStar_of_mem_openSimplex {t : Finset E} (ht : t ∈ K.faces) {x v : E}
     (hx : x ∈ Analysis.Convex.openSimplex t) (hv : v ∈ t) : x ∈ openStar K v :=
-  ⟨K.convexHull_subset_space ht (openSimplex_subset_convexHull t hx),
+  ⟨K.convexHull_subset_space ht (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hx),
     notMem_avoidingUnion_of_mem_openSimplex K ht hx hv⟩
 
 open Classical in
@@ -231,7 +231,7 @@ theorem isCoboundary_of_section [Finite K.faces] (ε : SimplicialBoolCocycle K)
     centroid_mem_openSimplex (K.nonempty_of_mem_faces hab)
   let x : K.space :=
     ⟨({a, b} : Finset E).centroid ℝ id,
-      K.convexHull_subset_space hab (openSimplex_subset_convexHull _ hopen)⟩
+      K.convexHull_subset_space hab (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hopen)⟩
   have hxi : x ∈ C.baseSet i := by
     exact mem_openStar_of_mem_openSimplex hab hopen (by simp [i])
   have hxj : x ∈ C.baseSet j := by

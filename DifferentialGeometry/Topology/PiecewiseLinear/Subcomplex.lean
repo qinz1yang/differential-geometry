@@ -92,7 +92,7 @@ theorem restrict_isSubdivision (L : Geometry.SimplicialComplex ℝ E)
   · rintro s ⟨hs, hsL⟩
     have hx : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces
         hs)
-    have hxL : s.centroid ℝ id ∈ L.space := hsL (openSimplex_subset_convexHull s hx)
+    have hxL : s.centroid ℝ id ∈ L.space := hsL (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     obtain ⟨t, ht, hxt⟩ := L.mem_space_iff.mp hxL
     rw [hL t ht] at hxt
     obtain ⟨s', ⟨hs', hs't⟩, hxs'⟩ := mem_iUnion₂.mp hxt

@@ -509,7 +509,7 @@ theorem exists_faceBall_of_neighborhood (hh : IsEmbedding (U.domRestrict h))
         (convex_convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 3)))).isPreconnected _ _ hV1
         isClosed_frontier.isOpen_compl hcover hdis with hsub | hsub
       · exact fun y hy => (Filter.Eventually.self_of_nhds (hsub hy)).mp (hσL hy)
-      · exact absurd hzS (hsub (openSimplex_subset_convexHull σ hzσ))
+      · exact absurd hzS (hsub (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hzσ))
     · exact absurd hzL (Set.disjoint_left.mp (hMN σ hσ hσN) hzσ)
   have hK2 : ∀ σ ∈ M.faces, (Analysis.Convex.openSimplex σ ∩ ⋃ i, B i).Nonempty →
       convexHull ℝ (σ : Set (EuclideanSpace ℝ (Fin 3))) ⊆ ⋃ i, B i := by

@@ -28,12 +28,12 @@ theorem coneComplex_simplexBoundary_space {T : Finset E}
   constructor
   · rintro (hxp | ⟨z, hz, s, hs, hs', rfl⟩)
     · rw [hxp]
-      exact openSimplex_subset_convexHull _ hp
+      exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp
     · have hzT : z ∈ convexHull ℝ (T : Set E) :=
         simplexComplex_space_subset T hT
           (space_mono_of_faces_subset (simplexBoundary_faces_subset_simplexComplex T hT) hz)
       rw [add_smul_sub_eq_combo]
-      exact (convex_convexHull ℝ _) (openSimplex_subset_convexHull _ hp) hzT
+      exact (convex_convexHull ℝ _) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp) hzT
         (by linarith) hs.le (by ring)
   · intro hx
     obtain ⟨v, hv, hxv⟩ := exists_mem_convexHull_insert_erase hT hp hx
@@ -63,7 +63,7 @@ theorem exists_isPLHomeomorphOn_push_simplex [FiniteDimensional ℝ E] [dE : Dec
   have hγ0 : γ 0 = p := by simp [γ]
   have hγ1 : γ 1 = a := by simp [γ]
   have hγcont : Continuous γ := continuous_const.add (continuous_subtype_val.smul continuous_const)
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull _ hp
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp
   have hpSpan : p ∈ affineSpan ℝ (T : Set E) := convexHull_subset_affineSpan _ hpT
   have haSpan : a ∉ affineSpan ℝ (T : Set E) := notMem_affineSpan_of_affineIndependent_insert ha hTa
   have hbase : ∀ t, IsConeBase (γ t) L := by
@@ -185,7 +185,7 @@ theorem closure_frontier_convexHull_sdiff_face [DecidableEq E] (T : Finset E) {a
     intro y hy
     refine ⟨?_, fun hyT => ?_⟩
     · rw [hfront]
-      exact Or.inr (mem_iUnion₂.mpr ⟨v, hv, openSimplex_subset_convexHull _ hy⟩)
+      exact Or.inr (mem_iUnion₂.mpr ⟨v, hv, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hy⟩)
     · have hsub := DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull hTa
         (Finset.insert_subset_insert a (Finset.erase_subset v T))
         (Finset.subset_insert a T) hy hyT

@@ -44,7 +44,7 @@ theorem erase_mem_simplexBoundary_faces {T : Finset E} (hT : AffineIndependent �
 theorem affineIndependent_insert_erase {T : Finset E} (hT : AffineIndependent ℝ ((↑) : T → E))
     {p : E} (hp : p ∈ Analysis.Convex.openSimplex T) {v : E} (hv : v ∈ T) :
     AffineIndependent ℝ ((↑) : {x // x ∈ (insert p (T.erase v) : Finset E)} → E) := by
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hp
   have hpos : ∀ u ∈ T, 0 < weights T p u := (mem_openSimplex_self_iff hT hpT).mp hp
   have hpv : p ∉ T.erase v := notMem_erase_of_mem_openSimplex hT hp hv
   refine affineIndependent_of_forall_eq_zero fun a ha₀ ha₁ => ?_
@@ -95,7 +95,7 @@ theorem exists_facet_convexHull_insert_subset
   have hcopen : c ∈ Analysis.Convex.openSimplex (insert p σ) :=
     centroid_mem_openSimplex (Finset.insert_nonempty p σ)
   have hcconv : c ∈ convexHull ℝ ((insert p σ : Finset E) : Set E) :=
-    openSimplex_subset_convexHull _ hcopen
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hcopen
   have hpconv : p ∈ convexHull ℝ ((insert p σ : Finset E) : Set E) :=
     subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_insert_self p σ))
   have htend : Filter.Tendsto (fun t : ℝ => p + t • (c - p)) (𝓝[>] 0) (𝓝 p) := by
@@ -138,7 +138,7 @@ theorem isPLSphere_geometricLink_of_mem_nhds [FiniteDimensional ℝ E] [Decidabl
   obtain ⟨T, hT, hcard, hpT, hTstar, hTnhds⟩ :=
     exists_affineIndependent_openSimplex_subset hn p (closedStar_mem_nhds K hK)
   have hcard2 : 2 ≤ T.card := by omega
-  have hpconvT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hpT
+  have hpconvT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hpT
   have hconeT : ∀ v ∈ T, convexHull ℝ ((insert p (T.erase v) : Finset E) : Set E) ⊆
       convexHull ℝ (T : Set E) := by
     intro v hv

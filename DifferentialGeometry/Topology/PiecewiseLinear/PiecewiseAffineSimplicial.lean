@@ -37,7 +37,7 @@ theorem IsPiecewiseAffineOn.exists_isSubdivision_affineOn_faces
   have hx₀ : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s :=
     centroid_mem_openSimplex (K'.nonempty_of_mem_faces hs)
   have hx₀K : s.centroid ℝ id ∈ K.space :=
-    hK'.space_eq ▸ K'.convexHull_subset_space hs (openSimplex_subset_convexHull s hx₀)
+    hK'.space_eq ▸ K'.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx₀)
   obtain ⟨x, hxt, hx₀u⟩ := mem_iUnion₂.mp (hcover hx₀K)
   have hxK : x ∈ K.space := ht x hxt
   obtain ⟨i, hx₀i⟩ := mem_iUnion.mp ((hu x hxK).2.2 ⟨hx₀u, hx₀K⟩)

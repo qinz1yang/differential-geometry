@@ -56,7 +56,7 @@ theorem splittingDisk_inter_subcomplex_residual_eq_geometricLink
       (derivedNeighborhoodCell_faces_subset K u) hqK hxq hxuK
     refine ⟨?_, hxS⟩
     apply (SimplicialComplex.geometricLink X {c}).convexHull_subset_space
-      ((hlink q).mpr ⟨hq, ?_⟩) (openSimplex_subset_convexHull q hxq)
+      ((hlink q).mpr ⟨hq, ?_⟩) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull q hxq)
     intro hcq
     obtain ⟨D, hD, hDne, rfl⟩ := hqK
     have huc := (mem_derivedNeighborhoodCell_faces_iff_of_flag (hS hu) hD hDne).mp hqu

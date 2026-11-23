@@ -90,7 +90,7 @@ theorem exists_face_superset_card_eq_finrank_succ [FiniteDimensional ℝ E]
     (hU : IsOpen U) (hK : K.space = closure U) {s : Finset E} (hs : s ∈ K.faces) :
     ∃ t ∈ K.faces, s ⊆ t ∧ t.card = Module.finrank ℝ E + 1 := by
   have hx : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
-  have hxK := K.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+  have hxK := K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   obtain ⟨t, ht, hcard, hxt⟩ := exists_face_card_eq_finrank_succ_of_mem_closure K hU
     (hK.symm ▸ subset_closure) (hK ▸ hxK)
   exact ⟨t, ht, face_subset_of_mem_openSimplex_of_mem_convexHull K hs ht hx hxt, hcard⟩

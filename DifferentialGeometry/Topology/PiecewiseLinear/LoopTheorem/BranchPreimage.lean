@@ -932,7 +932,7 @@ theorem exists_branchPreimage_simplicialComplex_aligned [T2Space M]
     have hcent : s.centroid ℝ id ∈ Analysis.Convex.openSimplex s :=
       centroid_mem_openSimplex (R.nonempty_of_mem_faces hs)
     have hcentR : s.centroid ℝ id ∈ R.space :=
-      R.convexHull_subset_space hs (openSimplex_subset_convexHull s hcent)
+      R.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hcent)
     have hcentK : s.centroid ℝ id ∈ K.space := hR.space_eq ▸ hcentR
     have hcentP : s.centroid ℝ id ∈ hD.branchPreimage c := hKspace ▸ hcentK
     have hqcent := hD.branchCoordinate_mem c hcentP

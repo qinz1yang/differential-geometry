@@ -57,7 +57,7 @@ theorem splittingDisk_inter_derivedNeighborhoodCell_eq_dualCell
     obtain ⟨D, hD, hne, rfl⟩ := huK
     obtain ⟨hDA, hDe⟩ := (mem_splittingDisk_faces_iff_of_flag he hD hne).mp hu
     have hDs := (mem_derivedNeighborhoodCell_faces_iff_of_flag hs hD hne).mp huS
-    apply (dualCell A _ _).convexHull_subset_space ?_ (openSimplex_subset_convexHull _ hxu)
+    apply (dualCell A _ _).convexHull_subset_space ?_ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
     exact (mem_dualCell_faces_iff_of_flag _ ⟨hDA, hD.2⟩ hne).mpr fun r hr =>
       (by
         intro y hy
@@ -121,7 +121,7 @@ theorem graphDualCell_inter_derivedNeighborhoodCell_eq_upperLink
     obtain ⟨hDN, hDA⟩ := (mem_graphDualCell_faces_iff_of_flag L hv hD hne).mp hu
     have hDs := (mem_derivedNeighborhoodCell_faces_iff_of_flag hs hD hne).mp huS
     apply (upperLink A {s.centroid ℝ id}).convexHull_subset_space ?_
-      (openSimplex_subset_convexHull _ hxu)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
     refine ⟨D, ⟨hDA, hD.2⟩, hne, ?_, rfl⟩
     intro r hr
     refine Finset.ssubset_iff_subset_ne.mpr
