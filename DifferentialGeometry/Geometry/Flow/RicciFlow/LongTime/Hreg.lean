@@ -1,11 +1,50 @@
 module
 
+public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricCompare
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGeom
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedPieces
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
 
 @[expose] public section
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
+  DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
+  DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Collapse DifferentialGeometry.RicciFlow.LongTime
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.RicciFlow.LongTime
+
+universe u
+
+theorem sectional_seed (K : ObservedHistory.{u}) (j : Fin (K.eventCount + 1)) {s η a : ℝ}
+    (hs : 0 < s) (hη : η ≤ 1) (q : (K.stage j).Carrier)
+    (hdef : ∀ V : TangentSpace ThreeModel q, DefectAt K j q V η s) (ha : 0 < a)
+    (ha2 : 189 * a ^ 2 ≤ 1) :
+    SectionalBoundedBelowAt (scaleMetric s⁻¹ (inv_pos.mpr hs) (K.stageMetric j s)) q
+      (-(a ^ 2)⁻¹) := by
+  rw [sectionalBoundedBelowAt_scaleMetric_iff (inv_pos.mpr hs)]
+  have hrm := sqrt_normSq_riemann_le_of_ricci_defect (K.stageMetric j s) q hs hη hdef
+  have hC : 189 / s ≤ (a ^ 2)⁻¹ * s⁻¹ := by
+    have ha2' : 189 ≤ (a ^ 2)⁻¹ := by
+      rw [le_inv_comm₀ (by norm_num) (by positivity), ← one_div, le_div_iff₀ (by norm_num)]
+      linarith
+    calc 189 / s = 189 * s⁻¹ := div_eq_mul_inv _ _
+      _ ≤ (a ^ 2)⁻¹ * s⁻¹ := mul_le_mul_of_nonneg_right ha2' (inv_nonneg.mpr hs.le)
+  have := sectionalBoundedBelowAt_neg_of_sqrt_normSq0S_le (K.stageMetric j s) q (C := (a ^ 2)⁻¹ * s⁻¹)
+    (hrm.trans hC)
+  convert this using 1
+  ring
+
+end DifferentialGeometry.RicciFlow.LongTime
+end
+end
 
 set_option autoImplicit false
 
