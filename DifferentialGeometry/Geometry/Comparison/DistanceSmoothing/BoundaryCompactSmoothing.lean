@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Geometry.Manifold.PartitionOfUnity
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.BoundaryLocalApproximation
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpace
 
@@ -10,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter DifferentialGeometry
+open Bundle Set Filter DifferentialGeometry
 open scoped Manifold ContDiff Topology ENNReal NNReal
 
 namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing

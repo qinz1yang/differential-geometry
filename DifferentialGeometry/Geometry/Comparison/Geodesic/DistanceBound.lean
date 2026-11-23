@@ -1,14 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
-public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Basic
 
 @[expose] public section
 
 set_option autoImplicit false
 
 noncomputable section
-open Bundle Manifold Set
+open Bundle
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential

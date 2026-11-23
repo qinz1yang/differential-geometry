@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.DistanceSmoothing.SeminormMollification
-public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Geodesic.Smoothness
 public import DifferentialGeometry.Geometry.Exponential.MinimizingGeodesic
 public import DifferentialGeometry.Topology.FiberBundle.Separation
 
@@ -11,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold Set
+open Bundle Manifold Set
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
