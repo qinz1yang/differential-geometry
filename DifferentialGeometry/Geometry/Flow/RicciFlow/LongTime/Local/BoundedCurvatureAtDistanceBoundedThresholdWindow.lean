@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceNecks
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceBoundedThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalScalarRayWindow
 
 @[expose] public section
