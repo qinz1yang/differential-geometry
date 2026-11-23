@@ -38,16 +38,6 @@ private def localMetricCoeff
   g.inner y (e.localFrame b i y) (e.localFrame b j y)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem localFrame_contMDiffAt
-    {ι : Type*}
-    (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
-    [MemTrivializationAtlas e] (b : Module.Basis ι Real E)
-    {x : M} (hx : x ∈ e.baseSet) (i : ι) :
-    ContMDiffAt I (I.prod 𝓘(Real, E)) ∞ (T% (e.localFrame b i)) x :=
-  (e.isLocalFrameOn_localFrame_baseSet I ∞ b).contMDiffAt
-    e.open_baseSet hx i
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem localMetricCoeff_contMDiffAt
     {ι : Type*}
     (e : Trivialization E (TotalSpace.proj : TotalSpace E (TangentSpace I : M → Type _) → M))
@@ -66,8 +56,8 @@ private theorem localMetricCoeff_contMDiffAt
                 TangentSpace I y →L[Real] TangentSpace I y →L[Real] Real)))
         x :=
     (g.contMDiff.contMDiffAt (x := x)).of_le (by simp)
-  have hi := localFrame_contMDiffAt (I := I) e b hx i
-  have hj := localFrame_contMDiffAt (I := I) e b hx j
+  have hi := contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) i hx
+  have hj := contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) j hx
   have htotal :
       ContMDiffAt I (I.prod 𝓘(Real, Real)) ∞
         (fun y : M =>
@@ -95,7 +85,7 @@ private theorem localMetricCoeff_deriv_contMDiffAt
     (f := fun q : M => localMetricCoeff (I := I) e b g i j q)
     (X := e.localFrame b a)
     (localMetricCoeff_contMDiffAt (I := I) e b g hx i j)
-    (localFrame_contMDiffAt (I := I) e b hx a)
+    (contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) a hx)
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] [T2Space M] in
 private theorem localMetricBracket_contMDiffAt
@@ -114,9 +104,9 @@ private theorem localMetricBracket_contMDiffAt
   have : IsManifold I (((⊤ : ℕ∞) : WithTop ℕ∞) + 1) M := by
     change IsManifold I ∞ M
     infer_instance
-  have hi := localFrame_contMDiffAt (I := I) e b hx i
-  have hj := localFrame_contMDiffAt (I := I) e b hx j
-  have hk := localFrame_contMDiffAt (I := I) e b hx k
+  have hi := contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) i hx
+  have hj := contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) j hx
+  have hk := contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) k hx
   have hbr :
       ContMDiffAt I (I.prod 𝓘(Real, E)) ∞
         (T% (VectorField.mlieBracket I (e.localFrame b j) (e.localFrame b k))) x := by
@@ -487,9 +477,9 @@ private theorem lc_christoffel_eq_koszul_sum {ι : Type*} [Fintype ι]
             koszulScalar (I := I) g (e.localFrame b i) (e.localFrame b j)
               (e.localFrame b l) x := by
     intro l
-    have hi := (localFrame_contMDiffAt (I := I) e b hx i).mdifferentiableAt (by simp)
-    have hj := (localFrame_contMDiffAt (I := I) e b hx j).mdifferentiableAt (by simp)
-    have hl := (localFrame_contMDiffAt (I := I) e b hx l).mdifferentiableAt (by simp)
+    have hi := (contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) i hx).mdifferentiableAt (by simp)
+    have hj := (contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) j hx).mdifferentiableAt (by simp)
+    have hl := (contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) l hx).mdifferentiableAt (by simp)
     have hKos := leviCivitaConnection_inner_eq_koszulScalar
       (I := I) g (e.localFrame b i) (e.localFrame b j)
       (e.localFrame b l) x hi hj hl

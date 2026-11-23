@@ -55,8 +55,8 @@ private theorem localMetricCoeff_contMDiffAt
                 TangentSpace I y →L[Real] TangentSpace I y →L[Real] Real)))
         x :=
     (g.contMDiff.contMDiffAt (x := x)).of_le (by simp)
-  have hi := localFrame_contMDiffAt (I := I) e b hx i
-  have hj := localFrame_contMDiffAt (I := I) e b hx j
+  have hi := contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) i hx
+  have hj := contMDiffAt_localFrame_of_mem (I := I) (e := e) (b := b) (n := ∞) j hx
   have htotal :
       ContMDiffAt I (I.prod 𝓘(Real, Real)) ∞
         (fun y : M =>
