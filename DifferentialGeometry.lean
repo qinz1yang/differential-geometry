@@ -8823,7 +8823,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleFlowFa
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleGramLimit
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleInteriorFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPoleJacobiFrame
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePerpendicular
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPolePositiveFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPositiveRayDistance
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryRayDomain
