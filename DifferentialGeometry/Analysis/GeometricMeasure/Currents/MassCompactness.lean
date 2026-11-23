@@ -386,8 +386,8 @@ theorem isMeasureRepresentation_integrableOn_coord :
   refine (hrep ⟨ψ, hψ⟩).1.integrableOn.congr_fun (fun x hx => ?_) hK.isClosed.measurableSet
   simp [ψ, c, (hχK x).1 hx, euclideanNVectorCoordinate]
 
-private theorem integral_coord_pairing_le : ∀ (P n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin P))) (v : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) n) (K : Set (EuclideanSpace ℝ (Fin P))), MeasurableSet K → (∀ β : IncreasingMultiIndex n P, IntegrableOn (fun x => euclideanNVectorCoordinate (v x) β) K μ) → ∀ (θ : EuclideanSpace ℝ (Fin P) → Covector (EuclideanSpace ℝ (Fin P)) n) (D : ℝ), Continuous θ → (∀ x, x ∉ K → θ x = 0) → (∀ x, euclideanCovectorNorm (θ x) ≤ D) → Integrable (fun x => ∑ β : IncreasingMultiIndex n P, euclideanCovectorCoordinate (θ x) β * euclideanNVectorCoordinate (v x) β) μ ∧ |∫ x, ∑ β : IncreasingMultiIndex n P, euclideanCovectorCoordinate (θ x) β * euclideanNVectorCoordinate (v x) β ∂μ| ≤ D * ∑ β : IncreasingMultiIndex n P, ∫ x in K, |euclideanNVectorCoordinate (v x) β| ∂μ := by
-  intro P n μ v K _hK hv θ D hθ hθK hθD
+private theorem integral_coord_pairing_le : ∀ (P n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin P))) (v : EuclideanSpace ℝ (Fin P) → NVector (EuclideanSpace ℝ (Fin P)) n) (K : Set (EuclideanSpace ℝ (Fin P))), (∀ β : IncreasingMultiIndex n P, IntegrableOn (fun x => euclideanNVectorCoordinate (v x) β) K μ) → ∀ (θ : EuclideanSpace ℝ (Fin P) → Covector (EuclideanSpace ℝ (Fin P)) n) (D : ℝ), Continuous θ → (∀ x, x ∉ K → θ x = 0) → (∀ x, euclideanCovectorNorm (θ x) ≤ D) → Integrable (fun x => ∑ β : IncreasingMultiIndex n P, euclideanCovectorCoordinate (θ x) β * euclideanNVectorCoordinate (v x) β) μ ∧ |∫ x, ∑ β : IncreasingMultiIndex n P, euclideanCovectorCoordinate (θ x) β * euclideanNVectorCoordinate (v x) β ∂μ| ≤ D * ∑ β : IncreasingMultiIndex n P, ∫ x in K, |euclideanNVectorCoordinate (v x) β| ∂μ := by
+  intro P n μ v K hv θ D hθ hθK hθD
   have hcD : ∀ (β : IncreasingMultiIndex n P) (x : EuclideanSpace ℝ (Fin P)),
       |euclideanCovectorCoordinate (θ x) β| ≤ D := fun β x =>
     (abs_euclideanCovectorCoordinate_le_covectorEuclideanNorm P n (θ x) β).trans (hθD x)
@@ -475,7 +475,7 @@ theorem isMeasureRepresentation_abs_integral_le_of_massOn_le : ∀ (P n : ℕ) (
       funext fun x => hexp x (θ x)
     rw [hfun]
     exact integral_coord_pairing_le P n μ v (closure V)
-      isClosed_closure.measurableSet hcoef θ D hθ hθV hθD
+      hcoef θ D hθ hθV hθD
   have hωV' : ∀ x, x ∉ closure V → ω x = 0 := fun x hx =>
     image_eq_zero_of_notMem_tsupport fun h => hx (subset_closure (hωV h))
   refine ⟨(hpair ω C hω hωV' hωC).1, ?_⟩
