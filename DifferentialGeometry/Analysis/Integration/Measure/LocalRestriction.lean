@@ -89,9 +89,6 @@ theorem riemannianVolumeMeasure_restrict_eq_chartLocalMeasure_restrict
 
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
-
 def chartInverseOn (α : M) (Ω : Set EuStd) : EuStd → M := by
   classical
   exact Ω.piecewise (fun z => (extChartAt I α).symm ((toEuclidean (E := E)).symm z))
