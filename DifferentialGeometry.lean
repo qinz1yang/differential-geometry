@@ -6913,7 +6913,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCus
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCuspFaceFun
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFacts
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFactsEdgeBundle
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeDiskChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFaceHomotopy
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFaces
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure
