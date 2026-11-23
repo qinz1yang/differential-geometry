@@ -1,10 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighAbs
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEulerLagrange
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighStab
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.PositivePart
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
 public import DifferentialGeometry.External.DeGiorgi.StrongMinimum
 

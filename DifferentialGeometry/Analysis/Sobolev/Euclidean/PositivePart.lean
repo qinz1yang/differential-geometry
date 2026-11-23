@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 public import DifferentialGeometry.External.DeGiorgi.PositivePart
 public import DifferentialGeometry.External.DeGiorgi.WeakFormulation.CoefficientOperator
@@ -137,3 +138,27 @@ theorem exists_abs_memW01p {Ω : Set E} (hΩ : IsOpen Ω)
     simp only [h, h2, ↓reduceIte, add_zero]
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+@[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter MeasureTheory
+open scoped ContDiff ENNReal Topology
+
+namespace DeGiorgi
+open DifferentialGeometry.Analysis.Sobolev.Euclidean
+
+variable {d : ℕ} [NeZero d]
+local notation "V" => EuclideanSpace ℝ (Fin d)
+
+theorem posPart_h01 {Ω : Set V} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) {u : V → ℝ}
+    (hu0 : MemW01p 2 u Ω) :
+    MemW01p 2 (fun x => max (u x) 0) Ω ∧
+      ∃ hp : MemW1pWitness 2 (fun x => max (u x) 0) Ω,
+        ∀ x, hp.weakGrad x = if 0 < u x then (h01Wit hu0).weakGrad x else 0 := by
+  exact exists_posPart_memW01p hΩ hΩb hu0
+
+end DeGiorgi

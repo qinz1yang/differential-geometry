@@ -1336,7 +1336,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.HarmonicApproxima
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.InteriorGradient
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighAbs
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighEulerLagrange
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighMinimizer
