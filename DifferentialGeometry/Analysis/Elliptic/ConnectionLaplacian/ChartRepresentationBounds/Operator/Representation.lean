@@ -31,8 +31,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] [FiniteDimensional ℝ E] [I.Boundaryless] in
 lemma _root_.DifferentialGeometry.Geometry.Connection.contDiffOn_comp_extChartAt_symm_on_chartLeviCivitaGoodSet

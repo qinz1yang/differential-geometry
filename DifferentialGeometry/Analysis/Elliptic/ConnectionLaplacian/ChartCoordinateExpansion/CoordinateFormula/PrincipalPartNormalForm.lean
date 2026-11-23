@@ -44,8 +44,6 @@ open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Tensor
 open DifferentialGeometry.Tensor0SBundle
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 section CentredFrameCoordExpansion
 
 private noncomputable def centredOrthoFrameCoordMatrix
