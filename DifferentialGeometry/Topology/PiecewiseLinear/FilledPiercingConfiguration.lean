@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCutTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedSurfaceTransport
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceGeneralPosition
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDecomposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceTraceReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskMotionPullback
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusInessentialDisk

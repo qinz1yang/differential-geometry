@@ -1,13 +1,137 @@
 /-
+Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Copyright (c) 2026 Yuan Liao. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Yuan Liao
+Authors: DifferentialGeometry contributors, Yuan Liao
 -/
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
 
 @[expose] public section
+
+section SubsurfaceInteriorComponent
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+theorem IsCombinatorialManifoldWithBoundary.connectedComponentIn_sdiff_boundaryComplex_eq
+    [d : DecidableEq E] {n : ℕ}
+    (K R : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite R.faces]
+    (hR : IsCombinatorialManifoldWithBoundary (n + 1) R)
+    (hK : IsCombinatorialManifoldWithBoundary (n + 1) K)
+    (hconn : IsPreconnected R.space) (hRK : R.space ⊆ K.space)
+    (hdis : Disjoint R.space (boundaryComplex (n + 1) K).space)
+    {x : E} (hx : x ∈ R.space \ (boundaryComplex (n + 1) R).space) :
+    connectedComponentIn (K.space \ (boundaryComplex (n + 1) R).space) x =
+      R.space \ (boundaryComplex (n + 1) R).space := by
+  have hd : d = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
+  subst d
+  let _ : DecidableEq E := fun a b => Classical.propDecidable (a = b)
+  have hmeet := inter_closure_sdiff_eq_boundaryComplex_of_disjoint_boundary K R hK hR hRK hdis
+  let C := connectedComponentIn (K.space \ (boundaryComplex (n + 1) R).space) x
+  have hCsub : C ⊆ K.space \ (boundaryComplex (n + 1) R).space :=
+    connectedComponentIn_subset _ _
+  have hcover : C ⊆ R.space ∪ closure (K.space \ R.space) := by
+    intro y hy
+    by_cases hyR : y ∈ R.space
+    · exact Or.inl hyR
+    · exact Or.inr (subset_closure ⟨(hCsub hy).1, hyR⟩)
+  have hempty : C ∩ (R.space ∩ closure (K.space \ R.space)) = ∅ := by
+    apply eq_empty_iff_forall_notMem.mpr
+    intro y hy
+    exact (hCsub hy.1).2 (hmeet.subset hy.2)
+  have hCR : C ⊆ R.space := by
+    rcases isPreconnected_iff_subset_of_disjoint_closed.mp isPreconnected_connectedComponentIn
+        R.space (closure (K.space \ R.space)) (isPolyhedron_space R).isClosed isClosed_closure
+        hcover hempty with hin | hout
+    · exact hin
+    · exact (hx.2 (hmeet.subset ⟨hx.1, hout (mem_connectedComponentIn ⟨hRK hx.1, hx.2⟩)⟩)).elim
+  refine Subset.antisymm (fun y hy => ⟨hCR hy, (hCsub hy).2⟩) ?_
+  exact (hR.isPreconnected_sdiff_boundaryComplex_space hconn).subset_connectedComponentIn hx
+    (fun y hy => ⟨hRK hy.1, hy.2⟩)
+
+theorem IsCombinatorialManifoldWithBoundary.closure_connectedComponentIn_sdiff_boundaryComplex_eq
+    [DecidableEq E] {n : ℕ}
+    (K R : Geometry.SimplicialComplex ℝ E) [Finite K.faces] [Finite R.faces]
+    (hR : IsCombinatorialManifoldWithBoundary (n + 1) R)
+    (hK : IsCombinatorialManifoldWithBoundary (n + 1) K)
+    (hconn : IsPreconnected R.space) (hRK : R.space ⊆ K.space)
+    (hdis : Disjoint R.space (boundaryComplex (n + 1) K).space)
+    {x : E} (hx : x ∈ R.space \ (boundaryComplex (n + 1) R).space) :
+    closure (connectedComponentIn (K.space \ (boundaryComplex (n + 1) R).space) x) = R.space := by
+  rw [hR.connectedComponentIn_sdiff_boundaryComplex_eq K R hK hconn hRK hdis hx]
+  exact Subset.antisymm (closure_minimal sdiff_subset (isPolyhedron_space R).isClosed)
+    hR.space_subset_closure_sdiff_boundaryComplex_space
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end SubsurfaceInteriorComponent
+
+section SurfaceGeneralPosition
+
+open Set
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+theorem IsCombinatorialManifold.exists_relative_general_position_circles
+    (K L : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
+    [Finite K.faces] [Finite L.faces]
+    (hK : IsCombinatorialManifold 2 K) (hL : IsCombinatorialManifold 2 L)
+    {Ω : Set (EuclideanSpace ℝ (Fin 3))} (hΩ : IsOpen Ω) (hKΩ : K.space ⊆ Ω)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ (H : EuclideanSpace ℝ (Fin 3) ≃ₜ EuclideanSpace ℝ (Fin 3))
+      (N : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)))
+      (n : ℕ) (J : Fin n → Set (EuclideanSpace ℝ (Fin 3))),
+      IsPLHomeomorphOn H univ univ ∧ EqOn H id Ωᶜ ∧
+      (∀ x, dist (H x) x < ε) ∧ N.faces.Finite ∧ IsCombinatorialManifold 2 N ∧
+      N.space = H '' K.space ∧ N.space ⊆ Ω ∧
+      (∀ x ∈ N.space ∩ L.space, HasPLCrossingAt N.space L.space x) ∧
+      (∀ i, IsPLSphere 1 (J i)) ∧ (Pairwise fun i j => Disjoint (J i) (J j)) ∧
+      N.space ∩ L.space = ⋃ i, J i := by
+  classical
+  obtain ⟨a, h, -, hh, hclose, hfix, hspace, htrans⟩ :=
+    exists_small_homeomorph_transverse_affineImage K L hΩ hKΩ hε
+  let H : EuclideanSpace ℝ (Fin 3) ≃ₜ EuclideanSpace ℝ (Fin 3) :=
+    { toFun := h
+      invFun := Function.invFunOn h univ
+      left_inv := fun x => hh.bijOn.invOn_invFunOn.1 (mem_univ x)
+      right_inv := fun x => hh.bijOn.invOn_invFunOn.2 (mem_univ x)
+      continuous_toFun := continuousOn_univ.mp hh.isPiecewiseAffineOn.continuousOn
+      continuous_invFun := continuousOn_univ.mp hh.isPiecewiseAffineOn_invFunOn.continuousOn }
+  let N := affineImage K (AffineEquiv.constVAdd ℝ (EuclideanSpace ℝ (Fin 3)) a)
+  have hNfin : N.faces.Finite := affineImage_faces_finite K _
+  let _ : Finite N.faces := hNfin.to_subtype
+  have hN : IsCombinatorialManifold 2 N :=
+    hK.of_isPLHomeomorphOn (isPLHomeomorphOn_affineImage K _)
+  have hNΩ : N.space ⊆ Ω := by
+    rw [hspace]
+    rintro _ ⟨x, hx, rfl⟩
+    by_contra hn
+    have heq : h x = x := hh.bijOn.injOn (mem_univ (h x)) (mem_univ x) (hfix hn)
+    exact hn (heq.symm ▸ hKΩ hx)
+  obtain ⟨hcross, ι, hι, C, hC, hdis, hcover⟩ :=
+    exists_isPLSphere_cover_inter_of_transverse_faces (by simp) N L hN hL htrans
+  let _ : Finite ι := hι
+  obtain ⟨n, ⟨e⟩⟩ := Finite.exists_equiv_fin ι
+  refine ⟨H, N, n, fun i => C (e.symm i), hh, hfix, hclose, hNfin, hN,
+    hspace, hNΩ, hcross, fun i => hC (e.symm i), ?_, ?_⟩
+  · intro i j hij
+    exact hdis (fun heq => hij (e.symm.injective heq))
+  · rw [hcover]
+    exact e.symm.surjective.iUnion_comp C |>.symm
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end SurfaceGeneralPosition
+
+section SurfaceSplitCompatibleSubdivision
 
 open Set Topology
 
@@ -150,3 +274,5 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isSubdivision_disk_pair_with_
   rwa [hRK.space_eq] at hx
 
 end DifferentialGeometry.Topology.PiecewiseLinear
+
+end SurfaceSplitCompatibleSubdivision

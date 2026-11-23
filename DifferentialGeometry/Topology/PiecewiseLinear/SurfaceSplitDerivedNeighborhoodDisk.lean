@@ -6,7 +6,8 @@ Authors: Yuan Liao
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRestriction
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCompatibleSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDecomposition
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitDiskNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCurveGluing
 
 @[expose] public section

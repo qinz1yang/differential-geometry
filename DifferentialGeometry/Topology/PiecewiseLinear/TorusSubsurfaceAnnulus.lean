@@ -7,7 +7,9 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerSeams
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
-public import DifferentialGeometry.Topology.PiecewiseLinear.SubsurfaceInteriorComponent
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorConnected
+public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldRelativeTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDecomposition
 
 @[expose] public section
 
