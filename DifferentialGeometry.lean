@@ -1630,7 +1630,6 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakD
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormIntegration
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakPartialDual
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeightedResolvent
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Compl
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothBridge
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothScalarPreH1
