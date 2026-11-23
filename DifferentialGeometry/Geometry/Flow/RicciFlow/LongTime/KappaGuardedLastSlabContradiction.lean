@@ -231,7 +231,7 @@ theorem exists_parabolically_rm_controlled_ball_radius_kappa_free
     (s := fun n => (K n).horizon) (y := yG) hphi recordsF hHI
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n)))
     hcan hδF hqcan hpar hscale hbirthA hθcap hpinch hslab htl htK hderG hnot hT₀ hRt Hs ts ys R
-    rfl HEq.rfl hys hRn hRlim hQb1 (hceilQ Q hQ) 1 _ one_pos hT hstep
+    rfl HEq.rfl hys hRn hRlim hQb1 (hceilQ Q) 1 _ one_pos hT hstep
   let m : ℝ := min 1 (min (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) (1 / (K₀ + 1)))
   have hm : 0 < m :=
     lt_min one_pos (lt_min hT (one_div_pos.2 (add_pos_of_nonneg_of_pos hK₀ zero_lt_one)))

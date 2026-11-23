@@ -190,7 +190,7 @@ theorem hceilQ_of_firstExit_sep {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : �
         riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n))
         ((seedTrace n).point ((Kh n).activeStage (σ n)) ((Kh n).activeStage_mono (has n))
           ((Kh n).activeStage_mono (hsT n))) (y n) ≠ ⊤) :
-    ∀ Q : ℝ, 2 ≤ Q → ∀ A T : ℝ, 0 < A → 0 < T →
+    ∀ Q : ℝ, ∀ A T : ℝ, 0 < A → 0 < T →
       2 * Ctime' * max (max Q Cg) 1 * T ≤ 1 → ∀ᶠ n in atTop,
       (∀ x ∈ riemannianBallOf ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)
           (A / Real.sqrt (R n)),
@@ -205,7 +205,7 @@ theorem hceilQ_of_firstExit_sep {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg r : �
         metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage v) v)
           (B.point ((Kh n).activeStage v) ((Kh n).activeStage_mono hwv)
             ((Kh n).activeStage_mono hvσ)) ≤ 2 * (max (max Q Cg) 1 * R n) := by
-  intro Q hQ
+  intro Q
   have hQb0 : (0 : ℝ) ≤ max (max Q Cg) 1 := le_trans zero_le_one (le_max_right _ _)
   exact hceil_of_firstExit_extendAt_ev (Cball := Q) hC2 hr hend hGi hat hts Kh hKh Tn aSeed σ
     haT hsT has pT hsmall hclock seedTrace a₀ ha₀ hpin y R L hR hRlim hL hgood le_rfl hwin hRa q T₀
@@ -409,9 +409,9 @@ theorem exists_subseq_forall_depthExtendable_of_firstExit
     hslab hat hts hderG hnot hT₀ hRt hanchor0 Hs ts ys R hHs hts' hys hRn hr₀ hw hseed hκ ρnc hradii
     hkappa hε hεX hεN hqs hwitC hbcadC hR hRlim Tn aSeed haT hsT has pT seedTrace L hL hgood hwin
     hdistC
-    (hceilQ_of_firstExit_sep hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT hsmall
+    (fun Q _ => hceilQ_of_firstExit_sep hC2 hr hend hGi hat hts Hs hHs Tn aSeed ts haT hsT has pT hsmall
       hclock seedTrace a₀X ha₀X hpinX ys R L hR hRlim hL hgood hwin hRa qX T₀X hT₀X recordsX hOldX
-      hcanX hDmX haccX hmX hsepX hfinX) hextend
+      hcanX hDmX haccX hmX hsepX hfinX Q) hextend
 
 end ObservedHistory
 
@@ -1090,7 +1090,7 @@ theorem exists_controlled_ball_radius
     (s := fun n => (K n).time (j n).succ) (y := yG) hphi recordsF hHI
     (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hcan hδF hqcan hpar
     hscale hbirthA hθcap hpinch hslab hjt htj hderG hnot hT₀ hRt Hs ts ys R rfl HEq.rfl hys hRn
-    hRlim hQb1 (hceilQ Q hQ) 1 _ one_pos hT hstep
+    hRlim hQb1 (hceilQ Q) 1 _ one_pos hT hstep
   have hm : 0 < min 1 (min (1 / (2 * (CtG : ℝ) * max (max Q Cg) 1 + 1)) (1 / (K₀ + 1))) := by
     have : 0 < 1 / (K₀ + 1) := by positivity
     exact lt_min one_pos (lt_min hT this)
