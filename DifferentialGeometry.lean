@@ -2663,7 +2663,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.OrientationReindex
 public import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
 public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarLinearMap
-public import DifferentialGeometry.Analysis.LinearAlgebra.PositiveCovector
 public import DifferentialGeometry.Analysis.LinearAlgebra.PositivePlanarLinearMap
 public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.GramFactorization
 public import DifferentialGeometry.Analysis.LinearAlgebra.QuadraticForm.MetricSignature
