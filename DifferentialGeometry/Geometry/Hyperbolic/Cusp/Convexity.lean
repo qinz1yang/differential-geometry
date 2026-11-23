@@ -16,6 +16,7 @@ public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
 
 @[expose] public section
 

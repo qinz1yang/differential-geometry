@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.Flat.ExpCovering
-public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FlatUniversalCover
 public import DifferentialGeometry.Geometry.Thurston.ConstantCurvatureAtlas
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Basic

@@ -113,6 +113,7 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
 
 @[expose] public section
 

@@ -17308,6 +17308,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Convexity
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Cover
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.CoverCommutation
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.CuspSliceTransport
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FlatCoverProjection
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FlatUniversalCover
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.FundamentalGroup

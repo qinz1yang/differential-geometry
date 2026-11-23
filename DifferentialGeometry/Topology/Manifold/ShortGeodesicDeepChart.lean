@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollarOfEmbedding
 

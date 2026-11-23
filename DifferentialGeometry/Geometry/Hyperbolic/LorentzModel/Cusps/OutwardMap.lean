@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Core
 public import DifferentialGeometry.Topology.Ends.CylindricalCoreBoundary
 

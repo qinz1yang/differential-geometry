@@ -6,9 +6,10 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Product
-public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Geometry.Metric.AddCircle
 public import DifferentialGeometry.Topology.Manifold.AddCircle.Circle
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
 
 @[expose] public section
 

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.CuspBoundary.Defs
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Collapse.Parameters
-public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 
 public section

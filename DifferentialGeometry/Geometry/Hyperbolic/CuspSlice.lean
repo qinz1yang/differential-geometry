@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Analysis.Convex.Contractible
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspMetric
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ public import Mathlib.Basic.Real.Basic
 public import DifferentialGeometry.Analysis.Integration.Measure.HalfBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovModelChange
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Geometry.Measure.CuspAngleDensity
 
 @[expose] public section

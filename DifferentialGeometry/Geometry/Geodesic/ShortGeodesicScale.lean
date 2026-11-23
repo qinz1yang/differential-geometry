@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Topology.LoopSpace.CircleDegree
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -21,6 +21,7 @@ public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import DifferentialGeometry.Geometry.Geodesic.MetricScaling
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
 
 @[expose] public section
 

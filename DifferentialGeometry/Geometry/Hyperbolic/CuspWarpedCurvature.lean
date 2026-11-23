@@ -3,10 +3,11 @@ module
 public import DifferentialGeometry.Geometry.Curvature.ContinuousEvaluation
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.ExponentialRealBase
-public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.MetricAlgebra
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct
 
 @[expose] public section
 

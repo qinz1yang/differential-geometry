@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryModel
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspProfile
 public import DifferentialGeometry.Geometry.Connection.CovariantDerivative.ZeroOnOpen
+public import DifferentialGeometry.Geometry.Metric.WarpedProduct.Exponential
 
 @[expose] public section
 

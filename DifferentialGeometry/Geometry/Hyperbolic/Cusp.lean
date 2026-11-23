@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Iterated.FiniteJetRestriction
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 public import DifferentialGeometry.Topology.Manifold.HalfLine
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 
 @[expose] public section
 
@@ -15,21 +16,6 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGe
   DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Hyperbolic
-
-abbrev CuspHalfSpace := Topology.Torus × EuclideanHalfSpace 1
-
-def cuspDepth : ℝ := 100
-
-def cuspDomain : Set CuspHalfSpace := {p | p.2.val 0 < cuspDepth}
-
-structure HyperbolicCusp where
-  torusMetric : SmoothRiemannianMetric torusModel Topology.Torus
-  torus_flat : ∀ (p : Topology.Torus) (v w : TangentSpace torusModel p),
-    metricRm04StandardAt torusMetric p v w w v = 0
-  metric : SmoothRiemannianMetric halfCollarModel CuspHalfSpace
-  metric_formula : ∀ (p : CuspHalfSpace) (v w : TangentSpace halfCollarModel p),
-    metric.inner p v w = v.2 0 * w.2 0 +
-      Real.exp (-p.2.val 0) * torusMetric.inner p.1 v.1 w.1
 
 theorem cusp_constant_sectional_curvature (H : HyperbolicCusp)
     (p : CuspHalfSpace) (v w : TangentSpace halfCollarModel p) :

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Horospherical.HoroballWarp
-public import DifferentialGeometry.Geometry.Hyperbolic.Cusp
+public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
 public import DifferentialGeometry.Topology.Manifold.Boundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
