@@ -8285,7 +8285,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SliceOfOrderTa
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulArc
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseSurface
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulBaseUnitNormal
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierBase
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvature
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrierCurvatureApplications
