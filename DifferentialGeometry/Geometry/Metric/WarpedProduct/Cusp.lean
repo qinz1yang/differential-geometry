@@ -19,12 +19,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-private theorem contMDiff_height :
-    ContMDiff (I.prod (𝓡∂ 1)) 𝓘(ℝ) ∞
-      (fun q : M × EuclideanHalfSpace 1 => q.2.val 0) :=
-  Topology.Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
 private theorem mvfderiv_height
     (q : M × EuclideanHalfSpace 1) (v : TangentSpace (I.prod (𝓡∂ 1)) q) :
     mvfderiv (I.prod (𝓡∂ 1)) (fun q : M × EuclideanHalfSpace 1 => q.2.val 0) q v =
@@ -70,12 +64,17 @@ private theorem ofReal_abs_height_sub_le_edist_of_le
       {q | q.2.val 0 < q₂.2.val 0}
     let f : M × EuclideanHalfSpace 1 → ℝ := fun q => q.2.val 0
     have hA : IsOpen A :=
-      isOpen_lt (contMDiff_height (M := M) (I := I)).continuous continuous_const
+      isOpen_lt
+        (Topology.Manifold.contMDiff_halfSpaceOneCoordinate.comp
+          (contMDiff_snd (M := M) (N := EuclideanHalfSpace 1) (I := I) (J := 𝓡∂ 1))).continuous
+        continuous_const
     have hV : IsOpen (Set.univ : Set (M × EuclideanHalfSpace 1)) := isOpen_univ
     have hAV : closure A ⊆ (Set.univ : Set (M × EuclideanHalfSpace 1)) :=
       subset_univ _
     have hf : ContMDiffOn (I.prod (𝓡∂ 1)) 𝓘(ℝ) 1 f Set.univ :=
-      ((contMDiff_height (M := M) (I := I)).contMDiffOn).of_le (by norm_num)
+      ((Topology.Manifold.contMDiff_halfSpaceOneCoordinate.comp
+        (contMDiff_snd (M := M) (N := EuclideanHalfSpace 1) (I := I) (J := 𝓡∂ 1))).contMDiffOn).of_le
+        (by norm_num)
     have hdf : ∀ q ∈ interior A, ∀ v : TangentSpace (I.prod (𝓡∂ 1)) q,
         |mvfderiv (I.prod (𝓡∂ 1)) f q v| ≤
           (1 : ℝ) * Real.sqrt ((g.exponentialWarpedEnd κ).inner q v v) :=
@@ -87,7 +86,8 @@ private theorem ofReal_abs_height_sub_le_edist_of_le
     have hfront : ∀ q ∈ frontier A, q₂.2.val 0 - q₁.2.val 0 ≤ |f q - f q₁| := by
       intro q hq
       have hb : q.2.val 0 ∈ frontier (Set.Iio (q₂.2.val 0)) :=
-        (contMDiff_height (M := M) (I := I)).continuous.frontier_preimage_subset
+        (Topology.Manifold.contMDiff_halfSpaceOneCoordinate.comp
+          (contMDiff_snd (M := M) (N := EuclideanHalfSpace 1) (I := I) (J := 𝓡∂ 1))).continuous.frontier_preimage_subset
           (Set.Iio (q₂.2.val 0)) hq
       have hqe : q.2.val 0 = q₂.2.val 0 := by
         rw [frontier_Iio, Set.mem_singleton_iff] at hb
