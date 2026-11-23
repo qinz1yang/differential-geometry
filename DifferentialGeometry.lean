@@ -13974,7 +13974,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabPersistence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSurgeryScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSurvivalExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalWindowScalarBound
