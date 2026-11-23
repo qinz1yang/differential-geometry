@@ -18,14 +18,9 @@ open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Variation
-open DifferentialGeometry.Geometry.Riemannian.Volume
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Coordinates
 

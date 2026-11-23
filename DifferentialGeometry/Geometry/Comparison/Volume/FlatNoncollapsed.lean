@@ -15,7 +15,6 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open _root_.Bundle _root_.Manifold Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.Variation

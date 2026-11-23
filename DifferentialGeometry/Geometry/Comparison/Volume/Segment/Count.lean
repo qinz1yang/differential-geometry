@@ -5,13 +5,12 @@ public import DifferentialGeometry.Analysis.Integration.Measure.FinitePacking
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Filter Bundle Manifold MeasureTheory
+open Set Function Bundle Manifold MeasureTheory
 open scoped Topology Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison

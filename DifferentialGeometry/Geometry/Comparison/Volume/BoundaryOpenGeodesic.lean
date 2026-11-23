@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold Set TopologicalSpace
+open Filter TopologicalSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Riemannian.Geodesic

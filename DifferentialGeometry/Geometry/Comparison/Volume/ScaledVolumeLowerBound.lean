@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Manifold MeasureTheory DifferentialGeometry
+open DifferentialGeometry
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology

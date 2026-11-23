@@ -8,7 +8,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set
 open scoped Manifold ContDiff ENNReal
 
 namespace FILL910

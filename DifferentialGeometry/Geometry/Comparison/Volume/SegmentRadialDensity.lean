@@ -5,18 +5,17 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Basi
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Function Manifold Set
+open Bundle Set
 open scoped ContDiff Manifold Matrix Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open CovariantDerivativeAlong Exponential Geodesic Variation BonnetMyers
+open Exponential Variation BonnetMyers
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace

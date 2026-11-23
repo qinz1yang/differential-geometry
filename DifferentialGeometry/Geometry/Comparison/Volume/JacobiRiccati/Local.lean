@@ -5,11 +5,10 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.JacobiRiccati.Basi
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Matrix Set
+open Matrix
 open scoped Matrix Manifold ContDiff Topology Matrix.Norms.Operator
 
 namespace DifferentialGeometry

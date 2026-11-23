@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold MeasureTheory Metric Set
+open Bundle Manifold MeasureTheory Metric Set
 open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Topology.Order.LocalBounds
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 

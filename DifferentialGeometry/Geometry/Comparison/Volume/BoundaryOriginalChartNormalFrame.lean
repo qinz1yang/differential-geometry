@@ -9,9 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set TopologicalSpace
+open Bundle Set TopologicalSpace
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.VectorField

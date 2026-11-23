@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set
+open Bundle Set
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry

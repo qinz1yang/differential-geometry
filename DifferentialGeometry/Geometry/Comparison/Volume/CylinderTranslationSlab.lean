@@ -21,7 +21,6 @@ open scoped EuclideanSpace
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
 open _root_.Bundle Set MeasureTheory
-open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Riemannian.Topology
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff ENNReal

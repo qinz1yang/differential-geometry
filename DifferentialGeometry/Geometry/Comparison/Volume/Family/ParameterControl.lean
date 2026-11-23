@@ -13,13 +13,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Matrix Set
+open Bundle Set
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 universe u uE uH
 

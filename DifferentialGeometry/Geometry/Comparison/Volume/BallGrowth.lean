@@ -11,8 +11,7 @@ noncomputable section
 
 namespace DifferentialGeometry.Geometry.Comparison.Volume
 
-open _root_.Bundle Filter Set MeasureTheory
-open DifferentialGeometry
+open Filter Set MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff ENNReal _root_.Topology
 
