@@ -299,28 +299,20 @@ noncomputable def chartTwoBump (φ : OpenPartialHomeomorph M (EuclideanSpace ℝ
     (c₀ c₁ : EuclideanSpace ℝ (Fin n)) (R : ℝ) : M → ℝ :=
   φ.source.indicator (twoBump c₀ c₁ R ∘ φ)
 
-theorem chartTwoBump_apply_of_mem {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
-    {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} {x : M} (hx : x ∈ φ.source) :
-    chartTwoBump φ c₀ c₁ R x = twoBump c₀ c₁ R (φ x) :=
-  Set.indicator_of_mem hx _
-
-theorem chartTwoBump_apply_of_notMem {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
-    {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} {x : M} (hx : x ∉ φ.source) :
-    chartTwoBump φ c₀ c₁ R x = 0 :=
-  Set.indicator_of_notMem hx _
-
 theorem chartTwoBump_symm_apply {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
     {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} {y : EuclideanSpace ℝ (Fin n)} (hy : y ∈ φ.target) :
     chartTwoBump φ c₀ c₁ R (φ.symm y) = twoBump c₀ c₁ R y := by
-  rw [chartTwoBump_apply_of_mem (φ.map_target hy), φ.right_inv hy]
+  rw [show chartTwoBump φ c₀ c₁ R (φ.symm y) = twoBump c₀ c₁ R (φ (φ.symm y)) from
+      Set.indicator_of_mem (φ.map_target hy) _, φ.right_inv hy]
 
 theorem chartTwoBump_pred_iff {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
     {c₀ c₁ : EuclideanSpace ℝ (Fin n)} {R : ℝ} {P : ℝ → Prop} (hP : ¬ P 0) (x : M) :
     P (chartTwoBump φ c₀ c₁ R x) ↔ x ∈ φ.source ∧ P (twoBump c₀ c₁ R (φ x)) := by
   by_cases hx : x ∈ φ.source
-  · rw [chartTwoBump_apply_of_mem hx]
+  · rw [show chartTwoBump φ c₀ c₁ R x = twoBump c₀ c₁ R (φ x) from
+      Set.indicator_of_mem hx _]
     exact ⟨fun h => ⟨hx, h⟩, fun h => h.2⟩
-  · rw [chartTwoBump_apply_of_notMem hx]
+  · rw [show chartTwoBump φ c₀ c₁ R x = 0 from Set.indicator_of_notMem hx _]
     exact ⟨fun h => absurd h hP, fun h => absurd h.1 hx⟩
 
 theorem chartTwoBump_support_subset {φ : OpenPartialHomeomorph M (EuclideanSpace ℝ (Fin n))}
@@ -330,13 +322,14 @@ theorem chartTwoBump_support_subset {φ : OpenPartialHomeomorph M (EuclideanSpac
   intro x hx
   rw [Function.mem_support] at hx
   by_cases hxs : x ∈ φ.source
-  · rw [chartTwoBump_apply_of_mem hxs] at hx
+  · rw [show chartTwoBump φ c₀ c₁ R x = twoBump c₀ c₁ R (φ x) from
+      Set.indicator_of_mem hxs _] at hx
     by_contra hK
     apply hx
     apply twoBump_eq_zero hR
     intro hmem
     exact hK ⟨φ x, hmem, φ.left_inv hxs⟩
-  · exact absurd (chartTwoBump_apply_of_notMem hxs) hx
+  · exact absurd (Set.indicator_of_notMem hxs _) hx
 
 end NoChartedSpace
 
@@ -359,7 +352,7 @@ theorem chartTwoBump_contMDiff [T2Space M] [IsManifold (𝓡 n) ∞ M]
   have hxs : x ∈ φ.source := hts hx
   have hev : chartTwoBump φ c₀ c₁ R =ᶠ[𝓝 x] twoBump c₀ c₁ R ∘ φ := by
     filter_upwards [φ.open_source.mem_nhds hxs] with z hz
-    exact chartTwoBump_apply_of_mem hz
+    exact Set.indicator_of_mem hz _
   refine ContMDiffAt.congr_of_eventuallyEq ?_ hev
   exact ((twoBump_contDiff c₀ c₁ hR).contMDiff.contMDiffAt).comp x
     ((contMDiffOn_of_mem_maximalAtlas (IsManifold.subset_maximalAtlas hφ)).contMDiffAt
