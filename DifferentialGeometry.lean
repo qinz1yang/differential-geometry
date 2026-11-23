@@ -15683,7 +15683,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.PreparedTwoOverlapExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReducedVolumeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.RegularObservationNoncollapse
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ReserveContinuation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SmallScaleFromDegree
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.ThroughSurgery
