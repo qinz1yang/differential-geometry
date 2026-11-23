@@ -1,10 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.LeftEndpoint
-public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalPropagation
-public import DifferentialGeometry.Geometry.Metric.GradientPropagation
-public import DifferentialGeometry.Geometry.Operator.GradientEstimate
 
 @[expose] public section
 

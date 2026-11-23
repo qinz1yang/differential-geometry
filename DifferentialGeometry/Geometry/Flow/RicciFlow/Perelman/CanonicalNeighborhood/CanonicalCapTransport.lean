@@ -4,10 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapChainTransition
 public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 public import DifferentialGeometry.Geometry.Operator.Gradient.RegularSublevel
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.SourceTarget
-public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Images
-public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
-public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
 @[expose] public section
 

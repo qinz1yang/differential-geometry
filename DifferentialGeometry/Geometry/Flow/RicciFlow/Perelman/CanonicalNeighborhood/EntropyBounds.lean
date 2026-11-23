@@ -1,9 +1,5 @@
 module
 
-public import Mathlib.Data.EReal.Basic
-public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.SmoothEntropyNormalization
-public import DifferentialGeometry.Geometry.Comparison.Volume.LocalDoubling
-public import DifferentialGeometry.Geometry.Comparison.Volume.Entropy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ScalarNoncollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
