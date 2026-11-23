@@ -726,24 +726,24 @@ lemma riemannOpFun_smul_third
       riemannOpFun_well_defined (cov := cov) hX hY hZu hX_eq hY_eq hZu_eq]
   exact riemannSec_smul_third_smooth (cov := cov) hcsmooth hX hY hZu
 
-def riemannOp_Zslot
+def riemannOpThirdSlot
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) (v w : TangentSpace I x) : V x →ₗ[ℝ] V x where
   toFun u := riemannOpFun cov x v w u
   map_add' u u' := riemannOpFun_add_third (cov := cov) x v w u u'
   map_smul' c u := riemannOpFun_smul_third (cov := cov) x v w c u
 
-noncomputable def riemannOp_Zslot_clm
+noncomputable def riemannOpThirdSlotCLM
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) (v w : TangentSpace I x) : V x →L[ℝ] V x :=
   haveI : T2Space (V x) := FiberBundle.t2Space F V x
   haveI : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-  LinearMap.toContinuousLinearMap (riemannOp_Zslot (cov := cov) x v w)
+  LinearMap.toContinuousLinearMap (riemannOpThirdSlot (cov := cov) x v w)
 
-def riemannOp_Yslot
+def riemannOpSecondSlot
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) (v : TangentSpace I x) : TangentSpace I x →ₗ[ℝ] V x →L[ℝ] V x where
-  toFun w := riemannOp_Zslot_clm (cov := cov) x v w
+  toFun w := riemannOpThirdSlotCLM (cov := cov) x v w
   map_add' w w' := by
     have : T2Space (V x) := FiberBundle.t2Space F V x
     have : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
@@ -758,18 +758,18 @@ def riemannOp_Yslot
     change riemannOpFun cov x v (c • w) u = c • riemannOpFun cov x v w u
     exact riemannOpFun_smul_right (cov := cov) x v c w u
 
-noncomputable def riemannOp_Yslot_clm
+noncomputable def riemannOpSecondSlotCLM
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) (v : TangentSpace I x) : TangentSpace I x →L[ℝ] V x →L[ℝ] V x :=
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap (riemannOp_Yslot (cov := cov) x v)
+  LinearMap.toContinuousLinearMap (riemannOpSecondSlot (cov := cov) x v)
 
-def riemannOp_Xslot
+def riemannOpFirstSlot
     [hcov : CovariantDerivative.ContMDiffCovariantDerivative cov ∞]
     (x : M) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →L[ℝ] V x →L[ℝ] V x where
-  toFun v := riemannOp_Yslot_clm (cov := cov) x v
+  toFun v := riemannOpSecondSlotCLM (cov := cov) x v
   map_add' v v' := by
     have : T2Space (V x) := FiberBundle.t2Space F V x
     have : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
@@ -795,7 +795,7 @@ noncomputable def riemannOp
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] V x →L[ℝ] V x :=
   haveI : T2Space (TangentSpace I x) := inferInstanceAs (T2Space E)
   haveI : FiniteDimensional ℝ (TangentSpace I x) := inferInstanceAs (FiniteDimensional ℝ E)
-  LinearMap.toContinuousLinearMap (riemannOp_Xslot (cov := cov) x)
+  LinearMap.toContinuousLinearMap (riemannOpFirstSlot (cov := cov) x)
 
 omit [SigmaCompactSpace M] in
 theorem riemannOp_apply_fun
