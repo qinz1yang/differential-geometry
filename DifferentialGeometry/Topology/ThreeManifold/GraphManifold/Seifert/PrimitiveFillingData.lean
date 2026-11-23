@@ -186,12 +186,6 @@ theorem components_count : B.presentation.components.count = n + 1 := by
   rw [← Fintype.card_fin B.presentation.components.count, ← Fintype.card_congr B.piece,
     Fintype.card_option, Fintype.card_fin]
 
-theorem pairing_count : B.presentation.pairing.count = n :=
-  (Fin.equiv_iff_eq.mp ⟨B.seam⟩).symm
-
-theorem external_count : B.presentation.externalCount = r :=
-  (Fin.equiv_iff_eq.mp ⟨B.free⟩).symm
-
 theorem correction_preserves_meridian {W' : CompactCarrier.{u}}
     (B' : PrimitiveFillingPresentation W' n r)
     (ψ : Fin r ⊕ Fin n → (Torus ≃ₘ⟮torusModel, torusModel⟯ Torus))
