@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemDeformationRetract
 public import DifferentialGeometry.Topology.FundamentalGroup.Sphere
 public import DifferentialGeometry.Topology.VanKampen.HomotopyRetract
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 
 @[expose] public section
 
