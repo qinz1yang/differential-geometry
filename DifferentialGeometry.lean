@@ -14752,7 +14752,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Loc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimArcEndExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimArcExits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimEndCircleFibre
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimEndCoordinate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimEndFacePointCriterion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimEndFreeCircleFibre
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimExitChoice
