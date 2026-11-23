@@ -1020,8 +1020,11 @@ private theorem exists_differentiable_parallel_transport_on_interval
     have hdom : J =ᶠ[𝓝 t] Icc a b := by
       filter_upwards [hu] with s hs
       exact propext ⟨fun hsJ => husub ⟨hs, hsJ⟩, fun hsK => hKsub hsK⟩
-    rw [cov.derivAlongWithin_congr_set hdom,
-      cov.derivAlongWithin_congr heq (heq t htK)]
+    have hdom' : cov.derivAlongWithin γ (fun s => T s v) J t =
+        cov.derivAlongWithin γ (fun s => T s v) (Icc a b) t := by
+      dsimp only [CovariantDerivative.derivAlongWithin]
+      rw [derivWithin_congr_set hdom, mfderivWithin_congr_set hdom]
+    rw [hdom', cov.derivAlongWithin_congr heq (heq t htK)]
     exact hRpar v t htK
   refine ⟨T, ?_, fun v t ht => (hTd v t ht).1, fun v t ht => (hTd v t ht).2⟩
   intro v

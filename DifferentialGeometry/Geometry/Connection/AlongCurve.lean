@@ -272,13 +272,6 @@ theorem derivAlongWithin_mono (cov : CovariantDerivative I F V)
     hγ.mfderivWithin_mono hK.uniqueMDiffWithinAt hKJ,
     (hcoord.hasDerivWithinAt.mono hKJ).derivWithin hK]
 
-theorem derivAlongWithin_congr_set (cov : CovariantDerivative I F V)
-    {γ : ℝ → M} {Z : ∀ t : ℝ, V (γ t)} {J K : Set ℝ} {t : ℝ}
-    (hJK : J =ᶠ[𝓝 t] K) :
-    cov.derivAlongWithin γ Z J t = cov.derivAlongWithin γ Z K t := by
-  dsimp only [derivAlongWithin]
-  rw [derivWithin_congr_set hJK, mfderivWithin_congr_set hJK]
-
 theorem derivAlongWithin_eq_zero_mono (cov : CovariantDerivative I F V)
     {γ : ℝ → M} {Z : ∀ t : ℝ, V (γ t)} {J K : Set ℝ} {t : ℝ}
     (hZ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
@@ -435,8 +428,11 @@ theorem parallel_piecewise_on_Icc
     refine ⟨hZfull.congr_of_eventuallyEq ?_ ?_, ?_⟩
     · exact hUZ.mono fun s hs => congrArg (fun v => (⟨γ s, v⟩ : TotalSpace F V)) hs
     · exact congrArg (fun v => (⟨γ t, v⟩ : TotalSpace F V)) hUZt
-    · rw [cov.derivAlongWithin_congr_of_eventuallyEq hUZ hUZt,
-        ← cov.derivAlongWithin_congr_set (γ := γ) (Z := Z) hdom]
+    · have hdom' : cov.derivAlongWithin γ Z (Icc a c) t =
+          cov.derivAlongWithin γ Z (Icc a b) t := by
+        dsimp only [CovariantDerivative.derivAlongWithin]
+        rw [derivWithin_congr_set hdom, mfderivWithin_congr_set hdom]
+      rw [cov.derivAlongWithin_congr_of_eventuallyEq hUZ hUZt, ← hdom']
       exact hZpar t hts
   · subst t
     exact parallel_piecewise_at cov hac' hcb' (hγ c hc)
@@ -456,8 +452,11 @@ theorem parallel_piecewise_on_Icc
     refine ⟨hWfull.congr_of_eventuallyEq ?_ ?_, ?_⟩
     · exact hUW.mono fun s hs => congrArg (fun v => (⟨γ s, v⟩ : TotalSpace F V)) hs
     · exact congrArg (fun v => (⟨γ t, v⟩ : TotalSpace F V)) hUWt
-    · rw [cov.derivAlongWithin_congr_of_eventuallyEq hUW hUWt,
-        ← cov.derivAlongWithin_congr_set (γ := γ) (Z := W) hdom]
+    · have hdom' : cov.derivAlongWithin γ W (Icc c b) t =
+          cov.derivAlongWithin γ W (Icc a b) t := by
+        dsimp only [CovariantDerivative.derivAlongWithin]
+        rw [derivWithin_congr_set hdom, mfderivWithin_congr_set hdom]
+      rw [cov.derivAlongWithin_congr_of_eventuallyEq hUW hUWt, ← hdom']
       exact hWpar t hts
 
 end CovariantDerivative
