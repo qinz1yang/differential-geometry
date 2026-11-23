@@ -58,10 +58,6 @@ private theorem nonemptyDiffeomorph_trans {M N P : ClosedOrientedManifold.{u} 3}
     Nonempty (M.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ P.Carrier) :=
   h₁.elim fun f => h₂.elim fun g => ⟨f.trans g⟩
 
-private theorem not_subsingleton_multiplicative_int :
-    ¬ Subsingleton (Multiplicative ℤ) := fun h =>
-  Int.zero_ne_one (Multiplicative.ofAdd.injective (h.elim _ _))
-
 theorem exists_orientedDiffeomorph_standardThreeSphere_of_isStandardFactor
     (F : ConnectedClosedOrientedManifold.{u} 3) (p : F.Carrier)
     (hstd : isStandardFactor F) (hsub : Subsingleton (FundamentalGroup F.Carrier p)) :
@@ -83,7 +79,7 @@ theorem exists_orientedDiffeomorph_standardThreeSphere_of_isStandardFactor
     let ziso := (exists_fundamentalGroupMulEquivInt_sphereTwoTimesCircle (f p)).some
     have hprod : Subsingleton (FundamentalGroup SphereTwoTimesCircle (f p)) :=
       @Equiv.subsingleton.symm _ _ eiso.toEquiv hsub
-    exact not_subsingleton_multiplicative_int
+    exact (fun h => Int.zero_ne_one (Multiplicative.ofAdd.injective (h.elim _ _)))
       (@Equiv.subsingleton.symm _ _ ziso.toEquiv hprod)
 
 theorem exists_diffeomorph_finiteConnectedSum_standardThreeSphere
