@@ -3633,7 +3633,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Counterex
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.EndomorphismScalarization
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.ExponentialBarrier
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.FirstContact
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HamiltonIvey
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HamiltonIveyComplete
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HarmonicDirichlet
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HarmonicDirichletCanonical
