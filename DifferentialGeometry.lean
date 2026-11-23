@@ -8681,7 +8681,6 @@ public import DifferentialGeometry.Geometry.Comparison.UnitComparisonSegments
 public import DifferentialGeometry.Geometry.Comparison.UnitVolumeNoncollapsing
 public import DifferentialGeometry.Geometry.Comparison.VariablePairedRank
 public import DifferentialGeometry.Geometry.Comparison.Variation.ArcLengthContinuity
-public import DifferentialGeometry.Geometry.Comparison.Variation.BrokenSecondVariation
 public import DifferentialGeometry.Geometry.Comparison.Variation.CompactSupportFlowAcceleration
 public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.FixedChartIdentities
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
