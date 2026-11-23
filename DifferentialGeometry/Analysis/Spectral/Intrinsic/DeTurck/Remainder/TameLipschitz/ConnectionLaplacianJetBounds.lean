@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.Covaria
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.ChartRicciDerivative
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ChartComponentIdentity
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.ConnectionLaplacianJetBounds.Defs
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.JetBounds
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.SmoothCompleteness
 
@@ -543,18 +544,6 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local5
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
-
-def deTurckRHSTerm (g₀ g_bg : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ) :
-    SmoothCcTensor g₀ 0 2 where
-  toSection :=
-    (deTurckRHSSection (I := I) g_bg
-      (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ)).toSection
-  hasCompactSupport :=
-    (deTurckRHSSection (I := I) g_bg
-      (tensorSectionRealizeMetric (I := I) g₀ T hδ_lt hδ)).hasCompactSupport
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
