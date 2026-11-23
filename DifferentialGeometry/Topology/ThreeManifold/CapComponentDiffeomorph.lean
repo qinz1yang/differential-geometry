@@ -15,7 +15,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Topology.SphericalCutCapTransition
 
 universe u
-abbrev CapComponentDiffeomorph.E3 := EuclideanSpace ℝ (Fin 3)
 variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
 abbrev N := E.capped.component
 abbrev ep := E.cutCapVertex
@@ -49,7 +48,7 @@ private theorem capComponent_radial_annulus (a : E.tubes.Index) (t : Bool) (z : 
     ((E.capComponentBallChart (a, t)).chart (r • z.val)).val =
       E.capping.capAnnulusMap (a, t)
         ((if t then z else -z), ⟨r / 4, by constructor <;> linarith [hr.1,hr.2]⟩) := by
-  have hrad : r • z.val ∈ closedBall (0 : CapComponentDiffeomorph.E3) 2 := by
+  have hrad : r • z.val ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 := by
     rw [mem_closedBall, dist_zero_right, BallChart.norm_radial z (by linarith [hr.1])]
     exact hr.2
   rw [E.capComponentBallChart_apply_closedBall (a,t) hrad]
@@ -103,15 +102,15 @@ theorem allCore_val_mem_uncappingInterior
     x.val.snd.val.val ∈ E.capping.uncappingInterior := by
   intro hx
   obtain ⟨⟨a,t⟩, z, hz, hzx⟩ := mem_iUnion.mp hx
-  have hz2 : z ∈ closedBall (0 : CapComponentDiffeomorph.E3) 2 :=
+  have hz2 : z ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 :=
     _root_.Metric.closedBall_subset_closedBall (by norm_num) hz
   have hsig : PairedBallGluing.flagMap (N E) (ep E) (ch E) (a,t) z =
       (⟨x.val.fst,x.val.snd.val⟩ : Σ K, (E.capped.component K).Carrier) := by
     apply E.capped.componentUnionHomeomorph.injective
     exact (E.capComponentBallChart_apply_closedBall (a,t) hz2).trans hzx
-  by_cases hb : z ∈ ball (0 : CapComponentDiffeomorph.E3) 1
+  by_cases hb : z ∈ ball (0 : (EuclideanSpace ℝ (Fin 3))) 1
   · exact x.val.snd.property (mem_iUnion.mpr ⟨(a,t),z,hb,hsig⟩)
-  · have hs : z ∈ sphere (0 : CapComponentDiffeomorph.E3) 1 := by
+  · have hs : z ∈ sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
       exact le_antisymm hz (not_lt.mp hb)
     apply x.property
     refine mem_iUnion.mpr ⟨a, mem_iUnion.mpr ⟨t, ⟨⟨z,hs⟩, ?_⟩⟩⟩
@@ -150,14 +149,14 @@ theorem pairedBallUncappingHomeomorph_allCore
 
 variable (C : ∀ K, SmoothBoundaryAtlas (𝓡 3) 3
     {x : (E.capped.component K).Carrier | (⟨K,x⟩ : Σ K, (E.capped.component K).Carrier) ∉
-      ⋃ p, PairedBallGluing.flagMap (N E) (ep E) (ch E) p '' ball (0 : CapComponentDiffeomorph.E3) 1})
+      ⋃ p, PairedBallGluing.flagMap (N E) (ep E) (ch E) p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
 
 private theorem componentInterior_mem
     (K : ConnectedComponents E.capped.Carrier) (y : (E.capped.component K).Carrier)
     (hy : y.val ∈ E.capping.uncappingInterior) :
     y ∈ interior {x : (E.capped.component K).Carrier |
       (⟨K,x⟩ : Σ K, (E.capped.component K).Carrier) ∉
-        ⋃ p, PairedBallGluing.flagMap (N E) (ep E) (ch E) p '' ball (0 : CapComponentDiffeomorph.E3) 1} := by
+        ⋃ p, PairedBallGluing.flagMap (N E) (ep E) (ch E) p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1} := by
   let U : Set (E.capped.component K).Carrier :=
     (Subtype.val : (E.capped.component K).Carrier → E.capped.Carrier) ⁻¹'
       E.capping.uncappingInterior
@@ -165,7 +164,7 @@ private theorem componentInterior_mem
   refine interior_maximal ?_ ho hy
   intro x hx hbad
   obtain ⟨p,z,hz,hzx⟩ := mem_iUnion.mp hbad
-  have hz2 : z ∈ closedBall (0 : CapComponentDiffeomorph.E3) 2 :=
+  have hz2 : z ∈ closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 :=
     ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by norm_num)) hz
   have heq := congrArg E.capped.componentUnionHomeomorph hzx
   have hval : (E.capping.capBallChart p).chart z = x.val :=
@@ -206,7 +205,7 @@ theorem isLocalDiffeomorph_capAllCoreMap :
       (𝓡 3) E.capped.Carrier hg
 
 private theorem capRaw_homeomorph_local
-    (charts : ChartedSpace CapComponentDiffeomorph.E3 (Raw E))
+    (charts : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (Raw E))
     (hcore :
       let _ : ∀ K, ChartedSpace (EuclideanHalfSpace 3)
         (PairedBallGluing.PuncturedFactor (N E) (ep E) (ch E) K) := fun K => (C K).toChartedSpace
@@ -258,7 +257,7 @@ private theorem capRaw_homeomorph_local
     exact DifferentialGeometry.isLocalDiffeomorphAt_of_comp hh (hseam a z)
 
 theorem exists_pairedBallQuotient_diffeomorph
-    (charts : ChartedSpace CapComponentDiffeomorph.E3 (Raw E))
+    (charts : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (Raw E))
     (hcore :
       let _ : ∀ K, ChartedSpace (EuclideanHalfSpace 3)
         (PairedBallGluing.PuncturedFactor (N E) (ep E) (ch E) K) := fun K => (C K).toChartedSpace
