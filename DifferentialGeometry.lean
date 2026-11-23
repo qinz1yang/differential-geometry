@@ -6661,7 +6661,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlab
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSlabHpreserving
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfiles
 public import DifferentialGeometry.Geometry.Collapse.EdgeSharedNormalizedProfilesApplications
-public import DifferentialGeometry.Geometry.Collapse.EdgeSlabBoundaryRank
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoff
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceCutoffApplications
 public import DifferentialGeometry.Geometry.Collapse.EdgeSourceSlabDiskBundle
