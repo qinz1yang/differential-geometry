@@ -48,18 +48,6 @@ theorem sliceFstInner_pos
   intro h
   exact hu (congrArg Prod.fst h)
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [T2Space M] [T2Space N] in
-private theorem push_smooth_slice
-    (f : M → M × N) (hf : ContMDiff I (I.prod J) ∞ f)
-    (Y : ∀ x : M, TangentSpace I x)
-    (hY : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-      (fun x : M => TotalSpace.mk' E (E := TangentSpace I) x (Y x))) :
-    ContMDiff I ((I.prod J).prod 𝓘(ℝ, E × F)) ∞
-      (fun x : M => TotalSpace.mk' (E × F)
-        (E := (TangentSpace (I.prod J) : M × N → Type _))
-        (f x) (mfderiv I (I.prod J) f x (Y x))) := by
-  exact (hf.contMDiff_tangentMap (le_refl _)).comp hY
-
 noncomputable def SmoothRiemannianMetric.sliceFst
     (g : SmoothRiemannianMetric (I.prod J) (M × N)) (y : N) :
     SmoothRiemannianMetric I M where
@@ -83,8 +71,8 @@ noncomputable def SmoothRiemannianMetric.sliceFst
     let f : M → M × N := fun x => (x, y)
     have hf : ContMDiff I (I.prod J) ∞ f :=
       contMDiff_id.prodMk contMDiff_const
-    have hY := push_smooth_slice f hf (fun x => Y x) Y.contMDiff
-    have hW := push_smooth_slice f hf (fun x => W x) W.contMDiff
+    have hY := (hf.contMDiff_tangentMap (le_refl _)).comp Y.contMDiff
+    have hW := (hf.contMDiff_tangentMap (le_refl _)).comp W.contMDiff
     have hg : ContMDiff I
         ((I.prod J).prod 𝓘(ℝ, (E × F) →L[ℝ] (E × F) →L[ℝ] ℝ)) ∞
         (fun x : M => TotalSpace.mk'
