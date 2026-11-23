@@ -90,11 +90,6 @@ omit [FiniteDimensional ℝ E] in
 private noncomputable def rotCLM (p v : E) : E →L[ℝ] E :=
   InnerProductSpace.rankOne ℝ v p - InnerProductSpace.rankOne ℝ p v
 
-omit [FiniteDimensional ℝ E] in
-@[simp] private theorem rotCLM_apply (p v x : E) :
-    rotCLM p v x = ⟪p, x⟫ • v - ⟪v, x⟫ • p := by
-  simp only [rotCLM, sub_apply, InnerProductSpace.rankOne_apply]
-
 variable [NeZero n]
 
 private noncomputable def coordGrad (w : E) :
@@ -168,8 +163,10 @@ private theorem dIncl_rotField (p v : E)
   change dIncl (n := n) x
       (⟪p, (x : E)⟫ • coordGrad (E := E) (n := n) v x -
         ⟪v, (x : E)⟫ • coordGrad (E := E) (n := n) p x) = _
+  have hrot : ∀ y : E, rotCLM p v y = ⟪p, y⟫ • v - ⟪v, y⟫ • p := fun y => by
+    simp only [rotCLM, sub_apply, InnerProductSpace.rankOne_apply]
   rw [map_sub, map_smul, map_smul, dIncl_coordGrad, dIncl_coordGrad,
-    sphere_proj, sphere_proj, rotCLM_apply]
+    sphere_proj, sphere_proj, hrot]
   rw [real_inner_comm (x : E) v, real_inner_comm (x : E) p]
   module
 
@@ -210,7 +207,9 @@ private theorem rot_on_circle
     rw [real_inner_self_eq_norm_sq, hv, one_pow]
   have hvp : ⟪v, (p : E)⟫ = 0 :=
     (real_inner_comm (p : E) v).trans hpv
-  rw [greatCircle_val, rotCLM_apply, inner_add_right, inner_add_right,
+  have hrot : ∀ y : E, rotCLM (p : E) v y = ⟪(p : E), y⟫ • v - ⟪v, y⟫ • (p : E) := fun y => by
+    simp only [rotCLM, sub_apply, InnerProductSpace.rankOne_apply]
+  rw [greatCircle_val, hrot, inner_add_right, inner_add_right,
     real_inner_smul_right, real_inner_smul_right, real_inner_smul_right,
     real_inner_smul_right, hpp, hvv, hpv, hvp]
   module
@@ -222,7 +221,9 @@ private theorem rot_sq_circle
     rotCLM (p : E) v
         (rotCLM (p : E) v (greatCircle p v hv hpv t : E)) =
       -(greatCircle p v hv hpv t : E) := by
-  rw [rot_on_circle, greatCircle_val, rotCLM_apply]
+  have hrot : ∀ y : E, rotCLM (p : E) v y = ⟪(p : E), y⟫ • v - ⟪v, y⟫ • (p : E) := fun y => by
+    simp only [rotCLM, sub_apply, InnerProductSpace.rankOne_apply]
+  rw [rot_on_circle, greatCircle_val, hrot]
   have hpp : ⟪(p : E), (p : E)⟫ = 1 := by
     rw [real_inner_self_eq_norm_sq, norm_eq_of_mem_sphere p, one_pow]
   have hvv : ⟪v, v⟫ = 1 := by
