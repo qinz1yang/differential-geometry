@@ -108,7 +108,6 @@ theorem rfs_csf_embedded_area_of_rfs_csf_immersed_area
       (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b) →
       (curveOfLoopFamily γ).ImmersedOn (I := I) (Icc a b) →
       (∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
-      (∀ t ∈ Icc a b, Topology.IsEmbedding (γ t)) →
       ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) ∧
         (∀ s ∈ Icc a b, ∀ t ∈ Icc s b,
           areaIntegratingFactor B.family s t * loopFamilyLeastArea B.family.metric γ t ≤
@@ -120,7 +119,7 @@ theorem rfs_csf_embedded_area_of_rfs_csf_immersed_area
               loopFamilyLeastArea B.family.metric γ t) / h ≤
             -2 * Real.pi - scalarMinimum B.family t * loopFamilyLeastArea B.family.metric γ t / 2 +
               (curveOfLoopFamily γ).areaError B.family.metric (Icc a b) t + ε) :=
-  fun B hdim γ hγ hi hctr _hemb => h B hdim γ hγ hi hctr
+  fun B hdim γ hγ hi hctr => h B hdim γ hγ hi hctr
 
 omit [CompleteSpace E] hNonempty in
 theorem rfs_csf_boundary_isotopy_of_velocityExtension_exists
