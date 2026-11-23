@@ -67,7 +67,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem isCompact_riemannianClosedBallOf_endpoint_P6L {P : OrientedThreeStage.{u}} {a b : ℝ}
+private theorem isCompact_riemannianClosedBallOf_endpoint {P : OrientedThreeStage.{u}} {a b : ℝ}
     (A : P.ClosedSlab a b)
     (g : SmoothRiemannianMetric ThreeModel
       (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen)
@@ -136,7 +136,7 @@ theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
       nlinarith [mul_nonneg (zero_le_one.trans hC2) hθ.le]
     refine ⟨r, C2, θ, hr, hRr, hC2, hθ, hbudget, ?_⟩
     filter_upwards [hqy, hyU] with m hm hmU
-    refine ⟨isCompact_riemannianClosedBallOf_endpoint_P6L (A m) _ _ _, ?_,
+    refine ⟨isCompact_riemannianClosedBallOf_endpoint (A m) _ _ _, ?_,
       Fin.last (H m).eventCount, fun z _ =>
         ⟨BackwardPointTrace.singleton (H m).toHistory _ z.val⟩, ?_⟩
     · intro z hz

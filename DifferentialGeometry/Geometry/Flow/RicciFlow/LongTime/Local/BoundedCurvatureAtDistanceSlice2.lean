@@ -21,7 +21,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_P6L
+private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux
     (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -236,7 +236,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
     rw [hP0]
     rintro ⟨j, hl, A, b, xw, h1, h2, h3⟩
     exact hnot ⟨j, hl, ⟨A.point, A.endpoint_eq, A.crossing⟩, b, xw, h1, h2, h3⟩
-  have hres := nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_P6L H' records'
+  have hres := nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux H' records'
     (fun i b => hcan i b) (fun i b w => hscale i b w) hacc hphi hpinch hut hh hlastA hfp
     (Fin.last H.eventCount) hlastA P Δ hΔ hchainP U hchainUP
     (fun i first _ hf _ z hz A v hv hR =>

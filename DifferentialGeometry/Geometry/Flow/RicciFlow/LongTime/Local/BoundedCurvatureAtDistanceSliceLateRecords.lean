@@ -21,7 +21,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_late_P6N
+private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_late
     (H : RetainedCoreHistory.{u}) {p : CutoffParameters}
     {T₀ : ℝ} (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ →
       GeometricCutoffRecord H.toHistory i p)
@@ -254,7 +254,7 @@ theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_late
   have htu : (t' : ℝ) - u' = τ := by
     change t - (t - τ) = τ
     ring
-  have hres := nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_late_P6N H' records'
+  have hres := nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_late H' records'
     (θcap := θ) (fun i hi b => hcan i hi b) (fun i hi b w => hscale i hi b w) hacc hphi hut
     (hTa.trans haτ)
     (fun j => phiAlmostNonnegative_mono (hpinch j)

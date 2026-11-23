@@ -101,7 +101,7 @@ theorem exists_terminal_scalar_escape_radius_of_gradient_bound_on_region
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem exists_terminal_scalar_level_minimizers_P6L
+private theorem exists_terminal_scalar_level_minimizers
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
@@ -200,7 +200,7 @@ theorem exists_terminal_minimizing_segments_at_scalar_escape_radius_of_distance_
       (ENNReal.ofReal_ne_zero_iff.mpr (Real.sqrt_pos.mpr (hQ (ind n))))] at hh
     exact hh rfl
   obtain ⟨A, y, gamma, hA, hlevel, hfiny, hle, hsegments⟩ :=
-    exists_terminal_scalar_level_minimizers_P6L (P ∘ ind) (a ∘ ind) (s ∘ ind)
+    exists_terminal_scalar_level_minimizers (P ∘ ind) (a ∘ ind) (s ∘ ind)
       (fun n => G (ind n)) (fun n => L (ind n)) (fun n => p (ind n)) (fun n => z (ind n))
       (Q ∘ ind) (fun n => hQ (ind n))
       (fun n => hp (ind n)) (fun n => hN (ind n) (Nat.le_add_left N n)) hfinOriginal

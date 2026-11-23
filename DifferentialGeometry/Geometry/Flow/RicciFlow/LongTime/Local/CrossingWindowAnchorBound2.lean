@@ -21,7 +21,7 @@ universe u
 
 open Perelman.CanonicalNeighborhood
 
-private local instance opensSigmaCompactAnchor_P6L {Y : Type*} [TopologicalSpace Y]
+private local instance opensSigmaCompactAnchor {Y : Type*} [TopologicalSpace Y]
     [ChartedSpace ThreeSpace Y] [SigmaCompactSpace Y] (U : TopologicalSpace.Opens Y) :
     SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp (Geometry.isSigmaCompact_of_isOpen ThreeModel U.isOpen)

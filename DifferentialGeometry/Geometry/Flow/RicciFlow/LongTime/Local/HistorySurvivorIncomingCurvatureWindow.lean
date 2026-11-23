@@ -18,7 +18,7 @@ open scoped Manifold ContDiff Topology NNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem incoming_riemannNorm_le_of_scalar_le_window_P6WA
+private theorem incoming_riemannNorm_le_of_scalar_le_window
     {P : OrientedThreeStage} {a s c : ℝ} (G : P.IncomingSlab a s)
     {Phi : ℝ → ℝ} (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     (hpinch : Perelman.PhiAlmostNonnegative G.flow (Ico a s ∩ Ici c) Phi)
@@ -69,13 +69,13 @@ theorem riemannNorm_le_of_incoming_terminal_scalar_le_window
   have hrec := A.inv_max_scalar_sub_incoming_terminal_le_on_time_window G L hinit x hq j hf hl ht
     (fun k hk hkl v hv htv => hderiv k (hf.trans hk) hkl v hv (hct.trans htv))
     (fun v hv htv => hfinal v hv (hct.trans htv))
-  exact incoming_riemannNorm_le_of_scalar_le_window_P6WA (H.event j).incoming hPhi (hpinch j hf hl)
+  exact incoming_riemannNorm_le_of_scalar_le_window (H.event j).incoming hPhi (hpinch j hf hl)
     (hq.trans_le hqQ) ht hct _
     (Analysis.Calculus.le_four_mul_of_inv_max_sub_le hq hqQ hscalar hrec htime)
 
 end BackwardPointTrace
 
-private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_window_P6WA
+private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_window
     {P : OrientedThreeStage} {a s c : ℝ} (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
     (x : G.terminalRegularOpen) (hcs : c < s) {q Q : ℝ} {C : ℝ≥0} (hq : 0 < q) (hqQ : q ≤ Q)
     (hfinal : ∀ t ∈ Ioo a s, c ≤ t → q < G.flow.scalar t x.val →
@@ -92,7 +92,7 @@ private theorem incoming_extended_riemannNorm_le_of_terminal_scalar_le_window_P6
     have hrec := L.inv_max_scalar_sub_terminal_le_on_time_window G hq x hu.1 hu.2
       (fun v hv => hfinal v ⟨hu.1.trans_lt hv.1, hv.2⟩ (hcu.trans hv.1.le))
       (show u ∈ Ico u s from ⟨le_rfl, hu.2⟩)
-    exact incoming_riemannNorm_le_of_scalar_le_window_P6WA G hPhi hpinch hQ hu hcu x.val
+    exact incoming_riemannNorm_le_of_scalar_le_window G hPhi hpinch hQ hu hcu x.val
       (Analysis.Calculus.le_four_mul_of_inv_max_sub_le hq hqQ hscalar hrec htimeu)
   rcases lt_or_eq_of_le ht.2 with hts | hts
   · rw [L.extendedMetric_before hts,
@@ -114,7 +114,7 @@ universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-private theorem exists_old_stage_at_time_window_P6WA
+private theorem exists_old_stage_at_time_window
     {t : ℝ} (ht : H.time first ≤ t) (htlast : t < H.time last) :
     ∃ j : Fin H.eventCount, first ≤ j.castSucc ∧ j.succ ≤ last ∧
       t ∈ Ico (H.time j.castSucc) (H.time j.succ) := by
@@ -198,10 +198,10 @@ theorem exists_backwardSurvivorIncomingFootprint_curvature_bound_window
         change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4
           (metricRm04At (localPullMetric _ _ _) _)) ≤ _
         rw [normSq0S_metricRm04At_localPullMetric]
-        exact incoming_extended_riemannNorm_le_of_terminal_scalar_le_window_P6WA G L x hcs hq hqQ
+        exact incoming_extended_riemannNorm_le_of_terminal_scalar_le_window G L x hcs hq hqQ
           (hfinal x hx) (hscalar x hx) hPhi hpinchFinal ⟨hlastt, ht.2⟩ ht.1 htime4
       · obtain ⟨j, hf, hl, htj⟩ :=
-          H.exists_old_stage_at_time_window_P6WA first last (hc.trans ht.1) (lt_of_not_ge hlastt)
+          H.exists_old_stage_at_time_window first last (hc.trans ht.1) (lt_of_not_ge hlastt)
         rw [hslabs j hf hl t (Ico_subset_Icc_self htj),
           Geometry.Neck.rmNormSq_restrictOpen,
           Geometry.Neck.rmNormSq_restrictOpen]

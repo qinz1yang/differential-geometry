@@ -38,7 +38,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-private theorem eventually_incomingFootprint_ball_subset_and_curvature_bound_window_P6WA
+private theorem eventually_incomingFootprint_ball_subset_and_curvature_bound_window
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric) (hs : H.horizon < s)
@@ -145,7 +145,7 @@ theorem terminal_volume_ball_ge_of_tested_incomingFootprint_window
         (riemannianBallOf L.metric p r) := by
   apply L.volume_ball_ge_of_eventually_volume_ball_ge p hr hcompact
   intro ρ hρ hρr
-  filter_upwards [H.eventually_incomingFootprint_ball_subset_and_curvature_bound_window_P6WA G L hs
+  filter_upwards [H.eventually_incomingFootprint_ball_subset_and_curvature_bound_window G L hs
     first K gflow p c hcompact hfirst hroom W hcapture hbound hρ hρr] with t ht
   obtain ⟨ht, hts, hct, hroomt, hballt, hboundt⟩ := ht
   let A := H.extendHorizon t ht.le

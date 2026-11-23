@@ -24,34 +24,34 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-private local instance stageSmoothTwo_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+private local instance stageSmoothTwo (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel 2 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
-private local instance stageSmoothThree_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+private local instance stageSmoothThree (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     IsManifold ThreeModel 3 (H.stage k).Carrier := IsManifold.of_le (n := ∞) (by decide)
 
-private local instance smoothOneOfInf_JT {M : Type u} [TopologicalSpace M]
+private local instance smoothOneOfInf {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] :
     IsManifold ThreeModel 1 M := IsManifold.of_le (n := ∞) (by decide)
 
-private local instance smoothTwoOfInf_JT {M : Type u} [TopologicalSpace M]
+private local instance smoothTwoOfInf {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] :
     IsManifold ThreeModel 2 M := IsManifold.of_le (n := ∞) (by decide)
 
-private local instance smoothThreeOfInf_JT {M : Type u} [TopologicalSpace M]
+private local instance smoothThreeOfInf {M : Type u} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] :
     IsManifold ThreeModel 3 M := IsManifold.of_le (n := ∞) (by decide)
 
-private local instance stageT2_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+private local instance stageT2Space (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     T2Space (H.stage k).Carrier := inferInstance
 
-private local instance stageSigmaCompact_JT (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
+private local instance stageSigmaCompact (H : ObservedHistory.{u}) (k : Fin (H.eventCount + 1)) :
     SigmaCompactSpace (H.stage k).Carrier := inferInstance
 
 attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
   OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
 
-private theorem j10ResE3_transport_JT {ι : Sort _} {X : ι → Sort _}
+private theorem transport_of_heq {ι : Sort _} {X : ι → Sort _}
     (P : ∀ i, X i → Prop) {i j : ι} {x : X i} {y : X j}
     (hij : i = j) (hxy : HEq x y) (hx : P i x) : P j y := by
   cases hij

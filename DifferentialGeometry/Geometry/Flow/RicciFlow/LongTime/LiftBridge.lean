@@ -49,7 +49,7 @@ section Bridge
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-private theorem stageMetric_index_heq_S65 (H : ObservedHistory.{u}) {j j' : Fin (H.eventCount + 1)}
+private theorem stageMetric_index_heq (H : ObservedHistory.{u}) {j j' : Fin (H.eventCount + 1)}
     (hj : j = j') (τ : ℝ) : HEq (H.stageMetric j τ) (H.stageMetric j' τ) := by
   subst hj
   rfl
@@ -79,7 +79,7 @@ theorem postMetric_heq_stageMetric (T : ObservationTower P g) (n : ℕ)
       (Nat.le_of_lt_succ ((T.history n).activeStage t).isLt) 1)
       (Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last (T.observe (t : ℝ) hb0).eventCount)) =
       (T.history n).activeStage t := Fin.ext R.count_eq
-  exact h1.trans (h2.trans (h3.trans (stageMetric_index_heq_S65 (T.history n) hfin (t : ℝ))))
+  exact h1.trans (h2.trans (h3.trans (stageMetric_index_heq (T.history n) hfin (t : ℝ))))
 
 end Bridge
 

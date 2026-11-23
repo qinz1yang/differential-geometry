@@ -19,7 +19,7 @@ universe u
 variable (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
   {s : ℝ} (G : (H.stage last).IncomingSlab (H.time last) s) (L : G.TerminalLimitMetric)
 
-private theorem exists_old_stage_at_time_P6L
+private theorem exists_old_stage_at_time
     {t : ℝ} (ht : H.time first ≤ t) (htlast : t < H.time last) :
     ∃ j : Fin H.eventCount, first ≤ j.castSucc ∧ j.succ ≤ last ∧
       t ∈ Icc (H.time j.castSucc) (H.time j.succ) := by
@@ -106,7 +106,7 @@ theorem exists_survivor_footprint_flow_curvature_bound
         exact incoming_extended_riemannNorm_le_of_terminal_scalar_le G L x hq hqQ
           (hfinal x hx) (hscalar x hx) hPhi hpinchFinal ⟨hlastt, ht.2⟩ htime4
       · obtain ⟨j, hf, hl, htj⟩ :=
-          H.exists_old_stage_at_time_P6L first last (hc.trans ht.1) (lt_of_not_ge hlastt)
+          H.exists_old_stage_at_time first last (hc.trans ht.1) (lt_of_not_ge hlastt)
         rw [hslabs j hf hl t htj, Geometry.Neck.rmNormSq_restrictOpen,
           Geometry.Neck.rmNormSq_restrictOpen]
         change Real.sqrt (normSq0S (localPullMetric _ _ _) _ 4

@@ -36,7 +36,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 universe u
 
-private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and_curvature_bound_P6L
+private theorem RetainedCoreHistory.eventually_incomingFootprint_ball_subset_and_curvature_bound
     (H : RetainedCoreHistory.{u}) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (L : G.TerminalLimitMetric) (hs : H.horizon < s)
@@ -143,7 +143,7 @@ theorem RetainedCoreHistory.terminal_volume_ball_ge_of_tested_incoming_footprint
         (riemannianBallOf L.metric p r) := by
   apply L.volume_ball_ge_of_eventually_volume_ball_ge p hr hcompact
   intro ρ hρ hρr
-  filter_upwards [H.eventually_incomingFootprint_ball_subset_and_curvature_bound_P6L G L hs first K
+  filter_upwards [H.eventually_incomingFootprint_ball_subset_and_curvature_bound G L hs first K
     gflow p c hcompact hfirst hroom W hcapture hbound hρ hρr] with t ht
   obtain ⟨ht, hts, hroomt, hballt, hboundt⟩ := ht
   let A := H.extendHorizon t ht.le

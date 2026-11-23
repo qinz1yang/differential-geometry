@@ -269,7 +269,7 @@ theorem cutoffMin_eq_normalized (R : RetainedCoreHistory.{u}) {Bf r A C : ℝ}
 def boundedLengthConst (C₂ : ℝ → ℝ) (A : ℝ) : ℝ :=
   (4 * Real.exp (C₂ A / 2 + 32 / Real.sqrt 2) - 1) / Real.sqrt 2
 
-private theorem normalizedEndpoint_of_upperSupport_C11Q {N : ℝ → ℝ} {v₀ v₁ : ℝ}
+private theorem normalizedEndpoint_of_upperSupport {N : ℝ → ℝ} {v₀ v₁ : ℝ}
     (hv₀pos : 0 < v₀) (hv₀lt : v₀ < v₁) (hNv₀ : N v₀ ≤ 2)
     (hcont : ContinuousOn N (Ioc 0 v₁))
     (hsupport : ∀ t ∈ Ioo 0 v₁, N t < 4 → ∀ ε : ℝ, 0 < ε →
@@ -469,7 +469,7 @@ theorem boundedReducedLength_of_maxPrinciple {P : OrientedThreeStage.{u}} {g : P
   have hv₀lt' : v₀ < v₁ := hv₀lt
   have hNv₀' : N v₀ ≤ 2 := by linarith only [hNv₀]
   have hNv₁ : N v₁ < 7 / 2 :=
-    normalizedEndpoint_of_upperSupport_C11Q hv₀pos hv₀lt' hNv₀' hcont (by
+    normalizedEndpoint_of_upperSupport hv₀pos hv₀lt' hNv₀' hcont (by
       intro t' ht' hNt' ε hε
       have ht'pos : 0 < t' := ht'.1
       have ht'le : t' ≤ v₁ := ht'.2.le

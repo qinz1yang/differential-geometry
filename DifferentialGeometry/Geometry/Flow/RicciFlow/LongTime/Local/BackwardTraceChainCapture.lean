@@ -30,7 +30,7 @@ namespace RetainedCoreHistory
 
 variable (H : RetainedCoreHistory.{u})
 
-private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_P6L
+private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -381,7 +381,7 @@ theorem capWindowPoint_of_chain_point_without_trace_on_region {p : CutoffParamet
     rw [hi]
     exact Fin.castSucc_ne_last i
   obtain ⟨j, hl, A, b, x, hx, hxn, -, hage⟩ :=
-    exists_cap_capture_of_chain_point_without_trace_of_comparison_P6L H records hcan hscale hacc
+    exists_cap_capture_of_chain_point_without_trace_of_comparison H records hcan hscale hacc
       hphi hpinch hut (fun h => absurd h hne)
       (fun q _ hb w => ObservedHistory.initialMetric_inner_le_exp_of_normSq_le H.toHistory hi q
         (H.toHistory.activeStage_time_le t)
@@ -450,7 +450,7 @@ theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_on_re
         ∑ i ∈ Finset.range (N + 1), δ i < Dcap) :
     H.CapWindowPoint records (H.toHistory.activeStage t) (pc 0) t Dcap θcap := by
   obtain ⟨j, hl, A, b, x, hx, hxn, -, hage⟩ :=
-    exists_cap_capture_of_chain_point_without_trace_of_comparison_P6L H records hcan hscale hacc
+    exists_cap_capture_of_chain_point_without_trace_of_comparison H records hcan hscale hacc
       hphi hpinch hut (fun _ => ⟨h, hfinalPinch⟩)
       (fun q _ hb w => ObservedHistory.initialMetric_inner_le_exp_of_normSq_le_of_eq_last
         H.toHistory hlastA h q (H.toHistory.activeStage_time_le t) t.2.2 hb w)

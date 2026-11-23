@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem localGradientBound_P6L
+private theorem localGradientBound
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
@@ -111,7 +111,7 @@ theorem terminal_scalar_limit_tendsto_atTop_of_normalized_scalar_blowup
   · exact hp
   · intro t
     filter_upwards [hq, hU t] with n hqn hUn
-    exact localGradientBound_P6L P a s G L Q hQ q qbar C U hgradient γ t n hqn hUn
+    exact localGradientBound P a s G L Q hQ q qbar C U hgradient γ t n hqn hUn
 
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2

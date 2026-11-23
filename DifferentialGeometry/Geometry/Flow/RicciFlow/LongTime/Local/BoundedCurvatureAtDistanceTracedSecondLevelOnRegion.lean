@@ -28,7 +28,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem sqrt_mul_chain_radius_le_P6Lm {Q K L c : ℝ} (hQ : 0 < Q) (hK : 1 ≤ K)
+private theorem sqrt_mul_chain_radius_le {Q K L c : ℝ} (hQ : 0 < Q) (hK : 1 ≤ K)
     (hL : 3 ≤ L) (hc0 : 0 ≤ c) (hc : c ≤ 1 / 20) :
     Real.sqrt Q * (2 * (2 * (c / Real.sqrt (2 * ((K + 1) * L * Q))))) ≤ 2 := by
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
@@ -277,7 +277,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_co
     rwa [hx0] at h
   have hQn : 0 < (A (f n)).flow.scalar (time (f n)) (x (f n)).val :=
     zero_lt_one.trans_le (hQ (f n))
-  have hrad := sqrt_mul_chain_radius_le_P6Lm (c := localPropagationRadius Cgrad) hQn hK1 hL3
+  have hrad := sqrt_mul_chain_radius_le (c := localPropagationRadius Cgrad) hQn hK1 hL3
     (localPropagationRadius_pos Cgrad.coe_nonneg).le
     (localPropagationRadius_le Cgrad.coe_nonneg)
   have hr0 : 0 ≤ 2 * (2 * (localPropagationRadius Cgrad /
