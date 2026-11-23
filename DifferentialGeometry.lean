@@ -795,7 +795,6 @@ public import DifferentialGeometry.Analysis.Calculus.RadialVectorField
 public import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
 public import DifferentialGeometry.Analysis.Calculus.Real.CosineInterpolation
 public import DifferentialGeometry.Analysis.Calculus.Real.Elementary
-public import DifferentialGeometry.Analysis.Calculus.Real.InverseOnePlusSquare
 public import DifferentialGeometry.Analysis.Calculus.Real.Sqrt
 public import DifferentialGeometry.Analysis.Calculus.Real.SumSquares
 public import DifferentialGeometry.Analysis.Calculus.RealInduction
@@ -3533,7 +3532,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicPersistence
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Quasilinear.Flux
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.VectorNorm
 public import DifferentialGeometry.Analysis.Parabolic.Galerkin.Energy
 public import DifferentialGeometry.Analysis.Parabolic.Galerkin.ProjectedFixedPoint
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
@@ -3708,7 +3706,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleComp
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTrace
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceContinuity
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleParabolicTraceEnergy
-public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Adapter
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.DoubledTame
