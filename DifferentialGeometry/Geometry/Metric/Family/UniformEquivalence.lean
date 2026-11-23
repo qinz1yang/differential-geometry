@@ -332,7 +332,7 @@ variable [IsManifold I ∞ M]
 theorem exists_metric_equivalence_bound_of_chartGram_continuousOn
     [CompactSpace M] [T2Space M]
     (g : ℝ → SmoothRiemannianMetric I M) {a b c : ℝ}
-    (_ : a < b) (hcb : c < b)
+    (hcb : c < b)
     (hcont : ∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
       ContinuousOn
         (fun p : ℝ × M =>
