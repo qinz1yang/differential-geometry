@@ -1885,7 +1885,6 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.Project
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.RectifiabilityTheorem
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.RectifiableOfTangentMeasure
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.SubmanifoldCover
-public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.TangentChartCover
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.TangentGraphCover
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.IntegerMultiplicity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Slicing.MassBound
