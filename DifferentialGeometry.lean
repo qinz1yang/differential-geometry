@@ -12571,7 +12571,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthCrossin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriver
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverTruncated
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverTruncatedConditional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableIncrement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableReindex
