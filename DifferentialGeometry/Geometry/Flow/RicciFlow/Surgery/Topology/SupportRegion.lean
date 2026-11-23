@@ -138,9 +138,4 @@ theorem pairwise_disjoint_levelSphere (G : GeometricCutoffRecord H i parameters)
     (Set.mem_range_self _)
     ⟨(y', ⟨G.comparisonLevel c d, le_rfl, (G.comparisonLevel_negative c d).le⟩), hy'⟩
 
-theorem levelSphere_mem_range_collarMap (G : GeometricCutoffRecord H i parameters)
-    (c : ConnectedComponents (H.stage i.succ).Carrier) (b : G.ChildBoundary c) (y : Sphere 2) :
-    levelSphere G c b y ∈ Set.range (G.collarMap c b) :=
-  Set.mem_range_self _
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -125,10 +125,6 @@ theorem map_contDiffAt (σ : BoundaryStageSlot D st Kj Ξ sg cw) {x : _}
 
 end BoundaryStageSlot
 
-theorem stageProj_mem_stageQ (st : Fin 3) (z : BoundaryAmbient S.IntTag
-    (Fin S.boundaryCollar.cusp.count)) : Φ.stageProj st z ∈ Φ.stageQ st :=
-  LinearMap.mem_range_self _ z
-
 theorem norm_stageProj_sub_le (st : Fin 3) (z z' : BoundaryAmbient S.IntTag
     (Fin S.boundaryCollar.cusp.count)) : ‖Φ.stageProj st z - Φ.stageProj st z'‖ ≤ ‖z - z'‖ := by
   rw [← map_sub, ← BoundaryInteriorSlots.starProjection_stageQ]

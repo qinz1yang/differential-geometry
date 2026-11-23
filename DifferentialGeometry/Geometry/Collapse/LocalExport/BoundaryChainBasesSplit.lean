@@ -365,7 +365,7 @@ theorem native_scope (st : Fin 3)
   have hZQ : O.zeroSet ⊆ (actualSlots S).stageQ st :=
     O.zeroSet_subset_stageQ _ (fun x hx => by
       obtain ⟨q', -, rfl⟩ := hx
-      exact stageProj_mem_stageQ st _) (DP.plane_le_stageQ st)
+      exact LinearMap.mem_range_self _ _) (DP.plane_le_stageQ st)
   have hm : (C.slot st).map = O.ambient := by rw [h]; rfl
   have e := (C.native_plateau st p hψ).trans (congrArg (fun f =>
     ((actualSlots S).stageQ st).starProjection
