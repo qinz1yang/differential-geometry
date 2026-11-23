@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Coordinates.Connection.ChristoffelFormula
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 
 @[expose] public section
 
@@ -22,29 +23,6 @@ variable (n : WithTop ℕ∞ := ⊤) [IsManifold I n M]
 variable {x x₀ : M} {s : Set M}
 
 variable [CompleteSpace 𝕜]
-
-private theorem contDiffWithinAt_clm_of_apply
-    {D F : Type*} [NormedAddCommGroup D] [NormedSpace 𝕜 D]
-    [NormedAddCommGroup F] [NormedSpace 𝕜 F]
-    {n : WithTop ℕ∞} {Γ : D → E →L[𝕜] F} {u : Set D} {y : D}
-    (hΓ : ∀ v : E, ContDiffWithinAt 𝕜 n (fun z => Γ z v) u y) :
-    ContDiffWithinAt 𝕜 n Γ u y := by
-  classical
-  let d := Module.finrank 𝕜 E
-  have hd : d = Module.finrank 𝕜 (Fin d → 𝕜) :=
-    (Module.finrank_fin_fun (R := 𝕜) (n := d)).symm
-  let e₁ : E ≃L[𝕜] (Fin d → 𝕜) := ContinuousLinearEquiv.ofFinrankEq hd
-  let e₂ : (E →L[𝕜] F) ≃L[𝕜] (Fin d → F) :=
-    (e₁.arrowCongr (ContinuousLinearEquiv.refl 𝕜 F)).trans
-      (ContinuousLinearEquiv.piRing (Fin d))
-  rw [← id_comp Γ, ← e₂.symm_comp_self]
-  refine e₂.symm.contDiff.comp_contDiffWithinAt ?_
-  refine contDiffWithinAt_pi.mpr fun i => ?_
-  apply ContDiffWithinAt.congr_of_eventuallyEq
-    (hΓ (e₁.symm (Pi.single i (1 : 𝕜))))
-  · exact Filter.Eventually.of_forall fun z => by
-      simp [e₁, e₂, ContinuousLinearEquiv.piRing]
-  · simp [e₁, e₂, ContinuousLinearEquiv.piRing]
 
 section ConnectionEndomorphism
 
@@ -489,7 +467,9 @@ lemma connectionEndomorphismInChart_contDiffWithinAt
     ContDiffWithinAt 𝕜 n
       (connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
       (Set.range I) (extChartAt I x₀ x₀) := by
-  refine contDiffWithinAt_clm_of_apply (𝕜 := 𝕜) (E := E) ?_
+  refine (contDiffWithinAt_clm_apply (𝕜 := 𝕜) (E := E) (F := E) (n := n)
+    (f := connectionEndomorphismInChart (𝕜 := 𝕜) (I := I) cov (fun x => X x) x₀)
+    (s := Set.range I) (x := extChartAt I x₀ x₀)).2 ?_
   intro v
   exact connectionEndomorphismInChart_apply_contDiffWithinAt
     (𝕜 := 𝕜) (I := I) (M := M) (n := n) cov hcov X x₀ v
