@@ -20,14 +20,14 @@ open scoped Matrix.Norms.Frobenius
 
 theorem hamiltonIveyRegion_seqClosedGraph
     {K T : ℝ} (hK : 0 < K) :
-    ∀ τ₀ : ℝ, τ₀ ∈ Set.Icc 0 T → ∀ q : EuclideanSpace ℝ (Fin 3 × Fin 3),
+    ∀ τ₀ : ℝ, ∀ q : EuclideanSpace ℝ (Fin 3 × Fin 3),
       ∀ (τn : ℕ → ℝ) (qn : ℕ → EuclideanSpace ℝ (Fin 3 × Fin 3)),
         Tendsto τn atTop (𝓝 τ₀) →
         Tendsto qn atTop (𝓝 q) →
           (∀ᶠ n in atTop, τn n ∈ Set.Icc 0 T ∧
             qn n ∈ hamiltonIveyConvexMatrixRegionEuclidean K (τn n)) → q ∈
             hamiltonIveyConvexMatrixRegionEuclidean K τ₀ := by
-  intro τ₀ hτ₀ q τn qn hτn hqn hmem
+  intro τ₀ q τn qn hτn hqn hmem
   have hφ : ContinuousOn (fun p : ℝ × ℝ => hamiltonIveyConvexBarrier K p.1 p.2)
       (Set.Icc 0 T ×ˢ Set.Ici (0 : ℝ)) :=
     continuousOn_hamiltonIveyConvexBarrier_time_nonneg hK
@@ -135,7 +135,7 @@ theorem continuousOn_infDist_hamiltonIveyRegion
   continuousOn_infDist_of_seqClosedGraph_of_approx (a := 0) (b := T)
     (C := fun τ => hamiltonIveyConvexMatrixRegionEuclidean K τ)
     (hCne := fun _ hτ => nonempty_hamiltonIveyConvexMatrixRegionEuclidean hK hτ.1)
-    (hgraph := hamiltonIveyRegion_seqClosedGraph hK)
+    (hgraph := fun τ _ => hamiltonIveyRegion_seqClosedGraph hK τ)
     (happrox := hamiltonIveyRegion_approx hK)
 
 theorem continuousOn_infDist_hamiltonIveyRegion_comp_shift
