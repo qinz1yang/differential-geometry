@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModelApplications
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModel
+public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModel
 public import DifferentialGeometry.Topology.VectorBundle.DiscCoreTransport
 
 @[expose] public section

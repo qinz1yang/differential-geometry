@@ -7601,11 +7601,9 @@ public import DifferentialGeometry.Geometry.Collapse.ZeroLinkPunctured
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinParam
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModel
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinZeroModelApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBallChart
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ProjectiveBand
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModel
-public import DifferentialGeometry.Geometry.Collapse.ZeroModel.PuncturedRP3ZeroModelApplications
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.SolidTorusZeroModel
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
