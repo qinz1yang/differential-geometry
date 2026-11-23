@@ -25130,6 +25130,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceAtlas
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceBallInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceConjugateEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceCrossingFrontiers
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceWithBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSmoothingCompact
