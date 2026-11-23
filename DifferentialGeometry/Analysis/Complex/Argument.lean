@@ -22,6 +22,34 @@ theorem HasDerivAt.arg_of_mem_slitPlane {f : ℝ → ℂ} {f' : ℂ} {x : ℝ}
 
 namespace Complex
 
+theorem eq_of_exp_eq_of_mem {a b : ℝ} (h : exp ((a : ℂ) * I) = exp ((b : ℂ) * I))
+    (ha : 0 ≤ a ∧ a ≤ Real.pi) (hb : 0 ≤ b ∧ b ≤ Real.pi) : a = b := by
+  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1 h
+  have hre : a = b + n * (2 * Real.pi) := by
+    have := congrArg Complex.im hn
+    simp at this
+    linarith
+  have hpi := Real.pi_pos
+  have hn0 : n = 0 := by
+    by_contra hne
+    rcases lt_or_gt_of_ne hne with hlt | hgt
+    · have : (n : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_of_lt hlt
+      nlinarith
+    · have : (1 : ℝ) ≤ n := by exact_mod_cast hgt
+      nlinarith
+  rw [hn0] at hre
+  simpa using hre
+
+theorem arg_exp_mul_of_mem {θ : ℝ} {w : ℂ} (hw : w ≠ 0) (h1 : -Real.pi < θ + arg w)
+    (h2 : θ + arg w ≤ Real.pi) : arg (exp (θ * I) * w) = θ + arg w := by
+  have hw' := norm_mul_exp_arg_mul_I w
+  have e : exp (θ * I) * w = (‖w‖ : ℂ) * exp (((θ + arg w : ℝ) : ℂ) * I) := by
+    conv_lhs => rw [← hw']
+    push_cast
+    rw [add_mul, exp_add]
+    ring
+  rw [e, arg_real_mul _ (norm_pos_iff.mpr hw), exp_mul_I, arg_cos_add_sin_mul_I ⟨h1, h2⟩]
+
 def unitCircleOf (z : ℂ) : Circle :=
   if h : z = 0 then 1 else
     ⟨z / (‖z‖ : ℂ), by

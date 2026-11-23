@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryWalls
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import Mathlib.Algebra.Order.Star.Real
@@ -157,15 +158,7 @@ theorem isOpen_wedgeSet {a : ℝ} (ha : a ≤ Real.pi) : IsOpen (wedgeSet a) := 
     ⟨hx.1, abs_lt.2 hx.2⟩
   exact Filter.mem_of_superset (hopen.mem_nhds ⟨hw.1, abs_lt.1 hw.2⟩) hsub
 
-theorem arg_exp_mul_of_mem {θ : ℝ} {w : ℂ} (hw : w ≠ 0) (h1 : -Real.pi < θ + arg w)
-    (h2 : θ + arg w ≤ Real.pi) : arg (exp (θ * I) * w) = θ + arg w := by
-  have hw' := norm_mul_exp_arg_mul_I w
-  have e : exp (θ * I) * w = (‖w‖ : ℂ) * exp (((θ + arg w : ℝ) : ℂ) * I) := by
-    conv_lhs => rw [← hw']
-    push_cast
-    rw [add_mul, exp_add]
-    ring
-  rw [e, arg_real_mul _ (norm_pos_iff.mpr hw), exp_mul_I, arg_cos_add_sin_mul_I ⟨h1, h2⟩]
+export Complex (arg_exp_mul_of_mem)
 
 section Rays
 

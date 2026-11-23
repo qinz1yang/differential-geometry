@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Analysis.Calculus.CircularArc
 public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 
@@ -19,23 +20,7 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem eq_of_exp_eq_of_mem {a b : ℝ} (h : exp ((a : ℂ) * I) = exp ((b : ℂ) * I))
-    (ha : 0 ≤ a ∧ a ≤ Real.pi) (hb : 0 ≤ b ∧ b ≤ Real.pi) : a = b := by
-  obtain ⟨n, hn⟩ := Complex.exp_eq_exp_iff_exists_int.1 h
-  have hre : a = b + n * (2 * Real.pi) := by
-    have := congrArg Complex.im hn
-    simp at this
-    linarith
-  have hpi := Real.pi_pos
-  have hn0 : n = 0 := by
-    by_contra hne
-    rcases lt_or_gt_of_ne hne with hlt | hgt
-    · have : (n : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_of_lt hlt
-      nlinarith
-    · have : (1 : ℝ) ≤ n := by exact_mod_cast hgt
-      nlinarith
-  rw [hn0] at hre
-  simpa using hre
+export Complex (eq_of_exp_eq_of_mem)
 
 theorem horoCurve_add {z : ℂ} (hz : 0 < z.im) (s u : ℝ) :
     horoCurve (horoCurve z s) u = horoCurve z (s + u) := by
