@@ -224,7 +224,6 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.UniformAxisCutoff
 public import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
 public import DifferentialGeometry.Analysis.Calculus.CutoffExtension
 public import DifferentialGeometry.Analysis.Calculus.CutoffIntegral
-public import DifferentialGeometry.Analysis.Calculus.CutoffPerturbation
 public import DifferentialGeometry.Analysis.Calculus.DefiningFunction
 public import DifferentialGeometry.Analysis.Calculus.Deriv.IsolatedZero
 public import DifferentialGeometry.Analysis.Calculus.Deriv.LocalSign
