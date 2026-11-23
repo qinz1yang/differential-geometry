@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativePieceNeighborhood
 
 @[expose] public section

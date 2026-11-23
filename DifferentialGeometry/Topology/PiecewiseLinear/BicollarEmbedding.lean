@@ -8,7 +8,9 @@ module
 public import DifferentialGeometry.Topology.BicollarNeighborhood
 public import DifferentialGeometry.Topology.OpenEmbeddingFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarManifold
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
 

@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralGraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcDerivedNeighborhood
 

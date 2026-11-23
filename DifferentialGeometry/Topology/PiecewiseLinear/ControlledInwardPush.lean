@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarInwardMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactEmbeddingApproximation

@@ -23751,7 +23751,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ChartBallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartBallGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartBigonRemoval
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartCellConjugation
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartComplexPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartCrossingConjugation
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartGlue
@@ -24925,6 +24924,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceConjugateEmbe
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceCrossingFrontiers
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceWithBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedralPieceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
@@ -24956,7 +24956,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.PieceParametrization
 public import DifferentialGeometry.Topology.PiecewiseLinear.PieceRestrict
 public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffine
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallFrontiers
