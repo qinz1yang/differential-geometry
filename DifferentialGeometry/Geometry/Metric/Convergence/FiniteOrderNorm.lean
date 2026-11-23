@@ -50,15 +50,6 @@ theorem metricCkENormOn_mono_set {K L : Set M} (hKL : K ⊆ L) (p : ℕ)
   apply mul_le_mul_right
   exact iSup_le fun x => iSup_le fun hx => le_iSup_of_le x (le_iSup_of_le (hKL hx) le_rfl)
 
-theorem metricCkENormOn_mono_order (K : Set M) {p q : ℕ} (hpq : p ≤ q)
-    (g₁ g₂ gRef : SmoothRiemannianMetric I M) :
-    metricCkENormOn (I := I) K p g₁ g₂ gRef ≤
-      metricCkENormOn (I := I) K q g₁ g₂ gRef := by
-  apply Finset.sum_le_sum_of_subset_of_nonneg
-  · exact Finset.range_mono (Nat.add_le_add_right hpq 1)
-  · intro _ _ _
-    exact zero_le
-
 theorem weighted_metricDerivNorm_le_metricCkENormOn
     (K : Set M) (p : ℕ) (g₁ g₂ gRef : SmoothRiemannianMetric I M)
     {a : ℕ} (ha : a ≤ p) {x : M} (hx : x ∈ K) :

@@ -139,7 +139,7 @@ theorem metricCkErrorOn_mono_order (Φ : PartialDiffeomorph I I M N ∞)
     (K : Set M) {p q : ℕ} (hpq : p ≤ q)
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric I N) :
     metricCkErrorOn Φ K p g h ≤ metricCkErrorOn Φ K q g h :=
-  CheegerGromovCompactness.metricCkENormOn_mono_order _ hpq _ _ _
+  (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (Nat.add_le_add_right hpq 1)) (fun _ _ _ => zero_le))
 
 theorem isMetricApproximationOn.epsilon_pos
     {Φ : PartialDiffeomorph I I M N ∞} {K : Set M} {p : ℕ} {ε : ℝ}
