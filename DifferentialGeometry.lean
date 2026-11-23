@@ -11461,7 +11461,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTrac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceStart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceExclusionOfNeckRadiusBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceRetainedHalfSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceSplit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadTransitionPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallBound
