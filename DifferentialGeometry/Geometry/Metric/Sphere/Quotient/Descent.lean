@@ -59,7 +59,6 @@ structure LocalSmoothSection (E : Type*) [NormedAddCommGroup E] [InnerProductSpa
   [baseT2 : T2Space baseNeighborhood]
   [sphereSigmaCompact : SigmaCompactSpace sphereNeighborhood]
   [sphereT2 : T2Space sphereNeighborhood]
-  [sphereBoundaryless : BoundarylessManifold (𝓡 n) sphereNeighborhood]
   localSection : baseNeighborhood ≃ₘ⟮𝓡 n, 𝓡 n⟯ sphereNeighborhood
   mem_baseNeighborhood : x ∈ baseNeighborhood
   proj_localSection : ∀ r : baseNeighborhood,
@@ -73,7 +72,6 @@ structure RoundSphereQuotient (E : Type uE) [NormedAddCommGroup E] [InnerProduct
   [mfld : IsManifold (𝓡 n) ∞ Q]
   [t2 : T2Space Q]
   [sigmaCompact : SigmaCompactSpace Q]
-  [boundaryless : BoundarylessManifold (𝓡 n) Q]
   Γ : Type uQ
   [grp : Group Γ]
   [finite : Finite Γ]
@@ -90,11 +88,11 @@ structure RoundSphereQuotient (E : Type uE) [NormedAddCommGroup E] [InnerProduct
 
 attribute [instance] RoundSphereQuotient.topos RoundSphereQuotient.charted RoundSphereQuotient.mfld
   RoundSphereQuotient.t2
-  RoundSphereQuotient.sigmaCompact RoundSphereQuotient.boundaryless RoundSphereQuotient.grp
+  RoundSphereQuotient.sigmaCompact RoundSphereQuotient.grp
   RoundSphereQuotient.finite
   LocalSmoothSection.baseSigmaCompact LocalSmoothSection.baseT2
   LocalSmoothSection.sphereSigmaCompact
-  LocalSmoothSection.sphereT2 LocalSmoothSection.sphereBoundaryless
+  LocalSmoothSection.sphereT2
 
 noncomputable def tangentOpenEquiv
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
