@@ -101,13 +101,6 @@ private theorem update_cons_last {s : ℕ} {x : M} (X : TangentSpace I x)
       rw [Function.update_of_ne hne, Function.update_of_ne hj, Fin.cons_succ]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-private theorem cons_last {s : ℕ} {x : M} (X : TangentSpace I x)
-    (tail : Fin (s + 1) -> TangentSpace I x) :
-    (Fin.cons X tail : Fin (s + 1 + 1) -> TangentSpace I x) (Fin.last (s + 1)) =
-      tail (Fin.last s) := by
-  rw [← Fin.succ_last, Fin.cons_succ]
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 private theorem cons2_vec3 {x : M} (X Y Z : TangentSpace I x)
     (v : Fin 2 -> TangentSpace I x) (h0 : v 0 = Y) (h1 : v 1 = Z) :
     (Fin.cons X v : Fin 3 -> TangentSpace I x) = vec3 (I := I) X Y Z := by
@@ -224,7 +217,7 @@ theorem nabla_reLower_eval (g₁ g₂ : SmoothRiemannianMetric I M) {s : ℕ}
     cons2_vec3 (I := I) X (basis j) (tail (Fin.last s))
       (fun a : Fin 2 => metricTraceInput (I := I) (basis i) (basis j) tail
         (reLowerPermutationWithTwoInputs s (Fin.natAdd (s + 1) a))) hg0 hg1,
-    update_cons_last (I := I) X tail (basis i), cons_last (I := I) X tail,
+    update_cons_last (I := I) X tail (basis i), Fin.cons_last,
     Fin.tail_cons, Fin.cons_zero]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
