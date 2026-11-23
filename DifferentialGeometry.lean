@@ -8212,7 +8212,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveE
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveFoot
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveSteps
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.RelativeShaveTopDimension
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SecondSlotDerivative
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.Separation
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
