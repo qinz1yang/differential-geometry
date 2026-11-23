@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.AffineReparam
+public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Defs
 
 @[expose] public section
 
@@ -31,19 +32,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
-
-def IsJacobiAt (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (J : ∀ t : ℝ, TangentSpace I (γ t)) (t : ℝ) : Prop :=
-  covDerivAlong (I := I) g γ
-      (fun s : ℝ => covDerivAlong (I := I) g γ J s) t
-    + (DifferentialGeometry.Geometry.Curvature.riemannOp
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g) (γ t))
-        (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)
-    = 0
-
-def IsJacobiAlong (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (J : ∀ t : ℝ, TangentSpace I (γ t)) : Prop :=
-  ∀ t : ℝ, IsJacobiAt (I := I) g γ J t
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 open DifferentialGeometry.Geometry.Connection (leviCivitaConnection) in
@@ -133,12 +121,6 @@ theorem jacobi_d2_eq
           (J t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t)
       = 0 at hJ
   linear_combination (norm := module) hJ
-
-def jacobiWronskian
-    (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
-    (J K : ∀ t : ℝ, TangentSpace I (γ t)) (t : ℝ) : ℝ :=
-  g.inner (γ t) (covDerivAlong (I := I) g γ J t) (K t) -
-    g.inner (γ t) (J t) (covDerivAlong (I := I) g γ K t)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 theorem wronskian_deriv_at
