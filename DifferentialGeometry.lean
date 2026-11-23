@@ -6156,6 +6156,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalMod
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModelReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.CollarSupportGeometry
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RegisterBinding
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RowConsequences
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
