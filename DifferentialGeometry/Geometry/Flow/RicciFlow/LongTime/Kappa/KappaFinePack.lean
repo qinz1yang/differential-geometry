@@ -169,23 +169,6 @@ def joinRequest (r₁ r₂ : ℝ × ℝ × ℕ × ℝ) : ℝ × ℝ × ℕ × �
 def k3Request (c : ℝ × ℝ × ℝ × ℕ) : ℝ × ℝ × ℕ × ℝ :=
   (c.2.1, c.2.2.1, c.2.2.2, c.1)
 
-theorem joinRequest_left (r₁ r₂ : ℝ × ℝ × ℕ × ℝ) :
-    (joinRequest r₁ r₂).1 ≤ r₁.1 ∧ r₁.2.1 ≤ (joinRequest r₁ r₂).2.1 ∧
-      r₁.2.2.1 ≤ (joinRequest r₁ r₂).2.2.1 ∧
-      (joinRequest r₁ r₂).2.2.2 ≤ r₁.2.2.2 :=
-  ⟨min_le_left _ _, le_max_left _ _, le_max_left _ _, min_le_left _ _⟩
-
-theorem joinRequest_right (r₁ r₂ : ℝ × ℝ × ℕ × ℝ) :
-    (joinRequest r₁ r₂).1 ≤ r₂.1 ∧ r₂.2.1 ≤ (joinRequest r₁ r₂).2.1 ∧
-      r₂.2.2.1 ≤ (joinRequest r₁ r₂).2.2.1 ∧
-      (joinRequest r₁ r₂).2.2.2 ≤ r₂.2.2.2 :=
-  ⟨min_le_right _ _, le_max_right _ _, le_max_right _ _, min_le_right _ _⟩
-
-theorem joinRequest_pos {r₁ r₂ : ℝ × ℝ × ℕ × ℝ} (h₁ : 0 < r₁.1 ∧ 0 < r₁.2.2.2)
-    (h₂ : 0 < r₂.1 ∧ 0 < r₂.2.2.2) :
-    0 < (joinRequest r₁ r₂).1 ∧ 0 < (joinRequest r₁ r₂).2.2.2 :=
-  ⟨lt_min h₁.1 h₂.1, lt_min h₁.2 h₂.2⟩
-
 theorem diagonalLargerBallAccuracy_eq {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g) (q : CutoffParameters)
