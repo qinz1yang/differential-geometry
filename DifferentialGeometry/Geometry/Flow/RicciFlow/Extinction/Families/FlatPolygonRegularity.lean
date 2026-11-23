@@ -162,13 +162,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
-omit [TopologicalSpace Q] in
-private theorem polygonVertex_period (γ : Surgery.Topology.Circle → Q) {N : ℕ}
-    (hN : 0 < N) : polygonVertex γ N (N : ℤ) = polygonVertex γ N 0 := by
-  have hNne : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
-  simp only [polygonVertex, Int.cast_natCast, div_self hNne, Int.cast_zero, zero_div]
-  exact congrArg γ (AddCircle.coe_period (p := (1 : ℝ)))
-
 theorem flatPolygon_apply_of_mem_Icc (g : SmoothRiemannianMetric I Q)
     (P : FlatteningProfile) {N : ℕ} (hN : 0 < N) (γ : Surgery.Topology.Circle → Q)
     (hseg : ∀ i : ℤ, 0 ≤ i → i < N → IsShortSegment g (polygonVertex γ N i)
@@ -208,7 +201,11 @@ theorem flatPolygon_apply_of_mem_Icc (g : SmoothRiemannianMetric I Q)
           polygonVertex γ N 0 := by
         simpa only [zero_add] using (hseg 0 (by omega) (by exact_mod_cast hN)).2.2.1
       rw [hzero, hiEq]
-      exact (polygonVertex_period γ hN).symm
+      have hper : polygonVertex γ N (N : ℤ) = polygonVertex γ N 0 := by
+        have hNne : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
+        simp only [polygonVertex, Int.cast_natCast, div_self hNne, Int.cast_zero, zero_div]
+        exact congrArg γ (AddCircle.coe_period (p := (1 : ℝ)))
+      exact hper.symm
   · exact flatPolygon_apply_of_mem_Ico g P N γ hN hi hiN ⟨hx.1, hx'⟩
 
 end DifferentialGeometry.RicciFlow.Extinction.Families
