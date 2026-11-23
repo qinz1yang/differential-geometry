@@ -16,12 +16,6 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Metric.Pullback
 universe u
 
-theorem inj_of_isInvertible {E₁ E₂ : Type*} [TopologicalSpace E₁] [AddCommMonoid E₁] [Module ℝ E₁]
-    [TopologicalSpace E₂] [AddCommMonoid E₂] [Module ℝ E₂] {f : E₁ →L[ℝ] E₂} (h : f.IsInvertible) :
-    Function.Injective f := by
-  obtain ⟨A, rfl⟩ := h
-  exact A.injective
-
 theorem mfderiv_injective_cutPieceMap_aux {M : ConnectedClosedOrientedManifold.{u} 3}
     (D : TorusDecomposition M) (i : Fin D.components.count)
     (x : D.components.piece i) :
@@ -35,7 +29,7 @@ theorem mfderiv_injective_cutPieceMap_aux {M : ConnectedClosedOrientedManifold.{
     isLocalDiffeomorph_subtype_val (I := D.carrier.model) (D.components.piece i)
   have hvalx : Function.Injective (mfderiv D.carrier.model D.carrier.model
       (Subtype.val : D.components.piece i → D.carrier.Carrier) x) :=
-    inj_of_isInvertible ((hval x).isInvertible_mfderiv hn)
+    (by obtain ⟨A, hA⟩ := (hval x).isInvertible_mfderiv hn; rw [← hA]; exact A.injective)
   have hq : MDifferentiableAt D.carrier.model (𝓡 3) D.boundary.quotientMap x.val :=
     (D.reconstructionAtlas.quotient_smooth x.val).mdifferentiableAt hn
   have hv : MDifferentiableAt D.carrier.model D.carrier.model
