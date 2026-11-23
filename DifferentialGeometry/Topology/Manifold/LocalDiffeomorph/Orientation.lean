@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleOrientationClosure
+public import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Module.Pi

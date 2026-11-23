@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardFactorOrientation
-public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleOrientationClosure
+public import DifferentialGeometry.Topology.Manifold.ProductOrientationCongruence
+public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleFactor
 
 @[expose] public section
 
