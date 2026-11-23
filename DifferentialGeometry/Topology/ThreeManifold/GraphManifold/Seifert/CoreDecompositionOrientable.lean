@@ -24,7 +24,7 @@ section OpensVal
 
 variable (N' : Opens (Ambient B))
 
-def opensValPartialDiffeomorph (z₀ : N') :
+private def opensValPartialDiffeomorph (z₀ : N') :
     PartialDiffeomorph 𝓘(ℝ, E2) (SurfaceModel.model B.kind) N' B.Carrier ∞ where
   toFun := opensVal N'
   invFun := opensInv N' z₀
@@ -39,13 +39,13 @@ def opensValPartialDiffeomorph (z₀ : N') :
   contMDiffOn_toFun := (contMDiff_opensVal N').contMDiffOn
   contMDiffOn_invFun := contMDiffOn_opensInv N' z₀
 
-theorem isLocalDiffeomorphAt_opensVal (z : N') :
+private theorem isLocalDiffeomorphAt_opensVal (z : N') :
     IsLocalDiffeomorphAt 𝓘(ℝ, E2) (SurfaceModel.model B.kind) ∞ (opensVal N') z :=
   (opensValPartialDiffeomorph N' z).isLocalDiffeomorphAt _ _ _ (mem_univ z)
 
 end OpensVal
 
-abbrev mobiusSlabAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℝ × ℝ) 2 (slabSet mobiusHeight 0 2) :=
+private abbrev mobiusSlabAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℝ × ℝ) 2 (slabSet mobiusHeight 0 2) :=
   slabAtlas DifferentialGeometry.Analysis.finrank_real_prod_real contMDiff_mobiusHeight zero_lt_two
     mobiusHeight_regular_endpoints
 
@@ -60,14 +60,14 @@ variable {f : B.Carrier → ℝ} {a b : ℝ}
   (hreg : ∀ y, f y = a ∨ f y = b → mfderiv (SurfaceModel.model B.kind) 𝓘(ℝ, ℝ) f y ≠ 0)
   (x₀ : Ambient B)
 
-theorem mem_interior_slabSet_of_mem_Ioo {N : Type*} [TopologicalSpace N] {g : N → ℝ}
+private theorem mem_interior_slabSet_of_mem_Ioo {N : Type*} [TopologicalSpace N] {g : N → ℝ}
     (hg : Continuous g) {c d : ℝ} (hcd : c ≤ d) {z : N} (hz : g z ∈ Ioo c d) :
     z ∈ interior (slabSet g c d) := by
   refine interior_mono ?_ ((isOpen_Ioo.preimage hg).mem_nhds hz |> mem_interior_iff_mem_nhds.mpr)
   intro w hw
   exact (mem_slabSet_iff hcd w).mpr (Ioo_subset_Icc_self hw)
 
-theorem false_of_mobius_slab
+private theorem false_of_mobius_slab
     (o : ManifoldOrientation (SurfaceModel.model B.kind) B.Carrier 2)
     (e : letI := (pieceAtlas hf hab hreg x₀).toChartedSpace
       letI := mobiusSlabAtlas.toChartedSpace

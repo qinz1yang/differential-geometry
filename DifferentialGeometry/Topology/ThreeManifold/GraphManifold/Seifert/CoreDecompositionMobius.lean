@@ -169,7 +169,7 @@ variable {D} {i : Fin D.m} {x₀ : Ambient B} (lc : LevelCircles D i x₀)
 
 def gam (l : Fin lc.k) (t : Circle) : B.Carrier := opensVal _ (lc.γ l t).val
 
-theorem continuous_gam (l : Fin lc.k) : Continuous (lc.gam l) :=
+private theorem continuous_gam (l : Fin lc.k) : Continuous (lc.gam l) :=
   (isOpenEmbedding_opensVal _).continuous.comp (continuous_subtype_val.comp (lc.continuous_γ l))
 
 theorem disjoint_range_gam {l l' : Fin lc.k} (hll : l ≠ l') :
@@ -269,24 +269,19 @@ def SlabPiece.levelCircles {i : Fin D.m} {x₀ : Ambient B}
     obtain ⟨l, t, h⟩ := exists_pieceGamma_of_level D i sp w hw
     exact ⟨l, t, Subtype.ext ((isOpenEmbedding_opensVal _).injective h)⟩
 
-theorem SlabPiece.levelCircles_gam {i : Fin D.m} {x₀ : Ambient B}
-    {hx₀ : x₀ ∈ slabSet (ambientFun D.f) (D.level i.castSucc) (D.level i.succ)}
-    (sp : SlabPiece D i hx₀) (l : Fin sp.k) (t : Circle) :
-    sp.levelCircles.gam l t = pieceGamma D i sp l t := rfl
-
 end Circles
 
 section KCircles
 
 def kRadius (l : Fin 2) : ℝ := if l.val = 1 then Real.sqrt 3 else 1
 
-theorem kRadius_pos (l : Fin 2) : 0 < kRadius l := by
+private theorem kRadius_pos (l : Fin 2) : 0 < kRadius l := by
   unfold kRadius
   split_ifs
   · exact Real.sqrt_pos.mpr (by norm_num)
   · norm_num
 
-theorem kRadius_sq (l : Fin 2) : kRadius l ^ 2 = if l.val = 1 then 3 else 1 := by
+private theorem kRadius_sq (l : Fin 2) : kRadius l ^ 2 = if l.val = 1 then 3 else 1 := by
   unfold kRadius
   split_ifs
   · exact Real.sq_sqrt (by norm_num)
@@ -303,7 +298,7 @@ def kCircle (l : Fin 2) (t : Circle) : slabSet mobiusHeight 0 2 :=
     rw [mem_mobiusSlab_iff, mobiusHeight_kCircle]
     split_ifs <;> norm_num⟩
 
-theorem norm_mobiusPole : ‖mobiusPole‖ = Real.sqrt 2 := by
+private theorem norm_mobiusPole : ‖mobiusPole‖ = Real.sqrt 2 := by
   rw [mobiusPole, norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg 2),
     Complex.norm_I, mul_one]
 
@@ -413,7 +408,7 @@ variable (D : BaseMorseData B)
 abbrev compSet (i : Fin D.m) (x₀ : Ambient B) : Set (slabOpens D i x₀) :=
   slabSet (pieceFun D.f (slabOpens D i x₀)) (D.level i.castSucc) (D.level i.succ)
 
-def pieceToCorePD (i : Fin D.m) (x₀ : Ambient B) (z₀ : compSet D i x₀) :
+private def pieceToCorePD (i : Fin D.m) (x₀ : Ambient B) (z₀ : compSet D i x₀) :
     letI := (shiftAtlas (pieceAtlas D.smooth (level_castSucc_lt_succ D i) (slab_regular D i)
       x₀)).toChartedSpace
     PartialDiffeomorph (𝓡∂ 2) (𝓡∂ 2) (compSet D i x₀) D.core.Carrier ∞ :=
@@ -510,25 +505,13 @@ def coreToSurfacePartialDiffeomorph {M E'' H'' : Type*} [NormedAddCommGroup E'']
       rintro z ⟨y, hy, rfl⟩
       exact hpos y hy }
 
-theorem coreToSurfacePartialDiffeomorph_apply {M E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-    [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''} [TopologicalSpace M]
-    [ChartedSpace H'' M] (c : PartialDiffeomorph I'' (𝓡∂ 2) M D.core.Carrier ∞)
-    (hpos : ∀ y ∈ c.target, D.level 0 < D.f y.val) (y₀ : D.core.Carrier) (q : M) :
-    coreToSurfacePartialDiffeomorph D c hpos y₀ q = (c q).val := rfl
-
-theorem coreToSurfacePartialDiffeomorph_source {M E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E'']
-    [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E'' H''} [TopologicalSpace M]
-    [ChartedSpace H'' M] (c : PartialDiffeomorph I'' (𝓡∂ 2) M D.core.Carrier ∞)
-    (hpos : ∀ y ∈ c.target, D.level 0 < D.f y.val) (y₀ : D.core.Carrier) :
-    (coreToSurfacePartialDiffeomorph D c hpos y₀).source = c.source := rfl
-
 end CompMaps
 
 section HalfHyps
 
 variable (D : BaseMorseData B)
 
-theorem halfCollar_hyps (i : Fin D.m) (x₀ : Ambient B)
+private theorem halfCollar_hyps (i : Fin D.m) (x₀ : Ambient B)
     {c : PartialDiffeomorph ((𝓡 1).prod 𝓘(ℝ, ℝ)) (SurfaceModel.model B.kind) (Circle × ℝ)
       B.Carrier ∞} (hcs : c.source = {p | -1 < p.2 ∧ p.2 < 1}) {κ'' : ℝ} (hκ'' : 0 < κ'')
     {L : ℝ} (hcf : ∀ t s, -1 < s → s < 1 → D.f (c (t, s)) = L + κ'' * s) {ε : ℝ}
@@ -565,7 +548,7 @@ variable {Y Z : Type*} [TopologicalSpace Y] [ChartedSpace (EuclideanHalfSpace 2)
   [IsManifold (𝓡∂ 2) ∞ Z]
 
 omit [IsManifold (𝓡∂ 2) ∞ Y] in
-theorem isSmoothEmbedding_comp_of_localDiffeo {S' : CompactSurface.{u}}
+private theorem isSmoothEmbedding_comp_of_localDiffeo {S' : CompactSurface.{u}}
     (hS : S'.kind = .withBoundary) (ι₀ : S'.Carrier → Y)
     (hι₀ : Manifold.IsSmoothEmbedding (SurfaceModel.model S'.kind) (𝓡∂ 2) ∞ ι₀)
     (G : Y → Z) (hG : Manifold.IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 2) ∞ G)
