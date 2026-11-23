@@ -33,11 +33,10 @@ theorem requestCofinal_cofinal (j : ℕ) (cap : ℝ) :
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem budgetChoice_cofinal (Cdist : ℝ≥0) (cMax Dstar εReserve : ℝ) (j : ℕ) :
-    ∀ X : BlockState pBase C P g j, Inv Cdist cMax Dstar εReserve X →
-      ∀ ℓ : BlockLookahead X, LookaheadReady Cdist cMax Dstar εReserve X ℓ →
-        ∃ req : BlockRequest, RequestReady X req ∧ RequestCofinal j req := by
-  intro X _ _ _
+theorem budgetChoice_cofinal (j : ℕ) :
+    ∀ X : BlockState pBase C P g j,
+      ∃ req : BlockRequest, RequestReady X req ∧ RequestCofinal j req := by
+  intro X
   have hδ : 0 < X.parameters.delta (preparedSpatialHorizon j) :=
     X.parameters.delta_pos _ (blockActivation_mem j).1
   have hj2 : (0 : ℝ) < 1 / ((j : ℝ) + 2) := by positivity
