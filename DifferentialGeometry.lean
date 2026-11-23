@@ -3029,9 +3029,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.InvariantInterval
 public import DifferentialGeometry.Analysis.ODE.Flow.IsotopyGenerator
 public import DifferentialGeometry.Analysis.ODE.Flow.LevelTransport
 public import DifferentialGeometry.Analysis.ODE.Flow.LimitSet
-public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Continuity
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
-public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Inhomogeneous
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Sign
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
