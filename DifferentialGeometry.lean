@@ -3634,7 +3634,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Te
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TerminalPositivity
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TravelingBallComparison
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemRank.Interior
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.SystemSource
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Barrier.Basic
