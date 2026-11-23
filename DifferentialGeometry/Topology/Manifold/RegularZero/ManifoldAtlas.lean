@@ -127,18 +127,6 @@ def manifoldFiberChart (t : M → F) (Φ : PartialDiffeomorph I 𝓘(ℝ, F × P
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I m M]
   [FiniteDimensional ℝ F] in
-theorem manifoldFiberChart_symm_apply (t : M → F)
-    (Φ : PartialDiffeomorph I 𝓘(ℝ, F × P) M (F × P) m)
-    (hΦ : ∀ x ∈ Φ.source, (Φ x).1 = t x) (a : {x : M // t x = 0})
-    {z : P} (hz : z ∈ (manifoldFiberChart t Φ hΦ a).target) :
-    ((manifoldFiberChart t Φ hΦ a).symm z).val = Φ.symm (0, z) := by
-  classical
-  change ((if hz' : (0, z) ∈ Φ.target then ⟨Φ.symm (0, z), _⟩ else a) :
-    {x : M // t x = 0}).val = _
-  rw [dite_eq_left (show (0, z) ∈ Φ.target from hz)]
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I m M]
-  [FiniteDimensional ℝ F] in
 theorem contMDiffOn_manifoldFiberChart_symm (t : M → F)
     (Φ : PartialDiffeomorph I 𝓘(ℝ, F × P) M (F × P) m)
     (hΦ : ∀ x ∈ Φ.source, (Φ x).1 = t x) (a : {x : M // t x = 0}) :
@@ -147,7 +135,11 @@ theorem contMDiffOn_manifoldFiberChart_symm (t : M → F)
   apply (Φ.symm.contMDiffOn.comp
     (contDiff_const.prodMk contDiff_id).contMDiff.contMDiffOn (fun z hz => hz)).congr
   intro z hz
-  exact manifoldFiberChart_symm_apply t Φ hΦ a hz
+  classical
+  change ((if hz' : (0, z) ∈ Φ.target then ⟨Φ.symm (0, z), _⟩ else a) :
+    {x // t x = 0}).val = _
+  rw [dite_eq_left (show (0, z) ∈ Φ.target from hz)]
+  rfl
 
 end NativeSlice
 
