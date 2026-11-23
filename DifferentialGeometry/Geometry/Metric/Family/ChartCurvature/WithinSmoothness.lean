@@ -24,12 +24,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem partialDeriv_eq_fderivWithin_of_isOpen {U : Set E} (hU : IsOpen U) (u : E → ℝ)
-    (q : Fin (Module.finrank ℝ E)) {y : E} (hy : y ∈ U) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q u y = fderivWithin ℝ u U y ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q) := by
-  rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv, fderivWithin_of_isOpen hU hy]
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem partialDeriv_joint_contDiffWithinAt
     (Ψ : ℝ → E → ℝ) (q : Fin (Module.finrank ℝ E))
     {S : Set ℝ} {U : Set E} (hU : IsOpen U) {s₀ : ℝ} {y₀ : E}
@@ -54,8 +48,9 @@ theorem partialDeriv_joint_contDiffWithinAt
   have hk : ContDiffWithinAt ℝ ∞ (fun _ : ℝ × E => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) q) (S ×ˢ U) (s₀, y₀) :=
     contDiffWithinAt_const
   have hfd := hf.fderivWithin_apply hg hk hU.uniqueDiffOn (le_refl _) hmem hst
-  exact hfd.congr (fun p hp => partialDeriv_eq_fderivWithin_of_isOpen hU _ q hp.2)
-    (partialDeriv_eq_fderivWithin_of_isOpen hU _ q hy)
+  exact hfd.congr (fun p hp => by
+      rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv, fderivWithin_of_isOpen hU hp.2])
+    (by rw [DifferentialGeometry.Tensor.Coordinates.partialDeriv, fderivWithin_of_isOpen hU hy])
 
 section GenTower
 
