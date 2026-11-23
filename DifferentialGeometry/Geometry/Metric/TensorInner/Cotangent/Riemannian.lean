@@ -84,23 +84,18 @@ theorem cotangentToDualLinear_injective {x : M} :
   have h0 := congrArg (fun L : Module.Dual Real (TangentSpace I x) => L (v 0)) h
   simpa [cotangentToDualLinear, cotangentToDual_apply, hv] using h0
 
-noncomputable def tangentDualToCLM {x : M}
-    (α : Module.Dual Real (TangentSpace I x)) : TangentSpace I x →L[Real] Real :=
-  LinearMap.toContinuousLinearMap α
-
 def dualToCotangent {x : M} (α : Module.Dual Real (TangentSpace I x)) :
     Tensor0SSpace 1 I x :=
   Tensor0SSpace.ofModel (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     ((continuousMultilinearCurryFin1 Real (TangentSpace I x) Real).symm
-      (tangentDualToCLM (I := I) α))
+      (LinearMap.toContinuousLinearMap α))
 
 @[simp] theorem dualToCotangent_apply {x : M}
     (α : Module.Dual Real (TangentSpace I x)) (X : TangentSpace I x) :
     dualToCotangent (I := I) α (fun _ : Fin 1 => X) = α X := by
   change
     ((continuousMultilinearCurryFin1 Real (TangentSpace I x) Real).symm
-        (tangentDualToCLM (I := I) α)) (fun _ : Fin 1 => X) = α X
-  unfold tangentDualToCLM
+        (LinearMap.toContinuousLinearMap α)) (fun _ : Fin 1 => X) = α X
   rfl
 
 @[simp] theorem cotangentToDual_dualToCotangent {x : M}
