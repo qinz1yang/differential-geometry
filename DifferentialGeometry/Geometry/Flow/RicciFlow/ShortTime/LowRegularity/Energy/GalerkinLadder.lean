@@ -79,7 +79,7 @@ theorem exists_galerkin_approximation_energy_five_bound
   have hsol := hlo.toIsLowRegularitySolutionAt
   obtain ⟨fseq, _hconv, hmode, hpack⟩ :=
     exists_galerkin_projected_forcing_sequence_with_mode_convergence (I := I) (M := M) g₀ hT hT1 fLo hsol
-  obtain ⟨A, B, hgate, hA3, hB3, ε, hε, hbudget⟩ := hlo.exists_absorption_constants_and_margin
+  obtain ⟨A, B, hgate, hA3, hB3, ε, hε, hbudget⟩ := And.right (And.right hlo)
   have hstate : 0 ≤ lowRegularityStateRadius Ctop B1 ρ P :=
     (lowRegularityStateRadius_pos hsol.top_nonneg hsol.slope_nonneg hsol.outer_pos hsol.realize_pos).le
   have hdom3 := energyLadder_absorption_coefficient_le hA3 hB3 hsol.threshold_nonneg hstate
@@ -95,7 +95,7 @@ theorem exists_galerkin_approximation_energy_five_bound
     hsol.metric_realization hsol.smoothCore_continuous hsol.remainder_lipschitz fseq (fun N => (hpack N).2.1)
     (fun N => (hpack N).2.2.1) (Bd := ((1 + T) *
       (lowRegularityStateRadius Ctop B1 ρ P / 4)) ^ 2) hL2H3
-    hlo.toHasGalerkinEnergyThreeBound hε habs3
+    (And.left (And.right hlo)) hε habs3
   let R3 : ℝ := Real.sqrt (max Φ3 0)
   have hR3 : 0 ≤ R3 := by dsimp only [R3]; positivity
   have hE3cap : ∀ N : ℕ, ∀ t ∈ Set.Icc (0 : ℝ) T,

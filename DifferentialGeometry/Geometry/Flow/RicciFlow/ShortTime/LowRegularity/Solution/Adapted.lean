@@ -65,30 +65,6 @@ theorem IsAdaptedLowRegularitySolution.toIsLowRegularitySolution {g₀ : SmoothR
     IsLowRegularitySolution (I := I) (M := M) g₀ hT fLo :=
   h.toIsLowRegularitySolutionAt.toIsLowRegularitySolution
 
-theorem IsAdaptedLowRegularitySolution.toHasGalerkinEnergyThreeBound {g₀ : SmoothRiemannianMetric I M}
-    {δ Ctop B0 B1 D ρ P T Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ}
-    {hT : 0 < T} {hT1 : T ≤ 1}
-    {fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
-    (h : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
-      (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g₀ hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
-    HasGalerkinEnergyThreeBound (I := I) (M := M) g₀ Ctop₂ Kr2 Kr1 Kcap :=
-  h.2.1
-
-theorem IsAdaptedLowRegularitySolution.exists_absorption_constants_and_margin {g₀ : SmoothRiemannianMetric I M}
-    {δ Ctop B0 B1 D ρ P T Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ}
-    {hT : 0 < T} {hT1 : T ≤ 1}
-    {fLo : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T}
-    (h : IsAdaptedLowRegularitySolution (I := I) (M := M) (δ := δ) (Ctop := Ctop)
-      (B0 := B0) (B1 := B1) (D := D) (ρ := ρ) (P := P)
-      g₀ hT hT1 fLo Rcap Ctop₂ Kr2 Kr1 Kcap) :
-    ∃ A B : ℝ, HasEnergyLadderAbsorptionConstants (I := I) (M := M) g₀ A B ∧
-      Ctop₂ * Kcap ≤ A ∧ Kr2 + Kr1 ≤ B ∧
-      ∃ ε : ℝ, 0 < ε ∧
-        A * (δ / (1 - δ) ^ 2) +
-          B * lowRegularityStateRadius Ctop B1 ρ P + ε < 1 :=
-  h.2.2
-
 theorem IsAdaptedLowRegularitySolution.absorb {g₀ : SmoothRiemannianMetric I M}
     {δ Ctop B0 B1 D ρ P T Rcap Ctop₂ Kr2 Kr1 Kcap : ℝ}
     {hT : 0 < T} {hT1 : T ≤ 1}
@@ -101,7 +77,7 @@ theorem IsAdaptedLowRegularitySolution.absorb {g₀ : SmoothRiemannianMetric I M
           Kr2 * lowRegularityStateRadius Ctop B1 ρ P +
           Kr1 * lowRegularityStateRadius Ctop B1 ρ P + ε < 1 :=
   by
-    obtain ⟨A, B, _hgate, hA, hB, ε, hε, hbudget⟩ := h.exists_absorption_constants_and_margin
+    obtain ⟨A, B, _hgate, hA, hB, ε, hε, hbudget⟩ := And.right (And.right h)
     have hR : 0 ≤ lowRegularityStateRadius Ctop B1 ρ P :=
       (lowRegularityStateRadius_pos h.1.top_nonneg h.1.slope_nonneg h.1.outer_pos h.1.realize_pos).le
     have hdom := energyLadder_absorption_coefficient_le hA hB h.1.threshold_nonneg hR

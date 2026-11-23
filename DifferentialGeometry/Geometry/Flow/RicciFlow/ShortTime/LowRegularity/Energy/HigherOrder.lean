@@ -367,7 +367,7 @@ theorem exists_galerkin_approximation_with_uniform_all_order_energy_bounds
   have hsol := hlo.toIsLowRegularitySolutionAt
   obtain ⟨fseq, hpath⟩ := exists_galerkin_approximation_energy_five_bound (I := I) (M := M)
     g₀ hT hT1 fLo hlo
-  obtain ⟨A, B, hgate, _hA3, _hB3, ε, hε, hbudget⟩ := hlo.exists_absorption_constants_and_margin
+  obtain ⟨A, B, hgate, _hA3, _hB3, ε, hε, hbudget⟩ := And.right (And.right hlo)
   obtain ⟨κ, hhm, hκA⟩ := hgate.2.2.2.2.2
   have hrate : 0 ≤ δ / (1 - δ) ^ 2 :=
     div_nonneg hsol.threshold_nonneg (sq_nonneg _)

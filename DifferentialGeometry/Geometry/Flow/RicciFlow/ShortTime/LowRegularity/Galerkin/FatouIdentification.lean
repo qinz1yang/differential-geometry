@@ -531,7 +531,7 @@ theorem exists_fatou_galerkin_approximation_energy_three_bound
     hsol.smoothCore_continuous hsol.remainder_lipschitz fseq (fun N => (hpack N).2.1)
     (fun N => (hpack N).2.2.1) (Bd := ((1 + T) *
       (lowRegularityStateRadius Ctop B1 ρ P / 4)) ^ 2) (fun N => ?_)
-    hlo.toHasGalerkinEnergyThreeBound hε habs
+    (And.left (And.right hlo)) hε habs
   exact galerkin_energy_three_integral_bound (I := I) (M := M) g₀ hT N fseq _ ((hpack N).2.2.1)
     ((hpack N).2.2.2.2.2)
 
