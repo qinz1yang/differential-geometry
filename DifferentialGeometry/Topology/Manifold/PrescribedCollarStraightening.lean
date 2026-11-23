@@ -60,18 +60,6 @@ namespace DifferentialGeometry.Topology.Collar
 def halfLineBump : ContDiffBump (1 / 2 : ℝ) :=
   ⟨1 / 8, 1 / 4, by norm_num1, by norm_num1⟩
 
-private theorem halfLineBump_eq_zero_of_dist {x : ℝ} (hx : 1 / 4 ≤ |x - 1 / 2|) :
-    halfLineBump x = 0 := by
-  apply halfLineBump.zero_of_le_dist
-  rw [Real.dist_eq]
-  exact hx
-
-private theorem halfLineBump_eq_one_of_dist {x : ℝ} (hx : |x - 1 / 2| ≤ 1 / 8) :
-    halfLineBump x = 1 := by
-  apply halfLineBump.one_of_mem_closedBall
-  rw [Metric.mem_closedBall, Real.dist_eq]
-  exact hx
-
 def prescribedField (ε : ℝ) : ℝ → ℝ := fun x => halfLineBump (x / ε)
 
 private theorem prescribedField_contDiff (ε : ℝ) : ContDiff ℝ ∞ (prescribedField ε) :=
@@ -79,7 +67,8 @@ private theorem prescribedField_contDiff (ε : ℝ) : ContDiff ℝ ∞ (prescrib
 
 private theorem prescribedField_eq_zero_of_le {ε x : ℝ} (hε : 0 < ε) (hx : x ≤ ε / 4) :
     prescribedField ε x = 0 := by
-  apply halfLineBump_eq_zero_of_dist
+  apply halfLineBump.zero_of_le_dist
+  change 1 / 4 ≤ |x / ε - 1 / 2|
   have h1 : x / ε ≤ 1 / 4 := by
     rw [div_le_iff₀ hε]
     calc x ≤ ε / 4 := hx
@@ -91,7 +80,8 @@ private theorem prescribedField_eq_zero_of_le {ε x : ℝ} (hε : 0 < ε) (hx : 
 
 private theorem prescribedField_eq_zero_of_ge {ε x : ℝ} (hε : 0 < ε) (hx : 3 * ε / 4 ≤ x) :
     prescribedField ε x = 0 := by
-  apply halfLineBump_eq_zero_of_dist
+  apply halfLineBump.zero_of_le_dist
+  change 1 / 4 ≤ |x / ε - 1 / 2|
   have h1 : (3 : ℝ) / 4 ≤ x / ε := by
     rw [le_div_iff₀ hε]
     calc 3 / 4 * ε = 3 * ε / 4 := by
@@ -104,7 +94,8 @@ private theorem prescribedField_eq_zero_of_ge {ε x : ℝ} (hε : 0 < ε) (hx : 
 
 private theorem prescribedField_eq_one {ε x : ℝ} (hε : 0 < ε) (hx : |x - ε / 2| ≤ ε / 8) :
     prescribedField ε x = 1 := by
-  apply halfLineBump_eq_one_of_dist
+  apply halfLineBump.one_of_mem_closedBall
+  change |x / ε - 1 / 2| ≤ 1 / 8
   have hsub : x / ε - 1 / 2 = (x - ε / 2) / ε := by
     rw [eq_div_iff (ne_of_gt hε), sub_mul, div_mul_cancel₀ x (ne_of_gt hε), one_div,
       mul_comm, div_eq_mul_inv]
