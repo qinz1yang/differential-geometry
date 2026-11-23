@@ -66,11 +66,6 @@ theorem parabolicToProduct_apply (t : Real) (x : X) :
     parabolicToProduct (parabolicPoint t x) = (t, x) := by
   rfl
 
-theorem one_le_parabolicTimeSlabLipschitzConst (a b : Real) :
-    1 ≤ parabolicTimeSlabLipschitzConst a b := by
-  change (1 : Real) ≤ max 1 (Real.sqrt (b - a))
-  exact le_max_left _ _
-
 theorem sqrt_sub_le_parabolicTimeSlabLipschitzConst (a b : Real) :
     Real.sqrt (b - a) ≤ parabolicTimeSlabLipschitzConst a b := by
   change Real.sqrt (b - a) ≤ max 1 (Real.sqrt (b - a))
@@ -189,7 +184,7 @@ theorem lipschitzOnWith_parabolicToProduct_Icc
       _ ≤ (parabolicTimeSlabLipschitzConst a b : Real) *
           max z (dist p.space q.space) :=
         mul_le_mul_of_nonneg_right
-          (by exact_mod_cast one_le_parabolicTimeSlabLipschitzConst a b)
+          (by change (1 : Real) ≤ max 1 (Real.sqrt (b - a)); exact le_max_left _ _)
           (hz_nonneg.trans (le_max_left _ _))
 
 theorem holderWith_restrict_comp_parabolicMap

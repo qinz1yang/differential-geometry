@@ -46,11 +46,6 @@ theorem mixedHorizon_pos {L2 L1 : NNReal}
   refine lt_min one_pos (sq_pos_of_pos ?_)
   exact div_pos (by linarith) (by positivity)
 
-theorem mixedHorizon_le_one (L2 L1 : NNReal) :
-    mixedHorizon L2 L1 ≤ 1 := by
-  rw [mixedHorizon]
-  exact min_le_left _ _
-
 theorem mixedHorizon_small {L2 L1 : NNReal}
     (hL2 : 2 * (L2 : Real) < 1) {T : Real}
     (hTL : T ≤ mixedHorizon L2 L1) :
@@ -60,7 +55,7 @@ theorem mixedHorizon_small {L2 L1 : NNReal}
   have hgap : 0 < gap := by dsimp [gap]; linarith
   have hq : 0 < q := div_pos hgap (by positivity)
   have hT1 : T ≤ 1 :=
-    hTL.trans (mixedHorizon_le_one L2 L1)
+    hTL.trans (by rw [mixedHorizon]; exact min_le_left _ _)
   have hTq : T ≤ q ^ 2 := by
     exact hTL.trans (by
       rw [mixedHorizon]

@@ -55,9 +55,6 @@ private theorem strictSuperlevelRamp_nonneg (n : ℕ) (r : ℝ) :
     0 ≤ strictSuperlevelRamp n r := by
   exact le_min zero_le_one (mul_nonneg (Nat.cast_nonneg _) (le_max_right _ _))
 
-private theorem strictSuperlevelRamp_le_one (n : ℕ) (r : ℝ) :
-    strictSuperlevelRamp n r ≤ 1 := min_le_left _ _
-
 private theorem tendsto_strictSuperlevelRamp (r : ℝ) :
     Tendsto (fun n => strictSuperlevelRamp n r) atTop
       (𝓝 ({x : ℝ | 0 < x}.indicator (fun _ => (1 : ℝ)) r)) := by

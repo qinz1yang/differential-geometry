@@ -123,11 +123,8 @@ private def paramScale (n : ℕ) : ℝ :=
   max 1 ((4:ℝ) ^ n * Classical.choose (borelBumpMono_deriv_bound n) *
     (1 + Classical.choose (param_coeff_deriv_bound (a n) (ha n) (hsupp n) n)))
 
-private theorem one_le_paramScale (n : ℕ) : 1 ≤ paramScale a ha hsupp n :=
-  le_max_left _ _
-
 private theorem paramScale_pos (n : ℕ) : 0 < paramScale a ha hsupp n :=
-  lt_of_lt_of_le one_pos (one_le_paramScale a ha hsupp n)
+  lt_of_lt_of_le one_pos (le_max_left _ _)
 
 private def paramTerm (n : ℕ) (p : ℝ × E) : F :=
   ((paramScale a ha hsupp n)⁻¹ ^ n * borelBumpMono n (paramScale a ha hsupp n * p.1)) • a n p.2
@@ -200,7 +197,7 @@ private theorem paramScalar_iteratedDeriv_bound {n i : ℕ} (hin : i < n) (t : �
   rw [← hGdef] at hGspec
   obtain ⟨hGnn, hGbound⟩ := hGspec
   set L : ℝ := paramScale a ha hsupp n with hLdef
-  have hL1 : 1 ≤ L := one_le_paramScale a ha hsupp n
+  have hL1 : 1 ≤ L := by rw [hLdef]; exact le_max_left _ _
   have hL0 : 0 < L := paramScale_pos a ha hsupp n
   rw [paramScalar_iteratedDeriv]
   have hD : ‖iteratedDeriv i (borelBumpMono n) (L * t)‖ ≤ G := hGbound i (le_of_lt hin) (L * t)
