@@ -521,7 +521,7 @@ theorem incoming_window_control_step_of_prefix_tube
   intro t ht y
   exact ⟨(hFcurv t ht y).1, (hFcurv t ht y).2.trans hCresetState⟩
 
-private def preparedIncomingControlTube_C11SP
+private def preparedIncomingControlTube
     (Θ T : ℝ) (C : ℝ≥0) (P Creset Cbirth : ℝ) : Prop :=
       ∀ {E : Type uE} {H₀ : Type uH} [NormedAddCommGroup E] [NormedSpace ℝ E]
         [FiniteDimensional ℝ E] [Fact (Module.finrank ℝ E = 3)]
@@ -573,10 +573,10 @@ private def preparedIncomingControlTube_C11SP
       incomingWindowControl H first last hle s G L D q hq
         (w.restrictWindow hD hDD).windowMetric (Jbig ∘ inc) z x P Creset ε η N
 
-private theorem prepared_incoming_control_mono_tube_C11SP
+private theorem prepared_incoming_control_mono_tube
     {Θ T U P Creset Cbirth : ℝ} {C : ℝ≥0} (hTU : T ≤ U)
-    (h : preparedIncomingControlTube_C11SP.{u, uE, uH, uM} Θ U C P Creset Cbirth) :
-    preparedIncomingControlTube_C11SP.{u, uE, uH, uM} Θ T C P Creset Cbirth := by
+    (h : preparedIncomingControlTube.{u, uE, uH, uM} Θ U C P Creset Cbirth) :
+    preparedIncomingControlTube.{u, uE, uH, uM} Θ T C P Creset Cbirth := by
   intro E H₀ _ _ _ _ _ I _ D ε η hD hε hη N
   obtain ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, h⟩ := h (I := I) D ε η hD hε hη N
   refine ⟨R, hDR, m₀, hm₀, ζ₀, δ₀, hζ₀, hζhalf, hδ₀, ?_⟩
@@ -587,10 +587,10 @@ private theorem prepared_incoming_control_mono_tube_C11SP
     parameters records hfixed hlower hdelta W hW htube hderiv hfinal
     (htime.trans (min_le_min_left _ hTU)) z x Atrace hanchor
 
-private theorem exists_prepared_incoming_window_control_tube_C11SP
+private theorem exists_prepared_incoming_window_control_tube
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
     ∃ P Creset Cbirth : ℝ, 0 < P ∧ 0 < Creset ∧ 0 < Cbirth ∧ ∀ C : ℝ≥0,
-      preparedIncomingControlTube_C11SP.{u, uE, uH, uM} Θ Θ C P Creset Cbirth := by
+      preparedIncomingControlTube.{u, uE, uH, uM} Θ Θ C P Creset Cbirth := by
   obtain ⟨P, Creset, hP, hCreset, hreset⟩ :=
     StandardCap.exists_uniform_standard_cap_restriction_of_curvature_bound Θ hΘ hΘ1
   obtain ⟨Cbirth, hCbirth, hscalarBirth⟩ :=
@@ -600,7 +600,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
   refine ⟨P, Cstep, Cbirth, hP, hCstep, hCbirth, fun C => ?_⟩
   obtain ⟨ηbase, εbase, hηbase, hεbase, hεbaseHalf, hbase⟩ :=
     exists_uniform_incoming_window_curvature_bound_tube Cbirth C hCbirth
-  have hbasePrepared : preparedIncomingControlTube_C11SP.{u, uE, uH, uM} Θ ηbase C P Cstep
+  have hbasePrepared : preparedIncomingControlTube.{u, uE, uH, uM} Θ ηbase C P Cstep
       Cbirth := by
     intro E H₀ _ _ _ _ _ I _ D ε η hD hε hη N
     let Kbirth := (2 * Real.sqrt 3 * (Cbirth + max (2 * Cbirth) (Real.exp 4))) ^ 2
@@ -710,7 +710,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
   let δ := min ηbase (min δstep (2 * ((C : ℝ) + 1) * Cstep)⁻¹)
   have hδ : 0 < δ := lt_min hηbase (lt_min hδstep (by positivity))
   have hcontrol : ∀ n : ℕ,
-      preparedIncomingControlTube_C11SP.{u, uE, uH, uM} Θ (((n : ℝ) + 1) * δ / 2) C P Cstep
+      preparedIncomingControlTube.{u, uE, uH, uM} Θ (((n : ℝ) + 1) * δ / 2) C P Cstep
           Cbirth := by
     intro n
     induction n with
@@ -719,7 +719,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
         have hh : δ ≤ ηbase := min_le_left _ _
         norm_num
         linarith only [hh, hδ]
-      exact @prepared_incoming_control_mono_tube_C11SP Θ _ ηbase P Cstep Cbirth C hzero
+      exact @prepared_incoming_control_mono_tube Θ _ ηbase P Cstep Cbirth C hzero
           hbasePrepared
     | succ n ih =>
       intro E H₀ _ _ _ _ _ I _ D ε η hD hε hη N
@@ -942,7 +942,7 @@ private theorem exists_prepared_incoming_window_control_tube_C11SP
   have hlarge : Θ ≤ ((n : ℝ) + 1) * δ / 2 := by
     have hh := (div_lt_iff₀ hδ).mp hn
     nlinarith only [hh, hδ]
-  exact @prepared_incoming_control_mono_tube_C11SP Θ Θ _ P Cstep Cbirth C hlarge (hcontrol n)
+  exact @prepared_incoming_control_mono_tube Θ Θ _ P Cstep Cbirth C hlarge (hcontrol n)
 
 theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube
     (Θ : ℝ) (hΘ : 0 < Θ) (hΘ1 : Θ < 1) :
@@ -1032,10 +1032,10 @@ theorem exists_uniform_prepared_incoming_cap_window_flow_of_backward_trace_tube
                     ((Q.val.metric t).restrictOpen (standardCapWindow D))
                     (StandardCap.metric.restrictOpen (standardCapWindow D)) y < η := by
   obtain ⟨P,Creset,Cbirth,hP,hCreset,hCbirth,hwindowC⟩ :=
-    exists_prepared_incoming_window_control_tube_C11SP.{u, uE, uH, uM} Θ hΘ hΘ1
+    exists_prepared_incoming_window_control_tube.{u, uE, uH, uM} Θ hΘ hΘ1
   refine ⟨P,Creset,Cbirth,hP,hCreset,hCbirth,?_⟩
   intro C E H₀ _ _ _ _ _ I _ D ε η hD hε hη N
-  have hwindow : preparedIncomingControlTube_C11SP.{u, uE, uH, uM} Θ Θ C P Creset Cbirth :=
+  have hwindow : preparedIncomingControlTube.{u, uE, uH, uM} Θ Θ C P Creset Cbirth :=
     hwindowC C
   obtain ⟨R,hDR,m₀,hm₀,ζ₀,δ₀,hζ₀,hζhalf,hδ₀,hwindow⟩ := hwindow (I := I) D ε η hD hε hη N
   refine ⟨R,hDR,m₀,hm₀,ζ₀,δ₀,hζ₀,hζhalf,hδ₀,?_⟩

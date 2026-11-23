@@ -150,7 +150,7 @@ theorem secondBlowup_flow_of_traced
     hratio.comp hjN.tendsto_atTop, P₂, V, hp, hpath, θ / 2, half_pos hθ, G, hG0, hsol, hnn,
     hscalarOne, C, hC, r, hr, hcpt, hcap, hdist⟩
 
-private theorem tendsto_scalar_of_ratio_C11SP (q s : ℕ → ℝ)
+private theorem tendsto_scalar_of_ratio (q s : ℕ → ℝ)
     (hs : ∀ n, 2 ≤ s n) (hsTop : Tendsto s atTop atTop)
     (hratio : Tendsto (fun n => q n / s n) atTop (𝓝 1)) :
     Tendsto q atTop atTop := by
@@ -162,7 +162,7 @@ private theorem tendsto_scalar_of_ratio_C11SP (q s : ℕ → ℝ)
   have h := (lt_div_iff₀ hp).mp hn
   linarith only [h]
 
-private theorem time_scale_lower_bound_C11SP (H r t Q : ℝ) (hH : 0 < H)
+private theorem time_scale_lower_bound (H r t Q : ℝ) (hH : 0 < H)
     (hr : 0 < r) (ht : 2 * r ^ 2 < t) (hQ : Q = H * (r ^ 2)⁻¹) :
     2 * H ≤ t * Q := by
   have hr2 : 0 < r ^ 2 := pow_pos hr 2
@@ -174,14 +174,14 @@ private theorem time_scale_lower_bound_C11SP (H r t Q : ℝ) (hH : 0 < H)
     _ ≤ H * (t * (r ^ 2)⁻¹) := mul_le_mul_of_nonneg_left h1 hH.le
     _ = t * (H * (r ^ 2)⁻¹) := mul_left_comm _ _ _
 
-private theorem rescaled_age_lower_bound_C11SP (H q t R Q : ℝ)
+private theorem rescaled_age_lower_bound (H q t R Q : ℝ)
     (hq : 0 ≤ q) (ht : 2 * H ≤ t * Q) (hR : R = q * Q) :
     2 * H * q ≤ t * R := by
   rw [hR]
   calc 2 * H * q ≤ t * Q * q := mul_le_mul_of_nonneg_right ht hq
     _ = t * (q * Q) := by rw [mul_assoc, mul_comm Q q]
 
-private theorem scalar_cutoff_lower_bound_C11SP (c q H r : ℝ)
+private theorem scalar_cutoff_lower_bound (c q H r : ℝ)
     (hH : 0 < H) (hq : c / H ≤ q) (hr : 0 < r) :
     c * (r ^ 2)⁻¹ ≤ q * (H * (r ^ 2)⁻¹) := by
   have h := (div_le_iff₀ hH).mp hq
@@ -189,19 +189,19 @@ private theorem scalar_cutoff_lower_bound_C11SP (c q H r : ℝ)
   calc c * (r ^ 2)⁻¹ ≤ (q * H) * (r ^ 2)⁻¹ := mul_le_mul_of_nonneg_right h hi
     _ = q * (H * (r ^ 2)⁻¹) := mul_assoc _ _ _
 
-private theorem compare_inner_of_error_C11SP (δ eta v w : ℝ) (hδ : δ < eta)
+private theorem compare_inner_of_error (δ eta v w : ℝ) (hδ : δ < eta)
     (hv : 0 ≤ v) (hw : (1 - δ) * v ≤ w ∧ w ≤ (1 + δ) * v) :
     (1 - eta) * v ≤ w ∧ w ≤ (1 + eta) * v := by
   exact ⟨(mul_le_mul_of_nonneg_right (by linarith only [hδ]) hv).trans hw.1,
     hw.2.trans (mul_le_mul_of_nonneg_right (by linarith only [hδ]) hv)⟩
 
-private theorem le_mul_of_div_le_C11SP {u : ℕ → ℝ} {C L : ℝ} (hC : 0 < C)
+private theorem le_mul_of_div_le {u : ℕ → ℝ} {C L : ℝ} (hC : 0 < C)
     (h : ∀ m, L / C ≤ u m) : ∀ m, L ≤ C * u m := by
   intro m
   have hm := (div_le_iff₀ hC).mp (h m)
   linarith only [hm]
 
-private theorem scalar_scale_cancel_C11SP {M : Type*} [TopologicalSpace M]
+private theorem scalar_scale_cancel {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) (x : M) (Q : ℝ) (hQ : 0 < Q) :
     metricScalarAt g x = metricScalarAt (scaleMetric Q hQ g) x * Q := by
@@ -336,7 +336,7 @@ theorem secondBlowup_assemble
   have hR₂ : ∀ m, 0 < R₂ m := fun m => (hpay' m).1
   have hqc : ∀ m, 0 < qc m := fun m => lt_of_lt_of_le zero_lt_one (hq1 m)
   have hReq : ∀ m, R₂ m = qc m * Q (iF m) := fun m =>
-    scalar_scale_cancel_C11SP (gS m) (yF m) (Q (iF m)) (hQ (iF m))
+    scalar_scale_cancel (gS m) (yF m) (Q (iF m)) (hQ (iF m))
   have hmeq : ∀ m, scaleMetric (R₂ m) (hR₂ m) (gS m) =
       scaleMetric (qc m) (hqc m) (scaleMetric (Q (iF m)) (hQ (iF m)) (gS m)) := fun m =>
     (by
@@ -346,12 +346,12 @@ theorem secondBlowup_assemble
   have hQWN := hQWlim.comp (tendsto_add_atTop_nat N)
   have hratio' := hratio
   have hqtop : Tendsto qc atTop atTop :=
-    tendsto_scalar_of_ratio_C11SP qc (fun m =>
+    tendsto_scalar_of_ratio qc (fun m =>
       @metricScalarAt ThreeSpace _ _ _ ThreeSpace _ ThreeModel Pl.M Pl.topology Pl.charted
         Pl.smooth (IsManifold.of_le (m := 1) (n := ∞) (by simp)) _ Pl.metric (xW (m + N) : Pl.M))
       (fun m => hQW (m + N)) hQWN hratio'
   have htQ : ∀ i, 2 * Hbase ≤ (t i : ℝ) * Q i := fun i =>
-    time_scale_lower_bound_C11SP Hbase (r i) (t i) (Q i) hHpos (hr i) (htime i) (hQeq i)
+    time_scale_lower_bound Hbase (r i) (t i) (Q i) hHpos (hr i) (htime i) (hQeq i)
   have hiT : Tendsto (fun m => (t (iF m) : ℝ)) atTop atTop :=
     htlim.comp hiMono.tendsto_atTop
   let Bk : ∀ m, PartialDiffeomorph ThreeModel ThreeModel W
@@ -369,7 +369,7 @@ theorem secondBlowup_assemble
         apply tendsto_atTop_mono' atTop _ (hqtop.const_mul_atTop (by linarith only [hHpos] :
           (0 : ℝ) < 2 * Hbase))
         refine Eventually.of_forall fun m => ?_
-        exact rescaled_age_lower_bound_C11SP Hbase (qc m) (t (iF m)) (R₂ m) (Q (iF m))
+        exact rescaled_age_lower_bound Hbase (qc m) (t (iF m)) (R₂ m) (Q (iF m))
           (hqc m).le (htQ (iF m)) (hReq m))
       (by
         filter_upwards [hiT.eventually_ge_atTop Tb,
@@ -381,7 +381,7 @@ theorem secondBlowup_assemble
           linarith only [hrhoH, hA]
         have hhigh : max Kb (4 * max C2 1) * (r (iF m) ^ 2)⁻¹ ≤ R₂ m := by
           rw [hReq m, hQeq (iF m)]
-          exact scalar_cutoff_lower_bound_C11SP (max Kb (4 * max C2 1)) (qc m) Hbase
+          exact scalar_cutoff_lower_bound (max Kb (4 * max C2 1)) (qc m) Hbase
             (r (iF m)) hHpos hq (hr (iF m))
         obtain ⟨Wc, hchart, hpcomp, hgap⟩ := exists_seed_volume_base (hsmall (iF m)) hyball
           hhigh (fun z hz hzR => (hcanTC (idx (iF m)) (t (iF m)) (p (iF m)) (r (iF m)) hT
@@ -399,7 +399,7 @@ theorem secondBlowup_assemble
         have hh := (hcmp m).2.2.1 z hz w
         have hg := metric_inner_self_nonneg
           (scaleMetric (qc m) (hqc m) (Pl.metric.restrictOpen W)) z w
-        exact compare_inner_of_error_C11SP _ _ _ _ hm hg hh)
+        exact compare_inner_of_error _ _ _ _ hm hg hh)
   exact ⟨fun n => j n + N, fun a b hab => Nat.add_lt_add_right (hj hab) N, A₂, hA₂, hrat, hflow⟩
 
 theorem guard_secondBlowupFlow
@@ -511,7 +511,7 @@ theorem guard_secondBlowupFlow
     fun i => seed_volume_of_parameter_le (hsmall i) hA (by linarith only [hA]) (hvol i)
   obtain ⟨N, hN⟩ := eventually_atTop.mp (hQWlim.eventually_ge_atTop (L0 / (Hbase / H0)))
   have hlevel := fun m =>
-    le_mul_of_div_le_C11SP hχ (fun j => hN (j + N) (Nat.le_add_left N j)) m
+    le_mul_of_div_le hχ (fun j => hN (j + N) (Nat.le_add_left N j)) m
   obtain ⟨ψ, hψ, _htri, hpay⟩ := hG64B (Hbase / H0) hχ rho A hrho hA.le hfit idx t p r hr htlim
     htime hsmall hvolF hguard anchor hanchor Q hQ hscale' f hf Pl Phi M hcanonical
     (fun m => (xW (m + N) : Pl.M)) (fun m => hradial _) hlevel

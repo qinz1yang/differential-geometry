@@ -64,7 +64,7 @@ theorem isLocalDiffeomorph_incoming_val {t : ℝ}
       (fun w => (Ξ w).val : standardCapWindow D → H.toHistory.backwardSurvivorDomain j.succ k hl) :=
   isLocalDiffeomorph_comp (isLocalDiffeomorph_subtype_val _) hΞ
 
-private theorem localPull_scale_restrict_C12X {M : Type*} [TopologicalSpace M]
+private theorem localPull_scale_restrict {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     {V : TopologicalSpace.Opens M} [T2Space V] {N : Type*} [TopologicalSpace N]
     [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N] [T2Space N]
@@ -108,11 +108,11 @@ theorem window_model_metric_eq
     obtain ⟨i, hf, hi, hτi⟩ :=
       ObservedHistory.exists_slab_of_mem_Icc H.toHistory hjk' ⟨by linarith, hlt.le⟩
     rw [hslab i hf hi τ' hτi, ← P.slab_eq i hf hi τ' hτi]
-    exact localPull_scale_restrict_C12X _ hq Ξ hΞ _
+    exact localPull_scale_restrict _ hq Ξ hΞ _
   · rw [hcur τ' ⟨hge, hτ't⟩, H.toHistory.localPullMetric_scaleMetric_backwardSurvivorIncomingMetric
       j.succ k hl G L Gk.flow.base.metric hG hL hΞ hq hτ't,
       P.cur_eq τ' ⟨hge, hτ't.trans_lt hts⟩,
-      localPull_scale_restrict_C12X _ hq (fun w => (Ξ w).val)
+      localPull_scale_restrict _ hq (fun w => (Ξ w).val)
         (H.isLocalDiffeomorph_incoming_val hl hΞ)
         (H.toHistory.isLocalDiffeomorph_backwardSurvivorIncomingDomain_val_val j.succ k hl G hΞ),
       localPullMetric_scaleMetric]

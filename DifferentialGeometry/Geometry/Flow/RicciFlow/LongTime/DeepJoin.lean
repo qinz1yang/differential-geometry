@@ -24,7 +24,7 @@ theorem GeometricCutoffRecord.deepNecks_restrictModelWindow {H : ObservedHistory
     (R.restrictModelWindow hR hD hDp hm hε).DeepNecks θ :=
   h
 
-private theorem deep_join_family_aux_C12X
+private theorem deep_join_family
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : MetricCutCapEvent P Q a s} {E' : MetricCutCapEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E)
@@ -62,7 +62,7 @@ theorem GeometricCutoffRecord.deepNecks_rawInitialPrefix {H J : RetainedCoreHist
       HEq (J.toHistory.event (j.castLE I.count_le)) (H.toHistory.event j) :=
     metricCutCapEvent_heq_of_retainedCoreEvent_heq (I.stage_eq j.castSucc) (I.stage_eq j.succ)
       (I.time_eq j.castSucc) (I.time_eq j.succ) (I.event_heq j)
-  exact deep_join_family_aux_C12X (I.stage_eq i.castSucc) (I.stage_eq i.succ)
+  exact deep_join_family (I.stage_eq i.castSucc) (I.stage_eq i.succ)
     (I.time_eq i.castSucc) (I.time_eq i.succ) (hevent i)
     old.nominalRadius R.nominalRadius old.neck R.neck hnom hd ho hN
     (fun N r => Nonempty (IncomingBackwardNeckDeep H.toHistory i N r θ))
@@ -90,7 +90,7 @@ theorem GeometricCutoffRecord.deepNecks_affineEventPrefix {K J : RetainedCoreHis
     refine Function.hfunext rfl fun α α' hα => ?_
     cases eq_of_heq hα
     exact translateTerminalNeck_heq (K.coreEvent i) c (tail.neck α)
-  exact deep_join_family_aux_C12X (A.stage_eq i.castSucc) (A.stage_eq i.succ)
+  exact deep_join_family (A.stage_eq i.castSucc) (A.stage_eq i.succ)
     (A.time_eq i.castSucc) (A.time_eq i.succ) hE
     tail.nominalRadius R.nominalRadius F R.neck hnom hd ho (hN.trans hFK.symm)
     (fun {δ} {k} N r => ∃ N₀ : NormalizedNeck (K.coreEvent i).terminal.metric δ k,

@@ -25,7 +25,7 @@ universe u
 
 namespace RetainedCoreHistory
 
-private theorem splicePost_radius_bounds_C12X {Cb qcan a₀ : ℝ}
+private theorem splicePost_radius_bounds {Cb qcan a₀ : ℝ}
     (hCb : 0 < Cb) (hqcan : 0 < qcan) (ha₀ : 0 < a₀) :
     0 < min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2)) ∧
       (min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2))) ^ 2 ≤ Cb / (4 * qcan) ∧
@@ -38,27 +38,27 @@ private theorem splicePost_radius_bounds_C12X {Cb qcan a₀ : ℝ}
   · have h := pow_le_pow_left₀ hρ.le (min_le_right _ _) 2
     rwa [Real.sq_sqrt (by positivity)] at h
 
-private theorem splicePost_window_bounds_C12X {x Dw L : ℝ} (hx : x < Dw + 1)
+private theorem splicePost_window_bounds {x Dw L : ℝ} (hx : x < Dw + 1)
     (hL : 0 ≤ L) : x < Dw + L + 3 + 1 ∧ x + L + 1 ≤ Dw + L + 3 + 1 := by
   constructor <;> linarith only [hx, hL]
 
-private theorem splicePost_far_bounds_C12X {a b x : ℝ} (hx : max a b + 1 ≤ x) :
+private theorem splicePost_far_bounds {a b x : ℝ} (hx : max a b + 1 ≤ x) :
     a ≤ x ∧ b + 1 ≤ x := by
   constructor <;> linarith only [hx, le_max_left a b, le_max_right a b]
 
-private theorem splicePost_rescaled_time_C12X {q t a : ℝ} (hq : q ≠ 0) :
+private theorem splicePost_rescaled_time {q t a : ℝ} (hq : q ≠ 0) :
     a + (q * (t - a)) / q = t := by
   rw [mul_div_cancel_left₀ _ hq]
   ring
 
-private theorem splicePost_rescaled_interval_C12X {q τ t a s : ℝ} (hq : 0 < q)
+private theorem splicePost_rescaled_interval {q τ t a s : ℝ} (hq : 0 < q)
     (hτ : τ ∈ Icc 0 (q * (t - a))) (hts : t < s) : a + τ / q ∈ Ico a s := by
   have h0 : 0 ≤ τ / q := div_nonneg hτ.1 hq.le
   have h1 : τ / q ≤ t - a := (div_le_iff₀ hq).mpr (by
     simpa only [mul_comm] using hτ.2)
   exact ⟨by linarith only [h0], by linarith only [h1, hts]⟩
 
-private theorem splicePost_sign_C12X (b : Bool) :
+private theorem splicePost_sign (b : Bool) :
     (if b then (1 : ℝ) else -1) ^ 2 = 1 ∧ |(if b then (1 : ℝ) else -1)| = 1 := by
   cases b <;> norm_num
 
@@ -123,7 +123,7 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
   obtain ⟨R, hR, m, -, ζ, δ₀, hζ, -, hδ₀, hbr⟩ := hbridgex
   refine ⟨R, m, by linarith only [hR, hL], fun qcan hqcan => ?_⟩
   let ρmax : ℝ := min (Real.sqrt (Cb / (4 * qcan))) (Real.sqrt (a₀ / 2))
-  have hρb' := splicePost_radius_bounds_C12X hCb hqcan ha₀
+  have hρb' := splicePost_radius_bounds hCb hqcan ha₀
   obtain ⟨hρmax, hρ₁, hρ₂⟩ := hρb'
   refine ⟨δ₀, ρmax, ζ, hδ₀, hρmax, hζ, ?_⟩
   intro p₀ δbound ρbound hacc hrad hord hδb hρb H hId hΛδ p records hrec hradial k s Gk hGk
@@ -139,7 +139,7 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
     change qcan ≤ Cb * ((records d.j).static d.b).neck.scale
     linarith only [hbirth, hqcan]
   have hθΘ : θw ≤ Θc := le_max_left _ _
-  have hwinb := splicePost_window_bounds_C12X d.hnorm hL
+  have hwinb := splicePost_window_bounds d.hnorm hL
   obtain ⟨hxD', hfit⟩ := hwinb
   have hbrx := hbr H p₀ δbound ρbound records hrec hδb hrad hord hacc qcan a₀ θw hqcan hθΘ hHI1 hHI2 k s
       Gk hGk hderiv t hkt hts hcur d.j d.hl y d.A d.b d.x d.hx d.htime hxD' hbirth1 haq
@@ -154,8 +154,8 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
     rwa [mul_comm θ₀, ← mul_assoc, mul_inv_cancel₀ hq.ne', one_mul] at h1
   have hTΘ : T ≤ Θ := hTθ.trans (le_max_left _ _)
   have hTmem : T ∈ Icc 0 T := ⟨hT0, le_rfl⟩
-  have htT : H.time d.j.succ + T / q = t := splicePost_rescaled_time_C12X hq.ne'
-  have hfarb := splicePost_far_bounds_C12X hfar
+  have htT : H.time d.j.succ + T / q = t := splicePost_rescaled_time hq.ne'
+  have hfarb := splicePost_far_bounds hfar
   obtain ⟨hxD₁, hxbig⟩ := hfarb
   have hΞ' := H.isLocalDiffeomorph_incoming_val d.hl hΞ
   have hP' := H.toHistory.nonempty_survivorNeckPackage Gk d.j.succ d.hl hGk
@@ -180,7 +180,7 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
     rw [hz, hRS] at h2
     exact h2.trans (half_lt_self hη).le
   refine ⟨hscal, fun τ hτ w hw => ?_⟩
-  have hσ' := splicePost_sign_C12X d.b.1.2
+  have hσ' := splicePost_sign d.b.1.2
   obtain ⟨hσ2, hσabs⟩ := hσ'
   have hmod : ‖d.x.val‖ + L + 1 ≤ p.modelRadius + 1 := by
     linarith only [hR, hrad, d.hnorm, hrec.2.1]
@@ -197,7 +197,7 @@ theorem exists_splicePost {θ₀ : ℝ} (hθ₀ : θ₀ < 1) (r : ℕ) {η : ℝ
   have hcl1 := (hcl (S.base.metric τ) fun i hi v => (hclose τ hτ).1 i hi v).1
   rw [hSw τ hτ] at hcl1
   have hτ' : H.time d.j.succ + τ / q ∈ Ico (H.time d.j.succ) s :=
-    splicePost_rescaled_interval_C12X hq hτ hts
+    splicePost_rescaled_interval hq hτ hts
   apply lt_of_le_of_lt ?_ (half_lt_self hη)
   exact splicePost_band_transfer r hq hτ1 hσ2 hσabs
     (Neck.StandardCap.pointedInitialRotation d.x.val)

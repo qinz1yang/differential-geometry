@@ -72,7 +72,7 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe v
 
-private theorem TerminalStaticPresentation.castOpen_radial_C12X
+private theorem TerminalStaticPresentation.castOpen_radial
     {P Q D₀ N₀ : OrientedThreeStage.{v}} {X : SmoothCutCapTransition P Q D₀ N₀}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     {h : SmoothRiemannianMetric ThreeModel U} {g : Q.Metric}
@@ -94,7 +94,7 @@ theorem translatePresentedStaticCap_radial
     (hS : S.witness.HasRadialCoordinates) :
     (translate_presented_static_cap E c S).witness.HasRadialCoordinates := by
   unfold translate_presented_static_cap
-  exact TerminalStaticPresentation.castOpen_radial_C12X
+  exact TerminalStaticPresentation.castOpen_radial
     (U := E.toMetricCutCapEvent.incoming.terminalRegularOpen)
     (translated_terminal_open E.incoming c).symm
     (TerminalStaticPresentation.ofPresented S) hS
