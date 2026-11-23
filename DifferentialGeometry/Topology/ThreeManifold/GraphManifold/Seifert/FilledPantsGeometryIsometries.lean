@@ -51,11 +51,10 @@ def flipLinear : ModelCoordinates →ₗ[ℝ] ModelCoordinates where
     ext i
     fin_cases i <;> simp
 
-def flipCLM : ModelCoordinates →L[ℝ] ModelCoordinates := LinearMap.toContinuousLinearMap flipLinear
 
-theorem flipCLM_apply (p : ModelCoordinates) : flipCLM p = !₂[-p 0, p 1, -p 2] := rfl
+theorem flipCLM_apply (p : ModelCoordinates) : (LinearMap.toContinuousLinearMap flipLinear) p = !₂[-p 0, p 1, -p 2] := rfl
 
-def flipMap (c : ℝ) (p : ModelCoordinates) : ModelCoordinates := flipCLM p + !₂[0, 0, c]
+def flipMap (c : ℝ) (p : ModelCoordinates) : ModelCoordinates := (LinearMap.toContinuousLinearMap flipLinear) p + !₂[0, 0, c]
 
 theorem flipMap_zero (c : ℝ) (p : ModelCoordinates) : flipMap c p 0 = -p 0 := by
   simp [flipMap, flipCLM_apply]
@@ -75,11 +74,11 @@ theorem flipMap_flipMap (c : ℝ) (p : ModelCoordinates) : flipMap c (flipMap c 
   · simp [flipMap_two]
 
 theorem contDiff_flipMap (c : ℝ) : ContDiff ℝ ∞ (flipMap c) :=
-  flipCLM.contDiff.add contDiff_const
+  (LinearMap.toContinuousLinearMap flipLinear).contDiff.add contDiff_const
 
 theorem hasFDerivAt_flipMap (c : ℝ) (p : ModelCoordinates) :
-    HasFDerivAt (flipMap c) flipCLM p :=
-  flipCLM.hasFDerivAt.add_const _
+    HasFDerivAt (flipMap c) (LinearMap.toContinuousLinearMap flipLinear) p :=
+  (LinearMap.toContinuousLinearMap flipLinear).hasFDerivAt.add_const _
 
 def foldFlip (c : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates where
   toFun := flipMap c
@@ -92,7 +91,7 @@ def foldFlip (c : ℝ) : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordi
 theorem foldFlip_apply (c : ℝ) (p : ModelCoordinates) : foldFlip c p = flipMap c p := rfl
 
 theorem coordinateInner_flipMap (c : ℝ) (p v w : ModelCoordinates) :
-    coordinateInner .hyperbolicProduct (flipMap c p) (flipCLM v) (flipCLM w) =
+    coordinateInner .hyperbolicProduct (flipMap c p) ((LinearMap.toContinuousLinearMap flipLinear) v) ((LinearMap.toContinuousLinearMap flipLinear) w) =
       coordinateInner .hyperbolicProduct p v w := by
   simp only [coordinateInner, coordinateCoframe, Fin.sum_univ_three, Matrix.cons_val_zero,
     Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, flipMap_one,
