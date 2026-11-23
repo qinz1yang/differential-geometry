@@ -7693,7 +7693,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.Cylinde
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderMinimizingLine
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderOppositeBusemann
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Eikonal
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Hessian
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Laplacian
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Basic
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Line.Harmonic
