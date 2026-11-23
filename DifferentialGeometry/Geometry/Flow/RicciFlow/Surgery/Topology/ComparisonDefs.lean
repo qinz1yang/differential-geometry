@@ -116,18 +116,6 @@ theorem collarParameter_apply (b : G.ChildBoundary c)
     (x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0)) :
     (G.collarParameter c b x).1.1 = (x.1, x.2.1) := rfl
 
-theorem collarBuffer_continuous (b : G.ChildBoundary c) :
-    Continuous (fun x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0) =>
-      (⟨(x.1, x.2.1), by
-        obtain ⟨h1, h2⟩ := G.collarParameter_mem c b x
-        exact ⟨by linarith, by linarith⟩⟩ : neckBuffer (G.static b.1).delta)) := by
-  apply Continuous.subtype_mk
-  exact continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd)
-
-theorem collarParameter_continuous (b : G.ChildBoundary c) :
-    Continuous (G.collarParameter c b) :=
-  Continuous.subtype_mk (G.collarBuffer_continuous c b) (fun x => G.collarParameter_mem c b x)
-
 def collarChartFun (b : G.ChildBoundary c) :
     Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0) → (H.stage i.castSucc).Carrier :=
   fun x => ((G.static b.1).neck.chart (G.collarParameter c b x)).1
@@ -135,7 +123,16 @@ def collarChartFun (b : G.ChildBoundary c) :
 theorem collarChartFun_continuous (b : G.ChildBoundary c) :
     Continuous (G.collarChartFun c b) :=
   (continuous_subtype_val.comp (G.static b.1).neck.chart.continuous).comp
-    (continuous_subtype_val.comp (G.collarParameter_continuous c b))
+    (continuous_subtype_val.comp
+      (Continuous.subtype_mk
+        (Continuous.subtype_mk
+          (show Continuous (fun x : Sphere 2 × ↑(Icc (G.comparisonLevel c b) 0) =>
+              (x.1, x.2.1)) from
+            continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+          (fun x => by
+            obtain ⟨h1, h2⟩ := G.collarParameter_mem c b x
+            exact ⟨by linarith, by linarith⟩))
+        (fun x => G.collarParameter_mem c b x)))
 
 theorem collarChartFun_zero_eq_boundarySphere (b : G.ChildBoundary c) (y : Sphere 2) :
     G.collarChartFun c b (y, ⟨0, (G.comparisonLevel_negative c b).le, le_rfl⟩) =
