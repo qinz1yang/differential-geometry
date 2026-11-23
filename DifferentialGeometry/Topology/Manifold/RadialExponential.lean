@@ -22,10 +22,6 @@ theorem radius_small {r : ℝ} (hr : r ≤ 1) : exponentialRadius r = r := by
   simp only [exponentialRadius, Real.smoothTransition.zero_of_nonpos (sub_nonpos.mpr hr),
     zero_mul, add_zero]
 
-private theorem radius_large {r : ℝ} (hr : 2 ≤ r) : exponentialRadius r = Real.exp r := by
-  rw [exponentialRadius, Real.smoothTransition.one_of_one_le (by linarith), one_mul]
-  ring
-
 theorem radius_smooth : ContDiff ℝ ∞ exponentialRadius :=
   contDiff_id.add ((Real.smoothTransition.contDiff.comp (contDiff_id.sub contDiff_const)).mul
     (Real.contDiff_exp.sub contDiff_id))
@@ -60,7 +56,9 @@ def radiusOrderIso : ℝ ≃o ℝ :=
     (by
       apply Real.tendsto_exp_atTop.congr'
       filter_upwards [eventually_ge_atTop (2 : ℝ)] with r hr
-      exact (radius_large hr).symm)
+      exact (show exponentialRadius r = Real.exp r from by
+        rw [exponentialRadius, Real.smoothTransition.one_of_one_le (by linarith), one_mul]
+        ring).symm)
     (by
       apply tendsto_id.congr'
       filter_upwards [eventually_le_atBot (1 : ℝ)] with r hr
@@ -157,7 +155,10 @@ theorem radialExponentialDiffeomorph_of_two_le_norm (x : E) (hx : 2 ≤ ‖x‖)
     radialExponentialDiffeomorph x = (Real.exp ‖x‖ / ‖x‖) • x := by
   have hz : x ≠ 0 := norm_pos_iff.mp (by linarith)
   change radialLift exponentialRadius x = _
-  rw [radialLift, ite_eq_right hz, radius_large hx]
+  rw [radialLift, ite_eq_right hz,
+    show exponentialRadius ‖x‖ = Real.exp ‖x‖ from by
+      rw [exponentialRadius, Real.smoothTransition.one_of_one_le (by linarith), one_mul]
+      ring]
 
 theorem norm_radialExponentialDiffeomorph (x : E) (hx : 2 ≤ ‖x‖) :
     ‖radialExponentialDiffeomorph x‖ = Real.exp ‖x‖ := by
@@ -181,7 +182,9 @@ theorem norm_radialExponentialDiffeomorph_lt_iff (x : E) (r : ℝ) (hr : 2 ≤ r
         rcases hs.eq_or_lt with he | hp
         · rw [← he, radius_small (by norm_num)]
         · exact (radius_pos hp).le) x
-  rw [hn, ← radius_large hr]
+  rw [hn, ← show exponentialRadius r = Real.exp r from by
+    rw [exponentialRadius, Real.smoothTransition.one_of_one_le (by linarith), one_mul]
+    ring]
   exact radius_strictMono.lt_iff_lt
 
 theorem radialExponentialDiffeomorph_image_ball (r : ℝ) (hr : 2 ≤ r) :
