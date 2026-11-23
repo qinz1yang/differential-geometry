@@ -8817,7 +8817,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.PolarJacobianTrace
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarTwoJet
 public import DifferentialGeometry.Geometry.Comparison.Volume.ProductNoncollapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.PullbackBallVolume
-public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gram
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Gronwall
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.JacobiScaling
 public import DifferentialGeometry.Geometry.Comparison.Volume.Radial.Radius
