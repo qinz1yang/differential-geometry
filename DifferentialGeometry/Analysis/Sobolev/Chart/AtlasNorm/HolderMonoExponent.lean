@@ -48,11 +48,6 @@ private lemma K_isClosed [CompactSpace M] (α : M) :
   (K_isCompact (I := I) (M := M) α).isClosed
 
 omit [I.Boundaryless] in
-private lemma K_meas [CompactSpace M] (α : M) :
-    MeasurableSet (K (I := I) (M := M) α) :=
-  (K_isClosed (I := I) (M := M) α).measurableSet
-
-omit [I.Boundaryless] in
 private lemma K_volume_lt_top [CompactSpace M] (α : M) :
     MeasureTheory.volume (K (I := I) (M := M) α) ≠ ⊤ :=
   (K_isCompact (I := I) (M := M) α).measure_lt_top.ne
