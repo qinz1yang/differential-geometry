@@ -44,12 +44,9 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private lemma real_sq_add_three_le {a b c K0 K1 K2 W : ℝ}
-    (_ha : 0 ≤ a) (_hb : 0 ≤ b) (_hc : 0 ≤ c)
-    (h0 : a ^ 2 ≤ K0 * W) (h1 : b ^ 2 ≤ K1 * W) (h2 : c ^ 2 ≤ K2 * W)
-    (_hK0 : 0 ≤ K0) (_hK1 : 0 ≤ K1) (_hK2 : 0 ≤ K2) (_hW : 0 ≤ W) :
+    (h0 : a ^ 2 ≤ K0 * W) (h1 : b ^ 2 ≤ K1 * W) (h2 : c ^ 2 ≤ K2 * W) :
     (a + b + c) ^ 2 ≤ 3 * (K0 + K1 + K2) * W := by
-  nlinarith only [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (a - c),
-    h0, h1, h2, _ha, _hb, _hc, mul_nonneg _hK0 _hW, mul_nonneg _hK1 _hW, mul_nonneg _hK2 _hW]
+  nlinarith only [sq_nonneg (a - b), sq_nonneg (b - c), sq_nonneg (a - c), h0, h1, h2]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
@@ -1004,8 +1001,7 @@ theorem exists_deTurckLieCovariantDerivativeDecompositionC2Family_cap_l2JetWindo
     have hwin_nn : (0 : ℝ) ≤ 1 + ∑ j ∈ Finset.range (i + 2),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ^ 2 := by positivity
     refine le_trans hsq ?_
-    exact real_sq_add_three_le (norm_nonneg G0) (norm_nonneg G1) (norm_nonneg G2)
-      hG0 hG1 hG2 (hK0_nn i) (hK1_nn i) (hK2_nn i) hwin_nn
+    exact real_sq_add_three_le hG0 hG1 hG2
 
 theorem exists_deTurckLieCovariantDerivativeTerm_curvatureDecomposition_with_bounds
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
