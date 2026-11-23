@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 public import DifferentialGeometry.Topology.Manifold.OpenTarget
-public import DifferentialGeometry.Topology.RelativeInterior
 
 @[expose] public section
 
