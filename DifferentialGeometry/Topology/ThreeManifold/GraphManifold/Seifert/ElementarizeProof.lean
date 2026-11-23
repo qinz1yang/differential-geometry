@@ -178,15 +178,6 @@ def newSeam (z : Σ i, Fin (R.system i).seamCount) :
     PartialDiffeomorph signedCollarModel W.model (Torus × ℝ) W.Carrier ∞ :=
   Classical.choose (R.exists_newSeam z)
 
-theorem newSeam_source (z : Σ i, Fin (R.system i).seamCount) :
-    (R.newSeam z).source = signedCollarSource :=
-  (Classical.choose_spec (R.exists_newSeam z)).1
-
-theorem newSeam_target (z : Σ i, Fin (R.system i).seamCount) :
-    (R.newSeam z).target =
-      (fun y => T.cutMap ((R.system z.1).seam z.2 y).val) '' signedCollarSource :=
-  (Classical.choose_spec (R.exists_newSeam z)).2.1
-
 theorem newSeam_apply (z : Σ i, Fin (R.system i).seamCount) (y : Torus × ℝ) :
     R.newSeam z y = T.cutMap ((R.system z.1).seam z.2 y).val :=
   congrFun (Classical.choose_spec (R.exists_newSeam z)).2.2 y
@@ -207,7 +198,8 @@ theorem seam_source (c : Fin (R.newSeamCount + T.pairing.count)) :
   obtain ⟨c', rfl⟩ := finSumFinEquiv.surjective c
   rcases c' with c' | d
   · obtain ⟨⟨i, c⟩, rfl⟩ := finSigmaFinEquiv.surjective c'
-    rw [seam_new, newSeam_source]
+    rw [seam_new, show (R.newSeam ⟨i, c⟩).source = signedCollarSource from
+    (Classical.choose_spec (R.exists_newSeam ⟨i, c⟩)).1]
   · rw [seam_old, T.seam_source]
 
 theorem foldAt_externalSide (i : Fin T.components.count) (l : Fin (R.system i).externalCount)
@@ -279,7 +271,9 @@ theorem seam_interior (c : Fin (R.newSeamCount + T.pairing.count)) :
   obtain ⟨c', rfl⟩ := finSumFinEquiv.surjective c
   rcases c' with c' | d
   · obtain ⟨⟨i, c⟩, rfl⟩ := finSigmaFinEquiv.surjective c'
-    rw [seam_new, newSeam_target]
+    rw [seam_new, show (R.newSeam ⟨i, c⟩).target =
+      (fun y => T.cutMap ((R.system i).seam c y).val) '' signedCollarSource from
+    (Classical.choose_spec (R.exists_newSeam ⟨i, c⟩)).2.1]
     rintro _ ⟨y, hy, rfl⟩
     have hx := R.newSeam_isInteriorPoint ⟨i, c⟩ hy
     exact ((T.isLocalDiffeomorphAt_cutMap hx).isInteriorPoint_iff (by simp)).mp hx
