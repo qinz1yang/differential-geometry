@@ -16239,7 +16239,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ClosedStart
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.EventBaseGaussianBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.GaussianBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.Monotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ReducedJacobianContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.PoleAvoidance
@@ -16274,7 +16273,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Density
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.LocalUpperBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.Monotonicity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.TailEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.AmbientSpatialCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.BufferedControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalCapChart
