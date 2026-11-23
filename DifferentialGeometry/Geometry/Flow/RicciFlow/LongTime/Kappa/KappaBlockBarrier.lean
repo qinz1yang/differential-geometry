@@ -155,7 +155,7 @@ theorem k3Window_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
       cap (m + 1) ≤
         (k3BlockConsts P g N.params.recenterConstant N.Ctime m (rad (m + 1))).1) :
     ∀ A, 0 < A → ∀ n (t : Icc (0 : ℝ) (F.tower.history n).toHistory.horizon),
-      0 < (t : ℝ) → (∀ s ∈ Icc ((t : ℝ) / 2) t,
+      (∀ s ∈ Icc ((t : ℝ) / 2) t,
         N.params.delta s < diagonalAccuracy N.params.delta A s) →
       ∃ E Aact r₀ qcan ρ : ℝ, Real.sqrt ((t : ℝ) / 2) ≤ E ∧
         weightedMinLevel (fun A => cutoffBarrierConst (max A 1)) A * E ≤ Aact ∧
@@ -179,7 +179,7 @@ theorem k3Window_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
             (fineBarrierConsts P g E Aact r₀ qcan N.params.recenterConstant ρ
               N.Ctime).2.1 := by
   classical
-  intro A hA n t ht hguard
+  intro A hA n t hguard
   have hev' := hev n
   choose blk hblk using hev'
   by_cases hex : ∃ j : Fin (F.tower.history n).toHistory.eventCount,
@@ -293,6 +293,6 @@ theorem surgeryActionBarrier_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metri
       N.params.neckRadius (weightedMinLevel (fun A => cutoffBarrierConst (max A 1))) :=
   surgeryActionBarrier_of_windowConsts N
     (fun A _ => weightedMinLevel_pos (fun A => cutoffBarrierConst (max A 1)) A)
-    (k3Window_of_blocks N rad Df εf cap mf hrad hnr1 hev hdom)
+    (fun A hA n t _ hguard => k3Window_of_blocks N rad Df εf cap mf hrad hnr1 hev hdom A hA n t hguard)
 
 end DifferentialGeometry.RicciFlow.LongTime
