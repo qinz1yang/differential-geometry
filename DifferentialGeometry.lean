@@ -13993,14 +13993,11 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBallRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceCapAvoidance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceDerivativeBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceDistanceRicci
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceLeftWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRegionBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRegionBarrierTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestrictionBack
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRicciFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRiemannCurvatureFromScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarDoubling
