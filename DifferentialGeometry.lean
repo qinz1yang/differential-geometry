@@ -25046,7 +25046,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DescentStepOrientable
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DiskPushOff
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleBoundaryPush
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoubleCoverProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.DoublePointCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.EmbeddedDisk
