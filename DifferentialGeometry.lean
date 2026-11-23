@@ -15509,6 +15509,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Act
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedStageAttainmentPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedSupportBranchesPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RecentScalarCost
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCollarSupport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmallPrefixTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarCompetitors
