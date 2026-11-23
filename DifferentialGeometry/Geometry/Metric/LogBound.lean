@@ -21,11 +21,6 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.Geometry.Metric
 universe u
 
-theorem lin_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (L : ℝ →L[ℝ] V) (a : ℝ) :
-    L a = a • L 1 := by
-  have := L.map_smul a (1 : ℝ)
-  rwa [smul_eq_mul, mul_one] at this
-
 theorem bil_smul {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (B : V →L[ℝ] V →L[ℝ] ℝ)
     (a : ℝ) (v : V) : B (a • v) (a • v) = a ^ 2 * B v v := by
   simp [map_smul]
