@@ -36,17 +36,12 @@ namespace Representation
 
 variable {G W : Type*} [Group G] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
 
-theorem continuous_representation_of_inner_map (ρ : Representation ℝ G W)
-    (hρ : ∀ g v w, inner ℝ (ρ g v) (ρ g w) = inner ℝ v w) (g : G) :
-    Continuous (ρ g) :=
-  ((ρ g).isometryOfInner (hρ g)).continuous
-
 def associatedRiemannianMetric (ρ : Representation ℝ G W)
     (hρ : ∀ g v w, inner ℝ (ρ g v) (ρ g w) = inner ℝ v w)
     {B : Type*} (P : B → Type*) [∀ x, Torsor G (P x)] :
     Bundle.RiemannianMetric (fun x => P x →ₑ[ρ] W) :=
   (Bundle.RiemannianMetric.ofInnerProductSpace (fun _ : B => W)).pullback id
-    (fun x => ρ.evalContinuousLinearEquiv (continuous_representation_of_inner_map ρ hρ)
+    (fun x => ρ.evalContinuousLinearEquiv (fun g => ((ρ g).isometryOfInner (hρ g)).continuous)
       (Classical.arbitrary (P x)))
 
 theorem associatedRiemannianMetric_inner (ρ : Representation ℝ G W)
