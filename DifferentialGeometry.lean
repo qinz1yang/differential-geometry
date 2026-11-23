@@ -3519,7 +3519,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TerminalK
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.TraceScalarization
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceChart
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceClosedBall
-public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceGradient
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceMixedRegularity
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceRegularity
@@ -4252,7 +4251,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.We
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialUniqueness
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialWkpTwo
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergence
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergenceGradient
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroExtension
