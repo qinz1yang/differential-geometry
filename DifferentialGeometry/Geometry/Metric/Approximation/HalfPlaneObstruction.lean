@@ -66,10 +66,6 @@ theorem not_three_in_upper_halfplane_of_bounded_norm (z : Fin 3 → EuclideanSpa
   exact not_three_in_upper_halfplane (R := 551 / 100) (by linarith) halfplane_numbers_sq
     z hz hR hfar
 
-theorem norm_sq_mk (a b : ℝ) : ‖(!₂[a, b] : EuclideanSpace ℝ (Fin 2))‖ ^ 2 = a ^ 2 + b ^ 2 := by
-  rw [norm_sq_fin_two]
-  simp
-
 theorem halfdisc_third_point_close (c : EuclideanSpace ℝ (Fin 2)) (hc : 0 ≤ c 1)
     (hcR : ‖c‖ ≤ 551 / 100) :
     ‖c - !₂[-11 / 2, 0]‖ ≤ 5 * Real.sqrt 3 - 19 / 25 ∨
@@ -80,10 +76,13 @@ theorem halfdisc_third_point_close (c : EuclideanSpace ℝ (Fin 2)) (hc : 0 ≤ 
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
   have hA : ‖(!₂[-11 / 2, 0] : EuclideanSpace ℝ (Fin 2))‖ = 11 / 2 := by
     refine (sq_eq_sq₀ (norm_nonneg _) (by norm_num)).mp ?_
-    rw [norm_sq_mk]; norm_num
+    rw [EuclideanSpace.norm_sq_eq]
+    simp [Fin.sum_univ_two]
+    norm_num
   have hB : ‖(!₂[11 / 2, 0] : EuclideanSpace ℝ (Fin 2))‖ = 11 / 2 := by
     refine (sq_eq_sq₀ (norm_nonneg _) (by norm_num)).mp ?_
-    rw [norm_sq_mk]; norm_num
+    rw [EuclideanSpace.norm_sq_eq]
+    simp [Fin.sum_univ_two]
   have hAB : ‖(!₂[-11 / 2, 0] : EuclideanSpace ℝ (Fin 2)) - !₂[11 / 2, 0]‖ = 11 := by
     refine (sq_eq_sq₀ (norm_nonneg _) (by norm_num)).mp ?_
     rw [norm_sq_fin_two]

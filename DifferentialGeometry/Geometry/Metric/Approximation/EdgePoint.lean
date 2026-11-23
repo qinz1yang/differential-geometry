@@ -139,7 +139,8 @@ theorem exists_halfPlane_map_of_isEdgePoint {X : Type u} [MetricSpace X] {p : X}
           ((G.toFun (F.toFun y).snd : Icc (0 : ℝ) C) : ℝ)] := by
       ext i
       fin_cases i <;> simp [π]
-    rw [this, DifferentialGeometry.MetricGeometry.norm_sq_mk]
+    rw [this, EuclideanSpace.norm_sq_eq]
+    simp [Fin.sum_univ_two]
   have hd1 : dist (F.toFun x).fst (F.toFun y).fst ^ 2 =
       ((F.toFun x).fst - (F.toFun y).fst) ^ 2 := by
     rw [Real.dist_eq, sq_abs]
@@ -257,7 +258,8 @@ theorem not_isEdgePoint_of_hasEuclideanSplitting_two {X : Type u} [MetricSpace X
             ((G.toFun (F.toFun y).snd : Icc (0 : ℝ) C) : ℝ)] := by
         ext i
         fin_cases i <;> simp [π]
-      rw [this, DifferentialGeometry.MetricGeometry.norm_sq_mk]
+      rw [this, EuclideanSpace.norm_sq_eq]
+      simp [Fin.sum_univ_two]
     have hd1 : dist (F.toFun x).fst (F.toFun y).fst ^ 2 =
         ((F.toFun x).fst - (F.toFun y).fst) ^ 2 := by
       rw [Real.dist_eq, sq_abs]
