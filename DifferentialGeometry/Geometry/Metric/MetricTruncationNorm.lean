@@ -21,10 +21,6 @@ open DifferentialGeometry.RicciFlow.StandardCap
 namespace MetricTruncationNorm
 abbrev E3 := EuclideanSpace ℝ (Fin 3)
 end MetricTruncationNorm
-private local instance (U : Opens MetricTruncationNorm.E3) : SigmaCompactSpace U :=
-  isSigmaCompact_iff_sigmaCompactSpace.mp
-    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
-
 private def fixedAnnulus : Opens MetricTruncationNorm.E3 :=
   ⟨{x | transitionEnd + 1 < ‖x‖ ∧ ‖x‖ < transitionEnd + 4},
     (isOpen_lt continuous_const continuous_norm).inter
