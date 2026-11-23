@@ -79,9 +79,6 @@ theorem sectorPowerInv_zero : sectorPowerInv 0 = 0 := by
   unfold sectorPowerInv
   rw [zero_cpow (by norm_num), mul_zero]
 
-theorem abs_arg_le_of_re_nonneg {w : ℂ} (hw : 0 ≤ w.re) : |arg w| ≤ π / 2 :=
-  abs_arg_le_pi_div_two_iff.mpr hw
-
 theorem sectorPowerInv_eq {w : ℂ} (hw0 : w ≠ 0) :
     sectorPowerInv w = exp (((3 / 2 * Real.log ‖w‖ : ℝ) : ℂ) +
       ((3 / 2 * arg w + π / 4 : ℝ) : ℂ) * I) := by
@@ -110,7 +107,7 @@ theorem sectorPowerInv_mem {w : ℂ} (hw : 0 ≤ w.re) : sectorPowerInv w ∈ se
   by_cases hw0 : w = 0
   · rw [hw0, sectorPowerInv_zero]
     exact Or.inl le_rfl
-  have ha := abs_le.mp (abs_arg_le_of_re_nonneg hw)
+  have ha := abs_le.mp (Complex.abs_arg_le_pi_div_two_iff.mpr hw)
   rw [sectorPowerInv_eq hw0]
   simp only [sectorDomain, mem_ofPred_eq, exp_re, exp_im, add_re, ofReal_re, mul_re,
     ofReal_im, I_re, mul_zero, I_im, mul_one, sub_self, add_zero, add_im, mul_im, zero_add]
@@ -193,7 +190,7 @@ theorem sectorPower_inv {w : ℂ} (hw : 0 ≤ w.re) :
     sectorPower (sectorPowerInv w) = w := by
   by_cases hw0 : w = 0
   · rw [hw0, sectorPowerInv_zero, sectorPower_zero]
-  have ha := abs_le.mp (abs_arg_le_of_re_nonneg hw)
+  have ha := abs_le.mp (Complex.abs_arg_le_pi_div_two_iff.mpr hw)
   set B : ℂ := ((3 / 2 * Real.log ‖w‖ : ℝ) : ℂ) + ((3 / 2 * arg w : ℝ) : ℂ) * I with hB
   have hrot : sectorPowerRot * sectorPowerInv w = exp B := by
     unfold sectorPowerInv
