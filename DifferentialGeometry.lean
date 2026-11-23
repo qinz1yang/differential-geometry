@@ -11695,7 +11695,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthAccuracyReserve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthConstantsStrong
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedSlabLocalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedSlabVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedSlabVolumeSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedStep
@@ -13139,7 +13138,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedEventWindowDriverResidualRates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedPrefixSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelection
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedSelectionClosedSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RicciNormDefect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
@@ -13540,7 +13538,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCoreTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionCutoffParameters
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDepthReach
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceControl
