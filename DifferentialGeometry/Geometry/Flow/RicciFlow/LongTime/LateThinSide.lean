@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutReal
 
 @[expose] public section

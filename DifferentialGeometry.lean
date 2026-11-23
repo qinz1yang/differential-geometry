@@ -13077,6 +13077,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InitialScala
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InnerBallVolumeRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InnerParabolicRmBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleMain.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorScaleTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InteriorStay
