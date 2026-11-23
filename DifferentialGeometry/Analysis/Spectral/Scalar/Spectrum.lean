@@ -1,4 +1,5 @@
 module
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum.Defs
 
 public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
@@ -55,11 +56,6 @@ lemma norm_H1ComplToLp_apply_le (g : SmoothRiemannianMetric I M)
     rw [h_eq, h_norm]
     exact a.norm_smoothToLp_le
 
-noncomputable def resolventEigenspace (g : SmoothRiemannianMetric I M) (μ : ℝ) :
-    Submodule ℝ (Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :=
-  Module.End.eigenspace
-    ((resolventL2 (I := I) (M := M) g).toLinearMap) μ
-
 lemma mem_resolventEigenspace_iff (g : SmoothRiemannianMetric I M) (μ : ℝ)
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
     u ∈ resolventEigenspace (I := I) (M := M) g μ ↔
@@ -84,8 +80,6 @@ theorem resolventEigenspaces_iSup_orthogonal_eq_bot
       (resolventL2_isSelfAdjoint (I := I) (M := M) g)
   exact ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot
     hCompact hSymm
-
-def laplacianEigenvalueOf (μ : ℝ) : ℝ := (1 - μ) / μ
 
 private lemma mul_norm_sq_eq_h1Norm_resolvent_sq
     (g : SmoothRiemannianMetric I M)

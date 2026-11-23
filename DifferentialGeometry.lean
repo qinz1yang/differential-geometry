@@ -5251,6 +5251,7 @@ public import DifferentialGeometry.Analysis.Spectral.Scalar.Enumeration
 public import DifferentialGeometry.Analysis.Spectral.Scalar.PoissonSolvability
 public import DifferentialGeometry.Analysis.Spectral.Scalar.Resolvent
 public import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum.Defs
 public import DifferentialGeometry.Analysis.Spectral.Scalar.WeylBounds
 public import DifferentialGeometry.Analysis.Spectral.Sequence
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartLeviCivitaParallelCLMOpNorm

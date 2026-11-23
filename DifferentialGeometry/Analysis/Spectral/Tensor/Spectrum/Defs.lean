@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.CompactInclusion
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Spectrum.Resolvent
-public import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum
+public import DifferentialGeometry.Analysis.Spectral.Scalar.Spectrum.Defs
 public import Mathlib.Algebra.Ring.IsFormallyReal
 
 @[expose] public section
