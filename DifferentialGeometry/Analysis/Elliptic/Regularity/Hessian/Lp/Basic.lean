@@ -167,7 +167,6 @@ omit [NeZero (Module.finrank ℝ E)] in
 private lemma chosenWeakPartial_chartPushedU_ae_zero_sdiff
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
-    (_hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
     (i : Fin (Module.finrank ℝ E)) :
     chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
         (chartPushedU (I := I) (M := M) g α u_h)
@@ -279,7 +278,7 @@ private lemma chosenWeakPartial_chartPushedU_ae_zero_off_support
   exact (chosenWeakPartial_chartPushedU_restrict_ae_eq
       (I := I) (M := M) g α hu_h i).trans
     (chosenWeakPartial_chartPushedU_ae_zero_sdiff
-      (I := I) (M := M) g α hu_h i)
+      (I := I) (M := M) g α i)
 
 private lemma chosenWeakPartial_outer_sdiff_ae_zero
     (g : SmoothRiemannianMetric I M) (α : M)

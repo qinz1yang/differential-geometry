@@ -174,7 +174,7 @@ private lemma lintegral_chartLocalMeasure_le_lintegral_riemannianVolumeMeasure
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma lintegral_density_chartPushedRaw_pow_le
     (g : SmoothRiemannianMetric I M) (α : M)
-    {F : M → ℝ} (hF_meas : Measurable F) {p : ℝ} (_hp_pos : 0 < p) :
+    {F : M → ℝ} (hF_meas : Measurable F) {p : ℝ} :
     (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) *
       ∫⁻ y in DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
           (I := I) (M := M) α,
@@ -322,7 +322,6 @@ lemma chartPushedRaw_memLp_chartPulledWeighted
     ENNReal.coe_ne_top
   have h_bound :=
     lintegral_density_chartPushedRaw_pow_le (I := I) (M := M) g α (p := 2) hF_meas
-      (by norm_num : (0 : ℝ) < 2)
   have h_RHS_lt_top : ∫⁻ x, ‖F x‖ₑ ^ (2 : ℝ)
       ∂(riemannianVolumeMeasure (I := I) (M := M) g) < ⊤ := by
     have h_eLp_lt_top := hF_memLp
@@ -681,7 +680,7 @@ lemma chartPushedRaw_aeEq_of_aeEq
     rw [MeasureTheory.lintegral_congr_ae h_eq]; simp
   have h_bound :=
     lintegral_density_chartPushedRaw_pow_le (I := I) (M := M) g α
-      (F := d) hd_meas (p := 2) (by norm_num)
+      (F := d) hd_meas (p := 2)
   rw [h_lint_d_zero] at h_bound
   have h_c_E_pos : (0 : ℝ≥0∞) <
       (DifferentialGeometry.Analysis.Sobolev.Chart.euclideanHaarFactor E : ℝ≥0∞) := by

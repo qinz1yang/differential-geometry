@@ -150,7 +150,6 @@ omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
 private lemma tangentSectionAction_grad_g_eq_inner_grad
     (g : SmoothRiemannianMetric I M)
     {φ v : M → ℝ}
-    (_hφ : ContMDiff I 𝓘(ℝ, ℝ) ∞ φ)
     (hv : ContMDiff I 𝓘(ℝ, ℝ) ∞ v) (x : M) :
     tangentSectionAction (I := I)
         (gradG (I := I) g (⟨v, hv⟩ : C^∞⟮I, M; 𝓘(ℝ, ℝ), ℝ⟯) :
@@ -194,8 +193,8 @@ theorem Δ_g_smul_eq
   rw [divergence_g_add (I := I) g]
   rw [divergence_g_smoothSmul (I := I) g φ hφ _ x]
   rw [divergence_g_smoothSmul (I := I) g v hv _ x]
-  rw [tangentSectionAction_grad_g_eq_inner_grad (I := I) (M := M) g hφ hv x]
-  rw [tangentSectionAction_grad_g_eq_inner_grad (I := I) (M := M) g hv hφ x]
+  rw [tangentSectionAction_grad_g_eq_inner_grad (I := I) (M := M) g hv x]
+  rw [tangentSectionAction_grad_g_eq_inner_grad (I := I) (M := M) g hφ x]
   rw [show divergenceG (I := I) g
           (gradG (I := I) g vMap) x =
         ΔG (I := I) g vMap x from
