@@ -19492,6 +19492,7 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.Parabolic
 public import DifferentialGeometry.Geometry.Metric.Scaling.Product
 public import DifferentialGeometry.Geometry.Metric.Scaling.RadialNormalization
 public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
+public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale.Defs
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleComposition
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleGeometry
 public import DifferentialGeometry.Geometry.Metric.Scaling.RescaleIsometry
