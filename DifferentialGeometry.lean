@@ -7935,7 +7935,6 @@ public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwis
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.SectionalRicci
 public import DifferentialGeometry.Geometry.Comparison.BoundedCurvatureCovering
 public import DifferentialGeometry.Geometry.Comparison.BufferedAngleShortening
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Asymptotic
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Basic
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemann
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemannDifferentiability
