@@ -3348,7 +3348,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.FixedPoint.Rough
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.RoughMap
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.State.FixedPoint
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.State.Quadratic
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatEquation.Mollification
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Beta
