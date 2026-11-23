@@ -8341,7 +8341,6 @@ public import DifferentialGeometry.Geometry.Comparison.SpatialNeckSeparation
 public import DifferentialGeometry.Geometry.Comparison.SphericalModelAngle
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowIsometry
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFlowRegularity
-public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionFlow
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineFunctionNormalForm
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AffineZeroLevelMetric
 public import DifferentialGeometry.Geometry.Comparison.Splitting.AxisDirections
