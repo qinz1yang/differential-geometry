@@ -21466,6 +21466,7 @@ public import DifferentialGeometry.Topology.Ehresmann.CompletionFiber
 public import DifferentialGeometry.Topology.Ehresmann.CompletionProper
 public import DifferentialGeometry.Topology.Ehresmann.CornerTubeChart
 public import DifferentialGeometry.Topology.Ehresmann.DiskFibration
+public import DifferentialGeometry.Topology.Ehresmann.DiskFibration.Defs
 public import DifferentialGeometry.Topology.Ehresmann.DiskPieceCompactDomain
 public import DifferentialGeometry.Topology.Ehresmann.FaceLevelTransport
 public import DifferentialGeometry.Topology.Ehresmann.FaceTransport
