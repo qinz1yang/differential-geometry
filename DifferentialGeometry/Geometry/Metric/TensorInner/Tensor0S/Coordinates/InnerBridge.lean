@@ -14,6 +14,7 @@ public import Mathlib.Analysis.Normed.Module.Multilinear.Curry
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Algebra
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge.Defs
 
 @[expose] public section
 
@@ -35,14 +36,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable {n : ℕ}
-
-noncomputable def chartTrivializationLinearMap (α : M) (b : M) : E →L[ℝ] E :=
-  ((trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ b).comp
-    (tangentSpaceModelContinuousLinearEquiv (I := I) b).symm.toContinuousLinearMap
-
-noncomputable def chartTrivializationLinearMapSymm (α : M) (b : M) : E →L[ℝ] E :=
-  (tangentSpaceModelContinuousLinearEquiv (I := I) b).toContinuousLinearMap.comp
-    ((trivializationAt E (TangentSpace I) α).symmL ℝ b)
 
 omit [Module.Finite ℝ E] in
 lemma chartJinv_apply (α : M) (b : M) (v : E) :
