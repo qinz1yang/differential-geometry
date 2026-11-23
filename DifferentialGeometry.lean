@@ -14385,7 +14385,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Sli
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimExitExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimExitExistenceWithFreeEnds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimExitRealization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimLoopExitCoordinates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.SlimOrientation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainCornerRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.StaticRegisterChainFaceBoundary
