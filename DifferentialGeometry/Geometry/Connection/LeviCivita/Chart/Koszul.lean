@@ -26,11 +26,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance chartKoszulOneNormedGroup : NormedAddCommGroup (E →L[ℝ] ℝ) := inferInstance
-local instance chartKoszulOneNormedSpace : NormedSpace ℝ (E →L[ℝ] ℝ) := inferInstance
-local instance chartKoszulTwoNormedGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := inferInstance
-local instance chartKoszulTwoNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := inferInstance
-
 private theorem chart_gram_basis (g : SmoothRiemannianMetric I M) (p x : M)
     (i j : Fin (Module.finrank ℝ E)) :
     chartGramBilin g p x (chartModelBasis E i) (chartModelBasis E j) =

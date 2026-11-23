@@ -18,14 +18,6 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Connection
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-private local instance dualNormedAddCommGroup : NormedAddCommGroup (V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-private local instance dualNormedSpace : NormedSpace ℝ (V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-private local instance conformalBilinearNormedAddCommGroup :
-    NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private local instance conformalBilinearNormedSpace :
-    NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := ContinuousLinearMap.toNormedSpace
-
 def conformalEuclideanMetric (f : V → ℝ) (hf : ContDiff ℝ ∞ f) :
     SmoothRiemannianMetric 𝓘(ℝ, V) V :=
   conformalMetric (DifferentialGeometry.euclideanMetric (E := V)) f hf.contMDiff

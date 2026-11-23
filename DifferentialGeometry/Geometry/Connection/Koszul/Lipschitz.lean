@@ -17,12 +17,6 @@ namespace DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance koszulBilinNormedGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance koszulBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 omit [FiniteDimensional ℝ E] in
 private theorem metric_jet_lipschitz_on_convex
     {G : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} {C1 C2 : ℝ}

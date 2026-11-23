@@ -19,12 +19,6 @@ open DifferentialGeometry.MetricKoszul
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [ContinuousDualEquiv E]
 
-local instance gaussBilinNormedGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance gaussBilinNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 theorem hasDerivAt_inner_velocity_variation {B : E → E →L[ℝ] E →L[ℝ] ℝ} {Z : ℝ × ℝ → E × E} {t₀ : ℝ}
     {q : ℝ → ℝ} {c : ℝ}
     (hZ : ContDiffAt ℝ 2 Z (0, t₀))

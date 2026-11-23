@@ -23,18 +23,6 @@ open scoped Manifold ContDiff
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 
-local instance modelCLMOneNormedAddCommGroup :
-    NormedAddCommGroup (E →L[Real] Real) := inferInstance
-
-local instance modelCLMOneNormedSpace :
-    NormedSpace Real (E →L[Real] Real) := inferInstance
-
-local instance modelCLMTwoNormedAddCommGroup :
-    NormedAddCommGroup (E →L[Real] E →L[Real] Real) := inferInstance
-
-local instance modelCLMTwoNormedSpace :
-    NormedSpace Real (E →L[Real] E →L[Real] Real) := inferInstance
-
 omit [FiniteDimensional Real E] in
 private theorem fderiv_eval2
     {B : E → E →L[Real] E →L[Real] Real} {z : E}
