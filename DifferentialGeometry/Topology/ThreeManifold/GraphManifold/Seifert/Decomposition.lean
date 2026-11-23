@@ -44,13 +44,6 @@ namespace TorusPresentation
 section Gluing
 variable {W : CompactCarrier.{u}}
 
-theorem cutExternal_image_eq_empty (T : TorusPresentation W) (hT : T.externalCount = 0) :
-    T.cutExternal.image = ∅ := by
-  have : IsEmpty (Fin T.externalCount) := by
-    rw [hT]
-    infer_instance
-  exact Set.iUnion_of_empty _
-
 def toTorusGluing (T : TorusPresentation W) (hT : T.externalCount = 0) :
     TorusGluing T.cutCarrier where
   count := T.pairing.count
@@ -67,7 +60,11 @@ def toTorusGluing (T : TorusPresentation W) (hT : T.externalCount = 0) :
   left_zero := T.pairing.left_zero
   right_zero := T.pairing.right_zero
   boundary_exhausted := by
-    rw [T.cut_boundary_exhausted, T.cutExternal_image_eq_empty hT, Set.union_empty]
+    rw [T.cut_boundary_exhausted, show T.cutExternal.image = ∅ from by
+      have : IsEmpty (Fin T.externalCount) := by
+        rw [hT]
+        infer_instance
+      exact Set.iUnion_of_empty _, Set.union_empty]
 
 variable (T : TorusPresentation W) (hT : T.externalCount = 0)
 
