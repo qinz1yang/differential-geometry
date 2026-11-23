@@ -53,13 +53,6 @@ private def scalarJetTrace (J : MatJet E (Module.finrank ℝ E)) : ℝ :=
   ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),
     (Matrix.of J.1)⁻¹ i j * jetRicci (chartModelBasis E) J i j
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private theorem scalarJetTrace_smooth
-    (J : MatJet E (Module.finrank ℝ E)) (hJ : (Matrix.of J.1).det ≠ 0) :
-    ContDiffAt ℝ ∞ scalarJetTrace J := by
-  exact ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ =>
-    (contDiffAt_jetInvGram hJ i j).mul (contDiffAt_jetRicci (chartModelBasis E) hJ i j)
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
   [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 private theorem mapCInfConvergence_scalarJetTrace
@@ -73,7 +66,10 @@ private theorem mapCInfConvergence_scalarJetTrace
       (fun y => scalarJetTrace (jet2 (chartGramPi (I := I) g0 p) y)) := by
   exact mapCInfConvergence_chartJetOperator g g0 p
     (isOpen_extChartAt_target (I := I) p) (fun _ h => h) hgram
-    scalarJetTrace scalarJetTrace_smooth
+    scalarJetTrace
+      (fun J hJ => ContDiffAt.sum fun i _ => ContDiffAt.sum fun j _ =>
+        (contDiffAt_jetInvGram hJ i j).mul
+          (contDiffAt_jetRicci (chartModelBasis E) hJ i j))
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 private theorem scalar_eq_scalarJetTrace
