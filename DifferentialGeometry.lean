@@ -5633,7 +5633,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.T
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continuity
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivPointwise
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.CovDerivSupport
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.FrameInvariance
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
