@@ -111,19 +111,13 @@ private theorem contDiffAt_bridgeIm0_comp {f g : E → ℝ} {z : E} (hf : ContDi
     ContDiffAt ℝ ∞ (fun w => bridgeIm0 (f w) (g w)) z :=
   hf.mul (contDiffAt_sqrtQ0_comp hf hg hz)
 
-private theorem contDiffAt_re (z : ℂ) : ContDiffAt ℝ ∞ (fun w : ℂ => w.re) z :=
-  Complex.reCLM.contDiff.contDiffAt
-
-private theorem contDiffAt_im (z : ℂ) : ContDiffAt ℝ ∞ (fun w : ℂ => w.im) z :=
-  Complex.imCLM.contDiff.contDiffAt
-
 theorem contDiffAt_bridgeRe0 {z : ℂ} (hz : 0 < z.im) :
     ContDiffAt ℝ ∞ (fun w : ℂ => bridgeRe0 w.re w.im) z :=
-  contDiffAt_bridgeRe0_comp (contDiffAt_re z) (contDiffAt_im z) hz
+  contDiffAt_bridgeRe0_comp (Complex.reCLM.contDiff.contDiffAt) (Complex.imCLM.contDiff.contDiffAt) hz
 
 theorem contDiffAt_bridgeIm0 {z : ℂ} (hz : 0 < z.im) :
     ContDiffAt ℝ ∞ (fun w : ℂ => bridgeIm0 w.re w.im) z :=
-  contDiffAt_bridgeIm0_comp (contDiffAt_re z) (contDiffAt_im z) hz
+  contDiffAt_bridgeIm0_comp (Complex.reCLM.contDiff.contDiffAt) (Complex.imCLM.contDiff.contDiffAt) hz
 
 theorem contDiffAt_bridgeZero {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ ∞ bridgeZero z :=
   Complex.equivRealProdCLM.symm.contDiff.contDiffAt.comp z
