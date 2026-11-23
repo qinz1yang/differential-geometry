@@ -93,11 +93,6 @@ private lemma chrRiem_repr_coord_abs_le (x : E) (i : Fin (Module.finrank ℝ E))
           (Finset.mem_univ _)
 
 omit [CompleteSpace E] in
-private lemma chrRiem_basis_vec_norm_le (k : Fin (Module.finrank ℝ E)) :
-    ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖ ≤ chartModelBasisVectorNormSup (E := E) :=
-  Finset.le_sup' (f := fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖) (Finset.mem_univ _)
-
-omit [CompleteSpace E] in
 private theorem christoffelCorrection_riem_norm_le_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -137,7 +132,9 @@ private theorem christoffelCorrection_riem_norm_le_on_pouTsupport
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
     refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => ?_)
     rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_mul]
-    exact mul_le_mul_of_nonneg_left (chrRiem_basis_vec_norm_le k)
+    exact mul_le_mul_of_nonneg_left
+      (Finset.le_sup' (f := fun k => ‖(DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k‖)
+        (Finset.mem_univ k))
       (mul_nonneg (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (abs_nonneg _))
   have h_step2 :
       ∑ i : Fin n, ∑ j : Fin n, ∑ k : Fin n,

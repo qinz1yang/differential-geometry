@@ -500,13 +500,6 @@ theorem contDiffHolderSpaceValueHolder_apply
     contDiffHolderSpaceValueHolder k alpha hk halpha f x = f x :=
   rfl
 
-theorem norm_contDiffHolderSpaceValueHolder_le
-    (k : Nat) (alpha : NNReal) (hk : 1 ≤ k) (halpha : alpha ≤ 1) :
-    ‖contDiffHolderSpaceValueHolder
-      (V := V) (F := F) k alpha hk halpha‖ ≤ 3 :=
-  LinearMap.mkContinuous_norm_le _ (by norm_num)
-    (norm_contDiffHolderSpaceValueHolderLinearMap_le hk halpha)
-
 theorem eHolderGauge_contDiffHolderSpaceFDeriv_le
     {k : Nat} {alpha : NNReal} (hk : 2 ≤ k) (halpha : alpha ≤ 1)
     (f : ContDiffHolderSpace (V := V) (F := F) k alpha) :
@@ -1038,12 +1031,6 @@ theorem parabolicC2HolderSpaceValue_apply
     (p : ParabolicPoint V) :
     parabolicC2HolderSpaceValue alpha halpha u p = u p.time p.space :=
   rfl
-
-theorem norm_parabolicC2HolderSpaceValue_le
-    (alpha : NNReal) (halpha : alpha ≤ 1) :
-    ‖parabolicC2HolderSpaceValue (V := V) (F := F) alpha halpha‖ ≤ 3 := by
-  exact LinearMap.mkContinuous_norm_le _ (by norm_num)
-    (norm_parabolicC2HolderSpaceValueLinearMap_le halpha)
 
 theorem eHolderGauge_parabolicSpatialJet_one_le
     {alpha : NNReal} (halpha : alpha ≤ 1)

@@ -223,8 +223,9 @@ theorem norm_contDiffHolderSpaceLowerOrderTerm_le
             (V := EuclideanSpace ℝ n) (F := F) 2 alpha (by omega) halpha‖ :=
         ContinuousLinearMap.opNorm_comp_le _ _
       _ ≤ (3 * ‖c‖) * 3 := mul_le_mul (hsmu c)
-        (norm_contDiffHolderSpaceValueHolder_le
-          (V := EuclideanSpace ℝ n) (F := F) 2 alpha (by omega) halpha)
+        (LinearMap.mkContinuous_norm_le _ (by norm_num)
+          (norm_contDiffHolderSpaceValueHolderLinearMap_le
+            (V := EuclideanSpace ℝ n) (F := F) (by omega) halpha))
         (norm_nonneg _)
         (mul_nonneg (by norm_num) (norm_nonneg c))
       _ = 9 * ‖c‖ := by ring
@@ -427,8 +428,9 @@ theorem norm_parabolicC2HolderSpaceLowerOrderTerm_le
             (V := EuclideanSpace ℝ n) (F := F) alpha halpha‖ :=
         ContinuousLinearMap.opNorm_comp_le _ _
       _ ≤ (3 * ‖c‖) * 3 := mul_le_mul (hsmu c)
-        (norm_parabolicC2HolderSpaceValue_le
-          (V := EuclideanSpace ℝ n) (F := F) alpha halpha)
+        (LinearMap.mkContinuous_norm_le _ (by norm_num)
+          (norm_parabolicC2HolderSpaceValueLinearMap_le
+            (V := EuclideanSpace ℝ n) (F := F) halpha))
         (norm_nonneg _)
         (mul_nonneg (by norm_num) (norm_nonneg c))
       _ = 9 * ‖c‖ := by ring
