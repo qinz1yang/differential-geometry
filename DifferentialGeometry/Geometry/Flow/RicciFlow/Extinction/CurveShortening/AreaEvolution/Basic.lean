@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.ODE.Gronwall
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BoundaryIsotopyFrontier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.VelocityExtensionChartReading
@@ -459,15 +460,6 @@ theorem unitTangent_inner_self (c : CurveMap M)
   rw [← hsquare]
   field_simp [ne_of_gt hs]
 
-def normalVelocityError (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
-    (J : Set ℝ) : c.Field (I := I) := fun x t =>
-  let W := c.velocity (I := I) J x t - c.curvatureVector g x t
-  W - (g t).inner (c.lift x t) W (c.unitTangent g x t) • c.unitTangent g x t
-
-def areaError (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
-    (J : Set ℝ) : ℝ → ℝ :=
-  c.integral g (fun x t => Real.sqrt (c.normSq g (c.normalVelocityError g J) x t))
-
 omit [CompleteSpace E] in
 theorem areaError_nonneg (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I M)
     (J : Set ℝ) (t : ℝ) : 0 ≤ c.areaError g J t := by
@@ -489,10 +481,6 @@ theorem areaError_eq_zero (c : CurveMap M) (g : ℝ → SmoothRiemannianMetric I
 
 end CurveMap
 
-def loopFamilyLeastArea (g : ℝ → SmoothRiemannianMetric I M)
-    (γ : ℝ → ContinuousFreeLoop M) (t : ℝ) : ℝ :=
-  sInf (Geometry.Measure.Area.FreeLoop.competitorAreas (g t) (γ t))
-
 variable [hBoundary : I.Boundaryless] [hT2 : T2Space M]
     [hCompact : CompactSpace M] [hNonempty : Nonempty M]
 
@@ -501,12 +489,6 @@ theorem loopFamilyLeastArea_eq (g : ℝ → SmoothRiemannianMetric I M)
     (γ : ℝ → ContinuousFreeLoop M) (t : ℝ) (hctr : IsContractibleLoop (γ t))
     (hlip : Width.IsLipschitzLoop (g t) (γ t)) :
     loopFamilyLeastArea g γ t = Geometry.Measure.Area.FreeLoop.leastArea (g t) (γ t) hctr hlip := rfl
-
-def regularLoopSlice (γ : ℝ → ContinuousFreeLoop M) {J : Set ℝ}
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J) (t : ℝ) (ht : t ∈ J) :
-    Width.RegularLoop I M where
-  toContinuousLoop := γ t
-  contMDiff_lift := ((curveOfLoopFamily γ).smooth_slice hγ ht).of_le (by simp)
 
 omit [CompleteSpace E] hNonempty in
 theorem loopFamilyLeastArea_nonneg (g : ℝ → SmoothRiemannianMetric I M)
@@ -529,12 +511,6 @@ variable [SigmaCompactSpace M]
 variable {D : RealTimeInterval} {a b : ℝ}
 
 include hBoundary hT2 hCompact hNonempty
-
-def scalarMinimum (G : SolutionFamily (I := I) (M := M)) (t : ℝ) : ℝ :=
-  sInf (Set.range (G.scalar t))
-
-def areaIntegratingFactor (G : SolutionFamily (I := I) (M := M)) (s v : ℝ) : ℝ :=
-  Real.exp ((1 / 2 : ℝ) * ∫ w in s..v, scalarMinimum G w)
 
 omit hBoundary hNonempty [SigmaCompactSpace M] in
 theorem continuousOn_scalarMinimum_of_isSolutionOn (S : SolutionOn (I := I) (M := M) D)

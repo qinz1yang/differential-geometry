@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Curve
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic.Defs
 
 @[expose] public section
 

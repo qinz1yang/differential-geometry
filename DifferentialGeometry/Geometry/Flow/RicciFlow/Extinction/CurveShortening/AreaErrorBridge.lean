@@ -1,7 +1,8 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.Connection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariationBoundaryFlux
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
