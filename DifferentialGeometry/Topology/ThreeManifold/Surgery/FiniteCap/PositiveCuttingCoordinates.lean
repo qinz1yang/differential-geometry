@@ -19,13 +19,11 @@ noncomputable section
 open Set Function TopologicalSpace Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev PositiveE3 := EuclideanSpace ℝ (Fin 3)
-abbrev PositiveS2 := Metric.sphere (0 : PositiveE3) 1
 
-def positiveCuttingCylinder (r : ℝ) : Opens (PositiveS2 × ℝ) :=
+def positiveCuttingCylinder (r : ℝ) : Opens ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) :=
   ⟨{q | 0 < q.2 ∧ q.2 < r}, isOpen_Ioo.preimage continuous_snd⟩
 
-def positiveCuttingAnnulus (L r : ℝ) : Opens PositiveE3 :=
+def positiveCuttingAnnulus (L r : ℝ) : Opens (EuclideanSpace ℝ (Fin 3)) :=
   ⟨{x | L < ‖x‖ ∧ ‖x‖ < L + r},
     (isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const)⟩
 
@@ -43,11 +41,11 @@ theorem point_ne_zero {L r : ℝ} (hL : 0 < L) (x : positiveCuttingAnnulus L r) 
   norm_pos_iff.mp (hL.trans x.property.1)
 def positiveRadialBack {L : ℝ} (hL : 0 < L) (r : ℝ) :
     positiveCuttingAnnulus L r → positiveCuttingCylinder r :=
-  fun x => ⟨((homeomorphUnitSphereProd PositiveE3 ⟨x.val, point_ne_zero hL x⟩).1, ‖x.val‖ - L),
+  fun x => ⟨((homeomorphUnitSphereProd (EuclideanSpace ℝ (Fin 3)) ⟨x.val, point_ne_zero hL x⟩).1, ‖x.val‖ - L),
     by change 0 < ‖x.val‖ - L ∧ ‖x.val‖ - L < r; constructor <;> linarith [x.property.1, x.property.2]⟩
 private theorem back_direction {L : ℝ} (hL : 0 < L) (r : ℝ) (x : positiveCuttingAnnulus L r) :
     (positiveRadialBack hL r x).val.1.val = ‖x.val‖⁻¹ • x.val :=
-  homeomorphUnitSphereProd_apply_fst_coe PositiveE3 _
+  homeomorphUnitSphereProd_apply_fst_coe (EuclideanSpace ℝ (Fin 3)) _
 theorem positiveRadial_left {L : ℝ} (hL : 0 < L) (r : ℝ) (q : positiveCuttingCylinder r) :
     positiveRadialBack hL r (positiveRadial hL r q) = q := by
   apply Subtype.ext
@@ -86,18 +84,18 @@ theorem positiveRadialBack_smooth {L : ℝ} (hL : 0 < L) (r : ℝ) :
   apply (ContMDiff.subtypeVal_comp_iff (positiveCuttingCylinder r) (positiveRadialBack hL r)).mp
   exact hy.prodMk (hn.sub contMDiff_const)
 private theorem positiveRadial_eq_general {L : ℝ} (hL : 0 < L) (r : ℝ) :
-    positiveRadial hL r = sphereProdAnnulusDiffeomorph (E := PositiveE3) (n := 2) L r hL := by
+    positiveRadial hL r = sphereProdAnnulusDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2) L r hL := by
   funext q
   apply Subtype.ext
-  exact (sphereProdAnnulusDiffeomorph_apply (E := PositiveE3) (n := 2) (L := L) (r := r) hL q).symm
+  exact (sphereProdAnnulusDiffeomorph_apply (E := (EuclideanSpace ℝ (Fin 3))) (n := 2) (L := L) (r := r) hL q).symm
 private theorem positiveRadialBack_eq_general {L : ℝ} (hL : 0 < L) (r : ℝ) :
-    positiveRadialBack hL r = (sphereProdAnnulusDiffeomorph (E := PositiveE3) (n := 2) L r hL).symm := by
+    positiveRadialBack hL r = (sphereProdAnnulusDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2) L r hL).symm := by
   funext x
   apply Subtype.ext
   apply Prod.ext
   · apply Subtype.ext
     rw [back_direction]
-    exact (sphereProdAnnulusDiffeomorph_symm_direction (E := PositiveE3) (n := 2) (L := L) (r := r) hL x).symm
+    exact (sphereProdAnnulusDiffeomorph_symm_direction (E := (EuclideanSpace ℝ (Fin 3))) (n := 2) (L := L) (r := r) hL x).symm
   · rfl
 def positiveCuttingDiffeomorph {L : ℝ} (hL : 0 < L) (r : ℝ) :
     positiveCuttingCylinder r ≃ₘ⟮DifferentialGeometry.Topology.Manifold.SphereCylinderModel, 𝓡 3⟯ positiveCuttingAnnulus L r where
@@ -114,14 +112,14 @@ theorem positiveCuttingDiffeomorph_apply {L : ℝ} (hL : 0 < L) (r : ℝ) (q : p
   change (positiveRadial hL r q).val = (L + q.val.2) • q.val.1.val
   rw [positiveRadial_eq_general]
   exact sphereProdAnnulusDiffeomorph_apply
-    (E := PositiveE3) (n := 2) (L := L) (r := r) hL q
+    (E := (EuclideanSpace ℝ (Fin 3))) (n := 2) (L := L) (r := r) hL q
 theorem positiveCuttingDiffeomorph_symm_direction {L : ℝ} (hL : 0 < L) (r : ℝ) (x : positiveCuttingAnnulus L r) :
     ((positiveCuttingDiffeomorph hL r).symm x).val.1.val = ‖x.val‖⁻¹ • x.val := by
   change (positiveRadialBack hL r x).val.1.val = ‖x.val‖⁻¹ • x.val
   rw [positiveRadialBack_eq_general]
   exact sphereProdAnnulusDiffeomorph_symm_direction
-    (E := PositiveE3) (n := 2) (L := L) (r := r) hL x
+    (E := (EuclideanSpace ℝ (Fin 3))) (n := 2) (L := L) (r := r) hL x
 theorem positiveCuttingDiffeomorph_symm_height {L : ℝ} (hL : 0 < L) (r : ℝ) (x : positiveCuttingAnnulus L r) :
     ((positiveCuttingDiffeomorph hL r).symm x).val.2 = ‖x.val‖ - L := by
-  exact sphereProdAnnulusDiffeomorph_symm_height (E := PositiveE3) (n := 2) (L := L) (r := r) hL x
+  exact sphereProdAnnulusDiffeomorph_symm_height (E := (EuclideanSpace ℝ (Fin 3))) (n := 2) (L := L) (r := r) hL x
 end DifferentialGeometry.Topology.ThreeManifold.Surgery

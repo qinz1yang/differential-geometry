@@ -30,9 +30,6 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev RetCollarE3 := EuclideanSpace ℝ (Fin 3)
-abbrev RetCollarE2 := EuclideanSpace ℝ (Fin 2)
-abbrev RetCollarS2 := Metric.sphere (0 : RetCollarE3) 1
 abbrev retainedCoreCollarHalfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
@@ -64,7 +61,7 @@ theorem finiteRetainedCollarCoreMap_contMDiff :
   have hj : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ j :=
     contMDiff_halfClosedInterval_inclusion hB (cuttingCollarWidth_pos (hδ b.val.1)) hfit
   have h : ContMDiff retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel ∞
-      (fun q : RetCollarS2 × Ico (0 : ℝ) B =>
+      (fun q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) B =>
         cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b.val (q.1, j q.2)) :=
     (cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b.val).contMDiff.comp
       (contMDiff_id.prodMap hj)
@@ -73,7 +70,7 @@ theorem finiteRetainedCollarCoreMap_contMDiff :
 
 include hs in
 theorem finiteRetainedCollarCoreMap_mfderiv_bijective
-    (q : RetCollarS2 × Ico (0 : ℝ) B) :
+    (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) B) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
     let : ChartedSpace (EuclideanHalfSpace 1) (Ico (0 : ℝ) B) := halfClosedIntervalChartedSpace hB
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
@@ -89,7 +86,7 @@ theorem finiteRetainedCollarCoreMap_mfderiv_bijective
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
   let j : Ico (0 : ℝ) B → Ico (0 : ℝ) (cuttingCollarWidth (precision b.val.1)) :=
     fun p => ⟨p.val, p.property.1, p.property.2.trans_le hfit⟩
-  let J := Prod.map (id : RetCollarS2 → RetCollarS2) j
+  let J := Prod.map (id : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) j
   let κ := cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b.val
   let F := finiteRetainedCollarCoreMap hL hδ f hf hdisj R b hfit
   have hj : ContMDiff (𝓡∂ 1) (𝓡∂ 1) ∞ j := contMDiff_halfClosedInterval_inclusion hB hW hfit
@@ -97,7 +94,7 @@ theorem finiteRetainedCollarCoreMap_mfderiv_bijective
   have hκ : IsLocalDiffeomorph retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel ∞ κ := cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b.val
   have hF : ContMDiff retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel ∞ F := finiteRetainedCollarCoreMap_contMDiff I hdim hL hδ f hf hdisj hs R b hB hfit
   have hJbij : Bijective (mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel J q) := by
-    change Bijective (mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel (Prod.map (id : RetCollarS2 → RetCollarS2) j) q)
+    change Bijective (mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel (Prod.map (id : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) j) q)
     rw [mfderiv_prodMap mdifferentiableAt_id (hj.mdifferentiableAt (by simp)), mfderiv_id]
     exact Function.bijective_id.prodMap (mfderiv_halfClosedInterval_inclusion_bijective hB hW hfit q.2)
   have hc := mfderiv_comp q (hκ.contMDiff.mdifferentiableAt (by simp)) (hJ.mdifferentiableAt (by simp))
@@ -105,11 +102,11 @@ theorem finiteRetainedCollarCoreMap_mfderiv_bijective
     ((contMDiff_subtype_val (I := retainedCoreCollarHalfSpaceProdModel) (U := retainedCoreOpen I hdim hδ f hf hdisj R) (n := ∞)).mdifferentiableAt (by simp))
     (hF.mdifferentiableAt (by simp))
   have hval : mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel (Subtype.val : retainedCore f R → cutCore f) (F q) =
-      ContinuousLinearMap.id ℝ (RetCollarE2 × EuclideanSpace ℝ (Fin 1)) :=
+      ContinuousLinearMap.id ℝ ((EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 1)) :=
     DifferentialGeometry.mfderiv_subtype_val (I := retainedCoreCollarHalfSpaceProdModel) (retainedCoreOpen I hdim hδ f hf hdisj R) (F q)
   have hv' : mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel (κ ∘ J) q = mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel F q :=
-    hv.trans (congrArg (fun A : (RetCollarE2 × EuclideanSpace ℝ (Fin 1)) →L[ℝ]
-      (RetCollarE2 × EuclideanSpace ℝ (Fin 1)) => A.comp (mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel F q)) hval)
+    hv.trans (congrArg (fun A : ((EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 1)) →L[ℝ]
+      ((EuclideanSpace ℝ (Fin 2)) × EuclideanSpace ℝ (Fin 1)) => A.comp (mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel F q)) hval)
   have he : mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel F q =
       (mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel κ (J q)).comp (mfderiv retainedCoreCollarHalfSpaceProdModel retainedCoreCollarHalfSpaceProdModel J q) := by
     exact hv'.symm.trans hc

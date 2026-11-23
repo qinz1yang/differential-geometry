@@ -11,8 +11,6 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev SelectionE3 := EuclideanSpace ℝ (Fin 3)
-abbrev SelectionS2 := Metric.sphere (0 : SelectionE3) 1
 variable {ι M : Type*} [TopologicalSpace M] {precision : ι → ℝ}
 
 def retainedCore (f : ∀ i : ι, bufferedCylinder (precision i) → M)
@@ -59,20 +57,20 @@ omit [LocallyPathConnectedSpace M] in
 def cuttingSphereComponent (b : ι × Bool) : ConnectedComponents (cutCore f) :=
   ConnectedComponents.mk (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, spherePoint⟩)
 
-theorem cuttingSphere_component_eq (b : ι × Bool) (y : SelectionS2) :
+theorem cuttingSphere_component_eq (b : ι × Bool) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     ConnectedComponents.mk (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩) =
       cuttingSphereComponent hδ f hf hdisj b := by
   let : LocallyPathConnectedSpace (cutCore f) := cutCore_locallyPathConnectedSpace hδ f hf hdisj
-  let : ConnectedSpace SelectionS2 := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) (0 : SelectionE3) (by norm_num : (0 : ℝ) ≤ 1))
-  have hc : Continuous (fun z : SelectionS2 =>
+  let : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) (0 : (EuclideanSpace ℝ (Fin 3))) (by norm_num : (0 : ℝ) ≤ 1))
+  have hc : Continuous (fun z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) =>
       ConnectedComponents.mk (cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, z⟩)) :=
     ConnectedComponents.continuous_coe.comp
       ((isClosedEmbedding_cuttingSphereAttachment hδ f hf hdisj).continuous.comp continuous_sigmaMk)
-  exact PreconnectedSpace.constant (inferInstance : PreconnectedSpace SelectionS2) hc (x := y) (y := spherePoint)
+  exact PreconnectedSpace.constant (inferInstance : PreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) hc (x := y) (y := spherePoint)
 
 theorem cuttingSphere_mem_retainedCore_iff (R : Set (ConnectedComponents (cutCore f)))
-    (b : ι × Bool) (y : SelectionS2) :
+    (b : ι × Bool) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩ ∈ retainedCore f R ↔
       cuttingSphereComponent hδ f hf hdisj b ∈ R := by
   change ConnectedComponents.mk _ ∈ R ↔ _
@@ -80,7 +78,7 @@ theorem cuttingSphere_mem_retainedCore_iff (R : Set (ConnectedComponents (cutCor
 
 theorem cuttingSpheres_same_component_retention (R : Set (ConnectedComponents (cutCore f)))
     (b c : ι × Bool) (hbc : cuttingSphereComponent hδ f hf hdisj b = cuttingSphereComponent hδ f hf hdisj c)
-    (y z : SelectionS2) :
+    (y z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b, y⟩ ∈ retainedCore f R ↔
       cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨c, z⟩ ∈ retainedCore f R := by
   rw [cuttingSphere_mem_retainedCore_iff hδ f hf hdisj R b y,

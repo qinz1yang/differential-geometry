@@ -10,9 +10,7 @@ noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Topology.Manifold.Attachment DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev RadialE3 := EuclideanSpace ℝ (Fin 3)
-abbrev RadialS2 := Metric.sphere (0 : RadialE3) 1
-abbrev RadialCollar (δ : ℝ) := RadialS2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
+abbrev RadialCollar (δ : ℝ) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth δ)
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
 variable {precision : ι → ℝ} {L : ℝ}
 
@@ -37,7 +35,7 @@ theorem finiteCapOpenChart_interior_overlap_image (hL : 0 < L) (hδ : ∀ i, 0 <
     finiteCapOpenChart hL hδ f hf hdisj b ''
       ((finiteCapOpenChart hL hδ f hf hdisj b).source ∩
         finiteCoreInterior hL hδ f (fun i => (hf i).injective) hdisj) =
-          {x : RadialE3 | L < ‖x‖ ∧ ‖x‖ < L + cuttingCollarWidth (precision b.1)} := by
+          {x : (EuclideanSpace ℝ (Fin 3)) | L < ‖x‖ ∧ ‖x‖ < L + cuttingCollarWidth (precision b.1)} := by
   ext x
   constructor
   · rintro ⟨p, ⟨hpN, hpI⟩, rfl⟩
@@ -58,12 +56,12 @@ theorem finiteCapOpenChart_interior_overlap_image (hL : 0 < L) (hδ : ∀ i, 0 <
       rw [hn]
       exact ⟨lt_add_of_pos_right L ht, by linarith [q.2.property.2]⟩
   · intro hx
-    let s : {y : {z : RadialE3 // ‖z‖ < L + cuttingCollarWidth (precision b.1)} // L ≤ ‖y.val‖} :=
+    let s : {y : {z : (EuclideanSpace ℝ (Fin 3)) // ‖z‖ < L + cuttingCollarWidth (precision b.1)} // L ≤ ‖y.val‖} :=
       ⟨⟨x, hx.2⟩, hx.1.le⟩
     let q : RadialCollar (precision b.1) := (retainedCylinderHomeomorphShell hL).symm s
     have hq : q.2.val = ‖x‖ - L := rfl
     have hr : (L + q.2.val) • q.1.val = x := by
-      have he := congrArg (fun y : {y : {z : RadialE3 // ‖z‖ < L + cuttingCollarWidth (precision b.1)} // L ≤ ‖y.val‖} => y.val.val)
+      have he := congrArg (fun y : {y : {z : (EuclideanSpace ℝ (Fin 3)) // ‖z‖ < L + cuttingCollarWidth (precision b.1)} // L ≤ ‖y.val‖} => y.val.val)
         ((retainedCylinderHomeomorphShell hL).apply_symm_apply s)
       exact he
     refine ⟨finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj

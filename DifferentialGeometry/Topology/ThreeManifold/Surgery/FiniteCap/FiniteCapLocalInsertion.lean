@@ -13,8 +13,6 @@ open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev LocalE3 := EuclideanSpace ℝ (Fin 3)
-abbrev LocalS2 := Metric.sphere (0 : LocalE3) 1
 theorem radialSubset {L r B : ℝ} (h : r ≤ B) :
     finiteCapRestrictedBall L r ≤ finiteCapRestrictedBall L B :=
   fun _ hx => (show ‖_‖ < L + r from hx).trans_le (add_le_add le_rfl h)
@@ -45,42 +43,42 @@ local notation "LocalQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology.
 local notation "LocalPatch" => finiteCapRestrictedNeighborhood hL hδ f hf hdisj b r
 
 def finiteCapInsertionMap :
-    let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
     LocalPatch → RadialManifold.CapAdjunction hL hB := by
-  let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
   let P := finiteCapRestrictedDiffeomorph I hdim hL hδ f hf hdisj hs b r hfit
   let D : RadialManifold.CapAdjunction hL hB ≃ₘ⟮𝓡 3, 𝓡 3⟯ finiteCapRestrictedBall L B :=
     radialCapAttachmentDiffeomorph hL hB
   exact D.symm ∘ radialInclusion hstatic ∘ P
 
 theorem contMDiff_finiteCapInsertionMap :
-    let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
     ContMDiff (𝓡 3) (𝓡 3) ∞ (finiteCapInsertionMap I hdim hL hδ f hf hdisj hs b r hfit hB hstatic) := by
-  let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
   exact (radialCapAttachmentDiffeomorph hL hB).symm.contMDiff.comp
     ((radialInclusion_smooth hstatic).comp
       (finiteCapRestrictedDiffeomorph I hdim hL hδ f hf hdisj hs b r hfit).contMDiff)
 
 theorem injective_finiteCapInsertionMap :
-    let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
     Injective (finiteCapInsertionMap I hdim hL hδ f hf hdisj hs b r hfit hB hstatic) := by
-  let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
   have hj : Injective (radialInclusion (L := L) hstatic) := fun _ _ he => Subtype.ext (congrArg (fun x : finiteCapRestrictedBall L B => x.val) he)
   exact (radialCapAttachmentDiffeomorph hL hB).symm.injective.comp
     (hj.comp (finiteCapRestrictedDiffeomorph I hdim hL hδ f hf hdisj hs b r hfit).injective)
 
 theorem isLocalDiffeomorph_finiteCapInsertionMap :
-    let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (finiteCapInsertionMap I hdim hL hδ f hf hdisj hs b r hfit hB hstatic) := by
-  let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
   let P := finiteCapRestrictedDiffeomorph I hdim hL hδ f hf hdisj hs b r hfit
   let D : RadialManifold.CapAdjunction hL hB ≃ₘ⟮𝓡 3, 𝓡 3⟯ finiteCapRestrictedBall L B := radialCapAttachmentDiffeomorph hL hB
   dsimp only
@@ -90,41 +88,41 @@ theorem isLocalDiffeomorph_finiteCapInsertionMap :
       (D.symm.isLocalDiffeomorph (radialInclusion hstatic (P q)))
 
 theorem finiteCapInsertionMap_radial (q : LocalPatch) :
-    let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
     (radialCapAttachmentDiffeomorph hL hB
       (finiteCapInsertionMap I hdim hL hδ f hf hdisj hs b r hfit hB hstatic q)).val =
         finiteCapOpenChart hL hδ f hf hdisj b q.val := by
-  let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
   exact congrArg Subtype.val ((radialCapAttachmentDiffeomorph hL hB).apply_symm_apply _)
 
-theorem finiteCapInsertionMap_cap (hr : 0 < r) (x : {v : LocalE3 // ‖v‖ ≤ L}) :
-    let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+theorem finiteCapInsertionMap_cap (hr : 0 < r) (x : {v : (EuclideanSpace ℝ (Fin 3)) // ‖v‖ ≤ L}) :
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
     finiteCapInsertionMap I hdim hL hδ f hf hdisj hs b r hfit hB hstatic
       ⟨finiteCapInclusion hL hδ f (fun i => (hf i).injective) hdisj ⟨b, x⟩,
         finiteCapInclusion_mem_restrictedNeighborhood hL hδ f hf hdisj b hr x⟩ =
           adjunctionCell (radialCapBoundary hL) (retainedBoundary hB) x := by
-  let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
   apply (radialCapAttachmentDiffeomorph hL hB).injective
   apply Subtype.ext
   exact (finiteCapInsertionMap_radial I hdim hL hδ f hf hdisj hs b r hfit hB hstatic _).trans
     (finiteCapOpenChart_cap hL hδ f hf hdisj b x)
 
 theorem finiteCapInsertionMap_collar
-    (q : LocalS2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) (hq : q.2.val < r) :
-    let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-    let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+    (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) (hq : q.2.val < r) :
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
     finiteCapInsertionMap I hdim hL hδ f hf hdisj hs b r hfit hB hstatic
       ⟨finiteCoreInclusion hL hδ f (fun i => (hf i).injective) hdisj
         (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b q),
         (finiteCapRestrictedNeighborhood_collar_iff hL hδ f hf hdisj b r q).mpr hq⟩ =
           adjunctionLower (i := radialCapBoundary hL) (retainedBoundary hB)
             (q.1, ⟨q.2.val, q.2.property.1, hq.trans_le hstatic⟩) := by
-  let : ChartedSpace LocalE3 LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
-  let : ChartedSpace LocalE3 (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) LocalQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) := radialCapAttachmentChartedSpace hL hB
   apply (radialCapAttachmentDiffeomorph hL hB).injective
   apply Subtype.ext
   exact (finiteCapInsertionMap_radial I hdim hL hδ f hf hdisj hs b r hfit hB hstatic _).trans
