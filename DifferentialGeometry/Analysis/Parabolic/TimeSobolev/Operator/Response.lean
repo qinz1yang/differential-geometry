@@ -95,14 +95,6 @@ theorem timeResponseL_apply_ae
     timeResponseL L J C hC A hA x =ᵐ[timeMeasure T] fun t => A t (J (L x t)) :=
   timeResponseFun_apply_ae L J C hC A hA x
 
-theorem timeResponseL_norm_le
-    (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
-    (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
-    (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) :
-    ‖timeResponseL L J C hC A hA‖ ≤ (C : ℝ) * ‖hA.toLp A‖ :=
-  LinearMap.mkContinuous_norm_le (timeResponseLin L J C hC A hA)
-    (mul_nonneg C.coe_nonneg (norm_nonneg _)) (timeResponseFun_norm_le L J C hC A hA)
-
 theorem timeResponseL_sub
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ x, ∀ᵐ t ∂timeMeasure T, ‖J (L x t)‖ ≤ (C : ℝ) * ‖x‖)
@@ -130,7 +122,9 @@ theorem timeResponseL_sub_norm_le
     ‖timeResponseL L J C hC A hA - timeResponseL L J C hC B hB‖ ≤
       (C : ℝ) * ‖hA.toLp A - hB.toLp B‖ := by
   rw [timeResponseL_sub]
-  exact (timeResponseL_norm_le L J C hC (A - B) (hA.sub hB)).trans_eq
+  exact (LinearMap.mkContinuous_norm_le (timeResponseLin L J C hC (A - B) (hA.sub hB))
+    (mul_nonneg C.coe_nonneg (norm_nonneg _))
+    (timeResponseFun_norm_le L J C hC (A - B) (hA.sub hB))).trans_eq
     (congrArg (fun a : timeL2 (Y →L[ℝ] W) T => (C : ℝ) * ‖a‖)
       (MemLp.toLp_sub hA hB))
 
