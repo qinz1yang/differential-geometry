@@ -9411,7 +9411,9 @@ public import DifferentialGeometry.Geometry.Connection.ModelNorm
 public import DifferentialGeometry.Geometry.Connection.Naturality.Pullback
 public import DifferentialGeometry.Geometry.Connection.NormalSection
 public import DifferentialGeometry.Geometry.Connection.OpenTarget
+public import DifferentialGeometry.Geometry.Connection.OperatorField.Basic
 public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
+public import DifferentialGeometry.Geometry.Connection.OperatorField.Defs
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Geometry.Connection.OperatorField.OrderZero
 public import DifferentialGeometry.Geometry.Connection.OperatorField.SlotInsertion

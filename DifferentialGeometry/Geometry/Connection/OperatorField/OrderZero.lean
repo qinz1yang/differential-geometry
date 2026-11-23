@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Continu
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
-public import DifferentialGeometry.Geometry.Connection.OperatorField.Calculus.Covariant
+public import DifferentialGeometry.Geometry.Connection.OperatorField.Defs
 
 @[expose] public section
 
@@ -29,7 +29,6 @@ namespace Connection
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Tensor0SBundle
-open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
