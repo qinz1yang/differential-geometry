@@ -6587,7 +6587,6 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedStageExports
 public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomains
-public import DifferentialGeometry.Geometry.Collapse.CompactBounds
 public import DifferentialGeometry.Geometry.Collapse.Comparison
 public import DifferentialGeometry.Geometry.Collapse.CompleteRiemannianSegments
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls

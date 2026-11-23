@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CompactBounds
+public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 
 @[expose] public section
