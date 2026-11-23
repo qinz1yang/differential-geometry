@@ -69,12 +69,8 @@ instance instLocallyPathConnectedSpaceCarrier (M : ConnectedClosedOrientedManifo
     LocallyPathConnectedSpace M.Carrier :=
   Manifold.locallyPathConnectedSpace_of_modelWithCorners (𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))
 
-instance instPathConnectedSpaceCarrier (M : ConnectedClosedOrientedManifold.{u} 3) :
-    PathConnectedSpace M.Carrier :=
-  PathConnectedSpace.of_locallyPathConnectedSpace
-
 noncomputable def chosenPoint (M : ConnectedClosedOrientedManifold.{u} 3) : M.Carrier :=
-  Classical.choice (inferInstance : Nonempty M.Carrier)
+  Classical.choice (PathConnectedSpace.of_locallyPathConnectedSpace (X := M.Carrier)).nonempty
 
 def connectedSumBasedFreeProduct (M N : ConnectedClosedOrientedManifold.{u} 3) : Prop :=
   Nonempty (FundamentalGroup (connectedSum M N).Carrier (chosenPoint (connectedSum M N)) ≃*
@@ -158,6 +154,8 @@ theorem finiteConnectedSumFreeProduct_of_connectedSumBased
             ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 3))
               (finiteConnectedSum (M :: N :: R')).Carrier
           let : PathConnectedSpace (finiteConnectedSum (M :: N :: R')).Carrier :=
+            PathConnectedSpace.of_locallyPathConnectedSpace
+          let : PathConnectedSpace (connectedSum M (finiteConnectedSum (N :: R'))).Carrier :=
             PathConnectedSpace.of_locallyPathConnectedSpace
           let q : (finiteConnectedSum (N :: R')).Carrier :=
             Classical.choice (inferInstance : Nonempty (finiteConnectedSum (N :: R')).Carrier)
