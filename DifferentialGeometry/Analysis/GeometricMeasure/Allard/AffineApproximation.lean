@@ -77,8 +77,8 @@ private theorem lintegral_normal_sq_le_conical : ∀ (n ℓ : ℕ) (μ : Measure
           mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hd.le hds _)
             (div_nonneg (sq_nonneg _) hpow.le)
 
-private theorem exists_good_tangent_point : ∀ (n ℓ : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))) (P : EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ))), AEStronglyMeasurable P μ → (∀ᵐ x ∂μ, ∃ T : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), Module.finrank ℝ T = n ∧ P x = T.starProjection) → ∀ (ξ : EuclideanSpace ℝ (Fin (n + ℓ))) (s R K lam : ℝ) (F : Finset (EuclideanSpace ℝ (Fin (n + ℓ)))), 0 < lam → s ≤ R → (∀ y ∈ F, ∫⁻ x in closedBall ξ R, ENNReal.ofReal (‖(x - y) - P x (x - y)‖ ^ 2) ∂μ ≤ ENNReal.ofReal K) → ENNReal.ofReal ((F.card : ℝ) * K) < ENNReal.ofReal lam * μ (closedBall ξ s) → ∃ x₀ ∈ closedBall ξ s, ∃ T : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), Module.finrank ℝ T = n ∧ P x₀ = T.starProjection ∧ ∀ y ∈ F, ‖(x₀ - y) - T.starProjection (x₀ - y)‖ ^ 2 < lam := by
-  intro n ℓ μ P hP hT ξ s R K lam F hlam hsR hK hlt
+private theorem exists_good_tangent_point : ∀ (n ℓ : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))) (P : EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin (n + ℓ)) →L[ℝ] EuclideanSpace ℝ (Fin (n + ℓ))), AEStronglyMeasurable P μ → (∀ᵐ x ∂μ, ∃ T : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), Module.finrank ℝ T = n ∧ P x = T.starProjection) → ∀ (ξ : EuclideanSpace ℝ (Fin (n + ℓ))) (s R K lam : ℝ) (F : Finset (EuclideanSpace ℝ (Fin (n + ℓ)))), s ≤ R → (∀ y ∈ F, ∫⁻ x in closedBall ξ R, ENNReal.ofReal (‖(x - y) - P x (x - y)‖ ^ 2) ∂μ ≤ ENNReal.ofReal K) → ENNReal.ofReal ((F.card : ℝ) * K) < ENNReal.ofReal lam * μ (closedBall ξ s) → ∃ x₀ ∈ closedBall ξ s, ∃ T : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))), Module.finrank ℝ T = n ∧ P x₀ = T.starProjection ∧ ∀ y ∈ F, ‖(x₀ - y) - T.starProjection (x₀ - y)‖ ^ 2 < lam := by
+  intro n ℓ μ P hP hT ξ s R K lam F hsR hK hlt
   by_contra! hcon
   have hmeas : ∀ y : EuclideanSpace ℝ (Fin (n + ℓ)),
       AEMeasurable (fun x => ENNReal.ofReal (‖(x - y) - P x (x - y)‖ ^ 2)) μ := by
@@ -944,7 +944,7 @@ private theorem exists_plane_height_le : ∀ (n ℓ : ℕ), 1 ≤ n → ∀ p : 
           gcongr
           exact hlow ξ ⟨hξS, mem_closedBall_self hσ.le⟩ (A * σ) (by positivity) (by linarith)
   obtain ⟨x₀, hx₀, T, hT, -, hsmall⟩ := exists_good_tangent_point n ℓ V.weight
-    tp hmeas hae ξ (A * σ) σ K lam F hlam hAσ (fun y hy => hK y (hFS hy)) hcheb
+    tp hmeas hae ξ (A * σ) σ K lam F hAσ (fun y hy => hK y (hFS hy)) hcheb
   refine ⟨⟨T, hT⟩, ?_⟩
   have hb : ∀ y ∈ F, ‖(x₀ - y) - T.starProjection (x₀ - y)‖ ≤ C₆ * A * σ := fun y hy =>
     ((pow_lt_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 (hsmall y hy)).le
