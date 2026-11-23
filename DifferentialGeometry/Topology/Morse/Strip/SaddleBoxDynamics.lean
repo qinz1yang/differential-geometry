@@ -71,8 +71,7 @@ theorem isCompact_saddleBox (ε : ℝ) : IsCompact (saddleBox ε) := by
   exact (pi_norm_le_iff_of_nonneg (by positivity)).mpr hle
 
 theorem saddleBox_of_morseNorm_le {r : ℝ} (hr : 0 ≤ r) {y : MorseModel 2}
-    (hy : morseNorm 2 y ≤ r) : y ∈ openBox (r ^ 2) ∨ y = 0 → y ∈ saddleBox (r ^ 2) := by
-  intro _
+    (hy : morseNorm 2 y ≤ r) : y ∈ saddleBox (r ^ 2) := by
   have h := (morseNorm_le_iff hr y).mp hy
   have hq := two_abs_saddleQ_le y
   have hk := two_abs_saddleK_le y
