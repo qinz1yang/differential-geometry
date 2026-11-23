@@ -49,7 +49,7 @@ theorem dualCell_space_inter_subcomplex
       (barycentricSubdivision_faces_subset hAK hu) hxu hxD
     exact (dualCell A e he).convexHull_subset_space
       ((mem_dualCell_faces_iff_of_subcomplex K A hAK he hu).mp huD)
-      (openSimplex_subset_convexHull u hxu)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu)
   · intro x hx
     refine ⟨space_mono_of_faces_subset (dualCell_faces_subset_of_subcomplex K A hAK he) hx, ?_⟩
     exact (barycentricSubdivision_isSubdivision A).space_eq ▸

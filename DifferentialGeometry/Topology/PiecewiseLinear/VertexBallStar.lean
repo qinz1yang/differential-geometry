@@ -61,9 +61,9 @@ theorem image_openStar_subset_carrierSupport {a : Ea} {t : Finset Ea} (hat : a �
   obtain ⟨τ, hτ, hzτ⟩ := exists_face_mem_openSimplex 𝒦.complex hzK
   have haτ : a ∈ τ := by
     by_contra haτ
-    exact hzA (mem_iUnion₂.mpr ⟨τ, ⟨hτ, haτ⟩, openSimplex_subset_convexHull τ hzτ⟩)
+    exact hzA (mem_iUnion₂.mpr ⟨τ, ⟨hτ, haτ⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hzτ⟩)
   simp only [CarrierSupport, mem_iUnion₂]
-  exact ⟨a, hat, τ, ⟨hτ, haτ⟩, z, openSimplex_subset_convexHull τ hzτ, rfl⟩
+  exact ⟨a, hat, τ, ⟨hτ, haτ⟩, z, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hzτ, rfl⟩
 
 theorem image_vertexBall_subset_image_openStar (hh : IsEmbedding (U.domRestrict h))
     (hcut : CutFrame U 𝒦 𝒦' src srcBd) (hctrl : CarrierControl U 𝒦 h η H)

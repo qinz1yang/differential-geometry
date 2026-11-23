@@ -55,7 +55,7 @@ theorem DerivedNeighborhoodTriangulation.faces_subset_boundaryComplex
   intro s hs
   have hcent := centroid_mem_openSimplex_of_mem_faces C s hs
   have hxC : s.centroid ℝ id ∈ C.space :=
-    C.convexHull_subset_space hs (openSimplex_subset_convexHull s hcent)
+    C.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hcent)
   have hxA := space_mono_of_faces_subset hCA hxC
   exact mem_faces_of_mem_openSimplex_of_mem_space (boundaryComplex_faces_subset (n + 1) T.complex)
     (T.faces_subset (hCA hs)) hcent ((T.mem_boundaryComplex_iff hK hA hxA).mpr (hC hxC))

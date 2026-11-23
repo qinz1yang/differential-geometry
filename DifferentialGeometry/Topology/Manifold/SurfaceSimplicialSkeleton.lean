@@ -147,7 +147,7 @@ theorem exists_smooth_simplicial_skeleton
     rcases convexHull_subset_or_disjoint_openSimplex K i.val.property s.property with hc | hd
     · exact Or.inl (image_mono hc)
     · exact Or.inr (hdisimage
-        ((openSimplex_subset_convexHull _).trans
+        ((DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _).trans
         ((K.convexHull_subset_space i.val.property).trans hKa))
         ((K.convexHull_subset_space s.property).trans hKa) hd)
   have hdis : Pairwise fun i j : E =>
@@ -155,7 +155,7 @@ theorem exists_smooth_simplicial_skeleton
     intro i j hij
     rw [hAO, hAS]
     exact hdisimage
-      ((openSimplex_subset_convexHull _).trans
+      ((DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _).trans
         ((K.convexHull_subset_space i.val.property).trans hKa))
       ((K.convexHull_subset_space j.val.property).trans hKa)
       (disjoint_openSimplex_convexHull_of_card_eq K i.val.property j.val.property
@@ -173,7 +173,7 @@ theorem exists_smooth_simplicial_skeleton
       hAO i ▸ mem_image_of_mem (A i) (mem_image_of_mem σ ht)
     refine ⟨image_mono i.property.2 hx, ?_⟩
     exact fun hxp => disjoint_left.mp (hdisimage
-      ((openSimplex_subset_convexHull _).trans
+      ((DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _).trans
         ((K.convexHull_subset_space i.val.property).trans hKa))
       (K.vertices_subset_space.trans hKa)
       (disjoint_openSimplex_vertices_of_one_lt_card K i.val.property

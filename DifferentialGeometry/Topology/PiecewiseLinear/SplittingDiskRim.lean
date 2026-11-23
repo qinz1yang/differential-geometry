@@ -385,7 +385,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLHomeomorphOn_splittingDis
     have hxTo : x ∈ Analysis.Convex.openSimplex T := mem_openSimplex_top (PiecewiseLinear.barycentricSubdivision A)
       (centroid_mem_openSimplex_of_mem_faces (PiecewiseLinear.barycentricSubdivision A)) hΔ hT
       htop hx
-    have hxT : x ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hxTo
+    have hxT : x ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hxTo
     obtain ⟨μ, hμ0, hμ1, hμx⟩ := (mem_openSimplex_image_iff
       (hΔ.injOn (PiecewiseLinear.barycentricSubdivision A)
         (centroid_mem_openSimplex_of_mem_faces (PiecewiseLinear.barycentricSubdivision A)))).mp hx
@@ -436,12 +436,12 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLHomeomorphOn_splittingDis
       exact hxfr.2 (mem_interior_derivedNeighborhood_of_barycentricCoordinate_lt (hNint (hDN hxD))
         hcL fun w hw => hlt w fun h => hw (by rw [h]; exact hcL))
     · exact (boundaryComplex _ _).convexHull_subset_space ((hbd u).mpr ⟨hu, hcu⟩)
-        (openSimplex_subset_convexHull u hxu)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu)
   · intro x hx
     obtain ⟨u, hu, hxu⟩ := exists_face_mem_openSimplex _ hx
     obtain ⟨huD, hcu⟩ := (hbd u).mp hu
     have hxD : x ∈ (splittingDisk A e (hLA he)).space :=
-      (splittingDisk A e (hLA he)).convexHull_subset_space huD (openSimplex_subset_convexHull u hxu)
+      (splittingDisk A e (hLA he)).convexHull_subset_space huD (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu)
     refine ⟨hxD, subset_closure (hDN hxD), ?_⟩
     obtain ⟨Δ, hΔ, hne, rfl⟩ := splittingDisk_faces_subset A (hLA he) huD
     obtain ⟨hΔdual, hΔc⟩ := (mem_splittingDisk_faces_iff_of_flag (hLA he) hΔ hne).mp huD

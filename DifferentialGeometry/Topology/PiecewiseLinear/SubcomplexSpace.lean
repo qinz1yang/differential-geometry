@@ -61,7 +61,7 @@ private theorem closure_space_sdiff_space_eq_subcomplexGeneratedBy'
     apply closure_mono (s := Analysis.Convex.openSimplex t) ?_
       (convexHull_subset_closure_openSimplex (A.nonempty_of_mem_faces ht.1) hxt)
     intro y hy
-    exact ⟨A.convexHull_subset_space ht.1 (openSimplex_subset_convexHull t hy),
+    exact ⟨A.convexHull_subset_space ht.1 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hy),
       notMem_space_of_notMem_faces hB (hA ht.1) ht.2 hy⟩
 
 theorem isSubcomplexSpace_closure_sdiff {R : Geometry.SimplicialComplex ℝ E} [Finite R.faces]

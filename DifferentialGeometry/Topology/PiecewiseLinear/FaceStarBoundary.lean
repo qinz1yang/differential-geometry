@@ -67,9 +67,9 @@ theorem space_sdiff_faceAvoidingUnion_subset_faceStarComplex_space
   have hst : s ⊆ t := by
     by_contra h
     exact hx.2 (mem_iUnion₂.mpr
-      ⟨t, ⟨ht, h⟩, openSimplex_subset_convexHull t hxt⟩)
+      ⟨t, ⟨ht, h⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt⟩)
   exact (faceStarComplex K s).convexHull_subset_space
-    ⟨ht, by rwa [Finset.union_eq_left.mpr hst]⟩ (openSimplex_subset_convexHull t hxt)
+    ⟨ht, by rwa [Finset.union_eq_left.mpr hst]⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hxt)
 
 open Classical in
 theorem frontier_faceStarComplex_inter_convexHull
@@ -143,7 +143,7 @@ theorem openSimplex_subset_interior_of_frontier_inter_eq
   have htP : t ∈ (faceStarComplex K s).faces := mem_faceStarComplex_faces_of_subset K ht hst
   intro x hx
   have hxt : x ∈ convexHull ℝ (t : Set E) :=
-    convexHull_mono (Finset.coe_subset.mpr hst) (openSimplex_subset_convexHull s hx)
+    convexHull_mono (Finset.coe_subset.mpr hst) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   have hxP : x ∈ P := (faceStarComplex K s).convexHull_subset_space htP hxt
   have hxnot : x ∉ frontier P := by
     intro hxfront

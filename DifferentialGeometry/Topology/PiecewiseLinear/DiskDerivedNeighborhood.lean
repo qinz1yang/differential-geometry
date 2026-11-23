@@ -49,7 +49,7 @@ private theorem isPLBall_derivedNeighborhood_of_isGlueIso_planar_aux
         · intro hs
           have hx := centroid_mem_openSimplex_of_mem_faces A s hs
           have hxt : s.centroid ℝ id ∈ convexHull ℝ (t₀ : Set E) :=
-            heq ▸ A.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+            heq ▸ A.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
           exact ⟨A.nonempty_of_mem_faces hs,
             face_subset_of_mem_openSimplex_of_mem_convexHull A hs ht₀ hx hxt⟩
         · rintro ⟨hsne, hst⟩
@@ -113,7 +113,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_isPLBall_containing_boundary_
     intro s hs
     have hx := centroid_mem_openSimplex_of_mem_faces A s hs
     have hxD : s.centroid ℝ id ∈ D :=
-      hAD ▸ A.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+      hAD ▸ A.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     have hxB : s.centroid ℝ id ∈ (boundaryComplex 3 R).space := by
       rw [boundaryComplex_space_of_isSubdivision K R hK hR]
       exact hDK hxD

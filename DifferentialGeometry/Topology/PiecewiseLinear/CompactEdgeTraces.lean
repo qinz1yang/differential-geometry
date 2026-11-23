@@ -40,7 +40,7 @@ theorem splittingDisk_inter_iUnion_derivedNeighborhoodCell_eq_upperLink
       have hc := congrArg Finset.card heq
       omega
     apply (upperLink A {e.centroid ℝ id}).convexHull_subset_space ?_
-      (openSimplex_subset_convexHull _ hxu)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
     refine ⟨D, ⟨hDA, hD.2⟩, hne, ?_, rfl⟩
     intro r hr
     refine Finset.ssubset_iff_subset_ne.mpr

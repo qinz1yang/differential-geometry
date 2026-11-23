@@ -56,7 +56,7 @@ theorem convexHull_subset_closure_of_mem_openSimplex_of_frontier_subset_subcompl
     obtain ⟨t, ht, hzt⟩ := L.mem_space_iff.mp (hL hzU)
     have hst := face_subset_of_mem_openSimplex_of_mem_convexHull K hs (hLK ht) hzs hzt
     have hxL := L.convexHull_subset_space ht
-      (convexHull_mono (Finset.coe_subset.mpr hst) (openSimplex_subset_convexHull s hxs))
+      (convexHull_mono (Finset.coe_subset.mpr hst) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs))
     exact Set.disjoint_left.mp hUL hxU hxL
   have hcover : Analysis.Convex.openSimplex s ⊆ U ∪ (closure U)ᶜ := by
     intro z hz
@@ -97,7 +97,7 @@ theorem restrict_closure_space_of_frontier_subset_subcomplex [FiniteDimensional 
   exact (restrict K (closure U)).convexHull_subset_space
     ⟨hs, convexHull_subset_closure_of_mem_openSimplex_of_frontier_subset_subcomplex
       K L hLK hU hL hUL hs hxs hx⟩
-    (openSimplex_subset_convexHull s hxs)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
 
 theorem restrict_closure_space_of_frontier_subcomplex [FiniteDimensional ℝ E]
     (K L : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (hLK : L.faces ⊆ K.faces)
@@ -809,7 +809,7 @@ theorem segment_sdiff_pair_subset_inside_of_mem_faces
     have hpaircard : ({p, q} : Finset (EuclideanSpace ℝ (Fin 2))).card = 2 := by simp [hpq]
     have hspos := Finset.card_pos.mpr hsne
     obtain ⟨r, hr⟩ := Finset.card_eq_one.mp (show s.card = 1 by omega)
-    have hxr : x = r := by simpa [hr] using openSimplex_subset_convexHull s hxs
+    have hxr : x = r := by simpa [hr] using DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs
     have hrpq : r ∈ ({p, q} : Finset (EuclideanSpace ℝ (Fin 2))) := hspq (by simp [hr])
     exact hxpq (by simpa [hxr] using hrpq)
   have hxnot : x ∉ J := by
@@ -1022,7 +1022,7 @@ theorem restrict_arc_space_of_isCutPair
     by_cases hsmall : s.card ≤ 1
     · have hpos := Finset.card_pos.mpr (K.nonempty_of_mem_faces hs)
       obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp (show s.card = 1 by omega)
-      have hxa : x = a := by simpa using openSimplex_subset_convexHull _ hxs
+      have hxa : x = a := by simpa using DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs
       subst x
       simpa using hxA
     have hnot : ∀ z, {z} ∈ K.faces → z ∉ Analysis.Convex.openSimplex s := by
@@ -1049,10 +1049,10 @@ theorem restrict_arc_space_of_isCutPair
       obtain ⟨y, hy, hyA, hyB⟩ := (convex_openSimplex s).isPreconnected _ _
         hcut.fst.isArc.isClosed.isOpen_compl hcut.snd.isArc.isClosed.isOpen_compl
         hcover ⟨z, hz, hzA⟩ ⟨x, hxs, hxBc⟩
-      exact (hcut.union_eq.symm.subset (hsJ (openSimplex_subset_convexHull s hy))).elim hyA hyB
+      exact (hcut.union_eq.symm.subset (hsJ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hy))).elim hyA hyB
     exact (convexHull_subset_closure_openSimplex (K.nonempty_of_mem_faces hs)).trans
       (closure_minimal hopen hcut.fst.isArc.isClosed)
-  exact (restrict K A).convexHull_subset_space ⟨hs, hsA⟩ (openSimplex_subset_convexHull s hxs)
+  exact (restrict K A).convexHull_subset_space ⟨hs, hsA⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
 
 theorem restrict_closure_inside_boundary_space_of_isCrosscut
     (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 2)))

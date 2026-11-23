@@ -59,7 +59,7 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isConeBase [FiniteDimensional �
     obtain ⟨x, hx⟩ : ∃ x, x ∈ Analysis.Convex.openSimplex (insert u σ) :=
       ⟨_, centroid_mem_openSimplex (Finset.insert_nonempty u σ)⟩
     have hxconv : x ∈ convexHull ℝ ((insert u σ : Finset E) : Set E) :=
-      openSimplex_subset_convexHull _ hx
+      DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx
     have hxu : x ≠ u := by
       intro hxu
       have hsub := face_subset_of_mem_openSimplex_of_mem_convexHull K' hins hu' hx

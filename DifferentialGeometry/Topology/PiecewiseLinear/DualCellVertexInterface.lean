@@ -33,7 +33,7 @@ theorem dualCell_space_inter_iUnion_closedStar_eq_upperLink
     have hqsub := (mem_dualCell_faces_iff_of_flag hq hd hne).mp huq
     apply (upperLink A e).convexHull_subset_space
       ((mem_upperLink_faces_iff A e).mpr ⟨d, hd, hne, ?_, rfl⟩)
-      (openSimplex_subset_convexHull _ hxu)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
     intro s hs
     refine Finset.ssubset_iff_subset_ne.mpr ⟨hsub s hs, ?_⟩
     intro hes

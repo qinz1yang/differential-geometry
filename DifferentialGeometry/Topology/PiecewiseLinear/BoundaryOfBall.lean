@@ -104,7 +104,7 @@ theorem boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex {n : ℕ}
       apply closure_mono
       intro x hx
       have hxL : x ∈ L.space :=
-        L.convexHull_subset_space ht (openSimplex_subset_convexHull _ hx)
+        L.convexHull_subset_space ht (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx)
       obtain ⟨L', hL', hfin', hx'⟩ := exists_isSubdivision_singleton_mem L hxL
       have : Finite L'.faces := hfin'.to_subtype
       refine (hpoint x hxL L' hL' hx').mp ?_
@@ -125,7 +125,7 @@ theorem boundaryComplex_space_of_isPLHomeomorphOn_stdSimplex {n : ℕ}
     have hcardle : t.card ≤ n + 2 := card_le_of_isPLBall L hL ht
     obtain ⟨k, hk⟩ : ∃ k, t.card = k + 1 :=
       ⟨t.card - 1, by have := Finset.card_pos.mpr (L.nonempty_of_mem_faces ht); omega⟩
-    have hxconv : x ∈ convexHull ℝ (t : Set E) := openSimplex_subset_convexHull _ hxt
+    have hxconv : x ∈ convexHull ℝ (t : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxt
     by_cases hk' : k ≤ n
     · rcases isPLSphere_or_isPLBall_geometricLink_faces_of_isPLBall L hL ht hk hk' with hsph | hball
       · exfalso

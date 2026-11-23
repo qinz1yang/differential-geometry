@@ -28,7 +28,7 @@ private theorem source_subset_of_top_simplex {ι : Type*}
     (hcard : s.card = dim i + 1) (hsi : convexHull ℝ (s : Set E) ⊆ src i)
     (hsj : convexHull ℝ (s : Set E) ⊆ src j) : src i ⊆ src j := by
   have hx := centroid_mem_openSimplex (T.nonempty_of_mem_faces hs)
-  have hxS := openSimplex_subset_convexHull s hx
+  have hxS := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx
   have hxij : s.centroid ℝ id ∈ src i ∩ src j := ⟨hsi hxS, hsj hxS⟩
   rw [hinter] at hxij
   obtain ⟨k, ⟨hki, hkj⟩, hxk⟩ := mem_iUnion₂.mp hxij
@@ -101,7 +101,7 @@ theorem exists_pair_cofaces_of_finite_cell_decomposition {ι : Type*} [Finite ι
         convexHull ℝ (↑(insert u s) : Set E) ⊆ src c := by
     have hxu := centroid_mem_openSimplex (T.nonempty_of_mem_faces hu.2)
     have hxuB : (insert u s).centroid ℝ id ∈ B := hTB ▸
-      T.convexHull_subset_space hu.2 (openSimplex_subset_convexHull _ hxu)
+      T.convexHull_subset_space hu.2 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
     obtain ⟨c, hcB, hxc⟩ := hcover _ hxuB
     obtain ⟨f, hf, hxf⟩ :=
       (restrict T (src c)).mem_space_iff.mp ((hTcell c hcB).symm ▸ hxc)

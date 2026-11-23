@@ -68,7 +68,7 @@ theorem exists_mem_wallSystemCellInt_of_mem_nhds [CompactSpace M]
     linarith
   have hrng : AffineMap.lineMap (ρ y) b s ∈ Set.range ρ := by
     rw [hrange]
-    exact Q.convexHull_subset_space hc.1 (openSimplex_subset_convexHull c hq)
+    exact Q.convexHull_subset_space hc.1 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull c hq)
   obtain ⟨z, hzU, hzq⟩ := hball ⟨mem_ball.mpr hdist, hrng⟩
   refine ⟨z, hzU, ?_⟩
   change ρ z ∈ Analysis.Convex.openSimplex c

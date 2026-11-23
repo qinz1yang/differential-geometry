@@ -89,7 +89,7 @@ theorem openFace_subset_openFaces [FiniteDimensional ℝ E] {K : Geometry.Simpli
 theorem openFaces_subset_space (K : Geometry.SimplicialComplex ℝ E) (d : ℕ) :
     openFaces K d ⊆ K.space :=
   iUnion₂_subset fun s hs =>
-    (DifferentialGeometry.Topology.PiecewiseLinear.openSimplex_subset_convexHull s).trans
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s).trans
       (K.convexHull_subset_space hs.1)
 
 theorem openFace_subset_space {K : Geometry.SimplicialComplex ℝ E} {s : Finset E}

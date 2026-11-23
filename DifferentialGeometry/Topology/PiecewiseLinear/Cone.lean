@@ -189,7 +189,7 @@ theorem not_radial_lt_one_geometricLink {x y : E}
     · exact absurd (h ▸ hv) hpu
     · exact h
   have hyσ : y ∈ convexHull ℝ (σ : Set E) :=
-    convexHull_mono (Finset.coe_subset.mpr huσ) (openSimplex_subset_convexHull u hyu)
+    convexHull_mono (Finset.coe_subset.mpr huσ) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hyu)
   have hzero : weights (insert p σ) y p = 0 :=
     weights_eq_zero_of_subset_of_notMem (K.indep hins) (Finset.subset_insert p σ) hyσ
       (Finset.mem_insert_self p σ) hpσ

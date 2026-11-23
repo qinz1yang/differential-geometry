@@ -85,7 +85,7 @@ theorem injOn_faces_of_mem_openSimplex : Set.InjOn c K.faces := by
 
 theorem mem_convexHull_of_subset_of_mem_openSimplex {u s : Finset E} (hsu : s ⊆ u)
     (hs : s ∈ K.faces) : c s ∈ convexHull ℝ (u : Set E) :=
-  convexHull_mono (Finset.coe_subset.mpr hsu) (openSimplex_subset_convexHull s (hc s hs))
+  convexHull_mono (Finset.coe_subset.mpr hsu) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s (hc s hs))
 
 theorem weights_pos_iff_of_mem_openSimplex {u s : Finset E} (hu : u ∈ K.faces) (hsu : s ⊆ u)
     (hs : s ∈ K.faces) {v : E} (hv : v ∈ u) : 0 < weights u (c s) v ↔ v ∈ s :=
@@ -397,7 +397,7 @@ noncomputable def derived [DecidableEq E] : Geometry.SimplicialComplex ℝ E whe
       exact ⟨s, Finset.mem_filter.mpr ⟨hs, hp⟩⟩
     have heq := eq_of_mem_openSimplex_image K hc (hd.mono (Finset.filter_subset _ _))
       (hd'.mono (Finset.filter_subset _ _)) heT heT' hxT hxT'
-    refine convexHull_mono ?_ (openSimplex_subset_convexHull _ hxT)
+    refine convexHull_mono ?_ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxT)
     intro p hp
     obtain ⟨s, hs, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hp)
     refine ⟨Finset.mem_coe.mpr (Finset.mem_image_of_mem c (Finset.mem_of_mem_filter s hs)), ?_⟩
@@ -420,8 +420,8 @@ theorem exists_flag_of_mem_openSimplex_aux [DecidableEq E] :
   | succ n ih =>
     intro u hcard hu x hx
     have hindep := K.indep hu
-    have hxu : x ∈ convexHull ℝ (u : Set E) := openSimplex_subset_convexHull u hx
-    have hcu : c u ∈ convexHull ℝ (u : Set E) := openSimplex_subset_convexHull u (hc u hu)
+    have hxu : x ∈ convexHull ℝ (u : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hx
+    have hcu : c u ∈ convexHull ℝ (u : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u (hc u hu)
     have hw : ∀ v ∈ u, 0 < weights u x v := (mem_openSimplex_self_iff hindep hxu).mp hx
     have hμ : ∀ v ∈ u, 0 < weights u (c u) v := (mem_openSimplex_self_iff hindep hcu).mp (hc u hu)
     obtain ⟨v₀, hv₀, hmin⟩ :=
