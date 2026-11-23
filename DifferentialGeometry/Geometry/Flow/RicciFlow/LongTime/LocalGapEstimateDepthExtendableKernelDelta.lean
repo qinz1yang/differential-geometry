@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupply.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
