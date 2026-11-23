@@ -1642,7 +1642,6 @@ public import DifferentialGeometry.Analysis.Estimates.BilinearFormStability
 public import DifferentialGeometry.Analysis.Estimates.BilinearMapPerturbation
 public import DifferentialGeometry.Analysis.Estimates.Continuity
 public import DifferentialGeometry.Analysis.Estimates.ConvolutionBound
-public import DifferentialGeometry.Analysis.Estimates.Determinant
 public import DifferentialGeometry.Analysis.Estimates.DiscreteConvolution
 public import DifferentialGeometry.Analysis.Estimates.DiscreteLandau
 public import DifferentialGeometry.Analysis.Estimates.DivisionPerturbation
