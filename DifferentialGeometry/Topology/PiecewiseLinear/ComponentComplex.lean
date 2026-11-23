@@ -8,7 +8,11 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.Gluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
-public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
 

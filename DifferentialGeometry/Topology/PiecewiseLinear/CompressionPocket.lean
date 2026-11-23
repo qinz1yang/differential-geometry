@@ -12,7 +12,11 @@ public import DifferentialGeometry.Topology.Connected.CompactRegion
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallRegularClosed
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallUnionFrontier
-public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 
 @[expose] public section
 

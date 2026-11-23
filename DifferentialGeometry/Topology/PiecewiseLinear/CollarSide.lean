@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import Mathlib.RingTheory.Finiteness.Prod
 

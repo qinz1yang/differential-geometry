@@ -6,7 +6,10 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
-public import DifferentialGeometry.Topology.PiecewiseLinear.StandardSimplexCollar
+public import Mathlib.Analysis.Convex.Star
+public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
+public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 
 @[expose] public section
 

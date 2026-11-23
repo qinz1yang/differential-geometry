@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonalSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCoordinates
@@ -140,7 +142,6 @@ private theorem isPLBall_of_linear_coordinates
       (isHPolytope_stdSimplex (Fin (n + 1)))) ?_⟩
   exact ⟨hf, hgf.injOn, fun y hy => ⟨g y, hg hy, hfg hy⟩⟩
 
-
 theorem isPLBall_coordinate_triangle :
     IsPLBall 2 {x : Fin 2 → ℝ | 0 ≤ x 0 ∧ 0 ≤ x 1 ∧ x 0 + x 1 ≤ 1} := by
   let f : (Fin 3 → ℝ) →ₗ[ℝ] (Fin 2 → ℝ) :=
@@ -168,7 +169,6 @@ theorem isPLBall_coordinate_triangle :
   · intro x _
     ext i
     fin_cases i <;> rfl
-
 
 theorem isPLBall_triangle_prism :
     IsPLBall 3 {x : EuclideanSpace ℝ (Fin 3) |
@@ -255,7 +255,6 @@ theorem isPLHomeomorphOn_triangle_prism_coordinates :
     · ext i
       fin_cases i <;> rfl
     · rfl
-
 
 theorem isPLBall_three_prod
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

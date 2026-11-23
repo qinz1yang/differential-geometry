@@ -5,11 +5,76 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
 public import Mathlib.Analysis.Convex.Star
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
+public import Mathlib.Topology.Connected.LocallyConnected
+public import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
+public import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+public import DifferentialGeometry.Topology.PiecewiseLinear.Triangulation
 
 @[expose] public section
+
+section ConvexPolytope
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+theorem isPLSphere_frontier_and_isPLBall_of_convex {n : ℕ}
+    (hn : Module.finrank ℝ E = n + 1) {C : Set E} (hC : Convex ℝ C)
+    (hcompact : IsCompact C) (hinter : (interior C).Nonempty)
+    (hfront : IsPolyhedron (frontier C)) :
+    IsPLSphere n (frontier C) ∧ IsPLBall (n + 1) C := by
+  classical
+  obtain ⟨p, hp⟩ := hinter
+  obtain ⟨L, hLfin, hLspace⟩ := hfront.exists_simplicialComplex
+  let _ : Finite L.faces := hLfin.to_subtype
+  let hpL := isConeBase_of_space_subset_frontier_convex hC hcompact.isClosed hp L hLspace.le
+  let _ : Finite (coneComplex hpL).faces := (coneComplex_faces_finite hpL hLfin).to_subtype
+  have hcone : (coneComplex hpL).space = C :=
+    coneComplex_space_eq_of_convex hC hcompact (interior_subset hp) hpL hLspace
+  have hlink : SimplicialComplex.geometricLink (coneComplex hpL) {p} = L := by
+    apply Geometry.SimplicialComplex.ext
+    exact geometricLink_coneComplex_faces hpL
+  have hL : IsPLSphere n L.space := by
+    rw [← hlink]
+    exact isPLSphere_geometricLink_of_mem_nhds hn (coneComplex hpL) (Or.inr (Or.inl rfl))
+      (hcone.symm ▸ mem_interior_iff_mem_nhds.mp hp)
+  exact ⟨hLspace ▸ hL, hcone ▸ hpL.isPLBall_of_isPLSphere hL⟩
+
+theorem IsHPolytope.isPLSphere_frontier {n : ℕ}
+    (hn : Module.finrank ℝ E = n + 1) {C : Set E} (hC : IsHPolytope C)
+    (hinter : (interior C).Nonempty) : IsPLSphere n (frontier C) :=
+  (isPLSphere_frontier_and_isPLBall_of_convex hn hC.convex hC.isCompact hinter
+    hC.isPolyhedron_frontier).1
+
+theorem IsHPolytope.isPLBall {C : Set E} (hC : IsHPolytope C)
+    (hinter : (interior C).Nonempty) : IsPLBall (Module.finrank ℝ E) C := by
+  classical
+  cases hn : Module.finrank ℝ E with
+  | zero =>
+    let _ : Subsingleton E := (Module.finrank_zero_iff (R := ℝ) (M := E)).mp hn
+    obtain ⟨p, hp⟩ := hinter
+    have heq : C = {p} := Subset.antisymm (fun _ _ => Subsingleton.elim _ _)
+      (singleton_subset_iff.mpr (interior_subset hp))
+    rw [heq]
+    simpa only [Finset.coe_singleton, convexHull_singleton] using
+      isPLBall_convexHull_of_affineIndependent ({p} : Finset E)
+        (affineIndependent_of_subsingleton ℝ _) (by simp : ({p} : Finset E).card = 0 + 1)
+  | succ n =>
+    exact (isPLSphere_frontier_and_isPLBall_of_convex hn hC.convex hC.isCompact hinter
+      hC.isPolyhedron_frontier).2
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end ConvexPolytope
+
+section StandardSimplexCollar
 
 open Set Topology
 
@@ -252,3 +317,35 @@ theorem starConvex_sdiff_radialCollar {n : ℕ} {B : Set (Fin (n + 1) → ℝ)}
     linarith
 
 end DifferentialGeometry.Topology.PiecewiseLinear
+
+end StandardSimplexCollar
+
+section PolyhedronLocalConnectedness
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem IsPolyhedron.locallyPathConnectedSpace [FiniteDimensional ℝ E] {P : Set E}
+    (hP : IsPolyhedron P) : LocallyPathConnectedSpace P := by
+  obtain ⟨K, hKfin, hK⟩ := hP.exists_simplicialComplex
+  let _ : Finite K.faces := hKfin.to_subtype
+  rw [← hK]
+  exact DifferentialGeometry.Topology.SimplicialComplex.locallyPathConnectedSpace_geometricSpace K
+
+theorem locallyConnectedSpace_space (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] :
+    LocallyConnectedSpace K.space := by
+  let _ : LocallyPathConnectedSpace K.space :=
+    DifferentialGeometry.Topology.SimplicialComplex.locallyPathConnectedSpace_geometricSpace K
+  exact inferInstance
+
+theorem IsPolyhedron.locallyConnectedSpace [FiniteDimensional ℝ E] {P : Set E}
+    (hP : IsPolyhedron P) : LocallyConnectedSpace P := by
+  let _ : LocallyPathConnectedSpace P := hP.locallyPathConnectedSpace
+  exact inferInstance
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+
+end PolyhedronLocalConnectedness

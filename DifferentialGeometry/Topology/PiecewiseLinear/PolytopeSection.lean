@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.ConvexLevelSet
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPath
 public import Mathlib.Analysis.Convex.Intrinsic
@@ -266,7 +268,6 @@ theorem IsHPolytope.isPLBall_inter_fiber_of_affineDimension {C : Set E} (hC : Is
     · exact hs_inj.injOn.bijOn_image
   rw [← hsection]
   exact hball₀.of_isPLHomeomorphOn hPL
-
 
 omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
 theorem IsHPolytope.isPLBall_inter_fiber_of_lt_of_lt {n : ℕ}

@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood

@@ -21,7 +21,9 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.MeasureTheory.Function.Jacobian
 public import Mathlib.Topology.ContinuousMap.StoneWeierstrass
 public import Mathlib.Topology.Separation.Connected
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 

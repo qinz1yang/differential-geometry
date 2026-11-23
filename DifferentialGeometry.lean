@@ -24170,7 +24170,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledVertexCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCapLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexHeightCut
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPrismBoundaryExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveredHeightSubdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.CoveringLift
@@ -25058,6 +25057,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceConjugateEmbe
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceCrossingFrontiers
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceWithBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSmoothingCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
@@ -25203,7 +25203,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralTubeTraces
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn.Defs
-public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronLocalConnectedness
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polytope
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeSection
@@ -25485,7 +25484,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlocks
 public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingDoubleCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.StageTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.StandardBoxBridge
-public import DifferentialGeometry.Topology.PiecewiseLinear.StandardSimplexCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.StandardTriangleCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.Star
 public import DifferentialGeometry.Topology.PiecewiseLinear.StarAvoiding

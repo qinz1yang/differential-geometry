@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexTriangle
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPolytope
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
 
 @[expose] public section
@@ -129,7 +131,6 @@ theorem pz_ne_zero_apex {ε : ℝ} (hε : ε ≠ 0) : pzCLM (mk3 0 0 ε) ≠ 0 :
 
 def coneKflat (ε : ℝ) (hε : ε ≠ 0) : Geometry.SimplicialComplex ℝ Euclidean3 :=
   coneComplex (isConeBase_Kflat (pz_ne_zero_apex hε))
-
 
 theorem coneKflat_face {ε : ℝ} (hε : ε ≠ 0) {s : Finset Euclidean3}
     (hs : s ∈ (coneKflat ε hε).faces) :
