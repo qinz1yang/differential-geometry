@@ -4306,7 +4306,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanat
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Derivative.IteratedSobolevNorm
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Derivative.SobolevNorm
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.FiniteOrder
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Jet.CompactBound
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.BallL2
@@ -4393,7 +4392,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.HoleFi
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Replacement.WeakLimit
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SliceWkp
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SmoothRepresentative
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SpacetimeRegularity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.CrossChartBoundStrictMemWkp
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.SupportAndDomain.IteratedSobolevHalfSpace.Defs
