@@ -12997,7 +12997,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgery
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgeryRecentSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgerySeparationSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncanonicalAlternative
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseOfFamilies
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseProfile
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapseRestrict
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesAlignment
