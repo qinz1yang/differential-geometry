@@ -104,10 +104,6 @@ theorem t2Space_iff_isClosed_rel :
     exact D.ι_eq_iff_rel p.1.1 p.2.1 p.1.2 p.2.2
   rw [h]
 
-theorem secondCountableTopology [Countable D.J] [∀ i, SecondCountableTopology (D.U i)] :
-    SecondCountableTopology D.toGlueData.glued :=
-  (isOpenQuotientMap_sigma_ι D).secondCountableTopology
-
 end TopCat.GlueData
 
 end

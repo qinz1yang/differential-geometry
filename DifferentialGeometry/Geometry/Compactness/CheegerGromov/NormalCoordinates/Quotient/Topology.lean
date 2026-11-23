@@ -320,7 +320,7 @@ theorem IntrinsicBallChart.finiteBufferedTransitionGlueData_secondCountableTopol
     intro i
     change SecondCountableTopology (Metric.ball (0 : E) (ρ / 8))
     infer_instance
-  exact TopCat.GlueData.secondCountableTopology D
+  exact Topology.IsOpenQuotientMap.secondCountableTopology (TopCat.GlueData.isOpenQuotientMap_sigma_ι D)
 
 def IntrinsicBallChart.bufferedTransitionGlueBasepoint :
     (IntrinsicBallChart.finiteBufferedTransitionGlueData g hEnorm x hρ c near hclass J hcont hconv).toGlueData.glued :=

@@ -77,7 +77,7 @@ theorem IntrinsicBallChart.eventually_injOn_of_chart_convergence [Finite ι] :
     intro i
     change SecondCountableTopology U
     infer_instance
-  let : SecondCountableTopology D.toGlueData.glued := TopCat.GlueData.secondCountableTopology D
+  let : SecondCountableTopology D.toGlueData.glued := Topology.IsOpenQuotientMap.secondCountableTopology (TopCat.GlueData.isOpenQuotientMap_sigma_ι D)
   apply IsCompact.eventually_injOn_of_local_injOn_of_collision_limits hK F
   · intro p hp
     obtain ⟨i, z, rfl⟩ := D.ι_jointly_surjective p

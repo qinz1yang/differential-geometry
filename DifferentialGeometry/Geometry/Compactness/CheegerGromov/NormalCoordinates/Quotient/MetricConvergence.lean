@@ -106,7 +106,7 @@ theorem exists_finite_pointed_metric_comparison_of_local_curvature_injectivity
       intro i
       change SecondCountableTopology (Metric.ball (0 : E) (ρ / 8))
       infer_instance
-    exact TopCat.GlueData.secondCountableTopology D
+    exact Topology.IsOpenQuotientMap.secondCountableTopology (TopCat.GlueData.isOpenQuotientMap_sigma_ι D)
   let : LocallyCompactSpace D.toGlueData.glued :=
     ChartedSpace.locallyCompactSpace E D.toGlueData.glued
   have hK := IntrinsicBallChart.isCompact_transitionGlueCompactCore
