@@ -36,13 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable {n : ℕ}
 
-private local instance tensor0SModelNormedSpace_local {s : ℕ} :
-    NormedSpace ℝ (Tensor0SModel s ℝ E) :=
-  Tensor0SBundle.tensor0SModelNormedSpace s
-
-private local instance tensor0SModelNormedAddCommGroup_local {s : ℕ} :
-    NormedAddCommGroup (Tensor0SModel s ℝ E) := inferInstance
-
 lemma chartTensorInnerPointwise_0s_continuousOn_smooth_args
     (g : SmoothRiemannianMetric I M) (α : M) :
     ∀ (s : ℕ)
