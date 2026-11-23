@@ -13127,7 +13127,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecenterNeckScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordPrefixReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordScaleSeparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScaleSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScaleSeparationExtendedCeilings
