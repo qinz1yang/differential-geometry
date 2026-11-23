@@ -2693,7 +2693,6 @@ public import DifferentialGeometry.Analysis.Matrix.PositiveSemidefinite
 public import DifferentialGeometry.Analysis.Matrix.Rank
 public import DifferentialGeometry.Analysis.Matrix.RayleighDeterminant
 public import DifferentialGeometry.Analysis.Matrix.SmoothInverse
-public import DifferentialGeometry.Analysis.Matrix.Spectrum
 public import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantInverse
 public import DifferentialGeometry.Analysis.Matrix.SqrtDeterminantScaling
 public import DifferentialGeometry.Analysis.Matrix.ThreeByThreeReaction
