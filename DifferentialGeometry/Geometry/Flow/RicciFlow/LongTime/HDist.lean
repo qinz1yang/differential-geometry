@@ -52,8 +52,11 @@ theorem hdist_of_static {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCu
   have hlen := collar_length_le S.neck y hzδ'
   have hfin : Geometry.Metric.CurveVariation.riemannianCurveLength E.terminal.metric (fun t => S.neck.chart (γ t).1) 0 z' ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top hlen
-  have hcont : ContinuousOn γ (Icc 0 z') :=
-    (collarCurve_continuous S.delta hδ y z' hzδ').continuousOn
+  have hcont : ContinuousOn γ (Icc 0 z') := by
+    have hc : Continuous (collarCurve S.delta hδ y z' hzδ') :=
+      Continuous.subtype_mk (Continuous.subtype_mk
+        (continuous_const.prodMk (continuous_const.max (continuous_id.min continuous_const))) _) _
+    simpa only [hγ] using hc.continuousOn
   have hcl := S.witness.collapse_length γ 0 z' hz0' hcont hfin
   have hedO : riemannianEDistOf S.witness.metric (S.witness.collapse (γ 0)) (S.witness.collapse (γ z'))
       ≤ Geometry.Metric.CurveVariation.riemannianCurveLength S.witness.metric (fun t => S.witness.collapse (γ t)) 0 z' :=

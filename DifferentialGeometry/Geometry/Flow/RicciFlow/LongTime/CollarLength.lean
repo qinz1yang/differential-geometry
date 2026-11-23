@@ -37,11 +37,6 @@ theorem collarCurve_val (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (hz :
     (((collarCurve δ hδ y z hz t).1 : neckBuffer δ) : NeckCylinder) =
       (y, max 0 (min t z)) := rfl
 
-theorem collarCurve_continuous (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) (z : ℝ) (hz : z < δ⁻¹) :
-    Continuous (collarCurve δ hδ y z hz) := by
-  refine Continuous.subtype_mk (Continuous.subtype_mk ?_ _) _
-  exact continuous_const.prodMk (continuous_const.max (continuous_id.min continuous_const))
-
 theorem collarCurve_val_of_mem (δ : ℝ) (hδ : 0 < δ) (y : Sphere 2) {z : ℝ} (hz : z < δ⁻¹)
     {t : ℝ} (ht : t ∈ Icc 0 z) :
     (((collarCurve δ hδ y z hz t).1 : neckBuffer δ) : NeckCylinder) = (y, t) := by
