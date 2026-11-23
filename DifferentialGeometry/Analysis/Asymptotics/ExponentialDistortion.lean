@@ -88,11 +88,6 @@ private theorem mul_exp_neg_half_le_four_mul_exp_neg_quarter
   have hmul := mul_le_mul_of_nonneg_right hbase' (Real.exp_pos (-(y / 4))).le
   nlinarith [hmul]
 
-private theorem exp_neg_half_le_exp_neg_quarter
-    {y : ℝ} (hy : 0 ≤ y) :
-    Real.exp (-(y / 2)) ≤ Real.exp (-(y / 4)) := by
-  exact Real.exp_le_exp.mpr (by linarith)
-
 theorem abs_exp_neg_sub_exp_neg_le
     {x y δ e : ℝ}
     (hx : 0 ≤ x) (hy : 0 ≤ y)
@@ -117,7 +112,8 @@ theorem abs_exp_neg_sub_exp_neg_le
       (δ * y + e) * (3 * Real.exp (-(y / 2))) :=
     mul_le_mul habs hminexp (Real.exp_pos _).le hright
   have hyhalf := mul_exp_neg_half_le_four_mul_exp_neg_quarter (y := y)
-  have hquarter := exp_neg_half_le_exp_neg_quarter hy
+  have hquarter : Real.exp (-(y / 2)) ≤ Real.exp (-(y / 4)) :=
+    Real.exp_le_exp.mpr (by linarith)
   have hδpart : 3 * (δ * (y * Real.exp (-(y / 2)))) ≤
       3 * (δ * (4 * Real.exp (-(y / 4)))) := by
     exact mul_le_mul_of_nonneg_left
