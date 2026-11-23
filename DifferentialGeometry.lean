@@ -1110,7 +1110,6 @@ public import DifferentialGeometry.Analysis.Convex.IntegrableDirectionalDistribu
 public import DifferentialGeometry.Analysis.Convex.LevelSet
 public import DifferentialGeometry.Analysis.Convex.LinearImage
 public import DifferentialGeometry.Analysis.Convex.LocalToGlobal
-public import DifferentialGeometry.Analysis.Convex.LogConvexSequence
 public import DifferentialGeometry.Analysis.Convex.MatrixRayleigh
 public import DifferentialGeometry.Analysis.Convex.MovingSetDistance
 public import DifferentialGeometry.Analysis.Convex.MulLogTangent
