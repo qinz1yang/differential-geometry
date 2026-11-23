@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.LifetimeInterval
-public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 
 @[expose] public section
 

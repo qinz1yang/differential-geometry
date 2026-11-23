@@ -38,7 +38,6 @@ import all Mathlib.Tactic.Positivity.Core
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
 import all Mathlib.Topology.MetricSpace.ProperSpace
-public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 

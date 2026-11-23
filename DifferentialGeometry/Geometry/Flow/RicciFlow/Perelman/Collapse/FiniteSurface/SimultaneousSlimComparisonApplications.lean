@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alterna
 public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Smoothing
 public import DifferentialGeometry.Topology.Manifold.AddCircle
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
