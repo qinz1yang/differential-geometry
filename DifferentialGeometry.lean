@@ -2542,7 +2542,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.HaarQuasiMeasure
 public import DifferentialGeometry.Analysis.Integration.Measure.HalfBallRatio
 public import DifferentialGeometry.Analysis.Integration.Measure.HalfSpaceBall
 public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffDimension
-public import DifferentialGeometry.Analysis.Integration.Measure.HausdorffImage
 public import DifferentialGeometry.Analysis.Integration.Measure.IntegralConvergence
 public import DifferentialGeometry.Analysis.Integration.Measure.IteratedIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
