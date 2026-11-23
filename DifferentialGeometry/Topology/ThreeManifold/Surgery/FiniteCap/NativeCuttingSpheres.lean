@@ -36,26 +36,21 @@ open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifo
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev NativeCuttingSpheres.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev NativeCuttingSpheres.E2 := EuclideanSpace ℝ (Fin 2)
-abbrev NativeCuttingSpheres.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev NativeCuttingSpheres.S2 := Metric.sphere (0 : NativeCuttingSpheres.E3) 1
-abbrev NativeCuttingSpheres.Collar (B : ℝ) := NativeCuttingSpheres.S2 × Ico (0 : ℝ) B
-local instance NativeCuttingSpheres.instHasSmoothBoundary : HasSmoothBoundary DifferentialGeometry.Manifold.ProdSpace DifferentialGeometry.Manifold.ProdModel NativeCuttingSpheres.halfSpaceProdModel := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH NativeCuttingSpheres.halfSpaceProdModel) := show Nonempty NativeCuttingSpheres.E2 from inferInstance
-local instance NativeCuttingSpheres.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ X] :
-    ChartedSpace NativeCuttingSpheres.E2 (BoundaryManifold NativeCuttingSpheres.halfSpaceProdModel X) := BoundaryManifold.chartedSpace (I := NativeCuttingSpheres.halfSpaceProdModel)
-private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ X] :
-    IsManifold (𝓡 2) ∞ (BoundaryManifold NativeCuttingSpheres.halfSpaceProdModel X) := BoundaryManifold.isManifold (I := NativeCuttingSpheres.halfSpaceProdModel)
+local instance NativeCuttingSpheres.instHasSmoothBoundary : HasSmoothBoundary DifferentialGeometry.Manifold.ProdSpace DifferentialGeometry.Manifold.ProdModel ((𝓡 2).prod (𝓡∂ 1)) := productHalfSpaceBoundaryModel
+private local instance : Nonempty (HasSmoothBoundary.boundaryH ((𝓡 2).prod (𝓡∂ 1))) := show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
+local instance NativeCuttingSpheres.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ X] :
+    ChartedSpace (EuclideanSpace ℝ (Fin 2)) (BoundaryManifold ((𝓡 2).prod (𝓡∂ 1)) X) := BoundaryManifold.chartedSpace (I := ((𝓡 2).prod (𝓡∂ 1)))
+private local instance {X : Type*} [TopologicalSpace X] [ChartedSpace DifferentialGeometry.Manifold.ProdModel X] [IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ X] :
+    IsManifold (𝓡 2) ∞ (BoundaryManifold ((𝓡 2).prod (𝓡∂ 1)) X) := BoundaryManifold.isManifold (I := ((𝓡 2).prod (𝓡∂ 1)))
 def sphereNativeCollar {B : ℝ} (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
-    NativeCuttingSpheres.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ BoundaryManifold NativeCuttingSpheres.halfSpaceProdModel (NativeCuttingSpheres.Collar B) := by
+    (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ BoundaryManifold ((𝓡 2).prod (𝓡∂ 1)) (((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) B)) := by
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
   let := retainedFaceChartedSpace hB
   exact (retainedFaceDiffeomorph hB).trans (retainedBoundaryFaceDiffeomorph hB).symm
-private theorem sphereNativeCollar_apply {B : ℝ} (hB : 0 < B) (y : NativeCuttingSpheres.S2) :
+private theorem sphereNativeCollar_apply {B : ℝ} (hB : 0 < B) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     (sphereNativeCollar hB y).val = (y, ⟨0, le_rfl, hB⟩) := by
@@ -75,23 +70,23 @@ variable (hs : ∀ i, IsLocalDiffeomorph SphereCylinderModel I ∞ (f i))
 
 def nativeCuttingSphereMap (b : ι × Bool) :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    NativeCuttingSpheres.S2 → BoundaryManifold NativeCuttingSpheres.halfSpaceProdModel (cutCore f) := by
+    let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → BoundaryManifold ((𝓡 2).prod (𝓡∂ 1)) (cutCore f) := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
   exact productBoundaryMap (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b)
     (cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b) ∘ sphereNativeCollar hB
 
-theorem nativeCuttingSphereMap_apply (b : ι × Bool) (y : NativeCuttingSpheres.S2) :
+theorem nativeCuttingSphereMap_apply (b : ι × Bool) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b y).val =
       cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨b,y⟩ := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -101,22 +96,22 @@ theorem nativeCuttingSphereMap_apply (b : ι × Bool) (y : NativeCuttingSpheres.
 
 theorem nativeCuttingSphereMap_contMDiff (b : ι × Bool) :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     ContMDiff (𝓡 2) (𝓡 2) ∞ (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b) := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
   exact (productBoundaryMap_contMDiff _ (cuttingCollarMap_isLocalDiffeomorph I hdim hδ f hf hdisj hs b)).comp
     (sphereNativeCollar hB).contMDiff
 
-theorem nativeCuttingSphereMap_mfderiv_bijective (b : ι × Bool) (y : NativeCuttingSpheres.S2) :
+theorem nativeCuttingSphereMap_mfderiv_bijective (b : ι × Bool) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     Bijective (mfderiv (𝓡 2) (𝓡 2) (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b) y) := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   let hB := cuttingCollarWidth_pos (hδ b.1)
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
@@ -129,32 +124,32 @@ theorem nativeCuttingSphereMap_mfderiv_bijective (b : ι × Bool) (y : NativeCut
 
 theorem nativeCuttingSphereMap_injective (b : ι × Bool) :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     Injective (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b) := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   dsimp only
   intro y z h
-  have he := congrArg (fun p : BoundaryManifold NativeCuttingSpheres.halfSpaceProdModel (cutCore f) => p.val) h
+  have he := congrArg (fun p : BoundaryManifold ((𝓡 2).prod (𝓡∂ 1)) (cutCore f) => p.val) h
   rw [nativeCuttingSphereMap_apply, nativeCuttingSphereMap_apply] at he
   have hp := (isClosedEmbedding_cuttingSphereAttachment hδ f hf hdisj).injective he
   exact congrArg (fun q : CuttingSpheres ι => q.2) hp
 
 theorem nativeCuttingSphereMap_isLocalDiffeomorph (b : ι × Bool) :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     IsLocalDiffeomorph (𝓡 2) (𝓡 2) ∞ (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b) := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact isLocalDiffeomorph_of_injective_mfderiv _ (nativeCuttingSphereMap_contMDiff I hdim hδ f hf hdisj hs b)
     (fun y => (nativeCuttingSphereMap_mfderiv_bijective I hdim hδ f hf hdisj hs b y).injective) rfl
 
 theorem nativeCuttingSphereMap_isOpenEmbedding (b : ι × Bool) :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     _root_.Topology.IsOpenEmbedding (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b) := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact _root_.Topology.isOpenEmbedding_iff_continuous_injective_isOpenMap.mpr
     ⟨(nativeCuttingSphereMap_contMDiff I hdim hδ f hf hdisj hs b).continuous,
       nativeCuttingSphereMap_injective I hdim hδ f hf hdisj hs b,
@@ -162,35 +157,35 @@ theorem nativeCuttingSphereMap_isOpenEmbedding (b : ι × Bool) :
 
 theorem nativeCuttingSphereMap_range_isClosed (b : ι × Bool) :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     IsClosed (range (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b)) := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   exact (isCompact_range (nativeCuttingSphereMap_contMDiff I hdim hδ f hf hdisj hs b).continuous).isClosed
 
 theorem nativeCuttingSphereMap_ranges_disjoint :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
     Pairwise (fun b c => Disjoint (range (nativeCuttingSphereMap I hdim hδ f hf hdisj hs b))
       (range (nativeCuttingSphereMap I hdim hδ f hf hdisj hs c))) := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   dsimp only
   intro b c hbc
   rw [Set.disjoint_left]
   rintro p ⟨y, hy⟩ ⟨z, hz⟩
-  have he := congrArg (fun q : BoundaryManifold NativeCuttingSpheres.halfSpaceProdModel (cutCore f) => q.val) (hy.trans hz.symm)
+  have he := congrArg (fun q : BoundaryManifold ((𝓡 2).prod (𝓡∂ 1)) (cutCore f) => q.val) (hy.trans hz.symm)
   rw [nativeCuttingSphereMap_apply, nativeCuttingSphereMap_apply] at he
   have hp := (isClosedEmbedding_cuttingSphereAttachment hδ f hf hdisj).injective he
   exact hbc (congrArg (fun q : CuttingSpheres ι => q.1) hp)
 
 theorem nativeCuttingSphereMap_cover :
     let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-    let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
-    ∀ p : BoundaryManifold NativeCuttingSpheres.halfSpaceProdModel (cutCore f),
-      ∃ (b : ι × Bool) (y : NativeCuttingSpheres.S2), nativeCuttingSphereMap I hdim hδ f hf hdisj hs b y = p := by
+    let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+    ∀ p : BoundaryManifold ((𝓡 2).prod (𝓡∂ 1)) (cutCore f),
+      ∃ (b : ι × Bool) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)), nativeCuttingSphereMap I hdim hδ f hf hdisj hs b y = p := by
   let : ChartedSpace DifferentialGeometry.Manifold.ProdModel (cutCore f) := cutCoreBoundaryChartedSpace I hdim hδ f hf hdisj
-  let : IsManifold NativeCuttingSpheres.halfSpaceProdModel ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
+  let : IsManifold ((𝓡 2).prod (𝓡∂ 1)) ∞ (cutCore f) := cutCore_isManifold I hdim hδ f hf hdisj hs
   dsimp only
   intro p
   have hp := (Set.ext_iff.mp (cutCore_boundary_eq_cuttingSpheres I hdim hδ f hf hdisj hs) p.val).mp p.property
