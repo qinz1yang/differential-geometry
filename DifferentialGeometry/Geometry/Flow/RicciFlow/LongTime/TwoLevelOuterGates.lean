@@ -31,13 +31,9 @@ theorem timeConstant_le_twoLevelTimeBound (Γ : ClosedBirthConstants) :
     Γ.Ctime ≤ p6Ctime.{u} Γ :=
   le_max_left _ _
 
-theorem firstClosedTermTime_le_twoLevelTimeBound (Γ : ClosedBirthConstants) :
-    (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ).toNNReal ≤ p6Ctime.{u} Γ :=
-  le_max_right _ _
-
 theorem toNNReal_le_twoLevelTimeBound (Γ : ClosedBirthConstants) {x : ℝ}
     (hx : x ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) : x.toNNReal ≤ p6Ctime.{u} Γ :=
-  (Real.toNNReal_le_toNNReal hx).trans (firstClosedTermTime_le_twoLevelTimeBound Γ)
+  (Real.toNNReal_le_toNNReal hx).trans (le_max_right _ _)
 
 theorem p6Ctime_bounds (Γ : ClosedBirthConstants) :
     Γ.Ctime ≤ p6Ctime.{u} Γ ∧
