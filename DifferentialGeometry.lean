@@ -11978,7 +11978,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceR
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceSplit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadTransitionPersistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGrad
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGradientBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
