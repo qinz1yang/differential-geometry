@@ -247,3 +247,254 @@ structure CutGeometry (A : SmoothDecompositionGeometry W E) (D : CutChoice A) wh
   corners : CornerCutFacts faces rims
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+section StageHorizontalDisks
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+  {A : SmoothDecompositionGeometry W E} (D : CutChoice A)
+  {X Bs : Type*} (ψ : X ≃ W.Carrier) (q1 q0 : X → Bs) (ιe : A.edge.Base → Bs)
+  (ιc : A.circle.Base → Bs) (H : X → ℝ)
+
+theorem edgeBundle_disk_eq (F : EdgeCutFacts A D)
+    (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
+    (hinj : Function.Injective ιe)
+    (hpar : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
+      (ψ y) ∈ A.edge.parent)
+    (hH : ∀ x : A.edge.parent, A.edge.height x = H (ψ.symm x)) (c : D.edgeBaseOpen) :
+    (edgeBundleOfCut A D F).disk c = ψ '' {y | q1 y = ιe c.1 ∧ H y ≤ A.edge.level} := by
+  ext z
+  constructor
+  · rintro ⟨x, ⟨hp, hh⟩, rfl⟩
+    have hxp : (x : W.Carrier) ∈ A.edge.parent := A.edge.restrictParent_le _ x.2
+    have h1 : A.edge.proj ⟨x, hxp⟩ = c.1 := congrArg Subtype.val hp
+    exact ⟨ψ.symm x, ⟨(hproj ⟨x, hxp⟩).symm.trans (congrArg ιe h1),
+      Eq.mp (congrArg (fun t : ℝ => t ≤ A.edge.level) (hH ⟨x, hxp⟩)) hh⟩,
+      ψ.apply_symm_apply x⟩
+  · rintro ⟨y, ⟨h1, h2⟩, rfl⟩
+    have hpy : ψ y ∈ A.edge.parent :=
+      hpar y (h1 ▸ ⟨c.1, c.2, rfl⟩) h2
+    have hproj' : A.edge.proj ⟨ψ y, hpy⟩ = c.1 :=
+      hinj ((hproj ⟨ψ y, hpy⟩).trans ((congrArg q1 (ψ.symm_apply_apply y)).trans h1))
+    have hsrc : ψ y ∈ D.edgeSource :=
+      A.edge.mem_restrictParent_of hpy (by rw [hproj']; exact c.2)
+    refine ⟨⟨ψ y, hsrc⟩, ⟨Subtype.ext hproj', ?_⟩, rfl⟩
+    exact Eq.mp (congrArg (fun t : ℝ => t ≤ A.edge.level)
+      ((hH ⟨ψ y, hpy⟩).trans (congrArg H (ψ.symm_apply_apply y))).symm) h2
+
+theorem edgeBundle_horizontalDisks_eq (F : EdgeCutFacts A D)
+    (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
+    (hinj : Function.Injective ιe)
+    (hpar : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
+      (ψ y) ∈ A.edge.parent)
+    (hH : ∀ x : A.edge.parent, A.edge.height x = H (ψ.symm x)) :
+    (edgeBundleOfCut A D F).horizontalDisks = ψ '' {y | (∃ c : D.edgeBaseOpen,
+      c ∈ frontier (edgeBundleOfCut A D F).cbase ∧ q1 y = ιe c.1) ∧ H y ≤ A.edge.level} := by
+  ext z
+  constructor
+  · rintro ⟨_, ⟨e, rfl⟩, hz⟩
+    obtain ⟨y, ⟨h1, h2⟩, rfl⟩ := (Set.ext_iff.1
+      (edgeBundle_disk_eq D ψ q1 ιe H F hproj hinj hpar hH e.1) z).1 hz
+    exact ⟨y, ⟨⟨e.1, e.2, h1⟩, h2⟩, rfl⟩
+  · rintro ⟨y, ⟨⟨c, hc, h1⟩, h2⟩, rfl⟩
+    exact mem_iUnion.mpr ⟨⟨c, hc⟩, (Set.ext_iff.1
+      (edgeBundle_disk_eq D ψ q1 ιe H F hproj hinj hpar hH c) _).2
+        ⟨y, ⟨h1, h2⟩, rfl⟩⟩
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+end
+
+end StageHorizontalDisks
+
+section StageRimBase
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+  {A : SmoothDecompositionGeometry W E} (D : CutChoice A)
+  {X Bs : Type*} (ψ : X ≃ W.Carrier) (q1 q0 : X → Bs) (ιe : A.edge.Base → Bs)
+  (ιc : A.circle.Base → Bs) (H : X → ℝ)
+
+theorem edgeBundle_rim_eq (F : EdgeCutFacts A D)
+    (hproj : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
+    (hinj : Function.Injective ιe)
+    (hpar : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
+      (ψ y) ∈ A.edge.parent)
+    (hH : ∀ x : A.edge.parent, A.edge.height x = H (ψ.symm x)) (c : D.edgeBaseOpen) :
+    (edgeBundleOfCut A D F).rim c = ψ '' {y | q1 y = ιe c.1 ∧ H y = A.edge.level} := by
+  ext z
+  constructor
+  · rintro ⟨x, ⟨hp, hh⟩, rfl⟩
+    have hxp : (x : W.Carrier) ∈ A.edge.parent := A.edge.restrictParent_le _ x.2
+    have h1 : A.edge.proj ⟨x, hxp⟩ = c.1 := congrArg Subtype.val hp
+    have h2 : A.edge.height ⟨x, hxp⟩ = A.edge.level := hh
+    refine ⟨ψ.symm x, ⟨?_, ?_⟩, ψ.apply_symm_apply x⟩
+    · rw [← hproj ⟨x, hxp⟩, h1]
+    · rw [← hH ⟨x, hxp⟩]
+      exact h2
+  · rintro ⟨y, ⟨h1, h2⟩, rfl⟩
+    have hpy : ψ y ∈ A.edge.parent :=
+      hpar y (h1 ▸ ⟨c.1, c.2, rfl⟩) (le_of_eq h2)
+    have hproj' : A.edge.proj ⟨ψ y, hpy⟩ = c.1 := by
+      apply hinj
+      rw [hproj ⟨ψ y, hpy⟩, ψ.symm_apply_apply, h1]
+    have hsrc : ψ y ∈ D.edgeSource :=
+      A.edge.mem_restrictParent_of hpy (by rw [hproj']; exact c.2)
+    refine ⟨⟨ψ y, hsrc⟩, ⟨Subtype.ext hproj', ?_⟩, rfl⟩
+    change A.edge.height ⟨ψ y, hpy⟩ = A.edge.level
+    rw [hH ⟨ψ y, hpy⟩, ψ.symm_apply_apply]
+    exact h2
+
+theorem circleBundle_fibre_eq (G : CircleCutFacts A D)
+    (hproj : ∀ x : A.circle.parent, ιc (A.circle.proj x) = q0 (ψ.symm x))
+    (hinj : Function.Injective ιc)
+    (hpar : ∀ y, q0 y ∈ range ιc → ψ y ∈ A.circle.parent) (b : D.circleBaseOpen) :
+    (circleBundleOfCut A D G).fibre b = ψ '' (q0 ⁻¹' {ιc b.1}) := by
+  ext z
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    have hxp : (x : W.Carrier) ∈ A.circle.parent := A.circle.restrictParent_le _ x.2
+    have h1 : A.circle.proj ⟨x, hxp⟩ = b.1 := congrArg Subtype.val hx
+    refine ⟨ψ.symm x, ?_, ψ.apply_symm_apply x⟩
+    rw [mem_preimage, mem_singleton_iff, ← hproj ⟨x, hxp⟩, h1]
+  · rintro ⟨y, hy, rfl⟩
+    have hy' : q0 y = ιc b.1 := hy
+    have hpy : ψ y ∈ A.circle.parent := hpar y (hy' ▸ ⟨b.1, rfl⟩)
+    have hproj' : A.circle.proj ⟨ψ y, hpy⟩ = b.1 := by
+      apply hinj
+      rw [hproj ⟨ψ y, hpy⟩, ψ.symm_apply_apply, hy']
+    have hsrc : ψ y ∈ D.circleSource :=
+      A.circle.mem_restrictParent_of hpy (by rw [hproj']; exact b.2)
+    exact ⟨⟨ψ y, hsrc⟩, Subtype.ext hproj', rfl⟩
+
+theorem exists_rimBase (F : EdgeCutFacts A D) (G : CircleCutFacts A D)
+    (hprojE : ∀ x : A.edge.parent, ιe (A.edge.proj x) = q1 (ψ.symm x))
+    (hinjE : Function.Injective ιe)
+    (hparE : ∀ y, q1 y ∈ ιe '' (D.edgeBaseOpen : Set A.edge.Base) → H y ≤ A.edge.level →
+      (ψ y) ∈ A.edge.parent)
+    (hH : ∀ x : A.edge.parent, A.edge.height x = H (ψ.symm x))
+    (hprojC : ∀ x : A.circle.parent, ιc (A.circle.proj x) = q0 (ψ.symm x))
+    (hinjC : Function.Injective ιc)
+    (hparC : ∀ y, q0 y ∈ range ιc → ψ y ∈ A.circle.parent)
+    (hrim : ∀ c : D.edgeBaseOpen, c.1 ∈ D.C₂ → ∃ b : D.circleBaseOpen,
+      {y | q1 y = ιe c.1 ∧ H y = A.edge.level} = q0 ⁻¹' {ιc b.1}) :
+    ∃ rimBase : (edgeBundleOfCut A D F).Base → (circleBundleOfCut A D G).Base,
+      ∀ c ∈ (edgeBundleOfCut A D F).cbase,
+        (edgeBundleOfCut A D F).rim c = (circleBundleOfCut A D G).fibre (rimBase c) := by
+  classical
+  by_cases hC : D.C₂ = ∅
+  · have hbot := D.edgeBaseOpen_empty hC
+    have hE : IsEmpty D.edgeBaseOpen := by
+      refine ⟨fun c => ?_⟩
+      obtain ⟨z, hz⟩ := c
+      rw [hbot] at hz
+      exact hz
+    have : IsEmpty (edgeBundleOfCut A D F).Base := hE
+    exact ⟨fun c => isEmptyElim c, fun c => isEmptyElim c⟩
+  · obtain ⟨w, hw⟩ := Set.nonempty_iff_ne_empty.2 hC
+    obtain ⟨b₀, -⟩ := hrim ⟨w, D.C₂_sub hw⟩ hw
+    refine ⟨fun c => if h : c.1 ∈ D.C₂ then Classical.choose (hrim c h) else b₀, fun c hc => ?_⟩
+    have hc' : c.1 ∈ D.C₂ := hc
+    have hdef : (if h : c.1 ∈ D.C₂ then Classical.choose (hrim c h) else b₀) =
+        Classical.choose (hrim c hc') := by
+      simp only [hc', ↓reduceDIte]
+    have h1 := edgeBundle_rim_eq D ψ q1 ιe H F hprojE hinjE hparE hH c
+    have h2 := circleBundle_fibre_eq D ψ q0 ιc G hprojC hinjC hparC
+      (Classical.choose (hrim c hc'))
+    have h3 : {y | q1 y = ιe c.1 ∧ H y = A.edge.level} =
+        q0 ⁻¹' {ιc (Classical.choose (hrim c hc')).1} := Classical.choose_spec (hrim c hc')
+    refine h1.trans ?_
+    rw [h3]
+    refine h2.symm.trans ?_
+    exact congrArg (circleBundleOfCut A D G).fibre hdef.symm
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+end
+
+end StageRimBase
+
+section RowsDecompositionLink
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold
+open Manifold
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
+
+structure RowsZeroSlimLink (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
+    (Rw : Rows W E) : Prop where
+  zero_eq : Rw.zero = A.zero
+  cusp_eq : Rw.cusp = A.cusp
+  slim_union : Rw.slim.union = D.slimSet
+  slim_components : ∃ e : Fin Rw.slim.count ≃ Component D.D₃, ∀ j,
+    range (Rw.slim.piece j).map =
+      {x | ∃ h : x ∈ A.slim.parent, A.slim.proj ⟨x, h⟩ ∈ (e j).1}
+
+structure RowsEdgeLink (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
+    (Rw : Rows W E) : Prop where
+  edge_source : (Rw.edge.source : Set W.Carrier) = D.edgeSource
+  edge_base : ∃ e : Rw.edge.Base ≃ₘ⟮𝓡 1, 𝓡 1⟯ D.edgeBaseOpen,
+    (∀ x : Rw.edge.source, ∃ h : (x : W.Carrier) ∈ A.edge.parent,
+      ((e (Rw.edge.proj x) : D.edgeBaseOpen) : A.edge.Base) = A.edge.proj ⟨x, h⟩) ∧
+    Subtype.val '' (e '' Rw.edge.cbase) = D.C₂
+  edge_height : ∀ x : Rw.edge.source, ∃ h : (x : W.Carrier) ∈ A.edge.parent,
+    Rw.edge.height x = A.edge.height ⟨x, h⟩
+  edge_level : Rw.edge.level = A.edge.level
+  edge_piece : Rw.edge.edgePiece = D.edgeSet
+
+structure RowsCircleLink (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
+    (Rw : Rows W E) : Prop where
+  circle_domain : (Rw.circle.domain : Set W.Carrier) = D.circleSource
+  circle_base : ∃ e : Rw.circle.Base ≃ₘ⟮𝓡 2, 𝓡 2⟯ D.circleBaseOpen,
+    (∀ x : Rw.circle.domain, ∃ h : (x : W.Carrier) ∈ A.circle.parent,
+      ((e (Rw.circle.proj x) : D.circleBaseOpen) : A.circle.Base) = A.circle.proj ⟨x, h⟩) ∧
+    Subtype.val '' (e '' Rw.circle.cbase) = D.C₁
+  circle_region : Rw.circle.region = D.circleRegion
+
+structure RowsRegionLink (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
+    (Rw : Rows W E) : Prop where
+  regionM1_eq : zeroCuspComplement Rw.zero Rw.cusp = zeroCuspComplement A.zero A.cusp
+  regionM2_eq : slimExcisedRegion Rw.slim = D.M₂
+  regionM3_eq : edgeExcisedRegion Rw.slim Rw.edge = D.M₃
+  circle_region_eq_edgeExcisedRegion : Rw.circle.region = D.M₃
+
+structure RowsDecompositionLink (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
+    (Rw : Rows W E) : Prop where
+  zeroSlim : RowsZeroSlimLink A D Rw
+  edge : RowsEdgeLink A D Rw
+  circle : RowsCircleLink A D Rw
+  regions : RowsRegionLink A D Rw
+
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+end
+
+end RowsDecompositionLink
