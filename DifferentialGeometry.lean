@@ -2270,7 +2270,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.TensorTest
 public import DifferentialGeometry.Analysis.Integration.Integral.TruncatedBallPower
 public import DifferentialGeometry.Analysis.Integration.Integral.UniformConvergence
 public import DifferentialGeometry.Analysis.Integration.Integral.VolumeGrowth
-public import DifferentialGeometry.Analysis.Integration.Integral.WeightedCutoffMass
 public import DifferentialGeometry.Analysis.Integration.Integral.WeightedDerivativePairing
 public import DifferentialGeometry.Analysis.Integration.Integral.WeightedFamilyLimit
 public import DifferentialGeometry.Analysis.Integration.Integral.WeightedFluxLimit
