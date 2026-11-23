@@ -379,8 +379,8 @@ private theorem lipschitz_mul_fderiv_integral_le : ∀ (N : ℕ) (ζ u : Euclide
   calc ∫ y, ‖fderiv ℝ (fun y ↦ ζ y * u y) y‖
       ≤ ∫ y, (ζ y * ‖fderiv ℝ u y‖ + u y * ‖fderiv ℝ ζ y‖) := integral_mono_ae hi1 (hi2.add hi3) hpt
     _ = (∫ y, ζ y * ‖fderiv ℝ u y‖) + ∫ y, u y * ‖fderiv ℝ ζ y‖ := integral_add hi2 hi3
-private theorem fderiv_setIntegral_apply : ∀ (N : ℕ) (G : Set (EuclideanSpace ℝ (Fin N))) (ρ : EuclideanSpace ℝ (Fin N) → ℝ), NullMeasurableSet G volume → ContDiff ℝ 1 ρ → HasCompactSupport ρ → ∀ x w : EuclideanSpace ℝ (Fin N), fderiv ℝ (fun x ↦ ∫ z in G, ρ (x - z)) x w = ∫ z in G, fderiv ℝ ρ (x - z) w := by
-  intro N G ρ _hG hρ hρc x₀ w
+private theorem fderiv_setIntegral_apply : ∀ (N : ℕ) (G : Set (EuclideanSpace ℝ (Fin N))) (ρ : EuclideanSpace ℝ (Fin N) → ℝ), ContDiff ℝ 1 ρ → HasCompactSupport ρ → ∀ x w : EuclideanSpace ℝ (Fin N), fderiv ℝ (fun x ↦ ∫ z in G, ρ (x - z)) x w = ∫ z in G, fderiv ℝ ρ (x - z) w := by
+  intro N G ρ hρ hρc x₀ w
   have hρd : Differentiable ℝ ρ := hρ.differentiable one_ne_zero
   have hρ'c : Continuous (fderiv ℝ ρ) := hρ.continuous_fderiv one_ne_zero
   have hρ'cs : HasCompactSupport (fderiv ℝ ρ) := hρc.fderiv ℝ
@@ -420,8 +420,8 @@ private theorem fderiv_setIntegral_apply : ∀ (N : ℕ) (G : Set (EuclideanSpac
         (integrableOn_const (isCompact_closedBall x₀ (R + 1)).measure_lt_top.ne))
       (Eventually.of_forall fun z x _ ↦ hderiv z x)
   rw [hkey.fderiv, ContinuousLinearMap.integral_apply (hrefl (fderiv ℝ ρ) x₀ hρ'c hρ'cs).2]
-private theorem setIntegral_fderiv_kernel_eq : ∀ (N : ℕ) (U G : Set (EuclideanSpace ℝ (Fin N))) (μ : Measure (EuclideanSpace ℝ (Fin N))) (ν : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)), IsOpen U → IsGaussGreenPair U G μ ν → ∀ (ρ : EuclideanSpace ℝ (Fin N) → ℝ) (r : ℝ) (y w : EuclideanSpace ℝ (Fin N)), ContDiff ℝ 1 ρ → HasCompactSupport ρ → tsupport ρ ⊆ Metric.closedBall (0 : EuclideanSpace ℝ (Fin N)) r → Metric.closedBall y r ⊆ U → ∫ z in G, fderiv ℝ ρ (y - z) w = ∫ z, ρ (y - z) * inner ℝ w (ν z) ∂μ := by
-  intro N U G μ ν hU hGG ρ r y w hρ hρc hρr hyU
+private theorem setIntegral_fderiv_kernel_eq : ∀ (N : ℕ) (U G : Set (EuclideanSpace ℝ (Fin N))) (μ : Measure (EuclideanSpace ℝ (Fin N))) (ν : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)), IsOpen U → IsGaussGreenPair U G μ ν → ∀ (ρ : EuclideanSpace ℝ (Fin N) → ℝ) (r : ℝ) (y w : EuclideanSpace ℝ (Fin N)), ContDiff ℝ 1 ρ → tsupport ρ ⊆ Metric.closedBall (0 : EuclideanSpace ℝ (Fin N)) r → Metric.closedBall y r ⊆ U → ∫ z in G, fderiv ℝ ρ (y - z) w = ∫ z, ρ (y - z) * inner ℝ w (ν z) ∂μ := by
+  intro N U G μ ν hU hGG ρ r y w hρ hρr hyU
   have hρd : Differentiable ℝ ρ := hρ.differentiable one_ne_zero
   have hball : ∀ z, y - z ∈ tsupport ρ → z ∈ Metric.closedBall y r := by
     intro z hz
@@ -489,8 +489,8 @@ private theorem norm_fderiv_setIntegral_le : ∀ (N : ℕ) (U G : Set (Euclidean
     exact Measure.integrableOn_of_bounded hfin.ne hφc.aestronglyMeasurable (M := M)
       (Eventually.of_forall fun z ↦ hM _)
   refine ContinuousLinearMap.opNorm_le_bound _ (integral_nonneg fun z ↦ hρ0 _) fun w ↦ ?_
-  rw [fderiv_setIntegral_apply N G ρ hG hρ hρc y w,
-    setIntegral_fderiv_kernel_eq N U G μ ν hU hGG ρ r y w hρ hρc hρr hyU,
+  rw [fderiv_setIntegral_apply N G ρ hρ hρc y w,
+    setIntegral_fderiv_kernel_eq N U G μ ν hU hGG ρ r y w hρ hρr hyU,
     ← integral_mul_const]
   refine norm_integral_le_of_norm_le (hint.mul_const _) ?_
   filter_upwards [hGG.2.2.2.1] with z hz
@@ -968,8 +968,8 @@ private theorem eLpNorm_le_const_mul_integral_fderiv_of_lipschitz : ∀ (n : ℕ
   exact eLpNorm_le_of_approx (n + 1) _ c K
     (Metric.cthickening 1 (tsupport u)) u v hcu.isCompact.cthickening hv_cd hsupp hbound
     (ae_of_all _ hunif.tendsto_at) hae fun j ↦ hsmooth (v j) (hv_cd j) (hv_cs j)
-private theorem integral_fderiv_eq_neg_integral_inner_of_lipschitz : ∀ (N : ℕ) (U G : Set (EuclideanSpace ℝ (Fin N))) (μ : Measure (EuclideanSpace ℝ (Fin N))) (ν : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)), IsOpen U → NullMeasurableSet G volume → IsGaussGreenPair U G μ ν → ∀ (ζ : EuclideanSpace ℝ (Fin N) → ℝ) (K : ℝ≥0), LipschitzWith K ζ → HasCompactSupport ζ → tsupport ζ ⊆ U → ∀ w : EuclideanSpace ℝ (Fin N), ∫ y in G ∩ U, fderiv ℝ ζ y w = -∫ y, ζ y * inner ℝ w (ν y) ∂μ := by
-  intro N U G μ ν hU _hG hpair ζ K hζ hζc hζU w
+private theorem integral_fderiv_eq_neg_integral_inner_of_lipschitz : ∀ (N : ℕ) (U G : Set (EuclideanSpace ℝ (Fin N))) (μ : Measure (EuclideanSpace ℝ (Fin N))) (ν : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)), IsOpen U → IsGaussGreenPair U G μ ν → ∀ (ζ : EuclideanSpace ℝ (Fin N) → ℝ) (K : ℝ≥0), LipschitzWith K ζ → HasCompactSupport ζ → tsupport ζ ⊆ U → ∀ w : EuclideanSpace ℝ (Fin N), ∫ y in G ∩ U, fderiv ℝ ζ y w = -∫ y, ζ y * inner ℝ w (ν y) ∂μ := by
+  intro N U G μ ν hU hpair ζ K hζ hζc hζU w
   obtain ⟨-, hμK, hν, hν1, hGG⟩ := hpair
   obtain ⟨δ, hδ, hδU⟩ := hζc.isCompact.exists_cthickening_subset_open hU hζU
   have hK₁ : IsCompact (Metric.cthickening 1 (tsupport ζ)) := hζc.isCompact.cthickening
@@ -1061,7 +1061,7 @@ theorem integral_normal_inner_le_hasDerivAt : ∀ (N : ℕ) (U G : Set (Euclidea
       ∫ y, ζ s y * inner ℝ (ν y) w ∂μ ≤ (V ρ - V s) / (ρ - s) := by
     intro s hs hsρ
     obtain ⟨⟨K, hK⟩, hcs, hts, -, -, -, hgrad⟩ := hζ s hs hsρ
-    have hGG := integral_fderiv_eq_neg_integral_inner_of_lipschitz N U G μ ν hU hG hpair (ζ s) K hK hcs
+    have hGG := integral_fderiv_eq_neg_integral_inner_of_lipschitz N U G μ ν hU hpair (ζ s) K hK hcs
       (hts.trans hcl) w
     have hGU : ∀ r ≤ ρ, G ∩ U ∩ Metric.ball x r = G ∩ Metric.ball x r := fun r hr ↦ by
       rw [inter_assoc, inter_eq_right.2 ((Metric.ball_subset_closedBall.trans
