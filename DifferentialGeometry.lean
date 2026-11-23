@@ -13425,7 +13425,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopCeilingUpperSemicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopScalarCeiling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopSliceScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerFirstExitEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerGapObstructions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerIncomingSlabBounds
