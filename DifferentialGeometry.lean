@@ -15960,7 +15960,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Unif
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFineCutNeckSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.UniformDebitSurgeryStepOfFineCutNeckSupplyStrong
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Cutoff.UniformDebit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.InitialScalarDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Estimates.ShortTimeCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Evolution.Scalar.InitialTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Extinction.Existence
