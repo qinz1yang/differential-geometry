@@ -33,8 +33,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [BoundarylessManifold I M] in
 theorem one_minus_connection_laplacian_squared_pairing_h3_h1_bound
     (g : SmoothRiemannianMetric I M) (W A : SmoothCcTensor g 0 2) :

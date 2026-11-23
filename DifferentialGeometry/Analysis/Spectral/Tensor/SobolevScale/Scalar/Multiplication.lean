@@ -24,8 +24,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 end DifferentialGeometry.Analysis.Spectral
 end
 end
@@ -48,8 +46,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 def scalarCcMultiplication (g : SmoothRiemannianMetric I M) (n : ℕ) :
     SmoothCcTensor g 0 0 →ₗ[ℝ]

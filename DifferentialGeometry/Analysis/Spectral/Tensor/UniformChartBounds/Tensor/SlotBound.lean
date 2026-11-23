@@ -241,8 +241,6 @@ private lemma christoffelCorrection_summand_opNorm_le
         chartModelBasisVecSup E := by ring
   linarith
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 def pouTsupportSet (α : M) : Set M :=
   tsupport (fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)

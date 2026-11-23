@@ -30,8 +30,6 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [BoundarylessManifold I M] in
 theorem operator_field_application_second_covariant_derivative_pairing_h2_bound
     (g : SmoothRiemannianMetric I M) {K B : ℝ}
