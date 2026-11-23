@@ -20,8 +20,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance diskChartsLabels : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
-  DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
 def handleRadiusParam (b : Bool) (t : ℝ) : ℝ :=
   bif b then 1 - t else t
