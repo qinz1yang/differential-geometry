@@ -26,10 +26,6 @@ theorem planeComparisonMap_of_mem {y : X} (hy : y ∈ ball p (200 * Δ)) :
     planeComparisonMap Q p x Δ q y = q⁻¹ • (Q y - Q x) :=
   indicator_of_mem hy _
 
-theorem planeComparisonMap_of_not_mem {y : X} (hy : y ∉ ball p (200 * Δ)) :
-    planeComparisonMap Q p x Δ q y = 0 :=
-  indicator_of_notMem hy _
-
 theorem planeComparison_target_mem_rectangle (hΔ : 0 < Δ) (hτ : τ ≤ 1 / 10000)
     (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),

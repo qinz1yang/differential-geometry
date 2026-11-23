@@ -36,8 +36,7 @@ theorem planeReferenceIsometry_planeComparisonMap_scale {X : Type*} [MetricSpace
   by_cases hy : y ∈ ball p (200 * Δ)
   · rw [planeComparisonMap_of_mem hy, planeComparisonMap_of_mem hy,
       inv_one, one_smul, map_smul]
-  · rw [planeComparisonMap_of_not_mem hy, planeComparisonMap_of_not_mem hy,
-      map_zero, smul_zero]
+  · simp only [planeComparisonMap, Set.indicator_of_notMem hy, map_zero, smul_zero]
 
 universe uE uH uM
 
