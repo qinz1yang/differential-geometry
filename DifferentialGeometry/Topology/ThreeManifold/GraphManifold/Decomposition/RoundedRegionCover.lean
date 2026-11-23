@@ -36,10 +36,6 @@ def positiveSet (P : D.CyclePartition) : Set W.Carrier :=
 def vertexSeamSet : Set W.Carrier :=
   ⋃ (c : Fin D.torusSeamCount) (_ : D.IsVertexSeam c), D.seamTorus c
 
-theorem isClosed_vertexSeamSet : IsClosed D.vertexSeamSet :=
-  isClosed_iUnion_of_finite fun c => isClosed_iUnion_of_finite fun _ =>
-    (D.isCompact_seamTorus c).isClosed
-
 theorem disjoint_vertexSeamSet_roundedLevel : Disjoint D.vertexSeamSet D.circ.roundedLevel :=
   disjoint_iUnion₂_left.mpr fun c hc => D.disjoint_seamTorus_roundedLevel c hc
 

@@ -20,10 +20,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 def portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori W n) : Set W.Carrier :=
   ⋂ i, (closure (E.collar i).target)ᶜ
 
-theorem isOpen_portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori W n) :
-    IsOpen (portAvoidingSet E) :=
-  isOpen_iInter_of_finite fun _ => isClosed_closure.isOpen_compl
-
 theorem disjoint_portAvoidingSet {W : CompactCarrier.{u}} {n : ℕ} (E : BoundaryTori W n)
     (i : Fin n) : Disjoint (E.collar i).target (portAvoidingSet E) := by
   rw [Set.disjoint_left]
@@ -89,7 +85,7 @@ theorem exists_seamFamilies_of_regular_levels (W : CompactCarrier.{u}) {m m' : �
       K hK (fun a b => a ≠ b) (fun _ _ h => hKd h)
   have hNd : Pairwise fun a b => Disjoint (N a) (N b) := fun a b h => hNd0 a b h
   let P := portAvoidingSet E
-  have hP := isOpen_portAvoidingSet E
+  have hP : IsOpen (portAvoidingSet E) := isOpen_iInter_of_finite fun _ => isClosed_closure.isOpen_compl
   have ht : ∀ k, ∃ (δ : ℝ) (_ : 0 < δ) (S : TorusSeam W),
       S.collar.target ⊆ (V ∩ N (Sum.inl k) ∩ P) ∩ U k ∧ (∀ t, S.collar (t, 0) = param k t) ∧
       ∀ p ∈ signedCollarSource, f k (S.collar p) = c k + δ * p.2 := fun k =>

@@ -41,7 +41,7 @@ theorem faceModel_cusp (R : CutRows A D) (cov : CutCoverFacts A D)
   have hnosl : x₀ ∉ D.slimSet := fun hs =>
     hM'.2 (hKR (cuspFrontFace A.zero A.cusp b)
       ⟨by rw [neighbourSet_cuspFrontFace]; exact hx₀, hs⟩)
-  have hZc : IsClosed (⋃ i, range (A.zero.piece i).map) := isClosed_zeroUnion A.zero
+  have hZc : IsClosed (⋃ i, range (A.zero.piece i).map) := isClosed_iUnion_of_finite fun i => (A.zero.piece i).isClosed_range
   have hnoZ : x₀ ∉ ⋃ i, range (A.zero.piece i).map := by
     intro h
     obtain ⟨i, hi⟩ := mem_iUnion.1 h

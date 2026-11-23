@@ -391,9 +391,6 @@ theorem continuous_seam_zero (c : Fin S.seamCount) :
   (S.seam c).contMDiffOn.continuousOn.comp_continuous (continuous_id.prodMk continuous_const)
     fun t => (S.seam_source c).symm ▸ ⟨by norm_num, by norm_num⟩
 
-theorem isClosed_seamTorusSet : IsClosed S.seamTorusSet :=
-  isClosed_iUnion_of_finite fun c => (isCompact_range (S.continuous_seam_zero c)).isClosed
-
 theorem interior_seamTorus (c : Fin S.seamCount) :
     interior (range fun t : Torus => S.seam c (t, 0)) = ∅ := by
   refine eq_empty_of_forall_notMem fun x hx => ?_
@@ -420,7 +417,9 @@ theorem interior_seamTorusSet : interior S.seamTorusSet = ∅ := by
     refine IsNowhereDense.iUnion fun c => ?_
     rw [(isCompact_range (S.continuous_seam_zero c)).isClosed.isNowhereDense_iff]
     exact S.interior_seamTorus c
-  rwa [S.isClosed_seamTorusSet.isNowhereDense_iff] at h
+  have hclosed : IsClosed S.seamTorusSet :=
+    isClosed_iUnion_of_finite fun c => (isCompact_range (S.continuous_seam_zero c)).isClosed
+  rwa [hclosed.isNowhereDense_iff] at h
 
 theorem fold_eq_or_mem {x y : S.Cut} (h : S.fold x = S.fold y) :
     x = y ∨ S.fold x ∈ S.seamTorusSet := by

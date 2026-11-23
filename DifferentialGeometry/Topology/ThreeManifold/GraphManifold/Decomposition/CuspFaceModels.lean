@@ -102,14 +102,6 @@ section FaceModels
 
 variable {A : SmoothDecompositionGeometry W E} {D : CutChoice A}
 
-theorem isClosed_cuspUnion (C : CuspCores W E) :
-    IsClosed (⋃ b, range (C.piece b).map) :=
-  isClosed_iUnion_of_finite fun b => (C.piece b).isClosed_range
-
-theorem isClosed_zeroUnion (Z : ZeroDomains W) :
-    IsClosed (⋃ i, range (Z.piece i).map) :=
-  isClosed_iUnion_of_finite fun i => (Z.piece i).isClosed_range
-
 theorem faceModel_zero_of_cutCover (R : CutRows A D) (cov : CutCoverFacts A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet)
@@ -140,7 +132,7 @@ theorem faceModel_zero_of_cutCover (R : CutRows A D) (cov : CutCoverFacts A D)
     obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 h
     obtain ⟨p, -, rfl⟩ := hx₀
     exact disjoint_left.1 (A.zero.disjoint (Ne.symm hj)) ⟨p, rfl⟩ hxj
-  have hCc : IsClosed (⋃ b, range (A.cusp.piece b).map) := isClosed_cuspUnion A.cusp
+  have hCc : IsClosed (⋃ b, range (A.cusp.piece b).map) := isClosed_iUnion_of_finite fun b => (A.cusp.piece b).isClosed_range
   have hnoC : x₀ ∉ ⋃ b, range (A.cusp.piece b).map := by
     intro h
     obtain ⟨b, hb⟩ := mem_iUnion.1 h
@@ -216,7 +208,7 @@ theorem not_mem_zeroUnion_of_mem_slimSet_of_not_mem_cuspUnion (hKR : ∀ F : Nei
   have hle : A.zero.ratio i x₀ ≤ 0 := (Set.ext_iff.1 (A.zero.range_eq i) x₀).1 hi
   rcases hle.lt_or_eq with hlt | h0
   · have hM1' := (mem_zeroCuspComplement_iff_of_disjoint (Z := A.zero) (C := A.cusp)
-      (isClosed_cuspUnion A.cusp).isOpen_compl disjoint_compl_left hC).1 hM'.1
+      (isClosed_iUnion_of_finite fun b => (A.cusp.piece b).isClosed_range).isOpen_compl disjoint_compl_left hC).1 hM'.1
     apply hM1'
     refine mem_interior.2 ⟨{y | A.zero.ratio i y < 0}, ?_,
       isOpen_lt (A.zero.ratio_smooth i).continuous continuous_const, hlt⟩
@@ -252,7 +244,7 @@ theorem faceModel_slimEnd_of_neighbourFaces (R : CutRows A D)
   have hx₀sl : x₀ ∈ D.slimSet := by
     rw [← hunion]
     exact mem_iUnion.2 ⟨e.1.1.1, hx₀r⟩
-  have hCc := isClosed_cuspUnion A.cusp
+  have hCc := isClosed_iUnion_of_finite fun b => (A.cusp.piece b).isClosed_range
   have hnoC : x₀ ∉ ⋃ b, range (A.cusp.piece b).map :=
     not_mem_cuspUnion_of_mem_slimSet hKR hx₀sl hM
   have hnoZ : x₀ ∉ ⋃ i, range (A.zero.piece i).map :=
@@ -269,7 +261,7 @@ theorem faceModel_slimEnd_of_neighbourFaces (R : CutRows A D)
     intro h
     obtain ⟨j, hj, hxj⟩ := mem_iUnion₂.1 h
     exact disjoint_left.1 (R.slimPieces.disjoint (Ne.symm hj)) hx₀r hxj
-  have hZc : IsClosed (⋃ i, range (A.zero.piece i).map) := isClosed_zeroUnion A.zero
+  have hZc : IsClosed (⋃ i, range (A.zero.piece i).map) := isClosed_iUnion_of_finite fun i => (A.zero.piece i).isClosed_range
   refine ⟨(⋃ i, range (A.zero.piece i).map)ᶜ ∩ Sjᶜ ∩ (⋃ b, range (A.cusp.piece b).map)ᶜ ∩
       (R.slimPieces.endNear e : Set W.Carrier),
     ((hZc.isOpen_compl.inter hSj.isOpen_compl).inter hCc.isOpen_compl).inter

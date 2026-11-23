@@ -115,12 +115,6 @@ theorem boundaryImage_subset_face_union (f : Fin D.faceCount) :
   · exact Or.inl (h ▸ hx)
   · exact Or.inr (mem_iUnion₂.mpr ⟨f', hf', mem_iUnion.mpr ⟨h, hx⟩⟩)
 
-theorem isClosed_otherFaces (f : Fin D.faceCount) :
-    IsClosed (⋃ (f' : Fin D.faceCount) (_ : D.faceOwner f' = D.faceOwner f) (_ : f' ≠ f),
-      D.face f') :=
-  isClosed_iUnion_of_finite fun f' => isClosed_iUnion_of_finite fun _ =>
-    isClosed_iUnion_of_finite fun _ => D.isClosed_face f'
-
 theorem disjoint_otherFaces (f : Fin D.faceCount) :
     Disjoint (D.face f)
       (⋃ (f' : Fin D.faceCount) (_ : D.faceOwner f' = D.faceOwner f) (_ : f' ≠ f), D.face f') :=
@@ -134,7 +128,7 @@ theorem subset_face_of_isPreconnected (f : Fin D.faceCount) {s : Set W.Carrier}
   have hempty : s ∩ (D.face f ∩
       ⋃ (f' : Fin D.faceCount) (_ : D.faceOwner f' = D.faceOwner f) (_ : f' ≠ f), D.face f') = ∅ := by
     rw [(D.disjoint_otherFaces f).inter_eq, inter_empty]
-  rcases hs _ _ (D.isClosed_face f) (D.isClosed_otherFaces f)
+  rcases hs _ _ (D.isClosed_face f) ((isClosed_iUnion_of_finite fun f' => isClosed_iUnion_of_finite fun _ => isClosed_iUnion_of_finite fun _ => D.isClosed_face f'))
     (hsB.trans (D.boundaryImage_subset_face_union f)) hempty with h | h
   · exact h
   · exact (Set.disjoint_left.mp (D.disjoint_otherFaces f) hz (h hzs)).elim

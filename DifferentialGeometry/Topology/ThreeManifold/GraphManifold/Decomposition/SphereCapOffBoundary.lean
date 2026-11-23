@@ -18,10 +18,10 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundar
 
 variable {C : CompactCarrier.{u}} (B : MixedBoundaryCertificate C)
 
-theorem sphereImage_closed : IsClosed B.sphereImage :=
-  isClosed_iUnion_of_finite fun i => (isCompact_range (B.sphereMap i).continuous).isClosed
-
-def sphereCapCoreOpen : Opens C.Carrier := ⟨B.sphereImageᶜ, B.sphereImage_closed.isOpen_compl⟩
+def sphereCapCoreOpen : Opens C.Carrier := by
+  have h : IsClosed B.sphereImage :=
+    isClosed_iUnion_of_finite fun i => (isCompact_range (B.sphereMap i).continuous).isClosed
+  exact ⟨B.sphereImageᶜ, h.isOpen_compl⟩
 
 def sphereCapBallOpen : Opens (ClosedCell 3) :=
   ⟨{x | ‖x.val‖ < 1}, isOpen_lt continuous_subtype_val.norm continuous_const⟩
