@@ -24287,7 +24287,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborho
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleWalkLift
 public import DifferentialGeometry.Topology.PiecewiseLinear.CofaceSeparation
-public import DifferentialGeometry.Topology.PiecewiseLinear.CofaceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarArcBridge
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarAvoidance
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarBoundary
