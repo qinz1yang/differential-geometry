@@ -179,7 +179,7 @@ theorem blockRestrict_edgeModelGraph
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (sgn c : BlockTag L Z → ℝ) (a : ℝ) :
-    blockRestrict (edgeModelBlockTags L Z) (edgeModelGraph L Z i sgn c a) = edgeModelGraph L Z
+    blockRestrict (zeroSlimEdgeTags L Z) (edgeModelGraph L Z i sgn c a) = edgeModelGraph L Z
         i sgn c a := by
   refine PiLp.ext fun t => ?_
   rw [blockRestrict_apply]
@@ -396,7 +396,7 @@ theorem edge_model_bounds
       (∀ (j : P.edgeB.finite_centres.toFinset), j.1 = i → ∀ a,
         edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c a (.inr (.inr (.inl j))) =
           WithLp.toLp 2 (planeAxis a, 1)) ∧
-      (∀ a, blockRestrict (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
+      (∀ a, blockRestrict (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
         (edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c a) =
           edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c a) ∧
       ∀ a, ‖fderiv ℝ (edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c) a‖ ≤ egpGraphConst ∧

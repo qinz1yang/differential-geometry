@@ -80,12 +80,12 @@ theorem edge_graph_comparison {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
             ∀ x ∈ ball i (100 * Δ * ρ i), |P.edgeB.coord i x| ≤ 8 * Δ →
               edgeHeight P.toLocalChartFamilyWithEdgeFamilyOn x ≤ 8 * Δ →
               ‖(ρ i)⁻¹ • Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
-                  (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x -
+                  (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x -
                 edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c (P.edgeB.coord i x)‖ <
                     eg ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
                 ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
-                    (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)) x w -
+                    (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)) x w -
                   fderiv ℝ (edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c)
                     (P.edgeB.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w)‖ <
                         eg := by
@@ -168,18 +168,18 @@ theorem edge_graph_model {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
                 egpGraphConst) ∧
             (∀ a v : ℝ, ‖v‖ ≤ ‖fderiv ℝ (edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c) a
                 v‖) ∧
-            (∀ a, blockRestrict (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
+            (∀ a, blockRestrict (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
               (edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c a) =
                 edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c a) ∧
             ∀ x ∈ ball i (100 * Δ * ρ i), |P.edgeB.coord i x| ≤ 8 * Δ →
               edgeHeight P.toLocalChartFamilyWithEdgeFamilyOn x ≤ 8 * Δ →
               ‖(ρ i)⁻¹ • Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
-                  (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x -
+                  (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x -
                 edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c (P.edgeB.coord i x)‖ <
                     eg ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
                 ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero
-                    (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)) x w -
+                    (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)) x w -
                   fderiv ℝ (edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c)
                     (P.edgeB.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w)‖ <
                         eg := by

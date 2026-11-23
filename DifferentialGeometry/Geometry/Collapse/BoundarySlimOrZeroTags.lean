@@ -35,15 +35,8 @@ variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-def inSlimOrZeroBlock : BlockTag L Z → Bool
-  | .inl _ => false
-  | .inr (.inl _) => true
-  | .inr (.inr (.inl _)) => false
-  | .inr (.inr (.inr (.inl _))) => true
-  | .inr (.inr (.inr (.inr _))) => false
-
 def slimOrZeroTags : Finset (BlockTag L Z) :=
-  Finset.univ.filter fun t => inSlimOrZeroBlock L Z t = true
+  Finset.univ.filter fun t => isZeroSlimTag L Z t = true
 
 
 theorem cgpProjMap_apply_of_notMem {t : Finset (BlockTag L Z)} {a : BlockTag L Z}

@@ -58,13 +58,13 @@ theorem stage_projection_eq_block_map :
     Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) = blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) := by
   funext p
   refine PiLp.ext fun t => ?_
-  have hz : ∀ t, inSlimOrZeroBlock L Z t = false → Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) p t =
+  have hz : ∀ t, isZeroSlimTag L Z t = false → Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) p t =
       blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) p t := by
     intro t ht
     have hmem : t ∉ slimOrZeroTags L Z := by simp [slimOrZeroTags, ht]
     rw [proj_map_apply_of_not_mem L Z hmem, blockMap_apply]
-    rcases t with j | j | j | k | bb <;> simp_all [inSlimOrZeroBlock, stageCutoff] <;> rfl
-  have hq : ∀ t, inSlimOrZeroBlock L Z t = true → Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) p t =
+    rcases t with j | j | j | k | bb <;> simp_all [isZeroSlimTag, stageCutoff] <;> rfl
+  have hq : ∀ t, isZeroSlimTag L Z t = true → Collapse.projectedGlobalMap L Z (slimOrZeroTags L Z) p t =
       globalBlockMap L Z p t := by
     intro t ht
     exact projectedGlobalMap_apply_of_mem L Z (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩) p

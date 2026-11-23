@@ -40,19 +40,16 @@ variable (L : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
 
-def edgeModelBlockTags : Finset (BlockTag L Z) :=
-  Finset.univ.filter fun t => isZeroSlimEdgeTag L Z t = true
-
 theorem slimTag_mem_edgeModelBlockTags (j : L.slim.finite_centres.toFinset) :
-    (.inr (.inl j) : BlockTag L Z) ∈ edgeModelBlockTags L Z :=
+    (.inr (.inl j) : BlockTag L Z) ∈ zeroSlimEdgeTags L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 theorem edgeTag_mem_edgeModelBlockTags (j : L.edgeB.finite_centres.toFinset) :
-    (.inr (.inr (.inl j)) : BlockTag L Z) ∈ edgeModelBlockTags L Z :=
+    (.inr (.inr (.inl j)) : BlockTag L Z) ∈ zeroSlimEdgeTags L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 theorem zeroTag_mem_edgeModelBlockTags (k : Z.finite_centres.toFinset) :
-    (.inr (.inr (.inr (.inl k))) : BlockTag L Z) ∈ edgeModelBlockTags L Z :=
+    (.inr (.inr (.inr (.inl k))) : BlockTag L Z) ∈ zeroSlimEdgeTags L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 end Tags

@@ -165,7 +165,7 @@ theorem edge_model_tag_comparison
             4 * (50 * (egpProfileConst + 1)) * θ) ∧
       (¬ edgeModelListed P.toLocalChartFamilyWithEdgeFamilyOn P.zero i t →
         x ∉ tsupport (blockCutoff P.toLocalChartFamilyWithEdgeFamilyOn P.zero t) ∨
-          t ∉ edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) := by
+          t ∉ zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := hρ i
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := P.lipschitz_scale
@@ -344,7 +344,7 @@ theorem edge_model_comparison
               aZ k * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) y w| < θ)
     {x : X} (hx : x ∈ ball i (100 * Δ * ρ i)) (hη : |P.edgeB.coord i x| ≤ 8 * Δ)
     (ht : edgeHeight P.toLocalChartFamilyWithEdgeFamilyOn x ≤ 8 * Δ) :
-    ‖(ρ i)⁻¹ • Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
+    ‖(ρ i)⁻¹ • Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
         x -
         edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i
           (edgeModelBlockSign P.toLocalChartFamilyWithEdgeFamilyOn P.zero aS aE aZ)
@@ -352,7 +352,7 @@ theorem edge_model_comparison
         (edgeSlimListCountBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
         ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero))
+            (Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero))
                 x w -
           fderiv ℝ (edgeModelGraph P.toLocalChartFamilyWithEdgeFamilyOn P.zero i
             (edgeModelBlockSign P.toLocalChartFamilyWithEdgeFamilyOn P.zero aS aE aZ)
@@ -384,7 +384,7 @@ theorem edge_model_comparison
     fun t => (contDiff_edgeModelComponent P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c t).differentiable
       (by simp)
   have hQ : ∀ t, edgeModelListed P.toLocalChartFamilyWithEdgeFamilyOn P.zero i t →
-      t ∈ edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero := by
+      t ∈ zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero := by
     intro t hl
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
     rcases t with j | j | j | k | q
@@ -406,7 +406,7 @@ theorem edge_model_comparison
     · intro t htS
       have hl := (Finset.mem_filter.mp htS).2
       rw [PiLp.sub_apply, PiLp.smul_apply]
-      change ‖(ρ i)⁻¹ • blockRestrict (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
+      change ‖(ρ i)⁻¹ • blockRestrict (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
           (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero x) t -
         edgeModelComponent P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c t (P.edgeB.coord i x)‖ ≤ _
       rw [blockRestrict_apply]
@@ -416,11 +416,11 @@ theorem edge_model_comparison
       have hl : ¬ edgeModelListed P.toLocalChartFamilyWithEdgeFamilyOn P.zero i t := fun h =>
         htS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
       rw [PiLp.sub_apply, PiLp.smul_apply]
-      change (ρ i)⁻¹ • blockRestrict (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
+      change (ρ i)⁻¹ • blockRestrict (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
           (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero x) t -
         edgeModelComponent P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c t (P.edgeB.coord i x) = 0
       rw [blockRestrict_apply]
-      by_cases hQt : t ∈ edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+      by_cases hQt : t ∈ zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero
       · simp only [hQt, ↓reduceIte]
         rcases (htag t).2 hl with hxs | hQ'
         · exact (edge_graph_unlisted_block P.toLocalChartFamilyWithEdgeFamilyOn P.zero i sgn c t hl hxs 0).1
@@ -428,12 +428,12 @@ theorem edge_model_comparison
       · simp only [hQt, ↓reduceIte, smul_zero, hcomp0 t hl]
         simp
   · intro w hw
-    have hfun : Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn
+    have hfun : Collapse.projectedGlobalMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn
         P.zero) =
-        fun y => blockRestrict (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
+        fun y => blockRestrict (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero)
           (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero y) := rfl
     have hD := mvfderiv_clm_comp (Iint := 𝓘(ℝ, E3))
-      (blockRestrict (edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero))
+      (blockRestrict (zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero))
       (f := globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero) hF w
     rw [hfun]
     have hcompD : ∀ t, mvfderiv 𝓘(ℝ, E3) (globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero) x w t =
@@ -461,7 +461,7 @@ theorem edge_model_comparison
       have hl : ¬ edgeModelListed P.toLocalChartFamilyWithEdgeFamilyOn P.zero i t := fun h =>
         htS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
       rw [PiLp.sub_apply, PiLp.smul_apply, blockRestrict_apply, hΦD t]
-      by_cases hQt : t ∈ edgeModelBlockTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero
+      by_cases hQt : t ∈ zeroSlimEdgeTags P.toLocalChartFamilyWithEdgeFamilyOn P.zero
       · simp only [hQt, ↓reduceIte]
         rw [hcompD t]
         rcases (htag t).2 hl with hxs | hQ'

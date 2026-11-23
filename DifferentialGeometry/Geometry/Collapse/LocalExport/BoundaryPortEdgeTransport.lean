@@ -46,10 +46,10 @@ theorem stageTags_one_eq_edgeModelBlockTags :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero = S.stageTags 1 := by
+    zeroSlimEdgeTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero = S.stageTags 1 := by
   ext t
   rw [BoundarySupplyCore.mem_stageTags_one]
-  simp only [edgeModelBlockTags, Finset.mem_filter, Finset.mem_univ, true_and]
+  simp only [zeroSlimEdgeTags, Finset.mem_filter, Finset.mem_univ, true_and]
   rcases t with j | j | j | k | bb <;> rfl
 
 theorem blockProjection_eq_blockRestrict_stageTags_one (x : W.pieceInterior ⊤) :
@@ -59,7 +59,7 @@ theorem blockProjection_eq_blockRestrict_stageTags_one (x : W.pieceInterior ⊤)
     letI := S.family.instChartedN
     letI := S.family.instMetricC
     Collapse.projectedGlobalMap S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
-      (edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x =
+      (zeroSlimEdgeTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x =
       (blockRestrict (S.stageTags 1) (S.interiorMapOn x) :
         BlockSpace (fun _ : S.IntTag => ℝ²)) := by
   unfold Collapse.projectedGlobalMap
@@ -128,7 +128,7 @@ theorem edgeValue_of_cgp (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
       letI := S.family.instChartedN
       letI := S.family.instMetricC
       ‖(S.rho i.1)⁻¹ • Collapse.projectedGlobalMap S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
-          (edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x -
+          (zeroSlimEdgeTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x -
         edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i.1 sgn c
           (S.family.edgeB.coord i.1 x)‖ < eg) :
     ‖(S.rho i.1)⁻¹ • blockRestrict (S.stageTags 1) (S.interiorMapOn x) -
@@ -150,7 +150,7 @@ theorem edgeDerivUnit_of_cgp (i : S.EdgeIdx) (sgn c : S.IntTag → ℝ)
       letI := S.family.instMetricC
       ∀ w : TangentSpace 𝓘(ℝ, E3) x, (S.rho i.1)⁻¹ ^ 2 * S.completion.metric.inner x w w = 1 →
         ‖(S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (Collapse.projectedGlobalMap S.family.toLocalChartFamilyWithEdgeFamilyOn
-            S.family.zero (edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)) x w -
+            S.family.zero (zeroSlimEdgeTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)) x w -
           fderiv ℝ (edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i.1 sgn c)
             (S.family.edgeB.coord i.1 x)
             (mvfderiv 𝓘(ℝ, E3) (S.family.edgeB.coord i.1) x w)‖ < eg) :
@@ -261,12 +261,12 @@ theorem full_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (h
             ∀ x : W.pieceInterior ⊤, dist x i < 100 * Δ * S.rho i →
               |S.family.edgeB.coord i x| ≤ 8 * Δ → S.edgeHeightRaw x ≤ 8 * Δ →
               ‖(S.rho i)⁻¹ • Collapse.projectedGlobalMap S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero
-                  (edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x -
+                  (zeroSlimEdgeTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero) x -
                 edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i sgn c
                   (S.family.edgeB.coord i x)‖ < eg ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x, (S.rho i)⁻¹ ^ 2 * S.completion.metric.inner x w w = 1 →
                 ‖(S.rho i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (Collapse.projectedGlobalMap S.family.toLocalChartFamilyWithEdgeFamilyOn
-                    S.family.zero (edgeModelBlockTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)) x w -
+                    S.family.zero (zeroSlimEdgeTags S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero)) x w -
                   fderiv ℝ (edgeModelGraph S.family.toLocalChartFamilyWithEdgeFamilyOn S.family.zero i sgn c)
                     (S.family.edgeB.coord i x)
                     (mvfderiv 𝓘(ℝ, E3) (S.family.edgeB.coord i) x w)‖ < eg := by
