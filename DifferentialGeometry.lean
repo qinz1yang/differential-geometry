@@ -8307,8 +8307,6 @@ public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShift
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.BoundaryShiftTangent
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalJacobi
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.FocalRiccati
-public import DifferentialGeometry.Geometry.Comparison.Nonnegative.ParallelVariationRegularity
-public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchFocal
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
 public import DifferentialGeometry.Geometry.Comparison.NonnegativeFiniteComparison
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.BallBounds
