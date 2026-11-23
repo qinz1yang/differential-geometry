@@ -31,36 +31,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance tangentCLMOneNormedAddCommGroup (x : M) :
-    NormedAddCommGroup (TangentSpace I x →L[ℝ] ℝ) := inferInstance
-
-local instance tangentCLMOneNormedSpace (x : M) :
-    NormedSpace ℝ (TangentSpace I x →L[ℝ] ℝ) := inferInstance
-
-local instance tangentCLMTwoNormedAddCommGroup (x : M) :
-    NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) := inferInstance
-
-local instance tangentCLMTwoNormedSpace (x : M) :
-    NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) := inferInstance
-
-local instance modelCLMOneNormedAddCommGroupTensorExtension :
-    NormedAddCommGroup (E →L[ℝ] ℝ) := inferInstance
-
-local instance modelCLMOneNormedSpaceTensorExtension : NormedSpace ℝ (E →L[ℝ] ℝ) :=
-  inferInstance
-
-local instance modelCLMTwoNormedAddCommGroupTensorExtension :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) := inferInstance
-
-local instance modelCLMTwoNormedSpaceTensorExtension :
-    NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) := inferInstance
-
 open DifferentialGeometry.Integral.Measure
-
-local instance tensor02FiberBundle :
-    FiberBundle (E →L[ℝ] E →L[ℝ] ℝ)
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :=
-  inferInstance
 
 def MDiffAtTensor02
     (T : Π x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) (x : M) : Prop :=
