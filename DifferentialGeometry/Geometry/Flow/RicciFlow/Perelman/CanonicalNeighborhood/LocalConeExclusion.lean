@@ -1,9 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.DimensionThree.CurvatureOperator.Nonnegative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConeExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.LocalEndComparison
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -41,7 +39,6 @@ import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
-public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 

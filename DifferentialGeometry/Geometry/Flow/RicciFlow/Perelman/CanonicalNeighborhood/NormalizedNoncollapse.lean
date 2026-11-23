@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalSliceNoncollapse
 
-public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 @[expose] public section
 
 set_option autoImplicit false

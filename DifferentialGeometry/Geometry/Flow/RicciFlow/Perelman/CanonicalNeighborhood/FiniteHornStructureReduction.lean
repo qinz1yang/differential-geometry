@@ -2,8 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.DistanceCurvatureEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornBarriersMinimalFrontier
-public import DifferentialGeometry.Analysis.Pinching.Admissible
-public import DifferentialGeometry.Analysis.Real.SqrtBounds
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalAlternativeTransport
-public import DifferentialGeometry.Geometry.Neck.PositiveComponent
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
