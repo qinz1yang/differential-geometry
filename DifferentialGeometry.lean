@@ -1693,7 +1693,6 @@ public import DifferentialGeometry.Analysis.FiniteSum.Swaps
 public import DifferentialGeometry.Analysis.FiniteSum.WeightedSum
 public import DifferentialGeometry.Analysis.Fourier.LpCompatibility
 public import DifferentialGeometry.Analysis.Fourier.PeriodicVariations
-public import DifferentialGeometry.Analysis.FunctionalAnalysis.BallScaling
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearOperatorNorm
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.ClosedBall
