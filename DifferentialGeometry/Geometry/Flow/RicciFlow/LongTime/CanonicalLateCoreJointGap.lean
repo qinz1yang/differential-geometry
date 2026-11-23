@@ -609,9 +609,7 @@ theorem canonicalLateCore_of_jointD_gap_no :
     ((recordsK n i ((hT₀g_ge n).trans hi)).static b).neck.scale_pos ht
 
 theorem canonicalLateCore_of_joint_gap :
-    ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    ∀ C : ℝ, 1 ≤ C →
+    ∀ ε : ℝ, ∀ C : ℝ,
     (∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} →
@@ -1053,7 +1051,7 @@ theorem canonicalLateCore_of_joint_gap :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       DifferentialGeometry.RicciFlow.LongTime.CanonicalLateCore F ε C1 C2 := by
-  intro epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB'
+  intro ε C hB'
   have kdata := KdataRescale.{u}
   let Phi := kdata.choose
   have hPhi := kdata.choose_spec.1
@@ -1277,9 +1275,7 @@ theorem canonicalLateCore_of_joint_gap :
   · exact key ψ hψ (Or.inr (Or.inr hbd))
 
 theorem canonicalLateTimeCore_of_joint_gap :
-    ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    ∀ C : ℝ, 1 ≤ C →
+    ∀ ε : ℝ, ∀ C : ℝ,
     (∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} →
@@ -1721,7 +1717,7 @@ theorem canonicalLateTimeCore_of_joint_gap :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore F ε C1 C2 Ctime := by
-  intro epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB'
+  intro ε C hB'
   have kdata := KdataRescale.{u}
   let Phi := kdata.choose
   have hPhi := kdata.choose_spec.1
