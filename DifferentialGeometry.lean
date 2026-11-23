@@ -25788,6 +25788,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.Innermos
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.InteriorTwoSided.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaThree.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwo
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwoBuffered
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.LemmaTwoOrientable
