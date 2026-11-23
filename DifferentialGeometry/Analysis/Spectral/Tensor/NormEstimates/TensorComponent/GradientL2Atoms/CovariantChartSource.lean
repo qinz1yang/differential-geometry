@@ -38,12 +38,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 local instance CovariantChartSource.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma pouTsupport_measurableSet (α : M) :
-    MeasurableSet (tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  (isClosed_tsupport _).measurableSet
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 private lemma chartTensorRSCovariantDerivative_eq_of_eq_at
@@ -370,7 +364,8 @@ private lemma pou_mul_sqrt_sum_aestronglyMeasurable_restrict_pouTsupport
     (pou_mul_sqrt_sum_continuousOn_pouTsupport
       (I := I) (M := M) g r s α S)
     (pouTsupport_isCompact (I := I) (M := M) α)
-    (pouTsupport_measurableSet (I := I) (M := M) α)
+    (isClosed_tsupport (fun x : M =>
+      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).measurableSet
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -392,7 +387,8 @@ theorem aestronglyMeasurable_pou_mul_sqrt_sum_triv_chart_cov
   classical
   rw [pou_mul_sqrt_sum_eq_indicator (I := I) (M := M) g r s α S.toCcTensor]
   rw [aestronglyMeasurable_indicator_iff
-    (pouTsupport_measurableSet (I := I) (M := M) α)]
+    (isClosed_tsupport (fun x : M =>
+      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).measurableSet]
   exact pou_mul_sqrt_sum_aestronglyMeasurable_restrict_pouTsupport
     (I := I) (M := M) g r s α S.toCcTensor
 
