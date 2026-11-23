@@ -27115,7 +27115,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutCappingReal
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapUncutComponentRealization
 public import DifferentialGeometry.Topology.ThreeManifold.CutCapWithoutCuts
 public import DifferentialGeometry.Topology.ThreeManifold.CylindricalCoreCapping
-public import DifferentialGeometry.Topology.ThreeManifold.DisjointUnionInitialRealization
 public import DifferentialGeometry.Topology.ThreeManifold.EventData
 public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.FiniteSphereFrontier
