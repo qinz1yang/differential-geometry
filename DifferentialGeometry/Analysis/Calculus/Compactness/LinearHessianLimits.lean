@@ -16,19 +16,6 @@ variable {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-local instance derivativeNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] F) :=
-  inferInstance
-
-local instance derivativeNormedSpace : NormedSpace ℝ (E →L[ℝ] F) :=
-  inferInstance
-
-local instance hessianNormedAddCommGroup :
-    NormedAddCommGroup (E →L[ℝ] E →L[ℝ] F) :=
-  inferInstance
-
-local instance hessianNormedSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] F) :=
-  inferInstance
-
 theorem contDiffOn_and_continuousOn_spatial_iteratedFDeriv_Icc_of_hessian_eq
     {a b : ℝ} (hab : a < b) {U : Set E} (hU : IsOpen U)
     (f : ℝ → E → F)
