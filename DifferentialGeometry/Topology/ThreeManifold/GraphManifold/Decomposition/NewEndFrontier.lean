@@ -1,8 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CuspFaceModels
-public import DifferentialGeometry.Topology.RelativeInterior
-public import DifferentialGeometry.Analysis.Calculus.Manifold.RegularLevel
 
 @[expose] public section
 

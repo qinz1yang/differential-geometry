@@ -1,9 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereSlimFaces
 public import DifferentialGeometry.Topology.Manifold.BoundaryFaceEmbedding
-public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 
 @[expose] public section
 

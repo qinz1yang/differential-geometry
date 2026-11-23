@@ -1,8 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Fold
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Pi

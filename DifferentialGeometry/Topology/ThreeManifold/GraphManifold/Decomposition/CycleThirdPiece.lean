@@ -3,8 +3,6 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleHalfSpace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimQuadrant
-public import DifferentialGeometry.Topology.Manifold.BallComplement
-public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 
 @[expose] public section
 

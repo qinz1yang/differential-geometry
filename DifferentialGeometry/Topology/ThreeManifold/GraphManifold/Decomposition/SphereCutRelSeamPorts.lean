@@ -1,7 +1,5 @@
 module
 
-public import DifferentialGeometry.Topology.Compactness.Finite
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
 
 @[expose] public section
