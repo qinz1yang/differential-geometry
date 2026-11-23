@@ -93,9 +93,6 @@ theorem boundary_of_stageTime (H : ObservedHistory.{u}) (m : Fin (H.eventCount +
   rw [H.activeStage_stageTime]
   rfl
 
-theorem boundary_of_horizon (H : ObservedHistory.{u}) :
-    (((⟨H.horizon, H.horizon_nonneg, le_rfl⟩ : Icc (0 : ℝ) H.horizon)) : ℝ) = H.horizon := rfl
-
 theorem boundary_of_position (H : ObservedHistory.{u}) {σ : Icc (0 : ℝ) H.horizon}
     (h : (∃ m : Fin (H.eventCount + 1), (σ : ℝ) = H.time m) ∨ (σ : ℝ) = H.horizon) :
     H.time (H.activeStage σ) = (σ : ℝ) ∨ (σ : ℝ) = H.horizon := by
