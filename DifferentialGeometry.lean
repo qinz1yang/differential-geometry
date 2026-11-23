@@ -12549,7 +12549,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaB
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockDataBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBlockRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBudgetLevel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaClockAttain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaContracts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaDoublingEndToEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEndToEnd
@@ -12805,7 +12804,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.Histor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingCurvatureWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingDerivatives2Window
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingDerivativesWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingPinchingWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryTerminalVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryTerminalVolumeWindow
@@ -13328,7 +13326,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.Kap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingSeedWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingTowerForward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingTowerFresh
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingTowerSeedScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaNoncollapsingTowerSeedWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.KappaRegionalNoncollapsingTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.ProfileAlign
