@@ -812,7 +812,6 @@ public import DifferentialGeometry.Analysis.Calculus.ScaledLocalComposition
 public import DifferentialGeometry.Analysis.Calculus.Scaling
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Equiv
-public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Logarithm
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Prod
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.SectionRecovery
