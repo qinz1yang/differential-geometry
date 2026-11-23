@@ -18,14 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem continuousOn_prod_slice
-    {α β γ : Type*} [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ]
-    {s : Set α} {t : Set β} {f : α × β → γ}
-    (hf : ContinuousOn f (s ×ˢ t)) {x : β} (hx : x ∈ t) :
-    ContinuousOn (fun y => f (y, x)) s :=
-  hf.comp (continuous_id.prodMk continuous_const).continuousOn
-    (fun _y hy => ⟨hy, hx⟩)
-
 theorem eq_of_continuousOn_chartGram_of_eqOn_Ico
     (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b c d : Real}
     (hd : d ∈ Ioo a b) (hcd : c < d)
@@ -50,9 +42,9 @@ theorem eq_of_continuousOn_chartGram_of_eqOn_Ico
   have hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x
   have hf₁ : ContinuousOn f₁ (Ico a b) :=
-    continuousOn_prod_slice (hcont₁ x i j) hx
+    (hcont₁ x i j).comp' (f := fun y : ℝ => (y, x)) (continuous_id.prodMk continuous_const).continuousOn (fun _ hy => ⟨hy, hx⟩)
   have hf₂ : ContinuousOn f₂ (Ico a b) :=
-    continuousOn_prod_slice (hcont₂ x i j) hx
+    (hcont₂ x i j).comp' (f := fun y : ℝ => (y, x)) (continuous_id.prodMk continuous_const).continuousOn (fun _ hy => ⟨hy, hx⟩)
   have hdmem : d ∈ Ico a b := ⟨hd.1.le, hd.2⟩
   have hdnhds : Ico a b ∈ 𝓝 d := Ico_mem_nhds hd.1 hd.2
   have hf₁d : ContinuousAt f₁ d := (hf₁ d hdmem).continuousAt hdnhds
