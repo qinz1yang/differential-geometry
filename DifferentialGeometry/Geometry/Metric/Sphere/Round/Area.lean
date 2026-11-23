@@ -341,17 +341,11 @@ private theorem integral_Ioi_tangentDensity :
 private noncomputable def tangentProfile : ℝ → ℝ :=
   fun r => if r < 1 then Real.sqrt ((1 - r ^ 2)⁻¹) else 0
 
-private theorem tangentProfile_apply_of_lt {r : ℝ} (hr : r < 1) :
-    tangentProfile r = Real.sqrt ((1 - r ^ 2)⁻¹) := ite_eq_left hr
-
-private theorem tangentProfile_apply_of_ge {r : ℝ} (hr : 1 ≤ r) : tangentProfile r = 0 :=
-  ite_eq_right (not_lt.mpr hr)
-
 private theorem tangentProfile_mul_eq (r : ℝ) :
     r * tangentProfile r = r * Real.sqrt ((1 - r ^ 2)⁻¹) := by
   by_cases h : r < 1
-  · rw [tangentProfile_apply_of_lt h]
-  · rw [tangentProfile_apply_of_ge (le_of_not_gt h)]
+  · rw [tangentProfile, ite_eq_left h]
+  · rw [tangentProfile, ite_eq_right (not_lt.mpr (le_of_not_gt h))]
     rcases eq_or_lt_of_le (le_of_not_gt h) with h1 | h1
     · rw [← h1]
       simp
@@ -360,9 +354,9 @@ private theorem tangentProfile_mul_eq (r : ℝ) :
 
 private theorem tangentProfile_nonneg (r : ℝ) : 0 ≤ tangentProfile r := by
   by_cases h : r < 1
-  · rw [tangentProfile_apply_of_lt h]
+  · rw [tangentProfile, ite_eq_left h]
     exact Real.sqrt_nonneg _
-  · rw [tangentProfile_apply_of_ge (le_of_not_gt h)]
+  · rw [tangentProfile, ite_eq_right (not_lt.mpr (le_of_not_gt h))]
 
 private theorem tangentProfile_measurable : Measurable tangentProfile := by
   refine Measurable.ite measurableSet_Iio ?_ measurable_const
@@ -410,12 +404,12 @@ theorem lintegral_sphereGraphDensity_eq :
       ENNReal.ofReal (tangentProfile ‖y‖) := by
     intro y
     by_cases hy : y ∈ ball (0 : E2) 1
-    · rw [Set.indicator_of_mem hy,
-        tangentProfile_apply_of_lt (mem_ball_zero_iff.mp hy)]
+    · rw [Set.indicator_of_mem hy, tangentProfile,
+        ite_eq_left (mem_ball_zero_iff.mp hy)]
     · have hge : 1 ≤ ‖y‖ := by
         rw [mem_ball_zero_iff, not_lt] at hy
         exact hy
-      rw [Set.indicator_of_notMem hy, tangentProfile_apply_of_ge hge, ENNReal.ofReal_zero]
+      rw [Set.indicator_of_notMem hy, tangentProfile, ite_eq_right (not_lt.mpr hge), ENNReal.ofReal_zero]
   have hind : (fun y : E2 => (ball (0 : E2) 1).indicator
         (fun y : E2 => ENNReal.ofReal (Real.sqrt ((1 - ‖y‖ ^ 2)⁻¹))) y) =
       fun y : E2 => ENNReal.ofReal (tangentProfile ‖y‖) := funext hpoint
