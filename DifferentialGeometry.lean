@@ -12646,7 +12646,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Uniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Distance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceDistortion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceDistortionGate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceEstimateOfRicciLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceVolumeTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistortionResidual
