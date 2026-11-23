@@ -5,7 +5,11 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.Arrangement
+public import Mathlib.Basic.Sign.Defs
+public import Mathlib.Analysis.Convex.SimplicialComplex.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Derived
 
 @[expose] public section

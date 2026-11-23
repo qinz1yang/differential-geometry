@@ -9,7 +9,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierSupportLocall
 public import DifferentialGeometry.Topology.PiecewiseLinear.RelativeDerivedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexCollapse
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionCarriers
-public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgePath
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
 
 @[expose] public section
 

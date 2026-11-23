@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.Cone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.RadialProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexBoundary
 

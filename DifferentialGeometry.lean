@@ -23530,7 +23530,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningEnds
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubinterval
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcTriangleMove
-public import DifferentialGeometry.Topology.PiecewiseLinear.Arrangement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.Atlas.PL
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallChain
@@ -24021,7 +24020,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBase
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBaseFlat
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplement
-public import DifferentialGeometry.Topology.PiecewiseLinear.ConeComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeHalfSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeIntersection
@@ -24861,6 +24859,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartCircleRuns
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellChartLocalSide
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEnlargement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInteriorImage
@@ -25390,7 +25389,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision.Mesh
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionCarriers
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgeEnds
-public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgePath
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEndPoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSegmentStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSubordinateToCover

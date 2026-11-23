@@ -8,7 +8,8 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactSourceIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTargetCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTetraSkeleton
-public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgePath
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
 
 @[expose] public section
 

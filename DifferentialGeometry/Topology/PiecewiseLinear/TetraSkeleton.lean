@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
-public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionEdgePath
+public import DifferentialGeometry.Topology.PiecewiseLinear.LinkSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellComplexTopology
 
 @[expose] public section
 
