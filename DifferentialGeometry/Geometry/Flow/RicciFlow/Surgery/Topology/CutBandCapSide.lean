@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CanonicalStrictBounds
 public import DifferentialGeometry.Topology.ThreeManifold.SphereFilling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry.Defs
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.BallSource
 public import DifferentialGeometry.Topology.ThreeManifold.ProjectiveCapSphereFilling
 public import DifferentialGeometry.Topology.ThreeManifold.SphereInsideBall

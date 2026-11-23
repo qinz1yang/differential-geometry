@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry.Defs
 
 @[expose] public section
 
