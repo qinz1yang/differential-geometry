@@ -21,7 +21,6 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-universe u
 
 def wbar : ℝ := 1 / 10000
 

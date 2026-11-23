@@ -25,11 +25,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-section Frontier
-
-variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
-
-end Frontier
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}

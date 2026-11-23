@@ -19,13 +19,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-section Metric
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E M]
-  [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
-
-end Metric
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 

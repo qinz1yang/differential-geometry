@@ -195,6 +195,3 @@ theorem phiAlmostNonnegative_parabolic_backwardSurvivorIncomingFootprint_localPu
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
-
-end DifferentialGeometry.RicciFlow.Surgery.Topology
