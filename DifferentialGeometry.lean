@@ -10851,7 +10851,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageZeroMarker
 public import DifferentialGeometry.Geometry.Fibration.StageZeroMarkerTwo
 public import DifferentialGeometry.Geometry.Fibration.SupportRows
 public import DifferentialGeometry.Geometry.Fibration.SupportScaleComparison
-public import DifferentialGeometry.Geometry.Fibration.UniformCutoffEstimates
 public import DifferentialGeometry.Geometry.Fibration.UniformEdgeScaleBounds
 public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
 public import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
