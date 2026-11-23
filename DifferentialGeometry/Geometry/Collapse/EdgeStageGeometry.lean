@@ -5,6 +5,11 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLinkValu
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
 public import DifferentialGeometry.Topology.Manifold.LinearChartMaps
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsFromExportsAndLinks
+public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
+public import DifferentialGeometry.Geometry.Operator.Pullback
+public import DifferentialGeometry.Topology.Manifold.SmallTransport
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
@@ -125,5 +130,162 @@ theorem edgeHeightP_smooth : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ S.edgeHeightP 
   S.edgeHeightW_smooth.comp contMDiff_subtype_val
 
 end ClosedChainOrientedRowsSource
+
+section ClosedGeometricExportsOfRows
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold _root_.Topology
+open DifferentialGeometry _root_.DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Analysis
+open _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
+
+universe u
+
+
+structure ClosedRowsNumerics {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) : Prop where
+  eps_lt : εr < 1 / 2
+  qe_le : R.later.err.co.qe ≤ 1 / 2
+  gamma_nonneg : 0 ≤ R.later.circle.γ
+  gamma_le : R.later.circle.γ ≤ 3 / 4
+  e_le : R.later.err.co.e₀ ≤ 1 / 1000
+  strategy_below : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K))
+  nb_eq : T.Nb = maxNb
+  cw_eq : T.cw = maxCw
+
+structure ClosedCutDecompositionFacts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
+    (D : ClosedCutChoice S B) : Prop where
+  edge_compact : IsCompact D.edgeSet
+  remainder_compact : IsCompact D.M₃
+  M₂_eq : D.M₂ = D.edgeSet ∪ D.M₃
+  cover : S.chain.zeroUnion ∪ D.slimSet ∪ D.edgeSet ∪ D.M₃ = univ
+  zero_slim : Disjoint (interior S.chain.zeroUnion) (interior D.slimSet)
+  zero_edge : Disjoint (interior S.chain.zeroUnion) (interior D.edgeSet)
+  zero_remainder : Disjoint (interior S.chain.zeroUnion) (interior D.M₃)
+  slim_edge : Disjoint (interior D.slimSet) (interior D.edgeSet)
+  slim_remainder : Disjoint (interior D.slimSet) (interior D.M₃)
+  edge_remainder : Disjoint (interior D.edgeSet) (interior D.M₃)
+
+structure ClosedCutDecompositionFactsForAllChoices {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S) : Prop where
+  facts : ∀ D : ClosedCutChoice S B, ClosedCutDecompositionFacts D
+
+structure ClosedExitsOverWithoutCharts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
+    (choice : ClosedCutChoice S B) where
+  zero : ZeroDomainExit S
+  stages : ClosedStageGeometryWithoutCharts choice zero
+  slim : SlimCutExit stages
+  edge : EdgeCutExit stages
+  remainder : CircleCutExit stages
+  faces : JunctionFaceExit stages slim edge remainder
+  rims : JunctionRimExit stages slim edge remainder faces
+
+def ClosedExitsOverWithoutCharts.toExports {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    {S : ClosedChainOrientedRowsSource K R M δ εr Λz} {B : ClosedStageBases S}
+    {choice : ClosedCutChoice S B} (O : ClosedExitsOverWithoutCharts choice) :
+    ClosedGeometricExportsWithoutCharts S B :=
+  ⟨choice, O.zero, O.stages, O.slim, O.edge, O.remainder, O.faces, O.rims⟩
+
+structure RemainingRowExitsForAllChoices {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S) : Prop where
+  exits : ∀ D : ClosedCutChoice S B, ClosedCutDecompositionFacts D → Nonempty (ClosedExitsOverWithoutCharts D)
+
+theorem closed_geometric_exports_without_charts_of_rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+    (N : ClosedRowsNumerics S) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
+    (Hrows : RemainingRowExitsForAllChoices S B) : Nonempty (ClosedGeometricExportsWithoutCharts S B) := by
+  exact (exists_closedCutChoice S B N.eps_lt N.qe_le N.gamma_nonneg N.gamma_le).elim
+    fun D _ => (Hrows.exits D (Htail.facts D)).map ClosedExitsOverWithoutCharts.toExports
+
+theorem closed_rows_of_stage_rows_link {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+    {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
+    {g : SmoothRiemannianMetric W.model W.Carrier} {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ}
+    (hJ1 : ∀ (A : SmoothDecompositionGeometry W (BoundaryTori.empty W)) (D : CutChoice A),
+      CutGeometry A D →
+      ∃ Rw : Rows W (BoundaryTori.empty W), RowsDecompositionLink A D Rw)
+    (S : ClosedChainOrientedRowsSource K R M δ εr Λz) (B : ClosedStageBases S)
+    (N : ClosedRowsNumerics S) (Htail : ClosedCutDecompositionFactsForAllChoices S B)
+    (Hrows : RemainingRowExitsForAllChoices S B) :
+    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLink S B Rw := by
+  exact (closed_geometric_exports_without_charts_of_rows S B N Htail Hrows).elim
+    fun G => closed_rows_of_chain_outputs74_of_assembler hJ1 S B G
+
+end ClosedGeometricExportsOfRows
+
+section SmallEdgeThreshold
+
+open DifferentialGeometry.CheegerGromovCompactness
+
+open DifferentialGeometry DifferentialGeometry.Manifold Set Bundle Metric Function WithLp
+open DifferentialGeometry.Manifold.RegularLevel
+open DifferentialGeometry.Analysis _root_.DifferentialGeometry.Topology
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.MetricGeometry
+open scoped Manifold ContDiff NNReal ENNReal _root_.Topology
+
+attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
+
+universe u
+
+local notation "I3" => 𝓡 3
+
+section CanonicalBundles
+
+variable {M : Type u} [mM : MetricSpace M] [cM : ChartedSpace E3 M]
+  [sM : IsManifold I3 ∞ M] (S : SmallManifoldModel (I := I3) M)
+
+
+@[instance_reducible] def _root_.DifferentialGeometry.Manifold.SmallManifoldModel.riemannianBundle
+    (g : SmoothRiemannianMetric I3 M) :
+    RiemannianBundle (fun x : S.Carrier => TangentSpace I3 x) :=
+  ⟨(S.metric g).toRiemannianMetric⟩
+
+theorem smallModel_edgeManifold (g : SmoothRiemannianMetric I3 M)
+    (hmetric : ∀ a b : M, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) :
+    letI := S.metricSpace
+    letI := S.riemannianBundle g
+    IsRiemannianManifold I3 S.Carrier := by
+  let smallMetric := S.metricSpace
+  let smallBundle := S.riemannianBundle g
+  let : IsContinuousRiemannianBundle E3 (fun x : S.Carrier => TangentSpace I3 x) :=
+    Bundle.instIsContinuousRiemannianBundle ((S.metric g).toContinuousRiemannianMetric)
+  have hnorm : IsMetricNorm (S.metric g) := isMetricNorm_of_riemannianBundle (S.metric g)
+  refine ⟨fun x y => ?_⟩
+  rw [← riemannianEDistOf_eq_riemannianEDist (S.metric g) hnorm,
+    S.metric_aligned g hmetric, edist_dist]
+
+omit sM in
+def _root_.DifferentialGeometry.Manifold.SmallManifoldModel.edgeFibreHomeomorph
+    (O : TopologicalSpace.Opens S.Carrier) (Δ : ℝ) (F f ρ : M → ℝ) :
+    {y : O // (f ∘ S.diffeo) y = 0 ∧
+      0 ≤ 4 * Δ - edgeRowHeight Δ (F ∘ S.diffeo) (ρ ∘ S.diffeo) y} ≃ₜ
+    {y : S.diffeo '' (O : Set S.Carrier) // f y = 0 ∧
+      0 ≤ 4 * Δ - edgeRowHeight Δ F ρ y} :=
+  (S.diffeo.toHomeomorph.image (O : Set S.Carrier)).subtype (fun _y => Iff.rfl)
+
+end CanonicalBundles
+
+
+end SmallEdgeThreshold
 
 end DifferentialGeometry.Geometry.Collapse
