@@ -52,14 +52,6 @@ def fiberRetraction
   exact (ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional
     (f := (S.fiber x).subtypeL) (S.fiber x).injective_subtype).leftInverse
 
-theorem fiberRetraction_apply
-    (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞))
-    (x : M) (v : S.fiber x) : S.fiberRetraction x (v : V x) = v := by
-  let _ : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
-  let _ : T2Space (V x) := FiberBundle.t2Space F V x
-  exact (ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional
-    (f := (S.fiber x).subtypeL) (S.fiber x).injective_subtype).leftInverse_leftInverse v
-
 def projectedCovariantDerivative
     (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞))
     (cov : CovariantDerivative I F V) :
@@ -90,6 +82,11 @@ def projectedCovariantDerivative
     simpa only [D, ContinuousLinearMap.comp_apply, add_apply, map_add,
       Pi.add_apply, Submodule.coe_add] using h
   · intro σ f x hσ hf _
+    have hfr : ∀ (v : S.fiber x), S.fiberRetraction x (v : V x) = v := fun v => by
+      let _ : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
+      let _ : T2Space (V x) := FiberBundle.t2Space F V x
+      exact (ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional
+        (f := (S.fiber x).subtypeL) (S.fiber x).injective_subtype).leftInverse_leftInverse v
     apply ContinuousLinearMap.ext
     intro v
     have h := congrArg (fun A : TangentSpace I x →L[ℝ] V x => S.fiberRetraction x (A v))
@@ -97,7 +94,7 @@ def projectedCovariantDerivative
     rw [Pi.smul_def'] at h
     simpa only [D, ContinuousLinearMap.comp_apply, add_apply,
       smul_apply, ContinuousLinearMap.smulRight_apply, map_add, map_smul,
-      Pi.smul_apply', Submodule.coe_smul, fiberRetraction_apply] using h
+      Pi.smul_apply', Submodule.coe_smul, hfr] using h
 
 private theorem projectedCovariantDerivative_apply
     (S : ContMDiffVectorSubbundle (I := I) (F := F) (V := V) (n := ∞))
@@ -118,11 +115,16 @@ private theorem projectedCovariantDerivative_subtypeVal
   let _ := S.totalSpaceTopology
   let _ := S.fiberBundle
   intro σ x v
+  have hfr : ∀ (v : S.fiber x), S.fiberRetraction x (v : V x) = v := fun v => by
+    let _ : FiniteDimensional ℝ (V x) := VectorBundle.finiteDimensional ℝ F V x
+    let _ : T2Space (V x) := FiberBundle.t2Space F V x
+    exact (ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional
+      (f := (S.fiber x).subtypeL) (S.fiber x).injective_subtype).leftInverse_leftInverse v
   let τ : Cₛ^∞⟮I; F, V⟯ :=
     ⟨fun y => (σ y : V y), (S.contMDiff_section_iff σ).mp σ.contMDiff⟩
   have hmem : cov τ x v ∈ S.fiber x :=
     hcov τ univ isOpen_univ (fun y _ => (σ y).property) x (mem_univ x) v
-  have h := congrArg Subtype.val (S.fiberRetraction_apply x (⟨cov τ x v, hmem⟩ : S.fiber x))
+  have h := congrArg Subtype.val (hfr (⟨cov τ x v, hmem⟩ : S.fiber x))
   simpa only [projectedCovariantDerivative_apply, τ, ContMDiffSection.coeFn_mk] using h
 
 theorem exists_covariantDerivative_subtypeVal
