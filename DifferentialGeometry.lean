@@ -28385,7 +28385,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.TwoBallCharts
 public import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingInteriorCover
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
-public import DifferentialGeometry.Topology.ThreeManifold.UncappingOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingOrientationUniqueness
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingProjection
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingReparametrization

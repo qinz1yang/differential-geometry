@@ -4,7 +4,7 @@ public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orie
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Coordinates
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
-public import DifferentialGeometry.Topology.ThreeManifold.UncappingOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.SmoothSchoenflies
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Pi
 import all Mathlib.Algebra.Ring.Defs
