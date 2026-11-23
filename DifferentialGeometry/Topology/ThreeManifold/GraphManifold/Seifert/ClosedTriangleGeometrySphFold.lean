@@ -109,7 +109,7 @@ theorem isOpen_sphBase : IsOpen (sphBase L) := by
   unfold sphBase
   exact ((((L.isOpen_mainSet.union (L.isOpen_mainSet.preimage continuous_conj)).union
     L.isOpen_discOne).union L.isOpen_discOneMirror).union L.isOpen_discTwo).union
-      L.isOpen_discThree
+      (isOpen_lt continuous_norm continuous_const)
 
 theorem disjoint_discOne_discOneMirror : Disjoint L.discOne L.discOneMirror := by
   rw [disjoint_left]
@@ -188,19 +188,19 @@ theorem norm_tubeOne_fst {x : ModelCoordinates} (hd : planeOf x ∈ L.discOne) :
     ‖(K.tubeOne x).1‖ < 1 := by
   change ‖K.σ.rotOne (planeOf x) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one]
-  exact (L.norm_rotOne_lt hd).trans (by norm_num)
+  exact (lt_of_lt_of_le hd.2 L.radOne_le_half).trans (by norm_num)
 
 theorem norm_tubeTwo_fst {x : ModelCoordinates} (hd : planeOf x ∈ L.discTwo) :
     ‖(K.tubeTwo x).1‖ < 1 := by
   change ‖K.σ.rotTwo (planeOf x) * _‖ < 1
   rw [norm_mul, Circle.norm_coe, mul_one]
-  exact (L.norm_rotTwo_lt hd).trans (by norm_num)
+  exact (lt_of_lt_of_le hd.2 L.radTwo_le_half).trans (by norm_num)
 
 theorem norm_tubeThree_fst {x : ModelCoordinates} (hd : planeOf x ∈ L.discThree) :
     ‖(K.tubeThree x).1‖ < 1 := by
   change ‖(Circle.exp (Real.pi / K.σ.p₃) : ℂ) * planeOf x * _‖ < 1
   rw [norm_mul, norm_mul, Circle.norm_coe, Circle.norm_coe, one_mul, mul_one]
-  exact (L.norm_lt_of_discThree hd).trans (by norm_num)
+  exact (lt_of_lt_of_le hd L.radThree_le_half).trans (by norm_num)
 
 theorem planeOf_rotThreeInv (x : ModelCoordinates) :
     planeOf (K.rotThreeInv x) = K.σ.refl 1 (conj (planeOf x)) := by
@@ -458,7 +458,7 @@ theorem isLocalDiffeomorphAt_sphFoldMap {x : ModelCoordinates} (hx : planeOf x �
           L.discTwo_slit (fun z hz => L.re_apexTwo_lt hz) hd)
         (hg := htube _ (norm_tubeTwo_fst L hd)))
   · refine IsLocalDiffeomorphAt.of_eventuallyEq
-      (Filter.eventuallyEq_of_mem (hpre L.isOpen_discThree hd)
+      (Filter.eventuallyEq_of_mem (hpre (isOpen_lt continuous_norm continuous_const) hd)
         (fun y hy => sphFoldMap_of_discThree L C hc h3 hy))
       (IsLocalDiffeomorphAt.comp (hf := (𝒦).isLocalDiffeomorphAt_tubeThree x)
         (hg := htube _ (norm_tubeThree_fst L hd)))

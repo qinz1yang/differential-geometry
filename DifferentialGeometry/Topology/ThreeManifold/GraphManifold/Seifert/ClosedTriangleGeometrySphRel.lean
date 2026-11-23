@@ -222,7 +222,7 @@ theorem foldRel_screwThree {x : ModelCoordinates} (hd : planeOf x ∈ L.discThre
       (hopfParam x) (hopfParam (screwDiffeomorph (𝒦).screwZeroAngle (𝒦).screwZeroShift x)) :=
   foldRel_sphMap (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L) (isOpen_sphBase L)
     (screwLiftS3 0 (𝒦).screwZeroAngle (𝒦).screwZeroShift) _
-    (isOpen_preimage_planeOf L.isOpen_discThree) hd
+    (isOpen_preimage_planeOf (isOpen_lt continuous_norm continuous_const)) hd
     (fun y hy => disc_mem_base_three C hc h3 hχ D L hy)
     (fun y hy => disc_mem_base_three C hc h3 hχ D L (screwZero_mem_discThree C hc h3 hχ D L hy))
     (fun y _ => hσ_screwZero C hc h3 hχ D y) (fun y hy => by

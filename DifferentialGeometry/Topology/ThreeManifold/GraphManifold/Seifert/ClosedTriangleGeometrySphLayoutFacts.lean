@@ -98,8 +98,6 @@ theorem isOpen_discOne : IsOpen L.discOne := isOpen_discOneR L.radOne
 
 theorem isOpen_discTwo : IsOpen L.discTwo := isOpen_discTwoR L.radTwo
 
-theorem isOpen_discThree : IsOpen L.discThree := isOpen_lt continuous_norm continuous_const
-
 theorem isOpen_discOneMirror : IsOpen L.discOneMirror :=
   L.isOpen_discOne.preimage continuous_conj
 
@@ -137,15 +135,6 @@ theorem f_of_mem_discThree {z : ℂ} (hz : z ∈ L.discThree) (h0 : z ≠ 0) :
     z ∈ K.D.U ∧ K.D.f z = compactOuterGerm K.σ.p₃ z :=
   K.D.f_outer z (norm_pos_iff.2 h0) (lt_of_lt_of_le hz L.radThree_le_apex)
 
-theorem norm_rotOne_lt {z : ℂ} (hz : z ∈ L.discOne) : ‖K.σ.rotOne z‖ < 1 / 2 :=
-  lt_of_lt_of_le hz.2 L.radOne_le_half
-
-theorem norm_rotTwo_lt {z : ℂ} (hz : z ∈ L.discTwo) : ‖K.σ.rotTwo z‖ < 1 / 2 :=
-  lt_of_lt_of_le hz.2 L.radTwo_le_half
-
-theorem norm_lt_of_discThree {z : ℂ} (hz : z ∈ L.discThree) : ‖z‖ < 1 / 2 :=
-  lt_of_lt_of_le hz L.radThree_le_half
-
 theorem pow_le_of_lt_half {w : ℂ} (hw : ‖w‖ < 1 / 2) (p : ℕ) (hp : 2 ≤ p) :
     ‖w‖ ^ p ≤ 1 / 4 := by
   have h0 := norm_nonneg w
@@ -154,13 +143,13 @@ theorem pow_le_of_lt_half {w : ℂ} (hw : ‖w‖ < 1 / 2) (p : ℕ) (hp : 2 ≤
     _ = 1 / 4 := by norm_num
 
 theorem norm_rotOne_pow_le {z : ℂ} (hz : z ∈ L.discOne) : ‖K.σ.rotOne z‖ ^ K.σ.p₁ ≤ 1 :=
-  (pow_le_of_lt_half (L.norm_rotOne_lt hz) _ K.σ.two_le_p₁).trans (by norm_num)
+  (pow_le_of_lt_half (lt_of_lt_of_le hz.2 L.radOne_le_half) _ K.σ.two_le_p₁).trans (by norm_num)
 
 theorem norm_rotTwo_pow_le {z : ℂ} (hz : z ∈ L.discTwo) : ‖K.σ.rotTwo z‖ ^ K.σ.p₂ ≤ 1 :=
-  (pow_le_of_lt_half (L.norm_rotTwo_lt hz) _ K.σ.two_le_p₂).trans (by norm_num)
+  (pow_le_of_lt_half (lt_of_lt_of_le hz.2 L.radTwo_le_half) _ K.σ.two_le_p₂).trans (by norm_num)
 
 theorem re_apexOne_gt {z : ℂ} (hz : z ∈ L.discOne) : -(3 / 2) < (CompactShape.sphApexOne K.σ z).re := by
-  have h := pow_le_of_lt_half (L.norm_rotOne_lt hz) _ K.σ.two_le_p₁
+  have h := pow_le_of_lt_half (lt_of_lt_of_le hz.2 L.radOne_le_half) _ K.σ.two_le_p₁
   have hre := abs_re_le_norm (K.σ.rotOne z ^ K.σ.p₁ / 2)
   rw [norm_div, norm_pow] at hre
   simp only [CompactShape.sphApexOne, add_re, div_ofNat_re]
@@ -169,7 +158,7 @@ theorem re_apexOne_gt {z : ℂ} (hz : z ∈ L.discOne) : -(3 / 2) < (CompactShap
   linarith
 
 theorem re_apexTwo_lt {z : ℂ} (hz : z ∈ L.discTwo) : (CompactShape.sphApexTwo K.σ z).re < 3 / 2 := by
-  have h := pow_le_of_lt_half (L.norm_rotTwo_lt hz) _ K.σ.two_le_p₂
+  have h := pow_le_of_lt_half (lt_of_lt_of_le hz.2 L.radTwo_le_half) _ K.σ.two_le_p₂
   have hre := abs_re_le_norm (K.σ.rotTwo z ^ K.σ.p₂ / 2)
   rw [norm_div, norm_pow] at hre
   simp only [CompactShape.sphApexTwo, add_re, neg_re, div_ofNat_re]
