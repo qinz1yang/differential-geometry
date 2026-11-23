@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialSolidTorusOfCylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPointedPseudoIsotopy
 
 @[expose] public section

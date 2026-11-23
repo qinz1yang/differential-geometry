@@ -7,7 +7,10 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMarkedProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalPointedUntwisting
-public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusThickening
+public import DifferentialGeometry.Topology.Collar.Thickening
+public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarEmbedding
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsGeneralPositionSolidTorusRelative
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusTopology
 
 @[expose] public section
 

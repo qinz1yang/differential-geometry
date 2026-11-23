@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedSolidTorusSandwich
+public import DifferentialGeometry.Topology.PiecewiseLinear.SpineNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCutFrame
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactExteriorNeighborhoods
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactGraphNeighborhoods

@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.MoiseChainPL
-public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridian
+public import DifferentialGeometry.Topology.FundamentalGroup.Nullhomotopy
+public import DifferentialGeometry.Topology.PiecewiseLinear.TorusCompression
+public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorusTopology
 
 @[expose] public section
 
