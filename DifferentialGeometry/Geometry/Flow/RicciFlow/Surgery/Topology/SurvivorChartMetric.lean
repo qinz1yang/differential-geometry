@@ -4,21 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Even
 public import DifferentialGeometry.Geometry.Metric.Construction.Immersion
 public import DifferentialGeometry.Topology.Manifold.InteriorImage
 public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
-import all Mathlib.Algebra.Module.Defs
-import all Mathlib.Algebra.Module.Pi
-import all Mathlib.Algebra.Ring.Defs
-import all Mathlib.Analysis.Normed.Group.Constructions
-import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Analysis.RCLike.Lemmas
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.Set.BooleanAlgebra
 import all Mathlib.Geometry.Manifold.Immersion
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-import all Mathlib.Order.BourbakiWitt
-import all Mathlib.Order.Notation
-import all Mathlib.Topology.Algebra.Ring.Real
-import all Mathlib.Topology.Neighborhoods
 
 @[expose] public section
 
@@ -26,7 +12,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Manifold TopologicalSpace
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
@@ -191,12 +177,6 @@ theorem immersionInducedMetric_eq_of_regularCrossing_chart [IsManifold I ∞ X] 
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-set_option autoImplicit false
-noncomputable section
-
-open Set Manifold
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
