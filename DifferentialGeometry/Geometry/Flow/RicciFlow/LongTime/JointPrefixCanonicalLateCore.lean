@@ -870,8 +870,8 @@ theorem canonicalLateTimeCore_of_jointD_coarse_T :
   have hC := DifferentialGeometry.RicciFlow.LongTime.one_le_p6CoarseC.{u} ε
   refine ⟨hC, fun {C1 C2 Ctime} hC1 hC2 hCt => ?_⟩
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
-  exact canonicalLateTimeCore_of_coarse_window.{u} LongTime.epsW.{u} ε hε hsmall hεW hεX
-    hεN hεcone _ hC (hkerJx ε hε hsmall hεW hεX hεN hεcone)
+  exact canonicalLateTimeCore_of_coarse_window.{u} ε _
+    (hkerJx ε hε hsmall hεW hεX hεN hεcone)
     hC1 hC2 hCt hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm (hmap ε Ctime₀ T₀ Qt hgap) hrest
 
 theorem outerTwoLevelTime_T :

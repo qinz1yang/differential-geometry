@@ -30,9 +30,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 namespace ObservedHistory
 
 theorem canonicalLateTimeCore_of_coarse_window :
-    ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
-    ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
-    ∀ C : ℝ, 1 ≤ C →
+    ∀ ε : ℝ, ∀ C : ℝ,
     (∀ {C1' C2' : ℝ} {Ctime' : ℝ≥0}, C ≤ C1' → C ≤ C2' → C.toNNReal ≤ Ctime' →
       ∀ {Ctime : ℝ≥0} {phi : ℝ → ℝ}, (hphi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction phi) →
       {K : ℕ → RetainedCoreHistory.{u}} →
@@ -479,7 +477,7 @@ theorem canonicalLateTimeCore_of_coarse_window :
             ((Kh k).stageMetric ((Kh k).activeStage (σ k)) (σ k))
             ε C1 C2 (y k), W.capTubeHasNeckChart ε)) → False) →
       DifferentialGeometry.RicciFlow.LongTime.CanonicalLateTimeCore F ε C1 C2 Ctime := by
-  intro epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB'
+  intro ε C hB'
   obtain ⟨Phi, hPhi, hK⟩ := KdataRescaleT.{u}
   refine fun {C1 C2 Ctime} hC1 hC2 hCt => ?_
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
@@ -1108,7 +1106,7 @@ theorem canonicalLateCore_of_coarse_window :
   refine fun {C1 C2 Ctime} hC1 hC2 hCt => ?_
   intro P g F q hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest
   exact DifferentialGeometry.RicciFlow.LongTime.canonicalLateCore_of_timeCore
-    (canonicalLateTimeCore_of_coarse_window epsW ε hε hsmall' hεW hεX hεN hεcone C hC hB' hC1 hC2 hCt
+    (canonicalLateTimeCore_of_coarse_window ε C hB' hC1 hC2 hCt
       hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm hgap hrest)
 
 end ObservedHistory
