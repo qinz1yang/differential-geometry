@@ -6298,6 +6298,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollar
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBalls
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBallsApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBinding
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarBounds
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarComparison
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLocalization
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLowerApplications
