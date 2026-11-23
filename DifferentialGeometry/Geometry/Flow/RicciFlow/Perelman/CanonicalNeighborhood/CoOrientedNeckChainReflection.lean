@@ -1,14 +1,13 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CylinderCoOrientationReduction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckAxialReflection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckCompactSides
 public import DifferentialGeometry.Geometry.Neck.AxialReflection
 public import DifferentialGeometry.Geometry.Neck.CylinderCoOrientation
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorphTrans
 
 @[expose] public section
 
-set_option autoImplicit false
 noncomputable section
 open scoped Manifold ContDiff Topology
 
