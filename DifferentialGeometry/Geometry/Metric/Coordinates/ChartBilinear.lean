@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordinates.InnerBridge
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.Defs
 
 @[expose] public section
 
@@ -22,21 +23,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-def chartCoordCLM (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] (i : Fin (Module.finrank ℝ E)) : E →L[ℝ] ℝ :=
-  (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (Module.finrank ℝ E) => ℝ) i).comp
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFunL.toContinuousLinearMap
-
 @[simp]
 lemma chartCoordCLM_apply (i : Fin (Module.finrank ℝ E)) (u : E) :
     chartCoordCLM E i u = (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).equivFun u i := by
   unfold chartCoordCLM
   rfl
-
-def chartGramBilin (g : SmoothRiemannianMetric I M) (α b : M) :
-    E →L[ℝ] E →L[ℝ] ℝ :=
-  ∑ j : Fin (Module.finrank ℝ E), ∑ k : Fin (Module.finrank ℝ E),
-    DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b j k • (chartCoordCLM E j).smulRight (chartCoordCLM E k)
 
 @[simp]
 lemma chartGramBilin_apply

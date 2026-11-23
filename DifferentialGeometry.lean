@@ -18666,6 +18666,7 @@ public import DifferentialGeometry.Geometry.Metric.ConvexChartDistance
 public import DifferentialGeometry.Geometry.Metric.ConvexProjection
 public import DifferentialGeometry.Geometry.Metric.ConvexSourceLipschitz
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear
+public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartBilinear.Defs
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGramContinuity
