@@ -8692,7 +8692,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Family.ParameterCo
 public import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingAttainment
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
-public import DifferentialGeometry.Geometry.Comparison.Volume.FirstScaleStrictAnti
 public import DifferentialGeometry.Geometry.Comparison.Volume.FlatNoncollapsed
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicGrowth
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
