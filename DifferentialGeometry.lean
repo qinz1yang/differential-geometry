@@ -7973,8 +7973,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.RemoteLevel
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.ApproximateSupportConvexity
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.CoraySmoothSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.DistanceGerm
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HessianEnergyDecay
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HorosphereHessianLimit
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.HorosphereHessianZero
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.LineSupportRiccati
