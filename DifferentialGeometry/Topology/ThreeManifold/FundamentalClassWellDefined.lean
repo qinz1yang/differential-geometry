@@ -11,7 +11,7 @@ public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
-public import DifferentialGeometry.Topology.ThreeManifold.OrientedDegreeGenerator
+public import DifferentialGeometry.Topology.ThreeManifold.Homology.FundamentalClassDegree
 
 @[expose] public section
 

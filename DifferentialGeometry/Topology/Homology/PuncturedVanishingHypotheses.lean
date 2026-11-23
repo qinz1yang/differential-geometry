@@ -4,7 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinima
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassRealizationCriterion
 public import DifferentialGeometry.Topology.Homology.NoncompactPoincareDualityFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassDuality
-public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassReduction
+public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
+public import DifferentialGeometry.Topology.ThreeManifold.Homology.FundamentalClassDegree
 public import DifferentialGeometry.Topology.Homology.PoincareDualityThreeFrontier
 
 @[expose] public section

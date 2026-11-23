@@ -12,7 +12,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 public import Mathlib.Topology.Compactification.OnePoint.Sphere
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.Homotopy.HomotopyGroup
-public import DifferentialGeometry.Topology.ThreeManifold.OrientedDegreeGenerator
+public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
+public import DifferentialGeometry.Topology.ThreeManifold.Homology.FundamentalClassDegree
 public import DifferentialGeometry.Topology.Homology.ComplementHomeomorphHomology
 public import DifferentialGeometry.Topology.Homology.PuncturedVanishingHypotheses
 public import DifferentialGeometry.Topology.Homology.Punctures.FundamentalClassInputReduction
