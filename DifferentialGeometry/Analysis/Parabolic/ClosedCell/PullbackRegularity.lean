@@ -38,9 +38,6 @@ local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
 attribute [local instance] DifferentialGeometry.Analysis.Laplacian.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
 
-private local instance : MeasurableSpace W :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ V)) → ℝ)
-
 theorem contDiffOn_of_locallyLipschitzOn_pullback_metric_weak_equation
     (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric I M)
     (hg : MetricFamilySmoothOn D g)

@@ -67,9 +67,6 @@ local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
 attribute [local instance] DifferentialGeometry.Analysis.Laplacian.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
 
-private local instance : MeasurableSpace W :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ V)) → ℝ)
-
 private theorem integral_mul_eq_zero_of_ae_zero {β : Type*} [MeasurableSpace β]
     (μ : Measure β) (f g : β → ℝ) (hf : f =ᵐ[μ] fun _ => (0 : ℝ)) :
     (∫ q, f q * g q ∂μ) = 0 := by
