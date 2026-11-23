@@ -8430,7 +8430,6 @@ public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComp
 public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPoint
 public import DifferentialGeometry.Geometry.Comparison.RiemannianFourPointApplications
 public import DifferentialGeometry.Geometry.Comparison.RiemannianOutwardPoint
-public import DifferentialGeometry.Geometry.Comparison.RiemannianSegmentComparison
 public import DifferentialGeometry.Geometry.Comparison.ScalarComparison
 public import DifferentialGeometry.Geometry.Comparison.ScalarGradient
 public import DifferentialGeometry.Geometry.Comparison.ScalarGradientBallBound
