@@ -86,11 +86,6 @@ theorem markerLocalitySourceGate_contDiffAt (hR : 0 < R) (z : H) :
     ((contDiffAt_norm ℝ hu0).comp z u.contDiff.contDiffAt).div v.contDiff.contDiffAt hvpos.ne'
   exact hg1.contDiffAt.mul (contDiffAt_const.sub ((contDiff_cfsRamp hχ _ _).contDiffAt.comp z hs))
 
-include hχ hχ0 hχ1 in
-theorem markerLocalitySourceGate_contDiff (hR : 0 < R) :
-    ContDiff ℝ ∞ (markerLocalitySourceGate χ R u v) :=
-  contDiff_iff_contDiffAt.mpr (markerLocalitySourceGate_contDiffAt hχ hχ0 hχ1 u v hR)
-
 include hχ hχ0 hχ1 hχI in
 theorem norm_fderiv_markerLocalitySourceGate_le {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P)
     (hu : ‖u‖ ≤ 1) (hv : ‖v‖ ≤ 1) (hR : 0 < R) (z : H) :
@@ -264,7 +259,7 @@ theorem markerLocalitySourceCutoff_row {χ : ℝ → ℝ} (hχ : ContDiff ℝ �
         10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p) := by
   let gate : I → H → ℝ := fun i => markerLocalitySourceGate χ (R i) (u i) (v i)
   have hgsmooth : ∀ i, ContDiff ℝ ∞ (gate i) := fun i =>
-    markerLocalitySourceGate_contDiff hχ hχ0 hχ1 (u i) (v i) (hR i)
+    contDiff_iff_contDiffAt.mpr (markerLocalitySourceGate_contDiffAt hχ hχ0 hχ1 (u i) (v i) (hR i))
   have hgmem : ∀ i z, gate i z ∈ Icc (0 : ℝ) 1 := fun i z =>
     markerLocalitySourceGate_mem_Icc hχI (u i) (v i) z
   have hψfun : markerLocalitySourceCutoff χ R u v =
