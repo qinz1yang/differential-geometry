@@ -253,8 +253,8 @@ private theorem closedBall_rpow_kernel_lintegral_le_of_growth : ∀ {X : Type} [
         congr 1
         ring
 
-private theorem layer_cake_tonelli_truncation_bound : ∀ {X : Type} [MeasurableSpace X] (μ : Measure X) [SFinite μ] (A B : Set X) (h : X → ℝ) (φ : ℝ → X → ℝ≥0∞) (G : X → ℝ≥0∞) (k : X → X → ℝ≥0∞) (κ L : ℝ≥0∞) (ε : ℝ), MeasurableSet A → MeasurableSet B → Measurable h → Measurable (Function.uncurry φ) → Measurable G → Measurable (Function.uncurry k) → (∀ x ∈ B, ∫⁻ t in Ioi 0, φ t x ≤ 1) → (∀ x ∈ B, ∫⁻ ζ in A, k x ζ ∂μ ≤ L) → (∀ t : ℝ, 0 < t → ∀ᵐ ζ ∂μ, ζ ∈ A → t + ε < h ζ → κ ≤ ∫⁻ x in B, φ t x * G x * k x ζ ∂μ) → κ * ∫⁻ ζ in A, ENNReal.ofReal (h ζ - ε) ∂μ ≤ L * ∫⁻ x in B, G x ∂μ := by
-  intro X _ μ _ A B h φ G k κ L ε hA hB hh hφ hG hk hi hii hiii
+private theorem layer_cake_tonelli_truncation_bound : ∀ {X : Type} [MeasurableSpace X] (μ : Measure X) [SFinite μ] (A B : Set X) (h : X → ℝ) (φ : ℝ → X → ℝ≥0∞) (G : X → ℝ≥0∞) (k : X → X → ℝ≥0∞) (κ L : ℝ≥0∞) (ε : ℝ), MeasurableSet B → Measurable h → Measurable (Function.uncurry φ) → Measurable G → Measurable (Function.uncurry k) → (∀ x ∈ B, ∫⁻ t in Ioi 0, φ t x ≤ 1) → (∀ x ∈ B, ∫⁻ ζ in A, k x ζ ∂μ ≤ L) → (∀ t : ℝ, 0 < t → ∀ᵐ ζ ∂μ, ζ ∈ A → t + ε < h ζ → κ ≤ ∫⁻ x in B, φ t x * G x * k x ζ ∂μ) → κ * ∫⁻ ζ in A, ENNReal.ofReal (h ζ - ε) ∂μ ≤ L * ∫⁻ x in B, G x ∂μ := by
+  intro X _ μ _ A B h φ G k κ L ε hB hh hφ hG hk hi hii hiii
   set f : X → ℝ := fun ζ ↦ max (h ζ - ε) 0 with hf
   have hfmeas : Measurable f := (hh.sub measurable_const).max measurable_const
   have hofReal : ∀ ζ, ENNReal.ofReal (h ζ - ε) = ENNReal.ofReal (f ζ) := fun ζ ↦ by
@@ -1083,7 +1083,7 @@ theorem RectifiableVarifold.poincare_inequality (hn : 0 < n) {α Γ : ℝ} (hα0
       rw [hconv]
       exact ENNReal.ofReal_le_ofReal hIbound
     have hK4 := layer_cake_tonelli_truncation_bound μ A B h' φ G' k κ L ε
-      measurableSet_closedBall measurableSet_closedBall hh'meas hφmeas hG'meas hkmeas hi hii hiii
+      measurableSet_closedBall hh'meas hφmeas hG'meas hkmeas hi hii hiii
     have hAU : A ⊆ U := hAB.trans hBU
     have hhintA : IntegrableOn h A μ :=
       (hh.continuousOn.mono hAU).integrableOn_compact (isCompact_closedBall ξ (β * ρ))
