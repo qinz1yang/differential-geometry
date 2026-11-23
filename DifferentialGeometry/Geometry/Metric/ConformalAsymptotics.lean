@@ -17,24 +17,17 @@ open scoped Topology
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 open DifferentialGeometry.RicciFlow.StandardCap
 
-private theorem deficit_tendsto :
-    Tendsto terminalAngleDeficit (𝓝[>] (0 : ℝ)) (𝓝 0) :=
-  tendsto_terminalAngleDeficit_zero.mono_left nhdsWithin_le_nhds
-
 private theorem deficit_sin_div_tendsto :
     Tendsto (fun s : ℝ => Real.sin (terminalAngleDeficit s) / terminalAngleDeficit s)
       (𝓝[>] 0) (𝓝 1) := by
   have h := (Real.continuous_sinc.tendsto 0).comp
-    deficit_tendsto
+    (show Tendsto terminalAngleDeficit (𝓝[>] (0 : ℝ)) (𝓝 0) from
+  tendsto_terminalAngleDeficit_zero.mono_left
+    (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0))
   simp only [Function.comp_def, Real.sinc_zero] at h
   apply h.congr'
   filter_upwards [self_mem_nhdsWithin] with s hs
   exact Real.sinc_of_ne_zero (terminalAngleDeficit_pos hs).ne'
-
-private theorem deficit_cos_tendsto :
-    Tendsto (fun s : ℝ => Real.cos (terminalAngleDeficit s)) (𝓝[>] 0) (𝓝 1) := by
-  simpa only [Function.comp_def, Real.cos_zero] using (Real.continuous_cos.tendsto 0).comp
-    deficit_tendsto
 
 private theorem deficit_cos_pos_lt_one {s : ℝ} (hs : 0 < s) (hL : s < transitionEnd) :
     0 < Real.cos (terminalAngleDeficit s) ∧ Real.cos (terminalAngleDeficit s) < 1 := by
@@ -50,7 +43,11 @@ private theorem deficit_log_cos_div_sq_tendsto :
       terminalAngleDeficit s ^ 2) (𝓝[>] 0) (𝓝 (1 / 2 : ℝ)) := by
   have hcne : Tendsto (fun s : ℝ => Real.cos (terminalAngleDeficit s))
       (𝓝[>] 0) (𝓝[≠] 1) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨deficit_cos_tendsto, ?_⟩
+    refine tendsto_nhdsWithin_iff.mpr ⟨(show Tendsto (fun s : ℝ => Real.cos (terminalAngleDeficit s)) (𝓝[>] 0) (𝓝 1) from by
+  simpa only [Function.comp_def, Real.cos_zero] using
+    (Real.continuous_cos.tendsto 0).comp
+      (tendsto_terminalAngleDeficit_zero.mono_left
+        (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0))), ?_⟩
     filter_upwards [self_mem_nhdsWithin,
       eventually_nhdsWithin_of_eventually_nhds (eventually_lt_nhds transitionEnd_pos)] with s hs hL
     exact (deficit_cos_pos_lt_one hs hL).2.ne
@@ -59,7 +56,11 @@ private theorem deficit_log_cos_div_sq_tendsto :
     simpa only [Function.comp_def, slope_def_field, Real.log_one, sub_zero, inv_one] using
       (Real.hasDerivAt_log (one_ne_zero : (1 : ℝ) ≠ 0)).tendsto_slope.comp hcne
   have ht := (hl.mul (deficit_sin_div_tendsto.pow 2)).div
-    (tendsto_const_nhds.add deficit_cos_tendsto) (by norm_num : (1 : ℝ) + 1 ≠ 0)
+    (tendsto_const_nhds.add (show Tendsto (fun s : ℝ => Real.cos (terminalAngleDeficit s)) (𝓝[>] 0) (𝓝 1) from by
+  simpa only [Function.comp_def, Real.cos_zero] using
+    (Real.continuous_cos.tendsto 0).comp
+      (tendsto_terminalAngleDeficit_zero.mono_left
+        (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0)))) (by norm_num : (1 : ℝ) + 1 ≠ 0)
   norm_num only [one_mul, one_pow, one_add_one_eq_two] at ht
   apply ht.congr'
   filter_upwards [self_mem_nhdsWithin,
@@ -123,11 +124,19 @@ theorem tendsto_neg_deriv_deriv_conformalFactor_div_exp :
     Tendsto (fun s : ℝ => -deriv (deriv conformalFactor)
       (conformalCoordinate (transitionEnd - s)) / Real.exp (-2 / s)) (𝓝[>] 0)
       (𝓝 (2 * (Real.exp 1 / Real.sqrt 2) ^ 2)) := by
-  have ht := deficit_cos_tendsto.mul
+  have ht := (show Tendsto (fun s : ℝ => Real.cos (terminalAngleDeficit s)) (𝓝[>] 0) (𝓝 1) from by
+  simpa only [Function.comp_def, Real.cos_zero] using
+    (Real.continuous_cos.tendsto 0).comp
+      (tendsto_terminalAngleDeficit_zero.mono_left
+        (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0))).mul
     ((((tendsto_deriv_deriv_terminalAngleDeficit_div_exp.mul
       tendsto_terminalAngleDeficit_div_exp).mul deficit_sin_div_tendsto).mul_const
         ((Real.exp 1 / Real.sqrt 2) ^ 2)).add
-      (((tendsto_deriv_terminalAngleDeficit_div_exp.pow 2).mul deficit_cos_tendsto).mul_const
+      (((tendsto_deriv_terminalAngleDeficit_div_exp.pow 2).mul (show Tendsto (fun s : ℝ => Real.cos (terminalAngleDeficit s)) (𝓝[>] 0) (𝓝 1) from by
+  simpa only [Function.comp_def, Real.cos_zero] using
+    (Real.continuous_cos.tendsto 0).comp
+      (tendsto_terminalAngleDeficit_zero.mono_left
+        (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0)))).mul_const
         ((Real.exp 1 / Real.sqrt 2) ^ 2)))
   have hlim : (1 : ℝ) * (1 * 1 * 1 * (Real.exp 1 / Real.sqrt 2) ^ 2 +
       1 ^ 2 * 1 * (Real.exp 1 / Real.sqrt 2) ^ 2) =
