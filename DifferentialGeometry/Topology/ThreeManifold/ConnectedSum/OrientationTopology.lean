@@ -22,19 +22,6 @@ variable (c : OrientedBallChart M) (d : OrientedBallChart N)
 variable [ChartedSpace csModel (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)]
 variable [IsManifold (𝓡 3) ∞ (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)]
 
-theorem isOpen_range_interiorLeft
-    (hL : ∀ (f : OpenPartialHomeomorph M.Carrier csModel), f ∈ atlas csModel M.Carrier →
-      (leftChart c.toBallChart d.toBallChart aD.toHomeomorph hn3 f).symm ∈
-        atlas csModel (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)) :
-    IsOpen (Set.range (interiorLeft c.toBallChart d.toBallChart aD)) :=
-  (interiorLeft_isLocalDiffeomorph c.toBallChart d.toBallChart aD hL).isOpen_range
-
-theorem isOpen_range_interiorRight
-    (hR : ∀ (g : OpenPartialHomeomorph N.Carrier csModel), g ∈ atlas csModel N.Carrier →
-      (rightChart c.toBallChart d.toBallChart aD.toHomeomorph hn3 g).symm ∈
-        atlas csModel (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)) :
-    IsOpen (Set.range (interiorRight c.toBallChart d.toBallChart aD)) :=
-  (interiorRight_isLocalDiffeomorph c.toBallChart d.toBallChart aD hR).isOpen_range
 
 omit [ChartedSpace csModel (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)]
   [IsManifold (𝓡 3) ∞ (ConnectedSumQuotient c.toBallChart d.toBallChart aD.toHomeomorph)] in
