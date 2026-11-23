@@ -5,6 +5,8 @@ public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Algebra.Group.MinimalAxioms
 public import DifferentialGeometry.Geometry.Metric.Quotient
 public import DifferentialGeometry.Geometry.Thurston.Atlas
+public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
+public import DifferentialGeometry.Geometry.Metric.ModelAtlas.LocalPullback
 public import DifferentialGeometry.Geometry.Metric.Pullback.Descent
 public import DifferentialGeometry.Topology.Covering.Quotient
 public import DifferentialGeometry.Topology.Manifold.AffineAction
@@ -567,3 +569,33 @@ theorem torusTimesLineGeometry_model : torusTimesLineGeometry.model = .euclidean
 end Flat
 
 end DifferentialGeometry.Geometry
+
+section ModelAtlasLocalPullback
+
+open DifferentialGeometry
+open scoped Manifold ContDiff Topology
+
+namespace DifferentialGeometry.Geometry
+
+variable {E F G H H' H'' M N P : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [NormedAddCommGroup G] [NormedSpace ℝ G]
+  [TopologicalSpace H] [TopologicalSpace H'] [TopologicalSpace H'']
+  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
+  {K : ModelWithCorners ℝ G H''}
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
+  [TopologicalSpace P] [ChartedSpace H'' P] [IsManifold K ∞ P]
+
+theorem ModelAtlas.localPullMetric [FiniteDimensional ℝ E] [T2Space M]
+    {h : SmoothRiemannianMetric J N} {k : SmoothRiemannianMetric K P}
+    (hh : ModelAtlas h k) (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f) :
+    ModelAtlas (DifferentialGeometry.localPullMetric h f hf) k := by
+  apply hh.pullback_of_localDiffeomorph hf
+  intro x v w
+  exact (localPullMetric_inner h f hf x v w).symm
+
+end DifferentialGeometry.Geometry
+
+end ModelAtlasLocalPullback
