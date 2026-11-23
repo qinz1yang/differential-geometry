@@ -94,6 +94,35 @@ theorem exists_radial_calibration {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     rw [hpx]
     ring
 
+theorem exists_radial_prefix_scaled_le {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
+    ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
+      ∀ (M : Type u) [MetricSpace M] [ChartedSpace H M]
+        [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
+        [RiemannianBundle (fun x : M => TangentSpace I x)]
+        [IsRiemannianManifold I M]
+        [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+        (g : SmoothRiemannianMetric I M), IsMetricNorm g → ∀ p : M,
+      (∀ y ∈ ball p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2))) →
+      ∀ (C : Type v) [MetricSpace C] (o : C), RadialConeData o →
+      ∀ {δ : ℝ}, KleinerLottApprox p o δ →
+        δ < min (1 / 600 : ℝ) (min (1 / 60) ((1 - cos θ) / 600)) →
+      ∀ q : M, 1 / 10 ≤ dist p q → dist p q ≤ 10 →
+      ∃ z : M, dist q z = dist p q ∧
+        (∀ x : M, 0 < dist q x → dist q x + dist x z = dist q z → ∀ lam : ℝ, 0 < lam →
+          lam * (dist p x - dist p q) ≤ lam * dist q x) ∧
+        ∀ x : M, dist q x + dist x p = dist q p → ∀ lam : ℝ, 0 ≤ lam →
+          lam * (dist p x - dist p q) ≤ 0 := by
+  obtain ⟨θ, hθ, hθone, h⟩ := exists_radial_calibration.{u, v} (E := E) (H := H)
+    (I := I) hσ hσone
+  refine ⟨θ, hθ, hθone, ?_⟩
+  intro M _ _ _ _ _ _ _ _ g hEnorm p hsec C _ o hC δ φ hδ q hq1 hq2
+  obtain ⟨z, hz, -, hout, hin⟩ := h M g hEnorm p hsec C o hC φ hδ q hq1 hq2
+  refine ⟨z, hz, fun x hx hxz lam hlam => ((hout x hx hxz).2.2 lam hlam).2, ?_⟩
+  intro x hx lam hlam
+  rw [hin x hx lam]
+  have := mul_nonneg hlam dist_nonneg (a := lam) (b := dist q x)
+  linarith
+
 end Radial
 
 theorem circle_tolerance_precedes_noncollapse :
