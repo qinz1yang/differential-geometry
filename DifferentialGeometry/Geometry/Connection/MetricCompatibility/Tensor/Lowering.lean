@@ -108,18 +108,6 @@ lemma lowerAllUpperIndicesEquiv_coe
   ext T
   rfl
 
-omit [CompleteSpace E]
-  [NeZero (Module.finrank ℝ E)]
-  [T2Space M] [BoundarylessManifold I M] in
-@[simp]
-lemma lowerAllUpperIndicesEquiv_apply_symm_apply
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
-    (U : Tensor0SModel (r + s) ℝ E) :
-    TensorMetric.lowerAllUpperIndices (I := I) (M := M) g r s x
-        ((lowerAllUpperIndicesEquiv (I := I) (M := M) g r s x).symm U) = U := by
-  have h := (lowerAllUpperIndicesEquiv (I := I) (M := M) g r s x).apply_symm_apply U
-  rwa [lowerAllUpperIndicesEquiv_apply] at h
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
 lemma toModel_liftedTensorSection_eq_equiv
@@ -130,18 +118,6 @@ lemma toModel_liftedTensorSection_eq_equiv
       lowerAllUpperIndicesEquiv (I := I) (M := M) g r s y
         (TensorRSSpace.toModel (S y)) := by
   rw [toModel_liftedTensorSection, lowerAllUpperIndicesEquiv_apply]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
-    [BoundarylessManifold I M] in
-lemma toModel_eq_symm_liftedTensorSection
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : Cₛ^∞⟮I; TensorRSModel r s ℝ E, (fun x : M => TensorRSSpace r s I x)⟯)
-    (y : M) :
-    TensorRSSpace.toModel (S y) =
-      (lowerAllUpperIndicesEquiv (I := I) (M := M) g r s y).symm
-        (Tensor0SSpace.toModel (liftedTensorSection (I := I) (M := M) g r s S y)) := by
-  rw [toModel_liftedTensorSection_eq_equiv,
-    ContinuousLinearEquiv.symm_apply_apply]
 
 omit [CompleteSpace E]
   [NeZero (Module.finrank ℝ E)] in
