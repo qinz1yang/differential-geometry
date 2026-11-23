@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.LensCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClassicalInputs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SolidTorus
-import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -15,7 +14,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-attribute [local instance 1001] EuclideanSpace.instFactEqNatFinrankFin finrank_real_complex_fact'
 
 def discRotate (u : Circle) (w : UnitDisc.{0}) : UnitDisc.{0} :=
   ULift.up ⟨(u : ℂ) * w.down.val, by
