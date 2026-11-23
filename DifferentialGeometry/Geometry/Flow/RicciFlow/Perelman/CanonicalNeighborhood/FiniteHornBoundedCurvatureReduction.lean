@@ -2,9 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatureScalarNorm
 public import DifferentialGeometry.Analysis.Pinching.Rescale
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalDerivativeBoundReduction
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NoControlledRadiusShell
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarBounds
 public import DifferentialGeometry.Geometry.Curvature.ScalarControlsRm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.UniformScalarUpperBound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalLocalPropagationOfHarnackCollapse
 public import DifferentialGeometry.Geometry.Curvature.RicciBounds
 public import DifferentialGeometry.Analysis.Pinching.Admissible
 
@@ -350,7 +352,6 @@ theorem terminalDerivativeBoundShell_of_uniformScalarBoundShell_and_ricciNonnega
       (terminalWindowScalarUpperBoundShell_of_uniformScalarBoundShell hscl) hric)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
-
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
