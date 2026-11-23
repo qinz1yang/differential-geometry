@@ -165,7 +165,6 @@ end
 namespace DifferentialGeometry.Topology.PairedBallGluing
 
 universe u v w t
-abbrev PairedBallFinite.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem remaining_card_lt {E : Type w} [Finite E] (s : E) :
     Nat.card {e // e ≠ s} < Nat.card E := by
@@ -181,11 +180,11 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
       (chart : (e : E) → (b : Bool) →
         OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
       (hdisj : Pairwise fun p q =>
-        Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallFinite.E3) 2)
-          (flagMap N endpoint chart q '' closedBall (0 : PairedBallFinite.E3) 2))
+        Disjoint (flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+          (flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
       (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
         {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-          ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallFinite.E3) 1})
+          ⋃ p, flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1})
       (assign : A → V) (L : V → List A) (k : V → ℕ),
       (∀ v a, a ∈ L v ↔ assign a = v) → (∀ v, (L v).Nodup) → (∀ v, L v ≠ []) →
       (∀ v, Nonempty (ClosedOrientedManifold.OrientedDiffeomorph (N v).toClosedOrientedManifold
@@ -201,7 +200,7 @@ private theorem exists_finite_smooth_quotient_with_factor_lists {A : Type t}
                 u}))).toClosedOrientedManifold)) ∧
         let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
           (PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
-        ∃ Qcharts : ChartedSpace PairedBallFinite.E3
+        ∃ Qcharts : ChartedSpace (EuclideanSpace ℝ (Fin 3))
           (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e boundaryAttachment x y)),
           let _ := Qcharts
           IsManifold (𝓡 3) ∞
@@ -374,16 +373,16 @@ theorem exists_finite_connectedSum_diffeomorph
     (chart : (e : E) → (b : Bool) →
       OrientedBallChart (N (endpoint e b)).toClosedOrientedManifold)
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallFinite.E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : PairedBallFinite.E3) 2))
+      Disjoint (flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+        (flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
     (C : ∀ v, SmoothBoundaryAtlas (𝓡 3) 3
       {x : (N v).Carrier | (⟨v, x⟩ : Σ v, (N v).Carrier) ∉
-        ⋃ p, flagMap N endpoint chart p '' ball (0 : PairedBallFinite.E3) 1}) :
+        ⋃ p, flagMap N endpoint chart p '' ball (0 : (EuclideanSpace ℝ (Fin 3))) 1}) :
     ∃ (W : Type v) (_ : Finite W) (assign : V → W) (L : W → List V) (k : W → ℕ),
       (∀ w v, v ∈ L w ↔ assign v = w) ∧ (∀ w, (L w).Nodup) ∧ (∀ w, L w ≠ []) ∧
       let _ : ∀ v, ChartedSpace (EuclideanHalfSpace 3)
         (PuncturedFactor N endpoint chart v) := fun v => (C v).toChartedSpace
-      ∃ Qcharts : ChartedSpace PairedBallFinite.E3
+      ∃ Qcharts : ChartedSpace (EuclideanSpace ℝ (Fin 3))
         (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e boundaryAttachment x y)),
         let _ := Qcharts
         IsManifold (𝓡 3) ∞
@@ -420,8 +419,8 @@ theorem exists_finite_connectedSum_quotient
     (chart : (e : E) → (t : Bool) →
       OrientedBallChart (N (endpoint e t)).toClosedOrientedManifold)
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallFinite.E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : PairedBallFinite.E3) 2)) :
+      Disjoint (flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+        (flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)) :
     ∃ (W : Type v) (_ : Finite W) (assign : V → W) (L : W → List V) (k : W → ℕ),
       (∀ w v, v ∈ L w ↔ assign v = w) ∧ (∀ w, (L w).Nodup) ∧ (∀ w, L w ≠ []) ∧
       Nonempty (Quot (fun x y => ∃ e, seamRel N endpoint chart hdisj e boundaryAttachment x y) ≃ₜ
@@ -440,8 +439,8 @@ theorem exists_connectedSum_quotient_of_preconnected
     (chart : (e : E) → (t : Bool) →
       OrientedBallChart (N (endpoint e t)).toClosedOrientedManifold)
     (hdisj : Pairwise fun p q =>
-      Disjoint (flagMap N endpoint chart p '' closedBall (0 : PairedBallFinite.E3) 2)
-        (flagMap N endpoint chart q '' closedBall (0 : PairedBallFinite.E3) 2))
+      Disjoint (flagMap N endpoint chart p '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2)
+        (flagMap N endpoint chart q '' closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2))
     [PreconnectedSpace (Quot (fun x y => ∃ e,
       seamRel N endpoint chart hdisj e boundaryAttachment x y))] :
     ∃ (L : List V) (k : ℕ), L.Nodup ∧ (∀ v, v ∈ L) ∧
