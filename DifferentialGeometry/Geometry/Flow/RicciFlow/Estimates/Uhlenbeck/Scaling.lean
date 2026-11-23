@@ -112,16 +112,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
 
-local instance exteriorGroup : NormedAddCommGroup (⋀[ℝ]^2 F) := inferInstance
-
-local instance exteriorInner : InnerProductSpace ℝ (⋀[ℝ]^2 F) := inferInstance
-
-local instance exteriorComplete : CompleteSpace (⋀[ℝ]^2 F) := inferInstance
-
-local instance endoGroup : NormedAddCommGroup ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) := inferInstance
-
-local instance endoSpace : NormedSpace ℝ ((⋀[ℝ]^2 F) →L[ℝ] ⋀[ℝ]^2 F) := inferInstance
-
 theorem traceNormalizedCurvatureSelfAdjoint_pullback_hasDerivWithinAt_parabolic_scaling
     (g : ℝ → SmoothRiemannianMetric I M) (τ c : ℝ) (hc : 0 < c)
     (x : M) (e : ℝ → F →L[ℝ] TangentSpace I x) {J : Set ℝ} {s : ℝ}
@@ -197,10 +187,6 @@ private local instance selfAdjointFiberBundle :
     FiberBundle (Fin (exteriorSelfAdjoint (I := I) (F := F) (V := V)).rank → ℝ)
       (fun y => (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y) :=
   (exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiberBundle
-
-local instance exteriorFiberGroup (y : M) : NormedAddCommGroup (⋀[ℝ]^2 (V y)) := inferInstance
-
-local instance exteriorFiberInner (y : M) : InnerProductSpace ℝ (⋀[ℝ]^2 (V y)) := inferInstance
 
 private local instance selfAdjointFiberGroup (y : M) :
     NormedAddCommGroup ((exteriorSelfAdjoint (I := I) (F := F) (V := V)).fiber y) := inferInstance
