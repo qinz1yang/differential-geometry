@@ -43,12 +43,12 @@ theorem eventually_neck_scale_gt_of_scale_bound {K : ℕ → RetainedCoreHistory
     (hscaleK : ∀ (n : ℕ) i hi b, ((n : ℝ) + 1) * max ((n : ℝ) + 1) (Q n) ≤
       ((recordsK n i hi).static b).neck.scale)
     (hRpos : ∀ n, 0 < R n) (hRQ : ∀ n, R n ≤ Q n) :
-    ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
+    ∀ T : ℝ, ∀ C : ℝ, ∀ᶠ n in atTop,
       ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
         σ n - T / R n < (K n).time i.succ →
         2 * max (3 / ((fun _ : ℕ => (1 : ℝ)) n / 100) ^ 2) (C * R n) <
           ((recordsK n i hi).static b).neck.scale := by
-  intro T _ C _
+  intro T C
   obtain ⟨N, hN⟩ := exists_nat_gt (max 245 (2 * C))
   filter_upwards [eventually_ge_atTop N] with n hn
   intro i hi b _
@@ -128,6 +128,6 @@ theorem hdistC_of_scaleK {K : ℕ → RetainedCoreHistory.{u}}
   exact riemannianEDist_le_add_of_separation (t := fun n => (σ n : ℝ)) (fun n => (hfin n).1)
     (fun n => (hfin n).2) rfl σ y R (fun _ => rfl) hRpos (le_refl (0 : ℝ)) hpin Tn aSeed haT
     hsT has pT seedTrace (fun _ => 1) L hL hroom htime hsmall hclock hRr recordsK hcanK hacc
-    hrad hord hT₀ (eventually_neck_scale_gt_of_scale_bound recordsK hscaleK hRpos hRQ)
+    hrad hord hT₀ (fun T _ C _ => eventually_neck_scale_gt_of_scale_bound recordsK hscaleK hRpos hRQ T C)
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
