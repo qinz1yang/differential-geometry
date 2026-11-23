@@ -7243,6 +7243,7 @@ public import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
 public import DifferentialGeometry.Geometry.Collapse.SlimZeroEndFace
 public import DifferentialGeometry.Geometry.Collapse.SmallEdgeThreshold
 public import DifferentialGeometry.Geometry.Collapse.SmallRadial
+public import DifferentialGeometry.Geometry.Collapse.SmallScaleCompactness
 public import DifferentialGeometry.Geometry.Collapse.SmallZeroRows
 public import DifferentialGeometry.Geometry.Collapse.SmoothCompactOneDomainComponents
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopCentres
