@@ -5451,7 +5451,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistI
 public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChristoffelBilinear
 public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.CovNormBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.FDerivDecomp
-public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.TchrAtomBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.ChartBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.RawComponentBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.SummandBound
