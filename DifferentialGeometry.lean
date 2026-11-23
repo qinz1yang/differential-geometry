@@ -6220,6 +6220,7 @@ public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientSe
 public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientSeamPiece
 public import DifferentialGeometry.Geometry.Boundary.Manifold.CollaredQuotientSeamRegion
 public import DifferentialGeometry.Geometry.Boundary.Manifold.Component
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Defs
 public import DifferentialGeometry.Geometry.Boundary.Manifold.SectionExtension
 public import DifferentialGeometry.Geometry.Boundary.Metric.GramMatrix
 public import DifferentialGeometry.Geometry.Boundary.Metric.Induced

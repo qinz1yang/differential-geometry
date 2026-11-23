@@ -6,6 +6,7 @@ public import Mathlib.Geometry.Manifold.ChartedSpace
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Geometry.Boundary.Model.Basic
+public import DifferentialGeometry.Geometry.Boundary.Manifold.Defs
 public import DifferentialGeometry.Analysis.Calculus.Smoothness.AnisotropicJoint
 
 @[expose] public section
@@ -25,19 +26,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-variable (I) (M) in
-def BoundaryManifold : Type _ := {x : M // x ∈ I.boundary M}
-
-instance : TopologicalSpace (BoundaryManifold I M) :=
-  inferInstanceAs (TopologicalSpace {x : M // x ∈ I.boundary M})
-
-instance : CoeOut (BoundaryManifold I M) M :=
-  ⟨Subtype.val⟩
-
-def boundaryInclusion (I : ModelWithCorners ℝ E H) (M : Type*)
-    [TopologicalSpace M] [ChartedSpace H M] :
-    BoundaryManifold I M → M :=
-  Subtype.val
 
 @[simp] lemma boundaryInclusion_apply (x : BoundaryManifold I M) :
     boundaryInclusion I M x = (x : M) := rfl
@@ -63,8 +51,6 @@ theorem ext {x y : BoundaryManifold I M} (h : (x : M) = (y : M)) : x = y :=
 
 theorem coe_mem (x : BoundaryManifold I M) : (x : M) ∈ I.boundary M := x.2
 
-instance instT2Space [T2Space M] : T2Space (BoundaryManifold I M) :=
-  inferInstanceAs (T2Space {x : M // x ∈ I.boundary M})
 
 end BoundaryManifold
 
@@ -73,13 +59,7 @@ namespace BoundaryManifold
 variable [hI : HasSmoothBoundary E H I]
 variable [IsManifold I ∞ M]
 
-def boundaryChartSource (x : BoundaryManifold I M) :
-    Set (BoundaryManifold I M) :=
-  {y : BoundaryManifold I M | (y : M) ∈ (chartAt H (x : M)).source}
 
-def boundaryChartTarget (x : BoundaryManifold I M) :
-    Set hI.boundaryH :=
-  hI.inclH ⁻¹' (chartAt H (x : M)).target
 
 omit hI [IsManifold I ∞ M] in
 theorem isOpen_boundaryChartSource (x : BoundaryManifold I M) :
@@ -93,17 +73,7 @@ theorem isOpen_boundaryChartTarget (x : BoundaryManifold I M) :
   unfold boundaryChartTarget
   exact (chartAt H (x : M)).open_target.preimage hI.inclH_continuous
 
-def boundaryChartFun [Nonempty hI.boundaryH] (x y : BoundaryManifold I M) :
-    hI.boundaryH :=
-  Function.invFun hI.inclH (chartAt H (x : M) (y : M))
 
-open Classical in
-def boundaryChartInvFun (x : BoundaryManifold I M)
-    (z : hI.boundaryH) : BoundaryManifold I M :=
-  if h : (chartAt H (x : M)).symm (hI.inclH z) ∈ I.boundary M then
-    ⟨(chartAt H (x : M)).symm (hI.inclH z), h⟩
-  else
-    x
 
 omit hI in
 theorem extChart_mem_frontier_of_mem_source
@@ -415,12 +385,6 @@ theorem range_coe_eq_boundary :
     exact z.2
   · exact ⟨⟨y, hy⟩, rfl⟩
 
-instance instSigmaCompactSpace [SigmaCompactSpace M] :
-    SigmaCompactSpace (BoundaryManifold I M) := by
-  have hOne : (∞ : WithTop ℕ∞) ≠ 0 := (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
-  have h_closed : IsClosed (I.boundary M) :=
-    ModelWithCorners.isClosed_boundary (I := I) (n := ∞) hOne
-  exact h_closed.sigmaCompactSpace
 
 theorem inclH_boundaryChart_eq_chart_subtype_val [Nonempty hI.boundaryH]
     (x : BoundaryManifold I M)
