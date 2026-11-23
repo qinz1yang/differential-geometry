@@ -370,18 +370,6 @@ private lemma tensorInnerPointwise_0s_bisum
   intro b _
   ring
 
-omit [Module.Finite ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma curryLeft_sum_smul {s : ℕ}
-    (P : ContinuousMultilinearMap ℝ (fun _ : Fin (s + 1) => E) ℝ)
-    {ι : Type*} (A : Finset ι) (c : ι → ℝ) (w : ι → E) :
-    P.curryLeft (∑ a ∈ A, c a • w a) =
-      ∑ a ∈ A, c a • P.curryLeft (w a) := by
-  classical
-  induction A using Finset.induction with
-  | empty => simp
-  | insert a A ha ih =>
-      rw [Finset.sum_insert ha, map_add, map_smul, ih, Finset.sum_insert ha]
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
 private lemma tensorInnerPointwise_0s_succ_orthoFrame
@@ -416,7 +404,10 @@ private lemma tensorInnerPointwise_0s_succ_orthoFrame
             P.curryLeft (tangentSpaceModelContinuousLinearEquiv (I := I) x (frame a)) := by
     intro P i
     rw [hmodel_exp i]
-    exact curryLeft_sum_smul (E := E) P Finset.univ _ _
+    rw [map_sum]
+    refine Finset.sum_congr rfl ?_
+    intro a _
+    rw [map_smul]
   have hstep : ∀ i j : Fin (Module.finrank ℝ E),
       (TensorMetric.gramMatrixAt (I := I) (M := M) g x)⁻¹ i j *
           TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
