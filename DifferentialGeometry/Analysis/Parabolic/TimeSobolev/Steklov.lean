@@ -114,7 +114,11 @@ theorem timeL2.coeFn_steklovAverage (h : ℝ) (u : timeL2 X T) :
   change (LpToLpRestrictCLM ℝ X ℝ volume 2 (Icc (0 : ℝ) T)
     (Lp.steklovAverage h u.zeroExtension)) t = _
   rw [hrestrict, havg]
-  exact steklovAverage_congr_ae u.coeFn_zeroExtension h t
+  exact (by
+    simp only [DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage]
+    congr 1
+    exact intervalIntegral.integral_congr_ae
+      (u.coeFn_zeroExtension.mono fun _ hx _ => hx))
 
 end
 
@@ -191,7 +195,13 @@ theorem steklovAverage_compLpL_timeL2 {Y : Type*} [NormedAddCommGroup Y] [Normed
     by_cases hsm : s ∈ Icc (0 : ℝ) T
     · simpa only [indicator_of_mem hsm] using hs hsm
     · simp only [indicator_of_notMem hsm, map_zero]
-  rw [steklovAverage_congr_ae hL h t]
+  have havg : steklovAverage h ((Icc (0 : ℝ) T).indicator
+        (L.compLpL 2 (timeMeasure T) u)) t =
+      steklovAverage h (fun s => L ((Icc (0 : ℝ) T).indicator u s)) t := by
+    simp only [DifferentialGeometry.Analysis.Parabolic.TimeSobolev.steklovAverage]
+    congr 1
+    exact intervalIntegral.integral_congr_ae (hL.mono fun _ hx _ => hx)
+  rw [havg]
   exact steklovAverage_comp_continuousLinearMap L
     ((hu.locallyIntegrable (by norm_num)).integrableOn_isCompact isCompact_uIcc).intervalIntegrable
 

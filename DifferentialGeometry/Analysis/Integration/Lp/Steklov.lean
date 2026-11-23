@@ -23,12 +23,6 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 def steklovAverage (h : ℝ) (f : ℝ → X) (t : ℝ) : X :=
   h⁻¹ • ∫ s in t..t + h, f s
 
-theorem steklovAverage_congr_ae
-    {f g : ℝ → X} (hfg : f =ᵐ[volume] g) (h t : ℝ) :
-    steklovAverage h f t = steklovAverage h g t := by
-  unfold steklovAverage
-  congr 1
-  exact intervalIntegral.integral_congr_ae (hfg.mono fun _ hx _ => hx)
 
 theorem steklovAverage_comp_continuousLinearMap {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [CompleteSpace X] [CompleteSpace Y]
