@@ -13916,7 +13916,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalKapp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalMetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPath
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterScalarBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPickedCenterSliceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalPuncturedConeExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalRadiusSeparatedIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarGate
