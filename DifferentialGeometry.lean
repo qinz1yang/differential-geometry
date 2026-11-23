@@ -13342,7 +13342,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChai
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainBoundednessContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRadialRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRecords
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedClosedBirthOrder
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedEarlyScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedProfile
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedRecords
