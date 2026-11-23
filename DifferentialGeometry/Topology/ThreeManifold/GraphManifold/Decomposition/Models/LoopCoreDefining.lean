@@ -29,10 +29,6 @@ private def coreBaseInclusion : PartialDiffeomorph (𝓡 2) (𝓡 2)
   DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal
     loopCircleBase loopCircleBase_nonempty
 
-private theorem coreBaseInclusion_source : coreBaseInclusion.source = Set.univ :=
-  TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_source
-    loopCircleBase loopCircleBase_nonempty
-
 def loopCoreDefining (z : loopCircleBase) : ℝ := corePlaneDefining z.val
 
 theorem loopCoreDefining_smooth : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ loopCoreDefining :=
