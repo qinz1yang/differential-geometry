@@ -22,11 +22,9 @@ private theorem ballSupport_source :
 def loopBallSupport : Set SphereCarrier.{0} :=
   loopBallChart '' closedBall (0 : EuclideanSpace ℝ (Fin 3)) (19 / 16)
 
-theorem loopBallSupport_compact : IsCompact loopBallSupport :=
-  (isCompact_closedBall _ _).image_of_continuousOn
-    (loopBallChart.contMDiffOn_toFun.continuousOn.mono ballSupport_source)
-
-theorem loopBallSupport_closed : IsClosed loopBallSupport := loopBallSupport_compact.isClosed
+theorem loopBallSupport_closed : IsClosed loopBallSupport :=
+  ((isCompact_closedBall _ _).image_of_continuousOn
+    (loopBallChart.contMDiffOn_toFun.continuousOn.mono ballSupport_source)).isClosed
 
 theorem loopBallSupport_target : loopBallSupport ⊆ loopBallChart.target := by
   rintro p ⟨x,hx,rfl⟩

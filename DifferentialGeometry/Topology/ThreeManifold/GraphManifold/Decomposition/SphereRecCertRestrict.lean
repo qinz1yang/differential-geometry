@@ -177,10 +177,6 @@ theorem bijective_mfderiv_componentRestrict {f : M → Q.Carrier}
 
 end Smooth
 
-theorem mem_componentInterior_iff {x : (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier} :
-    x ∈ (DifferentialGeometry.Topology.componentCarrier Q DQ i).interior ↔ x.val ∈ Q.interior :=
-  ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := Q.model) (u := DQ.piece i)
-
 theorem interior_preimage_val (A : Set Q.Carrier) :
     interior (Subtype.val ⁻¹' A : Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier) =
       Subtype.val ⁻¹' interior A :=

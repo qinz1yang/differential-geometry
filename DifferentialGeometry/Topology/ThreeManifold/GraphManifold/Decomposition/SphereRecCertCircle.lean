@@ -114,7 +114,8 @@ def restrictClopen : CircleRegion W where
   domain := R.restrictDomain O
   domain_interior := fun _ hx => R.domain_interior hx.fst
   proj := R.restrictProj O
-  proj_smooth := R.contMDiff_restrictProj O
+  proj_smooth := (ContMDiff.subtypeVal_comp_iff O _).mp
+    (R.proj_smooth.comp (contMDiff_inclusion (R.restrictDomain_le O)))
   proj_submersion x := by
     rw [R.mfderiv_restrictProj O x]
     exact R.proj_submersion _
@@ -281,7 +282,8 @@ theorem compDomain_subset_interior :
     ((R.compDomain DQ i : TopologicalSpace.Opens (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier) :
       Set (DifferentialGeometry.Topology.componentCarrier Q DQ i).Carrier) ⊆
       (DifferentialGeometry.Topology.componentCarrier Q DQ i).interior :=
-  fun _ hx => mem_componentInterior_iff.mpr ((R.compRegion DQ i).domain_interior hx)
+  fun _ hx => (ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := Q.model)
+    (u := DQ.piece i)).mpr ((R.compRegion DQ i).domain_interior hx)
 
 def compDomainDiffeo :
     R.compDomain DQ i ≃ₘ⟮(DifferentialGeometry.Topology.componentCarrier Q DQ i).model, Q.model⟯

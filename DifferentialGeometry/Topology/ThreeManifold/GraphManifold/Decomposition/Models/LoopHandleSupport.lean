@@ -22,11 +22,9 @@ private theorem handleSupport_source :
 def loopHandleSupport : Set SphereCarrier.{0} := loopHandleChart ''
   (closedBall (0 : ModelPlane) (5 / 4) ×ˢ Set.Icc (-3 / 16 : ℝ) (19 / 16))
 
-theorem loopHandleSupport_compact : IsCompact loopHandleSupport :=
-  ((isCompact_closedBall (0 : ModelPlane) (5 / 4)).prod isCompact_Icc).image_of_continuousOn
-    (loopHandleChart.contMDiffOn_toFun.continuousOn.mono handleSupport_source)
-
-theorem loopHandleSupport_closed : IsClosed loopHandleSupport := loopHandleSupport_compact.isClosed
+theorem loopHandleSupport_closed : IsClosed loopHandleSupport :=
+  (((isCompact_closedBall (0 : ModelPlane) (5 / 4)).prod isCompact_Icc).image_of_continuousOn
+    (loopHandleChart.contMDiffOn_toFun.continuousOn.mono handleSupport_source)).isClosed
 
 theorem loopHandleSupport_target : loopHandleSupport ⊆ loopHandleChart.target := by
   rintro p ⟨x, hx, rfl⟩

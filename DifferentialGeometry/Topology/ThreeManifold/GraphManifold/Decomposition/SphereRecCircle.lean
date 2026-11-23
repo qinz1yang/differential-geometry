@@ -129,11 +129,6 @@ theorem restrictProj_val (O : TopologicalSpace.Opens R.Base) (x : R.restrictDoma
     (R.restrictProj O x).val = R.proj (TopologicalSpace.Opens.inclusion (R.restrictDomain_le O) x) :=
   rfl
 
-theorem contMDiff_restrictProj (O : TopologicalSpace.Opens R.Base) :
-    ContMDiff W.model (𝓡 2) ∞ (R.restrictProj O) :=
-  (ContMDiff.subtypeVal_comp_iff O _).mp
-    (R.proj_smooth.comp (contMDiff_inclusion (R.restrictDomain_le O)))
-
 theorem mfderiv_restrictProj (O : TopologicalSpace.Opens R.Base) (x : R.restrictDomain O) :
     mfderiv W.model (𝓡 2) (R.restrictProj O) x =
       mfderiv W.model (𝓡 2) R.proj (TopologicalSpace.Opens.inclusion (R.restrictDomain_le O) x) := by
@@ -276,7 +271,8 @@ abbrev restrictBase (O : TopologicalSpace.Opens R.Base) (hcorner : R.cornerBase 
   domain := R.restrictDomain O
   domain_interior := fun _ hx => R.domain_interior hx.fst
   proj := R.restrictProj O
-  proj_smooth := R.contMDiff_restrictProj O
+  proj_smooth := (ContMDiff.subtypeVal_comp_iff O _).mp
+    (R.proj_smooth.comp (contMDiff_inclusion (R.restrictDomain_le O)))
   proj_submersion x := by
     rw [R.mfderiv_restrictProj O x]
     exact R.proj_submersion _
