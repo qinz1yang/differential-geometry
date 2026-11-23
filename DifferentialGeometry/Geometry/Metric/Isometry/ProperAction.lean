@@ -33,11 +33,6 @@ theorem finite_setOf_dist_smul_le [ProperlyDiscontinuousSMul G X] (x : X) (R : �
 
 variable [TopologicalSpace G]
 
-theorem isCompact_setOf_dist_smul_le_of_properlyDiscontinuous
-    [ProperlyDiscontinuousSMul G X] (x : X) (R : ℝ) :
-    IsCompact {g : G | dist (g • x) x ≤ R} :=
-  (finite_setOf_dist_smul_le x R).isCompact
-
 theorem isCompact_setOf_dist_smul_le [ProperSMul G X] (x : X) (R : ℝ) :
     IsCompact {g : G | dist (g • x) x ≤ R} := by
   have h := ProperSMul.isCompact_setOfPred_inter_nonempty
