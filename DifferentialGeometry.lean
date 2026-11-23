@@ -12097,7 +12097,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGrad
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallGradientBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallRetentionAcrossSeam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierEventPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierFromWindows
@@ -12797,7 +12796,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingInv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyCoresPost
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Enhanced
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibilityFromGapsAndCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibilityFromGapsAndCollarAccuracyCap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibilityFromGapsAndCollarExtendedCeilings
@@ -12825,7 +12823,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfSmallVolumeSpine
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfSpineAndCeilingFullNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfSpineAndCore
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfSpineAndFullNeck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfBackwardTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnlargedRmOfTracedTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeCore
@@ -13148,7 +13145,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaF
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFwdWide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoEventWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNodeLookahead
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNodeSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoncollapsingData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNrDoubling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaReducedLength
@@ -13681,7 +13677,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistSame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PersistentHyperbolicCores
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfPatch
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfSeamDistanceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfUniformDistanceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallAnchorInputs
