@@ -33,6 +33,14 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
+omit mX [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] in
+private theorem rescale_ball_eq (m : MetricSpace X) (hρ : ∀ p, 0 < ρ p) (j : X) (r : ℝ) :
+    @ball X (m.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))).toPseudoMetricSpace j r =
+      @ball X m.toPseudoMetricSpace j (r * ρ j) := by
+  have h := MetricSpace.rescale_ball (m := m) (ρ j)⁻¹ (inv_pos.mpr (hρ j)) j (r * ρ j)
+  have hrad : (ρ j)⁻¹ * (r * ρ j) = r := by field_simp [ne_of_gt (hρ j)]
+  simpa [hrad] using h
+
 theorem LocalChartFamilyWithZeroSublevelTypes.circle_closedSlab_normalized
     (P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {j : X} (hj : j ∈ P.circle.centres) {a : ℝ} (ha : a < 100) :
@@ -68,15 +76,11 @@ theorem LocalChartFamilyWithZeroSublevelTypes.circle_closedSlab
         closedBall 0 a := by
   have hr := hρ j
   have hball200 : @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j 200 =
-      @ball X mX.toPseudoMetricSpace j (200 * ρ j) := by
-    have h := MetricSpace.rescale_ball (m := mX) (ρ j)⁻¹ (inv_pos.mpr hr) j (200 * ρ j)
-    have hrad : (ρ j)⁻¹ * (200 * ρ j) = 200 := by field_simp
-    simpa [hrad] using h
+      @ball X mX.toPseudoMetricSpace j (200 * ρ j) :=
+    rescale_ball_eq mX hρ j 200
   have hball102 : @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j 102 =
-      @ball X mX.toPseudoMetricSpace j (102 * ρ j) := by
-    have h := MetricSpace.rescale_ball (m := mX) (ρ j)⁻¹ (inv_pos.mpr hr) j (102 * ρ j)
-    have hrad : (ρ j)⁻¹ * (102 * ρ j) = 102 := by field_simp
-    simpa [hrad] using h
+      @ball X mX.toPseudoMetricSpace j (102 * ρ j) :=
+    rescale_ball_eq mX hρ j 102
   obtain ⟨-, h2, h3, -⟩ := P.circle_closedSlab_normalized hj ha
   have hS : {x | x ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} =
       {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j 200 ∧
@@ -139,10 +143,8 @@ theorem LocalChartFamilyWithZeroSublevelTypes.circle_closedSlab_cthickening
         {x | x ∈ ball j (200 * ρ j) ∧ ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ < 5} := by
   have hr := hρ j
   have hball200 : @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j 200 =
-      @ball X mX.toPseudoMetricSpace j (200 * ρ j) := by
-    have h := MetricSpace.rescale_ball (m := mX) (ρ j)⁻¹ (inv_pos.mpr hr) j (200 * ρ j)
-    have hrad : (ρ j)⁻¹ * (200 * ρ j) = 200 := by field_simp
-    simpa [hrad] using h
+      @ball X mX.toPseudoMetricSpace j (200 * ρ j) :=
+    rescale_ball_eq mX hρ j 200
   obtain ⟨hQ, hsub, -⟩ := P.circle_closedSlab hj (a := 401 / 100) (by norm_num)
   obtain ⟨-, -, -, h4⟩ := P.circle_closedSlab_normalized hj (a := 401 / 100) (by norm_num)
   have hball : ball j (200 * ρ j) =
@@ -166,10 +168,8 @@ theorem LocalChartFamilyWithZeroSublevelTypes.slim_coord_image_closedSlab
       Icc (-a) a := by
   have hr := hρ j
   have hball1e6 : @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (10 ^ 6 * Δ) =
-      @ball X mX.toPseudoMetricSpace j ((10 ^ 6 * Δ) * ρ j) := by
-    have h := MetricSpace.rescale_ball (m := mX) (ρ j)⁻¹ (inv_pos.mpr hr) j ((10 ^ 6 * Δ) * ρ j)
-    have hrad : (ρ j)⁻¹ * ((10 ^ 6 * Δ) * ρ j) = (10 ^ 6 * Δ) := by field_simp
-    simpa [hrad] using h
+      @ball X mX.toPseudoMetricSpace j ((10 ^ 6 * Δ) * ρ j) :=
+    rescale_ball_eq mX hρ j (10 ^ 6 * Δ)
   have hS : {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ |(P.slim.centre j hj).coord x| ≤ a} =
       {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (10 ^ 6 * Δ) ∧
         |(P.slim.centre j hj).coord x| ≤ a} := by
