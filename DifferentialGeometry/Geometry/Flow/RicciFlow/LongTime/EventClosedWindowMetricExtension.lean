@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTimeExtension
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorFlow
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
@@ -81,5 +82,28 @@ theorem chartGramMatrix_closedWindow_extended {P : OrientedThreeStage.{u}} {a s 
     (L.extendedMetric_jointContMDiffOn hac hcs) g ψ hψ.contMDiff ?_ x₀ i k
   intro t ht x u w
   rw [hid t ht, localPullMetric_inner]
+
+theorem survivorSlab_closedWindowGram (H : ObservedHistory.{u})
+    (first last : Fin (H.eventCount + 1)) (hle : first ≤ last) (i : Fin H.eventCount)
+    (hf : first ≤ i.castSucc) (hl : i.succ ≤ last) {c : ℝ} (hc : H.time i.castSucc ≤ c)
+    (hcs : c < H.time i.succ)
+    (x₀ : H.backwardSurvivorDomain first last hle) (j k : Fin (Module.finrank ℝ ThreeSpace)) :
+    ContMDiffOn (𝓘(ℝ, ℝ).prod ThreeModel) 𝓘(ℝ, ℝ) ∞
+      (fun q : ℝ × H.backwardSurvivorDomain first last hle =>
+        Tensor.Coordinates.chartGramMatrix
+          (H.backwardSurvivorSlabMetric first last hle i hf hl q.1) x₀ q.2 j k)
+      (Icc c (H.time i.succ) ×ˢ
+        (trivializationAt ThreeSpace (TangentSpace ThreeModel) x₀).baseSet) :=
+  chartGramMatrix_closedWindow_extended (H.event i).terminal
+    (H.backwardSurvivorTerminalMap first last hle i hf hl)
+    (H.backwardSurvivorTerminalMap_isLocalDiffeomorph first last hle i hf hl)
+    (H.backwardSurvivorSlabMetric first last hle i hf hl) hc hcs
+    (fun v _ hv => by
+      change localPullMetric _ _ _ = localPullMetric _ _ _
+      rw [(H.event i).terminal.extendedMetric_before hv])
+    (by
+      change localPullMetric _ _ _ = localPullMetric _ _ _
+      rw [OrientedThreeStage.IncomingSlab.TerminalLimitMetric.extendedMetric_terminal])
+    x₀ j k
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -13829,7 +13829,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonneg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarSameSlabBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarScaleSeparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarStripBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarTimeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarToCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarWindowMonotonicity
@@ -14077,7 +14076,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvInductio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Survival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorDiffeomorphism
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorFlowIdent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorSlabClosedWindowGram
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorWindowFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailDiagonalSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailResidualBlock
@@ -14266,7 +14264,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolumeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedSecondaryJets
