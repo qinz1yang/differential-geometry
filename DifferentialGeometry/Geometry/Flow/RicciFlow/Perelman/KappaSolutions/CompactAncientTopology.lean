@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Euclidean
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization.Defs
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianHamiltonNormalization
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianMass
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.GaussianRigidity

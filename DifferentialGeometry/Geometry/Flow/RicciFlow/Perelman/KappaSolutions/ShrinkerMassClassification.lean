@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Curvature.ModelChange
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization.Defs
 public import DifferentialGeometry.Geometry.Metric.ProjectiveSpace
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CompactRankReduction
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotients

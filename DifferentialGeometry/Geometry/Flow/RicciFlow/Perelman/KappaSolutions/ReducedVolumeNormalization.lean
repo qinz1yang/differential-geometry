@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVolume.Measure
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
@@ -31,18 +32,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-def intrinsicReducedVolume {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) (tau : ℝ) : ENNReal :=
-  ∫⁻ x, ENNReal.ofReal (Real.exp
-    (-(lCost S T p x tau / (2 * Real.sqrt tau)) -
-      ((Module.finrank ℝ E : ℝ) / 2) * Real.log tau -
-      ((Module.finrank ℝ E : ℝ) / 2) * Real.log (4 * Real.pi)))
-    ∂riemannianVolumeMeasure (I := I) (M := M) (S.base.metric (T - tau))
-
-def IsHamiltonNormalizedPotential (g : SmoothRiemannianMetric I M) (f : M → ℝ) : Prop :=
-  ∀ x : M, metricScalarAt g x +
-    g.inner x (gradientFun g f x) (gradientFun g f x) = f x
 
 theorem normalizedShrinkerMass_scaleMetric_inv_eq_lintegral_perelmanDensity
     (g : SmoothRiemannianMetric I M) {tau : ℝ} (htau : 0 < tau) (f : M → ℝ) :
