@@ -26,7 +26,7 @@ omit [NeZero (Module.finrank Real E)] [CompleteSpace E] [I.Boundaryless] in
 theorem eventually_curvDerivNorm_le_on_ball_of_seqBoundedGeometry
     (X : PointedRiemannianSeq.{u, uE, uH} (I := I))
     (hgeom : SeqBoundedGeometry (I := I) X) :
-    ∀ A : Real, 0 < A → ∀ p : Nat, ∃ C : Real, 0 ≤ C ∧
+    ∀ A : Real, ∀ p : Nat, ∃ C : Real, 0 ≤ C ∧
       ∀ᶠ i in atTop,
         let _ : TopologicalSpace (X.obj i).M := (X.obj i).topology
         let _ : ChartedSpace H (X.obj i).M := (X.obj i).charted
@@ -37,7 +37,7 @@ theorem eventually_curvDerivNorm_le_on_ball_of_seqBoundedGeometry
           riemannianEDistOf (I := I) (X.obj i).metric (X.obj i).basepoint x ≤
             ENNReal.ofReal A →
           curvDerivNorm (I := I) p (X.obj i).metric x ≤ C := by
-  intro A _hA p
+  intro A p
   exact ⟨hgeom.C p, hgeom.nonneg p, Filter.Eventually.of_forall fun i => by
     intro _htop _hchart _hsmooth _ht2 _hsigma x _hx
     exact hgeom.bound i p x⟩
