@@ -3443,7 +3443,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.LocalSour
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.FrozenPositiveDefinite
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Laplacian
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Representation
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.FixedPoint.Quadratic
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.FixedPoint.Rough
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.RoughMap
