@@ -267,13 +267,6 @@ private theorem jet_evaluation_derivative {f : E → F} {U : Set E}
   exact ((hf.contDiffAt (hU.mem_nhds hx)).differentiableAt_iteratedFDeriv
     (m := k) (ENat.natCast_lt_of_coe_top_le_withTop le_rfl k)).iteratedFDeriv_succ_apply_left'.symm
 
-omit [NormedAddCommGroup F] [NormedSpace ℝ F] in
-private theorem measure_prod_eq_zero_of_sections {S : Set (ℝ × F)}
-    [MeasurableSpace F] (hS : MeasurableSet S)
-    (ν : Measure F) [SFinite ν] (hs : ∀ t : ℝ, ν (Prod.mk t ⁻¹' S) = 0) :
-    ((volume : Measure ℝ).prod ν) S = 0 := by
-  exact Measure.measure_prod_null_of_ae_null hS (Filter.Eventually.of_forall hs)
-
 private theorem holder_image_null [FiniteDimensional ℝ E] {m n : ℕ} (hn : 0 < n)
     (hm : Module.finrank ℝ E = m)
     {f : E → EuclideanSpace ℝ (Fin n)}
@@ -741,7 +734,7 @@ private theorem volume_image_nonzero_derivative_critical_eq_zero
   have hS : MeasurableSet S := measurableSet_of_isSigmaCompact
     (critical_image_isSigmaCompact e.open_target hG)
   have hnull : volume S = 0 := by
-    apply measure_prod_eq_zero_of_sections hS volume
+    refine Measure.measure_prod_null_of_ae_null hS (Filter.Eventually.of_forall ?_)
     intro t
     change volume {y | (t,y) ∈ G '' {p | p ∈ e.target ∧
       ¬ Function.Surjective (fderiv ℝ G p)}} = 0
