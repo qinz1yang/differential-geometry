@@ -11911,7 +11911,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureBal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDerivativeReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorSectionalBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureOperatorVolumeComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvaturePinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureRetainedEventWindowDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureTailShiftDriverResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedDiskRadiusBound
