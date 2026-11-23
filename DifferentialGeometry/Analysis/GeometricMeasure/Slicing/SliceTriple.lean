@@ -1731,7 +1731,6 @@ theorem coarea :
     ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) (m + 1))
       (f : Eucl P → ℝ) (L : ℝ≥0) (G : Eucl P → Eucl P), IsOpen U →
       IsRectifiableTriple U (m + 1) M θ ξ → LipschitzWith L f → Measurable G →
-      (∀ x, ‖G x‖ ≤ L) →
       (∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M), ∀ Q : Submodule ℝ (Eucl P),
         HasWeightedApproximateTangentSpaceAt (m + 1) M θ x Q →
           G x ∈ Q ∧ ∀ u ∈ Q, HasDerivAt (fun s : ℝ => f (x + s • u)) (inner ℝ (G x) u) 0) →
@@ -1741,7 +1740,7 @@ theorem coarea :
           ∫⁻ t, (∫⁻ x in M ∩ f ⁻¹' {t}, g x ∂(μHE[m] : Measure (Eucl P)))
               ∂(volume : Measure ℝ) =
             ∫⁻ x in M, ‖G x‖ₑ * g x ∂(μHE[m + 1] : Measure (Eucl P)) := by
-  intro P m U M θ ξ f L G hU hT hf hG _hGL hTG g hg
+  intro P m U M θ ξ f L G hU hT hf hG hTG g hg
   have hfm : Measurable f := hf.continuous.measurable
   have hG0 : MeasurableSet {x : Eucl P | G x = 0} := hG (measurableSet_singleton 0)
   obtain ⟨Φ, Ω, h, W, hΩ, hΦ, hΦL, hΦc, hh, hWm, hWM, hWΦ, hWd, hZ, hW⟩ :=
@@ -1883,7 +1882,7 @@ theorem slice_triple :
           (ContinuousLinearMap.smulRightL ℝ (Eucl P) (Covector (Eucl P) m)
             (innerSL ℝ (‖G x‖⁻¹ • G x))))) := by
   intro P m U M θ ξ f L G hU hT hf hG hGL hTG
-  have hCA := coarea P m U M θ ξ f L G hU hT hf hG hGL hTG
+  have hCA := coarea P m U M θ ξ f L G hU hT hf hG hTG
   have hMF := measure_fields P m U M θ ξ f L G hU hT
     hf.continuous.measurable hG hGL hCA
   have hSG := slice_geometry P m U M θ ξ f L G hU hT hf hG hGL hTG hCA

@@ -1639,7 +1639,7 @@ private theorem lipschitz_leibniz :
 private theorem slice_identity : ∀ (P m : ℕ) (U M : Set (Eucl P)) (θ : Eucl P → ℝ) (ξ : Eucl P → NVector (Eucl P) (m + 1)) (T : CurrentOn U (m + 1)) (f : Eucl P → ℝ) (L : ℝ≥0) (G : Eucl P → Eucl P), IsOpen U → IsRectifiableTriple U (m + 1) M θ ξ → (∀ η : TestFormOn U (m + 1), T η = rectifiableCurrentIntegral (m + 1) M θ ξ η) → LipschitzWith L f → Measurable G → (∀ x, ‖G x‖ ≤ L) → (∀ᵐ x ∂((μHE[m + 1] : Measure (Eucl P)).restrict M), ∀ Q : Submodule ℝ (Eucl P), HasWeightedApproximateTangentSpaceAt (m + 1) M θ x Q → G x ∈ Q ∧ ∀ u ∈ Q, HasDerivAt (fun s : ℝ => f (x + s • u)) (inner ℝ (G x) u) 0) → ∀ ω : TestFormOn U m, ∀ᵐ t ∂(volume : Measure ℝ), ∀ S : CurrentOn U m, IsSlice T f t S → S ω = rectifiableCurrentIntegral m {x | x ∈ M ∧ f x = t ∧ G x ≠ 0} θ (fun x => (ξ x).comp ((ContinuousAlternatingMap.alternatizeUncurryFinCLM ℝ (Eucl P) ℝ).comp (ContinuousLinearMap.smulRightL ℝ (Eucl P) (Covector (Eucl P) m) (innerSL ℝ (‖G x‖⁻¹ • G x))))) ω := by
   intro P m U M θ ξ T f L G hU hM hT hf hGm hGL hTG ω
   have hfm : Measurable f := hf.continuous.measurable
-  have hCA := coarea P m U M θ ξ f L G hU hM hf hGm hGL hTG
+  have hCA := coarea P m U M θ ξ f L G hU hM hf hGm hTG
   obtain ⟨hlev, hNT⟩ := coarea_null_sets P
     (μHE[m + 1] : Measure (Eucl P)) (μHE[m] : Measure (Eucl P)) M f G hfm hGm hCA
   obtain ⟨g, hgm, hgi, hg0, hgae⟩ :=
