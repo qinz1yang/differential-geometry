@@ -203,11 +203,6 @@ private theorem scalar_comparisons_of_normalized_escape_bounds
     _ = C * B * Q := (mul_assoc C B Q).symm
     _ < E := hEQ
 
-private theorem endpoint_neck_tolerance_lt_one_div_eleven
-    {alpha : ℝ} (halpha : alpha < 1 / 11) :
-    min (Geometry.Neck.neckModelTolerance (alpha / 26000)) ((alpha / 26000) / 64) < 1 / 11 :=
-  lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha])
-
 theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ) (A : ∀ i, (P i).ClosedSlab (a i) (s i))
     (Ctime Cgrad : ℝ≥0) (q : ℕ → ℝ)
@@ -379,7 +374,7 @@ theorem exists_isometric_ray_with_spatialNecks_of_scalar_escape
     have hmin' : ∀ a ∈ Icc 0 (ell (φ n)), ∀ b ∈ Icc 0 (ell (φ n)), riemannianEDistOf
         (scaleMetric (Q i) hQi (L i).metric) (β a) (β b) = ENNReal.ofReal |a - b| := hmin (φ n)
     exact (A i).nonempty_scaled_spatialNeck_of_minimizing_segment hQi
-      (endpoint_neck_tolerance_lt_one_div_eleven halpha1) heps (hW i) hτpos hn
+      (lt_of_le_of_lt (min_le_right _ _) (by linarith only [halpha1])) heps (hW i) hτpos hn
       hmin' hq hleft hright
 
 theorem metricRm04StandardAt_nonneg_of_normalized_terminal_pinching
