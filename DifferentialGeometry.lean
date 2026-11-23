@@ -8973,9 +8973,7 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorCh
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorChartMetric
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorCurveLength
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorEquation
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorFlowMatching
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorFlowSpeed
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorLift
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMetric
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorMinimum
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorRicci
@@ -8985,8 +8983,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeod
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardSmooth
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardTransfer
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryJointJacobiFrame
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryLaunchContinuation
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryLaunchFlow
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMinimizerContact
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryNormalHessian
