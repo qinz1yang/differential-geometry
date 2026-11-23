@@ -36,17 +36,6 @@ variable {W : CompactCarrier.{u}} (T : TorusPresentation W)
   (hconn : IsConnected ((T.restrictAlongCarrier S K hK hext).interior :
     Set (T.restrictAlongPairing S K hK).QuotientSpace))
 
-def keptPortsContractAlongKeptGeometryDiffeomorph (j : Fin Sᶜ.card)
-    (a : Fin Sᶜ.card ⊕ Unit) (ha : a = Sum.inl j) :
-    (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)).Carrier ≃ₘ⟮
-      (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)).model,
-      CarrierModel.withBoundary.model⟯
-      (T.alongPieceGeometry S K hK hext hk
-        (T.restrictAlong_hconn_complement S K hK hext hconn) a).Carrier := by
-  subst a
-  exact keptRecastDiffeomorph
-    (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j)) .withBoundary hk
-
 theorem keptPortsIndex_inverse_castSucc (j : Fin Sᶜ.card) :
     (T.alongGeometryIndexEquiv S).symm j.castSucc = Sum.inl j :=
   (T.alongGeometryIndexEquiv S).symm_apply_eq.mpr rfl
@@ -58,7 +47,7 @@ def keptPortsContractAlongKeptNativeDiffeomorph (j : Fin Sᶜ.card) :
       (T.alongPieceGeometry S K hK hext hk
         (T.restrictAlong_hconn_complement S K hK hext hconn)
         ((T.alongGeometryIndexEquiv S).symm j.castSucc)).Carrier :=
-  T.keptPortsContractAlongKeptGeometryDiffeomorph S K hK hext hk hconn j
+  T.contractAlongKeptGeometryDiffeomorph S K hK hext hk hconn j
     ((T.alongGeometryIndexEquiv S).symm j.castSucc)
     (T.keptPortsIndex_inverse_castSucc S j)
 
@@ -133,7 +122,7 @@ private theorem keptPortsGeometryDiffeomorph_collar (j : Fin Sᶜ.card)
     (T.alongPieceGeometry S K hK hext hk
       (T.restrictAlong_hconn_complement S K hK hext hconn) a).collar
       (T.keptPortsGeometryPortEquiv S K hK hext hk hconn j a ha s) p =
-      T.keptPortsContractAlongKeptGeometryDiffeomorph S K hK hext hk hconn j a ha
+      T.contractAlongKeptGeometryDiffeomorph S K hK hext hk hconn j a ha
         (T.pieceCollar (T.subIndex Sᶜ j) s p) := by
   subst a
   change recastPD (componentCarrier T.cutCarrier T.components (T.subIndex Sᶜ j))
