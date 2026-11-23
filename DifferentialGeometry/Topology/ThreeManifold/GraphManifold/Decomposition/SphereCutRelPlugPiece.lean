@@ -43,11 +43,6 @@ variable {P : CompactCarrier.{u}} (Y : SolidCapPlug P)
   (hmatch : ∀ t, ∀ x ∈ closedBall (0 : E3) 2,
     Ψ (c t x) = solidTubeFill (φ t) (Θ t (Y.solidChart t x)))
 
-theorem plug_cast_side (j : Fin Y.cut.B.sphereCount) :
-    j = Fin.cast Y.cut.h2.symm (Fin.cast Y.cut.h2 j) := by
-  ext
-  rfl
-
 include hball h3 hφd hmatch in
 theorem mem_plugCap_of_placedMap_mem_cap {x : Y.cut.Q.Carrier} {j : Fin X.B.sphereCount}
     (hx : Y.placedMap Ψ φ Θ x ∈ range (X.capping.cap j)) :
@@ -263,7 +258,7 @@ theorem mem_neckW_of_not_mem_source (hsμ : ∀ t, s₀ t + μ t < 1) {x : Y.cut
   have hη0 := Y.germ_pos
   rw [Y.plugFold_source, mem_compl_iff, not_not] at hx
   obtain ⟨j, hj⟩ := mem_iUnion.mp hx
-  rw [plug_cast_side Y j, ← Y.capChart_unit] at hj
+  rw [show j = Fin.cast Y.cut.h2.symm (Fin.cast Y.cut.h2 j) from Fin.ext rfl, ← Y.capChart_unit] at hj
   obtain ⟨w, hw, rfl⟩ := hj
   set t := Fin.cast Y.cut.h2 j
   have hw1 : ‖w‖ ≤ 1 := mem_closedBall_zero_iff.mp hw
