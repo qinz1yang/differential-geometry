@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFr
 public import DifferentialGeometry.Geometry.Comparison.Volume.NormalChartMeasure
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Frame
 public import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
+public import DifferentialGeometry.Geometry.Metric.Basic
 
 @[expose] public section
 
@@ -622,22 +623,13 @@ theorem exists_ode_Ico
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-private lemma inner_self_nonneg
-    (g : SmoothRiemannianMetric I M) {q : M} (u : TangentSpace I q) :
-    0 <= g.inner q u u := by
-  rcases eq_or_ne u 0 with hu | hu
-  · simp [hu]
-  · exact (g.pos q u hu).le
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
 private lemma inner_sq_le_of_sqrt_le
     (g : SmoothRiemannianMetric I M) {q : M} {u v : TangentSpace I q} {K : Real}
     (hK : 0 ≤ K)
     (h : Real.sqrt (g.inner q u u) ≤ K * Real.sqrt (g.inner q v v)) :
     g.inner q u u ≤ K ^ 2 * g.inner q v v := by
-  have hu_nn : 0 ≤ g.inner q u u := inner_self_nonneg (I := I) g u
-  have hv_nn : 0 ≤ g.inner q v v := inner_self_nonneg (I := I) g v
+  have hu_nn : 0 ≤ g.inner q u u := _root_.DifferentialGeometry.metric_inner_self_nonneg (I := I) g q u
+  have hv_nn : 0 ≤ g.inner q v v := _root_.DifferentialGeometry.metric_inner_self_nonneg (I := I) g q v
   have hrhs_nn : 0 ≤ K * Real.sqrt (g.inner q v v) :=
     mul_nonneg hK (Real.sqrt_nonneg _)
   have hsq :

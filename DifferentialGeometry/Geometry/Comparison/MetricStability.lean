@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.Supremum
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.Basic
+public import DifferentialGeometry.Geometry.Metric.Basic
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 
@@ -30,15 +31,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M] [IsManifold I 1 M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   [T2Space N] [SigmaCompactSpace N] [IsManifold I 1 N]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [T2Space M] [SigmaCompactSpace M] [IsManifold I 1 M] in
-private theorem inner_self_nonneg (g : SmoothRiemannianMetric I M) (x : M)
-    (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · rw [hv]
-    simp
-  · exact le_of_lt (g.pos x v hv)
 
 private theorem sqrt_le_mul_sqrt_of_le_sq_mul {A F a b c : ℝ} (hF : 0 ≤ F)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
@@ -187,8 +179,10 @@ private theorem pullback_riemannOp_norm_le
   have hDb' : Real.sqrt (hM.inner y (R - Rh) (R - Rh)) ≤
       DifferentialGeometry.RicciFlow.riemannDiffC Λ Λ' Λ'' * Real.sqrt (hM.inner y v v) *
         Real.sqrt (hM.inner y w w) * Real.sqrt (hM.inner y u u) := by
-    refine sqrt_le_mul_sqrt_of_le_sq_mul ?_ (inner_self_nonneg (I := I) hM y _)
-      (inner_self_nonneg (I := I) hM y _) (inner_self_nonneg (I := I) hM y _) hDb
+    refine sqrt_le_mul_sqrt_of_le_sq_mul ?_
+      (_root_.DifferentialGeometry.metric_inner_self_nonneg (I := I) hM y _)
+      (_root_.DifferentialGeometry.metric_inner_self_nonneg (I := I) hM y _)
+      (_root_.DifferentialGeometry.metric_inner_self_nonneg (I := I) hM y _) hDb
     unfold DifferentialGeometry.RicciFlow.riemannDiffC
     positivity
   have hRhb : Real.sqrt (hM.inner y Rh Rh) ≤

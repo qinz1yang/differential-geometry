@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannDifferentiability
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
 @[expose] public section
 
@@ -32,14 +33,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem riemannian_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
 private theorem gradient_dist_of_minimizing_exp
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (q : M) (v : TangentSpace I q) (hv : 0 < g.inner q v v)
@@ -53,11 +46,17 @@ private theorem gradient_dist_of_minimizing_exp
         curveVelocity (I := I) (intrinsicGeodesic (I := I) g hEnorm q v) 1 := by
   obtain ⟨ρ, hρ, hcontact, hbound, hgrad⟩ :=
     smooth_distance_upper_support_of_minimizing_exp (I := I) g hEnorm q v hv
-      (by simpa only [riemannian_toReal_eq_dist (I := I)] using hmin)
+      (by
+        simpa only
+          [_root_.DifferentialGeometry.Geometry.Topology.riemannianEDist_toReal_eq_dist (I := I)]
+          using hmin)
   have heq := gradientFun_eq_of_differentiable_lower_support (I := I) g
     (hρ.mdifferentiableAt (by simp)) hd
     (hmin.symm.trans hcontact.symm)
-    (by simpa only [riemannian_toReal_eq_dist (I := I)] using hbound)
+    (by
+      simpa only
+        [_root_.DifferentialGeometry.Geometry.Topology.riemannianEDist_toReal_eq_dist (I := I)]
+        using hbound)
   exact heq.symm.trans hgrad
 
 theorem gradient_intrinsic_ray_distance_support

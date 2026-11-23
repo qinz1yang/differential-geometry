@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.ConvexAcuteCone
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Tangent
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -118,14 +119,6 @@ theorem relBoundary_subset_closure_supportingDirections
     have hε3 : (ε / 3) + (ε / 3) < ε := by linarith
     exact lt_of_le_of_lt htri (lt_of_le_of_lt (add_le_add le_rfl hdle)
       ((add_lt_add hqp hqp).trans hε3))
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem riemannian_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
 
 private theorem exists_support_chart
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
