@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Interior
 public import DifferentialGeometry.Topology.ThreeManifold.CapComponentQuotient
-public import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
+public import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PairedCuttingSphere
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructure
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 

@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Topology.Attachment.Defs
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialCap
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
+public import DifferentialGeometry.Topology.Manifold.OneManifold.UnitCircleCompactDomain
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PairedCuttingSphere
 
 @[expose] public section
 

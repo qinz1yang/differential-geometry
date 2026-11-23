@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Quotient.Relation
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallSeam
-public import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PairedCuttingSphere
 
 @[expose] public section
 

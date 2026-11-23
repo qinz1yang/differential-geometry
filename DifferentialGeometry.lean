@@ -28124,7 +28124,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex
 public import DifferentialGeometry.Topology.ThreeManifold.PL.StableCrossing
-public import DifferentialGeometry.Topology.ThreeManifold.PairedBallAllSeam
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctLocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctRadial
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctSmooth
@@ -28291,7 +28290,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutC
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingAnnulusCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereAttachment
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingSphereTwoSidedCollar
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapBallSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapChartOverlap
@@ -28332,6 +28330,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Nati
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.NativeCuttingSpheres
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OrientedFiniteCutCapGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.OriginalTubularEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PairedCuttingSphere
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PositiveCuttingCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PreparedCapWidth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Reindex
