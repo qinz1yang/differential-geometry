@@ -36,7 +36,11 @@ theorem HasPositiveSectionalCurvature.exists_uniform_orthonormal_bound [CompactS
     ∃ k : ℝ, 0 < k ∧ ∀ (x : M) (v w : TangentSpace I x),
       g.inner x v v = 1 → g.inner x w w = 1 → g.inner x v w = 0 →
         k ≤ metricRm04StandardAt g x v w w v := by
-  let := orthonormalTangentPair_compactSpace g
+  have hpairCompact : CompactSpace (OrthonormalTangentPair g) := by
+    let hsameCompact : CompactSpace (SameBaseUnitTangentPair g) :=
+      SameBaseUnitTangentPair.compactSpace g
+    exact isCompact_iff_compactSpace.mp
+      (isClosed_eq (SameBaseUnitTangentPair.continuous_inner g) continuous_const).isCompact
   have hpos (p : OrthonormalTangentPair g) : 0 < orthonormalPairCurvature g p :=
     hg _ _ _ (tangent_pair_linearIndependent_of_orthonormal g _ _ _
       (SameBaseUnitTangentPair.unit g p.val).1 (SameBaseUnitTangentPair.unit g p.val).2 p.property)

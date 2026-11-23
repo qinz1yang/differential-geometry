@@ -86,10 +86,4 @@ abbrev OrthonormalTangentPair (g : SmoothRiemannianMetric I M) :=
     g.inner (SameBaseUnitTangentPair.base g p)
       (SameBaseUnitTangentPair.first g p) (SameBaseUnitTangentPair.second g p) = 0}
 
-theorem orthonormalTangentPair_compactSpace [T2Space M] [CompactSpace M]
-    (g : SmoothRiemannianMetric I M) : CompactSpace (OrthonormalTangentPair g) := by
-  let := SameBaseUnitTangentPair.compactSpace g
-  exact isCompact_iff_compactSpace.mp
-    (isClosed_eq (SameBaseUnitTangentPair.continuous_inner g) continuous_const).isCompact
-
 end DifferentialGeometry.Geometry.Riemannian
