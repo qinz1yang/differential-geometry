@@ -28170,7 +28170,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.ClosedC
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BoundaryFrameReduction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedBoundaryOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedCutCapPresentation
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedFiniteCapping
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedSmoothCutCapTransition
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedTubeSystem
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CappedChildPi1

@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedFiniteCapping
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedTubeSystem
+public import DifferentialGeometry.Topology.Manifold.ScaledClosedBall
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedCutCapPresentation
 public import DifferentialGeometry.Topology.Manifold.SmoothModelTransportSource
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
@@ -182,7 +185,6 @@ theorem bufferedRetainedCore_metric_eq
 end DifferentialGeometry.RicciFlow.Surgery.Topology
 end
 end BufferedRetainedCoreSmooth
-
 
 set_option autoImplicit false
 noncomputable section
