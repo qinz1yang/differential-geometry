@@ -131,12 +131,6 @@ variable {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W] [IsManifold To
 
 attribute [local instance] FiniteHorn.EndAngles.metric
 
-private theorem tendsto_of_sub_tendsto_zero
-    {f h : ℕ → ℝ} {c : ℝ} (hf : Tendsto f atTop (𝓝 c))
-    (hsub : Tendsto (fun i => f i - h i) atTop (𝓝 0)) :
-    Tendsto h atTop (𝓝 c) := by
-  simpa only [sub_sub_cancel, sub_zero] using hf.sub hsub
-
 theorem FiniteHorn.AnnularConvergence.exists_curvature_rescaled_marked_representatives
     {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} {H : FiniteHorn g} {angles : FiniteHorn.EndAngles H}
     [CompactSpace (UniformSpace.Completion angles.quotient)]
@@ -184,7 +178,7 @@ theorem FiniteHorn.AnnularConvergence.exists_curvature_rescaled_marked_represent
       filter_upwards [C.annuli a b ha hab, hrel] with i hi hri
       exact (hi.2.2.2.2.1 o (ray.point (d i)) (y i) (w i)
         (hi.2.2.2.2.2.2 ha1 h1b) hri.1).le
-    exact tendsto_of_sub_tendsto_zero hcone hdiff
+    exact by simpa only [sub_sub_cancel, sub_zero] using hcone.sub hdiff
   have hscaled := hscale.mul hdist
   have hscaled' : Tendsto (fun i => Metric.metricDistance
       (scaleMetric (metricScalarAt g (ray.point (d i))) (hQ i) g)
