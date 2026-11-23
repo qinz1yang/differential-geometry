@@ -35,12 +35,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-instance bundleDualTopologicalSpace (s : ℕ) (b : M) :
-    TopologicalSpace (Tensor0SSpace s I b →L[ℝ] ℝ) :=
-  ContinuousLinearMap.topologicalSpace
-    (𝕜₁ := ℝ) (𝕜₂ := ℝ) (σ := RingHom.id ℝ)
-    (E := Tensor0SSpace s I b) (F := ℝ)
-
 def innerModelBilin
     (g : SmoothRiemannianMetric I M) (s : ℕ) (b : M) :
     Tensor0SModel s ℝ E →ₗ[ℝ] Tensor0SModel s ℝ E →ₗ[ℝ] ℝ :=

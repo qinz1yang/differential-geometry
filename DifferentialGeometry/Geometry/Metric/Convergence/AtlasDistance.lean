@@ -119,12 +119,6 @@ variable {α ι E F H X : Type*} {l : Filter ι} [l.NeBot]
   [∀ i, IsManifold I ∞ (M i)]
   [MetricSpace X] [ChartedSpace E X] [IsManifold 𝓘(ℝ, E) 1 X]
 
-abbrev atlasDistanceBilinearGroup : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-abbrev atlasDistanceBilinearSpace : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-attribute [local instance] atlasDistanceBilinearGroup atlasDistanceBilinearSpace
-
 theorem isRiemannianManifold_of_atlas_metric_limits
     (hX : ∀ x y : X, Metric.intrinsicEDist x y = edist x y) (k : ℕ∞ω)
     (G : ContMDiffRiemannianMetric 𝓘(ℝ, E) k E (TangentSpace 𝓘(ℝ, E) : X → Type _))

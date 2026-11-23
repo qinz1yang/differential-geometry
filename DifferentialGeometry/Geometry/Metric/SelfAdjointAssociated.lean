@@ -12,9 +12,6 @@ namespace LinearIsometryEquiv
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [CompleteSpace W]
 
-local instance selfAdjointNormedAddCommGroupV :
-    NormedAddCommGroup (selfAdjoint.submodule ℝ (V →L[ℝ] V)) :=
-  (selfAdjoint.submodule ℝ (V →L[ℝ] V)).normedAddCommGroup
 private local instance selfAdjointNormedSpaceV :
     NormedSpace ℝ (selfAdjoint.submodule ℝ (V →L[ℝ] V)) :=
   (selfAdjoint.submodule ℝ (V →L[ℝ] V)).normedSpace

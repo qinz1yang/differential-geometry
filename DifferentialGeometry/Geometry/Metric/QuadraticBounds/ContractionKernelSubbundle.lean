@@ -24,20 +24,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-noncomputable local instance contractionKernelTopology :
-    TopologicalSpace (TotalSpace (E →L[Real] Tensor0SModel 1 Real E)
-      (fun x : M => TangentSpace I x →L[Real] Tensor0SSpace (I := I) (M := M) 1 x)) :=
-  Bundle.ContinuousLinearMap.topologicalSpaceTotalSpace (RingHom.id Real)
-    E (TangentSpace I) (Tensor0SModel 1 Real E)
-      (fun x : M => Tensor0SSpace (I := I) (M := M) 1 x)
-
-noncomputable local instance contractionKernelFiber :
-    FiberBundle (E →L[Real] Tensor0SModel 1 Real E)
-      (fun x : M => TangentSpace I x →L[Real] Tensor0SSpace (I := I) (M := M) 1 x) :=
-  Bundle.ContinuousLinearMap.fiberBundle (RingHom.id Real)
-    E (TangentSpace I) (Tensor0SModel 1 Real E)
-      (fun x : M => Tensor0SSpace (I := I) (M := M) 1 x)
-
 theorem exists_smooth_twoTensorLeftKernel {k : ℕ}
     (A : ∀ x : M, Tensor0SSpace (𝕜 := Real) (E := E) (H := H)
       (I := I) (M := M) 2 x)

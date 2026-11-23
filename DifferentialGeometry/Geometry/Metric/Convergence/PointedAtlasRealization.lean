@@ -19,8 +19,6 @@ variable {α ι E F H X : Type*} {l : Filter ι} [l.NeBot]
   {M : ι → Type*} [∀ i, MetricSpace (M i)] [∀ i, ChartedSpace H (M i)]
   [∀ i, IsManifold I ∞ (M i)] [MetricSpace X]
 
-attribute [local instance] atlasDistanceBilinearGroup atlasDistanceBilinearSpace
-
 theorem exists_unique_contMDiffMetric_of_pointed_atlas_limits
     (hX : ∀ x y : X, Metric.intrinsicEDist x y = edist x y) (k : ℕ)
     (e : α → OpenPartialHomeomorph X E)
