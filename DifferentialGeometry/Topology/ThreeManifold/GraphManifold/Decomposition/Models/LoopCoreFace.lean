@@ -54,13 +54,10 @@ theorem loopComplementFaceMap_range : range loopComplementFaceMap = loopCompleme
     obtain ⟨t, rfl⟩ := hq
     exact ⟨t, rfl⟩
 
-private theorem loopComplementFaceMap_embedding : Topology.IsEmbedding loopComplementFaceMap :=
-  loopComplementVertex.isClosedEmbedding_map.isEmbedding.comp
-    (solidTorusBoundary.{0}.torusMap_isEmbedding 0)
-
 @[no_expose] def loopComplementFaceModel : loopComplementFace ≃ₜ Circle × Circle :=
   (Homeomorph.setCongr loopComplementFaceMap_range.symm).trans
-    loopComplementFaceMap_embedding.toHomeomorph.symm
+    (loopComplementVertex.isClosedEmbedding_map.isEmbedding.comp
+      (solidTorusBoundary.{0}.torusMap_isEmbedding 0)).toHomeomorph.symm
 
 private theorem loopComplementFace_frontier :
     loopComplementFace = frontier (range loopComplementVertex.map) := by
