@@ -983,8 +983,8 @@ private theorem tendsto_integral_radialKernel : ∀ (n : ℕ) (μ : Measure (E))
       ring
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-private theorem tendsto_integral_curvatureTerm : ∀ (n : ℕ) (μ : Measure (E)) (G : E → ℝ) (ξ : E) (σ ρ R : ℝ) (φ : ℕ → ℝ → ℝ) (ε : ℕ → ℝ), 0 < σ → σ ≤ ρ → IntegrableOn G (closedBall ξ R) μ → Tendsto ε atTop (𝓝 0) → (∀ m, 0 < ε m) → (∀ m, (1 + ε m) * ρ ≤ R) → (∀ m, Continuous (φ m)) → (∀ m s, 0 ≤ φ m s ∧ φ m s ≤ 1) → (∀ m s, s ≤ 1 → φ m s = 1) → (∀ m s, 1 + ε m ≤ s → φ m s = 0) → IntegrableOn (fun τ ↦ (∫ x in closedBall ξ τ, G x ∂μ) / τ ^ (n + 1)) (Ioc σ ρ) ∧ Tendsto (fun m ↦ ∫ τ in Ioc σ ρ, (∫ x, φ m (‖x - ξ‖ / τ) * G x ∂μ) / τ ^ (n + 1)) atTop (𝓝 (∫ τ in Ioc σ ρ, (∫ x in closedBall ξ τ, G x ∂μ) / τ ^ (n + 1))) := by
-  intro n μ G ξ σ ρ R φ ε hσ hσρ hG hε hεpos hεR hφc hφ01 hφ1 hφ0
+private theorem tendsto_integral_curvatureTerm : ∀ (n : ℕ) (μ : Measure (E)) (G : E → ℝ) (ξ : E) (σ ρ R : ℝ) (φ : ℕ → ℝ → ℝ) (ε : ℕ → ℝ), 0 < σ → IntegrableOn G (closedBall ξ R) μ → Tendsto ε atTop (𝓝 0) → (∀ m, 0 < ε m) → (∀ m, (1 + ε m) * ρ ≤ R) → (∀ m, Continuous (φ m)) → (∀ m s, 0 ≤ φ m s ∧ φ m s ≤ 1) → (∀ m s, s ≤ 1 → φ m s = 1) → (∀ m s, 1 + ε m ≤ s → φ m s = 0) → IntegrableOn (fun τ ↦ (∫ x in closedBall ξ τ, G x ∂μ) / τ ^ (n + 1)) (Ioc σ ρ) ∧ Tendsto (fun m ↦ ∫ τ in Ioc σ ρ, (∫ x, φ m (‖x - ξ‖ / τ) * G x ∂μ) / τ ^ (n + 1)) atTop (𝓝 (∫ τ in Ioc σ ρ, (∫ x in closedBall ξ τ, G x ∂μ) / τ ^ (n + 1))) := by
+  intro n μ G ξ σ ρ R φ ε hσ hG hε hεpos hεR hφc hφ01 hφ1 hφ0
   have hvan : ∀ m τ x, 0 < τ → τ ≤ ρ → x ∉ closedBall ξ R → φ m (‖x - ξ‖ / τ) = 0 := by
     intro m τ x hτ hτρ hx
     rw [mem_closedBall, dist_eq_norm, not_le] at hx
@@ -1068,8 +1068,8 @@ private theorem tendsto_integral_curvatureTerm : ∀ (n : ℕ) (μ : Measure (E)
     (Eventually.of_forall fun m ↦ ae_restrict_of_forall_mem measurableSet_Ioc (hhbd m))
     (integrableOn_const measure_Ioc_lt_top.ne) hlim_ae⟩
 
-private theorem radialKernel_bounds : ∀ (n : ℕ) (φ : ℝ → ℝ) (ε σ ρ s : ℝ), ContDiff ℝ 1 φ → Antitone φ → (∀ t, t ≤ 1 → φ t = 1) → (∀ t, 1 + ε ≤ t → φ t = 0) → 0 < ε → 0 < σ → σ ≤ ρ → 0 < s → (φ (s / ρ) - φ (s / σ)) / s ^ n ≤ ∫ τ in Ioc σ ρ, -(s / τ ^ 2) * deriv φ (s / τ) / τ ^ n ∧ ∫ τ in Ioc σ ρ, -(s / τ ^ 2) * deriv φ (s / τ) / τ ^ n ≤ (1 + ε) ^ n * ((φ (s / ρ) - φ (s / σ)) / s ^ n) := by
-  intro n φ ε σ ρ s hφ hanti hφ1 hφ0 hε hσ hσρ hs
+private theorem radialKernel_bounds : ∀ (n : ℕ) (φ : ℝ → ℝ) (ε σ ρ s : ℝ), ContDiff ℝ 1 φ → Antitone φ → (∀ t, t ≤ 1 → φ t = 1) → (∀ t, 1 + ε ≤ t → φ t = 0) → 0 < σ → σ ≤ ρ → 0 < s → (φ (s / ρ) - φ (s / σ)) / s ^ n ≤ ∫ τ in Ioc σ ρ, -(s / τ ^ 2) * deriv φ (s / τ) / τ ^ n ∧ ∫ τ in Ioc σ ρ, -(s / τ ^ 2) * deriv φ (s / τ) / τ ^ n ≤ (1 + ε) ^ n * ((φ (s / ρ) - φ (s / σ)) / s ^ n) := by
+  intro n φ ε σ ρ s hφ hanti hφ1 hφ0 hσ hσρ hs
   have hφd : Differentiable ℝ φ := hφ.differentiable one_ne_zero
   have hφc : Continuous (deriv φ) := hφ.continuous_deriv le_rfl
   have hφn : ∀ t, deriv φ t ≤ 0 := fun t ↦ hanti.deriv_nonpos
@@ -1231,11 +1231,11 @@ private theorem weighted_identity_of_smoothed : ∀ (n : ℕ) (μ : Measure (E))
   obtain ⟨hkm, hkC, hk0, hklim⟩ := radialKernel_limit n σ ρ φ ε hσ hσρ hε
     (fun m ↦ ⟨hε0 m, hε1 m⟩) hanti hone hzero fun m s hs ↦
       radialKernel_bounds n (φ m) (ε m) σ ρ s (hC1 m) (hanti m) (hone m)
-        (hzero m) (hε0 m) hσ hσρ hs
+        (hzero m) hσ hσρ hs
   obtain ⟨hii, hK⟩ := tendsto_integral_radialKernel n μ u q ξ σ ρ R A
     (2 ^ n / σ ^ n) (fun m s ↦ ∫ τ in Ioc σ ρ, -(s / τ ^ 2) * deriv (φ m) (s / τ) / τ ^ n) hμ hσ
     hρR.le hu hq hbd hkm hkC (fun m s hs ↦ hk0 m s ((hεR m).trans hs)) hklim
-  obtain ⟨hi, hT⟩ := tendsto_integral_curvatureTerm n μ G ξ σ ρ R φ ε hσ hσρ hG
+  obtain ⟨hi, hT⟩ := tendsto_integral_curvatureTerm n μ G ξ σ ρ R φ ε hσ hG
     hε hε0 (fun m ↦ (hεR m).le) (fun m ↦ (hC1 m).continuous) h01 hone hzero
   have huR : IntegrableOn u (closedBall ξ R) μ := by
     refine IntegrableOn.of_bound measure_closedBall_lt_top hu A ?_
