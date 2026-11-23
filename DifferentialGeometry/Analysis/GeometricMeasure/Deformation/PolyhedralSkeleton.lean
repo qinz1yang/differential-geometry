@@ -1923,8 +1923,8 @@ private theorem skp_line_integrable : ∀ {n : ℕ} (k : Fin n) (G : EuclideanSp
   · left; linarith
   · right; linarith
 
-private theorem skp_line_int_bound : ∀ {n : ℕ} (k : Fin n) (G : EuclideanSpace ℝ (Fin n) → ℝ) (_ : Continuous G) (_ : ∀ u : EuclideanSpace ℝ (Fin n), (u k < 0 ∨ 1 < u k) → G u = 0) (B : ℝ) (_ : ∀ u, |G u| ≤ B) (f : ℝ → ℝ) (_ : ∀ t, |f t| ≤ 1) (_ : Measurable f) (u : EuclideanSpace ℝ (Fin n)), |∫ t, f t * G (u + t • EuclideanSpace.single k (1 : ℝ))| ≤ B := by
-  intro n k G hG hGk B hB f hf hfm u
+private theorem skp_line_int_bound : ∀ {n : ℕ} (k : Fin n) (G : EuclideanSpace ℝ (Fin n) → ℝ) (_ : ∀ u : EuclideanSpace ℝ (Fin n), (u k < 0 ∨ 1 < u k) → G u = 0) (B : ℝ) (_ : ∀ u, |G u| ≤ B) (f : ℝ → ℝ) (_ : ∀ t, |f t| ≤ 1) (u : EuclideanSpace ℝ (Fin n)), |∫ t, f t * G (u + t • EuclideanSpace.single k (1 : ℝ))| ≤ B := by
+  intro n k G hGk B hB f hf u
   have hsupp : ∀ t ∉ Icc (-u k) (1 - u k),
       f t * G (u + t • EuclideanSpace.single k (1 : ℝ)) = 0 := by
     intro t ht
@@ -2163,8 +2163,8 @@ private theorem skp_div_solve : ∀ (n : ℕ), ∃ c₀ : ℝ, 0 ≤ c₀ ∧ �
           exact hj2
         simp only [this, integral_zero]
       · intro u
-        have := skp_line_int_bound kk (H k) ihs.continuous hzk B ihb (fun _ => 1) (by simp)
-          measurable_const u
+        have := skp_line_int_bound kk (H k) hzk B ihb (fun _ => 1) (by simp)
+          u
         simpa using this
       · intro j hj u s
         by_cases hjk : (j : ℕ) < k
@@ -2316,8 +2316,8 @@ private theorem skp_div_solve : ∀ (n : ℕ), ∃ c₀ : ℝ, 0 ≤ c₀ ∧ �
     intro kk u
     have := congrFun (hIeq kk) u
     rw [this]
-    refine skp_line_int_bound kk (D kk) (hDsmooth kk).continuous (hDz01 kk) _ (hDbound kk) _
-      (fun t => ?_) (measurable_one.indicator measurableSet_Iic) u
+    refine skp_line_int_bound kk (D kk) (hDz01 kk) _ (hDbound kk) _
+      (fun t => ?_) u
     by_cases ht : t ∈ Iic (0 : ℝ)
     · simp [Set.indicator_of_mem ht]
     · simp [Set.indicator_of_notMem ht]
@@ -3697,8 +3697,8 @@ private theorem skp_face_integral : ∀ {n N : ℕ} (F : LatticeFaceIndex n N) (
         rw [hemb.restrict_map, hemb.integral_map,
           preimage_image_eq _ hiso.injective]
 
-private theorem skp_face_action_bound : ∀ {n N : ℕ} (F : LatticeFaceIndex n N) (ω : EuclideanSpace ℝ (Fin N) → Covector (EuclideanSpace ℝ (Fin N)) n) (_ : Continuous ω) (C : ℝ) (_ : ∀ x, |ω x (fun j => EuclideanSpace.single (F.2 j) (1 : ℝ))| ≤ C), |latticeFaceIntegral 1 F ω| ≤ C := by
-  intro n N F ω hω C hC
+private theorem skp_face_action_bound : ∀ {n N : ℕ} (F : LatticeFaceIndex n N) (ω : EuclideanSpace ℝ (Fin N) → Covector (EuclideanSpace ℝ (Fin N)) n) (C : ℝ) (_ : ∀ x, |ω x (fun j => EuclideanSpace.single (F.2 j) (1 : ℝ))| ≤ C), |latticeFaceIntegral 1 F ω| ≤ C := by
+  intro n N F ω C hC
   unfold latticeFaceIntegral
   rw [skp_face_integral]
   have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC 0)
@@ -3833,7 +3833,7 @@ private theorem skp_chain_exists : ∀ {N m : ℕ} (β : LatticeFaceIndex (m + 1
       rw [abs_zero]
       linarith
   calc |latticeFaceIntegral 1 F _| ≤ ε / 2 :=
-        skp_face_action_bound F _ (ωs j).property.1.1.continuous _ hbound
+        skp_face_action_bound F _ _ hbound
     _ < ε := by linarith
 
 private theorem skp_sub_current : ∀ {N k : ℕ} (A B : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin N))) k), ∃ S : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin N))) k, ∀ ω, S ω = A ω - B ω := by
@@ -4018,7 +4018,7 @@ private theorem skp_assemble : ∀ {N m : ℕ} (Q : CurrentOn (univ : Set (Eucli
           refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun F _ => ?_)
           rw [abs_mul]
           refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
-          exact skp_face_action_bound F _ ω.property.1.1.continuous 1 fun x =>
+          exact skp_face_action_bound F _ 1 fun x =>
             (skp_coord_le_cnorm _ F.2).trans (hω x)
       _ ≤ ∑ F ∈ T, a₂ * (μ (skpOFace F)).toReal := by
           refine Finset.sum_le_sum fun F _ => ?_
