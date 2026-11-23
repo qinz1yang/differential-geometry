@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical.Defs
+public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.HomogeneousRegularity
 
 @[expose] public section

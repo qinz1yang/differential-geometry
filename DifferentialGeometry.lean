@@ -11915,6 +11915,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBoundaryRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical.Morrey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassicalExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassicalReduction

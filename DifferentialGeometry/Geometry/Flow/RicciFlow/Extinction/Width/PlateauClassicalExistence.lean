@@ -1,6 +1,11 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.Plateau
+public import DifferentialGeometry.Geometry.Measure.Area.AttachmentArea
+public import DifferentialGeometry.Geometry.Metric.Basic
+public import DifferentialGeometry.Topology.Homotopy.LoopModel.Defs
+public import DifferentialGeometry.Topology.LoopSpace.Loops
 
 @[expose] public section
 

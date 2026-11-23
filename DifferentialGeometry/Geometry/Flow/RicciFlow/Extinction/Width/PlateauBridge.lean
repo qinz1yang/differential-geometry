@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauClassical.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.ComponentHarmonic
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskLocality
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTensionSmoothness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDisk
