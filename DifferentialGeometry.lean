@@ -25949,7 +25949,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TubeSurfaceTransfer
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoBallPocket
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoComponentsOfPseudoCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoFoldCrossing
-public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSided
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedDiskNeighborhoodManifold
 public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
