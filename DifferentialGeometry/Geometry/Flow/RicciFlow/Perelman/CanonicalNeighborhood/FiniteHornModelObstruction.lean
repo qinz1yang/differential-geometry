@@ -4,7 +4,7 @@ public import Mathlib.Topology.MetricSpace.Completion
 public import DifferentialGeometry.Geometry.Curvature.ConformalScalar
 public import DifferentialGeometry.Geometry.Metric.ConformalCylinder
 public import DifferentialGeometry.Geometry.Operator.Cylinder
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndFrontier
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornEndFrontier.Defs
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksFlip
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic

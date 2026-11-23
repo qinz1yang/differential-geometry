@@ -1,0 +1,49 @@
+module
+
+public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.EscapeFiniteHornLimitRealization
+
+@[expose] public section
+
+noncomputable section
+open scoped Topology
+open scoped EuclideanSpace
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry.Neck
+open scoped _root_.DifferentialGeometry.Manifold ContDiff ENNReal
+
+universe u
+
+attribute [local instance] CheegerGromovLimit.metricSpace CheegerGromovLimit.charted
+  CheegerGromovLimit.smooth CheegerGromovLimit.sigmaCompact
+
+noncomputable def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornScaleRadii {W : Type u} [MetricSpace W] [ChartedSpace ThreeSpace W]
+    [IsManifold Topology.Manifold.ThreeSpaceModel ∞ W] {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
+    (H : FiniteHorn g) : ℕ → ℝ :=
+  fun i => min (H.axial.length / 2) ((i : ℝ) + 1)⁻¹
+
+open DifferentialGeometry.Geometry.Neck.FiniteHorn
+
+def FiniteHornEndRealization.{v} (kappa sigma : ℝ) (Phi : ℝ → ℝ) : Prop :=
+  ∃ epsStar : ℝ, 0 < epsStar ∧ ∀ eps : ℝ, 0 < eps → eps ≤ epsStar →
+    ∀ X : NormalizedSequence.{v} eps kappa sigma Phi,
+      RealizedDistanceCurvatureEscape X →
+        ∃ L : CheegerGromovLimit X.toFlowSequence, ∃ horn : FiniteHorn L.metric,
+          hornDepthThreshold.{v} ≤ horn.collarDepth ∧
+          ScaleDirectionNet L.metric horn ∧ ScaleSeparatedEndRays L.metric horn ∧
+          (∀ (angles : EndAngles horn) (ray : Geometry.EndRay horn.endpoint) (d : ℕ → ℝ),
+            (∀ i, d i ∈ Set.Ioc 0 ray.length) → Filter.Tendsto d Filter.atTop (nhds 0) →
+            ConeDistanceRealization horn angles ray d) ∧
+          ScaleCurvatureUpperBound horn horn.axial (hornScaleRadii horn)
+
+def _root_.DifferentialGeometry.Geometry.Neck.ScalarBoundedAbove {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [IsManifold I 1 M]
+    [CompleteSpace E] (g : SmoothRiemannianMetric I M) : Prop :=
+  ∃ C : ℝ, ∀ x : M, metricScalarAt g x ≤ C
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
