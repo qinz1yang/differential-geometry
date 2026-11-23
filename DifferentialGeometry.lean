@@ -25544,7 +25544,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskSubdivisio
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarFreeFace
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarGraphRegion
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarGraphTameness
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOuterCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarOutermostCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarRelativeDeletion
