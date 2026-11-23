@@ -27,13 +27,6 @@ variable {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [IsManifold I ∞ M] in
-theorem inner_comp_smooth_along_diffeoCross
-    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N) :
-    ContMDiff I (J.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) ∞
-      ((fun b ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) b (g.inner b)) ∘ (Φ : M → N)) :=
-  g.contMDiff.comp Φ.contMDiff
-
 omit [FiniteDimensional ℝ F] in
 theorem diffeomorph_pullback_metric_existsCross
     [T2Space M]

@@ -69,13 +69,6 @@ theorem Diffeomorph.pullbackInner_pos
   exact g.pos (Φ x) _ hvImage
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem inner_comp_smooth_along_diffeo
-    (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N) :
-    ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
-      ((fun b ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ) b (g.inner b)) ∘ (Φ : M → N)) :=
-  g.contMDiff.comp Φ.contMDiff
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem pullbackInner_eval
     (g : SmoothRiemannianMetric I N) (Φ : M ≃ₘ⟮I, I⟯ N)
     (x : M) (v w : TangentSpace I x) :
