@@ -13,16 +13,12 @@ namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedAddCommGroup Y] {T : ℝ}
 
-theorem memLp_mul_norm_add_const (f : timeL2 X T) (K D : ℝ) :
-    MemLp (fun t => K * ‖f t‖ + D) 2 (timeMeasure T) := by
-  exact ((Lp.memLp f).norm.const_smul K).add (memLp_const D)
-
 def affineNormMajorant (f : timeL2 X T) (K D : ℝ) : timeL2 ℝ T :=
-  (memLp_mul_norm_add_const f K D).toLp (fun t => K * ‖f t‖ + D)
+  (((Lp.memLp f).norm.const_smul K).add (memLp_const D)).toLp (fun t => K * ‖f t‖ + D)
 
 theorem affineNormMajorant_ae (f : timeL2 X T) (K D : ℝ) :
     affineNormMajorant f K D =ᵐ[timeMeasure T] fun t => K * ‖f t‖ + D :=
-  (memLp_mul_norm_add_const f K D).coeFn_toLp
+  (((Lp.memLp f).norm.const_smul K).add (memLp_const D)).coeFn_toLp
 
 theorem timeL2_norm_le_of_ae_affine_bound (g : timeL2 Y T) (f : timeL2 X T)
     {K D : ℝ} (hK : 0 ≤ K) (hD : 0 ≤ D)
@@ -44,7 +40,7 @@ theorem memLp_of_ae_norm_le_mul_norm_add_const (f : timeL2 X T) {g : ℝ → Y}
     (hg : AEStronglyMeasurable g (timeMeasure T)) {K D : ℝ}
     (hbound : ∀ᵐ t ∂(timeMeasure T), ‖g t‖ ≤ K * ‖f t‖ + D) :
     MemLp g 2 (timeMeasure T) :=
-  (memLp_mul_norm_add_const f K D).mono' hg hbound
+  (((Lp.memLp f).norm.const_smul K).add (memLp_const D)).mono' hg hbound
 
 theorem norm_toLp_le_of_ae_norm_le_mul_norm_add_const (f : timeL2 X T) {g : ℝ → Y}
     (hg : AEStronglyMeasurable g (timeMeasure T)) {K D : ℝ}
