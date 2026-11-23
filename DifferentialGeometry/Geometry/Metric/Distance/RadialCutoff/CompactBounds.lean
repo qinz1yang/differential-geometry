@@ -72,7 +72,6 @@ theorem exists_eventually_abs_le_mul_radialDistanceCutoff
     dsimp only [C]
     nlinarith [le_max_left (0 : ℝ) B]
   · rw [image_eq_zero_of_notMem_tsupport hz, abs_zero]
-    exact mul_nonneg (by positivity) (mul_nonneg (hη _)
-      (radialDistanceCutoff_mem_Icc g p hRi z.2).1)
+    exact mul_nonneg (by positivity) (mul_nonneg (hη _) (le_max_left _ _))
 
 end DifferentialGeometry.Geometry.Riemannian

@@ -1570,9 +1570,10 @@ theorem tendsto_integral_poleEndpoint_radialDistanceCutoff_residual_of_const_mas
   have hχmeas : ∀ᶠ i in l, Measurable (χ i) := hpos.mono fun i hi =>
     (continuous_radialDistanceCutoff (co.gInf (1 - a)) z hi).measurable
   have hχbound : ∀ᶠ i in l, ∀ y, ‖χ i y‖ ≤ 1 := hpos.mono fun i hi y => by
-    obtain ⟨hzero, hone⟩ := radialDistanceCutoff_mem_Icc (co.gInf (1 - a)) z hi y
-    rw [Real.norm_of_nonneg hzero]
-    exact hone
+    change ‖max 0 (1 - (riemannianEDistOf (co.gInf (1 - a)) z y).toReal / radii i)‖ ≤ 1
+    rw [Real.norm_of_nonneg (le_max_left _ _)]
+    exact max_le zero_le_one
+      (sub_le_self 1 (div_nonneg ENNReal.toReal_nonneg hi.le))
   have hχone : ∀ y, Tendsto (fun i => χ i y) l (𝓝 1) :=
     tendsto_radialDistanceCutoff (co.gInf (1 - a)) z hradii
   obtain ⟨hD, hDzero, _, _⟩ :=

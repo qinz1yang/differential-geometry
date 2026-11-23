@@ -20,13 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def radialDistanceCutoff (g : SmoothRiemannianMetric I M) (p : M) (R : ℝ) (x : M) : ℝ :=
   max 0 (1 - (riemannianEDistOf g p x).toReal / R)
 
-theorem radialDistanceCutoff_mem_Icc
-    (g : SmoothRiemannianMetric I M) (p : M) {R : ℝ} (hR : 0 < R) (x : M) :
-    radialDistanceCutoff g p R x ∈ Icc (0 : ℝ) 1 := by
-  constructor
-  · exact le_max_left _ _
-  · exact max_le zero_le_one (sub_le_self 1 (div_nonneg ENNReal.toReal_nonneg hR.le))
-
 theorem radialDistanceCutoff_eq_zero_of_not_mem_closedBall
     [PreconnectedSpace M] (g : SmoothRiemannianMetric I M) (p : M)
     {R : ℝ} (hR : 0 < R) {x : M} (hx : x ∉ riemannianClosedBallOf g p R) :
