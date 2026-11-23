@@ -928,7 +928,6 @@ public import DifferentialGeometry.Analysis.Calculus.TimeJet.Basic
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Commutation
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Convergence
-public import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointJets
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointTower
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Evolution
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.EvolutionJets
