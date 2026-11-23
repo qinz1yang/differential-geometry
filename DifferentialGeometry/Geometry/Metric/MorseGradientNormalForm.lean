@@ -354,11 +354,6 @@ private lemma frameMatrix_det_ne_zero
     simp [hinner0]
   exact (ne_of_gt (g.pos p w hwne)) hzero
 
-private noncomputable def coordProj
-    (j : Fin (Module.finrank ℝ E)) :
-    EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ :=
-  PiLp.proj 2 (fun _ : Fin (Module.finrank ℝ E) => ℝ) j
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma gradientCoeff_hasFDerivAt
     (hcrit : IsCriticalPointAt I f p) {c : ℝ}
@@ -369,14 +364,14 @@ private lemma gradientCoeff_hasFDerivAt
       (fun w : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         gradChartCoeffOnE (I := I) g p f j
           ((toEuclidean (E := E)).symm w))
-      (c • coordProj (E := E) j)
+      (c • (PiLp.proj (p := 2) (β := fun _ : Fin (Module.finrank ℝ E) => ℝ) (𝕜 := ℝ) j))
       (toEuclidean (E := E) (extChartAt I p p)) := by
   let coord : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) :=
     toEuclidean (E := E)
   let y₀ : E := extChartAt I p p
   let w₀ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) := coord y₀
   let proj : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] ℝ :=
-    coordProj (E := E) j
+    (PiLp.proj (p := 2) (β := fun _ : Fin (Module.finrank ℝ E) => ℝ) (𝕜 := ℝ) j)
   have hg : HasFDerivAt (gradientCoordinates (I := I) g f p)
       (c • (coord : E →L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) (coord.symm w₀) := by
     simpa only [w₀, y₀, ContinuousLinearEquiv.symm_apply_apply] using
@@ -391,10 +386,10 @@ private lemma gradientCoeff_hasFDerivAt
         (coord.symm : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] E)) =
       c • proj := by
     ext v
-    simp [proj, coordProj]
+    simp [proj]
   convert hproj using 1
   · ext w
-    simp [Function.comp_def, gradientCoordinates, proj, coordProj, coord]
+    simp [Function.comp_def, gradientCoordinates, proj, coord]
   · rw [hderiv]
 
 private lemma frameMatrix_coord_contDiffAt
@@ -465,7 +460,7 @@ private lemma normalCoordinatesAux_hasFDerivAt
   have hcoeff (j : Fin (Module.finrank ℝ E)) : HasFDerivAt
       (fun w : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         gradChartCoeffOnE (I := I) g p f j (coord.symm w))
-      (c • coordProj (E := E) j) w₀ := by
+      (c • (PiLp.proj (p := 2) (β := fun _ : Fin (Module.finrank ℝ E) => ℝ) (𝕜 := ℝ) j)) w₀ := by
     simpa only [w₀, y₀, coord] using gradientCoeff_hasFDerivAt
       (I := I) g f p hcrit hhess j
   have hMdiff (i j : Fin (Module.finrank ℝ E)) : DifferentiableAt ℝ
@@ -476,7 +471,7 @@ private lemma normalCoordinatesAux_hasFDerivAt
       (fun w : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         gradChartCoeffOnE (I := I) g p f j (coord.symm w) *
           frameMatrix (I := I) g p (coord.symm w) i j)
-      (M₀ i j • (c • coordProj (E := E) j)) w₀ := by
+      (M₀ i j • (c • (PiLp.proj (p := 2) (β := fun _ : Fin (Module.finrank ℝ E) => ℝ) (𝕜 := ℝ) j))) w₀ := by
     have hp := (hcoeff j).mul (hMdiff i j).hasFDerivAt
     have hz : gradChartCoeffOnE (I := I) g p f j (coord.symm w₀) = 0 := by
       simpa only [w₀, y₀, coord, ContinuousLinearEquiv.symm_apply_apply] using
@@ -488,7 +483,7 @@ private lemma normalCoordinatesAux_hasFDerivAt
       (fun w : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         ∑ j, gradChartCoeffOnE (I := I) g p f j (coord.symm w) *
           frameMatrix (I := I) g p (coord.symm w) i j)
-      (∑ j, M₀ i j • (c • coordProj (E := E) j)) w₀ :=
+      (∑ j, M₀ i j • (c • (PiLp.proj (p := 2) (β := fun _ : Fin (Module.finrank ℝ E) => ℝ) (𝕜 := ℝ) j))) w₀ :=
     by
       have h := HasFDerivAt.sum (u := Finset.univ) fun j _ => hprod i j
       convert h using 1
@@ -499,17 +494,17 @@ private lemma normalCoordinatesAux_hasFDerivAt
         fun i => ∑ j, gradChartCoeffOnE (I := I) g p f j (coord.symm w) *
           frameMatrix (I := I) g p (coord.symm w) i j)
       (ContinuousLinearMap.pi fun i =>
-        ∑ j, M₀ i j • (c • coordProj (E := E) j)) w₀ :=
+        ∑ j, M₀ i j • (c • (PiLp.proj (p := 2) (β := fun _ : Fin (Module.finrank ℝ E) => ℝ) (𝕜 := ℝ) j))) w₀ :=
     hasFDerivAt_pi.2 fun i => hsum i
   have hder : (((PiLp.continuousLinearEquiv 2 ℝ
         (fun _ : Fin (Module.finrank ℝ E) => ℝ)).symm :
           (Fin (Module.finrank ℝ E) → ℝ) →L[ℝ]
             EuclideanSpace ℝ (Fin (Module.finrank ℝ E))).comp
       (ContinuousLinearMap.pi fun i =>
-        ∑ j, M₀ i j • (c • coordProj (E := E) j))) =
+        ∑ j, M₀ i j • (c • (PiLp.proj (p := 2) (β := fun _ : Fin (Module.finrank ℝ E) => ℝ) (𝕜 := ℝ) j)))) =
       c • matrixToEuclideanCLM (E := E) M₀ := by
     ext v i
-    simp [matrixToEuclideanCLM_apply, coordProj, Finset.mul_sum,
+    simp [matrixToEuclideanCLM_apply, PiLp.proj_apply, Finset.mul_sum,
       mul_assoc, mul_comm]
   have hcomp := (PiLp.continuousLinearEquiv 2 ℝ
     (fun _ : Fin (Module.finrank ℝ E) => ℝ)).symm.hasFDerivAt.comp w₀ hpi
