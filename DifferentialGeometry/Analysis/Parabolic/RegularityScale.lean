@@ -51,7 +51,7 @@ def timeResponse
     (C * ‖f‖₊) (hC f)
 
 omit [CompleteSpace W] in
-private theorem timeResponse_ae
+theorem timeResponse_ae
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ f, ∀ᵐ t ∂timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (f : X) :
@@ -59,7 +59,7 @@ private theorem timeResponse_ae
   timeOpL2_apply_ae _ _ _ _ _ _
 
 omit [CompleteSpace W] in
-private theorem timeResponse_sub
+theorem timeResponse_sub
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ f, ∀ᵐ t ∂timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (f f' : X) :
@@ -76,7 +76,7 @@ private theorem timeResponse_sub
     map_sub J, map_sub]
 
 omit [CompleteSpace W] in
-private theorem timeResponse_norm_le
+theorem timeResponse_norm_le
     (L : X →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (C : ℝ≥0) (hC : ∀ f, ∀ᵐ t ∂timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
     (A : ℝ → Y →L[ℝ] W) (hA : MemLp A 2 (timeMeasure T)) (f : X) :
@@ -87,7 +87,7 @@ private theorem timeResponse_norm_le
   simp only [NNReal.coe_mul, coe_nnnorm]
   ring
 
-private theorem exists_fixed_timeResponse
+theorem exists_fixed_timeResponse
     (L : timeL2 W T →L[ℝ] timeL2 Z T) (J : Z →L[ℝ] Y)
     (B C : ℝ≥0) (hL : ‖L‖ ≤ B)
     (hC : ∀ f, ∀ᵐ t ∂timeMeasure T, ‖J (L f t)‖ ≤ (C : ℝ) * ‖f‖)
@@ -264,10 +264,3 @@ theorem exists_unique_lift_of_affine_equation
 end
 
 end DifferentialGeometry.Analysis.Parabolic
-
-namespace DifferentialGeometry.Analysis.Parabolic.ParabolicScale
-
-export DifferentialGeometry.Analysis.Parabolic
-  (timeResponse timeResponse_ae timeResponse_sub timeResponse_norm_le exists_fixed_timeResponse)
-
-end DifferentialGeometry.Analysis.Parabolic.ParabolicScale
