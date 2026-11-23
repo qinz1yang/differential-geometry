@@ -44,12 +44,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local instance instTopologicalSpaceMovingMassTrace : TopologicalSpace
     (TotalSpace (EuclideanSpace ℝ (Fin n)) (TangentSpace (MovingMassTrace.I_half n) : M → Type _)) :=
   inferInstance
-local instance instNormedSpaceMovingMassTrace : NormedSpace ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
-private local instance : Module.Finite ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
-local instance instFiniteDimensionalMovingMassTrace : FiniteDimensional ℝ (EuclideanSpace ℝ (Fin n)) := inferInstance
 
-local instance instTopologicalSpaceLpMovingMassTrace (μ : Measure M) : TopologicalSpace (Lp ℝ 2 μ) := inferInstance
-private local instance (μ : Measure M) : NormedAddCommGroup (Lp ℝ 2 μ) := inferInstance
 local instance (q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M) :
     NormedAddCommGroup (H1ComplDirichlet q) := inferInstance
 local instance (q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M) :
@@ -58,8 +53,6 @@ local instance (q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M) :
     InnerProductSpace ℝ (H1ComplDirichlet q) := inferInstance
 private local instance (q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M) :
     SeminormedAddCommGroup (SmoothScalarDirichlet q) := inferInstance
-private local instance : T2Space ℝ := inferInstance
-private local instance : NormedSpace ℝ (ℝ × EuclideanSpace ℝ (Fin n)) := inferInstance
 
 private theorem continuousOn_norm_sq_smoothScalarDirichlet_family
     (q : SmoothRiemannianMetric (MovingMassTrace.I_half n) M)
