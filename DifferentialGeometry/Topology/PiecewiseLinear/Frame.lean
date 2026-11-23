@@ -5,11 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
-public import Mathlib.Logic.Relation
-public import DifferentialGeometry.Topology.PiecewiseLinear.SpineInclusionFundamentalGroup
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
-public import DifferentialGeometry.Topology.FundamentalGroup.Carrying
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame.Defs
 
 @[expose] public section
 
@@ -18,100 +14,6 @@ open Set Topology
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u v
-
-section Annulus
-
-variable {M : Type*} [TopologicalSpace M]
-
-def IsAnnulusOn (A A₀ A₁ : Set M) : Prop :=
-  ∃ φ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Set.Icc (0 : ℝ) 1) ≃ₜ A,
-    A₀ = Subtype.val '' (φ '' {p | (p.2 : ℝ) = 0}) ∧
-    A₁ = Subtype.val '' (φ '' {p | (p.2 : ℝ) = 1})
-
-theorem isAnnulusOn_univ_prod :
-    IsAnnulusOn
-        (univ : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Set.Icc (0 : ℝ) 1))
-        {p | (p.2 : ℝ) = 0} {p | (p.2 : ℝ) = 1} ∧
-      Disjoint
-        {p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Set.Icc (0 : ℝ) 1 |
-          (p.2 : ℝ) = 0}
-        {p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Set.Icc (0 : ℝ) 1 |
-          (p.2 : ℝ) = 1} := by
-  have key : ∀ S : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Set.Icc (0 : ℝ) 1),
-      Subtype.val '' ((Homeomorph.Set.univ
-        (Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 × Set.Icc (0 : ℝ) 1)).symm '' S) = S := by
-    intro S
-    refine Subset.antisymm ?_ ?_
-    · rintro _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩
-      exact hz
-    · exact fun x hx => ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-  refine ⟨⟨(Homeomorph.Set.univ _).symm, (key _).symm, (key _).symm⟩,
-    Set.disjoint_left.mpr fun p hp hp' => ?_⟩
-  exact absurd (hp.symm.trans hp') zero_ne_one
-
-theorem IsAnnulusOn.first_subset {A A₀ A₁ : Set M} (h : IsAnnulusOn A A₀ A₁) : A₀ ⊆ A := by
-  obtain ⟨φ, h₀, -⟩ := h
-  rw [h₀]
-  rintro _ ⟨z, -, rfl⟩
-  exact z.2
-
-theorem IsAnnulusOn.second_subset {A A₀ A₁ : Set M} (h : IsAnnulusOn A A₀ A₁) : A₁ ⊆ A := by
-  obtain ⟨φ, -, h₁⟩ := h
-  rw [h₁]
-  rintro _ ⟨z, -, rfl⟩
-  exact z.2
-
-end Annulus
-
-inductive Label (Vx Tt Ed Fc Pa Ar Eg Mk : Type v) : Type v
-  | vertexBall (v : Vx)
-  | tetraBall (t : Tt)
-  | splitDisk (e : Ed)
-  | faceDisk (s : Fc)
-  | patch (x : Pa)
-  | faceArc (a : Ar)
-  | edgeArc (i : Eg)
-  | markedPoint (p : Mk)
-
-def dim {Vx Tt Ed Fc Pa Ar Eg Mk : Type v} :
-    Label Vx Tt Ed Fc Pa Ar Eg Mk → ℕ
-  | .vertexBall _ => 3
-  | .tetraBall _ => 3
-  | .splitDisk _ => 2
-  | .faceDisk _ => 2
-  | .patch _ => 2
-  | .faceArc _ => 1
-  | .edgeArc _ => 1
-  | .markedPoint _ => 0
-
-def labelCarrier {M : Type*} {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
-    (cV : Vx → Set M) (cT : Tt → Set M) (cE : Ed → Set M) (cF : Fc → Set M)
-    (cP : Pa → Set M) (cA : Ar → Set M) (cG : Eg → Set M) (cM : Mk → Set M) :
-    Label Vx Tt Ed Fc Pa Ar Eg Mk → Set M
-  | .vertexBall v => cV v
-  | .tetraBall t => cT t
-  | .splitDisk e => cE e
-  | .faceDisk s => cF s
-  | .patch x => cP x
-  | .faceArc a => cA a
-  | .edgeArc i => cG i
-  | .markedPoint p => cM p
-
-def faceCellsInCarrier {Λ : Type*} {M : Type*} (c : Λ → Set M) (l : Λ) : Set Λ :=
-  {m | c m ⊆ c l}
-
-theorem dim_eq_three {Vx Tt Ed Fc Pa Ar Eg Mk : Type v}
-    {l : Label Vx Tt Ed Fc Pa Ar Eg Mk} (hl : dim l = 3) :
-    (∃ v, l = .vertexBall v) ∨ ∃ t, l = .tetraBall t := by
-  cases l with
-  | vertexBall v => exact Or.inl ⟨v, rfl⟩
-  | tetraBall t => exact Or.inr ⟨t, rfl⟩
-  | splitDisk e => simp [dim] at hl
-  | faceDisk s => simp [dim] at hl
-  | patch x => simp [dim] at hl
-  | faceArc a => simp [dim] at hl
-  | edgeArc i => simp [dim] at hl
-  | markedPoint p => simp [dim] at hl
 
 section Generator
 
@@ -272,78 +174,6 @@ theorem mem_interior_image_of_notMem_image_boundary {S B : Set M₁} (hS : IsPLC
   exact ⟨x, ⟨hx, fun hb => hpB ⟨x, hb, rfl⟩⟩, rfl⟩
 
 end CellInterior
-
-section Triangulation
-
-variable {Ea : Type*} [NormedAddCommGroup Ea] [NormedSpace ℝ Ea] {X : Type*} [TopologicalSpace X]
-  [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X] {U : Set X}
-
-def simplexBody (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (t : Finset Ea) : Set X :=
-  𝒦.map '' convexHull ℝ (t : Set Ea)
-
-def simplexRim (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (t : Finset Ea) : Set X :=
-  ⋃ s ∈ {s : Finset Ea | s ⊂ t}, simplexBody 𝒦 s
-
-def graphSkeletonSpace (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) : Set X :=
-  ⋃ t ∈ {t : Finset Ea | t ∈ 𝒦.complex.faces ∧ t.card ≤ 2}, simplexBody 𝒦 t
-
-def CarrierSupport (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (t : Finset Ea) : Set X :=
-  ⋃ w ∈ (t : Set Ea), ⋃ s ∈ {s : Finset Ea | s ∈ 𝒦.complex.faces ∧ w ∈ s}, simplexBody 𝒦 s
-
-def Incident (s t : Finset Ea) : Prop := (s : Set Ea) ⊆ convexHull ℝ (t : Set Ea)
-
-abbrev SimplexIndex (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (k : ℕ) :=
-  {t : Finset Ea // t ∈ 𝒦.complex.faces ∧ t.card = k}
-
-abbrev GraphIndex (𝒦 : LocallyFinitePLPieceIn Ea 3 X U) (Γ : Set X) (k : ℕ) :=
-  {t : Finset Ea // t ∈ 𝒦.complex.faces ∧ t.card = k ∧ simplexBody 𝒦 t ⊆ Γ}
-
-abbrev VertexIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  GraphIndex 𝒦' (graphSkeletonSpace 𝒦) 1
-
-abbrev EdgeIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  GraphIndex 𝒦' (graphSkeletonSpace 𝒦) 2
-
-abbrev PatchIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  {p : SimplexIndex 𝒦 4 × VertexIndex 𝒦 𝒦' //
-    Incident p.2.1 p.1.1}
-
-abbrev ArcIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  {p : SimplexIndex 𝒦 3 × VertexIndex 𝒦 𝒦' //
-    Incident p.2.1 p.1.1}
-
-abbrev EdgeArcIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  {p : SimplexIndex 𝒦 4 × EdgeIndex 𝒦 𝒦' //
-    Incident p.2.1 p.1.1}
-
-abbrev MarkIndex (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  {p : SimplexIndex 𝒦 3 × EdgeIndex 𝒦 𝒦' //
-    Incident p.2.1 p.1.1}
-
-abbrev CutLabelOf (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U) :=
-  Label (VertexIndex 𝒦 𝒦') (SimplexIndex 𝒦 4)
-    (EdgeIndex 𝒦 𝒦') (SimplexIndex 𝒦 3) (PatchIndex 𝒦 𝒦')
-    (ArcIndex 𝒦 𝒦') (EdgeArcIndex 𝒦 𝒦') (MarkIndex 𝒦 𝒦')
-
-def CutStep {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U} :
-    CutLabelOf 𝒦 𝒦' → CutLabelOf 𝒦 𝒦' → Prop
-  | .splitDisk e, .vertexBall w => w.1 ⊆ e.1
-  | .patch x, .vertexBall w => x.1.2 = w
-  | .faceDisk s, .tetraBall t => Incident s.1 t.1
-  | .patch x, .tetraBall t => x.1.1 = t
-  | .edgeArc i, .splitDisk e => i.1.2 = e
-  | .faceArc a, .faceDisk s => a.1.1 = s
-  | .faceArc a, .patch x => a.1.2 = x.1.2 ∧ Incident a.1.1.1 x.1.1.1
-  | .edgeArc i, .patch x => i.1.1 = x.1.1 ∧ x.1.2.1 ⊆ i.1.2.1
-  | .markedPoint p, .faceArc a => p.1.1 = a.1.1 ∧ a.1.2.1 ⊆ p.1.2.1
-  | .markedPoint p, .edgeArc i => p.1.2 = i.1.2 ∧ Incident p.1.1.1 i.1.1.1
-  | _, _ => False
-
-def CutLe {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 X U} :
-    CutLabelOf 𝒦 𝒦' → CutLabelOf 𝒦 𝒦' → Prop :=
-  Relation.ReflTransGen CutStep
-
-end Triangulation
 
 section Frames
 
@@ -657,11 +487,6 @@ def OuterTorus {U : Set M₁} (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U) 
     B = h '' simplexRim 𝒦 s.1 →
     ¬ D ⊆ ⋃ (w : VertexIndex 𝒦 𝒦') (_ : Incident w.1 s.1), Q w
 
-def cellThickening {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
-    (h : M₁ → M₂) (Cp : VertexIndex 𝒦 𝒦' → Set M₁)
-    (ε : VertexIndex 𝒦 𝒦' → ℝ) (w : VertexIndex 𝒦 𝒦') : Set M₂ :=
-  ⋃ x ∈ Cp w, Metric.ball (h x) (ε w)
-
 def VertexPreparation (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
     (h : M₁ → M₂) (src : CutLabelOf 𝒦 𝒦' → Set M₁)
     (Q : VertexIndex 𝒦 𝒦' → Set M₂)
@@ -746,6 +571,129 @@ def VertexPreparation (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M
         cellThickening h Cp ε (ends e).2)
       (cellThickening h Cp ε (ends d).1 ∩
         cellThickening h Cp ε (ends d).2)
+
+omit [FiniteDimensional ℝ Ea] in
+theorem vertexPreparation_iff_data {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ} :
+    VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε ↔
+      VertexCellData Cp CpBd Cc CcBd Kcore h src Q ∧
+      EdgeCollarData Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ src ends ∧
+      BandAnnulusData Cp CpBd Sn Tn Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ends ∧
+      DistanceMargins Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc₀ Bc₁ ε h Q ends := by
+  constructor
+  · intro hprep
+    obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9, c10,
+      c11, c12, c13, c14, c15, c16, c17, c18, c19, c20,
+      c21, c22, c23, c24, c25, c26, c27, c28, c29, c30,
+      c31, c32, c33, c34, c35, c36, c37, c38, c39, c40,
+      c41, c42, c43, c44, c45⟩ := hprep
+    exact ⟨⟨c2, c3, c4, c5, c6, c7, c8, c39, c40⟩,
+      ⟨c9, c10, c11, c12, c13, c14, c15, c21, c23, c44⟩,
+      ⟨c16, c17, c18, c19, c20, c22⟩,
+      ⟨c1, c24, c25, c26, c27, c28, c29, c30, c31, c32,
+        c33, c34, c35, c36, c37, c38, c41, c42, c43, c45⟩⟩
+  · rintro ⟨hV, hE, hB, hM⟩
+    obtain ⟨v1, v2, v3, v4, v5, v6, v7, v8, v9⟩ := hV
+    obtain ⟨e1, e2, e3, e4, e5, e6, e7, e8, e9, e10⟩ := hE
+    obtain ⟨b1, b2, b3, b4, b5, b6⟩ := hB
+    obtain ⟨m1, m2, m3, m4, m5, m6, m7, m8, m9, m10,
+      m11, m12, m13, m14, m15, m16, m17, m18, m19, m20⟩ := hM
+    exact ⟨m1, v1, v2, v3, v4, v5, v6, v7,
+      e1, e2, e3, e4, e5, e6, e7,
+      b1, b2, b3, b4, b5, e8,
+      b6, e9, m2, m3, m4, m5, m6, m7, m8, m9, m10,
+      m11, m12, m13, m14, m15, m16,
+      v8, v9, m17, m18, m19, e10, m20⟩
+
+omit [FiniteDimensional ℝ Ea] in
+theorem vertexPreparation_of_data {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ}
+    (hV : VertexCellData Cp CpBd Cc CcBd Kcore h src Q)
+    (hE : EdgeCollarData Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ src ends)
+    (hB : BandAnnulusData Cp CpBd Sn Tn Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ends)
+    (hM : DistanceMargins Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc₀ Bc₁ ε h Q ends) :
+    VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε :=
+  vertexPreparation_iff_data.mpr ⟨hV, hE, hB, hM⟩
+
+namespace VertexCellData
+
+omit [FiniteDimensional ℝ Ea] in
+theorem ofVertexPreparation {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ}
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε) :
+    VertexCellData Cp CpBd Cc CcBd Kcore h src Q :=
+  (vertexPreparation_iff_data.mp hprep).1
+
+end VertexCellData
+
+namespace EdgeCollarData
+
+omit [FiniteDimensional ℝ Ea] in
+theorem ofVertexPreparation {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ}
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε) :
+    EdgeCollarData Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ src ends :=
+  (vertexPreparation_iff_data.mp hprep).2.1
+
+end EdgeCollarData
+
+namespace BandAnnulusData
+
+omit [FiniteDimensional ℝ Ea] in
+theorem ofVertexPreparation {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ}
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε) :
+    BandAnnulusData Cp CpBd Sn Tn Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ends :=
+  (vertexPreparation_iff_data.mp hprep).2.2.1
+
+end BandAnnulusData
+
+namespace DistanceMargins
+
+omit [FiniteDimensional ℝ Ea] in
+theorem ofVertexPreparation {U : Set M₁} {𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U}
+    {h : M₁ → M₂} {src : CutLabelOf 𝒦 𝒦' → Set M₁}
+    {Q : VertexIndex 𝒦 𝒦' → Set M₂}
+    {ends : EdgeIndex 𝒦 𝒦' → VertexIndex 𝒦 𝒦' × VertexIndex 𝒦 𝒦'}
+    {Cp CpBd Cc CcBd Kcore : VertexIndex 𝒦 𝒦' → Set M₁}
+    {Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ : EdgeIndex 𝒦 𝒦' → Set M₁}
+    {ε : VertexIndex 𝒦 𝒦' → ℝ}
+    (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁
+      Bc Bc₀ Bc₁ ε) :
+    DistanceMargins Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁ Bb Bb₀ Bb₁ Bc₀ Bc₁ ε h Q ends :=
+  (vertexPreparation_iff_data.mp hprep).2.2.2
+
+end DistanceMargins
 
 def PiercingConditions (U : Set M₁) (𝒦 𝒦' : LocallyFinitePLPieceIn Ea 3 M₁ U)
     (h : M₁ → M₂) (Q : VertexIndex 𝒦 𝒦' → Set M₂)

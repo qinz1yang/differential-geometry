@@ -25445,6 +25445,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSheetPermut
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSquareWitness
 public import DifferentialGeometry.Topology.PiecewiseLinear.Frame
+public import DifferentialGeometry.Topology.PiecewiseLinear.Frame.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeCellSlab
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeDiskCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeFaceArc
