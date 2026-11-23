@@ -16424,7 +16424,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Cuto
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordRecenter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutoffRecordSplicingPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylinderBackwardConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylinderReset
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylindricalCoreCapping
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CylindricalResetConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DeepContinuation
