@@ -2961,11 +2961,8 @@ public import DifferentialGeometry.Analysis.ODE.Regularity.ScalarJetContinuity
 public import DifferentialGeometry.Analysis.ODE.Regularity.SecondOrderBootstrap
 public import DifferentialGeometry.Analysis.ODE.Regularity.VariationalConvergence
 public import DifferentialGeometry.Analysis.ODE.Riccati
-public import DifferentialGeometry.Analysis.ODE.RiccatiBlowup
-public import DifferentialGeometry.Analysis.ODE.RiccatiCeiling
 public import DifferentialGeometry.Analysis.ODE.RiccatiChaining
 public import DifferentialGeometry.Analysis.ODE.RiccatiComparison
-public import DifferentialGeometry.Analysis.ODE.RiccatiModel
 public import DifferentialGeometry.Analysis.ODE.SaddleBandCurve
 public import DifferentialGeometry.Analysis.ODE.ScalarComparison
 public import DifferentialGeometry.Analysis.ODE.ScalarJacobiComparison
