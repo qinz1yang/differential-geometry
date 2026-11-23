@@ -22,24 +22,21 @@ private abbrev SphericalTransitionBridge.E3 := EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-def ballHomeo : Topology.Manifold.ThreeBall ≃ₜ DifferentialGeometry.Topology.ClosedCell 3 :=
-  (closedCellBallHomeo 3).symm
-
 @[reducible] def threeBallChartedSpace : ChartedSpace (EuclideanHalfSpace 3) Topology.Manifold.ThreeBall :=
-  chartedSpaceOfHomeomorph ballHomeo
+  chartedSpaceOfHomeomorph SphericalCapping.ballHomeomorph
 
 attribute [local instance] threeBallChartedSpace
 
 theorem threeBall_isManifold : IsManifold (𝓡∂ 3) ∞ Topology.Manifold.ThreeBall :=
-  isManifoldOfHomeomorph (𝓡∂ 3) ballHomeo
+  isManifoldOfHomeomorph (𝓡∂ 3) SphericalCapping.ballHomeomorph
 
 attribute [local instance] threeBall_isManifold
 
 def threeBallDiffeomorph :
     DifferentialGeometry.Topology.ClosedCell 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ Topology.Manifold.ThreeBall where
-  toEquiv := ballHomeo.symm.toEquiv
-  contMDiff_toFun := contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph ballHomeo (𝓡∂ 3) ∞
-  contMDiff_invFun := contMDiff_homeomorph_of_chartedSpaceOfHomeomorph ballHomeo (𝓡∂ 3) ∞
+  toEquiv := SphericalCapping.ballHomeomorph.symm.toEquiv
+  contMDiff_toFun := contMDiff_homeomorph_symm_of_chartedSpaceOfHomeomorph SphericalCapping.ballHomeomorph (𝓡∂ 3) ∞
+  contMDiff_invFun := contMDiff_homeomorph_of_chartedSpaceOfHomeomorph SphericalCapping.ballHomeomorph (𝓡∂ 3) ∞
 
 theorem threeBallDiffeomorph_apply_val (x : DifferentialGeometry.Topology.ClosedCell 3) :
     (threeBallDiffeomorph x).1 = x.1 := rfl
