@@ -196,7 +196,10 @@ theorem chartCovModelRevUnif_iter (g : SmoothRiemannianMetric I M) (c : M) {K : 
         rw [iteratedFDerivWithin_of_isOpen i hV hyV]
         exact hΓ i hi' y hy
       have hFi := (hCf (k - i) W hW hKW T hT y hy).trans
-        (mul_le_mul_of_nonneg_left (sum_mono G hG (show j + (k - i) + 1 ≤ j + 1 + k + 1 by omega))
+        (mul_le_mul_of_nonneg_left
+          (Finset.sum_le_sum_of_subset_of_nonneg
+            (Finset.range_mono (show j + (k - i) + 1 ≤ j + 1 + k + 1 by omega))
+            (fun i _ _ => hG i))
           (hCf0 _))
       rw [← iteratedFDerivWithin_of_isOpen (k - i) hV hyV] at hFi
       have hc : (0 : ℝ) ≤ k.choose i := Nat.cast_nonneg _

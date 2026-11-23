@@ -134,11 +134,6 @@ theorem sum_shift_le (N : ℕ → ℝ) (hN : ∀ n, 0 ≤ N n) (j k : ℕ) :
   rw [this]
   exact le_add_of_nonneg_right (hN _)
 
-omit [FiniteDimensional ℝ E] in
-theorem sum_mono (N : ℕ → ℝ) (hN : ∀ n, 0 ≤ N n) {a b : ℕ} (h : a ≤ b) :
-    ∑ i ∈ Finset.range a, N i ≤ ∑ i ∈ Finset.range b, N i :=
-  Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono h) (fun i _ _ => hN i)
-
 theorem chartCovModel_within (g : SmoothRiemannianMetric I M) (c : M) {W : Set M}
     (hW : IsOpen W) {K : Set E} (hK : IsCompact K)
     (hKW : K ⊆ (extChartAt I c).target ∩ (extChartAt I c).symm ⁻¹' W) (s k : ℕ) :
@@ -172,7 +167,7 @@ theorem chartCovModel_within (g : SmoothRiemannianMetric I M) (c : M) {W : Set M
       (iteratedMetricCovariantDerivative g s T n) y‖ with hNdef
     have hN : ∀ n, 0 ≤ N n := fun n => norm_nonneg _
     have hS : ∑ i ∈ Finset.range (k + 1), N (j + i) ≤ ∑ i ∈ Finset.range (k + 1 + 1), N (j + i) :=
-      sum_mono (fun i => N (j + i)) (fun i => hN _) (by omega)
+      Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega)) (fun i _ _ => hN _)
     have hS0 : 0 ≤ ∑ i ∈ Finset.range (k + 1), N (j + i) :=
       Finset.sum_nonneg (fun i _ => hN _)
     rcases Nat.lt_or_ge k' (k + 1) with hlt | hge
@@ -307,7 +302,10 @@ theorem chartCovModelRev_within (g : SmoothRiemannianMetric I M) (c : M) {W : Se
         rw [iteratedFDerivWithin_of_isOpen i hV (hKW hy)]
         exact hΓ i hi' y hy
       have hFi := (hCf (k - i) T hT y hy).trans
-        (mul_le_mul_of_nonneg_left (sum_mono G hG (show j + (k - i) + 1 ≤ j + 1 + k + 1 by omega))
+        (mul_le_mul_of_nonneg_left
+          (Finset.sum_le_sum_of_subset_of_nonneg
+            (Finset.range_mono (show j + (k - i) + 1 ≤ j + 1 + k + 1 by omega))
+            (fun i _ _ => hG i))
           (hCf0 _))
       have hc : (0 : ℝ) ≤ k.choose i := by positivity
       calc (k.choose i : ℝ) * _ * _ ≤ (k.choose i : ℝ) * MΓ * (Cf (k - i) * S) := by gcongr
