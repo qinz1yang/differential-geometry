@@ -33,18 +33,6 @@ variable [∀ k, SigmaCompactSpace (A k)] [∀ k, T2Space (A k)]
 open Bundle
 
 omit [FiniteDimensional ℝ E] in
-private theorem mfd_comp_id
-    {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H M₁]
-    {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H M₂]
-    {f : M₁ → M₂} {g' : M₂ → M₁} {x : M₁}
-    (hfg : g' ∘ f =ᶠ[nhds x] id)
-    (hg : MDifferentiableAt I I g' (f x)) (hf : MDifferentiableAt I I f x) :
-    (mfderiv I I g' (f x)).comp (mfderiv I I f x)
-      = ContinuousLinearMap.id ℝ (TangentSpace I x) := by
-  rw [← mfderiv_comp x hg hf, hfg.mfderiv_eq]
-  exact mfderiv_id
-
-omit [FiniteDimensional ℝ E] in
 private theorem mfd_comp_id_app
     {M₁ : Type*} [TopologicalSpace M₁] [ChartedSpace H M₁]
     {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H M₂]
@@ -53,7 +41,11 @@ private theorem mfd_comp_id_app
     (hg : MDifferentiableAt I I g' (f x)) (hf : MDifferentiableAt I I f x)
     (v : TangentSpace I x) :
     mfderiv I I g' (f x) (mfderiv I I f x v) = v := by
-  have h := DFunLike.congr_fun (mfd_comp_id (I := I) hfg hg hf) v
+  have h := DFunLike.congr_fun
+    (show (mfderiv I I g' (f x)).comp (mfderiv I I f x)
+        = ContinuousLinearMap.id ℝ (TangentSpace I x) from by
+      rw [← mfderiv_comp x hg hf, hfg.mfderiv_eq]
+      exact mfderiv_id) v
   change mfderiv I I g' (f x) (mfderiv I I f x v) =
     ContinuousLinearMap.id ℝ (TangentSpace I x) v
   exact h
