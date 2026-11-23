@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersLabelled
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersProduct
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersRim
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersTube
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersWide
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointJunctions
 
