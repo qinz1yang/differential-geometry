@@ -79,9 +79,6 @@ def IsCrossing (k : Fin T.pairing.count) : Prop :=
 
 def crossingSurface : Set W.Carrier := ⋃ k, ⋃ (_ : T.IsCrossing S k), T.seamSurface k
 
-theorem isClosed_crossingSurface : IsClosed (T.crossingSurface S) :=
-  isClosed_iUnion_of_finite fun k => isClosed_iUnion_of_finite fun _ => T.isClosed_seamSurface k
-
 private theorem cutMap_mem_seamSurface_of_block (k : Fin T.pairing.count)
     {x : T.cutCarrier.Carrier} (hx : x ∈ T.pairing.gluing.block k) :
     T.cutMap x ∈ T.seamSurface k := by
@@ -132,7 +129,8 @@ theorem range_diff_crossingSurface_eq :
 theorem isOpen_range_diff_crossingSurface :
     IsOpen (Set.range (T.restrictMap S) \ T.crossingSurface S) := by
   rw [T.range_diff_crossingSurface_eq S]
-  exact ((T.isClosed_complImage S).union (T.isClosed_crossingSurface S)).isOpen_compl
+  exact ((T.isClosed_complImage S).union
+    (isClosed_iUnion_of_finite fun k => isClosed_iUnion_of_finite fun _ => T.isClosed_seamSurface k)).isOpen_compl
 
 private theorem snd_eq_zero_of_mem_seamSurface'' (k : Fin T.pairing.count) {p : Torus × ℝ}
     (hp : p ∈ signedCollarSource) (h : T.seam k p ∈ T.seamSurface k) : p.2 = 0 := by
@@ -613,10 +611,6 @@ def restrictExternal (hext : ∀ i, T.externalPiece i ∉ S) :
     exact (T.pairwise_disjoint_sideRegion fun e => h ((Fintype.equivFin _).symm.injective
       (T.restrictSide_eq_of_sideIndex_eq S _ _ e))).preimage _
 
-theorem seam_target_subset_interior_range (j : Fin (T.restrictPairing S).count) :
-    (T.seam (T.keptSeam S j).val).target ⊆ interior (Set.range (T.restrictMap S)) :=
-  interior_maximal (T.seam_target_subset_range_restrictMap S j) (T.seam _).open_target
-
 def restrictBasePoint (hext : ∀ i, T.externalPiece i ∉ S) (j : Fin (T.restrictPairing S).count) :
     (T.restrictCarrier S hext).Carrier :=
   ⟨_, T.seam_target_subset_range_restrictMap S j (T.seamTorus_mem_seamCollar _ 1)⟩
@@ -632,7 +626,8 @@ theorem restrictSeam_val (hext : ∀ i, T.externalPiece i ∉ S) (j : Fin (T.res
     {p : Torus × ℝ} (hp : p ∈ signedCollarSource) :
     (T.restrictSeam S hext j p).val = T.seam (T.keptSeam S j).val p :=
   ((T.restrictAtlas S hext).interiorPartialDiffeomorph (T.restrictBasePoint S hext j)).right_inv
-    (T.seam_target_subset_interior_range S j ((T.seam _).map_source' (T.mem_seam_source _ hp)))
+    ((interior_maximal (T.seam_target_subset_range_restrictMap S j) (T.seam _).open_target)
+      ((T.seam _).map_source' (T.mem_seam_source _ hp)))
 
 theorem restrictSeam_source (hext : ∀ i, T.externalPiece i ∉ S)
     (j : Fin (T.restrictPairing S).count) :
@@ -643,7 +638,8 @@ theorem restrictSeam_source (hext : ∀ i, T.externalPiece i ∉ S)
     exact T.seam_source _ ▸ hp.1
   · intro hp
     exact ⟨T.mem_seam_source _ hp,
-      T.seam_target_subset_interior_range S j ((T.seam _).map_source' (T.mem_seam_source _ hp))⟩
+      ((interior_maximal (T.seam_target_subset_range_restrictMap S j) (T.seam _).open_target)
+        ((T.seam _).map_source' (T.mem_seam_source _ hp)))⟩
 
 theorem restrictSeam_target_subset (hext : ∀ i, T.externalPiece i ∉ S)
     (j : Fin (T.restrictPairing S).count) :
@@ -655,14 +651,11 @@ def restrictInteriorImage (hext : ∀ i, T.externalPiece i ∉ S) :
   ⟨{y | y.val ∈ T.interiorImage},
     T.interiorImage.isOpen.preimage (T.contMDiff_restrictCarrier_val S hext).continuous⟩
 
-private theorem subInterior_val (x : (T.subCarrier S).interior) :
-    x.val.val ∈ T.cutCarrier.interior :=
-  (ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := T.cutCarrier.model)
-    (u := T.subPiece S) (x := x.val)).mp x.property
-
 theorem cutMap_mem_interiorImage (x : (T.subCarrier S).interior) :
     T.cutMap x.val.val ∈ T.interiorImage := by
-  have h := (T.interiorDiffeomorph ⟨x.val.val, T.subInterior_val S x⟩).property
+  have h := (T.interiorDiffeomorph ⟨x.val.val,
+      (ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := T.cutCarrier.model)
+        (u := T.subPiece S) (x := x.val)).mp x.property⟩).property
   rw [T.interior_map] at h
   exact h
 
@@ -699,7 +692,8 @@ def restrictInteriorDiffeomorph (hext : ∀ i, T.externalPiece i ∉ S) :
       (u := T.subPiece S) (x := ⟨_, T.interiorInv_mem S hext z⟩)).mpr
       (T.interiorDiffeomorph.symm ⟨z.val.val, z.property⟩).property⟩
   left_inv x := by
-    have e : T.interiorDiffeomorph ⟨x.val.val, T.subInterior_val S x⟩ =
+    have e : T.interiorDiffeomorph ⟨x.val.val, (ModelWithCorners.isInteriorPoint_iff_isInteriorPoint_val (I := T.cutCarrier.model)
+        (u := T.subPiece S) (x := x.val)).mp x.property⟩ =
         ⟨T.cutMap x.val.val, T.cutMap_mem_interiorImage S x⟩ :=
       Subtype.ext (T.interior_map _)
     have h : (T.interiorDiffeomorph.symm ⟨T.cutMap x.val.val,
