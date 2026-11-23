@@ -13688,7 +13688,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalTimeControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalTimeControlConditional
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialNeckExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialNeckScalarTimeConstant
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilingBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilings
