@@ -4,6 +4,7 @@ public import Mathlib.Topology.Order.MonotoneConvergence
 public import DifferentialGeometry.Analysis.Order.AntitoneLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedVolumeNormalization
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceMass.Defs
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
@@ -87,10 +88,6 @@ theorem normalizedShrinkerMass_backward_slice_eq_intrinsicReducedVolume
   rw [← ENNReal.ofReal_mul (Real.exp_nonneg _), ← Real.exp_add]
   congr 2
   ring
-
-def asymptoticReducedVolume {D : RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) : ℝ≥0∞ :=
-  ⨅ tau : Ioi (0 : ℝ), intrinsicReducedVolume S T p tau
 
 theorem intrinsicReducedVolume_tendsto_mul_atTop_of_antitone
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M)
