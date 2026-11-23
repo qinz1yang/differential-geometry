@@ -27128,8 +27128,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.AntipodalProjection
 public import DifferentialGeometry.Topology.ThreeManifold.AntipodalQuotientBall
 public import DifferentialGeometry.Topology.ThreeManifold.BallCapTrim
 public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingFamilyStraightening
-public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingIsotopy
-public import DifferentialGeometry.Topology.ThreeManifold.BallEmbeddingIsotopyObstruction
 public import DifferentialGeometry.Topology.ThreeManifold.BallSphereSides
 public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulus
 public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusGluing
