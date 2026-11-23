@@ -25473,7 +25473,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PositiveReferenceMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrescribedAnnularRegion
 public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusChart
-public import DifferentialGeometry.Topology.PiecewiseLinear.PrismAnnulusTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismDisk
