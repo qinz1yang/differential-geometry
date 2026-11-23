@@ -1,6 +1,36 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.BoundaryAttachmentIsotopy
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
+public import Mathlib.Analysis.Calculus.Rademacher
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Trace
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Module.Alternating.Curry
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.ODE.Basic
+public import Mathlib.Geometry.Manifold.DerivationBundle
+public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.SmoothApprox
+public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
+public import Mathlib.LinearAlgebra.Alternating.DomCoprod
+public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
+public import Mathlib.MeasureTheory.Function.ContinuousMapDense
+public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+public import Mathlib.MeasureTheory.SpecificCodomains.Pi
+public import Mathlib.RingTheory.Derivation.Lie
+public import Mathlib.Tactic
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SeamTransition
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Construction
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
 
@@ -16,7 +46,6 @@ open Set Function
 namespace DifferentialGeometry.Topology
 
 universe u v
-
 
 def boundaryAttachmentDiscrepancy (a a' : BoundaryAttachment) :
     Diffeomorph (𝓡 2) (𝓡 2) BoundaryAttachmentSphere BoundaryAttachmentSphere ∞ :=
