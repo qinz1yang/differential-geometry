@@ -63,7 +63,7 @@ theorem strongCanonicalWitnesses_of_supply (Hp : AnalyticSurgeryProfile F δ) (h
             IsSolutionOn S ∧ S.base.metric s.time = s.metric.restrictOpen U ∧
             Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time) := h
 
-theorem modelConstraints_of_profile (Hp : AnalyticSurgeryProfile F δ) (h : hprof Hp εProf.{u}) :
+theorem modelConstraints_of_profile (Hp : AnalyticSurgeryProfile F δ) (h : hasModelConstraints Hp εProf.{u}) :
     Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius := h
 
@@ -72,7 +72,7 @@ theorem epsilonBound_of_coneEpsilonSupply (Hp : AnalyticSurgeryProfile F δ) (h 
       min (Geometry.Neck.neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64) :=
   heps_of_coneEpsilon h
 
-theorem frontierCollarClause_of_fullSupply (Hp : AnalyticSurgeryProfile F δ) (h : RFCaFull Hp) :
+theorem frontierCollarClause_of_fullSupply (Hp : AnalyticSurgeryProfile F δ) (h : hasFrontierCollarFull Hp) :
     ∀ (s : RegularSlice F.observation) (pp : CutoffParameters),
       pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
       pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →

@@ -19,7 +19,7 @@ universe u
 
 def EnhancedSurgeryProfile.toFull {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (E : EnhancedSurgeryProfile F δ)
-    (h : RFCaFull E.toAnalyticSurgeryProfile) : EnhancedSurgeryProfileFull F δ :=
+    (h : hasFrontierCollarFull E.toAnalyticSurgeryProfile) : EnhancedSurgeryProfileFull F δ :=
   { toEnhancedSurgeryProfile := E
     frontier_collar_full := h }
 

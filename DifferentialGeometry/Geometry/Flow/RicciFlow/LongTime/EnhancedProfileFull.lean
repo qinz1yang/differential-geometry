@@ -81,7 +81,7 @@ section Profile
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-def RFCaFull (Hp : AnalyticSurgeryProfile F δ) : Prop :=
+def hasFrontierCollarFull (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   FrontierCollarSupplyFull F Hp.parameters
 
 def StrongCanonical (Hp : AnalyticSurgeryProfile F δ) : Prop :=
@@ -117,13 +117,13 @@ theorem capWindowClause (Hp : AnalyticSurgeryProfile F δ) : CapWindowClause Hp 
 def EnhancedFieldsFull (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) : Prop :=
   linkedWindows Hp ∧ profileTimeDerivativeSupply Hp Ctime ∧ profileCollarWindowSupply Hp ∧ profileConeEpsilonSupply Hp ∧ profileLateLinkedRecordsSupply Hp ∧ profileLargerBallCanonicalLateSupply Hp ∧
     profileStrongCanonicalSupply Hp ∧ CompatibleUpgradedCapRecords Hp ∧
-    hprof Hp εProf.{u} ∧ RFCaFull Hp
+    hasModelConstraints Hp εProf.{u} ∧ hasFrontierCollarFull Hp
 
 end Profile
 
 structure EnhancedSurgeryProfileFull {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) extends EnhancedSurgeryProfile F δ where
-  frontier_collar_full : RFCaFull toAnalyticSurgeryProfile
+  frontier_collar_full : hasFrontierCollarFull toAnalyticSurgeryProfile
 
 def hasEnhancedAdmissibilityFull {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=

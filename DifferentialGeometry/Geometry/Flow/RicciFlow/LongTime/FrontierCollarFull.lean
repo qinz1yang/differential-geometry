@@ -202,7 +202,7 @@ theorem frontierCollarSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 theorem rfcaFull {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ) :
-    RFCaFull Hp :=
+    hasFrontierCollarFull Hp :=
   frontierCollarSupplyFull F Hp.parameters
 
 theorem hasEnhancedAdmissibilityFull_of_enhanced {P : OrientedThreeStage.{u}}

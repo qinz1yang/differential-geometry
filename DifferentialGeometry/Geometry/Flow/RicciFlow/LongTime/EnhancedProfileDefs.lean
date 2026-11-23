@@ -343,16 +343,16 @@ def profileStrongCanonicalSupply (Hp : AnalyticSurgeryProfile F δ) : Prop :=
 def CompatibleUpgradedCapRecords (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   CompatibleCapsSupply F Hp.parameters Hp.records
 
-def hprof (Hp : AnalyticSurgeryProfile F δ) (ε₀ : ℝ) : Prop :=
+def hasModelConstraints (Hp : AnalyticSurgeryProfile F δ) (ε₀ : ℝ) : Prop :=
   ModelConstraintsSupply Hp.parameters ε₀
 
-def RFCa (Hp : AnalyticSurgeryProfile F δ) : Prop :=
+def hasFrontierCollar (Hp : AnalyticSurgeryProfile F δ) : Prop :=
   FrontierCollarSupply F Hp.parameters
 
 def EnhancedFields (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) : Prop :=
   linkedWindows Hp ∧ profileTimeDerivativeSupply Hp Ctime ∧ profileCollarWindowSupply Hp ∧ profileConeEpsilonSupply Hp ∧ profileLateLinkedRecordsSupply Hp ∧ profileLargerBallCanonicalLateSupply Hp ∧
     profileStrongCanonicalSupply Hp ∧ CompatibleUpgradedCapRecords Hp ∧
-    hprof Hp εProf.{u} ∧ RFCa Hp
+    hasModelConstraints Hp εProf.{u} ∧ hasFrontierCollar Hp
 
 end Wrappers
 
@@ -368,8 +368,8 @@ structure EnhancedSurgeryProfile {P : OrientedThreeStage.{u}} {g : P.Metric}
   larger_ball_canonical : profileLargerBallCanonicalLateSupply toAnalyticSurgeryProfile
   strong_canonical : profileStrongCanonicalSupply toAnalyticSurgeryProfile
   compatible_cap_records : CompatibleUpgradedCapRecords toAnalyticSurgeryProfile
-  model_constraints : hprof toAnalyticSurgeryProfile εProf.{u}
-  frontier_collar : RFCa toAnalyticSurgeryProfile
+  model_constraints : hasModelConstraints toAnalyticSurgeryProfile εProf.{u}
+  frontier_collar : hasFrontierCollar toAnalyticSurgeryProfile
 
 def hasEnhancedAdmissibility {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) : Prop :=

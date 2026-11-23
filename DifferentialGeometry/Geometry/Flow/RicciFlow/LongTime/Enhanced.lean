@@ -80,7 +80,7 @@ theorem exists_late_canonical_supplies_of_enhanced (h : hasEnhancedAdmissibility
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε) :
     ∃ Hp : AnalyticSurgeryProfile F δ,
       profileLateLinkedRecordsSupply Hp ∧ profileStrongCanonicalSupply Hp ∧ CompatibleUpgradedCapRecords Hp ∧
-      hprof Hp εProf.{u} ∧ RFCa Hp ∧
+      hasModelConstraints Hp εProf.{u} ∧ hasFrontierCollar Hp ∧
       (∀ n (i : Fin (F.tower.history n).eventCount)
         (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) (z : Topology.Manifold.ThreeBall),
         ((Hp.records n i).static b).neck.scale / 2 ≤
