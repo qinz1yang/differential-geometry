@@ -24,7 +24,7 @@ private theorem compactSpace_pushout {A D X P : TopCat.{u}} {f : A ⟶ D} {g : A
     continuous_sum_dom.mpr ⟨r.hom.continuous, b.hom.continuous⟩
   apply Function.Surjective.compactSpace hc
   intro p
-  rcases DifferentialGeometry.TopCat.Pushout.jointly_surjective h p with ⟨d, hd⟩ | ⟨x, hx⟩
+  rcases Types.eq_or_eq_of_isPushout (h.map (forget TopCat)) p with ⟨d, hd⟩ | ⟨x, hx⟩
   · exact ⟨Sum.inl d, hd⟩
   · exact ⟨Sum.inr x, hx⟩
 

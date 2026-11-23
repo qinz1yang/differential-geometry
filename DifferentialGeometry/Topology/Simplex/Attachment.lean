@@ -48,7 +48,7 @@ theorem inl_eq_barycenter_iff (d : coordinateSet ℝ I) :
 
 theorem inr_ne_barycenter (x : X) : b x ≠ r coordinateBarycenter := by
   intro hx
-  obtain ⟨a, ha, _⟩ := (DifferentialGeometry.TopCat.Pushout.inl_eq_inr_iff h Subtype.val_injective
+  obtain ⟨a, ha, _⟩ := (Types.pushoutCocone_inl_eq_inr_iff_of_isColimit (h.map (forget TopCat)).isColimit Subtype.val_injective
     coordinateBarycenter x).mp hx.symm
   exact boundary_ne_barycenter a.property ha
 
@@ -136,7 +136,7 @@ theorem isQuotientMap_neighborhoodQuotient : IsQuotientMap (neighborhoodQuotient
         exact hparts.2
     · exact fun hs ↦ hs.preimage (neighborhoodQuotient h).continuous
   · intro p
-    rcases DifferentialGeometry.TopCat.Pushout.jointly_surjective h p.val with ⟨d, hd⟩ | ⟨x, hx⟩
+    rcases Types.eq_or_eq_of_isPushout (h.map (forget TopCat)) p.val with ⟨d, hd⟩ | ⟨x, hx⟩
     · have hdc : d ∈ punctured I := by
         intro he
         exact p.property (hd.symm.trans (congrArg r he))
@@ -166,12 +166,12 @@ private theorem retractionOnSum_fiber (z z' : punctured I ⊕ X)
       rw [hd, he, retractionOnSum_boundary, retractionOnSum_boundary]
       exact haa'
   · obtain ⟨a, ha, hax⟩ :=
-      (DifferentialGeometry.TopCat.Pushout.inl_eq_inr_iff h Subtype.val_injective d.val y).mp he
+      (Types.pushoutCocone_inl_eq_inr_iff_of_isColimit (h.map (forget TopCat)).isColimit Subtype.val_injective d.val y).mp he
     have hd : d = boundaryInclusion a := Subtype.ext ha.symm
     rw [hd, retractionOnSum_boundary]
     exact hax
   · obtain ⟨a, ha, hax⟩ :=
-      (DifferentialGeometry.TopCat.Pushout.inl_eq_inr_iff h Subtype.val_injective e.val x).mp he.symm
+      (Types.pushoutCocone_inl_eq_inr_iff_of_isColimit (h.map (forget TopCat)).isColimit Subtype.val_injective e.val x).mp he.symm
     have he : e = boundaryInclusion a := Subtype.ext ha.symm
     rw [he, retractionOnSum_boundary]
     exact hax.symm
@@ -235,13 +235,15 @@ private theorem deformationOnSum_fiber (t : unitInterval) (z z' : punctured I �
       have he : e = boundaryInclusion a' := Subtype.ext ha'
       rw [hd, he, deformationOnSum_boundary, deformationOnSum_boundary, haa']
   · obtain ⟨a, ha, hax⟩ :=
-      (DifferentialGeometry.TopCat.Pushout.inl_eq_inr_iff h Subtype.val_injective d.val y).mp he
+      (Types.pushoutCocone_inl_eq_inr_iff_of_isColimit (h.map (forget TopCat)).isColimit Subtype.val_injective d.val y).mp he
     have hd : d = boundaryInclusion a := Subtype.ext ha.symm
+    change g a = y at hax
     rw [hd, deformationOnSum_boundary, hax]
     rfl
   · obtain ⟨a, ha, hax⟩ :=
-      (DifferentialGeometry.TopCat.Pushout.inl_eq_inr_iff h Subtype.val_injective e.val x).mp he.symm
+      (Types.pushoutCocone_inl_eq_inr_iff_of_isColimit (h.map (forget TopCat)).isColimit Subtype.val_injective e.val x).mp he.symm
     have he : e = boundaryInclusion a := Subtype.ext ha.symm
+    change g a = x at hax
     rw [he, deformationOnSum_boundary, hax]
     rfl
   · exact hz

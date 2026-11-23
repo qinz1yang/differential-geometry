@@ -25,11 +25,11 @@ theorem injective_of_cell_overlap (hD : Function.Injective (F ∘ r))
     have hg : g a = x := hX (by change F (b (g a)) = F (b x); rw [← hw]; exact he)
     exact hw.trans (congrArg b hg)
   intro p q hpq
-  rcases jointly_surjective h p with ⟨d, rfl⟩ | ⟨x, rfl⟩
-  · rcases jointly_surjective h q with ⟨e, rfl⟩ | ⟨y, rfl⟩
+  rcases Types.eq_or_eq_of_isPushout (h.map (forget TopCat)) p with ⟨d, rfl⟩ | ⟨x, rfl⟩
+  · rcases Types.eq_or_eq_of_isPushout (h.map (forget TopCat)) q with ⟨e, rfl⟩ | ⟨y, rfl⟩
     · exact congrArg r (hD hpq)
     · exact hcross d y hpq
-  · rcases jointly_surjective h q with ⟨e, rfl⟩ | ⟨y, rfl⟩
+  · rcases Types.eq_or_eq_of_isPushout (h.map (forget TopCat)) q with ⟨e, rfl⟩ | ⟨y, rfl⟩
     · exact (hcross e x hpq.symm).symm
     · exact congrArg b (hX hpq)
 

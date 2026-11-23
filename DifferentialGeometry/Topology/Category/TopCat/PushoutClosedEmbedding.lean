@@ -37,14 +37,6 @@ theorem isClosed_iff_preimages (s : Set P) :
     IsClosed s ↔ IsClosed (r ⁻¹' s) ∧ IsClosed (b ⁻¹' s) := by
   simpa only [← isOpen_compl_iff, Set.preimage_compl] using isOpen_iff_preimages h sᶜ
 
-theorem jointly_surjective (p : P) : (∃ d, r d = p) ∨ ∃ x, b x = p :=
-  Types.eq_or_eq_of_isPushout (h.map (forget TopCat)) p
-
-theorem inl_eq_inr_iff (hf : Function.Injective f) (d : D) (x : X) :
-    r d = b x ↔ ∃ a, f a = d ∧ g a = x :=
-  Types.pushoutCocone_inl_eq_inr_iff_of_isColimit
-    (h.map (forget TopCat)).isColimit hf d x
-
 theorem injective_inr (hf : Function.Injective f) : Function.Injective b :=
   Types.pushoutCocone_inr_injective_of_isColimit (h.map (forget TopCat)).isColimit hf
 
@@ -53,7 +45,8 @@ theorem preimage_inl_image_inr (hf : Function.Injective f) (s : Set X) :
   ext d
   constructor
   · rintro ⟨x, hx, hxd⟩
-    obtain ⟨a, ha, hax⟩ := (inl_eq_inr_iff h hf d x).mp hxd.symm
+    obtain ⟨a, ha, hax⟩ := (Types.pushoutCocone_inl_eq_inr_iff_of_isColimit
+      (h.map (forget TopCat)).isColimit hf d x).mp hxd.symm
     exact ⟨a, show g a ∈ s from hax.symm ▸ hx, ha⟩
   · rintro ⟨a, ha, rfl⟩
     exact ⟨g a, ha, (ConcreteCategory.congr_hom h.w a).symm⟩
@@ -106,7 +99,7 @@ theorem image_inl_compl (hf : Function.Injective f) :
   · rintro ⟨d, hd, rfl⟩ hp
     exact hd (by simpa [← preimage_inl_range_inr h hf] using hp)
   · intro hp
-    rcases jointly_surjective h p with ⟨d, rfl⟩ | ⟨x, hx⟩
+    rcases Types.eq_or_eq_of_isPushout (h.map (forget TopCat)) p with ⟨d, rfl⟩ | ⟨x, hx⟩
     · refine ⟨d, ?_, rfl⟩
       intro hd
       exact hp (by simpa [← preimage_inl_range_inr h hf] using hd)
@@ -137,7 +130,8 @@ theorem isOpenEmbedding_inlComplement (hf : IsClosedEmbedding f) :
   · have heq : b ⁻¹' (inlComplement (f := f) (r := r) '' s) = ∅ := by
       apply Set.eq_empty_iff_forall_notMem.mpr
       rintro x ⟨d, _, hdx⟩
-      obtain ⟨a, ha, _⟩ := (inl_eq_inr_iff h hf.injective d.val x).mp hdx
+      obtain ⟨a, ha, _⟩ := (Types.pushoutCocone_inl_eq_inr_iff_of_isColimit
+        (h.map (forget TopCat)).isColimit hf.injective d.val x).mp hdx
       exact d.property ⟨a, ha⟩
     rw [heq]
     exact isOpen_empty
@@ -159,7 +153,7 @@ theorem isQuotientMap_sumElim : IsQuotientMap (Sum.elim r b) := by
     rw [isOpen_sum_iff, isOpen_iff_preimages h]
     rfl
   · intro p
-    rcases jointly_surjective h p with ⟨d, hd⟩ | ⟨x, hx⟩
+    rcases Types.eq_or_eq_of_isPushout (h.map (forget TopCat)) p with ⟨d, hd⟩ | ⟨x, hx⟩
     · exact ⟨Sum.inl d, hd⟩
     · exact ⟨Sum.inr x, hx⟩
 
