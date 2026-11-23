@@ -4533,8 +4533,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartDerivativ
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartLp
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartSobolev
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakChartTest
-public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakEmbedding
-public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakEntropyApprox
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientClosed
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientLimit
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientMinimal
