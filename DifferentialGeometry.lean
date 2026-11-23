@@ -4106,7 +4106,6 @@ public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.BallHessian
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Laplacian
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.Ball
-public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.BallExtension
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.Basic
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Parabolic.JointSupport
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
@@ -4154,11 +4153,8 @@ public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Compactness
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Estimate
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Extension
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.HolderSpace
-public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Operator
-public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Regularity
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Transition
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Composition
-public import DifferentialGeometry.Analysis.Schauder.Parabolic.EvolvingMetric
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Compactness
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Convergence
 public import DifferentialGeometry.Analysis.Sequences.MonotoneRecurrence
