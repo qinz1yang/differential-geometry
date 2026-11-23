@@ -92,9 +92,6 @@ lemma ennreal_ofReal_mul_top_of_pos {C : ℝ} (hC : 0 < C) :
   exact (ENNReal.ofReal_pos.mpr hC).ne' h
 
 omit [IsManifold I ∞ M] in
-lemma ennreal_one_mul_eq (x : ℝ≥0∞) : ENNReal.ofReal 1 * x = x := by
-  rw [ENNReal.ofReal_one, one_mul]
-omit [IsManifold I ∞ M] in
 theorem wkpNormChartWithPartition_equiv_of_pou
     (k : ℕ) {p : ℝ≥0∞}
     (ρ₁ ρ₂ : SmoothPartitionOfUnity M I M Set.univ)
@@ -115,8 +112,8 @@ theorem wkpNormChartWithPartition_equiv_of_pou
   refine ⟨1, 1, one_pos, one_pos, fun u => ⟨?_, ?_, ?_⟩⟩
   · intro h_eq
     refine ⟨?_, ?_⟩
-    · rw [ennreal_one_mul_eq]; exact le_of_eq h_eq
-    · rw [ennreal_one_mul_eq]; exact le_of_eq h_eq.symm
+    · rw [ENNReal.ofReal_one, one_mul]; exact le_of_eq h_eq
+    · rw [ENNReal.ofReal_one, one_mul]; exact le_of_eq h_eq.symm
   · intro h_top
     rw [h_top, ennreal_ofReal_mul_top_of_pos one_pos]
     exact le_top
