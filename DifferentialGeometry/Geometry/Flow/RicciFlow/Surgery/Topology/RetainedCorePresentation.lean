@@ -274,13 +274,6 @@ private def twoPointTubeSystem : TubeSystem (PUnit.{1} ⊕ PUnit.{1}) where
   embedding := fun a => PEmpty.elim a
   disjoint := fun a => PEmpty.elim a
 
-private theorem twoPointTubeSystem_core : twoPointTubeSystem.core = Set.univ := by
-  apply Set.eq_univ_of_forall
-  intro x
-  simp only [TubeSystem.core, Set.mem_compl_iff, Set.mem_iUnion, not_exists]
-  intro a
-  exact PEmpty.elim a
-
 private def twoPointCapping : Capping twoPointTubeSystem (PUnit.{1} ⊕ PUnit.{1}) where
   coreInclusion := ⟨Subtype.val, continuous_subtype_val⟩
   coreEmbedding := Topology.IsEmbedding.subtypeVal
@@ -297,7 +290,14 @@ private def twoPointCapping : Capping twoPointTubeSystem (PUnit.{1} ⊕ PUnit.{1
     rw [hunion, Set.union_empty]
     apply Set.range_eq_univ.mpr
     intro x
-    exact ⟨⟨x, by rw [twoPointTubeSystem_core]; exact Set.mem_univ x⟩, rfl⟩
+    exact ⟨⟨x, by
+      rw [show twoPointTubeSystem.core = Set.univ from by
+        apply Set.eq_univ_of_forall
+        intro y
+        simp only [TubeSystem.core, Set.mem_compl_iff, Set.mem_iUnion, not_exists]
+        intro a
+        exact PEmpty.elim a]
+      exact Set.mem_univ x⟩, rfl⟩
   core_cap_intersection := fun b => PEmpty.elim b.1
   cap_disjoint := fun b => PEmpty.elim b.1
 
@@ -315,7 +315,12 @@ theorem exists_cutCapTopology_retainedOutput :
   ⟨twoPointCutCap,
     ⟨⟨Sum.inl PUnit.unit,
         show Sum.inl PUnit.unit ∈ twoPointTubeSystem.core from by
-          rw [twoPointTubeSystem_core]
+          rw [show twoPointTubeSystem.core = Set.univ from by
+            apply Set.eq_univ_of_forall
+            intro x
+            simp only [TubeSystem.core, Set.mem_compl_iff, Set.mem_iUnion, not_exists]
+            intro a
+            exact PEmpty.elim a]
           exact Set.mem_univ _⟩,
       ⟨PUnit.unit, rfl⟩⟩,
     Subsingleton.elim _ _⟩
