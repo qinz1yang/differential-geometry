@@ -58,8 +58,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 local notation "EuclN" =>
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-private local instance : Fact (IsOpen (Set.univ : Set EuclN)) :=
-  ⟨isOpen_univ⟩
 
 abbrev FineCompArray (ι : Type*) (r s : ℕ) :=
   ι → TensorCompIdx (E := E) r s → EuclN → ℝ
