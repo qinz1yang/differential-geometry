@@ -3390,7 +3390,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeDerivativeUn
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.TimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.VariableMassUniqueness
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakCompactness
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.SpatialDerivatives
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.SpatialTimeDerivatives
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensity.TimeDerivatives
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakDensityGradientEquation
@@ -4416,11 +4415,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialGraph
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialLinearSource
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialSource
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.Extension
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.Restriction
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.SmoothFiniteSource
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedDivergenceSource
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedGradientSource
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialTree.WeightedTimeDerivatives
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialUniqueness
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialWkpTwo
