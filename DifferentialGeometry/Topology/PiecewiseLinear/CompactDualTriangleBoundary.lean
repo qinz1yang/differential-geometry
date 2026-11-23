@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellSubgraph
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactResidualRecognition
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSubcomplex
 
 @[expose] public section

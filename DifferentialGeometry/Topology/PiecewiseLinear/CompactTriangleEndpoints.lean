@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedIntervalLink
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTriangleTraces
 
 @[expose] public section
