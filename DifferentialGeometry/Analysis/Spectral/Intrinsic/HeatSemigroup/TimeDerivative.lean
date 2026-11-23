@@ -264,14 +264,6 @@ def abstractSpectralSemigroupDerivCLM (b : HilbertBasis ι ℝ X)
       abstractSpectralSemigroupDeriv b lam t v :=
   rfl
 
-theorem abstractSpectralSemigroupDerivCLM_opNorm_le
-    (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
-    (t : ℝ) (ht : 0 < t) :
-    ‖abstractSpectralSemigroupDerivCLM b hlam t ht‖ ≤
-      1 / (Real.exp 1 * t) := by
-  refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) (fun v => ?_)
-  exact norm_abstractSpectralSemigroupDeriv_le b hlam ht v
-
 theorem abstractSpectralSemigroupDeriv_add (b : HilbertBasis ι ℝ X)
     {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i) {t s : ℝ}
     (ht : 0 < t) (hs : 0 ≤ s) (v : X) :

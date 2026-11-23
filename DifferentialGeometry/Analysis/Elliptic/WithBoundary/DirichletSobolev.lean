@@ -269,11 +269,4 @@ theorem norm_dirichletChartWeakPartialLp_apply_le
     (Nat.le_refl 1) α (fun _ => i) (H1ComplDirichletToChartWkp g u)).trans
       ((H1ComplDirichletToChartWkp g).le_opNorm u)
 
-theorem norm_dirichletChartWeakPartialLp_le
-    (g : SmoothRiemannianMetric I_hs M) (α : M) (i : Fin n) :
-    ‖dirichletChartWeakPartialLp (n := n) (M := M) g α i‖ ≤
-      ‖H1ComplDirichletToChartWkp (n := n) (M := M) g‖ := by
-  refine ContinuousLinearMap.opNorm_le_bound _ ?_ (fun u => norm_dirichletChartWeakPartialLp_apply_le g α i u)
-  exact norm_nonneg _
-
 end DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet

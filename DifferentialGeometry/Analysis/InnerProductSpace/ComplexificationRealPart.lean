@@ -44,11 +44,6 @@ theorem norm_realPartL_apply_le (u : ℂ ⊗[ℝ] H) : ‖realPartL H u‖ ≤ �
   exact ((mapL Complex.reCLM (ContinuousLinearMap.id ℝ H)).le_opNorm u).trans
     (by simpa only [one_mul] using mul_le_mul_of_nonneg_right hm (norm_nonneg u))
 
-theorem norm_realPartL_le : ‖realPartL H‖ ≤ (1 : ℝ) := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro u
-  simpa only [one_mul] using norm_realPartL_apply_le H u
-
 theorem realPartL_ofRealLinearIsometry (x : H) : realPartL H (ofRealLinearIsometry H x) = x := by
   rw [ofRealLinearIsometry_apply, realPartL_tmul, Complex.one_re, one_smul]
 

@@ -114,13 +114,6 @@ theorem norm_chartIterWeakPartialLp_apply_le
     ‖chartIterWeakPartialLp hj α β u‖ ≤ ‖u‖ :=
   norm_chartIterWeakPartialLpLinear_le hj α β u
 
-theorem norm_chartIterWeakPartialLp_le
-    (hj : j ≤ k) (α : M) (β : Fin j → Fin n) :
-    ‖chartIterWeakPartialLp (n := n) (M := M) (p := p) hj α β‖ ≤ 1 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro u
-  simpa only [one_mul] using norm_chartIterWeakPartialLp_apply_le hj α β u
-
 noncomputable def chartIterWeakPartialComplLp
     (hj : j ≤ k) (α : M) (β : Fin j → Fin n) :
     UniformSpace.Completion (WkpChart (n := n) (M := M) k p hp) →L[ℝ]
@@ -151,12 +144,5 @@ theorem norm_chartIterWeakPartialComplLp_apply_le
   have hv := chartIterWeakPartialComplLp_coe hj α β v
   rw [hv, UniformSpace.Completion.norm_coe]
   exact norm_chartIterWeakPartialLp_apply_le hj α β v
-
-theorem norm_chartIterWeakPartialComplLp_le
-    (hj : j ≤ k) (α : M) (β : Fin j → Fin n) :
-    ‖chartIterWeakPartialComplLp (n := n) (M := M) (p := p) hj α β‖ ≤ 1 := by
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro u
-  simpa only [one_mul] using norm_chartIterWeakPartialComplLp_apply_le hj α β u
 
 end DifferentialGeometry.Analysis.Sobolev.WithBoundary
