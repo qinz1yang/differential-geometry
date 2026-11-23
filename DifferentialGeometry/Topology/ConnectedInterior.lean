@@ -40,7 +40,4 @@ theorem disjoint_compl_interior_of_isOpen_subset {Z C N : Set M} (hN : IsOpen N)
   disjoint_compl_right_iff_subset.mpr
     (interior_maximal (hNC.trans subset_union_right) hN)
 
-theorem isCompact_compl_interior [CompactSpace M] (S : Set M) : IsCompact (interior S)ᶜ :=
-  isOpen_interior.isClosed_compl.isCompact
-
 end DifferentialGeometry.Topology
