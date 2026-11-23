@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSection
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeSection
 
 @[expose] public section
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
 public import DifferentialGeometry.Topology.PlanarJordan.RegionRecognition
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSection
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolytopeSection
 
 @[expose] public section
 

@@ -25209,7 +25209,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexHalfspaceCoor
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPointedPseudoIsotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSection
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSubcomplex
