@@ -1,8 +1,11 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.EdgeGraphKernel
-public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModelApplications
+public import DifferentialGeometry.Analysis.Calculus.AffineComposition
+public import DifferentialGeometry.Analysis.Calculus.AffineCompositionStability
+public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
+public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
 public import DifferentialGeometry.Topology.Manifold.LocalExtrema
+public import DifferentialGeometry.Topology.MetricSpace.WithLpProduct
 
 @[expose] public section
 
@@ -15,7 +18,219 @@ open scoped ContDiff Manifold Topology
 open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
 open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
 
+open Set Filter Function
+open scoped Topology Manifold ContDiff
+
+open Set Metric
+open scoped ContDiff Manifold
+
 namespace DifferentialGeometry.Geometry.Collapse
+
+section EdgeGraphKernel
+
+open DifferentialGeometry.Analysis
+
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+section ManifoldGeneric
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem hasMFDerivAt_clm_comp_scaled (Lf : G →L[ℝ] F) {W : ℝ → G} {c : M → ℝ} {x : M}
+    (r s : ℝ) (hc : MDifferentiableAt I 𝓘(ℝ, ℝ) c x) (hW : DifferentiableAt ℝ W (s * c x)) :
+    HasMFDerivAt I 𝓘(ℝ, F) (fun y => r • Lf (W (s * c y))) x
+      ((r • Lf.comp ((fderiv ℝ W (s * c x)).comp (s • ContinuousLinearMap.id ℝ ℝ))).comp
+        (mfderiv I 𝓘(ℝ, ℝ) c x)) := by
+  have h1 : HasFDerivAt (fun u : ℝ => s * u) (s • ContinuousLinearMap.id ℝ ℝ) (c x) := by
+    have h := (ContinuousLinearMap.id ℝ ℝ).hasFDerivAt (x := c x)
+    have h' := h.const_smul s
+    refine h'.congr_of_eventuallyEq (Eventually.of_forall fun u => ?_)
+    simp [smul_eq_mul]
+  have h2 := hW.hasFDerivAt.comp (c x) h1
+  have h3 := (Lf.hasFDerivAt.comp (c x) h2).const_smul r
+  have h4 := h3.hasMFDerivAt.comp x hc.hasMFDerivAt
+  exact h4
+
+theorem mvfderiv_split (Lf : G →L[ℝ] F) {B : M → F} {W W₀ : ℝ → G} {c ψ : M → ℝ} {x : M}
+    {r s R : ℝ} (hB : ∀ᶠ y in 𝓝 x, B y = r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y))))
+    (hc : MDifferentiableAt I 𝓘(ℝ, ℝ) c x) (hW : DifferentiableAt ℝ W (s * c x))
+    (hW₀ : DifferentiableAt ℝ W₀ (c x)) (hψ : MDifferentiableAt I 𝓘(ℝ, ℝ) ψ x) (hψ0 : ψ x = 0)
+    (hdψ : mvfderiv I ψ x = 0) (w : TangentSpace I x) :
+    B x = r • Lf (W (s * c x)) ∧
+      mvfderiv I B x w = r • Lf (fderiv ℝ W (s * c x) (s * mvfderiv I c x w)) := by
+  have hBx := Filter.Eventually.self_of_nhds hB
+  have hV := hasMFDerivAt_clm_comp_scaled Lf r s hc hW
+  have hE : MDifferentiableAt I 𝓘(ℝ, F) (fun y => R • Lf (W₀ (c y))) x := by
+    have h3 := ((Lf.hasFDerivAt.comp (c x) hW₀.hasFDerivAt).const_smul R).hasMFDerivAt.comp x
+      hc.hasMFDerivAt
+    exact h3.mdifferentiableAt
+  have hPE : MDifferentiableAt I 𝓘(ℝ, F) (fun y => ψ y • (R • Lf (W₀ (c y)))) x :=
+    hψ.smul hE
+  have hcongr : mfderiv I 𝓘(ℝ, F) B x =
+      mfderiv I 𝓘(ℝ, F) (fun y => r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y)))) x :=
+    Filter.EventuallyEq.mfderiv_eq hB
+  have hsum : mvfderiv I (fun y => r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y)))) x =
+      mvfderiv I (fun y => r • Lf (W (s * c y))) x +
+        mvfderiv I (fun y => ψ y • (R • Lf (W₀ (c y)))) x :=
+    mvfderiv_fun_add hV.mdifferentiableAt hPE
+  have hprod : mvfderiv I (fun y => ψ y • (R • Lf (W₀ (c y)))) x = 0 := by
+    rw [mvfderiv_fun_smul hψ hE, hψ0, hdψ, zero_smul, zero_add]
+    ext v
+    simp
+  refine ⟨by rw [hBx, hψ0, zero_smul, add_zero], ?_⟩
+  have step1 : mvfderiv I B x w =
+      mvfderiv I (fun y => r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y)))) x w := by
+    rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, hcongr]
+    rfl
+  have step2 : mvfderiv I (fun y => r • Lf (W (s * c y)) + ψ y • (R • Lf (W₀ (c y)))) x w =
+      mvfderiv I (fun y => r • Lf (W (s * c y))) x w := by
+    rw [hsum, add_apply, hprod, zero_apply, add_zero]
+  rw [step1, step2, DifferentialGeometry.Analysis.mvfderiv_apply, hV.mfderiv]
+  rfl
+
+end ManifoldGeneric
+
+section Algebra
+
+theorem block_split (φ : ℝ → ℝ) {R r s : ℝ} (hs : s ≠ 0) (hrs : r * s = R) (ζ c : ℝ) :
+    (WithLp.toLp 2 ((R * ζ) • planeAxis c, R * ζ) : WithLp 2 (ℝ² × ℝ)) =
+      r • blockLift (scaledCutoffBlock s φ (s * c)) +
+        (ζ - φ c) • (R • blockLift (WithLp.toLp 2 (c, 1))) := by
+  have hsc : s⁻¹ • (s * c) = c := by
+    rw [smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hs, one_mul]
+  have hP : ∀ a : ℝ, planeAxis a = a • planeAxis 1 := fun a => by
+    rw [← map_smul, smul_eq_mul, mul_one]
+  refine DifferentialGeometry.Metric.withLp_prod_ext ?_ ?_
+  · simp only [WithLp.add_fst, WithLp.smul_fst, WithLp.toLp_fst, blockLift_apply,
+      scaledCutoffBlock, hsc]
+    rw [hP (φ c • (s * c)), hP c, smul_smul, smul_smul, smul_smul, smul_smul, ← add_smul]
+    congr 1
+    rw [smul_eq_mul, ← hrs]
+    ring
+  · simp only [WithLp.add_snd, WithLp.smul_snd, WithLp.toLp_snd, blockLift_apply,
+      scaledCutoffBlock, hsc, smul_eq_mul]
+    rw [← hrs]
+    ring
+
+theorem own_block_split (R ζ c : ℝ) :
+    (WithLp.toLp 2 ((R * ζ) • planeAxis c, R * ζ) : WithLp 2 (ℝ² × ℝ)) =
+      R • blockLift (WithLp.toLp 2 (1 * c, 1)) +
+        (ζ - 1) • (R • blockLift (WithLp.toLp 2 (c, 1))) := by
+  refine DifferentialGeometry.Metric.withLp_prod_ext ?_ ?_
+  · simp only [WithLp.add_fst, WithLp.smul_fst, WithLp.toLp_fst, blockLift_apply, one_mul]
+    rw [smul_smul, ← add_smul]
+    congr 1
+    ring
+  · simp only [WithLp.add_snd, WithLp.smul_snd, WithLp.toLp_snd, blockLift_apply,
+      smul_eq_mul]
+    ring
+
+end Algebra
+
+section Compare
+
+variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem block_compare (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf m‖ = ‖m‖)
+    {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B θ r u du σ c a da : ℝ} (hB : 0 ≤ B)
+    (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (hθ1 : θ ≤ 1)
+    (hr : r ≠ 0) (hu : |u - (σ * a + c)| ≤ θ) (hdu : |du - σ * da| ≤ θ) (hσ : |σ| ≤ 1)
+    (hda : |da| ≤ 2) {b db : F} (hb : b = r • Lf (W u)) (hdb : db = r • Lf (fderiv ℝ W u du)) :
+    ‖r⁻¹ • b - Lf (W (σ * a + c))‖ ≤ 4 * B * θ ∧
+      ‖r⁻¹ • db - Lf (fderiv ℝ W (σ * a + c) (σ * da))‖ ≤ 4 * B * θ := by
+  have hdv : |σ * da| ≤ 2 := by
+    rw [abs_mul]
+    calc |σ| * |da| ≤ 1 * 2 := mul_le_mul hσ hda (abs_nonneg _) zero_le_one
+      _ = 2 := one_mul 2
+  obtain ⟨hv, hd⟩ := c1_pointwise_sub_le_of_derivative_bounds hW hB h1 h2 hθ1 hu hdu hdv
+  rw [hb, hdb, inv_smul_smul₀ hr, inv_smul_smul₀ hr, ← map_sub, ← map_sub, hLf, hLf]
+  exact ⟨hv, hd⟩
+
+theorem tag_compare (Lf : WithLp 2 (ℝ × ℝ) →L[ℝ] F) (hLf : ∀ m, ‖Lf m‖ = ‖m‖)
+    {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff ℝ 2 W) {B θ r s u du σ c a da : ℝ} (hB : 0 ≤ B)
+    (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (hθ1 : θ ≤ 1)
+    (hr : r ≠ 0) (hu : |s * u - (σ * a + c)| < θ) (hdu : |s * du - σ * da| < θ) (hσ : |σ| ≤ 1)
+    (hda : |da| ≤ 2) {comp : ℝ → F} (hcomp : comp = fun a => Lf (W (σ * a + c))) {b db : F}
+    (hb : b = r • Lf (W (s * u))) (hdb : db = r • Lf (fderiv ℝ W (s * u) (s * du))) :
+    ‖r⁻¹ • b - comp a‖ ≤ 4 * B * θ ∧ ‖r⁻¹ • db - fderiv ℝ comp a da‖ ≤ 4 * B * θ := by
+  have hWd : Differentiable ℝ W := hW.differentiable (by norm_num)
+  subst hcomp
+  rw [DifferentialGeometry.Analysis.Calculus.fderiv_clm_comp_affine Lf hWd]
+  exact block_compare Lf hLf hW hB h1 h2 hθ1 hr hu.le hdu.le hσ hda hb hdb
+
+end Compare
+
+end EdgeGraphKernel
+
+section EdgeGraphModelApplications
+
+open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+  [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
+  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
+  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
+  {σc μ b s b' s' ε γc βc : ℝ}
+  {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
+  [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
+
+theorem egpModelGraph_lower_bound
+    (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+    (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) {i : X}
+    (hi : i ∈ L.edge.centres) (sgn c : GlobalBlockIndex L Z → ℝ) (a x : ℝ) :
+    ‖x‖ ≤ ‖fderiv ℝ (egpModelGraph L Z i sgn c) a x‖ := by
+  let j : L.edge.finite_centres.toFinset := ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩
+  have hcomp := fderiv_blockGraph_apply
+    (fun t => (contDiff_egpModelComponent L Z i sgn c t).differentiable (by simp)) a x
+    (.inr (.inr (.inl j)))
+  have hown : egpModelComponent L Z i sgn c (.inr (.inr (.inl j))) =
+      fun a => blockLift (WithLp.toLp 2 (a, (1 : ℝ))) := by
+    simp only [egpModelComponent, j, ite_true]
+  obtain ⟨v₁, hv₁def⟩ : ∃ v : WithLp 2 (ℝ × ℝ), v = WithLp.toLp 2 ((1 : ℝ), (0 : ℝ)) := ⟨_, rfl⟩
+  obtain ⟨v₀, hv₀def⟩ : ∃ v : WithLp 2 (ℝ × ℝ), v = WithLp.toLp 2 ((0 : ℝ), (1 : ℝ)) := ⟨_, rfl⟩
+  have hfun : (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) =
+      fun a => ContinuousLinearMap.toSpanSingleton ℝ v₁ a + v₀ := by
+    funext a
+    rw [ContinuousLinearMap.toSpanSingleton_apply, hv₁def, hv₀def, ← WithLp.toLp_smul,
+      ← WithLp.toLp_add]
+    congr 1
+    simp
+  have hv₁ : ‖v₁‖ = 1 := by
+    rw [hv₁def, WithLp.prod_norm_eq_of_L2]
+    simp
+  have hd : HasFDerivAt (fun a : ℝ => ContinuousLinearMap.toSpanSingleton ℝ v₁ a + v₀)
+      (ContinuousLinearMap.toSpanSingleton ℝ v₁) a :=
+    (ContinuousLinearMap.toSpanSingleton ℝ v₁).hasFDerivAt.add_const v₀
+  have hW0d : Differentiable ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) :=
+    own_block_bounds.1.differentiable (by simp)
+  have hW0x : fderiv ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) a x =
+      x • v₁ := by
+    rw [hfun, hd.fderiv]
+    rfl
+  have hval : fderiv ℝ (egpModelComponent L Z i sgn c (.inr (.inr (.inl j)))) a x =
+      blockLift (x • v₁) := by
+    rw [hown]
+    change fderiv ℝ (fun y : ℝ => blockLift (WithLp.toLp 2 (y, (1 : ℝ)) :
+      WithLp 2 (ℝ × ℝ))) a x = _
+    rw [ContinuousLinearMap.comp_fderiv_apply blockLift (hW0d a), hW0x]
+  have hnorm : ‖blockLift (x • v₁)‖ = ‖x‖ := by
+    rw [norm_blockLift_apply, norm_smul, hv₁, mul_one]
+  calc ‖x‖ = ‖fderiv ℝ (egpModelGraph L Z i sgn c) a x (.inr (.inr (.inl j)))‖ := by
+        rw [← hnorm, ← hval, ← hcomp]
+        rfl
+    _ ≤ ‖fderiv ℝ (egpModelGraph L Z i sgn c) a x‖ := PiLp.norm_apply_le _ _
+
+end EdgeGraphModelApplications
 
 open DifferentialGeometry.Analysis DifferentialGeometry.Analysis.Calculus
 
