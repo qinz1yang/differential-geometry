@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import DifferentialGeometry.Geometry.Exponential.NormalTube
 
 @[expose] public section
@@ -9,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter Function Metric
+open Bundle Set
 open scoped Manifold ContDiff Topology InnerProductSpace
 
 namespace DifferentialGeometry.Geometry.FiniteSoul

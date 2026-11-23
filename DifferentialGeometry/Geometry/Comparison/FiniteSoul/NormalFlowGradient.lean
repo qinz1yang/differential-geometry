@@ -1,9 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.MinimizingDirections
-public import Mathlib.Topology.Order.IsLUB
-public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
-public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import DifferentialGeometry.Geometry.Exponential.NormalTube
 public import DifferentialGeometry.Topology.Order.Interval
@@ -15,7 +12,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set Filter Function Metric
+open Bundle Set Filter Metric
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.FiniteSoul
