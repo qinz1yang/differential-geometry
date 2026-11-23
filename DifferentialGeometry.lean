@@ -24430,7 +24430,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingBallSeam
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingBlock
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellSeam
-public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCharts
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCore
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleLinks
