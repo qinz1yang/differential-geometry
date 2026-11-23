@@ -38,17 +38,6 @@ private lemma integral_clamp_eq {T : ℝ} {f : ℝ → ℝ}
   refine intervalIntegral.integral_congr (fun τ hτ => ?_)
   exact clamp_eq_of_mem (h0t hτ)
 
-private lemma primitive_continuous {f₀ : ℝ → ℝ} (hf₀ : Continuous f₀) :
-    Continuous (fun t : ℝ => ∫ τ in (0:ℝ)..t, f₀ τ) :=
-  intervalIntegral.continuous_primitive (fun _ _ => hf₀.intervalIntegrable _ _) 0
-
-private lemma primitive_hasDerivAt {f₀ : ℝ → ℝ} (hf₀ : Continuous f₀) (t : ℝ) :
-    HasDerivAt (fun u : ℝ => ∫ τ in (0:ℝ)..u, f₀ τ) (f₀ t) t :=
-  intervalIntegral.integral_hasDerivAt_right
-    (hf₀.intervalIntegrable _ _)
-    hf₀.stronglyMeasurable.stronglyMeasurableAtFilter
-    hf₀.continuousAt
-
 theorem integral_gronwall_le_affine
     {T A B K : ℝ} (hT : 0 ≤ T) (hB : 0 ≤ B) (hK : 0 ≤ K)
     {f : ℝ → ℝ} (hf_cont : ContinuousOn f (Set.Icc 0 T))
@@ -63,7 +52,8 @@ theorem integral_gronwall_le_affine
   set g : ℝ → ℝ := fun t => A + B * t + K * ∫ τ in (0:ℝ)..t, f₀ τ with hgdef
   have hg_cont : Continuous g :=
     ((continuous_const.add (continuous_const.mul continuous_id)).add
-      (continuous_const.mul (primitive_continuous hf₀_cont)))
+      (continuous_const.mul
+        (intervalIntegral.continuous_primitive (fun _ _ => hf₀_cont.intervalIntegrable _ _) 0)))
   have hg_deriv : ∀ t : ℝ, HasDerivAt g (B + K * f₀ t) t := by
     intro t
     have h₁ : HasDerivAt (fun u : ℝ => A + B * u) B t := by
@@ -71,7 +61,9 @@ theorem integral_gronwall_le_affine
         simpa using (hasDerivAt_id t).const_mul B
       simpa using hBu.const_add A
     have h₂ : HasDerivAt (fun u : ℝ => K * ∫ τ in (0:ℝ)..u, f₀ τ) (K * f₀ t) t :=
-      (primitive_hasDerivAt hf₀_cont t).const_mul K
+      (intervalIntegral.integral_hasDerivAt_right
+        (hf₀_cont.intervalIntegrable _ _) hf₀_cont.stronglyMeasurable.stronglyMeasurableAtFilter
+        hf₀_cont.continuousAt).const_mul K
     simpa [g] using! h₁.add h₂
   have hfg : ∀ t ∈ Set.Icc (0:ℝ) T, f t ≤ g t := by
     intro t ht
