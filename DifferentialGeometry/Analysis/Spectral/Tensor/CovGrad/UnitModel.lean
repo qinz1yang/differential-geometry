@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel.Defs
 
 @[expose] public section
 
@@ -20,17 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def unitTensor (x : M) : Tensor0SSpace 0 I x :=
-  Tensor0SSpace.ofModel
-    (ContinuousMultilinearMap.constOfIsEmpty ℝ
-      (fun _ : Fin 0 => E) (1 : ℝ))
-
-def unitModel (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (W : SmoothCcTensor g 0 s) (x : M) : Tensor0SModel s ℝ E :=
-  Tensor0SSpace.toModel
-    ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from W.toSection x)
-      (unitTensor (I := I) (M := M) x))
 
 @[simp] theorem unitModel_zero (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M) :
     unitModel (I := I) (M := M) g s (0 : SmoothCcTensor g 0 s) x = 0 := by

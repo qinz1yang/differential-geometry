@@ -5376,6 +5376,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ScalarEvalua
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.SlotExtension.IteratedInsertion
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.SlotExtension.Parallelism
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPull
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.AbstractChartPullCutoff
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.ChartTransition.ChartTransitionTransportCLM
