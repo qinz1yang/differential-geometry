@@ -77,7 +77,7 @@ theorem integralHomologyClass_eq_integralSingularCycleClass (n : ℕ)
 
 theorem integralPathSimplex_map (f : C(X, Y)) {x y : X} (p : Path x y) :
     integralPathSimplex (p.map f.continuous) =
-      singularSimplexImageGen 1 f (integralPathSimplex p) := by
+      singularSimplexImage 1 f (integralPathSimplex p) := by
   apply (integralSingularSimplexEquiv 1 Y).injective
   apply ContinuousMap.ext
   intro q

@@ -65,7 +65,7 @@ theorem hurewiczCubeChain_apply_one (c : GenLoop (Fin 3) X x) :
   rw [map_zsmul, DifferentialGeometry.Topology.singularChainImageGen_simplex]
   have hσ : ((TopCat.toSSetObjEquiv (TopCat.of X) (Opposite.op ⦋3⦌)).symm
         (c.val.comp (staircaseSimplex e))) =
-      DifferentialGeometry.Topology.singularSimplexImageGen 3 c.val
+      DifferentialGeometry.Topology.singularSimplexImage 3 c.val
         ((TopCat.toSSetObjEquiv (TopCat.of (Fin 3 → unitInterval)) (Opposite.op ⦋3⦌)).symm
           (staircaseSimplex e)) := by
     have h := DifferentialGeometry.Topology.singularSimplexImageGen_val (n := 3) (f := c.val)

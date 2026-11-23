@@ -177,13 +177,21 @@ end DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Topology
 
-variable {X : Type u} [TopologicalSpace X] {Y : Type u} [TopologicalSpace Y]
-variable {Z : Type u} [TopologicalSpace Z]
+section
+
+universe uX uY
+
+variable {X : Type uX} [TopologicalSpace X] {Y : Type uY} [TopologicalSpace Y]
 
 def singularSimplexImage (n : ℕ) (f : C(X, Y)) (σ : integralSingularSimplex n X) :
     integralSingularSimplex n Y :=
   ((TopCat.of Y).toSSetObjEquiv (Opposite.op ⦋n⦌)).symm
     (f.comp ((TopCat.of X).toSSetObjEquiv (Opposite.op ⦋n⦌) σ))
+
+end
+
+variable {X : Type u} [TopologicalSpace X] {Y : Type u} [TopologicalSpace Y]
+variable {Z : Type u} [TopologicalSpace Z]
 
 @[simp] theorem singularSimplexImage_val (n : ℕ) (f : C(X, Y)) (σ : integralSingularSimplex n X) :
     (TopCat.of Y).toSSetObjEquiv (Opposite.op ⦋n⦌) (singularSimplexImage n f σ) =

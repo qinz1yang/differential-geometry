@@ -92,7 +92,7 @@ theorem integralSimplexImageGen_squareSegment (f : C(Square, X)) (P Q : Square)
     (σ : integralSingularSimplex 1 X)
     (h : ∀ t : Convexity.StdSimplex ℝ (Fin 2), f (squareAffineMap 1 ![P, Q] t) =
       (integralSingularSimplexEquiv 1 X σ) t) :
-    singularSimplexImageGen 1 f (squareAffineSimplex 1 ![P, Q]) = σ := by
+    singularSimplexImage 1 f (squareAffineSimplex 1 ![P, Q]) = σ := by
   apply (integralSingularSimplexEquiv 1 X).injective
   rw [singularSimplexImageGen_apply_val, squareAffineSimplex, integralSingularSimplexEquiv,
     Equiv.apply_symm_apply]
@@ -105,19 +105,19 @@ theorem integralPathChain_squareSegment (f : C(Square, X)) (P Q : Square)
     (σ : integralSingularSimplex 1 X)
     (h : ∀ t : Convexity.StdSimplex ℝ (Fin 2), f (squareAffineMap 1 ![P, Q] t) =
       (integralSingularSimplexEquiv 1 X σ) t) :
-    integralSimplexChain 1 (singularSimplexImageGen 1 f (squareAffineSimplex 1 ![P, Q])) =
+    integralSimplexChain 1 (singularSimplexImage 1 f (squareAffineSimplex 1 ![P, Q])) =
       integralSimplexChain 1 σ := by
   rw [integralSimplexImageGen_squareSegment f P Q σ h]
 
 theorem singularChainImageGen_squareFundamentalChain_boundary (f : C(Square, X)) :
     (integralSingularChains X).d 2 1 (singularChainImageGen 2 f squareFundamentalChain) =
-      integralSimplexChain 1 (singularSimplexImageGen 1 f (squareAffineSimplex 1
+      integralSimplexChain 1 (singularSimplexImage 1 f (squareAffineSimplex 1
         ![squareEast, squareNorthEast])) -
-      integralSimplexChain 1 (singularSimplexImageGen 1 f (squareAffineSimplex 1
+      integralSimplexChain 1 (singularSimplexImage 1 f (squareAffineSimplex 1
         ![squareNorth, squareNorthEast])) +
-      integralSimplexChain 1 (singularSimplexImageGen 1 f (squareAffineSimplex 1
+      integralSimplexChain 1 (singularSimplexImage 1 f (squareAffineSimplex 1
         ![squareOrigin, squareEast])) -
-      integralSimplexChain 1 (singularSimplexImageGen 1 f (squareAffineSimplex 1
+      integralSimplexChain 1 (singularSimplexImage 1 f (squareAffineSimplex 1
         ![squareOrigin, squareNorth])) := by
   rw [singularChainImageGen_d_eq, squareFundamentalChain_boundary]
   simp only [map_sub, map_add, singularChainImageGen_simplex, squareSegmentChain]
