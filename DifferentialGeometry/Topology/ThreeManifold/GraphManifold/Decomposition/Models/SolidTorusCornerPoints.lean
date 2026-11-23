@@ -44,7 +44,7 @@ theorem re_qRim {τ : ℝ} (hτ : τ = 0 ∨ τ = 1) : (qRim τ).re = 4 / 5 := b
   ring
 
 theorem norm_sq_qRim (τ : ℝ) : ‖qRim τ‖ ^ 2 = 15 / 16 := by
-  rw [norm_qRim, rr_sq]
+  rw [norm_qRim, show rimRadius ^ 2 = 15 / 16 from Real.sq_sqrt (by norm_num)]
 
 theorem im_sq_qRim {τ : ℝ} (hτ : τ = 0 ∨ τ = 1) : (qRim τ).im ^ 2 = 119 / 400 := by
   have h := norm_sq_qRim τ

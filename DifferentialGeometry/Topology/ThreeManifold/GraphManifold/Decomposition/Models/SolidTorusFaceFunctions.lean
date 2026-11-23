@@ -50,19 +50,12 @@ theorem hasFDerivAt_gCusp (z : EuclideanSpace ℝ (Fin 2)) :
   have h := ((hasStrictFDerivAt_norm_sq z).hasFDerivAt.const_sub (5 / 8 : ℝ))
   exact h
 
-theorem hasFDerivAt_gVert (z : EuclideanSpace ℝ (Fin 2)) :
-    HasFDerivAt gVert (2 • innerSL ℝ z) z :=
-  (hasStrictFDerivAt_norm_sq z).hasFDerivAt.sub_const (15 / 16 : ℝ)
-
 theorem hasFDerivAt_gBall (z : EuclideanSpace ℝ (Fin 2)) :
     HasFDerivAt gBall reL z :=
   reL.hasFDerivAt.sub_const (4 / 5 : ℝ)
 
 theorem contDiff_gCusp : ContDiff ℝ ∞ gCusp :=
   contDiff_const.sub (contDiff_norm_sq ℝ)
-
-theorem contDiff_gVert : ContDiff ℝ ∞ gVert :=
-  (contDiff_norm_sq ℝ).sub contDiff_const
 
 theorem contDiff_gBall : ContDiff ℝ ∞ gBall :=
   reL.contDiff.sub contDiff_const

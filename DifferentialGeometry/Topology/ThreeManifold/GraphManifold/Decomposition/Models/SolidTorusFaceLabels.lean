@@ -66,7 +66,7 @@ theorem contMDiff_phiL (f : Lab) : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (phiL f
   · rw [phiL_cusp]
     exact contMDiff_phi contDiff_gCusp
   · rw [phiL_vert]
-    exact contMDiff_phi contDiff_gVert
+    exact contMDiff_phi ((contDiff_norm_sq ℝ).sub contDiff_const)
 
 theorem fibre_subset_circleFaceSet_iff_phiL_eq_zero {f : Lab} {c : rows.circle.Base}
     (hc : c ∈ rows.circle.cbase) :
@@ -88,7 +88,7 @@ theorem mfderiv_phiCusp (c : rows.circle.Base) :
 
 theorem mfderiv_phiVert (c : rows.circle.Base) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) phiVert c = 2 • innerSL ℝ (vOf c) :=
-  mfderiv_planar c (hasFDerivAt_gVert _)
+  mfderiv_planar c ((hasStrictFDerivAt_norm_sq _).hasFDerivAt.sub_const (15 / 16 : ℝ))
 
 theorem mfderiv_phiBall (c : rows.circle.Base) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) phiBall c = reL :=

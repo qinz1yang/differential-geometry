@@ -67,17 +67,14 @@ theorem sphereArcDirection_ne_zero : sphereCircleEquiv.symm ((3 : ℝ), (0 : ℝ
   have h2 := congrArg Prod.fst h1
   norm_num at h2
 
-theorem hasFDerivAt_sphereArcBaseE (σ : Bool) (s : ℝ) :
-    HasFDerivAt (sphereArcBaseE σ)
-      ((ContinuousLinearMap.id ℝ ℝ).smulRight (sphereCircleEquiv.symm ((3 : ℝ), (0 : ℝ)))) s :=
-  ((hasFDerivAt_id s).smul_const (sphereCircleEquiv.symm ((3 : ℝ), (0 : ℝ)))).const_add
-    (sphereCircleEquiv.symm (1, circEndVal σ))
-
 theorem isImmersion_sphereArcBaseE (σ : Bool) :
     IsImmersion 𝓘(ℝ, ℝ) (𝓡 2) ∞ (sphereArcBaseE σ) := by
   refine isImmersion_of_injective_mfderiv (by simp)
     (contDiff_const.add (contDiff_id.smul contDiff_const)).contMDiff fun s => ?_
-  rw [mfderiv_eq_fderiv, (hasFDerivAt_sphereArcBaseE σ s).fderiv]
+  rw [mfderiv_eq_fderiv, (show HasFDerivAt (sphereArcBaseE σ)
+      ((ContinuousLinearMap.id ℝ ℝ).smulRight (sphereCircleEquiv.symm ((3 : ℝ), (0 : ℝ)))) s from
+    (((hasFDerivAt_id s).smul_const (sphereCircleEquiv.symm ((3 : ℝ), (0 : ℝ)))).const_add
+      (sphereCircleEquiv.symm (1, circEndVal σ)))).fderiv]
   intro a a' h
   simpa using h
 
@@ -413,10 +410,6 @@ theorem sphere_arcBase_end (j : Fin 2) (e : Bool) :
       circCorner (sphereHandleCorner (finTwoEquiv.symm e) (e != finTwoEquiv j)) (0, 0) := by
   rw [sphere_corner_eq_arcBase, sphere_arcEnd_label, Equiv.apply_symm_apply]
 
-theorem iUnion_fin_zero {α : Type*} (P : Fin 0 → Prop) (s : Fin 0 → Set α) :
-    (⋃ (j : Fin 0) (_ : P j), s j) = ∅ :=
-  iUnion_of_empty (fun j : Fin 0 => ⋃ (_ : P j), s j)
-
 def sphereArcLayer :
     ArcLayer sphereW sphereEdgeLayer sphereCircleRegion sphereFaceLayer sphereHandleEndLayer
       sphereRimLayer where
@@ -450,11 +443,13 @@ def sphereArcLayer :
   arc_loop_disjoint _ j := j.elim0
   face_partition f hf := by
     obtain ⟨σ, rfl⟩ := exists_labelFace_of_partitioned hf
-    rw [iUnion_fin_zero, union_empty]
+    rw [show (⋃ (j : Fin 0) (_ : _), _) = ∅ from
+      Set.iUnion_of_empty (fun j : Fin 0 => ⋃ (_ : _), _), union_empty]
     exact sphere_face_partition σ
   face_region_inter f hf := by
     obtain ⟨σ, rfl⟩ := exists_labelFace_of_partitioned hf
-    rw [iUnion_fin_zero, union_empty]
+    rw [show (⋃ (j : Fin 0) (_ : _), _) = ∅ from
+      Set.iUnion_of_empty (fun j : Fin 0 => ⋃ (_ : _), _), union_empty]
     exact sphere_face_region_inter σ
   handleArc h b := finTwoEquiv.symm (edgeEndLabel (h, b))
   handleArc_owner _ _ := congrArg sphereLabelFace (Equiv.apply_symm_apply _ _)

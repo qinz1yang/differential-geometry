@@ -26,9 +26,6 @@ local instance Rims.carrierSmooth : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
 
 def rimRadius : ℝ := √(15 / 16)
 
-theorem rr_sq : rimRadius ^ 2 = 15 / 16 :=
-  Real.sq_sqrt (by norm_num)
-
 theorem rr_pos : 0 < rimRadius := Real.sqrt_pos.mpr (by norm_num)
 
 theorem kap_lt_rr : kap < rimRadius := by
@@ -90,7 +87,7 @@ def rimPoint (τ : ℝ) : RadialBand.radialCircleBase :=
     rw [norm_rimVec]
     exact rr_lt_one⟩, by
     change (1 / 2 : ℝ) < ‖rimVec τ‖ ^ 2
-    rw [norm_rimVec, rr_sq]
+    rw [norm_rimVec, show rimRadius ^ 2 = 15 / 16 from Real.sq_sqrt (by norm_num)]
     norm_num⟩
 
 theorem qOfBase_rimPoint (τ : ℝ) : qOfBase (rimPoint τ) = qRim τ :=

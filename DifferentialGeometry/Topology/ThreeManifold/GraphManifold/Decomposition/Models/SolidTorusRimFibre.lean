@@ -106,7 +106,8 @@ theorem rim_fibre (c : rows.edge.Base) :
   · rintro ⟨hy, ht, hs⟩
     have hn := norm_sphereFirst_sq_add y.val
     have hnorm : ‖sphereSecond y.val‖ = rimRadius := by
-      have h1 : ‖sphereSecond y.val‖ ^ 2 = rimRadius ^ 2 := by rw [rr_sq]; linarith
+      have h1 : ‖sphereSecond y.val‖ ^ 2 = rimRadius ^ 2 := by
+        rw [show rimRadius ^ 2 = 15 / 16 from Real.sq_sqrt (by norm_num)]; linarith
       have h2 := norm_nonneg (sphereSecond y.val)
       nlinarith [rr_pos]
     have hz : zOf (sphereSecond y.val) = zRim (coordE c) := by
@@ -125,7 +126,7 @@ theorem rim_fibre (c : rows.edge.Base) :
     have hn := norm_sphereFirst_sq_add y.val
     have hnorm : ‖sphereSecond y.val‖ = rimRadius := by rw [hs]; exact norm_qRim _
     have hs1 : ‖sphereFirst y.val‖ ^ 2 = 1 / 16 := by
-      have h := rr_sq
+      have h : rimRadius ^ 2 = 15 / 16 := Real.sq_sqrt (by norm_num)
       rw [hnorm] at hn
       linarith
     have hp : y ∈ edgeParent := by
