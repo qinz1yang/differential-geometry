@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerZero
+public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
@@ -358,7 +359,7 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
     rw [hκ₀, neg_lt_zero]
     positivity
   have he' : HasDerivAt e (σ.wallTwo z * κ₀) 0 := by
-    have hn := hasDerivAt_normSq_curve hγ 0
+    have hn := HasDerivAt.normSq_sub_const hγ 0
     have hi : HasDerivAt (fun t => (γ t).im) V.im 0 := by
       refine (imCLM.hasFDerivAt.comp_hasDerivAt (0 : ℝ) hγ).congr_deriv ?_
       simp

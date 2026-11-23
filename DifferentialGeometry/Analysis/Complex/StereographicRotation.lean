@@ -172,11 +172,20 @@ private theorem hasDerivAt_re_conj_mul_exp (p W : ℂ) :
   refine hre.congr_deriv ?_
   simp [mul_re, I_re, I_im]
 
+theorem sphMoeb_conj (c w : ℂ) : sphMoeb (conj c) (conj w) = conj (sphMoeb c w) := by
+  simp [sphMoeb, map_div₀]
+
 theorem norm_sphMoeb_eq_sqrt (b w : ℂ) : ‖sphMoeb b w‖ =
     Real.sqrt ((‖b‖ ^ 2 + ‖w‖ ^ 2 - 2 * (conj b * w).re) /
       (1 + ‖b‖ ^ 2 * ‖w‖ ^ 2 + 2 * (conj b * w).re)) := by
   rw [sphMoeb, norm_div, ← sq_norm_sub_eq_add_sub_two_re_conj_mul, ← sq_norm_one_add_conj_mul,
     ← div_pow, Real.sqrt_sq (div_nonneg (norm_nonneg _) (norm_nonneg _))]
+
+theorem one_sub_conj_mul_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
+    1 - conj a * sphMoeb a z = (1 + conj a * a) / (1 + conj a * z) := by
+  unfold sphMoeb
+  rw [mul_div_assoc', sub_div' h]
+  ring_nf
 
 theorem one_sub_conj_mul_sphMoeb_ne {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
     1 - conj a * sphMoeb a z ≠ 0 := by

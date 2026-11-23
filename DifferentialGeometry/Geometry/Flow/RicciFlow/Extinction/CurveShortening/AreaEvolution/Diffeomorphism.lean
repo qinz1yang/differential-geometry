@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.BackgroundBounds
+public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLeastArea
 
 @[expose] public section
 
@@ -29,7 +30,7 @@ theorem loopFamilyLeastArea_postcomposeDiffeomorph
       (fun s => (⟨Φ, Φ.continuous⟩ : C(M, A)).comp (γ s)) t =
       loopFamilyLeastArea g γ t := by
   unfold loopFamilyLeastArea
-  rw [Width.competitorAreas_pullbackDiffeo]
+  rw [DifferentialGeometry.Geometry.Measure.Area.FreeLoop.competitorAreas_pullbackDiffeo]
   congr 2
   ext theta
   exact Φ.symm_apply_apply (γ t theta)

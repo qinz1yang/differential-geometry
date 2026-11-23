@@ -8,6 +8,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Complex.Circle
 public import Mathlib.Analysis.Complex.Norm
+public import Mathlib.Analysis.InnerProductSpace.Calculus
+public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Tactic.Linarith
 
 @[expose] public section
@@ -15,7 +17,7 @@ public import Mathlib.Tactic.Linarith
 noncomputable section
 
 open Complex
-open scoped ComplexConjugate ContDiff
+open scoped ComplexConjugate ContDiff Manifold
 
 theorem HasDerivAt.normSq {γ : ℝ → ℂ} {V : ℂ} {t : ℝ} (hγ : HasDerivAt γ V t) :
     HasDerivAt (fun s => Complex.normSq (γ s))
@@ -35,6 +37,11 @@ theorem HasDerivAt.normSq {γ : ℝ → ℂ} {V : ℂ} {t : ℝ} (hγ : HasDeriv
   refine (((hre.pow 2).add (him.pow 2))).congr_deriv ?_
   simp
   ring
+
+theorem HasDerivAt.normSq_sub_const {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) (c : ℂ) :
+    HasDerivAt (fun t => Complex.normSq (γ t - c))
+      (2 * ((γ 0 - c).re * V.re + (γ 0 - c).im * V.im)) 0 := by
+  simpa only using HasDerivAt.normSq (hγ.sub_const c)
 
 theorem HasDerivAt.complex_re {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) :
     HasDerivAt (fun t => (γ t).re) V.re 0 := by
@@ -198,5 +205,18 @@ theorem cross_mul_I (N : ℂ) : N.re * (N * I).im - (N * I).re * N.im = ‖N‖ 
   ring
 
 end Complex
+
+namespace DifferentialGeometry.Analysis
+
+theorem mfderiv_norm_sq_ne_zero_of_norm_sq_eq_one (w : ℂ) (hw : ‖w‖ ^ 2 = 1) :
+    mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) (fun z : ℂ => ‖z‖ ^ 2) w ≠ 0 := by
+  rw [mfderiv_eq_fderiv, fderiv_norm_sq_apply]
+  intro h
+  have h1 := DFunLike.congr_fun h w
+  change 2 • (innerSL ℝ w) w = 0 at h1
+  rw [innerSL_apply_apply, real_inner_self_eq_norm_sq, hw] at h1
+  norm_num at h1
+
+end DifferentialGeometry.Analysis
 
 end

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPr
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePoint
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointCoord
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
+public import DifferentialGeometry.Analysis.Complex.NormSq
 
 @[expose] public section
 
@@ -232,18 +233,9 @@ def solidTorusBoundary : BoundaryTori solidTorusCarrier.{u} 1 where
 
 def unitDiscSet : Set ℂ := {w | ‖w‖ ^ 2 ≤ 1}
 
-theorem unitDisc_normSq_regular (w : ℂ) (hw : ‖w‖ ^ 2 = 1) :
-    mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) (fun z : ℂ => ‖z‖ ^ 2) w ≠ 0 := by
-  rw [mfderiv_eq_fderiv, fderiv_norm_sq_apply]
-  intro h
-  have h1 := DFunLike.congr_fun h w
-  change 2 • (innerSL ℝ w) w = 0 at h1
-  rw [innerSL_apply_apply, real_inner_self_eq_norm_sq, hw] at h1
-  norm_num at h1
-
 def unitDiscAtlas : SmoothBoundaryAtlas 𝓘(ℝ, ℂ) 2 unitDiscSet :=
   SmoothBoundaryAtlas.regularSublevel 𝓘(ℝ, ℂ) (n := 1) Complex.finrank_real_complex
-    (contDiff_norm_sq ℝ).contMDiff 1 unitDisc_normSq_regular
+    (contDiff_norm_sq ℝ).contMDiff 1 DifferentialGeometry.Analysis.mfderiv_norm_sq_ne_zero_of_norm_sq_eq_one
 
 instance : ChartedSpace (EuclideanHalfSpace 2) unitDiscSet := unitDiscAtlas.toChartedSpace
 

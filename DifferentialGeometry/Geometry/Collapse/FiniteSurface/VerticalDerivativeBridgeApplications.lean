@@ -35,6 +35,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Geodesic
 
+open DifferentialGeometry.Geometry
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.MetricSmoothing
 

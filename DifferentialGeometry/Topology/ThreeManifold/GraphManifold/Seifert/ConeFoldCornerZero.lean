@@ -100,11 +100,6 @@ theorem continuous_horoCurve {z : ℂ} (hz : 0 < z.im) : Continuous (horoCurve z
   exact continuous_const.div (continuous_const.sub ((continuous_const.mul
     Complex.continuous_ofReal).mul continuous_const)) (fun t => one_sub_four_mul_ne hz t)
 
-theorem hasDerivAt_normSq_curve {γ : ℝ → ℂ} {V : ℂ} (hγ : HasDerivAt γ V 0) (c : ℂ) :
-    HasDerivAt (fun t => normSq (γ t - c))
-      (2 * ((γ 0 - c).re * V.re + (γ 0 - c).im * V.im)) 0 := by
-  simpa only using HasDerivAt.normSq (hγ.sub_const c)
-
 namespace ConeShape
 
 variable (σ : ConeShape)
@@ -359,7 +354,7 @@ theorem wallTwo_horo_deriv (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) :
     simpa [Function.comp_def] using this
   refine ⟨hd.hasDerivAt, fun hw0 => ?_⟩
   set w' := deriv (fun t : ℝ => σ.wallTwo (horoCurve z t)) 0
-  have hD := hasDerivAt_normSq_curve hγ (conj σ.vertexOne)
+  have hD := HasDerivAt.normSq_sub_const hγ (conj σ.vertexOne)
   rw [h0] at hD
   have hprod := hd.hasDerivAt.mul hD
   have hS : HasDerivAt (fun t : ℝ => Real.sin σ.θ₁ * (((horoCurve z t).re - 1 / 4) ^ 2 +

@@ -85,6 +85,17 @@ theorem abs_mvfderiv_le_of_lipschitzWith_riemannianEDistOf (g : SmoothRiemannian
 
 end Lipschitz
 
+end DifferentialGeometry.Geometry.Riemannian.Geodesic
+
+namespace DifferentialGeometry.Geometry
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.MetricSmoothing
+open DifferentialGeometry.Geometry.Riemannian.Geodesic
+
 section PerIndex
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -390,4 +401,4 @@ theorem eventually_abs_mvfderiv_sub_inner_vertical_le [∀ i, CompleteSpace (M i
 
 end Bridge
 
-end DifferentialGeometry.Geometry.Riemannian.Geodesic
+end DifferentialGeometry.Geometry

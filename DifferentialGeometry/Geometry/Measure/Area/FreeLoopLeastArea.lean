@@ -185,6 +185,43 @@ private theorem mem_spanningDiskCompetitors_iff (g : SmoothRiemannianMetric 𝓘
 
 end Pullback
 
+omit finiteDimensionalE boundarylessI t2Q compactQ in
+def toLipschitzContractible
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
+    (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
+    Geometry.lipschitzContractibleLoop g :=
+  ⟨⟨γ, hctr⟩, hlip⟩
+
+omit finiteDimensionalE boundarylessI t2Q compactQ in
+theorem competitorAreas_eq_spanningDiskAreas
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
+    (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
+    competitorAreas g γ = Geometry.spanningDiskAreas g (toLipschitzContractible g γ hctr hlip) := by
+  ext a
+  constructor
+  · rintro ⟨u, rfl⟩
+    refine ⟨u.1.map, ?_, (diskArea_eq_riemannianDiskArea g u.1.map).symm⟩
+    rw [mem_spanningDiskCompetitors_iff]
+    exact ⟨u.2, u.1.isLipschitz⟩
+  · rintro ⟨u, hu, rfl⟩
+    rw [mem_spanningDiskCompetitors_iff] at hu
+    exact ⟨⟨⟨u, hu.2⟩, hu.1⟩, diskArea_eq_riemannianDiskArea g u⟩
+
+omit finiteDimensionalE boundarylessI t2Q compactQ in
+theorem leastArea_eq_leastSpanningArea
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
+    (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
+    (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
+    leastArea g γ hctr hlip =
+      Geometry.leastSpanningArea g (toLipschitzContractible g γ hctr hlip) := by
+  rw [leastArea, Geometry.leastSpanningArea,
+    competitorAreas_eq_spanningDiskAreas g γ hctr hlip]
+
 abbrev standardModelLoop (c : Geometry.Topology.StandardModelCopy I Q E)
     (g : SmoothRiemannianMetric I Q) (γ : ContinuousFreeLoop Q)
     (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :
@@ -343,6 +380,46 @@ theorem diskArea_pullbackDiffeo
     diskArea (Diffeomorph.pullbackMetricCross g Ψ) u = diskArea g (fun z => Ψ (u z)) := by
   rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea,
     riemannianDiskArea_pullbackDiffeo]
+
+theorem competitorAreas_pullbackDiffeo
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
+    {A : Type*} [TopologicalSpace A] [ChartedSpace E A] [IsManifold 𝓘(ℝ, E) ∞ A] [T2Space A]
+    (g : SmoothRiemannianMetric I Q) (Ψ : A ≃ₘ⟮𝓘(ℝ, E), I⟯ Q) (γ : ContinuousFreeLoop A) :
+    competitorAreas (Diffeomorph.pullbackMetricCross g Ψ) γ =
+      competitorAreas g ((⟨Ψ, Ψ.continuous⟩ : C(A, Q)).comp γ) := by
+  classical
+  ext a
+  constructor
+  · rintro ⟨u, rfl⟩
+    refine ⟨⟨⟨⟨fun z => Ψ (u.1.map z), Ψ.continuous.comp u.1.map.continuous⟩,
+      u.1.isLipschitz.choose, ?_⟩, ?_⟩, ?_⟩
+    · intro z w
+      have h := u.1.isLipschitz.choose_spec z w
+      simp only [ContinuousMap.coe_mk] at h ⊢
+      rw [← DifferentialGeometry.riemannianEDistOf_pullbackMetricCross]
+      exact h
+    · intro θ
+      have h := u.2 θ
+      simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk] at h ⊢
+      rw [h]
+    · exact (diskArea_pullbackDiffeo g Ψ u.1.map).symm
+  · rintro ⟨v, rfl⟩
+    refine ⟨⟨⟨⟨fun z => Ψ.symm (v.1.map z), Ψ.symm.continuous.comp v.1.map.continuous⟩,
+      v.1.isLipschitz.choose, ?_⟩, ?_⟩, ?_⟩
+    · intro z w
+      have h := v.1.isLipschitz.choose_spec z w
+      simp only [ContinuousMap.coe_mk] at h ⊢
+      rw [DifferentialGeometry.riemannianEDistOf_pullbackMetricCross]
+      simpa only [Diffeomorph.apply_symm_apply] using h
+    · intro θ
+      have h := v.2 θ
+      simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk] at h ⊢
+      rw [h, Ψ.symm_apply_apply]
+    · simp only [ContinuousMap.coe_mk]
+      rw [diskArea_pullbackDiffeo]
+      exact congrArg (diskArea g) (funext fun z => Ψ.apply_symm_apply (v.1.map z))
 
 theorem short_loop_disk_bridge
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]

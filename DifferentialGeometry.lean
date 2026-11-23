@@ -17819,6 +17819,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ExtendedGeodesicStrip
 public import DifferentialGeometry.Geometry.Measure.Area.FlowFrameDensity
 public import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseAnnulus
 public import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseDisk
+public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopContinuity
 public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLeastArea
 public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLipschitz
 public import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus

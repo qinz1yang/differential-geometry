@@ -45,20 +45,11 @@ theorem sphMoebInv_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) : sphMoebInv a
     ring_nf
   rw [e, n, div_div_div_cancel_right₀ h, mul_div_assoc, div_self ha, mul_one]
 
-theorem one_sub_conj_mul_sphMoeb {a z : ℂ} (h : 1 + conj a * z ≠ 0) :
-    1 - conj a * sphMoeb a z = (1 + conj a * a) / (1 + conj a * z) := by
-  unfold sphMoeb
-  rw [mul_div_assoc', sub_div' h]
-  ring_nf
-
 theorem one_add_conj_mul_sphMoebInv {a w : ℂ} (h : 1 - conj a * w ≠ 0) :
     1 + conj a * sphMoebInv a w = (1 + conj a * a) / (1 - conj a * w) := by
   unfold sphMoebInv
   rw [mul_div_assoc', add_div' _ _ _ h]
   ring_nf
-
-theorem sphMoeb_conj (c w : ℂ) : sphMoeb (conj c) (conj w) = conj (sphMoeb c w) := by
-  simp [sphMoeb, map_div₀]
 
 namespace CompactShape
 

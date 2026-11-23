@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TwoSolidTori
+public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
 
@@ -144,7 +145,7 @@ theorem unitDisc_isBoundaryPoint_iff (w : UnitDisc.{u}) :
   (((uliftDiffeomorph (𝓡∂ 2) unitDiscSet).isLocalDiffeomorph w.down).isBoundaryPoint_iff
     (by simp)).symm.trans
     (SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff 𝓘(ℝ, ℂ) (n := 1)
-      Complex.finrank_real_complex (contDiff_norm_sq ℝ).contMDiff 1 unitDisc_normSq_regular
+      Complex.finrank_real_complex (contDiff_norm_sq ℝ).contMDiff 1 DifferentialGeometry.Analysis.mfderiv_norm_sq_ne_zero_of_norm_sq_eq_one
       w.down)
 
 theorem cliffordDiscCollarMap_zero_isBoundaryPoint (t : Circle) :

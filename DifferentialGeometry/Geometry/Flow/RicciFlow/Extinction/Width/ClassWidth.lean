@@ -3,6 +3,7 @@ module
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Order.Compact
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.AreaTransport
+public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopContinuity
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLeastArea
 
@@ -28,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem regularFamily_area_bddAbove (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) :
     BddAbove (Set.range (fun k => Area.FreeLoop.regularLeastArea g (Γ k))) :=
-  (isCompact_range ((continuous_regularLeastArea g).comp Γ.continuous)).bddAbove
+  (isCompact_range ((Area.FreeLoop.continuous_regularLeastArea g).comp Γ.continuous)).bddAbove
 
 def familyMaximum (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) : ℝ :=
@@ -43,7 +44,7 @@ theorem familyMaximum_attained (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) :
     ∃ k : Sphere 2, familyMaximum g Γ = Area.FreeLoop.regularLeastArea g (Γ k) := by
   obtain ⟨k, _, hk⟩ := isCompact_univ.exists_isMaxOn Set.univ_nonempty
-    (((continuous_regularLeastArea g).comp Γ.continuous).continuousOn)
+    (((Area.FreeLoop.continuous_regularLeastArea g).comp Γ.continuous).continuousOn)
   refine ⟨k, le_antisymm ?_ (regularLeastArea_le_familyMaximum g Γ k)⟩
   apply csSup_le (Set.range_nonempty _)
   rintro _ ⟨p, rfl⟩
@@ -57,7 +58,7 @@ theorem familyMaximum_nonneg (g : SmoothRiemannianMetric I Q)
 
 def regularAreaMap (g : SmoothRiemannianMetric I Q) :
     C(ContractibleRegularLoop (I := I) (Q := Q), ℝ) :=
-  ⟨Area.FreeLoop.regularLeastArea g, continuous_regularLeastArea g⟩
+  ⟨Area.FreeLoop.regularLeastArea g, Area.FreeLoop.continuous_regularLeastArea g⟩
 
 theorem familyMaximum_eq_norm (g : SmoothRiemannianMetric I Q)
     (Γ : RegularFamily (I := I) (Q := Q) (Sphere 2)) :
@@ -427,7 +428,7 @@ theorem tendsto_regularLeastArea_of_uniform_metric
     Filter.Tendsto (fun j => Area.FreeLoop.regularLeastArea (gseq j) (γseq j)) Filter.atTop
       (𝓝 (Area.FreeLoop.regularLeastArea g γ)) := by
   let _ : Nonempty Q := ⟨γ.1.toContinuousLoop 0⟩
-  have hbase := (continuous_regularLeastArea g).continuousAt.tendsto.comp hγ
+  have hbase := (Area.FreeLoop.continuous_regularLeastArea g).continuousAt.tendsto.comp hγ
   apply Metric.tendsto_nhds.mpr
   intro ε hε
   let B := Area.FreeLoop.regularLeastArea g γ + 1
@@ -482,7 +483,7 @@ theorem continuousOn_regularLeastArea_family [Nonempty Q]
   have hΓc : ContinuousAt (fun t : s => Γ t.1) t₀ :=
     (continuousOn_iff_continuous_domRestrict.mp hΓ).continuousAt
   have hbase : ContinuousAt (Area.FreeLoop.regularLeastArea (g t₀.1)) (Γ t₀.1) :=
-    (continuous_regularLeastArea (g t₀.1)).continuousAt
+    (Area.FreeLoop.continuous_regularLeastArea (g t₀.1)).continuousAt
   let A := Area.FreeLoop.regularLeastArea (g t₀.1) (Γ t₀.1)
   have hA : 0 ≤ A := Area.FreeLoop.regularLeastArea_nonneg (g t₀.1) (Γ t₀.1)
   let δ := min (1 / 2 : ℝ) (ε / (2 * (A + 2)))
