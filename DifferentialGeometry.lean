@@ -6639,7 +6639,6 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBindi
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreSmoothDisk
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FiniteSurfaceApplications
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimChartEstimates
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFactorOrientation
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreGraphApplications
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreProjection
