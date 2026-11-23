@@ -296,62 +296,6 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
   simpa only [ContinuousLinearEquiv.symm_apply_apply,
     Matrix.vecTail, Fin.cons_comp_succ, Fin.cons_zero] using hcov.symm
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem l2Inner_sub_left_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S₁ S₂ T : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s (S₁.toFun - S₂.toFun) T.toFun =
-      tensorL2Inner (I := I) (M := M) g r s S₁.toFun T.toFun -
-        tensorL2Inner (I := I) (M := M) g r s S₂.toFun T.toFun := by
-  have hsub : (S₁.toFun - S₂.toFun) = S₁.toFun + (-1 : ℝ) • S₂.toFun := by
-    funext x
-    rw [Pi.sub_apply, Pi.add_apply, Pi.smul_apply]
-    module
-  have hint2 : MeasureTheory.Integrable (fun x =>
-      tensorInnerPointwise (I := I) (M := M) g r s x (((-1 : ℝ) • S₂.toFun) x) (T.toFun x))
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    have hbase := SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S₂ T
-    have heq : (fun x => tensorInnerPointwise (I := I) (M := M) g r s x
-          (((-1 : ℝ) • S₂.toFun) x) (T.toFun x))
-        = (fun x => (-1 : ℝ) * tensorInnerPointwise (I := I) (M := M) g r s x
-          (S₂.toFun x) (T.toFun x)) := by
-      funext x
-      change tensorInnerPointwise (I := I) (M := M) g r s x ((-1 : ℝ) • S₂.toFun x) (T.toFun x) = _
-      rw [tensorInnerPointwise_smul_left]
-    rw [heq]
-    exact hbase.const_mul (-1 : ℝ)
-  rw [hsub, tensorL2Inner_add_left (I := I) (M := M) g r s S₁.toFun ((-1 : ℝ) • S₂.toFun) T.toFun
-    (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S₁ T) hint2,
-    tensorL2Inner_smul_left]
-  ring
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem l2Inner_sub_right_cc (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S T₁ T₂ : SmoothCcTensor g r s) :
-    tensorL2Inner (I := I) (M := M) g r s S.toFun (T₁.toFun - T₂.toFun) =
-      tensorL2Inner (I := I) (M := M) g r s S.toFun T₁.toFun -
-        tensorL2Inner (I := I) (M := M) g r s S.toFun T₂.toFun := by
-  have hsub : (T₁.toFun - T₂.toFun) = T₁.toFun + (-1 : ℝ) • T₂.toFun := by
-    funext x
-    rw [Pi.sub_apply, Pi.add_apply, Pi.smul_apply]
-    module
-  have hint2 : MeasureTheory.Integrable (fun x =>
-      tensorInnerPointwise (I := I) (M := M) g r s x (S.toFun x) (((-1 : ℝ) • T₂.toFun) x))
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-    have hbase := SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S T₂
-    have heq : (fun x => tensorInnerPointwise (I := I) (M := M) g r s x
-          (S.toFun x) (((-1 : ℝ) • T₂.toFun) x))
-        = (fun x => (-1 : ℝ) * tensorInnerPointwise (I := I) (M := M) g r s x
-          (S.toFun x) (T₂.toFun x)) := by
-      funext x
-      change tensorInnerPointwise (I := I) (M := M) g r s x (S.toFun x) ((-1 : ℝ) • T₂.toFun x) = _
-      rw [tensorInnerPointwise_smul_right]
-    rw [heq]
-    exact hbase.const_mul (-1 : ℝ)
-  rw [hsub, tensorL2Inner_add_right (I := I) (M := M) g r s S.toFun T₁.toFun ((-1 : ℝ) • T₂.toFun)
-    (SmoothCcTensor.integrable_inner_cross (I := I) (M := M) S T₁) hint2,
-    tensorL2Inner_smul_right]
-  ring
-
 omit [CompactSpace M] [BoundarylessManifold I M] in
 theorem rawTensorConnLapSmooth_l2Inner_selfAdjoint (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T v : SmoothCcTensor g r s) :
@@ -398,10 +342,10 @@ theorem pointwiseTensorCurv_l2Inner_eq_covDivergence_commutator
           (rawTensorConnLapSmooth (I := I) g 0 (s + 1) Z)).toFun :=
     SmoothCcTensor.toFun_sub _ _
   rw [hptc, hK]
-  rw [l2Inner_sub_left_cc (I := I) (M := M) g 0 (s + 1)
+  rw [tensorL2Inner_sub_left_smoothCc (I := I) (M := M) g 0 (s + 1)
     (rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s X))
     (covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s X)) Z]
-  rw [l2Inner_sub_right_cc (I := I) (M := M) g 0 s X
+  rw [tensorL2Inner_sub_right_smoothCc (I := I) (M := M) g 0 s X
     (rawTensorConnLapSmooth (I := I) g 0 s (covDivergence (I := I) (M := M) g s Z))
     (covDivergence (I := I) (M := M) g s (rawTensorConnLapSmooth (I := I) g 0 (s + 1) Z))]
   have h1 : tensorL2Inner (I := I) (M := M) g 0 (s + 1)

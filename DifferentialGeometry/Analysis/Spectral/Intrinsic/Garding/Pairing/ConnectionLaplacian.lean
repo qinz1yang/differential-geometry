@@ -77,9 +77,9 @@ theorem oneMinusConnLapSmooth_l2Inner_selfAdjoint
     unfold oneMinusConnLapSmooth
     rw [SmoothCcTensor.toFun_sub]
   rw [hTfun, hvfun,
-    l2Inner_sub_left_cc (I := I) (M := M) g r s T
+    tensorL2Inner_sub_left_smoothCc (I := I) (M := M) g r s T
       (rawTensorConnLapSmooth (I := I) g r s T) v,
-    l2Inner_sub_right_cc (I := I) (M := M) g r s T v
+    tensorL2Inner_sub_right_smoothCc (I := I) (M := M) g r s T v
       (rawTensorConnLapSmooth (I := I) g r s v)]
   rw [rawTensorConnLapSmooth_l2Inner_selfAdjoint (I := I) (M := M) g r s T v]
 
@@ -99,7 +99,7 @@ theorem oneMinusConnLapSmooth_l2Inner_eq_add_covGrad
   have hgreen := tensorL2Inner_covGrad_eq_neg_tensorL2Inner_rawTensorConnLapSmooth_rs
     (I := I) (M := M) g r s A B
   rw [hAfun,
-    l2Inner_sub_left_cc (I := I) (M := M) g r s A
+    tensorL2Inner_sub_left_smoothCc (I := I) (M := M) g r s A
       (rawTensorConnLapSmooth (I := I) g r s A) B,
     hgreen]
   ring
