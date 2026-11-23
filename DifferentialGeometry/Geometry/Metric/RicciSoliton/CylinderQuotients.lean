@@ -513,10 +513,6 @@ theorem cylinderDiagonalQuotientPotential_apply
       roundThreeCylinderShrinkerPotential x :=
   rfl
 
-theorem cylinderAntipodalQuotientPotential_continuous :
-    Continuous cylinderAntipodalQuotientPotential := by
-  exact cylinderAntipodalQuotientPotential.contMDiff.continuous
-
 theorem cylinderDiagonalQuotientPotential_continuous :
     Continuous cylinderDiagonalQuotientPotential := by
   exact cylinderDiagonalQuotientPotential.contMDiff.continuous
