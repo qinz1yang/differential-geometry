@@ -20,7 +20,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff ENNReal Topology BigOperators NNReal
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (exists_regularizedExtendedAction_eq_add)
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 

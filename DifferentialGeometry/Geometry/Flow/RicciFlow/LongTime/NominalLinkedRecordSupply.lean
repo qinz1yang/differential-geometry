@@ -201,8 +201,8 @@ theorem lateLinkedRecordsSupplyNom_of_astra {pBase : CutoffParameters}
 
 section Outer
 
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Neck DifferentialGeometry.RicciFlow.Surgery
-open scoped _root_.Manifold ContDiff
+open DifferentialGeometry.RicciFlow.Surgery
+open scoped _root_.Manifold
 
 theorem lateLinkedRecordsSupplyNom_of_outer {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}

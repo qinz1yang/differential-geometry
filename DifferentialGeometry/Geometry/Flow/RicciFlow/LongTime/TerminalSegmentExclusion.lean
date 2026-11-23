@@ -21,13 +21,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
-open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC_eq)
 
 namespace ObservedHistory
 
-open DifferentialGeometry.RicciFlow.LongTime (epsW epsW_pos p6CoarseC)
 theorem not_finalSegmentFailure :
     0 < LongTime.epsW.{u} ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ LongTime.epsW.{u} →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
