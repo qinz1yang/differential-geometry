@@ -15775,7 +15775,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Sele
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SingularEventExtinction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabBackwardCurvatureControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabControlGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlOfPositiveMaximum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabJointSmoothness
