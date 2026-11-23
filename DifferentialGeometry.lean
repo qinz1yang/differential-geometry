@@ -12444,7 +12444,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionLocal
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionLocalSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionTowerGuarded
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionTowerGuardedConditional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionWitnessControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthScalarControl
@@ -12502,7 +12501,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncatedScalarLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncatedScalarLowerBoundWithoutTerminalSlab
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTruncatedWithoutTerminalSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualWithEventTimeNeckSeparationDefinitions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualWithSlabDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualWithTruncatedDerivative
