@@ -3867,7 +3867,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.C1Regula
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.Density
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.OverlapDerivative
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Classical
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.CoerciveMassUniqueness
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.ContinuousRepresentative
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.C1Gluing
