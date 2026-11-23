@@ -6555,8 +6555,6 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspBoundaryMod
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.CuspTruncation
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCylinderLimit
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndLimit
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndMaps
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralEndModel
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
