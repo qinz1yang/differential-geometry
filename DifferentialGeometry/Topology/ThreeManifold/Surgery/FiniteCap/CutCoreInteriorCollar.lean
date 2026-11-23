@@ -9,9 +9,7 @@ noncomputable section
 open Set Function TopologicalSpace
 open DifferentialGeometry.Geometry.Neck
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev CutCoreInteriorCollar.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CutCoreInteriorCollar.S2 := Metric.sphere (0 : CutCoreInteriorCollar.E3) 1
-abbrev CutCoreInteriorCollar.Collar (δ : ℝ) := CutCoreInteriorCollar.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ)
+abbrev CutCoreInteriorCollar.Collar (δ : ℝ) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth δ)
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M]
 variable {precision : ι → ℝ}
 

@@ -37,31 +37,27 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
 
-abbrev CuttingCollarDifferential.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CuttingCollarDifferential.S2 := Metric.sphere (0 : CuttingCollarDifferential.E3) 1
-abbrev CuttingCollarDifferential.halfSpaceProdModel := (𝓡 2).prod (𝓡∂ 1)
-
 theorem mfderiv_cuttingCollarCylinderMap {δ : ℝ} (hδ : 0 < δ) (b : Bool)
-    (q : CuttingCollarDifferential.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ))
+    (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth δ))
     (v : EuclideanSpace ℝ (Fin 2)) (t : EuclideanSpace ℝ (Fin 1)) :
     let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)
-    mfderiv CuttingCollarDifferential.halfSpaceProdModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel (cuttingCollarCylinderMap hδ b) q (v, t) =
+    mfderiv ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.SphereCylinderModel (cuttingCollarCylinderMap hδ b) q (v, t) =
       (v, Topology.boolSign b * mvfderiv (I := (𝓡∂ 1))
         (Subtype.val : Ico (0 : ℝ) (cuttingCollarWidth δ) → ℝ) q.2 t) := by
   let := halfClosedIntervalChartedSpace (cuttingCollarWidth_pos hδ)
   let := halfClosedInterval_isManifold (cuttingCollarWidth_pos hδ)
   dsimp only
-  erw [← DifferentialGeometry.mfderiv_subtypeVal_comp (I := CuttingCollarDifferential.halfSpaceProdModel) (J := DifferentialGeometry.Topology.Manifold.SphereCylinderModel)
+  erw [← DifferentialGeometry.mfderiv_subtypeVal_comp (I := ((𝓡 2).prod (𝓡∂ 1))) (J := DifferentialGeometry.Topology.Manifold.SphereCylinderModel)
     (cuttingCollarCylinderMap hδ b) q]
-  change mfderiv CuttingCollarDifferential.halfSpaceProdModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel
-    (fun p : CuttingCollarDifferential.S2 × Ico (0 : ℝ) (cuttingCollarWidth δ) =>
+  change mfderiv ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.SphereCylinderModel
+    (fun p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth δ) =>
       (p.1, Topology.boolSign b + Topology.boolSign b * p.2.val)) q (v, t) = _
   let g : Ico (0 : ℝ) (cuttingCollarWidth δ) → ℝ :=
     fun s => Topology.boolSign b + Topology.boolSign b * s.val
   have hs := (isSmoothEmbedding_halfClosedInterval_inclusion (cuttingCollarWidth_pos hδ)).contMDiff
   have hg : MDifferentiableAt (𝓡∂ 1) 𝓘(ℝ) g q.2 :=
     (contMDiff_const.add (contMDiff_const.mul hs)).mdifferentiableAt (by simp)
-  change mfderiv CuttingCollarDifferential.halfSpaceProdModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel (Prod.map (id : CuttingCollarDifferential.S2 → CuttingCollarDifferential.S2) g) q (v, t) = _
+  change mfderiv ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.SphereCylinderModel (Prod.map (id : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) g) q (v, t) = _
   rw [mfderiv_prodMap mdifferentiableAt_id hg, mfderiv_id]
   change (v, mfderiv (𝓡∂ 1) 𝓘(ℝ) g q.2 t) = _
   congr 1
@@ -84,25 +80,25 @@ theorem mfderiv_originalTubularMap
     [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     [TopologicalSpace M] [ChartedSpace H M]
     {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) (f : bufferedCylinder δ → M)
-    (hs : ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ f) (q : CuttingCollarDifferential.S2 × Icc (-2 : ℝ) 2)
+    (hs : ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ∞ f) (q : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Icc (-2 : ℝ) 2)
     (q₀ : bufferedCylinder δ) (hq₀ : q₀.val = (q.1, q.2.val))
     (v : EuclideanSpace ℝ (Fin 2)) (t : EuclideanSpace ℝ (Fin 1)) :
-    mfderiv CuttingCollarDifferential.halfSpaceProdModel I (originalTubularMap hδ hδ1 f) q (v, t) =
+    mfderiv ((𝓡 2).prod (𝓡∂ 1)) I (originalTubularMap hδ hδ1 f) q (v, t) =
       mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel I f q₀
         (v, mfderiv (𝓡∂ 1) 𝓘(ℝ) (Subtype.val : Icc (-2 : ℝ) 2 → ℝ) q.2 t) := by
   let j := originalTubularDomainMap hδ hδ1
-  have hj : IsSmoothEmbedding CuttingCollarDifferential.halfSpaceProdModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞ j :=
-    isSmoothEmbedding_intoOpen CuttingCollarDifferential.halfSpaceProdModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel (bufferedCylinder δ) j
-      ((IsSmoothEmbedding.id : IsSmoothEmbedding (𝓡 2) (𝓡 2) ∞ (id : CuttingCollarDifferential.S2 → CuttingCollarDifferential.S2)).prodMap
+  have hj : IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.SphereCylinderModel ∞ j :=
+    isSmoothEmbedding_intoOpen ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.SphereCylinderModel (bufferedCylinder δ) j
+      ((IsSmoothEmbedding.id : IsSmoothEmbedding (𝓡 2) (𝓡 2) ∞ (id : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))).prodMap
         (isSmoothEmbedding_subtypeVal_Icc (x := (-2 : ℝ)) (y := 2)))
   have heq : j q = q₀ := Subtype.ext hq₀.symm
-  change mfderiv CuttingCollarDifferential.halfSpaceProdModel I (f ∘ j) q (v, t) = _
+  change mfderiv ((𝓡 2).prod (𝓡∂ 1)) I (f ∘ j) q (v, t) = _
   erw [mfderiv_comp_apply q (hs.mdifferentiableAt (by simp))
     (hj.contMDiff.mdifferentiableAt (by simp))]
-  have hD : mfderiv CuttingCollarDifferential.halfSpaceProdModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel j q (v, t) =
+  have hD : mfderiv ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.SphereCylinderModel j q (v, t) =
       (v, mfderiv (𝓡∂ 1) 𝓘(ℝ) (Subtype.val : Icc (-2 : ℝ) 2 → ℝ) q.2 t) := by
-    erw [← DifferentialGeometry.mfderiv_subtypeVal_comp (I := CuttingCollarDifferential.halfSpaceProdModel) (J := DifferentialGeometry.Topology.Manifold.SphereCylinderModel) j q]
-    change mfderiv CuttingCollarDifferential.halfSpaceProdModel DifferentialGeometry.Topology.Manifold.SphereCylinderModel (Prod.map (id : CuttingCollarDifferential.S2 → CuttingCollarDifferential.S2)
+    erw [← DifferentialGeometry.mfderiv_subtypeVal_comp (I := ((𝓡 2).prod (𝓡∂ 1))) (J := DifferentialGeometry.Topology.Manifold.SphereCylinderModel) j q]
+    change mfderiv ((𝓡 2).prod (𝓡∂ 1)) DifferentialGeometry.Topology.Manifold.SphereCylinderModel (Prod.map (id : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
       (Subtype.val : Icc (-2 : ℝ) 2 → ℝ)) q (v, t) = _
     erw [mfderiv_prodMap mdifferentiableAt_id
       ((contMDiff_subtypeVal_Icc (n := ∞)).mdifferentiableAt (by simp)), mfderiv_id]

@@ -14,8 +14,6 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-private abbrev CutCoreComponents.E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev S2 := Metric.sphere (0 : CutCoreComponents.E3) 1
 variable {ι M : Type*} [TopologicalSpace M]
 variable {precision : ι → ℝ}
 
@@ -45,9 +43,9 @@ theorem cutCore_locallyPathConnectedSpace [LocallyPathConnectedSpace M]
     (hf : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
     (hdisj : Pairwise (fun i j => Disjoint (range (f i)) (range (f j)))) :
     LocallyPathConnectedSpace (cutCore f) := by
-  let : LocallyPathConnectedSpace S2 := ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 2)) S2
+  let : LocallyPathConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := ChartedSpace.locallyPathConnectedSpace (EuclideanSpace ℝ (Fin 2)) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
   let : LocallyPathConnectedSpace (coreInteriorDomain f) := (coreInteriorDomain f).isOpen.locallyPathConnectedSpace
-  let C (b : ι × Bool) := S2 × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))
+  let C (b : ι × Bool) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))
   let (b : ι × Bool) : LocallyPathConnectedSpace (Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))) :=
     (convex_Ico (0 : ℝ) (cuttingCollarWidth (precision b.1))).locallyPathConnectedSpace
   let ψ : (Σ b : ι × Bool, C b) → cutCore f := fun q => cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj q.1 q.2
