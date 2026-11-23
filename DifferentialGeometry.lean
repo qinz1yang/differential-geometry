@@ -8489,7 +8489,6 @@ public import DifferentialGeometry.Geometry.Comparison.SmallModelDirections
 public import DifferentialGeometry.Geometry.Comparison.SmallModelGeometry
 public import DifferentialGeometry.Geometry.Comparison.Soul.BoundarySupport
 public import DifferentialGeometry.Geometry.Comparison.Soul.BusemannLevels
-public import DifferentialGeometry.Geometry.Comparison.Soul.CheegerGromoll
 public import DifferentialGeometry.Geometry.Comparison.Soul.CollarIsotopy
 public import DifferentialGeometry.Geometry.Comparison.Soul.CommonOutwardDirection
 public import DifferentialGeometry.Geometry.Comparison.Soul.ConeSlice
@@ -8523,7 +8522,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTubeInjectivity
 public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldTwoTargets
-public import DifferentialGeometry.Geometry.Comparison.Soul.Point
 public import DifferentialGeometry.Geometry.Comparison.Soul.PointNormalBundle
 public import DifferentialGeometry.Geometry.Comparison.Soul.PointOutwardNormalFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveEuclidean
