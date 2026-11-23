@@ -232,9 +232,6 @@ theorem smallTimeHorizon_pos (L : ℝ≥0) : 0 < smallTimeHorizon L := by
   have hpos : (0 : ℝ) < 4 * ((L : ℝ) + 1) ^ 2 := by positivity
   positivity
 
-theorem smallTimeHorizon_le_one (L : ℝ≥0) : smallTimeHorizon L ≤ 1 :=
-  min_le_left _ _
-
 theorem smallTime_contraction_const_lt_one {L : ℝ≥0} {T : ℝ}
     (hTL : T ≤ smallTimeHorizon L) :
     (L : ℝ) * (2 * Real.sqrt T) < 1 := by
@@ -284,7 +281,7 @@ theorem quasilinearDuhamelMapHa1_contracting (hT : 0 < T)
   · refine LipschitzWith.of_dist_le_mul (fun gforce gforce' => ?_)
     have h := quasilinearDuhamelMapHa1_dist_le (I := I) (M := M)
       (h_compact := h_compact) (a := a) hT
-      (le_trans hTL (smallTimeHorizon_le_one L)) u₀ hN gforce gforce'
+      (le_trans hTL (min_le_left _ _)) u₀ hN gforce gforce'
     simpa only [NNReal.coe_mk] using h
 
 end FixedPoint

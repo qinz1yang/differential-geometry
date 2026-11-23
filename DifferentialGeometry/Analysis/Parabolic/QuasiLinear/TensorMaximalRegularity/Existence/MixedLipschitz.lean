@@ -57,10 +57,6 @@ theorem nemytskiiExistenceTime_pos (C₁ C₂ : ℝ≥0) {D : ℝ} (hD : 0 ≤ D
   · have hR := nemytskiiForcingRadius_pos C₁
     positivity
 
-theorem nemytskiiExistenceTime_le_one (C₁ C₂ : ℝ≥0) (D : ℝ) :
-    nemytskiiExistenceTime C₁ C₂ D ≤ 1 :=
-  min_le_left _ _
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nemytskii_time_mixed_bound (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {L : ℝ≥0}
@@ -543,7 +539,7 @@ theorem quasilinear_strong_existence_of_time_le_mixed_lipschitz_bound
   have hTT₀ : T ≤ T₀ := by
     rw [hT₀eq]
     simpa only [nemytskiiExistenceTime, nemytskiiForcingRadius] using hTsmall
-  exact hsol hT hTT₀ (hTsmall.trans (nemytskiiExistenceTime_le_one C₁ C₂ D))
+  exact hsol hT hTT₀ (hTsmall.trans (min_le_left _ _))
 
 omit [BoundarylessManifold I M] in
 theorem quasilinear_strong_existence_of_mixed_lipschitz
@@ -581,7 +577,7 @@ theorem quasilinear_strong_existence_of_mixed_lipschitz
   let D := ‖Nfun (0 : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2))‖
   refine ⟨nemytskiiExistenceTime C₁ C₂ D,
     nemytskiiExistenceTime_pos C₁ C₂ (norm_nonneg _),
-    nemytskiiExistenceTime_le_one C₁ C₂ D, ?_⟩
+    min_le_left _ _, ?_⟩
   intro T hT hTsmall
   obtain ⟨u, gforce, hu, hforce, htrace, hderiv, _⟩ :=
     quasilinear_strong_existence_of_time_le_mixed_lipschitz_bound (I := I) (M := M)

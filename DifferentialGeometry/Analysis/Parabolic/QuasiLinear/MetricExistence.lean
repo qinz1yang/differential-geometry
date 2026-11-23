@@ -114,7 +114,7 @@ theorem Analysis.Parabolic.QuasiLinear.quasilinear_metric_short_time_existence_o
   let T := nemytskiiExistenceTime C₁ C₂ D
   have hT_pos : 0 < T := nemytskiiExistenceTime_pos C₁ C₂ (norm_nonneg _)
   have hT_le₀ : T ≤ nemytskiiExistenceTime C₁ C₂ D := le_rfl
-  have hT_le1 : T ≤ 1 := nemytskiiExistenceTime_le_one C₁ C₂ D
+  have hT_le1 : T ≤ 1 := min_le_left _ _
   obtain ⟨u, gforce, hduh, hforce, htrace, hderiv, hgforce⟩ :=
     quasilinear_strong_existence_of_time_le_mixed_lipschitz_bound (I := I) (M := M)
       g₀ a Nfun hLipN C₁ C₂ D (norm_nonneg _) le_rfl H2 hT_pos hT_le₀

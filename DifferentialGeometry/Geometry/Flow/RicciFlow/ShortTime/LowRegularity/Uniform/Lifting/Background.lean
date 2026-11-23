@@ -59,7 +59,7 @@ theorem horizon_pos {K : LowRegularityBoundParameters} (D : BackgroundLiftParame
 
 theorem horizon_le_one {K : LowRegularityBoundParameters} (D : BackgroundLiftParameters K) :
     D.horizon ≤ 1 :=
-  affineLiftTimeHorizon_le_one
+  min_le_left _ _
 
 def commonHorizon (K : LowRegularityBoundParameters) (D : BackgroundLiftParameters K) : ℝ :=
   min (lowRegularityTimeHorizon K.top K.base K.slope K.zeroBd K.outer K.realize) D.horizon

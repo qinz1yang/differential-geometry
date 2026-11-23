@@ -19,17 +19,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 def linearLiftTimeHorizon (c M : ℝ) : ℝ :=
   min 1 (min ((1 - c) / (2 * (c + 1))) ((1 - c) ^ 2 / (64 * (M + 1) ^ 2)))
 
-theorem linearLiftTimeHorizon_le_one {c M : ℝ} : linearLiftTimeHorizon c M ≤ 1 :=
-  min_le_left _ _
-
-theorem linearLiftTimeHorizon_le_secondOrderCoefficient {c M : ℝ} :
-    linearLiftTimeHorizon c M ≤ (1 - c) / (2 * (c + 1)) :=
-  le_trans (min_le_right _ _) (min_le_left _ _)
-
-theorem linearLiftTimeHorizon_le_firstOrderAction {c M : ℝ} :
-    linearLiftTimeHorizon c M ≤ (1 - c) ^ 2 / (64 * (M + 1) ^ 2) :=
-  le_trans (min_le_right _ _) (min_le_right _ _)
-
 theorem linearLiftTimeHorizon_pos {c M : ℝ} (hc0 : 0 ≤ c) (hc1 : c < 1)
     (hM : 0 ≤ M) : 0 < linearLiftTimeHorizon c M := by
   have h1c : (0 : ℝ) < 1 - c := by linarith
@@ -63,9 +52,9 @@ theorem lift_small_arith {c M T C N : ℝ}
     C * (1 + T) + 2 * Real.sqrt (1 + T) * N < 1 := by
   have h1c : (0 : ℝ) < 1 - c := by linarith
   have hM1 : (0 : ℝ) < M + 1 := by linarith
-  have hT1 : T ≤ 1 := hTle.trans linearLiftTimeHorizon_le_one
+  have hT1 : T ≤ 1 := hTle.trans (min_le_left _ _)
   have hs0 : (0 : ℝ) ≤ Real.sqrt T := Real.sqrt_nonneg _
-  have hTa : T ≤ (1 - c) / (2 * (c + 1)) := hTle.trans linearLiftTimeHorizon_le_secondOrderCoefficient
+  have hTa : T ≤ (1 - c) / (2 * (c + 1)) := hTle.trans (le_trans (min_le_right _ _) (min_le_left _ _))
   have hcT : c * T ≤ (1 - c) / 2 := by
     have hden : (0 : ℝ) < 2 * (c + 1) := by linarith
     rw [le_div_iff₀ hden] at hTa
@@ -74,7 +63,7 @@ theorem lift_small_arith {c M T C N : ℝ}
     have h := Real.sqrt_le_sqrt (show 1 + T ≤ (3 / 2 : ℝ) ^ 2 by nlinarith)
     rwa [Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3 / 2)] at h
   have hTb : T ≤ (1 - c) ^ 2 / (64 * (M + 1) ^ 2) :=
-    hTle.trans linearLiftTimeHorizon_le_firstOrderAction
+    hTle.trans (le_trans (min_le_right _ _) (min_le_right _ _))
   have hsq : ((1 - c) / (8 * (M + 1))) ^ 2 = (1 - c) ^ 2 / (64 * (M + 1) ^ 2) := by
     rw [div_pow, mul_pow]
     norm_num
@@ -156,9 +145,6 @@ theorem lift_small_two_bd {T c M : ℝ} {ZHi ZLo : Type*}
 def affineLiftTimeHorizon (c Z : ℝ) : ℝ :=
   min 1 (min ((1 - c) / (4 * (c + 1))) ((1 - c) ^ 2 / (144 * (Z + 1) ^ 2)))
 
-theorem affineLiftTimeHorizon_le_one {c Z : ℝ} : affineLiftTimeHorizon c Z ≤ 1 :=
-  min_le_left _ _
-
 theorem affineLiftTimeHorizon_pos {c Z : ℝ} (hc0 : 0 ≤ c) (hc1 : c < 1)
     (hZ : 0 ≤ Z) : 0 < affineLiftTimeHorizon c Z := by
   have h1c : (0 : ℝ) < 1 - c := by linarith
@@ -174,7 +160,7 @@ theorem lift_aff_arith {c A Z T C V : ℝ}
     C * (1 + T) + 2 * Real.sqrt (1 + T) * V < 1 := by
   have h1c : (0 : ℝ) < 1 - c := by linarith
   have hZ1 : (0 : ℝ) < Z + 1 := by linarith
-  have hT1 : T ≤ 1 := hTle.trans affineLiftTimeHorizon_le_one
+  have hT1 : T ≤ 1 := hTle.trans (min_le_left _ _)
   have hs0 : (0 : ℝ) ≤ Real.sqrt T := Real.sqrt_nonneg _
   have hTa : T ≤ (1 - c) / (4 * (c + 1)) :=
     hTle.trans (le_trans (min_le_right _ _) (min_le_left _ _))
@@ -212,7 +198,7 @@ theorem lift_aff_margin {c A Z T C V : ℝ}
     C * (1 + T) + 2 * Real.sqrt (1 + T) * V ≤ 1 - (1 - c) / 4 := by
   have h1c : (0 : ℝ) < 1 - c := by linarith
   have hZ1 : (0 : ℝ) < Z + 1 := by linarith
-  have hT1 : T ≤ 1 := hTle.trans affineLiftTimeHorizon_le_one
+  have hT1 : T ≤ 1 := hTle.trans (min_le_left _ _)
   have hs0 : (0 : ℝ) ≤ Real.sqrt T := Real.sqrt_nonneg _
   have hTa : T ≤ (1 - c) / (4 * (c + 1)) :=
     hTle.trans (le_trans (min_le_right _ _) (min_le_left _ _))
