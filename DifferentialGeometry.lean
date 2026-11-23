@@ -4131,7 +4131,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.In
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Locality
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.LoopCone
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Polar
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.PolarArc
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Scaling
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DivergenceForm
