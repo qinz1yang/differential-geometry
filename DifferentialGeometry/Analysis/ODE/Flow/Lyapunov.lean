@@ -222,8 +222,8 @@ theorem exists_exit_of_lyapunov_pair
     (hL₂ : ContinuousOn L₂ C) {Z : Set M}
     (hd₁ : ∀ x ∈ C, ∃ r : ℝ, r ≤ 0 ∧ HasDerivAt (fun s => L₁ (Φ s x)) r 0 ∧ (r = 0 → x ∈ Z))
     (hd₂ : ∀ x ∈ C ∩ Z, ∃ r : ℝ, 0 < r ∧ HasDerivAt (fun s => L₂ (Φ s x)) r 0) :
-    ∀ x ∈ C, ∃ t : ℝ, 0 ≤ t ∧ Φ t x ∉ C := by
-  intro x _
+    ∀ x, ∃ t : ℝ, 0 ≤ t ∧ Φ t x ∉ C := by
+  intro x
   by_contra hcon
   push Not at hcon
   obtain ⟨Ω, hΩne, hΩc, hΩCZ, hinv⟩ :=

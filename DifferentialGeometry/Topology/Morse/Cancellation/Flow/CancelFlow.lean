@@ -508,9 +508,9 @@ theorem exists_exit_of_lyapunov_pair {C : Set M} (hC : IsCompact C) {L₁ L₂ :
     (hd₁ : ∀ x ∈ C, ∃ r : ℝ, r ≤ 0 ∧ HasDerivAt (fun s => L₁ (k.cancellationFlow s x)) r 0 ∧ (r = 0 → x ∈ Z))
     (hd₂ : ∀ x ∈ C ∩ Z, ∃ r : ℝ, 0 < r ∧ HasDerivAt (fun s => L₂ (k.cancellationFlow s x)) r 0) :
     ∀ x ∈ C, ∃ t, 0 ≤ t ∧ k.cancellationFlow t x ∉ C := by
-  intro x hx
+  intro x _
   exact DifferentialGeometry.Analysis.ODE.exists_exit_of_lyapunov_pair
-    (Φ := k.toFlow) hC hL₁ hL₂ hd₁ hd₂ x hx
+    (Φ := k.toFlow) hC hL₁ hL₂ hd₁ hd₂ x
 
 theorem exists_exit_of_lyapunov_weak {C : Set M} (hC : IsCompact C) {L₁ : M → ℝ}
     (hL₁ : ContinuousOn L₁ C) {Z : Set M}
