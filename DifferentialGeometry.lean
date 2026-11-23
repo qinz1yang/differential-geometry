@@ -1878,7 +1878,6 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.FlatConvergence.Fla
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.AreaNormalization
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.ContentDensity
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.DensityBounds
-public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.DensityComparison
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.EilenbergInequality
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.EuclideanNormalization
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.EuclideanUpper
@@ -2232,7 +2231,6 @@ public import DifferentialGeometry.Analysis.Integration.Convolution.SecondDiffer
 public import DifferentialGeometry.Analysis.Integration.Convolution.Support
 public import DifferentialGeometry.Analysis.Integration.CurveConcatenation
 public import DifferentialGeometry.Analysis.Integration.CurveEnergy
-public import DifferentialGeometry.Analysis.Integration.CutoffLIntegral
 public import DifferentialGeometry.Analysis.Integration.DistributionLocalization
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.BracketDivergenceForm
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.CompactSupport
