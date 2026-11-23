@@ -2154,7 +2154,6 @@ public import DifferentialGeometry.Analysis.Integration.Comparison
 public import DifferentialGeometry.Analysis.Integration.ConformalScalarCurvature
 public import DifferentialGeometry.Analysis.Integration.Convolution
 public import DifferentialGeometry.Analysis.Integration.Convolution.Approximation
-public import DifferentialGeometry.Analysis.Integration.Convolution.Bilinear
 public import DifferentialGeometry.Analysis.Integration.Convolution.Derivatives
 public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
 public import DifferentialGeometry.Analysis.Integration.Convolution.Holder
