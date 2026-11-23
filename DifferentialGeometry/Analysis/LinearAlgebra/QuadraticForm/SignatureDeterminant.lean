@@ -60,11 +60,6 @@ theorem operatorForm_equivalent_eigenvalues {T : E →ₗ[ℝ] E} (hT : T.IsSymm
       (hT.eigenvalues rfl i * ((hT.eigenvectorBasis rfl).repr x) i)
   ring
 
-theorem operatorForm_sigNeg {T : E →ₗ[ℝ] E} (hT : T.IsSymmetric) :
-    _root_.sigNeg (operatorForm T) = {i | hT.eigenvalues rfl i < 0}.ncard :=
-  QuadraticForm.sigNeg_of_equiv_weightedSumSquares
-    (operatorForm_equivalent_eigenvalues hT)
-
 private theorem sign_prod {ι : Type*} (s : Finset ι) (w : ι → ℝ)
     (hw : ∀ i ∈ s, w i ≠ 0) :
     (SignType.sign (∏ i ∈ s, w i) : ℤ) = (-1 : ℤ) ^ (s.filter (fun i => w i < 0)).card := by
@@ -85,7 +80,8 @@ theorem sign_det_eq_neg_one_pow_sigNeg {T : E →ₗ[ℝ] E}
     (hT : T.IsSymmetric) (hdet : LinearMap.det T ≠ 0) :
     (SignType.sign (LinearMap.det T) : ℤ) = (-1 : ℤ) ^ sigNeg (operatorForm T) := by
   classical
-  rw [operatorForm_sigNeg hT, hT.det_eq_prod_eigenvalues rfl]
+  rw [QuadraticForm.sigNeg_of_equiv_weightedSumSquares
+    (operatorForm_equivalent_eigenvalues hT), hT.det_eq_prod_eigenvalues rfl]
   have hw : ∀ i ∈ Finset.univ, hT.eigenvalues rfl i ≠ 0 := by
     simpa only [hT.det_eq_prod_eigenvalues rfl, RCLike.ofReal_real_eq_id, id_eq,
       ne_eq, Finset.prod_eq_zero_iff, not_exists, not_and] using hdet
