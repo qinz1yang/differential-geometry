@@ -12239,6 +12239,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapMargins
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCompat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScaleShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScaleShiftBirthBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowAvoidanceResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowBranch
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowCurvatureDerivative
@@ -13010,7 +13011,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLiftMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowMain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HPRrev
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShi
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftOldT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftReduce
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HStep

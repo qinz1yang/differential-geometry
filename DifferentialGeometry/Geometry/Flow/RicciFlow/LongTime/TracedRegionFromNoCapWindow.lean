@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthScaleBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardEvolutionCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionVolumeBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftOldT
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScaleShiftBirthBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftT
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HSurvCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTraceBall
