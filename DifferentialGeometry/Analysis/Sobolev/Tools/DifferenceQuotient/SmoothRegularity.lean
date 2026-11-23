@@ -51,13 +51,6 @@ theorem contDiff_diffQuot_of_contDiff
   exact h_div
 
 omit [NeZero d] in
-private lemma hasFDerivAt_translate (k : Fin d) (h : ℝ) (x : E) :
-    HasFDerivAt
-      (fun y : E => y + h • EuclideanSpace.single k 1)
-      (ContinuousLinearMap.id ℝ E) x := by
-  exact (hasFDerivAt_id x).add_const _
-
-omit [NeZero d] in
 theorem fderiv_diffQuot_apply_eq_diffQuot_partial
     {g : E → ℝ} (hg : ContDiff ℝ (⊤ : ℕ∞) g)
     (k j : Fin d) {h : ℝ} (hh : h ≠ 0) (x : E) :
@@ -73,7 +66,7 @@ theorem fderiv_diffQuot_apply_eq_diffQuot_partial
       HasFDerivAt
         (fun z : E => z + h • EuclideanSpace.single k 1)
         (ContinuousLinearMap.id ℝ E) y :=
-    fun y => hasFDerivAt_translate (d := d) k h y
+    fun y => (hasFDerivAt_id y).add_const (c := h • EuclideanSpace.single k 1)
   have h_comp_at : ∀ y : E,
       HasFDerivAt (fun z : E => g (z + h • EuclideanSpace.single k 1))
         (fderiv ℝ g (y + h • EuclideanSpace.single k 1)) y := by
