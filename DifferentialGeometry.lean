@@ -8415,7 +8415,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.RemoteTriangleD
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RescaledPointedSequence
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianComparisonAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianDistance
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianProductAnchors
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.RiemannianShortening
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ScaledRiemannianProductAnchors
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SharpRadialHessian
