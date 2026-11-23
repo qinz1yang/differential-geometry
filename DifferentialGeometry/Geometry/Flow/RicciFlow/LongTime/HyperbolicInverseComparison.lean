@@ -38,7 +38,7 @@ theorem inverse_comparison : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (R ε : �
       ∀ j : ℕ, j ≤ j₀ → ∀ p ∈ riemannianBallOf H.metric H.basepoint R,
         Geometry.Hyperbolic.ckErr H H'.metric 1 (fun p => Function.invFunOn φ U' (f p)) j p < ε := by
   intro H R ε j₀ hR hε
-  obtain ⟨δ, hδ, hδ8, m, key⟩ := s7_of_hlift H R ε j₀ hR hε
+  obtain ⟨δ, hδ, hδ8, m, key⟩ := exists_local_embedding_comparison_of_hyperbolic_models H R ε j₀ hR hε
   refine ⟨δ, hδ, m, ?_⟩
   intro H' N _ _ _ _ gN U U' f φ hbU hbU' hfU hfemb hφU' hφemb hbase hck hck'
   exact key H' gN U U' f φ hbU hbU' hfU hfemb hφU' hφemb hck hck'

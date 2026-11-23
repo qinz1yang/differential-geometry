@@ -24,7 +24,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem s7_of_hlift (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : ℕ)
+theorem exists_local_embedding_comparison_of_hyperbolic_models (H : FiniteVolumeHyperbolicModel.{u}) (R ε : ℝ) (j₀ : ℕ)
     (hR : 0 < R) (hε : 0 < ε) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 / 8 ∧ ∃ m : ℕ, ∀ (H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
       [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]

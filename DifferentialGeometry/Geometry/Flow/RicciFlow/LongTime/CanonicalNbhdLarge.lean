@@ -34,7 +34,7 @@ theorem slice_canonical_above_neck {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact key s.stage (postStage_regularSlice F.observation s) s.metric
     (postMetric_regularSlice F.observation s) y hy
 
-theorem k2_of_intermediate {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_spatialCanonicalWitness_of_intermediate_scalar {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (H : AnalyticSurgeryProfile F δ)
     (s : RegularSlice F.observation) (y : s.stage.Carrier) {Q : ℝ}
     (hmid : metricScalarAt s.metric y ≤ (H.parameters.neckRadius s.time ^ 2)⁻¹ →

@@ -79,7 +79,7 @@ def edgeCoordinateLinearEquiv : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
         intro t
         simp }
 
-theorem e1_apply (v : EuclideanSpace ℝ (Fin 1)) : edgeCoordinateLinearEquiv v = v 0 := rfl
+theorem edgeCoordinateLinearEquiv_apply (v : EuclideanSpace ℝ (Fin 1)) : edgeCoordinateLinearEquiv v = v 0 := rfl
 
 def coordHomeo : (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))) ≃ₜ ℝ :=
   (openDiffeomorphOfForall (I := 𝓡 1) (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))

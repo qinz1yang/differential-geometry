@@ -121,7 +121,7 @@ namespace BoundaryEarlyOver
 
 variable {Θ : BoundaryParameterThresholds} (E : BoundaryEarlyOver Θ)
 
-theorem f1_numerics : E.β 2 < 1 ∧ 0 ≤ E.γ ∧ E.γ ≤ 3 / 4 := by
+theorem beta_two_lt_one_and_gamma_bounds : E.β 2 < 1 ∧ 0 ≤ E.γ ∧ E.γ ≤ 3 / 4 := by
   refine ⟨?_, E.γ_pos.le, ?_⟩
   · rw [E.β_two]
     exact E.β₂_lt.trans (by norm_num : (1 : ℝ) / 100 < 1)
