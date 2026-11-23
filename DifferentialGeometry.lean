@@ -3266,7 +3266,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquationChart
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianTimeDual
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianTimeEquation
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HigherOrderBootstrap
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorEstimate
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.InteriorRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalCoefficientBounds
