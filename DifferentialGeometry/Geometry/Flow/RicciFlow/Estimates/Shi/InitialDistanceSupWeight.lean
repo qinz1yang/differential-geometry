@@ -24,15 +24,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology _root_.Bundle
 
 section Scalar
 
-private theorem exists_mem_Icc_sSup_image_eq {f : Real → Real} {t : Real}
-    (ht : 0 ≤ t) (hf : ContinuousOn f (Set.Icc 0 t)) :
-    ∃ s ∈ Set.Icc (0 : Real) t, sSup (f '' Set.Icc 0 t) = f s := by
-  obtain ⟨s, hs, hmax⟩ :=
-    (isCompact_Icc (a := (0 : Real)) (b := t)).exists_isMaxOn
-      (Set.nonempty_Icc.mpr ht) hf
-  refine ⟨s, hs, IsGreatest.csSup_eq ⟨⟨s, hs, rfl⟩, ?_⟩⟩
-  rintro y ⟨z, hz, rfl⟩
-  exact hmax hz
 
 end Scalar
 
@@ -94,7 +85,7 @@ theorem exists_mem_Icc_nablaRmSupWeight_eq
   have hmul : ContinuousOn
       (fun s : Real => s * nablaKRm04NormSqIntrinsic (I := I) S 1 s x)
       (Set.Icc 0 t) := continuousOn_id.mul hcont
-  obtain ⟨s, hs, hsup⟩ := exists_mem_Icc_sSup_image_eq ht hmul.sqrt
+  obtain ⟨s, hs, hsup⟩ := (isCompact_Icc (a := (0 : Real)) (b := t)).exists_sSup_image_eq (Set.nonempty_Icc.mpr ht) hmul.sqrt
   refine ⟨s, hs, ?_⟩
   have hdef : nablaRmSupWeight (I := I) S t x =
       2 * Real.sqrt t *
