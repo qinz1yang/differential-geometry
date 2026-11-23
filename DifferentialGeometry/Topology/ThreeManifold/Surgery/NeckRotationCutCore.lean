@@ -116,9 +116,8 @@ theorem cuttingSphereComponent_mem_scalarSublevelComponents_iff_sphere_reparamet
 
 end Scalar
 section Rotation
-abbrev NeckRotationCutCore.E3 := EuclideanSpace ℝ (Fin 3)
 
-variable (f : ∀ i, bufferedCylinder (δ i) → M) (e : ι → NeckRotationCutCore.E3 ≃ₗᵢ[ℝ] NeckRotationCutCore.E3)
+variable (f : ∀ i, bufferedCylinder (δ i) → M) (e : ι → (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3)))
 
 omit [TopologicalSpace M] in
 theorem cutCore_comp_bufferedCylinderRotation :

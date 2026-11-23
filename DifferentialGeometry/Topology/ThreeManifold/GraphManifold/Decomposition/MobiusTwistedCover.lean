@@ -65,9 +65,7 @@ universe u
 
 abbrev MobiusCoverBase := Circle × unitInterval
 
-abbrev mobiusCoverBaseModel := (𝓡 1).prod (𝓡∂ 1)
-
-abbrev mobiusTwistedCoverModel := mobiusCoverBaseModel.prod (𝓡 1)
+abbrev mobiusTwistedCoverModel := ((𝓡 1).prod (𝓡∂ 1)).prod (𝓡 1)
 
 def mobiusTwistedBaseDeck (p : MobiusCoverBase) : MobiusCoverBase :=
   (-p.1, unitInterval.symm p.2)
@@ -157,7 +155,7 @@ private def mobiusBaseIntervalCoordinates (p : MobiusCoverBase) : Circle × ℝ 
   (p.1, 2 * (p.2 : ℝ) - 1)
 
 private theorem contMDiff_mobiusBaseIntervalCoordinates :
-    ContMDiff mobiusCoverBaseModel ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
+    ContMDiff ((𝓡 1).prod (𝓡∂ 1)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞
       mobiusBaseIntervalCoordinates :=
   contMDiff_fst.prodMk
     ((contMDiff_const.mul (contMDiff_subtypeVal_Icc.comp contMDiff_snd)).sub contMDiff_const)
@@ -171,7 +169,7 @@ private theorem mobiusIntervalCoordinates_norm (p : Circle × ℝ)
   constructor <;> linarith [hsq.1, hsq.2]
 
 theorem isLocalDiffeomorph_mobiusRegularBaseParam :
-    IsLocalDiffeomorph mobiusCoverBaseModel (SurfaceModel.model mobiusSurface.{u}.kind)
+    IsLocalDiffeomorph ((𝓡 1).prod (𝓡∂ 1)) (SurfaceModel.model mobiusSurface.{u}.kind)
       ∞ mobiusRegularBaseParam.{u} := by
   intro p
   let : ChartedSpace (EuclideanHalfSpace 2) mobiusSurface.{u}.Carrier :=
@@ -214,7 +212,7 @@ theorem isLocalDiffeomorph_mobiusRegularBaseParam :
     funext w
     exact congrArg Subtype.val (Set.projIcc_of_mem zero_le_one (hbound w))
   have hRsmooth : ContMDiff (SurfaceModel.model mobiusSurface.{u}.kind)
-      mobiusCoverBaseModel ∞ (fun w : V => R w.val) :=
+      ((𝓡 1).prod (𝓡∂ 1)) ∞ (fun w : V => R w.val) :=
     (contMDiff_fst.comp hraw).prodMk hinterval
   have hRi (w : V) : mobiusBaseIntervalCoordinates (R w.val) = γ.symm w.val.val := by
     apply Prod.ext
@@ -222,7 +220,7 @@ theorem isLocalDiffeomorph_mobiusRegularBaseParam :
     change 2 * (Set.projIcc 0 1 zero_le_one (((γ.symm w.val.val).2 + 1) / 2) : ℝ) - 1 = _
     rw [Set.projIcc_of_mem zero_le_one (hbound w)]
     ring
-  let Φ : PartialDiffeomorph mobiusCoverBaseModel
+  let Φ : PartialDiffeomorph ((𝓡 1).prod (𝓡∂ 1))
       (SurfaceModel.model mobiusSurface.{u}.kind) MobiusCoverBase mobiusSurface.{u}.Carrier ∞ :=
     { toFun := mobiusRegularBaseParam
       invFun := R
@@ -347,7 +345,7 @@ theorem exists_twistedCoverTrivialization
     exact hrel x y
   obtain ⟨V, hb, e, he⟩ :=
     Fibration.exists_fibreBundle_of_freeInvolution
-      (IP := mobiusCoverBaseModel) (IF := 𝓡 1) (IM := SurfaceModel.model mobiusSurface.{u}.kind)
+      (IP := ((𝓡 1).prod (𝓡∂ 1))) (IF := 𝓡 1) (IM := SurfaceModel.model mobiusSurface.{u}.kind)
       (IC := C.model) (B := MobiusCoverBase) (F := Circle)
       (M := mobiusSurface.{u}.Carrier) (C := (⊤ : TopologicalSpace.Opens C.Carrier))
       sigma alpha mobiusRegularBaseParam q0 (twistedCoverProjectionMap Ψ honto hrel hl)
