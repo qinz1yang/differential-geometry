@@ -20,15 +20,6 @@ open DifferentialGeometry.Geometry.Curvature.DimensionThree
 open DifferentialGeometry.Geometry.Operator
 open scoped _root_.Manifold ContDiff _root_.Topology RealInnerProductSpace
 
-private theorem hasDerivAt_of_isOpen {W : Type*} [AddCommGroup W]
-    [Module ℝ W] [TopologicalSpace W] [ContinuousSMul ℝ W]
-    {f : ℝ → W} {f' : W} {s : Set ℝ} {t : ℝ}
-    (h : HasDerivWithinAt f f' s t) (hs : IsOpen s) (ht : t ∈ s) :
-    HasDerivAt f f' t := by
-  unfold HasDerivWithinAt at h
-  rw [nhdsWithin_eq_nhds.mpr (hs.mem_nhds ht)] at h
-  exact h
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
@@ -78,7 +69,7 @@ private theorem pullback_curvature_section_evolution_at
     (F := F) S hS ι hJD ht hιt hmetric hdim hode
   refine ⟨hp.1, hp.2.1, ?_⟩
   intro A hA x
-  exact hasDerivAt_of_isOpen (hp.2.2 A hA x) hJ ht
+  exact (hp.2.2 A hA x).hasDerivAt (hJ.mem_nhds ht)
 
 theorem traceNormalizedCurvatureEndomorphism_pullback_smooth_parallel_kernel_at_right_endpoint
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
