@@ -154,15 +154,6 @@ theorem pullbackMetric_trans_of_isometry {Φ Ψ : ModelCoordinates ≃ₘ⟮𝓡
       coordinateModelMetric .hyperbolicProduct := by
   rw [← Diffeomorph.pullbackMetric_trans, hΨ, hΦ]
 
-theorem pullbackMetric_symm_of_isometry {Φ : ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates}
-    (hΦ : Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Φ =
-      coordinateModelMetric .hyperbolicProduct) :
-    Diffeomorph.pullbackMetric (coordinateModelMetric .hyperbolicProduct) Φ.symm =
-      coordinateModelMetric .hyperbolicProduct := by
-  conv_lhs => rw [← hΦ]
-  rw [Diffeomorph.pullbackMetric_trans, Diffeomorph.symm_trans_self,
-    Diffeomorph.pullbackMetric_refl]
-
 theorem foldFlip_zero_apply (p : ModelCoordinates) :
     foldFlip 0 p = ConeShape.FoldData.flipMap p := by
   rw [foldFlip_apply]

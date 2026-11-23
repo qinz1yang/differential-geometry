@@ -79,7 +79,10 @@ theorem foldRel_refl {y : ModelCoordinates} (hy : y ∈ D.descentDomain c hθ) :
 theorem foldRel_symm {b : Bool} {y y' : ModelCoordinates} (h : D.FoldRel.{u} c hθ b y y') :
     D.FoldRel.{u} c hθ b y' y := by
   obtain ⟨γ, hγ, hy, U, hU, hyU, hUN, hmaps, hid⟩ := h
-  refine ⟨γ.symm, pullbackMetric_symm_of_isometry hγ, by rw [← hy, γ.symm_apply_apply], γ '' U,
+  refine ⟨γ.symm, (by
+  conv_lhs => rw [← hγ]
+  rw [Diffeomorph.pullbackMetric_trans, Diffeomorph.symm_trans_self,
+    Diffeomorph.pullbackMetric_refl]), by rw [← hy, γ.symm_apply_apply], γ '' U,
     γ.toHomeomorph.isOpenMap U hU, ⟨y, hyU, hy⟩, ?_, ?_, ?_⟩
   · rintro _ ⟨z, hz, rfl⟩
     exact hmaps hz
