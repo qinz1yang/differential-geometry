@@ -302,11 +302,6 @@ theorem angle_sq_le_one (x t : ℝ) : c.angle g lambda x t ^ 2 ≤ 1 := by
     exact (div_le_one hpos).mpr hsq
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem horizontalSpeedFraction_sq (x t : ℝ) :
-    c.horizontalSpeedFraction g lambda x t ^ 2 = 1 - c.angle g lambda x t ^ 2 :=
-  Real.sq_sqrt (by linarith [angle_sq_le_one c g lambda x t])
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem speed_sq_add (x t : ℝ) :
     c.speed g lambda x t ^ 2 =
       (c.projection.speed g x t) ^ 2 +
@@ -551,9 +546,13 @@ theorem projection_normalVelocityError [SigmaCompactSpace M] [T2Space M] [I.Boun
     rw [hW]
     simp only [map_add, map_smul, add_apply, smul_apply,
       smul_eq_mul, htau_tau, hkappa_tau, mul_one, mul_zero, add_zero]
+  have hfrac : c.horizontalSpeedFraction g lambda x t ^ 2 =
+      1 - c.angle g lambda x t ^ 2 := by
+    simpa only [ProductCurve.horizontalSpeedFraction] using
+      (Real.sq_sqrt (by linarith [angle_sq_le_one c g lambda x t]))
   have hHS : c.horizontalSpeedFraction g lambda x t ^ 2 - 1 =
       -(c.angle g lambda x t ^ 2) := by
-    rw [horizontalSpeedFraction_sq]
+    rw [hfrac]
     ring
   simp only [CurveMap.normalVelocityError]
   rw [hinner, hW, hHS]
