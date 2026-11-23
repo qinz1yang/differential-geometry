@@ -39,13 +39,6 @@ private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := �
 
 namespace ObservedHistory
 
-private theorem sqrt_exp_two : Real.sqrt (Real.exp 2) = Real.exp 1 := by
-  rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add, Real.sqrt_mul_self (Real.exp_pos 1).le]
-
-private theorem sqrt_exp_two_pow_three : Real.sqrt (Real.exp 2 ^ 3) = Real.exp 3 := by
-  rw [← Real.exp_nat_mul, show ((3 : ℕ) : ℝ) * 2 = 3 + 3 by norm_num, Real.exp_add,
-    Real.sqrt_mul_self (Real.exp_pos 3).le]
-
 theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ)
     (hball : H.isParabolicallyRmControlledBall t p r) (t' : Icc (0 : ℝ) H.horizon)
@@ -113,7 +106,10 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     have hsub := Geometry.Metric.riemannianBallOf_subset_of_inner_le_mul
       (S.base.metric t') (S.base.metric t) pU (Real.exp_pos 2)
       (fun y _ v => hup y v) (r := r / 6) hlt
-    rw [sqrt_exp_two] at hsub
+    have hsqrt : Real.sqrt (Real.exp 2) = Real.exp 1 := by
+      rw [show (2 : ℝ) = 1 + 1 by norm_num, Real.exp_add,
+        Real.sqrt_mul_self (Real.exp_pos 1).le]
+    rw [hsqrt] at hsub
     have hfar := hfront q hq
     have : Real.exp 1 * (r / 6) ≤ r / 2 := by nlinarith
     exact absurd (hsub.trans_le (ENNReal.ofReal_le_ofReal this)) (not_lt.mpr hfar)
@@ -184,7 +180,10 @@ theorem exists_isParabolicallyRmControlledBall_earlier_volume_le
     rw [himg] at hveq
     have hcmp := Geometry.Measure.riemannianVolumeMeasure_apply_le_of_inner_le
       (S.base.metric t) (S.base.metric t') (Real.exp_pos 2) hmeas (fun y _ v => hdown y v)
-    rw [hn3, sqrt_exp_two_pow_three] at hcmp
+    have hsqrt3 : Real.sqrt (Real.exp 2 ^ 3) = Real.exp 3 := by
+      rw [← Real.exp_nat_mul, show ((3 : ℕ) : ℝ) * 2 = 3 + 3 by norm_num,
+        Real.exp_add, Real.sqrt_mul_self (Real.exp_pos 3).le]
+    rw [hn3, hsqrt3] at hcmp
     have hmeasU : MeasurableSet (riemannianBallOf (S.base.metric t') pU (r / 8)) := hmeas
     have hval := Geometry.Measure.riemannianVolumeMeasure_image_eq_of_injective_local_isometry
       (S.base.metric t) (H.stageMetric (H.activeStage t) t) (Subtype.val : U → _)
