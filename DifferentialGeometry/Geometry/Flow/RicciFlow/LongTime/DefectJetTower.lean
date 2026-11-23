@@ -63,12 +63,4 @@ theorem defectJetField_succ_apply [IsManifold I 1 M] [IsManifold I 2 M]
   unfold defectJetField
   rw [totalNabla0SFun_add, totalNabla0SFun_smul]
 
-theorem defectJet_succ_eq_totalNabla [IsManifold I 1 M] [IsManifold I 2 M]
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (h : SmoothRiemannianMetric I M) (j : ℕ) (r : ℝ) (x : M) :
-    defectJet S h (j + 1) r x =
-      totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) (j + 2)
-        (leviCivitaConnection (I := I) h) (defectJetField (S.base.metric r) h j r) x := by
-  rw [defectJet_eq_field, defectJetField_succ_apply]
-
 end DifferentialGeometry.RicciFlow.LongTime

@@ -72,13 +72,6 @@ variable (B : BufferedPersistentCores F K) (T : ℝ) (hT : B.start ≤ T)
 @[simp] theorem BufferedPersistentCores.restart_domain (i : Fin B.count) :
     (B.restart T hT).domain i = B.domain i := rfl
 
-theorem BufferedPersistentCores.restart_map (i : Fin B.count) (t : ℝ) (ht : T ≤ t) :
-    (B.restart T hT).map i t ht = B.map i t (hT.trans ht) := rfl
-
-theorem BufferedPersistentCores.restart_image (i : Fin B.count) (t : ℝ) (ht : T ≤ t)
-    (S : Set (B.model i).Carrier) :
-    (B.restart T hT).map i t ht '' S = B.map i t (hT.trans ht) '' S := rfl
-
 end simp
 
 end DifferentialGeometry.RicciFlow.LongTime
