@@ -27,24 +27,6 @@ def extZeroForm (U : Opens M)
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   if hx : x ∈ U then gU.inner ⟨x, hx⟩ else 0
 
-omit [FiniteDimensional ℝ E] in
-open scoped Classical in
-@[simp] lemma extZeroForm_of_mem (U : Opens M)
-    (gU : SmoothRiemannianMetric I U) {x : M} (hx : x ∈ U)
-    (v w : TangentSpace I x) :
-    extZeroForm (I := I) U gU x v w = gU.inner ⟨x, hx⟩ v w := by
-  have h : extZeroForm (I := I) U gU x = gU.inner ⟨x, hx⟩ := dite_eq_left hx
-  exact DFunLike.congr_fun (DFunLike.congr_fun h v) w
-
-omit [FiniteDimensional ℝ E] in
-open scoped Classical in
-lemma extZeroForm_of_not_mem (U : Opens M)
-    (gU : SmoothRiemannianMetric I U) {x : M} (hx : x ∉ U)
-    (v w : TangentSpace I x) :
-    extZeroForm (I := I) U gU x v w = 0 := by
-  have h : extZeroForm (I := I) U gU x = 0 := dite_eq_right hx
-  exact DFunLike.congr_fun (DFunLike.congr_fun h v) w
-
 def bumpForm (R : SmoothRiemannianMetric I M) (U : Opens M)
     (gU : SmoothRiemannianMetric I U) (χ : M → ℝ) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
@@ -63,9 +45,19 @@ lemma bumpForm_symm (R : SmoothRiemannianMetric I M) (U : Opens M)
     bumpForm (I := I) R U gU χ x v w = bumpForm (I := I) R U gU χ x w v := by
   rw [bumpForm_apply, bumpForm_apply, R.symm x v w]
   by_cases hx : x ∈ U
-  · rw [extZeroForm_of_mem (I := I) U gU hx v w, extZeroForm_of_mem (I := I) U gU hx w v,
+  · rw [show extZeroForm (I := I) U gU x v w = gU.inner ⟨x, hx⟩ v w from by
+        have h : extZeroForm (I := I) U gU x = gU.inner ⟨x, hx⟩ := dite_eq_left hx
+        exact DFunLike.congr_fun (DFunLike.congr_fun h v) w,
+      show extZeroForm (I := I) U gU x w v = gU.inner ⟨x, hx⟩ w v from by
+        have h : extZeroForm (I := I) U gU x = gU.inner ⟨x, hx⟩ := dite_eq_left hx
+        exact DFunLike.congr_fun (DFunLike.congr_fun h w) v,
       gU.symm ⟨x, hx⟩ v w]
-  · rw [extZeroForm_of_not_mem (I := I) U gU hx v w, extZeroForm_of_not_mem (I := I) U gU hx w v]
+  · rw [show extZeroForm (I := I) U gU x v w = 0 from by
+        have h : extZeroForm (I := I) U gU x = 0 := dite_eq_right hx
+        exact DFunLike.congr_fun (DFunLike.congr_fun h v) w,
+      show extZeroForm (I := I) U gU x w v = 0 from by
+        have h : extZeroForm (I := I) U gU x = 0 := dite_eq_right hx
+        exact DFunLike.congr_fun (DFunLike.congr_fun h w) v]
 
 omit [FiniteDimensional ℝ E] in
 lemma bumpForm_pos (R : SmoothRiemannianMetric I M) (U : Opens M)
@@ -82,7 +74,9 @@ lemma bumpForm_pos (R : SmoothRiemannianMetric I M) (U : Opens M)
   · have hxU : x ∈ U := by
       apply hχsupport
       exact subset_tsupport χ (Function.mem_support.mpr (ne_of_gt ha'))
-    rw [extZeroForm_of_mem (I := I) U gU hxU v v]
+    rw [show extZeroForm (I := I) U gU x v v = gU.inner ⟨x, hxU⟩ v v from by
+      have h : extZeroForm (I := I) U gU x = gU.inner ⟨x, hxU⟩ := dite_eq_left hxU
+      exact DFunLike.congr_fun (DFunLike.congr_fun h v) v]
     have hgU := gU.pos ⟨x, hxU⟩ v hv
     have h1 : 0 < χ x • gU.inner ⟨x, hxU⟩ v v := by
       rw [smul_eq_mul]; exact mul_pos ha' hgU
@@ -166,7 +160,12 @@ lemma contMDiffAt_chi_smul_extZeroForm_frameVec (U : Opens M)
       = (fun z : U => χ (z : M) • gU.inner z
         (frameVec (I := I) x₀ i (z : M)) (frameVec (I := I) x₀ j (z : M))) := by
     funext z
-    rw [extZeroForm_of_mem (I := I) U gU z.2]
+    rw [show extZeroForm (I := I) U gU (z : M)
+          (frameVec (I := I) x₀ i (z : M)) (frameVec (I := I) x₀ j (z : M))
+        = gU.inner z (frameVec (I := I) x₀ i (z : M)) (frameVec (I := I) x₀ j (z : M)) from by
+      have h : extZeroForm (I := I) U gU (z : M) = gU.inner z := dite_eq_left z.2
+      exact DFunLike.congr_fun (DFunLike.congr_fun h
+        (frameVec (I := I) x₀ i (z : M))) (frameVec (I := I) x₀ j (z : M))]
   rw [heq]
   have hχsub : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun z : U => χ (z : M)) ⟨x, hxU⟩ :=
     (hχ.comp (contMDiff_subtype_val (I := I) (U := U))).contMDiffAt
@@ -270,7 +269,9 @@ theorem bumpExtendOpen_inner_of_mem
         (fun x v hv => bumpForm_pos (I := I) R U gU χ hχ01 hχsupport x v hv)
         (fun x₀ i j => bumpForm_coeff_contMDiffOn
           (I := I) R U gU χ hχ hχsupport x₀ i j)).choose_spec x v w]
-  rw [bumpForm_apply, extZeroForm_of_mem (I := I) U gU hx v w]
+  rw [bumpForm_apply, show extZeroForm (I := I) U gU x v w = gU.inner ⟨x, hx⟩ v w from by
+    have h : extZeroForm (I := I) U gU x = gU.inner ⟨x, hx⟩ := dite_eq_left hx
+    exact DFunLike.congr_fun (DFunLike.congr_fun h v) w]
 
 theorem bumpExtendOpen_inner
     (R : SmoothRiemannianMetric I M) (U : Opens M)
