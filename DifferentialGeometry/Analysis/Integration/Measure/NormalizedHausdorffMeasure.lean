@@ -18,9 +18,6 @@ noncomputable def euclideanHausdorffFactor (n : ℕ) : ℝ≥0 :=
   Measure.addHaarScalarFactor (volume : Measure (EuclideanSpace ℝ (Fin n)))
     μH[Module.finrank ℝ (EuclideanSpace ℝ (Fin n))]
 
-theorem euclideanHausdorffFactor_pos (n : ℕ) : 0 < euclideanHausdorffFactor n :=
-  Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure _ _
-
 noncomputable def normalizedHausdorffMeasure (n : ℕ) {X : Type*}
     [EMetricSpace X] [MeasurableSpace X] [BorelSpace X] : Measure X :=
   euclideanHausdorffFactor n • μH[n]
