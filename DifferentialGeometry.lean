@@ -6650,7 +6650,6 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarComparison
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFibre
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarPolar
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSectionExistence
-public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSlice
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSmoothEmbedding
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollar
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarApplications
