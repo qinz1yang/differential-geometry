@@ -165,11 +165,5 @@ theorem exists_isPLOn_injOn_leftInvOn_dist_lt_of_stage_family {K : Set M₁} {h 
 
 end Stages
 
-section Witness
-
-variable {M₁ M₂ : Type*} [TopologicalSpace M₁] [T2Space M₁]
-  [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M₁] [MetricSpace M₂]
-
-end Witness
 
 end DifferentialGeometry.Topology.PiecewiseLinear
