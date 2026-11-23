@@ -1014,7 +1014,6 @@ public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedData
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedFixedPoint
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.BoundedWeakEquation
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.Disk
-public import DifferentialGeometry.Analysis.Complex.CauchyTransform.FixedPoint
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.FundamentalSolution
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.HolderRegularity
 public import DifferentialGeometry.Analysis.Complex.CauchyTransform.PointwiseEquation
