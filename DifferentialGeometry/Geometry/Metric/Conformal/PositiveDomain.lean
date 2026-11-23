@@ -80,7 +80,12 @@ theorem canonicalPositiveDomainMetric_inner_eq_of_nonpos
     ∀ x : U, ρ (x : M) ≤ 0 →
       (canonicalPositiveDomainMetric g hδ U hU).inner x = (g.restrictOpen U).inner x := by
   intro U δ hδ hU x hx
-  have h1 : δ (x : M) = 1 := cutoff_eq_one_of_nonpos ha hx
+  have h1 : δ (x : M) = 1 := by
+    have h : 2 * ρ (x : M) / a - 1 ≤ 0 := by
+      have : 2 * ρ (x : M) / a ≤ 0 :=
+        div_nonpos_of_nonpos_of_nonneg (by linarith) ha.le
+      linarith
+    simp only [δ, smoothCutoff, Real.smoothTransition.zero_of_nonpos h, sub_zero]
   ext v w
   change Real.exp (2 * -Real.log (δ (x : M))) * (g.restrictOpen U).inner x v w = _
   rw [h1, Real.log_one, neg_zero, mul_zero, Real.exp_zero, one_mul]
