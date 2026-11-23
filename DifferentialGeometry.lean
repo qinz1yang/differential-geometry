@@ -4337,7 +4337,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Coordinates
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.Crosscut
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.DiskBoundary
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.DiskLimit
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.GreenLimit
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Trace.RadialEnergy
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.TwoTermSource
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Variation
