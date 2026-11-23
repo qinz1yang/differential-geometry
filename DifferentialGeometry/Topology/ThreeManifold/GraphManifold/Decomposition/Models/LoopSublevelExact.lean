@@ -13,9 +13,6 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-private theorem sublevelExact_coreClosed : IsClosed (Set.range loopComplementVertex.map) :=
-  loopComplementVertex.isClosedEmbedding_map.isClosed_range
-
 theorem loopCircleSublevel_region {z : loopCircleBase}
     (hz : ∀ l : Fin 3, loopDefining l z ≤ 0) : loopCircleSection z ∈ loopCircleRegion := by
   by_contra hn
@@ -34,7 +31,7 @@ theorem loopCircleSublevel_region {z : loopCircleBase}
         (fun p hp => (Set.eq_univ_iff_forall.mp loopCircleRegion_cover p).resolve_right hp)
         loopCircleRegion_compact.isClosed.isOpen_compl hn
     have hic : loopCircleSection z ∈ interior (Set.range loopComplementVertex.map)ᶜ :=
-      sublevelExact_coreClosed.isOpen_compl.interior_eq.symm ▸ hc
+      loopComplementVertex.isClosedEmbedding_map.isClosed_range.isOpen_compl.interior_eq.symm ▸ hc
     exact loopRawPieces_sublevel_notInterior hz
       (interior_union_inter_interior_compl_right_subset ⟨hio,hic⟩)
 
