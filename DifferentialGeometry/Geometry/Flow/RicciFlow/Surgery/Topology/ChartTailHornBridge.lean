@@ -30,10 +30,6 @@ theorem NormalizedNeck.scale_eq_of_center_eq {g : SmoothRiemannianMetric ThreeMo
     (h : N₁.center = N₂.center) : N₁.scale = N₂.scale := by
   rw [N₁.scale_scalar, N₂.scale_scalar, h]
 
-local instance instPreconnectedSpaceSphereTwo : PreconnectedSpace (Sphere 2) :=
-  Subtype.preconnectedSpace (isPreconnected_sphere (E := EuclideanSpace ℝ (Fin 3))
-    (Module.one_lt_rank_of_one_lt_finrank (by simp)) 0 1)
-
 omit [T2Space M] in
 theorem NormalizedNeck.isPreconnected_upperSide {g : SmoothRiemannianMetric ThreeModel M}
     {δ : ℝ} {k : ℕ} (N : NormalizedNeck g δ k) :
