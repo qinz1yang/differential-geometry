@@ -21,18 +21,13 @@ namespace timeH1
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
 omit [CompleteSpace X] in
-theorem rampUp_smooth (T : ℝ) (z : X) :
-    ContDiffOn ℝ 1 (fun t : ℝ ↦ (t / T) • z) (Icc (0 : ℝ) T) :=
-  ((contDiff_id.div_const T).smul_const z).contDiffOn
-
-omit [CompleteSpace X] in
 theorem rampDown_smooth (T : ℝ) (z : X) :
     ContDiffOn ℝ 1 (fun t : ℝ ↦ ((T - t) / T) • z) (Icc (0 : ℝ) T) :=
   (((contDiff_const.sub contDiff_id).div_const T).smul_const z).contDiffOn
 
 noncomputable def rampUp (T : ℝ) (z : X) : timeH1 X T :=
   if hT : 0 ≤ T then
-    ofContDiffOn hT (fun t : ℝ ↦ (t / T) • z) (rampUp_smooth T z)
+    ofContDiffOn hT (fun t : ℝ ↦ (t / T) • z) (show ContDiffOn ℝ 1 (fun t : ℝ => (t / T) • z) (Icc (0 : ℝ) T) from ((contDiff_id.div_const T).smul_const z).contDiffOn)
   else
     0
 
@@ -46,7 +41,7 @@ theorem rampUp_apply {T t : ℝ} (hT : 0 ≤ T) (z : X)
     (ht : t ∈ Icc (0 : ℝ) T) :
     (rampUp T z).toFun t = (t / T) • z := by
   rw [rampUp, dite_eq_left hT]
-  exact toFun_ofContDiffOn hT _ (rampUp_smooth T z) ht
+  exact toFun_ofContDiffOn hT _ (show ContDiffOn ℝ 1 (fun t : ℝ => (t / T) • z) (Icc (0 : ℝ) T) from ((contDiff_id.div_const T).smul_const z).contDiffOn) ht
 
 theorem rampDown_apply {T t : ℝ} (hT : 0 ≤ T) (z : X)
     (ht : t ∈ Icc (0 : ℝ) T) :
@@ -75,7 +70,7 @@ omit [CompleteSpace X] in
 theorem rampUp_deriv {T : ℝ} (hT : 0 < T) (z : X) :
     (rampUp T z).deriv =ᵐ[timeMeasure T] fun _ ↦ (1 / T) • z := by
   rw [rampUp, dite_eq_left hT.le]
-  filter_upwards [deriv_ofContDiffOn hT.le _ (rampUp_smooth T z)] with t ht
+  filter_upwards [deriv_ofContDiffOn hT.le _ (show ContDiffOn ℝ 1 (fun t : ℝ => (t / T) • z) (Icc (0 : ℝ) T) from ((contDiff_id.div_const T).smul_const z).contDiffOn)] with t ht
   rw [ht]
   exact (((hasDerivAt_id t).div_const T).smul_const z).deriv
 
