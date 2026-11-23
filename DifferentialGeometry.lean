@@ -3531,7 +3531,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.BasisPo
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Carleson
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Carrier
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Defs
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Early.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Exponents
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.AbsoluteBounds
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Bounds
