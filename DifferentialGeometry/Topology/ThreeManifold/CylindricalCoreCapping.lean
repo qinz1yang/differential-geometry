@@ -67,7 +67,7 @@ private theorem capCore_cap_and_frontier (b : T.Boundary) :
       ((C.boundary_eq b _).trans (by simp))
 
 theorem isPoincareStandard_component_of_cylindrical_core_boundary_ranges
-    (x : T.core) (U : PartialDiffeomorph Geometry.Neck.CylinderModel (𝓡 3) Cylinder M.Carrier ∞)
+    (x : T.core) (U : PartialDiffeomorph Geometry.Neck.CylinderModel (𝓡 3) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M.Carrier ∞)
     (hU : univ ×ˢ Icc (0 : ℝ) 1 ⊆ U.source)
     (hcore : U '' (univ ×ˢ Icc (0 : ℝ) 1) = Subtype.val '' connectedComponent x)
     (b₀ b₁ : T.Boundary)
@@ -79,7 +79,7 @@ theorem isPoincareStandard_component_of_cylindrical_core_boundary_ranges
     isPoincareStandard (N.component (ConnectedComponents.mk (C.coreInclusion x))).Carrier := by
   let _ := C.coreCharts
   let _ := C.coreSmooth
-  have hUcore {z : Cylinder} (hz : z ∈ univ ×ˢ Icc (0 : ℝ) 1) : U z ∈ T.core := by
+  have hUcore {z : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ)} (hz : z ∈ univ ×ˢ Icc (0 : ℝ) 1) : U z ∈ T.core := by
     obtain ⟨w, _, hw⟩ := hcore ▸ mem_image_of_mem U hz
     exact hw ▸ w.property
   have hend (b : T.Boundary) (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1)
@@ -109,7 +109,7 @@ theorem isPoincareStandard_component_of_cylindrical_core_boundary_ranges
   have hV : univ ×ˢ Icc (0 : ℝ) 1 ⊆ V.source := by
     intro z hz
     exact ⟨hU hz, hFs (hUcore hz)⟩
-  have hVe (z : Cylinder) (hz : z ∈ univ ×ˢ Icc (0 : ℝ) 1) :
+  have hVe (z : ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ)) (hz : z ∈ univ ×ˢ Icc (0 : ℝ) 1) :
       V z = C.coreInclusion ⟨U z, hUcore hz⟩ := hF ⟨U z, hUcore hz⟩
   have himage : V '' (univ ×ˢ Icc (0 : ℝ) 1) = C.coreInclusion '' connectedComponent x := by
     ext y
@@ -153,7 +153,7 @@ theorem isPoincareStandard_component_of_cylindrical_core_boundary_ranges
   rw [himage, union_comm (range (C.cap b₀)), hcover, ClosedOrientedManifold.componentSet_mk]
 
 theorem isPoincareStandard_component_of_finite_cylindrical_core
-    (x : T.core) (P : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel (𝓡 3) Cylinder M.Carrier ∞)
+    (x : T.core) (P : ℕ → PartialDiffeomorph Geometry.Neck.CylinderModel (𝓡 3) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M.Carrier ∞)
     (η : ℕ → Sphere 2 ≃ₘ⟮SphereModel, SphereModel⟯ Sphere 2) (n : ℕ)
     (hsource : ∀ k ≤ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (P k).source)
     (hseam : ∀ k < n, ∀ z : Sphere 2, P (k + 1) (z, 0) = P k (η k z, 1))
@@ -243,7 +243,7 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
         (∀ i (q : TubeDomain), T.tube i q = (neck i).map (q.1,q.2.val)) →
         ∀ b : T.Boundary,
           let W := ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
-          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞) (p : M)
+          (∃ (R : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞) (p : M)
             (nk : Geometry.Neck.SpatialNeck g eps p) (a : ℝ) (κ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧ |a| ≤ 4 ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
@@ -257,7 +257,7 @@ theorem exists_cut_neck_cylinder_stop_or_return_tolerance :
                 ⋃ c : {c : T.Boundary // c ≠ b}, range (T.boundarySphere c.val) ∧
             ¬ Nonempty (Geometry.Neck.SpatialNeck g eps (nk.map (nk.center,a)))) ∨
           (∃ (c : T.Boundary), c ≠ b ∧ ∃ (ρ : Sphere 2 ≃ₘ⟮SphereModel,SphereModel⟯ Sphere 2)
-            (R : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel Cylinder M ∞),
+            (R : PartialDiffeomorph Geometry.Neck.CylinderModel Topology.Manifold.ThreeSpaceModel ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞),
             univ ×ˢ Icc (0 : ℝ) 1 ⊆ R.source ∧
             (∀ q : Sphere 2, R (q,0) = T.boundarySphere b q) ∧
             (∀ q : Sphere 2, R (q,1) = T.boundarySphere c (ρ q)) ∧

@@ -177,14 +177,6 @@ private theorem outwardCutCylinder_upper_disjoint_closedBands :
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
-namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-
-abbrev CylinderModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
-abbrev I3 := 𝓡 3
-abbrev Cylinder := Sphere 2 × ℝ
-
-end DifferentialGeometry.Topology.ThreeManifold.Surgery
-
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
 
 open DifferentialGeometry.Topology.ThreeManifold.Surgery
@@ -197,7 +189,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 private theorem closed_band_cylinder_advance
     (b : T.Boundary) (W : Set M) (hreg : closure (interior W) = W)
     (hfront : frontier W = ⋃ c : T.Boundary, range (T.boundarySphere c))
-    (A : PartialDiffeomorph CylinderModel I3 Cylinder M ∞)
+    (A : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞)
     (hA : univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source)
     (hlower : ∀ z : Sphere 2, A (z,0) = T.boundarySphere b z)
     (hinter : A '' (univ ×ˢ Icc (0 : ℝ) 1) ∩ W = range (T.boundarySphere b)) :
@@ -274,14 +266,14 @@ private theorem closed_band_cylinder_advance
     simpa only [union_comm] using hf
 
 theorem exists_outward_cut_cylinder_of_partialDiffeomorph
-    (chart : T.Index → PartialDiffeomorph CylinderModel I3 Cylinder M ∞)
+    (chart : T.Index → PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞)
     (hsource : ∀ i, univ ×ˢ Icc (-(3 / 2) : ℝ) (3 / 2) ⊆ (chart i).source)
     (hmap : ∀ i (q : TubeDomain), T.tube i q = chart i (q.1, q.2.val))
     (b : T.Boundary) :
     let W := ⋃ i, T.tube i '' {q : TubeDomain | q.2.val ∈ Icc (-1 : ℝ) 1}
     IsCompact W ∧ closure (interior W) = W ∧
       frontier W = ⋃ c : T.Boundary, range (T.boundarySphere c) ∧
-      ∃ A : PartialDiffeomorph CylinderModel I3 Cylinder M ∞,
+      ∃ A : PartialDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞,
         univ ×ˢ Icc (0 : ℝ) 1 ⊆ A.source ∧
         (∀ z : Sphere 2, ∀ t : ℝ,
           A (z,t) = chart b.1 (z,if b.2 then 1+t/2 else -1-t/2)) ∧
