@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Topology.Homeomorph.ExtensionByIdentity
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
-public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 
 @[expose] public section
 

@@ -8,7 +8,8 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.MetricSpace.Thickening
-public import DifferentialGeometry.Topology.PiecewiseLinear.MapApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 public import DifferentialGeometry.External.CanonicalTopology.Topology.Homotopy.ConvexPlaneExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier

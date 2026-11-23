@@ -4,7 +4,10 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheet
 public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.ImageSubcomplex
-public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 
 @[expose] public section
 

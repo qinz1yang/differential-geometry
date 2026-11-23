@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.Perturbation.VertexPerturbation
-public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Geometry.FinitePolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
 public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubcomplex
@@ -12,7 +15,6 @@ public import DifferentialGeometry.Topology.SimplicialComplex.Weights.DualSkelet
 @[expose] public section
 
 namespace DifferentialGeometry.Topology.Engulfing
-
 
 open Set _root_.Geometry _root_.Topology
 
@@ -439,7 +441,6 @@ open Set _root_.Geometry
 
 noncomputable section
 
-
 variable {E F : Type*} [DecidableEq E] [DecidableEq F]
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -577,7 +578,6 @@ section
 open Set _root_.Geometry
 
 noncomputable section
-
 
 variable {E F : Type*} [DecidableEq E] [DecidableEq F]
   [NormedAddCommGroup E] [NormedSpace ℝ E]

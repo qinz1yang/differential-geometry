@@ -7,7 +7,10 @@ public import Mathlib.Analysis.Convex.Radon
 public import Mathlib.Analysis.Normed.Affine.Convex
 public import Mathlib.Tactic
 public import Mathlib.Topology.UrysohnsLemma
-public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 
 @[expose] public section
 

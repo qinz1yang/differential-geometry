@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AdmissibleVertexMapVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.GenericDoublePointSheets
-public import DifferentialGeometry.Topology.PiecewiseLinear.MapApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionTools
 
 @[expose] public section

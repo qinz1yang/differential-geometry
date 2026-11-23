@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.MapApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
 
 @[expose] public section
@@ -341,8 +342,6 @@ theorem exists_finsetBiUnion_eq_mapsTo_chart {n m : ℕ} {N : Type*} [MetricSpac
       exact dist_le_diam_of_mem hbdd (by rw [← hCs]; exact hvC) (by rw [← hCs]; exact hy)
     exact hWsub i ⟨hi hyball, hCsub s hsK hy⟩
   exact ⟨C, T, hC, hunion, hchart⟩
-
-
 
 theorem exists_isPLOn_dist_lt_eqOn {n m : ℕ} {N : Type*} [MetricSpace N]
     [ChartedSpace (EuclideanSpace ℝ (Fin m)) N] [HasGroupoid N (plGroupoid m)]

@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.Engulfing.Local.Charts.LocalReplacement
-public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PiecewiseApproximation
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.OptimalMap
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.FineSubdivision
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
 public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.CommonTriangulation
 
 @[expose] public section
