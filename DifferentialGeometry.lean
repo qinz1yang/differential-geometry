@@ -8520,7 +8520,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTubeInjectivity
 public import DifferentialGeometry.Geometry.Comparison.Soul.OutwardFieldTwoTargets
-public import DifferentialGeometry.Geometry.Comparison.Soul.PointNormalBundle
 public import DifferentialGeometry.Geometry.Comparison.Soul.PointOutwardNormalFlow
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveEuclidean
 public import DifferentialGeometry.Geometry.Comparison.Soul.PositiveSoulDiffeomorph
@@ -8565,7 +8564,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulDiffeomorph
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulExists
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulExterior
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulFlow
-public import DifferentialGeometry.Geometry.Comparison.Soul.SoulGeodesicCarrier
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulGeodesicPreservation
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulInterface
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulIsometricEmbedding
