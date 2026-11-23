@@ -7186,6 +7186,7 @@ public import DifferentialGeometry.Geometry.Collapse.MetricRank.ThinOnlyRank
 public import DifferentialGeometry.Geometry.Collapse.NormalizedCenterData
 public import DifferentialGeometry.Geometry.Collapse.NormalizedVolumeConstants
 public import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
+public import DifferentialGeometry.Geometry.Collapse.OrientedModelGeometry
 public import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
 public import DifferentialGeometry.Geometry.Collapse.Parameters
 public import DifferentialGeometry.Geometry.Collapse.PartialBoundaryThresholdValidity
