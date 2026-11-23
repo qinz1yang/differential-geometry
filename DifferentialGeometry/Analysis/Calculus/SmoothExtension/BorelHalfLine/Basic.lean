@@ -90,14 +90,6 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 private def borelScale (c : ℕ → F) (n : ℕ) : ℝ :=
   max 1 (2 ^ n * Classical.choose (borelBumpMono_deriv_bound n) * (1 + ‖c n‖))
 
-omit [NormedSpace ℝ F] in
-private theorem one_le_borelScale (c : ℕ → F) (n : ℕ) : 1 ≤ borelScale c n :=
-  le_max_left _ _
-
-omit [NormedSpace ℝ F] in
-private theorem borelScale_pos (c : ℕ → F) (n : ℕ) : 0 < borelScale c n :=
-  lt_of_lt_of_le one_pos (one_le_borelScale c n)
-
 private def borelTerm (c : ℕ → F) (n : ℕ) (t : ℝ) : F :=
   ((borelScale c n)⁻¹ ^ n * borelBumpMono n (borelScale c n * t)) • c n
 
@@ -115,7 +107,7 @@ private theorem borelTerm_hasCompactSupport (c : ℕ → F) (n : ℕ) :
   intro t ht
   by_contra hmem
   apply ht
-  have hL0 : 0 < borelScale c n := borelScale_pos c n
+  have hL0 : 0 < borelScale c n := show 0 < borelScale c n from lt_of_lt_of_le one_pos (le_max_left _ _)
   have h2 : 2 ≤ (borelScale c n * t) ^ 2 := by
     rcases not_and_or.1 hmem with h | h
     · have ht' : t < -(2 / borelScale c n) := lt_of_not_ge h
@@ -181,8 +173,8 @@ private theorem borelTerm_iteratedDeriv_bound (c : ℕ → F) {n k : ℕ} (hkn :
   rw [← hGdef] at hGspec
   obtain ⟨hGnn, hGbound⟩ := hGspec
   set L : ℝ := borelScale c n with hLdef
-  have hL1 : 1 ≤ L := one_le_borelScale c n
-  have hL0 : 0 < L := borelScale_pos c n
+  have hL1 : 1 ≤ L := by rw [hLdef]; exact le_max_left _ _
+  have hL0 : 0 < L := by rw [hLdef]; exact lt_of_lt_of_le one_pos (le_max_left _ _)
   have hLmax : 2 ^ n * G * (1 + ‖c n‖) ≤ L := le_max_right _ _
   rw [borelTerm_iteratedDeriv, norm_smul]
   have hcn0 : (0 : ℝ) ≤ ‖c n‖ := norm_nonneg _
@@ -246,7 +238,7 @@ private theorem borelDomBound_bound (c : ℕ → F) (k n : ℕ) (t : ℝ) :
 
 private theorem borelTerm_iteratedDeriv_zero (c : ℕ → F) (n k : ℕ) :
     iteratedDeriv k (borelTerm c n) 0 = (if n = k then (1 : ℝ) else 0) • c n := by
-  have hL0 : 0 < borelScale c n := borelScale_pos c n
+  have hL0 : 0 < borelScale c n := show 0 < borelScale c n from lt_of_lt_of_le one_pos (le_max_left _ _)
   have hev : borelTerm c n =ᶠ[𝓝 (0 : ℝ)]
       fun t => ((borelScale c n)⁻¹ ^ n * ((borelScale c n * t) ^ n / (Nat.factorial n : ℝ)))
         • c n := by
