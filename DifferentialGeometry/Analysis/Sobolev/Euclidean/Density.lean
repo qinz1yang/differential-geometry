@@ -595,15 +595,6 @@ theorem tsupport_iteratedZeroExtension_subset
       exact tsupport_indicator_chosenWeakPartial_subset (d := d) hK_closed _ _
 
 omit [NeZero d] in
-theorem hasCompactSupport_iteratedZeroExtension
-    {p : ℝ≥0∞} {Ω K : Set E} (hK_compact : IsCompact K) (hK_closed : IsClosed K)
-    {u : E → ℝ} (hu_support : tsupport u ⊆ K)
-    (j : ℕ) (β : Fin j → Fin d) :
-    HasCompactSupport (iteratedZeroExtension (d := d) p Ω K j β u) :=
-  hK_compact.of_isClosed_subset (isClosed_tsupport _)
-    (tsupport_iteratedZeroExtension_subset (d := d) hK_closed hu_support j β)
-
-omit [NeZero d] in
 private theorem indicator_chosenWeakPartial_ae_eq
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω K : Set E}
     (hΩ_open : IsOpen Ω) (hK_closed : IsClosed K)
