@@ -536,26 +536,26 @@ private lemma chosenFirstPartial_chartPushed_ae_zero_off_chartImagePOUTsupport
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq_zero_on_open hΩ_open hU_open hU_sub (i := i)
     h_isWeak hw_li h_pushed_zero
 
-noncomputable def twiceDerived_u_chart
+noncomputable def twiceDerivedUChart
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     (u_h : H1Compl (I := I) (M := M) g) : EuclN → ℝ :=
   chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l₁ l₂
 
-noncomputable def twiceDerived_f_chart
+noncomputable def twiceDerivedFChart
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) : EuclN → ℝ :=
   effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h
 
-noncomputable def twiceDerived_weak_partial
+noncomputable def twiceDerivedWeakPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     (u_h : H1Compl (I := I) (M := M) g)
     (i : Fin (Module.finrank ℝ E)) : EuclN → ℝ :=
   chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i
-    (twiceDerived_u_chart (I := I) (M := M) g α l₁ l₂ u_h)
+    (twiceDerivedUChart (I := I) (M := M) g α l₁ l₂ u_h)
     (chartTargetEuclid (I := I) (M := M) α)
 
 lemma twiceDerived_u_chart_memLp_weighted
@@ -563,11 +563,11 @@ lemma twiceDerived_u_chart_memLp_weighted
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
-    MemLp (twiceDerived_u_chart (I := I) (M := M) g α l₁ l₂ u_h) 2
+    MemLp (twiceDerivedUChart (I := I) (M := M) g α l₁ l₂ u_h) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
   classical
-  unfold twiceDerived_u_chart
+  unfold twiceDerivedUChart
   have h_memW1p :=
     chosenSecondPartialChartPushedU_memW1p_two_of_laplacianDomainPow_two
       (I := I) (M := M) g α hu_h l₁ l₂
@@ -663,10 +663,10 @@ lemma twiceDerived_f_chart_memLp_weighted
     (l₁ l₂ : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
-    MemLp (twiceDerived_f_chart (I := I) (M := M) g α l₁ l₂ hu_h) 2
+    MemLp (twiceDerivedFChart (I := I) (M := M) g α l₁ l₂ hu_h) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
-  unfold twiceDerived_f_chart
+  unfold twiceDerivedFChart
   exact fChartEffectiveTwice_memLp_two_weighted (I := I) (M := M)
     (g := g) (α := α) (l₁ := l₁) (l₂ := l₂) (u_h := u_h) (hu_h := hu_h)
 
@@ -678,10 +678,10 @@ lemma twiceDerived_weak_partial_locally_memLp
     (i : Fin (Module.finrank ℝ E))
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (twiceDerived_weak_partial (I := I) (M := M) g α l₁ l₂ u_h i) 2
+    MemLp (twiceDerivedWeakPartial (I := I) (M := M) g α l₁ l₂ u_h i) 2
       ((volume : Measure EuclN).restrict K) := by
   classical
-  unfold twiceDerived_weak_partial twiceDerived_u_chart
+  unfold twiceDerivedWeakPartial twiceDerivedUChart
   have h_u_memW1p :=
     chosenSecondPartialChartPushedU_memW1p_two_of_laplacianDomainPow_two
       (I := I) (M := M) g α hu_h l₁ l₂
@@ -709,10 +709,10 @@ lemma twiceDerived_weak_partial_isWeakPartial
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
     (i : Fin (Module.finrank ℝ E)) :
     DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-      (twiceDerived_weak_partial (I := I) (M := M) g α l₁ l₂ u_h i)
-      (twiceDerived_u_chart (I := I) (M := M) g α l₁ l₂ u_h)
+      (twiceDerivedWeakPartial (I := I) (M := M) g α l₁ l₂ u_h i)
+      (twiceDerivedUChart (I := I) (M := M) g α l₁ l₂ u_h)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  unfold twiceDerived_weak_partial twiceDerived_u_chart
+  unfold twiceDerivedWeakPartial twiceDerivedUChart
   exact chosenWeakPartialOrZero_isWeakPartial_of_mem
     (chosenSecondPartialChartPushedU_memW1p_two_of_laplacianDomainPow_two
       (I := I) (M := M) g α hu_h l₁ l₂) i
@@ -743,9 +743,9 @@ noncomputable def twiceDerivedChartBilinearH1ComplData
             effectiveSourceChartSecondOrder (I := I) (M := M) g α l₁ l₂ hu_h y * ψ y
           ∂(volume : Measure EuclN)) :
     ChartBilinearH1ComplData (I := I) (M := M) g α where
-  uChart := twiceDerived_u_chart (I := I) (M := M) g α l₁ l₂ u_h
-  fChart := twiceDerived_f_chart (I := I) (M := M) g α l₁ l₂ hu_h
-  weakPartial := twiceDerived_weak_partial (I := I) (M := M) g α l₁ l₂ u_h
+  uChart := twiceDerivedUChart (I := I) (M := M) g α l₁ l₂ u_h
+  fChart := twiceDerivedFChart (I := I) (M := M) g α l₁ l₂ hu_h
+  weakPartial := twiceDerivedWeakPartial (I := I) (M := M) g α l₁ l₂ u_h
   u_chart_memLp_weighted :=
     twiceDerived_u_chart_memLp_weighted (I := I) (M := M) g α l₁ l₂ hu_h
   f_chart_memLp_weighted :=
@@ -781,7 +781,7 @@ noncomputable def twiceDerivedChartBilinearH1ComplData
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramOnEuclid (I := I) g α i j y *
-                twiceDerived_weak_partial
+                twiceDerivedWeakPartial
                   (I := I) (M := M) g α l₁ l₂ u_h i y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
           ∂(volume : Measure EuclN) := by
@@ -790,13 +790,13 @@ noncomputable def twiceDerivedChartBilinearH1ComplData
           ∀ i : Fin (Module.finrank ℝ E),
             chosenThirdMixedPartialChartPushedU
               (I := I) (M := M) g α u_h i l₁ l₂ y =
-            twiceDerived_weak_partial
+            twiceDerivedWeakPartial
               (I := I) (M := M) g α l₁ l₂ u_h i y := by
         rw [ae_all_iff]
         intro i
         have h := (h_swap_ae i).symm
         filter_upwards [h_swap_ae i] with y hy
-        unfold twiceDerived_weak_partial twiceDerived_u_chart
+        unfold twiceDerivedWeakPartial twiceDerivedUChart
         exact hy.symm
       filter_upwards [h_combined] with y hy
       refine Finset.sum_congr rfl ?_

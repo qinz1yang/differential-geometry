@@ -54,31 +54,31 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-abbrev K_α (α : M) : Set EuclN :=
+abbrev chartSupport (α : M) : Set EuclN :=
   chartImagePOUTsupport (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma K_α_compact (α : M) : IsCompact (K_α (I := I) (M := M) α) :=
+private lemma K_α_compact (α : M) : IsCompact (chartSupport (I := I) (M := M) α) :=
   chartImagePOUTsupport_isCompact (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma K_α_meas (α : M) : MeasurableSet (K_α (I := I) (M := M) α) :=
+private lemma K_α_meas (α : M) : MeasurableSet (chartSupport (I := I) (M := M) α) :=
   (K_α_compact (I := I) (M := M) α).isClosed.measurableSet
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma K_α_subset_target (α : M) :
-    K_α (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
+    chartSupport (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
   chartImagePOUTsupport_subset_target (I := I) (M := M) α
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartTarget_diff_K_α_isOpen (α : M) :
-    IsOpen (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) :=
+    IsOpen (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α) :=
   (chartTargetEuclid_isOpen (I := I) (M := M) α).sdiff
     (K_α_compact (I := I) (M := M) α).isClosed
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma chartTarget_diff_K_α_subset_target (α : M) :
-    chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α ⊆
+    chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α ⊆
       chartTargetEuclid (I := I) (M := M) α := fun _ hy => hy.1
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
@@ -97,7 +97,7 @@ lemma weakPartial_ae_zero_of_ae_eq_zero_on_open
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma vol_restrict_complement_absCont_chartTarget (α : M) :
     (volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) ≪
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α) ≪
       (volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α) :=
   MeasureTheory.Measure.absolutelyContinuous_of_le
@@ -156,7 +156,7 @@ private lemma base_u_chart_ae_zero_off_K_α
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
     ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
       (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
         hu_h).uChart y = 0 := by
   classical
@@ -165,7 +165,7 @@ private lemma base_u_chart_ae_zero_off_K_α
     (I := I) (M := M) (α := α)
   have h_aeEq_restrict := h_abs.ae_le h_aeEq
   have h_diff_meas : MeasurableSet
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) :=
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α) :=
     (chartTarget_diff_K_α_isOpen (I := I) (M := M) α).measurableSet
   refine (ae_restrict_iff' h_diff_meas).mpr ?_
   filter_upwards [(ae_restrict_iff' h_diff_meas).mp h_aeEq_restrict] with y hy hy_diff
@@ -179,7 +179,7 @@ private lemma locallyIntegrableOn_of_memLp_two_global
     (hf : MemLp f 2 ((volume : Measure EuclN).restrict
       (chartTargetEuclid (I := I) (M := M) α))) :
     LocallyIntegrableOn f
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)
       (volume : Measure EuclN) := by
   classical
   intro x hx
@@ -188,7 +188,7 @@ private lemma locallyIntegrableOn_of_memLp_two_global
   set B : Set EuclN := Metric.closedBall x (r / 2)
   have hB_compact : IsCompact B := isCompact_closedBall _ _
   have hB_subset : B ⊆ chartTargetEuclid (I := I) (M := M) α \
-      K_α (I := I) (M := M) α := by
+      chartSupport (I := I) (M := M) α := by
     intro y hy; apply hr_subset
     rw [Metric.mem_ball]; rw [Metric.mem_closedBall] at hy; linarith [hr_pos]
   have hB_subset_chart : B ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -222,7 +222,7 @@ private lemma locallyIntegrableOn_of_locally_memLp_two
       K' ⊆ chartTargetEuclid (I := I) (M := M) α →
       MemLp f 2 ((volume : Measure EuclN).restrict K')) :
     LocallyIntegrableOn f
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)
       (volume : Measure EuclN) := by
   classical
   intro x hx
@@ -231,7 +231,7 @@ private lemma locallyIntegrableOn_of_locally_memLp_two
   set B : Set EuclN := Metric.closedBall x (r / 2)
   have hB_compact : IsCompact B := isCompact_closedBall _ _
   have hB_subset : B ⊆ chartTargetEuclid (I := I) (M := M) α \
-      K_α (I := I) (M := M) α := by
+      chartSupport (I := I) (M := M) α := by
     intro y hy; apply hr_subset
     rw [Metric.mem_ball]; rw [Metric.mem_closedBall] at hy; linarith [hr_pos]
   have hB_subset_chart : B ⊆ chartTargetEuclid (I := I) (M := M) α :=
@@ -256,7 +256,7 @@ lemma base_weak_partial_ae_zero_off_chart_image_pou_tsupport
     (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
     (i : Fin (Module.finrank ℝ E)) :
     ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
       (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
         hu_h).weakPartial i y = 0 := by
   classical
@@ -265,11 +265,11 @@ lemma base_weak_partial_ae_zero_off_chart_image_pou_tsupport
     chartTargetEuclid_isOpen (I := I) (M := M) α
   have hU_open := chartTarget_diff_K_α_isOpen (I := I) (M := M) α
   have hU_sub : chartTargetEuclid (I := I) (M := M) α \
-      K_α (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
+      chartSupport (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
     chartTarget_diff_K_α_subset_target (I := I) (M := M) α
   have h_isWeak := D.weak_partial_isWeakPartial i
   have hw_li : LocallyIntegrableOn (D.weakPartial i)
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)
       (volume : Measure EuclN) :=
     locallyIntegrableOn_of_locally_memLp_two (α := α) (f := D.weakPartial i)
       (fun K' hK' hK'_in => D.weak_partial_locally_memLp i K' hK' hK'_in)
@@ -283,7 +283,7 @@ private lemma chartPushed_first_weak_partial_ae_zero_off_K_α
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
     (i : Fin (Module.finrank ℝ E)) :
     ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
       DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
         (d := Module.finrank ℝ E) 2 i
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
@@ -300,11 +300,11 @@ private lemma chartPushed_first_weak_partial_ae_zero_off_K_α
     DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
       h_w1p i
   have h_pushed_zero : ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
       chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
         ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) y = 0 := by
     have h_diff_meas : MeasurableSet
-        (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) :=
+        (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α) :=
       (chartTarget_diff_K_α_isOpen (I := I) (M := M) α).measurableSet
     refine (ae_restrict_iff' h_diff_meas).mpr ?_
     refine Filter.Eventually.of_forall ?_
@@ -329,7 +329,7 @@ private lemma chosenSecondPartialChartPushedU_ae_zero_on_chart_target_complement
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
     (i j : Fin (Module.finrank ℝ E)) :
     ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
       chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h i j y = 0 := by
   classical
   have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
@@ -395,19 +395,19 @@ lemma base_f_chart_ae_zero_off_chart_image_pou_tsupport
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
     ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
       (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
         hu_h).fChart y = 0 := by
   classical
   set D := chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α hu_h
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
-  set U : Set EuclN := Ω \ K_α (I := I) (M := M) α
+  set U : Set EuclN := Ω \ chartSupport (I := I) (M := M) α
   have hU_open := chartTarget_diff_K_α_isOpen (I := I) (M := M) α
   have hU_sub := chartTarget_diff_K_α_subset_target (I := I) (M := M) α
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
   have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
   have hU_meas : MeasurableSet U := hU_open.measurableSet
-  have hK_meas : MeasurableSet (K_α (I := I) (M := M) α) :=
+  have hK_meas : MeasurableSet (chartSupport (I := I) (M := M) α) :=
     K_α_meas (I := I) (M := M) α
   have h_fc_li : LocallyIntegrableOn D.fChart U
       (volume : Measure EuclN) :=
@@ -568,7 +568,7 @@ private lemma chosenFChartDeriv_ae_zero_off_K_α
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
     (l : Fin (Module.finrank ℝ E)) :
     ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
       chosenFChartDeriv (I := I) (M := M) g α hu_h l y = 0 := by
   classical
   have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
@@ -598,7 +598,7 @@ private lemma fChartEffectiveNumerator_ae_zero_off_K_α
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
     ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
       diffChartForcingNumerator (I := I) (M := M) g α l hu_h y = 0 := by
   classical
   have h_fc_deriv := chosenFChartDeriv_ae_zero_off_K_α (I := I) (M := M) g α hu_h l
@@ -608,7 +608,7 @@ private lemma fChartEffectiveNumerator_ae_zero_off_K_α
     (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
   have h_wp_each : ∀ i : Fin (Module.finrank ℝ E),
       ∀ᵐ y ∂((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+        (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
         (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
           (laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g 1 hu_h)
@@ -618,14 +618,14 @@ private lemma fChartEffectiveNumerator_ae_zero_off_K_α
         (I := I) (M := M) g 1 hu_h) i
   have h_cspu_each : ∀ i j : Fin (Module.finrank ℝ E),
       ∀ᵐ y ∂((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+        (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
         chosenSecondPartialChartPushedU
           (I := I) (M := M) g α u_h i j y = 0 := fun i j =>
     chosenSecondPartialChartPushedU_ae_zero_on_chart_target_complement_support
       (I := I) (M := M)
       g α hu_h i j
   have h_wp_combine : ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
       ∀ i : Fin (Module.finrank ℝ E),
         (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
           (laplacianDomainPow_succ_subset_laplacianDomain
@@ -633,7 +633,7 @@ private lemma fChartEffectiveNumerator_ae_zero_off_K_α
           ).weakPartial i y = 0 := by
     rw [ae_all_iff]; exact h_wp_each
   have h_cspu_combine : ∀ᵐ y ∂((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)),
+      (chartTargetEuclid (I := I) (M := M) α \ chartSupport (I := I) (M := M) α)),
       ∀ i j : Fin (Module.finrank ℝ E),
         chosenSecondPartialChartPushedU
           (I := I) (M := M) g α u_h i j y = 0 := by
@@ -681,7 +681,7 @@ private lemma integral_fChartEffectiveNumerator_eq_integral_density_fChartEffect
   set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α
   have hΩ_meas : MeasurableSet Ω :=
     (chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
-  have hU_meas : MeasurableSet (Ω \ K_α (I := I) (M := M) α) :=
+  have hU_meas : MeasurableSet (Ω \ chartSupport (I := I) (M := M) α) :=
     hΩ_meas.diff (K_α_meas (I := I) (M := M) α)
   have h_ae_eq : (fun y : EuclN =>
       diffChartForcingNumerator (I := I) (M := M) g α l hu_h y * ψ y) =ᵐ[
@@ -692,16 +692,16 @@ private lemma integral_fChartEffectiveNumerator_eq_integral_density_fChartEffect
       (I := I) (M := M) g α l hu_h
     refine (ae_restrict_iff' hΩ_meas).mpr ?_
     have h_off_vol : ∀ᵐ y ∂(volume : Measure EuclN),
-        y ∈ Ω \ K_α (I := I) (M := M) α →
+        y ∈ Ω \ chartSupport (I := I) (M := M) α →
         diffChartForcingNumerator (I := I) (M := M) g α l hu_h y = 0 := by
       rw [← ae_restrict_iff' hU_meas]; exact h_numer_off
     filter_upwards [h_off_vol] with y hy hy_Ω
-    by_cases hy_K : y ∈ K_α (I := I) (M := M) α
+    by_cases hy_K : y ∈ chartSupport (I := I) (M := M) α
     · have h_pt := density_mul_diffChartForcing_eq_indicator_numerator
         (I := I) (M := M) g α l hu_h y hy_Ω
       rw [Set.indicator_of_mem hy_K] at h_pt
       rw [h_pt]
-    · have hy_diff : y ∈ Ω \ K_α (I := I) (M := M) α := ⟨hy_Ω, hy_K⟩
+    · have hy_diff : y ∈ Ω \ chartSupport (I := I) (M := M) α := ⟨hy_Ω, hy_K⟩
       rw [hy hy_diff]
       have h_pt := density_mul_diffChartForcing_eq_indicator_numerator
         (I := I) (M := M) g α l hu_h y hy_Ω

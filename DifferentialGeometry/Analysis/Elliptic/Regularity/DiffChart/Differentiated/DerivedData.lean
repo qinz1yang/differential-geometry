@@ -276,7 +276,7 @@ theorem chosenSecondPartialChartPushedU_swap_ae
     (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) α) h_mem i l
 
-noncomputable def derived_u_chart
+noncomputable def derivedUChart
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
@@ -285,14 +285,14 @@ noncomputable def derived_u_chart
     (laplacianDomainPow_succ_subset_laplacianDomain
       (I := I) (M := M) g 1 hu_h)).weakPartial l
 
-noncomputable def derived_f_chart
+noncomputable def derivedFChart
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) : EuclN → ℝ :=
   diffChartForcing (I := I) (M := M) g α l hu_h
 
-noncomputable def derived_weak_partial
+noncomputable def derivedWeakPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
@@ -306,11 +306,11 @@ lemma derived_weak_partial_isWeakPartial
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
     (i : Fin (Module.finrank ℝ E)) :
     DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) i
-      (derived_weak_partial (I := I) (M := M) (u_h := u_h) g α l i)
-      (derived_u_chart (I := I) (M := M) g α l hu_h)
+      (derivedWeakPartial (I := I) (M := M) (u_h := u_h) g α l i)
+      (derivedUChart (I := I) (M := M) g α l hu_h)
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
-  unfold derived_weak_partial derived_u_chart
+  unfold derivedWeakPartial derivedUChart
   have h_swap_ae := chosenSecondPartialChartPushedU_swap_ae
     (I := I) (M := M) g α hu_h i l
   have h_base_eq := chartBilinearH1ComplData_of_laplacianDomain_weak_partial_def
@@ -347,10 +347,10 @@ lemma derived_u_chart_memLp_weighted
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
-    MemLp (derived_u_chart (I := I) (M := M) g α l hu_h) 2
+    MemLp (derivedUChart (I := I) (M := M) g α l hu_h) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
-  unfold derived_u_chart
+  unfold derivedUChart
   rw [chartBilinearH1ComplData_of_laplacianDomain_weak_partial_def
     (I := I) (M := M) g α
     (laplacianDomainPow_succ_subset_laplacianDomain
@@ -362,10 +362,10 @@ lemma derived_f_chart_memLp_weighted
     (l : Fin (Module.finrank ℝ E))
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
-    MemLp (derived_f_chart (I := I) (M := M) g α l hu_h) 2
+    MemLp (derivedFChart (I := I) (M := M) g α l hu_h) 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α)) := by
-  unfold derived_f_chart
+  unfold derivedFChart
   exact diffChartForcing_memLp_two_weighted (I := I) (M := M)
     (g := g) (α := α) (l := l) (u_h := u_h) (hu_h := hu_h)
 
@@ -377,9 +377,9 @@ lemma derived_weak_partial_locally_memLp
     (i : Fin (Module.finrank ℝ E))
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (derived_weak_partial (I := I) (M := M) (u_h := u_h) g α l i) 2
+    MemLp (derivedWeakPartial (I := I) (M := M) (u_h := u_h) g α l i) 2
       ((volume : Measure EuclN).restrict K) := by
-  unfold derived_weak_partial
+  unfold derivedWeakPartial
   exact chosenSecondPartialChartPushedU_locally_memLp
     (I := I) (M := M) g α hu_h i l hK_compact hK_in
 
@@ -395,21 +395,21 @@ noncomputable def derivedChartBilinearH1ComplData
           (∑ i : Fin (Module.finrank ℝ E),
             ∑ j : Fin (Module.finrank ℝ E),
               weightedInvGramOnEuclid (I := I) g α i j y *
-                derived_weak_partial (I := I) (M := M) (u_h := u_h) g α l i y *
+                derivedWeakPartial (I := I) (M := M) (u_h := u_h) g α l i y *
                 (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
           ∂(volume : Measure EuclN)) +
         (∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityOnEuclid (I := I) g α y *
-            derived_u_chart (I := I) (M := M) g α l hu_h y * ψ y
+            derivedUChart (I := I) (M := M) g α l hu_h y * ψ y
           ∂(volume : Measure EuclN)) =
         ∫ y in chartTargetEuclid (I := I) (M := M) α,
           densityOnEuclid (I := I) g α y *
-            derived_f_chart (I := I) (M := M) g α l hu_h y * ψ y
+            derivedFChart (I := I) (M := M) g α l hu_h y * ψ y
           ∂(volume : Measure EuclN)) :
     ChartBilinearH1ComplData (I := I) (M := M) g α where
-  uChart := derived_u_chart (I := I) (M := M) g α l hu_h
-  fChart := derived_f_chart (I := I) (M := M) g α l hu_h
-  weakPartial := derived_weak_partial (I := I) (M := M) (u_h := u_h) g α l
+  uChart := derivedUChart (I := I) (M := M) g α l hu_h
+  fChart := derivedFChart (I := I) (M := M) g α l hu_h
+  weakPartial := derivedWeakPartial (I := I) (M := M) (u_h := u_h) g α l
   u_chart_memLp_weighted :=
     derived_u_chart_memLp_weighted (I := I) (M := M) g α l hu_h
   f_chart_memLp_weighted :=
