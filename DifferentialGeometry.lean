@@ -24600,7 +24600,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellPiercingStab
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCellVertexInterface
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells.Defs
-public import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.GraphDualCellDecomposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusDiskLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.DualCutCells.SolidTorusNecklace
 public import DifferentialGeometry.Topology.PiecewiseLinear.EdgeCarriers
