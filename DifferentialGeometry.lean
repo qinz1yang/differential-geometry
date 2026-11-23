@@ -7775,7 +7775,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uni
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.HatBounds
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Identity
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.Uniform.Source
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.CountablePointedNormalCharts
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Completeness
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Convergence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.DirectLimit.Defs
@@ -7799,7 +7798,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metr
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.OrientedCurvatureAtlas
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.OrientedCurvatureSmoothCarrier
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.PointedNormalCharts
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.MetricFamilyGaugeLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.MetricPinchingLimit
@@ -7857,8 +7855,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoor
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.GeodesicRealization
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.Smallness
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Phase.SymmetricFlow
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.PointedFiniteNormalCharts
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.PointedNormalChartMetricLaws
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.BoundedImage
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Extraction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Quotient.Metric
