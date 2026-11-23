@@ -68,13 +68,6 @@ theorem exists_scalar_elliptic_coefficient_bounds_on_compact
   · intro k j
     exact (h₃ (k, j) x hx).trans (by linarith)
 
-theorem contDiff_divergence_coefficient
-    {d : ℕ} {a : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ}
-    {n : ℕ∞ω} (ha : ∀ i j, ContDiff ℝ (n + 1) (fun x => a x i j)) (j : Fin d) :
-    ContDiff ℝ n (fun x => ∑ i,
-      fderiv ℝ (fun y => a y i j) x (EuclideanSpace.single i 1)) := by
-  exact ContDiff.sum fun i _ => ((ha i j).fderiv_right le_rfl).clm_apply contDiff_const
-
 theorem exists_smooth_elliptic_coefficient_drift_bounds_on_compact
     {d : ℕ} [NeZero d] {Ω : Set (EuclideanSpace ℝ (Fin d))}
     (B : Sobolev.NirenbergEuclidean.SmoothEllipticBilinearForm d Ω)
@@ -91,9 +84,9 @@ theorem exists_smooth_elliptic_coefficient_drift_bounds_on_compact
   have hb : ∀ j : Fin d, ContDiff ℝ ∞ (fun x => ∑ i,
       fderiv ℝ (fun y => B.a y i j) x (EuclideanSpace.single i 1)) := by
     intro j
-    apply contDiff_divergence_coefficient (n := ∞) _ j
-    intro i l
-    simpa using B.smooth_a i l
+    apply ContDiff.sum
+    intro i _
+    exact ((B.smooth_a i j).fderiv_right le_rfl).clm_apply contDiff_const
   refine ⟨hb, ?_⟩
   exact exists_scalar_elliptic_coefficient_bounds_on_compact hK isOpen_univ (subset_univ _)
     (fun i j => ((B.smooth_a i j).of_le (by norm_cast)).contDiffOn)
