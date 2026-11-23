@@ -51,10 +51,6 @@ private theorem s16i_ne_last {n : ℕ} {i : Fin n} {m : Fin (n + 1)} (hm : m ≤
   rintro rfl
   exact absurd hm (not_le.mpr (Fin.castSucc_lt_last i))
 
-private theorem s16i_val_le {n : ℕ} {i : Fin n} {m : Fin (n + 1)} (hm : m ≤ i.castSucc) :
-    (m.castPred (s16i_ne_last hm)).val ≤ i.val :=
-  Fin.le_iff_val_le_val.mp hm
-
 private theorem s16i_lt {n : ℕ} {i j : Fin n} (hl : j.succ ≤ i.castSucc) : j.val < i.val := by
   have h := Fin.le_iff_val_le_val.mp hl
   change j.val + 1 ≤ i.val at h
@@ -108,7 +104,7 @@ private def s16i_stageTrace (D : IncomingBackwardNeckDeep H i neck r θ)
     (u : neckBuffer δ) (e : (H.stage i.castSucc).Carrier)
     (he : D.deepChart i le_rfl (hstart i hfi) u = e) :
     BackwardPointTrace H first i.castSucc hfi e where
-  point m hm hmi := D.deepChart (m.castPred (s16i_ne_last hmi)) (s16i_val_le hmi) (hstart _ hm) u
+  point m hm hmi := D.deepChart (m.castPred (s16i_ne_last hmi)) (by simpa using Fin.le_iff_val_le_val.mp hmi) (hstart _ hm) u
   endpoint_eq := he
   crossing j hf hl :=
     D.deep_crossing j (s16i_lt hl) (hstart _ hf) (hstart _ (hf.trans j.castSucc_lt_succ.le)) u
