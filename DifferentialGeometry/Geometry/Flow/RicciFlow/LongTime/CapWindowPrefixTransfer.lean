@@ -29,10 +29,6 @@ theorem thetaCap_lt_one (n : ℕ) : 1 - 1 / ((n : ℝ) + 2) < 1 := by
   have : (0 : ℝ) < 1 / ((n : ℝ) + 2) := by positivity
   linarith
 
-private theorem theta0_le_thetaCap {θ₀ : ℝ} (h : θ₀ ≤ 1 / 2) (n : ℕ) :
-    θ₀ ≤ 1 - 1 / ((n : ℝ) + 2) :=
-  h.trans (half_le_thetaCap n)
-
 theorem capNot_mono (K : RetainedCoreHistory.{u}) (k : Fin (K.eventCount + 1))
     {p : CutoffParameters} {T₀ t D D' θ θ' : ℝ}
     (records : ∀ i : Fin K.eventCount, T₀ ≤ K.time i.succ → GeometricCutoffRecord K.toHistory i p)
@@ -66,7 +62,7 @@ theorem hnot_theta0_of_thetaCap (K : RetainedCoreHistory.{u}) (k : Fin (K.eventC
       (b : (K.toHistory.event i).RetainedBoundaryIndex) (x : standardCapWindow p.modelRadius),
       A.point i.succ le_rfl hl = ((records i hi).static b).window x ∧ ‖x.val‖ < D + 1 ∧
         t - K.time i.succ ≤ θ₀ * (((records i hi).static b).neck.scale)⁻¹ :=
-  capNot_mono K k records y le_rfl (theta0_le_thetaCap hθ₀ n) hnot
+  capNot_mono K k records y le_rfl (hθ₀.trans (half_le_thetaCap n)) hnot
 
 theorem hnot_prefix_of_hnotK {K : ℕ → RetainedCoreHistory.{u}}
     (j : ∀ n, Fin (K n).eventCount) {p : ℕ → CutoffParameters} {T₀ t θ θcap D : ℕ → ℝ}
