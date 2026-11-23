@@ -62,19 +62,18 @@ lemma translateCubeChart_centered (n : ℕ) (p : EuclideanSpace ℝ (Fin n)) :
   rw [translateChart_coe]
   simp
 
-private lemma mfderiv_translate_apply {n : ℕ} (p y : EuclideanSpace ℝ (Fin n))
-    (v : EuclideanSpace ℝ (Fin n)) :
-    mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
-      (fun z : EuclideanSpace ℝ (Fin n) => z + p) y v = v := by
-  simp only [mfderiv_eq_fderiv, fderiv_add_const, fderiv_fun_id]
-  rfl
-
 private lemma translateCubeChart_pullMetric {n : ℕ} (p y v w : EuclideanSpace ℝ (Fin n)) :
     (translateCubeChart n p).pullMetric
         (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin n))) y v w =
       inner ℝ v w := by
-  have h1 := mfderiv_translate_apply p y v
-  have h2 := mfderiv_translate_apply p y w
+  have h1 : mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
+      (fun z : EuclideanSpace ℝ (Fin n) => z + p) y v = v := by
+    simp only [mfderiv_eq_fderiv, fderiv_add_const, fderiv_fun_id]
+    rfl
+  have h2 : mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
+      (fun z : EuclideanSpace ℝ (Fin n) => z + p) y w = w := by
+    simp only [mfderiv_eq_fderiv, fderiv_add_const, fderiv_fun_id]
+    rfl
   change (DifferentialGeometry.euclideanMetric (E := EuclideanSpace ℝ (Fin n))).inner (y + p)
       (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) 𝓘(ℝ, EuclideanSpace ℝ (Fin n))
         (fun z : EuclideanSpace ℝ (Fin n) => z + p) y v)
