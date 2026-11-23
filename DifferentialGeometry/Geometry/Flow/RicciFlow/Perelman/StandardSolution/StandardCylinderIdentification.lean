@@ -91,11 +91,11 @@ end
 abbrev StandardCylinderIdentification.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev C := Metric.sphere (0 : StandardCylinderIdentification.E3) 1 × ℝ
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-private local instance : ConnectedSpace (Metric.sphere (0 : StandardCylinderIdentification.E3) 1) :=
-  Subtype.connectedSpace (isConnected_sphere
-    (Module.one_lt_rank_of_one_lt_finrank (by simp [StandardCylinderIdentification.E3])) (0 : StandardCylinderIdentification.E3) zero_le_one)
-private local instance : ConnectedSpace CylinderReferenceInitialCharts.Q :=
-  cylinderReferenceCopy.equiv.toHomeomorph.connectedSpace_iff.mp inferInstance
+private local instance : ConnectedSpace CylinderReferenceInitialCharts.Q := by
+  let : ConnectedSpace (Metric.sphere (0 : StandardCylinderIdentification.E3) 1) :=
+    Subtype.connectedSpace (isConnected_sphere
+      (Module.one_lt_rank_of_one_lt_finrank (by simp [StandardCylinderIdentification.E3])) (0 : StandardCylinderIdentification.E3) zero_le_one)
+  exact cylinderReferenceCopy.equiv.toHomeomorph.connectedSpace_iff.mp inferInstance
 
 private theorem shrinkingCylinder_curvature_bound {b : ℝ} (hb : b < 1) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ t : ℝ, t ≤ b → ∀ x : C,
