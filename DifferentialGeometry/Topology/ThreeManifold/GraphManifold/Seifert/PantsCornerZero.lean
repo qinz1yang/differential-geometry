@@ -522,13 +522,6 @@ theorem bridgeTwo_of_wallTwo_eq_zero {z : ℂ} (hz : 0 < z.im) (hw : wallTwo z.r
     ring
   · simp [bridgeTwo_im, bridgeIm2, hw]
 
-private theorem hasFDerivAt_foldMirror (z : ℂ) :
-    HasFDerivAt foldMirror (-(Complex.conjCLE : ℂ →L[ℝ] ℂ)) z :=
-  ((Complex.conjCLE : ℂ →L[ℝ] ℂ).hasFDerivAt (x := z)).const_sub (1 / 2 : ℂ)
-
-private theorem hasFDerivAt_neg_conj (z : ℂ) :
-    HasFDerivAt (fun u : ℂ => -(starRingEnd ℂ) u) (-(Complex.conjCLE : ℂ →L[ℝ] ℂ)) z :=
-  ((Complex.conjCLE : ℂ →L[ℝ] ℂ).hasFDerivAt (x := z)).neg
 
 theorem contDiffAt_cornerHalf {z : ℂ} (hz : 0 < z.im)
     (h : 599 / 1000 < heightOne (1 / 2 - z.re) z.im) : ContDiffAt ℝ ∞ cornerHalf z := by
@@ -549,8 +542,8 @@ theorem det_fderiv_cornerHalf_ne_zero {z : ℂ} (hz : 0 < z.im)
   have h' : 599 / 1000 < heightOne (foldMirror z).re (foldMirror z).im := by
     rwa [foldMirror_re, foldMirror_im]
   have hC := ((contDiffAt_cornerZero hz' h').differentiableAt (by simp)).hasFDerivAt
-  have hH := (hasFDerivAt_neg_conj (cornerZero (foldMirror z))).comp z
-    (hC.comp z (hasFDerivAt_foldMirror z))
+  have hH := ((show HasFDerivAt (fun u : ℂ => -(starRingEnd ℂ) u) (-(Complex.conjCLE : ℂ →L[ℝ] ℂ)) (cornerZero (foldMirror z)) from ((Complex.conjCLE : ℂ →L[ℝ] ℂ).hasFDerivAt (x := cornerZero (foldMirror z))).neg)).comp z
+    (hC.comp z ((show HasFDerivAt foldMirror (-(Complex.conjCLE : ℂ →L[ℝ] ℂ)) z from ((Complex.conjCLE : ℂ →L[ℝ] ℂ).hasFDerivAt (x := z)).const_sub (1 / 2 : ℂ))))
   have he : ((fun u : ℂ => -(starRingEnd ℂ) u) ∘ cornerZero ∘ foldMirror) = cornerHalf := rfl
   rw [he] at hH
   have hd := det_fderiv_cornerZero_ne_zero hz' h'
