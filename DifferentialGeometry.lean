@@ -8251,7 +8251,6 @@ public import DifferentialGeometry.Geometry.Comparison.MinimizingRayBlowup
 public import DifferentialGeometry.Geometry.Comparison.ModelAngle
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleContinuity
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleFiniteDifference
-public import DifferentialGeometry.Geometry.Comparison.ModelAngleMonotone
 public import DifferentialGeometry.Geometry.Comparison.ModelAngleStability
 public import DifferentialGeometry.Geometry.Comparison.ModelHalfAngleSine
 public import DifferentialGeometry.Geometry.Comparison.ModelSide
