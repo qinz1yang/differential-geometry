@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter
+open Bundle
 open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
 open DifferentialGeometry.VectorField

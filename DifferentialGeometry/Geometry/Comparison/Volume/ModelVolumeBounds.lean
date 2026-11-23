@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set MeasureTheory
+open Set
 open scoped ENNReal Topology
 
 namespace DifferentialGeometry.Geometry.Comparison
