@@ -1,9 +1,11 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlaneZeroHeight
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlane
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndependence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartitionSupport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryHorizontalFace
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
 public import DifferentialGeometry.Topology.Manifold.SimultaneousIncrease
 
 @[expose] public section
@@ -43,6 +45,44 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 namespace BoundaryStageChainWithBounds
 
 variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+
+theorem surjective_zeroDefFn_height_of_plane {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) (k : S.ZeroIdx) {p : W.Carrier}
+    (hp : p ∈ Bs.edgeParent) (hT : C.toChain.heightRatio p = 4 * Δ)
+    (hpk : p ∈ C.toChain.actualZeroFace k)
+    (P : Submodule ℝ (TangentSpace W.model p)) (hP : Module.finrank ℝ P = 2)
+    (hFP : ∀ w ∈ P, mvfderiv W.model (Z.defFn k) p w = 0)
+    (hfP : ∀ w ∈ P, mvfderiv W.model (C.toChain.stageMap 1) p w = 0) :
+    Surjective fun v : TangentSpace W.model p =>
+      (mvfderiv W.model (Z.defFn k) p v, mvfderiv W.model C.toChain.heightRatio p v) := by
+  have h0 : Z.defFn k p = 0 := by
+    rw [Z.face_eq k] at hpk
+    exact hpk
+  have hFn : mvfderiv W.model (Z.defFn k) p ≠ 0 := by
+    intro h
+    apply Z.defFn_regular k p h0
+    ext v
+    have h1 := congrArg (fun L => L v) h
+    exact h1
+  exact C.surjective_faceFun_height_of_plane hp hT (Z.defFn k) hFn P hP hFP hfP
+
+theorem surjective_zeroDefFn_height_of_disk {Bs : Bases C.toChain}
+    (WF : BoundarySmoothWholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    (k : S.ZeroIdx) {p : W.Carrier} (hp : p ∈ Bs.source 1)
+    (hT : C.toChain.heightRatio p = 4 * Δ)
+    (hdisk : Bs.fibre 1 (C.toChain.stageMap 1 p) ⊆ C.toChain.actualZeroFace k) :
+    Surjective fun v : TangentSpace W.model p =>
+      (mvfderiv W.model (Z.defFn k) p v, mvfderiv W.model C.toChain.heightRatio p v) := by
+  obtain ⟨P, hP, hfP, hGP⟩ := C.exists_edgeDiskPlane WF hp
+  have hzero : ∀ q ∈ Bs.fibre 1 (C.toChain.stageMap 1 p), Z.defFn k q = 0 := fun q hq => by
+    have h := hdisk hq
+    rw [Z.face_eq k] at h
+    exact h
+  have hpk : p ∈ C.toChain.actualZeroFace k := hdisk ⟨hp, rfl⟩
+  have hFP := hGP (Z.defFn k) ((Z.defFn_smooth k p).mdifferentiableAt (by simp))
+    fun q hq => by rw [hzero q hq, hzero p ⟨hp, rfl⟩]
+  exact C.surjective_zeroDefFn_height_of_plane Z k (Bs.source_one_subset_edgeParent hp)
+    hT hpk P hP hFP hfP
 
 theorem edgeDisk_subset_edgeFace {Bs : Bases C.toChain}
     (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)

@@ -5992,9 +5992,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseCornerCh
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseFaces
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerCusp
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlane
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlaneZeroHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndependence
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerIndependenceFaceHeight
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabelsCover
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerReduction
