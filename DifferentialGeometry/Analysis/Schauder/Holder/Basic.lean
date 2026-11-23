@@ -686,10 +686,6 @@ theorem continuous_parabolicPoint_time {V : Type*} [TopologicalSpace V] :
     Continuous (fun p : ParabolicPoint V ↦ p.time) :=
   Metric.Snowflaking.continuous_ofSnowflaking.comp continuous_fst
 
-theorem continuous_parabolicPoint_space {V : Type*} [TopologicalSpace V] :
-    Continuous (fun p : ParabolicPoint V ↦ p.space) :=
-  continuous_snd
-
 theorem dist_parabolicPoint {V : Type*} [PseudoMetricSpace V]
     (t s : Real) (x y : V) :
     dist (parabolicPoint t x) (parabolicPoint s y) =
@@ -705,7 +701,7 @@ theorem isOpen_parabolicCylinder
     (hJ : IsOpen J) (hOmega : IsOpen Omega) :
     IsOpen (parabolicCylinder J Omega) := by
   exact (hJ.preimage continuous_parabolicPoint_time).inter
-    (hOmega.preimage continuous_parabolicPoint_space)
+    (hOmega.preimage continuous_snd)
 
 theorem parabolicHolder_space_dist_le
     {V F : Type*} [PseudoMetricSpace V] [MetricSpace F]
