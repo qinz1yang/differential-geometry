@@ -160,7 +160,6 @@ public import DifferentialGeometry.Analysis.Calculus.ContinuousMapDerivative
 public import DifferentialGeometry.Analysis.Calculus.Contraction
 public import DifferentialGeometry.Analysis.Calculus.Convergence.EventuallyForall
 public import DifferentialGeometry.Analysis.Calculus.Convolution.Approximation
-public import DifferentialGeometry.Analysis.Calculus.Convolution.SingularKernel
 public import DifferentialGeometry.Analysis.Calculus.Convolution.Volterra
 public import DifferentialGeometry.Analysis.Calculus.Coordinates
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.BilinearLeibniz
