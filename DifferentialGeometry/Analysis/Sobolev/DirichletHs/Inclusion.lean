@@ -386,10 +386,6 @@ variable {g : SmoothRiemannianMetric (Inclusion.I_half n) M}
     dirichletHsToL2 (g := g) hσ T =
       toL2Fun hσ T := rfl
 
-theorem dirichletHsToL2_opNorm_le_one {σ : ℝ} (hσ : 0 ≤ σ) :
-    ‖dirichletHsToL2 (g := g) hσ‖ ≤ 1 :=
-  LinearMap.mkContinuous_norm_le _ zero_le_one _
-
 theorem dirichletL2Coeff_dirichletHsToL2 {σ : ℝ} (hσ : 0 ≤ σ)
     (T : DirichletHs g σ)
     (i : DirichletLaplacianEigenIndex g) :

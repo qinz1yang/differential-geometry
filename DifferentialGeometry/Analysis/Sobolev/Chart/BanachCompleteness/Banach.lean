@@ -32,11 +32,6 @@ lemma wkpNormChartReal_def
     wkpNormChartReal (I := I) (M := M) k p u =
       (wkpNormChart (I := I) (M := M) k p u).toReal := rfl
 
-lemma wkpNormChartReal_nonneg
-    [T2Space M] [SigmaCompactSpace M] (k : ℕ) (p : ℝ≥0∞) (u : M → ℝ) :
-    0 ≤ wkpNormChartReal (I := I) (M := M) k p u :=
-  ENNReal.toReal_nonneg
-
 lemma wkpNormChartReal_zero
     [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p) :

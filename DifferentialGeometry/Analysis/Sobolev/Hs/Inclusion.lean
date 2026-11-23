@@ -453,10 +453,6 @@ variable {g : SmoothRiemannianMetric I M}
     scalarHsToL2 (I := I) (M := M) (g := g) hσ T =
       toL2Fun (I := I) (M := M) hσ T := rfl
 
-theorem scalarHsToL2_opNorm_le_one {σ : ℝ} (hσ : 0 ≤ σ) :
-    ‖scalarHsToL2 (I := I) (M := M) (g := g) hσ‖ ≤ 1 :=
-  LinearMap.mkContinuous_norm_le _ zero_le_one _
-
 theorem scalarL2Coeff_scalarHsToL2 {σ : ℝ} (hσ : 0 ≤ σ)
     (T : ScalarHs (I := I) (M := M) g σ)
     (i : EigenIdx (I := I) (M := M) g) :
