@@ -863,8 +863,6 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FineCha
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Relative
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.SmoothingHomeomorph
-public import DifferentialGeometry.Analysis.Calculus.SmoothCorner
-public import DifferentialGeometry.Analysis.Calculus.SmoothCornerGraph
 public import DifferentialGeometry.Analysis.Calculus.SmoothCutoff
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BorelHalfLine.Basic
