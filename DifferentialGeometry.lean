@@ -8559,7 +8559,6 @@ public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.BallBou
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Basic
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.CurvatureBounds
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.ExponentialBallPartialDiffeomorph
-public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Intrinsic
 public import DifferentialGeometry.Geometry.Comparison.NormalCoordinates.Smoothness
 public import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 public import DifferentialGeometry.Geometry.Comparison.OneDimensionalSegments
@@ -8900,7 +8899,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.LocalEnergyDeri
 public import DifferentialGeometry.Geometry.Comparison.Variation.LocalFirstVariation
 public import DifferentialGeometry.Geometry.Comparison.Variation.LocalSecondVariation
 public import DifferentialGeometry.Geometry.Comparison.Variation.MetricFlow
-public import DifferentialGeometry.Geometry.Comparison.Variation.MinimumSecondVariation
 public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimalGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Variation.NoConjugatePoints.MinimizingSegment
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
@@ -8977,7 +8975,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartLengt
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonBirthPhase
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCommonPoleInitialFrame
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCompleteChart
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryConvexSegment
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayContinuation
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCornerRayContinuationHalfSpace
@@ -9028,7 +9025,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalLi
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseMatching
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPhaseSeed
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalPoleContinuity
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalRicciLowerRestriction
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryOriginalRicciRestriction
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseBirthDensity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiLinearFrame
@@ -9159,7 +9155,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolu
 public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledBallComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.ScaledVolumeLowerBound
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.ContinuityAtPositiveRadius
-public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanStrict
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.Measure
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Count

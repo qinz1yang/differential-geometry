@@ -1,9 +1,11 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryChartGeodesic
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryCompleteChart
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInwardGeodesic
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryMetricChart
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
+public import DifferentialGeometry.Geometry.Metric.CompleteMetricExists
+public import DifferentialGeometry.Geometry.Metric.Construction.LocalExtension
 
 @[expose] public section
 
@@ -18,6 +20,42 @@ open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
+
+section BoundaryCompleteChart
+
+variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
+  [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
+  {H : Type*} [modelTopology : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [modelBoundary : HasSmoothBoundary E H I]
+  {M : Type*} [manifoldTopology : TopologicalSpace M]
+  [manifoldCharts : ChartedSpace H M] [manifoldSmooth : IsManifold I ∞ M]
+
+open DifferentialGeometry.Geometry.Connection
+
+theorem exists_boundary_complete_chart (g : SmoothRiemannianMetric I M) (p : M)
+    (hp : I.IsBoundaryPoint p) :
+    ∃ G : SmoothRiemannianMetric 𝓘(ℝ, E) E,
+      RiemannianMetricComplete G ∧ ∃ U : Opens E,
+        extChartAt I p p ∈ U ∧ (U : Set E) ⊆ I.symm ⁻¹' (chartAt H p).target ∧
+          ∀ y ∈ (U : Set E) ∩ range I, ∀ v w : E,
+            G.inner y v w = metricFlatModelInChart g p y v w := by
+  obtain ⟨O, hpO, hOtarget, k, hk⟩ := exists_boundaryChart_metric_extension g p hp
+  obtain ⟨G, V, hVO, hpV, hGV⟩ :=
+    Geometry.Riemannian.exists_model_metric_extension O k ⟨extChartAt I p p, hpO⟩
+  obtain ⟨G', S, hcomplete, hS, hpS, hG', hle⟩ :=
+    exists_riemannianMetricComplete_eqOn_of_isCompact G
+      (isCompact_singleton (x := extChartAt I p p))
+  let U : Opens E := ⟨(V : Set E) ∩ S, V.isOpen.inter hS⟩
+  refine ⟨G', hcomplete, U, ⟨hpV, hpS (mem_singleton _)⟩,
+    fun y hy => hOtarget (hVO hy.1), ?_⟩
+  intro y hy v w
+  have hfirst : G'.inner y v w = G.inner y v w :=
+    congrArg (fun B : TangentSpace 𝓘(ℝ, E) y →L[ℝ]
+      TangentSpace 𝓘(ℝ, E) y →L[ℝ] ℝ => B v w) (hG' y hy.1.2)
+  exact hfirst.trans ((hGV ⟨y, hy.1.1⟩ v w).trans
+    (hk (Opens.inclusion hVO ⟨y, hy.1.1⟩) hy.2 v w))
+
+end BoundaryCompleteChart
 
 variable {E : Type*} [ambientNorm : NormedAddCommGroup E]
   [ambientSpace : NormedSpace ℝ E] [ambientFinite : FiniteDimensional ℝ E]
