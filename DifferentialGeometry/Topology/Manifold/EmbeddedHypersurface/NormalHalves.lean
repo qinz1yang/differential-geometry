@@ -31,16 +31,6 @@ structure EmbeddedHypersurfaceNormalChart (e : N → M) (x : N) where
 
 
 
-private theorem mfderiv_continuousLinearMap
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (L : E →L[ℝ] F) (z : E) :
-    mfderiv (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ F)
-      (fun z => L z) z = L := by
-  rw [mfderiv_eq_fderiv, ContinuousLinearMap.fderiv]
-  ext v
-  rfl
-
 theorem writtenInCharts_eq
     {x : N} (h : Manifold.IsImmersionAtOfComplement ℝ (𝓡 m) (𝓡 (m + 1)) ∞ e x) :
     Set.EqOn
@@ -645,8 +635,13 @@ theorem exists_normalCoordinate_connected_halves
         (c.neighborhood_subset_codChart_source hy)).mdifferentiableAt (by simp)
     change mfderiv (𝓡 (m + 1)) (modelWithCornersSelf ℝ ℝ)
       ((fun z => L z) ∘ c.normalForm.codChart) y ≠ 0
+    have hL : mfderiv (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin (m + 1))))
+        (modelWithCornersSelf ℝ ℝ) (fun z => L z) (c.normalForm.codChart y) = L := by
+      rw [mfderiv_eq_fderiv, ContinuousLinearMap.fderiv]
+      ext v
+      rfl
     rw [mfderiv_comp (x := y) (f := c.normalForm.codChart)
-      (g := fun z => L z) hLdiff hcod, mfderiv_continuousLinearMap]
+      (g := fun z => L z) hLdiff hcod, hL]
     let T : EuclideanSpace ℝ (Fin (m + 1)) →L[ℝ]
         EuclideanSpace ℝ (Fin (m + 1)) :=
       mfderiv (𝓡 (m + 1))
