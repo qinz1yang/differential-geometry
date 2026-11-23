@@ -8007,7 +8007,6 @@ public import DifferentialGeometry.Geometry.Comparison.LocalChartCovering
 public import DifferentialGeometry.Geometry.Comparison.LocalDenseEuclideanTangents
 public import DifferentialGeometry.Geometry.Comparison.LocalDistanceComparison
 public import DifferentialGeometry.Geometry.Comparison.LocalGeodesicDirections
-public import DifferentialGeometry.Geometry.Comparison.LocalSphericalDirections
 public import DifferentialGeometry.Geometry.Comparison.LocalUniformStrutCharts
 public import DifferentialGeometry.Geometry.Comparison.LocalUnitComparisonClassification
 public import DifferentialGeometry.Geometry.Comparison.LongShortMidpoint
