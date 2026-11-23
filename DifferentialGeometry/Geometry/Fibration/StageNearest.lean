@@ -6,6 +6,215 @@ public import DifferentialGeometry.Geometry.Metric.LargeCloudAffineMarkerLocalit
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 import all Mathlib.Geometry.Manifold.Submersion
 public import DifferentialGeometry.Topology.Manifold.SmoothExtension
-public import DifferentialGeometry.Geometry.Fibration.StageCloudEstimates
 
 @[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter
+open scoped ContDiff Manifold Topology
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Analysis
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN LocalChartAtlas.instMetricC
+
+theorem row_nearest_abstract (Kj : ℕ) :
+    ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
+      (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
+        ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
+          ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
+            (S T : Set H), S ⊆ T → TotallyBounded S →
+            ∀ (r : H → ℝ) (P : H → Submodule ℝ H),
+            (∀ x ∈ S, Module.finrank ℝ (P x) = gafStageDim st) →
+            ∀ rmin R : ℝ, 0 < rmin → (∀ x ∈ S, rmin ≤ r x) → (∀ x ∈ S, r x ≤ R) →
+            (∀ x ∈ T, ∀ y ∈ T, dist y x ≤ 128 * (Ξ st Γ)⁻¹ * max (r y) (r x) →
+              r x / (5 / 3) ≤ r y ∧ r y ≤ (5 / 3) * r x) →
+            (∀ x ∈ S, hausdorffEDist (T ∩ ball x (r x / Γ))
+              ((AffineSubspace.mk' x (P x) : Set H) ∩ ball x (r x / Γ)) ≤
+                ENNReal.ofReal (Γ * r x)) →
+            ∃ a : H → H, ContDiffOn ℝ ∞ a (⋃ x ∈ S, ball x (r x)) ∧
+              ∀ x ∈ S, ∀ z ∈ ball x (r x),
+                ‖a z - (x + (P x).starProjection (z - x))‖ ≤ Ξ st Γ * r x ∧
+                DifferentiableAt ℝ a z ∧
+                ‖fderiv ℝ a z - (P x).starProjection‖ ≤ Ξ st Γ ∧
+                ∀ (Kk : Submodule ℝ H) (c : H),
+                  (∀ i ∈ S, (closedBall i (80 * (Ξ st Γ)⁻¹ * r i) ∩
+                      ball x (8 * (Ξ st Γ)⁻¹ * r x)).Nonempty →
+                    Kk.starProjection i = c ∧ P i ≤ Kkᗮ) →
+                  Kk.starProjection (a z) = c) ∧
+      ∀ (C : Fin 3 → ℝ), (∀ j, 0 < C j) → ∀ cadj : ℝ, 0 < cadj →
+      ∃ c Γ S e : Fin 3 → ℝ,
+        let Ω : ℝ := max 1 (max (C 0) (max (C 1) (C 2)))
+        let α : Fin 3 → ℝ := fun j =>
+          min (c j / (16 * (1 + gafCutoffConstant) * (1 + gafDerivativeBound)))
+            ((1 / 2) / (8 * (1 + gafDerivativeBound)))
+        let t : Fin 3 → ℝ := fun j => min (3 * S j / 10) (min (α j) 1)
+        (c 2 < cadj ∧ c 2 < 1 / 1000 ∧ c 2 < 1 / 512) ∧
+        (c 1 ≤ c 2 ∧ c 1 ≤ t 2 ∧ c 1 ≤ 4 * gafKappa / 5 ∧ c 1 ≤ 1 / 1000 ∧ c 1 ≤ 1 / 512) ∧
+        (c 0 ≤ c 1 ∧ c 0 ≤ t 1 ∧ c 0 ≤ 4 * gafKappa / 5 ∧ c 0 ≤ 1 / 1000 ∧ c 0 ≤ 1 / 512) ∧
+        ∀ j, (Γ j < θ j ∧ 0 < c j ∧ c j ≤ 1 ∧ 0 < Γ j ∧ Γ j ≤ c j / 16 ∧ Ξ j (Γ j) < 1 / 10 ∧
+            Ξ j (Γ j) < α j ∧ Ξ j (Γ j) < 1 / (1000 * (Ω + 1)) ∧
+            0 < S j ∧ S j < 1 / 2 ∧ S j < Ξ j (Γ j) / 10000 ∧ S j < Γ j / 200 ∧
+            S j < Γ j ^ 3 / (100 * C j) ∧
+            0 < e j ∧ e j < 1 / 100 ∧ e j < Γ j * S j / 100 ∧ e j < S j / 1000 ∧
+            2 * e j < 1 / (48 * Ω)) ∧
+          (∀ E H ν σ : ℝ, 0 ≤ E → E ≤ t j → 0 ≤ H → H ≤ t j → ν ≤ Γ j → σ ≤ 1 / 2 →
+            let a := (5 / 3 : ℝ) * Ξ j (Γ j) * σ + (1 + Ξ j (Γ j)) * E
+            E + a < c j ∧ a * gafCutoffConstant * (gafDerivativeBound + H) +
+                Ξ j (Γ j) * (gafDerivativeBound + H) + ν + 2 * H < c j ∧
+              Ξ j (Γ j) * (gafDerivativeBound + H) + H < 1 / 2) ∧
+          (∀ ν : ℝ, ν ≤ e j → ν + e j ≤ 1 / (48 * Ω)) ∧
+          (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
+            (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
+              S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
+  obtain ⟨θ, Ξ, hcfs, hchoice⟩ := exists_three_stage_adjustment_choice Kj
+  refine ⟨θ, Ξ, fun st => ⟨(hcfs st).1, (hcfs st).2.1, fun Γ hΓ hθΓ => ?_⟩, hchoice⟩
+  have hst := (hcfs st).2.2 Γ hΓ hθΓ
+  obtain ⟨⟨m, hm⟩, hmain⟩ := hst
+  have hΞ : 0 < Ξ st Γ := by
+    rw [hm]
+    positivity
+  have hΞ1 : Ξ st Γ ≤ 1 := by
+    rw [hm]
+    exact pow_le_one₀ (by norm_num) (by norm_num)
+  refine ⟨hΞ, hΞ1, ?_⟩
+  obtain ⟨F, -, Cc, -, δ₀, -, -, hΓδ, hmain'⟩ := hmain
+  intro H _ _ _ S T hST htb r plane hdim rmin R hrmin hlo hhi hmcb hcloud
+  have happ := hmain' H S T hST htb r plane hdim rmin R Γ hrmin hlo hhi hΓ hΓδ hmcb hcloud
+  obtain ⟨I, hI, hIS, -, -, htube, hrest⟩ := happ
+  obtain ⟨⟨-, cs, hcs⟩, -⟩ := hrest
+  obtain ⟨-, hemb, p, -, -, hval, -⟩ := hcs
+  obtain ⟨a, hext, hcd, hfd⟩ := _root_.Manifold.exists_contDiffAt_extension_of_smoothEmbedding hemb _ p
+  have hΩ : ∀ x ∈ S, ∀ z ∈ ball x (r x), z ∈ ⋃ x : ↥S, ball (x : H) (r x) :=
+    fun x hx z hz => mem_iUnion.mpr ⟨⟨x, hx⟩, hz⟩
+  refine ⟨a, ?_, ?_⟩
+  · intro y hy
+    obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp hy
+    exact (hcd y (hΩ x hx y hyx)).contDiffWithinAt
+  · intro x hx z hz
+    have hzΩ := hΩ x hx z hz
+    have hvx := hval ⟨x, hx⟩ ⟨z, hz⟩
+    have haz := hext z hzΩ
+    refine ⟨haz ▸ hvx.1, (hcd z hzΩ).differentiableAt (by simp), (hfd z hzΩ) ▸ hvx.2, ?_⟩
+    intro Kk c hcontrib
+    have hr : ∀ i ∈ I, 0 < r i := fun i hi => lt_of_lt_of_le hrmin (hlo i (hIS hi))
+    have htubex : ball x (8 * (Ξ st Γ)⁻¹ * r x) ⊆ ⋃ i ∈ I, ball i (20 * (Ξ st Γ)⁻¹ * r i) :=
+      fun y hy => htube (mem_iUnion₂.mpr ⟨x, hx, hy⟩)
+    have hloc := large_cloud_affine_marker_locality I hI r plane hΞ hΞ1 hr x htubex Kk c
+      (fun i hi hne => hcontrib i (hIS hi) hne)
+    have hη := (p ⟨z, hzΩ⟩).2.2
+    exact haz ▸ hloc.2.2 z hz _ hη hvx.1
+
+private theorem stage_nearest_buffer_le_GAF3 {ξ sg : ℝ} (hξ : 0 < ξ)
+    (hsg : sg ≤ ξ / 640) : 128 * ξ⁻¹ * sg ≤ 1 / 5 := by
+  calc
+    128 * ξ⁻¹ * sg ≤ 128 * ξ⁻¹ * (ξ / 640) :=
+      mul_le_mul_of_nonneg_left hsg (mul_nonneg (by norm_num) (inv_nonneg.mpr hξ.le))
+    _ = (128 / 640 : ℝ) * (ξ⁻¹ * ξ) := by ring
+    _ = 1 / 5 := by
+      rw [inv_mul_cancel₀ (ne_of_gt hξ)]
+      norm_num
+
+theorem row_nearest (Kj : ℕ) :
+    ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
+      (∀ st : Fin 3, 0 < θ st ∧ Tendsto (Ξ st) (𝓝[>] 0) (𝓝 0) ∧
+        ∀ Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ ∧ Ξ st Γ ≤ 1 ∧
+          ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
+            [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+            (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b))
+            (ρ : X → ℝ) (hρ : ∀ p, 0 < ρ p) (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
+            (σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ)
+            (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
+              εr e T V vs ζ Λz),
+            0 ≤ Λ → 1 ≤ Δ → μ ≤ 1 / 100 → τ ≤ 1 / 100 → e ≤ 1 / 8 →
+            1000000 * Δ * Λ < 1 / 100000 →
+            ∀ sel : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) → X,
+            (∀ x ∈ gafCloudEnlarged P.toLocalChartFamily P.zero st,
+              cgpProjMap P.toLocalChartFamily P.zero (gafStageTags P.toLocalChartFamily P.zero st)
+                (sel x) = x) →
+            ∀ sg : ℝ, 0 < sg → sg ≤ Ξ st Γ / 640 →
+            ∀ plane : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+              Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+            (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
+              Module.finrank ℝ (plane x) = gafStageDim st) →
+            (∀ x ∈ gafCloud P.toLocalChartFamily P.zero st,
+              hausdorffEDist (gafCloudEnlarged P.toLocalChartFamily P.zero st ∩
+                  ball x (sg * ρ (sel x) / Γ))
+                ((AffineSubspace.mk' x (plane x) :
+                    Set (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²))) ∩
+                  ball x (sg * ρ (sel x) / Γ)) ≤ ENNReal.ofReal (Γ * (sg * ρ (sel x)))) →
+            ∃ a : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →
+                BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²),
+              ContDiffOn ℝ ∞ a (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st,
+                ball x (sg * ρ (sel x))) ∧
+              ∀ x ∈ gafCloud P.toLocalChartFamily P.zero st, ∀ z ∈ ball x (sg * ρ (sel x)),
+                ‖a z - (x + (plane x).starProjection (z - x))‖ ≤ Ξ st Γ * (sg * ρ (sel x)) ∧
+                DifferentiableAt ℝ a z ∧
+                ‖fderiv ℝ a z - (plane x).starProjection‖ ≤ Ξ st Γ ∧
+                ∀ (Kk : Submodule ℝ (BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)))
+                  (c : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)),
+                  (∀ i ∈ gafCloud P.toLocalChartFamily P.zero st,
+                    (closedBall i (80 * (Ξ st Γ)⁻¹ * (sg * ρ (sel i))) ∩
+                      ball x (8 * (Ξ st Γ)⁻¹ * (sg * ρ (sel x)))).Nonempty →
+                    Kk.starProjection i = c ∧ plane i ≤ Kkᗮ) →
+                  Kk.starProjection (a z) = c) ∧
+      ∀ (C : Fin 3 → ℝ), (∀ j, 0 < C j) → ∀ cadj : ℝ, 0 < cadj →
+      ∃ c Γ S e : Fin 3 → ℝ,
+        let Ω : ℝ := max 1 (max (C 0) (max (C 1) (C 2)))
+        let α : Fin 3 → ℝ := fun j =>
+          min (c j / (16 * (1 + gafCutoffConstant) * (1 + gafDerivativeBound)))
+            ((1 / 2) / (8 * (1 + gafDerivativeBound)))
+        let t : Fin 3 → ℝ := fun j => min (3 * S j / 10) (min (α j) 1)
+        (c 2 < cadj ∧ c 2 < 1 / 1000 ∧ c 2 < 1 / 512) ∧
+        (c 1 ≤ c 2 ∧ c 1 ≤ t 2 ∧ c 1 ≤ 4 * gafKappa / 5 ∧ c 1 ≤ 1 / 1000 ∧ c 1 ≤ 1 / 512) ∧
+        (c 0 ≤ c 1 ∧ c 0 ≤ t 1 ∧ c 0 ≤ 4 * gafKappa / 5 ∧ c 0 ≤ 1 / 1000 ∧ c 0 ≤ 1 / 512) ∧
+        ∀ j, (Γ j < θ j ∧ 0 < c j ∧ c j ≤ 1 ∧ 0 < Γ j ∧ Γ j ≤ c j / 16 ∧ Ξ j (Γ j) < 1 / 10 ∧
+            Ξ j (Γ j) < α j ∧ Ξ j (Γ j) < 1 / (1000 * (Ω + 1)) ∧
+            0 < S j ∧ S j < 1 / 2 ∧ S j < Ξ j (Γ j) / 10000 ∧ S j < Γ j / 200 ∧
+            S j < Γ j ^ 3 / (100 * C j) ∧
+            0 < e j ∧ e j < 1 / 100 ∧ e j < Γ j * S j / 100 ∧ e j < S j / 1000 ∧
+            2 * e j < 1 / (48 * Ω)) ∧
+          (∀ E H ν σ : ℝ, 0 ≤ E → E ≤ t j → 0 ≤ H → H ≤ t j → ν ≤ Γ j → σ ≤ 1 / 2 →
+            let a := (5 / 3 : ℝ) * Ξ j (Γ j) * σ + (1 + Ξ j (Γ j)) * E
+            E + a < c j ∧ a * gafCutoffConstant * (gafDerivativeBound + H) +
+                Ξ j (Γ j) * (gafDerivativeBound + H) + ν + 2 * H < c j ∧
+              Ξ j (Γ j) * (gafDerivativeBound + H) + H < 1 / 2) ∧
+          (∀ ν : ℝ, ν ≤ e j → ν + e j ≤ 1 / (48 * Ω)) ∧
+          (∀ R rx : ℝ, 0 < R → 9 / 20 * S j * R ≤ rx →
+            (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
+              S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
+  obtain ⟨θ, Ξ, hrow⟩ := row_nearest_abstract Kj
+  have hnear := hrow.1
+  have hchoice := hrow.2
+  clear hrow
+  refine ⟨θ, Ξ, fun st => ⟨(hnear st).1, (hnear st).2.1, fun Γ hΓ hθΓ => ?_⟩, hchoice⟩
+  have hst := (hnear st).2.2 Γ hΓ hθΓ
+  clear hnear
+  refine ⟨hst.1, hst.2.1, ?_⟩
+  intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
+    hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ
+  have hmo := stage_nearest_buffer_le_GAF3 hst.1 hsgΞ
+  have hinputs :=
+    stage_inputs P.toLocalChartAtlas hΛ hΔ hμ hτ he hLΛ st sel hsel hst.1 hsg hmo
+  intro plane hdim hcloud
+  have hmain := hst.2.2 _
+    (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
+    hinputs.1 hinputs.2.1 (fun x => sg * ρ (sel x)) plane hdim
+    hinputs.2.2.1.choose hinputs.2.2.1.choose_spec.choose
+    hinputs.2.2.1.choose_spec.choose_spec.1
+    hinputs.2.2.1.choose_spec.choose_spec.2.1
+    hinputs.2.2.1.choose_spec.choose_spec.2.2
+    hinputs.2.2.2 hcloud
+  exact hmain
+
+end DifferentialGeometry.Geometry.Collapse

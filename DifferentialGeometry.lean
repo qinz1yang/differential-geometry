@@ -10346,7 +10346,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetIndependen
 public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
 public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInteriorApplications
 public import DifferentialGeometry.Geometry.Fibration.StageCloudDefs
-public import DifferentialGeometry.Geometry.Fibration.StageCloudEstimates
 public import DifferentialGeometry.Geometry.Fibration.StageCloudInputs
 public import DifferentialGeometry.Geometry.Fibration.StageCloudInputsApplications
 public import DifferentialGeometry.Geometry.Fibration.StageCloudOrderParameters
