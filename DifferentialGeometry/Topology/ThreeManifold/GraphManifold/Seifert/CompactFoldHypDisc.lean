@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGenericShape
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.MoebiusDenominator
 public import Mathlib.Algebra.Ring.IsFormallyReal
 public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
@@ -25,23 +26,12 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
+export Complex (one_sub_conj_mul_ne_zero one_add_conj_mul_ne_zero)
+
 def mobInv (a w : ℂ) : ℂ := (w + a) / (1 + conj a * w)
 
 theorem mob_self (a : ℂ) : diskMoebius a a = 0 := by
   simp [diskMoebius]
-
-theorem one_sub_conj_mul_ne_zero {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ < 1) :
-    1 - conj a * z ≠ 0 := by
-  intro h
-  have h1 : conj a * z = 1 := (sub_eq_zero.1 h).symm
-  have := norm_conj_mul_lt_one ha hz
-  rw [h1, norm_one] at this
-  exact lt_irrefl _ this
-
-theorem one_add_conj_mul_ne_zero {a w : ℂ} (ha : ‖a‖ < 1) (hw : ‖w‖ < 1) :
-    1 + conj a * w ≠ 0 := by
-  have h := one_sub_conj_mul_ne_zero ha (show ‖-w‖ < 1 by rwa [norm_neg])
-  rwa [mul_neg, sub_neg_eq_add] at h
 
 theorem mob_mobInv {a w : ℂ} (ha : normSq a ≠ 1) (hw : 1 + conj a * w ≠ 0) :
     diskMoebius a (mobInv a w) = w := by

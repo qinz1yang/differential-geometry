@@ -1067,6 +1067,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.CircleStrai
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Distance
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.GaugeReflection
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.MoebiusDenominator
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDisk
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Rigidity
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
