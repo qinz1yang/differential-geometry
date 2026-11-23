@@ -152,7 +152,7 @@ def unitCircleAtlas : GraphAtlas1 (Bool × Bool) unitCircle where
 theorem exists_compactOneDomain_circle :
     ∃ D : SmoothCompactOneDomain unitCircle, D.carrier = unitCircle ∧ D.m = 0 ∧
       0 < D.l := by
-  obtain ⟨D, hD, -⟩ := unitCircleAtlas.exists_compact_oneManifold_choice74
+  obtain ⟨D, hD, -⟩ := unitCircleAtlas.exists_compact_oneManifold_choice_disjoint_finite
     (Q := unitCircle) (F := ∅) isCompact_unitCircle subset_rfl finite_empty
   have hsub : unitCircle ⊆ D.carrier := fun x hx => by
     obtain ⟨y, hy, rfl⟩ := hD hx

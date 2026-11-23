@@ -27,7 +27,7 @@ end SmoothCompactOneDomain
 theorem exists_compactOneDomain_line :
     ∃ D : SmoothCompactOneDomain (univ : Set ℝ), Icc (0 : ℝ) 1 ⊆ D.carrier ∧ D.l = 0 ∧
       0 < D.m := by
-  obtain ⟨D, hD, -⟩ := lineGraphAtlas.exists_compact_oneManifold_choice74
+  obtain ⟨D, hD, -⟩ := lineGraphAtlas.exists_compact_oneManifold_choice_disjoint_finite
     (Q := Icc (0 : ℝ) 1) (F := {0, 1}) isCompact_Icc (subset_univ _)
     ((finite_singleton 1).insert 0)
   have hsub : Icc (0 : ℝ) 1 ⊆ D.carrier := fun x hx => by

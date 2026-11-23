@@ -234,7 +234,7 @@ theorem exists_compact_oneManifold_choice {Kset Fset Dset : Set H} (hK : IsCompa
     · exact (hab r).2.2.2 hyF
 
 include At in
-theorem exists_compact_oneManifold_choice74 {Q F : Set H} (hQ : IsCompact Q) (hQB : Q ⊆ Bs)
+theorem exists_compact_oneManifold_choice_disjoint_finite {Q F : Set H} (hQ : IsCompact Q) (hQB : Q ⊆ Bs)
     (hF : F.Finite) :
     ∃ K : SmoothCompactOneDomain Bs,
       Q ⊆ Subtype.val '' interior (Subtype.val ⁻¹' K.carrier : Set Bs) ∧
