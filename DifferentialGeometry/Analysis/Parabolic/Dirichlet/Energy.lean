@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSmoothMul
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.LocalVariation
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy.Defs
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Galerkin
 
 @[expose] public section
@@ -24,20 +25,8 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev Energy.I_half (n : ℕ) [NeZero n] :
-    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
-  modelWithCornersEuclideanHalfSpace n
-
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-def dirichletMassVariation
-    {q : SmoothRiemannianMetric (Energy.I_half n) M}
-    (g : ℝ → SmoothRiemannianMetric (Energy.I_half n) M) (t : ℝ)
-    (u v : SmoothScalarDirichlet q) : ℝ :=
-  ∫ x, (1 / 2 : ℝ) * traceTimeDerivMetric (I := Energy.I_half n) g t x *
-      (u.toFun x * v.toFun x)
-    ∂(riemannianVolumeMeasure (I := Energy.I_half n) (M := M) (g t))
 
 theorem hasDerivAt_dirichletMass
     {q : SmoothRiemannianMetric (Energy.I_half n) M}

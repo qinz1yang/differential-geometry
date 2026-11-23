@@ -3386,6 +3386,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CutoffWeakEquati
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.DriftSubPotential
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.DriftSubPotentialFamily
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy.Defs
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyTrace
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.EnergyVariation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FixedDensityCoefficientBounds

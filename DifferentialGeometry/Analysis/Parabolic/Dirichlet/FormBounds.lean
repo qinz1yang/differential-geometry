@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Energy.Defs
 
 @[expose] public section
 
