@@ -586,16 +586,6 @@ theorem cappingPantsBaseDiffeomorph_boundary (B : PlanarBase.{u} 3)
   rw [cappingPantsBaseDiffeomorph_embedding, B.embedding_collar]
   exact planarCollar_zero_val.{u} (Or.inr rfl) i t
 
-private theorem sq_lt_sq_of_lt {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) : a ^ 2 < b ^ 2 := by
-  have h1 : 0 < (b - a) * (b + a) := mul_pos (sub_pos.mpr hab) (by linarith)
-  have h2 : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  rw [h2] at h1
-  linarith
-
-private theorem lt_of_sq_lt_sq {a b : ℝ} (hb : 0 ≤ b) (h : a ^ 2 < b ^ 2) : a < b := by
-  by_contra hle
-  exact absurd (pow_le_pow_left₀ hb (not_lt.mp hle) 2) (not_le.mpr h)
-
 def cappingOuterRadius (t : Circle) : ℝ :=
   (3 / 2) * (t : ℂ).re + Real.sqrt ((9 / 4) * (t : ℂ).re ^ 2 + 27 / 4)
 
@@ -620,7 +610,7 @@ theorem cappingOuterRadius_gt_half (t : Circle) :
     have hre : (0 : ℝ) ≤ (t : ℂ).re ^ 2 := sq_nonneg _
     nlinarith only [hre]
   have hs3 : (2 : ℝ) < Real.sqrt ((9 / 4) * (t : ℂ).re ^ 2 + 27 / 4) :=
-    lt_of_sq_lt_sq hsp hs2
+    (abs_lt.mp (abs_lt_of_sq_lt_sq hs2 hsp)).2
   dsimp [cappingOuterRadius]
   linarith only [hs3, hr]
 
@@ -1459,13 +1449,13 @@ theorem outerCappingFunction_nonpos_iff (z : ℂ) :
           (‖z + (12 / 35 : ℂ)‖ ^ 2 - (2 / 35 : ℝ) ^ 2) :=
         mul_pos
           (by
-            have h2 : (2 : ℝ) ^ 2 < ‖z‖ ^ 2 := sq_lt_sq_of_lt (by norm_num) hn
+            have h2 : (2 : ℝ) ^ 2 < ‖z‖ ^ 2 := (sq_lt_sq₀ (by norm_num) (by linarith only [hn])).2 hn
             exact sub_pos.mpr h2)
           (by
             have h3 : (2 / 35 : ℝ) < ‖z + (12 / 35 : ℂ)‖ := by
               linarith only [hb.1, hn]
             have h4 : (2 / 35 : ℝ) ^ 2 < ‖z + (12 / 35 : ℂ)‖ ^ 2 :=
-              sq_lt_sq_of_lt (by norm_num) h3
+              (sq_lt_sq₀ (by norm_num) (by linarith only [h3])).2 h3
             exact sub_pos.mpr h4)
       linarith only [h, hp]
     · have hp : 0 < (‖z‖ ^ 2 - 2 ^ 2) *
@@ -1475,11 +1465,11 @@ theorem outerCappingFunction_nonpos_iff (z : ℂ) :
             have h3 : ‖z‖ ≤ ‖z + (12 / 35 : ℂ)‖ + 12 / 35 := by
               linarith only [hb.1]
             have h4 : ‖z‖ < 2 := by linarith only [h3, hn]
-            have h5 : ‖z‖ ^ 2 < 2 ^ 2 := sq_lt_sq_of_lt hz h4
+            have h5 : ‖z‖ ^ 2 < 2 ^ 2 := (sq_lt_sq₀ hz (by norm_num)).2 h4
             exact sub_neg.mpr h5)
           (by
             have h3 : ‖z + (12 / 35 : ℂ)‖ ^ 2 < (2 / 35 : ℝ) ^ 2 :=
-              sq_lt_sq_of_lt hd hn
+              (sq_lt_sq₀ hd (by linarith only [hn])).2 hn
             exact sub_neg.mpr h3)
       linarith only [h, hp]
   · rintro ⟨h1, h2⟩
@@ -1688,7 +1678,7 @@ theorem outerCappingOuterRadius_gt_inner (t : Circle) :
     have hre : (0 : ℝ) ≤ (t : ℂ).re ^ 2 := sq_nonneg _
     nlinarith only [hre]
   have hs3 : (2 / 5 : ℝ) < Real.sqrt ((144 / 1225) * (t : ℂ).re ^ 2 + 4756 / 1225) :=
-    lt_of_sq_lt_sq hsp hs2
+    (abs_lt.mp (abs_lt_of_sq_lt_sq hs2 hsp)).2
   dsimp [outerCappingOuterRadius]
   linarith only [hs3, hr]
 
