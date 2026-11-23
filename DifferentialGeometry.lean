@@ -157,7 +157,6 @@ public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapDerivati
 public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapLocality
 public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapRank
 public import DifferentialGeometry.Analysis.Calculus.ContinuousMapDerivative
-public import DifferentialGeometry.Analysis.Calculus.ContinuousQuadraticForm
 public import DifferentialGeometry.Analysis.Calculus.Contraction
 public import DifferentialGeometry.Analysis.Calculus.Convergence.EventuallyForall
 public import DifferentialGeometry.Analysis.Calculus.Convolution.Approximation
@@ -5125,7 +5124,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Componen
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Components.RankZero
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerJointCont
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.OpenSubtype
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerCovDiagonalBound
