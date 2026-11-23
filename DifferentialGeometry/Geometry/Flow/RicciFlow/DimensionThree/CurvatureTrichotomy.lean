@@ -32,11 +32,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-noncomputable local instance twoFormFiniteDimensional (x : M) :
-    FiniteDimensional Real (TangentSpace I x [⋀^Fin 2]→L[Real] Real) :=
-  (ContinuousAlternatingMap.elementaryCovectorBasis (k := 2)
-    (Module.finBasis Real (TangentSpace I x))).finiteDimensional_of_finite
-
 variable {F : Type uF} [NormedAddCommGroup F] [NormedSpace Real F]
   [FiniteDimensional Real F]
 variable {V : M → Type uV} [TopologicalSpace (TotalSpace F V)]
