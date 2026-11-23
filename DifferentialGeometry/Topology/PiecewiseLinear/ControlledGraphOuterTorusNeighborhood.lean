@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CellGluingSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeMarkedPrism

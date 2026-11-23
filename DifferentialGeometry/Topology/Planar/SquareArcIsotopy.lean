@@ -3,7 +3,13 @@ module
 public import Mathlib.Analysis.Complex.ReImTopology
 public import DifferentialGeometry.Topology.Manifold.CompactPlanarIsotopy
 public import DifferentialGeometry.Topology.Manifold.InjectiveLocalDiffeomorph
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalGermExtension
+public import DifferentialGeometry.Topology.Compactness.UniformInjectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.JordanDiskPasting
 public import DifferentialGeometry.Topology.PlanarJordan.CutBoundaryExtension
 public import DifferentialGeometry.Topology.PlanarJordan.PlanarTubeSmoothing

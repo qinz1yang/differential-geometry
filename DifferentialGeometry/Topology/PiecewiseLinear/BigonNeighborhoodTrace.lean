@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubset
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitBoundaryTrace
 

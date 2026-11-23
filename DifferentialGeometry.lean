@@ -23666,7 +23666,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ApproximationManifol
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCapParameters
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExample
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellGluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellUnionBallPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcChainCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcChainCover
@@ -23677,10 +23676,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ArcPatternEnds
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcPatternStraightening
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcPatternStripCollar
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningEnds
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubinterval
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubset
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcTriangleMove
 public import DifferentialGeometry.Topology.PiecewiseLinear.Arrangement
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArrangementGeneralPosition
@@ -25013,6 +25010,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusReversal
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationInwardPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationOfOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCell.SphereComplement

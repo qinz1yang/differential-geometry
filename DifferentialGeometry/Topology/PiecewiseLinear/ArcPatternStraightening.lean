@@ -5,7 +5,12 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.Compactness.UniformInjectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningStep
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalGermExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.GeneralPosition
@@ -738,7 +743,6 @@ theorem exists_arcPatternStraightening_step {ι : Type*} (P : ι → Set (ℝ ×
 
 end DifferentialGeometry.Topology.PiecewiseLinear
 end
-
 
 open Set Topology Metric Filter
 

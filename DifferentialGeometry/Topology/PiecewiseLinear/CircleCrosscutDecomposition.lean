@@ -2,7 +2,8 @@ module
 
 public import Mathlib.Topology.Perfect
 public import DifferentialGeometry.Topology.Connected.FiniteComponents
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcSubset
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut

@@ -6,7 +6,13 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningEnds
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalGermExtension
+public import DifferentialGeometry.Topology.Compactness.UniformInjectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningStep
 
 @[expose] public section

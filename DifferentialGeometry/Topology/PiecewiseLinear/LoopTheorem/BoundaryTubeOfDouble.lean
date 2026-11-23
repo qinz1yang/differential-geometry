@@ -7,7 +7,13 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningJunction
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.Normed.Affine.Convex
+public import Mathlib.Geometry.Manifold.LocalInvariantProperties
+public import Mathlib.Topology.MetricSpace.Contracting
+public import DifferentialGeometry.Topology.PiecewiseLinear.ConicalGermExtension
+public import DifferentialGeometry.Topology.Compactness.UniformInjectivity
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossQuarterLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryAdaptation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BoundaryBranchTubeCharts
@@ -2659,7 +2665,6 @@ theorem isPLBoundaryTube_of_exists_endChart (L : Geometry.SimplicialComplex ℝ 
 end DifferentialGeometry.Topology.PiecewiseLinear
 
 end BoundaryBranchTube
-
 
 open Set Topology
 
