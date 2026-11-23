@@ -32,8 +32,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 private theorem homFieldAction_sum_range_step {A : Type*} [AddCommMonoid A]
     (a b : ℕ → A) (k : ℕ) :
     (∑ j ∈ Finset.range ((k + 1) + 1),

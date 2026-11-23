@@ -23,8 +23,6 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [IsManifold I ∞ M] [T2Space M] in
 private theorem coordinate_target_of_fit (a : M) (b : SmoothBumpFunction I a)
     (z : E) (R : ℝ)

@@ -35,8 +35,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 noncomputable def lapDiffCcLin
     (q h : SmoothRiemannianMetric I M) :
     SmoothCcTensor q 0 0 →ₗ[ℝ] SmoothCcTensor q 0 0 where
@@ -207,8 +205,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 theorem tendsto_norm_laplacianDifference_zero
     {D : RealTimeInterval}

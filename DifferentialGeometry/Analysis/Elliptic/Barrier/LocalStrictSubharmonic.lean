@@ -21,8 +21,6 @@ variable {E H M : Type*}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [T2Space M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 theorem exists_compact_neighborhood_strict_subharmonic
     (g : SmoothRiemannianMetric I M) (x : M) :
     ∃ K : Set M, IsCompact K ∧ x ∈ interior K ∧
