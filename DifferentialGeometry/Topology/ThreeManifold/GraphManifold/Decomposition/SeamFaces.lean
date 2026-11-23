@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesDisjoint
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesSeams
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamCollar
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBase
+public import DifferentialGeometry.Topology.Manifold.EndSliceEmbedding
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesParams
 
 @[expose] public section
