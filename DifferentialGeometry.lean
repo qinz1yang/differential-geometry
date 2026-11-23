@@ -16519,7 +16519,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Coll
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseFundamentalClass
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollarChildCoreSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CompactComponentSpatialClassification
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CompactProductTraceSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonSupportRegion
