@@ -30,16 +30,6 @@ def connectionFormCurvature (A : V → V →L[ℝ] E →L[ℝ] E)
   fderiv ℝ A x X Y u - fderiv ℝ A x Y X u +
     A x X (A x Y u) - A x Y (A x X u)
 
-private theorem fderiv_apply_const {F G : Type*}
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [NormedAddCommGroup G] [NormedSpace ℝ G]
-    {L : V → F →L[ℝ] G} {x : V} (hL : DifferentiableAt ℝ L x)
-    (u : F) (X : V) :
-    fderiv ℝ (fun y => L y u) x X = fderiv ℝ L x X u := by
-  have h := (hL.hasFDerivAt.clm_apply (hasFDerivAt_const u x)).fderiv
-  rw [h]
-  simp
-
 private theorem connectionFormCovDeriv_iterated
     {A : V → V →L[ℝ] E →L[ℝ] E} {s : V → E} {x : V}
     (hA : DifferentiableAt ℝ A x) (hs : ContDiffAt ℝ 2 s x) (X Y : V) :
@@ -54,9 +44,12 @@ private theorem connectionFormCovDeriv_iterated
       (hs.differentiableAt (by norm_num))
   have hAderiv := ((hA.hasFDerivAt.clm_apply (hasFDerivAt_const Y x)).clm_apply
     (hs.differentiableAt (by norm_num)).hasFDerivAt).fderiv
+  have hfac : fderiv ℝ (fun y => fderiv ℝ s y Y) x X = fderiv ℝ (fderiv ℝ s) x X Y := by
+    rw [fderiv_clm_apply hds (differentiableAt_const Y)]
+    simp
   unfold connectionFormCovDeriv
   rw [fderiv_fun_add (hds.clm_apply (differentiableAt_const Y)) hAs,
-    add_apply, fderiv_apply_const hds Y X, hAderiv]
+    add_apply, hfac, hAderiv]
   simp only [add_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.flip_apply, zero_apply, map_zero]
   abel_nf
@@ -202,7 +195,10 @@ theorem gauss_equation_connection_forms
       (horth.mono fun y hy => hy b u v)
     have hsplit : connectionFormCovDeriv C (fun y => J y v) a x =
         bundleMapCovDeriv A C J x a v + J x (A x a v) := by
-      rw [connectionFormCovDeriv, fderiv_apply_const hJ' v a, bundleMapCovDeriv]
+      have hfac : fderiv ℝ (fun y => J y v) x a = fderiv ℝ J x a v := by
+        rw [fderiv_clm_apply hJ' (differentiableAt_const v)]
+        simp
+      rw [connectionFormCovDeriv, hfac, bundleMapCovDeriv]
       abel_nf
     rw [hsplit, map_add, ho, add_zero] at hd
     exact hd
@@ -284,11 +280,19 @@ private theorem bundleMapCovDeriv_pair_sum
   have he : (fun y => G y (J y Y) (J y Z)) =ᶠ[𝓝 x] (fun y => H y Y Z) :=
     hmetric.mono fun y hy => hy Y Z
   have hdH : fderiv ℝ (fun y => H y Y Z) x X = fderiv ℝ H x X Y Z := by
-    rw [fderiv_apply_const (hH.clm_apply (differentiableAt_const Y)) Z X]
-    rw [fderiv_apply_const hH Y X]
+    have h1 : fderiv ℝ (fun y => H y Y Z) x X = fderiv ℝ (fun y => H y Y) x X Z := by
+      rw [fderiv_clm_apply (hH.clm_apply (differentiableAt_const Y)) (differentiableAt_const Z)]
+      simp
+    have h2 : fderiv ℝ (fun y => H y Y) x X = fderiv ℝ H x X Y := by
+      rw [fderiv_clm_apply hH (differentiableAt_const Y)]
+      simp
+    rw [h1, h2]
   have hsplit (u : V) : connectionFormCovDeriv C (fun y => J y u) X x =
       bundleMapCovDeriv A C J x X u + J x (A x X u) := by
-    rw [connectionFormCovDeriv, fderiv_apply_const hJ u X, bundleMapCovDeriv]
+    have hfac : fderiv ℝ (fun y => J y u) x X = fderiv ℝ J x X u := by
+      rw [fderiv_clm_apply hJ (differentiableAt_const u)]
+      simp
+    rw [connectionFormCovDeriv, hfac, bundleMapCovDeriv]
     abel_nf
   rw [he.fderiv_eq, hdH, hcompatH, hsplit, hsplit] at hdG
   simp only [map_add, add_apply, hmetric.self_of_nhds] at hdG
