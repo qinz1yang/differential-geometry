@@ -264,7 +264,7 @@ theorem exists_wallSide_eq_zero (hσ : σ.θ₂ = 0) {z : ℂ} (hz : z ∈ σ.tr
     exact hne 1 σ.wallSide_one_vertexOne_eq_zero
   have hv2 : z ≠ σ.vertexTwo := by
     rw [σ.cusp_vertexTwo hσ]
-    exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.ne_zero_of_im_pos hz.1
+    exact DifferentialGeometry.Analysis.Complex.ne_zero_of_im_pos hz.1
   have hU := D.triangle_subset_U hz
   have hdet := (D.det_fderiv_pos z hU hv hv2).ne'
   have hcd : ContDiffAt ℝ ∞ D.f z := D.contDiffOn_f.contDiffAt (D.isOpen_U.mem_nhds hU)

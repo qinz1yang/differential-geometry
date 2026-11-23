@@ -83,6 +83,10 @@ theorem arg_add_arg_eq {X Y W U : ℂ} {r : ℝ} (hr : 0 < r) (hX : 0 < X.re) (h
   · rw [abs_lt]
     constructor <;> linarith only [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2, a4.1, a4.2]
 
+theorem Complex.ne_zero_of_im_pos {z : ℂ} (hz : 0 < z.im) : z ≠ 0 := by
+  rintro rfl
+  simp at hz
+
 theorem norm_cay_lt_one {Z : ℂ} (hZ : 0 < Z.im) : ‖cay Z‖ < 1 := by
   have h1 := add_I_ne_zero hZ
   rw [cay, norm_div, div_lt_one (norm_pos_iff.mpr h1)]

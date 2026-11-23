@@ -105,7 +105,7 @@ theorem contDiffAt_foldLift (q : ℤ) {z : ℂ} (hz : 0 < z.im)
   rw [heq] at him
   have hchi : ContDiffAt ℝ ∞ σ.foldChi z :=
     contDiffAt_const.sub ((Analysis.Parabolic.Energy.contDiff_timeCutoff _ _).contDiffAt.comp z
-      (contDiffAt_foldSplit (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.ne_zero_of_im_pos hz)))
+      (contDiffAt_foldSplit (DifferentialGeometry.Analysis.Complex.ne_zero_of_im_pos hz)))
   exact (contDiffAt_const.mul ((contDiffAt_const.sub hchi).mul him)).div_const _
 
 end ConeShape
@@ -153,7 +153,7 @@ theorem isLocalDiffeomorphAt_baseMap (hσ : σ.θ₂ = 0) {p : ModelCoordinates}
     (σ.contDiffAt_foldLift c.q hz.2.1 hz.2.2).contDiffWithinAt
   have hz2 : (logPoint p : ℂ) ≠ σ.vertexTwo := by
     rw [σ.cusp_vertexTwo hσ]
-    exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.ConeShape.ne_zero_of_im_pos (logPoint_im_pos p)
+    exact DifferentialGeometry.Analysis.Complex.ne_zero_of_im_pos (logPoint_im_pos p)
   have hdet := (D.det_fderiv_pos _ hU hv hz2).ne'
   have hK := DifferentialGeometry.Analysis.isLocalDiffeomorphAt_logLift hO hf hθl ⟨hU, logPoint_im_pos p, hs⟩ hdet
   have hE := isLocalDiffeomorph_planeCircleUp.{u}

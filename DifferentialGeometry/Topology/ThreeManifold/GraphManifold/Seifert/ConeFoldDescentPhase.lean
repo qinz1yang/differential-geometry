@@ -7,6 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldApex
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import DifferentialGeometry.Analysis.Complex.Basic
 
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 
@@ -38,6 +39,7 @@ theorem circleExp_int_mul_arg {w : ℂ} (hw : w ≠ 0) (q : ℤ) :
   ring
 
 namespace ConeShape
+export DifferentialGeometry.Analysis.Complex (ne_zero_of_im_pos)
 
 variable (σ : ConeShape)
 
@@ -75,10 +77,6 @@ theorem contDiffAt_foldSplit {z : ℂ} (hz : z ≠ 0) : ContDiffAt ℝ ∞ foldS
 
 theorem continuousAt_foldSplit {z : ℂ} (hz : z ≠ 0) : ContinuousAt foldSplit z :=
   (contDiffAt_foldSplit hz).continuousAt
-
-theorem ne_zero_of_im_pos {z : ℂ} (hz : 0 < z.im) : z ≠ 0 := by
-  rintro rfl
-  simp at hz
 
 theorem isOpen_foldFar : IsOpen σ.foldFar := by
   rw [isOpen_iff_mem_nhds]
