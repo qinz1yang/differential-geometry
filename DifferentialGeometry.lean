@@ -3513,7 +3513,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Co
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CompleteScalarComparison
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.CubicBarrier
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.DriftComparison
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Strong
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Weak
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Hopf.CompactAnnulus
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Hopf.HeatPotential
