@@ -8910,7 +8910,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.PointedBallVolumeU
 public import DifferentialGeometry.Geometry.Comparison.Volume.PointedConvergence
 public import DifferentialGeometry.Geometry.Comparison.Volume.PointedHalfEuclideanScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.PointedLimitAVR
-public import DifferentialGeometry.Geometry.Comparison.Volume.PointedRicci
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarCoordinates
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarExpansion
 public import DifferentialGeometry.Geometry.Comparison.Volume.PolarIntegration
