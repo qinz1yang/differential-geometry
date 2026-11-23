@@ -33,7 +33,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.ReciprocalShortening
 public import DifferentialGeometry.Analysis.Asymptotics.RescaledLimit
 public import DifferentialGeometry.Analysis.Asymptotics.ScaleCover
 public import DifferentialGeometry.Analysis.Asymptotics.ScaleSeparation
-public import DifferentialGeometry.Analysis.Asymptotics.ScaleSequences
 public import DifferentialGeometry.Analysis.Asymptotics.SmallDrop
 public import DifferentialGeometry.Analysis.Asymptotics.SqrtStepBounds
 public import DifferentialGeometry.Analysis.Asymptotics.Thresholds
