@@ -6389,11 +6389,8 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalMod
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModelReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.BlockIsolation
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.ExactMarker
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RegisterBinding
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RowConsequences
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportLists
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsCollar
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.SupportListsZero
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.TorusCollar
@@ -29619,7 +29616,6 @@ public import DifferentialGeometry.Topology.VectorField.RiemannianGradientLinear
 public import DifferentialGeometry.Topology.VectorField.Spanning
 public import DifferentialGeometry.Topology.VectorField.Transport
 public import DifferentialGeometry.Topology.VectorField.VerticalLinearization
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.AdjustedScale
 public import DifferentialGeometry.Geometry.Collapse.EdgeDisk.HeightQuotient
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
