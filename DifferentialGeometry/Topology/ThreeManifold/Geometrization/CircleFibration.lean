@@ -64,10 +64,6 @@ theorem chart_eq_mk (F : CircleFibration C U) {V : TopologicalSpace.Opens F.base
     τ ⟨x, hx⟩ = (⟨F.projection x, hx⟩, (τ ⟨x, hx⟩).2) :=
   Prod.ext (Subtype.ext (hτ _)) rfl
 
-theorem neighborhood_mem_nhds (F : CircleFibration C U) (b : F.base.Carrier) :
-    (F.neighborhood b : Set F.base.Carrier) ∈ 𝓝 b :=
-  (F.neighborhood b).isOpen.mem_nhds (F.mem_neighborhood b)
-
 theorem projection_trivialization_symm (F : CircleFibration C U)
     (b : F.base.Carrier) (q : F.neighborhood b × Circle) :
     F.projection ((F.trivialization b).symm q).val = q.1.val := by
@@ -165,7 +161,7 @@ theorem exists_totalChart (F : CircleFibration C U) {K : Set F.base.Carrier}
 theorem isCompact_preimage (F : CircleFibration C U) {K : Set F.base.Carrier}
     (hK : IsClosed K) : IsCompact (F.projection ⁻¹' K) := by
   have hloc : ∀ k ∈ K, ∃ L ∈ 𝓝 k, L ⊆ F.neighborhood k ∧ IsCompact L := fun k _ =>
-    local_compact_nhds (neighborhood_mem_nhds F k)
+    local_compact_nhds ((F.neighborhood k).isOpen.mem_nhds (F.mem_neighborhood k))
   choose! L hLn hLs hLc using hloc
   obtain ⟨t, htK, hcov⟩ := hK.isCompact.elim_nhds_subcover L hLn
   let img : F.base.Carrier → Set U := fun k =>
