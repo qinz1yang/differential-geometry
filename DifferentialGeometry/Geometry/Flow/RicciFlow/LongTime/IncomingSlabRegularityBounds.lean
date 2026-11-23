@@ -500,7 +500,7 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage (K : RetainedCoreHist
           Geometry.Collapse.ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
             (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) r'') :
     ∀ (τ : Icc (0 : ℝ) K.toHistory.horizon), t - θ ≤ (τ : ℝ) → (τ : ℝ) ≤ t →
-      K.time j.castSucc < τ → (τ : ℝ) < K.time j.succ →
+      K.time j.castSucc < τ →
       ∀ z ∈ riemannianBallOf ((K.toHistory.event j).incoming.flow.base.metric t) yG Rad,
       (t - τ) * max qg ((K.toHistory.event j).incoming.flow.scalar t z) ≤ cg →
       ∀ zz : (K.toHistory.stageAt τ).Carrier, HEq zz z →
@@ -509,7 +509,7 @@ theorem RetainedCoreHistory.tested_kappaG_window_sameStage (K : RetainedCoreHist
           riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt τ).Carrier
             (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
             (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b) := by
-  intro τ haτ hτt hjτ _ z hz hg zz hzz b hb hbρ hball
+  intro τ haτ hτt hjτ z hz hg zz hzz b hb hbρ hball
   have hσact : K.toHistory.activeStage σ = j.castSucc :=
     K.activeStage_eq_of_mem_slab j σ (by rw [hσ]; exact hjt.le) (by rw [hσ]; exact htj)
   have hτact : K.toHistory.activeStage τ = j.castSucc :=
@@ -619,7 +619,7 @@ theorem ObservedHistory.hnc_window_sameStageG {K : ℕ → RetainedCoreHistory.{
           (((K n).toHistory.event (j n)).incoming.flow.scalar (t n) z) ≤
           1 / (2 * max (Ctime' : ℝ) 1) :=
         (mul_le_mul_of_nonneg_right (by linarith) hM).trans hz.2
-      exact hsingle τ (hBT'.trans haτ) hτt hjτ hτj z (hU z hz.1) hgτ zz hzz b hb hbρ hball)
+      exact hsingle τ (hBT'.trans haτ) hτt hjτ z (hU z hz.1) hgτ zz hzz b hb hbρ hball)
     ((K n).prefixAt_time_last _)
   intro Bh tm z hz hg
   exact hbridge T hT hTs hTt le_rfl z ⟨hz, hg⟩
