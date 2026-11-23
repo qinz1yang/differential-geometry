@@ -7030,7 +7030,6 @@ public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopS
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopStageSlim
 public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryAlignmentApplications
 public import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianOverlapBindings
-public import DifferentialGeometry.Geometry.Collapse.StageCentreLocality
 public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 public import DifferentialGeometry.Geometry.Collapse.StaticRegister
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterBranchOuts
