@@ -76,7 +76,10 @@ theorem exists_coisometry_overlap_comparison_of_splittingCompatible
     (fun x hx => hraw x (hS hx))
     (fun x hx => by
       rw [sub_zero]
-      exact (norm_splittingFirstBlock_apply_le Q _).trans (hSa x hx))
+      exact (calc ‖splittingFirstBlock Q ((ψ.toFun x).fst)‖
+          = ‖(Q ((ψ.toFun x).fst)).fst‖ := by rw [splittingFirstBlock_apply]
+        _ ≤ ‖Q ((ψ.toFun x).fst)‖ := WithLp.norm_fst_le _ _
+        _ = ‖(ψ.toFun x).fst‖ := Q.norm_map _).trans (hSa x hx))
     dF dG hαF hℓ₀ ht hβ hδ hF hG hDS htests
 
 theorem norm_sub_comp_le_of_splittingCompatible_common_endpoints

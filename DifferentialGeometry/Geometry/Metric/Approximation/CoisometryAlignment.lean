@@ -71,13 +71,6 @@ theorem splittingFirstBlock_comp_adjoint {j k : ℕ}
   rw [ContinuousLinearMap.comp_apply, splittingFirstBlockAdjoint_apply, splittingFirstBlock_apply,
     LinearIsometryEquiv.apply_symm_apply, WithLp.toLp_fst, ContinuousLinearMap.id_apply]
 
-theorem norm_splittingFirstBlock_apply_le {j k : ℕ}
-    (Q : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ]
-      WithLp 2 (EuclideanSpace ℝ (Fin j) × EuclideanSpace ℝ (Fin (k - j))))
-    (v : EuclideanSpace ℝ (Fin k)) : ‖splittingFirstBlock Q v‖ ≤ ‖v‖ := by
-  rw [splittingFirstBlock_apply, ← Q.norm_map v]
-  exact WithLp.norm_fst_le _ (Q v)
-
 variable {X A B : Type*} [MetricSpace X] [MetricSpace A] [MetricSpace B]
 
 theorem exists_coisometry_alignment_of_splittingCompatible {p : X} {a₀ : A} {b₀ : B}
@@ -111,7 +104,10 @@ theorem exists_coisometry_alignment_of_splittingCompatible {p : X} {a₀ : A} {b
       simpa only [sub_zero, splittingFirstBlock_apply] using h)
     (fun x => by
       rw [sub_zero]
-      exact (norm_splittingFirstBlock_apply_le Q _).trans x.2.2)
+      exact (calc ‖splittingFirstBlock Q ((ψ.toFun x.1).fst)‖
+          = ‖(Q ((ψ.toFun x.1).fst)).fst‖ := by rw [splittingFirstBlock_apply]
+        _ ≤ ‖Q ((ψ.toFun x.1).fst)‖ := WithLp.norm_fst_le _ _
+        _ = ‖(ψ.toFun x.1).fst‖ := Q.norm_map _).trans x.2.2)
   rw [finrank_euclideanSpace_fin] at hval
   refine ⟨Λ, c, hΛ, fun x hx hxa => ?_⟩
   have h := hval ⟨x, hx, hxa⟩
