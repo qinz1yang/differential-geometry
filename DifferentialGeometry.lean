@@ -16171,7 +16171,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Act
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.ControlledPolePhysicalSupportPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.Density
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthStagePropagationPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthWeightedMinimumPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedMinimumPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedStagePropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
