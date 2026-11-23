@@ -1388,7 +1388,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalStructure
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchy.Uniqueness
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyJets
-public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyTransport
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyUniqueness
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AffineDirichletPerturbation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1IsothermalPrincipal
