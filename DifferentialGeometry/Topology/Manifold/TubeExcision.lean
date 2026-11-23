@@ -115,13 +115,6 @@ private def boundedRetainedPatch : OpenPartialHomeomorph C.Carrier (boundedExcis
     rw [dite_eq_left (boundedRetained_subset C φ hx)]
   continuousOn_invFun := continuous_subtype_val.continuousOn }
 
-private theorem boundedRetainedPatch_apply (x : C.Carrier) (hx : x ∈ boundedRetainedSet C φ) :
-    (boundedRetainedPatch C φ hφ x).val = x := by
-  classical
-  change (if hx' : x ∈ boundedExcisionSet C φ then (⟨x, hx'⟩ : boundedExcisionSet C φ)
-    else boundedExcisionPoint C φ hφ).val = x
-  rw [dite_eq_left (boundedRetained_subset C φ hx)]
-
 private def twicePlane : PlaneLift.{u} ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ PlaneLift.{u} :=
   (uliftDiffeomorph 𝓘(ℝ, ℂ) ℂ).symm.trans
     (((ContinuousLinearEquiv.smulLeft (R₁ := ℝ) (M₁ := ℂ)
@@ -293,7 +286,11 @@ private theorem boundedExcisionPatch_apply (a : Bool) (p : boundedExcisionPatchC
     (hp : p ∈ (boundedExcisionPatch C φ hφ a).source) :
     (boundedExcisionPatch C φ hφ a p).val = boundedExcisionNative C φ a p := by
   cases a
-  · exact boundedRetainedPatch_apply C φ hφ p hp
+  · exact show (boundedRetainedPatch C φ hφ p).val = p from by
+      classical
+      change (if hx' : p ∈ boundedExcisionSet C φ then (⟨p, hx'⟩ : boundedExcisionSet C φ)
+        else boundedExcisionPoint C φ hφ).val = p
+      rw [dite_eq_left (boundedRetained_subset C φ hp)]
   · exact annulusPatch_apply C φ hφ p hp
 
 private theorem boundedExcisionNative_smooth (a : Bool) :
@@ -512,7 +509,11 @@ private theorem boundedExcision_boundary_iff (x : boundedExcisionSet C φ) :
   rcases boundedExcision_cover C φ hφ x with hx | hx
   · let d := boundedExcisionPD C φ hφ false
     have hp : x.val ∈ d.source := hx
-    have he : d x.val = x := Subtype.ext (boundedRetainedPatch_apply C φ hφ x.val hx)
+    have he : d x.val = x := Subtype.ext (show (boundedRetainedPatch C φ hφ x.val).val = x.val from by
+      classical
+      change (if hx' : x.val ∈ boundedExcisionSet C φ then (⟨x.val, hx'⟩ : boundedExcisionSet C φ)
+        else boundedExcisionPoint C φ hφ).val = x.val
+      rw [dite_eq_left (boundedRetained_subset C φ hx)])
     have hl := d.isLocalDiffeomorphAt (C.model) (𝓡∂ 3) ∞ hp
     have hb := hl.isBoundaryPoint_iff (by simp)
     rw [he] at hb
@@ -871,7 +872,11 @@ private theorem fibreExcisionBoundaryRetained_target :
 private theorem fibreExcisionBoundaryRetained_inclusion (x : C.Carrier)
     (hx : x ∈ (fibreExcisionBoundaryRetained C φ hφ).source) :
     fibreExcisionBoundaryInclusion C φ hφ (fibreExcisionBoundaryRetained C φ hφ x) = x :=
-  boundedRetainedPatch_apply C φ hφ x hx
+  show (boundedRetainedPatch C φ hφ x).val = x from by
+    classical
+    change (if hx' : x ∈ boundedExcisionSet C φ then (⟨x, hx'⟩ : boundedExcisionSet C φ)
+      else boundedExcisionPoint C φ hφ).val = x
+    rw [dite_eq_left (boundedRetained_subset C φ hx)]
 
 private def boundedTorusInv : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus where
   toFun t := (t.1⁻¹, t.2)
