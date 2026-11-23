@@ -12591,8 +12591,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTracedR
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTransition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeCap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeRecord
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventVolumeTopology
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventualIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventualRadiusSeparatedIncomingSlabScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventualSeparatedIncomingSlabScalarComparison
