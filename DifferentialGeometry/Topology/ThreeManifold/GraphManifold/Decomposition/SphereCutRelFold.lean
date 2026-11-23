@@ -41,10 +41,6 @@ private theorem capFold_comp_core : X.capFold ∘ X.capping.core = X.fold :=
 
 def capComplement : Set X.Q.Carrier := (⋃ j, range (X.capping.cap j))ᶜ
 
-theorem isOpen_capComplement : IsOpen X.capComplement := by
-  exact isOpen_compl_iff.mpr
-    (isClosed_iUnion_of_finite fun j => (isCompact_range (X.capping.cap j).continuous).isClosed)
-
 theorem not_mem_sphere_of_core_mem {y : X.C.Carrier}
     (hy : X.capping.core y ∈ X.capComplement) (j : Fin X.B.sphereCount) (z : ClosureSphere.{u}) :
     y ≠ X.B.sphere j (z, halfZero) := by
@@ -141,7 +137,8 @@ private theorem capFold_image :
     exact hw ⟨z, by rw [← hy, X.fold_sphere_zero]⟩
 
 def capComplementOpens : TopologicalSpace.Opens X.Q.Carrier :=
-  ⟨X.capComplement, X.isOpen_capComplement⟩
+  ⟨X.capComplement, isOpen_compl_iff.mpr
+      (isClosed_iUnion_of_finite fun j => (isCompact_range (X.capping.cap j).continuous).isClosed)⟩
 
 def capComplementFold : PartialDiffeomorph X.Q.model W.model X.Q.Carrier W.Carrier ∞ :=
   let := X.cappedCarrier_nonempty
