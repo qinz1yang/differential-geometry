@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.Galerkin.Span
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.ConjugateHeat.WSpan
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.LowerBound
@@ -37,17 +38,6 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 local instance instMeasurableSpaceSpan : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
-
-noncomputable def flowW
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (t theta : Real) (v : M → Real) : Real :=
-  let g := S.family.metric t
-  let f := perelmanPotential (Module.finrank Real E) theta v
-  wFunctional (riemannianVolumeMeasure (I := I) (M := M) g)
-    (Module.finrank Real E) theta (S.scalar t)
-    (fun x => g.inner x
-      (gradientFun (I := I) g f x)
-      (gradientFun (I := I) g f x)) f
 
 theorem w_span_uniform
     [NeZero (Module.finrank Real E)] [I.Boundaryless]

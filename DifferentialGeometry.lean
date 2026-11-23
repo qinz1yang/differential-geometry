@@ -11358,6 +11358,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.S
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Potential.Viscosity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Scaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Span.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.First
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.Flow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Variation.IntervalRigidity
