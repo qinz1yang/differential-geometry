@@ -40,7 +40,8 @@ theorem laplacian_logarithmicPotential {κ : ℂ → ℝ}
   have hfund := integral_log_norm_mul_laplacian htest hsmooth
   simp only [laplacian_comp_const_sub, sub_zero] at hfund
   rw [logarithmicPotential_eq_convolution, laplacian_smul _ hconv.contDiffAt,
-    laplacian_convolution_smooth_right locallyIntegrable_log_norm_complex hc hκ]
+    MeasureTheory.laplacian_convolution_right (ContinuousLinearMap.mul ℝ ℝ)
+      locallyIntegrable_log_norm_complex hc hκ z]
   change -(1 / (2 * Real.pi)) *
     (∫ w : ℂ, Real.log ‖w‖ * Laplacian.laplacian κ (z - w)) = -κ z
   rw [hfund]
