@@ -12430,7 +12430,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthExtension
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingDepthTracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEventTimeSequenceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingLeftWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTraceWindow
