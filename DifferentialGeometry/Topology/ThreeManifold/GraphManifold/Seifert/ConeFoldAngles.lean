@@ -64,17 +64,7 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem twoCircle_swap (a b A B w P : ℝ) : twoCircle a b A B w P = twoCircle b a B A w P := by
-  by_cases hab : a = b
-  · subst hab
-    apply Complex.ext <;> simp
-  · have hd : b - a ≠ 0 := sub_ne_zero.2 (Ne.symm hab)
-    have hd' : a - b ≠ 0 := sub_ne_zero.2 hab
-    apply Complex.ext
-    · simp only [twoCircle_re]
-      field_simp
-      ring
-    · simp only [twoCircle_im, abs_sub_comm]
+export DifferentialGeometry.Geometry.Euclidean (twoCircle_swap)
 
 theorem hasDerivAt_halfArg_twoCircle' {a b A₀ : ℝ} {B w P : ℝ → ℝ} {κ w' t₀ : ℝ}
     (hab : a ≠ b) (hA₀ : 0 < A₀) (hB : HasDerivAt B (w t₀ * κ) t₀) (hw : HasDerivAt w w' t₀)

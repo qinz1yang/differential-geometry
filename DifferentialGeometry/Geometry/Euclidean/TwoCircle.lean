@@ -189,6 +189,18 @@ theorem twoCircle_rescale (a b A B w P g : ℝ) (hg : 0 < g) :
     · rw [Real.sqrt_eq_zero'.2 hP.le, Real.sqrt_eq_zero'.2 (by nlinarith)]
       ring
 
+theorem twoCircle_swap (a b A B w P : ℝ) : twoCircle a b A B w P = twoCircle b a B A w P := by
+  by_cases hab : a = b
+  · subst hab
+    apply Complex.ext <;> simp
+  · have hd : b - a ≠ 0 := sub_ne_zero.2 (Ne.symm hab)
+    have hd' : a - b ≠ 0 := sub_ne_zero.2 hab
+    apply Complex.ext
+    · simp only [twoCircle_re]
+      field_simp
+      ring
+    · simp only [twoCircle_im, abs_sub_comm]
+
 end DifferentialGeometry.Geometry.Euclidean
 
 end
