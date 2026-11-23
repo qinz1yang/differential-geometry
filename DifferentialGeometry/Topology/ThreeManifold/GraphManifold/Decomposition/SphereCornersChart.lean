@@ -2,7 +2,13 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCircleBase
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersFn
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Pow
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import DifferentialGeometry.Geometry.Coordinates.StereographicHeight
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornerFunctions
 public import DifferentialGeometry.Analysis.Calculus.LinearIndependentFunctionals
 
 @[expose] public section
