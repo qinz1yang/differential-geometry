@@ -21,13 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [ContMDiffVectorBundle 1 F V I] [IsContMDiffRiemannianBundle I 1 F V]
 
-local instance selfAdjointNormedAddCommGroup :
-    NormedAddCommGroup (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
-  (selfAdjoint.submodule ℝ (F →L[ℝ] F)).normedAddCommGroup
-local instance selfAdjointNormedSpace :
-    NormedSpace ℝ (selfAdjoint.submodule ℝ (F →L[ℝ] F)) :=
-  (selfAdjoint.submodule ℝ (F →L[ℝ] F)).normedSpace
-
 theorem coframe_homBundleCovariantDerivative_selfAdjointConjugation
     (cov : CovariantDerivative I F V) (hcov : cov.IsMetricCompatible)
     (q : ∀ x, V x ≃ₗᵢ[ℝ] F) {x : M}

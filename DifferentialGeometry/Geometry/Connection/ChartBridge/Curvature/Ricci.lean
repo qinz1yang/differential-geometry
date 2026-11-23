@@ -23,36 +23,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
-noncomputable local instance tangentEndomorphismNormedAddCommGroup (x : M) :
-    NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tangentEndomorphismNormedSpace (x : M) :
-    NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tangentBilinearEndomorphismNormedAddCommGroup (x : M) :
-    NormedAddCommGroup
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tangentBilinearEndomorphismNormedSpace (x : M) :
-    NormedSpace ℝ
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance tangentTrilinearEndomorphismNormedAddCommGroup (x : M) :
-    NormedAddCommGroup
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
-        TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance tangentTrilinearEndomorphismNormedSpace (x : M) :
-    NormedSpace ℝ
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ]
-        TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedSpace
-
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
