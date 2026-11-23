@@ -736,13 +736,13 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonal
     (Equiv.swap (0 : Fin 4) 1)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 0 4 4
       (slotInsertEndoCc (I := I) (M := M) g₀ 3
-        (perturbationSharpEndoField (I := I) (M := M) g₀ T))
+        (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))
       (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
         (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁))) i x]
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
     (I := I) (M := M) g₀ i 0 4 4
     (slotInsertEndoCc (I := I) (M := M) g₀ 3
-      (perturbationSharpEndoField (I := I) (M := M) g₀ T))
+      (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))
     (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
       (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁)) x) ?_
   have hL01 : ∀ l : ℕ,
@@ -783,7 +783,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonal
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 (4 + i') x
           ((iteratedCovGrad (I := I) g₀ 4 4 i'
             (slotInsertEndoCc (I := I) (M := M) g₀ 3
-              (perturbationSharpEndoField (I := I) (M := M) g₀ T))).toSection x) *
+              (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))).toSection x) *
         ∑ l ∈ Finset.range (i + 1 - i'),
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 4 l
@@ -850,7 +850,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonal
     have hSIsymm : riemannianFiberNormSq (I := I) (M := M) g₀ 4 (4 + i') x
         ((iteratedCovGrad (I := I) g₀ 4 4 i'
           (slotInsertEndoCc (I := I) (M := M) g₀ 3
-            (perturbationSharpEndoField (I := I) (M := M) g₀ T))).toSection x) ≤
+            (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))).toSection x) ≤
         (Module.finrank ℝ E : ℝ) ^ 3 *
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i') x
             ((iteratedCovGrad (I := I) g₀ 0 2 i'
@@ -918,7 +918,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonal
     calc riemannianFiberNormSq (I := I) (M := M) g₀ 4 (4 + i') x
           ((iteratedCovGrad (I := I) g₀ 4 4 i'
             (slotInsertEndoCc (I := I) (M := M) g₀ 3
-              (perturbationSharpEndoField (I := I) (M := M) g₀ T))).toSection x) *
+              (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))).toSection x) *
         ∑ l ∈ Finset.range (i + 1 - i'),
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
             ((iteratedCovGrad (I := I) g₀ 0 4 l
@@ -952,7 +952,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonal
           riemannianFiberNormSq (I := I) (M := M) g₀ 4 (4 + i') x
               ((iteratedCovGrad (I := I) g₀ 4 4 i'
                 (slotInsertEndoCc (I := I) (M := M) g₀ 3
-                  (perturbationSharpEndoField (I := I) (M := M) g₀ T))).toSection x) *
+                  (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))).toSection x) *
             ∑ l ∈ Finset.range (i + 1 - i'),
               riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + l) x
                 ((iteratedCovGrad (I := I) g₀ 0 4 l

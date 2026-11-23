@@ -861,7 +861,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_topOrder
   obtain ⟨HdA, hHdA_head, hHdA_res⟩ := hA g₁ T htie hδ_le hδ0 hbound i
   set Dress : SmoothCcTensor g₀ 4 4 :=
     slotInsertEndoCc (I := I) (M := M) g₀ 3
-      (perturbationSharpEndoField (I := I) (M := M) g₀ T) with hDress_def
+      (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T) with hDress_def
   set RLCmix : SmoothCcTensor g₀ 0 4 := riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁
     with hRLCmix_def
   set RLCfix : SmoothCcTensor g₀ 0 4 := riemannLoweredCc (I := I) (M := M) g₀ g₀ g₀

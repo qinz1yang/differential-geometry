@@ -446,13 +446,6 @@ lemma inner_perturbationSharpEndoFib (g₀ : SmoothRiemannianMetric I M)
   exact inner_metricSharp (I := I) g₀ x
     (ccTensorBilinSymm (I := I) g₀ T x v).toLinearMap w
 
-def perturbationSharpEndoField (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) :
-    ContMDiffSection I (E →L[ℝ] E) ∞
-      (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x) where
-  toFun := fun x : M => deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x
-  contMDiff_toFun := deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib_contMDiff (I := I) (M := M) g₀ T
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 lemma unitModel_eq_ccTensorBilin_pt (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) (b : M) (u w : TangentSpace I b) :
@@ -471,7 +464,7 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
 lemma slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g₀ 0 2) :
     endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-        (perturbationSharpEndoField (I := I) (M := M) g₀ T) =
+        (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T) =
       cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
           (ccTensor02Symm (I := I) (M := M) g₀ T)) := by
@@ -487,23 +480,23 @@ lemma slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (g₀ : SmoothRiemann
   have hLHS : Tensor0SSpace.toModel
       ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
         (slotInsertEndoCc (I := I) (M := M) g₀ 0
-          (perturbationSharpEndoField (I := I) (M := M) g₀ T)).toSection x) om) w =
+          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T)).toSection x) om) w =
       ccTensorBilinSymm (I := I) g₀ T x
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
         (inverseMetricSharpFib (I := I) g₀ x om) := by
     rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
           (slotInsertEndoCc (I := I) (M := M) g₀ 0
-            (perturbationSharpEndoField (I := I) (M := M) g₀ T)).toSection x) om) =
+            (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T)).toSection x) om) =
         slotInsertEndoFib (I := I) (M := M) 1 0 x
-          (perturbationSharpEndoField (I := I) (M := M) g₀ T x) om from rfl]
+          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x) om from rfl]
     rw [slotInsertEndoFib_apply_eval]
     rw [DifferentialGeometry.Analysis.Sobolev.toModel_om_single_eq_cotangentToDual_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x om
       (Function.update w 0
         (tangentLinearMapToModel
-          (perturbationSharpEndoField (I := I) (M := M) g₀ T x) (w 0)))]
+          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x) (w 0)))]
     rw [Function.update_self, tangentLinearMapToModel_apply,
       ContinuousLinearEquiv.symm_apply_apply]
-    rw [show (perturbationSharpEndoField (I := I) (M := M) g₀ T x) =
+    rw [show (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x) =
         deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x from rfl]
     rw [DifferentialGeometry.Analysis.Sobolev.cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ x om
       (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x
@@ -569,7 +562,7 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
       domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
         (ccOperatorFieldComp (I := I) (M := M) g₀ 0 4 4
           (slotInsertEndoCc (I := I) (M := M) g₀ 3
-            (perturbationSharpEndoField (I := I) (M := M) g₀ T))
+            (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
             (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁))) := by
   classical
@@ -608,14 +601,14 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
   rw [domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 0 4 4
       (slotInsertEndoCc (I := I) (M := M) g₀ 3
-        (perturbationSharpEndoField (I := I) (M := M) g₀ T))
+        (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))
       (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
         (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁))) x]
   rw [ContinuousMultilinearMap.domDomCongr_apply]
   have happ : unitModel (I := I) (M := M) g₀ 4
       (ccOperatorFieldComp (I := I) (M := M) g₀ 0 4 4
         (slotInsertEndoCc (I := I) (M := M) g₀ 3
-          (perturbationSharpEndoField (I := I) (M := M) g₀ T))
+          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
           (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁))) x
       (fun i => m ((Equiv.swap (0 : Fin 4) 1) i)) =
@@ -624,17 +617,17 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
           (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁)) x
         (Function.update (fun i => m ((Equiv.swap (0 : Fin 4) 1) i)) 0
           (tangentLinearMapToModel
-            (perturbationSharpEndoField (I := I) (M := M) g₀ T x)
+            (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x)
             ((fun i => m ((Equiv.swap (0 : Fin 4) 1) i)) 0))) := by
     rw [unitModel, unitModel]
     rw [show ((ccOperatorFieldComp (I := I) (M := M) g₀ 0 4 4
         (slotInsertEndoCc (I := I) (M := M) g₀ 3
-          (perturbationSharpEndoField (I := I) (M := M) g₀ T))
+          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))
         (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
           (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁))).toSection x)
         (unitTensor (I := I) (M := M) x) =
       slotInsertEndoFib (I := I) (M := M) 4 0 x
-        (perturbationSharpEndoField (I := I) (M := M) g₀ T x)
+        (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x)
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 4 I x from
           (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 4) 1)
             (riemannLoweredCc (I := I) (M := M) g₀ g₀ g₁)).toSection x)
@@ -649,7 +642,7 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
   rw [show (fun i : Fin 4 =>
       (Function.update (fun i' => m ((Equiv.swap (0 : Fin 4) 1) i')) 0
         (tangentLinearMapToModel
-          (perturbationSharpEndoField (I := I) (M := M) g₀ T x)
+          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x)
           ((fun i' => m ((Equiv.swap (0 : Fin 4) 1) i')) 0)))
         ((Equiv.swap (0 : Fin 4) 1) i)) =
       (![m 0, tangentLinearMapToModel
@@ -659,14 +652,14 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
     fin_cases i
     · change (Function.update (fun i' => m ((Equiv.swap (0 : Fin 4) 1) i')) 0
           (tangentLinearMapToModel
-            (perturbationSharpEndoField (I := I) (M := M) g₀ T x)
+            (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x)
             (m ((Equiv.swap (0 : Fin 4) 1) 0)))) ((Equiv.swap (0 : Fin 4) 1) 0) = m 0
       rw [show ((Equiv.swap (0 : Fin 4) 1) 0) = (1 : Fin 4) from by decide]
       rw [Function.update_of_ne (by decide : (1 : Fin 4) ≠ 0)]
       rw [show ((Equiv.swap (0 : Fin 4) 1) 1) = (0 : Fin 4) from by decide]
     · change (Function.update (fun i' => m ((Equiv.swap (0 : Fin 4) 1) i')) 0
           (tangentLinearMapToModel
-            (perturbationSharpEndoField (I := I) (M := M) g₀ T x)
+            (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x)
             (m ((Equiv.swap (0 : Fin 4) 1) 0)))) ((Equiv.swap (0 : Fin 4) 1) 1) =
         tangentLinearMapToModel
           (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x) (m 1)
@@ -676,14 +669,14 @@ lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMet
       rfl
     · change (Function.update (fun i' => m ((Equiv.swap (0 : Fin 4) 1) i')) 0
           (tangentLinearMapToModel
-            (perturbationSharpEndoField (I := I) (M := M) g₀ T x)
+            (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x)
             (m ((Equiv.swap (0 : Fin 4) 1) 0)))) ((Equiv.swap (0 : Fin 4) 1) 2) = m 2
       rw [show ((Equiv.swap (0 : Fin 4) 1) 2) = (2 : Fin 4) from by decide]
       rw [Function.update_of_ne (by decide : (2 : Fin 4) ≠ 0)]
       rw [show ((Equiv.swap (0 : Fin 4) 1) 2) = (2 : Fin 4) from by decide]
     · change (Function.update (fun i' => m ((Equiv.swap (0 : Fin 4) 1) i')) 0
           (tangentLinearMapToModel
-            (perturbationSharpEndoField (I := I) (M := M) g₀ T x)
+            (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x)
             (m ((Equiv.swap (0 : Fin 4) 1) 0)))) ((Equiv.swap (0 : Fin 4) 1) 3) = m 3
       rw [show ((Equiv.swap (0 : Fin 4) 1) 3) = (3 : Fin 4) from by decide]
       rw [Function.update_of_ne (by decide : (3 : Fin 4) ≠ 0)]
@@ -795,12 +788,12 @@ lemma riemannianFiberNormSq_iteratedCovGrad_slotInsert3_perturbationSharp_le
     riemannianFiberNormSq (I := I) (M := M) g₀ 4 (4 + j) x
         ((iteratedCovGrad (I := I) g₀ 4 4 j
           (slotInsertEndoCc (I := I) (M := M) g₀ 3
-            (perturbationSharpEndoField (I := I) (M := M) g₀ T))).toSection x) ≤
+            (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T))).toSection x) ≤
       (Module.finrank ℝ E : ℝ) ^ 3 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
           ((iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x) := by
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) (M := M) g₀ 3
-    (perturbationSharpEndoField (I := I) (M := M) g₀ T) j x) ?_
+    (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T) j x) ?_
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
   rw [slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (I := I) (M := M) g₀ T]
   rw [riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ 0
