@@ -6338,7 +6338,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimSide
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.StageGeometryCorners
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModelReduction
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroDomainInterior
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModelReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
@@ -7239,7 +7238,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDom
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainsExistence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceConnectedness
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceOpenSeparation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceParametrization
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceSaturation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamily

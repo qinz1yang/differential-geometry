@@ -4,10 +4,169 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerLabels
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.WithBounds
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceOpenSeparation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroRatio
 
 @[expose] public section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter Topology
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] interiorCharted interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+
+section ZeroLocal
+
+variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
+    θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
+  {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
+  {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ}
+
+theorem interior_actualZeroDomain (Zd : BoundaryZeroDefining C) (k : S.ZeroIdx) :
+    interior (C.actualZeroDomain k) = {p | Zd.defFn k p < 0} := by
+  rw [← self_sdiff_frontier, Zd.frontier_eq k, Zd.domain_eq k, Zd.face_eq k]
+  ext p
+  simp only [Set.mem_sdiff, mem_ofPred_eq]
+  exact ⟨fun h => lt_of_le_of_ne h.1 h.2, fun h => ⟨h.le, h.ne⟩⟩
+
+theorem M₁_inter_open (Zd : BoundaryZeroDefining C) (k : S.ZeroIdx)
+    {U : Set W.Carrier} (hU : IsOpen U) (hZ : ∀ j, j ≠ k → Disjoint U (C.actualZeroDomain j))
+    (hcusp : Disjoint U C.cuspCores) :
+    C.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 0 ≤ Zd.defFn k p} ∩ U := by
+  have hA : ((⋃ j, C.actualZeroDomain j) ∪ C.cuspCores) ∩ U =
+      C.actualZeroDomain k ∩ U := by
+    ext p
+    constructor
+    · rintro ⟨hp | hp, hpU⟩
+      · obtain ⟨j, hj⟩ := mem_iUnion.mp hp
+        by_cases hjk : j = k
+        · exact ⟨hjk ▸ hj, hpU⟩
+        · exact absurd hj (Set.disjoint_left.mp (hZ j hjk) hpU)
+      · exact absurd hp (Set.disjoint_left.mp hcusp hpU)
+    · rintro ⟨hp, hpU⟩
+      exact ⟨Or.inl (mem_iUnion.mpr ⟨k, hp⟩), hpU⟩
+  have hint : interior ((⋃ j, C.actualZeroDomain j) ∪ C.cuspCores) ∩ U =
+      interior (C.actualZeroDomain k) ∩ U := by
+    rw [← hU.interior_eq, ← interior_inter, hA, interior_inter, hU.interior_eq]
+  ext p
+  constructor
+  · rintro ⟨hpM, hpU⟩
+    refine ⟨?_, hpU⟩
+    by_contra hneg
+    have hlt : Zd.defFn k p < 0 := lt_of_not_ge hneg
+    have hpi : p ∈ interior (C.actualZeroDomain k) := by
+      rw [interior_actualZeroDomain Zd k]
+      exact hlt
+    exact hpM (hint.symm.subset ⟨hpi, hpU⟩).1
+  · rintro ⟨hp0, hpU⟩
+    refine ⟨fun hpi => ?_, hpU⟩
+    have h := (hint.subset ⟨hpi, hpU⟩).1
+    rw [interior_actualZeroDomain Zd k] at h
+    have hp0' : 0 ≤ Zd.defFn k p := hp0
+    exact absurd hp0' (not_le.mpr h)
+
+end ZeroLocal
+
+end DifferentialGeometry.Geometry.Collapse
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Function Metric Bundle Manifold Filter Topology
+open scoped ContDiff Manifold Topology ENNReal
+open DifferentialGeometry.Topology.Ehresmann DifferentialGeometry.Topology.Manifold
+open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Geometry.Hyperbolic
+open DifferentialGeometry.Analysis DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Geometry.Collapse
+
+local notation "E3" => EuclideanSpace ℝ (Fin 3)
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+attribute [local instance] interiorCharted interiorManifold
+
+variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+  {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
+  {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier}
+  {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
+  {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
+  {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
+    δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
+  {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
+  {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
+
+namespace BoundaryStageChainWithBounds
+
+variable (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
+
+theorem exists_open_M₁_zeroFace {Bs : Bases C.toChain}
+    (Z : BoundaryZeroDomains C.toChain Bs) {rd : ℝ} (hrd : 0 < rd)
+    (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
+    (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
+    (hθ : θ < 1 / 100) (k : S.ZeroIdx) :
+    ∃ U : Set W.Carrier, IsOpen U ∧ C.toChain.actualZeroFace k ⊆ U ∧
+      C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 0 ≤ Z.defFn k p} ∩ U := by
+  have hcomp := (C.cuspCore_on_boundary_chain_component hrd hrd4 hrdc hprem hθ).1
+  obtain ⟨U, hUdef⟩ : ∃ U : Set W.Carrier, U = (⋂ j : {j : S.ZeroIdx // j ≠ k},
+      (C.toChain.actualZeroDomain j.1)ᶜ) ∩ ⋂ i, (C.toChain.cuspCore i)ᶜ := ⟨_, rfl⟩
+  have hU : IsOpen U := by
+    rw [hUdef]
+    have h1 : ∀ j : {j : S.ZeroIdx // j ≠ k},
+        IsOpen (C.toChain.actualZeroDomain j.1)ᶜ := fun j =>
+      (Z.isCompact_domain j.1).isClosed.isOpen_compl
+    have h2 : ∀ i, IsOpen (C.toChain.cuspCore i)ᶜ := fun i =>
+      (hcomp i).compact_core.isClosed.isOpen_compl
+    exact (isOpen_iInter_of_finite h1).inter (isOpen_iInter_of_finite h2)
+  have hZd : ∀ j, j ≠ k → Disjoint U (C.toChain.actualZeroDomain j) := by
+    intro j hjk
+    rw [hUdef]
+    exact Set.disjoint_left.mpr fun p hp => mem_iInter.mp hp.1 ⟨j, hjk⟩
+  have hCd : Disjoint U C.toChain.cuspCores := by
+    rw [hUdef, BoundaryStageChain.cuspCores]
+    exact Set.disjoint_left.mpr fun p hp hpc => by
+      obtain ⟨i, hi⟩ := mem_iUnion.mp hpc
+      exact mem_iInter.mp hp.2 i hi
+  have hfU : C.toChain.actualZeroFace k ⊆ U := by
+    intro p hp
+    have hpZ : p ∈ C.toChain.actualZeroDomain k := by
+      rw [Z.domain_eq k]
+      rw [Z.face_eq k] at hp
+      exact le_of_eq hp
+    rw [hUdef]
+    refine ⟨mem_iInter.mpr fun j => fun hpj => ?_, mem_iInter.mpr fun i => fun hpi => ?_⟩
+    · exact Set.disjoint_left.mp (Z.pairwise_disjoint (Ne.symm j.2)) hpZ hpj
+    · exact Set.disjoint_left.mp (C.cuspCore_disjoint_actualZeroDomain hrd hrd4 hrdc hprem hθ
+        i k) hpi hpZ
+  exact ⟨U, hU, hfU, M₁_inter_open Z.toBoundaryZeroDefining k hU hZd hCd⟩
+
+end BoundaryStageChainWithBounds
+
+end DifferentialGeometry.Geometry.Collapse
 
 set_option autoImplicit false
 
