@@ -38,7 +38,7 @@ private theorem scalar_of_stage_P6F3 (H : ObservedHistory.{u}) (i : Fin H.eventC
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-private theorem deriv_of_stage_P6F3 (H : ObservedHistory.{u}) (i : Fin H.eventCount)
+theorem deriv_of_stage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ) (Ctime : ℝ≥0)
     (x : (H.stage i.castSucc).Carrier) (z : (H.stage m).Carrier) (hz : HEq z x)
     (h : |derivWithin (fun t => metricScalarAt (H.stageMetric m t) z) (Iic v) v| ≤
@@ -72,7 +72,7 @@ theorem ObservedHistory.deriv_incoming_of_hgood {eps C1 C2 : ℝ} {Ctime : ℝ�
   have hsc := scalar_of_stage_P6F3 H i hact.symm (v : ℝ) x zz hzz
   have hctl' := hctl zz hzz (by rw [hsc]; exact hq)
   have hd := hctl'.2 (by rw [hact]; exact hv1) (hv2.trans_le (H.time_le_horizon_at _))
-  exact deriv_of_stage_P6F3 H i hact.symm (v : ℝ) Ctime x zz hzz hd
+  exact deriv_of_stage H i hact.symm (v : ℝ) Ctime x zz hzz hd
 
 theorem ObservedHistory.deriv_incoming_of_hgood_stay {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (H : ObservedHistory.{u}) {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn)

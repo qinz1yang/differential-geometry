@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
@@ -59,11 +60,8 @@ theorem deriv_of_stage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (h : |derivWithin (fun t => metricScalarAt (H.stageMetric m t) z) (Iic v) v| ≤
       Ctime * metricScalarAt (H.stageMetric m v) z ^ 2) :
     |derivWithin (fun w => (H.event i).incoming.flow.scalar w x) (Iic v) v| ≤
-      Ctime * (H.event i).incoming.flow.scalar v x ^ 2 := by
-  subst hm
-  obtain rfl := eq_of_heq hz
-  simp only [ObservedHistory.stageMetric_castSucc_apply] at h
-  exact h
+      Ctime * (H.event i).incoming.flow.scalar v x ^ 2 :=
+  DifferentialGeometry.RicciFlow.Surgery.Topology.deriv_of_stage H i hm v Ctime x z hz h
 
 end ObservedHistory
 
