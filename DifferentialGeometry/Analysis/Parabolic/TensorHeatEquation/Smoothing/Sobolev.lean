@@ -37,11 +37,8 @@ private local instance : BorelSpace M := ⟨rfl⟩
 def tensorSmoothingConst (μ : ℝ) : ℝ :=
   max 1 ((μ / 2) ^ μ * Real.exp (-μ) * Real.exp 2)
 
-lemma one_le_tensorSmoothingConst (μ : ℝ) : 1 ≤ tensorSmoothingConst μ :=
-  le_max_left _ _
-
 lemma tensorSmoothingConst_pos (μ : ℝ) : 0 < tensorSmoothingConst μ :=
-  lt_of_lt_of_le one_pos (one_le_tensorSmoothingConst μ)
+  lt_of_lt_of_le one_pos (show 1 ≤ tensorSmoothingConst μ from le_max_left _ _)
 
 lemma tensorSmoothingConst_nonneg (μ : ℝ) : 0 ≤ tensorSmoothingConst μ :=
   (tensorSmoothingConst_pos μ).le
@@ -139,7 +136,7 @@ theorem tensorSmoothingScalarBound {μ : ℝ} (hμ : 0 ≤ μ) {t : ℝ}
       (1 + lam) ^ μ * Real.exp (-(2 * lam * t)) ≤ 1 := h_le_one
       _ ≤ 1 * t ^ (-μ) := by rw [one_mul]; exact ht_pow_ge_one
       _ ≤ tensorSmoothingConst μ * t ^ (-μ) :=
-            mul_le_mul_of_nonneg_right (one_le_tensorSmoothingConst μ)
+            mul_le_mul_of_nonneg_right (show 1 ≤ tensorSmoothingConst μ from le_max_left _ _)
               ht_pow_pos.le
   · have h2t_pos : (0 : ℝ) < 2 * t := by linarith
     have h_exp_split :

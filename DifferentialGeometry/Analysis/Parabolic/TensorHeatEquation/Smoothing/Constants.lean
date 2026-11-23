@@ -14,7 +14,7 @@ noncomputable def spectralSmoothingConst (μ : ℝ) : ℝ :=
   DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorSmoothingConst μ
 
 lemma one_le_spectralSmoothingConst (μ : ℝ) : 1 ≤ spectralSmoothingConst μ :=
-  DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.one_le_tensorSmoothingConst μ
+  show 1 ≤ spectralSmoothingConst μ from le_max_left _ _
 
 lemma spectralSmoothingConst_pos (μ : ℝ) : 0 < spectralSmoothingConst μ :=
   DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.tensorSmoothingConst_pos μ
