@@ -3475,7 +3475,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Harnack.LiYauHarnack
 public import DifferentialGeometry.Analysis.Parabolic.Harnack.OscillationDecay
 public import DifferentialGeometry.Analysis.Parabolic.Harnack.PathIntegration
 public import DifferentialGeometry.Analysis.Parabolic.Heat.Product
-public import DifferentialGeometry.Analysis.Parabolic.Heat.SpectralFormula
 public import DifferentialGeometry.Analysis.Parabolic.HigherCurvatureContraction
 public import DifferentialGeometry.Analysis.Parabolic.LocalUniformExistence
 public import DifferentialGeometry.Analysis.Parabolic.MassConservation
