@@ -6636,7 +6636,6 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHessian
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapProduct
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRadial
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRankOne
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapTrivial
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgePlaneCircle

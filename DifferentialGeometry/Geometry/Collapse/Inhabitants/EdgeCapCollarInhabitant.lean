@@ -2,10 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapGeodesic
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRankOne
+public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapTrivial
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
+public import DifferentialGeometry.Geometry.Fibration.SlimRawAlignment
 public import Mathlib.Analysis.AperiodicOrder.Delone.Basic
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -27,7 +28,6 @@ open DifferentialGeometry.Geometry.Collapse.EdgeCapPlane
 open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
 open DifferentialGeometry.Geometry.Collapse.EdgeCapRadial
 open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
-open DifferentialGeometry.Geometry.Collapse.EdgeCapRankOne
 open DifferentialGeometry
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.MetricGeometry
@@ -44,6 +44,67 @@ attribute [local instance] capExampleSigma capExampleMetricSpace capExampleEDist
 local instance :
     IsContinuousRiemannianBundle E3 (TangentSpace (𝓡 3) : E3 → Type _) :=
   Bundle.instIsContinuousRiemannianBundle capExampleMetric.toContinuousRiemannianMetric
+
+section
+open DifferentialGeometry.Geometry.Collapse.EdgeCapSplitting
+attribute [local instance] capSurfaceSigma capSurfaceMetricSpace capSurfaceEDist
+  capSurfaceDist capSurfaceUniform capSurfaceEMetric capSurfacePseudo
+
+namespace DifferentialGeometry.Geometry.Collapse.EdgeCapRankOne
+noncomputable def physicalProductIsometry : E3 ≃ᵢ WithLp 2 (ℝ × E2) where
+  toEquiv := capProductCoordinates.symm.toEquiv.trans (WithLp.equiv 2 _).symm
+  isometry_toFun := by
+    apply Isometry.of_dist_eq
+    intro x y
+    change dist (WithLp.toLp 2 (capProductCoordinates.symm x))
+      (WithLp.toLp 2 (capProductCoordinates.symm y)) = dist x y
+    rw [← physical_L2_distance]
+    simp only [Diffeomorph.apply_symm_apply]
+
+def realShift (c : ℝ) : ℝ ≃ᵢ ℝ where
+  toFun t := t - c
+  invFun t := t + c
+  left_inv t := sub_add_cancel t c
+  right_inv t := add_sub_cancel_right t c
+  isometry_toFun := Isometry.of_dist_eq (fun _ _ => dist_sub_right _ _ _)
+
+noncomputable def oneSplittingEquiv (p : E3) :
+    E3 ≃ᵢ WithLp 2 (EuclideanSpace ℝ (Fin 1) × E2) :=
+  physicalProductIsometry.trans
+    (((realShift (capThreeCoord p)).withLpProdCongr 2 (IsometryEquiv.refl E2)).trans
+      (realProdIso E2))
+
+theorem oneSplittingEquiv_base (p : E3) : oneSplittingEquiv p p =
+    WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin 1)), (capProductCoordinates.symm p).2) := by
+  apply (WithLp.equiv 2 _).injective
+  change (realFinOneIso ((capProductCoordinates.symm p).1 - capThreeCoord p),
+    (capProductCoordinates.symm p).2) = (0, (capProductCoordinates.symm p).2)
+  rw [capThreeCoord, sub_self, map_zero]
+
+theorem one_splitting (p : E3) (β : ℝ) (hβ : 0 < β) (hβone : β < 1) :
+    HasEuclideanSplitting.{0, 0} p 1 β := by
+  exact ⟨E2, capSurfaceMetricSpace, (capProductCoordinates.symm p).2,
+    ⟨(oneSplittingEquiv p).toKleinerLottApprox (oneSplittingEquiv_base p) hβ hβone⟩⟩
+
+theorem oneSplittingEquiv_fst (p x : E3) : (oneSplittingEquiv p x).fst =
+    realFinOneIso (capThreeCoord x - capThreeCoord p) := rfl
+
+theorem one_splitting_native (p : E3) (β : ℝ) (hβ : 0 < β) (hβone : β < 1) :
+    @HasEuclideanSplitting.{0, 0} E3
+      (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) p 1 β := by
+  have hm : capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num) =
+      capExampleMetricSpace := by simp
+  rw [hm]
+  exact one_splitting p β hβ hβone
+
+theorem realCollarPoint_one_splitting : @HasEuclideanSplitting.{0, 0} E3
+    (capExampleMetricSpace.rescale (1 : ℝ)⁻¹ (by norm_num)) realCollarPoint 1 (1 / 100) :=
+  one_splitting_native realCollarPoint (1 / 100) (by norm_num) (by norm_num)
+
+end DifferentialGeometry.Geometry.Collapse.EdgeCapRankOne
+end
+
+open DifferentialGeometry.Geometry.Collapse.EdgeCapRankOne
 
 namespace DifferentialGeometry.Geometry.Collapse.EdgeCapCollarInhabitant
 
