@@ -13,6 +13,7 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.Measure
 public import DifferentialGeometry.Analysis.GeometricMeasure.Covering.SymmetricVitali
+public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Defs
 
 @[expose] public section
 
@@ -26,22 +27,6 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Covering
 universe u v
 
 variable {X : Type u} [PseudoMetricSpace X]
-
-noncomputable def dimensionalDensityQuotient
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) (r : ℝ) : ℝ≥0∞ :=
-  μ (A ∩ closedBall x r) / (realUnitBallVolume n hn * ENNReal.ofReal r ^ n)
-
-noncomputable def dimensionalUpperDensity
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) : ℝ≥0∞ :=
-  limsup (dimensionalDensityQuotient μ n hn A x) (𝓝[>] (0 : ℝ))
-
-noncomputable def dimensionalLowerDensity
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) : ℝ≥0∞ :=
-  liminf (dimensionalDensityQuotient μ n hn A x) (𝓝[>] (0 : ℝ))
-
-def HasDimensionalDensityAt
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) (d : ℝ≥0∞) : Prop :=
-  Tendsto (dimensionalDensityQuotient μ n hn A x) (𝓝[>] (0 : ℝ)) (𝓝 d)
 
 theorem dimensionalDensityQuotient_restrict
     (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) :
@@ -77,9 +62,6 @@ theorem hasDimensionalDensityAt_iff
   · rintro ⟨hi, hs⟩
     exact tendsto_of_liminf_eq_limsup hi hs
 
-def zeroBallRegion (μ : OuterMeasure X) : Set X :=
-  {x | ∃ r > 0, μ (closedBall x r) = 0}
-
 theorem isOpen_zeroBallRegion (μ : OuterMeasure X) :
     IsOpen (zeroBallRegion μ) := by
   rw [Metric.isOpen_iff]
@@ -100,18 +82,6 @@ theorem eventually_closedBall_measure_zero_of_mem_zeroBallRegion
   obtain ⟨R, hR, hμR⟩ := hx
   filter_upwards [eventually_nhdsWithin_of_eventually_nhds (eventually_lt_nhds hR)] with r hr
   exact measure_mono_null (closedBall_subset_closedBall hr.le) hμR
-
-noncomputable def outerRelativeDensityQuotient
-    (μ ν : OuterMeasure X) (x : X) (r : ℝ) : ℝ≥0∞ :=
-  μ (closedBall x r) / ν (closedBall x r)
-
-noncomputable def outerRelativeUpperDensity
-    (μ ν : OuterMeasure X) (x : X) : ℝ≥0∞ :=
-  limsup (outerRelativeDensityQuotient μ ν x) (𝓝[>] (0 : ℝ))
-
-noncomputable def outerRelativeLowerDensity
-    (μ ν : OuterMeasure X) (x : X) : ℝ≥0∞ :=
-  liminf (outerRelativeDensityQuotient μ ν x) (𝓝[>] (0 : ℝ))
 
 theorem tendsto_outerRelativeDensityQuotient_zero
     (μ ν : OuterMeasure X) {x : X} (hx : x ∈ zeroBallRegion μ) :
@@ -539,22 +509,6 @@ theorem hasSymmetricVitaliProperty_euclidean
     exact hcompact K hK⟩
   simpa only [ν, hμ.toOuterMeasure_toBorelMeasure] using
     hasSymmetricVitaliProperty_of_hasBesicovitchCovering ν
-
-noncomputable def relativeDensityQuotient [MeasurableSpace X]
-    (μ ν : Measure X) (x : X) (r : ℝ) : ℝ≥0∞ :=
-  μ (closedBall x r) / ν (closedBall x r)
-
-noncomputable def relativeUpperDensity [MeasurableSpace X]
-    (μ ν : Measure X) (x : X) : ℝ≥0∞ :=
-  limsup (relativeDensityQuotient μ ν x) (𝓝[>] (0 : ℝ))
-
-noncomputable def relativeLowerDensity [MeasurableSpace X]
-    (μ ν : Measure X) (x : X) : ℝ≥0∞ :=
-  liminf (relativeDensityQuotient μ ν x) (𝓝[>] (0 : ℝ))
-
-def HasRelativeDensityAt [MeasurableSpace X]
-    (μ ν : Measure X) (x : X) (c : ℝ≥0∞) : Prop :=
-  Tendsto (relativeDensityQuotient μ ν x) (𝓝[>] (0 : ℝ)) (𝓝 c)
 
 theorem relativeUpperDensity_eq_outer [MeasurableSpace X]
     (μ ν : Measure X) (x : X) :

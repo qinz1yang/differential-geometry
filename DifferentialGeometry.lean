@@ -1872,6 +1872,7 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.WeakLimitP
 public import DifferentialGeometry.Analysis.GeometricMeasure.Deformation.PolyhedralSkeleton
 public import DifferentialGeometry.Analysis.GeometricMeasure.Deformation.TopDimensionalApproximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Basic
+public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Defs
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Differentiation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.General
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.HausdorffComparison
