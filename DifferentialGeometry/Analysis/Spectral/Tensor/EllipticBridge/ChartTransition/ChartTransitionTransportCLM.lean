@@ -241,7 +241,7 @@ theorem contMDiff_transportCoeffManifold
           exact ⟨transportSupportSet_subset_sourceα (I := I) (M := M) α β hsub,
             transportSupportSet_subset_sourceβ (I := I) (M := M) α β hsub⟩
         exact hy hO
-      exact (DifferentialGeometry.Manifold.extend_zero_eq_zero_of_notMem f hy).trans hg0.symm
+      exact (Function.extend_apply' f (0 : M → ℝ) y fun ⟨a, ha⟩ => hy (ha ▸ a.2)).trans hg0.symm
   have hKO : tsupport g ⊆ (O : Set M) := by
     intro y hy
     have hsub := tsupport_transportCoeffManifold_subset

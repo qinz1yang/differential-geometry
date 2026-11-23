@@ -21,11 +21,6 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] {HM : Type*}
   [TopologicalSpace HM] {I : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M]
   [ChartedSpace HM M] {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-omit [TopologicalSpace M] [NormedSpace ℝ V] in
-theorem extend_zero_eq_zero_of_notMem {O : Set M} (f : O → V) {y : M} (hy : y ∉ O) :
-    Subtype.val.extend f 0 y = 0 :=
-  extend_apply' f (0 : M → V) y fun ⟨a, ha⟩ => hy (ha ▸ a.2)
-
 omit [NormedSpace ℝ V] in
 theorem extend_zero_eq_zero_of_notMem_of_tsupport {O : Set M} {f : O → V} {K : Set M}
     (hsupp : tsupport f ⊆ Subtype.val ⁻¹' K) {y : M} (hy : y ∉ K) :
@@ -36,7 +31,7 @@ theorem extend_zero_eq_zero_of_notMem_of_tsupport {O : Set M} {f : O → V} {K :
       exact hy (hsupp (subset_tsupport f hne))
     rw [show y = ((⟨y, hyO⟩ : O) : M) from rfl,
       Function.extend_val_apply (g := f) (j := (0 : M → V)) hyO, h0]
-  · exact extend_zero_eq_zero_of_notMem f hyO
+  · exact extend_apply' f (0 : M → V) y fun ⟨a, ha⟩ => hyO (ha ▸ a.2)
 
 theorem contMDiff_extend_zero_of_tsupport_subset [T2Space M] {n : ℕ∞ω} {O : Opens M}
     {f : O → V} {K U : Set M} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
