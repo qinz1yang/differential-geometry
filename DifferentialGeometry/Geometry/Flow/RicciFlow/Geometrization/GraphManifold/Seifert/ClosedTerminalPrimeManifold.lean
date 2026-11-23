@@ -16,15 +16,15 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 theorem closedTerminal_prime (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData)
     (B : SeifertBlock (NoCuts.carrier Q) d) (hclosed : d.ports = 0) : IsPrime Q :=
-  closedTerminal_prime_of_nonneg closedTriangle_fibre_nontrivial Q d B hclosed
+  closedTerminal_prime_of_nonneg (fun Q d B hclosed hcones _ => closedTriangle_fibre_nontrivial Q d B hclosed hcones) Q d B hclosed
 
 theorem zeroSeamBlocked_prime {Q : ConnectedClosedOrientedManifold.{u} 3}
     (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood)
     (hzero : B.base.pairing.count = 0) : IsPrime Q :=
-  zeroSeamBlocked_prime_of_nonneg closedTriangle_fibre_nontrivial B hB hzero
+  zeroSeamBlocked_prime_of_nonneg (fun Q d B hclosed hcones _ => closedTriangle_fibre_nontrivial Q d B hclosed hcones) B hB hzero
 
 theorem TerminalPresentation.isPrime {Q : ConnectedClosedOrientedManifold.{u} 3}
     (T : TerminalPresentation Q) : IsPrime Q :=
-  T.isPrime_of_nonneg closedTriangle_fibre_nontrivial
+  T.isPrime_of_nonneg (fun Q d B hclosed hcones _ => closedTriangle_fibre_nontrivial Q d B hclosed hcones)
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

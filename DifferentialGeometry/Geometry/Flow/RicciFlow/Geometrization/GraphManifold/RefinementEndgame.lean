@@ -41,7 +41,7 @@ theorem exists_prime_geometric_decomposition_of_pieceProfile_of_inputs
     ∃ P : PrimeDecomposition M,
       ∀ i : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get i)) :=
   exists_prime_geometric_decomposition_mixed_of_inputs mx_moves hMS orientedSingleSphere
-    relativeTerminal_to_blockPresentation initialMixedStage closedTriangle_fibre_nontrivial hC
+    relativeTerminal_to_blockPresentation initialMixedStage (fun Q d B hclosed hcones _ => closedTriangle_fibre_nontrivial Q d B hclosed hcones) hC
     filledPantsBlockGeometry M D incompressible pieces
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

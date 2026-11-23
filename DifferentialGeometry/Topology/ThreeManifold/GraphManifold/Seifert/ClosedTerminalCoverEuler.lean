@@ -107,18 +107,11 @@ end SeifertBlock
 
 theorem closedTriangle_fibre_nontrivial (Q : ConnectedClosedOrientedManifold.{u} 3)
     (d : SeifertData) (B : SeifertBlock (NoCuts.carrier Q) d) (hclosed : d.ports = 0)
-    (hcones : d.cones.length = 3) (_hchi : d.orbChi ≤ 0) :
+    (hcones : d.cones.length = 3) :
     ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1 := by
   have : ConnectedSpace (B.presentation.components.piece (B.piece none)) :=
     B.presentation.components.connected _
   obtain ⟨p⟩ := (inferInstance : Nonempty (B.presentation.components.piece (B.piece none)))
   exact ⟨p, B.fibreClass_ne_one_of_closed_three_cones hclosed hcones p⟩
-
-theorem closedTriangle_fibre_nontrivial_of_euler_ne_zero
-    (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData)
-    (B : SeifertBlock (NoCuts.carrier Q) d) (hclosed : d.ports = 0)
-    (hcones : d.cones.length = 3) (hchi : d.orbChi ≤ 0) (_heuler : d.euler ≠ 0) :
-    ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1 :=
-  closedTriangle_fibre_nontrivial Q d B hclosed hcones hchi
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

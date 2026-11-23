@@ -22,7 +22,7 @@ theorem graphPrimeStructure_of_cappedSolidTori
       (K : SphericalCapping Q.toClosedOrientedManifold N T) (a : T.Index),
         ∃ δ₀ > (0 : ℝ), ∀ δ₂, 0 < δ₂ → δ₂ ≤ δ₀ → Nonempty (E.SideData h K a δ₂)) :
     GraphPrimeStructure.{u} :=
-  graphPrimeStructure_of_sideData_of_nonneg_of_elementarize hN4 closedTriangle_fibre_nontrivial
+  graphPrimeStructure_of_sideData_of_nonneg_of_elementarize hN4 (fun Q d B hclosed hcones _ => closedTriangle_fibre_nontrivial Q d B hclosed hcones)
 
 theorem exists_prime_decomposition_of_rawGraphPresentation_of_cappedSolidTori
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
