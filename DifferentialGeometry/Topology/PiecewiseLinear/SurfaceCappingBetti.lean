@@ -8,7 +8,10 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallReplacement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleComponentClosure
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCapping
-public import DifferentialGeometry.Topology.PiecewiseLinear.EuclideanSurfaceOrientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.EulerUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldCapping
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceHomology

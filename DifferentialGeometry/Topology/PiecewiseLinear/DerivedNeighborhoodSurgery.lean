@@ -6,7 +6,14 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
-public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
+public import Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Topology.Connected.SeparatingComponent
+public import DifferentialGeometry.Topology.Connected.SeparatorLocation
+public import DifferentialGeometry.Topology.Homology.BettiNumber
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
 
 @[expose] public section
 

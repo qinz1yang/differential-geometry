@@ -1,7 +1,14 @@
 module
 
 public import Mathlib.Order.Preorder.Finite
-public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCirclePair
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
 
 @[expose] public section
 

@@ -9,7 +9,14 @@ public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import DifferentialGeometry.Topology.Manifold.CylinderImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain
-public import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingSurface
+public import Mathlib.Data.Nat.Find
+public import DifferentialGeometry.Topology.Connected.SeparatingComponent
+public import DifferentialGeometry.Topology.Connected.SeparatorLocation
+public import DifferentialGeometry.Topology.Homology.BettiNumber
+public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.TwoSidedNeighborhood
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
 public import DifferentialGeometry.Topology.Connected.ProductShell
 
 @[expose] public section

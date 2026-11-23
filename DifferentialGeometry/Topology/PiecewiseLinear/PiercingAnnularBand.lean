@@ -3,7 +3,14 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
-public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCirclePair
+public import Mathlib.AlgebraicTopology.SimplicialSet.Nonsingular
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Analysis.Normed.Module.HahnBanach
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsAnnularSplitBall
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceSeparationTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
 
 @[expose] public section
