@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeEdges
+public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSectors
 
 @[expose] public section
 
