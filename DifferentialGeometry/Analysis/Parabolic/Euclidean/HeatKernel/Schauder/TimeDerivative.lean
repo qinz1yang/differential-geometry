@@ -20,12 +20,6 @@ variable {V : Type*}
 def baseD2DtHolder (alpha : NNReal) (x : V) : Real :=
   ‖x‖ ^ (alpha : Real) * baseD2DtMaj x
 
-omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
-omit [FiniteDimensional ℝ V] in
-theorem baseD2DtHolder_nonneg (alpha : NNReal) (x : V) :
-    0 ≤ baseD2DtHolder alpha x :=
-  mul_nonneg (Real.rpow_nonneg (norm_nonneg x) _) (baseD2DtMaj_nonneg x)
-
 private theorem baseD2DtFirst_int :
     Integrable (fun x : V ↦ ‖x‖ * baseD2DtMaj x) := by
   have hdim : 0 < Module.finrank ℝ V := Module.finrank_pos
@@ -102,7 +96,8 @@ theorem baseD2DtHolder_int {alpha : NNReal} (halpha : alpha ≤ 1) :
       fun_prop
     exact (hpow.mul hmaj).aestronglyMeasurable
   filter_upwards with x
-  rw [Real.norm_eq_abs, abs_of_nonneg (baseD2DtHolder_nonneg alpha x)]
+  rw [Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ baseD2DtHolder alpha x from
+    mul_nonneg (Real.rpow_nonneg (norm_nonneg x) _) (baseD2DtMaj_nonneg x))]
   have hrpow : ‖x‖ ^ (alpha : Real) ≤ 1 + ‖x‖ := by
     by_cases hx : ‖x‖ ≤ 1
     · exact (Real.rpow_le_one (norm_nonneg x) hx alpha.coe_nonneg).trans
@@ -118,7 +113,7 @@ def heatC2DtHolder (alpha : NNReal) : Real :=
 omit [Nontrivial V] in
 theorem heatC2DtHolder_nonneg (alpha : NNReal) :
     0 ≤ heatC2DtHolder (V := V) alpha :=
-  integral_nonneg (baseD2DtHolder_nonneg alpha)
+  integral_nonneg (fun x => mul_nonneg (Real.rpow_nonneg (norm_nonneg x) _) (baseD2DtMaj_nonneg x))
 
 def heatD2DtHolder (alpha : NNReal) (t : Real) (x : V) : Real :=
   ((heatScale t) ^ Module.finrank Real V)⁻¹ * (t ^ 2)⁻¹ *
@@ -137,7 +132,7 @@ theorem heatD2DtHolder_nonneg (alpha : NNReal) {t : Real}
         (inv_nonneg.mpr (pow_nonneg (heatScale_pos ht).le _))
         (inv_nonneg.mpr (sq_nonneg t)))
       (Real.rpow_nonneg (heatScale_pos ht).le _))
-    (baseD2DtHolder_nonneg alpha _)
+    (mul_nonneg (Real.rpow_nonneg (norm_nonneg _) _) (baseD2DtMaj_nonneg _))
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in

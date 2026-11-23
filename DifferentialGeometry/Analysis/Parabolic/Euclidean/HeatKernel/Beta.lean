@@ -96,8 +96,6 @@ private theorem heatScale12_nonneg (s : ℝ) : 0 ≤ heatScaleHalfInv s := by
         rw [show (-(1 : ℝ) / 2) * Real.pi = -(Real.pi / 2) by ring,
           Real.cos_neg, Real.cos_pi_div_two]
       rw [hcos, mul_zero]
-theorem criticalTimeKernel_nonneg (t s : ℝ) : 0 ≤ criticalTimeKernel t s := by
-  exact mul_nonneg (heatScale12_nonneg (t - s)) (heatScale12_nonneg s)
 theorem criticalTimeKernel_integrable_left {t : ℝ} (ht : 0 < t) :
     IntervalIntegrable (criticalTimeKernel t) volume 0 (t / 2) := by
   have hhalf : 0 < t / 2 := by positivity

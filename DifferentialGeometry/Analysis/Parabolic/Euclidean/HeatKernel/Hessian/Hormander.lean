@@ -29,11 +29,6 @@ variable {V : Type*}
 def baseD2One (x : V) : ℝ :=
   ‖x‖ * baseD2Maj x
 
-omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
-omit [FiniteDimensional ℝ V] in
-theorem baseD2One_nonneg (x : V) : 0 ≤ baseD2One x :=
-  mul_nonneg (norm_nonneg x) (baseD2Maj_nonneg x)
-
 theorem baseD2One_int : Integrable (baseD2One : V → ℝ) := by
   have hdim : 0 < Module.finrank ℝ V := Module.finrank_pos
   have h3 := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
@@ -65,7 +60,7 @@ def heatC2One (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 omit [Nontrivial V] in
 theorem heatC2One_nonneg : 0 ≤ heatC2One V :=
-  integral_nonneg baseD2One_nonneg
+  integral_nonneg (fun x => mul_nonneg (norm_nonneg x) (baseD2Maj_nonneg x))
 
 def heatD2One (t : ℝ) (x : V) : ℝ :=
   ((heatScale t) ^ Module.finrank ℝ V)⁻¹ * (heatScale t)⁻¹ *
@@ -80,7 +75,7 @@ theorem heatD2One_nonneg {t : ℝ} (ht : 0 < t) (x : V) :
     (mul_nonneg
       (inv_nonneg.mpr (pow_nonneg (heatScale_pos ht).le _))
       (inv_nonneg.mpr (heatScale_pos ht).le))
-    (baseD2One_nonneg _)
+    (mul_nonneg (norm_nonneg _) (baseD2Maj_nonneg _))
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in
@@ -160,10 +155,6 @@ variable {V : Type*}
 def d2TailSet (R : ℝ) : Set V :=
   {x | R ≤ ‖x‖}
 
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V] in
-theorem d2TailSet_meas (R : ℝ) : MeasurableSet (d2TailSet (V := V) R) := by
-  exact measurableSet_le measurable_const continuous_norm.measurable
-
 theorem heatD2_tail {t R : ℝ} (ht : 0 < t) (hR : 0 < R) (v w : V) :
     (∫ x : V in d2TailSet R, ‖heatD2 t v w x‖) ≤
       R⁻¹ * ‖v‖ * ‖w‖ * (heatScale t)⁻¹ * heatC2One V := by
@@ -177,7 +168,7 @@ theorem heatD2_tail {t R : ℝ} (ht : 0 < t) (hR : 0 < R) (v w : V) :
   have hpoint : (fun x : V => ‖heatD2 t v w x‖) ≤ᵐ[
       (volume : Measure V).restrict (d2TailSet R)]
       (fun x : V => A * heatD2One t x) := by
-    filter_upwards [ae_restrict_mem (d2TailSet_meas (V := V) R)] with x hx
+    filter_upwards [ae_restrict_mem (measurableSet_le measurable_const continuous_norm.measurable)] with x hx
     have hxR : R ≤ ‖x‖ := hx
     calc
       ‖heatD2 t v w x‖ = R⁻¹ * (R * ‖heatD2 t v w x‖) := by
