@@ -10089,7 +10089,6 @@ public import DifferentialGeometry.Geometry.Curvature.DiskBoundary
 public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureDensity
 public import DifferentialGeometry.Geometry.Curvature.DiskCurvatureInequality
 public import DifferentialGeometry.Geometry.Curvature.DiskSectionalDensity
-public import DifferentialGeometry.Geometry.Curvature.DiskTraceCurvature
 public import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 public import DifferentialGeometry.Geometry.Curvature.Einstein
 public import DifferentialGeometry.Geometry.Curvature.EinsteinRigidity
@@ -10211,7 +10210,6 @@ public import DifferentialGeometry.Geometry.Curvature.RadialExtension
 public import DifferentialGeometry.Geometry.Curvature.RadialOperator
 public import DifferentialGeometry.Geometry.Curvature.RadialPositive
 public import DifferentialGeometry.Geometry.Curvature.RadialSphere
-public import DifferentialGeometry.Geometry.Curvature.RegularizedDiskBoundary
 public import DifferentialGeometry.Geometry.Curvature.RegularizedDiskComparison
 public import DifferentialGeometry.Geometry.Curvature.RegularizedGaussBonnet
 public import DifferentialGeometry.Geometry.Curvature.Relowering
