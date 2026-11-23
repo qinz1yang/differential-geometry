@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.AngleShortening
 
 set_option autoImplicit false
 
-open Set Metric Real
+open Set Real
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

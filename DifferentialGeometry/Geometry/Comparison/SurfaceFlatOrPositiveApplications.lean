@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
-public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SectionalScalarBound
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 
 @[expose] public section

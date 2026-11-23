@@ -8,11 +8,9 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUppe
 set_option autoImplicit false
 noncomputable section
 
-open Bundle Set Filter Manifold Function
+open Filter
 open scoped Manifold ContDiff Topology ENNReal
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
 namespace DifferentialGeometry.Geometry.Metric
 

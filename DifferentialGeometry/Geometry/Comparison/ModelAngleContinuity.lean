@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.ModelAngle
 
 set_option autoImplicit false
 
-open Filter Set Real
+open Filter Real
 open scoped Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov

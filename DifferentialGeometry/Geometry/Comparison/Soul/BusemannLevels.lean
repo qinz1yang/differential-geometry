@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Convex.Slope
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
 
 @[expose] public section
@@ -8,13 +7,11 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
 set_option autoImplicit false
 noncomputable section
 
-open Bundle Filter Manifold Set
+open Bundle Filter Set
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
-open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.Geometry.Topology
 
