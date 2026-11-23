@@ -25057,6 +25057,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLSmoothingCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSubcomplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSurfaceTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PairedCornerCollarModel
