@@ -2536,7 +2536,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Itera
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.LipschitzIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity
 public import DifferentialGeometry.Analysis.Integration.Measure.ParametricAverage
-public import DifferentialGeometry.Analysis.Integration.Measure.ParametricLevelSet
 public import DifferentialGeometry.Analysis.Integration.Measure.PartitionDensity
 public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
 public import DifferentialGeometry.Analysis.Integration.Measure.Polar.NullSets
