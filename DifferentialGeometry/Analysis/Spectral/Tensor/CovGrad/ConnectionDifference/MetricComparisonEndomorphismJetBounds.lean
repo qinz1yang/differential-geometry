@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.AntidiagonalTupleProductGrid
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.ReindexingNorm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RecoveryEndomorphismJetBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.RaisedKoszul.ParallelRaise
+public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.TensorRaise
 import all DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
@@ -1392,6 +1393,68 @@ theorem riemannianFiberNormSq_iteratedCovGrad_inverseMetricDifferenceSlotCoeffic
                   ((iteratedCovGrad (I := I) g₀ 0 2 (e m) T).toSection x) := by
   obtain ⟨C, hC, hbnd⟩ := invDiff_grid_uniform (I := I) (M := M) hδ₀
   exact ⟨C, hC, hbnd g₀⟩
+
+section MetricComparisonSlotInsertion
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+theorem metricComparisonSlotInsertion_eq
+    (g gm : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
+    (htie : ∀ (x : M) (u v : TangentSpace I x),
+      gm.inner x u v =
+        g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
+    slotInsertEndoCc (I := I) (M := M) g 2
+        (metricComparisonEndomorphismField (I := I) (M := M) gm g) =
+      slotInsertEndoCc (I := I) (M := M) g 2
+          (metricComparisonEndomorphismField (I := I) (M := M) g g) +
+        slotInsertEndoCc (I := I) (M := M) g 2
+          (symmRaiseEndo (I := I) (M := M) g P) := by
+  have hdiff : symmRaiseEndo (I := I) (M := M) g P =
+      metricComparisonDifferenceEndomorphismField (I := I) gm g := by
+    apply ContMDiffSection.ext
+    intro x
+    apply ContinuousLinearMap.ext
+    intro v
+    apply (metricFlatMap (I := I) g x).injective
+    ext w
+    rw [metricFlatMap_apply, metricFlatMap_apply]
+    rw [symmRaiseEndo_apply, inner_symmRaiseEndo]
+    rw [show metricComparisonDifferenceEndomorphismField (I := I) gm g x =
+        metricComparisonDifferenceEndomorphism (I := I) gm g x from rfl]
+    rw [inner_g1_metricComparisonDifferenceEndomorphism]
+    rw [htie]
+    ring
+  have hdec : metricComparisonEndomorphismField (I := I) (M := M) gm g =
+      metricComparisonDifferenceEndomorphismField (I := I) gm g +
+        metricComparisonEndomorphismField (I := I) (M := M) g g := by
+    apply ContMDiffSection.ext
+    intro x
+    rw [show ((metricComparisonDifferenceEndomorphismField (I := I) gm g +
+          metricComparisonEndomorphismField (I := I) (M := M) g g) x) =
+        metricComparisonDifferenceEndomorphismField (I := I) gm g x +
+          metricComparisonEndomorphismField (I := I) (M := M) g g x from by
+      rw [ContMDiffSection.coe_add]; rfl]
+    apply ContinuousLinearMap.ext
+    intro v
+    rw [metricComparisonEndomorphismField_apply, add_apply]
+    rw [show (metricComparisonDifferenceEndomorphismField (I := I) gm g x) = metricComparisonDifferenceEndomorphism (I := I) gm g x
+      from rfl]
+    rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_self, ContinuousLinearMap.id_apply]
+    rw [metricComparisonEndomorphism_eq_diff_add_id]
+  have hfull : metricComparisonEndomorphismField (I := I) (M := M) gm g =
+      metricComparisonEndomorphismField (I := I) (M := M) g g +
+        symmRaiseEndo (I := I) (M := M) g P := by
+    rw [hdec, hdiff, add_comm]
+  rw [hfull, slotInsertEndoCc_add]
+
+end MetricComparisonSlotInsertion
 
 end Spectral
 end Analysis

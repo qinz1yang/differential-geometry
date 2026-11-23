@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ReverseMetricSlot
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LinearTerms
 public import DifferentialGeometry.Geometry.Operator.Tensor.CometricRaise
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.SlotExtension
@@ -4348,42 +4349,6 @@ theorem exists_rotatedConnectionDifferenceLowOrderOperator_covariantJetNormSq_tw
       (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
       (mul_nonneg hC0 hJ)
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [I.Boundaryless] in
-theorem metricComparisonSlotInsertion_eq
-    (g gm : SmoothRiemannianMetric I M) (P : SmoothCcTensor g 0 2)
-    (htie : ∀ (x : M) (u v : TangentSpace I x),
-      gm.inner x u v =
-        g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) :
-    slotInsertEndoCc (I := I) (M := M) g 2
-        (metricComparisonEndomorphismField (I := I) (M := M) gm g) =
-      slotInsertEndoCc (I := I) (M := M) g 2
-          (metricComparisonEndomorphismField (I := I) (M := M) g g) +
-        slotInsertEndoCc (I := I) (M := M) g 2
-          (symmRaiseEndo (I := I) (M := M) g P) := by
-  have hzero : ∀ (x : M) (u v : TangentSpace I x),
-      g.inner x u v = g.inner x u v +
-        ccTensorBilinSymm (I := I) g
-          (0 : SmoothCcTensor g 0 2) x u v := by
-    intro x u v
-    rw [ccTensorBilinSymm_apply, ccTensorBilin_zero,
-      ccTensorBilin_zero]
-    ring
-  have hrev := DifferentialGeometry.Analysis.Spectral.reverseMetricSlot_sub (I := I) (M := M)
-    g gm g P (0 : SmoothCcTensor g 0 2) htie hzero
-  rw [sub_zero] at hrev
-  have hfull :
-      metricComparisonEndomorphismField (I := I) (M := M) gm g =
-        metricComparisonEndomorphismField (I := I) (M := M) g g +
-          symmRaiseEndo (I := I) (M := M) g P := by
-    calc
-      _ = symmRaiseEndo (I := I) (M := M) g P +
-          metricComparisonEndomorphismField (I := I) (M := M) g g :=
-        sub_eq_iff_eq_add.mp hrev
-      _ = _ := add_comm _ _
-  rw [hfull, slotInsertEndoCc_add]
-
 omit [I.Boundaryless] in
 theorem exists_metricComparisonSlotInsertion_covariantJetNormSq_two_bound
     (g : SmoothRiemannianMetric I M) :
@@ -4426,7 +4391,7 @@ theorem exists_metricComparisonSlotInsertion_covariantJetNormSq_two_bound
         fr ^ 2 * R ^ 2 := by
     refine (covariantJetNormSq_slotInsertEndoCc_symmRaiseEndo_le (I := I) (M := M) g 2 2 P hsymm).trans ?_
     exact mul_le_mul_of_nonneg_left hP2 (pow_nonneg hfr 2)
-  rw [metricComparisonSlotInsertion_eq (I := I) (M := M) g gm P htie]
+  rw [DifferentialGeometry.Analysis.Spectral.metricComparisonSlotInsertion_eq (I := I) (M := M) g gm P htie]
   refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 F₀
     (slotInsertEndoCc (I := I) (M := M) g 2
       (symmRaiseEndo (I := I) (M := M) g P))).trans ?_
