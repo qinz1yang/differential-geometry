@@ -9552,6 +9552,7 @@ public import DifferentialGeometry.Geometry.Connection.Realization.Embedding
 public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
 public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSectionsLocal
 public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
+public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.Defs
 public import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
 public import DifferentialGeometry.Geometry.Connection.Regularity
 public import DifferentialGeometry.Geometry.Connection.RicciIdentity.Bundle

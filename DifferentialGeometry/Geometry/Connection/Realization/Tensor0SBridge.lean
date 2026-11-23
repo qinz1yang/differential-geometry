@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
+public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge.Defs
 public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Topology.VectorBundle.Equiv.Smoothness
 
@@ -22,15 +23,6 @@ variable
   (M : Type*) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-noncomputable def tensor0Iso (x : M) :
-    Tensor0SSpace 0 I x ≃L[ℝ] ℝ :=
-  (tensor0SSpaceContinuousLinearEquiv (I := I) 0 x).trans
-    (continuousMultilinearCurryFin0 ℝ E ℝ).toContinuousLinearEquiv
-
-omit [SigmaCompactSpace M] [T2Space M] in
-noncomputable def scalarFn (T : Π x : M, Tensor0SSpace 0 I x) : M → ℝ :=
-  fun x => tensor0Iso I M x (T x)
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 @[simp] theorem scalarFn_apply (T : Π x : M, Tensor0SSpace 0 I x) (x : M) :
     scalarFn I M T x = tensor0Iso I M x (T x) := rfl
@@ -51,10 +43,6 @@ theorem scalarFn_zero :
   change tensor0Iso I M x ((0 : Π x : M, Tensor0SSpace 0 I x) x) = 0
   change tensor0Iso I M x (0 : Tensor0SSpace 0 I x) = 0
   exact map_zero (tensor0Iso I M x)
-
-noncomputable def curriedSection {s : ℕ} (T : Π x : M, Tensor0SSpace (s+1) I x) :
-    Π x : M, TangentSpace I x →L[ℝ] Tensor0SSpace s I x :=
-  fun x => tensor0SCurry (I := I) (M := M) s x (T x)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 @[simp] theorem curriedSection_apply {s : ℕ}
