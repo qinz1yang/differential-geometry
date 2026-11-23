@@ -10,14 +10,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Function Manifold MeasureTheory Metric Set
+open Bundle Manifold MeasureTheory Metric Set
 open scoped ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Geometry.Riemannian.Variation
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Integral.Measure
 

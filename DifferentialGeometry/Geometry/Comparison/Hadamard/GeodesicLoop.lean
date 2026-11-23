@@ -12,7 +12,7 @@ open Set Function Bundle
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Geometry.Comparison
 
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection

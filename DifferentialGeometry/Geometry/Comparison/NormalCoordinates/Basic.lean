@@ -4,11 +4,10 @@ public import DifferentialGeometry.Geometry.Exponential.LocalDiffeomorphism
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Set Function Filter Metric Bundle Manifold
+open Set Filter Bundle
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry
@@ -22,7 +21,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.Measure
 
 section NormalChart
 

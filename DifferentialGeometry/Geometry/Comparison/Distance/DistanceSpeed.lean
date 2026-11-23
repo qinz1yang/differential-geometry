@@ -9,13 +9,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Function Manifold Set
+open Bundle Filter Function Set
 open scoped ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis.Calculus (psd_sqrt_lipschitz)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]

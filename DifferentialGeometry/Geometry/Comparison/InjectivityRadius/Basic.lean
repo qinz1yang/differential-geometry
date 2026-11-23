@@ -5,12 +5,10 @@ public import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.Framed
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
 noncomputable section
 
-open Set Function Filter Metric Bundle Manifold
+open Set Function Metric Bundle
 open scoped Topology Manifold ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
@@ -19,7 +17,6 @@ namespace Riemannian
 
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
-open DifferentialGeometry.Integral.Measure
 
 section RawExpMap
 

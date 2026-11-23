@@ -5,11 +5,10 @@ public import DifferentialGeometry.Geometry.Metric.VectorField.SmoothGlobalExten
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
-open Set Function Filter Manifold Bundle
+open Set Bundle
 open scoped Manifold Topology ContDiff ENNReal
 
 namespace DifferentialGeometry

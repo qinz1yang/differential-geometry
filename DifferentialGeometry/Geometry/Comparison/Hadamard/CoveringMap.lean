@@ -11,12 +11,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Bundle
+open Function Bundle
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry
 
-open DifferentialGeometry DifferentialGeometry.Topology
+open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Riemannian
   DifferentialGeometry.Geometry.Riemannian.Exponential
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Connection

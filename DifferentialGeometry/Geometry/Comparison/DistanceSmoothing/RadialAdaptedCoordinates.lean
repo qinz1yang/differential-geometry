@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold Set
+open Bundle Filter Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Analysis.Calculus
 open DifferentialGeometry.Geometry.Riemannian

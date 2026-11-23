@@ -26,7 +26,6 @@ namespace DifferentialGeometry
 namespace Geometry
 namespace Riemannian
 
-open DifferentialGeometry (SmoothRiemannianMetric)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]

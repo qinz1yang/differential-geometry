@@ -9,13 +9,11 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold Set Metric
+open Bundle
 open scoped Topology ContDiff Manifold NNReal
-open DifferentialGeometry.Geometry.Riemannian Bundle.ContMDiffRiemannianMetric
 
 namespace DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
-open DifferentialGeometry.Geometry.Comparison.DistanceSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
