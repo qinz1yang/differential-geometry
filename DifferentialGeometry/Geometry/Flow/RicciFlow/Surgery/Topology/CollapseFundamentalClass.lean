@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CoreSurvivorLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CollapseCoreFiber
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventRetainedMaps
 public import DifferentialGeometry.Topology.Homology.SingletonFiber
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.OpenCodRestrict
