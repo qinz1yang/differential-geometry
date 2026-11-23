@@ -38,37 +38,6 @@ omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
           (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b (T b) :=
   rfl
 
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma tensorRSChartE_section_repr_add (r s : ℕ) (α : M)
-    (T₁ T₂ : Π b : M, TensorRSSpace r s I b) :
-    tensorRSChartESectionRepr (I := I) r s α (T₁ + T₂) =
-      tensorRSChartESectionRepr (I := I) r s α T₁ +
-        tensorRSChartESectionRepr (I := I) r s α T₂ := by
-  funext b
-  unfold tensorRSChartESectionRepr
-  change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-        ((T₁ + T₂) b) = _
-  change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-        (T₁ b + T₂ b) = _
-  exact map_add _ (T₁ b) (T₂ b)
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-lemma tensorRSChartE_section_repr_smul (r s : ℕ) (α : M) (c : ℝ)
-    (T : Π b : M, TensorRSSpace r s I b) :
-    tensorRSChartESectionRepr (I := I) r s α (c • T) =
-      c • tensorRSChartESectionRepr (I := I) r s α T := by
-  funext b
-  unfold tensorRSChartESectionRepr
-  change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-        ((c • T) b) = _
-  change (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
-        (c • T b) = _
-  exact map_smul _ c (T b)
-
 noncomputable def tensorRSChartFiberFromModel (r s : ℕ) (α : M) (b : M) :
     TensorRSModel r s ℝ E →L[ℝ] TensorRSSpace r s I b :=
   (trivializationAt (TensorRSModel r s ℝ E)
@@ -115,9 +84,21 @@ lemma tensorRSIntrinsicChartCLM_add_section (r s : ℕ) (α : M)
             (extChartAt I α).symm) +
           (tensorRSChartESectionRepr (I := I) r s α T₂ ∘
             (extChartAt I α).symm) := by
+    have hrepr_add :
+        tensorRSChartESectionRepr (I := I) r s α (T₁ + T₂) =
+          tensorRSChartESectionRepr (I := I) r s α T₁ +
+            tensorRSChartESectionRepr (I := I) r s α T₂ := by
+      funext b
+      unfold tensorRSChartESectionRepr
+      change (trivializationAt (TensorRSModel r s ℝ E)
+            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+            ((T₁ + T₂) b) = _
+      change (trivializationAt (TensorRSModel r s ℝ E)
+            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+            (T₁ b + T₂ b) = _
+      exact map_add _ (T₁ b) (T₂ b)
     funext y
-    exact congrFun (tensorRSChartE_section_repr_add (I := I) r s α T₁ T₂)
-      ((extChartAt I α).symm y)
+    exact congrFun hrepr_add ((extChartAt I α).symm y)
   have hfd : fderiv ℝ
         (tensorRSChartESectionRepr (I := I) r s α (T₁ + T₂) ∘
           (extChartAt I α).symm) (extChartAt I α b) =
@@ -152,9 +133,20 @@ lemma tensorRSIntrinsicChartCLM_smul_section (r s : ℕ) (α : M)
           (extChartAt I α).symm) =
         c • (tensorRSChartESectionRepr (I := I) r s α T ∘
           (extChartAt I α).symm) := by
+    have hrepr_smul :
+        tensorRSChartESectionRepr (I := I) r s α (c • T) =
+          c • tensorRSChartESectionRepr (I := I) r s α T := by
+      funext b
+      unfold tensorRSChartESectionRepr
+      change (trivializationAt (TensorRSModel r s ℝ E)
+            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+            ((c • T) b) = _
+      change (trivializationAt (TensorRSModel r s ℝ E)
+            (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b
+            (c • T b) = _
+      exact map_smul _ c (T b)
     funext y
-    exact congrFun (tensorRSChartE_section_repr_smul (I := I) r s α c T)
-      ((extChartAt I α).symm y)
+    exact congrFun hrepr_smul ((extChartAt I α).symm y)
   have hfd : fderiv ℝ
         (tensorRSChartESectionRepr (I := I) r s α (c • T) ∘
           (extChartAt I α).symm) (extChartAt I α b) =
