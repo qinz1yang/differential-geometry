@@ -110,10 +110,6 @@ private theorem inner_sub_right_explicit (cd : InnerProductSpace.Core ℝ V) (x 
   rw [DifferentialGeometry.Analysis.inner_comm cd x (y - z), inner_sub_left_explicit cd y z x,
     DifferentialGeometry.Analysis.inner_comm cd y x, DifferentialGeometry.Analysis.inner_comm cd z x]
 
-private theorem inner_smul_left_explicit (cd : InnerProductSpace.Core ℝ V) (x y : V) (r : ℝ) :
-    cd.inner (r • x) y = r * cd.inner x y := by
-  simpa using cd.smul_left x y r
-
 private theorem inner_smul_right_explicit (cd : InnerProductSpace.Core ℝ V) (x y : V) (r : ℝ) :
     cd.inner x (r • y) = r * cd.inner x y := by
   rw [DifferentialGeometry.Analysis.inner_comm cd x (r • y), cd.smul_left y x r, DifferentialGeometry.Analysis.inner_comm cd y x]
@@ -129,8 +125,8 @@ theorem inner_sub_smul_self_projection_le (cd : InnerProductSpace.Core ℝ V) (W
   have hb : 0 < b := by simpa [b] using hT
   have hinner (c : ℝ) : cd.inner (W - c • T) (W - c • T) =
       cd.inner W W - 2 * c * cd.inner W T + c ^ 2 * cd.inner T T := by
-    simp only [inner_sub_left_explicit, inner_sub_right_explicit, inner_smul_left_explicit,
-      inner_smul_right_explicit]
+    simp only [inner_sub_left_explicit, inner_sub_right_explicit, PreInnerProductSpace.Core.smul_left,
+      starRingEnd_apply, star_trivial, inner_smul_right_explicit]
     rw [DifferentialGeometry.Analysis.inner_comm cd T W]
     ring
   have hdiff : cd.inner (W - a • T) (W - a • T) -
@@ -178,7 +174,7 @@ theorem sub_smul_self_div_eq_sub_smul_self_sqrt_inv_smul_of_smul
       simp only [smul_smul]
       congr 1
       rw [inner_smul_right_explicit cd W T a,
-        inner_smul_left_explicit cd T (a • T) a,
+        cd.smul_left T (a • T) a, starRingEnd_apply, star_trivial,
         inner_smul_right_explicit cd T T a]
       field_simp [ha, ne_of_gt hbpos]
     rw [hcoef, sub_smul_self_div_eq_sub_smul_self_sqrt_inv_smul cd W T]
