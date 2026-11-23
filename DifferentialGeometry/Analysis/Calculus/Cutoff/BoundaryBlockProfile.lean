@@ -65,18 +65,15 @@ theorem exists_boundaryBlock_derivative_bounds :
   exists_derivative_bounds_of_constant_tails (contDiff_boundaryBlock.of_le (by norm_cast))
     (fun _ ht => boundaryBlock_eq_zero_of_le ht) (fun _ ht => boundaryBlock_eq_zero_of_ge ht)
 
-theorem hasCompactSupport_boundaryBlock : HasCompactSupport boundaryBlock :=
-  isCompact_Icc.of_isClosed_subset (isClosed_tsupport _) tsupport_boundaryBlock_subset
-
 theorem exists_boundaryBlock_deriv_bounds :
     ∃ P : ℝ, 1 ≤ P ∧ (∀ t, ‖deriv boundaryBlock t‖ ≤ P) ∧
       ∀ t, ‖deriv (deriv boundaryBlock) t‖ ≤ P := by
   have h2 : ContDiff ℝ (1 + 1) boundaryBlock := contDiff_boundaryBlock.of_le (by norm_cast)
   have hd : ContDiff ℝ 1 (deriv boundaryBlock) := h2.deriv'
   obtain ⟨A, hA⟩ := hd.continuous.norm.bddAbove_range_of_hasCompactSupport
-    (hasCompactSupport_boundaryBlock.deriv.comp_left norm_zero)
+    ((show HasCompactSupport boundaryBlock from isCompact_Icc.of_isClosed_subset (isClosed_tsupport _) tsupport_boundaryBlock_subset).deriv.comp_left norm_zero)
   obtain ⟨B, hB⟩ := hd.continuous_deriv_one.norm.bddAbove_range_of_hasCompactSupport
-    (hasCompactSupport_boundaryBlock.deriv.deriv.comp_left norm_zero)
+    ((show HasCompactSupport boundaryBlock from isCompact_Icc.of_isClosed_subset (isClosed_tsupport _) tsupport_boundaryBlock_subset).deriv.deriv.comp_left norm_zero)
   refine ⟨max 1 (max A B), le_max_left _ _, ?_, ?_⟩
   · exact fun x => (hA (mem_range_self x)).trans ((le_max_left A B).trans (le_max_right _ _))
   · exact fun x => (hB (mem_range_self x)).trans ((le_max_right A B).trans (le_max_right _ _))
