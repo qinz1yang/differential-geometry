@@ -19,9 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def eccentricity (A B : E →L[ℝ] E) : ℝ := ‖A‖ * ‖B‖
 
-theorem eccentricity_nonneg (A B : E →L[ℝ] E) : 0 ≤ eccentricity A B :=
-  mul_nonneg (norm_nonneg _) (norm_nonneg _)
-
 theorem eccentricity_comm (A B : E →L[ℝ] E) : eccentricity A B = eccentricity B A :=
   mul_comm _ _
 

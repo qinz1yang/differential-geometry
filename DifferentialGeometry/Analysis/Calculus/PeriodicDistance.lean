@@ -18,8 +18,6 @@ namespace Real
 
 def periodicDist (c u : ℝ) : ℝ := |u - c * round (u / c)|
 
-theorem periodicDist_nonneg (c u : ℝ) : 0 ≤ periodicDist c u := abs_nonneg _
-
 theorem periodicDist_le {c : ℝ} (hc : 0 < c) (u : ℝ) (n : ℤ) :
     periodicDist c u ≤ |u - (n : ℝ) * c| := by
   have h := round_le (u / c) n

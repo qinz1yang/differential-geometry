@@ -36,9 +36,6 @@ def IsLinearSystemSolutionOn
 def euclideanNormSq {n : ℕ} (v : Fin n → ℝ) : ℝ :=
   ∑ i : Fin n, v i ^ 2
 
-theorem euclideanNormSq_nonneg {n : ℕ} (v : Fin n → ℝ) : 0 ≤ euclideanNormSq v :=
-  Finset.sum_nonneg fun _ _ => sq_nonneg _
-
 theorem euclideanNormSq_eq_zero_iff {n : ℕ} {v : Fin n → ℝ} :
     euclideanNormSq v = 0 ↔ v = 0 := by
   refine ⟨fun h => ?_, fun h => by rw [h]; simp [euclideanNormSq]⟩

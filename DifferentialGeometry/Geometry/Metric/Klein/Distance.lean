@@ -47,7 +47,7 @@ theorem collapsed_le_norm_sub_smul (P : Klein.KleinPeriods) (u v : E3) (g : Klei
   have h1 := Real.periodicDist_lipschitz P.b_pos (u 1)
     ((Klein.kSign g.k : ℝ) * v 1 + (g.n : ℝ) * P.b)
   rw [hY] at h1
-  have hp0 := Real.periodicDist_nonneg P.a (u 0 - v 0)
+  have hp0 : 0 ≤ Real.periodicDist P.a (u 0 - v 0) := abs_nonneg _
   have s0 : Real.periodicDist P.a (u 0 - v 0) ^ 2 ≤ (u 0 - (v 0 + (g.m : ℝ) * P.a)) ^ 2 := by
     rw [← sq_abs (u 0 - (v 0 + (g.m : ℝ) * P.a))]
     exact pow_le_pow_left₀ hp0 h0 2

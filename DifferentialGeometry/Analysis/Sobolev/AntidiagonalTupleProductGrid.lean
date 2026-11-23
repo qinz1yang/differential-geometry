@@ -183,10 +183,6 @@ theorem antidiagonalTupleGridWindow_mul_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ 
 noncomputable def antidiagonalTupleGridWindowShiftConstant (Λ : ℝ) (k : ℕ) : ℝ :=
   ∑ m ∈ Finset.range (k + 1), Λ ^ m * compositionGridCount m
 
-lemma antidiagonalTupleGridWindowShiftConstant_nonneg {Λ : ℝ} (hΛ0 : 0 ≤ Λ) (k : ℕ) : 0 ≤ antidiagonalTupleGridWindowShiftConstant Λ k :=
-  Finset.sum_nonneg (fun m _ => mul_nonneg (pow_nonneg hΛ0 m)
-    (compositionGridCount_nonneg m))
-
 private lemma prodShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b j) {Λ : ℝ} (hΛ1 : 1 ≤ Λ)
     (h0 : b 0 ≤ Λ) (h1 : b 1 ≤ Λ) {n m : ℕ} (hn : n ≤ m) (hm : 1 ≤ m)
     (e : Fin n → ℕ) (he : ∑ q, e q = m) :
