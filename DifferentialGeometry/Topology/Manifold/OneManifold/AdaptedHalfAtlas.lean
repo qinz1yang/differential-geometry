@@ -20,12 +20,6 @@ section Chart
 
 variable {Base : Type*} [TopologicalSpace Base] {C : Set Base}
 
-theorem halfPt_val_of_coord_nonneg {x : EuclideanSpace ℝ (Fin 1)} (hx : 0 ≤ x 0) :
-    (halfPt (x 0)).val = x := by
-  change EuclideanSpace.single 0 (max (x 0) 0) = x
-  rw [max_eq_left hx]
-  exact (val_eq_single x).symm
-
 open scoped Classical in
 def halfChart (ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)))
     (hψ : ∀ y ∈ ψ.source, (y ∈ C ↔ 0 ≤ ψ y 0)) (y₀ : C) :
@@ -38,8 +32,9 @@ def halfChart (ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)))
     intro y hy
     have hy' : (y : Base) ∈ ψ.source := hy
     have h0 : 0 ≤ ψ y 0 := (hψ y hy').mp y.2
-    change (halfPt (ψ y 0)).val ∈ ψ.target
-    rw [halfPt_val_of_coord_nonneg h0]
+    change EuclideanSpace.single 0 (max (ψ y 0) 0) ∈ ψ.target
+    rw [max_eq_left h0]
+    rw [(val_eq_single (ψ y)).symm]
     exact ψ.map_source hy'
   map_target' := by
     intro z hz
@@ -55,7 +50,10 @@ def halfChart (ψ : OpenPartialHomeomorph Base (EuclideanSpace ℝ (Fin 1)))
     intro y hy
     have hy' : (y : Base) ∈ ψ.source := hy
     have h0 : 0 ≤ ψ y 0 := (hψ y hy').mp y.2
-    have hv := halfPt_val_of_coord_nonneg h0
+    have hv : (halfPt (ψ y 0)).val = ψ y := by
+      change EuclideanSpace.single 0 (max (ψ y 0) 0) = ψ y
+      rw [max_eq_left h0]
+      exact (val_eq_single (ψ y)).symm
     have hmem : ψ.symm (halfPt (ψ y 0)).val ∈ C := by
       rw [hv, ψ.left_inv hy']
       exact y.2
@@ -107,7 +105,9 @@ theorem halfChart_target : (halfChart ψ hψ y₀).target = {z | z.val ∈ ψ.ta
 theorem halfChart_val {y : C} (hy : (y : Base) ∈ ψ.source) :
     (halfChart ψ hψ y₀ y).val = ψ y := by
   rw [halfChart_apply]
-  exact halfPt_val_of_coord_nonneg ((hψ y hy).mp y.2)
+  change EuclideanSpace.single 0 (max (ψ y 0) 0) = ψ y
+  rw [max_eq_left ((hψ y hy).mp y.2)]
+  exact (val_eq_single (ψ y)).symm
 
 theorem halfChart_val_zero {y : C} (hy : (y : Base) ∈ ψ.source) :
     (halfChart ψ hψ y₀ y).val 0 = ψ y 0 := by
