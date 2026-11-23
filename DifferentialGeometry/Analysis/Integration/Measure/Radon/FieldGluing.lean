@@ -23,9 +23,6 @@ variable {X : Type u} {ι : Type v}
 def disjointCore (S : ι → Set X) (i : ι) : Set X :=
   S i \ ⋃ (j : ι) (_ : j ≠ i), S j
 
-theorem disjointCore_subset (S : ι → Set X) (i : ι) :
-    disjointCore S i ⊆ S i := sdiff_subset
-
 theorem pairwise_disjoint_disjointCore (S : ι → Set X) :
     Pairwise (Disjoint on disjointCore S) := by
   intro i j hij
@@ -280,7 +277,7 @@ theorem exists_disjoint_measurable_local_decomposition :
   · intro i
     exact ⟨(hK i).1, (hK i).2,
       measurableSet_restrictedSupportCore μ K (fun j => (hK j).1) hdisj i,
-      (disjointCore_subset S i).trans (hKS i),
+      (sdiff_subset).trans (hKS i),
       restrictedSupportCore_ae_eq μ K (fun j => (hK j).1) hdisj i⟩
   · intro C hC
     apply (hcount C hC).mono
