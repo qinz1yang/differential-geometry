@@ -12842,7 +12842,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncoll
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsingDriver
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaOnlyClosedness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaParabolicRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaRescaledCurvatureFrame
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaRescaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
