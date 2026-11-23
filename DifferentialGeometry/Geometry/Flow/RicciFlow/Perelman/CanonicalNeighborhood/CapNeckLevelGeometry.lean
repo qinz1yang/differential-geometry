@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.Defs
 public import DifferentialGeometry.Geometry.Neck.Spatial
 public import DifferentialGeometry.Geometry.Neck.SpatialFixedRecentering
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

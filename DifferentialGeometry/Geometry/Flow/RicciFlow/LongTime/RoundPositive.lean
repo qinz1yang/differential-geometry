@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundPointw
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectionalNorm
 public import DifferentialGeometry.Geometry.Curvature.CanonicalCurvaturePerturbation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PositiveSectionalScalingTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WindowedWitnessTransport
 
 @[expose] public section
