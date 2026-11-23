@@ -2708,7 +2708,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.BlockKernelGraph
 public import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDeterminant
 public import DifferentialGeometry.Analysis.LinearAlgebra.BoundedPreimage
 public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
-public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexStructure
 public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 public import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
 public import DifferentialGeometry.Analysis.LinearAlgebra.Determinant
