@@ -1375,7 +1375,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolar
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipal
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalRoot
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmooth
-public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalStructure
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchy.Uniqueness
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyJets
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyUniqueness
