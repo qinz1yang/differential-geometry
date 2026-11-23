@@ -69,27 +69,6 @@ theorem concreteConn_add_right
   simp [add_apply]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem concreteConn_add_left
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    [ContMDiffCovariantDerivative cov ∞]
-    (X Y Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    concreteConn I M cov (X + Y) Z = concreteConn I M cov X Z + concreteConn I M cov Y Z := by
-  apply ContMDiffSection.ext; intro x
-  change cov Z x (X x + Y x) = cov Z x (X x) + cov Z x (Y x)
-  exact ContinuousLinearMap.map_add (cov Z x) (X x) (Y x)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem concreteConn_smul_left
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    [ContMDiffCovariantDerivative cov ∞]
-    (f : C^∞⟮I, M; ℝ⟯)
-    (X Z : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    concreteConn I M cov (f • X) Z = f • concreteConn I M cov X Z := by
-  apply ContMDiffSection.ext; intro x
-  change cov Z x (f x • X x) = f x • cov Z x (X x)
-  exact ContinuousLinearMap.map_smul (cov Z x) (f x) (X x)
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem concreteConn_leibniz
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞]
