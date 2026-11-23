@@ -29,19 +29,19 @@ namespace RetainedCoreHistory
 
 variable {P₀ : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u})
 
-private theorem time_lt_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.horizon)
-    (i : Fin H.eventCount) (hi : H.toHistory.activeStage t = i.castSucc) :
-    (t : ℝ) < H.time i.succ := by
-  have hval : (H.toHistory.activeStage t).val < H.toHistory.eventCount := by
-    rw [hi]
-    exact i.isLt
-  have h := H.toHistory.activeStage_before_next t hval
-  have he : (⟨(H.toHistory.activeStage t).val + 1, Nat.succ_lt_succ hval⟩ :
-      Fin (H.toHistory.eventCount + 1)) = i.succ := by
-    ext
-    simp [hi]
-  rw [he] at h
-  exact h
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 private theorem ball_volume_of_spatialCanonicalWitness {κW ε C1 C2 : ℝ} (hκW : 0 ≤ κW)
     (hW : ∀ {P : OrientedThreeStage.{u}} {g : P.Metric} {x : P.Carrier}

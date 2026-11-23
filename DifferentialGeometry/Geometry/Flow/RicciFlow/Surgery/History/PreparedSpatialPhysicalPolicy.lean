@@ -99,23 +99,23 @@ private theorem physical_request_box_bounds_of_le_start
   exact (mul_le_mul_of_nonneg_right hfactor hr.le).trans_lt
     (mul_lt_mul_of_pos_left hradius hfactorPos)
 
-private theorem physical_request_box_bounds
-    (m : ℕ) (A T s r v rNext sigma rhoTest : ℝ)
-    (hA : 1 ≤ A) (hAb : A < 12 * (3 : ℝ) ^ m)
-    (hr : 0 < r) (hv : 0 ≤ v) (hhalf : v ^ 2 ≤ r ^ 2 / 2)
-    (hsmall : 2 * r ^ 2 < T) (hstart : T - v ^ 2 < s)
-    (hsT : s ≤ T) (hsB : s ≤ (3 : ℝ) ^ m)
-    (hrNext : 0 < rNext) (hreserve : rNext ≤ sigma)
-    (htest : sigma / 100 ≤ rhoTest) :
-    0 ≤ Real.sqrt ((3 : ℝ) ^ m) ∧
-    0 < rNext / 100 ∧ 0 < (rNext ^ 2)⁻¹ ∧
-    T / 2 < s ∧ T ≤ 2 * s ∧ T < (3 : ℝ) ^ (m + 1) ∧
-    v ≤ Real.sqrt ((3 : ℝ) ^ m) ∧ r < Real.sqrt (2 * (3 : ℝ) ^ m) ∧
-    rNext / 100 ≤ rhoTest ∧
-    preparedSpatialPhysicalActionFactor A * r <
-      preparedSpatialPhysicalActionFactor (12 * (3 : ℝ) ^ m) *
-        Real.sqrt (2 * (3 : ℝ) ^ m) := by
-  exact physical_request_box_bounds_of_le_start m A T s r v rNext sigma rhoTest
-    hA hAb hr hv hhalf hsmall hstart.le hsT hsB hrNext hreserve htest
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 end DifferentialGeometry.RicciFlow.Surgery
