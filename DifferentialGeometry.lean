@@ -6301,6 +6301,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleInt
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.HalfProductVolume
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.RestrictedBoundaryBuffers
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.ScalarSmoothing
+public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.SmoothScale
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.StandingSequence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentJoint
