@@ -74,7 +74,7 @@ theorem exists_nearest_relBoundary
     ∃ z ∈ relBoundary I C, dist q z = Metric.infDist q (relBoundary I C) := by
   have hclosed : IsClosed (relBoundary I C) := isClosed_relBoundary hEnorm hC hCcomp.isClosed
   have hcomp : IsCompact (relBoundary I C) :=
-    hCcomp.of_isClosed_subset hclosed relBoundary_subset
+    hCcomp.of_isClosed_subset hclosed sdiff_subset
   obtain ⟨z, hz, hdist⟩ := hcomp.exists_infDist_eq_dist hne q
   exact ⟨z, hz, hdist.symm⟩
 

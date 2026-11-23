@@ -42,22 +42,14 @@ theorem deepest_eq_superlevel (I : ModelWithCorners ℝ E H) (C : Set M) :
 
 theorem deepest_subset {C : Set M} : deepest I C ⊆ C := fun _ hz => hz.1
 
-theorem continuous_infDist_relBoundary (I : ModelWithCorners ℝ E H) (C : Set M) :
-    Continuous fun x : M => Metric.infDist x (relBoundary I C) :=
-  Metric.continuous_infDist_pt _
-
 theorem bddAbove_infDist_relBoundary_image {C : Set M} (hC : IsCompact C) :
     BddAbove ((fun x => Metric.infDist x (relBoundary I C)) '' C) :=
-  (hC.image (continuous_infDist_relBoundary I C)).bddAbove
-
-theorem infDist_le_boundaryDistanceMax {C : Set M} (hC : IsCompact C) {x : M}
-    (hx : x ∈ C) : Metric.infDist x (relBoundary I C) ≤ boundaryDistanceMax I C :=
-  le_csSup (bddAbove_infDist_relBoundary_image hC) ⟨x, hx, rfl⟩
+  (hC.image (Metric.continuous_infDist_pt (relBoundary I C))).bddAbove
 
 theorem infDist_eq_boundaryDistanceMax_of_mem_deepest {C : Set M} (hC : IsCompact C)
     {x : M} (hx : x ∈ deepest I C) :
     Metric.infDist x (relBoundary I C) = boundaryDistanceMax I C :=
-  le_antisymm (infDist_le_boundaryDistanceMax hC hx.1) hx.2
+  le_antisymm (le_csSup (bddAbove_infDist_relBoundary_image hC) ⟨x, hx.1, rfl⟩) hx.2
 
 theorem deepest_eq_setOf_eq {C : Set M} (hC : IsCompact C) :
     deepest I C =
@@ -68,16 +60,13 @@ theorem deepest_eq_setOf_eq {C : Set M} (hC : IsCompact C) :
 theorem deepest_nonempty {C : Set M} (hC : IsCompact C) (hne : C.Nonempty) :
     (deepest I C).Nonempty := by
   obtain ⟨x, hxC, hmax⟩ :=
-    hC.exists_isMaxOn hne (continuous_infDist_relBoundary I C).continuousOn
+    hC.exists_isMaxOn hne (Metric.continuous_infDist_pt (relBoundary I C)).continuousOn
   refine ⟨x, hxC, csSup_le (hne.image _) ?_⟩
   rintro r ⟨y, hy, rfl⟩
   exact hmax hy
 
 theorem isClosed_deepest {C : Set M} (hC : IsCompact C) : IsClosed (deepest I C) :=
-  hC.isClosed.inter (isClosed_le continuous_const (continuous_infDist_relBoundary I C))
-
-theorem isCompact_deepest {C : Set M} (hC : IsCompact C) : IsCompact (deepest I C) :=
-  hC.of_isClosed_subset (isClosed_deepest hC) deepest_subset
+  hC.isClosed.inter (isClosed_le continuous_const (Metric.continuous_infDist_pt (relBoundary I C)))
 
 end Deepest
 
@@ -103,7 +92,7 @@ theorem boundaryDistanceMax_pos (g : SmoothRiemannianMetric I M)
     (hBne : (relBoundary I C).Nonempty) : 0 < boundaryDistanceMax I C := by
   obtain ⟨q, hq⟩ := maxSliceLocus_nonempty (I := I) hCne
   exact lt_of_lt_of_le (infDist_relBoundary_pos hEnorm hconv hCcomp.isClosed hBne hq)
-    (infDist_le_boundaryDistanceMax hCcomp (maxSliceLocus_subset hq))
+    (le_csSup (bddAbove_infDist_relBoundary_image hCcomp) ⟨q, maxSliceLocus_subset hq, rfl⟩)
 
 theorem exists_mem_isOpen_infDist_lt (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm (I := I) g) {C : Set M}
@@ -114,7 +103,7 @@ theorem exists_mem_isOpen_infDist_lt (g : SmoothRiemannianMetric I M)
     ∃ y ∈ U ∩ C,
       Metric.infDist y (relBoundary I C) < Metric.infDist x (relBoundary I C) := by
   obtain ⟨z, hzB, hzdist⟩ := exists_nearest_relBoundary (I := I) hEnorm hconv hCcomp hBne x
-  have hzC : z ∈ C := relBoundary_subset hzB
+  have hzC : z ∈ C := sdiff_subset hzB
   have hfin : riemannianEDist I x z ≠ ⊤ := by
     rw [← IsRiemannianManifold.out (I := I)]
     exact edist_ne_top x z
@@ -169,10 +158,12 @@ theorem maxSliceDim_deepest_lt (g : SmoothRiemannianMetric I M)
   · exact hlt
   exfalso
   obtain ⟨S, ⟨x, hxS⟩, hSD, hS⟩ :=
-    exists_maxSlice (I := I) (deepest_nonempty (I := I) hCcomp hCne)
-  rw [heq] at hS
+    Nat.sSup_mem (sliceDims_nonempty (I := I) (deepest_nonempty (I := I) hCcomp hCne))
+      (sliceDims_bddAbove (I := I) (deepest I C))
+  have hS' : IsEmbeddedSlice I (maxSliceDim I (deepest I C)) S := hS
+  rw [heq] at hS'
   obtain ⟨U, hU, hxU, hUeq⟩ :=
-    maxSlice_eq_near (I := I) hEnorm hconv hS (hSD.trans deepest_subset) hxS
+    maxSlice_eq_near (I := I) hEnorm hconv hS' (hSD.trans deepest_subset) hxS
   have hxD : x ∈ deepest I C := hSD hxS
   have hxdist : Metric.infDist x (relBoundary I C) = boundaryDistanceMax I C :=
     infDist_eq_boundaryDistanceMax_of_mem_deepest hCcomp hxD
@@ -213,7 +204,7 @@ theorem exists_deepest_of_shavingConcavity (g : SmoothRiemannianMetric I M)
     deepest I C ⊆ C ∧ (deepest I C).Nonempty ∧ IsCompact (deepest I C) ∧
       IsTotallyConvex (I := I) g (deepest I C) ∧
       maxSliceDim I (deepest I C) < maxSliceDim I C :=
-  ⟨deepest_subset, deepest_nonempty hCcomp hCne, isCompact_deepest hCcomp,
+  ⟨deepest_subset, deepest_nonempty hCcomp hCne, hCcomp.of_isClosed_subset (isClosed_deepest hCcomp) deepest_subset,
     hconc.isTotallyConvex_deepest hCcomp hCne hconv hBne,
     maxSliceDim_deepest_lt g hEnorm hconv hCcomp hCne hBne⟩
 
@@ -269,7 +260,7 @@ theorem exists_deepest_lower_dim_of_sec_nonneg (g : SmoothRiemannianMetric I M)
     deepest I C ⊆ C ∧ (deepest I C).Nonempty ∧ IsCompact (deepest I C) ∧
       IsTotallyConvex (I := I) g (deepest I C) ∧
       maxSliceDim I (deepest I C) < maxSliceDim I C :=
-  ⟨deepest_subset, deepest_nonempty hCcomp hCne, isCompact_deepest hCcomp,
+  ⟨deepest_subset, deepest_nonempty hCcomp hCne, hCcomp.of_isClosed_subset (isClosed_deepest hCcomp) deepest_subset,
     isTotallyConvex_deepest_of_sec_nonneg g hEnorm hsec hconv hCcomp.isClosed hdim hBne hsupp,
     maxSliceDim_deepest_lt g hEnorm hconv hCcomp hCne hBne⟩
 
@@ -345,7 +336,9 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M]
   [T2Space (TangentBundle I M)] in
 theorem relBoundary_singleton (x : M) : relBoundary I ({x} : Set M) = ∅ := by
   rw [relBoundary_eq_empty_iff]
-  obtain ⟨S, ⟨y, hyS⟩, hSsub, hS⟩ := exists_maxSlice (I := I) (singleton_nonempty x)
+  obtain ⟨S, ⟨y, hyS⟩, hSsub, hS⟩ :=
+    Nat.sSup_mem (sliceDims_nonempty (I := I) (singleton_nonempty x))
+      (sliceDims_bddAbove (I := I) ({x} : Set M))
   have hyx : y = x := hSsub hyS
   refine Subset.antisymm maxSliceLocus_subset (fun z hz => ?_)
   rw [mem_singleton_iff] at hz

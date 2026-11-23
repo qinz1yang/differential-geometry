@@ -83,14 +83,8 @@ def relBoundary (I : ModelWithCorners ℝ E H) (C : Set M) : Set M :=
 theorem mem_relBoundary {C : Set M} {x : M} :
     x ∈ relBoundary I C ↔ x ∈ C ∧ x ∉ maxSliceLocus I C := Iff.rfl
 
-theorem relBoundary_subset {C : Set M} : relBoundary I C ⊆ C := sdiff_subset
-
 theorem not_mem_relBoundary_of_mem_maxSliceLocus {C : Set M} {x : M}
     (hx : x ∈ maxSliceLocus I C) : x ∉ relBoundary I C := fun h => h.2 hx
-
-theorem union_maxSliceLocus_relBoundary {C : Set M} :
-    maxSliceLocus I C ∪ relBoundary I C = C :=
-  union_sdiff_cancel maxSliceLocus_subset
 
 theorem relBoundary_eq_empty_iff {C : Set M} :
     relBoundary I C = ∅ ↔ maxSliceLocus I C = C :=
@@ -399,7 +393,7 @@ theorem maxSlice_eq_near
     intro hpfront
     obtain ⟨S, hSne, hSC, hS⟩ := exists_slice_succ hEnorm hC hN hNC hpN hpfront
       (W := univ) univ_mem
-    exact (Nat.not_succ_le_self _) (le_maxSliceDim (I := I)
+    exact (Nat.not_succ_le_self _) (le_csSup (sliceDims_bddAbove (I := I) C)
       ⟨S, hSne, fun _ hx => (hSC hx).2, hS⟩)
   refine ⟨(closure (C \ N))ᶜ, isClosed_closure.isOpen_compl, hpfront, ?_⟩
   apply Subset.antisymm

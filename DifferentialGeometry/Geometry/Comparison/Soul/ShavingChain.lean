@@ -38,11 +38,8 @@ theorem shavingSequence_deepest (C : Set M) (n : ℕ) :
 theorem shavingSequence_succ_subset (C : Set M) (n : ℕ) :
     shavingSequence I C (n + 1) ⊆ shavingSequence I C n := deepest_subset
 
-theorem shavingSequence_antitone (C : Set M) : Antitone (shavingSequence I C) :=
-  antitone_nat_of_succ_le (shavingSequence_succ_subset I C)
-
 theorem shavingSequence_subset (C : Set M) (n : ℕ) : shavingSequence I C n ⊆ C :=
-  shavingSequence_antitone I C (Nat.zero_le n)
+  antitone_nat_of_succ_le (shavingSequence_succ_subset I C) (Nat.zero_le n)
 
 variable {I}
 
@@ -109,7 +106,7 @@ theorem shavingSequence_spec {g : SmoothRiemannianMetric I M}
   | zero => exact ⟨hCcomp, hCne, hCconv⟩
   | succ n ih =>
     rw [shavingSequence_succ]
-    refine ⟨isCompact_deepest ih.1, deepest_nonempty ih.1 ih.2.1, ?_⟩
+    refine ⟨ih.1.of_isClosed_subset (isClosed_deepest ih.1) deepest_subset, deepest_nonempty ih.1 ih.2.1, ?_⟩
     rcases eq_empty_or_nonempty (relBoundary I (shavingSequence I C n)) with hB | hB
     · rw [deepest_eq_self_of_relBoundary_eq_empty ih.2.1 hB]
       exact ih.2.2
@@ -169,7 +166,7 @@ theorem shavingSuperlevel_dim_and_deepest (g : SmoothRiemannianMetric I M)
     exact ⟨maxSliceLocus_subset hxN, hxO.le⟩
   have hdim : maxSliceDim I (shavingSuperlevel (I := I) C t) = maxSliceDim I C := by
     apply le_antisymm (maxSliceDim_mono (I := I) (fun _ hx => hx.1))
-    exact le_maxSliceDim (I := I)
+    exact le_csSup (sliceDims_bddAbove (I := I) (shavingSuperlevel (I := I) C t))
       ⟨N, (deepest_nonempty hCcomp hCne).mono hdeepN, hNsub, hN⟩
   refine ⟨hdim, ?_⟩
   intro x hx
@@ -237,7 +234,7 @@ theorem shavingSequence_separator (g : SmoothRiemannianMetric I M)
   obtain ⟨hcomp, hconv, hrB, hdeep⟩ :=
     shavingSuperlevel_separator g hEnorm hconc hk.1 hk.2.1 hk.2.2 hrk hrkout
   exact ⟨k, hkn, hcomp, hconv, hrB,
-    (shavingSequence_antitone I C (Nat.succ_le_of_lt hkn)).trans hdeep⟩
+    (antitone_nat_of_succ_le (shavingSequence_succ_subset I C) (Nat.succ_le_of_lt hkn)).trans hdeep⟩
 
 theorem exists_soul_shavingSequence [NoncompactSpace M]
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
@@ -262,7 +259,7 @@ theorem exists_soul_shavingSequence [NoncompactSpace M]
   have hspec := shavingSequence_spec hconc hcomp hne hconv n
   have hdim : maxSliceDim I C = Module.finrank ℝ E := maxSliceDim_rayBusemannSublevel p one_pos
   refine ⟨n, by rwa [hdim] at hn, hspec.2.1, hspec.1, hspec.2.2, hterm, ?_⟩
-  have hlt := (maxSliceDim_mono (I := I) (shavingSequence_antitone I C hnpos)).trans_lt
+  have hlt := (maxSliceDim_mono (I := I) (antitone_nat_of_succ_le (shavingSequence_succ_subset I C) hnpos)).trans_lt
     (maxSliceDim_deepest_lt g hEnorm hconv hcomp hne hBne)
   simpa only [shavingSequence_zero, hdim] using hlt
 

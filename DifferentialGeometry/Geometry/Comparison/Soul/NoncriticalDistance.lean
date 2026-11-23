@@ -79,7 +79,7 @@ theorem exists_unit_outward_infDist_of_separator
   · simpa only [map_neg, neg_apply, neg_neg] using hw
   · intro u hu
     have hinner := isInnerDirection_of_intrinsicGeodesic_endpoint hEnorm hC
-      (relBoundary_subset hqB) hd (hSN hu.2)
+      (sdiff_subset hqB) hd (hSN hu.2)
     have hpos := hwu u hinner
     rw [map_neg, neg_apply, g.symm]
     exact neg_neg_of_pos hpos

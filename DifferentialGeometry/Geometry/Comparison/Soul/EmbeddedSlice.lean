@@ -271,18 +271,10 @@ theorem sliceDims_bddAbove [FiniteDimensional ℝ E] (C : Set M) : BddAbove (sli
   rintro d ⟨S, hne, hsub, hS⟩
   exact hS.dim_le hne
 
-theorem exists_maxSlice [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ E]
-    {C : Set M} (hC : C.Nonempty) :
-    ∃ S : Set M, S.Nonempty ∧ S ⊆ C ∧ IsEmbeddedSlice I (maxSliceDim I C) S :=
-  Nat.sSup_mem (sliceDims_nonempty (I := I) hC) (sliceDims_bddAbove (I := I) C)
-
-theorem le_maxSliceDim [FiniteDimensional ℝ E] {C : Set M} {d : ℕ}
-    (hd : d ∈ sliceDims I C) : d ≤ maxSliceDim I C :=
-  le_csSup (sliceDims_bddAbove (I := I) C) hd
-
 theorem maxSliceLocus_nonempty [I.Boundaryless] [IsManifold I ∞ M] [FiniteDimensional ℝ E]
     {C : Set M} (hC : C.Nonempty) : (maxSliceLocus I C).Nonempty := by
-  obtain ⟨S, ⟨x, hx⟩, hsub, hS⟩ := exists_maxSlice (I := I) hC
+  obtain ⟨S, ⟨x, hx⟩, hsub, hS⟩ :=
+    Nat.sSup_mem (sliceDims_nonempty (I := I) hC) (sliceDims_bddAbove (I := I) C)
   exact ⟨x, S, hx, hsub, hS⟩
 
 theorem maxSliceLocus_subset {C : Set M} : maxSliceLocus I C ⊆ C := by
@@ -293,7 +285,7 @@ theorem maxSliceDim_mono [FiniteDimensional ℝ E] {C D : Set M} (h : C ⊆ D) :
     maxSliceDim I C ≤ maxSliceDim I D := by
   apply csSup_le' (fun d hd => ?_)
   obtain ⟨S, hne, hSC, hS⟩ := hd
-  exact le_maxSliceDim (I := I) ⟨S, hne, hSC.trans h, hS⟩
+  exact le_csSup (sliceDims_bddAbove (I := I) D) ⟨S, hne, hSC.trans h, hS⟩
 
 theorem maxSliceDim_le [FiniteDimensional ℝ E] (C : Set M) :
     maxSliceDim I C ≤ Module.finrank ℝ E := by

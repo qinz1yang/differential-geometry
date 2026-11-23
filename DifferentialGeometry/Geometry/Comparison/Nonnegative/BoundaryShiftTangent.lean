@@ -184,7 +184,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
   have hτC : ∀ t ∈ Icc (0 : ℝ) l, intrinsicGeodesic (I := I) g hEnorm y u t ∈ C :=
     hC hlpos.le ((intrinsicGeodesic_isGeodesic (I := I) g hEnorm y u).isGeodesicOn _)
       (intrinsicGeodesic_continuous (I := I) g hEnorm y u).continuousOn
-      (by rw [hτ0]; exact hy.1) (relBoundary_subset hend)
+      (by rw [hτ0]; exact hy.1) (sdiff_subset hend)
   have hτN : ∀ t : ℝ, 0 ≤ t → t < l →
       intrinsicGeodesic (I := I) g hEnorm y u t ∈ maxSliceLocus I C := by
     intro t ht0 htl
@@ -207,7 +207,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
     exact fun s hs => hτN s hs.1 (lt_of_le_of_lt hs.2 htl)
   have hclN : parallelShift (I := I) g hEnorm y u ξ h l ∉ maxSliceLocus I C := by
     intro hmem
-    have hpC : intrinsicGeodesic (I := I) g hEnorm y u l ∈ C := relBoundary_subset hend
+    have hpC : intrinsicGeodesic (I := I) g hEnorm y u l ∈ C := sdiff_subset hend
     have hyp : dist y (intrinsicGeodesic (I := I) g hEnorm y u l) ≤ l := by
       have h := dist_intrinsicGeodesic_le_speed_mul (I := I) g hEnorm y u hlpos.le
       rwa [hu, Real.sqrt_one, one_mul] at h
@@ -445,7 +445,7 @@ theorem concaveOn_infDist_relBoundary_tangent
     (hcont : ContinuousOn γ (Icc a b)) (hmaps : MapsTo γ (Icc a b) C) :
     ConcaveOn ℝ (Icc a b) (fun s => Metric.infDist (γ s) (relBoundary I C)) :=
   concaveOn_infDist_boundary_tangent (I := I) g hEnorm hsec hC
-    (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne relBoundary_subset
+    (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne sdiff_subset
     (sdiff_relBoundary (I := I) (C := C))
     (hasOrthogonalBoundaryShiftTangent_relBoundary (I := I) g hEnorm hC hCclosed hBne
       hsupp hrauch hpar)
@@ -462,7 +462,7 @@ theorem isTotallyConvex_superlevel_infDist_relBoundary_tangent
     (hpar : HasSliceParallelTransport (I := I) g hEnorm C) (t : ℝ) :
     IsTotallyConvex (I := I) g {z ∈ C | t ≤ Metric.infDist z (relBoundary I C)} :=
   isTotallyConvex_superlevel_infDist_tangent (I := I) g hEnorm hsec hC
-    (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne relBoundary_subset
+    (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne sdiff_subset
     (sdiff_relBoundary (I := I) (C := C))
     (hasOrthogonalBoundaryShiftTangent_relBoundary (I := I) g hEnorm hC hCclosed hBne
       hsupp hrauch hpar)

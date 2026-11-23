@@ -62,7 +62,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [ConnectedSpace M]
 theorem maxSliceDim_eq_finrank_of_interior_nonempty {C : Set M}
     (hC : (interior C).Nonempty) : maxSliceDim I C = Module.finrank ℝ E :=
   le_antisymm (maxSliceDim_le (I := I) C)
-    (le_maxSliceDim (I := I)
+    (le_csSup (sliceDims_bddAbove (I := I) C)
       ⟨interior C, hC, interior_subset, IsEmbeddedSlice.of_isOpen isOpen_interior⟩)
 
 theorem interior_nonempty_of_maxSliceDim_eq
@@ -386,7 +386,7 @@ theorem hasOrthogonalBoundaryShift_relBoundary
     linarith
   have hclN : parallelShift (I := I) g hEnorm y u ξ h l ∉ maxSliceLocus I C := by
     intro hmem
-    have hpC : intrinsicGeodesic (I := I) g hEnorm y u l ∈ C := relBoundary_subset hend
+    have hpC : intrinsicGeodesic (I := I) g hEnorm y u l ∈ C := sdiff_subset hend
     have hyp : dist y (intrinsicGeodesic (I := I) g hEnorm y u l) ≤ l := by
       have h := dist_intrinsicGeodesic_le_speed_mul (I := I) g hEnorm y u hlpos.le
       rwa [hu, Real.sqrt_one, one_mul] at h
@@ -500,7 +500,7 @@ theorem concaveOn_infDist_relBoundary
     (hcont : ContinuousOn γ (Icc a b)) (hmaps : MapsTo γ (Icc a b) C) :
     ConcaveOn ℝ (Icc a b) (fun s => Metric.infDist (γ s) (relBoundary I C)) :=
   concaveOn_infDist_boundary (I := I) g hEnorm hsec hC
-    (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne relBoundary_subset
+    (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne sdiff_subset
     (hasOrthogonalBoundaryShift_relBoundary (I := I) g hEnorm hC hCclosed hdim hBne hsupp hrauch)
     (hasOpenCore_relBoundary (I := I) g hEnorm hC) hab hgeo hcont hmaps
 
@@ -516,7 +516,7 @@ theorem isTotallyConvex_superlevel_infDist_relBoundary
     IsTotallyConvex (I := I) g
       {z ∈ C | t ≤ Metric.infDist z (relBoundary I C)} :=
   isTotallyConvex_superlevel_infDist (I := I) g hEnorm hsec hC
-    (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne relBoundary_subset
+    (isClosed_relBoundary (I := I) hEnorm hC hCclosed) hBne sdiff_subset
     (hasOrthogonalBoundaryShift_relBoundary (I := I) g hEnorm hC hCclosed hdim hBne hsupp hrauch)
     (hasOpenCore_relBoundary (I := I) g hEnorm hC) t
 

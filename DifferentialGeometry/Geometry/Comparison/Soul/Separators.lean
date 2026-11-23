@@ -54,7 +54,7 @@ theorem exists_soul_set_with_convex_separators [NoncompactSpace M]
       exact ⟨_, hcomp, hconv, hrB, (shavingSequence_subset I _ n).trans hcore⟩
   obtain ⟨C, hcomp, hconv, hrB, hSN⟩ := hsep
   exact ⟨C, hcomp,
-    (IsTotallyConvex.isPathConnected g hEnorm hconv ⟨r, relBoundary_subset hrB⟩).isConnected.isPreconnected,
+    (IsTotallyConvex.isPathConnected g hEnorm hconv ⟨r, sdiff_subset hrB⟩).isConnected.isPreconnected,
     hconv, hrB, hSN⟩
 
 end DifferentialGeometry.Geometry.Topology
