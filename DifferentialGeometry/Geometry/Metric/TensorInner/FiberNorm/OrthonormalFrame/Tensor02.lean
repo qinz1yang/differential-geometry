@@ -48,13 +48,6 @@ noncomputable def coframePair
       (fun k : Fin 2 => g.inner x (e ((![a, b] : Fin 2 → Fin n) k))))
 
 omit [FiniteDimensional ℝ E] in
-abbrev coframe2
-    (g : SmoothRiemannianMetric I M) (x : M)
-    {n : ℕ} (e : Fin n → TangentSpace I x) (a b : Fin n) :
-    Tensor0SSpace 2 I x :=
-  coframePair g x e a b
-
-omit [FiniteDimensional ℝ E] in
 lemma coframe2_apply
     (g : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x) (a b : Fin n)
