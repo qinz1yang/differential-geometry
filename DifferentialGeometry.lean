@@ -28518,6 +28518,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CompressionTransport
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.CylinderIncompressibility
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.DecompositionFacts
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremCore
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremMain
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
