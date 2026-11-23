@@ -15846,6 +15846,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Reaction.Hamilton
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.Evolution
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.PositiveRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.RicciPinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.ScalarLowerBound

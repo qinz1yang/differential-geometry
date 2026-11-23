@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Scalar.Basic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation.Defs
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.RicciNorm
 public import DifferentialGeometry.Analysis.Parabolic.QuotientEvolution
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 

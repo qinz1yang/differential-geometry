@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.TraceFreeRicci.HeatEquation.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Preservation.Pinching.Definitions
 public import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
@@ -27,11 +28,6 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M] [IsManifold I 1 M]
-
-def scalarCurvatureSqLaplacian
-    (scalar scalarLap gradScalarNormSq : Real -> M -> Real) :
-    Real -> M -> Real :=
-  fun t x => 2 * scalar t x * scalarLap t x + 2 * gradScalarNormSq t x
 
 omit [Module.Finite ℝ E] in
 theorem scalar_curvature_sq_laplacian_realizes
@@ -81,25 +77,6 @@ theorem scalar_curvature_sq_laplacian_realizes
     _ = DifferentialGeometry.Geometry.Curvature.heatOperator (I := I) G t
           (fun y : M => scalar t y ^ 2) x := rfl
 
-def traceFreeRicciNormSqLaplacian
-    (scalar scalarLap gradScalarNormSq ricciNormLap : Real -> M -> Real) :
-    Real -> M -> Real :=
-  fun t x => ricciNormLap t x -
-    scalarCurvatureSqLaplacian scalar scalarLap gradScalarNormSq t x / 3
-
-def ScalarCurvatureSqHeatEquationOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (scalar scalarCurvatureSqLaplacian gradScalarNormSq ricciNormSq : Real -> M -> Real) :
-    Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
-    HasDerivWithinAt
-      (fun s : Real => scalar s x ^ 2)
-      (scalarCurvatureSqLaplacian (t : Real) x +
-        (-2 * gradScalarNormSq (t : Real) x +
-          4 * scalar (t : Real) x * ricciNormSq (t : Real) x))
-      D.carrier
-      (t : Real)
-
 omit [TopologicalSpace M] in
 theorem scalar_curvature_sq_heat_equation
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -117,22 +94,6 @@ theorem scalar_curvature_sq_heat_equation
   refine hpow.congr_deriv ?_
   unfold scalarCurvatureSqLaplacian
   ring
-
-def TraceFreeRicciNormSqHeatEquationOn
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (tfNormSq traceFreeRicciNormSqLaplacian nablaRicNormSq gradScalarNormSq
-      scalar ricciNormSq Q : Real -> M -> Real) : Prop :=
-  ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
-    scalar (t : Real) x ≠ 0 ->
-    HasDerivWithinAt
-      (fun s : Real => tfNormSq s x)
-      (traceFreeRicciNormSqLaplacian (t : Real) x +
-        (-2 * nablaRicNormSq (t : Real) x +
-          ((2 : Real) / 3) * gradScalarNormSq (t : Real) x +
-          (4 * ricciNormSq (t : Real) x * tfNormSq (t : Real) x -
-            2 * Q (t : Real) x) / scalar (t : Real) x))
-      D.carrier
-      (t : Real)
 
 omit [TopologicalSpace M] in
 theorem trace_free_ricci_norm_sq_heat_equation_of_reaction_relation
