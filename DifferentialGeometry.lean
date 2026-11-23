@@ -10380,13 +10380,11 @@ public import DifferentialGeometry.Geometry.Curvature.SumRangeInvSqrtPow
 public import DifferentialGeometry.Geometry.Curvature.Surface.ConnectionPotential
 public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingCoframe
 public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMap
-public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMapApplications
 public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingMapFlat
 public import DifferentialGeometry.Geometry.Curvature.Surface.DivergenceForm
 public import DifferentialGeometry.Geometry.Curvature.Surface.FiniteFlatCover
 public import DifferentialGeometry.Geometry.Curvature.Surface.FiniteFlatCoverApplications
 public import DifferentialGeometry.Geometry.Curvature.Surface.FlatQuotientShift
-public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusApplications
 public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusDistance
 public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusLattice
 public import DifferentialGeometry.Geometry.Curvature.Surface.FlatTorusTranslation
@@ -10595,7 +10593,6 @@ public import DifferentialGeometry.Geometry.Exponential.Flat.TorusClosedGeodesic
 public import DifferentialGeometry.Geometry.Exponential.Flat.TorusDeckSmooth
 public import DifferentialGeometry.Geometry.Exponential.Flat.TorusFlatMetric
 public import DifferentialGeometry.Geometry.Exponential.Flat.TorusType
-public import DifferentialGeometry.Geometry.Exponential.Flat.TorusTypeApplications
 public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationIsometry
 public import DifferentialGeometry.Geometry.Exponential.Flat.TranslationLattice
 public import DifferentialGeometry.Geometry.Exponential.Flat.UniformDisplacement
