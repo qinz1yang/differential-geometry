@@ -217,7 +217,7 @@ theorem sepBound {R : ℕ → ℝ} (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (C 
       _ ≤ (n : ℝ) * R n := mul_le_mul_of_nonneg_left hn1 hn0
   obtain ⟨N, hN⟩ := eventually_atTop.1
     (DifferentialGeometry.Analysis.eventually_two_mul_max_lt_of_tendsto_nat_mul
-      (A := 3 / ((1 : ℝ) / 100) ^ 2) (C := C) hR1 hlim (by positivity) hC)
+      (A := 3 / ((1 : ℝ) / 100) ^ 2) (C := C) hR1 hlim)
   exact ⟨N, fun n hn s hs => hN n hn s hs⟩
 
 theorem exists_cutoffSlot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}

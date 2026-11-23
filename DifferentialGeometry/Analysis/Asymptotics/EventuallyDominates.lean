@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Analysis
 theorem eventually_two_mul_max_lt_of_tendsto_nat_mul
     {R : ℕ → ℝ} (hR1 : ∀ᶠ n in atTop, 1 ≤ R n)
     (hR : Tendsto (fun n : ℕ => (n : ℝ) * R n) atTop atTop)
-    {A C : ℝ} (_hA : 0 ≤ A) (_hC : 0 ≤ C) :
+    {A C : ℝ} :
     ∀ᶠ n : ℕ in atTop, ∀ s : ℝ, ((n : ℝ) + 1) * R n ≤ s →
       2 * max A (C * R n) < s := by
   have hpos : ∀ᶠ n : ℕ in atTop, 0 < R n := hR1.mono fun n hn => by linarith
