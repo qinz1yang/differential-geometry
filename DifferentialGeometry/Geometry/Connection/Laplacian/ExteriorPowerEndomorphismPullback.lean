@@ -12,13 +12,6 @@ open DifferentialGeometry.HomConnectionGen
 open DifferentialGeometry.Geometry.Curvature (covApply)
 open scoped Bundle Manifold ContDiff
 
-private theorem comp_sub_of_comp_eq {U V : Type*}
-    [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (e : U →L[ℝ] V) {A B : U →L[ℝ] U} {C D : V →L[ℝ] V}
-    (hA : e.comp A = C.comp e) (hB : e.comp B = D.comp e) :
-    e.comp (A - B) = (C - D).comp e := by
-  rw [ContinuousLinearMap.comp_sub, hA, hB, ContinuousLinearMap.sub_comp]
-
 namespace DifferentialGeometry.Geometry.Connection
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
@@ -66,8 +59,7 @@ private theorem secondCovDeriv_hom_conjugate_of_first
     exact (ContinuousLinearEquiv.eq_toContinuousLinearMap_symm_comp _ _).mpr (hfirst A y (Y y))
   have hleft := congrArg (fun s => (Q x).toContinuousLinearMap.comp
     (DE s x X - DE B x (base Y x X))) hDB
-  exact hleft.trans (comp_sub_of_comp_eq (Q x).toContinuousLinearMap
-    (hfirst T x X) (hfirst A x (base Y x X)))
+  exact hleft.trans (by rw [ContinuousLinearMap.comp_sub, hfirst T x X, hfirst A x (base Y x X), ContinuousLinearMap.sub_comp]; rfl)
 
 theorem map_secondCovDeriv_hom_exteriorPower_conjugate
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)

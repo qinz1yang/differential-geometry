@@ -225,15 +225,6 @@ open CovariantDerivative
 open DifferentialGeometry.HomConnectionGen
 open DifferentialGeometry.Geometry.Curvature (covApply)
 
-private theorem comp_sub_of_conjugate_for_secondCovDeriv
-    {U V : Type*}
-    [NormedAddCommGroup U] [NormedSpace ℝ U]
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (Q : U →L[ℝ] V) (L₁ L₂ : U →L[ℝ] U) (R₁ R₂ : V →L[ℝ] V)
-    (h₁ : Q.comp L₁ = R₁.comp Q) (h₂ : Q.comp L₂ = R₂.comp Q) :
-    Q.comp (L₁ - L₂) = (R₁ - R₂).comp Q := by
-  rw [ContinuousLinearMap.comp_sub, h₁, h₂, ContinuousLinearMap.sub_comp]
-
 theorem map_secondCovDeriv_hom_alternating_conjugate
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) 1
@@ -289,8 +280,9 @@ theorem map_secondCovDeriv_hom_alternating_conjugate
         (CE (fun y => T y) x X).comp (Q x).toContinuousLinearMap :=
     (congrArg (fun S => (Q x).toContinuousLinearMap.comp (DE S x X)) hDB).trans
       (hfirst T x X)
-  exact comp_sub_of_conjugate_for_secondCovDeriv
-    (Q x).toContinuousLinearMap _ _ _ _ hsecond (hfirst A x (base Y x X))
+  change (Q x).toContinuousLinearMap.comp _ = _
+  rw [ContinuousLinearMap.comp_sub, hsecond, hfirst A x (base Y x X), ContinuousLinearMap.sub_comp]
+  rfl
 
 theorem map_rawBundleConnLap_hom_alternating_conjugate
     (φ : ∀ x, V₁ x ≃L[ℝ] V₂ x)
