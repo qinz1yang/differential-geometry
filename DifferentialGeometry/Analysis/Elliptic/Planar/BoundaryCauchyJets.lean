@@ -11,8 +11,6 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
 @[expose] public section
 
-local instance : Fact (Module.finrank ℝ ℂ = 2) := Complex.finrank_real_complex_fact
-
 set_option autoImplicit false
 noncomputable section
 
