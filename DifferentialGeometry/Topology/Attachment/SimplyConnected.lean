@@ -12,7 +12,7 @@ open scoped unitInterval
 
 namespace DifferentialGeometry.Topology
 
-private theorem one_cell_boundary_circle_eq_zero (u : CellBoundary 1) :
+theorem one_cell_boundary_circle_eq_zero (u : CellBoundary 1) :
     (((u.1 0 + 1) / 2 : ℝ) : AddCircle (1 : ℝ)) = 0 := by
   have hsq : (u.1 0) ^ 2 = 1 := by
     simpa [u.property] using (EuclideanSpace.real_norm_sq_eq u.1).symm

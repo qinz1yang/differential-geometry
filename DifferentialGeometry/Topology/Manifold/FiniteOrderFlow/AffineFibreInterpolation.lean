@@ -17,7 +17,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem edgeInterp_abs_scaled_le {s a δ : ℝ}
+theorem edgeInterp_abs_scaled_le {s a δ : ℝ}
     (hs : s ∈ Icc (0 : ℝ) 1) (ha : |a| ≤ δ) : |s * a| ≤ δ := by
   rw [abs_mul, abs_of_nonneg hs.1]
   calc

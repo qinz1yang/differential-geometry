@@ -19,13 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem edgeInterp_abs_scaled_le {s a δ : ℝ}
-    (hs : s ∈ Icc (0 : ℝ) 1) (ha : |a| ≤ δ) : |s * a| ≤ δ := by
-  rw [abs_mul, abs_of_nonneg hs.1]
-  calc
-    s * |a| ≤ 1 * δ := mul_le_mul hs.2 ha (abs_nonneg a) (by norm_num)
-    _ = δ := one_mul δ
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
 theorem edgeInterp_surjective_fst {u₀ w : M → ℝ × ℝ} {x : M} {A₀ A₁ : TangentSpace I x →L[ℝ] ℝ × ℝ}
     (hu₀ : HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) u₀ x A₀) (hw : HasMFDerivAt I 𝓘(ℝ, ℝ × ℝ) w x A₁)

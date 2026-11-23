@@ -21,20 +21,6 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners 𝕜 F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 2 N]
 
-private theorem mdifferentiableAt_fiberCurve (x : M) (v : TangentSpace I x) :
-    MDifferentiableAt 𝓘(𝕜, 𝕜) I.tangent
-      (fun t : 𝕜 => (⟨x, t • v⟩ : TangentBundle I M)) 0 := by
-  rw [mdifferentiableAt_totalSpace]
-  refine ⟨mdifferentiableAt_const, ?_⟩
-  have heq : (fun t : 𝕜 =>
-      (trivializationAt E (TangentSpace I) x (⟨x, t • v⟩ : TangentBundle I M)).2) =
-      (fun t : 𝕜 => t • v) := by
-    funext t
-    change tangentCoordChange I x x x (t • v) = t • v
-    exact tangentCoordChange_self (mem_extChartAt_source x)
-  rw [heq]
-  exact mdifferentiableAt_id.smul mdifferentiableAt_const
-
 theorem mfderiv_tangentMap_verticalLift {f : M → N} (hf : ContMDiff I J 2 f) (x : M) (v : TangentSpace I x) :
     mfderiv I.tangent J.tangent (tangentMap I J f)
       (zeroSection E (TangentSpace I) x) (verticalLift x v) =

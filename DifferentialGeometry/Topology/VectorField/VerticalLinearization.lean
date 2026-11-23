@@ -61,6 +61,20 @@ theorem mfderiv_tangentBundle_proj_verticalLift (x : M) (v : TangentSpace I x) :
   rw [mfderiv_tangentBundle_proj_apply]
   rfl
 
+theorem mdifferentiableAt_fiberCurve (x : M) (v : TangentSpace I x) :
+    MDifferentiableAt 𝓘(𝕜, 𝕜) I.tangent
+      (fun t : 𝕜 => (⟨x, t • v⟩ : TangentBundle I M)) 0 := by
+  rw [mdifferentiableAt_totalSpace]
+  refine ⟨mdifferentiableAt_const, ?_⟩
+  have heq : (fun t : 𝕜 =>
+      (trivializationAt E (TangentSpace I) x (⟨x, t • v⟩ : TangentBundle I M)).2) =
+      (fun t : 𝕜 => t • v) := by
+    funext t
+    change tangentCoordChange I x x x (t • v) = t • v
+    exact tangentCoordChange_self (mem_extChartAt_source x)
+  rw [heq]
+  exact mdifferentiableAt_id.smul mdifferentiableAt_const
+
 theorem verticalLift_eq_mfderiv_fiberCurve (x : M) (v : TangentSpace I x) :
     verticalLift (I := I) x v =
       mfderiv 𝓘(𝕜, 𝕜) I.tangent
@@ -73,11 +87,8 @@ theorem verticalLift_eq_mfderiv_fiberCurve (x : M) (v : TangentSpace I x) :
     change tangentCoordChange I x x x (t • v) = t • v
     exact tangentCoordChange_self (mem_extChartAt_source x)
   have hd : MDifferentiableAt 𝓘(𝕜, 𝕜) I.tangent
-      (fun t : 𝕜 => (⟨x, t • v⟩ : TangentBundle I M)) 0 := by
-    rw [mdifferentiableAt_totalSpace]
-    refine ⟨mdifferentiableAt_const, ?_⟩
-    rw [heq]
-    exact mdifferentiableAt_id.smul mdifferentiableAt_const
+      (fun t : 𝕜 => (⟨x, t • v⟩ : TangentBundle I M)) 0 :=
+    mdifferentiableAt_fiberCurve x v
   rw [mfderiv_tangentBundle hd]
   change ((mfderiv 𝓘(𝕜, 𝕜) I (fun _ : 𝕜 => x) 0) (1 : 𝕜),
     (mfderiv 𝓘(𝕜, 𝕜) 𝓘(𝕜, E) _ 0) (1 : 𝕜)) = _

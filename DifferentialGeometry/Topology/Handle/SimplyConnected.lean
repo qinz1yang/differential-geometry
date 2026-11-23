@@ -13,12 +13,6 @@ open scoped unitInterval
 
 namespace DifferentialGeometry.Topology.Handle
 
-private theorem one_cell_boundary_circle_eq_zero (u : CellBoundary 1) :
-    (((u.1 0 + 1) / 2 : ℝ) : AddCircle (1 : ℝ)) = 0 := by
-  have hsq : (u.1 0) ^ 2 = 1 := by
-    simpa [u.property] using (EuclideanSpace.real_norm_sq_eq u.1).symm
-  rcases sq_eq_one_iff.mp hsq with h | h <;> simp [h, AddCircle.coe_period]
-
 private noncomputable def oneHandleCircleMap {X : Type*} [TopologicalSpace X] {l : ℕ}
     (φ : AttachingRegion 1 l → X) : C(AdjunctionSpace 1 l φ, AddCircle (1 : ℝ)) := by
   let F : StandardHandle 1 l ⊕ X → AddCircle (1 : ℝ) :=
