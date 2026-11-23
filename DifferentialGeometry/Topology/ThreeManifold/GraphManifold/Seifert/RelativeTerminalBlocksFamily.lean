@@ -19,7 +19,7 @@ abbrev RelativeCentre :=
   {c : Fin σ.toTorus.components.count //
     c ∉ σ.frozen ∧ σ.kind c = 3 ∧ 0 < σ.relativeArmCount c}
 
-instance relativeCentre_fintype : Fintype σ.RelativeCentre := by
+instance relativeCentreFintype : Fintype σ.RelativeCentre := by
   classical
   exact Subtype.fintype _
 

@@ -998,7 +998,7 @@ def alongPieceGeometry
 abbrev AlongLedgerRetainedSide :=
   {s : T.Side // ∀ k ∈ K, s ≠ .inl k ∧ s ≠ .inr (.inl k)}
 
-instance alongLedgerRetainedSide_fintype : Fintype (T.AlongLedgerRetainedSide K) := by
+instance alongLedgerRetainedSideFintype : Fintype (T.AlongLedgerRetainedSide K) := by
   classical
   exact Fintype.ofFinite _
 
@@ -1052,7 +1052,7 @@ def alongLedgerOwner (s : T.AlongLedgerRetainedSide K) : Fin (Sᶜ.card + 1) :=
 abbrev AlongLedgerOwnedSide (j : Fin (Sᶜ.card + 1)) :=
   {s : T.AlongLedgerRetainedSide K // T.alongLedgerOwner S K s = j}
 
-instance alongLedgerOwnedSide_fintype (j : Fin (Sᶜ.card + 1)) :
+instance alongLedgerOwnedSideFintype (j : Fin (Sᶜ.card + 1)) :
     Fintype (T.AlongLedgerOwnedSide S K j) := by
   classical
   exact Fintype.ofFinite _

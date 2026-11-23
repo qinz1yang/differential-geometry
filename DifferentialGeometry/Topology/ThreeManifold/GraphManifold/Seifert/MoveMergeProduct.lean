@@ -87,7 +87,7 @@ def fillingProductRestrictDiffeomorph
       E.toTorus.rightPiece k ∈ E.toTorus.seamPair j → k ∈ ({j} : Finset _) := by
     intro k hk
     exact Finset.mem_singleton.mpr (h.eq_of_internal hf hk.1 hk.2)
-  let e := E.toTorus.restrictAlongHomeomorph_of_all (E.toTorus.seamPair j) {j}
+  let e := E.toTorus.restrictAlongHomeomorphOfAll (E.toTorus.seamPair j) {j}
     (fillingProduct_internal E j) hAll
   refine { e with contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
   · apply (E.toTorus.contMDiff_restrictCarrier_iff (E.toTorus.seamPair j) hext e).mpr

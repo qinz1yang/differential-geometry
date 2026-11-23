@@ -128,7 +128,7 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 abbrev fillingSelectedPresentation (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) :
     TorusPresentation (fillingProductCarrier E j) :=
-  (E.toTorus.selectedLocal_presentation (E.toTorus.seamPair j) {j}
+  (E.toTorus.selectedLocalPresentation (E.toTorus.seamPair j) {j}
     (fillingProduct_internal E j) (TorusPresentation.externalPiece_not_mem_of_closed _ _)
     ⟨E.toTorus.leftPiece j, E.toTorus.left_mem_seamPair j⟩).flipSeams (fun _k => !b)
 
@@ -217,7 +217,7 @@ def fillingSelectedPiece (E : ElementaryPresentation (NoCuts.carrier Q))
     (hi : i ∈ E.toTorus.seamPair j) {k : ℕ} (P : ProductFibredPiece E.toTorus i k) :
     ProductFibredPiece (E.fillingSelectedPresentation j b)
       (E.toTorus.subIndexOf (E.toTorus.seamPair j) hi) k :=
-  (P.transfer (E.toTorus.selectedLocal_transfer (E.toTorus.seamPair j) {j}
+  (P.transfer (E.toTorus.selectedLocalTransfer (E.toTorus.seamPair j) {j}
     (fillingProduct_internal E j) (TorusPresentation.externalPiece_not_mem_of_closed _ _)
     ⟨E.toTorus.leftPiece j, E.toTorus.left_mem_seamPair j⟩ hi)).flip (fun _k => !b)
 
@@ -639,7 +639,7 @@ theorem cutComparisonHomeomorph_seam_of_collars (T : TorusPresentation W)
           (lt_of_le_of_lt (neg_le_abs s) hs))).trans
           (D.seam_negative (e k) (A k t) s hneg hslo).symm))
 
-def cutComparisonDiffeomorph_of_seamGerms (T : TorusPresentation W)
+def cutComparisonDiffeomorphOfSeamGerms (T : TorusPresentation W)
     (D : TorusPresentation W')
     (F : T.cutCarrier.Carrier ≃ₘ⟮T.cutCarrier.model, D.cutCarrier.model⟯ D.cutCarrier.Carrier)
     (hrel : ∀ x y, T.pairing.gluing.rel x y ↔ D.pairing.gluing.rel (F x) (F y))
@@ -906,7 +906,7 @@ def NormalFillingTrivializations.innerModelDiffeomorph (X : NormalFillingTrivial
   have hrel := T.cutRelation_iff_of_params B.presentation X.cutDiffeomorph e A hl hr
   let δ := min 1 (min X.solidDepth X.hostDepth)
   have hδ : 0 < δ := lt_min (by norm_num) (lt_min X.solidDepth_pos X.hostDepth_pos)
-  apply T.cutComparisonDiffeomorph_of_seamGerms B.presentation X.cutDiffeomorph hrel e A δ hδ
+  apply T.cutComparisonDiffeomorphOfSeamGerms B.presentation X.cutDiffeomorph hrel e A δ hδ
   intro k t s hs
   apply T.cutComparisonHomeomorph_seam_of_collars B.presentation X.cutDiffeomorph hrel e A
     δ (min_le_left _ _) ?_ ?_ k t hs
@@ -1117,7 +1117,7 @@ def NormalFillingTrivializations.innerTwoModelDiffeomorph (X : NormalFillingTriv
   have hrel := T.cutRelation_iff_of_params B.presentation X.innerTwoCutDiffeomorph e A hl hr
   let δ := min 1 (min X.solidDepth X.hostDepth)
   have hδ : 0 < δ := lt_min (by norm_num) (lt_min X.solidDepth_pos X.hostDepth_pos)
-  apply T.cutComparisonDiffeomorph_of_seamGerms B.presentation X.innerTwoCutDiffeomorph
+  apply T.cutComparisonDiffeomorphOfSeamGerms B.presentation X.innerTwoCutDiffeomorph
     hrel e A δ hδ
   intro k t s hs
   apply T.cutComparisonHomeomorph_seam_of_collars B.presentation X.innerTwoCutDiffeomorph hrel e A

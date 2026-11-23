@@ -20,7 +20,7 @@ variable {W : CompactCarrier.{u}} {T : TorusPresentation W} {d : SeifertData}
   (G : SelectedStarGroup T d) (hext : ∀ i, T.externalPiece i ∉ G.set)
   (hk : T.cutCarrier.kind = .withBoundary)
 
-local instance relativeSelectedGroup_charts :
+local instance relativeSelectedGroupCharts :
     ChartedSpace (T.restrictAlongCarrier G.set G.selected G.selected_internal hext).kind.Space
       (T.restrictAlongCarrier G.set G.selected G.selected_internal hext).Carrier :=
   (T.restrictAlongCarrier G.set G.selected G.selected_internal hext).charts

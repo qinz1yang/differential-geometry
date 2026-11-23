@@ -49,7 +49,7 @@ abbrev selectedCarrier (j : Fin σ.toTorus.pairing.count) : CompactCarrier.{u} :
   σ.toTorus.restrictAlongCarrier (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
     (TorusPresentation.externalPiece_not_mem_of_closed _ _)
 
-instance selectedCarrier_charts (j : Fin σ.toTorus.pairing.count) :
+instance selectedCarrierCharts (j : Fin σ.toTorus.pairing.count) :
     ChartedSpace (EuclideanHalfSpace 3) (σ.selectedCarrier j).Carrier :=
   (σ.selectedCarrier j).charts
 
@@ -59,7 +59,7 @@ instance selectedCarrier_smooth (j : Fin σ.toTorus.pairing.count) :
 
 abbrev selectedTorus (j : Fin σ.toTorus.pairing.count) :
     TorusPresentation (σ.selectedCarrier j) :=
-  σ.toTorus.selectedLocal_presentation (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
+  σ.toTorus.selectedLocalPresentation (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
     (TorusPresentation.externalPiece_not_mem_of_closed _ _)
     ⟨σ.toTorus.leftPiece j, σ.toTorus.left_mem_seamPair j⟩
 
@@ -72,7 +72,7 @@ def selectedElementary (j : Fin σ.toTorus.pairing.count) (hj : j ∉ σ.prot) :
   piece i := ((σ.piece (σ.toTorus.subIndex (σ.toTorus.seamPair j) i)
     (σ.not_mem_frozen_of_mem_seamPair hj
       (σ.toTorus.subIndex_mem (σ.toTorus.seamPair j) i))).transfer
-        (σ.toTorus.selectedLocal_transfer (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
+        (σ.toTorus.selectedLocalTransfer (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
           (TorusPresentation.externalPiece_not_mem_of_closed _ _)
           ⟨σ.toTorus.leftPiece j, σ.toTorus.left_mem_seamPair j⟩
           (σ.toTorus.subIndex_mem (σ.toTorus.seamPair j) i))).congrIndex
@@ -172,7 +172,7 @@ def selectedRestrictDiffeomorph (j : Fin σ.toTorus.pairing.count)
   have hAll : ∀ k, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S →
       k ∈ ({j} : Finset (Fin T.pairing.count)) :=
     fun k hk => Finset.mem_singleton.mpr (hint k hk.1 hk.2)
-  let e := T.restrictAlongHomeomorph_of_all S {j} (σ.selectedInternal j) hAll
+  let e := T.restrictAlongHomeomorphOfAll S {j} (σ.selectedInternal j) hAll
   refine { e with contMDiff_toFun := ?_, contMDiff_invFun := ?_ }
   · apply (T.contMDiff_restrictCarrier_iff S hext e).mpr
     exact T.contMDiff_restrictAlongMap S {j} (σ.selectedInternal j) hext

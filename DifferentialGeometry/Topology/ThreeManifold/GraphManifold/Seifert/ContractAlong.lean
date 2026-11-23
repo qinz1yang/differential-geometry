@@ -227,7 +227,7 @@ abbrev AlongBoundarySide :=
     | .inr (.inl k) => k ∉ K
     | .inr (.inr i) => i ∈ Finset.univ}
 
-instance alongBoundarySide_fintype : Fintype (T.AlongBoundarySide S K) := by
+instance alongBoundarySideFintype : Fintype (T.AlongBoundarySide S K) := by
   classical
   exact Fintype.ofFinite (T.AlongBoundarySide S K)
 
@@ -310,7 +310,7 @@ theorem restrictAlongMap_injective_iff_all
     exact T.restrictAlongMap_not_injective_of_omitted_internal S K hK hk hInt.1 hInt.2 hinj
   · exact T.restrictAlongMap_injective_of_all S K hK
 
-def restrictAlongHomeomorph_of_all
+def restrictAlongHomeomorphOfAll
     (hK : ∀ k ∈ K, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S)
     (hAll : ∀ k, T.leftPiece k ∈ S ∧ T.rightPiece k ∈ S → k ∈ K) :
     (T.restrictAlongPairing S K hK).QuotientSpace ≃ₜ Set.range (T.restrictMap S) :=

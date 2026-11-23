@@ -348,7 +348,7 @@ theorem selectedLocal_external_disjoint :
   rw [T.restrictAlongBoundaryTori_image_eq_boundary_sdiff S K hK]
   exact Set.disjoint_sdiff_right
 
-def selectedLocal_presentation (hS : S.Nonempty) :
+def selectedLocalPresentation (hS : S.Nonempty) :
     TorusPresentation (T.restrictAlongCarrier S K hK hext) := by
   let := T.restrictAlongChartedSpace S K hK hext
   let := T.restrictAlong_isManifold S K hK hext
@@ -452,20 +452,20 @@ theorem selectedLocal_alongSeam_index {k : Fin T.pairing.count} (hk : k ∈ K) :
     T.alongSeam K ((K.orderIsoOfFin rfl).symm ⟨k, hk⟩) = ⟨k, hk⟩ :=
   (K.orderIsoOfFin rfl).apply_symm_apply ⟨k, hk⟩
 
-def selectedLocalLiftSide : (T.selectedLocal_presentation S K hK hext hS).Side → T.Side
+def selectedLocalLiftSide : (T.selectedLocalPresentation S K hK hext hS).Side → T.Side
   | .inl j => .inl (T.alongSeam K j).val
   | .inr (.inl j) => .inr (.inl (T.alongSeam K j).val)
   | .inr (.inr a) => (T.alongBoundarySide S K a).val
 
-theorem selectedLocalLiftSide_mem (s : (T.selectedLocal_presentation S K hK hext hS).Side) :
+theorem selectedLocalLiftSide_mem (s : (T.selectedLocalPresentation S K hK hext hS).Side) :
     T.sidePiece (T.selectedLocalLiftSide S K hK hext hS s) ∈ S := by
   rcases s with j | j | a
   · exact (hK (T.alongSeam K j).val (T.alongSeam K j).property).1
   · exact (hK (T.alongSeam K j).val (T.alongSeam K j).property).2
   · exact (T.alongBoundarySide S K a).property.1
 
-theorem selectedLocal_sidePiece (s : (T.selectedLocal_presentation S K hK hext hS).Side) :
-    (T.selectedLocal_presentation S K hK hext hS).sidePiece s = T.subIndexOf S
+theorem selectedLocal_sidePiece (s : (T.selectedLocalPresentation S K hK hext hS).Side) :
+    (T.selectedLocalPresentation S K hK hext hS).sidePiece s = T.subIndexOf S
       (T.selectedLocalLiftSide_mem S K hK hext hS s) := by
   rcases s with j | j | a
   · apply (T.subIndexOf_eq_iff _ (T.selectedLocalLiftSide_mem S K hK hext hS (.inl j))).mpr
@@ -531,9 +531,9 @@ theorem exists_selectedLocal_liftSide_eq (s : T.Side) (hs : T.sidePiece s ∈ S)
     change (T.alongBoundarySide S K (Fintype.equivFin _ ⟨s, hs, hn⟩)).val = _
     rw [alongBoundarySide_equivFin]
 
-theorem selectedLocal_sideCollar_val (s : (T.selectedLocal_presentation S K hK hext hS).Side)
+theorem selectedLocal_sideCollar_val (s : (T.selectedLocalPresentation S K hK hext hS).Side)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
-    ((T.selectedLocal_presentation S K hK hext hS).sideCollar s p).val =
+    ((T.selectedLocalPresentation S K hK hext hS).sideCollar s p).val =
       T.sideCollar (T.selectedLocalLiftSide S K hK hext hS s) p := by
   rcases s with j | j | a
   · change (((T.restrictPairing S).leftCollar (T.alongKeptIndex S K hK j)) p).val = _
@@ -548,7 +548,7 @@ theorem selectedLocal_sideCollar_val (s : (T.selectedLocal_presentation S K hK h
 
 variable {i : Fin T.components.count} (hi : i ∈ S)
 
-def selectedLocalOwnedSideMap (s : (T.selectedLocal_presentation S K hK hext hS).OwnedSide
+def selectedLocalOwnedSideMap (s : (T.selectedLocalPresentation S K hK hext hS).OwnedSide
   (T.subIndexOf S hi)) :
     T.OwnedSide i :=
   ⟨T.selectedLocalLiftSide S K hK hext hS s.val, by
@@ -569,7 +569,7 @@ theorem selectedLocalOwnedSideMap_bijective :
   exact s.property
 
 def selectedLocalOwnedSideEquiv :
-    (T.selectedLocal_presentation S K hK hext hS).OwnedSide (T.subIndexOf S hi) ≃ T.OwnedSide i :=
+    (T.selectedLocalPresentation S K hK hext hS).OwnedSide (T.subIndexOf S hi) ≃ T.OwnedSide i :=
   Equiv.ofBijective _ (T.selectedLocalOwnedSideMap_bijective S K hK hext hS hi)
 
 theorem selectedLocalLiftSide_selectedLocalOwnedSideEquiv_symm (s : T.OwnedSide i) :
@@ -578,15 +578,15 @@ theorem selectedLocalLiftSide_selectedLocalOwnedSideEquiv_symm (s : T.OwnedSide 
   congrArg Subtype.val ((T.selectedLocalOwnedSideEquiv S K hK hext hS hi).apply_symm_apply s)
 
 theorem selectedLocal_memPiece_iff (x : (T.subCarrier S).Carrier) :
-    x ∈ (T.selectedLocal_presentation S K hK hext hS).components.piece (T.subIndexOf S hi) ↔
+    x ∈ (T.selectedLocalPresentation S K hK hext hS).components.piece (T.subIndexOf S hi) ↔
       x.val ∈ T.components.piece i := by
   change x.val ∈ T.components.piece (T.subIndex S (T.subIndexOf S hi)) ↔ _
   rw [subIndex_subIndexOf]
 
 def selectedLocalPieceDiffeomorph :
-    T.components.piece i ≃ₘ⟮T.cutCarrier.model, (T.selectedLocal_presentation S K hK hext
+    T.components.piece i ≃ₘ⟮T.cutCarrier.model, (T.selectedLocalPresentation S K hK hext
       hS).cutCarrier.model⟯
-      (T.selectedLocal_presentation S K hK hext hS).components.piece (T.subIndexOf S hi) where
+      (T.selectedLocalPresentation S K hK hext hS).components.piece (T.subIndexOf S hi) where
   toFun x := ⟨⟨x.val, T.piece_subset_subPiece S hi x.property⟩,
     (T.selectedLocal_memPiece_iff S K hK hext hS hi _).mpr x.property⟩
   invFun y := ⟨y.val.val, (T.selectedLocal_memPiece_iff S K hK hext hS hi _).mp y.property⟩
@@ -599,28 +599,28 @@ def selectedLocalPieceDiffeomorph :
   contMDiff_invFun := by
     refine (ContMDiff.subtypeVal_comp_iff _ _).mp ?_
     exact (contMDiff_subtype_val (I := T.cutCarrier.model) (U := T.subPiece S)).comp
-      (contMDiff_subtype_val (I := (T.selectedLocal_presentation S K hK hext hS).cutCarrier.model)
-        (U := (T.selectedLocal_presentation S K hK hext hS).components.piece (T.subIndexOf S hi)))
+      (contMDiff_subtype_val (I := (T.selectedLocalPresentation S K hK hext hS).cutCarrier.model)
+        (U := (T.selectedLocalPresentation S K hK hext hS).components.piece (T.subIndexOf S hi)))
 
 theorem selectedLocalPieceDiffeomorph_val (x : T.components.piece i) :
     (T.selectedLocalPieceDiffeomorph S K hK hext hS hi x).val.val = x.val := rfl
 
-def selectedLocal_transfer :
-    PieceTransfer T i (T.selectedLocal_presentation S K hK hext hS) (T.subIndexOf S hi) where
+def selectedLocalTransfer :
+    PieceTransfer T i (T.selectedLocalPresentation S K hK hext hS) (T.subIndexOf S hi) where
   map := T.selectedLocalPieceDiffeomorph S K hK hext hS hi
   side := (T.selectedLocalOwnedSideEquiv S K hK hext hS hi).symm
   collar_eq s p hp := by
     apply Subtype.ext
     apply Subtype.ext
     rw [selectedLocalPieceDiffeomorph_val, T.pieceCollar_apply i _ hp]
-    have h1 := TorusPresentation.pieceCollar_apply (T.selectedLocal_presentation S K hK hext hS)
+    have h1 := TorusPresentation.pieceCollar_apply (T.selectedLocalPresentation S K hK hext hS)
       (T.subIndexOf S hi)
       ((T.selectedLocalOwnedSideEquiv S K hK hext hS hi).symm s) hp
     rw [h1, T.selectedLocal_sideCollar_val S K hK hext hS _ hp,
       selectedLocalLiftSide_selectedLocalOwnedSideEquiv_symm]
 
 theorem selectedLocalOwnedSideEquiv_symm_val (s : T.OwnedSide i)
-    (s' : (T.selectedLocal_presentation S K hK hext hS).Side)
+    (s' : (T.selectedLocalPresentation S K hK hext hS).Side)
     (hs : T.selectedLocalLiftSide S K hK hext hS s' = s.val) :
     ((T.selectedLocalOwnedSideEquiv S K hK hext hS hi).symm s).val = s' := by
   apply T.selectedLocalLiftSide_injective S K hK hext hS
@@ -800,12 +800,12 @@ variable (hext : ∀ i, T.externalPiece i ∉ G.set)
 
 def restrictBlock : SeifertBlock (T.restrictAlongCarrier G.set G.selected G.selected_internal
   hext) d where
-  presentation := T.selectedLocal_presentation G.set G.selected G.selected_internal hext
+  presentation := T.selectedLocalPresentation G.set G.selected G.selected_internal hext
     G.set_nonempty
   piece := Equiv.ofBijective G.starIndex G.starIndex_bijective
-  product := G.product.transfer (T.selectedLocal_transfer G.set G.selected G.selected_internal
+  product := G.product.transfer (T.selectedLocalTransfer G.set G.selected G.selected_internal
     hext G.set_nonempty G.center_mem)
-  solid l := (G.solid l).transfer (T.selectedLocal_transfer G.set G.selected G.selected_internal
+  solid l := (G.solid l).transfer (T.selectedLocalTransfer G.set G.selected G.selected_internal
     hext G.set_nonempty (G.solid_mem l))
   port := G.portEquiv
   seam := G.armSeam

@@ -22,7 +22,7 @@ abbrev RelativeArm (c : Fin σ.toTorus.components.count) :=
   {j : Fin σ.toTorus.pairing.count // j ∉ σ.prot ∧ σ.toTorus.rightPiece j = c ∧
     σ.kind (σ.toTorus.leftPiece j) = 1}
 
-instance relativeArm_fintype (c : Fin σ.toTorus.components.count) :
+instance relativeArmFintype (c : Fin σ.toTorus.components.count) :
     Fintype (σ.RelativeArm c) := by
   classical
   exact Subtype.fintype _

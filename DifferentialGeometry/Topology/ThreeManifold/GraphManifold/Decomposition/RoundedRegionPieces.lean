@@ -141,7 +141,7 @@ theorem roundedExtension_eq_zero_iff {x : W.Carrier} :
 abbrev RoundedTotal : Type u :=
   {x : W.Carrier // R.roundedExtension x ≤ 0}
 
-instance roundedTotal_chartedSpace : ChartedSpace (EuclideanHalfSpace 3) R.RoundedTotal :=
+instance roundedTotalChartedSpace : ChartedSpace (EuclideanHalfSpace 3) R.RoundedTotal :=
   carrierSublevelChartedSpace W R.roundedExtension 0 R.contMDiff_roundedExtension
     R.roundedExtension_regular R.roundedExtension_interior
 
