@@ -24797,7 +24797,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedSeamResolution
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
-public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarSlab
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleCycleWalk
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleWalkLift
@@ -25297,7 +25296,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceNeighborhoodBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceNeighborhoodLink
-public import DifferentialGeometry.Topology.PiecewiseLinear.FaceProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceRuns
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarDeletion
@@ -25306,7 +25304,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusCycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceTorusHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceVertexCycle
-public import DifferentialGeometry.Topology.PiecewiseLinear.FiberBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberCoordinates
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiberInterior
@@ -25424,7 +25421,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceEulerChar
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePiecePushOff
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandlePieceSubsetOfEdgeCollars
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCaps
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCellDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChange
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCone
@@ -25432,14 +25428,10 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFilling
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFreeSlab
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightGermTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightHalfDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndex.Defs
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndexComparison
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightIndexReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLevelLink
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightLocalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
@@ -25448,11 +25440,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightRotation
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSectionDecomposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSides
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSlab
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightSlabSurgery
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightStarDecomposition
-public import DifferentialGeometry.Topology.PiecewiseLinear.HeightStarDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightTriangleStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledDiskBoundaryExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.HoledSphereExtension
@@ -26272,7 +26261,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ReferenceSphereMaps
 public import DifferentialGeometry.Topology.PiecewiseLinear.RefinedResidualBalls
 public import DifferentialGeometry.Topology.PiecewiseLinear.RefinedResidualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.RefinedResidualDisks
-public import DifferentialGeometry.Topology.PiecewiseLinear.RegionCellPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.RegularCircleCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.RegularFrontierLineChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.RegularNeighborhood
@@ -26331,7 +26319,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.RuledSurfaceOfPlaneP
 public import DifferentialGeometry.Topology.PiecewiseLinear.Schoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesInput
 public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesManifold
-public import DifferentialGeometry.Topology.PiecewiseLinear.SchoenfliesReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeamAnnulusExtensionMatching
 public import DifferentialGeometry.Topology.PiecewiseLinear.SeamBaseArcs
@@ -26412,9 +26399,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPointComparison
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPointEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.SkeletonReduction
-public import DifferentialGeometry.Topology.PiecewiseLinear.SlabCellDeletion
-public import DifferentialGeometry.Topology.PiecewiseLinear.SlabDeletionSequence
-public import DifferentialGeometry.Topology.PiecewiseLinear.SlabEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFaceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
@@ -26532,7 +26516,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexMesh
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
-public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSlab
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexSpace
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision.Mesh
@@ -26544,8 +26527,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSegmentSt
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionSubordinateToCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionVertices
-public import DifferentialGeometry.Topology.PiecewiseLinear.SublevelEmbedding
-public import DifferentialGeometry.Topology.PiecewiseLinear.SublevelGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubsurfaceInteriorComponent
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedCurveCrossings
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedHomeomorphism
