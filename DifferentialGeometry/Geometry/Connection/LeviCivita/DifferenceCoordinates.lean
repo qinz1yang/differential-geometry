@@ -28,17 +28,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [T2Space M]
 variable [CompactSpace M] [I.Boundaryless]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T2Space M]
-  [CompactSpace M] [I.Boundaryless] in
-private theorem inner_sum_left (g : SmoothRiemannianMetric I M) (x : M)
-    (c : Fin (Module.finrank ℝ E) → ℝ) (w : Fin (Module.finrank ℝ E) → TangentSpace I x)
-    (u : TangentSpace I x) :
-    g.inner x (∑ m, c m • w m) u = ∑ m, c m * g.inner x (w m) u := by
-  classical
-  rw [map_sum, sum_apply]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [map_smul, smul_apply, smul_eq_mul]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem connChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
     (K : Fin 3 → Fin (Module.finrank ℝ E)) {x : M}
@@ -86,7 +75,13 @@ theorem connChartComp (g₁ g₂ : SmoothRiemannianMetric I M) (α : M)
             chartChristoffel (I := I) g₂ α (K 0) (K 1) m (extChartAt I α x)) •
           chartBasisVecFiber (I := I) α m x from
     Finset.sum_congr rfl fun m _ => (sub_smul _ _ _).symm]
-  rw [inner_sum_left]
+  have hsum : ∀ (c : Fin (Module.finrank ℝ E) → ℝ)
+      (w : Fin (Module.finrank ℝ E) → TangentSpace I x) (u : TangentSpace I x),
+      g₁.inner x (∑ m, c m • w m) u = ∑ m, c m * g₁.inner x (w m) u := by
+    intro c w u
+    rw [map_sum, sum_apply]
+    exact Finset.sum_congr rfl fun m _ => by rw [map_smul, smul_apply, smul_eq_mul]
+  rw [hsum]
   exact Finset.sum_congr rfl fun m _ => by rw [chartGramMatrix_apply]
 
 end DifferentialGeometry.Geometry.Connection
