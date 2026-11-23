@@ -335,13 +335,6 @@ theorem restorationCollar_derivative {C : CompactCarrier.{u}}
       ((surgeryHalfSignedCoordinate_contMDiff σ).mdifferentiableAt (by simp)), hzero] at hd
   exact hd
 
-omit h3 in
-private theorem restorationOrientation_inverse {E F : Type*}
-    [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
-    (L : E ≃ₗ[ℝ] F) (o : Orientation ℝ E (Fin 3)) (o' : Orientation ℝ F (Fin 3))
-    (h : Orientation.map (Fin 3) L o = o') : Orientation.map (Fin 3) L.symm o' = o := by
-  rw [← h]
-  exact (Orientation.map (Fin 3) L).symm_apply_apply o
 
 omit h3 in
 theorem orientation_map_trans_symm_surgerySignedNormalReflection_eq_neg
@@ -366,8 +359,10 @@ private theorem restorationOrientation_comp_inverse {E F H : Type*}
     (o : Orientation ℝ F (Fin 3)) (o' : Orientation ℝ H (Fin 3))
     (h : Orientation.map (Fin 3) R o = o') :
     Orientation.map (Fin 3) L.symm o = Orientation.map (Fin 3) (L.trans R).symm o' := by
-  rw [LinearEquiv.trans_symm, DifferentialGeometry.orientation_map_trans,
-    restorationOrientation_inverse R o o' h]
+  have hinv : Orientation.map (Fin 3) R.symm o' = o := by
+    rw [← h]
+    exact (Orientation.map (Fin 3) R).symm_apply_apply o
+  rw [LinearEquiv.trans_symm, DifferentialGeometry.orientation_map_trans, hinv]
 
 set_option backward.isDefEq.respectTransparency false in
 include hι hΓ in
