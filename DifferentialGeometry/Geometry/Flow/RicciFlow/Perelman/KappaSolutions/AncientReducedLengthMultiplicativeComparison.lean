@@ -7,7 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.TerminalEnergy
 public import DifferentialGeometry.Geometry.Metric.Comparison.GeometricCurveEnergy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SquareRootShift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SquareClock
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.DynamicProgramming
 public import DifferentialGeometry.Analysis.Asymptotics.MultiplicativeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostBounds
@@ -57,7 +58,6 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 section
-
 
 open Set CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -109,13 +109,10 @@ end
 
 section
 
-
-
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
 open scoped _root_.Manifold ContDiff
-
 
 open CanonicalNeighborhood
 
@@ -192,7 +189,6 @@ private theorem ancient_lCost_shifted_le_distance_sq_div_add
 end
 
 section
-
 
 open Set MeasureTheory CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
@@ -407,7 +403,6 @@ end
 
 section
 
-
 open Filter Set CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
@@ -560,7 +555,6 @@ private theorem tendsto_lCost_baseTime_sub_div_sqrt_of_redLength_le
 end
 
 section
-
 
 open Set CanonicalNeighborhood
 open DifferentialGeometry.CheegerGromovCompactness
