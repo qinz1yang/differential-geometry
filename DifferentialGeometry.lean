@@ -8244,6 +8244,7 @@ public import DifferentialGeometry.Geometry.Comparison.EightPointOnSide
 public import DifferentialGeometry.Geometry.Comparison.EightRadialContraction
 public import DifferentialGeometry.Geometry.Comparison.EndpointHingeComparison
 public import DifferentialGeometry.Geometry.Comparison.Ends.Collar
+public import DifferentialGeometry.Geometry.Comparison.Ends.ConeEnd
 public import DifferentialGeometry.Geometry.Comparison.Ends.EventuallyEqual
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHorn
 public import DifferentialGeometry.Geometry.Comparison.Ends.FiniteHornApproximatePair
