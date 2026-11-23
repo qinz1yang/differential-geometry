@@ -50,29 +50,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 local notation "E2" => EuclideanSpace ℝ (Fin 2)
 
-section Regular
-
-variable {ES : Type*} [NormedAddCommGroup ES] [NormedSpace ℝ ES] [FiniteDimensional ℝ ES]
-  {HS : Type*} [TopologicalSpace HS] {IS : ModelWithCorners ℝ ES HS} [IS.Boundaryless]
-  {S : Type*} [TopologicalSpace S] [ChartedSpace HS S] [IsManifold IS ∞ S]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M] [IsManifold I3 ∞ M]
-
-end Regular
-
-section Level
-
-variable {EB F : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
-  [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB}
-  {B : Type*} [TopologicalSpace B] [ChartedSpace HB B]
-  {V : B → Type*} [TopologicalSpace (TotalSpace F V)]
-  [∀ b, NormedAddCommGroup (V b)] [∀ b, InnerProductSpace ℝ (V b)]
-  [FiberBundle F V] [VectorBundle ℝ F V] [IsContMDiffRiemannianBundle IB ∞ F V]
-  {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
-  {Nc : Type*} [TopologicalSpace Nc] [ChartedSpace E3 Nc]
-
-end Level
-
 section Match
 
 variable {M : Type} [TopologicalSpace M] [ChartedSpace E3 M]

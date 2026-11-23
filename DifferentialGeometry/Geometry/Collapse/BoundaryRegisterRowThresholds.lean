@@ -107,8 +107,4 @@ theorem rdBlock : 0 < R.rd ∧ R.rd < 1 / 10000 ∧ 20 * (c2 + 1) * R.rd < 1 / 1
 
 end RegisterRowReady
 
-namespace BoundaryStageChainWithBounds
-
-end BoundaryStageChainWithBounds
-
 end DifferentialGeometry.Geometry.Collapse

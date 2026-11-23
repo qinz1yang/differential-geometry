@@ -281,16 +281,4 @@ theorem exists_coarse_edge_reference_parameters {β ε R : ℝ}
     exact (exists_planeComparison_of_infDist hΔ1 hβ hβsmall hβΔ hτbound hτβ
       hQp hdist hheight hcover hpA hborder hbordercover hx hxA hxA' hq hq').1
 
-section BufferedLipschitz
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
-  {M : Type*} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-  [SigmaCompactSpace M] [CompleteSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-
-end BufferedLipschitz
-
 end DifferentialGeometry.Geometry.Collapse
