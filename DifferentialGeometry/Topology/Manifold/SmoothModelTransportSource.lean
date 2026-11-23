@@ -128,18 +128,16 @@ private theorem conj_target (e : H ≃ₜ H') (ψ : OpenPartialHomeomorph H H) :
     ← Homeomorph.symm_toOpenPartialHomeomorph, Homeomorph.toOpenPartialHomeomorph_apply,
     Set.preimage_univ, Set.inter_univ, Set.univ_inter]
 
-private theorem conj_symm (e : H ≃ₜ H') (ψ : OpenPartialHomeomorph H H) :
-    (e.toOpenPartialHomeomorph.symm ≫ₕ ψ ≫ₕ e.toOpenPartialHomeomorph).symm =
-      e.toOpenPartialHomeomorph.symm ≫ₕ ψ.symm ≫ₕ e.toOpenPartialHomeomorph := by
-  simp only [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, OpenPartialHomeomorph.symm_symm,
-    OpenPartialHomeomorph.trans_assoc]
-
 include hcompat in
 theorem mem_contDiffGroupoid_conj_iff {n : ℕ∞ω} {ψ : OpenPartialHomeomorph H H} :
     (e.toOpenPartialHomeomorph.symm ≫ₕ ψ ≫ₕ e.toOpenPartialHomeomorph) ∈
         contDiffGroupoid n J ↔
       ψ ∈ contDiffGroupoid n I := by
-  have hsymm := conj_symm e ψ
+  have hsymm :
+      (e.toOpenPartialHomeomorph.symm ≫ₕ ψ ≫ₕ e.toOpenPartialHomeomorph).symm =
+        e.toOpenPartialHomeomorph.symm ≫ₕ ψ.symm ≫ₕ e.toOpenPartialHomeomorph := by
+    simp only [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, OpenPartialHomeomorph.symm_symm,
+      OpenPartialHomeomorph.trans_assoc]
   simp only [contDiffGroupoid, mem_groupoid_of_pregroupoid]
   constructor
   · rintro ⟨h1, h2⟩
