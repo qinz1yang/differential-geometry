@@ -137,20 +137,6 @@ local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsig
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
-private local instance covectorDualNormedAddCommGroup : NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorDualNormedSpace : NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-private local instance covectorBilinNormedAddCommGroup :
-    NormedAddCommGroup ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-private local instance covectorBilinNormedSpace :
-    NormedSpace ℝ ((E →L[ℝ] ℝ) →L[ℝ] (E →L[ℝ] ℝ) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 namespace HalfLineMetricConvergenceData
 
 private theorem integrable_density_residual_of_chart_support
@@ -545,9 +531,6 @@ local instance instMeasurableSpacePoleEndpointDensityGlobalLipschitz4 : Measurab
 private local instance : BorelSpace E := ⟨rfl⟩
 
 attribute [local instance] covectorNormedAddCommGroup covectorNormedSpace
-
-attribute [local instance] covectorDualNormedAddCommGroup covectorDualNormedSpace
-  covectorBilinNormedAddCommGroup covectorBilinNormedSpace
 
 namespace HalfLineMetricConvergenceData
 
