@@ -71,16 +71,6 @@ private theorem contDiff_stretchTransition (s : ℝ) :
   exact Real.smoothTransition.contDiff.comp
     ((contDiff_id.sub contDiff_const).div_const _)
 
-private theorem stretchTransition_zero {s t : ℝ} (hs : 0 < s)
-    (ht : t ≤ s / 3) : stretchTransition s t = 0 :=
-  Real.smoothTransition.zero_of_nonpos
-    (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) (by positivity))
-
-private theorem stretchTransition_one {s t : ℝ} (hs : 0 < s)
-    (ht : 2 * s / 3 ≤ t) : stretchTransition s t = 1 :=
-  Real.smoothTransition.one_of_one_le
-    ((le_div_iff₀ (by positivity : 0 < s / 3)).mpr (by linarith))
-
 private theorem stretchTransition_monotone {s : ℝ} (hs : 0 < s) :
     Monotone (stretchTransition s) :=
   Real.smoothTransition.monotone.comp fun _ _ hxy =>
@@ -88,12 +78,18 @@ private theorem stretchTransition_monotone {s : ℝ} (hs : 0 < s) :
 
 private theorem stretch_eq_self {s t : ℝ} (hs : 0 < s) (ht : t ≤ s / 3) :
     halfLineStretch s t = t := by
-  rw [halfLineStretch, stretchTransition_zero hs ht, zero_mul, add_zero]
+  rw [halfLineStretch, stretchTransition,
+    Real.smoothTransition.zero_of_nonpos
+      (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht) (by positivity)),
+    zero_mul, add_zero]
 
 private theorem stretch_eq_tail {s t : ℝ} (hs : 0 < s)
     (ht : 2 * s / 3 ≤ t) (hts : t < s) :
     halfLineStretch s t = s * t / (s - t) := by
-  rw [halfLineStretch, stretchTransition_one hs ht, one_mul]
+  rw [halfLineStretch, stretchTransition,
+    Real.smoothTransition.one_of_one_le
+      ((le_div_iff₀ (by positivity : 0 < s / 3)).mpr (by linarith)),
+    one_mul]
   field_simp [(sub_pos.mpr hts).ne']
   ring
 
@@ -124,9 +120,13 @@ private theorem stretch_deriv_pos {s : ℝ} (hs : 0 < s)
   · have hmin : IsLocalMin (stretchTransition s) t :=
       Filter.Eventually.of_forall fun y => by
         change stretchTransition s t ≤ stretchTransition s y
-        rw [stretchTransition_zero hs hlo]
+        rw [stretchTransition,
+          Real.smoothTransition.zero_of_nonpos
+            (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hlo) (by positivity))]
         exact Real.smoothTransition.nonneg _
-    rw [hmin.deriv_eq_zero, stretchTransition_zero hs hlo]
+    rw [hmin.deriv_eq_zero, stretchTransition,
+      Real.smoothTransition.zero_of_nonpos
+        (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hlo) (by positivity))]
     norm_num
   · have htpos : 0 < t := by linarith [lt_of_not_ge hlo]
     have hχd : 0 ≤ deriv (stretchTransition s) t :=
