@@ -11,11 +11,6 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.MetricGeometry
 
-private theorem norm_opposite_signed_axes {k : ℕ} (j : Fin k) :
-    ‖(PiLp.single 2 j (1 : ℝ) : EuclideanSpace ℝ (Fin k)) - PiLp.single 2 j (-1)‖ = 2 := by
-  rw [← PiLp.single_sub, PiLp.norm_single]
-  norm_num
-
 private theorem norm_different_signed_axes {k : ℕ} {j l : Fin k} (hjl : j ≠ l) (b c : Bool) :
     ‖(PiLp.single 2 j (if b then (1 : ℝ) else -1) : EuclideanSpace ℝ (Fin k)) -
       PiLp.single 2 l (if c then (1 : ℝ) else -1)‖ = Real.sqrt 2 := by
@@ -42,9 +37,13 @@ theorem equal_radius_strainer_angles_of_chord_errors
     linarith
   have hopp (j : Fin k) : 0 < dist (a (j, true)) (a (j, false)) ∧
       Real.pi - α < metricComparisonAngle (a (j, true)) p (a (j, false)) := by
+    have hnorm : ‖(PiLp.single 2 j (1 : ℝ) : EuclideanSpace ℝ (Fin k)) -
+        PiLp.single 2 j (-1)‖ = 2 := by
+      rw [← PiLp.single_sub, PiLp.norm_single]
+      norm_num
     have hh := opposite_angle_of_equal_radius_chord_error hr hα hαone dist_nonneg
       (hupper (j, true) (j, false)) hD
-      (by simpa only [Bool.false_eq_true, ↓reduceIte, norm_opposite_signed_axes, mul_comm r 2] using
+      (by simpa only [Bool.false_eq_true, ↓reduceIte, hnorm, mul_comm r 2] using
         herror (j, true) (j, false))
     simpa only [metricComparisonAngle, hrad] using hh
   have hcross (j l : Fin k) (hjl : j ≠ l) (b c : Bool) :
