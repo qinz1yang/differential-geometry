@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.BackwardSliceNormalized
-public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ShrinkerMass
 
 @[expose] public section
 

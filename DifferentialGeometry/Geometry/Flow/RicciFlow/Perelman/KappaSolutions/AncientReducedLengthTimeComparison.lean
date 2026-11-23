@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.EnergyComparison
-public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
 @[expose] public section
 

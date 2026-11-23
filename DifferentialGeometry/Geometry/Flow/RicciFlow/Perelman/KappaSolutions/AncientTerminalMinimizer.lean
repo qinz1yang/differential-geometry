@@ -1,8 +1,5 @@
 module
 
-public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
-public import Mathlib.Topology.Order.IsLUB
-public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientMinimizerInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPullback
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Naturality

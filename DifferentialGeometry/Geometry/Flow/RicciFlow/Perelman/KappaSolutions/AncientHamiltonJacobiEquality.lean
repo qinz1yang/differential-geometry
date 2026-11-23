@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientTerminalMinimizer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedLengthHamiltonJacobi
 import all Mathlib.Algebra.CharZero.Defs
