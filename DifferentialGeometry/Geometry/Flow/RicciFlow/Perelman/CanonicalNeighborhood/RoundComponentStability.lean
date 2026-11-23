@@ -1,8 +1,11 @@
 module
 
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ApproximateIsometry.MetricApproximation.OfMetricDerivNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.StaticMetricApproximation
+public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.Parameter
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.Lipschitz
 public import DifferentialGeometry.Geometry.Metric.PullbackScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.CapComparisonTransport
 public import DifferentialGeometry.Geometry.Metric.Convergence.ComparisonRestriction
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
 
 @[expose] public section
 

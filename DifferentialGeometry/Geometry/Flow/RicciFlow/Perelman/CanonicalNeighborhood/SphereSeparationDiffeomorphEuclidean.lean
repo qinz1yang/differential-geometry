@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TransverseCrossingSeparation
+public import DifferentialGeometry.Geometry.Neck.CylinderReference
 
 @[expose] public section
 
