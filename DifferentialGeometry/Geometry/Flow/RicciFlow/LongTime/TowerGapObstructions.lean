@@ -188,14 +188,6 @@ theorem not_exists_derivativeResidualThreshold_of_not_surgeryParamCompat {P : Or
 
 end ObservedHistory
 
-theorem hTRs_accBound_pos (P : OrientedThreeStage.{u}) (Γ Γf : ClosedBirthConstants) :
-    0 < min (min (εSel.{u} Γ Γf) (Classical.choose neckScaleLowerBound_and_tracedRegion_of_driver.{u}))
-      (min DifferentialGeometry.RicciFlow.LongTime.εProf.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0 Γf.epsilon
-        (DifferentialGeometry.RicciFlow.LongTime.chainC1 Γf) (DifferentialGeometry.RicciFlow.LongTime.chainC2 Γf) P)) :=
-  lt_min (lt_min (εSel_pos.{u} Γ Γf)
-      (Classical.choose_spec neckScaleLowerBound_and_tracedRegion_of_driver.{u}).1)
-    (lt_min DifferentialGeometry.RicciFlow.LongTime.εProf_pos.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0_pos.{u} _ _ _ _))
-
 theorem exists_acc (P : OrientedThreeStage.{u}) (Γ Γf : ClosedBirthConstants) :
     ∃ a : ℝ, 0 < a ∧
       a ≤ min (min (εSel.{u} Γ Γf)
@@ -203,6 +195,10 @@ theorem exists_acc (P : OrientedThreeStage.{u}) (Γ Γf : ClosedBirthConstants) 
         (min DifferentialGeometry.RicciFlow.LongTime.εProf.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0 Γf.epsilon
           (DifferentialGeometry.RicciFlow.LongTime.chainC1 Γf) (DifferentialGeometry.RicciFlow.LongTime.chainC2 Γf) P)) ∧
       a ≤ εSel.{u} Γ Γf :=
-  ⟨_, hTRs_accBound_pos P Γ Γf, le_rfl, (min_le_left _ _).trans (min_le_left _ _)⟩
+  ⟨_,
+    lt_min (lt_min (εSel_pos.{u} Γ Γf)
+        (Classical.choose_spec neckScaleLowerBound_and_tracedRegion_of_driver.{u}).1)
+      (lt_min DifferentialGeometry.RicciFlow.LongTime.εProf_pos.{u} (DifferentialGeometry.RicciFlow.LongTime.epsilon0_pos.{u} _ _ _ _)),
+    le_rfl, (min_le_left _ _).trans (min_le_left _ _)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
