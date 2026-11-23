@@ -20,42 +20,9 @@ noncomputable def piercingHeightMove {E : Type*} (g : E → ℝ) (a : ℝ)
 private theorem piercingHeightMove_eq_graphStraightening {E : Type*} (g : E → ℝ) (a : ℝ) :
     piercingHeightMove g a = graphStraightening g a := rfl
 
-private theorem piercingHeight_strictMono (s a : ℝ) : StrictMono (graphHeight s a) := by
-  intro t u htu
-  exact max_lt_max
-    (min_lt_min htu (max_lt_max (by linarith) (by linarith)))
-    (min_lt_min (by linarith)
-      (max_lt_max htu (min_lt_min (by linarith) (by linarith))))
-
-private theorem piercingHeight_eq_self (s : ℝ) {a t : ℝ} (ht : t ≤ -a ∨ a ≤ t) :
-    graphHeight s a t = t := by
-  have hL : min t (max ((t - a) / 2) (2 * t - a)) = t := by
-    apply min_eq_left
-    rcases ht with ht | ht
-    · exact (by linarith : t ≤ (t - a) / 2).trans (le_max_left _ _)
-    · exact (by linarith : t ≤ 2 * t - a).trans (le_max_right _ _)
-  have hU : max t (min (2 * t + a) ((t + a) / 2)) = t := by
-    apply max_eq_left
-    rcases ht with ht | ht
-    · exact (min_le_left _ _).trans (by linarith)
-    · exact (min_le_right _ _).trans (by linarith)
-  simp only [graphHeight, hL, hU, max_eq_left (min_le_right (t + s) t)]
-
-private theorem piercingHeight_zero {s a : ℝ} (ha : 0 ≤ a) (hs : |s| ≤ a / 2) :
-    graphHeight s a 0 = s := by
-  obtain ⟨hlo, hhi⟩ := abs_le.mp hs
-  have hL : min (0 : ℝ) (max ((0 - a) / 2) (2 * 0 - a)) = -a / 2 := by
-    rw [max_eq_left (by linarith), min_eq_right (by linarith)]
-    ring
-  have hU : max (0 : ℝ) (min (2 * 0 + a) ((0 + a) / 2)) = a / 2 := by
-    rw [min_eq_right (by linarith), max_eq_right (by linarith)]
-    ring
-  unfold graphHeight
-  rw [hL, hU, zero_add, min_eq_left hhi, max_eq_right (by linarith)]
-
 theorem piercingHeightMove_strictMono {E : Type*} (g : E → ℝ) (a : ℝ) (x : E) :
     StrictMono (fun t => (piercingHeightMove g a (x, t)).2) :=
-  piercingHeight_strictMono (g x) a
+  graphHeight_strictMono (g x) a
 
 theorem piercingHeightMove_injective {E : Type*} (g : E → ℝ) (a : ℝ) :
     Function.Injective (piercingHeightMove g a) := by
@@ -94,15 +61,6 @@ theorem isPiecewiseAffineOn_piercingHeightMove {E : Type*} [NormedAddCommGroup E
     IsPiecewiseAffineOn (piercingHeightMove g a) univ := by
   rw [piercingHeightMove_eq_graphStraightening]
   exact isPiecewiseAffineOn_graphStraightening hg a
-
-private theorem piercingHeight_continuous (s a : ℝ) : Continuous (graphHeight s a) := by
-  unfold graphHeight
-  fun_prop
-
-private theorem piercingHeight_image_Icc (s a l r : ℝ) (hlr : l ≤ r) :
-    graphHeight s a '' Icc l r = Icc (graphHeight s a l) (graphHeight s a r) :=
-  (piercingHeight_continuous s a).continuousOn.image_Icc_of_monotoneOn hlr
-    ((piercingHeight_strictMono s a).monotone.monotoneOn _)
 
 theorem piercingHeightMove_image_lower {E : Type*} {g : E → ℝ} {a : ℝ}
     (ha : 0 < a) (ha1 : a ≤ 1) {P : Set E} (hg : ∀ x ∈ P, |g x| ≤ a / 2) :
