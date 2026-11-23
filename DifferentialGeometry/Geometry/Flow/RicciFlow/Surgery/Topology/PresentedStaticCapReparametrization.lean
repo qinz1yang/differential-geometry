@@ -111,9 +111,6 @@ def PresentedStaticCap.ofReparametrizedCapping : PresentedStaticCap E fixed D m 
 @[simp] theorem PresentedStaticCap.ofReparametrizedCapping_inclusion :
     (PresentedStaticCap.ofReparametrizedCapping E b S K B a hboundary hK A hB inclusion hinc hmetric hattach hcap point hpoint hretained).inclusion = inclusion := rfl
 
-@[simp] theorem PresentedStaticCap.ofReparametrizedCapping_retained_point (x : neckRetainedCollar δ) :
-    ((PresentedStaticCap.ofReparametrizedCapping E b S K B a hboundary hK A hB inclusion hinc hmetric hattach hcap point hpoint hretained).retainedPoint x).val = point x := rfl
-
 end MetricCutCapEvent
 
 variable (H : ObservedHistory.{u}) (i : Fin H.eventCount)
@@ -155,8 +152,5 @@ def PresentedStaticCap.ofReparametrizedCapping : PresentedStaticCap H i fixed D 
 
 @[simp] theorem PresentedStaticCap.ofReparametrizedCapping_inclusion :
     (PresentedStaticCap.ofReparametrizedCapping H i b S K B a hboundary hK A hB inclusion hinc hmetric hattach hcap point hpoint hretained).inclusion = inclusion := rfl
-
-@[simp] theorem PresentedStaticCap.ofReparametrizedCapping_retained_point (x : neckRetainedCollar δ) :
-    ((PresentedStaticCap.ofReparametrizedCapping H i b S K B a hboundary hK A hB inclusion hinc hmetric hattach hcap point hpoint hretained).retainedPoint x).val = point x := rfl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
