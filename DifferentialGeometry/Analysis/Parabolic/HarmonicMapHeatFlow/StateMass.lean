@@ -20,26 +20,6 @@ namespace DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.Measure
 
-noncomputable local instance harmonicMapFlowRealDualNormedAddCommGroup
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedAddCommGroup (V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance harmonicMapFlowRealDualNormedSpace
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedSpace ℝ (V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
-noncomputable local instance harmonicMapFlowRealBilinearNormedAddCommGroup
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-noncomputable local instance harmonicMapFlowRealBilinearNormedSpace
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 theorem bilin_coer_near
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (B : V → V →L[ℝ] V →L[ℝ] ℝ) {c : ℝ} (hc : 0 < c)

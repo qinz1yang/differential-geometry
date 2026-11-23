@@ -36,28 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-local instance slotChartKernelNormedAddCommGroup (r s : ℕ) :
-    NormedAddCommGroup
-      (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance slotChartKernelNormedSpace (r s : ℕ) :
-    NormedSpace ℝ
-      (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance slotChartKernelEndNormedAddCommGroup (r s : ℕ) :
-    NormedAddCommGroup
-      ((Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) →L[ℝ]
-        (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E)) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance slotChartKernelEndNormedSpace (r s : ℕ) :
-    NormedSpace ℝ
-      ((Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E) →L[ℝ]
-        (Tensor0SModel r ℝ E →L[ℝ] Tensor0SModel s ℝ E)) :=
-  ContinuousLinearMap.toNormedSpace
-
 def slotInputConjCLM (g : SmoothRiemannianMetric I M) (r : ℕ) (α : M)
     (B : Π b' : M, TangentSpace I b') (k : Fin r) (b : M)
     (i : Fin r) : E →L[ℝ] E :=
