@@ -415,9 +415,6 @@ theorem isLocalDiffeomorph_cylMap :
 theorem injective_cylMap : Injective C.cylMap := fun q q' h =>
   Subtype.ext (C.tubeMap_injOn (abs_snd_lt_three_of_mem_bufferedCylinder_half q.2) (abs_snd_lt_three_of_mem_bufferedCylinder_half q'.2) h)
 
-theorem isOpenEmbedding_cylMap : Topology.IsOpenEmbedding C.cylMap :=
-  C.isLocalDiffeomorph_cylMap.isLocalHomeomorph.isOpenEmbedding_of_injective C.injective_cylMap
-
 def sphere (z : S2) : M := C.tubeMap (z, 0)
 
 variable [IsManifold (𝓡 3) ∞ M]
@@ -425,7 +422,7 @@ variable [IsManifold (𝓡 3) ∞ M]
 theorem isSmoothEmbedding_tube :
     Manifold.IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) (𝓡 3) ∞
       (originalTubularMap (by norm_num) (by norm_num) C.cylMap) :=
-  originalTubularMap_isSmoothEmbedding (𝓡 3) (by simp) _ _ _ C.isOpenEmbedding_cylMap
+  originalTubularMap_isSmoothEmbedding (𝓡 3) (by simp) _ _ _ (C.isLocalDiffeomorph_cylMap.isLocalHomeomorph.isOpenEmbedding_of_injective C.injective_cylMap)
     C.isLocalDiffeomorph_cylMap
 
 def sliceZero (z : S2) : bufferedCylinder (1 / 2) := ⟨(z, 0), by
