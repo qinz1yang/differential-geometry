@@ -52,29 +52,25 @@ local instance edgeDiskCharts : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 
 local instance edgeDiskSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   Handle.closedCellIsManifold 1
 
-abbrev EdgeHandle.E2 := EuclideanSpace ℝ (Fin 2)
-abbrev EdgeHandle.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev EdgeHandle.S3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
-
-def edgeHandleCoordinates : (EdgeHandle.E2 × ℝ) ≃L[ℝ] EdgeHandle.E3 :=
-  (ContinuousLinearEquiv.prodCongr (ContinuousLinearEquiv.refl ℝ EdgeHandle.E2)
+def edgeHandleCoordinates : ((EuclideanSpace ℝ (Fin 2)) × ℝ) ≃L[ℝ] (EuclideanSpace ℝ (Fin 3)) :=
+  (ContinuousLinearEquiv.prodCongr (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 2)))
     AddCircle.euclideanSpaceFinOneContinuousLinearEquivReal.symm).trans
       DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
 
-def edgeHandleNorth : EdgeHandle.S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
+def edgeHandleNorth : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := ⟨EuclideanSpace.single 0 1, by simp⟩
 
-def edgeHandleInclusion : ClosedCell 2 × Icc (0 : ℝ) 1 → EdgeHandle.E2 × ℝ :=
+def edgeHandleInclusion : ClosedCell 2 × Icc (0 : ℝ) 1 → (EuclideanSpace ℝ (Fin 2)) × ℝ :=
   Prod.map Subtype.val Subtype.val
 
 private theorem edgeHandleInclusion_smooth :
-    ContMDiff ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, EdgeHandle.E2 × ℝ) ∞ edgeHandleInclusion := by
+    ContMDiff ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, (EuclideanSpace ℝ (Fin 2)) × ℝ) ∞ edgeHandleInclusion := by
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   exact
     (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 1).contMDiff
       |>.prodMap (contMDiff_subtypeVal_Icc (x := (0 : ℝ)) (y := 1) (n := ∞))
 
 private theorem edgeHandleInclusion_bijective (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
-    Bijective (mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, EdgeHandle.E2 × ℝ)
+    Bijective (mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) 𝓘(ℝ, (EuclideanSpace ℝ (Fin 2)) × ℝ)
       edgeHandleInclusion p) := by
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   have hi :=
@@ -84,7 +80,7 @@ private theorem edgeHandleInclusion_bijective (p : ClosedCell 2 × Icc (0 : ℝ)
     ((𝓡∂ 2).prod (𝓡∂ 1)) ((𝓡 2).prod 𝓘(ℝ, ℝ)) edgeHandleInclusion p
     (hi.isImmersion.isImmersionAt p) (by simp)
 
-def edgeHandleEuclidean : ClosedCell 2 × Icc (0 : ℝ) 1 → EdgeHandle.E3 :=
+def edgeHandleEuclidean : ClosedCell 2 × Icc (0 : ℝ) 1 → (EuclideanSpace ℝ (Fin 3)) :=
   edgeHandleCoordinates ∘ edgeHandleInclusion
 
 private theorem edgeHandleEuclidean_smooth :
@@ -100,7 +96,7 @@ private theorem edgeHandleEuclidean_bijective (p : ClosedCell 2 × Icc (0 : ℝ)
   exact (edgeHandleCoordinates.toDiffeomorph.mfderivToContinuousLinearEquiv
     (by simp) (edgeHandleInclusion p)).bijective.comp (edgeHandleInclusion_bijective p)
 
-def edgeHandleSphere : ClosedCell 2 × Icc (0 : ℝ) 1 → EdgeHandle.S3 :=
+def edgeHandleSphere : ClosedCell 2 × Icc (0 : ℝ) 1 → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :=
   (stereographic' 3 edgeHandleNorth).symm ∘ edgeHandleEuclidean
 
 theorem edgeHandleSphere_smooth :
@@ -132,7 +128,7 @@ def standardEdgeHandle : EdgeHandle (NoCuts.carrier standardThreeSphereLift.{u})
       (standardThreeSphereLiftDiffeomorph.{u}.contMDiff.mdifferentiableAt (by simp))
       (edgeHandleSphere_smooth.mdifferentiableAt (by simp))]
     change Bijective ((mfderiv (𝓡 3) (𝓡 3)
-      (ULift.up : EdgeHandle.S3 → ULift.{u} EdgeHandle.S3) (edgeHandleSphere p)).comp
+      (ULift.up : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) → ULift.{u} (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) (edgeHandleSphere p)).comp
         (mfderiv ((𝓡∂ 2).prod (𝓡∂ 1)) (𝓡 3) edgeHandleSphere p))
     rw [mfderiv_ulift_up]
     exact edgeHandleSphere_bijective p
