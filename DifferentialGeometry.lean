@@ -13776,7 +13776,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonneg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarNonnegativeSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarSameSlabBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarScaleSeparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarTimeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarToCanonical
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarWindowMonotonicity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparation
