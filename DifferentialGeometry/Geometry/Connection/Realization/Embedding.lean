@@ -142,35 +142,6 @@ private theorem mfderiv_extChartAt_ne_zero
   apply hinv.injective
   rw [h, map_zero]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-private theorem mvfderiv_continuousLinearMap_self
-    (L : E →L[ℝ] ℝ) (x : E) (v : TangentSpace 𝓘(ℝ, E) x) :
-    mvfderiv (I := 𝓘(ℝ, E)) L x v =
-      L (tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) x v) := by
-  rw [L.mdifferentiableAt.mvfderiv]
-  rw [writtenInExtChartAt_model_space, modelWithCornersSelf_coe,
-    Set.range_id, fderivWithin_univ]
-  rw [L.fderiv]
-  rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-    [IsManifold I ∞ M] in
-private theorem mvfderiv_eq_chartFDeriv
-    (h : M → ℝ) (x : M) (hh : MDifferentiableAt I 𝓘(ℝ, ℝ) h x) :
-    mvfderiv (I := I) h x =
-      (fderivWithin ℝ (h ∘ (extChartAt I x).symm) (Set.range I)
-        (extChartAt I x x)).comp
-          (tangentSpaceModelContinuousLinearEquiv (I := I) x).toContinuousLinearMap := by
-  ext v
-  rw [hh.mvfderiv]
-  rw [show writtenInExtChartAt I 𝓘(ℝ, ℝ) x h =
-      h ∘ (extChartAt I x).symm from by
-    unfold writtenInExtChartAt
-    rw [extChartAt_model_space_eq_id]
-    rfl]
-  rfl
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem mfderiv_extChartAt_inverse_model
     (x : M) (z : E) :
@@ -204,16 +175,6 @@ private theorem mfderiv_extChartAt_inverse_model
       rw [hright]
       exact (tangentSpaceModelContinuousLinearEquiv
         (I := 𝓘(ℝ, E)) (extChartAt I x x)).apply_symm_apply z
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem mfderivWithin_extChartAt_symm_inverse_model
-    (x : M) (v : TangentSpace I x) :
-    tangentSpaceModelContinuousLinearEquiv (I := 𝓘(ℝ, E)) (extChartAt I x x)
-        ((mfderivWithin 𝓘(ℝ, E) I (extChartAt I x).symm (Set.range I)
-          (extChartAt I x x)).inverse v) =
-      tangentSpaceModelContinuousLinearEquiv (I := I) x v := by
-  rw [mfderivWithin_extChartAt_symm_inverse_apply]
-  rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem mlieBracket_model
