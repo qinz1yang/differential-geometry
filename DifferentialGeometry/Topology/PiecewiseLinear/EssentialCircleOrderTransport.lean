@@ -5,7 +5,7 @@ public import Mathlib.GroupTheory.PushoutI
 public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
-public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrder
+public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleAdjacency
 
 @[expose] public section
 
