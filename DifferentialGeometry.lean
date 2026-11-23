@@ -3590,7 +3590,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicPersiste
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Quasilinear.Flux
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.VectorNorm
-public import DifferentialGeometry.Analysis.Parabolic.ExteriorSelfAdjointEvolution
 public import DifferentialGeometry.Analysis.Parabolic.Galerkin.Energy
 public import DifferentialGeometry.Analysis.Parabolic.Galerkin.ProjectedFixedPoint
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
@@ -3984,7 +3983,6 @@ public import DifferentialGeometry.Analysis.Parabolic.ScalarHeat.WeakPotential
 public import DifferentialGeometry.Analysis.Parabolic.Scaling.ParabolicNormalization
 public import DifferentialGeometry.Analysis.Parabolic.Scaling.ScaledSpeed
 public import DifferentialGeometry.Analysis.Parabolic.SecondOrderWeakRegularity
-public import DifferentialGeometry.Analysis.Parabolic.SelfAdjointEvolution
 public import DifferentialGeometry.Analysis.Parabolic.Semigroup.Transport
 public import DifferentialGeometry.Analysis.Parabolic.Semilinear
 public import DifferentialGeometry.Analysis.Parabolic.SlotContraction
