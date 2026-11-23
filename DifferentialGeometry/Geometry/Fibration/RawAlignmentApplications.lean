@@ -9,9 +9,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Bundle Manifold Filter
-open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open Metric
+open scoped ContDiff Manifold
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
