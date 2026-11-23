@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
+public import Mathlib.Analysis.Calculus.Deriv.Add
 
 @[expose] public section
 
