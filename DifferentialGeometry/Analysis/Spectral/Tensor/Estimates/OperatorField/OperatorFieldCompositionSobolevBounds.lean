@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
-public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct.Defs
 public import DifferentialGeometry.Analysis.Sobolev.OperatorField.Composition
 import all DifferentialGeometry.Analysis.Sobolev.OperatorField.Composition
 

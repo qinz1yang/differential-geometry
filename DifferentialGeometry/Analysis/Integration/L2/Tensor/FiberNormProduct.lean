@@ -2,6 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct.Defs
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 
@@ -47,12 +48,6 @@ private theorem l2_sq_eq_fiber_int
   rw [hfun]
   exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq
     (I := I) (M := M) g r s _
-
-noncomputable def fiberLpFun
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) : M → ℝ := fun x =>
-  Real.sqrt
-    (riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in

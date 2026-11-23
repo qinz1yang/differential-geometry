@@ -2460,6 +2460,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNorm
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormBounds
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormIdentity
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct
+public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiberNormProduct.Defs
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductHolder
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InnerSectionSmoothness
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricSlotCoefficient
