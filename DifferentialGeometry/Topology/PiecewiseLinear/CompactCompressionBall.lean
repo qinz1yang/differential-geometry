@@ -293,7 +293,7 @@ theorem compactFaceBallInvariants_update_of_overlap
     (h6 : ∀ (e : CompactEdgeIndex K K'), ∀ y ∈ Fb ∩ tgtEBd e,
       PiecewiseLinear.HasPLCurveCrossingOnAt (frontier (⋃ w, tgtV w)) (Fb ∩ frontier (⋃ w, tgtV w))
         (tgtEBd e) y)
-    (h7 : CarriesIntegralFirstHomologyOnto (Fb ∩ frontier (compactFaceTorus tgtV s))
+    (h7 : CarriesFirstHomologyOnto (Fb ∩ frontier (compactFaceTorus tgtV s))
       (compactFaceTorus tgtV s))
     (h8 : (Fb ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e).Finite)
     (h9 : ((fun y => connectedComponentIn (Fb ∩ frontier (⋃ w, tgtV w)) y) ''
@@ -458,7 +458,7 @@ theorem exists_compactCompression_of_ball
       fblBd s ∩ frontier (compactFaceTorus tgtV s) ∩ Sel)
     (hSel : IsClosed Sel) {y₀ : E3} (hy₀ : y₀ ∈ fblBd s ∩ frontier (⋃ w, tgtV w))
     (hy₀S : y₀ ∉ Sel)
-    (h7 : CarriesIntegralFirstHomologyOnto
+    (h7 : CarriesFirstHomologyOnto
       (frontier G ∩ frontier (compactFaceTorus tgtV s))
       (compactFaceTorus tgtV s)) :
     ∃ fbl' fblBd' : CompactSimplexIndex K 3 → Set E3,

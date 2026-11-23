@@ -433,8 +433,7 @@ private theorem compact_compression_of_shell_fill
       · exact absurd (hAΘ x (Or.inr hxA) hxΘ) hxJ
     · rintro ⟨hxPΘ, hxB⟩
       exact ⟨hxPΘ, fun hxJ => Set.disjoint_left.mp hBoutJ hxB hxJ⟩
-  have h7 : CarriesIntegralFirstHomologyOnto (frontier Wc ∩ Θ) T := by
-    change CarriesFirstHomologyOnto (frontier Wc ∩ Θ) T
+  have h7 : CarriesFirstHomologyOnto (frontier Wc ∩ Θ) T := by
     rw [hWΘ]
     exact hcarry
   exact exists_compactCompression_of_ball hinv s hfO₀ hSgO₀ hW hWO₀
@@ -889,8 +888,7 @@ private theorem compact_compression_of_shell_tube
       · exact hEu.subset (Or.inr (hEoutB.symm.subset (Or.inl hxB)))
     · rintro ⟨⟨-, hxΘ⟩, hxB⟩
       exact ⟨hxB, hxΘ⟩
-  have h7 : CarriesIntegralFirstHomologyOnto (frontier G ∩ Θ) T := by
-    change CarriesFirstHomologyOnto (frontier G ∩ Θ) T
+  have h7 : CarriesFirstHomologyOnto (frontier G ∩ Θ) T := by
     rw [hGΘ, hBΘ]
     exact hcarry
   have hrimG : h '' compactSimplexRim s.1 ⊆ interior G := by

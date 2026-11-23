@@ -121,7 +121,7 @@ theorem exists_compactBigonSlide_of_model_move
       (Filter.Eventually.of_forall (fun _ => Iff.rfl))
     filter_upwards [hL.isClosed.isOpen_compl.mem_nhds hyL] with x hx
     exact and_congr (hmemBd x hx).symm Iff.rfl
-  have h7 : CarriesIntegralFirstHomologyOnto
+  have h7 : CarriesFirstHomologyOnto
       ((Φ '' fblBd s) ∩ frontier (compactFaceTorus tgtV s))
       (compactFaceTorus tgtV s) := by
     have hcarry : CarriesFirstHomologyOnto

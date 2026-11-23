@@ -48,7 +48,7 @@ theorem compactTraceHomology
     {B BBd : Set (EuclideanSpace ℝ (Fin 3))}
     (hB : IsPLCellOn 3 B BBd) (hrim : h '' compactSimplexRim s.1 ⊆ interior B)
     (hBenv : B ⊆ env s) :
-    CarriesIntegralFirstHomologyOnto
+    CarriesFirstHomologyOnto
       (BBd ∩ frontier (compactFaceTorus (compactVertexBallImage src f₁) s))
       (compactFaceTorus (compactVertexBallImage src f₁) s) := by
   obtain ⟨-, -, -, -, -, -, -, -, hnest, -, -⟩ := hgraph

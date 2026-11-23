@@ -277,7 +277,7 @@ def CompactFaceBallInvariants
     ∀ y ∈ fblBd s ∩ tgtEBd e,
       HasPLCurveCrossingOnAt (frontier (⋃ w, tgtV w))
         (fblBd s ∩ frontier (⋃ w, tgtV w)) (tgtEBd e) y) ∧
-  (∀ s, CarriesIntegralFirstHomologyOnto
+  (∀ s, CarriesFirstHomologyOnto
     (fblBd s ∩ frontier (compactFaceTorus tgtV s)) (compactFaceTorus tgtV s)) ∧
   (∀ s, (fblBd s ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e).Finite) ∧
   (∀ s, (compactTraceComponents tgtV fblBd s).Finite) ∧

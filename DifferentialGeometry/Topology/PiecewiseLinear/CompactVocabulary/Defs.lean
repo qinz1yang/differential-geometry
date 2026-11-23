@@ -315,13 +315,8 @@ section FirstHomology
 
 variable {Y : Type} [TopologicalSpace Y]
 
-def CarriesIntegralFirstHomologyOnto (J T : Set Y) : Prop :=
-  J ⊆ T ∧ ∀ hJT : J ⊆ T,
-    Function.Surjective
-      (integralSingularHomologyMap 1 (⟨inclusion hJT, continuous_inclusion hJT⟩ : C(J, T)))
-
 theorem carriesIntegralFirstHomologyOnto_self (T : Set Y) :
-    CarriesIntegralFirstHomologyOnto T T := by
+    CarriesFirstHomologyOnto T T := by
   refine ⟨Subset.rfl, fun hJT => ?_⟩
   have hid : (⟨inclusion hJT, continuous_inclusion hJT⟩ : C(T, T)) = ContinuousMap.id T :=
     ContinuousMap.ext fun _ => rfl
@@ -518,7 +513,7 @@ structure CompactFaceBallInvariantsData
     ∀ y ∈ fblBd s ∩ tgtEBd e,
       HasPLCurveCrossingOnAt (frontier (⋃ w, tgtV w))
         (fblBd s ∩ frontier (⋃ w, tgtV w)) (tgtEBd e) y)
-  traceCarrying : (∀ s, CarriesIntegralFirstHomologyOnto
+  traceCarrying : (∀ s, CarriesFirstHomologyOnto
     (fblBd s ∩ frontier (compactFaceTorus tgtV s)) (compactFaceTorus tgtV s))
   edgeCrossingsFinite : (∀ s, (fblBd s ∩ ⋃ e : CompactEdgeIndex K K', tgtEBd e).Finite)
   traceComponentsFinite : (∀ s, (compactTraceComponents tgtV fblBd s).Finite)

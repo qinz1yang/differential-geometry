@@ -159,7 +159,7 @@ theorem exists_compactCompression_of_subset
   have hZS : CarriesFirstHomologyOnto (id '' (frontier (fbl s) ∩ Θ)) T := by
     rw [image_id, ← hPfr]
     exact hf7 s
-  have h7 : CarriesIntegralFirstHomologyOnto (frontier G ∩ Θ) T := by
+  have h7 : CarriesFirstHomologyOnto (frontier G ∩ Θ) T := by
     have hc := hΘtor.carriesFirstHomologyOnto_image_inter_of_isClopen hCs hCsd hCseq
       inter_subset_right hGc hOc hZGO hfrZ continuousOn_id (fun _ _ _ _ he => he)
       (by rw [image_id]; exact hTcl.frontier_subset) hZS (by simpa only [image_id] using hWS)
