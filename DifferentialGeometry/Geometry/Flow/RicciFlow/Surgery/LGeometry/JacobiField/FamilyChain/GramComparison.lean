@@ -38,12 +38,6 @@ private theorem inner_smul_left_real {N : Type*} [TopologicalSpace N] [ChartedSp
   rw [map_smul]
   rfl
 
-private theorem inner_smul_right_real {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
-    [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) (x : N) (c : ℝ)
-    (a b : TangentSpace ThreeModel x) : g.inner x a (c • b) = c * g.inner x a b := by
-  rw [map_smul]
-  rfl
-
 private theorem lGramDeriv_eq_of_eq {X : Type*} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] {D : RealTimeInterval}
     (S : SolutionOn (I := ThreeModel) (M := X) D) (T : ℝ) {ι : Type*} (γ : ℝ → X)

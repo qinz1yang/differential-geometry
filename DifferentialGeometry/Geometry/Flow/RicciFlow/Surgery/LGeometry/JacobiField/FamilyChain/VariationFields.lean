@@ -139,14 +139,6 @@ theorem isLRegularizedJacobi_jacobiField (i : Fin (Module.finrank ℝ ThreeSpace
   rw [hone r hr, one_smul]
   rfl
 
-private theorem bump_zero (hn : 0 < ch.n) : ch.bump 0 0 = 1 := by
-  obtain ⟨δ, hδ, -, hone, -, -⟩ := ch.bump_spec hn
-  refine hone 0 ⟨?_, ?_⟩
-  · rw [ch.c_zero]; linarith
-  · have := ch.lt 0 hn
-    rw [ch.c_zero] at this
-    linarith
-
 theorem jacobiField_zero (hn : 0 < ch.n) (i : Fin (Module.finrank ℝ ThreeSpace)) :
     ch.jacobiField i 0 0 = 0 := by
   obtain ⟨x, L, -, hbase⟩ := ch.base
