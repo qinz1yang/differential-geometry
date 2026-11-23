@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskPrism
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
 
 @[expose] public section

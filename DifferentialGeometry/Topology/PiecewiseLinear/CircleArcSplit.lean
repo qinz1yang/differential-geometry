@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
+public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
 
 @[expose] public section
 

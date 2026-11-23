@@ -24790,7 +24790,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusReversal
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationInwardPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationOfOpen
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallSphere
