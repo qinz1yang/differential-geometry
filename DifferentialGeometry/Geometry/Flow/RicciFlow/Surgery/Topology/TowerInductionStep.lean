@@ -11,8 +11,8 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Manifold Set
-open scoped Manifold ContDiff Topology
+open Set
+open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 

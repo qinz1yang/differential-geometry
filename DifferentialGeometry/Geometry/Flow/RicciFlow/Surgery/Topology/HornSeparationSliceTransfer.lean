@@ -22,7 +22,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 universe u
 
-open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 variable {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
 
@@ -166,7 +165,6 @@ open DifferentialGeometry.Topology.SphereSeparation
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation (horn_sides_of_complementPair)
 
 theorem exists_deep_horn_centralSphere_side_points :
     ∃ eta : ℝ, 0 < eta ∧
