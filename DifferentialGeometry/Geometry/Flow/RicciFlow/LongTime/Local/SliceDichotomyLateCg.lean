@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyLate
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

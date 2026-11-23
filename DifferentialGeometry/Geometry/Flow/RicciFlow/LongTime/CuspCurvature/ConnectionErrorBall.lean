@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.BallPullback
 public import DifferentialGeometry.Geometry.Connection.Convergence.MetricError
-import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
 @[expose] public section
 

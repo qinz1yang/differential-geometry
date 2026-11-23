@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.MetricComparison
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 
