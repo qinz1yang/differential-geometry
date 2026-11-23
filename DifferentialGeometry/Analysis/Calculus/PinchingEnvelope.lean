@@ -49,18 +49,13 @@ private theorem nonempty_pinchingQuotient (psi : Real → Real) (s : Real) :
     ((fun v : Real => psi v / v) '' Set.Ici (max s 1)).Nonempty :=
   ⟨psi (max s 1) / max s 1, Set.mem_image_of_mem _ (le_refl (max s 1))⟩
 
-private theorem quotient_le_pinchingTailSlope {psi : Real → Real} (hmono : Monotone psi)
-    (hnonneg : ∀ s : Real, 0 ≤ psi s)
-    (hlim : Tendsto (fun s : Real => psi s / s) atTop (nhds 0)) {s v : Real}
-    (hv : max s 1 ≤ v) :
-    psi v / v ≤ pinchingTailSlope psi s :=
-  le_csSup (bddAbove_pinchingQuotient hmono hnonneg hlim s) ⟨v, hv, rfl⟩
-
 private theorem pinchingTailSlope_nonneg {psi : Real → Real} (hmono : Monotone psi)
     (hnonneg : ∀ s : Real, 0 ≤ psi s)
     (hlim : Tendsto (fun s : Real => psi s / s) atTop (nhds 0)) (s : Real) :
     0 ≤ pinchingTailSlope psi s := by
-  have h := quotient_le_pinchingTailSlope hmono hnonneg hlim (s := s) (le_refl (max s 1))
+  have h : psi (max s 1) / max s 1 ≤ pinchingTailSlope psi s :=
+    le_csSup (bddAbove_pinchingQuotient hmono hnonneg hlim s)
+      ⟨max s 1, le_refl (max s 1), rfl⟩
   have h0 : 0 ≤ psi (max s 1) / max s 1 :=
     div_nonneg (hnonneg _) (le_trans zero_le_one (le_max_right s 1))
   linarith
@@ -119,7 +114,8 @@ private theorem pinchingEnvelope_monotone {psi : Real → Real} (hmono : Monoton
   have hab : max s1 1 ≤ max s2 1 := max_le_max h12 (le_refl 1)
   have hT2 := pinchingTailSlope_nonneg hmono hnonneg hlim s2
   have hqb : psi (max s2 1) / max s2 1 ≤ pinchingTailSlope psi s2 :=
-    quotient_le_pinchingTailSlope hmono hnonneg hlim (le_refl (max s2 1))
+    le_csSup (bddAbove_pinchingQuotient hmono hnonneg hlim s2)
+      ⟨max s2 1, le_refl (max s2 1), rfl⟩
   have hkey : pinchingTailSlope psi s1 ≤
       max s2 1 * pinchingTailSlope psi s2 / max s1 1 := by
     refine csSup_le (nonempty_pinchingQuotient psi s1) ?_
@@ -131,7 +127,7 @@ private theorem pinchingEnvelope_monotone {psi : Real → Real} (hmono : Monoton
     have hav : max s1 1 ≤ v := hv
     rcases le_total (max s2 1) v with h | h
     · have hqv : psi v / v ≤ pinchingTailSlope psi s2 :=
-        quotient_le_pinchingTailSlope hmono hnonneg hlim h
+        le_csSup (bddAbove_pinchingQuotient hmono hnonneg hlim s2) ⟨v, h, rfl⟩
       nlinarith
     · have hcancel : psi v / v * v = psi v := div_mul_cancel₀ _ (ne_of_gt hvpos)
       have hmono' : psi v ≤ psi (max s2 1) := hmono h
@@ -149,7 +145,8 @@ private theorem le_pinchingEnvelope {psi : Real → Real} (hmono : Monotone psi)
   rcases le_total s 1 with h | h
   · have hmax : max s 1 = 1 := max_eq_right h
     have hq : psi 1 / 1 ≤ pinchingTailSlope psi s :=
-      quotient_le_pinchingTailSlope hmono hnonneg hlim (by rw [hmax])
+      le_csSup (bddAbove_pinchingQuotient hmono hnonneg hlim s)
+        ⟨1, by simp [hmax], rfl⟩
     rw [div_one] at hq
     have hps : psi s ≤ psi 1 := hmono h
     unfold pinchingEnvelope
@@ -158,7 +155,8 @@ private theorem le_pinchingEnvelope {psi : Real → Real} (hmono : Monotone psi)
   · have hmax : max s 1 = s := max_eq_left h
     have hspos : (0 : Real) < s := lt_of_lt_of_le zero_lt_one h
     have hq : psi s / s ≤ pinchingTailSlope psi s :=
-      quotient_le_pinchingTailSlope hmono hnonneg hlim (by rw [hmax])
+      le_csSup (bddAbove_pinchingQuotient hmono hnonneg hlim s)
+        ⟨s, by simp [hmax], rfl⟩
     have hcancel : psi s / s * s = psi s := div_mul_cancel₀ _ (ne_of_gt hspos)
     unfold pinchingEnvelope
     rw [hmax]

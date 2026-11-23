@@ -107,13 +107,6 @@ noncomputable def variationOn (u : E → ℝ) (W : Set E) : ℝ≥0∞ :=
     (_ : compactlySupportedSupNorm g ≤ 1),
     ENNReal.ofReal (∫ x in W, u x * euclideanDivergence (g : E → E) x ∂volume)
 
-theorem ofReal_integral_le_variationOn (u : E → ℝ) (W : Set E)
-    (g : C_c(E, E)) (hg : IsLipschitzTestField g) (hs : tsupport g ⊆ W)
-    (hn : compactlySupportedSupNorm g ≤ 1) :
-    ENNReal.ofReal (∫ x in W, u x * euclideanDivergence (g : E → E) x ∂volume) ≤
-      variationOn u W :=
-  le_iSup_of_le g <| le_iSup_of_le hg <| le_iSup_of_le hs <| le_iSup_of_le hn le_rfl
-
 @[simp] theorem variationOn_zero (W : Set E) :
     variationOn (fun _ : E ↦ 0) W = 0 := by
   simp [variationOn]
@@ -160,7 +153,8 @@ theorem variationOn_le_liminf_of_L1 {ι : Type*} {l : Filter ι} [NeBot l]
   have hpair' := ENNReal.continuous_ofReal.tendsto _ |>.comp hpair
   rw [← hpair'.liminf_eq]
   exact liminf_le_liminf <| Eventually.of_forall fun i ↦
-    ofReal_integral_le_variationOn (v i) W g ⟨K, hK⟩ hs hn
+    le_iSup_of_le g <| le_iSup_of_le ⟨K, hK⟩ <| le_iSup_of_le hs <|
+      le_iSup_of_le hn le_rfl
 
 def TendstoLocallyInL1 {ι : Type*} (v : ι → E → ℝ) (u : E → ℝ)
     (U : Set E) (l : Filter ι) : Prop :=

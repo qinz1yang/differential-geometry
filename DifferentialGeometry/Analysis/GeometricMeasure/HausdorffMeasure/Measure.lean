@@ -58,10 +58,6 @@ noncomputable def hausdorffContent
 noncomputable def setEDist (A B : Set X) : ℝ≥0∞ :=
   ⨅ x : A, ⨅ y : B, edist (x : X) (y : X)
 
-theorem setEDist_le_edist {A B : Set X} {x y : X} (hx : x ∈ A) (hy : y ∈ B) :
-    setEDist A B ≤ edist x y :=
-  iInf_le_of_le ⟨x, hx⟩ <| iInf_le_of_le ⟨y, hy⟩ le_rfl
-
 @[simp] theorem hausdorffContent_empty (m : ℝ) (hm : 0 ≤ m) (δ : ℝ≥0∞) :
     hausdorffContent (X := X) m hm δ ∅ = 0 :=
   (hausdorffContentOuter (X := X) m hm δ).empty
@@ -116,7 +112,8 @@ theorem hausdorffContent_union_of_le_setEDist
     intro hC
     rcases hAC with ⟨x, hxA, hxC⟩
     rcases hBC with ⟨y, hyB, hyC⟩
-    exact (hδ.trans <| (setEDist_le_edist hxA hyB).trans <|
+    exact (hδ.trans <| (show setEDist A B ≤ edist x y from
+      iInf_le_of_le ⟨x, hxA⟩ <| iInf_le_of_le ⟨y, hyB⟩ le_rfl).trans <|
       Metric.edist_le_ediam_of_mem hxC hyC).not_gt hC
 
 theorem hausdorffContent_lt_top_of_totallyBounded

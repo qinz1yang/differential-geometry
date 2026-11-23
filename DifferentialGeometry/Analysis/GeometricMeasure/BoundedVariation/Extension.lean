@@ -343,7 +343,8 @@ private theorem ofReal_integral_le_variationOn_of_lipschitz
   have hg : IsLipschitzTestField g := ⟨K, hG⟩
   have hn : compactlySupportedSupNorm g ≤ 1 :=
     csSup_le (range_nonempty _) (by rintro _ ⟨x, rfl⟩; exact hnorm x)
-  exact ofReal_integral_le_variationOn v W g hg hsupp hn
+  exact le_iSup_of_le g <| le_iSup_of_le hg <| le_iSup_of_le hsupp <|
+    le_iSup_of_le hn le_rfl
 
 theorem variationOn_eq_zero_of_ae_eq_zero
     {n : ℕ} {A : Set (EuclideanSpace ℝ (Fin n))} {u : EuclideanSpace ℝ (Fin n) → ℝ}
@@ -376,7 +377,9 @@ theorem variationOn_mono
               euclideanDivergence (g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) x) := by
         rw [setIntegral_eq_integral_of_forall_compl_eq_zero (hvan W hs),
           setIntegral_eq_integral_of_forall_compl_eq_zero (hvan O hO)]
-    _ ≤ variationOn u O := ofReal_integral_le_variationOn u O g hg hO hn
+    _ ≤ variationOn u O :=
+      le_iSup_of_le g <| le_iSup_of_le hg <| le_iSup_of_le hO <|
+        le_iSup_of_le hn le_rfl
 
 private theorem exists_kernel_smoothed_abs_approx
     (n : ℕ) {σ : ℝ} (hσ : 0 < σ) :
@@ -570,7 +573,8 @@ private theorem integral_mollifier_mul_divergence_le_variationOn
   have hnorm : compactlySupportedSupNorm Gc ≤ 1 :=
     csSup_le (range_nonempty _) (by rintro _ ⟨x, rfl⟩; exact hGle x)
   rw [hint]
-  exact ofReal_integral_le_variationOn u W Gc hLip hsupp hnorm
+  exact le_iSup_of_le Gc <| le_iSup_of_le hLip <| le_iSup_of_le hsupp <|
+    le_iSup_of_le hnorm le_rfl
 
 private theorem exists_contDiff_grad_approx
     {n : ℕ} {w : EuclideanSpace ℝ (Fin n) → ℝ} (hw : ContDiff ℝ 2 w) :

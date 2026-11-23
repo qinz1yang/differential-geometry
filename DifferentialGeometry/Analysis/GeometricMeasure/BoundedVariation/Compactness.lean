@@ -76,7 +76,11 @@ theorem integral_mul_euclideanDivergence_le_of_variationOn_le
     have h1 : (∫ x in W,
         u x * euclideanDivergence (h : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) x) ≤ c :=
       (ENNReal.ofReal_le_ofReal_iff hc).mp
-        ((ofReal_integral_le_variationOn u W h hC1.isLipschitzTestField hsupp' hnorm).trans hvar)
+        ((show ENNReal.ofReal (∫ x in W,
+            u x * euclideanDivergence (h : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) x) ≤
+            variationOn u W from
+          le_iSup_of_le h <| le_iSup_of_le hC1.isLipschitzTestField <|
+            le_iSup_of_le hsupp' <| le_iSup_of_le hnorm le_rfl).trans hvar)
     have h2 : (∫ x in W,
         u x * euclideanDivergence (h : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) x) =
         s⁻¹ * ∫ x in W,
