@@ -13,11 +13,9 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology
 
-abbrev ProjectiveSphereSpace := EuclideanSpace ℝ (Fin 4)
-private abbrev ProjectiveSphereThree := Metric.sphere (0 : ProjectiveSphereSpace) 1
 
 noncomputable def antipodalIsometry :
-    ProjectiveSphereSpace ≃ₗᵢ[ℝ] ProjectiveSphereSpace :=
+    (EuclideanSpace ℝ (Fin 4)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 4)) :=
   LinearIsometryEquiv.neg ℝ
 
 private theorem antipodalIsometry_mul_self : antipodalIsometry * antipodalIsometry = 1 := by
@@ -28,18 +26,18 @@ private theorem antipodalIsometry_inv : antipodalIsometry⁻¹ = antipodalIsomet
   rw [inv_eq_iff_mul_eq_one]
   exact antipodalIsometry_mul_self
 
-private theorem antipodalIsometry_fixed_point_free (x : ProjectiveSphereThree) :
+private theorem antipodalIsometry_fixed_point_free (x : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)) :
     DifferentialGeometry.Geometry.sphereDiffeo (n := 3) antipodalIsometry x ≠ x := by
   intro h
-  have hx : -(x : ProjectiveSphereSpace) = (x : ProjectiveSphereSpace) := by
-    have hval := congrArg (fun z : ProjectiveSphereThree => (z : ProjectiveSphereSpace)) h
+  have hx : -(x : (EuclideanSpace ℝ (Fin 4))) = (x : (EuclideanSpace ℝ (Fin 4))) := by
+    have hval := congrArg (fun z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) => (z : (EuclideanSpace ℝ (Fin 4)))) h
     simpa [antipodalIsometry, LinearIsometryEquiv.coe_neg] using hval
   exact ne_neg_of_mem_unit_sphere ℝ x (Subtype.ext hx.symm)
 
 private theorem antipodalIsometry_ne_one : antipodalIsometry ≠ 1 := by
   intro h
   have hx := antipodalIsometry_fixed_point_free
-    (⟨EuclideanSpace.single 0 1, by simp⟩ : ProjectiveSphereThree)
+    (⟨EuclideanSpace.single 0 1, by simp⟩ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
   rw [h] at hx
   exact hx (Subtype.ext (by simp))
 
@@ -62,9 +60,9 @@ noncomputable def antipodal : SphericalSpaceFormGroup where
         · exact Or.inl inv_one
         · exact Or.inr antipodalIsometry_inv }
   finite := by
-    have hfin : ({g : ProjectiveSphereSpace ≃ₗᵢ[ℝ] ProjectiveSphereSpace |
+    have hfin : ({g : (EuclideanSpace ℝ (Fin 4)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 4)) |
         g = 1 ∨ g = antipodalIsometry} : Set _).Finite := by
-      rw [show {g : ProjectiveSphereSpace ≃ₗᵢ[ℝ] ProjectiveSphereSpace |
+      rw [show {g : (EuclideanSpace ℝ (Fin 4)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 4)) |
           g = 1 ∨ g = antipodalIsometry} = insert antipodalIsometry {1} by
         ext g
         simp [or_comm]]
@@ -76,7 +74,7 @@ noncomputable def antipodal : SphericalSpaceFormGroup where
     · rw [h]
       exact DifferentialGeometry.Geometry.sphereDiffeo_preservesOrientation_of_det_eq_one _
         (by
-          change LinearMap.det (1 : ProjectiveSphereSpace →ₗ[ℝ] ProjectiveSphereSpace) = 1
+          change LinearMap.det (1 : (EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 4))) = 1
           exact LinearMap.det_id)
     · rw [h]
       exact DifferentialGeometry.Geometry.sphereDiffeo_preservesOrientation_of_fixed_point_free _
