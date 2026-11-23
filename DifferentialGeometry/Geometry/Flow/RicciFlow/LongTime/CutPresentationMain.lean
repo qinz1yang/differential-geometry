@@ -267,11 +267,8 @@ theorem reconMap_surjective : Surjective (reconMap F) := by
   obtain ⟨x, hx⟩ := rmapK_surjective F y
   exact ⟨(cutPairing F).quotientMap x, hx⟩
 
-theorem continuous_reconMap : Continuous (reconMap F) :=
-  Continuous.quotient_lift (contMDiff_rmapK F).continuous _
-
 def cutRecon : (cutPairing F).QuotientSpace ≃ₜ M.Carrier :=
-  (continuous_reconMap F).homeoOfEquivCompactToT2
+  (Continuous.quotient_lift (contMDiff_rmapK F).continuous _).homeoOfEquivCompactToT2
     (f := Equiv.ofBijective (reconMap F) ⟨reconMap_injective F, reconMap_surjective F⟩)
 
 theorem cutRecon_mk (x : (cutCarrier F).Carrier) :
