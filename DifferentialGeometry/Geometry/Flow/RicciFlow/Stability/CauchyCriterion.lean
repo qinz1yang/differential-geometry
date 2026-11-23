@@ -634,7 +634,7 @@ theorem exists_localStability_input_witness :
               localStabilityConclusion L v hv γ ℓ := by
   refine ⟨1 / 2, 1, by norm_num, by norm_num, by norm_num, flatBallRadius,
     flatBallRadius_pos, tendsto_flatBallRadius_atTop, flatBallTime, flatBallTime_pos,
-    flatBallTime_le_half, euclideanMetric (E := (EuclideanSpace ℝ (Fin 3))), constantBallSolution,
+    (fun i => by simp [flatBallTime]), euclideanMetric (E := (EuclideanSpace ℝ (Fin 3))), constantBallSolution,
     ?_, ?_, ?_, ?_, ?_⟩
   · exact isSolutionOn_constantBallSolution
   · exact curvatureNormSq_constantBallSolution_le
@@ -698,7 +698,7 @@ theorem exists_localStability_hypotheses_not_conclusion :
               ¬ localStabilityConclusion L v hv γ ℓ := by
   refine ⟨1 / 2, 1, by norm_num, by norm_num, by norm_num, flatBallRadius,
     flatBallRadius_pos, tendsto_flatBallRadius_atTop, flatBallTime, flatBallTime_pos,
-    flatBallTime_le_half, euclideanMetric (E := (EuclideanSpace ℝ (Fin 3))), twoScaledBallSolution,
+    (fun i => by simp [flatBallTime]), euclideanMetric (E := (EuclideanSpace ℝ (Fin 3))), twoScaledBallSolution,
     ?_, ?_, ?_, ?_⟩
   · exact isSolutionOn_twoScaledBallSolution
   · exact curvatureNormSq_twoScaledBallSolution_le

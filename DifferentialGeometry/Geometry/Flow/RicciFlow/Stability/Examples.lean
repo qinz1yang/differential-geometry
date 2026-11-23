@@ -44,8 +44,6 @@ def flatBallTime (_ : ℕ) : ℝ := 1 / 2
 theorem flatBallTime_pos (i : ℕ) : 0 < flatBallTime i := by
   norm_num [flatBallTime]
 
-theorem flatBallTime_le_half (i : ℕ) : flatBallTime i ≤ 1 / 2 := le_rfl
-
 def flatBallInterval (i : ℕ) : RealTimeInterval :=
   RealTimeInterval.closed (0 : ℝ) (flatBallTime i) (le_of_lt (flatBallTime_pos i))
 
@@ -395,7 +393,7 @@ theorem exists_flatBall_localStability_hypotheses :
                     (γ.restrictOpen (ModelBall (L i)))) atTop (𝓝 0)) := by
   refine ⟨1 / 2, 1, by norm_num, by norm_num, by norm_num,
     flatBallRadius, flatBallRadius_pos, tendsto_flatBallRadius_atTop,
-    flatBallTime, flatBallTime_pos, flatBallTime_le_half,
+    flatBallTime, flatBallTime_pos, (fun i => by simp [flatBallTime]),
     euclideanMetric (E := (EuclideanSpace ℝ (Fin 3))), flatBallSolution, ?_, ?_, ?_⟩
   · exact isSolutionOn_flatBallSolution
   · exact curvatureNormSq_flatBallSolution_le
