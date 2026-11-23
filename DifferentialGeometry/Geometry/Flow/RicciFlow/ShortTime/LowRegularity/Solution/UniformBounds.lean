@@ -85,18 +85,24 @@ theorem exists_uniform_low_regularity_bound_parameters
   have hSpos : 0 < lowRegularityStateRadius Ctop (B1 Q) ρ RD.radius :=
     lowRegularityStateRadius_pos hCtop hB1Q hρ hRD.radius_pos
   have hQρ : Q ≤ ρ := by
-    have hhalf := lowRegularityOuterRadius_le_rho
-      (Ctop := Ctop) (ρ := ρ) (P := RD.radius)
+    have hhalf : lowRegularityOuterRadius Ctop ρ RD.radius ≤ ρ / 2 := by
+      simpa only [lowRegularityOuterRadius] using
+        min_le_left (ρ / 2) (min (RD.radius / 2) (1 / (32 * (Ctop + 1))))
     dsimp only [Q]
     linarith
   have hQP : Q ≤ RD.radius := by
-    have hhalf := lowRegularityOuterRadius_le_P
-      (Ctop := Ctop) (ρ := ρ) (P := RD.radius)
+    have hhalf : lowRegularityOuterRadius Ctop ρ RD.radius ≤ RD.radius / 2 := by
+      simpa only [lowRegularityOuterRadius] using
+        (min_le_right (ρ / 2) (min (RD.radius / 2) (1 / (32 * (Ctop + 1))))).trans
+          (min_le_left (RD.radius / 2) (1 / (32 * (Ctop + 1))))
     dsimp only [Q]
     linarith
   have hSQ : lowRegularityStateRadius Ctop (B1 Q) ρ RD.radius ≤ Q := by
-    have hhalf := lowRegularityStateRadius_le_Q
-      (Ctop := Ctop) (B1 := B1 Q) (ρ := ρ) (P := RD.radius)
+    have hhalf : lowRegularityStateRadius Ctop (B1 Q) ρ RD.radius ≤
+        lowRegularityOuterRadius Ctop ρ RD.radius / 2 := by
+      simpa only [lowRegularityStateRadius] using
+        min_le_left (lowRegularityOuterRadius Ctop ρ RD.radius / 2)
+          (1 / (32 * (B1 Q + 1)))
     linarith
   let K : LowRegularityBoundParameters := {
     threshold := RD.threshold

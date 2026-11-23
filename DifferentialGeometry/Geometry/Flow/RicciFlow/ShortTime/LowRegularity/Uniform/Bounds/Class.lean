@@ -35,18 +35,6 @@ def lowRegularityTimeHorizon (Ctop B0 B1 D ρ P : ℝ) : ℝ :=
   min 1 (min (1 / (64 * (B0 + 1) ^ 2))
     ((lowRegularityStateRadius Ctop B1 ρ P / 4 / (2 * (D + 1))) ^ 2))
 
-theorem lowRegularityOuterRadius_le_rho {Ctop ρ P : ℝ} :
-    lowRegularityOuterRadius Ctop ρ P ≤ ρ / 2 :=
-  min_le_left _ _
-
-theorem lowRegularityOuterRadius_le_P {Ctop ρ P : ℝ} :
-    lowRegularityOuterRadius Ctop ρ P ≤ P / 2 :=
-  le_trans (min_le_right _ _) (min_le_left _ _)
-
-theorem lowRegularityOuterRadius_le_cap {Ctop ρ P : ℝ} :
-    lowRegularityOuterRadius Ctop ρ P ≤ 1 / (32 * (Ctop + 1)) :=
-  le_trans (min_le_right _ _) (min_le_right _ _)
-
 theorem lowRegularityOuterRadius_pos {Ctop ρ P : ℝ} (hCtop : 0 ≤ Ctop) (hρ : 0 < ρ)
     (hP : 0 < P) : 0 < lowRegularityOuterRadius Ctop ρ P := by
   refine lt_min (by linarith) (lt_min (by linarith) ?_)
@@ -55,21 +43,17 @@ theorem lowRegularityOuterRadius_pos {Ctop ρ P : ℝ} (hCtop : 0 ≤ Ctop) (hρ
 theorem lowRegularityOuterRadius_small {Ctop ρ P : ℝ} (hCtop : 0 ≤ Ctop) :
     Ctop * lowRegularityOuterRadius Ctop ρ P ≤ 1 / 16 := by
   have hCtop1 : (0 : ℝ) < Ctop + 1 := by linarith
+  have hcap : lowRegularityOuterRadius Ctop ρ P ≤ 1 / (32 * (Ctop + 1)) := by
+    simpa only [lowRegularityOuterRadius] using
+      (min_le_right (ρ / 2) (min (P / 2) (1 / (32 * (Ctop + 1))))).trans
+        (min_le_right (P / 2) (1 / (32 * (Ctop + 1))))
   calc
     Ctop * lowRegularityOuterRadius Ctop ρ P ≤ Ctop * (1 / (32 * (Ctop + 1))) :=
-      mul_le_mul_of_nonneg_left lowRegularityOuterRadius_le_cap hCtop
+      mul_le_mul_of_nonneg_left hcap hCtop
     _ ≤ (Ctop + 1) * (1 / (32 * (Ctop + 1))) :=
       mul_le_mul_of_nonneg_right (by linarith) (by positivity)
     _ = 1 / 32 := by field_simp
     _ ≤ 1 / 16 := by norm_num
-
-theorem lowRegularityStateRadius_le_Q {Ctop B1 ρ P : ℝ} :
-    lowRegularityStateRadius Ctop B1 ρ P ≤ lowRegularityOuterRadius Ctop ρ P / 2 :=
-  min_le_left _ _
-
-theorem lowRegularityStateRadius_le_cap {Ctop B1 ρ P : ℝ} :
-    lowRegularityStateRadius Ctop B1 ρ P ≤ 1 / (32 * (B1 + 1)) :=
-  min_le_right _ _
 
 theorem lowRegularityStateRadius_pos {Ctop B1 ρ P : ℝ} (hCtop : 0 ≤ Ctop) (hB1 : 0 ≤ B1)
     (hρ : 0 < ρ) (hP : 0 < P) : 0 < lowRegularityStateRadius Ctop B1 ρ P := by
@@ -79,24 +63,35 @@ theorem lowRegularityStateRadius_pos {Ctop B1 ρ P : ℝ} (hCtop : 0 ≤ Ctop) (
 
 theorem lowRegularityStateRadius_le_P {Ctop B1 ρ P : ℝ} (hP : 0 ≤ P) :
     lowRegularityStateRadius Ctop B1 ρ P ≤ P := by
-  have h1 : lowRegularityStateRadius Ctop B1 ρ P ≤ lowRegularityOuterRadius Ctop ρ P / 2 :=
-    lowRegularityStateRadius_le_Q
-  have h2 : lowRegularityOuterRadius Ctop ρ P ≤ P / 2 := lowRegularityOuterRadius_le_P
+  have h1 : lowRegularityStateRadius Ctop B1 ρ P ≤ lowRegularityOuterRadius Ctop ρ P / 2 := by
+    simpa only [lowRegularityStateRadius] using
+      min_le_left (lowRegularityOuterRadius Ctop ρ P / 2) (1 / (32 * (B1 + 1)))
+  have h2 : lowRegularityOuterRadius Ctop ρ P ≤ P / 2 := by
+    simpa only [lowRegularityOuterRadius] using
+      (min_le_right (ρ / 2) (min (P / 2) (1 / (32 * (Ctop + 1))))).trans
+        (min_le_left (P / 2) (1 / (32 * (Ctop + 1))))
   linarith
 
 theorem lowRegularityStateRadius_le_quarter_realization_radius {Ctop B1 ρ P : ℝ} :
     lowRegularityStateRadius Ctop B1 ρ P ≤ P / 4 := by
-  have h1 : lowRegularityStateRadius Ctop B1 ρ P ≤ lowRegularityOuterRadius Ctop ρ P / 2 :=
-    lowRegularityStateRadius_le_Q
-  have h2 : lowRegularityOuterRadius Ctop ρ P ≤ P / 2 := lowRegularityOuterRadius_le_P
+  have h1 : lowRegularityStateRadius Ctop B1 ρ P ≤ lowRegularityOuterRadius Ctop ρ P / 2 := by
+    simpa only [lowRegularityStateRadius] using
+      min_le_left (lowRegularityOuterRadius Ctop ρ P / 2) (1 / (32 * (B1 + 1)))
+  have h2 : lowRegularityOuterRadius Ctop ρ P ≤ P / 2 := by
+    simpa only [lowRegularityOuterRadius] using
+      (min_le_right (ρ / 2) (min (P / 2) (1 / (32 * (Ctop + 1))))).trans
+        (min_le_left (P / 2) (1 / (32 * (Ctop + 1))))
   linarith
 
 theorem lowRegularityStateRadius_small {Ctop B1 ρ P : ℝ} (hB1 : 0 ≤ B1) :
     B1 * lowRegularityStateRadius Ctop B1 ρ P ≤ 1 / 16 := by
   have hB11 : (0 : ℝ) < B1 + 1 := by linarith
+  have hcap : lowRegularityStateRadius Ctop B1 ρ P ≤ 1 / (32 * (B1 + 1)) := by
+    simpa only [lowRegularityStateRadius] using
+      min_le_right (lowRegularityOuterRadius Ctop ρ P / 2) (1 / (32 * (B1 + 1)))
   calc
     B1 * lowRegularityStateRadius Ctop B1 ρ P ≤ B1 * (1 / (32 * (B1 + 1))) :=
-      mul_le_mul_of_nonneg_left lowRegularityStateRadius_le_cap hB1
+      mul_le_mul_of_nonneg_left hcap hB1
     _ ≤ (B1 + 1) * (1 / (32 * (B1 + 1))) :=
       mul_le_mul_of_nonneg_right (by linarith) (by positivity)
     _ = 1 / 32 := by field_simp
@@ -561,12 +556,17 @@ theorem exists_lowRegularity_remainder_bounds (hDim : Module.finrank ℝ E = 3)
   have hRpos : 0 < lowRegularityStateRadius Ctop (B1f (lowRegularityOuterRadius Ctop ρ P)) ρ P :=
     lowRegularityStateRadius_pos hCtop hB1Q hρ hP
   have hQρ : lowRegularityOuterRadius Ctop ρ P ≤ ρ := by
-    have := lowRegularityOuterRadius_le_rho (Ctop := Ctop) (ρ := ρ) (P := P)
+    have hhalf : lowRegularityOuterRadius Ctop ρ P ≤ ρ / 2 := by
+      simpa only [lowRegularityOuterRadius] using
+        min_le_left (ρ / 2) (min (P / 2) (1 / (32 * (Ctop + 1))))
     linarith
   have hRQ : lowRegularityStateRadius Ctop (B1f (lowRegularityOuterRadius Ctop ρ P)) ρ P ≤
       lowRegularityOuterRadius Ctop ρ P := by
-    have := lowRegularityStateRadius_le_Q (Ctop := Ctop)
-      (B1 := B1f (lowRegularityOuterRadius Ctop ρ P)) (ρ := ρ) (P := P)
+    have hhalf : lowRegularityStateRadius Ctop (B1f (lowRegularityOuterRadius Ctop ρ P)) ρ P ≤
+        lowRegularityOuterRadius Ctop ρ P / 2 := by
+      simpa only [lowRegularityStateRadius] using
+        min_le_left (lowRegularityOuterRadius Ctop ρ P / 2)
+          (1 / (32 * (B1f (lowRegularityOuterRadius Ctop ρ P) + 1)))
     linarith
   have hrealQ : ∀ T : SmoothCcTensor g₀ 0 2,
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T‖ ≤
@@ -574,7 +574,10 @@ theorem exists_lowRegularity_remainder_bounds (hDim : Module.finrank ℝ E = 3)
         gFibreOpBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ T) δ := by
     refine metricCauchySchwarzBound_of_le_radius (I := I) (M := M) g₀ ?_ hreal
-    have := lowRegularityOuterRadius_le_P (Ctop := Ctop) (ρ := ρ) (P := P)
+    have hhalf : lowRegularityOuterRadius Ctop ρ P ≤ P / 2 := by
+      simpa only [lowRegularityOuterRadius] using
+        (min_le_right (ρ / 2) (min (P / 2) (1 / (32 * (Ctop + 1))))).trans
+          (min_le_left (P / 2) (1 / (32 * (Ctop + 1))))
     linarith
   obtain ⟨hcont0, _hcorecont0, hbound0⟩ :=
     houter hQpos.le hQρ hRpos hRQ hrealQ

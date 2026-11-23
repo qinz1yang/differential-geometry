@@ -160,8 +160,6 @@ end PerFlow
 
 def selectionDepth (Q : Real) : Real := min (Real.sqrt Q) (Q / 4)
 
-theorem selectionDepth_le_div_four (Q : Real) : selectionDepth Q ≤ Q / 4 := min_le_right _ _
-
 theorem selectionDepth_nonneg {Q : Real} (hQ : 0 ≤ Q) : 0 ≤ selectionDepth Q :=
   le_min (Real.sqrt_nonneg Q) (by linarith)
 
@@ -203,8 +201,13 @@ theorem eventually_exists_badPointSelected
           (selectionDepth ((S i).scalar (that i) (xhat i))) (xhat i) (that i) x t := by
   refine ⟨tendsto_selectionDepth hQhat, ?_⟩
   filter_upwards [hQhat.eventually_gt_atTop 0] with i hi
+  have hdepth : selectionDepth ((S i).scalar (that i) (xhat i)) ≤
+      (S i).scalar (that i) (xhat i) / 4 := by
+    simpa only [selectionDepth] using
+      min_le_right (Real.sqrt ((S i).scalar (that i) (xhat i)))
+        ((S i).scalar (that i) (xhat i) / 4)
   exact exists_badPointSelected (I := I) (selectionDepth_nonneg hi.le) (hK i)
-    (hthat i) (hthatT i) hi (selectionDepth_le_div_four _) (hbad i)
+    (hthat i) (hthatT i) hi hdepth (hbad i)
 
 end Sequence
 

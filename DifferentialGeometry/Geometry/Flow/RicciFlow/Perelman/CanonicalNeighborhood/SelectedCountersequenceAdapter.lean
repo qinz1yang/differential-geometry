@@ -318,9 +318,6 @@ private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterRadius_pos {eps
   have hd := adapterDepth_nonneg small n
   exact lt_min (Real.sqrt_pos.mpr heps) (div_pos one_pos (by linarith))
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterRadius_le_sqrt (eps small : ℝ) (n : ℕ) :
-    adapterRadius eps small n ≤ Real.sqrt eps := min_le_left _ _
-
 private theorem _root_.DifferentialGeometry.Geometry.Neck.adapterDepth_le_threshold {eps : ℝ} (small : ℝ) (heps : 0 < eps) (n : ℕ) :
     8 * adapterDepth small n + 1 ≤ (adapterRadius eps small n)⁻¹ ^ 2 := by
   have hd := adapterDepth_nonneg small n
@@ -347,10 +344,14 @@ theorem selected_countersequence_of_radius_failure' {eps small kappa sigma : ℝ
       ¬ ModelRadiusWorksClosed.{u} eps kappa sigma Phi r) :
     Nonempty (SelectedCountersequence.{u} small kappa sigma Phi) := by
   classical
+  have hrad : ∀ n : ℕ, adapterRadius eps small n ≤ Real.sqrt eps := by
+    intro n
+    simpa only [adapterRadius] using
+      min_le_left (Real.sqrt eps) (1 / (8 * adapterDepth small n + 1))
   obtain ⟨CE⟩ : Nonempty (∀ n : ℕ,
       ClosedModelCounterexample.{u} eps kappa sigma Phi (adapterRadius eps small n)) :=
     ⟨fun n => Classical.choice (nonempty_closedModelCounterexample
-      (failure _ (adapterRadius_pos small heps n) (adapterRadius_le_sqrt eps small n)))⟩
+      (failure _ (adapterRadius_pos small heps n) (hrad n)))⟩
   have hdnn : ∀ n : ℕ, (0:ℝ) ≤ adapterDepth small n := adapterDepth_nonneg small
   have hQhat : ∀ n : ℕ, 8 * adapterDepth small n + 1 ≤
       (CE n).S.scalar (CE n).time (CE n).point := fun n =>
