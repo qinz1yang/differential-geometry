@@ -2215,7 +2215,6 @@ public import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
 public import DifferentialGeometry.Analysis.Integration.Convolution.Lipschitz
 public import DifferentialGeometry.Analysis.Integration.Convolution.Range
 public import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
-public import DifferentialGeometry.Analysis.Integration.Convolution.Support
 public import DifferentialGeometry.Analysis.Integration.CurveConcatenation
 public import DifferentialGeometry.Analysis.Integration.CurveEnergy
 public import DifferentialGeometry.Analysis.Integration.DistributionLocalization
