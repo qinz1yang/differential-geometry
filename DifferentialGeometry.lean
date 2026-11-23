@@ -463,7 +463,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.ImageGermRange
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
 public import DifferentialGeometry.Analysis.Calculus.Inverse.InjectiveParameterizedInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.IntervalInverseDerivative
-public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseHessianBound
 public import DifferentialGeometry.Analysis.Calculus.Inverse.InverseJets
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbationHomeomorph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
