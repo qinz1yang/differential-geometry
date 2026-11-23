@@ -57,7 +57,7 @@ import all Mathlib.Topology.VectorBundle.Constructions
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Spectral
-    DifferentialGeometry.Analysis.Spectral.MetricRealization DifferentialGeometry.RicciFlow
+    DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
