@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreBall
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 public import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpaceProd
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds

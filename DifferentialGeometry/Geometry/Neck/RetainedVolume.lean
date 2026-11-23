@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Neck.HalfBandVolume
 public import DifferentialGeometry.Topology.Manifold.LocallyPathConnected
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.HalfBandSeparation
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreBall
 
 @[expose] public section
 

@@ -1,7 +1,17 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BallDiffeomorph
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.CategoryTheory.ComposableArrows.Basic
+public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
+public import Mathlib.Geometry.Manifold.Instances.Quotient
+public import Mathlib.GroupTheory.PushoutI
+public import Mathlib.Topology.Subpath
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
+public import DifferentialGeometry.Topology.ThreeManifold.CutCap
+public import DifferentialGeometry.Topology.Handle.ClosedCellBall
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreBall
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
 
 @[expose] public section

@@ -5,7 +5,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.Neck
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCoreTruncation
 public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
 public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapPatchSelection
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreBall
 
 @[expose] public section
 

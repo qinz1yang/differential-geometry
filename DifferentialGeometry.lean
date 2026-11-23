@@ -28261,7 +28261,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.Cliffor
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordHeightRegularity
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.ClosedCellBall
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BallDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BoundaryFrameReduction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedBoundaryOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedCutCapPresentation
@@ -28340,10 +28339,10 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Posi
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PreparedCapWidth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Reindex
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RestrictedGeometry
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreBall
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreCollarDifferential
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreDomainSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreInteriorDifferential
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.RetainedCoreMaps
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SelectedCoreSmoothManifolds
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore.Defs
