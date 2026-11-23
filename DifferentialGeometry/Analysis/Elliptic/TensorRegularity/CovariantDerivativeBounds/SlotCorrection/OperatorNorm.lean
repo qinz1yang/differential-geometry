@@ -125,20 +125,13 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
       tensorSlotSubstTensor (I := I) n b Φ) x =
       tensorSlotSubstCLM (I := I) n b Φ x := rfl
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
-private lemma slotSubstCLM_factor_prod_nonneg (n : ℕ) {b : M}
-    (Φ : Fin n → (TangentSpace I b →L[ℝ] TangentSpace I b)) :
-    0 ≤ ∏ i : Fin n, ‖Φ i‖ :=
-  Finset.prod_nonneg (fun _ _ => norm_nonneg _)
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem tensorSlotSubstCLM_opNorm_le (n : ℕ) (b : M)
     (Φ : Fin n → (TangentSpace I b →L[ℝ] TangentSpace I b)) :
     ‖tensorSlotSubstTensor (I := I) n b Φ‖ ≤ ∏ i : Fin n, ‖Φ i‖ := by
   refine tensorRSSpace_opNorm_le_bound (𝕜 := ℝ) (E := E) (I := I) (M := M)
     (tensorSlotSubstTensor (I := I) n b Φ)
-    (slotSubstCLM_factor_prod_nonneg (I := I) (M := M) n Φ) ?_
+    (Finset.prod_nonneg (fun _ _ => norm_nonneg _)) ?_
   intro x
   exact tensorSlotSubstCLM_apply_norm_le (I := I) n b Φ x
 
