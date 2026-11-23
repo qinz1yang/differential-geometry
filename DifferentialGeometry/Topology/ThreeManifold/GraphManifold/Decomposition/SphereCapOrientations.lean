@@ -80,49 +80,47 @@ local instance sphereCapOrientationBallCharts :
 local instance sphereCapOrientationBallSmooth : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   Handle.closedCellIsManifold 2
 
-abbrev SphereCapOrientationE3 := EuclideanSpace ℝ (Fin 3)
-
-def sphereCapEuclideanOrientation : Orientation ℝ SphereCapOrientationE3 (Fin 3) :=
+def sphereCapEuclideanOrientation : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3) :=
   (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation
 
-def sphereCapAmbientOrientation : ManifoldOrientation (𝓡 3) SphereCapOrientationE3 3 :=
+def sphereCapAmbientOrientation : ManifoldOrientation (𝓡 3) (EuclideanSpace ℝ (Fin 3)) 3 :=
   Classical.choose (exists_manifoldOrientation_eq_of_compatibleOrientation (𝓡 3) (by simp)
-    (fun x : SphereCapOrientationE3 => sphereCapEuclideanOrientation)
+    (fun x : (EuclideanSpace ℝ (Fin 3)) => sphereCapEuclideanOrientation)
     (DifferentialGeometry.Manifold.Orientation.isCompatibleOrientation_model
       sphereCapEuclideanOrientation))
 
-private theorem sphereCapAmbientOrientation_apply (x : SphereCapOrientationE3) :
+private theorem sphereCapAmbientOrientation_apply (x : (EuclideanSpace ℝ (Fin 3))) :
     sphereCapAmbientOrientation.orientation x = sphereCapEuclideanOrientation :=
   congrFun (Classical.choose_spec (exists_manifoldOrientation_eq_of_compatibleOrientation
-    (𝓡 3) (by simp) (fun y : SphereCapOrientationE3 => sphereCapEuclideanOrientation)
+    (𝓡 3) (by simp) (fun y : (EuclideanSpace ℝ (Fin 3)) => sphereCapEuclideanOrientation)
     (DifferentialGeometry.Manifold.Orientation.isCompatibleOrientation_model
       sphereCapEuclideanOrientation))) x
 
 def sphereCapBallStandardOrientation : ManifoldOrientation (𝓡∂ 3) (ClosedCell 3) 3 :=
   manifoldOrientationPullback (𝓡∂ 3) (𝓡 3) (by simp)
-    (Subtype.val : ClosedCell 3 → SphereCapOrientationE3)
+    (Subtype.val : ClosedCell 3 → (EuclideanSpace ℝ (Fin 3)))
     (isSmoothEmbedding_closedCell_inclusion 2).contMDiff
     (closedCell_inclusion_mfderiv_bijective 2) sphereCapAmbientOrientation
 
 theorem sphereCapBallStandardOrientation_inclusion (x : ClosedCell 3) :
     Orientation.map (Fin 3)
       (differentialEquivOfBijective (𝓡∂ 3) (𝓡 3)
-        (Subtype.val : ClosedCell 3 → SphereCapOrientationE3)
+        (Subtype.val : ClosedCell 3 → (EuclideanSpace ℝ (Fin 3)))
         (closedCell_inclusion_mfderiv_bijective 2) x).toLinearEquiv
       (sphereCapBallStandardOrientation.orientation x) = sphereCapEuclideanOrientation :=
   (orientation_map_manifoldOrientationPullback (𝓡∂ 3) (𝓡 3) (by simp)
-    (Subtype.val : ClosedCell 3 → SphereCapOrientationE3)
+    (Subtype.val : ClosedCell 3 → (EuclideanSpace ℝ (Fin 3)))
     (isSmoothEmbedding_closedCell_inclusion 2).contMDiff
     (closedCell_inclusion_mfderiv_bijective 2) sphereCapAmbientOrientation x).trans
       (sphereCapAmbientOrientation_apply x.val)
 
 def sphereCapAmbientReflection :
-    SphereCapOrientationE3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ SphereCapOrientationE3 :=
+    (EuclideanSpace ℝ (Fin 3)) ≃ₘ⟮𝓡 3, 𝓡 3⟯ (EuclideanSpace ℝ (Fin 3)) :=
   (ContinuousLinearEquiv.neg ℝ).toDiffeomorph
 
 theorem sphereCapAmbientReflection_ball :
-    sphereCapAmbientReflection '' Metric.closedBall (0 : SphereCapOrientationE3) 1 =
-      Metric.closedBall (0 : SphereCapOrientationE3) 1 := by
+    sphereCapAmbientReflection '' Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 =
+      Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -153,11 +151,11 @@ theorem sphereCapBallReflection_boundary (z : ClosureSphere.{u}) :
   rfl
 
 private theorem sphereCapEuclideanNeg_map
-    (o : Orientation ℝ SphereCapOrientationE3 (Fin 3)) :
+    (o : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin 3)) :
     Orientation.map (Fin 3) (LinearEquiv.neg ℝ) o = -o := by
   apply (Orientation.map_eq_neg_iff_det_neg o (LinearEquiv.neg ℝ) (by simp)).mpr
-  have he : (LinearEquiv.neg ℝ : SphereCapOrientationE3 ≃ₗ[ℝ] SphereCapOrientationE3).toLinearMap =
-      (-1 : ℝ) • (LinearMap.id : SphereCapOrientationE3 →ₗ[ℝ] SphereCapOrientationE3) := by
+  have he : (LinearEquiv.neg ℝ : (EuclideanSpace ℝ (Fin 3)) ≃ₗ[ℝ] (EuclideanSpace ℝ (Fin 3))).toLinearMap =
+      (-1 : ℝ) • (LinearMap.id : (EuclideanSpace ℝ (Fin 3)) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 3))) := by
     ext v
     simp
   rw [he, LinearMap.det_smul, LinearMap.det_id]
@@ -168,30 +166,30 @@ theorem sphereCapBallReflection_preservesOrientation :
     sphereCapBallReflection.preservesOrientation sphereCapBallStandardOrientation
       sphereCapBallStandardOrientation.opposite := by
   intro x
-  let A : ClosedCell 3 → SphereCapOrientationE3 ≃ₗ[ℝ] SphereCapOrientationE3 := fun y =>
+  let A : ClosedCell 3 → (EuclideanSpace ℝ (Fin 3)) ≃ₗ[ℝ] (EuclideanSpace ℝ (Fin 3)) := fun y =>
     (differentialEquivOfBijective (𝓡∂ 3) (𝓡 3)
-      (Subtype.val : ClosedCell 3 → SphereCapOrientationE3)
+      (Subtype.val : ClosedCell 3 → (EuclideanSpace ℝ (Fin 3)))
       (closedCell_inclusion_mfderiv_bijective 2) y).toLinearEquiv
-  let D : SphereCapOrientationE3 ≃ₗ[ℝ] SphereCapOrientationE3 :=
+  let D : (EuclideanSpace ℝ (Fin 3)) ≃ₗ[ℝ] (EuclideanSpace ℝ (Fin 3)) :=
     (sphereCapBallReflection.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
   have hc : D.trans (A (sphereCapBallReflection x)) = (A x).trans (LinearEquiv.neg ℝ) := by
     apply LinearEquiv.ext
     intro v
-    change mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ClosedCell 3 → SphereCapOrientationE3)
+    change mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ClosedCell 3 → (EuclideanSpace ℝ (Fin 3)))
       (sphereCapBallReflection x)
       (mfderiv (𝓡∂ 3) (𝓡∂ 3) sphereCapBallReflection x v) =
-        -(mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ClosedCell 3 → SphereCapOrientationE3) x v)
+        -(mfderiv (𝓡∂ 3) (𝓡 3) (Subtype.val : ClosedCell 3 → (EuclideanSpace ℝ (Fin 3))) x v)
     have hi := (isSmoothEmbedding_closedCell_inclusion 2).contMDiff.mdifferentiableAt
       (by simp) (x := sphereCapBallReflection x)
     have hd := sphereCapBallReflection.contMDiff.mdifferentiableAt (by simp) (x := x)
     have h := mfderiv_comp_apply x hi hd v
-    have hf : (Subtype.val : ClosedCell 3 → SphereCapOrientationE3) ∘ sphereCapBallReflection =
+    have hf : (Subtype.val : ClosedCell 3 → (EuclideanSpace ℝ (Fin 3))) ∘ sphereCapBallReflection =
         fun y : ClosedCell 3 => -y.val := rfl
     rw [hf] at h
     have hix := (isSmoothEmbedding_closedCell_inclusion 2).contMDiff.mdifferentiableAt
       (by simp) (x := x)
     change (mfderiv (𝓡∂ 3) (𝓡 3)
-      (-(Subtype.val : ClosedCell 3 → SphereCapOrientationE3)) x) v = _ at h
+      (-(Subtype.val : ClosedCell 3 → (EuclideanSpace ℝ (Fin 3)))) x) v = _ at h
     rw [hix.hasMFDerivAt.neg.mfderiv] at h
     exact h.symm
   have hA (y : ClosedCell 3) :
