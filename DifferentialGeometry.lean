@@ -10865,7 +10865,6 @@ public import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
 public import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
 public import DifferentialGeometry.Geometry.Fibration.ZeroBallExclusion
 public import DifferentialGeometry.Geometry.Fibration.ZeroBlockIsolation
-public import DifferentialGeometry.Geometry.Fibration.ZeroBlockIsolationApplications
 public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainDecomposition
 public import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
