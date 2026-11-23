@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Iterated.Lin
 public import DifferentialGeometry.Analysis.NormedSpace.FiniteSeminorm
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.HomFieldActionL2JetBound
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.IteratedZero
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.IteratedCovariantDerivative
 
 @[expose] public section
@@ -169,16 +170,6 @@ theorem iteratedCovGrad_l2_window_le_l1_window (g : SmoothRiemannianMetric I M) 
   exact sqrt_finset_sum_sq_le_sum (Finset.range m)
     (fun j => ‖iteratedCovGrad (I := I) g 0 2 j T‖)
     (fun _ _ => norm_nonneg _)
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
-theorem iteratedCovGrad_zero_section
-    (g : SmoothRiemannianMetric I M) (r s m : ℕ) :
-    iteratedCovGrad (I := I) g r s m
-        (0 : SmoothCcTensor g r s) = 0 := by
-  induction m with
-  | zero => rw [iteratedCovGrad_zero]
-  | succ m ih => rw [iteratedCovGrad_succ, ih, covGrad_zero]
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [I.Boundaryless] in
