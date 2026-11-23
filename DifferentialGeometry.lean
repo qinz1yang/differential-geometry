@@ -12575,7 +12575,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClos
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClosure.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyDepthExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyParabolicRmControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPickedBallWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabPickedBallWindowFromCanonicalControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabSelectionContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabTraceTransfer
