@@ -62,10 +62,6 @@ private theorem le_tOf {Tm t₀ s : ℝ} (hTm : 0 < Tm) (ht₀ : t₀ < Tm) (hs 
   unfold tOf at h ⊢
   nlinarith
 
-local instance instU1CManifoldTop : IsManifold I ((∞ : WithTop ℕ∞) + 1) M := by
-  change IsManifold I ∞ M
-  infer_instance
-
 private def nMetric {Tm : ℝ} {hTm : 0 < Tm}
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (t : ℝ) :
     SmoothRiemannianMetric I M :=
