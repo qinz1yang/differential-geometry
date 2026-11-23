@@ -85,16 +85,6 @@ lemma chartInnerOnE_eq_g_inner
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma differentiableAt_repr_comp
-    {f : E → E} {y : E} (hf : DifferentiableAt ℝ f y)
-    (i : Fin (Module.finrank ℝ E)) :
-    DifferentiableAt ℝ (fun y => ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr (f y)) i) y := by
-  classical
-  set ci : E →L[ℝ] ℝ := ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i).toContinuousLinearMap
-  have hclm : DifferentiableAt ℝ ci (f y) := ci.differentiableAt
-  exact hclm.comp y hf
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma chartGramOnE_differentiableAt_int
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E))
@@ -154,7 +144,7 @@ private lemma chartReprComp_differentiableAt
       (chartESectionRepr (I := I) α Y ∘ (extChartAt I α).symm)
       (extChartAt I α x) :=
     differentiableAt_chartE_pullback_of_mdifferentiableAt (I := I) α hx hY
-  exact differentiableAt_repr_comp hY_pull i
+  exact (LinearMap.toContinuousLinearMap ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).coord i)).differentiableAt.comp (extChartAt I α x) hY_pull
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma chartReprComp_fderiv_apply
