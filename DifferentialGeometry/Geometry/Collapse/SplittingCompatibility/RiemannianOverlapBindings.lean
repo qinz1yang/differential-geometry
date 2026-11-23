@@ -77,6 +77,7 @@ end DifferentialGeometry.MetricGeometry
 end FC23
 
 namespace DifferentialGeometry.Geometry.Fibration
+open DifferentialGeometry.MetricGeometry (minimizingInitialDirections minimizingInitialDirections_nonempty)
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -135,6 +136,7 @@ end DifferentialGeometry.Geometry.Fibration
 section FC19
 
 namespace DifferentialGeometry.Geometry.Fibration
+open DifferentialGeometry.MetricGeometry (minimizingInitialDirections minimizingInitialDirections_nonempty)
 
 variable {E : Type uE} {H : Type uH} {M : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
