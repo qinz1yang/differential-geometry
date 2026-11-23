@@ -2124,7 +2124,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.StageRankCompariso
 public import DifferentialGeometry.Analysis.InnerProductSpace.SubspaceRankTransfer
 public import DifferentialGeometry.Analysis.InnerProductSpace.SymmetricBilinearBound
 public import DifferentialGeometry.Analysis.InnerProductSpace.TensorFrameEnergy
-public import DifferentialGeometry.Analysis.InnerProductSpace.TensorPowerNorm
 public import DifferentialGeometry.Analysis.InnerProductSpace.TensorProduct
 public import DifferentialGeometry.Analysis.InnerProductSpace.TensorTrace
 public import DifferentialGeometry.Analysis.InnerProductSpace.Trace
