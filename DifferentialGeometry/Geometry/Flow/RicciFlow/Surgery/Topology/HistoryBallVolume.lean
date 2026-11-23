@@ -72,9 +72,6 @@ private theorem exists_radius_enlargement_of_compact_strict_bound
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-private theorem finrank_threeSpace : Module.finrank ℝ ThreeSpace = 3 := by
-  norm_num [ThreeSpace]
-
 private theorem continuous_curvature_on_closed_time_comp
     {M X : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [TopologicalSpace X]
@@ -1084,7 +1081,8 @@ private theorem earlier_distance_le_exp_nine_on_surviving_ball
       Real.sqrt (1 / σ ^ 4) * |b.val - t.val|) ≤ Real.exp 9 := by
     apply Real.exp_le_exp.mpr
     have hfin : ((Module.finrank ℝ ThreeSpace : ℝ) ^ 2) = 9 := by
-      rw [finrank_threeSpace]
+      rw [show Module.finrank ℝ ThreeSpace = 3 by
+        simpa only [ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))]
       norm_num
     rw [hfin]
     have hsqrt : Real.sqrt (1 / σ ^ 4) = 1 / σ ^ 2 := by
@@ -1405,7 +1403,8 @@ private theorem earlier_ball_survives_and_volume_le_exp_of_protected_terminal_ba
     clear hS₀b hS₀t hmetric hS₀ hjump S₀ hcontrol hπ hinc
     clear_value gb π inc gT W U
     clear hprotect hsurvive p hle
-    have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_threeSpace
+    have hdim : Module.finrank ℝ ThreeSpace = 3 := by
+      simpa only [ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))
     let L := (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 * Real.sqrt (1 / σ ^ 4) * |b.val - t.val|
     have hL : L ≤ 9 := by
       dsimp only [L]
@@ -1572,7 +1571,11 @@ theorem ObservedHistory.exists_inward_point_with_earlier_volume_comparison
   classical
   dsimp only
   let gT := H.stageMetric (H.activeStage t) t.val
-  let _ : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by rw [finrank_threeSpace]; norm_num⟩
+  let _ : NeZero (Module.finrank ℝ ThreeSpace) :=
+    ⟨by
+      rw [show Module.finrank ℝ ThreeSpace = 3 by
+        simpa only [ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))]
+      norm_num⟩
   have hcompact : IsCompact (riemannianClosedBallOf gT p (σ + 1)) :=
     (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gT p) continuous_const).isCompact
   obtain ⟨γ, d, hzero, hend, hsmooth, hparam, hd, hdσ, hdr, _, hprotect⟩ :=
@@ -1673,7 +1676,10 @@ private theorem exists_cap_contact_scale_bound
     exact h
   have hnorm := sq_mul_scalar_abs_le_of_rm_bound (H.initialMetric i.succ)
     (A.point i.succ le_rfl hl) hbirthBound
-  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 = 9 := by rw [finrank_threeSpace]; norm_num
+  have hdim : (Module.finrank ℝ ThreeSpace : ℝ) ^ 2 = 9 := by
+    rw [show Module.finrank ℝ ThreeSpace = 3 by
+      simpa only [ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))]
+    norm_num
   rw [hdim] at hnorm
   have hvalue : S.inclusion (S.witness.cap z) = A.point i.succ le_rfl hl :=
     Sum.inl_injective ((S.cap_eq z).symm.trans hpres)
@@ -1723,7 +1729,8 @@ private theorem volume_mul_cube_le_of_smaller_controlled_radii
       rwa [Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 1), Real.sqrt_one,
         show R ^ 4 = (R ^ 2) ^ 2 by ring, Real.sqrt_sq (sq_nonneg R)] at hh
     have hh := Geometry.Riemannian.BonnetMyers.ricciLowerAt_of_rm g hroot v
-    rw [finrank_threeSpace] at hh ⊢
+    rw [show Module.finrank ℝ ThreeSpace = 3 by
+      simpa only [ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))] at hh ⊢
     norm_num at hh ⊢
     have hinner : 0 ≤ g.inner x v v := by
       rcases eq_or_ne v 0 with hv | hv
@@ -1741,7 +1748,8 @@ private theorem volume_mul_cube_le_of_smaller_controlled_radii
     g p (div_nonneg (by norm_num : (0 : ℝ) ≤ 3) hR.le) hr hrR
     (Geometry.Metric.isClosed_riemannianClosedBallOf g p R).isCompact hRic
   have he : 3 / R * (2 : ℝ) * R = 6 := by field_simp; ring
-  have hdim : Module.finrank ℝ ThreeSpace = 3 := finrank_threeSpace
+  have hdim : Module.finrank ℝ ThreeSpace = 3 := by
+    simpa only [ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))
   norm_num only [hdim, Nat.cast_ofNat, Nat.reduceSub, he] at hbg
   simpa only [ENNReal.ofReal_mul (by positivity : (0 : ℝ) ≤ 8 * Real.exp 6),
     ENNReal.ofReal_pow hR.le, ENNReal.ofReal_pow hr.le] using hbg
@@ -1840,8 +1848,13 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_cap_contact
     have hh := mul_le_mul_of_nonneg_right (show θ ≤ 1 by linarith only [hθsmall]) hσ.le
     simpa only [one_mul] using hh
   let gT := H.stageMetric (H.activeStage t) t.val
-  let : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by rw [finrank_threeSpace]; norm_num⟩
-  let : Fact (Module.finrank ℝ ThreeSpace = 3) := ⟨finrank_threeSpace⟩
+  let : NeZero (Module.finrank ℝ ThreeSpace) :=
+    ⟨by
+      rw [show Module.finrank ℝ ThreeSpace = 3 by
+        simpa only [ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))]
+      norm_num⟩
+  let : Fact (Module.finrank ℝ ThreeSpace = 3) :=
+    ⟨by simpa only [ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))⟩
   have hcompact : IsCompact (riemannianClosedBallOf gT p (σ + 1)) :=
     (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist gT p) continuous_const).isCompact
   obtain ⟨γ, d, hzero, hend, hsmooth, hparam, hd, hdσ, hdr, _, hprotect⟩ :=
@@ -2042,7 +2055,9 @@ theorem ObservedHistory.exists_uniform_terminal_ball_volume_lower_of_initial_tim
   have hbound' : ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
       riemannianVolumeMeasure ThreeModel P.Carrier g
         (riemannianBallOf g (A.map.symm x) r) := by
-    simpa only [finrank_threeSpace] using
+    have hfinrank : Module.finrank ℝ ThreeSpace = 3 := by
+      simpa only [ThreeSpace] using (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := 3))
+    simpa only [hfinrank] using
       hbound (A.map.symm x) r hr hrρ
   exact hbound'.trans hmap
 
