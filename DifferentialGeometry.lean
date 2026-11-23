@@ -8051,7 +8051,6 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Th
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.PointedPinchingLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.ScalarLimit
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.SourceCapture
-public import DifferentialGeometry.Geometry.Compactness.CurvaturePolynomialConvergence
 public import DifferentialGeometry.Geometry.Compactness.NormalizedNeckDetection
 public import DifferentialGeometry.Geometry.Compactness.SegmentTail
 public import DifferentialGeometry.Geometry.Compactness.TerminalCurvatureTrichotomy
