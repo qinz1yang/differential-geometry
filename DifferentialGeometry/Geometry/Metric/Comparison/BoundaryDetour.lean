@@ -22,20 +22,15 @@ variable {E F H G M N : Type*}
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem metricPathELength_add (g : SmoothRiemannianMetric I M)
-    (γ : ℝ → M) {a b c : ℝ} (hab : a ≤ b) (hbc : b ≤ c) :
-    metricPathELength g γ a b + metricPathELength g γ b c = metricPathELength g γ a c := by
-  let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
-  change Manifold.pathELength I γ a b + Manifold.pathELength I γ b c = _
-  exact Manifold.pathELength_add (I := I) (γ := γ) hab hbc
-
 private theorem metricPathELength_ends_le (g : SmoothRiemannianMetric I M)
     (γ : ℝ → M) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ 1) :
     metricPathELength g γ 0 s + metricPathELength g γ t 1 ≤ metricPathELength g γ 0 1 := by
   calc
     _ ≤ metricPathELength g γ 0 s + metricPathELength g γ s 1 :=
       add_le_add le_rfl (metricPathELength_mono g γ hst (le_rfl : (1 : ℝ) ≤ 1))
-    _ = _ := metricPathELength_add g γ hs (hst.trans ht)
+    _ = _ := by
+      let _ : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+      exact Manifold.pathELength_add (I := I) (γ := γ) hs (hst.trans ht)
 
 private theorem riemannianEDistOf_map_le_metricPathELength_add_of_frontier_detour
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
