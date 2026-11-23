@@ -430,31 +430,6 @@ def prependCovariantDerivativeComponents {q : Nat}
     (DA : Idx -> (Fin q -> Idx) -> Real) (slots : Fin (q + 1) -> Idx) : Real :=
   DA (slots 0) (fun r ↦ slots r.succ)
 
-omit [Fintype Idx] [DecidableEq Idx] in
-private theorem prependCovariantDerivativeComponents_update_zero {q : Nat}
-    (DA : Idx -> (Fin q -> Idx) -> Real) (e c : Idx) (b : Fin q -> Idx) :
-    prependCovariantDerivativeComponents DA
-        (Function.update (Fin.cons e b) 0 c) =
-      DA c b := by
-  classical
-  simp [prependCovariantDerivativeComponents, Function.update]
-
-omit [Fintype Idx] [DecidableEq Idx] in
-private theorem prependCovariantDerivativeComponents_update_succ {q : Nat}
-    (DA : Idx -> (Fin q -> Idx) -> Real) (e c : Idx) (b : Fin q -> Idx)
-    (r : Fin q) :
-    prependCovariantDerivativeComponents DA
-        (Function.update (Fin.cons e b) r.succ c) =
-      DA e (Function.update b r c) := by
-  classical
-  have hzero : ¬(0 : Fin (q + 1)) = r.succ := by
-    exact (Fin.succ_ne_zero r) ∘ Eq.symm
-  simp only [prependCovariantDerivativeComponents, Function.update_apply,
-    hzero, ite_false, Fin.cons_zero, Fin.cons_succ, Fin.succ_inj]
-  apply congrArg (DA e)
-  funext r₁
-  simp only [Function.update_apply]
-
 omit [Fintype Idx] in
 private theorem covariantTensorSkewAction_prepend {q : Nat}
     (DA : Idx -> (Fin q -> Idx) -> Real) (c d e : Idx)
@@ -466,8 +441,8 @@ private theorem covariantTensorSkewAction_prepend {q : Nat}
   classical
   rw [covariantTensorSkewAction, Fin.sum_univ_succ]
   simp only [Fin.cons_zero, Fin.cons_succ,
-    prependCovariantDerivativeComponents_update_zero,
-    prependCovariantDerivativeComponents_update_succ]
+    prependCovariantDerivativeComponents, Fin.update_cons_zero,
+    ← Fin.cons_update]
   rfl
 
 omit [Fintype Idx] in
