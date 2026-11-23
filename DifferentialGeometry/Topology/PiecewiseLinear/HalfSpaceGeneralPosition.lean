@@ -311,7 +311,7 @@ theorem exists_small_homeomorphs_generalPosition_in_halfSpace_with_lipschitz_dis
     intro C hC s hs _ hs0
     let x := s.centroid ℝ id
     have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (C.nonempty_of_mem_faces hs)
-    have hxHull := openSimplex_subset_convexHull s hx
+    have hxHull := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx
     have hkerHull : convexHull ℝ (s : Set E) ⊆ LinearMap.ker ℓ :=
       convexHull_min (fun v hv => hs0 v hv) (LinearMap.ker ℓ).convex
     have hxB := hC x (C.convexHull_subset_space hs hxHull) (hkerHull hxHull)
@@ -713,7 +713,7 @@ theorem exists_small_homeomorph_generalPosition_off_polyhedron_in_halfSpace
       rcases (hgood s hs).2 t ht with htop | hsub
       · exact htop
       · exact False.elim (hxQ (hfixedHull s hs (hsub
-          ⟨openSimplex_subset_convexHull _ hxu, openSimplex_subset_convexHull _ hxt⟩)))
+          ⟨DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxt⟩)))
     have hcross := hasPLCrossingAt_of_transverse_face M L hMman hL hdimE hu ht hxu hxt htrans
     rwa [hMspace] at hcross
 

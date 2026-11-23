@@ -37,7 +37,7 @@ theorem mem_openSimplex_carrierFace {K : Geometry.SimplicialComplex ℝ E} {x : 
 
 theorem mem_convexHull_carrierFace {K : Geometry.SimplicialComplex ℝ E} {x : E}
     (hx : x ∈ K.space) : x ∈ convexHull ℝ ((carrierFace K x : Finset E) : Set E) :=
-  openSimplex_subset_convexHull _ (mem_openSimplex_carrierFace hx)
+  DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (mem_openSimplex_carrierFace hx)
 
 theorem carrierFace_subset {K : Geometry.SimplicialComplex ℝ E} {x : E} (hx : x ∈ K.space)
     {s : Finset E} (hs : s ∈ K.faces) (hxs : x ∈ convexHull ℝ (s : Set E)) :

@@ -77,7 +77,7 @@ theorem exists_edge_of_mem_fiber_of_notMem_vertex_image [FiniteDimensional ℝ E
   have hℓ : ℓ a ≠ ℓ b := by
     intro heq
     have hseg : x ∈ segment ℝ a b := by
-      simpa only [Finset.coe_pair, convexHull_pair] using openSimplex_subset_convexHull _ hxs
+      simpa only [Finset.coe_pair, convexHull_pair] using DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs
     rw [segment_eq_image'] at hseg
     obtain ⟨t, -, htx⟩ := hseg
     have hax : ℓ a = r := by

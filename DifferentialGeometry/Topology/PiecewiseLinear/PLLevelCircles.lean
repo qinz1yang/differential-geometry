@@ -596,7 +596,7 @@ theorem exists_arc_of_mem_level_of_affineOn_faces (hE : Module.finrank ℝ E = 2
       γ '' Icc (-1) 1 ⊆ T.space ∩ φ ⁻¹' {s} ∧
       γ '' Icc (-1) 1 ∈ 𝓝[T.space ∩ φ ⁻¹' {s}] p := by
   obtain ⟨σ, hσ, hpσ⟩ := exists_face_mem_openSimplex T (interior_subset hpT)
-  have hpσh : p ∈ convexHull ℝ (σ : Set E) := openSimplex_subset_convexHull σ hpσ
+  have hpσh : p ∈ convexHull ℝ (σ : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hpσ
   have hvert : ∀ v ∈ σ, v ∈ T.vertices := fun v hv =>
     T.down_closed hσ (Finset.singleton_subset_iff.mpr hv) (Finset.singleton_nonempty v)
   obtain ⟨r, hr, hrT, hN⟩ :=

@@ -27,7 +27,7 @@ theorem IsSubdivision.exists_two_triangles_over_graph_simplex
       convexHull ℝ (e : Set E) ⊆ convexHull ℝ (s₂ : Set E) := by
   classical
   have hx := centroid_mem_openSimplex_of_mem_faces K' e he
-  have hxe := openSimplex_subset_convexHull e hx
+  have hxe := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e hx
   obtain ⟨q, ⟨hq, hqcard⟩, hxq⟩ := mem_iUnion₂.mp (hgraph hxe)
   have heq := hsub.convexHull_subset_of_mem_openSimplex hq he hx hxq
   have hcount : 1 < (t \ q).card := by

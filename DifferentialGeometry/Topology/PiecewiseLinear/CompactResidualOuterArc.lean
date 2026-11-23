@@ -39,7 +39,7 @@ theorem CompactCutFrame.exists_boundaryTriangle_pair
   have hne : e.1.Nonempty := Finset.card_pos.mp (by rw [e.2.2.1]; norm_num)
   have hm := centroid_mem_openSimplex hne
   have hmconv : e.1.centroid ℝ id ∈ convexHull ℝ (e.1 : Set E3) :=
-    openSimplex_subset_convexHull e.1 hm
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e.1 hm
   have hmB : e.1.centroid ℝ id ∈ (boundaryComplex 3 K).space := by
     rw [← hfr]
     exact he hmconv
@@ -47,7 +47,7 @@ theorem CompactCutFrame.exists_boundaryTriangle_pair
   have hσB : σ ∈ (boundaryComplex 3 K).faces :=
     mem_faces_of_mem_openSimplex_of_mem_space (boundaryComplex_faces_subset 3 K) hσ hmσ hmB
   have heσ : convexHull ℝ (e.1 : Set E3) ⊆ convexHull ℝ (σ : Set E3) :=
-    hsub.convexHull_subset_of_mem_openSimplex hσ e.2.1 hm (openSimplex_subset_convexHull σ hmσ)
+    hsub.convexHull_subset_of_mem_openSimplex hσ e.2.1 hm (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hmσ)
   have hσ2 : σ.card = 1 + 1 := by
     obtain ⟨σ', ⟨hσ', hσ'card⟩, hmσ'⟩ := mem_iUnion₂.mp (e.2.2.2 hmconv)
     have hle := Finset.card_le_card (face_subset_of_mem_openSimplex_of_mem_convexHull K hσ hσ'

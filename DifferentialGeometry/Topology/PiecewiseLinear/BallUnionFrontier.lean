@@ -136,7 +136,7 @@ theorem restrict_space_eq_inter_of_openSimplex (K : Geometry.SimplicialComplex �
   · rintro x ⟨hxK, hxZ⟩
     obtain ⟨σ, hσ, hxσ⟩ := exists_face_mem_openSimplex K hxK
     exact (restrict K Z).mem_space_iff.mpr
-      ⟨σ, ⟨hσ, hZ σ hσ ⟨x, hxσ, hxZ⟩⟩, openSimplex_subset_convexHull σ hxσ⟩
+      ⟨σ, ⟨hσ, hZ σ hσ ⟨x, hxσ, hxZ⟩⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hxσ⟩
 
 theorem exists_simplicialComplex_iUnion_isPLSphere_one {ι : Type*} [Finite ι] {J : ι → Set E}
     (hJ : ∀ i, IsPLSphere 1 (J i)) (hdisj : Pairwise fun i j => Disjoint (J i) (J j)) :

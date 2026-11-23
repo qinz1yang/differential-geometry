@@ -122,7 +122,7 @@ theorem mem_restrict_faces_of_inter_isOpen {E : Type*} [NormedAddCommGroup E] [N
   obtain ⟨p, hpU, hps⟩ : (U ∩ Analysis.Convex.openSimplex s).Nonempty :=
     mem_closure_iff.mp (convexHull_subset_closure_openSimplex (T.nonempty_of_mem_faces hs) hxs)
       U hU hxU
-  have hpT : p ∈ T.space := T.convexHull_subset_space hs (openSimplex_subset_convexHull s hps)
+  have hpT : p ∈ T.space := T.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hps)
   have hpQ : p ∈ (restrict T Q).space := hQ.symm ▸ hUQ ⟨hpU, hpT⟩
   obtain ⟨t, ht, hpt⟩ := (restrict T Q).mem_space_iff.mp hpQ
   have hst : s ⊆ t := face_subset_of_mem_openSimplex_of_mem_convexHull T hs ht.1 hps hpt
@@ -160,11 +160,11 @@ theorem restrict_isPLBall_cofaces {E : Type*} [NormedAddCommGroup E] [NormedSpac
     exact (boundaryComplex 2 R).down_closed ht hst (R.nonempty_of_mem_faces hs)
   refine ⟨fun s hs hsU => IsCombinatorialManifoldWithBoundary.card_le R hR (hloc s hs hsU),
     fun s hs hcard x hx hxU => ?_, fun s hs hcard x hx hxU hxq => ?_⟩
-  · have hsR := hloc s hs ⟨x, openSimplex_subset_convexHull s hx, hxU⟩
+  · have hsR := hloc s hs ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx, hxU⟩
     have hcof : {w | w ∉ s ∧ insert w s ∈ T.faces} = {w | w ∉ s ∧ insert w s ∈ R.faces} := by
       ext w
       refine ⟨fun hw => ⟨hw.1, hloc _ hw.2 ⟨x, ?_, hxU⟩⟩, fun hw => ⟨hw.1, hw.2.1⟩⟩
-      refine convexHull_mono ?_ (openSimplex_subset_convexHull s hx)
+      refine convexHull_mono ?_ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
       rw [Finset.coe_insert]
       exact subset_insert w _
     rw [hcof]
@@ -174,8 +174,8 @@ theorem restrict_isPLBall_cofaces {E : Type*} [NormedAddCommGroup E] [NormedSpac
     · refine IsCombinatorialManifoldWithBoundary.codimension_one_cofaces_of_notMem_boundary R hR
         hsR hcard fun hsB => hxq ?_
       rw [hbd]
-      exact (boundaryComplex 2 R).convexHull_subset_space hsB (openSimplex_subset_convexHull s hx)
-  · have hsR := hloc s hs ⟨x, openSimplex_subset_convexHull s hx, hxU⟩
+      exact (boundaryComplex 2 R).convexHull_subset_space hsB (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
+  · have hsR := hloc s hs ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx, hxU⟩
     obtain ⟨-, t, -, hst, htc, -⟩ := hmem s hsR x hx hxq
     have := Finset.card_le_card hst
     omega
@@ -432,13 +432,13 @@ theorem IsPolyhedralTubeNeighborhood.exists_isLoopTheoremDisk_levelSet
     {w | w.1 ∈ stdSimplexBoundary 2}
     (fun s hs hs2 x hx hxr => by
       obtain ⟨j, hxU, hxQ⟩ :=
-        hlevT x (T.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)) hxr
+        hlevT x (T.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)) hxr
       have hiff := hQbd j (htCm j j.2) x ⟨hxU, hxQ⟩
       obtain ⟨h1, h2'⟩ := (hcof j).2.1 s hs hs2 x hx hxU
       exact ⟨fun hW => h1 (hiff.mpr hW), fun hW => h2' fun hq' => hW (hiff.mp hq')⟩)
     (fun s hs hs3 x hx hxr hW => by
       obtain ⟨j, hxU, hxQ⟩ :=
-        hlevT x (T.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)) hxr
+        hlevT x (T.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)) hxr
       exact (hcof j).2.2 s hs hs3 x hx hxU ((hQbd j (htCm j j.2) x ⟨hxU, hxQ⟩).mpr hW))
   have : Finite G.faces := hGfin.to_subtype
   obtain ⟨CT, hCTfin, hCTdisj, hGC, hCT⟩ :=

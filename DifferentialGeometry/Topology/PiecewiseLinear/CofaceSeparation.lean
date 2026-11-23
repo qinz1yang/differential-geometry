@@ -52,7 +52,7 @@ theorem affineMap_mul_neg_of_distinct_cofaces
   let x := s.centroid ℝ id
   have hx : x ∈ Analysis.Convex.openSimplex s := centroid_mem_openSimplex (K.nonempty_of_mem_faces hs)
   have hxspan : x ∈ affineSpan ℝ (s : Set E) :=
-    convexHull_subset_affineSpan _ (openSimplex_subset_convexHull s hx)
+    convexHull_subset_affineSpan _ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   have hxzero : ℓ x = 0 :=
     AffineMap.eqOn_affineSpan (g := AffineMap.const ℝ E 0) hzero hxspan
   have hlinear : ∀ z : E, ℓ.linear (z - x) = ℓ z := by

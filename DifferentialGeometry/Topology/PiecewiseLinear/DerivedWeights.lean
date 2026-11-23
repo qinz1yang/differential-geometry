@@ -36,7 +36,7 @@ theorem weights_centroid [DecidableEq E] {T : Finset E}
   have hcard : (0 : ℝ) < s.card := Nat.cast_pos.mpr (Finset.card_pos.mpr hs)
   have hmem : s.centroid ℝ id ∈ convexHull ℝ (T : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr hsT)
-      (openSimplex_subset_convexHull s (centroid_mem_openSimplex hs))
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s (centroid_mem_openSimplex hs))
   have h₁ : ∑ u ∈ T, (if u ∈ s then (s.card : ℝ)⁻¹ else 0) = 1 := by
     rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hsT, Finset.sum_const, nsmul_eq_mul,
       mul_inv_cancel₀ hcard.ne']
@@ -66,7 +66,7 @@ theorem weights_sum_centroid [DecidableEq E] {T : Finset E}
       ∑ s ∈ d, if v ∈ s then μ s * (s.card : ℝ)⁻¹ else 0 := by
   have hp : ∀ s ∈ d, s.centroid ℝ id ∈ convexHull ℝ (T : Set E) := fun s hs =>
     convexHull_mono (Finset.coe_subset.mpr (hd s hs).2)
-      (openSimplex_subset_convexHull s (centroid_mem_openSimplex (hd s hs).1))
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s (centroid_mem_openSimplex (hd s hs).1))
   rw [weights_sum_smul hT d hp hμ₀ hμ₁ v hv]
   refine Finset.sum_congr rfl fun s hs => ?_
   rw [weights_centroid hT (hd s hs).2 (hd s hs).1 hv, mul_ite, mul_zero]
@@ -245,6 +245,6 @@ theorem mem_faceNeighborhood_space_iff [DecidableEq E] {T : Finset E}
     refine (faceNeighborhood T hT f).mem_space_iff.mpr
       ⟨d.image fun s => s.centroid ℝ id, ⟨d, hd, hflag.2, hne, fun s hs =>
         ⟨v, Finset.mem_inter.mpr ⟨hmin s hs hvm, hvf⟩⟩, rfl⟩, ?_⟩
-    exact openSimplex_subset_convexHull _ hxu
+    exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu
 
 end DifferentialGeometry.Topology.PiecewiseLinear

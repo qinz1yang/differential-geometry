@@ -138,7 +138,7 @@ theorem IsCombinatorialManifoldWithBoundary.exists_halfSpace_germ_of_mem_boundar
   have haff : a ∉ affineSpan ℝ (σ : Set E) :=
     notMem_affineSpan_of_affineIndependent_insert hac.1 (K.indep hac.2)
   have hpaff : p ∈ affineSpan ℝ (σ : Set E) :=
-    convexHull_subset_affineSpan _ (openSimplex_subset_convexHull σ hpσ)
+    convexHull_subset_affineSpan _ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hpσ)
   have hu : a - p ∉ vectorSpan ℝ (σ : Set E) := by
     intro h
     apply haff

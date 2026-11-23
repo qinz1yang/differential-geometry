@@ -402,7 +402,7 @@ theorem CompactCutFrame.exists_outerEnum
   have hle := Finset.card_le_card (face_subset_of_mem_openSimplex_of_mem_convexHull K hσ hσ'
     hpσ hpσ')
   have hpos := Finset.card_pos.mpr (K.nonempty_of_mem_faces hσ)
-  have hpconv := openSimplex_subset_convexHull σ hpσ
+  have hpconv := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hpσ
   by_cases h1 : σ.card = 1
   · obtain ⟨q, rfl⟩ := Finset.card_eq_one.mp h1
     rw [Finset.coe_singleton, convexHull_singleton, mem_singleton_iff] at hpconv

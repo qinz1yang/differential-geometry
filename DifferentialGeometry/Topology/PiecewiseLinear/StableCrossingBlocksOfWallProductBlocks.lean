@@ -244,8 +244,8 @@ theorem WallProductBlock.exists_isStableCrossingBlock_at [T2Space M]
   · have ht0 : tlo ≠ 0 := by
       rw [htl]
       exact (neg_neg_of_pos hr).ne
-    exact hcellSC c hc (openSimplex_subset_convexHull c (hcell hyB)) Bx hBxo hw₀Bx subset_rfl
-      (fun z hz hprem => openSimplex_subset_convexHull c (hcell (hinB z hz hprem)))
+    exact hcellSC c hc (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull c (hcell hyB)) Bx hBxo hw₀Bx subset_rfl
+      (fun z hz hprem => DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull c (hcell (hinB z hz hprem)))
       (fun z _ ht => absurd ht ht0) (fun ht => absurd ht ht0)
   · have ht0 : tlo ≠ 0 := by
       rw [htl]

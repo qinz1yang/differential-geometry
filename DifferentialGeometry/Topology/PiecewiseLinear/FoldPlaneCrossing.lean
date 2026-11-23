@@ -65,7 +65,7 @@ theorem apply_eq_linear_sub_of_eqOn_zero {ℓ : E →ᵃ[ℝ] ℝ} {A : Set E}
 
 theorem mem_affineSpan_of_mem_openSimplex {s : Finset E} {x : E} (hx : x ∈ Analysis.Convex.openSimplex s) :
     x ∈ affineSpan ℝ (s : Set E) :=
-  convexHull_subset_affineSpan _ (openSimplex_subset_convexHull s hx)
+  convexHull_subset_affineSpan _ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
 
 open Classical in
 private theorem mem_closure_inter_of_coface_sign (K : Geometry.SimplicialComplex ℝ E)
@@ -77,7 +77,7 @@ private theorem mem_closure_inter_of_coface_sign (K : Geometry.SimplicialComplex
   have hcoe : (s : Set E) ⊆ ((insert a s : Finset E) : Set E) :=
     Finset.coe_subset.mpr (Finset.subset_insert a s)
   have hxhull : x ∈ convexHull ℝ ((insert a s : Finset E) : Set E) :=
-    convexHull_mono hcoe (openSimplex_subset_convexHull s hx)
+    convexHull_mono hcoe (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   have hahull : a ∈ convexHull ℝ ((insert a s : Finset E) : Set E) :=
     subset_convexHull ℝ _ (Finset.mem_insert_self a s)
   have hsub : openSegment ℝ x a ⊆ K.space ∩ {y | P (ℓ y)} := by

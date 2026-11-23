@@ -93,7 +93,7 @@ theorem exists_segment_of_incident_edgeIndex
   have hne : e.1.Nonempty := Finset.card_pos.mp (by rw [e.2.2.1]; norm_num)
   have hm := centroid_mem_openSimplex hne
   have hmconv : e.1.centroid ℝ id ∈ convexHull ℝ (e.1 : Set Ea) :=
-    openSimplex_subset_convexHull e.1 hm
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e.1 hm
   have hmg : 𝒦.map (e.1.centroid ℝ id) ∈ graphSkeletonSpace 𝒦 := by
     rw [← hmap]
     exact e.2.2.2 ⟨_, hmconv, rfl⟩
