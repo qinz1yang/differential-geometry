@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.FiniteDimensional.QuadraticNormBound
 public import DifferentialGeometry.Geometry.Curvature.BivectorDifferential
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinderOperatorPerturbation
+public import DifferentialGeometry.Geometry.Metric.JoinJets
 public import DifferentialGeometry.Geometry.Operator.Cylinder
 public import DifferentialGeometry.Geometry.Operator.HessianComposition
 public import DifferentialGeometry.Geometry.Operator.ParallelPotential
@@ -28,16 +29,15 @@ namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 abbrev ConformalRoundCylinderComparison.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
-abbrev ConformalRoundCylinderComparison.Cyl := Metric.sphere (0 : E) 1 × ℝ
 private abbrev ConformalRoundCylinderComparison.E3 := EuclideanSpace ℝ (Fin 3)
 
-private theorem restricted_height_smooth (U : TopologicalSpace.Opens (ConformalRoundCylinderComparison.Cyl (E := E))) :
-    ContMDiff ConformalRoundCylinderComparison.CylinderModel 𝓘(ℝ) ∞ (fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2) :=
+private theorem restricted_height_smooth (U : TopologicalSpace.Opens (Metric.Cyl (E := E))) :
+    ContMDiff ConformalRoundCylinderComparison.CylinderModel 𝓘(ℝ) ∞ (fun y : U => (y : Metric.Cyl (E := E)).2) :=
   contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalRoundCylinderComparison.CylinderModel) (U := U))
 
-private theorem restricted_height_geometry (U : TopologicalSpace.Opens (ConformalRoundCylinderComparison.Cyl (E := E))) (x : U) :
+private theorem restricted_height_geometry (U : TopologicalSpace.Opens (Metric.Cyl (E := E))) (x : U) :
     let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
-    let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+    let u := fun y : U => (y : Metric.Cyl (E := E)).2
     g.inner x (gradFun g u x) (gradFun g u x) = 1 ∧
       ∀ v w : TangentSpace ConformalRoundCylinderComparison.CylinderModel x, hessFun g u x v w = 0 := by
   let gS := scaleMetric 2 (by norm_num) (roundMetric (E := E) (n := 2))
@@ -45,36 +45,36 @@ private theorem restricted_height_geometry (U : TopologicalSpace.Opens (Conforma
   · have h := gradFun_restrictOpen (roundCylinderMetric (E := E) (n := 2))
       U Prod.snd x mdifferentiableAt_snd
     rw [mfderiv_subtype_val_apply] at h
-    have haxis := gradFun_height_eq_cylinderAxis gS (x : ConformalRoundCylinderComparison.Cyl (E := E))
+    have haxis := gradFun_height_eq_cylinderAxis gS (x : Metric.Cyl (E := E))
     have hgrad : gradFun ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
-        (fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2) x =
-        cylinderAxis (I := 𝓡 2) (x : ConformalRoundCylinderComparison.Cyl (E := E)) := h.trans haxis
-    change (roundCylinderMetric (E := E) (n := 2)).inner (x : ConformalRoundCylinderComparison.Cyl (E := E)) _ _ = 1
+        (fun y : U => (y : Metric.Cyl (E := E)).2) x =
+        cylinderAxis (I := 𝓡 2) (x : Metric.Cyl (E := E)) := h.trans haxis
+    change (roundCylinderMetric (E := E) (n := 2)).inner (x : Metric.Cyl (E := E)) _ _ = 1
     erw [hgrad]
-    exact cylinderMetric_axis_unit gS (x : ConformalRoundCylinderComparison.Cyl (E := E))
+    exact cylinderMetric_axis_unit gS (x : Metric.Cyl (E := E))
   · intro v w
     apply (hessFun_restrictOpen_of_contMDiff (roundCylinderMetric (E := E) (n := 2))
       U Prod.snd contMDiff_snd x v w).trans
-    have h := hessFun_comp_height_cylinderMetric gS (f := id) contDiff_id (x : ConformalRoundCylinderComparison.Cyl (E := E))
-      (mfderiv ConformalRoundCylinderComparison.CylinderModel ConformalRoundCylinderComparison.CylinderModel (Subtype.val : U → ConformalRoundCylinderComparison.Cyl (E := E)) x v)
-      (mfderiv ConformalRoundCylinderComparison.CylinderModel ConformalRoundCylinderComparison.CylinderModel (Subtype.val : U → ConformalRoundCylinderComparison.Cyl (E := E)) x w)
+    have h := hessFun_comp_height_cylinderMetric gS (f := id) contDiff_id (x : Metric.Cyl (E := E))
+      (mfderiv ConformalRoundCylinderComparison.CylinderModel ConformalRoundCylinderComparison.CylinderModel (Subtype.val : U → Metric.Cyl (E := E)) x v)
+      (mfderiv ConformalRoundCylinderComparison.CylinderModel ConformalRoundCylinderComparison.CylinderModel (Subtype.val : U → Metric.Cyl (E := E)) x w)
     rw [deriv_id', deriv_const] at h
     simpa only [id_eq, roundCylinderMetric, gS, zero_mul] using! h
 
 private theorem old_quadratic_bound
-    (U : TopologicalSpace.Opens (ConformalRoundCylinderComparison.Cyl (E := E)))
+    (U : TopologicalSpace.Opens (Metric.Cyl (E := E)))
     (h : SmoothRiemannianMetric ConformalRoundCylinderComparison.CylinderModel U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalRoundCylinderComparison.CylinderModel x)) (hB : OrthonormalBasisAt h x B) :
-    let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+    let u := fun y : U => (y : Metric.Cyl (E := E)).2
     let v := NormedSpace.normalize (bivectorDifferentialAt u x B)
     ‖v‖ = 1 ∧ ∀ c : ConformalRoundCylinderComparison.E3,
       |⟪(traceNormalizedCurvatureOperatorAt h x B - InnerProductSpace.rankOne ℝ v v) c, c⟫_ℝ| ≤
         7207 * ε * ‖c‖ ^ 2 := by
   let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
-  let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+  let u := fun y : U => (y : Metric.Cyl (E := E)).2
   let v := NormedSpace.normalize (bivectorDifferentialAt u x B)
   obtain ⟨hv, hclose⟩ := normalize_bivectorDifferentialAt_spec
     g h u x B hB (restricted_height_geometry U x).1 ε hε (hsmall 0 (by norm_num))
@@ -95,13 +95,13 @@ private theorem old_quadratic_bound
   linarith only [hc, hvq]
 
 theorem normalized_height_rankOne_approx_of_roundCylinder_metric_jets
-    (U : TopologicalSpace.Opens (ConformalRoundCylinderComparison.Cyl (E := E)))
+    (U : TopologicalSpace.Opens (Metric.Cyl (E := E)))
     (h : SmoothRiemannianMetric ConformalRoundCylinderComparison.CylinderModel U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalRoundCylinderComparison.CylinderModel x)) (hB : OrthonormalBasisAt h x B) :
-    let v := NormedSpace.normalize (bivectorDifferentialAt (fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2) x B)
+    let v := NormedSpace.normalize (bivectorDifferentialAt (fun y : U => (y : Metric.Cyl (E := E)).2) x B)
     ‖v‖ = 1 ∧ ‖traceNormalizedCurvatureOperatorAt h x B - InnerProductSpace.rankOne ℝ v v‖ ≤
       7207 * ε := by
   obtain ⟨hv, hquad⟩ := old_quadratic_bound U h x ε hε hsmall B hB
@@ -114,18 +114,18 @@ theorem normalized_height_rankOne_approx_of_roundCylinder_metric_jets
   positivity
 
 private theorem restricted_height_directional_sq_le
-    (U : TopologicalSpace.Opens (ConformalRoundCylinderComparison.Cyl (E := E)))
+    (U : TopologicalSpace.Opens (Metric.Cyl (E := E)))
     (h : SmoothRiemannianMetric ConformalRoundCylinderComparison.CylinderModel U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalRoundCylinderComparison.CylinderModel x)) (hB : OrthonormalBasisAt h x B)
     (c : ConformalRoundCylinderComparison.E3) :
-    let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+    let u := fun y : U => (y : Metric.Cyl (E := E)).2
     let N := bivectorNormalAt x B c
     (mvfderiv ConformalRoundCylinderComparison.CylinderModel u x N) ^ 2 ≤ 2 * ‖c‖ ^ 2 := by
   let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
-  let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+  let u := fun y : U => (y : Metric.Cyl (E := E)).2
   let N := bivectorNormalAt x B c
   have hunit : g.inner x (gradFun g u x) (gradFun g u x) = 1 :=
     (restricted_height_geometry U x).1
@@ -143,21 +143,21 @@ private theorem restricted_height_directional_sq_le
   exact hb.trans (mul_le_mul_of_nonneg_right hs (sq_nonneg _))
 
 private theorem abs_hessFun_restricted_height_comp_le
-    (U : TopologicalSpace.Opens (ConformalRoundCylinderComparison.Cyl (E := E)))
+    (U : TopologicalSpace.Opens (Metric.Cyl (E := E)))
     (h : SmoothRiemannianMetric ConformalRoundCylinderComparison.CylinderModel U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalRoundCylinderComparison.CylinderModel x)) (hB : OrthonormalBasisAt h x B)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (c : ConformalRoundCylinderComparison.E3) :
-    let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+    let u := fun y : U => (y : Metric.Cyl (E := E)).2
     let F := fun y : U => f (u y)
     let N := bivectorNormalAt x B c
     let p := deriv f (u x)
     let d := deriv (deriv f) (u x)
     |hessFun h F x N N| ≤ (2 * |d| + 24 * ε * |p|) * ‖c‖ ^ 2 := by
   let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
-  let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+  let u := fun y : U => (y : Metric.Cyl (E := E)).2
   let F := fun y : U => f (u y)
   let N := bivectorNormalAt x B c
   let p := deriv f (u x)
@@ -199,19 +199,19 @@ private theorem abs_hessFun_restricted_height_comp_le
     _ = _ := by ring
 
 private theorem abs_laplacian_restricted_height_comp_le
-    (U : TopologicalSpace.Opens (ConformalRoundCylinderComparison.Cyl (E := E)))
+    (U : TopologicalSpace.Opens (Metric.Cyl (E := E)))
     (h : SmoothRiemannianMetric ConformalRoundCylinderComparison.CylinderModel U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) :
-    let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+    let u := fun y : U => (y : Metric.Cyl (E := E)).2
     let F := fun y : U => f (u y)
     let p := deriv f (u x)
     let d := deriv (deriv f) (u x)
     |laplacian (leviCivitaConnection h) h F x| ≤ 2 * |d| + 72 * ε * |p| := by
   let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
-  let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+  let u := fun y : U => (y : Metric.Cyl (E := E)).2
   let F := fun y : U => f (u y)
   let p := deriv f (u x)
   let d := deriv (deriv f) (u x)
@@ -232,19 +232,19 @@ private theorem abs_laplacian_restricted_height_comp_le
   linarith
 
 private theorem sq_mvfderiv_restricted_height_comp_le
-    (U : TopologicalSpace.Opens (ConformalRoundCylinderComparison.Cyl (E := E)))
+    (U : TopologicalSpace.Opens (Metric.Cyl (E := E)))
     (h : SmoothRiemannianMetric ConformalRoundCylinderComparison.CylinderModel U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalRoundCylinderComparison.CylinderModel x)) (hB : OrthonormalBasisAt h x B)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (c : ConformalRoundCylinderComparison.E3) :
-    let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+    let u := fun y : U => (y : Metric.Cyl (E := E)).2
     let F := fun y : U => f (u y)
     let N := bivectorNormalAt x B c
     let p := deriv f (u x)
     (mvfderiv ConformalRoundCylinderComparison.CylinderModel F x N) ^ 2 ≤ 2 * p ^ 2 * ‖c‖ ^ 2 := by
-  let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+  let u := fun y : U => (y : Metric.Cyl (E := E)).2
   let F := fun y : U => f (u y)
   let N := bivectorNormalAt x B c
   let p := deriv f (u x)
@@ -310,21 +310,21 @@ private theorem conformal_quadratic_scalar_bound (a a' q R t C K s : ℝ)
     _ = _ := by ring
 
 private theorem conformal_correction_bound
-    (U : TopologicalSpace.Opens (ConformalRoundCylinderComparison.Cyl (E := E)))
+    (U : TopologicalSpace.Opens (Metric.Cyl (E := E)))
     (h : SmoothRiemannianMetric ConformalRoundCylinderComparison.CylinderModel U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalRoundCylinderComparison.CylinderModel x)) (hB : OrthonormalBasisAt h x B)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) (c : ConformalRoundCylinderComparison.E3) :
-    let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+    let u := fun y : U => (y : Metric.Cyl (E := E)).2
     let F := fun y : U => f (u y)
     let N := bivectorNormalAt x B c
     |hessFun h F x N N - laplacian (leviCivitaConnection h) h F x * ‖c‖ ^ 2 -
       (mvfderiv ConformalRoundCylinderComparison.CylinderModel F x N) ^ 2| ≤
       (4 * |deriv (deriv f) (u x)| + 96 * ε * |deriv f (u x)| +
         2 * (deriv f (u x)) ^ 2) * ‖c‖ ^ 2 := by
-  let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+  let u := fun y : U => (y : Metric.Cyl (E := E)).2
   let F := fun y : U => f (u y)
   let N := bivectorNormalAt x B c
   let p := deriv f (u x)
@@ -342,14 +342,14 @@ private theorem conformal_correction_bound
     d p ε (‖c‖ ^ 2) (sq_nonneg ‖c‖) hHC hLC hD
 
 theorem norm_conformal_roundCylinder_operator_sub_height_rankOne_le
-    (U : TopologicalSpace.Opens (ConformalRoundCylinderComparison.Cyl (E := E)))
+    (U : TopologicalSpace.Opens (Metric.Cyl (E := E)))
     (h : SmoothRiemannianMetric ConformalRoundCylinderComparison.CylinderModel U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
         ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x ≤ ε)
     (B : Module.Basis (Fin 3) ℝ (TangentSpace ConformalRoundCylinderComparison.CylinderModel x)) (hB : OrthonormalBasisAt h x B)
     (f : ℝ → ℝ) (hf : ContDiff ℝ ∞ f) :
-    let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+    let u := fun y : U => (y : Metric.Cyl (E := E)).2
     let F := fun y : U => f (u y)
     let t := Real.exp (-(2 * f (u x)))
     let p := deriv f (u x)
@@ -360,7 +360,7 @@ theorem norm_conformal_roundCylinder_operator_sub_height_rankOne_le
           (contMDiff_snd.comp (contMDiff_subtype_val (I := ConformalRoundCylinderComparison.CylinderModel) (U := U))))) x
         (conformalBasisAt F x B) - InnerProductSpace.rankOne ℝ v v‖ ≤
       t * 7207 * ε + |t - 1| + 2 * t * (4 * |d| + 96 * ε * |p| + 2 * p ^ 2) := by
-  let u := fun y : U => (y : ConformalRoundCylinderComparison.Cyl (E := E)).2
+  let u := fun y : U => (y : Metric.Cyl (E := E)).2
   let F := fun y : U => f (u y)
   let hF : ContMDiff ConformalRoundCylinderComparison.CylinderModel 𝓘(ℝ) ∞ F := hf.contMDiff.comp (restricted_height_smooth U)
   let t := Real.exp (-(2 * f (u x)))

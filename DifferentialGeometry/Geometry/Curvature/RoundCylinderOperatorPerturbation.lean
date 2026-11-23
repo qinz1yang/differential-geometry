@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.OperatorRicci
 public import DifferentialGeometry.Geometry.Curvature.ScalarRoundCylinder
+public import DifferentialGeometry.Geometry.Metric.JoinJets
 public import DifferentialGeometry.Geometry.Operator.JetComparison
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -60,22 +61,21 @@ namespace DifferentialGeometry.Geometry.Curvature
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 abbrev RoundCylinderOperatorPerturbation.ModelWithCorners := (𝓡 2).prod 𝓘(ℝ)
-abbrev RoundCylinderOperatorPerturbation.Cyl := Metric.sphere (0 : E) 1 × ℝ
 
-private theorem height_derivative (U : TopologicalSpace.Opens (RoundCylinderOperatorPerturbation.Cyl (E := E)))
+private theorem height_derivative (U : TopologicalSpace.Opens (Metric.Cyl (E := E)))
     (x : U) (v : TangentSpace RoundCylinderOperatorPerturbation.ModelWithCorners x) :
-    mvfderiv RoundCylinderOperatorPerturbation.ModelWithCorners (fun y : U => (y : RoundCylinderOperatorPerturbation.Cyl (E := E)).2) x v = v.2 := by
+    mvfderiv RoundCylinderOperatorPerturbation.ModelWithCorners (fun y : U => (y : Metric.Cyl (E := E)).2) x v = v.2 := by
   rw [mvfderiv_restrictOpen U Prod.snd x v mdifferentiableAt_snd]
-  change mfderiv RoundCylinderOperatorPerturbation.ModelWithCorners 𝓘(ℝ) Prod.snd (x : RoundCylinderOperatorPerturbation.Cyl (E := E)) v = v.2
+  change mfderiv RoundCylinderOperatorPerturbation.ModelWithCorners 𝓘(ℝ) Prod.snd (x : Metric.Cyl (E := E)) v = v.2
   rw [mfderiv_snd]
   rfl
 
 theorem ricciTensor_restricted_roundCylinder_eq_metric_sub_height
-    (U : TopologicalSpace.Opens (RoundCylinderOperatorPerturbation.Cyl (E := E))) (x : U) (v w : TangentSpace RoundCylinderOperatorPerturbation.ModelWithCorners x) :
+    (U : TopologicalSpace.Opens (Metric.Cyl (E := E))) (x : U) (v w : TangentSpace RoundCylinderOperatorPerturbation.ModelWithCorners x) :
     ricciTensor ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U) x v w =
       (((roundCylinderMetric (E := E) (n := 2)).restrictOpen U).inner x v w -
-        mvfderiv RoundCylinderOperatorPerturbation.ModelWithCorners (fun y : U => (y : RoundCylinderOperatorPerturbation.Cyl (E := E)).2) x v *
-          mvfderiv RoundCylinderOperatorPerturbation.ModelWithCorners (fun y : U => (y : RoundCylinderOperatorPerturbation.Cyl (E := E)).2) x w) / 2 := by
+        mvfderiv RoundCylinderOperatorPerturbation.ModelWithCorners (fun y : U => (y : Metric.Cyl (E := E)).2) x v *
+          mvfderiv RoundCylinderOperatorPerturbation.ModelWithCorners (fun y : U => (y : Metric.Cyl (E := E)).2) x w) / 2 := by
   let : FiniteDimensional ℝ E := FiniteDimensional.of_finrank_pos (by
     rw [show Module.finrank ℝ E = 2 + 1 from Fact.out]
     norm_num)
@@ -85,8 +85,8 @@ theorem ricciTensor_restricted_roundCylinder_eq_metric_sub_height
     mfderiv_subtype_val_apply, mfderiv_subtype_val_apply,
     SmoothRiemannianMetric.restrictOpen_inner, height_derivative, height_derivative]
   erw [roundCylinderMetric, cylinderMetric_inner, scaleMetric_inner]
-  change ((2 : ℝ) - 1) * (roundMetric (E := E) (n := 2)).inner (x : RoundCylinderOperatorPerturbation.Cyl (E := E)).1 v.1 w.1 =
-    ((2 * (roundMetric (E := E) (n := 2)).inner (x : RoundCylinderOperatorPerturbation.Cyl (E := E)).1 v.1 w.1 + v.2 * w.2) -
+  change ((2 : ℝ) - 1) * (roundMetric (E := E) (n := 2)).inner (x : Metric.Cyl (E := E)).1 v.1 w.1 =
+    ((2 * (roundMetric (E := E) (n := 2)).inner (x : Metric.Cyl (E := E)).1 v.1 w.1 + v.2 * w.2) -
       v.2 * w.2) / 2
   ring
 
@@ -103,7 +103,7 @@ private theorem curvature_error_bound {s q g r rg z δ : ℝ}
   constructor <;> linarith only [hR, hsL, hsU, hmL, hmU, hrL, hrU]
 
 theorem abs_traceNormalizedCurvatureOperatorAt_sub_height_sq_le
-    (U : TopologicalSpace.Opens (RoundCylinderOperatorPerturbation.Cyl (E := E)))
+    (U : TopologicalSpace.Opens (Metric.Cyl (E := E)))
     (h : SmoothRiemannianMetric RoundCylinderOperatorPerturbation.ModelWithCorners U) (x : U) (ε : ℝ) (hε : ε ≤ 1 / 2)
     (hsmall : ∀ k : ℕ, k ≤ 2 →
       metricDerivNorm k h ((roundCylinderMetric (E := E) (n := 2)).restrictOpen U)
@@ -111,7 +111,7 @@ theorem abs_traceNormalizedCurvatureOperatorAt_sub_height_sq_le
     (B : Module.Basis (Fin 3) ℝ (TangentSpace RoundCylinderOperatorPerturbation.ModelWithCorners x)) (hB : OrthonormalBasisAt h x B)
     (c : EuclideanSpace ℝ (Fin 3)) :
     |⟪traceNormalizedCurvatureOperatorAt h x B c, c⟫_ℝ -
-      (mvfderiv RoundCylinderOperatorPerturbation.ModelWithCorners (fun y : U => (y : RoundCylinderOperatorPerturbation.Cyl (E := E)).2) x (bivectorNormalAt x B c)) ^ 2| ≤
+      (mvfderiv RoundCylinderOperatorPerturbation.ModelWithCorners (fun y : U => (y : Metric.Cyl (E := E)).2) x (bivectorNormalAt x B c)) ^ 2| ≤
         7205 * ε * ‖c‖ ^ 2 := by
   let g := (roundCylinderMetric (E := E) (n := 2)).restrictOpen U
   let N := bivectorNormalAt x B c
@@ -150,7 +150,7 @@ theorem abs_traceNormalizedCurvatureOperatorAt_sub_height_sq_le
   change ricciTensor g x N N = _ at hR
   rw [inner_traceNormalizedCurvatureOperatorAt_eq_scalar_sub_two_ricci h x B hB c]
   change |metricScalarAt h x * ‖c‖ ^ 2 - 2 * ricciTensor h x N N -
-    (mvfderiv RoundCylinderOperatorPerturbation.ModelWithCorners (fun y : U => (y : RoundCylinderOperatorPerturbation.Cyl (E := E)).2) x N) ^ 2| ≤ _
+    (mvfderiv RoundCylinderOperatorPerturbation.ModelWithCorners (fun y : U => (y : Metric.Cyl (E := E)).2) x N) ^ 2| ≤ _
   simp only [mul_assoc] at hs hm hr ⊢
   exact curvature_error_bound (q := ‖c‖ ^ 2) (by simpa only [pow_two] using hR)
     (by simpa only [sub_mul, one_mul] using hs) hm hr

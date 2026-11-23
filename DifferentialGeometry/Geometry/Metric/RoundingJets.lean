@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Geometry.Neck.StandardCap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = 2 + 1)]
 abbrev RoundingJets.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
-abbrev Cyl := Metric.sphere (0 : E) 1 × ℝ
 
 omit [InnerProductSpace ℝ E] [Fact (Module.finrank ℝ E = 2 + 1)] in
 private theorem positive_height_closure (U : TopologicalSpace.Opens (Cyl (E := E)))
