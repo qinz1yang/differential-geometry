@@ -2,8 +2,12 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.RiemannRicciNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCoreMaps
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactUniformRegularity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteReferenceLimit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Source.Bound
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Completeness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.Regularity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.CompactFlowExistence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedCurvatureBounds
+public import DifferentialGeometry.Geometry.Metric.Convergence.Time.ChartJets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.UniformMetricTimeBounds
 public import DifferentialGeometry.Geometry.Metric.CompactDoublePatchCurvature
 public import DifferentialGeometry.Geometry.Metric.MetricTruncationNorm
@@ -11,6 +15,282 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureB
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
+
+section x_descaf_design_111_20
+
+
+set_option autoImplicit false
+noncomputable section
+open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
+open DifferentialGeometry.Integral.Measure DifferentialGeometry.CheegerGromovCompactness
+open scoped Manifold ContDiff
+namespace DifferentialGeometry.RicciFlow
+variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
+
+theorem exists_uniform_compact_flows_of_curvature_derivative_bounds
+    (hdim : Module.finrank ℝ E = 3) (A : ℕ → ℝ) :
+    ∃ τ : ℝ, ∃ hτ : 0 < τ, ∃ B : ℕ → ℝ, (∀ N, 0 ≤ B N) ∧
+      ∀ g₀ : SmoothRiemannianMetric I M,
+      (∀ k : ℕ, ∀ x : M,
+        Real.sqrt (normSq0S g₀ x (4 + k) (iterCov g₀ 4 (metricRm04 g₀) k x)) ≤ A k) →
+      ∃ S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 τ hτ.le),
+        IsSolutionOn S ∧ S.base.metric 0 = g₀ ∧
+        (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (S.base.metric t)) ∧
+        (∀ (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+          ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+            (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+            (Icc 0 τ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
+        (∀ t ∈ Icc 0 τ, ∀ (x : M) (v w : TangentSpace I x),
+          HasDerivWithinAt (fun r => (S.base.metric r).inner x v w)
+            (-2 * ricciTensor (S.base.metric t) x v w) (Ici 0) t) ∧
+        ∀ N a b : ℕ, a + 2 * b ≤ N → ∀ t ∈ Icc 0 τ, ∀ x : M,
+          Real.sqrt (normSq0S (S.base.metric t) x (4 + a)
+            (iteratedCovariantTimeDerivWithin S.base.metric
+              (fun r => nablaKRm04Field S r a x) (Icc 0 τ) b t)) ≤ B N := by
+  let : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
+  let τ := compactCurvatureControlTime 3 (A 0)
+  have hτ : 0 < τ := compactCurvatureControlTime_pos _ _
+  let K := Real.sqrt (2 * A 0 ^ 2 + 1)
+  let B := fun N => endpointMixedCurvatureBound 3 N τ K A
+  refine ⟨τ, hτ, B, (fun N => endpointMixedCurvatureBound_nonneg _ N _ _ _), ?_⟩
+  intro g₀ hA
+  have hi (x : M) : Real.sqrt (normSq0S g₀ x 4 (metricRm04 g₀ x)) ≤ A 0 := hA 0 x
+  obtain ⟨T, hT, ⟨P⟩⟩ := exists_compact_flow_beyond_control_time g₀ hdim (A 0) hi
+  have hτT : τ < T := by simpa only [hdim] using hT
+  let D := RealTimeInterval.closed 0 τ hτ.le
+  let S := P.S.timeRestrict D
+  have hsub : Icc 0 τ ⊆ Ico 0 T := fun t ht => ⟨ht.1, ht.2.trans_lt hτT⟩
+  have hS : IsSolutionOn S := isSolutionOn_timeRestrict P.isSolution hsub
+    (fun t ht => ⟨ht.1, ht.2.trans hτT⟩)
+  have hstart : S.base.metric 0 = g₀ := P.start
+  have hg (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :
+      ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+        (fun p : ℝ × M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (S.base.metric p.1) x₀ p.2 i j)
+        (Icc 0 τ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet) :=
+    (P.joint x₀ i j).mono (prod_mono hsub subset_rfl)
+  have hcurv : ∀ t ∈ Icc 0 τ, ∀ x : M,
+      Real.sqrt (normSq0S (S.base.metric t) x 4 (metricRm04 (S.base.metric t) x)) ≤ K := by
+    have hinitial (x : M) : Real.sqrt (normSq0S (P.S.base.metric 0) x 4
+        (metricRm04 (P.S.base.metric 0) x)) ≤ A 0 := by
+      have he : P.S.base.metric 0 = g₀ := P.start
+      rw [he]
+      exact hi x
+    exact curvature_bound_from_initial_compact τ hτ.le (A 0) (by simp only [τ, hdim, le_refl]) _ P.S P.isSolution hsub
+      (fun t ht => ⟨ht.1, ht.2.trans hτT⟩)
+      (fun x₀ i j => (P.joint x₀ i j).mono (prod_mono hsub subset_rfl)) hinitial
+  refine ⟨S, hS, hstart, (fun _ _ => ⟨by infer_instance⟩), hg, ?_, ?_⟩
+  · intro t ht x v w
+    exact P.pde t (hsub ht) x v w
+  · intro N a b hab t ht x
+    have hinit (j : ℕ) (_hj : j ≤ 3 * N) (y : M) :
+        Real.sqrt (nablaKRm04NormSqIntrinsic S j 0 y) ≤ A j := by
+      unfold nablaKRm04NormSqIntrinsic
+      rw [nablaKRm_eq_iterCov]
+      change Real.sqrt (normSq0S (S.base.metric 0) y (4 + j)
+        (iterCov (S.base.metric 0) 4 (metricRm04 (S.base.metric 0)) j y)) ≤ A j
+      rw [hstart]
+      exact hA j y
+    have hdense : D.carrier ⊆ closure D.regular := by
+      change Icc 0 τ ⊆ closure (Ioo 0 τ)
+      rw [closure_Ioo hτ.ne]
+    have hh := mixed_curvature_bound_on_slab τ hτ.le N K A D S hS (uniqueDiffOn_Icc hτ)
+      hg hdense (Or.inr (inferInstance : CompactSpace M)) subset_rfl subset_rfl hcurv hinit
+      a b hab t ht x
+    simp only [hdim] at hh
+    convert hh using 1
+    all_goals rfl
+end DifferentialGeometry.RicciFlow
+end
+
+
+open DifferentialGeometry.RicciFlow
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Bundle Manifold Filter DifferentialGeometry DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Integral.Measure
+open scoped Manifold ContDiff BigOperators Topology
+
+namespace DifferentialGeometry.RicciFlow
+
+section JetContinuity
+variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [CompleteSpace E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+private theorem closed_gram_jets_of_time_bounds
+    (gRef : SmoothRiemannianMetric I M) (τ : ℝ) (g : ℝ → SmoothRiemannianMetric I M)
+    (hlip : ∀ K : Set M, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
+      ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ x ∈ K,
+        metricDerivNorm a (g s) (g t) gRef x ≤ Lp * |s - t|) :
+    ∀ (r : ℕ) (x₀ : M) (i j : Fin (Module.finrank ℝ E)),
+      ContinuousOn
+        (fun p : ℝ × E => iteratedFDeriv ℝ r (chartGramOnE (g p.1) x₀ i j) p.2)
+        (Icc 0 τ ×ˢ interior (extChartAt I x₀).target) := by
+  intro r x₀ i j p₀ hp₀
+  obtain ⟨C, hCc, hCint, hCsub⟩ := exists_compact_subset isOpen_interior hp₀.2
+  have hCtgt : C ⊆ (extChartAt I x₀).target := hCsub.trans interior_subset
+  let K : Set M := (extChartAt I x₀).symm '' C
+  have hKc : IsCompact K :=
+    hCc.image_of_continuousOn ((continuousOn_extChartAt_symm (I := I) x₀).mono hCtgt)
+  obtain ⟨Lp, hLp, hb⟩ := hlip K hKc r
+  have hcOn : ContinuousOn
+      (fun p : ℝ × E => iteratedFDeriv ℝ r (chartGramOnE (g p.1) x₀ i j) p.2)
+      (Icc 0 τ ×ˢ C) :=
+    DifferentialGeometry.CheegerGromovCompactness.chartGram_jets_continuousOn_of_metric_time_lipschitz
+      (g := g) (R := gRef) (J := Icc 0 τ) (p := x₀) (r := r) hCc hCtgt hb i j
+  have hmem : Icc 0 τ ×ˢ C ∈ 𝓝[Icc 0 τ ×ˢ interior (extChartAt I x₀).target] p₀ := by
+    have hnhds : (univ ×ˢ interior C : Set (ℝ × E)) ∈ 𝓝 p₀ :=
+      prod_mem_nhds Filter.univ_mem (isOpen_interior.mem_nhds hCint)
+    refine Filter.mem_of_superset (inter_mem_nhdsWithin _ hnhds) ?_
+    rintro ⟨t, z⟩ ⟨⟨ht, _⟩, _, hzC⟩
+    exact ⟨ht, interior_subset hzC⟩
+  exact (hcOn.continuousWithinAt ⟨hp₀.1, interior_subset hCint⟩).mono_of_mem_nhdsWithin hmem
+
+end JetContinuity
+
+section ReferenceLimit
+variable {E H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [CompleteSpace E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {X : PointedFlowSeq (I := I)} {P : PointedRiemannianManifold (I := I)}
+  {subseq : ℕ → ℕ}
+
+theorem exists_complete_closed_reference_limit
+    (Φ : PointedCGHMaps (I := I) X P subseq)
+    (τ : ℝ) (hτ : 0 < τ)
+    (hcar : X.D.carrier ⊆ Icc 0 τ) (hreg : Ioo 0 τ ⊆ X.D.regular)
+    (hP : MetricComplete (I := I) P)
+    (hsrc : SourceIsSigmaCompact Φ) (htgt : TargetIsSigmaCompact Φ)
+    (Λ : ℝ) (hΛ : 1 ≤ Λ)
+    (hinit : ∀ j : ℕ,
+      sourceMetric Φ hsrc htgt j 0 = sourceMetricRestriction Φ P.metric j)
+    (hequiv :
+      letI : TopologicalSpace P.M := P.topology
+      letI : ChartedSpace H P.M := P.charted
+      letI : T2Space P.M := P.t2
+      letI : IsManifold I ∞ P.M := P.smooth
+      letI : SigmaCompactSpace P.M := P.sigmaCompact
+      ∀ j : ℕ,
+        letI : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
+        letI : ChartedSpace H (SourceDomain Φ j) := sourceDomCharted Φ j
+        letI : T2Space (SourceDomain Φ j) := sourceDomT2 Φ j
+        letI : IsManifold I ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
+        letI : SigmaCompactSpace (SourceDomain Φ j) := sourceDomSigmaOf Φ j (hsrc j)
+        ∀ t ∈ Icc 0 τ,
+          MetricUniformEquivalentOn univ (sourceMetricRestriction Φ P.metric j)
+            (sourceMetric Φ hsrc htgt j t) Λ)
+    (src : SourceMetricCovariantLipschitzBounds Φ P.metric hsrc htgt 0 τ) :
+    letI : TopologicalSpace P.M := P.topology
+    letI : ChartedSpace H P.M := P.charted
+    letI : T2Space P.M := P.t2
+    letI : IsManifold I ∞ P.M := P.smooth
+    letI : SigmaCompactSpace P.M := P.sigmaCompact
+    ∃ bf : BumpFamily Φ,
+    ∃ co : FlowMetricConvergenceData Φ P.metric bf hsrc htgt 0 τ,
+      (∀ (j : ℕ) (t : ℝ), t ∈ Icc 0 τ →
+        letI : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
+        letI : ChartedSpace H (SourceDomain Φ j) := sourceDomCharted Φ j
+        letI : IsManifold I ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
+        ∀ (y : SourceDomain Φ j) (v : TangentSpace I y),
+          Λ⁻¹ * P.metric.inner y.val v v ≤
+            (sourceMetric Φ hsrc htgt j t).inner y v v) ∧
+      (∀ q : ℕ, ∃ Cq : ℝ, ∀ (j : ℕ) (t : ℝ), t ∈ Icc 0 τ →
+        ∀ x ∈ bf.grow j,
+          metricCovDerivNorm q (gSeqExt Φ P.metric bf hsrc htgt j t)
+            P.metric x ≤ Cq) ∧
+      co.gInf 0 = P.metric ∧
+      (∀ t ∈ Icc 0 τ, RiemannianMetricComplete (co.gInf t)) ∧
+      (∀ (r : ℕ) (x₀ : P.M) (i j : Fin (Module.finrank ℝ E)),
+        ContinuousOn
+          (fun p : ℝ × E => iteratedFDeriv ℝ r
+            (chartGramOnE (co.gInf p.1) x₀ i j) p.2)
+          (Icc 0 τ ×ˢ interior (extChartAt I x₀).target)) ∧
+      (∀ (x₀ : P.M) (i j : Fin (Module.finrank ℝ E)),
+        ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
+          (fun p : ℝ × P.M => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (co.gInf p.1) x₀ p.2 i j)
+          (Icc 0 τ ×ˢ (trivializationAt E (TangentSpace I) x₀).baseSet)) ∧
+      (∀ t ∈ Ioo 0 τ, ∀ (x : P.M) (v w : TangentSpace I x),
+        HasDerivAt (fun s => (co.gInf s).inner x v w)
+          (-2 * ricciTensor (co.gInf t) x v w) t) ∧
+      ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
+        ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ x ∈ K,
+          metricDerivNorm a (co.gInf s) (co.gInf t) P.metric x ≤ Lp * |s - t| := by
+  let : TopologicalSpace P.M := P.topology
+  let : ChartedSpace H P.M := P.charted
+  let : T2Space P.M := P.t2
+  let : IsManifold I ∞ P.M := P.smooth
+  let : SigmaCompactSpace P.M := P.sigmaCompact
+  let bf : BumpFamily Φ := Classical.choice (nonempty_bumpFamily Φ)
+  let co := metricConvergenceDataOfSourceCovariantLipschitz Φ P.metric bf hsrc htgt hτ.le hΛ hequiv src
+  have hlow : 0 < Λ⁻¹ := inv_pos.mpr (zero_lt_one.trans_le hΛ)
+  have hbound : ∀ (j : ℕ) (t : ℝ), t ∈ Icc 0 τ →
+      letI : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
+      letI : ChartedSpace H (SourceDomain Φ j) := sourceDomCharted Φ j
+      letI : IsManifold I ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
+      ∀ (y : SourceDomain Φ j) (v : TangentSpace I y),
+        Λ⁻¹ * P.metric.inner y.val v v ≤
+          (sourceMetric Φ hsrc htgt j t).inner y v v := by
+    intro j t ht
+    let : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
+    let : ChartedSpace H (SourceDomain Φ j) := sourceDomCharted Φ j
+    let : IsManifold I ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
+    intro y v
+    exact ((hequiv j t ht).2 y (mem_univ y) v).1
+  have hcovTail := covTail_of_bounds Φ P.metric bf hsrc htgt 0 τ (by
+    intro q
+    obtain ⟨Cq, hCq, hcov⟩ := src.cov q
+    exact ⟨Cq, hCq, fun j t ht y _ => hcov j t ht y⟩)
+  have hlipTail := lipTail_of_source Φ P.metric bf hsrc htgt 0 τ (by
+    intro p
+    obtain ⟨Lp, hLp, hlip⟩ := src.lip p
+    exact ⟨Lp, hLp, fun j s t hs ht a ha y _ => hlip j s t hs ht a ha y⟩)
+  have hseq := gSeqExt_lower Φ P.metric bf hsrc htgt Λ⁻¹ 0 τ hlow hbound
+  have hzero : co.gInf 0 = P.metric := by
+    apply gInf_zero_eq Φ P.metric bf hsrc htgt 0 τ co ⟨le_rfl, hτ.le⟩ P.metric
+    intro x v w ε hε
+    refine ⟨0, ?_⟩
+    intro j _ hx
+    let : TopologicalSpace (SourceDomain Φ j) := sourceDomTop Φ j
+    let : ChartedSpace H (SourceDomain Φ j) := sourceDomCharted Φ j
+    let : IsManifold I ∞ (SourceDomain Φ j) := sourceDomSmooth Φ j
+    rw [hinit j]
+    change |P.metric.inner x v w - P.metric.inner x v w| < ε
+    simpa only [sub_self, abs_zero] using hε
+  have hcomplete (t : ℝ) (ht : t ∈ Icc 0 τ) :
+      RiemannianMetricComplete (co.gInf t) := by
+    exact ⟨co.complete_at Φ hP (lt_min hlow zero_lt_one)
+      (fun j r hr x v => hseq (co.φ j) r hr x v) ht⟩
+  have hlimLip : ∀ K : Set P.M, IsCompact K → ∀ p : ℕ, ∃ Lp : ℝ, 0 ≤ Lp ∧
+      ∀ s ∈ Icc 0 τ, ∀ t ∈ Icc 0 τ, ∀ a : ℕ, a ≤ p → ∀ x ∈ K,
+        metricDerivNorm a (co.gInf s) (co.gInf t) P.metric x ≤ Lp * |s - t| := by
+    intro K hK p
+    obtain ⟨Lp, hLp, hseqLip⟩ := hgLip_gSeqExt Φ P.metric bf hsrc htgt 0 τ hlipTail (by
+      intro j C _ p
+      obtain ⟨Lp, hLp, hlip⟩ := src.lip p
+      exact ⟨Lp, hLp, fun s t hs ht a ha y _ => hlip j s t hs ht a ha y⟩) K hK p
+    refine ⟨Lp, hLp, ?_⟩
+    apply metric_limit_derivative_norm_lipschitz K 0 τ p (gSeqExt Φ P.metric bf hsrc htgt) co.gInf P.metric co.φ Lp hseqLip
+    intro t ht ε hε
+    obtain ⟨j₀, hj₀⟩ := co.convergencePt K hK p ε hε
+    exact ⟨j₀, fun j hj a ha x hx => hj₀ j hj t ht a ha x hx⟩
+  have hjets := closed_gram_jets_of_time_bounds P.metric τ co.gInf hlimLip
+  refine ⟨bf, co, hbound, hcovTail, hzero, hcomplete, hjets, ?_, ?_, hlimLip⟩
+  · exact co.gramSmoothIcc Φ hτ hcar hreg hjets
+  · intro t ht x v w
+    exact co.metricPDE_regular Φ hcar (hreg ht) x v w
+
+end ReferenceLimit
+end DifferentialGeometry.RicciFlow
+end
+
+end x_descaf_design_111_20
 
 open DifferentialGeometry.Geometry.Neck.StandardCap
 
