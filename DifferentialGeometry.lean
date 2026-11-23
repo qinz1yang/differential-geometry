@@ -3925,7 +3925,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basi
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.BoundaryMomentum
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.C1Regularity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.EulerLagrange
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.L1Regularity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Regularity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.StrongConvergence
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.WeakConvergence
