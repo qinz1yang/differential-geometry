@@ -45,43 +45,6 @@ private theorem directionalDeriv_congr_nhds
   rw [hx]
   rfl
 
-omit [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
-    [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
-private theorem directionalDeriv_add_fun
-    (X : (p : M) -> TangentSpace I p) {f h : M -> Real} (x : M)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
-    mvfderiv (I := I) ((fun y : M => f y + h y)) (x) ((X) (x)) =
-        mvfderiv (I := I) (f) (x) ((X) (x)) +
-        mvfderiv (I := I) (h) (x) ((X) (x)) := by
-  change (mvfderiv (I := I) (f + h) x) (X x) =
-    (mvfderiv (I := I) f x) (X x) + (mvfderiv (I := I) h x) (X x)
-  rw [mvfderiv_add hf hh]
-  rw [add_apply]
-
-omit [CompleteSpace E] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
-    [SigmaCompactSpace M] [T2Space M] in
-omit [FiniteDimensional ℝ E] in
-private theorem directionalDeriv_sub_fun
-    (X : (p : M) -> TangentSpace I p) {f h : M -> Real} (x : M)
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hh : MDifferentiableAt I 𝓘(Real, Real) h x) :
-    mvfderiv (I := I) ((fun y : M => f y - h y)) (x) ((X) (x)) =
-        mvfderiv (I := I) (f) (x) ((X) (x)) -
-        mvfderiv (I := I) (h) (x) ((X) (x)) := by
-  change (mvfderiv (I := I) (f - h) x) (X x) =
-    (mvfderiv (I := I) f x) (X x) - (mvfderiv (I := I) h x) (X x)
-  have hsub :
-      mvfderiv (I := I) (f - h) x =
-        mvfderiv (I := I) f x - mvfderiv (I := I) h x := by
-    unfold mvfderiv
-    ext v
-    simp [mfderiv_sub hf hh, NormedSpace.fromTangentSpace]
-    rfl
-  rw [hsub]
-  rw [sub_apply]
-
 omit [CompleteSpace E] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
 omit [FiniteDimensional ℝ E] in
 private theorem oneForm_eval_const_add {x : M}
@@ -920,7 +883,12 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
             directionalDeriv_congr_nhds (I := I) (X := Xc) hYf_eq
       _ = mvfderiv (I := I) ((fun p : M => g.inner p (YZc p) (Wc p))) (x) ((Xc) (x)) +
             mvfderiv (I := I) ((fun p : M => g.inner p (Zc p) (YWc p))) (x) ((Xc) (x)) :=
-            directionalDeriv_add_fun (I := I) Xc x hYZ_W hZ_YW
+            (by
+              change (mvfderiv (I := I) ((fun p : M => g.inner p (YZc p) (Wc p)) +
+                (fun p : M => g.inner p (Zc p) (YWc p))) x) (Xc x) =
+                (mvfderiv (I := I) (fun p : M => g.inner p (YZc p) (Wc p)) x) (Xc x) +
+                (mvfderiv (I := I) (fun p : M => g.inner p (Zc p) (YWc p)) x) (Xc x)
+              rw [mvfderiv_add hYZ_W hZ_YW, add_apply])
       _ = _ := by rw [h1', h2']
   have hYXf :
       mvfderiv (I := I) ((fun y : M => mvfderiv (I := I) (f) (y) ((Xc) (y)))) (x) ((Yc) (x)) =
@@ -949,7 +917,12 @@ private theorem connectionRiemannCurvatureField_metric_skew_at_of_metricCompatib
             directionalDeriv_congr_nhds (I := I) (X := Yc) hXf_eq
       _ = mvfderiv (I := I) ((fun p : M => g.inner p (XZc p) (Wc p))) (x) ((Yc) (x)) +
             mvfderiv (I := I) ((fun p : M => g.inner p (Zc p) (XWc p))) (x) ((Yc) (x)) :=
-            directionalDeriv_add_fun (I := I) Yc x hXZ_W hZ_XW
+            (by
+              change (mvfderiv (I := I) ((fun p : M => g.inner p (XZc p) (Wc p)) +
+                (fun p : M => g.inner p (Zc p) (XWc p))) x) (Yc x) =
+                (mvfderiv (I := I) (fun p : M => g.inner p (XZc p) (Wc p)) x) (Yc x) +
+                (mvfderiv (I := I) (fun p : M => g.inner p (Zc p) (XWc p)) x) (Yc x)
+              rw [mvfderiv_add hXZ_W hZ_XW, add_apply])
       _ = _ := by rw [h1', h2']
   have hBf :
       mvfderiv (I := I) (f) (x) ((Bc) (x)) =
@@ -1414,13 +1387,23 @@ theorem oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder
         mvfderiv (I := I) ((fun p : M => mvfderiv (I := I) (f) (p) ((Yf) (p)))) (x) ((Xf) (x)) -
           mvfderiv (I := I) (gYZ) (x) ((Xf) (x)) := by
     rw [hFYZ]
-    exact directionalDeriv_sub_fun (I := I) Xf x hYf_mdiff hgYZ_mdiff
+    exact (by
+      change (mvfderiv (I := I) ((fun p : M => mvfderiv (I := I) (f) (p) ((Yf) (p))) - gYZ) x)
+          (Xf x) =
+        (mvfderiv (I := I) (fun p : M => mvfderiv (I := I) (f) (p) ((Yf) (p))) x) (Xf x) -
+          (mvfderiv (I := I) gYZ x) (Xf x)
+      rw [mvfderiv_sub hYf_mdiff hgYZ_mdiff, sub_apply])
   have hDY_FXZ :
       mvfderiv (I := I) ((fun p : M => nablaAlphaSec p (vec2 (I := I) (Xf p) (Zf p)))) (x) ((Yf) (x)) =
         mvfderiv (I := I) ((fun p : M => mvfderiv (I := I) (f) (p) ((Xf) (p)))) (x) ((Yf) (x)) -
           mvfderiv (I := I) (gXZ) (x) ((Yf) (x)) := by
     rw [hFXZ]
-    exact directionalDeriv_sub_fun (I := I) Yf x hXf_mdiff hgXZ_mdiff
+    exact (by
+      change (mvfderiv (I := I) ((fun p : M => mvfderiv (I := I) (f) (p) ((Xf) (p))) - gXZ) x)
+          (Yf x) =
+        (mvfderiv (I := I) (fun p : M => mvfderiv (I := I) (f) (p) ((Xf) (p))) x) (Yf x) -
+          (mvfderiv (I := I) gXZ x) (Yf x)
+      rw [mvfderiv_sub hXf_mdiff hgXZ_mdiff, sub_apply])
   have hA_X_YZ :
       nablaAlphaSec x (vec2 (I := I) (Xf x) (YZc x)) =
         mvfderiv (I := I) (gYZ) (x) ((Xf) (x)) -
