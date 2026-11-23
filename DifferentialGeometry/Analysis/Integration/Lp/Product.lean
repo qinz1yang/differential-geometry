@@ -285,12 +285,6 @@ def uncurryLinear (hp : p ≠ (⊤ : ℝ≥0∞)) :
   (uncurrySimpleIsometry (𝕜 := 𝕜) hp).toContinuousLinearMap.extend
     (Lp.simpleFunc.coeToLp A (Lp E p ν) 𝕜)
 
-private theorem uncurryLinear_simple (hp : p ≠ (⊤ : ℝ≥0∞))
-    (f : Lp.simpleFunc (Lp E p ν) p μ) :
-    uncurryLinear (𝕜 := 𝕜) hp (f : Lp (Lp E p ν) p μ) = uncurrySimpleLp hp f := by
-  exact ContinuousLinearMap.extend_eq _ (Lp.simpleFunc.denseRange hp)
-    Lp.simpleFunc.isUniformInducing f
-
 variable (𝕜) in
 def Lp.uncurry (hp : p ≠ (⊤ : ℝ≥0∞)) :
     Lp (Lp E p ν) p μ →ₗᵢ[𝕜] Lp E p (μ.prod ν) where
@@ -302,7 +296,10 @@ def Lp.uncurry (hp : p ≠ (⊤ : ℝ≥0∞)) :
     · exact isClosed_eq (uncurryLinear (𝕜 := 𝕜) hp).continuous.norm continuous_norm
     · intro s
       change ‖uncurryLinear (𝕜 := 𝕜) hp (s : Lp (Lp E p ν) p μ)‖ = _
-      rw [uncurryLinear_simple hp]
+      have h : uncurryLinear (𝕜 := 𝕜) hp (s : Lp (Lp E p ν) p μ) = uncurrySimpleLp hp s :=
+        ContinuousLinearMap.extend_eq _ (Lp.simpleFunc.denseRange hp)
+          Lp.simpleFunc.isUniformInducing s
+      rw [h]
       exact norm_uncurrySimpleLp hp s
 
 private theorem uncurry_simple_coeFn (hp : p ≠ (⊤ : ℝ≥0∞))
@@ -311,7 +308,10 @@ private theorem uncurry_simple_coeFn (hp : p ≠ (⊤ : ℝ≥0∞))
       ((f : Lp (Lp E p ν) p μ) a : B → E) := by
   change ∀ᵐ a ∂μ, (fun b => uncurryLinear (𝕜 := 𝕜) hp
     (f : Lp (Lp E p ν) p μ) (a, b)) =ᵐ[ν] _
-  rw [uncurryLinear_simple hp]
+  have h : uncurryLinear (𝕜 := 𝕜) hp (f : Lp (Lp E p ν) p μ) = uncurrySimpleLp hp f :=
+    ContinuousLinearMap.extend_eq _ (Lp.simpleFunc.denseRange hp)
+      Lp.simpleFunc.isUniformInducing f
+  rw [h]
   exact uncurrySimpleLp_coeFn hp f
 
 theorem Lp.uncurry_coeFn (hp : p ≠ (⊤ : ℝ≥0∞)) (f : Lp (Lp E p ν) p μ) :
