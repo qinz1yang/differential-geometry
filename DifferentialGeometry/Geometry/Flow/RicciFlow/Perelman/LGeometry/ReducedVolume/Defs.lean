@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.Defs
 
 @[expose] public section

@@ -1,9 +1,7 @@
 module
 
-public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
-public import Mathlib.Order.CompletePartialOrder
 
 @[expose] public section
 

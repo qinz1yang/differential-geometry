@@ -1,7 +1,5 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.Smooth
-public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 public import DifferentialGeometry.Geometry.Comparison.Variation.Curve.PrescribedTangentInOpenSet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.FirstVariation

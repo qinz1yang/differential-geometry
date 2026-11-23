@@ -1,9 +1,6 @@
 module
 
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
-public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ConjugatePoint

@@ -1,14 +1,10 @@
 module
 
-public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Jets
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Scalar.JointRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Variation.MovingMetric
-public import DifferentialGeometry.Geometry.Metric.Family.Regularity.Pair
-public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 
 @[expose] public section
 

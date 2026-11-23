@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
 public import DifferentialGeometry.Geometry.Metric.Family.ChartCurvature.Scalar
 
 @[expose] public section
