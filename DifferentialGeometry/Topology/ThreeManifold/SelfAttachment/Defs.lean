@@ -184,9 +184,6 @@ instance instT2Space [T2Space M] : T2Space (SelfAttachment.Quotient c d hdisj a)
     (attachingMap_injective c d hdisj a) continuous_boundaryInclusion
     (continuous_attachingMap c d hdisj a)
 
-instance instCompactSpace [CompactSpace M] : CompactSpace (SelfAttachment.Quotient c d hdisj a) :=
-  _root_.Quot.compactSpace
-
 theorem isClosedEmbedding_coreInclusion [T2Space M] :
     _root_.Topology.IsClosedEmbedding (coreInclusion c d hdisj a) :=
   Manifold.Attachment.isClosedEmbedding_adjunctionLower _ _ boundaryInclusion_injective
