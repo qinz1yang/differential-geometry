@@ -10745,7 +10745,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStanda
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroIsolationRow
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroIsolationRowInstance
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroRatio
-public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroSaturation
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBase
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExact
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdgeBaseExactApplications
@@ -10786,8 +10785,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainRow
 public import DifferentialGeometry.Geometry.Fibration.StageChainRowDihedralInhabitant
 public import DifferentialGeometry.Geometry.Fibration.StageChainRowIndependentOfBeta
 public import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimAtlas.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimBaseDomain
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimClosedComponent
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimCutChoice
@@ -10798,7 +10795,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainSlimImage
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimPieceFaces
 public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
-public import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBases.Defs
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
