@@ -205,7 +205,6 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.Interval
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Linear
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.LipschitzCutoff
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallBounds
