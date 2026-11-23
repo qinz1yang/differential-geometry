@@ -24,24 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, E) M} {t : ℝ} {U : ℂ → M} {z : ℂ}
 
-namespace Curvature
-
-private theorem ricciTensor_smul_smul (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
-    (s : ℝ) (X Y : TangentSpace 𝓘(ℝ, E) x) :
-    ricciTensor (I := 𝓘(ℝ, E)) g x (s • X) (s • Y) =
-      s * s * ricciTensor (I := 𝓘(ℝ, E)) g x X Y := by
-  rw [map_smul, smul_eq_mul, map_smul, smul_apply, smul_eq_mul]
-  ring
-
-omit [FiniteDimensional ℝ E] [T2Space M] in
-private theorem inner_smul_smul (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (x : M)
-    (s : ℝ) (X Y : TangentSpace 𝓘(ℝ, E) x) :
-    g.inner x (s • X) (s • Y) = s * s * g.inner x X Y := by
-  rw [map_smul, smul_eq_mul, map_smul, smul_apply, smul_eq_mul]
-  ring
-
-end Curvature
-
 open DifferentialGeometry.RicciFlow (SolutionOn IsSolutionOn metricDerivAt) in
 theorem diskMapMetricVariationDensity_eq_neg_ricciTrace_of_isSolutionOn
     {D : RealTimeInterval} (S : SolutionOn (I := 𝓘(ℝ, E)) (M := M) D)
