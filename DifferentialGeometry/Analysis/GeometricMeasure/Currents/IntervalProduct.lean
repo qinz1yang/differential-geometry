@@ -2441,8 +2441,8 @@ theorem hausdorffMeasure_piece_product :
       lintegral_prod H hHm.aemeasurable]
     exact lintegral_congr fun s => hinner s
 
-theorem hausdorffMeasure_product_formula : ∀ (P m : ℕ) (A : Set (EuclideanSpace ℝ (Fin P))), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) (A ∩ K) < ∞) → ∀ g : EuclideanSpace ℝ (Fin (P + 1)) → ℝ≥0∞, Measurable g → ∫⁻ y in {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A}, g y ∂(μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) = ∫⁻ s : ℝ, ∫⁻ x in A, g ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s (EuclideanSpace.equiv (Fin P) ℝ x))) ∂(μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) := by
-  intro P m A hA hrect _hfin g hg
+theorem hausdorffMeasure_product_formula : ∀ (P m : ℕ) (A : Set (EuclideanSpace ℝ (Fin P))), NullMeasurableSet A (μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) → CountablyRectifiable m A → ∀ g : EuclideanSpace ℝ (Fin (P + 1)) → ℝ≥0∞, Measurable g → ∫⁻ y in {y | (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y)) ∈ A}, g y ∂(μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin (P + 1)))) = ∫⁻ s : ℝ, ∫⁻ x in A, g ((EuclideanSpace.equiv (Fin (P + 1)) ℝ).symm (Fin.cons s (EuclideanSpace.equiv (Fin P) ℝ x))) ∂(μHE[m] : Measure (EuclideanSpace ℝ (Fin P))) := by
+  intro P m A hA hrect g hg
   set pr : EuclideanSpace ℝ (Fin (P + 1)) → EuclideanSpace ℝ (Fin P) := fun y =>
     (EuclideanSpace.equiv (Fin P) ℝ).symm (Fin.tail (EuclideanSpace.equiv (Fin (P + 1)) ℝ y))
   have hpr : Measurable pr := by
@@ -2499,7 +2499,7 @@ theorem interval_product_integer_multiplicity : ∀ (P m : ℕ) (X : CurrentOn (
         (Fin.cons p.1 (EuclideanSpace.equiv (Fin P) ℝ p.2)))
         ((volume : Measure ℝ).prod ((μHE[m] : Measure (EuclideanSpace ℝ (Fin P))).restrict A)) :=
     fun A hA hAr hAK => hausdorffMeasure_restrict_preimage_eq_map P m A hAK
-      (hausdorffMeasure_product_formula P m A hA hAr hAK)
+      (hausdorffMeasure_product_formula P m A hA hAr)
   obtain ⟨ξ', hT', hξ'⟩ := interval_product_triple P m hMP M θ ξ hT hθ1
   obtain ⟨Z, hZ⟩ := exists_current_eq_rectifiableCurrentIntegral (P + 1) (m + 1) univ _ _ ξ' hT'
   refine ⟨Z, ⟨_, _, ξ', hT', fun y hy => hθN _ hy.1, hZ⟩, ?_⟩
