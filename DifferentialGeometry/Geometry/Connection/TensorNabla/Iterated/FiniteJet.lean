@@ -51,18 +51,6 @@ private theorem finiteJet_apply_tangentConstInChart (G : SmoothRiemannianMetric 
   rw [tensor0SModelAt_trivializationAt_symm]
   rw [totalCovDeriv_tensor0SModelAt_apply_cons]
 
-omit [CompleteSpace E] [FiniteDimensional ℝ E] in
-private theorem finiteJet_center_symmL (V : (x : M) → TangentSpace I x) (x₀ : M) :
-    (trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x₀
-        (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀ V (extChartAt I x₀ x₀)) = V x₀ := by
-  let e := trivializationAt E (TangentSpace I : M → Type _) x₀
-  unfold tangentFieldModelInChart
-  change e.symmL ℝ x₀
-      (e.continuousLinearMapAt ℝ ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
-        (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
-  rw [extChartAt_to_inv]
-  exact e.symmL_continuousLinearMapAt (R := ℝ) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
-
 omit [CompleteSpace E] in
 private theorem finiteJet_update_center {s : ℕ} (A : (x : M) → Tensor0SSpace s I x)
     (V : Fin s → (x : M) → TangentSpace I x) (W : (x : M) → TangentSpace I x) (x₀ : M)
@@ -74,15 +62,26 @@ private theorem finiteJet_update_center {s : ℕ} (A : (x : M) → Tensor0SSpace
             (extChartAt I x₀ x₀))
           a (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀ W (extChartAt I x₀ x₀))) =
       A x₀ (Function.update (fun b : Fin s => V b x₀) a (W x₀)) := by
+  have hcenter : ∀ V : (x : M) → TangentSpace I x,
+      (trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x₀
+        (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀ V (extChartAt I x₀ x₀)) = V x₀ := by
+    intro V
+    let e := trivializationAt E (TangentSpace I : M → Type _) x₀
+    unfold tangentFieldModelInChart
+    change e.symmL ℝ x₀
+        (e.continuousLinearMapAt ℝ ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
+          (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
+    rw [extChartAt_to_inv]
+    exact e.symmL_continuousLinearMapAt (R := ℝ) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
   rw [tensor0SModelInChart_apply, extChartAt_to_inv]
   congr
   funext b
   by_cases hb : b = a
   · subst hb
     simp only [Function.update_self]
-    exact finiteJet_center_symmL W x₀
+    exact hcenter W
   · simp only [Function.update_of_ne hb]
-    exact finiteJet_center_symmL (V b) x₀
+    exact hcenter (V b)
 
 omit [CompleteSpace E] in
 private theorem finiteJet_eval_center_eq_mvfderiv {s : ℕ}
@@ -142,6 +141,17 @@ theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric
         ∑ a : Fin s, T x₀ (Function.update (fun b : Fin s => V b x₀) a
           ((leviCivitaConnection G (fun p : M => V a p) x₀) (X x₀))) := by
   classical
+  have hcenter : ∀ V : (x : M) → TangentSpace I x,
+      (trivializationAt E (TangentSpace I : M → Type _) x₀).symmL ℝ x₀
+        (tangentFieldModelInChart (𝕜 := ℝ) (I := I) x₀ V (extChartAt I x₀ x₀)) = V x₀ := by
+    intro V
+    let e := trivializationAt E (TangentSpace I : M → Type _) x₀
+    unfold tangentFieldModelInChart
+    change e.symmL ℝ x₀
+        (e.continuousLinearMapAt ℝ ((extChartAt I x₀).symm (extChartAt I x₀ x₀))
+          (V ((extChartAt I x₀).symm (extChartAt I x₀ x₀)))) = V x₀
+    rw [extChartAt_to_inv]
+    exact e.symmL_continuousLinearMapAt (R := ℝ) (FiberBundle.mem_baseSet_trivializationAt' x₀) (V x₀)
   let cov := leviCivitaConnection G
   let e := trivializationAt E (TangentSpace I : M → Type _) x₀
   let y₀ : E := extChartAt I x₀ x₀
@@ -208,7 +218,7 @@ theorem metricCovariantDerivative_apply_smooth_slots (G : SmoothRiemannianMetric
       fun a : Fin s => V a x₀ := by
     funext a
     rw [tangentConstInChart_apply]
-    exact finiteJet_center_symmL (fun p : M => V a p) x₀
+    exact hcenter (fun p : M => V a p)
   have hXslot : tangentConstInChart (𝕜 := ℝ) (I := I) x₀ Xc x₀ = X x₀ :=
     tangentConstInChart_self_continuousLinearMapAt (I := I) x₀ (X x₀)
   have hΓ (v : E) : connectionEndomorphismInChartL (𝕜 := ℝ) (I := I) cov x₀ y₀ Xc v =
