@@ -3617,8 +3617,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.HarmonicD
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Hopf.Point
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.InitialData
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KernelParallel
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KernelRigidity
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KernelTimeConstancy
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KyFanBarrier
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.KyFanSupport
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.LinearSystemUniqueness
