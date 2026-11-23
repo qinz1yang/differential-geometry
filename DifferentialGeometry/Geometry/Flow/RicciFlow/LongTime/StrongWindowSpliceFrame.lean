@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Shri
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.LocalDiffeomorphPullback
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.TensorError
 public import DifferentialGeometry.Geometry.Metric.Convergence.Scaling
-import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ShrinkingCylinderIsometries
 
 @[expose] public section
 
