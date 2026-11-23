@@ -13243,7 +13243,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorDiff
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorFlowIdent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorWindowFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailDiagonalSeparation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailResidualBlock
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TailShift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalAlternativeGapExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalCurvatureBound
