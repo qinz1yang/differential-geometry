@@ -51,7 +51,7 @@ private lemma heatHk_weight_term_le {g : SmoothRiemannianMetric I M}
       max 1 (spectralSmoothingConst (b - a) * (min t 1) ^ (-(b - a))) *
         (scalarSobolevWeight (I := I) (M := M) i a * c ^ 2) := by
   set lam := EigenIdx.lambda (I := I) (M := M) i with hlam_def
-  have hlam_nn : 0 ≤ lam := EigenIdx.lambda_nonneg (I := I) (M := M) i
+  have hlam_nn : 0 ≤ lam := HeatEquation.lambda_nonneg (I := I) (M := M) i
   have hbase_pos : (0 : ℝ) < 1 + lam := by linarith
   set K : ℝ :=
     max 1 (spectralSmoothingConst (b - a) * (min t 1) ^ (-(b - a))) with hK_def
@@ -215,7 +215,7 @@ lemma norm_heatHkFun_le_smoothing {a b : ℝ} (hab : a ≤ b) {t : ℝ}
           (scalarSobolevWeight (I := I) (M := M) i a * (T.coeff i) ^ 2) := by
     intro i
     set lam := EigenIdx.lambda (I := I) (M := M) i with hlam_def
-    have hlam_nn : 0 ≤ lam := EigenIdx.lambda_nonneg (I := I) (M := M) i
+    have hlam_nn : 0 ≤ lam := HeatEquation.lambda_nonneg (I := I) (M := M) i
     have hbase_pos : (0 : ℝ) < 1 + lam := by linarith
     have h_weight_split :
         scalarSobolevWeight (I := I) (M := M) i b =
@@ -360,7 +360,7 @@ lemma norm_heatHkFun_le_self {a : ℝ} {t : ℝ} (ht : 0 < t)
       (-(EigenIdx.lambda (I := I) (M := M) i) * t) (T.coeff i)
       (scalarSobolevWeight_nonneg (I := I) (M := M) i a)
       (mul_nonpos_of_nonpos_of_nonneg
-        (neg_nonpos.mpr (EigenIdx.lambda_nonneg (I := I) (M := M) i)) ht.le)
+        (neg_nonpos.mpr (HeatEquation.lambda_nonneg (I := I) (M := M) i)) ht.le)
   exact (sq_le_sq₀ (norm_nonneg _) (norm_nonneg T)).mp h_sq
 
 end ScalarHs

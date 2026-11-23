@@ -294,7 +294,7 @@ private theorem summable_coeff_of_laplacianOp_eq_smooth (g : SmoothRiemannianMet
   refine Summable.of_nonneg_of_le (fun i => ?_) (fun i => ?_)
     ((hsum_q.mul_left (c₀⁻¹ ^ 2)).add hsum_u)
   · exact mul_nonneg
-      (pow_nonneg (by linarith [EigenIdx.lambda_nonneg (I := I) (M := M) i]) _)
+      (pow_nonneg (by linarith [HeatEquation.lambda_nonneg (I := I) (M := M) i]) _)
       (sq_nonneg _)
   · rcases eq_or_ne (EigenIdx.lambda (I := I) (M := M) i) 0 with h0 | h0
     · rw [h0]
@@ -344,7 +344,7 @@ private theorem summable_coeff_of_laplacianOp_eq_smooth (g : SmoothRiemannianMet
               (c₀⁻¹ ^ 2 * (⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i,
                 smoothToLp (I := I) (M := M) g q⟫_ℝ) ^ 2) :=
             mul_le_mul_of_nonneg_left hstep
-              (pow_nonneg (by linarith [EigenIdx.lambda_nonneg (I := I) (M := M) i]) _)
+              (pow_nonneg (by linarith [HeatEquation.lambda_nonneg (I := I) (M := M) i]) _)
         _ = c₀⁻¹ ^ 2 * ((1 + EigenIdx.lambda (I := I) (M := M) i) ^ (2 * k) *
               (⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i,
                 smoothToLp (I := I) (M := M) g q⟫_ℝ) ^ 2) := by ring

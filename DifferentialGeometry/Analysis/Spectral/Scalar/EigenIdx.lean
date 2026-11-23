@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Scalar.EigenBasis
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 
 @[expose] public section
 
@@ -36,14 +37,6 @@ noncomputable abbrev EigenIdx.lambda
     {g : SmoothRiemannianMetric I M}
     (i : EigenIdx (I := I) (M := M) g) : ℝ :=
   laplacianEigenvalueOf i.fst.val
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem EigenIdx.lambda_nonneg
-    {g : SmoothRiemannianMetric I M}
-    (i : EigenIdx (I := I) (M := M) g) :
-    0 ≤ EigenIdx.lambda (I := I) (M := M) i :=
-  laplacianEigenvalueOf_nonneg (I := I) (M := M) i.fst
 
 end Spectral
 end Laplacian

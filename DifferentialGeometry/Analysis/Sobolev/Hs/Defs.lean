@@ -3,6 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import DifferentialGeometry.Analysis.Spectral.Scalar.EigenIdx
+public import DifferentialGeometry.Analysis.Heat.Semigroup.Defs
 public import DifferentialGeometry.Analysis.InnerProductSpace.WeightedL2
 
 @[expose] public section
@@ -42,7 +43,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 lemma one_le_one_add_lambda {g : SmoothRiemannianMetric I M}
     (i : EigenIdx (I := I) (M := M) g) :
     (1 : ℝ) ≤ 1 + EigenIdx.lambda (I := I) (M := M) i := by
-  have h := EigenIdx.lambda_nonneg (I := I) (M := M) i
+  have h := HeatEquation.lambda_nonneg (I := I) (M := M) i
   linarith
 
 omit [SigmaCompactSpace M] in
