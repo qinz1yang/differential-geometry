@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import DifferentialGeometry.Geometry.Connection.Realization.SmoothSections
+public import DifferentialGeometry.Geometry.Connection.Pullback.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -50,48 +51,6 @@ variable {V₂ : M → Type*} [TopologicalSpace (TotalSpace F₂ V₂)]
   [∀ x, TopologicalSpace (V₂ x)] [∀ x, IsTopologicalAddGroup (V₂ x)]
   [∀ x, ContinuousSMul 𝕜 (V₂ x)] [∀ x, T2Space (V₂ x)]
   [FiberBundle F₂ V₂] [VectorBundle 𝕜 F₂ V₂]
-
-def mapSection (φ : ∀ x, V₁ x ≃ₗ[𝕜] V₂ x)
-    (σ : ∀ x, V₁ x) : ∀ x, V₂ x :=
-  fun x => φ x (σ x)
-
-def pullbackFiberwiseLinearEquiv
-    (φ : ∀ x, V₁ x ≃ₗ[𝕜] V₂ x)
-    (hφ : ContMDiff (I.prod 𝓘(𝕜, F₁)) (I.prod 𝓘(𝕜, F₂)) 1
-      (fun p : TotalSpace F₁ V₁ => (⟨p.1, φ p.1 p.2⟩ : TotalSpace F₂ V₂)))
-    (cov : CovariantDerivative I F₂ V₂) :
-    CovariantDerivative I F₁ V₁ where
-  toFun σ x :=
-    letI : FiniteDimensional 𝕜 (V₂ x) :=
-      VectorBundle.finiteDimensional 𝕜 F₂ V₂ x
-    (LinearMap.toContinuousLinearMap (φ x).symm.toLinearMap).comp
-      (cov (mapSection φ σ) x)
-  isCovariantDerivativeOnUniv := by
-    constructor
-    · intro σ σ' x hσ hσ' hx
-      have hmap : MDiffAt (T% (mapSection φ σ)) x := by
-        exact hφ.mdifferentiableAt (by norm_num) |>.comp x hσ
-      have hmap' : MDiffAt (T% (mapSection φ σ')) x := by
-        exact hφ.mdifferentiableAt (by norm_num) |>.comp x hσ'
-      ext X
-      rw [show mapSection φ (σ + σ') = mapSection φ σ + mapSection φ σ' by
-        ext y
-        simp [mapSection]]
-      rw [cov.isCovariantDerivativeOnUniv.add hmap hmap']
-      simp [LinearMap.coe_toContinuousLinearMap']
-    · intro σ g x hσ hg hx
-      have hmap : MDiffAt (T% (mapSection φ σ)) x := by
-        exact hφ.mdifferentiableAt (by norm_num) |>.comp x hσ
-      ext X
-      rw [show mapSection φ (g • σ) = g • mapSection φ σ by
-        ext y
-        simp [mapSection]]
-      rw [cov.isCovariantDerivativeOnUniv.leibniz hmap hg]
-      simp only [ContinuousLinearMap.comp_apply, LinearMap.coe_toContinuousLinearMap',
-        LinearEquiv.coe_coe, map_add, map_smul, add_apply, smul_apply,
-        ContinuousLinearMap.smulRight_apply]
-      rw [show mapSection φ σ x = φ x (σ x) from rfl,
-        LinearEquiv.symm_apply_apply]
 
 @[simp]
 theorem pullbackFiberwiseLinearEquiv_apply

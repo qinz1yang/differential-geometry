@@ -9505,6 +9505,7 @@ public import DifferentialGeometry.Geometry.Connection.Product
 public import DifferentialGeometry.Geometry.Connection.ProductAlongCurve
 public import DifferentialGeometry.Geometry.Connection.ProductAlongCurveInterior
 public import DifferentialGeometry.Geometry.Connection.Pullback
+public import DifferentialGeometry.Geometry.Connection.Pullback.Defs
 public import DifferentialGeometry.Geometry.Connection.PullbackHom
 public import DifferentialGeometry.Geometry.Connection.PullbackMetric
 public import DifferentialGeometry.Geometry.Connection.PullbackScaling
