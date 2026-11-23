@@ -8283,7 +8283,6 @@ public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Gradient
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Hessian
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Variation
-public import DifferentialGeometry.Geometry.Comparison.HausdorffDimension
 public import DifferentialGeometry.Geometry.Comparison.Hessian
 public import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 public import DifferentialGeometry.Geometry.Comparison.Hessian.Concavity
