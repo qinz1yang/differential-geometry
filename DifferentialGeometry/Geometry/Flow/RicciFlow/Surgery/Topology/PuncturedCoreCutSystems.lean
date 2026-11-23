@@ -47,19 +47,6 @@ theorem puncturedCore_subset_sides {a : T.Index} (H : T.MiddleSphereSides a) :
   rw [H.union_eq]
   exact fun h => (T.mem_puncturedCore_iff x).mp hx a h
 
-theorem isOpen_preimage_side_A {a : T.Index} (H : T.MiddleSphereSides a) :
-    IsOpen ((Subtype.val : ↥T.puncturedCore → M) ⁻¹' H.A) :=
-  H.isOpen_A.preimage continuous_subtype_val
-
-theorem isOpen_preimage_side_B {a : T.Index} (H : T.MiddleSphereSides a) :
-    IsOpen ((Subtype.val : ↥T.puncturedCore → M) ⁻¹' H.B) :=
-  H.isOpen_B.preimage continuous_subtype_val
-
-theorem preimage_side_A_union_preimage_side_B {a : T.Index} (H : T.MiddleSphereSides a) :
-    ((Subtype.val : ↥T.puncturedCore → M) ⁻¹' H.A) ∪
-      ((Subtype.val : ↥T.puncturedCore → M) ⁻¹' H.B) = univ :=
-  Set.eq_univ_of_forall fun u => T.puncturedCore_subset_sides H u.2
-
 theorem preimage_side_A_inter_preimage_side_B {a : T.Index} (H : T.MiddleSphereSides a) :
     ((Subtype.val : ↥T.puncturedCore → M) ⁻¹' H.A) ∩
       ((Subtype.val : ↥T.puncturedCore → M) ⁻¹' H.B) = ∅ := by
