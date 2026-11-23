@@ -20367,7 +20367,6 @@ public import DifferentialGeometry.Geometry.Thurston.NonnegativeGeometrizes
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedral
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralChart
 public import DifferentialGeometry.Geometry.Thurston.ProjectiveSumDihedralProfile
-public import DifferentialGeometry.Geometry.Thurston.QuaternionAmbientHopf
 public import DifferentialGeometry.Geometry.Thurston.QuaternionHopf
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismActions
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismAxisSign
@@ -20376,7 +20375,6 @@ public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismConjugateRaw
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismHopfInvariance
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismQuotientAction
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismRawRecognition
-public import DifferentialGeometry.Geometry.Thurston.QuaternionProjectiveHopf
 public import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
 public import DifferentialGeometry.Geometry.Thurston.Regressions
 public import DifferentialGeometry.Geometry.Thurston.ScrewDiffeomorphism

@@ -5,9 +5,12 @@ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
-public import DifferentialGeometry.Geometry.Thurston.QuaternionAmbientHopf
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Curvature.Metric.PoincareStandardGeometricFrontier
 public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismAxisSign
-public import DifferentialGeometry.Geometry.Thurston.QuaternionProjectiveHopf
+public import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
+public import DifferentialGeometry.Topology.ProjectiveSpace.Manifold
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HopfSphere
 
 @[expose] public section
 
