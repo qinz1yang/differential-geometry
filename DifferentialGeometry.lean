@@ -3981,7 +3981,6 @@ public import DifferentialGeometry.Analysis.Real.InterpolationBounds
 public import DifferentialGeometry.Analysis.Real.Monotone
 public import DifferentialGeometry.Analysis.Real.NonnegSquare
 public import DifferentialGeometry.Analysis.Real.NormalizedCostComparison
-public import DifferentialGeometry.Analysis.Real.Periodic
 public import DifferentialGeometry.Analysis.Real.PlatonicReciprocals
 public import DifferentialGeometry.Analysis.Real.PowBandIndex
 public import DifferentialGeometry.Analysis.Real.Reciprocal

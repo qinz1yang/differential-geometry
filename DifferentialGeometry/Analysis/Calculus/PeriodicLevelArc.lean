@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Real.Periodic
+public import Mathlib.Algebra.Ring.Periodic
 public import Mathlib.Analysis.Calculus.AddTorsor.AffineMap
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
@@ -18,6 +18,7 @@ public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Combinatorics.Graph.Delete
 public import Mathlib.Combinatorics.Graph.Maps
 public import Mathlib.Data.Nat.Nth
@@ -38,6 +39,19 @@ public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.Separation.Connected
 
 @[expose] public section
+
+section
+
+namespace DifferentialGeometry.Analysis
+
+theorem periodic_int_of_add_one {f : ℝ → ℝ} (h : ∀ x, f (x + 1) = f x) (x : ℝ) (n : ℤ) :
+    f (x + n) = f x := by
+  have hp : Function.Periodic f 1 := h
+  simpa using hp.int_mul n x
+
+end DifferentialGeometry.Analysis
+
+end
 
 set_option autoImplicit false
 
