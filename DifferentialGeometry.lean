@@ -6562,7 +6562,6 @@ public import DifferentialGeometry.Geometry.Collapse.Centres
 public import DifferentialGeometry.Geometry.Collapse.CircleChartExistence
 public import DifferentialGeometry.Geometry.Collapse.CircleCutTrivialization
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
-public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleApplications
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleCutoffOfResidual
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleFamily
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleOfResidual
