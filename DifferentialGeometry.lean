@@ -11694,7 +11694,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowTra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CappedTowerCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterEstimateEventTimeSequenceExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterFamilyGate
@@ -12478,7 +12477,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HvolW
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HyperbolicInverseComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IcoDatum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IdGerm
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ImageVolumeLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabRegularityBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarComparison
@@ -13405,7 +13403,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryGuard
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryNoShortcutDisjoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat.Defs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompatAccuracy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompatEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParameterObstructions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryPath
