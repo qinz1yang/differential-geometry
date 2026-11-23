@@ -2954,7 +2954,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHalfSpaceFlo
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantHyperplaneFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantOutsideCompactFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.ConstantSegmentFlow
-public import DifferentialGeometry.Analysis.ODE.Flow.Planar.FlowSupport
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.IdentityTangentGerm
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LeftEdgeCoordinates
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.LineCoverScaleEstimate
