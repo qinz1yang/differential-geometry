@@ -35,14 +35,14 @@ theorem curveOfLoopFamily_smoothOn_of_product_solution
 
 omit [SigmaCompactSpace Q] in
 theorem rfs_rampArea_continuity (B : RicciBackground (I := I) (M := Q) D a b) :
-    ∀ (L Theta : ℝ), 0 ≤ L → 0 ≤ Theta → ∀ (lambda : ℝ), 0 < lambda → lambda ≤ 1 →
+    ∀ (lambda : ℝ),
       ∀ c : ProductCurve Q,
         c.IsSolutionOn B.family.metric lambda (Icc a b) →
         ∀ γ : ℝ → ContinuousFreeLoop Q,
           (∀ t ∈ Icc a b, ∀ z, γ t z = c.projection z t) →
           (∀ t ∈ Icc a b, IsContractibleLoop (γ t)) →
           ContinuousOn (loopFamilyLeastArea B.family.metric γ) (Icc a b) := by
-  intro _L _Theta _hL _hTheta lambda _hlambda _hlambda_one c hc γ hagree hctr
+  intro lambda c hc γ hagree hctr
   exact continuousOn_loopFamilyLeastArea_of_contractible B γ
     (curveOfLoopFamily_smoothOn_of_product_solution B lambda c hc γ hagree) hctr
 
