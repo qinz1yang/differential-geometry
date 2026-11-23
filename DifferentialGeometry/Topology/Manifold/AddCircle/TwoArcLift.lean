@@ -20,13 +20,6 @@ theorem contDiff_gapBump (p q : ℝ) : ContDiff ℝ ∞ (gapBump p q) :=
   ((Real.smoothTransition.contDiff (n := ⊤)).comp (contDiff_id.sub contDiff_const)).mul
     ((Real.smoothTransition.contDiff (n := ⊤)).comp (contDiff_const.sub contDiff_id))
 
-theorem gapBump_nonneg (p q s : ℝ) : 0 ≤ gapBump p q s :=
-  mul_nonneg (Real.smoothTransition.nonneg _) (Real.smoothTransition.nonneg _)
-
-theorem gapBump_pos {p q s : ℝ} (hs : s ∈ Ioo p q) : 0 < gapBump p q s :=
-  mul_pos (Real.smoothTransition.pos_of_pos (by linarith [hs.1]))
-    (Real.smoothTransition.pos_of_pos (by linarith [hs.2]))
-
 theorem gapBump_eq_zero_of_le {p q s : ℝ} (hs : s ≤ p) : gapBump p q s = 0 := by
   unfold gapBump
   rw [Real.smoothTransition.zero_of_nonpos (show s - p ≤ 0 by linarith), zero_mul]
@@ -182,7 +175,11 @@ theorem exists_two_piece_lift {g₁ g₂ : ℝ → ℝ} {J₁ J₂ : Set ℝ} {p
   set P := ∫ s in p₁..q₀, gapBump p₁ q₀ s with hP
   have hPpos : 0 < P :=
     intervalIntegral.intervalIntegral_pos_of_pos_on
-      ((contDiff_gapBump p₁ q₀).continuous.intervalIntegrable _ _) (fun x hx => gapBump_pos hx)
+      ((contDiff_gapBump p₁ q₀).continuous.intervalIntegrable _ _)
+      (fun x hx => by
+        simpa only [gapBump] using
+          mul_pos (Real.smoothTransition.pos_of_pos (by linarith [hx.1]))
+            (Real.smoothTransition.pos_of_pos (by linarith [hx.2])))
       hpq
   set μ := (g₂ q₀ - g₁ p₁ - A) / P with hμ
   have hμpos : 0 < μ := div_pos (by linarith) hPpos
@@ -250,7 +247,10 @@ theorem exists_two_piece_lift {g₁ g₂ : ℝ → ℝ} {J₁ J₂ : Set ℝ} {p
   · rw [hdeq₁ t ⟨ht.1.le, h1⟩]
     exact hpos₁ t (hJρ₁ ⟨by linarith [ht.1], by linarith⟩)
   · rcases lt_or_ge t q₀ with h2 | h2
-    · have h3 := gapBump_pos (show t ∈ Ioo p₁ q₀ from ⟨h1, h2⟩)
+    · have h3 : 0 < gapBump p₁ q₀ t := by
+        simpa only [gapBump] using
+          mul_pos (Real.smoothTransition.pos_of_pos (by linarith [h1]))
+            (Real.smoothTransition.pos_of_pos (by linarith [h2]))
       simp only [hd]
       nlinarith [hφ₁n t, hφ₂n t]
     · rw [hdeq₂ t ⟨h2, ht.2.le⟩]
