@@ -28032,7 +28032,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 public import DifferentialGeometry.Topology.ThreeManifold.NoncompactVanishingNucleus
 public import DifferentialGeometry.Topology.ThreeManifold.OrientationDegree
 public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
-public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex
 public import DifferentialGeometry.Topology.ThreeManifold.PL.StableCrossing
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctLocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallDistinctRadial

@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Geometry.Bundle.TangentSpace
 public import DifferentialGeometry.Topology.Manifold.Background
-public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartSimplex
+public import DifferentialGeometry.Topology.ThreeManifold.OrientedChartNeighborhood
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
@@ -519,7 +519,6 @@ end PositiveLinear
 
 end DifferentialGeometry.Topology.ThreeManifold
 end
-
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
