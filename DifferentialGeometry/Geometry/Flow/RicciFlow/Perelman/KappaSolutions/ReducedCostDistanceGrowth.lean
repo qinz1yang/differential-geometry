@@ -33,28 +33,18 @@ def reducedCostGrowthIntegrand (Lm LM s : ℝ) : ℝ :=
       3 * s ^ ((1 / 4) : ℝ)) * Real.sqrt (Lm + 1) +
     Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) * Real.sqrt (LM + 1)
 
-private theorem intervalIntegrable_rpow_neg_three_quarters :
-    IntervalIntegrable (fun s : ℝ => s ^ (-(3 / 4) : ℝ)) volume 0 1 :=
-  intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))
-
-private theorem intervalIntegrable_rpow_neg_one_quarter :
-    IntervalIntegrable (fun s : ℝ => s ^ (-(1 / 4) : ℝ)) volume 0 1 :=
-  intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(1 / 4))
-
-private theorem intervalIntegrable_rpow_one_quarter :
-    IntervalIntegrable (fun s : ℝ => s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-  intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))
-
 theorem integral_reducedCostGrowth_sum :
     (∫ s in (0 : ℝ)..1, ((8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ))) =
       (8 + Real.sqrt 3) * 4 + 4 * Real.sqrt 3 * (4 / 3) + 3 * (4 / 5) := by
   have h1 : IntervalIntegrable (fun s : ℝ => (8 + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ))
-      volume 0 1 := intervalIntegrable_rpow_neg_three_quarters.const_mul _
+      volume 0 1 :=
+    (intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(3 / 4))).const_mul _
   have h2 : IntervalIntegrable (fun s : ℝ => 4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ))
-      volume 0 1 := intervalIntegrable_rpow_neg_one_quarter.const_mul _
+      volume 0 1 :=
+    (intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < -(1 / 4))).const_mul _
   have h3 : IntervalIntegrable (fun s : ℝ => 3 * s ^ ((1 / 4) : ℝ)) volume 0 1 :=
-    intervalIntegrable_rpow_one_quarter.const_mul _
+    (intervalIntegral.intervalIntegrable_rpow' (by norm_num : (-1 : ℝ) < (1 / 4))).const_mul _
   rw [intervalIntegral.integral_add (h1.add h2) h3, intervalIntegral.integral_add h1 h2,
     intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
     intervalIntegral.integral_const_mul,

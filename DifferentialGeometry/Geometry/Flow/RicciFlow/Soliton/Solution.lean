@@ -29,11 +29,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-private theorem canonical_time_domain_open (sigma : Real) :
-    IsOpen (canonicalTimeDomain sigma) :=
-  isOpen_lt continuous_const
-    (continuous_const.sub (continuous_const.mul continuous_id))
-
 omit [FiniteDimensional Real E] [I.Boundaryless]
   [T2Space M] [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M] in
 private theorem spatial_lift_contMDiffOn
@@ -113,8 +108,11 @@ private theorem canonical_pushforward_contMDiffOn
           (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
             (canonicalFlowParameter sigma q.1) : M → M) q.2 (Y q.2)))
       (canonicalTimeDomain sigma ×ˢ u) := by
+  have hopen : IsOpen (canonicalTimeDomain sigma) :=
+    isOpen_lt continuous_const
+      (continuous_const.sub (continuous_const.mul continuous_id))
   apply spatial_pushforward_contMDiffOn
-    (I := I) _ _ (canonical_time_domain_open sigma) _ Y hY
+    (I := I) _ _ hopen _ Y hY
   intro q hq
   have h := canonicalFlowMap_contMDiffAt (I := I) g f sigma hcomplete hsol hq.1 q.2
   simpa only [canonicalFlowDiffeomorph_apply] using
@@ -282,8 +280,11 @@ theorem canonicalSolutionOn_isSolutionOn
     IsSolutionOn (I := I)
       (canonicalSolutionOn (I := I) g f sigma hcomplete hsol D) := by
   let G := canonicalMetricFamily (I := I) g f sigma hcomplete hsol
+  have hopen : IsOpen (canonicalTimeDomain sigma) :=
+    isOpen_lt continuous_const
+      (continuous_const.sub (continuous_const.mul continuous_id))
   have hU : UniqueDiffOn Real (canonicalTimeDomain sigma) :=
-    (canonical_time_domain_open sigma).uniqueDiffOn
+    hopen.uniqueDiffOn
   have hgram := canonical_metric_chartGram_contMDiffOn
     (I := I) g f sigma hcomplete hsol
   apply isSolutionOn_of_reg (I := I) G

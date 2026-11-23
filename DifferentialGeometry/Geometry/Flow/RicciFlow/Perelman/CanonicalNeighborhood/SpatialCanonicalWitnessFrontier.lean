@@ -34,11 +34,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeSpaceModel ∞ M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric ThreeSpaceModel M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
 
-private theorem preconnectedSpace_sphereTwo : PreconnectedSpace (Sphere 2) :=
-  Subtype.preconnectedSpace (isConnected_sphere (by
-    rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
-    exact_mod_cast (by norm_num : (1 : ℕ) < 2 + 1)) 0 zero_le_one).isPreconnected
-
 omit [SigmaCompactSpace M] in
 theorem SpatialLocalNeck.not_isPreconnected_frontier (n : SpatialLocalNeck g eps x U) :
     ¬ IsPreconnected (frontier U) := by
@@ -82,7 +77,11 @@ theorem SpatialLocalNeck.not_isPreconnected_frontier (n : SpatialLocalNeck g eps
 omit [T2Space M] [SigmaCompactSpace M] in
 theorem SpatialLocalCap.isPreconnected_frontier (c : SpatialLocalCap g eps x U) :
     IsPreconnected (frontier U) := by
-  have := preconnectedSpace_sphereTwo
+  have hsphere : PreconnectedSpace (Sphere 2) :=
+    Subtype.preconnectedSpace (isConnected_sphere (E := EuclideanSpace ℝ (Fin 3)) (by
+      rw [← Module.finrank_eq_rank, finrank_euclideanSpace_fin]
+      exact_mod_cast (by norm_num : (1 : ℕ) < 2 + 1)) 0 zero_le_one).isPreconnected
+  have := hsphere
   rw [← c.outer_boundary]
   refine (isPreconnected_univ.prod isPreconnected_singleton).image _ ?_
   exact c.tubeMap.contMDiffOn_toFun.continuousOn.mono fun z hz =>

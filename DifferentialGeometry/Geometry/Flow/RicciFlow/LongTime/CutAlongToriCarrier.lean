@@ -333,8 +333,6 @@ def cutIncl : (cutCarrier F).Carrier → M.Carrier := Subtype.val
 
 theorem cutCarrier_kind : (cutCarrier F).kind = .withBoundary := rfl
 
-theorem cutIncl_range : range (cutIncl F) = cutSet F := Subtype.range_coe
-
 theorem cutIncl_isSmoothEmbedding :
     IsSmoothEmbedding (cutCarrier F).model (𝓡 3) ∞ (cutIncl F) :=
   (cutAtlas F).isSmoothEmbedding_subtype_val
