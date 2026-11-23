@@ -24591,7 +24591,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryIsotopyExten
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkDirections
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkGerm
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLocalEmbedding
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLongitudeCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMatch
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMatchMobius
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMeridianClass
@@ -25100,7 +25099,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurvePrism
-public import DifferentialGeometry.Topology.PiecewiseLinear.CutCircleArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.CutExhaustion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CutOutPieceOfClosureSubset
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallMeridians
@@ -25118,7 +25116,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircleCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalClassification
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCollarEnlargement
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCollarTrace
@@ -25846,7 +25843,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonStrip
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianDiskNormalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianGraphClass
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianLocalHeightSides
-public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianProjection
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSeam
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
 public import DifferentialGeometry.Topology.PiecewiseLinear.Mesh
@@ -26142,7 +26138,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.Piec
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Maps.PolyhedralMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.LocalGeometricQuotient
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedral.Quotient.PolyhedralQuotient
-public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralBoundary
@@ -26194,7 +26189,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.Product
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProductFiberCarriers
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProperDiskCompression
-public import DifferentialGeometry.Topology.PiecewiseLinear.ProperLongitudeArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedAnnularFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedBoundaryPreservation
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedCellMotion
