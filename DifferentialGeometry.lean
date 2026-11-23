@@ -12194,7 +12194,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTraceDistanceLastSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitTwinScaleSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedRadiusDisj
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FixedWindowCanonicalNeighborhood
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FlowlineUnique
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Footprint
