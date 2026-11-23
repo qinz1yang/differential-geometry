@@ -12417,7 +12417,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixC
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixContradictionFromKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixDistanceControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixEventContradiction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixEventTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixKappaOnlyContradiction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixNoUncontrolledLatePoint
