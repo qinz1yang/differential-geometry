@@ -1134,7 +1134,6 @@ public import DifferentialGeometry.Analysis.Convex.SimplexCut
 public import DifferentialGeometry.Analysis.Convex.SmoothMaxAffine
 public import DifferentialGeometry.Analysis.Convex.SpacetimeUpperContact
 public import DifferentialGeometry.Analysis.Convex.SpectralRegion
-public import DifferentialGeometry.Analysis.Convex.SupConvolution
 public import DifferentialGeometry.Analysis.Convex.SuperadditiveGradient
 public import DifferentialGeometry.Analysis.Convex.SupportFunction
 public import DifferentialGeometry.Analysis.Convex.SupportFunctionDerivative
