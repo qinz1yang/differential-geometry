@@ -2024,7 +2024,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.GramDeterminant
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramDoubleTrace
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramMatrix
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
-public import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidtLift
 public import DifferentialGeometry.Analysis.InnerProductSpace.HemispherePacking
 public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertBasisFunctionalCalculus
 public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
