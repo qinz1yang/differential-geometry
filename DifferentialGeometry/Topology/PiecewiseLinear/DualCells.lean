@@ -8,6 +8,7 @@ module
 public import Mathlib.Geometry.Manifold.LocalInvariantProperties
 public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodManifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.DualCells.Defs
 
 @[expose] public section
 
@@ -23,17 +24,6 @@ theorem mem_faces_of_mem_openSimplex_of_mem_space {K L : Geometry.SimplicialComp
   obtain ⟨t, ht, hxt⟩ := L.mem_space_iff.mp hxL
   exact L.down_closed ht (face_subset_of_mem_openSimplex_of_mem_convexHull K hs (hL ht) hxs hxt)
     (K.nonempty_of_mem_faces hs)
-
-open Classical in
-theorem isConeBase_upperLink (K : Geometry.SimplicialComplex ℝ E) {e : Finset E}
-    (he : e ∈ K.faces) : IsConeBase (e.centroid ℝ id) (upperLink K e) :=
-  (isConeBase_geometricLink (barycentricSubdivision K)).of_faces_subset
-    (upperLink_faces_subset_geometricLink K he)
-
-open Classical in
-noncomputable def dualCell (K : Geometry.SimplicialComplex ℝ E) (e : Finset E)
-    (he : e ∈ K.faces) : Geometry.SimplicialComplex ℝ E :=
-  coneComplex (isConeBase_upperLink K he)
 
 open Classical in
 theorem IsFlag.insert_of_subset {K : Geometry.SimplicialComplex ℝ E}
@@ -283,11 +273,6 @@ theorem IsCombinatorialManifold.isPLBall_dualCell [FiniteDimensional ℝ E] {n :
   exact (isConeBase_upperLink K he).isPLBall_of_isPLSphere (hK.isPLSphere_upperLink K he hcard hk)
 
 open Classical in
-noncomputable def splittingDisk (K : Geometry.SimplicialComplex ℝ E) (e : Finset E)
-    (he : e ∈ K.faces) : Geometry.SimplicialComplex ℝ E :=
-  starComplex (barycentricSubdivision (dualCell K e he)) (e.centroid ℝ id)
-
-open Classical in
 theorem splittingDisk_space (K : Geometry.SimplicialComplex ℝ E) {e : Finset E}
     (he : e ∈ K.faces) : (splittingDisk K e he).space =
     closedStar (barycentricSubdivision (dualCell K e he)) (e.centroid ℝ id) :=
@@ -371,11 +356,6 @@ theorem IsCombinatorialManifold.isPLBall_splittingDisk [FiniteDimensional ℝ E]
   rw [splittingDisk_space]
   exact PiecewiseLinear.isPLBall_closedStar _ (hsub.singleton_mem hvertex)
     ((isPLSphere_geometricLink_iff_of_isSubdivision hsub hvertex).mpr hlink)
-
-open Classical in
-noncomputable def graphDualCell (K L : Geometry.SimplicialComplex ℝ E) (v : E) :
-    Geometry.SimplicialComplex ℝ E :=
-  restrict (derivedNeighborhood K L) (closedStar (barycentricSubdivision K) v)
 
 open Classical in
 theorem mem_graphDualCell_faces_iff_of_flag {K : Geometry.SimplicialComplex ℝ E}
