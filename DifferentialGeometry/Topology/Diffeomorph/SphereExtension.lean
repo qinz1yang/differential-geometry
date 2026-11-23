@@ -54,7 +54,7 @@ private theorem sphereRadialExtension_antipodal :
   funext x
   by_cases hx : x = 0
   · simp [sphereRadialExtension, hx]
-  · rw [sphereRadialExtension_of_ne_zero _ hx]
+  · rw [sphereRadialExtension, dite_eq_right hx]
     change ‖x‖ • -(‖x‖⁻¹ • x) = -x
     rw [smul_neg, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
 

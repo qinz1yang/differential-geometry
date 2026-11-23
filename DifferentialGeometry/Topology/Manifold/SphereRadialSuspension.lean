@@ -43,7 +43,7 @@ theorem sphereRadialExtension_apply_sphere
       mem_sphere_zero_iff_norm.mpr (norm_smul_inv_norm hv)⟩ : sphere (0 : E) 1) = v := by
     apply Subtype.ext
     simp only [norm_eq_of_mem_sphere v, inv_one, one_smul]
-  rw [sphereRadialExtension_of_ne_zero f hv, hd, norm_eq_of_mem_sphere v, one_smul]
+  rw [sphereRadialExtension, dite_eq_right hv, hd, norm_eq_of_mem_sphere v, one_smul]
 
 theorem exists_sphereRadialSuspension
     (A : ℝ → Diffeomorph (𝓡 n) (𝓡 n) (sphere (0 : E) 1) (sphere (0 : E) 1) ∞)

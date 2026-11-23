@@ -20,18 +20,12 @@ def sphereRadialExtension (f : sphere (0 : E) 1 → sphere (0 : E) 1) (x : E) : 
   exact if hx : x = 0 then 0 else
     ‖x‖ • (f ⟨‖x‖⁻¹ • x, mem_sphere_zero_iff_norm.mpr (norm_smul_inv_norm hx)⟩ : E)
 
-theorem sphereRadialExtension_of_ne_zero
-    (f : sphere (0 : E) 1 → sphere (0 : E) 1) {x : E} (hx : x ≠ 0) :
-    sphereRadialExtension f x =
-      ‖x‖ • (f ⟨‖x‖⁻¹ • x, mem_sphere_zero_iff_norm.mpr (norm_smul_inv_norm hx)⟩ : E) :=
-  dite_eq_right hx
-
 theorem sphereRadialExtension_pos_smul
     (f : sphere (0 : E) 1 → sphere (0 : E) 1) (v : sphere (0 : E) 1)
     {r : ℝ} (hr : 0 < r) :
     sphereRadialExtension f (r • (v : E)) = r • (f v : E) := by
   have hx := smul_ne_zero hr.ne' (ne_zero_of_mem_unit_sphere v)
-  rw [sphereRadialExtension_of_ne_zero _ hx]
+  rw [sphereRadialExtension, dite_eq_right hx]
   have hn : ‖r • (v : E)‖ = r := by
     simp [norm_smul, norm_eq_of_mem_sphere, abs_of_pos hr]
   have hd : (⟨‖r • (v : E)‖⁻¹ • (r • (v : E)),
@@ -73,7 +67,8 @@ theorem sphereRadialExtension_comp (f g : sphere (0 : E) 1 → sphere (0 : E) 1)
       rw [norm_sphereRadialExtension]
       simp [sphereRadialExtension, hx, smul_smul, norm_ne_zero_iff.mpr hx]
     change sphereRadialExtension (g ∘ f) x = sphereRadialExtension g (sphereRadialExtension f x)
-    rw [sphereRadialExtension_of_ne_zero _ hx, sphereRadialExtension_of_ne_zero _ hy,
+    rw [sphereRadialExtension, dite_eq_right hx,
+      sphereRadialExtension, dite_eq_right hy,
       hdir, norm_sphereRadialExtension]
     rfl
 

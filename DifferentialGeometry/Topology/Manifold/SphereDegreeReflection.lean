@@ -26,7 +26,7 @@ private theorem radialExtension_post_antipodal
   by_cases hx : x = 0
   · subst x
     simp [sphereRadialExtension]
-  · rw [sphereRadialExtension_of_ne_zero _ hx, Pi.neg_apply, sphereRadialExtension_of_ne_zero _ hx]
+  · rw [sphereRadialExtension, dite_eq_right hx, Pi.neg_apply, sphereRadialExtension, dite_eq_right hx]
     change ‖x‖ • (-(η _ : SphereDegreeReflection.E3)) = -(‖x‖ • (η _ : SphereDegreeReflection.E3))
     exact smul_neg _ _
 

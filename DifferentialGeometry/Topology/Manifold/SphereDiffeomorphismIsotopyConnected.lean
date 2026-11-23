@@ -87,7 +87,7 @@ theorem sphereAntipodalDiffeomorph_degree_eq_neg_one :
     funext z
     by_cases hz : z = 0
     · simp [sphereRadialExtension, hz]
-    · rw [sphereRadialExtension_of_ne_zero _ hz]
+    · rw [sphereRadialExtension, dite_eq_right hz]
       rw [show (⟨‖z‖⁻¹ • z, mem_sphere_zero_iff_norm.mpr (norm_smul_inv_norm hz)⟩ : S2) =
           ConnectedSumQuotient.unitVecFun z from
         Subtype.ext (by rw [ConnectedSumQuotient.coe_unitVecFun_eq hz])]

@@ -166,7 +166,7 @@ private theorem hasFDerivAt_sphereRadialExtension
   have h := h1.smul h2
   refine h.congr_of_eventuallyEq ?_
   filter_upwards [isOpen_compl_singleton.mem_nhds hx] with z hz
-  rw [sphereRadialExtension_of_ne_zero _ hz]
+  rw [sphereRadialExtension, dite_eq_right (by simpa using hz)]
   have hsub : (⟨‖z‖⁻¹ • z, mem_sphere_zero_iff_norm.mpr (norm_smul_inv_norm hz)⟩ : S2) =
       ConnectedSumQuotient.unitVecFun z :=
     Subtype.ext (by rw [ConnectedSumQuotient.coe_unitVecFun_eq hz])
@@ -290,7 +290,7 @@ theorem sphereDiffeomorphDegree_sphereDiffeo
     by_cases hx : x = 0
     · subst hx
       simp [sphereRadialExtension]
-    · rw [sphereRadialExtension_of_ne_zero _ hx, DifferentialGeometry.Geometry.sphereDiffeo_coe]
+    · rw [sphereRadialExtension, dite_eq_right hx, DifferentialGeometry.Geometry.sphereDiffeo_coe]
       change ‖x‖ • B (‖x‖⁻¹ • x) = B x
       rw [map_smul, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.mpr hx), one_smul]
   rw [hext]
