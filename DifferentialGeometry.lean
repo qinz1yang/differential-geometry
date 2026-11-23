@@ -16577,7 +16577,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Inco
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardNeckRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBackwardScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingBirthGradientPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingForwardScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingModelCoverage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylinderComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingReciprocal
@@ -16767,7 +16766,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Term
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalNeckRecentering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalPinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalReciprocalBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegionConvexity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalRegularCurvatureDerivatives
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarBall
