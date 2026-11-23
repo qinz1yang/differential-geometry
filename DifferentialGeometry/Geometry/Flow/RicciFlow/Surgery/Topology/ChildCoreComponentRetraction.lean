@@ -32,14 +32,6 @@ def puncturedCoreComponent (c : ConnectedComponents ↥T.core) : Set ↥T.punctu
     T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ = c}
 
 omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
-theorem mem_puncturedCoreComponent_iff (c : ConnectedComponents ↥T.core)
-    (u : ↥T.puncturedCore) :
-    u ∈ T.puncturedCoreComponent c ↔
-      ConnectedComponents.mk ⟨T.coreFun ((1 : I), (u : M)),
-        T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ = c :=
-  Iff.rfl
-
-omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
 theorem mem_puncturedCoreComponent_of_mem_connectedComponents
     {c : ConnectedComponents ↥T.core} {x : ↥T.core} (hx : ConnectedComponents.mk x = c) :
     (⟨(x : M), T.core_subset_puncturedCore x.2⟩ : ↥T.puncturedCore) ∈
@@ -48,8 +40,9 @@ theorem mem_puncturedCoreComponent_of_mem_connectedComponents
       T.coreFun_mem_core (p := ((1 : I), (x : M)))
         (T.core_subset_puncturedCore x.2)⟩ : ↥T.core) = x :=
     Subtype.ext (T.coreFun_eq_self_of_mem_core x.2 1)
-  exact (mem_puncturedCoreComponent_iff T c
-    ⟨(x : M), T.core_subset_puncturedCore x.2⟩).mpr
+  exact (Set.mem_ofPred (p := fun u : ↥T.puncturedCore =>
+      ConnectedComponents.mk ⟨T.coreFun ((1 : I), (u : M)),
+        T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ = c)).mpr
     ((congrArg ConnectedComponents.mk h).trans hx)
 
 omit [T2Space M] [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] in
@@ -63,9 +56,12 @@ theorem coreFun_mem_puncturedCoreComponent {c : ConnectedComponents ↥T.core} (
       ⟨T.coreFun ((1 : I), (u : M)),
         T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ :=
     Subtype.ext (T.coreFun_one_comp_coreFun s (u : M))
-  exact (mem_puncturedCoreComponent_iff T c
-    ⟨T.coreFun (s, (u : M)), T.coreFun_mem_puncturedCore u.2⟩).mpr
-    ((congrArg ConnectedComponents.mk hpt).trans ((mem_puncturedCoreComponent_iff T c u).mp h))
+  exact (Set.mem_ofPred (p := fun u : ↥T.puncturedCore =>
+      ConnectedComponents.mk ⟨T.coreFun ((1 : I), (u : M)),
+        T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ = c)).mpr
+    ((congrArg ConnectedComponents.mk hpt).trans ((Set.mem_ofPred (p := fun u : ↥T.puncturedCore =>
+      ConnectedComponents.mk ⟨T.coreFun ((1 : I), (u : M)),
+        T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ = c)).mp h))
 
 noncomputable def coreComponentInclusion (c : ConnectedComponents ↥T.core) :
     C(ComponentCarrier c, ↥(T.puncturedCoreComponent c)) where
@@ -83,7 +79,9 @@ noncomputable def coreComponentRetraction
     C(↥(T.puncturedCoreComponent c), ComponentCarrier c) where
   toFun u := ⟨⟨T.coreFun ((1 : I), (u.1 : M)),
     T.coreFun_mem_core (p := ((1 : I), (u.1 : M))) u.1.2⟩,
-    (mem_puncturedCoreComponent_iff T c u.1).mp u.2⟩
+    (Set.mem_ofPred (p := fun u : ↥T.puncturedCore =>
+      ConnectedComponents.mk ⟨T.coreFun ((1 : I), (u : M)),
+        T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ = c)).mp u.2⟩
   continuous_toFun := by
     have h₂ : Continuous fun u : ↥(T.puncturedCoreComponent c) => (u.1 : ↥T.puncturedCore) :=
       continuous_subtype_val
@@ -94,7 +92,9 @@ noncomputable def coreComponentRetraction
       Continuous.comp (T.continuous_coreFun hsm) h₁
     exact (hmain.subtype_mk fun u =>
       T.coreFun_mem_core (p := ((1 : I), (u.1 : M))) u.1.2).subtype_mk
-      fun u => (mem_puncturedCoreComponent_iff T c u.1).mp u.2
+      fun u => (Set.mem_ofPred (p := fun u : ↥T.puncturedCore =>
+      ConnectedComponents.mk ⟨T.coreFun ((1 : I), (u : M)),
+        T.coreFun_mem_core (p := ((1 : I), (u : M))) u.2⟩ = c)).mp u.2
 
 omit [IsManifold ThreeModel ∞ M] in
 theorem coreComponentRetraction_comp_coreComponentInclusion
