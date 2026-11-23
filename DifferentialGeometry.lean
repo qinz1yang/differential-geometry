@@ -21405,6 +21405,7 @@ public import DifferentialGeometry.Topology.DiscreteNeighborhoods
 public import DifferentialGeometry.Topology.Disk.Diffeomorphism
 public import DifferentialGeometry.Topology.Double.Basic
 public import DifferentialGeometry.Topology.Double.ClosedCover
+public import DifferentialGeometry.Topology.Double.Defs
 public import DifferentialGeometry.Topology.Double.EmptyBoundary
 public import DifferentialGeometry.Topology.Double.InteriorPatches
 public import DifferentialGeometry.Topology.Double.Manifold
