@@ -78,24 +78,16 @@ theorem resolventDirichletL2_injective
   rw [(resolventDirichlet g).map_zero]
   exact hres
 
-noncomputable def resolventEigenspace
-    (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) (μ : ℝ) :
-    Submodule ℝ
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSpectrum.I_half n) (M := M) g)) :=
-  Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ
-
 lemma mem_resolventEigenspace_iff
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) (μ : ℝ)
     (u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSpectrum.I_half n) (M := M) g)) :
-    u ∈ resolventEigenspace g μ ↔ resolventDirichletL2 g u = μ • u := by
-  unfold resolventEigenspace
+    u ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ ↔ resolventDirichletL2 g u = μ • u := by
   rw [Module.End.mem_eigenspace_iff]
   rfl
 
 theorem resolventEigenspace_zero_eq_bot
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) :
-    resolventEigenspace g 0 = ⊥ := by
-  unfold resolventEigenspace
+    Module.End.eigenspace (resolventDirichletL2 g).toLinearMap 0 = ⊥ := by
   rw [Module.End.eigenspace_zero]
   rw [LinearMap.ker_eq_bot]
   exact resolventDirichletL2_injective g
@@ -103,13 +95,13 @@ theorem resolventEigenspace_zero_eq_bot
 theorem resolventEigenspace_finiteDim
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M)
     {μ : ℝ} (hμ : μ ≠ 0) :
-    FiniteDimensional ℝ (resolventEigenspace g μ) :=
+    FiniteDimensional ℝ (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ) :=
   ContinuousLinearMap.finite_dimensional_eigenspace
     (resolventDirichletL2_isCompactOperator g) μ hμ
 
 theorem resolventEigenspaces_iSup_orthogonal_eq_bot
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) :
-    (⨆ μ : ℝ, resolventEigenspace g μ)ᗮ = ⊥ := by
+    (⨆ μ : ℝ, Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ)ᗮ = ⊥ := by
   have hSymm : (resolventDirichletL2 g).IsSymmetric :=
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric).mp
       (resolventDirichletL2_isSelfAdjoint g)
@@ -120,7 +112,7 @@ private lemma mul_norm_sq_eq_h1Norm_resolventDirichlet_sq
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M)
     {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSpectrum.I_half n) (M := M) g)}
-    (hu : u ∈ resolventEigenspace g μ) :
+    (hu : u ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ) :
     μ * ‖u‖ ^ 2 = ‖resolventDirichlet g u‖ ^ 2 := by
   have hRu : resolventDirichletL2 g u = μ • u :=
     (mem_resolventEigenspace_iff g μ u).mp hu
@@ -137,7 +129,7 @@ private lemma mul_norm_sq_eq_h1Norm_resolventDirichlet_sq
 theorem resolvent_eigenvalue_nonneg
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSpectrum.I_half n) (M := M) g)}
-    (hu : u ∈ resolventEigenspace g μ) (hu_ne : u ≠ 0) :
+    (hu : u ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ) (hu_ne : u ≠ 0) :
     0 ≤ μ := by
   have h := mul_norm_sq_eq_h1Norm_resolventDirichlet_sq g hu
   have hu_pos : 0 < ‖u‖ ^ 2 := by
@@ -150,7 +142,7 @@ theorem resolvent_eigenvalue_nonneg
 theorem resolvent_eigenvalue_le_one
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSpectrum.I_half n) (M := M) g)}
-    (hu : u ∈ resolventEigenspace g μ) (hu_ne : u ≠ 0) :
+    (hu : u ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ) (hu_ne : u ≠ 0) :
     μ ≤ 1 := by
   have h_var := mul_norm_sq_eq_h1Norm_resolventDirichlet_sq g hu
   have h_norm_bound :
@@ -184,7 +176,7 @@ theorem resolvent_eigenvalue_le_one
 theorem resolvent_eigenvalue_mem_unit_interval
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSpectrum.I_half n) (M := M) g)}
-    (hu : u ∈ resolventEigenspace g μ) (hu_ne : u ≠ 0) :
+    (hu : u ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ) (hu_ne : u ≠ 0) :
     0 ≤ μ ∧ μ ≤ 1 :=
   ⟨resolvent_eigenvalue_nonneg g hu hu_ne,
     resolvent_eigenvalue_le_one g hu hu_ne⟩
@@ -197,7 +189,7 @@ theorem resolvent_eigenvalue_pos
   have hnonneg : 0 ≤ μ := resolvent_eigenvalue_nonneg g hu hune
   have hne : μ ≠ 0 := by
     intro hzero
-    change u ∈ resolventEigenspace g μ at hu
+    change u ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ at hu
     rw [hzero, resolventEigenspace_zero_eq_bot, Submodule.mem_bot] at hu
     exact hune hu
   exact lt_of_le_of_ne hnonneg hne.symm
@@ -206,7 +198,7 @@ private lemma exists_unit_eigenvector
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) {μ : ℝ}
     (hμ : Module.End.HasEigenvalue (resolventDirichletL2 g).toLinearMap μ) :
     ∃ u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSpectrum.I_half n) (M := M) g),
-      u ∈ resolventEigenspace g μ ∧ ‖u‖ = 1 := by
+      u ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ ∧ ‖u‖ = 1 := by
   obtain ⟨u, hu_mem, hu_ne⟩ := hμ.exists_hasEigenvector
   have hu_pos : 0 < ‖u‖ := norm_pos_iff.mpr hu_ne
   refine ⟨‖u‖⁻¹ • u, ?_, ?_⟩
@@ -221,8 +213,8 @@ private lemma resolvent_eigenvectors_orthogonal
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M)
     {μ ν : ℝ} (hμν : μ ≠ ν)
     {u v : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSpectrum.I_half n) (M := M) g)}
-    (hu : u ∈ resolventEigenspace g μ)
-    (hv : v ∈ resolventEigenspace g ν) :
+    (hu : u ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ)
+    (hv : v ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap ν) :
     ⟪u, v⟫_ℝ = 0 := by
   have hSymm : (resolventDirichletL2 g).toLinearMap.IsSymmetric :=
     (ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric).mp
@@ -232,7 +224,7 @@ private lemma resolvent_eigenvectors_orthogonal
 private lemma resolventDirichletL2_apply_eigenvector
     (g : SmoothRiemannianMetric (DirichletSpectrum.I_half n) M) {μ : ℝ}
     {u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSpectrum.I_half n) (M := M) g)}
-    (hu : u ∈ resolventEigenspace g μ) :
+    (hu : u ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ) :
     resolventDirichletL2 g u = μ • u :=
   (mem_resolventEigenspace_iff g μ u).mp hu
 
@@ -242,7 +234,7 @@ private lemma resolventDirichletL2_image_separated_of_distinct_eigenvalues
     {f : ℕ → ℝ} (hf_inj : Function.Injective f)
     (hf_size : ∀ k, ε ≤ |f k|)
     (v : ℕ → Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSpectrum.I_half n) (M := M) g))
-    (hv_mem : ∀ k, v k ∈ resolventEigenspace g (f k))
+    (hv_mem : ∀ k, v k ∈ Module.End.eigenspace (resolventDirichletL2 g).toLinearMap (f k))
     (hv_norm : ∀ k, ‖v k‖ = 1) :
     ∀ k l, k ≠ l →
       Real.sqrt 2 * ε ≤

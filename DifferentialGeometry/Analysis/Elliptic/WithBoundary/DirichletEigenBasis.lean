@@ -75,7 +75,7 @@ noncomputable instance instEncodableResolventEigenvalues
 noncomputable instance instFiniteDimensionalResolventEigenspace
     {g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M}
     (μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap) :
-    FiniteDimensional ℝ (resolventEigenspace g μ.1) :=
+    FiniteDimensional ℝ (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.1) :=
   resolventEigenspace_finiteDim g (ne_of_gt (resolvent_eigenvalue_pos g μ.property))
 
 abbrev DirichletLaplacianEigenIndex
@@ -88,23 +88,23 @@ private noncomputable def resolventDirichletEigenspaceONB
     {g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M}
     (μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap) :
     OrthonormalBasis
-      (Fin (Module.finrank ℝ (resolventEigenspace g μ.1)))
-      ℝ (resolventEigenspace g μ.1) :=
-  stdOrthonormalBasis ℝ (resolventEigenspace g μ.1)
+      (Fin (Module.finrank ℝ (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.1)))
+      ℝ (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.1) :=
+  stdOrthonormalBasis ℝ (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.1)
 
 private noncomputable def resolventDirichletEigenbasisVec
     (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
     (i : DirichletLaplacianEigenIndex g) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletEigenBasis.I_half n) (M := M) g) :=
   ((resolventDirichletEigenspaceONB i.1 i.2 :
-    resolventEigenspace g i.1.1) :
+    Module.End.eigenspace (resolventDirichletL2 g).toLinearMap i.1.1) :
     Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletEigenBasis.I_half n) (M := M) g))
 
 private lemma resolventDirichletEigenbasisVec_mem
     (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
     (i : DirichletLaplacianEigenIndex g) :
     resolventDirichletEigenbasisVec g i ∈
-      resolventEigenspace g i.1.1 := by
+      Module.End.eigenspace (resolventDirichletL2 g).toLinearMap i.1.1 := by
   unfold resolventDirichletEigenbasisVec
   exact (resolventDirichletEigenspaceONB i.1 i.2).property
 
