@@ -2281,7 +2281,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.LpSupBound
 public import DifferentialGeometry.Analysis.Integration.Integral.MeanNeighborhood
 public import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
 public import DifferentialGeometry.Analysis.Integration.Integral.MovingEndpointDerivative
-public import DifferentialGeometry.Analysis.Integration.Integral.OneSidedFatou
 public import DifferentialGeometry.Analysis.Integration.Integral.ParametricDerivative
 public import DifferentialGeometry.Analysis.Integration.Integral.ParametricIntervalContinuity
 public import DifferentialGeometry.Analysis.Integration.Integral.Prod
