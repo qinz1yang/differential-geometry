@@ -3779,7 +3779,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalR
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolution
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionFinite
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionInclusion
-public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HeatEvolutionRestart
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.HolderRegularity
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.Inclusion
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Solution.InitialTrace
@@ -3891,7 +3890,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Spectra
 public import DifferentialGeometry.Analysis.Parabolic.TensorSpectral.TameLadder
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.AffineMajorant
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.ContinuousInterior
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.FiniteCover
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2.Defs
