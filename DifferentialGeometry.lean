@@ -8806,7 +8806,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovVolume
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAlivePrefixMinimum
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthAngularContinuation
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthCovariantPairing
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthDensityLimit
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthGramDensity
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthMetricFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryBirthPhaseContinuation
