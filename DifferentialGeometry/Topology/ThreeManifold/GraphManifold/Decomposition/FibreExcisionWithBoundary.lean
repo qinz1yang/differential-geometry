@@ -22,7 +22,6 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleFibration
 
-private abbrev BoundedE3 := EuclideanSpace ℝ (Fin 3)
 
 variable (C : CompactCarrier.{u})
 variable (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) C.model
@@ -550,7 +549,7 @@ private theorem boundedExcision_boundary_iff (x : boundedExcisionSet C φ) :
     exact hb.trans ((annulus_boundary C φ hφ z hz).trans
       (hi.symm.trans (or_iff_right hnot).symm))
 
-private def boundedTranslation (v : BoundedE3) : BoundedE3 ≃ₘ⟮𝓡 3, 𝓡 3⟯ BoundedE3 where
+private def boundedTranslation (v : (EuclideanSpace ℝ (Fin 3))) : (EuclideanSpace ℝ (Fin 3)) ≃ₘ⟮𝓡 3, 𝓡 3⟯ (EuclideanSpace ℝ (Fin 3)) where
   toFun z := z + v
   invFun z := z - v
   left_inv z := by simp
@@ -558,13 +557,13 @@ private def boundedTranslation (v : BoundedE3) : BoundedE3 ≃ₘ⟮𝓡 3, 𝓡
   contMDiff_toFun := (contDiff_id.add contDiff_const).contMDiff
   contMDiff_invFun := (contDiff_id.sub contDiff_const).contMDiff
 
-private def boundedSwap : BoundedE3 ≃L[ℝ] BoundedE3 :=
+private def boundedSwap : (EuclideanSpace ℝ (Fin 3)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 3)) :=
   (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap (0 : Fin 3) 1)).toContinuousLinearEquiv
 
-private theorem boundedSwap_zero (v : BoundedE3) : boundedSwap v 0 = v 1 := by
+private theorem boundedSwap_zero (v : (EuclideanSpace ℝ (Fin 3))) : boundedSwap v 0 = v 1 := by
   simp [boundedSwap, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft']
 
-private theorem boundedHalfInterior_val (v : BoundedE3) (hv : 0 < v 0) :
+private theorem boundedHalfInterior_val (v : (EuclideanSpace ℝ (Fin 3))) (hv : 0 < v 0) :
     (halfSpaceThreeInteriorPartialDiffeomorph 0 v).val = v := by
   apply halfSpaceThreeSplit.injective
   apply Prod.ext
@@ -576,7 +575,7 @@ private theorem boundedHalfInterior_val (v : BoundedE3) (hv : 0 < v 0) :
     rw [ContinuousLinearEquiv.apply_symm_apply]
 
 private theorem annulusImmersion_closed
-    {N : Type u} [TopologicalSpace N] [ChartedSpace BoundedE3 N] [IsManifold (𝓡 3) ∞ N]
+    {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N] [IsManifold (𝓡 3) ∞ N]
     (D : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
       (PlaneLift.{u} × Circle) N ∞) (x : productSet.{u} 2) (hx : x.val ∈ D.source) :
     IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 3) (𝓡 3) ∞ (D ∘ Subtype.val) x := by
@@ -611,7 +610,7 @@ private theorem annulusImmersion_closed
     rw [hleft]
     exact (OpenPartialHomeomorph.restrictSubtypes_apply _ _ _ _ _ _ _ hy.1).symm
   refine IsImmersionAtOfComplement.mk_of_charts
-    (ContinuousLinearEquiv.prodUnique ℝ BoundedE3 PUnit.{1})
+    (ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 3)) PUnit.{1})
     α c.toOpenPartialHomeomorph (hαsource.symm ▸ hxs) (hc x hxs)
     hαmax hcmax (fun y hy => hc y (hαsource ▸ hy)) ?_
   intro w hw
@@ -640,7 +639,7 @@ private theorem annulusImmersion_half
     OpenPartialHomeomorph.restrictSubtypes_apply _ _ _ _ _ _ _ hy
   generalize ha : A.ambientChart x = a at hbs hba
   generalize hb : A.chart x = b at hxb hbmax hbs hba
-  let v : BoundedE3 := WithLp.toLp 2 (fun i => if i = 1 then 1 - a x.val 1 else 0)
+  let v : (EuclideanSpace ℝ (Fin 3)) := WithLp.toLp 2 (fun i => if i = 1 then 1 - a x.val 1 else 0)
   have hv : v 0 = 0 := by simp [v]
   let d : EuclideanHalfSpace 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ EuclideanHalfSpace 3 :=
     EuclideanHalfSpace.tangentialShiftDiffeomorph 2 v hv
@@ -680,7 +679,7 @@ private theorem annulusImmersion_half
   have ha (y : productSet.{u} 2) (hy : y ∈ s) :
       (α₀ y).val = a y.val + v := by
     change (b y).val + v = a y.val + v
-    exact congrArg (fun w : BoundedE3 => w + v) (hba y hy.1.1.1)
+    exact congrArg (fun w : (EuclideanSpace ℝ (Fin 3)) => w + v) (hba y hy.1.1.1)
   have hc (y : productSet.{u} 2) (hy : y ∈ s) : D y.val ∈ c.source := by
     change (((D y.val ∈ D.target ∧ D.symm (D y.val) ∈ a.source) ∧
       a (D.symm (D y.val)) ∈ univ) ∧
@@ -706,7 +705,7 @@ private theorem annulusImmersion_half
     rw [boundedSwap_zero, ← ha y hy]
     exact hy.1.2
   refine IsImmersionAtOfComplement.mk_of_charts
-    ((ContinuousLinearEquiv.prodUnique ℝ BoundedE3 PUnit.{1}).trans boundedSwap)
+    ((ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 3)) PUnit.{1}).trans boundedSwap)
     α c.toOpenPartialHomeomorph (hαsource.symm ▸ hxs) (hc x hxs)
     hαmax hcmax (fun y hy => hc y (hαsource ▸ hy)) ?_
   intro w hw
@@ -719,13 +718,13 @@ private theorem annulusImmersion_half
   exact congrArg boundedSwap ((α.extend (𝓡∂ 3)).right_inv hw)
 
 private theorem retainedInverseImmersion_closed
-    {M N : Type u} [TopologicalSpace M] [ChartedSpace BoundedE3 M] [IsManifold (𝓡 3) ∞ M]
+    {M N : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M]
     [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace 3) N]
     [IsManifold (𝓡∂ 3) ∞ N]
     (e : PartialDiffeomorph (𝓡 3) (𝓡∂ 3) M N ∞) (x : N) (hx : x ∈ e.target) :
     IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 3) (𝓡 3) ∞ e.symm x := by
   let a₀ := PartialDiffeomorph.extendedChart (I := 𝓡 3) (e.symm x)
-  let v : BoundedE3 := WithLp.toLp 2 (fun i => if i = 0 then 1 - a₀ (e.symm x) 0 else 0)
+  let v : (EuclideanSpace ℝ (Fin 3)) := WithLp.toLp 2 (fun i => if i = 0 then 1 - a₀ (e.symm x) 0 else 0)
   let a := a₀.trans (boundedTranslation v).toPartialDiffeomorph
   let α := (e.symm.trans a).trans (halfSpaceThreeInteriorPartialDiffeomorph 0)
   have hxa : e.symm x ∈ a.source := ⟨mem_extChartAt_source _, mem_univ _⟩
@@ -748,7 +747,7 @@ private theorem retainedInverseImmersion_closed
     apply (boundedHalfInterior_val _ ?_).symm
     exact (halfSpaceThreeInteriorChart_mem_source 0 (a (e.symm y))).mp hy.2
   refine IsImmersionAtOfComplement.mk_of_charts
-    (ContinuousLinearEquiv.prodUnique ℝ BoundedE3 PUnit.{1})
+    (ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 3)) PUnit.{1})
     α.toOpenPartialHomeomorph a.toOpenPartialHomeomorph hxα hxa hαmax hamax
     (fun y hy => hy.1.2) ?_
   intro w hw
@@ -783,7 +782,7 @@ private theorem retainedImmersion_model (k : CarrierModel)
       filter_upwards [e.open_source.mem_nhds hp] with y hy
       exact ((he (e y) (e.map_source hy)).trans (e.left_inv hy)).symm
     have h := DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp e f hf (Diffeomorph.refl (𝓡∂ 3) _ ∞)
-      (ContinuousLinearEquiv.refl ℝ BoundedE3) (fun y => rfl) hp hcomp
+      (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3))) (fun y => rfl) hp hcomp
     have hright : e p = x := e.right_inv hx
     exact hright ▸ h
 
@@ -817,7 +816,7 @@ private theorem boundedExcisionVal_immersion (x : boundedExcisionSet C φ) :
       filter_upwards [e.open_source.mem_nhds hp] with y hy
       exact (annulusPatch_apply C φ hφ y hy).symm
     have h := DifferentialGeometry.PartialDiffeomorph.isImmersionAt_of_comp e Subtype.val (boundedExcisionVal_smooth C φ hφ)
-      (Diffeomorph.refl (𝓡∂ 3) _ ∞) (ContinuousLinearEquiv.refl ℝ BoundedE3)
+      (Diffeomorph.refl (𝓡∂ 3) _ ∞) (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3)))
       (fun y => rfl) hp hc
     have hright : e p = x := e.right_inv hx
     exact hright ▸ h

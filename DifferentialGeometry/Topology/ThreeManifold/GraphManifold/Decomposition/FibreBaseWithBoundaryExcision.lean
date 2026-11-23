@@ -732,10 +732,9 @@ theorem exists_puncture_of_interiorChart :
     DifferentialGeometry.Topology.exists_compact_surface_with_boundary_compl_image_ball_of_partialDiffeomorph B β hβ
   exact ⟨B', b, γ, hk, hs, hinj, hbij, hr, hγs, hγ, hb, hd⟩
 
-private abbrev PunctureE2 := EuclideanSpace ℝ (Fin 2)
 
 private def punctureEmbeddingInterior :
-    PartialDiffeomorph (𝓡 2) (𝓡∂ 2) PunctureE2 (EuclideanHalfSpace 2) ∞ where
+    PartialDiffeomorph (𝓡 2) (𝓡∂ 2) (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 2) ∞ where
   toFun := (𝓡∂ 2).symm
   invFun := Subtype.val
   source := {v | 0 < v 0}
@@ -766,14 +765,14 @@ private def punctureEmbeddingInterior :
     exact hv.le
   contMDiffOn_invFun := (𝓡∂ 2).contMDiff.contMDiffOn
 
-private theorem punctureEmbeddingInterior_val (v : PunctureE2) (hv : 0 < v 0) :
+private theorem punctureEmbeddingInterior_val (v : (EuclideanSpace ℝ (Fin 2))) (hv : 0 < v 0) :
     (punctureEmbeddingInterior v).val = v := by
   apply (𝓡∂ 2).right_inv
   rw [range_modelWithCornersEuclideanHalfSpace]
   exact hv.le
 
-private def punctureEmbeddingTranslation (v : PunctureE2) :
-    PunctureE2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ PunctureE2 where
+private def punctureEmbeddingTranslation (v : (EuclideanSpace ℝ (Fin 2))) :
+    (EuclideanSpace ℝ (Fin 2)) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (EuclideanSpace ℝ (Fin 2)) where
   toFun z := z + v
   invFun z := z - v
   left_inv z := by simp
@@ -781,24 +780,24 @@ private def punctureEmbeddingTranslation (v : PunctureE2) :
   contMDiff_toFun := (contDiff_id.add contDiff_const).contMDiff
   contMDiff_invFun := (contDiff_id.sub contDiff_const).contMDiff
 
-private def punctureEmbeddingSwap : PunctureE2 ≃L[ℝ] PunctureE2 :=
+private def punctureEmbeddingSwap : (EuclideanSpace ℝ (Fin 2)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 2)) :=
   (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap (0 : Fin 2) 1)).toContinuousLinearEquiv
 
-private theorem punctureEmbeddingSwap_zero (v : PunctureE2) :
+private theorem punctureEmbeddingSwap_zero (v : (EuclideanSpace ℝ (Fin 2))) :
     punctureEmbeddingSwap v 0 = v 1 := by
   simp [punctureEmbeddingSwap, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft']
 
-private def punctureEmbeddingShift (v : PunctureE2) (hv : v 0 = 0) :
+private def punctureEmbeddingShift (v : (EuclideanSpace ℝ (Fin 2))) (hv : v 0 = 0) :
     EuclideanHalfSpace 2 → EuclideanHalfSpace 2 :=
   fun x => ⟨x.val + v, by simpa [hv] using x.property⟩
 
-private theorem punctureEmbeddingShift_smooth (v : PunctureE2) (hv : v 0 = 0) :
+private theorem punctureEmbeddingShift_smooth (v : (EuclideanSpace ℝ (Fin 2))) (hv : v 0 = 0) :
     ContMDiff (𝓡∂ 2) (𝓡∂ 2) ∞ (punctureEmbeddingShift v hv) := by
   apply (ContMDiff.iff_comp_isImmersion ((𝓡∂ 2).isImmersion_coe ∞)).mpr
   refine ⟨(continuous_subtype_val.add continuous_const).subtype_mk _, ?_⟩
   exact (𝓡∂ 2).contMDiff.add contMDiff_const
 
-private def punctureEmbeddingShiftDiffeomorph (v : PunctureE2) (hv : v 0 = 0) :
+private def punctureEmbeddingShiftDiffeomorph (v : (EuclideanSpace ℝ (Fin 2))) (hv : v 0 = 0) :
     EuclideanHalfSpace 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ EuclideanHalfSpace 2 where
   toFun := punctureEmbeddingShift v hv
   invFun := punctureEmbeddingShift (-v) (by change -(v 0) = 0; rw [hv, neg_zero])
@@ -812,7 +811,7 @@ private theorem punctureLiftImmersion
     {M N P : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 2) M]
     [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 2) N] [IsManifold (𝓡∂ 2) ∞ N]
-    {H : Type} [TopologicalSpace H] (J : ModelWithCorners ℝ PunctureE2 H)
+    {H : Type} [TopologicalSpace H] (J : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 2)) H)
     [TopologicalSpace P] [ChartedSpace H P]
     (d : PartialDiffeomorph (𝓡∂ 2) (𝓡∂ 2) M N ∞)
     (g : N → P) (f : M → P) (p : M) (hp : p ∈ d.source)
@@ -841,7 +840,7 @@ private theorem punctureLiftImmersion
     rw [hz']
   exact DifferentialGeometry.Geometry.Manifold.is_immersion_at_of_comp_partial_diffeomorph_of_continuousAt
     d g (p := p) hgcont (Diffeomorph.refl (𝓡∂ 2) _ ∞)
-    (ContinuousLinearEquiv.refl ℝ PunctureE2) (fun y => rfl) hp hcomp
+    (ContinuousLinearEquiv.refl ℝ (EuclideanSpace ℝ (Fin 2))) (fun y => rfl) hp hcomp
 
 private theorem punctureAnnulusImmersion_half
     {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace 2) N]
@@ -852,7 +851,7 @@ private theorem punctureAnnulusImmersion_half
       (D ∘ (Subtype.val : planarSet.{u} 2 → PlaneLift.{u})) x := by
   let A := planarAtlas.{u} 2
   let a := A.ambientChart x
-  let v : PunctureE2 := WithLp.toLp 2 (fun i => if i = 1 then 1 - a x.val 1 else 0)
+  let v : (EuclideanSpace ℝ (Fin 2)) := WithLp.toLp 2 (fun i => if i = 1 then 1 - a x.val 1 else 0)
   have hv : v 0 = 0 := by simp [v]
   let d := punctureEmbeddingShiftDiffeomorph v hv
   let α₀ := (A.chart x).trans d.toHomeomorph.toOpenPartialHomeomorph
@@ -897,9 +896,9 @@ private theorem punctureAnnulusImmersion_half
     c.toOpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
       c.contMDiffOn_toFun c.contMDiffOn_invFun
   have ha (y : planarSet.{u} 2) (hy : y ∈ s) : (α₀ y).val = a y.val + v := by
-    exact congrArg (fun w : PunctureE2 => w + v)
+    exact congrArg (fun w : (EuclideanSpace ℝ (Fin 2)) => w + v)
       (OpenPartialHomeomorph.restrictSubtypes_apply a.toOpenPartialHomeomorph
-        (planarSet 2) {w : PunctureE2 | 0 ≤ w 0} x (0 : EuclideanHalfSpace 2)
+        (planarSet 2) {w : (EuclideanSpace ℝ (Fin 2)) | 0 ≤ w 0} x (0 : EuclideanHalfSpace 2)
         (A.mem_iff x) y hy.1.1.1)
   have hc (y : planarSet.{u} 2) (hy : y ∈ s) : D y.val ∈ c.source := by
     change (((D y.val ∈ D.target ∧ D.symm (D y.val) ∈ a.source) ∧ True) ∧ True) ∧ _
@@ -924,7 +923,7 @@ private theorem punctureAnnulusImmersion_half
     rw [punctureEmbeddingSwap_zero, ← ha y hy]
     exact hy.2
   refine IsImmersionAtOfComplement.mk_of_charts
-    ((ContinuousLinearEquiv.prodUnique ℝ PunctureE2 PUnit.{1}).trans punctureEmbeddingSwap)
+    ((ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 2)) PUnit.{1}).trans punctureEmbeddingSwap)
     α c.toOpenPartialHomeomorph (hαsource.symm ▸ hxs) (hc x hxs)
     hαmax hcmax (fun y hy => hc y (hαsource ▸ hy)) ?_
   intro w hw
@@ -937,7 +936,7 @@ private theorem punctureAnnulusImmersion_half
   exact congrArg punctureEmbeddingSwap ((α.extend (𝓡∂ 2)).right_inv hw)
 
 private theorem punctureAnnulusImmersion_closed
-    {N : Type u} [TopologicalSpace N] [ChartedSpace PunctureE2 N]
+    {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) N]
     [IsManifold (𝓡 2) ∞ N]
     (D : PartialDiffeomorph 𝓘(ℝ, ℂ) (𝓡 2) PlaneLift.{u} N ∞)
     (x : planarSet.{u} 2) (hx : x.val ∈ D.source) :
@@ -970,7 +969,7 @@ private theorem punctureAnnulusImmersion_closed
     exact (OpenPartialHomeomorph.restrictSubtypes_apply _ _ _ _ _ _ _ hy.1).symm
   have hxα : x ∈ α.source := hαsource.symm ▸ ⟨A.mem_source x, hx⟩
   refine IsImmersionAtOfComplement.mk_of_charts
-    (ContinuousLinearEquiv.prodUnique ℝ PunctureE2 PUnit.{1}) α c.toOpenPartialHomeomorph
+    (ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 2)) PUnit.{1}) α c.toOpenPartialHomeomorph
     hxα (hc x hxα)
     (restr_mem_maximalAtlas (contDiffGroupoid ∞ (𝓡∂ 2))
       (IsManifold.chart_mem_maximalAtlas x) hs)
@@ -985,7 +984,7 @@ private theorem punctureAnnulusImmersion_closed
   exact (α.extend (𝓡∂ 2)).right_inv hw
 
 private theorem punctureRetainedImmersion_closed
-    {N : Type u} [TopologicalSpace N] [ChartedSpace PunctureE2 N]
+    {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) N]
     [IsManifold (𝓡 2) ∞ N]
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 2) M]
     [IsManifold (𝓡∂ 2) ∞ M]
@@ -993,7 +992,7 @@ private theorem punctureRetainedImmersion_closed
     (x : M) (hx : x ∈ d.target) (he : ∀ y ∈ d.target, d.symm y = g y) :
     IsImmersionAtOfComplement PUnit.{1} (𝓡∂ 2) (𝓡 2) ∞ g x := by
   let c₀ := PartialDiffeomorph.extendedChart (I := 𝓡 2) (g x)
-  let v : PunctureE2 := WithLp.toLp 2 (fun i => if i = 0 then 1 - c₀ (g x) 0 else 0)
+  let v : (EuclideanSpace ℝ (Fin 2)) := WithLp.toLp 2 (fun i => if i = 0 then 1 - c₀ (g x) 0 else 0)
   let c := c₀.trans (punctureEmbeddingTranslation v).toPartialDiffeomorph
   let α := (d.symm.trans c).trans punctureEmbeddingInterior
   have hpos : 0 < c (g x) 0 := by
@@ -1019,7 +1018,7 @@ private theorem punctureRetainedImmersion_closed
     change 0 < c (d.symm y) 0 at hp
     rwa [he y hy.1.1] at hp
   refine IsImmersionAtOfComplement.mk_of_charts
-    (ContinuousLinearEquiv.prodUnique ℝ PunctureE2 PUnit.{1})
+    (ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 2)) PUnit.{1})
     α.toOpenPartialHomeomorph c.toOpenPartialHomeomorph hxα (hm x hxα)
     (α.toOpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
       α.contMDiffOn_toFun α.contMDiffOn_invFun)

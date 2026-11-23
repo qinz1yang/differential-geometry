@@ -569,10 +569,9 @@ private theorem puncturedInclusion_derivative (F : CircleFibration C ⊤)
     exact (e.mfderivToContinuousLinearEquiv (by simp) x.val).bijective
   exact hb.comp ((FibreBaseExcision.punctureAtlas c).mfderiv_subtypeVal_bijective x)
 
-private abbrev BaseE2 := EuclideanSpace ℝ (Fin 2)
 
 private def halfTwoInterior :
-    PartialDiffeomorph (𝓡 2) (𝓡∂ 2) BaseE2 (EuclideanHalfSpace 2) ∞ where
+    PartialDiffeomorph (𝓡 2) (𝓡∂ 2) (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 2) ∞ where
   toFun := (𝓡∂ 2).symm
   invFun := Subtype.val
   source := {v | 0 < v 0}
@@ -604,13 +603,13 @@ private def halfTwoInterior :
     exact hv.le
   contMDiffOn_invFun := (𝓡∂ 2).contMDiff.contMDiffOn
 
-private theorem halfTwoInterior_val (v : BaseE2) (hv : 0 < v 0) :
+private theorem halfTwoInterior_val (v : (EuclideanSpace ℝ (Fin 2))) (hv : 0 < v 0) :
     (halfTwoInterior v).val = v := by
   apply (𝓡∂ 2).right_inv
   rw [range_modelWithCornersEuclideanHalfSpace]
   exact hv.le
 
-private def baseTranslation (v : BaseE2) : BaseE2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ BaseE2 where
+private def baseTranslation (v : (EuclideanSpace ℝ (Fin 2))) : (EuclideanSpace ℝ (Fin 2)) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (EuclideanSpace ℝ (Fin 2)) where
   toFun z := z + v
   invFun z := z - v
   left_inv z := by simp
@@ -618,14 +617,14 @@ private def baseTranslation (v : BaseE2) : BaseE2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ Bas
   contMDiff_toFun := (contDiff_id.add contDiff_const).contMDiff
   contMDiff_invFun := (contDiff_id.sub contDiff_const).contMDiff
 
-private def baseSwap : BaseE2 ≃L[ℝ] BaseE2 :=
+private def baseSwap : (EuclideanSpace ℝ (Fin 2)) ≃L[ℝ] (EuclideanSpace ℝ (Fin 2)) :=
   (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (Equiv.swap (0 : Fin 2) 1)).toContinuousLinearEquiv
 
-private theorem baseSwap_zero (v : BaseE2) : baseSwap v 0 = v 1 := by
+private theorem baseSwap_zero (v : (EuclideanSpace ℝ (Fin 2))) : baseSwap v 0 = v 1 := by
   simp [baseSwap, LinearIsometryEquiv.piLpCongrLeft_apply, Equiv.piCongrLeft']
 
 private theorem punctureEmbedding_half
-    {M N : Type u} [TopologicalSpace M] [ChartedSpace BaseE2 M]
+    {M N : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
     [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace 2) N]
     [IsManifold (𝓡∂ 2) ∞ N] {K : Set M}
     (A : SmoothBoundaryAtlas (𝓡 2) 2 K) (D : M ≃ₘ⟮𝓡 2, 𝓡∂ 2⟯ N) :
@@ -636,8 +635,8 @@ private theorem punctureEmbedding_half
   refine ⟨IsImmersionOfComplement.isImmersion (F := PUnit.{1}) ?_,
     D.toHomeomorph.isEmbedding.comp _root_.Topology.IsEmbedding.subtypeVal⟩
   intro x
-  let a : PartialDiffeomorph (𝓡 2) (𝓡 2) M BaseE2 ∞ := A.ambientChart x
-  let v : BaseE2 := WithLp.toLp 2 (fun i => if i = 1 then 1 - a x.val 1 else 0)
+  let a : PartialDiffeomorph (𝓡 2) (𝓡 2) M (EuclideanSpace ℝ (Fin 2)) ∞ := A.ambientChart x
+  let v : (EuclideanSpace ℝ (Fin 2)) := WithLp.toLp 2 (fun i => if i = 1 then 1 - a x.val 1 else 0)
   have hv : v 0 = 0 := by simp [v]
   let d : EuclideanHalfSpace 2 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ EuclideanHalfSpace 2 :=
     EuclideanHalfSpace.tangentialShiftDiffeomorph 1 v hv
@@ -678,7 +677,7 @@ private theorem punctureEmbedding_half
   have ha (y : K) (hy : y ∈ s) :
       (α₀ y).val = a y.val + v := by
     change (A.chart x y).val + v = a y.val + v
-    exact congrArg (fun w : BaseE2 => w + v)
+    exact congrArg (fun w : (EuclideanSpace ℝ (Fin 2)) => w + v)
       (OpenPartialHomeomorph.restrictSubtypes_apply _ _ _ _ _ _ _ hy.1.1)
   have hc (y : K) (hy : y ∈ s) : D y.val ∈ c.source := by
     change (((D y.val ∈ univ ∧ D.symm (D y.val) ∈ a.source) ∧
@@ -699,7 +698,7 @@ private theorem punctureEmbedding_half
     rw [baseSwap_zero, ← ha y hy]
     exact hy.2
   refine IsImmersionAtOfComplement.mk_of_charts
-    ((ContinuousLinearEquiv.prodUnique ℝ BaseE2 PUnit.{1}).trans baseSwap)
+    ((ContinuousLinearEquiv.prodUnique ℝ (EuclideanSpace ℝ (Fin 2)) PUnit.{1}).trans baseSwap)
     α c.toOpenPartialHomeomorph (hαsource.symm ▸ hxs) (hc x hxs)
     hαmax hcmax (fun y hy => hc y (hαsource ▸ hy)) ?_
   intro w hw
@@ -712,7 +711,7 @@ private theorem punctureEmbedding_half
   exact congrArg baseSwap ((α.extend (𝓡∂ 2)).right_inv hw)
 
 private theorem punctureEmbedding_surface
-    {M : Type u} [TopologicalSpace M] [ChartedSpace BaseE2 M] [IsManifold (𝓡 2) ∞ M]
+    {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M] [IsManifold (𝓡 2) ∞ M]
     (N : CompactSurface.{u}) {K : Set M} (A : SmoothBoundaryAtlas (𝓡 2) 2 K)
     (D : M ≃ₘ⟮𝓡 2, SurfaceModel.model N.kind⟯ N.Carrier) :
     let _ := A.toChartedSpace
