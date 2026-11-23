@@ -2567,7 +2567,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.MovingLevelSet
 public import DifferentialGeometry.Analysis.Integration.Measure.Nonexpanding
 public import DifferentialGeometry.Analysis.Integration.Measure.NormalizedHausdorffMeasure
 public import DifferentialGeometry.Analysis.Integration.Measure.NullImage
-public import DifferentialGeometry.Analysis.Integration.Measure.OpenPartialHomeomorph
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenPos
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtype
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
@@ -2600,7 +2599,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multi
 public import DifferentialGeometry.Analysis.Integration.Measure.ParametricAverage
 public import DifferentialGeometry.Analysis.Integration.Measure.ParametricLevelSet
 public import DifferentialGeometry.Analysis.Integration.Measure.PartitionDensity
-public import DifferentialGeometry.Analysis.Integration.Measure.PartitionOfUnity
 public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
 public import DifferentialGeometry.Analysis.Integration.Measure.Polar.NullSets
 public import DifferentialGeometry.Analysis.Integration.Measure.PolarComparison
