@@ -5134,7 +5134,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.SobolevScaleSummability
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.Garding.Spectrum.TailSummability
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.BoundedC0Semigroup
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.FiniteOrderPairing
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.JointSmoothness
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.DeTurckRemainderPathTimeJet.OneMinusConnectionLaplacianNormContinuity

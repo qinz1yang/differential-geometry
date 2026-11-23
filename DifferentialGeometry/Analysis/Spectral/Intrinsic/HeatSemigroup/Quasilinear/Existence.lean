@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.MildSolutionExistence
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.BoundedC0Semigroup
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.HeatSemigroup.Basic
 
 @[expose] public section
 
@@ -24,6 +24,26 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.QuasiLinear
+
+noncomputable def tensorBoundedC0Semigroup
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    BoundedC0Semigroup (TensorL2 r s g) where
+  toFun := fun t => tensorHeatSemigroup (I := I) (M := M) g r s t
+  apply_zero :=
+    tensorHeatSemigroup_apply_zero (I := I) (M := M) g r s
+  apply_add := fun _ _ ht hs =>
+    tensorHeatSemigroup_apply_add (I := I) (M := M) g r s ht hs
+  opNorm_le_one := fun t _ =>
+    tensorHeatSemigroup_opNorm_le_one (I := I) (M := M) g r s t
+  continuousOn_apply := fun T =>
+    tensorHeatSemigroup_continuousOn (I := I) (M := M) g r s T
+
+@[simp]
+theorem tensorBoundedC0Semigroup_apply
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (t : ℝ) :
+    tensorBoundedC0Semigroup (I := I) (M := M) g r s t =
+      tensorHeatSemigroup (I := I) (M := M) g r s t :=
+  rfl
 
 theorem exists_tensor_quasilinear_heat_mild_solution
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
