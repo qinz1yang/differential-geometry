@@ -6093,7 +6093,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryReplacementWitnessA
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRequestParameters
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityChain
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityEstimates
-public import DifferentialGeometry.Geometry.Collapse.BoundaryRimBase
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRimCore
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRimCoreExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.AnalyticData
