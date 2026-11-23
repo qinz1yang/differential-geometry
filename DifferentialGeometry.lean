@@ -3676,7 +3676,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Cross
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.ForwardIteration
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Harnack
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LocalBoundedness
-public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LogEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LogTail
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Oscillation
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
