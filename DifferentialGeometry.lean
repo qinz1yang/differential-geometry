@@ -25928,7 +25928,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.SkeletonReduction
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFaceTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabFiberInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeConjugation
-public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgeDoublePoint
 public import DifferentialGeometry.Topology.PiecewiseLinear.SlabWedgePush
 public import DifferentialGeometry.Topology.PiecewiseLinear.SmallRegularNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.SmallSolidTorus
