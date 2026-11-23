@@ -35,35 +35,6 @@ local notation "S2" => Metric.sphere (0 : E3) 1
 local notation "S3" => Metric.sphere (0 : E4) 1
 local notation "CM" => SpatialNeckCylinderModel
 
-section LocalDiffeomorph
-
-variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
-  [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
-  {H H' H'' : Type*} [TopologicalSpace H] [TopologicalSpace H']
-  {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
-  {M N : Type*} [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace H' N]
-
-theorem isLocalDiffeomorphAt_of_eventually_factor {tH : TopologicalSpace H''}
-    {K : ModelWithCorners ℝ G H''} {P : Type*} {tP : TopologicalSpace P}
-    {cP : ChartedSpace H'' P}
-    {V : TopologicalSpace.Opens N} {Φ : V → P}
-    (hΦ : IsLocalDiffeomorph J K ∞ Φ) {g : M → N} {x : M} (hg : IsLocalDiffeomorphAt I J ∞ g x)
-    {f : M → P} (hV : ∀ᶠ y in 𝓝 x, g y ∈ V)
-    (hf : ∀ᶠ y in 𝓝 x, ∀ hy : g y ∈ V, f y = Φ ⟨g y, hy⟩) :
-    IsLocalDiffeomorphAt I K ∞ f x := by
-  exact DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_eventually_eq_comp
-    hΦ hg hV hf
-
-theorem isLocalDiffeomorphAt_of_invariant {tH : TopologicalSpace H''}
-    {K : ModelWithCorners ℝ G H''} {P : Type*} {tP : TopologicalSpace P}
-    {cP : ChartedSpace H'' P}
-    {f : M → P} {T : M → M} {x : M}
-    (hT : IsLocalDiffeomorphAt I I ∞ T x) (hfT : ∀ y, f (T y) = f y)
-    (hf : IsLocalDiffeomorphAt I K ∞ f (T x)) : IsLocalDiffeomorphAt I K ∞ f x := by
-  exact DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_invariant hT hfT hf
-
-end LocalDiffeomorph
-
 theorem isLocalDiffeomorphAt_cylinder_reparam (A : E3 ≃ₗᵢ[ℝ] E3) {g : ℝ → ℝ} {y : S2} {s : ℝ}
     (hg : IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ g s) :
     IsLocalDiffeomorphAt CM CM ∞
@@ -362,7 +333,10 @@ theorem isLocalDiffeomorphAt_projection_left {y : S2} {s : ℝ}
     (hs : s ∈ Ioo (-(1 / 4) : ℝ) (1 / 4)) :
     IsLocalDiffeomorphAt CM (𝓡 3) ∞ D.projection (y, s) := by
   have hs' := Icc_subset_dihedralDomain (Ioo_subset_Icc_self hs)
-  refine isLocalDiffeomorphAt_of_eventually_factor
+  let cs : ChartedSpace E3 (ConnectedSumQuotient D.chart.toBallChart D.chart.toBallChart
+      boundaryAttachment.1.toHomeomorph) :=
+    (smoothConnectedSum X X D.chart D.chart boundaryAttachment).charts
+  refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_eventually_eq_comp
     (smoothConnectedSum X X D.chart D.chart boundaryAttachment).interiorLeft_localDiffeomorph
     (D.isLocalDiffeomorphAt_core hs') (V := D.chart.toBallChart.interior) ?_ ?_
   · filter_upwards [eventually_snd_mem isOpen_Ioo hs] with p hp
@@ -394,7 +368,10 @@ theorem isLocalDiffeomorphAt_projection_right {y : S2} {s : ℝ}
       (Eventually.of_forall fun p => ?_) h
     change D.core p.1 (p.2 - 1 / 2) = D.core p.1 (1 * p.2 + -(1 / 2))
     rw [one_mul, sub_eq_add_neg]
-  refine isLocalDiffeomorphAt_of_eventually_factor
+  let cs : ChartedSpace E3 (ConnectedSumQuotient D.chart.toBallChart D.chart.toBallChart
+      boundaryAttachment.1.toHomeomorph) :=
+    (smoothConnectedSum X X D.chart D.chart boundaryAttachment).charts
+  refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_eventually_eq_comp
     (smoothConnectedSum X X D.chart D.chart boundaryAttachment).interiorRight_localDiffeomorph
     hg (V := D.chart.toBallChart.interior) ?_ ?_
   · filter_upwards [eventually_snd_mem isOpen_Ioo hs] with p hp
@@ -444,7 +421,7 @@ theorem isLocalDiffeomorphAt_projection_seam (y : S2) :
       (show seamParam (1 / 4) ∈ Ioo (-(1 / 2) : ℝ) (3 / 2) by
         rw [seamParam_quarter]; constructor <;> norm_num))
     exact (continuous_snd.continuousAt (x := (y, (1 / 4 : ℝ)))).preimage_mem_nhds h
-  refine isLocalDiffeomorphAt_of_eventually_factor
+  refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_eventually_eq_comp
     (ConnectedSumQuotient.isLocalDiffeomorph_connectingCylinderOpen D.chart D.chart
       boundaryAttachment) hg (V := ConnectedSumQuotient.connectingCylinderDomain) ?_ ?_
   · filter_upwards [hV] with p hp
@@ -510,7 +487,7 @@ theorem isLocalDiffeomorphAt_projection_fundamental {y : S2} {s : ℝ}
             (LinearIsometryEquiv.neg ℝ)) (fun t : ℝ => -1 * t + 0)) (y, -(1 / 4)) :=
         isLocalDiffeomorphAt_cylinder_reparam _
           (DifferentialGeometry.Analysis.isLocalDiffeomorphAt_affine (-1) 0 (by norm_num) _)
-      refine isLocalDiffeomorphAt_of_invariant hN (fun p => ?_) ?_
+      refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_invariant hN (fun p => ?_) ?_
       · have hp : Prod.map (DifferentialGeometry.Geometry.sphereDiffeo (n := 2)
             (LinearIsometryEquiv.neg ℝ)) (fun t : ℝ => -1 * t + 0) p = (-p.1, -p.2) :=
           Prod.ext (Subtype.ext (by simp [coe_neg_sphere])) (by simp)
@@ -539,7 +516,7 @@ theorem isLocalDiffeomorph_projection : IsLocalDiffeomorph CM (𝓡 3) ∞ D.pro
     change 1 * p.2 + -(n : ℝ) = p.2 + ((-n : ℤ) : ℝ)
     push_cast
     ring
-  refine isLocalDiffeomorphAt_of_invariant hT (fun p => by rw [hTp, D.projection_add_int]) ?_
+  refine DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_of_invariant hT (fun p => by rw [hTp, D.projection_add_int]) ?_
   rw [hTp]
   apply D.isLocalDiffeomorphAt_projection_fundamental
   · constructor <;> push_cast <;> linarith
