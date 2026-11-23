@@ -93,36 +93,27 @@ def extendMetric (H : ObservedHistory.{u}) (Q : OrientedThreeStage.{u}) (gQ : Q.
     (j : Fin (H.eventCount + 2)) → (H.extendStage Q gQ j).Metric :=
   fun j => (H.extendStagePkg Q gQ j).2
 
-theorem extendStagePkg_castSucc (H : ObservedHistory.{u}) (Q : OrientedThreeStage.{u})
-    (gQ : Q.Metric) (i : Fin (H.eventCount + 1)) :
-    H.extendStagePkg Q gQ i.castSucc = ⟨H.stage i, H.initialMetric i⟩ :=
-  Fin.lastCases_castSucc i
-
-theorem extendStagePkg_last (H : ObservedHistory.{u}) (Q : OrientedThreeStage.{u})
-    (gQ : Q.Metric) :
-    H.extendStagePkg Q gQ (Fin.last (H.eventCount + 1)) = ⟨Q, gQ⟩ :=
-  Fin.lastCases_last
 
 theorem extendStage_castSucc (H : ObservedHistory.{u}) (Q : OrientedThreeStage.{u})
     (gQ : Q.Metric) (i : Fin (H.eventCount + 1)) :
     H.extendStage Q gQ i.castSucc = H.stage i := by
-  rw [extendStage, extendStagePkg_castSucc]
+  simp only [extendStage, extendStagePkg, Fin.lastCases_castSucc]
 
 theorem extendStage_last (H : ObservedHistory.{u}) (Q : OrientedThreeStage.{u})
     (gQ : Q.Metric) : H.extendStage Q gQ (Fin.last (H.eventCount + 1)) = Q := by
-  rw [extendStage, extendStagePkg_last]
+  simp only [extendStage, extendStagePkg, Fin.lastCases_last]
 
 theorem extendMetric_castSucc_heq (H : ObservedHistory.{u}) (Q : OrientedThreeStage.{u})
     (gQ : Q.Metric) (i : Fin (H.eventCount + 1)) :
     HEq (H.extendMetric Q gQ i.castSucc) (H.initialMetric i) := by
   simp only [extendMetric, extendStage]
-  exact (Sigma.ext_iff.mp (extendStagePkg_castSucc H Q gQ i)).2
+  exact (Sigma.ext_iff.mp (show H.extendStagePkg Q gQ i.castSucc = ⟨H.stage i, H.initialMetric i⟩ from Fin.lastCases_castSucc i)).2
 
 theorem extendMetric_last_heq (H : ObservedHistory.{u}) (Q : OrientedThreeStage.{u})
     (gQ : Q.Metric) :
     HEq (H.extendMetric Q gQ (Fin.last (H.eventCount + 1))) gQ := by
   simp only [extendMetric, extendStage]
-  exact (Sigma.ext_iff.mp (extendStagePkg_last H Q gQ)).2
+  exact (Sigma.ext_iff.mp (show H.extendStagePkg Q gQ (Fin.last (H.eventCount + 1)) = ⟨Q, gQ⟩ from Fin.lastCases_last)).2
 
 def extendEventFamilyLast (H : ObservedHistory.{u}) {Q : OrientedThreeStage.{u}} {t : ℝ}
     (E : MetricCutCapEvent (H.stage (Fin.last H.eventCount)) Q
