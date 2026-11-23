@@ -4312,7 +4312,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Cla
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Closedness
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Commutation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Cutoff
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Distribution
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.FiniteSum
