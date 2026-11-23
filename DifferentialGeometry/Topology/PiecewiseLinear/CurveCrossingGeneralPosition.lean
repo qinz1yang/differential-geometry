@@ -137,8 +137,8 @@ theorem hasPLCurveCrossingOnAt_of_transverse_faces [FiniteDimensional ℝ E]
   obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex K hx.1
   obtain ⟨t, ht, hxt⟩ := exists_face_mem_openSimplex C hx.2
   have htL := hCL ht
-  have hst := htrans s hs t htL ⟨x, openSimplex_subset_convexHull _ hxs,
-    openSimplex_subset_convexHull _ hxt⟩
+  have hst := htrans s hs t htL ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs,
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxt⟩
   have hsRank := finrank_vectorSpan_add_one_of_mem_faces K hs
   have htRank := finrank_vectorSpan_add_one_of_mem_faces C ht
   have hdim := Submodule.finrank_sup_add_finrank_inf_eq

@@ -81,7 +81,7 @@ theorem closedStar_barycentricSubdivision_inter_convexHull_eq_empty
     have hρ'S := hd'.1 ρ' hρ'
     have hne := S.nonempty_of_mem_faces hρ'S
     exact face_subset_of_mem_openSimplex_of_mem_convexHull M (hSM hρ'S) hs
-      (centroid_mem_openSimplex hne) (hρ'S.2 (openSimplex_subset_convexHull ρ'
+      (centroid_mem_openSimplex hne) (hρ'S.2 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull ρ'
         (centroid_mem_openSimplex hne)))
   exact hus (hρ's (hρρ'eq ▸ huρ))
 

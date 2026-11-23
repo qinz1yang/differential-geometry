@@ -114,7 +114,7 @@ theorem commonFacesComplex_space_eq_inter_of_faces_subset
     obtain ⟨s, hsA, hxs⟩ := exists_face_mem_openSimplex A hxA
     have hsB := mem_faces_of_mem_openSimplex_of_mem_space hBR (hAR hsA) hxs hxB
     exact (commonFacesComplex A B).convexHull_subset_space ⟨hsA, hsB⟩
-      (openSimplex_subset_convexHull s hxs)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
 
 open Classical in
 theorem union_space_eq_of_faces_cover
@@ -484,7 +484,7 @@ theorem primalTreeCellComplex_dualCotreeCellComplex_pure_inter
       (primalTreeCellFaces_disjoint_dualCotreeCellFaces K hT) hsP htD
   have huNonempty := (derivedNeighborhoodCell K s).nonempty_of_mem_faces hus
   have hxu := centroid_mem_openSimplex huNonempty
-  have hxuConvex := openSimplex_subset_convexHull u hxu
+  have hxuConvex := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu
   have hnonempty :
       ((derivedNeighborhoodCell K s).space ∩
         (derivedNeighborhoodCell K t).space).Nonempty :=

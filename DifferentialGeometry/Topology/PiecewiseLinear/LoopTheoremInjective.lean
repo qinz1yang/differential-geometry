@@ -57,7 +57,7 @@ theorem injective_fundamentalGroup_map_of_unbuffered_orientable_loop_theorem (h2
   obtain ⟨T, -, hTcard, hNT⟩ := exists_affineIndependent_openSimplex_superset 3 hdim
     (isPolyhedron_space N₀).isCompact.isBounded
   have hor : IsOrientable 3 N₀ := isOrientable_of_space_subset_convexHull N₀ hN₀ T hTcard
-    (hNT.trans (openSimplex_subset_convexHull T))
+    (hNT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T))
   have htwo : IsTwoSided (((↑) : N₀.space → E) ⁻¹' L.space) := by
     refine (hL.isTwoSided L hdim hLc).preimage_of_isInducing IsInducing.subtypeVal ?_
     rw [Subtype.range_coe]

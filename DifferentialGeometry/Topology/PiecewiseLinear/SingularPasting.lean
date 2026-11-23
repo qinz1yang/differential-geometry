@@ -95,7 +95,7 @@ theorem exists_isPLBall_patches_at_fiber_pair [FiniteDimensional ℝ E]
   have hCsub : C.space ⊆ R.space := space_mono_of_faces_subset hCR
   have hdisj : Disjoint S.space T.space := disjoint_spaces_of_disjoint_faces R S T hSR hTR
     (disjoint_faceStarComplex_faces_of_eq_of_injOn_starComplex R f hinj
-      (openSimplex_subset_convexHull s has) (openSimplex_subset_convexHull t hbt) hab (hfa.trans
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s has) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hbt) hab (hfa.trans
           hfb.symm))
   have hinjS : InjOn f S.space := by
     obtain ⟨v, hv⟩ := R.nonempty_of_mem_faces hs
@@ -114,7 +114,7 @@ theorem exists_isPLBall_patches_at_fiber_pair [FiniteDimensional ℝ E]
     rw [← hcoverSC] at hxR
     exact hxR.resolve_left (fun hxS => Set.disjoint_left.mp hdisj hxS hx)
   have hbT : b ∈ T.space := T.convexHull_subset_space
-    ⟨ht, by rwa [Finset.union_self]⟩ (openSimplex_subset_convexHull t hbt)
+    ⟨ht, by rwa [Finset.union_self]⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hbt)
   have haC : a ∉ C.space := notMem_geometricFaceCostar_of_mem_openSimplex R hs has
   have hfiber : R.space ∩ f ⁻¹' {y} = {a, b} := by
     rw [hR.space_eq]
@@ -161,7 +161,7 @@ theorem exists_isPLBall_patches_at_fiber_pair [FiniteDimensional ℝ E]
     exact hsmallB ⟨Metric.ball_subset_ball (min_le_right _ _) (hstarSmall b hxStar), hR.space_eq ▸
         hTsub hxT⟩
   have haS : a ∈ S.space := S.convexHull_subset_space
-    ⟨hs, by rwa [Finset.union_self]⟩ (openSimplex_subset_convexHull s has)
+    ⟨hs, by rwa [Finset.union_self]⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s has)
   refine ⟨S.space, C.space, T.space, U, hcoverSC.trans hR.space_eq,
     hKR.isPLBall_faceStarComplex R hs, isPolyhedron_space C, hKR.isPLBall_faceStarComplex R ht,
     hTC, hdisj, hinjS, hinjT, hU, hyU, fun z hz => (hUsub hz).1.1, hseam, hinjT.mono hrest,

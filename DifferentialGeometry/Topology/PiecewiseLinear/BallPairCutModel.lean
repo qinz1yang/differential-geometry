@@ -68,14 +68,14 @@ theorem isPLBallPair_cut_left (hp₁ : p ∈ Analysis.Convex.openSimplex (insert
       convexHull ℝ ((insert c (insert m F) : Finset E) : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr (Finset.subset_insert c _))
   have hzFm : z ∈ convexHull ℝ ((insert m F : Finset E) : Set E) :=
-    openSimplex_subset_convexHull _ hz
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hz
   have hFmplane : convexHull ℝ ((insert m F : Finset E) : Set E) ⊆ {x : E | ℓ x = r} :=
     convexHull_min (fun v hv => hℓ v (Finset.mem_coe.mp hv)) (convex_hyperplane ℓ.isLinear r)
   have hzr : ℓ z = r := hFmplane hzFm
   have hle : convexHull ℝ ((insert c (insert m F) : Finset E) : Set E) ⊆ {x : E | ℓ x ≤ r} :=
     convexHull_insert_subset_halfSpace_le ℓ hℓ hℓc.le
   have hpT₁ : p ∈ convexHull ℝ ((insert c (insert m F) : Finset E) : Set E) :=
-    openSimplex_subset_convexHull _ hp₁
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp₁
   have hcT₁ : c ∈ convexHull ℝ ((insert c (insert m F) : Finset E) : Set E) :=
     subset_convexHull ℝ _ (by simp)
   have hpr : ℓ p ≤ r := hle hpT₁
@@ -108,7 +108,7 @@ theorem isPLBallPair_cut_right (hq : q ∈ Analysis.Convex.openSimplex (insert d
       convexHull ℝ ((insert d (insert m F) : Finset E) : Set E) :=
     convexHull_mono (Finset.coe_subset.mpr (Finset.subset_insert d _))
   have hzFm : z ∈ convexHull ℝ ((insert m F : Finset E) : Set E) :=
-    openSimplex_subset_convexHull _ hz
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hz
   have hFmplane : convexHull ℝ ((insert m F : Finset E) : Set E) ⊆ {x : E | ℓ x = r} :=
     convexHull_min (fun v hv => hℓ v (Finset.mem_coe.mp hv)) (convex_hyperplane ℓ.isLinear r)
   have hzr : ℓ z = r := hFmplane hzFm
@@ -138,7 +138,7 @@ theorem isPLBallPair_cut_face
   have hcard : (insert m F : Finset E).card = 1 + 2 := by
     rw [Finset.card_insert_of_notMem hmF, hFcard]
   have hzFm : z ∈ convexHull ℝ ((insert m F : Finset E) : Set E) :=
-    openSimplex_subset_convexHull _ hz
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hz
   have hFmplane : convexHull ℝ ((insert m F : Finset E) : Set E) ⊆ {x : E | ℓ x = r} :=
     convexHull_min (fun v hv => hℓ v (Finset.mem_coe.mp hv)) (convex_hyperplane ℓ.isLinear r)
   exact ⟨isPLBallPair_convexHull_singleton_of_mem_openSimplex hFm hcard hz,

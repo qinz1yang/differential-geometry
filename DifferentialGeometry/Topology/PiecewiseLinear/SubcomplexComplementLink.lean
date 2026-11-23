@@ -39,7 +39,7 @@ theorem restrict_space_eq_inter_of_faces_subset
     by_contra hnot
     exact notMem_space_of_notMem_faces hB (hA hs) hnot hxs hxB
   exact (restrict A B.space).convexHull_subset_space
-    ⟨hs, B.convexHull_subset_space hsB⟩ (openSimplex_subset_convexHull _ hxs)
+    ⟨hs, B.convexHull_subset_space hsB⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs)
 
 open Classical in
 theorem geometricLink_restrict_space_of_faces_subset

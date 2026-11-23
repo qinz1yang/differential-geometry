@@ -144,12 +144,12 @@ theorem exists_levelComplex_of_cofaces [FiniteDimensional ℝ E]
       exact hx.1
     obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex K hxK
     refine ⟨s, hs, hxs, ?_⟩
-    have hs3 := hcard s hs ⟨x, openSimplex_subset_convexHull s hxs, hGr x hx⟩
+    have hs3 := hcard s hs ⟨x, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs, hGr x hx⟩
     have hs1 : s.card ≠ 1 := by
       intro h1
       obtain ⟨w, rfl⟩ := Finset.card_eq_one.mp h1
       have hxw : x = w := by
-        have h := openSimplex_subset_convexHull _ hxs
+        have h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs
         simpa only [Finset.coe_singleton, convexHull_singleton, Set.mem_singleton_iff] using h
       exact hr w hs (hxw ▸ hGr x hx)
     have hs0 : 0 < s.card := Finset.card_pos.mpr (K.nonempty_of_mem_faces hs)
@@ -161,19 +161,19 @@ theorem exists_levelComplex_of_cofaces [FiniteDimensional ℝ E]
     have hs2 : s.card = 2 := hs23.resolve_right fun h3 => htri s hs h3 x hxs (hGr x hx) hxW
     obtain ⟨v, hv, z, hz, hsub⟩ := hGcarrier u hu
     have hxv : x ∈ convexHull ℝ (v : Set E) :=
-      (hsub (openSimplex_subset_convexHull u hxu)).1
+      (hsub (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu)).1
     have hsv : s ⊆ v := face_subset_of_mem_openSimplex_of_mem_convexHull K hs hv hxs hxv
     have hus : (u : Set E) ⊆ convexHull ℝ (v : Set E) :=
       (subset_convexHull ℝ _).trans (hsub.trans inter_subset_left)
     have hus' : (u : Set E) ⊆ convexHull ℝ (s : Set E) :=
       subset_convexHull_of_mem_openSimplex (K.indep hv) hsv hus hxu
-        (openSimplex_subset_convexHull s hxs)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
     have hule := card_le_one_of_subset_convexHull_level (K.indep hs) hs2 ℓ (hvert s hs) hus'
       (fun y hy => hGr y (G.subset_space hu hy))
     obtain ⟨w, rfl⟩ := Finset.card_eq_one.mp
       (le_antisymm hule (Finset.card_pos.mpr (G.nonempty_of_mem_faces hu)))
     have hxw : x = w := by
-      have h := openSimplex_subset_convexHull _ hxu
+      have h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu
       simpa only [Finset.coe_singleton, convexHull_singleton, Set.mem_singleton_iff] using h
     rw [hxw]
     exact hu
@@ -182,7 +182,7 @@ theorem exists_levelComplex_of_cofaces [FiniteDimensional ℝ E]
     have hxr := hGr x hx
     have hxt : x ∈ Analysis.Convex.openSimplex T := hKT (by rw [← hGlevel]; exact hx)
     obtain ⟨s, hs, hxs, hs23⟩ := hcarrierK x hx
-    have hxsv : x ∈ convexHull ℝ (s : Set E) := openSimplex_subset_convexHull s hxs
+    have hxsv : x ∈ convexHull ℝ (s : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs
     have hst := hsup s hs x hxsv hxr
     have hdim := Submodule.finrank_sup_add_finrank_inf_eq
       (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (T : Set E))

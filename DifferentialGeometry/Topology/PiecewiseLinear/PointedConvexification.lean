@@ -142,7 +142,7 @@ theorem exists_isPLHomeomorphOn_convex_image_strict_separation_of_subset_fiber
   let Q : Finset (EuclideanSpace ℝ (Fin 2)) := T.image π
   let C₀ : Set (EuclideanSpace ℝ (Fin 2)) := convexHull ℝ (Q : Set _)
   have hP : IsPolyhedron P := isPolyhedron_convexHull_of_affineIndependent T hT
-  have hDP : D ⊆ P := hDT.trans (openSimplex_subset_convexHull T)
+  have hDP : D ⊆ P := hDT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T)
   have hπinj : InjOn π P := by
     intro x hx y hy hxy
     exact ((hfixed x).mpr (hTr hx)).symm.trans ((congrArg e hxy).trans ((hfixed y).mpr (hTr hy)))
@@ -224,7 +224,7 @@ theorem exists_isPLHomeomorphOn_convex_image_strict_separation_of_subset_fiber
       rintro ⟨hxint, -⟩
       rw [hQint, ← hπopen] at hxint
       obtain ⟨y, hy, hyx⟩ := hxint
-      have heq := hπinj (openSimplex_subset_convexHull T hy) hxP hyx
+      have heq := hπinj (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hy) hxP hyx
       have hxopen : x ∈ Analysis.Convex.openSimplex T := heq ▸ hy
       rw [openSimplex_eq_sdiff_simplexBoundary T hT] at hxopen
       exact hxopen.2 hx
@@ -263,7 +263,7 @@ theorem exists_isPLHomeomorphOn_convex_image_strict_separation_of_subset_fiber
     rw [(hhf.mono (hDP.trans_eq hLspace.symm)).image_eq]
     change (e ∘ g ∘ π) '' D = e '' C
     rw [image_comp, image_comp, hgD]
-  have hhp : h p = e (g (π p)) := hhf (hLspace.symm ▸ openSimplex_subset_convexHull T hpT)
+  have hhp : h p = e (g (π p)) := hhf (hLspace.symm ▸ DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hpT)
   have hmπ : m.comp π ≠ 0 := by
     intro hzero
     apply hm

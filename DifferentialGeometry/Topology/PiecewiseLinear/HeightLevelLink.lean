@@ -31,7 +31,7 @@ theorem restrict_space_affine_eq_of_halfSpace_faces
       · exact (affineMap_eq_iff_of_mem_openSimplex_of_ge a hxs
           (fun v hv => hge (subset_convexHull ℝ _ hv))).mp hxa
     refine (restrict K _).convexHull_subset_space ⟨hs, ?_⟩
-      (openSimplex_subset_convexHull s hxs)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
     exact convexHull_min hverts ((convex_singleton r).affine_preimage a)
 
 theorem exists_isPLHomeomorphOn_geometricLink_fiber

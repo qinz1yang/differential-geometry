@@ -161,7 +161,7 @@ theorem dualCell_space_inter_eq_dualCell (K : Geometry.SimplicialComplex ℝ E) 
       (dualCell_faces_subset K hs hu) hxu hxt
     have hust : u ∈ (dualCell K (s ∪ t) hst).faces := hfaces ▸ ⟨hu, hut⟩
     exact (dualCell K (s ∪ t) hst).convexHull_subset_space hust
-      (openSimplex_subset_convexHull _ hxu)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
   · intro x hx
     obtain ⟨u, hu, hxu⟩ := (dualCell K (s ∪ t) hst).mem_space_iff.mp hx
     have hust : u ∈ (dualCell K s hs).faces ∩ (dualCell K t ht).faces := hfaces.symm ▸ hu

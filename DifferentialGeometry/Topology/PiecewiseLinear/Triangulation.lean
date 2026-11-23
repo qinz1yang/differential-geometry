@@ -25,7 +25,7 @@ theorem isSubdivision_of_forall_convexHull_eq_biUnion (K' K : Geometry.Simplicia
   have hx : (f.centroid ℝ id) ∈ Analysis.Convex.openSimplex f :=
     centroid_mem_openSimplex (K'.nonempty_of_mem_faces hf)
   have hxK : f.centroid ℝ id ∈ K.space :=
-    hspace ▸ K'.convexHull_subset_space hf (openSimplex_subset_convexHull f hx)
+    hspace ▸ K'.convexHull_subset_space hf (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull f hx)
   obtain ⟨t, ht, hxt⟩ := K.mem_space_iff.mp hxK
   rw [h t ht] at hxt
   obtain ⟨f', ⟨hf', hf't⟩, hxf'⟩ := mem_iUnion₂.mp hxt

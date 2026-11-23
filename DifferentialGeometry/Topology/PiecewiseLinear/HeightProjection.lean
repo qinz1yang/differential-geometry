@@ -64,12 +64,12 @@ theorem eventually_exists_mem_carrierFace_eq_height_of_unique_vertex_in_fiber
   have hex : ∃ v ∈ carrierFace K x, ℓ v ≠ ℓ p := by
     by_contra! hz
     have hsub : (carrierFace K x : Set E) ⊆ {p} := fun v hv => hunique v (hvert v hv) (hz v hv)
-    exact hxp (convexHull_min hsub (convex_singleton p) (openSimplex_subset_convexHull _ hxs))
+    exact hxp (convexHull_min hsub (convex_singleton p) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs))
   obtain ⟨v, hv, hvl⟩ := hex
   have hd : v - x ∈ vectorSpan ℝ (carrierFace K x : Set E) := by
     simpa only [direction_affineSpan, vsub_eq_sub] using
       AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ _ hv)
-        (convexHull_subset_affineSpan _ (openSimplex_subset_convexHull _ hxs))
+        (convexHull_subset_affineSpan _ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs))
   have hℓd : ℓ (v - x) ≠ 0 := by
     rw [map_sub, hlevel]
     exact sub_ne_zero.mpr hvl

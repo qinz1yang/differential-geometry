@@ -515,7 +515,7 @@ private theorem derivedNeighborhood_disjointUnionComplex_faces
     have hcentroidCj : σ.centroid ℝ id ∈ (C j).space := by
       apply space_mono_of_faces_subset (hHC j)
       exact (H j).convexHull_subset_space hσj
-        (openSimplex_subset_convexHull σ (centroid_mem_openSimplex_of_mem_faces (H j) σ hσj))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ (centroid_mem_openSimplex_of_mem_faces (H j) σ hσj))
     have hji : j = i := by
       by_contra hneji
       exact Set.disjoint_left.mp (hdis hneji) hcentroidCj hcentroidCi

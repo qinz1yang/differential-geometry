@@ -69,7 +69,7 @@ theorem boundaryComplex_faceStarComplex_inter_convexHull_of_isGlueIso_planar
     have hxfront : x ∈ frontier (convexHull ℝ ((t.image φ : Finset _) : Set _)) := by
       rw [frontier_convexHull_eq_simplexBoundary (L.indep htL) (by simpa using htLcard)]
       apply (simplexBoundary (t.image φ) (L.indep htL)).convexHull_subset_space
-        ⟨hstL, L.nonempty_of_mem_faces hsL, ?_⟩ (openSimplex_subset_convexHull (s.image φ) hx)
+        ⟨hstL, L.nonempty_of_mem_faces hsL, ?_⟩ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull (s.image φ) hx)
       intro heq'
       have hc := congrArg Finset.card heq'
       rcases hsLcard with hc' | hc' <;> omega

@@ -53,7 +53,7 @@ theorem inter_boundaryComplex_space_subset {n : ℕ}
     (boundaryComplex_faces_subset (n + 1) K) (hAK hs) hxs hxK
   exact (boundaryComplex (n + 1) A).convexHull_subset_space
     (inter_boundaryComplex_faces_subset K A hK hA hAK ⟨hs, hsK⟩)
-    (openSimplex_subset_convexHull _ hxs)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs)
 
 open Classical in
 theorem inter_boundaryComplex_space_subset_of_subset {n : ℕ}
