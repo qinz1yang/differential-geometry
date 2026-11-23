@@ -97,8 +97,8 @@ private theorem hasDerivAt_integrating_factor_mul_ball_ratio : ∀ (n : ℕ) (I 
     exact ⟨Real.exp_le_exp.mpr (by linarith [h3.2]), Real.exp_le_exp.mpr (by linarith [h3.1])⟩
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] in
-private theorem density_mul_le_perturbed_ball_ratio : ∀ (n : ℕ) (μ : Measure E) (x : E) (ω R A β θ₀ : ℝ) (F : ℝ → ℝ), 0 < ω → 0 < R → 0 < β → 0 ≤ θ₀ → (∀ t : ℝ, 0 < t → t ≤ R → |F t - 1| ≤ A * (t / R) ^ β) → (∀ s t : ℝ, 0 < s → s ≤ t → t ≤ R → F s * ((μ (closedBall x s)).toReal / s ^ n) + (F s - 1) ≤ F t * ((μ (closedBall x t)).toReal / t ^ n) + (F t - 1)) → Tendsto (fun r : ℝ => μ (closedBall x r) / ENNReal.ofReal (ω * r ^ n)) (𝓝[>] 0) (𝓝 (ENNReal.ofReal θ₀)) → ∀ t : ℝ, 0 < t → t ≤ R → ω * θ₀ ≤ (1 + A * (t / R) ^ β) * ((μ (closedBall x t)).toReal / t ^ n) + A * (t / R) ^ β := by
-  intro n μ x ω R A β θ₀ F hω hR hβ hθ₀ hF hmono hdens t ht htR
+private theorem density_mul_le_perturbed_ball_ratio : ∀ (n : ℕ) (μ : Measure E) (x : E) (ω R A β θ₀ : ℝ) (F : ℝ → ℝ), 0 < ω → 0 < β → 0 ≤ θ₀ → (∀ t : ℝ, 0 < t → t ≤ R → |F t - 1| ≤ A * (t / R) ^ β) → (∀ s t : ℝ, 0 < s → s ≤ t → t ≤ R → F s * ((μ (closedBall x s)).toReal / s ^ n) + (F s - 1) ≤ F t * ((μ (closedBall x t)).toReal / t ^ n) + (F t - 1)) → Tendsto (fun r : ℝ => μ (closedBall x r) / ENNReal.ofReal (ω * r ^ n)) (𝓝[>] 0) (𝓝 (ENNReal.ofReal θ₀)) → ∀ t : ℝ, 0 < t → t ≤ R → ω * θ₀ ≤ (1 + A * (t / R) ^ β) * ((μ (closedBall x t)).toReal / t ^ n) + A * (t / R) ^ β := by
+  intro n μ x ω R A β θ₀ F hω hβ hθ₀ hF hmono hdens t ht htR
   have hc : Tendsto (fun s : ℝ => A * (s / R) ^ β) (𝓝[>] 0) (𝓝 0) := by
     have h0 : Tendsto (fun s : ℝ => A * (s / R) ^ β) (𝓝 0) (𝓝 (A * ((0 : ℝ) / R) ^ β)) :=
       (((continuous_id.div_const R).tendsto 0).rpow_const (Or.inr hβ.le)).const_mul A
@@ -1882,7 +1882,7 @@ theorem eventually_le_weight_closedBall_of_allardHypotheses {n ℓ : ℕ}
   obtain ⟨F, hF, hmono⟩ := lp_monotonicity_le hPm hVP hH hn hp hr (by linarith) hΛ hsubx
     hfin hKx
   have key := density_mul_le_perturbed_ball_ratio n V.weight x (euclideanUnitBallVolume n) r A β
-    (θ x) F hω hr hβ (by linarith) (fun t ht htr ↦ (hF t ht htr).2.2.1) hmono hxd t ht htr
+    (θ x) F hω hβ (by linarith) (fun t ht htr ↦ (hF t ht htr).2.2.1) hmono hxd t ht htr
   have h1 : euclideanUnitBallVolume n ≤ euclideanUnitBallVolume n * θ x :=
     le_mul_of_one_le_right hω.le hx1
   change euclideanUnitBallVolume n ≤ (1 + c t) * ((V.weight (closedBall x t)).toReal / t ^ n) + c t
