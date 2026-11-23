@@ -77,14 +77,6 @@ theorem inner_opens_continuousAt
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
       ring
 
-theorem inner_opens_continuousOn
-    {U : TopologicalSpace.Opens F} {D : RealTimeInterval}
-    {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
-    (hG : MetricFamilySmoothOn D G) :
-    ContinuousOn (show ℝ × U → F →L[ℝ] F →L[ℝ] ℝ from fun p => (G p.1).inner p.2)
-      (D.regular ×ˢ Set.univ) :=
-  fun _ hp => (inner_opens_continuousAt hG hp.1).continuousWithinAt
-
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 
@@ -123,15 +115,6 @@ theorem chartChristoffelContraction_opens_continuousAt
     (tendsto_finsetSum Finset.univ fun i _ =>
       tendsto_finsetSum Finset.univ fun j _ => ((hc i j k).mul (hp i)).mul (hp j)).smul
         (continuousAt_const)
-
-theorem chartChristoffelContraction_opens_continuousOn
-    {U : TopologicalSpace.Opens F} {D : RealTimeInterval}
-    {G : ℝ → SmoothRiemannianMetric 𝓘(ℝ, F) U}
-    (hG : MetricFamilySmoothOn D G) :
-    ContinuousOn (fun p : ℝ × U × F =>
-      chartChristoffelContraction (G p.1) p.2.1 p.2.2 p.2.2 (p.2.1 : F))
-      (D.regular ×ˢ Set.univ) :=
-  fun _ hp => (chartChristoffelContraction_opens_continuousAt hG hp.1).continuousWithinAt
 
 end DifferentialGeometry.Geometry.Curvature.MetricFamilySmoothOn
 
