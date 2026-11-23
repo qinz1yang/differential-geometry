@@ -696,7 +696,6 @@ public import DifferentialGeometry.Analysis.Calculus.NormalizedScale
 public import DifferentialGeometry.Analysis.Calculus.Normed.BasisBilinear
 public import DifferentialGeometry.Analysis.Calculus.NormedAlgebra.Bilinear
 public import DifferentialGeometry.Analysis.Calculus.OpenCoreStretch
-public import DifferentialGeometry.Analysis.Calculus.OperatorDerivative
 public import DifferentialGeometry.Analysis.Calculus.OrderInequalities
 public import DifferentialGeometry.Analysis.Calculus.OrderedRingBounds
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
