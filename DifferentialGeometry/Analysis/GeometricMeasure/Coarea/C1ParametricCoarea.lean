@@ -538,8 +538,8 @@ private theorem formula_on_chart : ∀ (m k N : ℕ) (ψ : EuclideanSpace ℝ (F
   refine setLIntegral_congr_fun hBm (fun u hu ↦ ?_)
   rw [← hjac u (hB hu), ENNReal.ofReal_mul (LinearMap.normDet_nonneg _), Φ.left_inv (hB hu)]
   ring
-private theorem gluing : ∀ (n N m k : ℕ) (D Z : Set (EuclideanSpace ℝ (Fin n))) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (G : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)) (w : EuclideanSpace ℝ (Fin n) → ℝ≥0∞), IsOpen D → ContinuousOn ψ D → InjOn ψ D → Continuous G → (∀ B ⊆ D, MeasurableSet B → B ⊆ Z → ∀ φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞, Measurable φ → AEMeasurable (fun y : EuclideanSpace ℝ (Fin m) ↦ ∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) volume ∧ ∫⁻ u in B, φ (ψ u) * w u = ∫⁻ y, (∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) ∂volume) → (∀ p ∈ D, p ∉ Z → ∃ O : Set (EuclideanSpace ℝ (Fin n)), IsOpen O ∧ p ∈ O ∧ ∀ B ⊆ D ∩ O, MeasurableSet B → ∀ φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞, Measurable φ → AEMeasurable (fun y : EuclideanSpace ℝ (Fin m) ↦ ∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) volume ∧ ∫⁻ u in B, φ (ψ u) * w u = ∫⁻ y, (∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) ∂volume) → ∀ B ⊆ D, MeasurableSet B → ∀ φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞, Measurable φ → AEMeasurable (fun y : EuclideanSpace ℝ (Fin m) ↦ ∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) volume ∧ ∫⁻ u in B, φ (ψ u) * w u = ∫⁻ y, (∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) ∂volume := by
-  intro n N m k D Z ψ G w _hD hψc hψi hG hCrit hLoc B hBD hBm φ hφ
+private theorem gluing : ∀ (n N m k : ℕ) (D Z : Set (EuclideanSpace ℝ (Fin n))) (ψ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (G : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)) (w : EuclideanSpace ℝ (Fin n) → ℝ≥0∞), ContinuousOn ψ D → InjOn ψ D → Continuous G → (∀ B ⊆ D, MeasurableSet B → B ⊆ Z → ∀ φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞, Measurable φ → AEMeasurable (fun y : EuclideanSpace ℝ (Fin m) ↦ ∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) volume ∧ ∫⁻ u in B, φ (ψ u) * w u = ∫⁻ y, (∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) ∂volume) → (∀ p ∈ D, p ∉ Z → ∃ O : Set (EuclideanSpace ℝ (Fin n)), IsOpen O ∧ p ∈ O ∧ ∀ B ⊆ D ∩ O, MeasurableSet B → ∀ φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞, Measurable φ → AEMeasurable (fun y : EuclideanSpace ℝ (Fin m) ↦ ∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) volume ∧ ∫⁻ u in B, φ (ψ u) * w u = ∫⁻ y, (∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) ∂volume) → ∀ B ⊆ D, MeasurableSet B → ∀ φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞, Measurable φ → AEMeasurable (fun y : EuclideanSpace ℝ (Fin m) ↦ ∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) volume ∧ ∫⁻ u in B, φ (ψ u) * w u = ∫⁻ y, (∫⁻ x in ψ '' (B ∩ G ⁻¹' {y}), φ x ∂μHE[k]) ∂volume := by
+  intro n N m k D Z ψ G w hψc hψi hG hCrit hLoc B hBD hBm φ hφ
   classical
   have hLoc' : ∀ p : ↥(D \ Z), ∃ O : Set (EuclideanSpace ℝ (Fin n)), IsOpen O ∧ (p : EuclideanSpace ℝ (Fin n)) ∈ O ∧
       ∀ B ⊆ D ∩ O, MeasurableSet B → ∀ φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞, Measurable φ →
@@ -677,7 +677,7 @@ theorem c1_parametric_coarea_formula : ∀ (m k N : ℕ) (D : Set (EuclideanSpac
     (fun u ↦ ENNReal.ofReal
       (((fderiv ℝ ψ u).toLinearMap ∘ₗ (LinearMap.ker (fderiv ℝ G u).toLinearMap).subtype).normDet *
         (LinearMap.adjoint (fderiv ℝ G u).toLinearMap).normDet))
-    hD hψ.continuousOn hinj hG.continuous ?_ ?_
+    hψ.continuousOn hinj hG.continuous ?_ ?_
   · exact critical_part m k N D ψ G hD hψ
       (ae_slice_measure_zero_of_fderiv_not_surjective m k G hG)
   · intro p hpD hpZ
