@@ -36,10 +36,6 @@ theorem exists_lift_of_dist_lt (Λ : DifferentialGeometry.FlatTorus.LatticePerio
 def ellDom (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt : E3) : Set E3 :=
   {y | ‖FlatTorus.planeL (y - pt)‖ < FlatTorus.planePeriod Λ / 2}
 
-theorem isOpen_ellDom (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt : E3) : IsOpen (ellDom Λ pt) :=
-  isOpen_lt (FlatTorus.planeL.continuous.comp (continuous_id.sub continuous_const)).norm
-    continuous_const
-
 theorem planeL_eq_of_torPi_eq (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) {pt y y' : E3}
     (hy : y ∈ ellDom Λ pt) (hy' : y' ∈ ellDom Λ pt)
     (h : DifferentialGeometry.FlatTorus.torPi Λ y = DifferentialGeometry.FlatTorus.torPi Λ y') : FlatTorus.planeL y = FlatTorus.planeL y' := by
@@ -77,19 +73,19 @@ theorem ell_base (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt : E3) 
   have hp : pt ∈ ellDom Λ pt := by
     change ‖FlatTorus.planeL (pt - pt)‖ < _
     rw [sub_self, map_zero, norm_zero]
-    exact half_pos (FlatTorus.planePeriod_pos Λ)
+    exact half_pos (lt_min (Λ.pos 0) (Λ.pos 1))
   rw [ell_torPi Λ hp, sub_self, map_zero]
 
 theorem contMDiffOn_ell (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt : E3) :
     ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (ell Λ pt) (DifferentialGeometry.FlatTorus.torPi Λ '' ellDom Λ pt) := by
-  refine (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).contMDiffOn_of_comp (isOpen_ellDom Λ pt) ?_
+  refine (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).contMDiffOn_of_comp (isOpen_lt (FlatTorus.planeL.continuous.comp (continuous_id.sub continuous_const)).norm continuous_const) ?_
   have hs : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ∞ (fun y : E3 => FlatTorus.planeL (y - pt)) :=
     (FlatTorus.planeL.contDiff.comp (contDiff_id.sub contDiff_const)).contMDiff
   exact hs.contMDiffOn.congr fun y hy => ell_torPi Λ hy
 
 theorem isOpen_image_ellDom (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt : E3) :
     IsOpen (DifferentialGeometry.FlatTorus.torPi Λ '' ellDom Λ pt) :=
-  (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).isLocalHomeomorph.isOpenMap _ (isOpen_ellDom Λ pt)
+  (DifferentialGeometry.FlatTorus.torPi_isLocalDiffeomorph Λ).isLocalHomeomorph.isOpenMap _ (isOpen_lt (FlatTorus.planeL.continuous.comp (continuous_id.sub continuous_const)).norm continuous_const)
 
 theorem mem_torPi_image_ellDom_of_dist_lt (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt : E3) (q : DifferentialGeometry.FlatTorus.Tor Λ) {r : ℝ}
     (hr : r ≤ FlatTorus.planePeriod Λ / 2) (h : dist (DifferentialGeometry.FlatTorus.torPi Λ pt) q < r) :
@@ -110,7 +106,7 @@ theorem surjective_mfderiv_ell (Λ : DifferentialGeometry.FlatTorus.LatticePerio
   have hpi : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.torPi Λ) y :=
     ((DifferentialGeometry.FlatTorus.contMDiff_torPi Λ) y).mdifferentiableAt (by simp)
   have hev : (ell Λ pt ∘ DifferentialGeometry.FlatTorus.torPi Λ) =ᶠ[nhds y] fun z : E3 => FlatTorus.planeL (z - pt) := by
-    filter_upwards [(isOpen_ellDom Λ pt).mem_nhds hy] with z hz
+    filter_upwards [(isOpen_lt (FlatTorus.planeL.continuous.comp (continuous_id.sub continuous_const)).norm continuous_const).mem_nhds hy] with z hz
     exact ell_torPi Λ hz
   have hcomp := mfderiv_comp y hell hpi
   have hD : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ pt ∘ DifferentialGeometry.FlatTorus.torPi Λ) y =
@@ -135,7 +131,7 @@ theorem ell_dist_bounds (Λ : DifferentialGeometry.FlatTorus.LatticePeriods) (pt
       dist q q' ≤ ‖ell Λ pt q - ell Λ pt q'‖ + Λ.L 2 / 2 := by
   obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt Λ pt q hq
   obtain ⟨y', rfl, hy'⟩ := exists_lift_of_dist_lt Λ pt q' hq'
-  have hLp := FlatTorus.planePeriod_pos Λ
+  have hLp : 0 < FlatTorus.planePeriod Λ := lt_min (Λ.pos 0) (Λ.pos 1)
   have hdy : ‖FlatTorus.planeL (y - pt)‖ < r := by
     rw [norm_sub_rev] at hy
     exact (FlatTorus.norm_planeL_le _).trans_lt hy

@@ -274,9 +274,6 @@ private theorem roundNormalChart_apply (p : Sphere3) :
 def roundNormalRadius (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) : ℝ :=
   (roundNormalChart p).radius / 4
 
-theorem roundNormalRadius_pos (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
-    0 < roundNormalRadius p := div_pos (roundNormalChart p).radius_pos (by norm_num)
-
 theorem ball_subset_roundNormalDiffeomorph_source
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
     Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (roundNormalRadius p) ⊆
@@ -333,7 +330,7 @@ theorem roundNormalMetric_inner_fderiv
     (p : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
     (v w : EuclideanSpace ℝ (Fin 3)) :
     (roundNormalMetric p).inner 0 v w = ⟪v, w⟫_ℝ := by
-  rw [roundNormalMetric_inner p (by simpa using roundNormalRadius_pos p)]
+  rw [roundNormalMetric_inner p (by rw [norm_zero]; exact div_pos (roundNormalChart p).radius_pos (by norm_num))]
   with_unfolding_all rw [roundNormalMap_mfderiv_zero, roundNormalMap_mfderiv_zero,
     roundNormalMap_zero]
   simp only [map_smul, smul_apply, smul_eq_mul, normalFrame_inner]

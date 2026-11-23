@@ -91,7 +91,7 @@ theorem mfderiv_torEta (j : DifferentialGeometry.FlatTorus.Tor Λ) (xt : E3) (hx
     ((DifferentialGeometry.FlatTorus.contMDiff_torPi Λ) xt).mdifferentiableAt (by simp)
   have hev : (ell Λ (torLift Λ j) ∘ DifferentialGeometry.FlatTorus.torPi Λ) =ᶠ[nhds xt]
       fun z : E3 => FlatTorus.planeL (z - torLift Λ j) := by
-    filter_upwards [(isOpen_ellDom Λ (torLift Λ j)).mem_nhds hmem] with z hz
+    filter_upwards [(isOpen_lt (FlatTorus.planeL.continuous.comp (continuous_id.sub continuous_const)).norm continuous_const).mem_nhds hmem] with z hz
     exact ell_torPi Λ hz
   have hcomp := mfderiv_comp xt hell hpi
   have hD : mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (ell Λ (torLift Λ j) ∘ DifferentialGeometry.FlatTorus.torPi Λ) xt =

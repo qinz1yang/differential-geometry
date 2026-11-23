@@ -71,7 +71,7 @@ theorem contDiff_metricField : ContDiff ℝ ∞ metricField := by
   have hC : ContDiff ℝ ∞ C := contDiff_metric_inner (roundNormalMetric p)
   have hmatch : radialBilinearField warpingFunction =ᶠ[𝓝[≠] (0 : StandardCapMetric.E3)] C := by
     have hr : 0 < min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapShift :=
-      lt_min (roundNormalRadius_pos p) transitionStart_pos
+      lt_min (div_pos (roundNormalChart p).radius_pos (by norm_num)) transitionStart_pos
     have hn : ∀ᶠ x : StandardCapMetric.E3 in 𝓝 0, ‖x‖ < min (roundNormalRadius p) RicciFlow.Surgery.Topology.standardCapShift :=
       continuous_norm.continuousAt.eventually_lt_const (by simpa using hr)
     filter_upwards [self_mem_nhdsWithin, hn.filter_mono nhdsWithin_le_nhds] with x hx hxr

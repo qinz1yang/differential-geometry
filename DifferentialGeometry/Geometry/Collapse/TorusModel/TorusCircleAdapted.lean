@@ -42,7 +42,7 @@ def torusPlaneKleinerLottAtPoint (Λ : DifferentialGeometry.FlatTorus.LatticePer
   · refine ell_dist_bounds Λ (torLift Λ j) q q' (r := R * δ⁻¹) (by linarith) ?_ ?_
     · rw [torPi_torLift, dist_comm]; exact hq
     · rw [torPi_torLift, dist_comm]; exact hq'
-  · have hLp0 := FlatTorus.planePeriod_pos Λ
+  · have hLp0 : 0 < FlatTorus.planePeriod Λ := lt_min (Λ.pos 0) (Λ.pos 1)
     obtain ⟨q, hq, hd⟩ := exists_ell_eq Λ (torLift Λ j) u (by linarith)
     rw [torPi_torLift] at hd
     exact ⟨q, by rw [mem_ball, dist_comm]; exact lt_of_le_of_lt hd hu, hq⟩

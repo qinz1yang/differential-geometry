@@ -62,7 +62,7 @@ theorem riemannianCurveVariation_eq_elength (g : SmoothRiemannianMetric 𝓘(ℝ
         simpa only [edist_dist, ENNReal.toReal_ofReal dist_nonneg] using h
       have hvar := eVariationOn_Icc_le_of_dist_le_sub hm hbound a b
       rw [hF, hlen a b hab, riemannianCurveLength,
-        ENNReal.ofReal_toReal (riemannianCurveELength_ne_top_of_lipschitz g hγ a b)] at hvar
+        ENNReal.ofReal_toReal (ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.ofReal_ne_top) (riemannianCurveELength_le_of_lipschitz g hγ a b))] at hvar
       exact hvar
     · let V := variationOnFromTo γ univ a
       have hV : LipschitzWith C V := lipschitz_variationOnFromTo hγ' a
@@ -84,7 +84,7 @@ theorem riemannianCurveVariation_eq_elength (g : SmoothRiemannianMetric 𝓘(ℝ
         rw [variationOnFromTo.self, sub_zero, variationOnFromTo.eq_of_le γ univ hab,
           univ_inter]
       rw [hVvalue] at hle
-      exact (ENNReal.toReal_le_toReal (riemannianCurveELength_ne_top_of_lipschitz g hγ a b)
+      exact (ENNReal.toReal_le_toReal (ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.ofReal_ne_top) (riemannianCurveELength_le_of_lipschitz g hγ a b))
         (eVariationOn_Icc_ne_top_of_lipschitz hγ' a b)).mp hle
   · simp only [riemannianCurveELength, Icc_eq_empty_of_lt (lt_of_not_ge hab),
       eVariationOn.subsingleton γ Set.subsingleton_empty, Measure.restrict_empty, lintegral_zero_measure]

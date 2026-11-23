@@ -123,14 +123,14 @@ theorem metricRm04_zero (v w : TipCurvature.E3) :
       (1 / 2 : ℝ) * (⟪v, v⟫_ℝ * ⟪w, w⟫_ℝ - ⟪v, w⟫_ℝ ^ 2) := by
   let p : TipCurvature.S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
   simpa only [metric_inner_zero] using
-    metricRm04_tip p (x := 0) (by simpa using roundNormalRadius_pos p)
+    metricRm04_tip p (x := 0) (by rw [norm_zero]; exact div_pos (roundNormalChart p).radius_pos (by norm_num))
       (by simpa using transitionStart_pos) v w
 
 theorem sectionalCurvature_zero (v w : TipCurvature.E3)
     (hvw : ⟪v, v⟫_ℝ * ⟪w, w⟫_ℝ - ⟪v, w⟫_ℝ ^ 2 ≠ 0) :
     sectionalCurvature metric 0 v w = 1 / 2 := by
   let p : TipCurvature.S3 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  exact sectionalCurvature_tip p (x := 0) (by simpa using roundNormalRadius_pos p)
+  exact sectionalCurvature_tip p (x := 0) (by rw [norm_zero]; exact div_pos (roundNormalChart p).radius_pos (by norm_num))
     (by simpa using transitionStart_pos) v w (by simpa only [metric_inner_zero] using hvw)
 
 end DifferentialGeometry.Geometry.Neck.StandardCap

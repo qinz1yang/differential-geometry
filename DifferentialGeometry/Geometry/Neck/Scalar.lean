@@ -29,7 +29,7 @@ theorem metricScalarAt_tip (p : Metric.sphere (0 : Scalar.E4) 1) {x : Scalar.E3}
 
 theorem metricScalarAt_zero : metricScalarAt metric (0 : Scalar.E3) = 3 := by
   let p : Metric.sphere (0 : Scalar.E4) 1 := ⟨EuclideanSpace.single 0 1, by simp⟩
-  exact metricScalarAt_tip p (by simpa using roundNormalRadius_pos p)
+  exact metricScalarAt_tip p (by rw [norm_zero]; exact div_pos (roundNormalChart p).radius_pos (by norm_num))
     (by simpa using transitionStart_pos)
 
 theorem metricScalarAt_eq_warping {x : Scalar.E3} (hx : x ≠ 0) :

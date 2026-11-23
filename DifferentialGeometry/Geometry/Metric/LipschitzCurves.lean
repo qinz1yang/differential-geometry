@@ -58,11 +58,4 @@ theorem riemannianCurveELength_le_of_lipschitz
     riemannianCurveELength g γ a b ≤ (C : ℝ≥0∞) * ENNReal.ofReal (b - a) :=
   riemannianCurveELength_le g (fun t _ => riemannianCurveSpeed_le_of_lipschitz g hγ t)
 
-theorem riemannianCurveELength_ne_top_of_lipschitz
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {γ : ℝ → M} {C : ℝ≥0}
-    (hγ : ∀ x y, riemannianEDistOf g (γ x) (γ y) ≤ (C : ℝ≥0∞) * edist x y) (a b : ℝ) :
-    riemannianCurveELength g γ a b ≠ ⊤ :=
-  ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.ofReal_ne_top)
-    (riemannianCurveELength_le_of_lipschitz g hγ a b)
-
 end DifferentialGeometry.Geometry

@@ -105,7 +105,7 @@ private theorem sqrt_mul_integral_norm_deriv_le_curveLength
       (Eventually.of_forall hnonneg)]
     apply lintegral_mono_ae
     exact (ae_restrict_of_ae hspeed).mono fun _ ht => ENNReal.ofReal_le_ofReal ht
-  have hreal := ENNReal.toReal_mono (riemannianCurveELength_ne_top_of_lipschitz g hcurve 0 1) he
+  have hreal := ENNReal.toReal_mono (ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.ofReal_ne_top) (riemannianCurveELength_le_of_lipschitz g hcurve 0 1)) he
   rw [ENNReal.toReal_ofReal (integral_nonneg hnonneg), integral_const_mul] at hreal
   exact hreal
 

@@ -151,14 +151,6 @@ theorem halfClosedDerivENormSup_congr
   refine iSup_congr fun j => iSup_congr fun _ => iSup_congr fun q => iSup_congr fun _ => ?_
   exact congrArg ENNReal.ofReal (h₁.halfClosedDerivNorm_congr h₂ heq gInf gRef j q)
 
-theorem ofReal_halfClosedDerivNorm_le_sup
-    (h : SmoothRiemannianMetricOn (I := I.prod 𝓘(ℝ)) ((univ : Set S) ×ˢ Ioc (-A) 0))
-    (gInf gRef : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (S × ℝ)) (p : ℕ)
-    {j : ℕ} (hj : j ≤ p) {q : S × ℝ} (hq : q ∈ univ ×ˢ Ioc (-A) 0) :
-    ENNReal.ofReal (h.halfClosedDerivNorm gInf gRef j q) ≤
-      h.halfClosedDerivENormSup gInf gRef p :=
-  le_iSup_of_le j (le_iSup_of_le hj (le_iSup_of_le q (le_iSup_of_le hq le_rfl)))
-
 theorem halfClosedDerivENormSup_le_iff
     (h : SmoothRiemannianMetricOn (I := I.prod 𝓘(ℝ)) ((univ : Set S) ×ˢ Ioc (-A) 0))
     (gInf gRef : SmoothRiemannianMetric (I.prod 𝓘(ℝ)) (S × ℝ)) (p : ℕ) (C : ℝ≥0∞) :

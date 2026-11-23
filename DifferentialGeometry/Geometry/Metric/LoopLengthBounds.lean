@@ -53,7 +53,7 @@ theorem loopPoint_edist_le_length (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
   change eVariationOn (fun t : ℝ => γ (t : loopCircle)) (Icc 0 1) =
     riemannianCurveELength g (fun t => γ (t : loopCircle)) 0 1 at hvar
   rw [riemannianCurveLength,
-    ENNReal.ofReal_toReal (riemannianCurveELength_ne_top_of_lipschitz g hr 0 1), ← hvar]
+    ENNReal.ofReal_toReal (ne_top_of_le_ne_top (ENNReal.mul_ne_top ENNReal.coe_ne_top ENNReal.ofReal_ne_top) (riemannianCurveELength_le_of_lipschitz g hr 0 1)), ← hvar]
   let a := AddCircle.equivIco (1 : ℝ) 0 θ
   have ha : (a.val : loopCircle) = θ := AddCircle.coe_equivIco
   have hamem : a.val ∈ Icc (0 : ℝ) 1 := ⟨a.property.1, by simpa only [zero_add] using a.property.2.le⟩

@@ -103,9 +103,6 @@ theorem norm_le_norm_planeL_add (x : E3) : ‖x‖ ≤ ‖planeL x‖ + |x 2| :=
 
 def planePeriod (Λ : LatticePeriods) : ℝ := min (Λ.L 0) (Λ.L 1)
 
-theorem planePeriod_pos (Λ : LatticePeriods) : 0 < planePeriod Λ :=
-  lt_min (Λ.pos 0) (Λ.pos 1)
-
 theorem planeL_latticeVec_eq_zero (Λ : LatticePeriods) (n : TorusGroup Λ)
     (h0 : n.toInts 0 = 0) (h1 : n.toInts 1 = 0) :
     planeL (LatticePeriods.latticeVec Λ n) = 0 := by
