@@ -469,7 +469,7 @@ abbrev EnhancedAdmissibilityFromRegularNeckExclusion.FineGapResolventOfEventSlab
             ((Kh n).event j').incoming.flow.scalar s z ≤
               C * ((Kh n).event j').incoming.flow.scalar v w)
 
-abbrev EnhancedAdmissibilityFromRegularNeckExclusion.GapResolventOfFinalSlab (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.GapResolventOfTerminalSlab (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -742,7 +742,7 @@ abbrev EnhancedAdmissibilityFromRegularNeckExclusion.GapResolventOfFinalSlab (P 
                 ((Kh n).activeStage_mono (hsT n))) (y n) +
             ENNReal.ofReal (L n / Real.sqrt (R n)))
 
-abbrev EnhancedAdmissibilityFromRegularNeckExclusion.FineGapResolventOfFinalSlab (P : OrientedThreeStage.{u}) (g : P.Metric)
+abbrev EnhancedAdmissibilityFromRegularNeckExclusion.FineGapResolventOfTerminalSlab (P : OrientedThreeStage.{u}) (g : P.Metric)
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (Csel :
       ∀ {pB : CutoffParameters}, ClosedBirthConstants →
@@ -1561,8 +1561,8 @@ theorem enhancedAdmissibilityFull_of_regularNeckExclusion_and_cutoffEstimates (P
     (Cgsel : ClosedBirthConstants → ClosedBirthConstants → ℝ)
     (hgapJ : EnhancedAdmissibilityFromRegularNeckExclusion.GapResolventOfEventSlab P g εP6 Csel T₀sel Qtsel)
     (hgapJ8 : EnhancedAdmissibilityFromRegularNeckExclusion.FineGapResolventOfEventSlab P g εP6 Csel T₀sel Qtsel)
-    (hgapJF : EnhancedAdmissibilityFromRegularNeckExclusion.GapResolventOfFinalSlab P g εP6 Csel T₀sel Qtsel)
-    (hgapJF8 : EnhancedAdmissibilityFromRegularNeckExclusion.FineGapResolventOfFinalSlab P g εP6 Csel T₀sel Qtsel)
+    (hgapJF : EnhancedAdmissibilityFromRegularNeckExclusion.GapResolventOfTerminalSlab P g εP6 Csel T₀sel Qtsel)
+    (hgapJF8 : EnhancedAdmissibilityFromRegularNeckExclusion.FineGapResolventOfTerminalSlab P g εP6 Csel T₀sel Qtsel)
     (hmargin : EnhancedAdmissibilityFromRegularNeckExclusion.Margin P g εP6)
     (hrecords : EnhancedAdmissibilityFromRegularNeckExclusion.Records P g εP6)
     (hpinch : EnhancedAdmissibilityFromRegularNeckExclusion.Pinch P g εP6)
