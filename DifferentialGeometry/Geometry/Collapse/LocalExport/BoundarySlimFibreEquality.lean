@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontierSaturation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCuspFrontier
 public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontComponent
 public import DifferentialGeometry.Topology.Fibration.LocalProductChart
@@ -68,6 +68,34 @@ theorem isPreconnected_actualZeroFace {Bs : Bases C.toChain}
     exact isPreconnected_range he.isEmbedding.continuous
   · rw [← hr]
     exact isPreconnected_range he.isEmbedding.continuous
+
+theorem zeroFace_inter_source_eq_preimage {Bs : Bases C.toChain}
+    (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
+    (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
+    (hθ : θ < 1 / 100) (k : S.ZeroIdx) :
+    C.toChain.actualZeroFace k ∩ Bs.source 2 = Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹'
+      (C.toChain.stageMap 2 '' (C.toChain.actualZeroFace k ∩ Bs.source 2)) := by
+  ext q
+  constructor
+  · rintro ⟨hq, hqX⟩
+    exact ⟨hqX, q, ⟨hq, hqX⟩, rfl⟩
+  · rintro ⟨hqX, p, ⟨hp, hpX⟩, hpq⟩
+    exact ⟨C.zeroFace_fibre_subset WF Z hrd hrd4 hrdc hprem hθ k hp hpX ⟨hqX, hpq.symm⟩, hqX⟩
+
+theorem cuspFront_inter_source_eq_preimage {Bs : Bases C.toChain}
+    (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
+    {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
+    (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
+    (hθ : θ < 1 / 100) (i : Fin S.boundaryCollar.cusp.count) :
+    C.toChain.cuspFront i ∩ Bs.source 2 = Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹'
+      (C.toChain.stageMap 2 '' (C.toChain.cuspFront i ∩ Bs.source 2)) := by
+  ext q
+  constructor
+  · rintro ⟨hq, hqX⟩
+    exact ⟨hqX, q, ⟨hq, hqX⟩, rfl⟩
+  · rintro ⟨hqX, p, ⟨hp, hpX⟩, hpq⟩
+    exact ⟨C.cuspFront_fibre_subset WF Z hrd hrd4 hrdc hprem hθ i hp hpX ⟨hqX, hpq.symm⟩, hqX⟩
 
 theorem zeroFace_eq_slimFibre {Bs : Bases C.toChain}
     (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
