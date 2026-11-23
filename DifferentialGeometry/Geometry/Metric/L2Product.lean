@@ -85,20 +85,18 @@ noncomputable def l2ProductSlice (e : X ≃ᵢ WithLp 2 (E × Y)) (u : E) :
     intro a b
     exact e.symm.dist_eq _ _ |>.trans ((WithLp.isometry_prodMk_left u).dist_eq a b)
 
-theorem isClosed_l2ProductSlice (e : X ≃ᵢ WithLp 2 (E × Y)) (u : E) :
-    IsClosed {x : X | (e x).fst = u} :=
-  isClosed_eq ((WithLp.continuous_fst 2 E Y).comp e.continuous) continuous_const
-
 theorem completeSpace_l2_product_factor [CompleteSpace X]
     (e : X ≃ᵢ WithLp 2 (E × Y)) (u : E) : CompleteSpace Y := by
   let : CompleteSpace {x : X // (e x).fst = u} :=
-    (isClosed_l2ProductSlice e u).completeSpace_coe
+    (isClosed_eq ((WithLp.continuous_fst 2 E Y).comp e.continuous)
+      continuous_const).completeSpace_coe
   exact (e.l2ProductSlice u).completeSpace
 
 theorem properSpace_l2_product_factor [ProperSpace X]
     (e : X ≃ᵢ WithLp 2 (E × Y)) (u : E) : ProperSpace Y := by
   let : ProperSpace {x : X // (e x).fst = u} :=
-    ProperSpace.of_isClosed (isClosed_l2ProductSlice e u)
+    ProperSpace.of_isClosed
+      (isClosed_eq ((WithLp.continuous_fst 2 E Y).comp e.continuous) continuous_const)
   refine ⟨fun y r => ?_⟩
   have he := e.l2ProductSlice u
   have h : Metric.closedBall y r = he ⁻¹' Metric.closedBall (he y) r := by

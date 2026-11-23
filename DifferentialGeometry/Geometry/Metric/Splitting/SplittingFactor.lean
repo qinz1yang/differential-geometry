@@ -42,7 +42,8 @@ theorem splittingFactorEquiv_apply (e : M ≃ᵢ WithLp 2 (F × Y)) (y : Y) :
 omit [InnerProductSpace ℝ F] in
 theorem completeSpace_splittingFactor [CompleteSpace M]
     (e : M ≃ᵢ WithLp 2 (F × Y)) : CompleteSpace {x : M // (e x).fst = 0} :=
-  (e.isClosed_l2ProductSlice 0).completeSpace_coe
+  (isClosed_eq ((WithLp.continuous_fst 2 F Y).comp e.continuous)
+    continuous_const).completeSpace_coe
 
 omit [InnerProductSpace ℝ F] in
 theorem connectedSpace_splittingFactor [ConnectedSpace M]
