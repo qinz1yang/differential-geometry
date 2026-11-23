@@ -135,14 +135,6 @@ theorem trace_adjoint_comp_eq_sum_inner
   exact LinearMap.adjoint_inner_right A
     (stdOrthonormalBasis Real V i) (B (stdOrthonormalBasis Real V i))
 
-theorem trace_adjoint_comp_nonneg
-    {V W : Type*}
-    [NormedAddCommGroup V] [InnerProductSpace Real V] [FiniteDimensional Real V]
-    [NormedAddCommGroup W] [InnerProductSpace Real W] [FiniteDimensional Real W]
-    (A : V →ₗ[Real] W) :
-    0 <= LinearMap.trace Real V ((LinearMap.adjoint A).comp A) := by
-  exact (LinearMap.isPositive_adjoint_comp_self A).trace_nonneg
-
 theorem trace_adjoint_comp_eq_zero_iff
     {V W : Type*}
     [NormedAddCommGroup V] [InnerProductSpace Real V] [FiniteDimensional Real V]
@@ -267,7 +259,7 @@ theorem homFlatLinear_nonneg [AddCommGroup V] [Module Real V]
   have hA := metric_adjoint_eq_adjoint DV DW A
   change 0 <= LinearMap.trace Real V ((MetricFiberData.adjoint DV DW A).comp A)
   rw [hA]
-  exact trace_adjoint_comp_nonneg A
+  exact (LinearMap.isPositive_adjoint_comp_self A).trace_nonneg
 
 theorem homFlatLinear_self_eq_zero_iff [AddCommGroup V] [Module Real V]
     [FiniteDimensional Real V] [AddCommGroup W] [Module Real W]

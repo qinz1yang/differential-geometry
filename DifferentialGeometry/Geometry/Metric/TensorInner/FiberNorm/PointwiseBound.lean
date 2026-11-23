@@ -219,12 +219,6 @@ noncomputable def ambientFrameNormSq
   ∑ i : Fin n, ‖e i‖ ^ 2
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-lemma ambientFrameNormSq_nonneg
-    (b : M) (n : ℕ) (e : Fin n → TangentSpace I b) :
-    0 ≤ ambientFrameNormSq (I := I) (M := M) b n e :=
-  Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-
-omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 private lemma sum_prod_norm_sq_eq_pow
     {b : M} (n : ℕ) (e : Fin n → TangentSpace I b) (r : ℕ) :
     (∑ K : Fin r → Fin n, ∏ k : Fin r, ‖e (K k)‖ ^ 2) =
@@ -343,7 +337,7 @@ lemma exists_riemannianFiberNormSq_pointwise_bound
   obtain ⟨n, e, _hn, h_eq⟩ :=
     exists_riemannianFiberNormSq_eq_component_sum (I := I) (M := M) g r s b T
   refine ⟨ambientFrameNormSq (I := I) (M := M) b n e,
-    ambientFrameNormSq_nonneg (I := I) (M := M) b n e, ?_⟩
+    Finset.sum_nonneg (fun _ _ => sq_nonneg _), ?_⟩
   rw [h_eq]
   exact riemannianFiberNormSq_sum_le_pointwise (I := I) (M := M) g r s b T n e
 
