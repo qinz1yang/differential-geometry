@@ -12382,7 +12382,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hone
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HoneSlack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HopenOpen
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HorizonSequenceExclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HpiEndS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HpiEtaSupNu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hstep
