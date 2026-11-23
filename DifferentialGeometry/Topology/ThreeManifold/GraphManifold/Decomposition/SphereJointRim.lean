@@ -105,15 +105,12 @@ theorem contDiffAt_sphereRimBaseE {τ : ℝ} (hτ : τ ∈ edgeBaseReal) :
     have hs' : ¬ s < 2 := by linarith
     simp only [sphereRimBaseE, sphereRimPsi, sphereRimRadius, hs', ite_false]
 
-theorem contMDiff_edgeBaseCoord : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ edgeBaseCoord :=
-  edgeLineEquiv.symm.contDiff.contMDiff.comp contMDiff_subtype_val
-
 theorem contMDiff_sphereRimBase : ContMDiff (𝓡 1) (𝓡 2) ∞ sphereRimBase := by
   rw [← DifferentialGeometry.Topology.contMDiff_subtypeVal_comp_iff sphereCircleBaseOpens
     sphereRimBase]
   intro c
   exact (contDiffAt_sphereRimBaseE (edgeBaseCoord_mem c)).contMDiffAt.comp c
-    (contMDiff_edgeBaseCoord c)
+    ((edgeLineEquiv.symm.contDiff.contMDiff.comp contMDiff_subtype_val) c)
 
 theorem sphereRimBase_interval (b : Bool) (t : Icc (0 : ℝ) 1) :
     ((sphereRimBase (edgeInterval b t) : sphereCircleBaseOpens) : E2) =
