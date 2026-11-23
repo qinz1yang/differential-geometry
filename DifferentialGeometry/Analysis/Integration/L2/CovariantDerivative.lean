@@ -214,13 +214,6 @@ theorem tensorCovGradL2Compl_smoothToTensorH1Compl_eq_coe
     tensorCovGradL2_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem tensorCovGradL2_opNorm_le_one
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    ‖tensorCovGradL2 (I := I) (M := M) g r s‖ ≤ 1 :=
-  LinearMap.mkContinuous_norm_le (covGradL2Lin (I := I) (M := M) g r s)
-    zero_le_one (fun w => covGradL2Lin_norm_le (I := I) (M := M) g r s w)
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorCovGradL2Compl_apply_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (x : TensorH1Compl g r s) :
