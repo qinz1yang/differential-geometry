@@ -78,12 +78,6 @@ def partialDiffeomorphSourceOpen (e : PartialDiffeomorph I J M N ∞)
     PartialDiffeomorph I J U N ∞ :=
   (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal U hU).trans e
 
-theorem partialDiffeomorphSourceOpen_source (e : PartialDiffeomorph I J M N ∞)
-    (U : TopologicalSpace.Opens M) (hU : Nonempty U) :
-    (partialDiffeomorphSourceOpen e U hU).source = Subtype.val ⁻¹' e.source := by
-  change (e.toOpenPartialHomeomorph.subtypeRestr hU).source = _
-  exact e.toOpenPartialHomeomorph.subtypeRestr_source hU
-
 theorem partialDiffeomorphSourceOpen_target (e : PartialDiffeomorph I J M N ∞)
     (U : TopologicalSpace.Opens M) (hU : Nonempty U) (hs : e.source ⊆ U) :
     (partialDiffeomorphSourceOpen e U hU).target = e.target := by
@@ -121,7 +115,11 @@ theorem partialDiffeomorphOnOpens_source (e : PartialDiffeomorph I J M N ∞)
   change (partialDiffeomorphSourceOpen
     (partialDiffeomorphSourceOpen e U hU).symm V hV).target = _
   rw [partialDiffeomorphSourceOpen_target _ V hV hinner]
-  exact partialDiffeomorphSourceOpen_source e U hU
+  change (partialDiffeomorphSourceOpen e U hU).source = Subtype.val ⁻¹' e.source
+  have hsrc : (partialDiffeomorphSourceOpen e U hU).source = Subtype.val ⁻¹' e.source := by
+    change (e.toOpenPartialHomeomorph.subtypeRestr hU).source = _
+    exact e.toOpenPartialHomeomorph.subtypeRestr_source hU
+  rw [hsrc]
 
 theorem partialDiffeomorphOnOpens_target (e : PartialDiffeomorph I J M N ∞)
     (U : TopologicalSpace.Opens M) (V : TopologicalSpace.Opens N)
@@ -129,7 +127,12 @@ theorem partialDiffeomorphOnOpens_target (e : PartialDiffeomorph I J M N ∞)
     (partialDiffeomorphOnOpens e U V hU hV).target = Subtype.val ⁻¹' e.target := by
   change (partialDiffeomorphSourceOpen
     (partialDiffeomorphSourceOpen e U hU).symm V hV).source = _
-  rw [partialDiffeomorphSourceOpen_source]
+  have hsrc : (partialDiffeomorphSourceOpen
+      (partialDiffeomorphSourceOpen e U hU).symm V hV).source =
+      Subtype.val ⁻¹' (partialDiffeomorphSourceOpen e U hU).symm.source := by
+    change ((partialDiffeomorphSourceOpen e U hU).symm.toOpenPartialHomeomorph.subtypeRestr hV).source = _
+    exact (partialDiffeomorphSourceOpen e U hU).symm.toOpenPartialHomeomorph.subtypeRestr_source hV
+  rw [hsrc]
   change Subtype.val ⁻¹' (partialDiffeomorphSourceOpen e U hU).target = _
   rw [partialDiffeomorphSourceOpen_target e U hU hs]
 
@@ -143,7 +146,10 @@ theorem partialDiffeomorphOnOpens_apply (e : PartialDiffeomorph I J M N ∞)
     intro y hy
     exact ht (e.toOpenPartialHomeomorph.subtypeRestr_target_subset hU hy)
   · change x ∈ (partialDiffeomorphSourceOpen e U hU).source
-    rwa [partialDiffeomorphSourceOpen_source]
+    have hsrc : (partialDiffeomorphSourceOpen e U hU).source = Subtype.val ⁻¹' e.source := by
+      change (e.toOpenPartialHomeomorph.subtypeRestr hU).source = _
+      exact e.toOpenPartialHomeomorph.subtypeRestr_source hU
+    rwa [hsrc]
 
 theorem partialDiffeomorphOnOpens_symm_apply (e : PartialDiffeomorph I J M N ∞)
     (U : TopologicalSpace.Opens M) (V : TopologicalSpace.Opens N)
