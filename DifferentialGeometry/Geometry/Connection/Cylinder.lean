@@ -16,13 +16,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Connection
 
-private def standardLine : SmoothRiemannianMetric 𝓘(ℝ) ℝ where
-  inner := (riemannianMetricVectorSpace ℝ).inner
-  symm := (riemannianMetricVectorSpace ℝ).symm
-  pos := (riemannianMetricVectorSpace ℝ).pos
-  isVonNBounded := (riemannianMetricVectorSpace ℝ).isVonNBounded
-  contMDiff := (riemannianMetricVectorSpace ℝ).contMDiff.of_le le_top
-
 private def lineConst (c : ℝ) : ContMDiffSection 𝓘(ℝ) ℝ ∞ (TangentSpace 𝓘(ℝ) : ℝ → Type _) where
   toFun _ := c
   contMDiff_toFun := by
@@ -30,11 +23,11 @@ private def lineConst (c : ℝ) : ContMDiffSection 𝓘(ℝ) ℝ ∞ (TangentSpa
     exact contDiff_const
 
 private theorem lineConst_one_parallel (x v : ℝ) :
-    leviCivitaConnection standardLine (lineConst 1) x v = 0 := by
-  have h := (leviCivitaConnection_isMetricCompatible standardLine).mvfderiv_inner v
+    leviCivitaConnection (DifferentialGeometry.Geometry.Metric.lineMetric) (lineConst 1) x v = 0 := by
+  have h := (leviCivitaConnection_isMetricCompatible (DifferentialGeometry.Geometry.Metric.lineMetric)).mvfderiv_inner v
     ((lineConst 1).contMDiff.mdifferentiable (by simp) x)
     ((lineConst 1).contMDiff.mdifferentiable (by simp) x)
-  let a : ℝ := by exact leviCivitaConnection standardLine (lineConst 1) x v
+  let a : ℝ := by exact leviCivitaConnection (DifferentialGeometry.Geometry.Metric.lineMetric) (lineConst 1) x v
   change mvfderiv 𝓘(ℝ) (fun _ : ℝ => (1 : ℝ) * 1) x v = 1 * a + a * 1 at h
   simp only [mvfderiv_const, one_mul, mul_one] at h
   change (0 : ℝ) = a + a at h
@@ -49,9 +42,9 @@ variable {E H M : Type*}
 theorem leviCivita_cylinderAxis (g : SmoothRiemannianMetric I M) (x : M × ℝ)
     (v : TangentSpace (I.prod 𝓘(ℝ)) x) :
     leviCivitaConnection (cylinderMetric g) cylinderAxis x v = 0 := by
-  have h := leviCivita_productVectorField_apply g standardLine
+  have h := leviCivita_productVectorField_apply g (DifferentialGeometry.Geometry.Metric.lineMetric)
     (0 : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (lineConst 1) x v
-  have hemetric : g.prod standardLine = cylinderMetric g := rfl
+  have hemetric : g.prod (DifferentialGeometry.Geometry.Metric.lineMetric) = cylinderMetric g := rfl
   rw [hemetric] at h
   have hefield : (productVectorField
       (0 : ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (lineConst 1) :
@@ -59,7 +52,7 @@ theorem leviCivita_cylinderAxis (g : SmoothRiemannianMetric I M) (x : M × ℝ)
   rw [hefield] at h
   change leviCivitaConnection (cylinderMetric g) cylinderAxis x v =
     (leviCivitaConnection g (0 : ∀ y, TangentSpace I y) x.1 v.1,
-      leviCivitaConnection standardLine (lineConst 1) x.2 v.2) at h
+      leviCivitaConnection (DifferentialGeometry.Geometry.Metric.lineMetric) (lineConst 1) x.2 v.2) at h
   rw [h, lineConst_one_parallel]
   have hzero := (leviCivitaConnection g).zero
   change leviCivitaConnection g (0 : ∀ y, TangentSpace I y) = 0 at hzero
