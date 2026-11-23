@@ -257,18 +257,6 @@ omit [I.Boundaryless] [SigmaCompactSpace M] in
       TensorRSSpace.ofCLM (bilinearSlotInsertCLM (I := I) (M := M) 0 x
         (sharpTermEndo (I := I) g₀ g₁ x)) := rfl
 
-private local instance tangentEndomorphismNormedAddCommGroup (x : M) :
-    NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ)
-    (E := TangentSpace I x) (F := TangentSpace I x) (σ₁₂ := RingHom.id ℝ)
-
-private local instance tangentBilinearEndomorphismNormedAddCommGroup (x : M) :
-    NormedAddCommGroup
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ)
-    (E := TangentSpace I x) (F := TangentSpace I x →L[ℝ] TangentSpace I x)
-    (σ₁₂ := RingHom.id ℝ)
-
 private local instance tensor0STotalSpaceTopology (s : ℕ) :
     TopologicalSpace (TotalSpace (Tensor0SModel s ℝ E)
       (fun x : M => Tensor0SSpace s I x)) :=

@@ -68,20 +68,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-private local instance tangentEndomorphismNormedAddCommGroup (x : M) :
-    NormedAddCommGroup (TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ)
-    (E := TangentSpace I x) (F := TangentSpace I x) (σ₁₂ := RingHom.id ℝ)
-
 private local instance tangentEndomorphismNormedSpace (x : M) :
     NormedSpace ℝ (TangentSpace I x →L[ℝ] TangentSpace I x) := inferInstance
-
-private local instance tangentBilinearEndomorphismNormedAddCommGroup (x : M) :
-    NormedAddCommGroup
-      (TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x) :=
-  ContinuousLinearMap.toNormedAddCommGroup (𝕜 := ℝ) (𝕜₂ := ℝ)
-    (E := TangentSpace I x) (F := TangentSpace I x →L[ℝ] TangentSpace I x)
-    (σ₁₂ := RingHom.id ℝ)
 
 private local instance tangentBilinearEndomorphismNormedSpace (x : M) :
     NormedSpace ℝ

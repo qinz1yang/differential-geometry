@@ -28,15 +28,6 @@ section SobolevCoordinates
 
 variable {d n : ℕ}
 
-local instance energyFormNormedAdd :
-    NormedAddCommGroup ((EuclideanSpace ℝ (Fin n)) →L[ℝ]
-      (EuclideanSpace ℝ (Fin n)) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-local instance energyFormNormedSpace :
-    NormedSpace ℝ ((EuclideanSpace ℝ (Fin n)) →L[ℝ]
-      (EuclideanSpace ℝ (Fin n)) →L[ℝ] ℝ) :=
-  ContinuousLinearMap.toNormedSpace
-
 variable {Ω : Set (EuclideanSpace ℝ (Fin d))}
   {u : (EuclideanSpace ℝ (Fin d)) → (EuclideanSpace ℝ (Fin n))}
 
