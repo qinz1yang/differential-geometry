@@ -2886,7 +2886,6 @@ public import DifferentialGeometry.Analysis.Multilinear.SlotBilinear
 public import DifferentialGeometry.Analysis.Multilinear.SlotDerivation
 public import DifferentialGeometry.Analysis.Multilinear.Smoothness.LinearIsometry
 public import DifferentialGeometry.Analysis.Multilinear.SymmetricContraction
-public import DifferentialGeometry.Analysis.Normed.ActiveWeightedBounds
 public import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
 public import DifferentialGeometry.Analysis.Normed.ClosedBall
 public import DifferentialGeometry.Analysis.Normed.Euclidean
