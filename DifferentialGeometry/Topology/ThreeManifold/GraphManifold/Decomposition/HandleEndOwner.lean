@@ -68,7 +68,7 @@ theorem CornerCompatibility.handleEnd_index_eq {Pr : PreparedGraphManifoldRows W
       · exact Or.inr ((T.region_side (e := e) (x := x) hxB).2
           ⟨(not_le.1 hX).le, (not_le.1 hY).le⟩)
   have hU := eq_empty_of_subset_union_three (hTopen.inter isOpen_interior)
-    (Pr.rows.slim.isClosed_rowSet _) Pr.rows.edge.isClosed_edgePiece hcover
+    (Pr.rows.slim.isClosed_rowSet _) (Pr.rows.edge.proper Pr.rows.edge.cbase Pr.rows.edge.cbase_compact).isClosed hcover
     ((Pr.rows.junctions.interiors_disjoint hne').mono_left inter_subset_right)
     ((Pr.rows.junctions.interiors_disjoint
       (show (Sum.inl (vlink.index (HE.handleEnd h b)) : Pr.rows.slim.RowIndex ⊕ Bool) ≠
