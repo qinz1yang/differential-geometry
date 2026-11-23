@@ -89,8 +89,9 @@ theorem of_isParabolicC2On_of_gauge_ne_top
   have hlocalFinite : eParabolicC2HolderGaugeInEuclideanChartOn
       alpha I (center i) (Q i) u ≠ ⊤ :=
     ne_top_of_le_ne_top hfinite
-      (eParabolicC2HolderGaugeInEuclideanChartOn_le_euclideanCharts
-        alpha I center Q u i)
+      (le_iSup (f := fun j =>
+        eParabolicC2HolderGaugeInEuclideanChartOn
+          alpha I (center j) (Q j) u) i)
   exact IsBoundedParabolicC2HolderOn.of_isParabolicC2On_of_gauge_ne_top
     (hu i) hlocalFinite
 

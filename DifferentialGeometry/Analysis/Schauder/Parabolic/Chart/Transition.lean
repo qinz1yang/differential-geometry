@@ -456,8 +456,9 @@ theorem exists_eParabolicC2HolderGaugeInEuclideanChartsOn_le_mul_of_chartTransit
   choose Ki hKi using hlocal
   refine ⟨∑ i, Ki i, ?_⟩
   intro u hmap hu
-  apply (eParabolicC2HolderGaugeInEuclideanChartsOn_le_iff
-    beta I targetCenter (fun i => parabolicCylinder J (s i)) u _).2
+  apply (iSup_le_iff (f := fun i =>
+    eParabolicC2HolderGaugeInEuclideanChartOn
+      beta I (targetCenter i) (parabolicCylinder J (s i)) u)).2
   intro i
   calc
     eParabolicC2HolderGaugeInEuclideanChartOn
@@ -472,10 +473,11 @@ theorem exists_eParabolicC2HolderGaugeInEuclideanChartsOn_le_mul_of_chartTransit
           (fun j => parabolicCylinder J
             (Metric.ball (sourceBallCenter j) (R j))) u := by
       exact mul_le_mul_right
-        (eParabolicC2HolderGaugeInEuclideanChartOn_le_euclideanCharts
-          beta I sourceCenter
-            (fun j => parabolicCylinder J
-              (Metric.ball (sourceBallCenter j) (R j))) u (sourceIndex i)) (Ki i)
+        (le_iSup (f := fun j =>
+          eParabolicC2HolderGaugeInEuclideanChartOn
+            beta I (sourceCenter j)
+              (parabolicCylinder J
+                (Metric.ball (sourceBallCenter j) (R j))) u) (sourceIndex i)) (Ki i)
     _ ≤ ((∑ j, Ki j : NNReal) : ENNReal) *
         eParabolicC2HolderGaugeInEuclideanChartsOn
           beta I sourceCenter
@@ -710,8 +712,9 @@ theorem exists_eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartsOn_le_mul_of
   choose Ki hKi using hlocal
   refine ⟨∑ i, Ki i, ?_⟩
   intro R u hmap hu
-  apply (eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartsOn_le_iff
-    beta I targetCenter (fun i => parabolicCylinder J (s i)) u _).2
+  apply (iSup_le_iff (f := fun i =>
+    eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn
+      beta I (targetCenter i) (parabolicCylinder J (s i)) u)).2
   intro i
   calc
     eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn
@@ -724,8 +727,9 @@ theorem exists_eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartsOn_le_mul_of
         eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartsOn
           beta I sourceCenter R u := by
       exact mul_le_mul_right
-        (eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_le_euclideanCharts
-          beta I sourceCenter R u (sourceIndex i)) (Ki i)
+        (le_iSup (f := fun j =>
+          eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn
+            beta I (sourceCenter j) (R j) u) (sourceIndex i)) (Ki i)
     _ ≤ ((∑ j, Ki j : NNReal) : ENNReal) *
         eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartsOn
           beta I sourceCenter R u := by

@@ -122,8 +122,9 @@ theorem isParabolicC2InEuclideanChartsOn_of_tendsto_locally_uniformly_on_of_lowe
       center Q hQ uApprox dtimeUApprox duApprox d2uApprox u halpha
   · intro i
     exact ⟨C, fun n =>
-      (eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn_le_euclideanCharts
-        alpha I center Q (uApprox n) i).trans (hgauge n)⟩
+      (le_iSup (f := fun j =>
+        eParabolicC2HolderGaugeWithLowerJetsInEuclideanChartOn
+          alpha I (center j) (Q j) (uApprox n)) i).trans (hgauge n)⟩
   · exact hrealize
   · exact hu
 
