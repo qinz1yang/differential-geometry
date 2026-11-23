@@ -37,7 +37,7 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} [IB.Boundaryless]
   [TopologicalSpace B] [ChartedSpace HB B] [IsManifold IB ∞ B]
 
-theorem exists_rankTwo_descended_chart74 (hEB : Module.finrank ℝ EB = 2) {f : Y → B} {x₀ : Y}
+theorem exists_rankTwo_descended_chart (hEB : Module.finrank ℝ EB = 2) {f : Y → B} {x₀ : Y}
     (hf : MDifferentiableAt I IB f x₀) {T h : Y → ℝ} {V : TopologicalSpace.Opens B}
     (hx₀ : f x₀ ∈ V) {Tb hb : B → ℝ} (hTb : ContMDiffOn IB 𝓘(ℝ) ∞ Tb V)
     (hhb : ContMDiffOn IB 𝓘(ℝ) ∞ hb V)
@@ -112,7 +112,7 @@ theorem exists_corner_chart_of_surjective_mfderiv (hEB : Module.finrank ℝ EB =
     obtain ⟨h1, h2⟩ := hdesc z hz
     rw [h1, h2]
   obtain ⟨Φ₀, hΦ₀x, hΦ₀V, hΦ₀eq⟩ :=
-    exists_rankTwo_descended_chart74 hEB hf hx₀V hTb hhb hev hrank
+    exists_rankTwo_descended_chart hEB hf hx₀V hTb hhb hev hrank
   rw [hx₀] at hΦ₀x
   obtain ⟨U, hU, hc₀U, hUΦ, hUN⟩ :=
     exists_open_tube_subset hfcl hN hfib Φ₀.open_source hΦ₀x

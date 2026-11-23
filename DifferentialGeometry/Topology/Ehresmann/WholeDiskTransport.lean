@@ -77,7 +77,7 @@ private theorem contMDiff_restrict_opens_family (O : TopologicalSpace.Opens Y) {
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-theorem wholeDisk_of_compact_transverse_trace74
+theorem wholeDisk_of_compact_transverse_trace
     (h T : Y × ℝ → ℝ) (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ h)
     (hT : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T) (a c : ℝ)
     (hreg : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y, h (y, τ) = a → T (y, τ) ≤ c →

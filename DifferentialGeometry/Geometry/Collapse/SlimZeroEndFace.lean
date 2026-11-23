@@ -37,7 +37,7 @@ variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3} {cadj : ℝ}
   {P : LocalChartFamilyWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz oM}
 
-theorem slim_zero_end_fibre74
+theorem slim_zero_end_fibre
     (C : StageChainWithAdjustmentBound P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) {y : BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)}
     (hy : y ∈ C.slimFacePoints) :
@@ -54,7 +54,7 @@ section Kernel
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {Zr : ZeroDomains W}
   {Cu : CuspCores W E}
 
-theorem exists_zeroFace_of_preconnected74 (i : Fin Zr.count) {s : Set W.Carrier}
+theorem exists_zeroFace_of_preconnected (i : Fin Zr.count) {s : Set W.Carrier}
     (hs : IsPreconnected s) (hne : s.Nonempty) (h : s = pieceBoundary (Zr.piece i)) :
     ∃ F : NeighbourFace Zr Cu, s = neighbourSet F := by
   have hemb : Topology.IsClosedEmbedding (Zr.piece i).map :=
@@ -86,11 +86,11 @@ theorem zero_end_face (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
     (hne : (M.ψ '' (S.chain.slimMap ⁻¹' {y})).Nonempty) :
     ∃ F : NeighbourFace zero.rows Cu,
       M.ψ '' (S.chain.slimMap ⁻¹' {y}) = neighbourSet F := by
-  obtain ⟨k, hk⟩ := S.chain.slim_zero_end_fibre74 hεr hy
+  obtain ⟨k, hk⟩ := S.chain.slim_zero_end_fibre hεr hy
   obtain ⟨σ, hσ⟩ := zero.link
   obtain ⟨-, hbd, -⟩ := hσ (σ.symm k)
   rw [σ.apply_symm_apply] at hbd
-  refine exists_zeroFace_of_preconnected74 (σ.symm k) hs hne ?_
+  refine exists_zeroFace_of_preconnected (σ.symm k) hs hne ?_
   rw [hbd, hk]
   rfl
 

@@ -16,7 +16,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem sphereOuter_frontier74 :
+theorem sphereOuter_frontier :
     {x | sphereZeroRatio 1 x = 0} = frontier (range (cycleBallPiece true).map) := by
   have h := sphereOuterSolid.boundary_eq
   rw [← h]
@@ -30,7 +30,7 @@ def sphereOuterZeroDomains : ZeroDomains sphereW :=
     (fun _ _ h => absurd (Subsingleton.elim _ _) h) (fun _ => isOpen_univ)
     (fun _ => sphereZeroRatio_smooth 1)
     (fun _ x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
-    (fun _ => (sphereZeroPiece_range 1).symm) (fun _ => sphereOuter_frontier74)
+    (fun _ => (sphereZeroPiece_range 1).symm) (fun _ => sphereOuter_frontier)
     (fun _ _ _ => trivial)
 
 theorem sphereOuterZeroDomains_count : sphereOuterZeroDomains.count = 1 :=
@@ -45,7 +45,7 @@ theorem sphereOuterZeroDomains_range :
     (fun _ _ h => absurd (Subsingleton.elim _ _) h) (fun _ => isOpen_univ)
     (fun _ => sphereZeroRatio_smooth 1)
     (fun _ x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
-    (fun _ => (sphereZeroPiece_range 1).symm) (fun _ => sphereOuter_frontier74)
+    (fun _ => (sphereZeroPiece_range 1).symm) (fun _ => sphereOuter_frontier)
     (fun _ _ _ => trivial) (0 : Fin 1)).trans ?_
   exact Set.image_id' _
 
@@ -58,7 +58,7 @@ theorem sphereOuterZeroDomains_model :
     (fun _ _ h => absurd (Subsingleton.elim _ _) h) (fun _ => isOpen_univ)
     (fun _ => sphereZeroRatio_smooth 1)
     (fun _ x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
-    (fun _ => (sphereZeroPiece_range 1).symm) (fun _ => sphereOuter_frontier74)
+    (fun _ => (sphereZeroPiece_range 1).symm) (fun _ => sphereOuter_frontier)
     (fun _ _ _ => trivial) (0 : Fin 1)).trans ?_
   exact sphereOuterCore_model
 

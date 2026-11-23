@@ -30,14 +30,14 @@ theorem exists_sectionalBoundedBelow_zero_sphericalSpaceForm (G : SphericalSpace
     DifferentialGeometry.Geometry.Riemannian.sectionalBoundedBelow_zero_of_metricRm04StandardAt_eq_mul_gram _ zero_le_one (fun x X Y =>
       (DifferentialGeometry.Geometry.sphericalMetric_sectional_one _ x X Y).trans (one_mul _).symm)⟩
 
-theorem exists_nonneg_metric_dihedral74 :
+theorem exists_nonneg_metric_dihedral :
     ∃ g : SmoothRiemannianMetric (𝓡 3)
       (connectedSum projectiveThreeSpaceLift.{0} projectiveThreeSpaceLift.{0}).Carrier,
       SectionalBoundedBelow g 0 :=
   ⟨dihedralMetric 1 1 one_pos one_pos,
     fun x => dihedralMetric_sectional_nonneg 1 1 one_pos one_pos x⟩
 
-theorem sectionalBoundedBelow_zero_of_euclidean74 {P : ConnectedClosedOrientedManifold.{u} 3}
+theorem sectionalBoundedBelow_zero_of_euclidean {P : ConnectedClosedOrientedManifold.{u} 3}
     (G : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hG : G.model = .euclidean) :
     SectionalBoundedBelow G.metric 0 := by
   have hA : DifferentialGeometry.Geometry.HasThurstonAtlas G.metric .euclidean :=
@@ -54,7 +54,7 @@ def sphereTwoTimesCircleMetric :
   (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).prod
     (roundMetric (E := EuclideanSpace ℝ (Fin 2)) (n := 1))
 
-theorem metricRm04At_round_nonneg74 {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+theorem metricRm04At_round_nonneg {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
     (x : Metric.sphere (0 : E) 1) (b : Fin 4 → TangentSpace (𝓡 n) x) (h03 : b 0 = b 3)
     (h12 : b 1 = b 2) : 0 ≤ metricRm04At (roundMetric (E := E) (n := n)) x b := by
@@ -79,8 +79,8 @@ theorem sectionalBoundedBelow_zero_sphereTwoTimesCircleMetric :
   rw [zero_mul, metricRm04StandardAt_apply, sphereTwoTimesCircleMetric,
     metricRm04At_productMetric_apply]
   exact add_nonneg
-    (metricRm04At_round_nonneg74 (E := EuclideanSpace ℝ (Fin 3)) (n := 2) x.1 _ rfl rfl)
-    (metricRm04At_round_nonneg74 (E := EuclideanSpace ℝ (Fin 2)) (n := 1) x.2 _ rfl rfl)
+    (metricRm04At_round_nonneg (E := EuclideanSpace ℝ (Fin 3)) (n := 2) x.1 _ rfl rfl)
+    (metricRm04At_round_nonneg (E := EuclideanSpace ℝ (Fin 2)) (n := 1) x.2 _ rfl rfl)
 
 end SphereTwoTimesCircle
 
@@ -91,8 +91,8 @@ theorem exists_sectionalBoundedBelow_zero_of_isCompactNonnegativeType
   · obtain ⟨g, hg⟩ := exists_sectionalBoundedBelow_zero_sphericalSpaceForm Γ
     exact exists_sectionalBoundedBelow_of_diffeomorph F.1 g hg
   · exact exists_sectionalBoundedBelow_of_diffeomorph Φ _ sectionalBoundedBelow_zero_sphereTwoTimesCircleMetric
-  · obtain ⟨g, hg⟩ := exists_nonneg_metric_dihedral74
+  · obtain ⟨g, hg⟩ := exists_nonneg_metric_dihedral
     exact exists_sectionalBoundedBelow_of_diffeomorph Φ g hg
-  · exact ⟨G.metric, sectionalBoundedBelow_zero_of_euclidean74 G hG⟩
+  · exact ⟨G.metric, sectionalBoundedBelow_zero_of_euclidean G hG⟩
 
 end DifferentialGeometry.Geometry.Collapse

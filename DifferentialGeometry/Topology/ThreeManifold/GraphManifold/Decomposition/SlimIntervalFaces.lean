@@ -103,14 +103,14 @@ theorem connectedComponentIn_sphereEnd (b : Bool) {x : ClosureSphere.{u} × Icc 
 def sphereBasePoint : ClosureSphere.{u} :=
   ULift.up ⟨EuclideanSpace.single 0 1, by simp⟩
 
-theorem sphereEnd_mem_boundary74 (b : Bool) :
+theorem sphereEnd_mem_boundary (b : Bool) :
     (sphereBasePoint, iccEnd b) ∈ (𝓡∂ 3).boundary (sphereIntervalPiece F hF hFb hFi).Piece := by
   rw [sphereInterval_boundary_eq]
   cases b
   exacts [Or.inl ⟨_, rfl⟩, Or.inr ⟨_, rfl⟩]
 
 def sphereIntervalFace (b : Bool) : ModelBoundaryFace (sphereIntervalPiece F hF hFb hFi) :=
-  ⟨sphereEndSet b, (sphereBasePoint, iccEnd b), sphereEnd_mem_boundary74 F hF hFb hFi b, by
+  ⟨sphereEndSet b, (sphereBasePoint, iccEnd b), sphereEnd_mem_boundary F hF hFb hFi b, by
     rw [sphereInterval_boundary_eq]
     exact (connectedComponentIn_sphereEnd b ⟨_, rfl⟩).symm⟩
 
@@ -227,14 +227,14 @@ theorem connectedComponentIn_torusEnd (b : Bool) {x : Torus × Icc (0 : ℝ) 1}
     rw [← hz]
     exact Set.mk_mem_prod (mem_univ z) (by simp)
 
-theorem torusEnd_mem_boundary74 (b : Bool) :
+theorem torusEnd_mem_boundary (b : Bool) :
     ((1 : Torus), iccEnd b) ∈ (𝓡∂ 3).boundary (torusIntervalPiece F hF hFb hFi).Piece := by
   rw [torusInterval_boundary_eq]
   cases b
   exacts [Or.inl ⟨_, rfl⟩, Or.inr ⟨_, rfl⟩]
 
 def torusIntervalFace (b : Bool) : ModelBoundaryFace (torusIntervalPiece F hF hFb hFi) :=
-  ⟨torusEndSet b, ((1 : Torus), iccEnd b), torusEnd_mem_boundary74 F hF hFb hFi b, by
+  ⟨torusEndSet b, ((1 : Torus), iccEnd b), torusEnd_mem_boundary F hF hFb hFi b, by
     rw [torusInterval_boundary_eq]
     exact (connectedComponentIn_torusEnd b ⟨_, rfl⟩).symm⟩
 

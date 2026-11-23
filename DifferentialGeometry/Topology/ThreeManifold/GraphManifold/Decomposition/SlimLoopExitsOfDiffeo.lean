@@ -37,7 +37,7 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace E3 X] [IsManifold I3 ∞ 
   {W : CompactCarrier.{0}}
 
 omit [IsManifold I3 ∞ X] in
-theorem isSmoothEmbedding_sphere_comp_carrier74 (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
+theorem isSmoothEmbedding_sphere_comp_carrier (ψ : X ≃ₘ⟮I3, W.model⟯ W.Carrier)
     {φ : ClosureSphere.{0} → X} (hφ : IsSmoothEmbedding (𝓡 2) I3 ∞ φ) :
     IsSmoothEmbedding (𝓡 2) W.model ∞ (ψ ∘ φ) :=
   DifferentialGeometry.Geometry.Manifold.isSmoothEmbedding_comp_diffeomorph_of_closed (EuclideanSpace.single 0 1)
@@ -69,7 +69,7 @@ def SphereLoopExit.ofDiffeo {O : Set X} (hO : IsOpen O) (hc : IsCompact O)
   fibre := ψ ∘ emb
   p_smooth := Diffeomorph.contMDiffOn_comp_symm ψ hp
   p_sub := DifferentialGeometry.Analysis.surjective_mfderiv_comp_diffeomorph_symm ψ hO hp hsub
-  fibre_embedding := isSmoothEmbedding_sphere_comp_carrier74 ψ hemb
+  fibre_embedding := isSmoothEmbedding_sphere_comp_carrier ψ hemb
   fibre_range := by
     ext y
     constructor

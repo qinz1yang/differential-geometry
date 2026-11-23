@@ -86,24 +86,24 @@ theorem sphereOuter_zeroLink :
       (oneCoreZero (W := sphereW) sphereOuterCore sphereId
         (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
         (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
-        (sphereZeroPiece_range 1).symm sphereOuter_frontier74)
+        (sphereZeroPiece_range 1).symm sphereOuter_frontier)
       (fun _ : Unit => range (cycleBallPiece true).map)
       (fun _ => interior (range (cycleBallPiece true).map))
       (fun _ => range (cycleBallPiece true).map) (fun _ => sphereZeroRatio 1) :=
   zeroLink_oneCore (W := sphereW) sphereOuterCore sphereId
     (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
     (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
-    (sphereZeroPiece_range 1).symm sphereOuter_frontier74
+    (sphereZeroPiece_range 1).symm sphereOuter_frontier
 
 theorem sphereOuter_model (j : Fin (oneCoreZero (W := sphereW) sphereOuterCore sphereId
         (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
         (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
-        (sphereZeroPiece_range 1).symm sphereOuter_frontier74).count) :
+        (sphereZeroPiece_range 1).symm sphereOuter_frontier).count) :
     ¬ sphereOuterCore.IsClosed ∧
       (oneCoreZero (W := sphereW) sphereOuterCore sphereId
         (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
         (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
-        (sphereZeroPiece_range 1).symm sphereOuter_frontier74).model j =
+        (sphereZeroPiece_range 1).symm sphereOuter_frontier).model j =
         .inl sphereOuterModel :=
   ⟨fun h => h, rfl⟩
 

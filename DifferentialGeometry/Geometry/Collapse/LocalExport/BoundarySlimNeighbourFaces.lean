@@ -57,7 +57,7 @@ theorem zeroFace_neighbourFace (dec : BoundaryDecompositionSourceBufferedFive C.
     (hs : IsPreconnected s) (hne : s.Nonempty) (hk : s = C.toChain.actualZeroFace k) :
     ∃ F : NeighbourFace zc.zero zc.cusp, s = neighbourSet F := by
   obtain ⟨σ, hσ⟩ := zc.zero_link
-  refine exists_zeroFace_of_preconnected74 (σ.symm k) hs hne ?_
+  refine exists_zeroFace_of_preconnected (σ.symm k) hs hne ?_
   rw [hk, zc.zero.boundary_eq, dec.zero.face_eq]
   have h2 := (hσ (σ.symm k)).2
   rw [σ.apply_symm_apply] at h2

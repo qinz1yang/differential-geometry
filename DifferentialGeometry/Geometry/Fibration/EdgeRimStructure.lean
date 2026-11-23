@@ -398,7 +398,7 @@ theorem base_chart
     filter_upwards [(V.isOpen.preimage hf.continuous).mem_nhds hxV] with z hz
     obtain ⟨-, -, h1, h2⟩ := hdes z hz
     exact Prod.ext h1 h2
-  exact exists_rankTwo_descended_chart74 (I := 𝓘(ℝ, E3)) (IB := 𝓘(ℝ, ℝ²))
+  exact exists_rankTwo_descended_chart (I := 𝓘(ℝ, E3)) (IB := 𝓘(ℝ, ℝ²))
     (by simp) ((hf x₀).mdifferentiableAt (by simp)) hxV hTb hhb hev hrank'
 
 theorem edge_rim_and_corner_properties

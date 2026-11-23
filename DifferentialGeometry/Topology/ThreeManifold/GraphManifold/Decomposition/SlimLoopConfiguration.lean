@@ -83,7 +83,7 @@ def slimLoopCutChoice : CutChoice slimLoopDecompositionGeometry :=
 theorem slimLoopCutChoice_slimSet : slimLoopCutChoice.slimSet = univ :=
   eq_univ_of_univ_subset fun _ _ => ⟨trivial, mem_univ _⟩
 
-theorem actualComponent_univ_circle74 (K : Component (univ : Set Circle)) : K.1 = univ := by
+theorem actualComponent_univ_circle (K : Component (univ : Set Circle)) : K.1 = univ := by
   obtain ⟨x, -, hK⟩ := K.2
   rw [hK, connectedComponentIn_univ]
   exact PreconnectedSpace.connectedComponent_eq_univ x
@@ -95,13 +95,13 @@ def slimLoopSlimCut : SlimCutPieces slimLoopDecompositionGeometry slimLoopCutCho
       invFun := fun _ => (0 : Fin 1)
       left_inv := fun j => Subsingleton.elim (α := Fin 1) _ _
       right_inv := fun K => Subtype.ext
-        ((actualComponent_univ_circle74 (Component.of (mem_univ (1 : Circle)))).trans
-          (actualComponent_univ_circle74 K).symm) }
+        ((actualComponent_univ_circle (Component.of (mem_univ (1 : Circle)))).trans
+          (actualComponent_univ_circle K).symm) }
   piece_range := fun j => by
     ext x
     refine ⟨fun _ => ⟨trivial, ?_⟩, fun _ => ?_⟩
     · change slimLoopProjectionOnUniv ⟨x, trivial⟩ ∈ (Component.of (mem_univ (1 : Circle))).1
-      rw [actualComponent_univ_circle74]
+      rw [actualComponent_univ_circle]
       exact mem_univ _
     · exact (wholePiece_range sphereTwoTimesCircleLift).symm ▸ mem_univ x
   shared_eq := fun e _ _ => e.2.elim

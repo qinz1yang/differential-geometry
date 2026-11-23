@@ -176,7 +176,7 @@ section Z1
 
 variable [T2Space X]
 
-theorem piece_of_selected_core_isotopy74 {W : CompactCarrier.{u}}
+theorem piece_of_selected_core_isotopy {W : CompactCarrier.{u}}
     (Q : SelectedSmoothCore.{u, v} A) (Ψ : X ≃ₘ⟮𝓡 3, 𝓡 3⟯ X)
     (e : X ≃ₘ⟮𝓡 3, W.model⟯ W.Carrier) {Z : Set X} (hZ : Ψ '' A = Z) :
     ∃ P : PieceEmbedding W, range P.map = e '' Z ∧ Decomposition.pieceBoundary P = e '' frontier Z ∧

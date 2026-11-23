@@ -38,7 +38,7 @@ def radialSlimComponent : Component radialCut.D₃ :=
     (radialSlimInterval_preconnected.connectedComponentIn ⟨-(1 / 2 : ℝ), ⟨le_refl _, by norm_num⟩,
       rfl⟩).symm⟩
 
-theorem radialSlim_piece_range74 (j : Fin radialSlims.count) :
+theorem radialSlim_piece_range (j : Fin radialSlims.count) :
     range (radialSlims.piece j).map = radialSlims.union := by
   have hj : j = ⟨0, by decide⟩ := Subsingleton.elim _ _
   subst hj
@@ -65,7 +65,7 @@ def radialSlimCut : SlimCutPieces radialStage radialCut where
         rw [hc]
         exact (radialSlimInterval_preconnected.connectedComponentIn hx).symm }
   piece_range j := by
-    rw [radialSlim_piece_range74 j]
+    rw [radialSlim_piece_range j]
     exact radialCut_slimSet.symm
   shared_eq e F he := radial_shared_eq e F he
 

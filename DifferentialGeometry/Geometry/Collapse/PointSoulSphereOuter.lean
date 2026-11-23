@@ -72,13 +72,13 @@ theorem sphereOuterSelectedCore_zeroLink :
       (oneCoreZero (W := sphereW) sphereOuterSelectedCore sphereId
         (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
         (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
-        (sphereZeroPiece_range 1).symm sphereOuter_frontier74)
+        (sphereZeroPiece_range 1).symm sphereOuter_frontier)
       (fun _ : Unit => range (cycleBallPiece true).map)
       (fun _ => interior (range (cycleBallPiece true).map))
       (fun _ => range (cycleBallPiece true).map) (fun _ => sphereZeroRatio 1) :=
   zeroLink_oneCore (W := sphereW) sphereOuterSelectedCore sphereId
     (closedCarrier_boundary_eq_empty _) (sphereZeroRatio 1) (sphereZeroRatio_smooth 1)
     (fun x hx => sphereZeroRatio_mfderiv 1 x (sphereZeroRatio_zero 1 x hx))
-    (sphereZeroPiece_range 1).symm sphereOuter_frontier74
+    (sphereZeroPiece_range 1).symm sphereOuter_frontier
 
 end DifferentialGeometry.Geometry.Collapse

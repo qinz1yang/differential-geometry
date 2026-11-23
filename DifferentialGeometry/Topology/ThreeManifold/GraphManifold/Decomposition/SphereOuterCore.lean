@@ -62,7 +62,7 @@ theorem sphereOuter_piece_of_core :
         (∀ q, P.map (iso q) = (cycleBallPiece true).map q) ∧
         ∃ m : ZeroModel P ⊕ {C : ClosedZeroPiece sphereW // C.piece = P},
           m.isRight = true ↔ sphereOuterCore.IsClosed := by
-  obtain ⟨P, h1, h2, iso, h3, m, h4⟩ := piece_of_selected_core_isotopy74 sphereOuterCore
+  obtain ⟨P, h1, h2, iso, h3, m, h4⟩ := piece_of_selected_core_isotopy sphereOuterCore
     (Diffeomorph.refl (𝓡 3) sphereW.Carrier ∞) sphereId
     (Z := range (cycleBallPiece true).map) (Set.image_id _)
   refine ⟨P, h1.trans (Set.image_id _), ?_, iso, h3, m, h4⟩
