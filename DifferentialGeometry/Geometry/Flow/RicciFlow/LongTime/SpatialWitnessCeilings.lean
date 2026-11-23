@@ -79,12 +79,6 @@ theorem birthTime_le_extendedTimeCeiling (Γ : ClosedBirthConstants) :
     Γ.Ctime ≤ extendedTimeCeiling.{u} Γ :=
   (timeConstant_le_twoLevelTimeBound.{u} Γ).trans (standardTimeCeiling_le_extendedTimeCeiling Γ)
 
-theorem surgeryFirstCeiling_le_extendedFirstCeilingTerm (Γ : ClosedBirthConstants) :
-    surgeryFirstCeiling.{u} Γ ≤ firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ := le_max_left _ _
-
-theorem surgerySecondCeiling_le_extendedSecondCeilingTerm (Γ : ClosedBirthConstants) :
-    surgerySecondCeiling.{u} Γ ≤ secondClosedTermCeiling.{u} extendedSecondCeilingTerm.{u} Γ := le_max_left _ _
-
 theorem le_extendedFirstCeiling_of_le_standard {Γ : ClosedBirthConstants} {x : ℝ}
     (h : x ≤ firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ) :
     x ≤ firstClosedTermCeiling.{u} extendedFirstCeilingTerm.{u} Γ := h.trans (standardFirstCeiling_le_extendedFirstCeiling Γ)
