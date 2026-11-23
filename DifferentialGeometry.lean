@@ -8805,7 +8805,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacob
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhaseJacobiVariation
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalBirthRatio
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalDomain
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalIndex
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalMinimum
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalModelRatio

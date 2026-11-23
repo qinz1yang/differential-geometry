@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryAlivePrefixMinimum
-public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhysicalDomain
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
+public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryPhasePhysicalFrame
 public import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryUnitPhysicalFrame
 public import DifferentialGeometry.Geometry.Curve.Reparametrization
 public import DifferentialGeometry.Topology.Manifold.SmoothInterval
