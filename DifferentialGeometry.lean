@@ -13798,7 +13798,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeightedCurv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentDisjoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentSurvivor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTransfer
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentTube
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowBallScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowDataFlux
