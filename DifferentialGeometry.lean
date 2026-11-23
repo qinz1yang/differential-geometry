@@ -6469,6 +6469,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SoulNormalFl
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelFaceTypes
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypeCompactness
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
+public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypesCore
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnesses
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesWithCarrierMetric
