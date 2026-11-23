@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Approximation.ScaledProductAn
 
 set_option autoImplicit false
 noncomputable section
-open Set Bundle Manifold Filter
+open Bundle Filter
 open scoped Manifold ContDiff ENNReal Topology
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential

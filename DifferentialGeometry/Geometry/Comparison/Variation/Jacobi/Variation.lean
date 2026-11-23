@@ -10,7 +10,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-open AlongCurve CovariantDerivativeAlong
+open CovariantDerivativeAlong
 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

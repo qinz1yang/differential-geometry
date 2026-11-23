@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointParalle
 @[expose] public section
 
 noncomputable section
-open Bundle Manifold Set Filter
+open Bundle Set
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian

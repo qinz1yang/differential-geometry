@@ -14,7 +14,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Function Manifold MeasureTheory Set intervalIntegral
+open Bundle Filter MeasureTheory Set intervalIntegral
 open scoped Bundle ContDiff ENNReal Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation

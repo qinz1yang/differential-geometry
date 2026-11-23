@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 noncomputable section
 
-open Bundle Manifold Set MeasureTheory
+open Bundle Set
 open scoped Manifold ContDiff
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian

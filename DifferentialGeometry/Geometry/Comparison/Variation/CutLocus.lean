@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Operator.Laplacian.MaximumPrinciple
 
 noncomputable section
 
-open Filter Set
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry

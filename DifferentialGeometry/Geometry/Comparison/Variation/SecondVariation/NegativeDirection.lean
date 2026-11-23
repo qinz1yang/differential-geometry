@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 
 set_option autoImplicit false
 
-open Set Filter Manifold Bundle
+open Set Filter Bundle
 open scoped Topology ContDiff Manifold
 
 noncomputable section

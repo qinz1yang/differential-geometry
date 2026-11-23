@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.Manifold.CurveExtension
 
 noncomputable section
 
-open Set Function Filter Manifold Bundle
+open Set Function Filter Bundle
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry

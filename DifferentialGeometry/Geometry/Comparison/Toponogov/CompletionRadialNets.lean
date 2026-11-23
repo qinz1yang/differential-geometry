@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Completion
 
 set_option autoImplicit false
 noncomputable section
-open Filter Set
+open Set
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Toponogov

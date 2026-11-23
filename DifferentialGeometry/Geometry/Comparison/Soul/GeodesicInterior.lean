@@ -7,11 +7,10 @@ public import DifferentialGeometry.Geometry.Comparison.ConvexBoundarySupport
 set_option autoImplicit false
 noncomputable section
 
-open Bundle Filter Manifold Set
+open Bundle Filter Set
 open scoped Topology ContDiff Manifold
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential
-open DifferentialGeometry.Geometry.Riemannian.HopfRinow
 
 namespace DifferentialGeometry.Geometry.Topology
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.VariableEndpoint
 
 noncomputable section
 
-open Bundle Manifold Set MeasureTheory Filter
+open Bundle Set Filter
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.Basic
 
 set_option autoImplicit false
 
-open Set Filter Manifold Bundle
+open Set Filter Bundle
 open scoped Topology Manifold ContDiff
 
 noncomputable section

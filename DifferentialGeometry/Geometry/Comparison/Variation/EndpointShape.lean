@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Curva
 
 noncomputable section
 
-open Set Function Filter Manifold Bundle
+open Set Filter Bundle
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Comparison

@@ -8,7 +8,7 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Filter Manifold Set
+open Bundle Manifold Set
 open scoped Topology Manifold ContDiff ENNReal
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Exponential

@@ -8,13 +8,12 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Manifold Bundle
+open Set Bundle
 open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry

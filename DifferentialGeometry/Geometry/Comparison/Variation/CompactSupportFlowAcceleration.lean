@@ -10,12 +10,12 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold Set
+open Filter
 open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry
 
-open Connection Curvature Riemannian Riemannian.Variation
+open Connection Riemannian Riemannian.Variation
 open Riemannian.CovariantDerivativeAlong
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
