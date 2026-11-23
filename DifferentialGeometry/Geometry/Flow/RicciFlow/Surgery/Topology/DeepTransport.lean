@@ -31,7 +31,7 @@ variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
 
 theorem deep_pullback_metric_smooth (D : IncomingBackwardNeckDeep H i N r θ)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ) :
-    ∀ p : neckBuffer δ, ∀ t ∈ Icc (-θ) 0,
+    ∀ p : neckBuffer δ, ∀ t,
       ∃ U : Set (neckBuffer δ), IsOpen U ∧ p ∈ U ∧
         U ⊆ (trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
           (TangentSpace NeckCylinderModel) p).baseSet ∧
@@ -46,7 +46,7 @@ theorem deep_pullback_metric_smooth (D : IncomingBackwardNeckDeep H i N r θ)
                 (TangentSpace NeckCylinderModel) p).symmL ℝ x v)
               ((trivializationAt (EuclideanSpace ℝ (Fin 2) × ℝ)
                 (TangentSpace NeckCylinderModel) p).symmL ℝ x w) := by
-  intro p t _
+  intro p t
   have hθ : -θ < (0 : ℝ) := by linarith [D.one_le_depth]
   have hg' := metricCLMSection_jointContMDiffOn_of_chartGram_on
     (fun t => Diffeomorph.pullbackMetricCross (D.metric t) Φ) (Icc (-θ) 0)
@@ -128,7 +128,7 @@ def IncomingBackwardNeckDeep.pullback (D : IncomingBackwardNeckDeep H i N r θ)
     deepJet := fun b v => Geometry.Metric.Convergence.pullbackTensor02FieldCross Φ (D.deepJet b v)
     deepJet_eq := ?_
     deep_closeness := ?_
-    deep_metric_smooth := deep_pullback_metric_smooth D Φ }
+    deep_metric_smooth := fun p t _ => deep_pullback_metric_smooth D Φ p t }
   · intro j hj ha
     change IsSmoothEmbedding NeckCylinderModel ThreeModel ∞ ((D.deepChart j hj ha) ∘ Φ)
     exact DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_diffeomorph_precomp
