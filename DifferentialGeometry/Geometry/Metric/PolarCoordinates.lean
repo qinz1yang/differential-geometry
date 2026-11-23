@@ -104,15 +104,6 @@ private theorem polarBack_smooth :
     simpa only [polarBack_snd] using hn
   exact hdir.prodMk hrad
 
-private theorem polarBack_left {q : sphere (0 : E) 1 × ℝ} (hq : 0 < q.2) :
-    polarBack ⟨euclideanPolarMap q, euclideanPolarMap_ne_zero hq⟩ = q := by
-  have h := (homeomorphUnitSphereProd E).apply_symm_apply (q.1, ⟨q.2, hq⟩)
-  exact congrArg (fun z : sphere (0 : E) 1 × Ioi (0 : ℝ) => (z.1, (z.2 : ℝ))) h
-
-private theorem polarBack_right (x : polarTargetOpen (E := E)) :
-    euclideanPolarMap (polarBack x) = (x : E) := by
-  exact congrArg Subtype.val ((homeomorphUnitSphereProd E).symm_apply_apply x)
-
 noncomputable def polarDefault [Nontrivial E] : sphere (0 : E) 1 × ℝ :=
   (Classical.choice (NormedSpace.sphere_nonempty_rclike ℝ
     (E := E) (r := (1 : ℝ)) zero_le_one), 0)
@@ -139,10 +130,12 @@ def euclideanPolarDiffeomorph [Nontrivial E] :
     exact norm_pos_iff.mpr hx
   left_inv' := fun q hq => by
     rw [polarInverse_of_ne_zero (euclideanPolarMap_ne_zero hq)]
-    exact polarBack_left hq
+    exact congrArg (fun z : sphere (0 : E) 1 × Ioi (0 : ℝ) => (z.1, (z.2 : ℝ)))
+      ((homeomorphUnitSphereProd E).apply_symm_apply (q.1, ⟨q.2, hq⟩))
   right_inv' := fun x hx => by
     rw [polarInverse_of_ne_zero hx]
-    exact polarBack_right ⟨x, hx⟩
+    exact congrArg Subtype.val
+      ((homeomorphUnitSphereProd E).symm_apply_apply ⟨x, hx⟩)
   open_source := isOpen_Ioi.preimage continuous_snd
   open_target := isOpen_compl_singleton
   contMDiffOn_toFun := (euclideanPolarMap_smooth (n := n)).contMDiffOn
@@ -185,13 +178,20 @@ theorem euclideanPolarMap_injOn :
   have hh : (⟨euclideanPolarMap q, euclideanPolarMap_ne_zero hq⟩ :
       polarTargetOpen (E := E)) = ⟨euclideanPolarMap q', euclideanPolarMap_ne_zero hq'⟩ :=
     Subtype.ext h
-  simpa only [polarBack_left hq, polarBack_left hq'] using congrArg polarBack hh
+  have h1 : polarBack ⟨euclideanPolarMap q, euclideanPolarMap_ne_zero hq⟩ = q :=
+    congrArg (fun z : sphere (0 : E) 1 × Ioi (0 : ℝ) => (z.1, (z.2 : ℝ)))
+      ((homeomorphUnitSphereProd E).apply_symm_apply (q.1, ⟨q.2, hq⟩))
+  have h2 : polarBack ⟨euclideanPolarMap q', euclideanPolarMap_ne_zero hq'⟩ = q' :=
+    congrArg (fun z : sphere (0 : E) 1 × Ioi (0 : ℝ) => (z.1, (z.2 : ℝ)))
+      ((homeomorphUnitSphereProd E).apply_symm_apply (q'.1, ⟨q'.2, hq'⟩))
+  simpa only [h1, h2] using congrArg polarBack hh
 
 theorem euclideanPolarMap_bijOn :
     BijOn (euclideanPolarMap (E := E)) {q | 0 < q.2} {0}ᶜ := by
   refine ⟨fun q hq => euclideanPolarMap_ne_zero hq, euclideanPolarMap_injOn, ?_⟩
   intro x hx
-  refine ⟨polarBack ⟨x, hx⟩, ?_, polarBack_right ⟨x, hx⟩⟩
+  refine ⟨polarBack ⟨x, hx⟩, ?_,
+    congrArg Subtype.val ((homeomorphUnitSphereProd E).symm_apply_apply ⟨x, hx⟩)⟩
   change 0 < (polarBack ⟨x, hx⟩).2
   rw [polarBack_snd]
   exact norm_pos_iff.mpr hx
