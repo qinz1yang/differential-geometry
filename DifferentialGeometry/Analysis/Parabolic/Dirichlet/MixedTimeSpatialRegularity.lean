@@ -17,13 +17,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] [OpensMeasurableSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-omit [MeasurableSpace E] [OpensMeasurableSpace E] in
-private theorem contDiffOn_spatial_of_contDiffOn_prod
-    {S : Set ℝ} {U : Set E} {A : ℝ → E → F}
-    (hA : ContDiffOn ℝ ∞ (fun p : ℝ × E => A p.1 p.2) (S ×ˢ U))
-    {t : ℝ} (ht : t ∈ S) : ContDiffOn ℝ ∞ (A t) U := by
-  exact hA.comp (contDiffOn_const.prodMk contDiffOn_id) (fun _ hz => ⟨ht, hz⟩)
-
 omit [NormedSpace ℝ E] [NormedSpace ℝ F] in
 private theorem memLp_top_time_coefficient
     {J : Set ℝ} (hJ : IsCompact J) {a : ℝ → F} (ha : ContinuousOn a J)
@@ -296,7 +289,7 @@ theorem IsWeakEvolutionSolution.exists_spatial_weak_derivative_time_derivative
   have hsmooth (b : ℝ × EuStd → ℝ) (hb : ContDiffOn ℝ ∞ b (D.regular ×ˢ W)) :
       ∀ᵐ t ∂μ, ContDiffOn ℝ ∞ (fun z => b (t,z)) Ω₀ := by
     filter_upwards [ae_restrict_of_ae (s := Icc t₀ t₁) (ae_restrict_mem measurableSet_Icc)] with t ht
-    exact (DifferentialGeometry.Analysis.contDiffOn_spatial_of_contDiffOn_prod (A := fun t z => b (t,z)) hb (hreg ht)).mono
+    exact (hb.comp (contDiffOn_const.prodMk contDiffOn_id) (fun _ hz => ⟨hreg ht, hz⟩)).mono
       (subset_closure.trans hΩ₀W)
   have ha : MemLp (fun p : ℝ × EuStd => -a p.1) ∞ ν := by
     have hb := DifferentialGeometry.Analysis.memLp_top_time_coefficient
