@@ -12505,7 +12505,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedD
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CollarScalarNegativityEventually
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchDatum
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchEmbed
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchKernel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchMain
