@@ -53,6 +53,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.Defs
 
 @[expose] public section
 
@@ -76,15 +77,6 @@ export DifferentialGeometry.Integral.Measure
 export DifferentialGeometry.Tensor.Coordinates
   (chartCoeff chartCoeff_contMDiffOn chartCoeff_def chartCoeff_recompose
     chartCoeffOnE chartCoeffOnE_contDiffOn)
-
-def localDivergence (g : SmoothRiemannianMetric I M)
-    (α : M) (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    M → ℝ := fun x =>
-  (∑ i : Fin (Module.finrank ℝ E),
-      DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i
-        (fun y => chartCoeffOnE (I := I) α X i y * chartDensityOnE (I := I) g α y)
-        (extChartAt I α x))
-    / chartDensity (I := I) g α x
 
 @[simp] lemma localDivergence_def
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -253,10 +245,6 @@ theorem localDivergence_contMDiffOn
     chartDensity_contMDiffOn_localDivergenceDomain (I := I) g α
   exact hnum.div₀ hden
     (chartDensity_ne_zero_on_localDivergenceDomain (I := I) g α)
-
-def divergenceG (g : SmoothRiemannianMetric I M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) : M → ℝ :=
-  fun x => localDivergence (I := I) g x X x
 
 @[simp] lemma divergence_g_def
     (g : SmoothRiemannianMetric I M)

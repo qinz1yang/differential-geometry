@@ -2298,6 +2298,7 @@ public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSp
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.CoefficientPullback
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula
+public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.Formula.Defs
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.IntegrationByParts
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.RegularSublevel
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Rellich
