@@ -7989,7 +7989,6 @@ public import DifferentialGeometry.Geometry.Comparison.Hessian.Concavity
 public import DifferentialGeometry.Geometry.Comparison.Hessian.CurvatureConvexity
 public import DifferentialGeometry.Geometry.Comparison.Hessian.HalfSquaredDistance
 public import DifferentialGeometry.Geometry.Comparison.Hessian.Radial
-public import DifferentialGeometry.Geometry.Comparison.Hessian.RadialMinimizing
 public import DifferentialGeometry.Geometry.Comparison.Hinge.NearestDirections
 public import DifferentialGeometry.Geometry.Comparison.HingeDirections
 public import DifferentialGeometry.Geometry.Comparison.HingeLinearEstimate
