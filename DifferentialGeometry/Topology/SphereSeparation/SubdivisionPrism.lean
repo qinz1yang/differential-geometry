@@ -24,7 +24,7 @@ noncomputable def signedBarycentricSubdivisionChainEndomorphism (X : TopCat) :
   barycentricSubdivisionChainEndomorphism X
     (DifferentialGeometry.Topology.SphereSeparation.barycentricSubdivisionBoundaryCompatible_all X)
 
-noncomputable def prismChainHomotopyEquivOfHomotopyEquiv
+noncomputable def singularChainHomotopyEquivOfHomotopyEquiv
     {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : ContinuousMap.HomotopyEquiv X Y) :
     HomotopyEquiv (PrismChains (TopCat.of X))
@@ -77,7 +77,7 @@ noncomputable def standardSimplexChainsHomotopyEquivSingleZero (n : ℕ) :
     (Classical.choice
       (ContractibleSpace.hequiv_unit (Convexity.StdSimplex ℝ (Fin (n + 1))))).trans
       (Homeomorph.homeomorphOfUnique Unit PUnit).toHomotopyEquiv
-  exact (prismChainHomotopyEquivOfHomotopyEquiv e).trans
+  exact (singularChainHomotopyEquivOfHomotopyEquiv e).trans
     prismChainsPUnitHomotopyEquivSingleZero
 
 noncomputable def standardSimplexPositiveContraction (n : ℕ) :

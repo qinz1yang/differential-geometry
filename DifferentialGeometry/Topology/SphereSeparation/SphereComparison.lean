@@ -135,38 +135,6 @@ noncomputable abbrev integerSingularChains (X : TopCat) :
     ChainComplex (ModuleCat ℤ) ℕ :=
   PrismChains X
 
-noncomputable def singularChainHomotopyEquivOfHomotopyEquiv
-    {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
-    (e : ContinuousMap.HomotopyEquiv X Y) :
-    HomotopyEquiv (PrismChains (TopCat.of X))
-      (PrismChains (TopCat.of Y)) where
-  hom := ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
-    (ModuleCat.of ℤ ℤ)).map (TopCat.ofHom e.toFun)
-  inv := ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
-    (ModuleCat.of ℤ ℤ)).map (TopCat.ofHom e.invFun)
-  homotopyHomInvId := by
-    rw [← Functor.map_comp]
-    let H := Classical.choice e.left_inv
-    let H' : TopCat.Homotopy
-        (TopCat.ofHom e.toFun ≫ TopCat.ofHom e.invFun)
-        (𝟙 (TopCat.of X)) := H
-    exact (TopCat.Homotopy.singularChainComplexFunctorObjMap H'
-      (ModuleCat.of ℤ ℤ)).trans (_root_.Homotopy.ofEq
-        (CategoryTheory.Functor.map_id
-          ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
-            (ModuleCat.of ℤ ℤ)) (TopCat.of X)))
-  homotopyInvHomId := by
-    rw [← Functor.map_comp]
-    let H := Classical.choice e.right_inv
-    let H' : TopCat.Homotopy
-        (TopCat.ofHom e.invFun ≫ TopCat.ofHom e.toFun)
-        (𝟙 (TopCat.of Y)) := H
-    exact (TopCat.Homotopy.singularChainComplexFunctorObjMap H'
-      (ModuleCat.of ℤ ℤ)).trans (_root_.Homotopy.ofEq
-        (CategoryTheory.Functor.map_id
-          ((AlgebraicTopology.singularChainComplexFunctor (ModuleCat ℤ)).obj
-            (ModuleCat.of ℤ ℤ)) (TopCat.of Y)))
-
 noncomputable def singularCochainHomotopyEquivOfHomotopyEquiv
     {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     (e : ContinuousMap.HomotopyEquiv X Y) :
