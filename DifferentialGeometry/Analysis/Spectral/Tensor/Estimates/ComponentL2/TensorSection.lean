@@ -3,12 +3,213 @@ module
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerPointwiseUpperBound
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.MetricSpace.ProperSpace
+public import Mathlib.Topology.Order.Compact
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.TrivProj.ChartTwistIdentity
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBound
 public import DifferentialGeometry.Analysis.Estimates.WeightedSumBounds
 public import DifferentialGeometry.Analysis.Normed.FiniteSum
 
 @[expose] public section
+
+section
+open DifferentialGeometry.Geometry.Connection
+
+noncomputable section
+
+open Bundle Set IsManifold ContinuousLinearMap Metric
+open scoped Manifold Topology Bundle ContDiff BigOperators
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Parabolic
+namespace TensorSpectral
+
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Tensor
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Module.Finite ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+section UpperBound
+
+variable [NeZero (Module.finrank ℝ E)]
+variable [T2Space M] [CompactSpace M] [I.Boundaryless]
+
+omit [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem exists_chartTensorInnerPointwise_rs_model_upper_bound_on_pouTsupport
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ b : M, b ∈ tsupport (fun x : M =>
+          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+            : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
+        ∀ T : TensorRSModel r s ℝ E,
+          chartTensorInnerPointwiseRsModel (I := I) (M := M)
+            g r s α b T T ≤ C * ‖T‖ ^ 2 := by
+  classical
+  let K_M : Set M := tsupport (fun x : M =>
+    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+      : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)
+  have hK_M_compact : IsCompact K_M :=
+    pouTsupport_isCompact (I := I) (M := M) α
+  have hK_M_sub_baseSet :
+      K_M ⊆ (trivializationAt E (TangentSpace I) α).baseSet :=
+    pouTsupport_subset_baseSet (I := I) (M := M) α
+  let Q : M → TensorRSModel r s ℝ E →ₗ[ℝ] TensorRSModel r s ℝ E →ₗ[ℝ] ℝ :=
+    fun b => chartTensorInnerPointwiseRsModelForm (I := I) (M := M) g r s α b
+  have hQ : ContinuousOn (fun p : M × TensorRSModel r s ℝ E => Q p.1 p.2 p.2)
+      (K_M ×ˢ (Set.univ : Set (TensorRSModel r s ℝ E))) := by
+    refine (chartTensorInnerPointwise_rs_model_quadratic_continuousOn
+      (I := I) (M := M) g r s α).mono ?_
+    intro p hp
+    exact ⟨hK_M_sub_baseSet hp.1, Set.mem_univ _⟩
+  have hpos : ∀ b ∈ K_M, ∀ T : TensorRSModel r s ℝ E, T ≠ 0 → 0 < Q b T T := by
+    intro b hb T hT
+    exact chartTensorInnerPointwise_rs_model_pos_of_ne_zero
+      (I := I) (M := M) g r s α (hK_M_sub_baseSet hb) hT
+  obtain ⟨_lam, C, _hlam, hC, hbounds⟩ :=
+    DifferentialGeometry.Analysis.exists_uniform_quadratic_form_bounds_of_compact
+      (X := M) (V := TensorRSModel r s ℝ E) (K := K_M) hK_M_compact hQ hpos
+  exact ⟨C, hC, fun b hb T => by simpa [Q] using (hbounds b hb T).2⟩
+
+
+end UpperBound
+
+end TensorSpectral
+end Parabolic
+end Analysis
+end DifferentialGeometry
+
+end
+end
+
+section
+open DifferentialGeometry.TensorMetric
+  (tensorInnerPointwise)
+
+noncomputable section
+
+open Bundle Set IsManifold ContinuousLinearMap
+open scoped Manifold Topology Bundle ContDiff BigOperators
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Parabolic
+namespace TensorSpectral
+
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Tensor
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Tensor.Tensor0SRiemannian
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
+
+section UpperBoundViaTwist
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+theorem exists_tensorInnerPointwise_chartRSTwist_upper_bound_on_pouTsupport
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ b : M, b ∈ tsupport (fun x : M =>
+          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+            : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
+        ∀ T : TensorRSModel r s ℝ E,
+          tensorInnerPointwise (I := I) (M := M) g r s b
+              (chartRSTwist (I := I) (M := M) α b r s T)
+              (chartRSTwist (I := I) (M := M) α b r s T) ≤
+            C * ‖T‖ ^ 2 := by
+  classical
+  obtain ⟨C, hC_nn, h_chart⟩ :=
+    exists_chartTensorInnerPointwise_rs_model_upper_bound_on_pouTsupport
+      (I := I) (M := M) (E := E) g r s α
+  refine ⟨C, hC_nn, ?_⟩
+  intro b hb T
+  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    pouTsupport_subset_baseSet (I := I) (M := M) α hb
+  have h := h_chart b hb T
+  rw [chartTensorInnerPointwise_rs_model_eq_tensorInnerPointwise
+      (I := I) (M := M) g r s α hb_base T T] at h
+  exact h
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+theorem exists_tensorInnerPointwise_le_chartRSTwistInv_norm_sq_on_pouTsupport
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ b : M, b ∈ tsupport (fun x : M =>
+          ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+            : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
+        ∀ S : TensorRSModel r s ℝ E,
+          tensorInnerPointwise (I := I) (M := M) g r s b S S ≤
+            C * ‖chartRSTwistInv (I := I) (M := M) α b r s S‖ ^ 2 := by
+  classical
+  obtain ⟨C, hC_nn, h_twist⟩ :=
+    exists_tensorInnerPointwise_chartRSTwist_upper_bound_on_pouTsupport
+      (I := I) (M := M) (E := E) g r s α
+  refine ⟨C, hC_nn, ?_⟩
+  intro b hb S
+  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    pouTsupport_subset_baseSet (I := I) (M := M) α hb
+  set T : TensorRSModel r s ℝ E :=
+    chartRSTwistInv (I := I) (M := M) α b r s S with hT_def
+  have h_round : chartRSTwist (I := I) (M := M) α b r s T = S := by
+    rw [hT_def]
+    exact chartRSTwist_chartRSTwistInv (I := I) (M := M) α hb_base r s S
+  have h := h_twist b hb T
+  rw [h_round] at h
+  exact h
+
+end UpperBoundViaTwist
+
+section UpperBoundViaTrivProj
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
+theorem exists_tensorInnerPointwise_le_tensorTrivProj_norm_sq_on_pouTsupport
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (S : SmoothCcTensor g r s) (b : M),
+        b ∈ tsupport (fun x : M =>
+            ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+              : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) →
+          tensorInnerPointwise (I := I) (M := M) g r s b
+              (S.toFun b) (S.toFun b) ≤
+            C * ‖tensorTrivProj (I := I) (M := M) (E := E) g r s S α b‖ ^ 2 := by
+  classical
+  obtain ⟨C, hC_nn, h_inv⟩ :=
+    exists_tensorInnerPointwise_le_chartRSTwistInv_norm_sq_on_pouTsupport
+      (I := I) (M := M) (E := E) g r s α
+  refine ⟨C, hC_nn, ?_⟩
+  intro S b hb
+  have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
+    pouTsupport_subset_baseSet (I := I) (M := M) α hb
+  have h := h_inv b hb (S.toFun b)
+  have h_proj := tensorTrivProj_eq_chartRSTwistInv_toFun
+    (I := I) (M := M) g r s α S hb_base
+  rw [← h_proj] at h
+  exact h
+
+end UpperBoundViaTrivProj
+
+end TensorSpectral
+end Parabolic
+end Analysis
+end DifferentialGeometry
+
+end
+end
+
 
 open DifferentialGeometry.TensorMetric (tensorInnerPointwise
   tensorInnerPointwise_nonneg)

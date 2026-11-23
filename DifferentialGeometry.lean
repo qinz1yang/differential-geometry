@@ -5249,8 +5249,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Op
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.TensorRSContRiemannianBundle
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerCovDiagonalBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerLowerBound
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerPointwiseUpperBound
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.InnerBounds.InnerUpperBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Cross
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Bridge.Metric
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.CovariantDerivativeQuadraticBounds
