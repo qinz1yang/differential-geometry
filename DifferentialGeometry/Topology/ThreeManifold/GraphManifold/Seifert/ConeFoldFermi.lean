@@ -53,7 +53,6 @@ theorem cos_θ₁_lt_one : Real.cos σ.θ₁ < 1 := by
   rw [h1] at h
   nlinarith
 
-theorem cos_θ₂_le_one : Real.cos σ.θ₂ ≤ 1 := Real.cos_le_one _
 
 theorem sqrt_constK_pos : 0 < Real.sqrt σ.constK := Real.sqrt_pos.2 σ.constK_pos
 
@@ -105,7 +104,7 @@ theorem tOne_pos : 0 < σ.tOne := by
   apply div_pos <;> linarith
 
 theorem tTwo_nonneg : 0 ≤ σ.tTwo := by
-  have := σ.cos_θ₂_le_one
+  have := Real.cos_le_one σ.θ₂
   have := σ.one_add_cos_θ₁_pos
   unfold tTwo
   apply div_nonneg <;> linarith

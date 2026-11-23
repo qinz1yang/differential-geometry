@@ -284,7 +284,7 @@ theorem core_wallZero_pos (σ : ConeShape) (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 /
   have hkk := σ.chartScale_sq_mul
   have hc1 := σ.cos_θ₁_nonneg
   have hc2 := σ.cos_θ₂_nonneg
-  have hc2' := σ.cos_θ₂_le_one
+  have hc2' := Real.cos_le_one σ.θ₂
   have hsum := σ.cos_add_cos_pos
   rw [ConeShape.wallZeroChart]
   set c₁ := Real.cos σ.θ₁
