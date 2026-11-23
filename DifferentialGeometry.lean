@@ -1589,7 +1589,6 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChart
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCoordinateEnergy
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDensity
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDirectionalDerivative
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDomainPowers
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletFormBounds
