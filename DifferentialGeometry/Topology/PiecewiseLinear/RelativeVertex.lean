@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEmbeddingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundarySphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.VertexSupportedMoves
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedSurfaceGeneralPosition

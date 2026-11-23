@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierInvariance
+public import DifferentialGeometry.Topology.PiecewiseLinear.SphereInclusion
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEmbeddingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightProjection

@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEmbeddingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingReindex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingTraceNonempty
 public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedBoundaryPreservation

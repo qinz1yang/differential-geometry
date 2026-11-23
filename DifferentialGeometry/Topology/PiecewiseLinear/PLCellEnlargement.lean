@@ -10,7 +10,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteOpenEnl
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnPolyhedralBall
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedralManifoldTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SupportedPLPrismShift
-public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEmbeddingTopology
 
 @[expose] public section
 

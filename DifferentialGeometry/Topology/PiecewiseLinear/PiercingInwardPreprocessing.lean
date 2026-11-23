@@ -6,7 +6,9 @@ public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import Mathlib.Geometry.Euclidean.Inversion.Basic
 public import Mathlib.LinearAlgebra.FreeModule.PID
-public import DifferentialGeometry.Topology.PiecewiseLinear.IsPLHomeomorphIntoMonoOfIsPLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushStages
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellEmbeddingTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingPreservation
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingComponentTransport
