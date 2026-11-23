@@ -2766,7 +2766,6 @@ public import DifferentialGeometry.Analysis.Multilinear.Alternating.Wedge
 public import DifferentialGeometry.Analysis.Multilinear.Basic
 public import DifferentialGeometry.Analysis.Multilinear.BilinearForm
 public import DifferentialGeometry.Analysis.Multilinear.Composition
-public import DifferentialGeometry.Analysis.Multilinear.Contraction.ProductRules
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.CurvatureAction
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
