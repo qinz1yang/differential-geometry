@@ -89,17 +89,12 @@ theorem contMDiffOn_collarTransport (i : Fin cores.count) {t₀ t : ℝ}
   exact (cores.smooth i t ht).contMDiffAt
     ((cores.domain i t).isOpen.mem_nhds (hLmem ⟨y, hy⟩).2)
 
-theorem range_inclusion_subset_domain_both (E : PersistentCuspExterior cores)
-    (i : Fin cores.count) {t₀ t : ℝ} (ht₀ : E.start ≤ t₀) (ht : E.start ≤ t) :
-    range (E.truncation i).inclusion ⊆
-      (cores.domain i t₀ : Set (cores.model i).Carrier) ∩ cores.domain i t :=
-  subset_inter (E.truncation_range_subset_domain i ht₀) (E.truncation_range_subset_domain i ht)
-
 theorem map_inclusion_mem_collarSet (E : PersistentCuspExterior cores) (i : Fin cores.count)
     {t₀ t : ℝ} (ht₀ : E.start ≤ t₀) (ht : E.start ≤ t) (c : (E.truncation i).core.Carrier) :
     cores.map i t₀ (E.after_cores.trans ht₀) ((E.truncation i).inclusion c) ∈
       collarTransportSet cores i (E.after_cores.trans ht₀) (t := t) :=
-  ⟨_, range_inclusion_subset_domain_both E i ht₀ ht ⟨c, rfl⟩, rfl⟩
+  ⟨_, Set.subset_inter (E.truncation_range_subset_domain i ht₀)
+    (E.truncation_range_subset_domain i ht) ⟨c, rfl⟩, rfl⟩
 
 theorem mfderiv_map_injective (i : Fin cores.count) {t : ℝ} (ht : cores.start ≤ t)
     {x : (cores.model i).Carrier} (hx : x ∈ (cores.domain i t : Set (cores.model i).Carrier)) :
