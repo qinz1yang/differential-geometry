@@ -17,11 +17,9 @@ open Set Function Manifold
 open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold.Attachment
-abbrev RadialCollarOrientation.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev RadialCollarOrientation.S2 := Metric.sphere (0 : RadialCollarOrientation.E3) 1
-abbrev RadialCollarOrientation.Collar (B : ℝ) := RadialCollarOrientation.S2 × Ico (0 : ℝ) B
+abbrev RadialCollarOrientation.Collar (B : ℝ) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) B
 
-def radialCollarOrientationMap (L B : ℝ) (q : RadialCollarOrientation.Collar B) : RadialCollarOrientation.E3 := (L + q.2.val) • q.1.val
+def radialCollarOrientationMap (L B : ℝ) (q : RadialCollarOrientation.Collar B) : (EuclideanSpace ℝ (Fin 3)) := (L + q.2.val) • q.1.val
 
 theorem radialCollarOrientationMap_isSmoothEmbedding {L B : ℝ} (hL : 0 < L) (hB : 0 < B) :
     letI := halfClosedIntervalChartedSpace hB
@@ -39,7 +37,7 @@ theorem radialCollarOrientationMap_mfderiv_bijective {L B : ℝ} (hL : 0 < L) (h
     ((radialCollarOrientationMap_isSmoothEmbedding hL hB).isImmersion.isImmersionAt q) (by simp)
 
 def radialCollarSmoothOrientation {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
-    (o : Orientation ℝ RadialCollarOrientation.E3 (Fin (Module.finrank ℝ RadialCollarOrientation.E3))) :
+    (o : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))))) :
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     SmoothOrientation ProductHalfSpaceBoundary.SphereHalfSpaceModel (RadialCollarOrientation.Collar B) := by
@@ -47,10 +45,10 @@ def radialCollarSmoothOrientation {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
   let := halfClosedInterval_isManifold hB
   exact pullbackSmoothOrientation ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) (radialCollarOrientationMap L B)
     (radialCollarOrientationMap_isSmoothEmbedding hL hB).contMDiff
-    (radialCollarOrientationMap_mfderiv_bijective hL hB) (euclideanSmoothOrientation RadialCollarOrientation.E3 o)
+    (radialCollarOrientationMap_mfderiv_bijective hL hB) (euclideanSmoothOrientation (EuclideanSpace ℝ (Fin 3)) o)
 
 theorem radialCollarSmoothOrientation_neg_apply {L B : ℝ} (hL : 0 < L) (hB : 0 < B)
-    (o : Orientation ℝ RadialCollarOrientation.E3 (Fin (Module.finrank ℝ RadialCollarOrientation.E3))) (q : RadialCollarOrientation.Collar B) :
+    (o : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))))) (q : RadialCollarOrientation.Collar B) :
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     (radialCollarSmoothOrientation hL hB (-o)).val q =
@@ -65,17 +63,17 @@ theorem exists_radialCollarSmoothOrientation {L B : ℝ} (hL : 0 < L) (hB : 0 < 
     letI := halfClosedIntervalChartedSpace hB
     letI := halfClosedInterval_isManifold hB
     ∀ O : SmoothOrientation ProductHalfSpaceBoundary.SphereHalfSpaceModel (RadialCollarOrientation.Collar B),
-      ∃ o : Orientation ℝ RadialCollarOrientation.E3 (Fin (Module.finrank ℝ RadialCollarOrientation.E3)),
-        (o = (Module.finBasis ℝ RadialCollarOrientation.E3).orientation ∨ o = -(Module.finBasis ℝ RadialCollarOrientation.E3).orientation) ∧
+      ∃ o : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
+        (o = (Module.finBasis ℝ (EuclideanSpace ℝ (Fin 3))).orientation ∨ o = -(Module.finBasis ℝ (EuclideanSpace ℝ (Fin 3))).orientation) ∧
         ∀ q : RadialCollarOrientation.Collar B, (radialCollarSmoothOrientation hL hB o).val q = O.val q := by
   let := halfClosedIntervalChartedSpace hB
   let := halfClosedInterval_isManifold hB
   refine fun O => ?_
-  let : ConnectedSpace RadialCollarOrientation.S2 := isConnected_iff_connectedSpace.mp
-    (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) (0 : RadialCollarOrientation.E3) (by norm_num : (0 : ℝ) ≤ 1))
+  let : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := isConnected_iff_connectedSpace.mp
+    (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num) (0 : (EuclideanSpace ℝ (Fin 3))) (by norm_num : (0 : ℝ) ≤ 1))
   let : PreconnectedSpace (Ico (0 : ℝ) B) := Subtype.preconnectedSpace isPreconnected_Ico
-  let o₀ : Orientation ℝ RadialCollarOrientation.E3 (Fin (Module.finrank ℝ RadialCollarOrientation.E3)) := (Module.finBasis ℝ RadialCollarOrientation.E3).orientation
-  let y : RadialCollarOrientation.S2 := Classical.choice (NormedSpace.sphere_nonempty_rclike ℝ (E := RadialCollarOrientation.E3) (r := (1 : ℝ)) zero_le_one)
+  let o₀ : Orientation ℝ (EuclideanSpace ℝ (Fin 3)) (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))) := (Module.finBasis ℝ (EuclideanSpace ℝ (Fin 3))).orientation
+  let y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := Classical.choice (NormedSpace.sphere_nonempty_rclike ℝ (E := (EuclideanSpace ℝ (Fin 3))) (r := (1 : ℝ)) zero_le_one)
   let q₀ : RadialCollarOrientation.Collar B := (y, ⟨0, le_rfl, hB⟩)
   rcases smoothOrientation_eq_or_eq_neg ProductHalfSpaceBoundary.SphereHalfSpaceModel O (radialCollarSmoothOrientation hL hB o₀) q₀ with h | h
   · exact ⟨o₀, Or.inl rfl, fun q => (h q).symm⟩

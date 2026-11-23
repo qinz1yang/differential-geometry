@@ -50,13 +50,11 @@ open DifferentialGeometry.Topology.Manifold DifferentialGeometry.Geometry.Rieman
 
 namespace DifferentialGeometry.Topology.Manifold.Attachment
 
-abbrev RadialEmbedding.E3 := EuclideanSpace ℝ (Fin 3)
 private abbrev E2 := EuclideanSpace ℝ (Fin 2)
 private abbrev E1 := EuclideanSpace ℝ (Fin 1)
-abbrev RadialEmbedding.S2 := Metric.sphere (0 : RadialEmbedding.E3) 1
 private abbrev IC := (𝓡 2).prod 𝓘(ℝ)
-abbrev RadialEmbedding.Retained (B : ℝ) := RadialEmbedding.S2 × Ico (0 : ℝ) B
-def RadialEmbedding.radialBall (L B : ℝ) : Opens RadialEmbedding.E3 :=
+abbrev RadialEmbedding.Retained (B : ℝ) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) B
+def RadialEmbedding.radialBall (L B : ℝ) : Opens (EuclideanSpace ℝ (Fin 3)) :=
   ⟨{x | ‖x‖ < L + B}, isOpen_lt continuous_norm continuous_const⟩
 
 def retainedRadialMap {L B : ℝ} (hL : 0 < L) : RadialEmbedding.Retained B → RadialEmbedding.radialBall L B :=
@@ -67,10 +65,10 @@ def retainedRadialMap {L B : ℝ} (hL : 0 < L) : RadialEmbedding.Retained B → 
     linarith [q.2.property.2]⟩
 
 @[simp] theorem retainedRadialMap_apply {L B : ℝ} (hL : 0 < L) (q : RadialEmbedding.Retained B) :
-    (retainedRadialMap hL q : RadialEmbedding.E3) = (L + q.2.val) • q.1.val := rfl
+    (retainedRadialMap hL q : (EuclideanSpace ℝ (Fin 3))) = (L + q.2.val) • q.1.val := rfl
 
 theorem retainedRadialMap_norm {L B : ℝ} (hL : 0 < L) (q : RadialEmbedding.Retained B) :
-    ‖(retainedRadialMap hL q : RadialEmbedding.E3)‖ = L + q.2.val := by
+    ‖(retainedRadialMap hL q : (EuclideanSpace ℝ (Fin 3)))‖ = L + q.2.val := by
   rw [retainedRadialMap_apply, norm_smul, Real.norm_eq_abs,
     abs_of_pos (add_pos_of_pos_of_nonneg hL q.2.property.1), norm_eq_of_mem_sphere, mul_one]
 
@@ -79,7 +77,7 @@ theorem range_retainedRadialMap {L B : ℝ} (hL : 0 < L) :
   ext x
   constructor
   · rintro ⟨q, rfl⟩
-    change L ≤ ‖(retainedRadialMap hL q : RadialEmbedding.E3)‖
+    change L ≤ ‖(retainedRadialMap hL q : (EuclideanSpace ℝ (Fin 3)))‖
     rw [retainedRadialMap_norm hL q]
     linarith [q.2.property.1]
   · intro hx
@@ -106,30 +104,30 @@ theorem retainedCylinder_boundary_eq {B : ℝ} (hB : 0 < B) :
   change (True ∧ q.2.val = 0) ↔ q.2.val = 0
   exact ⟨fun h => h.2, fun h => ⟨trivial, h⟩⟩
 
-private def modelEquiv : (E2 × ℝ) ≃L[ℝ] RadialEmbedding.E3 :=
+private def modelEquiv : (E2 × ℝ) ≃L[ℝ] (EuclideanSpace ℝ (Fin 3)) :=
   ((ContinuousLinearEquiv.refl ℝ E2).prodCongr
     (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).symm).trans
       (EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := 2) (m := 1)).symm
 
-private def sphereCylinderChart (L : ℝ) (y : RadialEmbedding.S2) :
-    OpenPartialHomeomorph (RadialEmbedding.S2 × ℝ) (E2 × ℝ) :=
+private def sphereCylinderChart (L : ℝ) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
+    OpenPartialHomeomorph ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) (E2 × ℝ) :=
   (chartAt E2 y).prod (Homeomorph.addLeft (-L)).toOpenPartialHomeomorph
 
-private theorem sphereCylinderChart_smooth (L : ℝ) (y : RadialEmbedding.S2) :
+private theorem sphereCylinderChart_smooth (L : ℝ) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     ContMDiffOn IC IC ∞ (sphereCylinderChart L y) (sphereCylinderChart L y).source := by
   exact (contMDiffOn_chart (I := 𝓡 2)).prodMap
     (show ContMDiffOn 𝓘(ℝ) 𝓘(ℝ) ∞ (Homeomorph.addLeft (-L)) univ from
       (by fun_prop : ContDiff ℝ ∞ (fun t : ℝ => -L + t)).contMDiff.contMDiffOn)
 
-private theorem sphereCylinderChart_symm_smooth (L : ℝ) (y : RadialEmbedding.S2) :
+private theorem sphereCylinderChart_symm_smooth (L : ℝ) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     ContMDiffOn IC IC ∞ (sphereCylinderChart L y).symm (sphereCylinderChart L y).target := by
   apply (contMDiffOn_chart_symm (I := 𝓡 2)).prodMap
   simpa [Homeomorph.addLeft] using
     (show ContMDiffOn 𝓘(ℝ) 𝓘(ℝ) ∞ (fun t : ℝ => L + t) univ from
       (by fun_prop : ContDiff ℝ ∞ (fun t : ℝ => L + t)).contMDiff.contMDiffOn)
 
-private def ambientRadialChart (L : ℝ) (y : RadialEmbedding.S2) : OpenPartialHomeomorph RadialEmbedding.E3 RadialEmbedding.E3 :=
-  (euclideanPolarDiffeomorph (E := RadialEmbedding.E3) (n := 2)).symm.toOpenPartialHomeomorph.trans
+private def ambientRadialChart (L : ℝ) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) :=
+  (euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).symm.toOpenPartialHomeomorph.trans
     ((sphereCylinderChart L y).trans modelEquiv.toHomeomorph.toOpenPartialHomeomorph)
 
 private theorem modelEquiv_smooth : ContMDiff IC (𝓡 3) ∞ modelEquiv := by
@@ -142,35 +140,35 @@ private theorem modelEquiv_symm_smooth : ContMDiff (𝓡 3) IC ∞ modelEquiv.sy
   rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
   exact modelEquiv.symm.contDiff.contMDiff
 
-private theorem ambientRadialChart_mem_maximalAtlas (L : ℝ) (y : RadialEmbedding.S2) :
-    ambientRadialChart L y ∈ maximalAtlas (𝓡 3) ∞ RadialEmbedding.E3 := by
+private theorem ambientRadialChart_mem_maximalAtlas (L : ℝ) (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
+    ambientRadialChart L y ∈ maximalAtlas (𝓡 3) ∞ (EuclideanSpace ℝ (Fin 3)) := by
   apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
   · apply (modelEquiv_smooth.contMDiffOn (s := univ)).comp
     · apply (sphereCylinderChart_smooth L y).comp
-      · exact (euclideanPolarDiffeomorph (E := RadialEmbedding.E3) (n := 2)).contMDiffOn_invFun.mono
+      · exact (euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).contMDiffOn_invFun.mono
           (fun _ hx => hx.1)
       · exact fun _ hx => hx.2.1
     · exact fun _ _ => mem_univ _
-  · apply (euclideanPolarDiffeomorph (E := RadialEmbedding.E3) (n := 2)).contMDiffOn_toFun.comp
+  · apply (euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).contMDiffOn_toFun.comp
     · apply (sphereCylinderChart_symm_smooth L y).comp modelEquiv_symm_smooth.contMDiffOn
       exact fun _ hx => hx.1.2
     · exact fun _ hx => hx.2
 
 private theorem polar_symm_retained {L B : ℝ} (hL : 0 < L) (q : RadialEmbedding.Retained B) :
-    (euclideanPolarDiffeomorph (E := RadialEmbedding.E3) (n := 2)).symm
-      (retainedRadialMap hL q : RadialEmbedding.E3) = (q.1, L + q.2.val) := by
-  change (euclideanPolarDiffeomorph (E := RadialEmbedding.E3) (n := 2)).symm
-    (euclideanPolarDiffeomorph (E := RadialEmbedding.E3) (n := 2) (q.1, L + q.2.val)) = _
-  exact (euclideanPolarDiffeomorph (E := RadialEmbedding.E3) (n := 2)).left_inv
+    (euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).symm
+      (retainedRadialMap hL q : (EuclideanSpace ℝ (Fin 3))) = (q.1, L + q.2.val) := by
+  change (euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).symm
+    (euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2) (q.1, L + q.2.val)) = _
+  exact (euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).left_inv
     (add_pos_of_pos_of_nonneg hL q.2.property.1)
 
 private theorem ambientRadialChart_apply {L B : ℝ} (hL : 0 < L)
-    (y : RadialEmbedding.S2) (q : RadialEmbedding.Retained B) :
-    ambientRadialChart L y (retainedRadialMap hL q : RadialEmbedding.E3) =
+    (y : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (q : RadialEmbedding.Retained B) :
+    ambientRadialChart L y (retainedRadialMap hL q : (EuclideanSpace ℝ (Fin 3))) =
       modelEquiv ((chartAt E2 y) q.1, q.2.val) := by
   change modelEquiv (sphereCylinderChart L y
-    ((euclideanPolarDiffeomorph (E := RadialEmbedding.E3) (n := 2)).symm
-      (retainedRadialMap hL q : RadialEmbedding.E3))) = _
+    ((euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).symm
+      (retainedRadialMap hL q : (EuclideanSpace ℝ (Fin 3))))) = _
   rw [polar_symm_retained hL q]
   congr 1
   change ((chartAt E2 y) q.1, -L + (L + q.2.val)) = _
@@ -178,10 +176,10 @@ private theorem ambientRadialChart_apply {L B : ℝ} (hL : 0 < L)
 
 private theorem retained_mem_ambientRadialChart_source {L B : ℝ} (hL : 0 < L)
     (q : RadialEmbedding.Retained B) :
-    (retainedRadialMap hL q : RadialEmbedding.E3) ∈ (ambientRadialChart L q.1).source := by
-  change (retainedRadialMap hL q : RadialEmbedding.E3) ≠ 0 ∧
-    (euclideanPolarDiffeomorph (E := RadialEmbedding.E3) (n := 2)).symm
-      (retainedRadialMap hL q : RadialEmbedding.E3) ∈
+    (retainedRadialMap hL q : (EuclideanSpace ℝ (Fin 3))) ∈ (ambientRadialChart L q.1).source := by
+  change (retainedRadialMap hL q : (EuclideanSpace ℝ (Fin 3))) ≠ 0 ∧
+    (euclideanPolarDiffeomorph (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).symm
+      (retainedRadialMap hL q : (EuclideanSpace ℝ (Fin 3))) ∈
       ((sphereCylinderChart L q.1).trans modelEquiv.toHomeomorph.toOpenPartialHomeomorph).source
   refine ⟨?_, ?_⟩
   · exact euclideanPolarMap_ne_zero (q := (q.1, L + q.2.val))
@@ -189,11 +187,11 @@ private theorem retained_mem_ambientRadialChart_source {L B : ℝ} (hL : 0 < L)
   · rw [polar_symm_retained hL q]
     exact ⟨⟨mem_chart_source E2 q.1, mem_univ _⟩, mem_univ _⟩
 
-private theorem restrictedChart_mem_maximalAtlas (U : Opens RadialEmbedding.E3) (hU : Nonempty U)
-    (e : OpenPartialHomeomorph RadialEmbedding.E3 RadialEmbedding.E3) (he : e ∈ maximalAtlas (𝓡 3) ∞ RadialEmbedding.E3) :
+private theorem restrictedChart_mem_maximalAtlas (U : Opens (EuclideanSpace ℝ (Fin 3))) (hU : Nonempty U)
+    (e : OpenPartialHomeomorph (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3))) (he : e ∈ maximalAtlas (𝓡 3) ∞ (EuclideanSpace ℝ (Fin 3))) :
     e.subtypeRestr hU ∈ maximalAtlas (𝓡 3) ∞ U := by
   apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
-  · change ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e ∘ (Subtype.val : U → RadialEmbedding.E3))
+  · change ContMDiffOn (𝓡 3) (𝓡 3) ∞ (e ∘ (Subtype.val : U → (EuclideanSpace ℝ (Fin 3))))
       (e.subtypeRestr hU).source
     exact (contMDiffOn_of_mem_maximalAtlas he).comp
       (contMDiff_subtype_val (U := U)).contMDiffOn
@@ -205,7 +203,7 @@ private theorem restrictedChart_mem_maximalAtlas (U : Opens RadialEmbedding.E3) 
       (e.subtypeRestr_target_subset hU)).congr
       (fun w hw => e.subtypeRestr_symm_apply hU hw) z hz
 
-private def normalEquiv : ((E2 × E1) × Unit) ≃L[ℝ] RadialEmbedding.E3 :=
+private def normalEquiv : ((E2 × E1) × Unit) ≃L[ℝ] (EuclideanSpace ℝ (Fin 3)) :=
   (ContinuousLinearEquiv.prodUnique ℝ (E2 × E1) Unit).trans
     (EuclideanSpace.finAddEquivProd (𝕜 := ℝ) (n := 2) (m := 1)).symm
 
@@ -242,7 +240,7 @@ theorem isSmoothEmbedding_retainedRadialMap {L B : ℝ} (hL : 0 < L) (hB : 0 < B
         fin_cases i
         change (extChartAt (𝓡∂ 1) q.2 p.2) 0 = p.2.val
         simpa using halfClosedInterval_extChartAt_apply hB q.2 p.2
-    change ambientRadialChart L q.1 (retainedRadialMap hL p : RadialEmbedding.E3) = normalEquiv (z, 0)
+    change ambientRadialChart L q.1 (retainedRadialMap hL p : (EuclideanSpace ℝ (Fin 3))) = normalEquiv (z, 0)
     rw [ambientRadialChart_apply hL q.1 p]
     have hzcoords : z =
         ((chartAt E2 q.1) p.1, (PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 => ℝ)).symm p.2.val) :=
