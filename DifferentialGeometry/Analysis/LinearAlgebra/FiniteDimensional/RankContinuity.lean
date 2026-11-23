@@ -49,13 +49,6 @@ theorem finrank_range_le_of_ker_le
     rw [← h1, Nat.add_sub_cancel]
   rwa [h6, h7] at h5
 
-theorem finrank_range_le_of_range_le
-    {V W : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
-    [AddCommGroup W] [Module ℝ W]
-    {A B : V →ₗ[ℝ] W} (h : A.range ≤ B.range) :
-    Module.finrank ℝ A.range ≤ Module.finrank ℝ B.range :=
-  Submodule.finrank_mono h
-
 theorem finrank_range_eq_of_continuousWithinAt_of_forall_lt_eq_of_ker_le
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup W] [NormedSpace ℝ W]
@@ -78,7 +71,7 @@ theorem finrank_range_eq_of_continuousWithinAt_of_forall_lt_eq_of_range_le
     Module.finrank ℝ (LinearMap.range (A 0 : V →ₗ[ℝ] W)) = q := by
   refine le_antisymm (finrank_range_le_of_continuousWithinAt A hA fun t ht => (hq t ht).le) ?_
   rw [← hq (-1) (by norm_num)]
-  exact finrank_range_le_of_range_le (hnest (-1) (by norm_num))
+  exact Submodule.finrank_mono (hnest (-1) (by norm_num))
 
 theorem finrank_range_le_of_continuousWithinAt_of_forall_lt_eq
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
