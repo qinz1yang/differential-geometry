@@ -24586,7 +24586,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskContactControl
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutMatching
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskDerivedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskFillingForeignSupport
