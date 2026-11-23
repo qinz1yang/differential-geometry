@@ -28496,7 +28496,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereSu
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 public import DifferentialGeometry.Topology.ThreeManifold.Homology
 public import DifferentialGeometry.Topology.ThreeManifold.HomologyFrontier
-public import DifferentialGeometry.Topology.ThreeManifold.HomologyLocalization
 public import DifferentialGeometry.Topology.ThreeManifold.L1NecksCollarApplications
 public import DifferentialGeometry.Topology.ThreeManifold.L1NecksMasterApplications
 public import DifferentialGeometry.Topology.ThreeManifold.LensCover
@@ -28505,7 +28504,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationL
 public import DifferentialGeometry.Topology.ThreeManifold.LocalClassRealizationTransport
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationClassDegreeReduction
-public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationClassGeneratorFrontier
 public import DifferentialGeometry.Topology.ThreeManifold.LocalOrientationNaturality
 public import DifferentialGeometry.Topology.ThreeManifold.LoopClass
 public import DifferentialGeometry.Topology.ThreeManifold.MarkedBallRealization
