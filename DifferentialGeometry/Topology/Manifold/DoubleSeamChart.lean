@@ -85,22 +85,10 @@ theorem mfderiv_fst_self (w : ℝ × F) :
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   exact mfderiv_fst
 
-@[simp]
-theorem mfderiv_snd_self (w : ℝ × F) :
-    mfderiv 𝓘(ℝ, ℝ × F) 𝓘(ℝ, F) (Prod.snd : ℝ × F → F) w =
-      ContinuousLinearMap.snd ℝ ℝ F := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-  exact mfderiv_snd
-
 theorem mdifferentiableAt_fst_self (w : ℝ × F) :
     MDifferentiableAt 𝓘(ℝ, ℝ × F) 𝓘(ℝ, ℝ) (Prod.fst : ℝ × F → ℝ) w := by
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   exact mdifferentiableAt_fst
-
-theorem mdifferentiableAt_snd_self (w : ℝ × F) :
-    MDifferentiableAt 𝓘(ℝ, ℝ × F) 𝓘(ℝ, F) (Prod.snd : ℝ × F → F) w := by
-  rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-  exact mdifferentiableAt_snd
 
 omit [NormedSpace ℝ F] in
 theorem frontier_prod_halfspace_self :
