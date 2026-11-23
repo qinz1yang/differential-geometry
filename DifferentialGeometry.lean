@@ -45,7 +45,6 @@ public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.EnergyDistance
 public import DifferentialGeometry.Analysis.Calculus.AdapterTrunc
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
-public import DifferentialGeometry.Analysis.Calculus.AdjustmentProjections
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepBound
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 public import DifferentialGeometry.Analysis.Calculus.AffineComposition
