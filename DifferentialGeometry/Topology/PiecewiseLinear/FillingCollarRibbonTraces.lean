@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCornerCollarExteriorModel
 public import DifferentialGeometry.Topology.Compactness.ImageConvergence
-public import Mathlib.Algebra.Group.Pointwise.Set.Scalar
 
 @[expose] public section
 
