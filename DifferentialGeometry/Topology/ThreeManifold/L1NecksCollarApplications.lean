@@ -27,7 +27,7 @@ theorem ballSideCollar_isLocalDiffeomorphOn {W : CompactCarrier.{u}}
     IsLocalDiffeomorphOn 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model ∞ (Bh ∘ G)
       (collarDomain η) := by
   intro q
-  exact (isLocalDiffeomorphAt_of_contDiffOn_of_bijective (isOpen_collarDomain η) q.2 hG
+  exact (isLocalDiffeomorphAt_of_contDiffOn_of_bijective ((isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const)) q.2 hG
     (hGd q q.2)).comp W.model W.Carrier (Bh.isLocalDiffeomorphAt (𝓡 3) W.model ∞ (hGsrc q q.2))
 
 theorem exists_ballSideCollar_isLocalDiffeomorphOn {W : CompactCarrier.{u}} (H : EdgeHandle W)

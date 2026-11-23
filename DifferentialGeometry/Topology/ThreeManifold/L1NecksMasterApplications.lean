@@ -24,10 +24,6 @@ local instance ballChartsClosedCell3NeckFamily : ChartedSpace (EuclideanHalfSpac
 local instance diskChartsClosedCell2NeckFamily : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-theorem isOpen_masterDomain (η Y : ℝ) : IsOpen (masterDomain η Y) :=
-  (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
-    ((isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const))
-
 theorem zero_mem_masterDomain {η Y : ℝ} (hη : 0 < η) (hY : 0 < Y) :
     (0 : EuclideanSpace ℝ (Fin 2) × ℝ) ∈ masterDomain η Y := by
   refine ⟨?_, ?_, hY⟩
@@ -78,7 +74,7 @@ theorem BallHandleCycle.exists_masterPartialDiffeomorph {W : CompactCarrier.{u}}
     hσ1 heq hP hP1 hPpos hPmono hPρ hf hfd hfid hfb Bh hBhsrc hBhball hη G hG hGsrc hGd hGH hGχ
     hGball hO hslice hY hYa
   obtain ⟨Φ, hsrc, -, hfun⟩ := hLD.exists_partialDiffeomorph_of_injOn
-    (isOpen_masterDomain η' Y) ⟨0, zero_mem_masterDomain hη' (by linarith)⟩ hinj
+    (((isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter ((isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)))) ⟨0, zero_mem_masterDomain hη' (by linarith)⟩ hinj
   have hΦ : ∀ q, Φ q = masterMap (C.rimChart k b) (C.handle k) b Bh G A P σ f q := fun q =>
     congrFun hfun q
   refine ⟨η', hη', hη'η, Φ, hsrc, hΦ, fun q hq => ?_⟩

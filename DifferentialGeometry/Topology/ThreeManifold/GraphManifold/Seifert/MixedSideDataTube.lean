@@ -336,7 +336,7 @@ theorem exists_partialDiffeomorph_shellMap (t : Bool) :
     ∃ F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞,
       F.toPartialEquiv.source = shellSet ∧ ∀ x, F x = σ.shellMap h SD hlin t x := by
   obtain ⟨F, hs, -, hf⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
-    (fun x => σ.isLocalDiffeomorphAt_shellMap h SD hlin t x.2) isOpen_shellSet
+    (fun x => σ.isLocalDiffeomorphAt_shellMap h SD hlin t x.2) ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const))
     ⟨(EuclideanSpace.single 0 1 : E3), by simp [shellSet]; norm_num⟩ (σ.shellMap_injOn h SD hlin t)
   exact ⟨F, hs, fun x => congrFun hf x⟩
 

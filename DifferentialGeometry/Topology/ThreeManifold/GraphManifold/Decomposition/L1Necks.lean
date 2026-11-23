@@ -141,10 +141,6 @@ private theorem neckRounding_compress_nonpos_iff {f g : ℝ → ℝ} (hf : Stric
 def collarDomain (η : ℝ) : Set (EuclideanSpace ℝ (Fin 2) × ℝ) :=
   {q | ‖q.1‖ < 15 / 16 ∧ |q.2| < η}
 
-theorem isOpen_collarDomain (η : ℝ) : IsOpen (collarDomain η) :=
-  (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
-    (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const)
-
 theorem mem_collarDomain {η : ℝ} {q : EuclideanSpace ℝ (Fin 2) × ℝ} :
     q ∈ collarDomain η ↔ ‖q.1‖ < 15 / 16 ∧ |q.2| < η :=
   Iff.rfl
@@ -817,7 +813,7 @@ private theorem isLocalDiffeomorphAt_ballForm_master {W : CompactCarrier.{u}}
     (hGd : ∀ q ∈ collarDomain η, Bijective (fderiv ℝ G q)) {q : EuclideanSpace ℝ (Fin 2) × ℝ}
     (hq : q ∈ collarDomain η) :
     IsLocalDiffeomorphAt 𝓘(ℝ, EuclideanSpace ℝ (Fin 2) × ℝ) W.model ∞ (Bh ∘ G) q :=
-  (isLocalDiffeomorphAt_of_contDiffOn_of_bijective (isOpen_collarDomain η) hq hG
+  (isLocalDiffeomorphAt_of_contDiffOn_of_bijective ((isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const)) hq hG
     (hGd q hq)).comp _ _ (Bh.isLocalDiffeomorphAt _ _ _ (hGsrc q hq))
 
 private theorem endCoord_injective_master (b : Bool) : Injective (endCoord b) := by
@@ -1029,7 +1025,7 @@ private theorem BallHandleCycle.isLocalDiffeomorphAt_masterMap {W : CompactCarri
         ⟨by linarith, abs_lt.mpr ⟨hqη, by linarith [not_lt.mp hs]⟩⟩
       refine DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq ?_
         (isLocalDiffeomorphAt_ballForm_master Bh hG hGsrc hGd hq)
-      filter_upwards [((isOpen_collarDomain η).inter
+      filter_upwards [(((isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter (isOpen_lt (continuous_abs.comp continuous_snd) continuous_const)).inter
         (isOpen_lt continuous_snd continuous_const)).mem_nhds ⟨hq, hqa⟩] with q' hq'
       exact C.masterMap_eq_ballForm k b A hσ hσ0 hσd hσ1 hP hP1 hPpos hPmono hfid Bh G hGH hGχ
         hq'.1 hq'.2

@@ -170,12 +170,6 @@ theorem isOpen_preimage_f (i : Fin 3) {S : Set ℂ} (hS : IsOpen S) :
     D.contDiffOn_f.continuousOn.mono (D.V_subset_U i)
   exact hc.isOpen_inter_preimage (D.isOpen_V i) hS
 
-theorem isOpen_disjWedge {g : ℂ → ℂ} (hg : Continuous g) (r a : ℝ) (ha : a ≤ Real.pi)
-    {g' : ℂ → ℂ} (hg' : Continuous g') :
-    IsOpen {z | r < ‖g z‖ ∨ g' z ∈ wedgeSet a} :=
-  (isOpen_lt continuous_const (continuous_norm.comp hg)).union
-    ((isOpen_wedgeSet ha).preimage hg')
-
 omit D in
 variable (σ) in
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_interiorSet :
@@ -203,10 +197,9 @@ theorem isOpen_patchZero : IsOpen (patchZero D) := by
     isOpen_lt continuous_const ((σ.continuous_wallSide i).comp (σ.continuous_refl 0))
   have hd2 : IsOpen {z : ℂ | radTwo D < ‖σ.rotTwo z‖ ∨
       exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} :=
-    isOpen_disjWedge (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)) _ _ (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le)
-      (continuous_const.mul (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)))
+    ((isOpen_lt continuous_const (continuous_norm.comp (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le)).preimage (continuous_const.mul (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)))))
   have hd3 : IsOpen {z : ℂ | radThree D < ‖id z‖ ∨ id z ∈ wedgeSet (σ.θ₃ / 2)} :=
-    isOpen_disjWedge continuous_id _ _ (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le) continuous_id
+    ((isOpen_lt continuous_const (continuous_norm.comp (continuous_id))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le)).preimage (continuous_id)))
   have e : patchZero D = {z | z ∈ D.V 0 ∧ D.f z ∈ {u : ℂ | u.re < -(3 / 2)}} ∩
       {z | kap D < σ.wallSide 1 z} ∩ {z | kap D < σ.wallSide 2 z} ∩
       {z | kap D < σ.wallSide 1 (σ.refl 0 z)} ∩ {z | kap D < σ.wallSide 2 (σ.refl 0 z)} ∩
@@ -227,12 +220,10 @@ theorem isOpen_patchOne : IsOpen (patchOne D) := by
   have hwr : ∀ i : Fin 3, IsOpen {z : ℂ | kap D < σ.wallSide i (σ.refl 1 z)} := fun i =>
     isOpen_lt continuous_const ((σ.continuous_wallSide i).comp (σ.continuous_refl 1))
   have hd1 : IsOpen {z : ℂ | radOne D < ‖σ.rotOne z‖ ∨ σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} :=
-    isOpen_disjWedge σ.continuous_rotOne _ _ (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le)
-      σ.continuous_rotOne
+    ((isOpen_lt continuous_const (continuous_norm.comp (σ.continuous_rotOne))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le)).preimage (σ.continuous_rotOne)))
   have hd3 : IsOpen {z : ℂ | radThree D < ‖id z‖ ∨
       exp (-((σ.θ₃ : ℂ) * I)) * z ∈ wedgeSet (σ.θ₃ / 2)} :=
-    isOpen_disjWedge continuous_id _ _ (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le)
-      (continuous_const.mul continuous_id)
+    ((isOpen_lt continuous_const (continuous_norm.comp (continuous_id))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₃_pos σ.θ₃_le)).preimage (continuous_const.mul continuous_id)))
   have e : patchOne D = {z | z ∈ D.V 1 ∧ D.f z ∈ {u : ℂ | 3 / 2 < u.re}} ∩
       {z | kap D < σ.wallSide 0 z} ∩ {z | kap D < σ.wallSide 2 z} ∩
       {z | kap D < σ.wallSide 0 (σ.refl 1 z)} ∩ {z | kap D < σ.wallSide 2 (σ.refl 1 z)} ∩
@@ -255,11 +246,9 @@ theorem isOpen_patchTwo : IsOpen (patchTwo D) := by
     isOpen_lt continuous_const ((σ.continuous_wallSide i).comp (σ.continuous_refl 2))
   have hd1 : IsOpen {z : ℂ | radOne D < ‖σ.rotOne z‖ ∨
       exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z ∈ wedgeSet (σ.θ₁ / 2)} :=
-    isOpen_disjWedge σ.continuous_rotOne _ _ (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le)
-      (continuous_const.mul σ.continuous_rotOne)
+    ((isOpen_lt continuous_const (continuous_norm.comp (σ.continuous_rotOne))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₁_pos σ.θ₁_le)).preimage (continuous_const.mul σ.continuous_rotOne)))
   have hd2 : IsOpen {z : ℂ | radTwo D < ‖σ.rotTwo z‖ ∨ σ.rotTwo z ∈ wedgeSet (σ.θ₂ / 2)} :=
-    isOpen_disjWedge (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)) _ _ (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le)
-      (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ))
+    ((isOpen_lt continuous_const (continuous_norm.comp (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ)))).union ((isOpen_wedgeSet (DifferentialGeometry.Analysis.Real.div_two_le_pi_of_le_pi_div_two _ σ.θ₂_pos σ.θ₂_le)).preimage (Geometry.Euclidean.EuclidShape.continuous_rotTwo (σ := σ))))
   have e : patchTwo D = {z | z ∈ D.V 2 ∧ D.f z ∈
       {u : ℂ | -(3 / 2) < u.re ∧ u.re < 3 / 2 ∧ normSq u < 25 / 4}} ∩
       {z | kap D < σ.wallSide 0 z} ∩ {z | kap D < σ.wallSide 1 z} ∩

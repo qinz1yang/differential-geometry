@@ -345,7 +345,7 @@ theorem exists_boundedPlugSideShellPD (t : Bool) :
     ∃ F : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E3) E3 E3 ∞,
       F.toPartialEquiv.source = shellSet ∧ ∀ x, F x = E.boundedPlugSideShellMap h hlin t x := by
   obtain ⟨F, hs, -, hf⟩ := IsLocalDiffeomorphOn.exists_partialDiffeomorph_of_injOn
-    (fun x => E.boundedPlugSideShellMap_local h hlin t x.2) isOpen_shellSet
+    (fun x => E.boundedPlugSideShellMap_local h hlin t x.2) ((isOpen_lt continuous_const continuous_norm).inter (isOpen_lt continuous_norm continuous_const))
     ⟨(EuclideanSpace.single 0 1 : E3), by simp [shellSet]; norm_num⟩
         (E.boundedPlugSideShellMap_injOn h hlin t)
   exact ⟨F, hs, fun x => congrFun hf x⟩

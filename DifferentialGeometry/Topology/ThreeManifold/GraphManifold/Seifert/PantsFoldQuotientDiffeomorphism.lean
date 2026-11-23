@@ -244,12 +244,6 @@ theorem exists_bridgeSigma_lt {s : ℝ} (hs : 1 / 2 < s) :
     nlinarith
   linarith
 
-theorem isOpen_triangleInterior : IsOpen triangleInterior :=
-  (isOpen_lt continuous_const Complex.continuous_im).inter
-    ((isOpen_lt continuous_const Complex.continuous_re).inter
-      ((isOpen_lt Complex.continuous_re continuous_const).inter
-        (isOpen_lt continuous_const continuous_wallTwo)))
-
 theorem im_eq_zero_of_boundary {F : ℂ → ℂ}
     (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Geometry.Hyperbolic.wall i ⊆ V ∧
       ∀ z ∈ V, F ((Geometry.Hyperbolic.wallReflection i • z : ℍ) : ℂ) = conj (F z))
@@ -416,7 +410,7 @@ theorem fold_surjOn {F : ℂ → ℂ} (hF1 : ∀ z, 1 / 10 ≤ ‖z - foldCenter
   · have hopen : IsOpen (F '' triangleInterior) := by
       rw [isOpen_iff_mem_nhds]
       rintro _ ⟨z, hz, rfl⟩
-      exact DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero (isOpen_triangleInterior.mem_nhds hz) (hF2 z hz.1)
+      exact DifferentialGeometry.Analysis.image_mem_nhds_of_det_fderiv_ne_zero ((((isOpen_lt continuous_const Complex.continuous_im).inter ((isOpen_lt continuous_const Complex.continuous_re).inter ((isOpen_lt Complex.continuous_re continuous_const).inter (isOpen_lt continuous_const continuous_wallTwo)))).mem_nhds hz)) (hF2 z hz.1)
         (hF3 z hz.1)
     have hz₁ : ((1 / 4 : ℝ) + (1 : ℂ) * Complex.I) ∈ triangleInterior := by
       refine ⟨by simp, by simp, by simp; norm_num, ?_⟩

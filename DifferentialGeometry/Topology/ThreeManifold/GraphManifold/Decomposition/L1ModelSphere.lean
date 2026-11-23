@@ -57,10 +57,6 @@ theorem modelSphere_eq_iff {len : ℕ} (hlen : 0 < len) {p p' : ModelSpace} (hp 
 def modelSlab (len : ℕ) (a : ℝ) : Set ModelSpace :=
   {p | ‖p.1‖ < 13 / 10 ∧ a < p.2 ∧ p.2 < a + 4 * len}
 
-theorem isOpen_modelSlab (len : ℕ) (a : ℝ) : IsOpen (modelSlab len a) :=
-  (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter
-    ((isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const))
-
 def modelSlabAngle (len : ℕ) (a : ℝ) : ℝ := modelAngleScale len * (a + 2 * len)
 
 def modelSlabInv (len : ℕ) (a : ℝ) (q : SphereCarrier.{u}) : ModelSpace :=
@@ -71,11 +67,6 @@ def modelSlabInv (len : ℕ) (a : ℝ) (q : SphereCarrier.{u}) : ModelSpace :=
 def modelSlabTarget (len : ℕ) (a : ℝ) : Set SphereCarrier.{u} :=
   {q | Real.sqrt 2 * ‖sphereFirst q‖ < 13 / 10 ∧
     sphereSecond q * (Circle.exp (-modelSlabAngle len a) : ℂ) ∈ slitPlane}
-
-theorem isOpen_modelSlabTarget (len : ℕ) (a : ℝ) : IsOpen (modelSlabTarget.{u} len a) :=
-  (isOpen_lt (continuous_const.mul (continuous_norm.comp contMDiff_sphereFirst.continuous))
-    continuous_const).inter
-    (isOpen_slitPlane.preimage (contMDiff_sphereSecond.continuous.mul continuous_const))
 
 theorem norm_sq_lt_two_of_mem_modelSlab {len : ℕ} {a : ℝ} {p : ModelSpace}
     (hp : p ∈ modelSlab len a) : ‖p.1‖ ^ 2 < 2 := by
@@ -213,10 +204,10 @@ def modelSphereChart {len : ℕ} (hlen : 0 < len) (a : ℝ) :
         mul_comm (Circle.exp (modelSlabAngle len a) : ℂ), ← mul_assoc,
         norm_mul_exp_arg_mul_I, hz, mul_assoc, ← Circle.coe_mul, ← Circle.exp_add,
         neg_add_cancel, Circle.exp_zero, Circle.coe_one, mul_one]
-  open_source := isOpen_modelSlab len a
-  open_target := isOpen_modelSlabTarget.{u} len a
+  open_source := ((isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter ((isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)))
+  open_target := ((isOpen_lt (continuous_const.mul (continuous_norm.comp contMDiff_sphereFirst.continuous)) continuous_const).inter (isOpen_slitPlane.preimage (contMDiff_sphereSecond.continuous.mul continuous_const)))
   contMDiffOn_toFun := by
-    refine contMDiffOn_of_sphereFirst_sphereSecond (isOpen_modelSlab len a) ?_ ?_
+    refine contMDiffOn_of_sphereFirst_sphereSecond (((isOpen_lt (continuous_norm.comp continuous_fst) continuous_const).inter ((isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)))) ?_ ?_
     · have h : ContMDiffOn 𝓘(ℝ, ModelSpace) 𝓘(ℝ, ℂ) ∞ (fun p : ModelSpace => modelFirst p.1)
           (modelSlab len a) :=
         ((((Real.sqrt 2)⁻¹ • (modelPlaneComplex.toContinuousLinearEquiv :

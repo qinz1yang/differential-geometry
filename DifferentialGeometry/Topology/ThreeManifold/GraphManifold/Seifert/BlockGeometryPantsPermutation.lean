@@ -193,10 +193,6 @@ theorem pantsDiskMotion_one_norm (z : ℂ) :
 
 def pantsPermutationAnnulus : Set ℂ := {z | ‖z‖ < 3 ∧ 1 / 2 < ‖z - 3 / 2‖}
 
-theorem isOpen_pantsPermutationAnnulus : IsOpen pantsPermutationAnnulus :=
-  (isOpen_lt continuous_norm continuous_const).inter
-    (isOpen_lt continuous_const (continuous_norm.comp (continuous_id.sub continuous_const)))
-
 theorem pantsDiskMotion_bounds (t : ℝ) :
     |pantsDiskMotionCenter t| ≤ 3 / 2 ∧
       pantsDiskMotionScale t * (15 / 184) ≤ 1 / 2 ∧
@@ -270,7 +266,7 @@ theorem exists_pantsDiskRestoration :
       pantsDiskMotion contDiff_pantsDiskMotion contDiff_pantsDiskMotion_symm
       (0 : ℂ →L[ℝ] ℂ) (fun t z => rfl) (A := ∅)
       (fun t z hz => hz.elim) (a := 0) (b := 1)
-      (isCompact_closedBall (153 / 184 : ℂ) (15 / 184)) isOpen_pantsPermutationAnnulus
+      (isCompact_closedBall (153 / 184 : ℂ) (15 / 184)) ((isOpen_lt continuous_norm continuous_const).inter (isOpen_lt continuous_const (continuous_norm.comp (continuous_id.sub continuous_const))))
       (fun t ht z hz => pantsDiskMotion_trace t z hz)
   have hagree : EqOn (Φ 1) (pantsDiskMotion 1)
       (closedBall (153 / 184 : ℂ) (15 / 184)) := by
