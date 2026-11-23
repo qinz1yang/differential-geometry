@@ -395,6 +395,52 @@ theorem positiveTube_subset_tubeTop (a : T.Index) : T.positiveTube a ⊆ T.tubeT
 theorem negativeTube_subset_tubeBot (a : T.Index) : T.negativeTube a ⊆ T.tubeBot a :=
   image_mono (by intro z hz; exact le_of_lt (show z.2.1 < 0 from hz))
 
+theorem isConnected_positiveTube (a : T.Index) : IsConnected (T.positiveTube a) := by
+  let f : Sphere 2 × Ioc (0 : ℝ) 2 → M := fun z =>
+    T.tube a (z.1, ⟨z.2.1, by
+      exact ⟨by linarith [z.2.2.1], z.2.2.2⟩⟩)
+  have hi : ConnectedSpace (Ioc (0 : ℝ) 2) :=
+    isConnected_iff_connectedSpace.mp (isConnected_Ioc (by norm_num))
+  have hs : ConnectedSpace (Sphere 2) :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))
+  have hf : Continuous f := by
+    apply (T.tube a).continuous.comp
+    exact continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+  have hrange : Set.range f = T.positiveTube a := by
+    ext x
+    constructor
+    · rintro ⟨z, rfl⟩
+      exact ⟨_, z.2.2.1, rfl⟩
+    · rintro ⟨z, hz, rfl⟩
+      exact ⟨(z.1, ⟨z.2.1, hz, z.2.2.2⟩), rfl⟩
+  rw [← hrange]
+  exact isConnected_range hf
+
+theorem isConnected_negativeTube (a : T.Index) : IsConnected (T.negativeTube a) := by
+  let f : Sphere 2 × Ico (-2 : ℝ) 0 → M := fun z =>
+    T.tube a (z.1, ⟨z.2.1, by
+      exact ⟨z.2.2.1, by linarith [z.2.2.2]⟩⟩)
+  have hi : ConnectedSpace (Ico (-2 : ℝ) 0) :=
+    isConnected_iff_connectedSpace.mp (isConnected_Ico (by norm_num))
+  have hs : ConnectedSpace (Sphere 2) :=
+    isConnected_iff_connectedSpace.mp
+      (isConnected_sphere (Module.one_lt_rank_of_one_lt_finrank (by simp))
+        (0 : EuclideanSpace ℝ (Fin 3)) (by norm_num : (0 : ℝ) ≤ 1))
+  have hf : Continuous f := by
+    apply (T.tube a).continuous.comp
+    exact continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+  have hrange : Set.range f = T.negativeTube a := by
+    ext x
+    constructor
+    · rintro ⟨z, rfl⟩
+      exact ⟨_, z.2.2.2, rfl⟩
+    · rintro ⟨z, hz, rfl⟩
+      exact ⟨(z.1, ⟨z.2.1, z.2.2.1, hz⟩), rfl⟩
+  rw [← hrange]
+  exact isConnected_range hf
+
 theorem tubeCoord_snd_ne_zero {a : T.Index} {x : M} (hx : x ∈ T.puncturedCore)
     (ha : x ∈ range (T.tube a)) : (T.tubeCoord a x ha).2.1 ≠ 0 := fun h =>
   (T.mem_puncturedCore_iff x).mp hx a ((T.mem_middleSphere_iff a x).mpr ⟨ha, h⟩)

@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreComponent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PuncturedCoreCutSystems
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemDeformationRetract
 public import DifferentialGeometry.Topology.VanKampen.TwoSidedCollarSimplyConnected
 
 @[expose] public section
@@ -146,59 +147,6 @@ theorem puncturedCore_eq_compl_iUnion_middleSphereCollar_zero_range :
   rfl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.TubeSystem
-
-end
-
-noncomputable section
-
-open Set
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology
-namespace TubeSystem
-variable {M : Type*} [TopologicalSpace M] (T : TubeSystem M)
-
-theorem isConnected_positiveTube (a : T.Index) : IsConnected (T.positiveTube a) := by
-  let f : Sphere 2 × Ioc (0 : ℝ) 2 → M := fun z =>
-    T.tube a (z.1, ⟨z.2.1, by
-      exact ⟨by linarith [z.2.2.1], z.2.2.2⟩⟩)
-  have hi : ConnectedSpace (Ioc (0 : ℝ) 2) :=
-    isConnected_iff_connectedSpace.mp (isConnected_Ioc (by norm_num))
-  have hs : ConnectedSpace (Sphere 2) := inferInstanceAs
-    (ConnectedSpace DifferentialGeometry.Topology.SphereTwo)
-  have hf : Continuous f := by
-    apply (T.tube a).continuous.comp
-    exact continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
-  have hrange : Set.range f = T.positiveTube a := by
-    ext x
-    constructor
-    · rintro ⟨z, rfl⟩
-      exact ⟨_, z.2.2.1, rfl⟩
-    · rintro ⟨z, hz, rfl⟩
-      exact ⟨(z.1, ⟨z.2.1, hz, z.2.2.2⟩), rfl⟩
-  rw [← hrange]
-  exact isConnected_range hf
-
-theorem isConnected_negativeTube (a : T.Index) : IsConnected (T.negativeTube a) := by
-  let f : Sphere 2 × Ico (-2 : ℝ) 0 → M := fun z =>
-    T.tube a (z.1, ⟨z.2.1, by
-      exact ⟨z.2.2.1, by linarith [z.2.2.2]⟩⟩)
-  have hi : ConnectedSpace (Ico (-2 : ℝ) 0) :=
-    isConnected_iff_connectedSpace.mp (isConnected_Ico (by norm_num))
-  have hs : ConnectedSpace (Sphere 2) := inferInstanceAs
-    (ConnectedSpace DifferentialGeometry.Topology.SphereTwo)
-  have hf : Continuous f := by
-    apply (T.tube a).continuous.comp
-    exact continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
-  have hrange : Set.range f = T.negativeTube a := by
-    ext x
-    constructor
-    · rintro ⟨z, rfl⟩
-      exact ⟨_, z.2.2.2, rfl⟩
-    · rintro ⟨z, hz, rfl⟩
-      exact ⟨(z.1, ⟨z.2.1, z.2.2.1, hz⟩), rfl⟩
-  rw [← hrange]
-  exact isConnected_range hf
-end TubeSystem
-end DifferentialGeometry.RicciFlow.Surgery.Topology
 
 end
 
