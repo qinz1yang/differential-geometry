@@ -8197,7 +8197,6 @@ public import DifferentialGeometry.Geometry.Comparison.GlobalPolynomialCovering
 public import DifferentialGeometry.Geometry.Comparison.GlobalSphericalDirections
 public import DifferentialGeometry.Geometry.Comparison.GoodAnnulusConeScaleRiemannianApplications
 public import DifferentialGeometry.Geometry.Comparison.GradientLipschitz
-public import DifferentialGeometry.Geometry.Comparison.GreatestTangentRank
 public import DifferentialGeometry.Geometry.Comparison.Hadamard.CoveringMap
 public import DifferentialGeometry.Geometry.Comparison.Hadamard.GeodesicLoop
 public import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
