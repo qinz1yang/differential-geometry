@@ -8396,7 +8396,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicCompa
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngleKernel
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureCoshSupport
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureDistanceSupport
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureHinge
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerCurvatureShortening
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LowerSupportConvexity
