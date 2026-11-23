@@ -1520,7 +1520,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFCh
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.PolymorphicRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.ChartHm
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.ChartHmJump
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2Regularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.CommutatorRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
