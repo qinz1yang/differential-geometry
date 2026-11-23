@@ -3317,21 +3317,6 @@ private def tensorCoordinateNormSq
   ∑ I0 : Fin s → Idx, ∑ J0 : Fin s → Idx,
     (∏ a : Fin s, gInv q (I0 a) (J0 a)) * A q I0 * A q J0
 
-private theorem tensorCoordinateNormSq_continuous
-    {Idx : Type*} [Fintype Idx] {P : Type*} [TopologicalSpace P]
-    {s : Nat}
-    (gInv : P → Idx → Idx → Real)
-    (A : P → (Fin s → Idx) → Real)
-    (hgInv : ∀ i j, Continuous (fun q => gInv q i j))
-    (hA : ∀ slots, Continuous (fun q => A q slots)) :
-    Continuous (tensorCoordinateNormSq gInv A) := by
-  apply continuous_finsetSum
-  intro I0 _
-  apply continuous_finsetSum
-  intro J0 _
-  exact ((continuous_finsetProd Finset.univ fun a _ =>
-    hgInv (I0 a) (J0 a)).mul (hA I0)).mul (hA J0)
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem metricFamilyNormSq_sections_continuous
     [I.Boundaryless]
@@ -3391,10 +3376,17 @@ private theorem metricFamilyNormSq_sections_continuous
     let Acomp : Q → (Fin s → Fin (Module.finrank Real E)) → Real :=
       fun q slots => A q.1
         (fun a => chartBasisVecFiber (I := I) alpha (slots a) (bQ q))
-    have hsum : Continuous (tensorCoordinateNormSq gInv Acomp) :=
-      tensorCoordinateNormSq_continuous gInv Acomp
-        (fun i j => by simpa only [gInv] using hinv i j)
-        (fun slots => by simpa only [Acomp] using hcomp slots)
+    let hgInv : ∀ i j, Continuous (fun q => gInv q i j) :=
+      fun i j => by simpa only [gInv] using hinv i j
+    let hA : ∀ slots, Continuous (fun q => Acomp q slots) :=
+      fun slots => by simpa only [Acomp] using hcomp slots
+    have hsum : Continuous (tensorCoordinateNormSq gInv Acomp) := by
+      apply continuous_finsetSum
+      intro I0 _
+      apply continuous_finsetSum
+      intro J0 _
+      exact ((continuous_finsetProd Finset.univ fun a _ =>
+        hgInv (I0 a) (J0 a)).mul (hA I0)).mul (hA J0)
     refine hsum.congr ?_
     intro q
     let basis := chartBasisFamily (I := I) alpha (hbase q)
