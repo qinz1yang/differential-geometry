@@ -94,11 +94,6 @@ theorem FlowMetricBall.onConnectedComponent_set (B : FlowMetricBall S time) :
     (S.base.metric (time : ℝ)) B.center (connectedComponentPoint (I := I) B.center) x]
   rfl
 
-theorem FlowMetricBall.onConnectedComponent_image_set (B : FlowMetricBall S time) :
-    (Subtype.val : connectedComponentOpen (I := I) B.center → M) '' (FlowMetricBall.onConnectedComponent B).set = B.set := by
-  rw [FlowMetricBall.onConnectedComponent_set B, image_preimage_eq_inter_range, Subtype.range_coe,
-    inter_eq_left.mpr (FlowMetricBall.set_subset_connCompOpen B)]
-
 theorem FlowMetricBall.onConnectedComponent_volume (B : FlowMetricBall S time) :
     (FlowMetricBall.onConnectedComponent B).volume = B.volume := by
   have hB : MeasurableSet B.set := by
