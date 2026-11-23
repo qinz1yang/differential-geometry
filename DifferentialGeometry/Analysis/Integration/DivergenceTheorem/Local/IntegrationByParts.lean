@@ -82,23 +82,6 @@ private def vwIntegrandOnE
   fun y => (extChartAt I α).target.indicator
     (fun z => chartCoeffOnE (I := I) α X i z * chartDensityOnE (I := I) g α z) y
 
-private lemma vwIntegrandOnE_apply_of_mem
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (i : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ (extChartAt I α).target) :
-    vwIntegrandOnE (I := I) g α X i y =
-      chartCoeffOnE (I := I) α X i y * chartDensityOnE (I := I) g α y :=
-  Set.indicator_of_mem hy _
-
-private lemma vwIntegrandOnE_apply_of_notMem
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (i : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∉ (extChartAt I α).target) :
-    vwIntegrandOnE (I := I) g α X i y = 0 :=
-  Set.indicator_of_notMem hy _
-
 private lemma vwIntegrandOnE_contDiffOn_target
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -110,7 +93,7 @@ private lemma vwIntegrandOnE_contDiffOn_target
     chartCoeffOnE_mul_chartDensityOnE_contDiffOn (I := I) g α X i
   refine hsmooth.congr ?_
   intro y hy
-  rw [vwIntegrandOnE_apply_of_mem (I := I) g α X i hy]
+  rw [vwIntegrandOnE, Set.indicator_of_mem hy]
 
 private abbrev phiOnE (α : M) (φ : M → ℝ) : E → ℝ :=
   chartPullZero (I := I) α φ
@@ -594,7 +577,7 @@ private lemma partialDeriv_vwIntegrandOnE_eq_on_target [I.Boundaryless]
   have h_eq : vwIntegrandOnE (I := I) g α X i =ᶠ[𝓝 y]
       (fun z : E => chartCoeffOnE (I := I) α X i z * chartDensityOnE (I := I) g α z) := by
     filter_upwards [hOpen.mem_nhds hy] with z hz
-    exact vwIntegrandOnE_apply_of_mem (I := I) g α X i hz
+    exact Set.indicator_of_mem hz _
   rw [h_eq.fderiv_eq]
 
 omit [IsManifold I ∞ M] in
@@ -818,7 +801,7 @@ private lemma rhs_lip_target [I.Boundaryless]
       intro i _
       unfold coeffZero
       rw [Set.piecewise_eq_of_mem _ _ _ hy,
-        vwIntegrandOnE_apply_of_mem (I := I) g α X i hy]
+        vwIntegrandOnE, Set.indicator_of_mem hy]
       unfold chartDensityOnE
       ring
 
@@ -909,7 +892,7 @@ theorem tangent_lip_int [I.Boundaryless]
         lineDeriv ℝ (phiOnE (I := I) α φ) y (b i) =
       vwIntegrandOnE (I := I) g α X i y *
         lineDeriv ℝ (phiOnE (I := I) α φ) y (b i)
-    rw [vwIntegrandOnE_apply_of_mem (I := I) g α X i hy, hcoord i y]
+    rw [vwIntegrandOnE, Set.indicator_of_mem hy, hcoord i y]
     ring
   have hweighted : Integrable
       (fun y => (w y).toReal •
@@ -943,7 +926,7 @@ theorem tangent_lip_int [I.Boundaryless]
     intro i _
     unfold coeffZero
     rw [Set.piecewise_eq_of_mem _ _ _ hy,
-      vwIntegrandOnE_apply_of_mem (I := I) g α X i hy]
+      vwIntegrandOnE, Set.indicator_of_mem hy]
     unfold chartDensityOnE
     ring
   have hrep : Integrable (chartActionM (I := I) α X φ)
@@ -1157,7 +1140,7 @@ theorem chart_local_ibp_lip [I.Boundaryless]
     have hfun : (fun z => chartDensityOnE (I := I) g α z * b.coord i (Xe z)) =ᶠ[𝓝 y]
         (fun z => vwIntegrandOnE (I := I) g α X i z) := by
       filter_upwards [hU.mem_nhds hy] with z hz
-      rw [vwIntegrandOnE_apply_of_mem (I := I) g α X i hz, hcoord i z]
+      rw [vwIntegrandOnE, Set.indicator_of_mem hz, hcoord i z]
       ring
     simp only [DifferentialGeometry.Tensor.Coordinates.partialDeriv, hfun.fderiv_eq]
   have hright :
@@ -1176,7 +1159,7 @@ theorem chart_local_ibp_lip [I.Boundaryless]
             (chartDensityOnE (I := I) g α y * chartCoeffOnE (I := I) α X i y) *
               lineDeriv ℝ (phiOnE (I := I) α φ) y (b i) := by
         refine Finset.sum_congr rfl (fun i _ => ?_)
-        rw [vwIntegrandOnE_apply_of_mem (I := I) g α X i hy]
+        rw [vwIntegrandOnE, Set.indicator_of_mem hy]
         ring
       _ = chartDensityOnE (I := I) g α y *
             (∑ i : Fin (Module.finrank ℝ E),
