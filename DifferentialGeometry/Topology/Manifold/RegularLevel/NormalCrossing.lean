@@ -35,14 +35,6 @@ theorem normalCrossing_corner_nonpos {f : ι → M → ℝ} {x : M}
     (hx : x ∈ normalCrossingCorner f) (l : ι) : f l x ≤ 0 :=
   hx l
 
-theorem isClosed_normalCrossingCorner {f : ι → M → ℝ}
-    (hsm : ∀ j, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (f j)) :
-    IsClosed (normalCrossingCorner f) := by
-  rw [show normalCrossingCorner f = ⋂ j, {x | f j x ≤ 0} by
-    ext x
-    simp [normalCrossingCorner]]
-  exact isClosed_iInter fun j => isClosed_le (hsm j).continuous continuous_const
-
 theorem isCompact_normalCrossingTraceSet {f : ι → M → ℝ} {i : ι}
     (hC : C = normalCrossingCorner f)
     (hsm : ∀ j, ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (f j))
@@ -53,7 +45,11 @@ theorem isCompact_normalCrossingTraceSet {f : ι → M → ℝ} {i : ι}
     have h := (isCompact_univ_iff.mpr hcompact)
     simpa [normalCrossingCorner] using h.image continuous_subtype_val
   refine hc.of_isClosed_subset ?_ ?_
-  · exact (isClosed_normalCrossingCorner hsm).inter
+  · exact (show IsClosed (normalCrossingCorner f) from by
+      rw [show normalCrossingCorner f = ⋂ j, {x | f j x ≤ 0} by
+        ext x
+        simp [normalCrossingCorner]]
+      exact isClosed_iInter fun j => isClosed_le (hsm j).continuous continuous_const).inter
       (isClosed_eq (hsm i).continuous continuous_const)
   · intro x hx
     exact hx.1
