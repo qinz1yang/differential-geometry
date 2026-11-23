@@ -7137,6 +7137,7 @@ public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCover
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeFullCollarCoverApplications
 public import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreSublevelIsotopy
+public import DifferentialGeometry.Geometry.Collapse.SublevelCore.CoreTypeConclusions
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DiscCoreRow
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
 public import DifferentialGeometry.Geometry.Collapse.SublevelCore.FieldBandSmooth
