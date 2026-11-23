@@ -598,7 +598,7 @@ private theorem chart_piece_coarea_formula : (∀ (n ℓ p : ℕ) (M U : Set (Eu
       (G : EuclideanSpace ℝ (Fin (m + k)) → EuclideanSpace ℝ (Fin m)),
       NullMeasurableSet M μHE[m + k] → IsPositiveLocallyIntegrableWeight (m + k) M θ →
       IsOpen U → M ⊆ U → LocallyLipschitzOn U f → IsOpen D → ContDiffOn ℝ 1 ψ D → InjOn ψ D →
-      (∃ K, LipschitzOnWith K ψ D) → (∀ u ∈ D, Function.Injective (fderiv ℝ ψ u)) →
+      (∀ u ∈ D, Function.Injective (fderiv ℝ ψ u)) →
       ContDiff ℝ 1 G → MeasurableSet E → E ⊆ D →
       (∀ u ∈ E, f (ψ u) = G u ∧ HasFDerivAt (f ∘ ψ) (fderiv ℝ G u) u) →
       ∀ B ⊆ ψ '' E ∩ M, MeasurableSet B → ∀ φ : EuclideanSpace ℝ (Fin (m + k + ℓ)) → ℝ≥0∞, Measurable φ →
@@ -606,7 +606,7 @@ private theorem chart_piece_coarea_formula : (∀ (n ℓ p : ℕ) (M U : Set (Eu
           ∫⁻ x in B, φ x * ENNReal.ofReal (coareaJacobianOf (approxTangentPlane (m + k) M θ x) f x)
               ∂μHE[m + k] =
             ∫⁻ y, (∫⁻ x in B ∩ f ⁻¹' {y}, φ x ∂μHE[k]) ∂volume := by
-  intro hCT m k ℓ M U θ f D E ψ G hM hθ hU hMU hf hD hψ hψinj _ hψD hG hE hED hEG
+  intro hCT m k ℓ M U θ f D E ψ G hM hθ hU hMU hf hD hψ hψinj hψD hG hE hED hEG
     B hB hBm φ hφ
   set B' : Set (EuclideanSpace ℝ (Fin (m + k))) := E ∩ ψ ⁻¹' B with hB'
   have hB'D : B' ⊆ D := inter_subset_left.trans hED
@@ -864,7 +864,7 @@ private theorem coarea_formula_and_slices : CoareaFormula ∧ SlicesAreRectifiab
       hS hSnull
       (fun j B hB hBm φ hφ => chart_piece_coarea_formula
         ae_hasWeightedApproximateTangentSpaceAt_and_hasLineDerivAt_chart m k ℓ M U θ f (D j) (E j) (ψ j) (G j)
-        hM hθ hU hMU hf (hDo j) (hψC j) (hψi j) (hψL j) (hψd j) (hGC j) (hEm j) (hED j) (hfG j)
+        hM hθ hU hMU hf (hDo j) (hψC j) (hψi j) (hψd j) (hGC j) (hEm j) (hED j) (hfG j)
         B (fun x hx => ⟨(hB hx).1, hMbM (hB hx).2⟩) hBm φ hφ)
     refine ⟨ae_tangent_and_tangentialDifferential       exists_contDiff_one_approx_of_lipschitz ae_hasWeightedApproximateTangentSpaceAt_and_hasLineDerivAt_chart
       (m + k) ℓ m M U θ f hM hrect hθ hU hMU hf, fun A hAM hA => ?_, hc⟩
