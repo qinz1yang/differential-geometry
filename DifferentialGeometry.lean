@@ -2324,7 +2324,6 @@ public import DifferentialGeometry.Analysis.Integration.L2.Basic
 public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
 public import DifferentialGeometry.Analysis.Integration.L2.CovariantDerivative
 public import DifferentialGeometry.Analysis.Integration.L2.Fatou
-public import DifferentialGeometry.Analysis.Integration.L2.GridBounds
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Defs
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.DenseSubset
 public import DifferentialGeometry.Analysis.Integration.L2.Hilbert.Operators
