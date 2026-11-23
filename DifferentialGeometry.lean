@@ -24943,6 +24943,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLPolyhedronTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSchoenflies
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplexTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialHomologyTopology
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLSingularLocalTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSmoothingCompact
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphere
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereHomology
