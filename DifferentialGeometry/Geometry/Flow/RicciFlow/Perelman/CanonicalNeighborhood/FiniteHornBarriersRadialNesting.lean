@@ -65,17 +65,10 @@ def _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.HornRadialOuterPosition
       (1 / 2 : ℝ) < (neckTube g H ray d i).height x
 
 omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialNesting_of_neckEndScaleWindow {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
-    (hscale : NeckEndScaleWindow g H ray d) : SubendRadialNesting g H d :=
-  hscale.2
-
-omit [SigmaCompactSpace W] in
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.subendRadialNesting_of_neckEndScale {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
     (hscale : NeckEndScale g H ray d) : SubendRadialNesting g H d :=
-  subendRadialNesting_of_neckEndScaleWindow H ray d
-    (neckEndScaleWindow_of_neckEndScale g H ray d hscale)
+  And.right (neckEndScaleWindow_of_neckEndScale g H ray d hscale)
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.hornRadialPosition_iff_hornRadialOuterPosition {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
     (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint) (d : ℕ → ℝ)
