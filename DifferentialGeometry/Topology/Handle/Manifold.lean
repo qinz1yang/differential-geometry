@@ -272,13 +272,6 @@ noncomputable def closedCellTail (n : ℕ) (x : EuclideanSpace ℝ (Fin (n + 1))
 theorem closedCellTail_apply (n : ℕ) (x : EuclideanSpace ℝ (Fin (n + 1))) (j : Fin n) :
     closedCellTail n x j = x (Fin.succ j) := rfl
 
-noncomputable def closedCellModelTail (n : ℕ) (y : EuclideanSpace ℝ (Fin (n + 1))) :
-    EuclideanSpace ℝ (Fin n) :=
-  WithLp.toLp 2 fun j : Fin n => y (Fin.succ j)
-
-theorem closedCellModelTail_apply (n : ℕ) (y : EuclideanSpace ℝ (Fin (n + 1))) (j : Fin n) :
-    closedCellModelTail n y j = y (Fin.succ j) := rfl
-
 theorem closedCellTail_norm_sq (n : ℕ) (x : EuclideanSpace ℝ (Fin (n + 1))) :
     ‖closedCellTail n x‖ ^ 2 = ∑ j : Fin n, (x (Fin.succ j)) ^ 2 := by
   rw [EuclideanSpace.norm_sq_eq]
