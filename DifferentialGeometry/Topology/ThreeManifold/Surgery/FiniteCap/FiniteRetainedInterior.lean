@@ -24,7 +24,6 @@ open Set Function TopologicalSpace Manifold IsManifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev RetainedE3 := EuclideanSpace ℝ (Fin 3)
 variable {ι M : Type*} [Finite ι] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
 variable {precision : ι → ℝ} {L : ℝ}
 variable (hL : 0 < L) (hδ : ∀ i, 0 < precision i)
@@ -100,9 +99,9 @@ variable (hs : ∀ i, IsLocalDiffeomorph DifferentialGeometry.Topology.Manifold.
 include hs in
 theorem contMDiff_finiteRetainedInteriorOriginalMap (U : Opens M) (R : Set (ConnectedComponents (cutCore f)))
     (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U) :
-    let : ChartedSpace RetainedE3 RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     ContMDiff (𝓡 3) I ∞ (finiteRetainedInteriorOriginalMap hL hδ f hf hdisj U R hRet) := by
-  let : ChartedSpace RetainedE3 RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let F := finiteCoreInteriorDiffeomorph I hdim hL hδ f hf hdisj hs
   apply (ContMDiff.subtypeVal_comp_iff U (finiteRetainedInteriorOriginalMap hL hδ f hf hdisj U R hRet)).mp
   exact (contMDiff_subtype_val (U := coreInteriorDomain f)).comp
@@ -112,11 +111,11 @@ include hs in
 theorem finiteRetainedInteriorOriginalMap_mfderiv (U : Opens M) (R : Set (ConnectedComponents (cutCore f)))
     (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U)
     (q : finiteRetainedInteriorOpens hL hδ f hf hdisj R) :
-    let : ChartedSpace RetainedE3 RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     mfderiv (𝓡 3) I (finiteRetainedInteriorOriginalMap hL hδ f hf hdisj U R hRet) q =
       mfderiv (𝓡 3) I (finiteCoreInteriorDiffeomorph I hdim hL hδ f hf hdisj hs).symm
         (Opens.inclusion inf_le_right q) := by
-  let : ChartedSpace RetainedE3 RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let V := finiteRetainedInteriorOpens hL hδ f hf hdisj R
   let W := finiteCoreInteriorOpens hL hδ f hf hdisj
   let F := finiteCoreInteriorDiffeomorph I hdim hL hδ f hf hdisj hs
@@ -144,9 +143,9 @@ theorem finiteRetainedInteriorOriginalMap_mfderiv (U : Opens M) (R : Set (Connec
 include hs in
 theorem isLocalDiffeomorph_finiteRetainedInteriorOriginalMap (U : Opens M) (R : Set (ConnectedComponents (cutCore f)))
     (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U) :
-    let : ChartedSpace RetainedE3 RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsLocalDiffeomorph (𝓡 3) I ∞ (finiteRetainedInteriorOriginalMap hL hδ f hf hdisj U R hRet) := by
-  let : ChartedSpace RetainedE3 RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ RetainedQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   apply DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv _
     (contMDiff_finiteRetainedInteriorOriginalMap hL hδ f hf hdisj I hdim hs U R hRet) _ (by simpa using hdim.symm)
@@ -158,12 +157,12 @@ theorem finiteRetainedInteriorOriginalMap_mfderiv_image_comp (U : Opens M) (R : 
     (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U)
     (p : coreInteriorDomain f)
     (hp : (⟨p.val, interior_subset p.property⟩ : cutCore f) ∈ retainedCore f R) :
-    let : ChartedSpace RetainedE3 RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     (mfderiv (𝓡 3) I (finiteRetainedInteriorOriginalMap hL hδ f hf hdisj U R hRet)
       (finiteRetainedInteriorImage hL hδ f hf hdisj R p hp)).comp
         (mfderiv I (𝓡 3) (finiteCoreInteriorMap hL hδ f (fun i => (hf i).injective) hdisj) p) =
           ContinuousLinearMap.id ℝ (TangentSpace I p) := by
-  let : ChartedSpace RetainedE3 RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetainedQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let V := finiteCoreInteriorOpens hL hδ f hf hdisj
   let F := finiteCoreInteriorDiffeomorph I hdim hL hδ f hf hdisj hs
   have hd := finiteRetainedInteriorOriginalMap_mfderiv hL hδ f hf hdisj I hdim hs U R hRet

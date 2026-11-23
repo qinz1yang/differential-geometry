@@ -11,7 +11,6 @@ open Set Function TopologicalSpace Manifold
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev DecompositionE3 := EuclideanSpace ℝ (Fin 3)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
@@ -24,11 +23,11 @@ local notation "DecompQ" => FiniteCapQuotient hL hδ f (fun i => _root_.Topology
 
 def finiteCapSelectedDiffeomorph (R : Set (ConnectedComponents (cutCore f))) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace DecompositionE3 DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     Diffeomorph (𝓡 3) (𝓡 3)
       (finiteCapRetained hL hδ f hf hdisj R ⊕ finiteCapDiscarded hL hδ f hf hdisj R) DecompQ ∞ := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace DecompositionE3 DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   exact DifferentialGeometry.Topology.Manifold.clopenSumDiffeomorph (𝓡 3)
     (finiteCapRetained hL hδ f hf hdisj R)
     (isClopen_finiteCapRetained_discarded hL hδ f hf hdisj R).1.isClosed
@@ -51,11 +50,11 @@ theorem finiteCapSelectedDiffeomorph_inr (R : Set (ConnectedComponents (cutCore 
 
 theorem finiteCapSelectedDiffeomorph_symm_retained (R : Set (ConnectedComponents (cutCore f)))
     : let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-      let : ChartedSpace DecompositionE3 DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+      let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
       ∀ (q : DecompQ) (hq : finiteCapComponentLabel hL hδ f hf hdisj q ∈ R),
     (finiteCapSelectedDiffeomorph I hdim hL hδ f hf hdisj R).symm q = Sum.inl ⟨q, hq⟩ := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace DecompositionE3 DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   dsimp only
   intro q hq
   apply (finiteCapSelectedDiffeomorph I hdim hL hδ f hf hdisj R).injective
@@ -63,11 +62,11 @@ theorem finiteCapSelectedDiffeomorph_symm_retained (R : Set (ConnectedComponents
 
 theorem finiteCapSelectedDiffeomorph_symm_discarded (R : Set (ConnectedComponents (cutCore f)))
     : let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-      let : ChartedSpace DecompositionE3 DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+      let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
       ∀ (q : DecompQ) (hq : finiteCapComponentLabel hL hδ f hf hdisj q ∉ R),
     (finiteCapSelectedDiffeomorph I hdim hL hδ f hf hdisj R).symm q = Sum.inr ⟨q, hq⟩ := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace DecompositionE3 DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) DecompQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   dsimp only
   intro q hq
   apply (finiteCapSelectedDiffeomorph I hdim hL hδ f hf hdisj R).injective

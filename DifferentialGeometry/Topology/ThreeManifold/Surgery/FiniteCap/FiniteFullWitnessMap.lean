@@ -25,8 +25,7 @@ open DifferentialGeometry.Topology
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold.Attachment
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev EuclideanThreeSpace := EuclideanSpace ℝ (Fin 3)
-local instance instChartedSpaceFiniteFullWitnessMap {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : ChartedSpace EuclideanThreeSpace (RadialManifold.CapAdjunction hL hB) :=
+local instance instChartedSpaceFiniteFullWitnessMap {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (RadialManifold.CapAdjunction hL hB) :=
   radialCapAttachmentChartedSpace hL hB
 private local instance {L B : ℝ} {hL : 0 < L} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (RadialManifold.CapAdjunction hL hB) :=
   radialCapAttachment_isManifold hL hB
@@ -48,29 +47,29 @@ local notation "FullWB" => {b : ι × Bool // cuttingSphereComponent hδ f hf hd
 
 def finiteFullWitnessMap (b : FullWB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     RadialManifold.CapAdjunction hL (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1 → FullWRet := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   exact Opens.inclusion (finiteCapRestrictedNeighborhood_subset_retained hL hδ f hf hdisj R b.val b.property ((c * precision b.val.1)⁻¹)) ∘
     (finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b.val (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1).symm
 
 theorem contMDiff_finiteFullWitnessMap (b : FullWB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     ContMDiff (𝓡 3) (𝓡 3) ∞ (finiteFullWitnessMap I hdim hL hδ f hf hdisj hs R c hc b) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   exact (contMDiff_inclusion (n := ∞) (finiteCapRestrictedNeighborhood_subset_retained hL hδ f hf hdisj R b.val b.property ((c * precision b.val.1)⁻¹))).comp
     (finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b.val (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1).symm.contMDiff
 
 theorem finiteFullWitnessMap_mfderiv (b : FullWB) (q : RadialManifold.CapAdjunction hL (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     mfderiv (𝓡 3) (𝓡 3) (finiteFullWitnessMap I hdim hL hδ f hf hdisj hs R c hc b) q =
       mfderiv (𝓡 3) (𝓡 3) (finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b.val (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1).symm q := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let D := finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b.val (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1
   change mfderiv (𝓡 3) (𝓡 3) (Opens.inclusion (finiteCapRestrictedNeighborhood_subset_retained hL hδ f hf hdisj R b.val b.property ((c * precision b.val.1)⁻¹)) ∘ D.symm) q = _
   rw [mfderiv_comp q ((contMDiff_inclusion (n := ∞) (finiteCapRestrictedNeighborhood_subset_retained hL hδ f hf hdisj R b.val b.property ((c * precision b.val.1)⁻¹))).mdifferentiable (by simp) (D.symm q))
@@ -79,10 +78,10 @@ theorem finiteFullWitnessMap_mfderiv (b : FullWB) (q : RadialManifold.CapAdjunct
 
 theorem injective_finiteFullWitnessMap (b : FullWB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     Injective (finiteFullWitnessMap I hdim hL hδ f hf hdisj hs R c hc b) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let D := finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b.val (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1
   dsimp only
   intro x y he
@@ -92,10 +91,10 @@ theorem injective_finiteFullWitnessMap (b : FullWB) :
 
 theorem isLocalDiffeomorph_finiteFullWitnessMap (b : FullWB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (finiteFullWitnessMap I hdim hL hδ f hf hdisj hs R c hc b) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ FullWQ := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   let : T2Space FullWQ := finiteCapQuotient_t2Space hL hδ f hf hdisj
   let D := finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b.val (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1
@@ -107,11 +106,11 @@ theorem isLocalDiffeomorph_finiteFullWitnessMap (b : FullWB) :
 
 theorem range_finiteFullWitnessMap (b : FullWB) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     range (finiteFullWitnessMap I hdim hL hδ f hf hdisj hs R c hc b) =
       {q : FullWRet | q.val ∈ finiteCapRestrictedNeighborhood hL hδ f hf hdisj b.val ((c * precision b.val.1)⁻¹)} := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let D := finiteCapFullInsertionDiffeomorph I hdim hL hδ f hf hdisj hs b.val (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).2.le (preparedFullCapWidth_bounds c (precision b.val.1) hc (hδ b.val.1)).1
   ext q
   constructor
@@ -125,11 +124,11 @@ theorem range_finiteFullWitnessMap (b : FullWB) :
 
 theorem pairwise_disjoint_finiteFullWitnessMaps :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     Pairwise (fun b d : FullWB => Disjoint
       (range (finiteFullWitnessMap I hdim hL hδ f hf hdisj hs R c hc b)) (range (finiteFullWitnessMap I hdim hL hδ f hf hdisj hs R c hc d))) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace EuclideanThreeSpace FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) FullWQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   dsimp only
   intro b d hbd
   apply Set.disjoint_left.mpr

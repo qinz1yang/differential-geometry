@@ -14,7 +14,6 @@ open Set Function TopologicalSpace Manifold DifferentialGeometry
 open DifferentialGeometry.Geometry.Neck
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Surgery
-abbrev RetPosE3 := EuclideanSpace ℝ (Fin 3)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
 variable [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M]
@@ -33,10 +32,10 @@ local notation "RetPosOld" => finiteRetainedInteriorOpens hL hδ f hf hdisj R
 
 def finiteRetainedPositiveMap :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     positiveCuttingCylinder r → RetPosOld := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   dsimp only
   intro q
   let p := finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit q
@@ -45,27 +44,27 @@ def finiteRetainedPositiveMap :
 
 theorem finiteRetainedPositiveMap_val (q : positiveCuttingCylinder r) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     (finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit q).val =
       (finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit q).val := rfl
 
 theorem contMDiff_finiteRetainedPositiveMap :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     ContMDiff DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) ∞ (finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit) := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   apply (ContMDiff.subtypeVal_comp_iff RetPosOld (finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit)).mp
   exact (contMDiff_subtype_val (U := RetPosPatch)).comp
     (contMDiff_finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit)
 
 theorem finiteRetainedPositiveMap_mfderiv (q : positiveCuttingCylinder r) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit) q =
       mfderiv DifferentialGeometry.Topology.Manifold.SphereCylinderModel (𝓡 3) (finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit) q := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let alpha := finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit
   let beta := finiteCapPositiveMap I hdim hL hδ f hf hdisj hs b r hfit
   have ha := contMDiff_finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit
@@ -87,13 +86,13 @@ theorem finiteRetainedPositiveMap_original_point (U : Opens M)
     (hRet : MapsTo (Subtype.val : cutCore f → M) (retainedCore f R) U)
     (q : positiveCuttingCylinder r) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     (finiteRetainedInteriorOriginalMap hL hδ f hf hdisj U R hRet
       (finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit q)).val =
         (cuttingCollarMap hδ f (fun i => (hf i).injective) hdisj b
           (q.val.1, ⟨q.val.2, q.property.1.le, q.property.2.trans_le hfit⟩)).val := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace RetPosE3 RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) RetPosQ := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let alpha := finiteRetainedPositiveMap I hdim hL hδ f hf hdisj hs R b hb r hfit
   let x := (finiteCoreInteriorHomeomorph hL hδ f hf hdisj).symm (Opens.inclusion inf_le_right (alpha q))
   have hh := finiteRetainedInterior_original_point hL hδ f hf hdisj R (alpha q)
