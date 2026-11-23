@@ -13,6 +13,7 @@ public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
 public import DifferentialGeometry.Geometry.TensorField.Defs
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.Defs
 
 @[expose] public section
 
@@ -27,18 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   [FiniteDimensional Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-def tangentFlatLinear (g : SmoothRiemannianMetric I M) (x : M) :
-    TangentSpace I x →ₗ[Real] Module.Dual Real (TangentSpace I x) where
-  toFun v := (g.inner x v).toLinearMap
-  map_add' v w := by
-    ext u
-    change g.inner x (v + w) u = g.inner x v u + g.inner x w u
-    simp
-  map_smul' c v := by
-    ext u
-    change g.inner x (c • v) u = c • g.inner x v u
-    simp
 
 omit [FiniteDimensional ℝ E] in
 @[simp] theorem tangentFlatLinear_apply
@@ -78,12 +67,6 @@ def tangentFlatEquiv (g : SmoothRiemannianMetric I M) (x : M) :
     (v w : TangentSpace I x) :
     tangentFlatEquiv (I := I) g x v w = g.inner x v w := by
   rfl
-
-structure TangentMetricData
-    (g : SmoothRiemannianMetric I M) (x : M) where
-  metric : MetricFiberData (TangentSpace I x)
-  realizes_inner : forall X Y : TangentSpace I x,
-    metric.inner X Y = g.inner x X Y
 
 def tangentMetricData (g : SmoothRiemannianMetric I M) (x : M) :
     TangentMetricData (I := I) g x where

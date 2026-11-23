@@ -19562,6 +19562,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Estimates.TensorP
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveBilinearInverse
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.CoerciveInverseRegularity
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
+public import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.ChartNormEquivalence
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerLeibniz
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SInnerSectionContinuity
