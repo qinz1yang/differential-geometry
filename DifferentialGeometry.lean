@@ -20480,6 +20480,7 @@ public import DifferentialGeometry.Geometry.Operator.CutoffSupport
 public import DifferentialGeometry.Geometry.Operator.Cylinder
 public import DifferentialGeometry.Geometry.Operator.DeTurck.LieCorrection.BackgroundDifferences
 public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative
+public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative.Defs
 public import DifferentialGeometry.Geometry.Operator.Divergence
 public import DifferentialGeometry.Geometry.Operator.Divergence.SharpGradient
 public import DifferentialGeometry.Geometry.Operator.DivergenceMetricChange

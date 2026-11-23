@@ -15,6 +15,7 @@ public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
+public import DifferentialGeometry.Geometry.Operator.DirectionalDerivative.Defs
 
 @[expose] public section
 
@@ -38,9 +39,6 @@ export DifferentialGeometry.Tensor.Coordinates
     scalarOnE_contDiffWithinAt scalarOnE_def scalarOnE_extChartAt
     trivializationAt_baseSet_eq_chartAt_source)
 
-def tangentSectionAction
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : M → ℝ) : M → ℝ :=
-  fun x => mfderiv I 𝓘(ℝ) f x (X x)
 
 omit [Module.Finite ℝ E] in
 lemma tsupport_tangentSectionAction_subset_right
@@ -78,8 +76,6 @@ theorem tangent_mul
   rw [hmul]
   rfl
 
-def chartPullZero (α : M) (f : M → ℝ) : E → ℝ :=
-  (extChartAt I α).target.indicator (scalarOnE (I := I) α f)
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 lemma chartPullZero_mem (α : M) (f : M → ℝ) {y : E}
     (hy : y ∈ (extChartAt I α).target) :
