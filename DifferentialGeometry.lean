@@ -2530,7 +2530,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Functional
 public import DifferentialGeometry.Analysis.Integration.Measure.FundamentalDomain
 public import DifferentialGeometry.Analysis.Integration.Measure.Gradient
 public import DifferentialGeometry.Analysis.Integration.Measure.GradientPairing
-public import DifferentialGeometry.Analysis.Integration.Measure.GradientPairingFamily
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.FiniteIndex
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.InvariantMeasure
 public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.MeasurableDescent
