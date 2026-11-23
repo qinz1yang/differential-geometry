@@ -831,18 +831,6 @@ private def restrictPartialDiffeomorphOpen
           change z ∈ phi.target ∩ phi.symm ⁻¹' R at hz
           exact hz.1) }
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M] in
-private theorem restrictPartialDiffeomorphOpen_source_eq
-    {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    {H' : Type*} [TopologicalSpace H']
-    {I' : ModelWithCorners ℝ E' H'}
-    {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M']
-    (phi : PartialDiffeomorph I' I M' M ∞)
-    (R : Set M') (hRopen : IsOpen R) (hRsub : R ⊆ phi.source) :
-    (restrictPartialDiffeomorphOpen phi R hRopen).source = R := by
-  change phi.source ∩ R = R
-  exact inter_eq_right.mpr hRsub
-
 private def globalFlowDiffeomorph
     (X : (y : M) → TangentSpace I y)
     (hX : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
@@ -1397,9 +1385,9 @@ private theorem exists_rectangular_correctedFlowMap
   let phi := restrictPartialDiffeomorphOpen psi (K ×ˢ J) (hKopen.prod hJopen)
   have hKJpsi : K ×ˢ J ⊆ psi.source :=
     fun q hq => (hKJsub hq).1.1.1.1.1
-  have hphiSource : phi.source = K ×ˢ J :=
-    restrictPartialDiffeomorphOpen_source_eq psi (K ×ˢ J)
-      (hKopen.prod hJopen) hKJpsi
+  have hphiSource : phi.source = K ×ˢ J := by
+    change psi.source ∩ (K ×ˢ J) = K ×ˢ J
+    exact Set.inter_eq_right.mpr hKJpsi
   have hEqPhi : Set.EqOn F phi (K ×ˢ J) := by
     intro q hq
     change F q = psi q
