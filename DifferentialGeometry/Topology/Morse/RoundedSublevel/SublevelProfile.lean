@@ -17,7 +17,7 @@ theorem sublevelProfile_contDiff (δ : ℝ) : ContDiff ℝ ∞ (sublevelProfile 
 theorem sublevelProfile_bounds (δ s : ℝ) :
     -(1 / 2 : ℝ) ≤ sublevelProfile δ s ∧ sublevelProfile δ s ≤ 1 / 2 := by
   have := Analysis.twoCenterProfile_nonneg δ (s + δ)
-  have := Analysis.twoCenterProfile_le_one δ (s + δ)
+  have hle : Analysis.twoCenterProfile δ (s + δ) ≤ 1 := Real.smoothTransition.le_one _
   dsimp [sublevelProfile]
   constructor <;> linarith
 

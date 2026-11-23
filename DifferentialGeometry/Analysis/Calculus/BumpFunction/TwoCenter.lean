@@ -38,9 +38,6 @@ theorem twoCenterProfile_contDiff (R : ℝ) : ContDiff ℝ ∞ (twoCenterProfile
 theorem twoCenterProfile_nonneg (R t : ℝ) : 0 ≤ twoCenterProfile R t :=
   Real.smoothTransition.nonneg _
 
-theorem twoCenterProfile_le_one (R t : ℝ) : twoCenterProfile R t ≤ 1 :=
-  Real.smoothTransition.le_one _
-
 theorem twoCenterProfile_eq_one {R t : ℝ} (hR : 0 < R) (ht : t ≤ R / 2) :
     twoCenterProfile R t = 1 := by
   apply Real.smoothTransition.one_of_one_le
@@ -388,7 +385,7 @@ theorem twoCenterBump_abs_le_one {c₀ c₁ : E} {R : ℝ} (hR : 0 < R)
   constructor
   · rcases h₁ with ⟨_, hf⟩ | ⟨_, hf⟩
     · rw [hf]
-      have := twoCenterProfile_le_one R ‖x - c₀‖
+      have htwo : twoCenterProfile R ‖x - c₀‖ ≤ 1 := Real.smoothTransition.le_one _
       linarith
     · linarith
   · rcases h₁ with ⟨_, hf⟩ | ⟨_, hf⟩
@@ -400,7 +397,7 @@ theorem twoCenterBump_abs_le_one {c₀ c₁ : E} {R : ℝ} (hR : 0 < R)
           have h := twoCenterBump_swap c₀ c₁ R x
           linarith
         rw [hf']
-        exact twoCenterProfile_le_one R ‖x - c₁‖
+        exact Real.smoothTransition.le_one _
       · have hf' : twoCenterBump c₀ c₁ R x ≤ 0 := by
           have h := twoCenterBump_swap c₀ c₁ R x
           linarith
