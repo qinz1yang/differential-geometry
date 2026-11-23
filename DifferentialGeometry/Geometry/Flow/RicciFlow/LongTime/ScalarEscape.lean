@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledBallEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeScalarEscape
 
@@ -22,13 +23,6 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-private theorem guard_scaleMetric_congr_CXSP
-    {P : OrientedThreeStage.{u}} (g : P.Metric) {c d : ℝ}
-    (hc : 0 < c) (hd : 0 < d) (hcd : c = d) :
-    scaleMetric c hc g = scaleMetric d hd g := by
-  subst d
-  rfl
 
 theorem exists_guard_scalar_escape
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
@@ -172,7 +166,7 @@ theorem exists_guard_scalar_escape
     mul_pos hHbasePos (inv_pos.mpr (sq_pos_of_pos (hsmall (φ i)).1))
   have hmetricSeed (i : ℕ) : scaleMetric (Q i) (hQ i) (metric i) =
       scaleMetric (Qseed i) (hQseed i) (metric i) :=
-    guard_scaleMetric_congr_CXSP (metric i) (hQ i) (hQseed i) (hscaleSeed i)
+    guard_scaleMetric_congr (metric i) (hQ i) (hQseed i) (hscaleSeed i)
   have hanchorPrimary (i : ℕ) : metricScalarAt (metric i) (anchor i) = Q i :=
     (hanchorR i).trans (hscaleSeed i).symm
   have hnormPrimary (i : ℕ) :

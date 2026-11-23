@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledBallEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolumeBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointedCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeBoundedBall
@@ -26,14 +27,6 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-private theorem escape_scaled_ball_eq_CXSP
-    {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
-    {Q : ℝ} (hQ : 0 < Q) (R : ℝ) :
-    riemannianBallOf (scaleMetric Q hQ g) x R =
-      riemannianBallOf g x (R / Real.sqrt Q) := by
-  have h := riemannianBallOf_scaleMetric Q hQ g x (R / Real.sqrt Q)
-  rwa [mul_div_cancel₀ R (Real.sqrt_pos.mpr hQ).ne'] at h
 
 private theorem escape_primary_radius_CXSP {chi Q : ℝ}
     (hchi : 0 < chi) (hQ : 0 < Q) (R : ℝ) :
@@ -190,7 +183,7 @@ theorem exists_prepared_time_scalar_escape
     obtain ⟨W, _hchart, _hgap⟩ := hi
     have hzBall : z ∈ riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
         (anchor i) 1 := hz
-    rw [escape_scaled_ball_eq_CXSP (metric i) (anchor i) (hQbase i) 1] at hzBall
+    rw [escape_scaled_ball_eq (metric i) (anchor i) (hQbase i) 1] at hzBall
     have hradius : 1 / Real.sqrt (Qbase i) ≤ W.radius := by
       simpa only [hanchorR i, one_div] using W.radius_lower
     have hbz := (W.scalar_bounds z
@@ -251,7 +244,7 @@ theorem exists_prepared_time_scalar_escape
       intro w hw
       have hwN : w ∈ riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
           (anchor i) Rwide := by
-        rw [escape_scaled_ball_eq_CXSP (metric i) (anchor i) (hQbase i) Rwide, ← hradius]
+        rw [escape_scaled_ball_eq (metric i) (anchor i) (hQbase i) Rwide, ← hradius]
         exact hw
       have hR : metricScalarAt (metric i) w ≤ B * Qbase i :=
         (div_le_iff₀ (hQbase i)).mp (hi w hwN)

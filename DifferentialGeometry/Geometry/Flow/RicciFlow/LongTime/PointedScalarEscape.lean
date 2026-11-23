@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledBallEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolumeBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointedCompactness
 
@@ -27,14 +28,6 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-private theorem escape_scaled_ball_eq_NJ_C11SP
-    {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
-    {Q : ℝ} (hQ : 0 < Q) (R : ℝ) :
-    riemannianBallOf (scaleMetric Q hQ g) x R =
-      riemannianBallOf g x (R / Real.sqrt Q) := by
-  have h := riemannianBallOf_scaleMetric Q hQ g x (R / Real.sqrt Q)
-  rwa [mul_div_cancel₀ R (Real.sqrt_pos.mpr hQ).ne'] at h
 
 theorem exists_scalar_escape_of_local_curvature_derivative_bounds
     (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -221,7 +214,7 @@ theorem exists_scalar_escape_of_local_curvature_derivative_bounds
     obtain ⟨W, _hchart, _hgap⟩ := hi
     have hzBall : z ∈ riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
         (anchor i) 1 := hz
-    rw [escape_scaled_ball_eq_NJ_C11SP (metric i) (anchor i) (hQbase i) 1] at hzBall
+    rw [escape_scaled_ball_eq (metric i) (anchor i) (hQbase i) 1] at hzBall
     have hradius : 1 / Real.sqrt (Qbase i) ≤ W.radius := by
       simpa only [hanchorR i, one_div] using W.radius_lower
     have hbz := (W.scalar_bounds z

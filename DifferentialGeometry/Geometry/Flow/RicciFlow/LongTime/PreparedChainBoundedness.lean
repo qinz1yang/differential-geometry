@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTraceDistance
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledBallEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolumeBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointedCompactness
@@ -218,14 +219,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem escape_scaled_ball_eq_bdd_C11SP
-    {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
-    {Q : ℝ} (hQ : 0 < Q) (R : ℝ) :
-    riemannianBallOf (scaleMetric Q hQ g) x R =
-      riemannianBallOf g x (R / Real.sqrt Q) := by
-  have h := riemannianBallOf_scaleMetric Q hQ g x (R / Real.sqrt Q)
-  rwa [mul_div_cancel₀ R (Real.sqrt_pos.mpr hQ).ne'] at h
-
 private theorem escape_primary_radius_bdd_C11SP {chi Q : ℝ}
     (hchi : 0 < chi) (hQ : 0 < Q) (R : ℝ) :
     (R / Real.sqrt chi) / Real.sqrt Q = R / Real.sqrt (chi * Q) := by
@@ -386,7 +379,7 @@ theorem exists_prepared_time_scalar_escape_bdd
     obtain ⟨W, _hchart, _hgap⟩ := hi
     have hzBall : z ∈ rbq i (anchor i) 1 := hz
     dsimp only [rbq] at hzBall
-    rw [escape_scaled_ball_eq_bdd_C11SP (metric i) (anchor i) (hQbase i) 1] at hzBall
+    rw [escape_scaled_ball_eq (metric i) (anchor i) (hQbase i) 1] at hzBall
     have hradius : 1 / Real.sqrt (Qbase i) ≤ W.radius := by
       simpa only [hanchorR i, one_div] using W.radius_lower
     have hbz := (W.scalar_bounds z
@@ -447,7 +440,7 @@ theorem exists_prepared_time_scalar_escape_bdd
       intro w hw
       have hwN : w ∈ rbq i (anchor i) Rwide := by
         dsimp only [rbq]
-        rw [escape_scaled_ball_eq_bdd_C11SP (metric i) (anchor i) (hQbase i) Rwide, ← hradius]
+        rw [escape_scaled_ball_eq (metric i) (anchor i) (hQbase i) Rwide, ← hradius]
         exact hw
       have hR : scalarAt i w ≤ B * Qbase i :=
         (div_le_iff₀ (hQbase i)).mp (hi w hwN)
@@ -501,13 +494,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-private theorem guard_scaleMetric_congr_bdd_C11SP
-    {P : OrientedThreeStage.{u}} (g : P.Metric) {c d : ℝ}
-    (hc : 0 < c) (hd : 0 < d) (hcd : c = d) :
-    scaleMetric c hc g = scaleMetric d hd g := by
-  subst d
-  rfl
 
 theorem exists_guard_scalar_escape_bdd
     (P : OrientedThreeStage.{u}) (g : P.Metric) :
@@ -652,7 +638,7 @@ theorem exists_guard_scalar_escape_bdd
     mul_pos hHbasePos (inv_pos.mpr (sq_pos_of_pos (hsmall (φ i)).1))
   have hmetricSeed (i : ℕ) : (Xall.obj i).metric =
       scaleMetric (Qseed i) (hQseed i) (metric i) :=
-    guard_scaleMetric_congr_bdd_C11SP (metric i) (hQ i) (hQseed i) (hscaleSeed i)
+    guard_scaleMetric_congr (metric i) (hQ i) (hQseed i) (hscaleSeed i)
   have hanchorPrimary (i : ℕ) : sc i (anchor i) = Q i :=
     (hanchorR i).trans (hscaleSeed i).symm
   have hnormPrimary (i : ℕ) :

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarEscapeAtNeckWithModelBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledBallEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
 
 @[expose] public section
@@ -23,13 +24,6 @@ universe u
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-private theorem guard_scaleMetric_congr_NJ_C11SP
-    {P : OrientedThreeStage.{u}} (g : P.Metric) {c d : ℝ}
-    (hc : 0 < c) (hd : 0 < d) (hcd : c = d) :
-    scaleMetric c hc g = scaleMetric d hd g := by
-  subst d
-  rfl
 
 theorem scalar_escape_at_anchor_of_local_curvature_derivative_bound_with_model_bounds
     (P : OrientedThreeStage.{u}) (g : P.Metric)
@@ -223,7 +217,7 @@ theorem scalar_escape_at_anchor_of_local_curvature_derivative_bound_with_model_b
     mul_pos hHbasePos (inv_pos.mpr (sq_pos_of_pos (hsmall (φ i)).1))
   have hmetricSeed (i : ℕ) : scaleMetric (Q i) (hQ i) (metric i) =
       scaleMetric (Qseed i) (hQseed i) (metric i) :=
-    guard_scaleMetric_congr_NJ_C11SP (metric i) (hQ i) (hQseed i) (hscaleSeed i)
+    guard_scaleMetric_congr (metric i) (hQ i) (hQseed i) (hscaleSeed i)
   have hanchorPrimary (i : ℕ) : metricScalarAt (metric i) (anchor i) = Q i :=
     (hanchorR i).trans (hscaleSeed i).symm
   have hnormPrimary (i : ℕ) :
