@@ -16,23 +16,6 @@ open LeanEval.Topology.ClassificationOfSurfaces.Moise.PolygonalCircle
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-private theorem exists_pos_uniform_finset {α : Type*}
-    (s : Finset α) (P : α → ℝ → Prop)
-    (hP : ∀ x ∈ s, ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε → P x δ) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ x ∈ s, ∀ δ : ℝ, 0 < δ → δ < ε → P x δ := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨1, by norm_num, by simp⟩
-  | @insert x s hxs ih =>
-      obtain ⟨εx, hεx, hx⟩ := hP x (Finset.mem_insert_self x s)
-      obtain ⟨εs, hεs, hs⟩ := ih fun y hy => hP y (Finset.mem_insert_of_mem hy)
-      refine ⟨min εx εs, lt_min hεx hεs, ?_⟩
-      intro y hy δ hδ hδε
-      rw [Finset.mem_insert] at hy
-      rcases hy with rfl | hy
-      · exact hx δ hδ (hδε.trans_le (min_le_left _ _))
-      · exact hs y hy δ hδ (hδε.trans_le (min_le_right _ _))
-
 theorem TriangleMesh.exists_eventually_transportedThinKitePatch_inter_edge_subset_baseEndpoints
     (M : TriangleMesh) (T : M.Triangle) (k : Fin 3)
     (e : Finset M.Vertex) (he : e ∈ M.edges)
@@ -243,7 +226,10 @@ theorem TriangleMesh.exists_supported_triangle_push_fixing_boundaryCarrier_and_f
     have heData := Finset.mem_erase.mp he
     exact M.exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
       T k htrace e (M.mem_allBoundaryEdges_iff.mp heData.2) heData.1
-  obtain ⟨εB, hεB, hpatchB⟩ := exists_pos_uniform_finset movingEdges P hlocal
+  obtain ⟨εB, hεB, hpatchB⟩ :=
+    @Compactness.exists_pos_uniform_of_finite {e : Finset M.Vertex // e ∈ movingEdges}
+      (movingEdges.finite_toSet.to_subtype)
+      (fun e δ => P e.1 δ) (fun e => hlocal e.1 e.2)
   obtain ⟨εA, hεA, hpatchA⟩ := Compactness.exists_pos_uniform_of_finite
     (fun i δ => transportedThinKitePatch E δ ∩ A i ⊆
       {M.freeTriangleOrder T k 0, M.freeTriangleOrder T k 1}) hA
@@ -302,7 +288,7 @@ theorem TriangleMesh.exists_supported_triangle_push_fixing_boundaryCarrier_and_f
       apply hp.2
       exact convexHull_mono (Set.image_mono (M.freeTriangleBaseEdge_subset T k)) hpEdge
     · have heMoving : e ∈ movingEdges := Finset.mem_erase.mpr ⟨heBase, heBoundary⟩
-      have hpEndpoint := hpatchB e heMoving δ hδ hδB ⟨hpPatch, hpEdge⟩
+      have hpEndpoint := hpatchB ⟨e, heMoving⟩ δ hδ hδB ⟨hpPatch, hpEdge⟩
       apply hp.2
       rcases hpEndpoint with rfl | rfl
       · exact subset_convexHull ℝ _ ⟨M.orderedVertex T ((Equiv.swap 2 k) 0),
