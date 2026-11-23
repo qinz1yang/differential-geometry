@@ -287,11 +287,11 @@ theorem neck_scale_gt_of_nominal_radius_small {K : ℕ → RetainedCoreHistory.{
     (hsm : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount),
       (K n).time i.succ ∈ Icc (Tn n / 2) (Tn n) → ∀ (hi : T₀ n ≤ (K n).time i.succ) h,
         (recordsK n i hi).nominalRadius h ≤ ε * ρn n) :
-    ∀ T : ℝ, 0 < T → ∀ C : ℝ, 0 ≤ C → ∀ᶠ n in atTop,
+    ∀ T : ℝ, ∀ C : ℝ, ∀ᶠ n in atTop,
       ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ) b,
         s n - T / R n < (K n).time i.succ →
         2 * max (3 / (r n / 100) ^ 2) (C * R n) < ((recordsK n i hi).static b).neck.scale := by
-  intro T _ C _
+  intro T C
   set M : ℝ := max C 1 with hMdef
   have hM1 : 1 ≤ M := le_max_right _ _
   have hM0 : 0 < M := by linarith
