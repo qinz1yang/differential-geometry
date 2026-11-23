@@ -8332,7 +8332,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.SoulIsometricEmbeddi
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRadialField
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulRetraction
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulShaving
-public import DifferentialGeometry.Geometry.Comparison.Soul.SoulStrictOutward
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulSubmanifold
 public import DifferentialGeometry.Geometry.Comparison.Soul.SpatialNeckAmbientTopology
 public import DifferentialGeometry.Geometry.Comparison.Soul.UniformCollarDirections
