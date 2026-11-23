@@ -70,12 +70,6 @@ variable {E h K a} (G : E.SideDataGerm h K a)
 
 def bound : ℝ := G.δ_star * min 1 (min (G.η false) (G.η true))
 
-theorem bound_pos : 0 < G.bound :=
-  mul_pos G.δ_star_pos (lt_min one_pos (lt_min (G.η_pos false) (G.η_pos true)))
-
-theorem ratio_pos {δ₂ : ℝ} (hδ₂ : 0 < δ₂) : 0 < δ₂ / G.δ_star :=
-  div_pos hδ₂ G.δ_star_pos
-
 theorem ratio_le_one {δ₂ : ℝ} (hδ₂ : δ₂ ≤ G.bound) : δ₂ / G.δ_star ≤ 1 := by
   apply (div_le_iff₀ G.δ_star_pos).mpr
   exact hδ₂.trans (by
@@ -94,7 +88,7 @@ theorem ratio_mul_lt {δ₂ s : ℝ} (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.
     cases t
     · exact min_le_left _ _
     · exact min_le_right _ _
-  exact (mul_lt_mul_of_pos_left hs (G.ratio_pos hδ₂)).trans_le
+  exact (mul_lt_mul_of_pos_left hs (div_pos hδ₂ G.δ_star_pos)).trans_le
     (by simpa using hr.trans he)
 
 end SideDataGerm

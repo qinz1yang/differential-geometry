@@ -49,7 +49,7 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3} {E : ElementaryPresentation
 def sideDataOfCollarGerm (G : E.SideDataGerm h K a) {δ₂ : ℝ}
     (hδ₂ : 0 < δ₂) (hbound : δ₂ ≤ G.bound) : E.SideData h K a δ₂ := by
   let k := δ₂ / G.δ_star
-  have hk : 0 < k := G.ratio_pos hδ₂
+  have hk : 0 < k := div_pos hδ₂ G.δ_star_pos
   have hcompression := exists_discCollarCompression.{u} hk (G.ratio_le_one hbound)
   let R := Classical.choose hcompression
   have hcollar := (Classical.choose_spec hcompression).2
@@ -121,6 +121,6 @@ theorem sideDataOfCollarGerm_holonomy (G : E.SideDataGerm h K a) {δ₂ : ℝ}
 
 theorem exists_sideData_of_collarGerm (G : E.SideDataGerm h K a) :
     ∃ δ₀ > (0 : ℝ), ∀ δ₂, 0 < δ₂ → δ₂ ≤ δ₀ → Nonempty (E.SideData h K a δ₂) :=
-  ⟨G.bound, G.bound_pos, fun δ₂ hδ₂ hbound => ⟨sideDataOfCollarGerm G (δ₂ := δ₂) hδ₂ hbound⟩⟩
+  ⟨G.bound, mul_pos G.δ_star_pos (lt_min one_pos (lt_min (G.η_pos false) (G.η_pos true))), fun δ₂ hδ₂ hbound => ⟨sideDataOfCollarGerm G (δ₂ := δ₂) hδ₂ hbound⟩⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.ElementaryPresentation

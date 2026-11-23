@@ -162,7 +162,7 @@ theorem contDiff_stripLevel (l : Fin 3) : ContDiff ℝ ∞ (stripLevel l) := by
   have hre : ContDiff ℝ ∞ (fun w : ℂ => w.re) := Complex.reCLM.contDiff
   exact ((contDiff_const.mul (contDiff_stripBump.comp him)).sub hre).div
     (contDiff_const.mul (contDiff_stripWidth.comp him))
-    fun w => tubeSlope_mul_stripWidth_ne w.im
+    fun w => mul_ne_zero (by norm_num [tubeSlope]) (stripWidth_pos w.im).ne'
 
 def sidePort (l : Fin 3) (t : Bool) : Fin 3 :=
   if l.val = 0 then (if t then 2 else 1) else if l.val = 1 then (if t then 2 else 0)

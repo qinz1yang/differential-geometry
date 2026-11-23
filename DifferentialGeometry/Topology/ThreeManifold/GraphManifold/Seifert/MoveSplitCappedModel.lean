@@ -170,9 +170,6 @@ def bandScaleDiffeo : (ℝ × ℝ) ≃ₘ⟮PlaneModel, PlaneModel⟯ (ℝ × �
 def stripInv (l : Fin 3) (w : ℂ) : ℝ × ℝ :=
   (w.im, (stripCenter l * stripBump w.im - w.re) / (tubeSlope * stripWidth w.im))
 
-theorem tubeSlope_mul_stripWidth_ne (Y : ℝ) : tubeSlope * stripWidth Y ≠ 0 :=
-  mul_ne_zero (by norm_num [tubeSlope]) (stripWidth_pos Y).ne'
-
 def stripDiffeo (l : Fin 3) : (ℝ × ℝ) ≃ₘ⟮PlaneModel, 𝓘(ℝ, ℂ)⟯ ℂ where
   toFun := strip l
   invFun := stripInv l
@@ -205,7 +202,7 @@ def stripDiffeo (l : Fin 3) : (ℝ × ℝ) ≃ₘ⟮PlaneModel, 𝓘(ℝ, ℂ)�
     refine ContDiff.contMDiff ?_
     exact ((contDiff_const.mul (contDiff_stripBump.comp him)).sub hre).div
       (contDiff_const.mul (contDiff_stripWidth.comp him))
-      fun w => tubeSlope_mul_stripWidth_ne w.im
+      fun w => mul_ne_zero (by norm_num [tubeSlope]) (stripWidth_pos w.im).ne'
 
 def invChart (c : ℝ) : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞ where
   toFun w := (c : ℂ) + w⁻¹
