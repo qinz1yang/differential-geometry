@@ -6794,7 +6794,6 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCollarInhabitant
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCylindrical
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapDistance
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapFlow
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapGeodesic
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHeight
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapHessian
@@ -6802,7 +6801,6 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapPlane
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapProduct
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRadial
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRankOne
-public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSlab
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSplitting
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapSurface
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapTrivial
