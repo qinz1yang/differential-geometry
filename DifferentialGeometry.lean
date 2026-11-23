@@ -523,7 +523,6 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductD
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Rescaling
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
-public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarComposition
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarJets
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SeminormCalculus
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
@@ -906,7 +905,6 @@ public import DifferentialGeometry.Analysis.Calculus.TimeJet.FirstJetComposition
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.JetPDE
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Matching
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJets
-public import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJetsAlongCurve
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ParabolicTowerEstimate
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ParametricSmoothing
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
