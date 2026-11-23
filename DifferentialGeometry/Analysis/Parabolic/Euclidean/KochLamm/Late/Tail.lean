@@ -143,7 +143,7 @@ theorem kochLammTermTail_pow {R k : ℝ} (hR : 0 < R) (hk : 0 ≤ k)
                 (mul_nonneg
                   (Real.rpow_nonneg
                     (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) _)
-                  (Real.rpow_nonneg (baseHeat_nonneg _) _)))) htail
+                  (Real.rpow_nonneg (show 0 ≤ baseHeat ((heatScale (R ^ 2 - s))⁻¹ • (x - y)) from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le) _)))) htail
       _ = D * ((R ^ 2 - s) ^ kochLammHeatExp V * kochLammTailMass V p) := by
         rw [integral_const_mul, kochLammTailKernel_int (V := V) hu hp x]
         rfl

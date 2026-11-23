@@ -205,11 +205,6 @@ theorem baseHeatMass_pos : 0 < baseHeatMass V := by
   unfold baseHeatMass
   exact Real.rpow_pos_of_pos (div_pos Real.pi_pos (by positivity)) _
 
-omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
-theorem baseHeat_nonneg (x : V) : 0 ≤ baseHeat x := by
-  exact mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le)
-    (Real.exp_pos _).le
-
 theorem baseHeat_int : Integrable (baseHeat : V → ℝ) := by
   unfold baseHeat
   exact (gauss_integrable (V := V) (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul _
@@ -236,7 +231,7 @@ theorem heatKernel_nonneg {t : ℝ} (ht : 0 < t) (x : V) :
     0 ≤ heatKernel t x := by
   unfold heatKernel
   exact mul_nonneg (inv_nonneg.mpr (pow_nonneg (heatScale_pos ht).le _))
-    (baseHeat_nonneg _)
+    (show 0 ≤ baseHeat ((heatScale t)⁻¹ • x) from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
 
 theorem heatKernel_int {t : ℝ} (ht : 0 < t) :
     Integrable (heatKernel t : V → ℝ) := by
@@ -377,33 +372,33 @@ def baseD2Maj (x : V) : ℝ :=
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 theorem baseD1Maj_nonneg (x : V) : 0 ≤ baseD1Maj x := by
   unfold baseD1Maj
-  exact mul_nonneg (mul_nonneg (by positivity) (norm_nonneg x)) (baseHeat_nonneg x)
+  exact mul_nonneg (mul_nonneg (by positivity) (norm_nonneg x)) (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 theorem baseD2Maj_nonneg (x : V) : 0 ≤ baseD2Maj x := by
   unfold baseD2Maj
   exact mul_nonneg (add_nonneg (mul_nonneg (by positivity) (sq_nonneg ‖x‖)) (by positivity))
-    (baseHeat_nonneg x)
+    (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 theorem baseD1_bound (v x : V) :
     ‖baseD1 v x‖ ≤ ‖v‖ * baseD1Maj x := by
   rw [baseD1, baseD1Maj, Real.norm_eq_abs, abs_mul, abs_mul, abs_neg,
     abs_of_nonneg (by positivity : (0 : ℝ) ≤ (2 : ℝ)⁻¹),
-    abs_of_nonneg (baseHeat_nonneg x)]
+    abs_of_nonneg (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
   calc
     (2 : ℝ)⁻¹ * |⟪x, v⟫| * baseHeat x
         ≤ (2 : ℝ)⁻¹ * (‖x‖ * ‖v‖) * baseHeat x := by
       exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (abs_real_inner_le_norm x v) (by positivity))
-        (baseHeat_nonneg x)
+        (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
     _ = ‖v‖ * ((2 : ℝ)⁻¹ * ‖x‖ * baseHeat x) := by ring
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 theorem baseD2_bound (v w x : V) :
     ‖baseD2 v w x‖ ≤ ‖v‖ * ‖w‖ * baseD2Maj x := by
   rw [baseD2, baseD2Maj, Real.norm_eq_abs, abs_mul,
-    abs_of_nonneg (baseHeat_nonneg x)]
+    abs_of_nonneg (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
   have htri :
       |(4 : ℝ)⁻¹ * ⟪x, v⟫ * ⟪x, w⟫ - (2 : ℝ)⁻¹ * ⟪v, w⟫| ≤
         (4 : ℝ)⁻¹ * |⟪x, v⟫| * |⟪x, w⟫| +
@@ -423,10 +418,10 @@ theorem baseD2_bound (v w x : V) :
     |(4 : ℝ)⁻¹ * ⟪x, v⟫ * ⟪x, w⟫ - (2 : ℝ)⁻¹ * ⟪v, w⟫| * baseHeat x
         ≤ ((4 : ℝ)⁻¹ * |⟪x, v⟫| * |⟪x, w⟫| +
             (2 : ℝ)⁻¹ * |⟪v, w⟫|) * baseHeat x := by
-          exact mul_le_mul_of_nonneg_right htri (baseHeat_nonneg x)
+          exact mul_le_mul_of_nonneg_right htri (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
     _ ≤ ((4 : ℝ)⁻¹ * (‖x‖ * ‖v‖) * (‖x‖ * ‖w‖) +
             (2 : ℝ)⁻¹ * (‖v‖ * ‖w‖)) * baseHeat x := by
-          apply mul_le_mul_of_nonneg_right _ (baseHeat_nonneg x)
+          apply mul_le_mul_of_nonneg_right _ (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
           apply add_le_add
           · have hp : |⟪x, v⟫| * |⟪x, w⟫| ≤
                 (‖x‖ * ‖v‖) * (‖x‖ * ‖w‖) :=

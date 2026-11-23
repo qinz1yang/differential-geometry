@@ -40,7 +40,7 @@ theorem tendsto_integral_heatKernel_smul_aux {f : V → F} {x₀ : V}
     ring
   have hlim : Tendsto (fun c : ℝ => ∫ x : V,
       (c ^ Module.finrank ℝ V * baseHeat (c • (x₀ - x))) • f x) atTop (𝓝 (f x₀)) :=
-    tendsto_integral_comp_smul_smul_of_integrable' baseHeat_nonneg integral_baseHeat htail hf hf0
+    tendsto_integral_comp_smul_smul_of_integrable' (fun x : V => show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le) integral_baseHeat htail hf hf0
   have hc : Tendsto (fun t : ℝ => (Real.sqrt t)⁻¹) (𝓝[>] 0) atTop := by
     have h := Real.tendsto_sqrt_atTop.comp tendsto_inv_nhdsGT_zero
     simpa only [Function.comp_def, Real.sqrt_inv] using h

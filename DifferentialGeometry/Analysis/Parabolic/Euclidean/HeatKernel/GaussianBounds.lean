@@ -52,7 +52,7 @@ theorem baseD1Maj_decay {R Q : ℝ} (hR : 0 ≤ R) {x : V}
   have hheat := baseHeat_decay hR hlo
   exact mul_le_mul
     (mul_le_mul_of_nonneg_left hhi (by positivity)) hheat
-    (baseHeat_nonneg x) (mul_nonneg (by positivity) hQ0)
+    (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le) (mul_nonneg (by positivity) hQ0)
 
 omit [FiniteDimensional ℝ V] in
 theorem baseD2Maj_decay {R Q : ℝ} (hR : 0 ≤ R) {x : V}
@@ -70,7 +70,7 @@ theorem baseD2Maj_decay {R Q : ℝ} (hR : 0 ≤ R) {x : V}
         (4 : ℝ)⁻¹ * Q ^ 2 + (2 : ℝ)⁻¹ := by
     gcongr
   have hheat := baseHeat_decay hR hlo
-  exact mul_le_mul hcoeff hheat (baseHeat_nonneg x)
+  exact mul_le_mul hcoeff hheat (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
     (add_nonneg (mul_nonneg (by positivity) (sq_nonneg Q)) (by positivity))
 
 omit [FiniteDimensional ℝ V] in

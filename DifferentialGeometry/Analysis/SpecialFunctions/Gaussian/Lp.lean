@@ -40,7 +40,7 @@ theorem heatKernel_pow_eq {t p : ℝ} (ht : 0 < t) (x : V) :
   unfold heatKernel
   rw [Real.mul_rpow
     (inv_nonneg.mpr (pow_nonneg (heatScale_pos ht).le _))
-    (baseHeat_nonneg _)]
+    (show 0 ≤ baseHeat ((heatScale t)⁻¹ • x) from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 theorem heatScale_factor {t p : ℝ} (ht : 0 < t) :

@@ -30,7 +30,7 @@ omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in
 theorem baseHeatHalf_nonneg (x : V) : 0 ≤ baseHeatHalf x := by
   unfold baseHeatHalf
-  exact mul_nonneg (Real.sqrt_nonneg _) (baseHeat_nonneg x)
+  exact mul_nonneg (Real.sqrt_nonneg _) (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
 
 theorem integrable_norm_mul_baseHeat :
     Integrable (fun x : V => ‖x‖ * baseHeat x) := by
@@ -63,7 +63,7 @@ theorem baseHeatHalf_int : Integrable (baseHeatHalf : V → ℝ) := by
   have hsqrt : Real.sqrt ‖x‖ ≤ 1 + ‖x‖ := by
     rw [Real.sqrt_le_iff]
     exact ⟨by positivity, by nlinarith [norm_nonneg x]⟩
-  exact mul_le_mul_of_nonneg_right hsqrt (baseHeat_nonneg x)
+  exact mul_le_mul_of_nonneg_right hsqrt (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
 
 def heatC0Half (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] : ℝ :=
@@ -164,12 +164,6 @@ theorem heatSup_id_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
 def baseHeatHolder (alpha : NNReal) (x : V) : Real :=
   ‖x‖ ^ (alpha : Real) * baseHeat x
 
-omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
-omit [FiniteDimensional ℝ V] in
-theorem baseHeatHolder_nonneg (alpha : NNReal) (x : V) :
-    0 ≤ baseHeatHolder alpha x :=
-  mul_nonneg (Real.rpow_nonneg (norm_nonneg x) _) (baseHeat_nonneg x)
-
 theorem baseHeatHolder_int {alpha : NNReal} (halpha : alpha ≤ 1) :
     Integrable (baseHeatHolder alpha : V → Real) := by
   have hmajor : Integrable (fun x : V => (1 + ‖x‖) * baseHeat x) := by
@@ -188,7 +182,7 @@ theorem baseHeatHolder_int {alpha : NNReal} (halpha : alpha ≤ 1) :
       fun_prop
     exact (hpow.mul hheat).aestronglyMeasurable
   filter_upwards with x
-  rw [Real.norm_eq_abs, abs_of_nonneg (baseHeatHolder_nonneg alpha x)]
+  rw [Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ baseHeatHolder alpha x from mul_nonneg (Real.rpow_nonneg (norm_nonneg x) _) (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le))]
   have hrpow : ‖x‖ ^ (alpha : Real) ≤ 1 + ‖x‖ := by
     by_cases hx : ‖x‖ ≤ 1
     · exact (Real.rpow_le_one (norm_nonneg x) hx alpha.coe_nonneg).trans
@@ -196,7 +190,7 @@ theorem baseHeatHolder_int {alpha : NNReal} (halpha : alpha ≤ 1) :
     · have hx' : 1 ≤ ‖x‖ := le_of_not_ge hx
       exact (Real.rpow_le_self_of_one_le hx' (by exact_mod_cast halpha)).trans
         (le_add_of_nonneg_left zero_le_one)
-  exact mul_le_mul_of_nonneg_right hrpow (baseHeat_nonneg x)
+  exact mul_le_mul_of_nonneg_right hrpow (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
 
 def heatC0Holder (alpha : NNReal) : Real :=
   ∫ x : V, baseHeatHolder alpha x
@@ -204,7 +198,7 @@ def heatC0Holder (alpha : NNReal) : Real :=
 omit [Nontrivial V] in
 theorem heatC0Holder_nonneg (alpha : NNReal) :
     0 ≤ heatC0Holder (V := V) alpha :=
-  integral_nonneg (baseHeatHolder_nonneg alpha)
+  integral_nonneg (fun x : V => show 0 ≤ baseHeatHolder alpha x from mul_nonneg (Real.rpow_nonneg (norm_nonneg x) _) (show 0 ≤ baseHeat x from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le))
 
 def heatHolder (alpha : NNReal) (t : Real) (x : V) : Real :=
   ((heatScale t) ^ Module.finrank Real V)⁻¹ *
@@ -220,7 +214,7 @@ theorem heatHolder_nonneg (alpha : NNReal) {t : Real} (ht : 0 < t) (x : V) :
     (mul_nonneg
       (inv_nonneg.mpr (pow_nonneg (heatScale_pos ht).le _))
       (Real.rpow_nonneg (heatScale_pos ht).le _))
-    (baseHeatHolder_nonneg alpha _)
+    (show 0 ≤ baseHeatHolder alpha ((heatScale t)⁻¹ • x) from mul_nonneg (Real.rpow_nonneg (norm_nonneg ((heatScale t)⁻¹ • x)) _) (show 0 ≤ baseHeat ((heatScale t)⁻¹ • x) from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le))
 
 omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
 omit [FiniteDimensional ℝ V] in

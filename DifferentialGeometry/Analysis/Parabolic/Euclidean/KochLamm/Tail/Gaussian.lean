@@ -90,7 +90,7 @@ theorem kochLammHeatPow_tail {u p k : ℝ} (hu : 0 < u) (hp : 0 < p)
       (baseHeat z) ^ (p / 2) ≤
           ((baseHeatMass V)⁻¹ * Real.exp (-(k ^ 2) / 2)) ^
             (p / 2) :=
-        Real.rpow_le_rpow (baseHeat_nonneg _) hbase (by positivity)
+        Real.rpow_le_rpow (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le) hbase (by positivity)
       _ = ((baseHeatMass V)⁻¹) ^ (p / 2) *
           Real.exp (-(p * k ^ 2) / 4) := by
         rw [Real.mul_rpow
@@ -121,7 +121,7 @@ theorem kochLammHeatPow_tail {u p k : ℝ} (hu : 0 < u) (hp : 0 < p)
             (baseHeat z) ^ (p / 2)) := by
       exact mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_right hhalf
-          (Real.rpow_nonneg (baseHeat_nonneg _) _))
+          (Real.rpow_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le) _))
         (Real.rpow_nonneg
           (inv_nonneg.mpr (pow_nonneg (heatScale_pos hu).le _)) _)
     _ = Real.exp (-(p * k ^ 2) / 4) * kochLammTailKernel u p x := by

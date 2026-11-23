@@ -182,9 +182,9 @@ theorem heatScaled_cont (u : BoundedContinuousFunction V F) (x : V) :
   · intro t
     apply Filter.Eventually.of_forall
     intro z
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (baseHeat_nonneg z)]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
     simpa only [mul_comm] using
-      mul_le_mul_of_nonneg_left (u.norm_coe_le_norm _) (baseHeat_nonneg z)
+      mul_le_mul_of_nonneg_left (u.norm_coe_le_norm _) (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
   · exact (baseHeat_int (V := V)).const_mul ‖u‖
   · apply Filter.Eventually.of_forall
     intro z
@@ -210,9 +210,9 @@ theorem heatScaled_norm (t : ℝ) (u : BoundedContinuousFunction V F) (x : V) :
         ((baseHeat_int (V := V)).const_mul ‖u‖)
       filter_upwards with z
       rw [norm_smul, Real.norm_eq_abs,
-        abs_of_nonneg (baseHeat_nonneg z)]
+        abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
       simpa only [mul_comm] using mul_le_mul_of_nonneg_left
-        (u.norm_coe_le_norm (x - heatScale t • z)) (baseHeat_nonneg z)
+        (u.norm_coe_le_norm (x - heatScale t • z)) (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
     _ = ‖u‖ := by
       rw [integral_const_mul, integral_baseHeat, mul_one]
 omit [Nontrivial V]
@@ -274,9 +274,9 @@ theorem heatScaled_space (t : ℝ)
     intro z y hy
     dsimp only [F₁, bound]
     rw [norm_smul, Real.norm_eq_abs,
-      abs_of_nonneg (baseHeat_nonneg z)]
+      abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
     simpa only [mul_comm] using mul_le_mul_of_nonneg_left
-      (du.norm_coe_le_norm (y - heatScale t • z)) (baseHeat_nonneg z)
+      (du.norm_coe_le_norm (y - heatScale t • z)) (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
   have hbound_int : Integrable bound := by
     dsimp only [bound]
     exact (baseHeat_int (V := V)).const_mul ‖du‖
@@ -380,17 +380,17 @@ theorem heatScaled_time {t : ℝ} (ht : 0 < t)
     intro z s hs_mem
     have hc := hcoef s hs_mem
     dsimp only [F₁, scaledDt, bound]
-    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (baseHeat_nonneg z)]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)]
     calc
       baseHeat z *
           ‖du (x - heatScale s • z) ((-(2 * heatScale s)⁻¹) • z)‖ ≤
           baseHeat z *
             (‖du (x - heatScale s • z)‖ * ‖(-(2 * heatScale s)⁻¹ : ℝ) • z‖) := by
         exact mul_le_mul_of_nonneg_left
-          ((du (x - heatScale s • z)).le_opNorm _) (baseHeat_nonneg z)
+          ((du (x - heatScale s • z)).le_opNorm _) (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
       _ ≤ baseHeat z * (‖du‖ * ((2 * r₀)⁻¹ * ‖z‖)) := by
         rw [norm_smul]
-        apply mul_le_mul_of_nonneg_left _ (baseHeat_nonneg z)
+        apply mul_le_mul_of_nonneg_left _ (show 0 ≤ baseHeat z from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
         calc
           ‖du (x - heatScale s • z)‖ *
                 (‖(-(2 * heatScale s)⁻¹ : ℝ)‖ * ‖z‖) ≤

@@ -31,7 +31,7 @@ theorem kochLammTermKernel_nonneg (t : ℝ) (x : V) (z : ℝ × V) :
     0 ≤ kochLammTermKernel t x z := by
   unfold kochLammTermKernel heatKernel
   exact mul_nonneg (inv_nonneg.mpr (pow_nonneg (Real.sqrt_nonneg _) _))
-    (baseHeat_nonneg _)
+    (show 0 ≤ baseHeat ((heatScale (t - z.1))⁻¹ • (x - z.2)) from mul_nonneg (inv_nonneg.mpr (baseHeatMass_pos (V := V)).le) (Real.exp_pos _).le)
 
 theorem kochLammTermKernel_memLp {t : ℝ} (x : V) :
     MemLp (kochLammTermKernel t x) (ENNReal.ofReal (kochLammQDual V))
