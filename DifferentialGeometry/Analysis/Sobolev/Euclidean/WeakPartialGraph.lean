@@ -224,13 +224,6 @@ theorem isClosed_setOf_hasWeakPartialDeriv (i : Fin d) :
     ((Lp.tendsto_Lp_iff_tendsto_eLpNorm' (fun n => (w n).2) v.2).mp
       ((continuous_snd.tendsto v).comp hlim))
 
-theorem hasWeakPartialDeriv_of_tendsto_Lp
-    (i : Fin d) {A : Type*} {l : Filter A} [NeBot l] {U V : A → X} {u v : X}
-    (hU : Tendsto U l (𝓝 u)) (hV : Tendsto V l (𝓝 v))
-    (hweak : ∀ᶠ a in l, DeGiorgi.HasWeakPartialDeriv i (V a) (U a) Ω) :
-    DeGiorgi.HasWeakPartialDeriv i v u Ω :=
-  (isClosed_setOf_hasWeakPartialDeriv i).mem_of_tendsto (hU.prodMk_nhds hV) hweak
-
 private theorem mapsTo_of_continuousOn_of_ae_mem
     {A B : Type*} [TopologicalSpace A] [MeasurableSpace A] [TopologicalSpace B]
     {μ : Measure A} [μ.IsOpenPosMeasure] {s : Set A} {C : Set B} {f : A → B}
