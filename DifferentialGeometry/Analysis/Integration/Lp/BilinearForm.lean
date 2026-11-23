@@ -36,10 +36,6 @@ private def lpMulCLM (c : Lp ℝ ∞ μ) : Lp ℝ 2 μ →L[ℝ] Lp ℝ 2 μ :=
       map_smul' := fun r f => (Lp.smul_comm r c f).symm }
     ‖c‖ (fun f => Lp.norm_smul_le c f)
 
-private theorem lpMulCLM_coeFn (c : Lp ℝ ∞ μ) (f : Lp ℝ 2 μ) :
-    (lpMulCLM c f : Z → ℝ) =ᵐ[μ] fun x => c x * f x := by
-  exact Lp.coeFn_lpSMul c f
-
 theorem exists_bilinear_integral_weight_mul_lp
     {ι : Type*} [Fintype ι]
     (D : ι → X →L[ℝ] Lp ℝ 2 μ) (c : ι → ι → Lp ℝ ∞ μ) :
@@ -50,11 +46,12 @@ theorem exists_bilinear_integral_weight_mul_lp
     fun i j => (innerSL ℝ).bilinearComp ((lpMulCLM (c i j)).comp (D i)) (D j)
   let F : X →L[ℝ] X →L[ℝ] ℝ := ∑ i, ∑ j, A i j
   have hA (i j) (u v : X) : A i j u v = ∫ z, D i u z * c i j z * D j v z ∂μ := by
-    change inner ℝ (lpMulCLM (c i j) (D i u)) (D j v) = _
+    change inner ℝ (c i j • ((D i) u)) ((D j) v) = _
     rw [L2.inner_def]
     apply integral_congr_ae
-    filter_upwards [lpMulCLM_coeFn (c i j) (D i u)] with z hz
-    simp only [Real.inner_apply, hz]
+    filter_upwards [Lp.coeFn_lpSMul (p := ∞) (q := 2) (r := 2) (c i j) (D i u)] with z hz
+    rw [hz]
+    simp only [Pi.mul_apply, smul_eq_mul, Real.inner_apply]
     ring
   have hbound (i j) : ‖A i j‖ ≤ ‖c i j‖ * ‖D i‖ * ‖D j‖ := by
     apply ContinuousLinearMap.opNorm_le_bound₂ _ (by positivity)
