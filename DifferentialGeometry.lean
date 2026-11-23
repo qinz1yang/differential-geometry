@@ -8368,13 +8368,10 @@ public import DifferentialGeometry.Geometry.Comparison.HingeLinearEstimate
 public import DifferentialGeometry.Geometry.Comparison.HingeModel
 public import DifferentialGeometry.Geometry.Comparison.HingeSuccessor
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Basic
-public import DifferentialGeometry.Geometry.Comparison.HopfRinow.ChartVelocityConvergence
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.CompactBall
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Component
-public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Continuation
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.GeodesicSpeedBound
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Local
-public import DifferentialGeometry.Geometry.Comparison.HopfRinow.LocalGeodesicSeed
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MetricSegment
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.MinimizingRay
 public import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
