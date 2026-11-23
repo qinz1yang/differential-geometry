@@ -16,9 +16,14 @@ open Set Function Manifold
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace
 
-namespace DifferentialGeometry.Topology.SphericalSpaceFormGroup
+namespace DifferentialGeometry.Topology
 
 abbrev AntipodalPresentation.E3 := EuclideanSpace ℝ (Fin 3)
+
+end DifferentialGeometry.Topology
+
+namespace DifferentialGeometry.Topology.SphericalSpaceFormGroup
+
 abbrev E4 := EuclideanSpace ℝ (Fin 4)
 abbrev S3 := Metric.sphere (0 : E4) 1
 
@@ -112,7 +117,6 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-abbrev AntipodalPresentation.E3 := EuclideanSpace ℝ (Fin 3)
 abbrev AntipodalPresentation.E4 := EuclideanSpace ℝ (Fin 4)
 abbrev AntipodalPresentation.S3 := Metric.sphere (0 : AntipodalPresentation.E4) 1
 
