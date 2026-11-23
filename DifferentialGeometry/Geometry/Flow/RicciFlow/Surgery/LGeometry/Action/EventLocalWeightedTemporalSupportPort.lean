@@ -1,10 +1,1434 @@
 module
 
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AttainedPhysicalSupportPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.C1Attainment
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RecentNodePhysicalSupport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.SmoothCollarSupportPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowActionRecentNodePort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleWeightedTemporalSupportPort
+import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+open Set
+open DifferentialGeometry.Geometry.Curvature
+open scoped _root_.Manifold ContDiff
+
+universe u
+
+variable (H : ObservedHistory.{u})
+
+theorem zero_mem_regularizedActionValues_self
+    (j : Fin (H.eventCount + 1)) (B : ℝ) (p : (H.stage j).Carrier) :
+    (0 : WithTop ℝ) ∈ H.regularizedActionValues j j le_rfl (H.time j) B 0 0 p p := by
+  have hupper : H.time j - (0 : ℝ) ^ 2 ∈ Icc (H.time j) (H.stageEndTime j) := by
+    simpa only [zero_pow two_ne_zero, sub_zero] using
+      (show H.time j ∈ Icc (H.time j) (H.stageEndTime j) from
+        ⟨le_rfl, H.time_le_stageEndTime j⟩)
+  have hpast : H.time j - (0 : ℝ) ^ 2 ∈ H.stageDomain j := by
+    simpa only [zero_pow two_ne_zero, sub_zero] using H.time_mem_stageDomain j
+  have hconstant : (0 : ℝ) ∈ H.regularizedC1ActionValues j j le_rfl
+      (H.time j) 0 0 p p := by
+    apply (H.mem_regularizedC1ActionValues_self j p p).2
+    refine ⟨le_rfl, le_rfl, hupper, hpast, (fun _ => p), contMDiff_const,
+      IntervalIntegrable.refl, rfl, rfl, ?_⟩
+    simp only [stageRegularizedAction, intervalIntegral.integral_same]
+  have hfloor : ∀ k : H.StageInterval j j,
+      ∀ r ∈ Ioo (H.regularizedStageStart (H.time j) 0 k.val)
+          (H.regularizedStageEnd (H.time j) 0 k.val),
+      ∀ x : (H.stage k.val).Carrier,
+        -B ≤ metricScalarAt (H.stageMetric k.val (H.time j - r ^ 2)) x := by
+    intro k r hr x
+    have hbounds := H.regularizedStage_bounds (first := j) (last := j)
+      (T := H.time j) (u := 0) (v := 0) le_rfl le_rfl hupper hpast k
+    exact (not_lt_of_ge (hbounds.2.2.trans hbounds.1) (hr.1.trans hr.2)).elim
+  exact H.coe_mem_regularizedActionValues_of_mem_regularizedC1ActionValues
+    j j le_rfl hfloor p p hconstant
+
+theorem regularizedActionValues_subset_of_zero_pole
+    (first : Fin (H.eventCount + 1)) (i : Fin H.eventCount)
+    (hf : first ≤ i.castSucc) (B w : ℝ)
+    (z : (H.event i).old) (y : (H.stage first).Carrier) :
+    H.regularizedActionValues first i.castSucc hf (H.time i.succ) B 0 w z.val.val y ⊆
+      H.regularizedActionValues first i.succ (hf.trans i.castSucc_le_succ)
+        (H.time i.succ) B 0 w ((H.event i).oldOutput z) y := by
+  intro A hA
+  have hw : 0 ≤ w := hA.2.1
+  have hpast : H.time i.succ - w ^ 2 ∈ H.stageDomain first := hA.2.2.2.1
+  have hupper : H.time i.succ - (0 : ℝ) ^ 2 ∈
+      Icc (H.time i.succ) (H.stageEndTime i.succ) := by
+    simpa only [zero_pow two_ne_zero, sub_zero] using
+      (show H.time i.succ ∈ Icc (H.time i.succ) (H.stageEndTime i.succ) from
+        ⟨le_rfl, H.time_le_stageEndTime i.succ⟩)
+  apply (H.mem_regularizedActionValues_split_at_event (hf.trans i.castSucc_le_succ)
+    i hf le_rfl le_rfl hw hupper hpast ((H.event i).oldOutput z) y).2
+  refine ⟨z, A, 0, ?_, ?_, add_zero A⟩
+  · simpa only [sub_self, Real.sqrt_zero] using hA
+  · simpa only [sub_self, Real.sqrt_zero] using
+      H.zero_mem_regularizedActionValues_self i.succ B ((H.event i).oldOutput z)
+
+theorem regularizedCost_le_of_zero_pole
+    (first : Fin (H.eventCount + 1)) (i : Fin H.eventCount)
+    (hf : first ≤ i.castSucc) (B w : ℝ)
+    (z : (H.event i).old) (y : (H.stage first).Carrier) :
+    H.regularizedCost first i.succ (hf.trans i.castSucc_le_succ)
+      (H.time i.succ) B 0 w ((H.event i).oldOutput z) y ≤
+    H.regularizedCost first i.castSucc hf
+      (H.time i.succ) B 0 w z.val.val y := by
+  change _ ≤ sInf (H.regularizedActionValues first i.castSucc hf
+    (H.time i.succ) B 0 w z.val.val y)
+  apply (WithTop.isGLB_sInf' (H.regularizedActionValues_bddBelow first i.castSucc hf
+    (H.time i.succ) B 0 w z.val.val y)).2
+  intro A hA
+  exact H.regularizedCost_le_of_competitor first i.succ (hf.trans i.castSucc_le_succ)
+    (H.time i.succ) B 0 w ((H.event i).oldOutput z) y
+    (H.regularizedActionValues_subset_of_zero_pole first i hf B w z y hA)
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end
+
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+open Set Filter _root_.MeasureTheory
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.RicciFlow.Perelman
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
+
+universe u uP
+
+theorem regularizedCost_attained_of_zero_pole_restriction
+    (H : ObservedHistory.{u})
+    (first : Fin (H.eventCount + 1)) (i : Fin H.eventCount)
+    (hf : first ≤ i.castSucc) {B v : ℝ} (hv : 0 ≤ v)
+    (hpast : H.time i.succ - v ^ 2 ∈ H.stageDomain first)
+    (gamma : (j : H.StageInterval first i.succ) → ℝ → (H.stage j.val).Carrier)
+    (hAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (H.regularizedStageStart (H.time i.succ) 0 j.val)
+      (H.regularizedStageEnd (H.time i.succ) v j.val))
+    (hInt : ∀ j, IntervalIntegrable
+      (H.stageRegularizedLagrangian j.val (H.time i.succ) (gamma j)) volume
+      (H.regularizedStageStart (H.time i.succ) 0 j.val)
+      (H.regularizedStageEnd (H.time i.succ) v j.val))
+    (hNodes : ∀ (k : Fin H.eventCount)
+      (hkf : first ≤ k.castSucc) (hkl : k.succ ≤ i.succ),
+      ∃ z : (H.event k).old,
+        z.val.val = gamma ⟨k.castSucc, hkf, k.castSucc_le_succ.trans hkl⟩
+          (Real.sqrt (H.time i.succ - H.time k.succ)) ∧
+        (H.event k).oldOutput z = gamma ⟨k.succ, hkf.trans k.castSucc_le_succ, hkl⟩
+          (Real.sqrt (H.time i.succ - H.time k.succ)))
+    (hscalar : ∀ j t, t ∈ H.stageDomain j →
+      ∀ x : (H.stage j).Carrier, -B ≤ metricScalarAt (H.stageMetric j t) x)
+    (hattain : H.regularizedExtendedAction first i.succ (H.time i.succ) B 0 v gamma =
+      H.regularizedCost first i.succ (hf.trans i.castSucc_le_succ)
+        (H.time i.succ) B 0 v
+        (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, le_rfl⟩ 0)
+        (gamma ⟨first, le_rfl, hf.trans i.castSucc_le_succ⟩ v))
+    (z : (H.event i).old)
+    (hzOld : z.val.val = gamma ⟨i.castSucc, hf, i.castSucc_le_succ⟩ 0)
+    (hzNew : (H.event i).oldOutput z =
+      gamma ⟨i.succ, hf.trans i.castSucc_le_succ, le_rfl⟩ 0) :
+    let gammaOld : (j : H.StageInterval first i.castSucc) → ℝ → (H.stage j.val).Carrier :=
+      fun j => gamma ⟨j.val, j.property.1, j.property.2.trans i.castSucc_le_succ⟩
+    (∑ j : H.StageInterval first i.succ,
+      H.stageRegularizedAction j.val (H.time i.succ) (gamma j)
+        (H.regularizedStageStart (H.time i.succ) 0 j.val)
+        (H.regularizedStageEnd (H.time i.succ) v j.val)) =
+      (∑ j : H.StageInterval first i.castSucc,
+        H.stageRegularizedAction j.val (H.time i.succ) (gammaOld j)
+          (H.regularizedStageStart (H.time i.succ) 0 j.val)
+          (H.regularizedStageEnd (H.time i.succ) v j.val)) ∧
+    H.regularizedExtendedAction first i.succ (H.time i.succ) B 0 v gamma =
+      H.regularizedExtendedAction first i.castSucc (H.time i.succ) B 0 v gammaOld ∧
+    H.regularizedExtendedAction first i.castSucc (H.time i.succ) B 0 v gammaOld =
+      H.regularizedCost first i.castSucc hf (H.time i.succ) B 0 v
+        (gammaOld ⟨i.castSucc, hf, le_rfl⟩ 0)
+        (gammaOld ⟨first, le_rfl, hf⟩ v) := by
+  classical
+  intro gammaOld
+  have hOldAC (j : H.StageInterval first i.castSucc) :
+      Manifold.absolutelyContinuousOnInterval ThreeModel (gammaOld j)
+        (H.regularizedStageStart (H.time i.succ) 0 j.val)
+        (H.regularizedStageEnd (H.time i.succ) v j.val) :=
+    hAC ⟨j.val, j.property.1, j.property.2.trans i.castSucc_le_succ⟩
+  have hOldInt (j : H.StageInterval first i.castSucc) :
+      IntervalIntegrable (H.stageRegularizedLagrangian j.val (H.time i.succ) (gammaOld j))
+        volume (H.regularizedStageStart (H.time i.succ) 0 j.val)
+          (H.regularizedStageEnd (H.time i.succ) v j.val) :=
+    hInt ⟨j.val, j.property.1, j.property.2.trans i.castSucc_le_succ⟩
+  have hOldNodes : ∀ (k : Fin H.eventCount)
+      (hkf : first ≤ k.castSucc) (hkl : k.succ ≤ i.castSucc),
+      ∃ z : (H.event k).old,
+        z.val.val = gammaOld ⟨k.castSucc, hkf, k.castSucc_le_succ.trans hkl⟩
+          (Real.sqrt (H.time i.succ - H.time k.succ)) ∧
+        (H.event k).oldOutput z = gammaOld ⟨k.succ, hkf.trans k.castSucc_le_succ, hkl⟩
+          (Real.sqrt (H.time i.succ - H.time k.succ)) :=
+    fun k hkf hkl => hNodes k hkf (hkl.trans i.castSucc_le_succ)
+  obtain ⟨beta, _, _, hbetaOld, hbetaLast, _, hsum⟩ :=
+    H.extend_stage_family_by_zero_pole_stage first i hf v gamma gammaOld
+      hOldAC hOldInt hOldNodes rfl ⟨z, hzOld, hzNew⟩
+  have hbetaEq (j : H.StageInterval first i.succ) : beta j = gamma j := by
+    by_cases hj : j.val ≤ i.castSucc
+    · exact hbetaOld ⟨j.val, j.property.1, hj⟩
+    · have heq : j = ⟨i.succ, hf.trans i.castSucc_le_succ, le_rfl⟩ := by
+        apply Subtype.ext
+        apply Fin.ext
+        have hh := j.property.2
+        change j.val.val ≤ i.val + 1 at hh
+        change ¬j.val.val ≤ i.val at hj
+        change j.val.val = i.val + 1
+        omega
+      subst j
+      exact hbetaLast
+  have hreal :
+      (∑ j : H.StageInterval first i.succ,
+        H.stageRegularizedAction j.val (H.time i.succ) (gamma j)
+          (H.regularizedStageStart (H.time i.succ) 0 j.val)
+          (H.regularizedStageEnd (H.time i.succ) v j.val)) =
+      (∑ j : H.StageInterval first i.castSucc,
+        H.stageRegularizedAction j.val (H.time i.succ) (gammaOld j)
+          (H.regularizedStageStart (H.time i.succ) 0 j.val)
+          (H.regularizedStageEnd (H.time i.succ) v j.val)) := by
+    simpa only [hbetaEq] using hsum
+  have hupperNew : H.time i.succ - (0 : ℝ) ^ 2 ∈
+      Icc (H.time i.succ) (H.stageEndTime i.succ) := by
+    simpa only [zero_pow two_ne_zero, sub_zero] using
+      (show H.time i.succ ∈ Icc (H.time i.succ) (H.stageEndTime i.succ) from
+        ⟨le_rfl, H.time_le_stageEndTime i.succ⟩)
+  have hupperOld : H.time i.succ - (0 : ℝ) ^ 2 ∈
+      Icc (H.time i.castSucc) (H.stageEndTime i.castSucc) := by
+    rw [zero_pow two_ne_zero, sub_zero, H.stageEndTime_castSucc]
+    exact ⟨(H.time_strictMono i.castSucc_lt_succ).le, le_rfl⟩
+  have hfull := H.regularizedExtendedAction_eq_sum_action first i.succ
+    le_rfl hv hupperNew hpast gamma hInt (fun j => by
+      filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
+      exact hscalar j.val (H.time i.succ - r ^ 2)
+        (H.mapsTo_regularizedStage_Ioo (H.time i.succ) 0 v j.val hr) (gamma j r))
+  have hold := H.regularizedExtendedAction_eq_sum_action first i.castSucc
+    le_rfl hv hupperOld hpast gammaOld hOldInt (fun j => by
+      filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
+      exact hscalar j.val (H.time i.succ - r ^ 2)
+        (H.mapsTo_regularizedStage_Ioo (H.time i.succ) 0 v j.val hr) (gammaOld j r))
+  have hExt : H.regularizedExtendedAction first i.succ (H.time i.succ) B 0 v gamma =
+      H.regularizedExtendedAction first i.castSucc (H.time i.succ) B 0 v gammaOld :=
+    hfull.trans ((congrArg (fun A : ℝ => (A : WithTop ℝ)) hreal).trans hold.symm)
+  have hmember : H.regularizedExtendedAction first i.castSucc (H.time i.succ) B 0 v gammaOld ∈
+      H.regularizedActionValues first i.castSucc hf (H.time i.succ) B 0 v
+        (gammaOld ⟨i.castSucc, hf, le_rfl⟩ 0) (gammaOld ⟨first, le_rfl, hf⟩ v) :=
+    ⟨le_rfl, hv, hupperOld, hpast, gammaOld, hOldAC, rfl, rfl, hOldNodes, rfl⟩
+  have hcostOld := H.regularizedCost_le_of_competitor first i.castSucc hf
+    (H.time i.succ) B 0 v (gammaOld ⟨i.castSucc, hf, le_rfl⟩ 0)
+      (gammaOld ⟨first, le_rfl, hf⟩ v) hmember
+  have hcompare := H.regularizedCost_le_of_zero_pole first i hf B v z
+    (gammaOld ⟨first, le_rfl, hf⟩ v)
+  rw [hzNew, hzOld] at hcompare
+  have hcostLower : H.regularizedExtendedAction first i.castSucc (H.time i.succ) B 0 v gammaOld ≤
+      H.regularizedCost first i.castSucc hf (H.time i.succ) B 0 v
+        (gammaOld ⟨i.castSucc, hf, le_rfl⟩ 0) (gammaOld ⟨first, le_rfl, hf⟩ v) :=
+    hExt.symm.trans_le (hattain.trans_le hcompare)
+  exact ⟨hreal, hExt, le_antisymm hcostLower hcostOld⟩
+
+theorem exists_smooth_collar_cost_support_at_zero_pole
+    {P : Type uP} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
+    (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) (i : Fin H.eventCount)
+    (hf : first ≤ i.castSucc) {v : ℝ} (hv : 0 < v)
+    (hpast : H.time i.succ - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first)) (Bfloor : ℝ)
+    (hscalar : ∀ j (t : ℝ), t ∈ H.stageDomain j →
+      ∀ x : (H.stage j).Carrier, -Bfloor ≤ metricScalarAt (H.stageMetric j t) x) :
+    let T := H.time i.succ;
+    let last := i.castSucc;
+    let hle : first ≤ last := hf;
+    let Jfull := H.StageInterval first i.succ;
+    let Jstage := H.StageInterval first last;
+    let Eevent := {i : Fin H.eventCount // first ≤ i.castSucc ∧ i.succ ≤ last};
+    let jo (i : Eevent) : Jstage := ⟨i.val.castSucc, i.property.1,
+      i.val.castSucc_le_succ.trans i.property.2⟩;
+    let jn (i : Eevent) : Jstage := ⟨i.val.succ,
+      i.property.1.trans i.val.castSucc_le_succ, i.property.2⟩;
+    let jf : Jstage := ⟨first, le_rfl, hle⟩;
+    let jl : Jstage := ⟨last, hle, le_rfl⟩;
+    ∀ (gammaFull : (j : Jfull) → ℝ → (H.stage j.val).Carrier),
+      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gammaFull j)
+        (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gammaFull j)) volume
+        (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val)) →
+      (∀ (k : Fin H.eventCount) (hkf : first ≤ k.castSucc) (hkl : k.succ ≤ i.succ),
+        ∃ z : (H.event k).old,
+          z.val.val = gammaFull ⟨k.castSucc, hkf, k.castSucc_le_succ.trans hkl⟩
+            (Real.sqrt (T - H.time k.succ)) ∧
+          (H.event k).oldOutput z = gammaFull ⟨k.succ, hkf.trans k.castSucc_le_succ, hkl⟩
+            (Real.sqrt (T - H.time k.succ))) →
+      H.regularizedExtendedAction first i.succ T Bfloor 0 v gammaFull =
+        H.regularizedCost first i.succ (hf.trans i.castSucc_le_succ) T Bfloor 0 v
+          (gammaFull ⟨i.succ, hf.trans i.castSucc_le_succ, le_rfl⟩ 0)
+          (gammaFull ⟨first, le_rfl, hf.trans i.castSucc_le_succ⟩ v) →
+    let gamma : (j : Jstage) → ℝ → (H.stage j.val).Carrier :=
+      fun j => gammaFull ⟨j.val, j.property.1, j.property.2.trans i.castSucc_le_succ⟩;
+    ∀ (lo hi : Jstage → ℝ),
+      (∀ j, H.regularizedStageStart T 0 j.val ≤ lo j ∧ lo j ≤ hi j ∧
+        hi j ≤ H.regularizedStageEnd T v j.val) →
+      hi jf < v →
+    ∀ (W : (i : Eevent) → TopologicalSpace.Opens (H.event i.val).incoming.terminalRegularOpen)
+      (FC : (i : Eevent) → PartialDiffeomorph ThreeModel ThreeModel
+        (H.event i.val).incoming.terminalRegularOpen (H.stage i.val.succ).Carrier ∞)
+      (DO : Jstage → RealTimeInterval) (DS : Eevent → RealTimeInterval) (DT : RealTimeInterval)
+      (SO : (j : Jstage) → SolutionOn (I := ThreeModel) (M := (H.stage j.val).Carrier) (DO j))
+      (SS : (i : Eevent) → SolutionOn (I := ThreeModel) (M := W i) (DS i))
+      (ST : SolutionOn (I := ThreeModel) (M := (H.stage first).Carrier) DT)
+      (hold : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => z.val.val))
+      (hnew : ∀ i, IsLocalDiffeomorph ThreeModel ThreeModel ∞ (fun z : W i => FC i z.val))
+      (ordinary : (j : Jstage) → P × ℝ → (H.stage j.val).Carrier)
+      (survivor : (i : Eevent) → P × ℝ → W i) (tail : P × ℝ → (H.stage first).Carrier),
+      (∀ j, IsSolutionOn (SO j)) → (∀ i, IsSolutionOn (SS i)) → IsSolutionOn ST →
+      (∀ j t, (SO j).base.metric t = H.stageMetric j.val t) →
+      (∀ t, ST.base.metric t = H.stageMetric first t) →
+      (∀ i z, (H.event i.val).RegularCrossing (z : W i).val.val (FC i z.val)) →
+      (∀ i, ∀ r ∈ Ioo (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)),
+        (SS i).base.metric (T - r ^ 2) =
+          localPullMetric (H.stageMetric i.val.castSucc (T - r ^ 2))
+            (fun z : W i => z.val.val) (hold i)) →
+      (∀ i, ∀ r ∈ Ioo (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)),
+        (SS i).base.metric (T - r ^ 2) =
+          localPullMetric (H.stageMetric i.val.succ (T - r ^ 2))
+            (fun z : W i => FC i z.val) (hnew i)) →
+      (∀ j, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (ordinary j)) →
+      (∀ i, ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 (survivor i)) →
+      ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, ℝ)) ThreeModel 8 tail →
+    ∀ (V : Set P), IsOpen V → (0 : P) ∈ V →
+    ∀ (KO : Jstage → Set ℝ) (KS : Eevent → Set ℝ) (KT : Set ℝ),
+      (∀ j, IsOpen (KO j) ∧ IsPreconnected (KO j) ∧ lo j ∈ KO j ∧ hi j ∈ KO j) →
+      (∀ i, IsOpen (KS i) ∧ IsPreconnected (KS i) ∧ hi (jn i) ∈ KS i ∧ lo (jo i) ∈ KS i) →
+      IsOpen KT ∧ IsPreconnected KT ∧ hi jf ∈ KT ∧ v ∈ KT →
+      (∀ j r, r ∈ KO j → T - r ^ 2 ∈ (DO j).regular) →
+      (∀ i r, r ∈ KS i → T - r ^ 2 ∈ (DS i).regular) →
+      (∀ r ∈ KT, T - r ^ 2 ∈ DT.regular) →
+      (∀ z ∈ V, ordinary jl (z, lo jl) = gamma jl (lo jl)) →
+      (∀ z ∈ V, ∀ i, ordinary (jo i) (z, lo (jo i)) =
+        (survivor i (z, lo (jo i))).val.val) →
+      (∀ z ∈ V, ∀ i, ordinary (jn i) (z, hi (jn i)) =
+        FC i (survivor i (z, hi (jn i))).val) →
+      (∀ z ∈ V, ordinary jf (z, hi jf) = tail (z, hi jf)) →
+      (∀ j, EqOn (fun r => ordinary j (0, r)) (gamma j) (Icc (lo j) (hi j))) →
+      (∀ i, EqOn (fun r => (survivor i (0, r)).val.val) (gamma (jo i))
+        (Icc (Real.sqrt (T - H.time i.val.succ)) (lo (jo i)))) →
+      (∀ i, EqOn (fun r => FC i (survivor i (0, r)).val) (gamma (jn i))
+        (Icc (hi (jn i)) (Real.sqrt (T - H.time i.val.succ)))) →
+      EqOn (fun r => tail (0, r)) (gamma jf) (Icc (hi jf) v) →
+    ∀ (Bframe : P ≃L[ℝ] ThreeSpace),
+      (fun z => tail (z, v)) =ᶠ[𝓝 (0 : P)]
+        (fun z => expMap (ST.base.metric (T - v ^ 2)) (gamma jf v)
+          (show TangentSpace ThreeModel (gamma jf v) from Bframe z)) →
+    let action : P × ℝ → ℝ := fun z =>
+      H.stageRegularizedAction last T (gamma jl) 0 (lo jl) +
+      (∑ j : Jstage, lRegularizedAction (SO j) T (fun r => ordinary j (z.1, r)) (lo j) (hi j)) +
+      (∑ i : Eevent, lRegularizedAction (SS i) T (fun r => survivor i (z.1, r))
+        (hi (jn i)) (lo (jo i))) +
+      lRegularizedAction ST T (fun r => tail (z.1, r)) (hi jf) z.2;
+    ∃ z : (H.event i).old,
+      z.val.val = gamma jl 0 ∧
+      (H.event i).oldOutput z = gammaFull ⟨i.succ, hf.trans i.castSucc_le_succ, le_rfl⟩ 0 ∧
+    ∃ (Jclock : Set ℝ) (U : Set ((H.stage first).Carrier × ℝ))
+      (psi : (H.stage first).Carrier × ℝ → P) (F : (H.stage first).Carrier × ℝ → ℝ),
+      IsOpen Jclock ∧ v ∈ Jclock ∧ Jclock ⊆ KT ∧
+      (∀ w ∈ Jclock, 0 < w ∧ hi jf < w ∧ T - w ^ 2 ∈ H.stageDomain first) ∧
+      ContDiffOn ℝ 2 action (V ×ˢ KT) ∧
+      IsOpen U ∧ (gamma jf v, v) ∈ U ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, P) 2 psi U ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧
+      psi (gamma jf v, v) = 0 ∧
+      F (gamma jf v, v) = ∑ j : Jstage, H.stageRegularizedAction j.val T (gamma j)
+        (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) ∧
+      H.regularizedCost first last hle T Bfloor 0 v (gamma jl 0) (gamma jf v) =
+        (F (gamma jf v, v) : WithTop ℝ) ∧
+      F (gamma jf v, v) = ∑ j : Jfull, H.stageRegularizedAction j.val T (gammaFull j)
+        (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) ∧
+      H.regularizedCost first i.succ (hf.trans i.castSucc_le_succ) T Bfloor 0 v
+        (gammaFull ⟨i.succ, hf.trans i.castSucc_le_succ, le_rfl⟩ 0) (gamma jf v) =
+          (F (gamma jf v, v) : WithTop ℝ) ∧
+      ∀ x ∈ U, psi x ∈ V ∧ x.2 ∈ Jclock ∧
+        tail (psi x, x.2) = x.1 ∧ F x = action (psi x, x.2) ∧
+        H.regularizedCost first last hle T Bfloor 0 x.2 (gamma jl 0) x.1 ≤
+          (F x : WithTop ℝ) ∧
+        H.regularizedCost first i.succ (hf.trans i.castSucc_le_succ) T Bfloor 0 x.2
+          (gammaFull ⟨i.succ, hf.trans i.castSucc_le_succ, le_rfl⟩ 0) x.1 ≤
+            (F x : WithTop ℝ) := by
+  classical
+  intro T last hle Jfull Jstage Eevent jo jn jf jl gammaFull hAC hInt hNodes hattain
+    gamma lo hi hbounds hiv W FC DO DS DT SO SS ST hold hnew
+    ordinary survivor tail hSO hSS hST hmetricO hmetricT hcross hmetricOld hmetricNew
+    hOrd hSurv hTail V hV h0 KO KS KT hKO hKS hKT hregO hregS hregT
+    hfix hjoinOld hjoinNew hjoinTail hcenterO hcenterOld hcenterNew hcenterTail Bframe hexp action
+  have hpastD : T - v ^ 2 ∈ H.stageDomain first := H.mem_stageDomain_of_mem_Ioo hpast
+  have hpole : ∃ z : (H.event i).old,
+      z.val.val = gamma jl 0 ∧
+      (H.event i).oldOutput z = gammaFull ⟨i.succ, hf.trans i.castSucc_le_succ, le_rfl⟩ 0 := by
+    simpa only [T, sub_self, Real.sqrt_zero] using hNodes i hf le_rfl
+  obtain ⟨z, hzOld, hzNew⟩ := hpole
+  obtain ⟨hreal, hExt, hOldAttain⟩ :=
+    H.regularizedCost_attained_of_zero_pole_restriction first i hf hv.le hpastD
+      gammaFull hAC hInt hNodes hscalar hattain z hzOld hzNew
+  have hupper : T ∈ Ioc (H.time last) (H.stageEndTime last) := by
+    change H.time i.succ ∈ Ioc (H.time i.castSucc) (H.stageEndTime i.castSucc)
+    rw [H.stageEndTime_castSucc]
+    exact ⟨H.time_strictMono i.castSucc_lt_succ, le_rfl⟩
+  have hupper0 : T - (0 : ℝ) ^ 2 ∈ Icc (H.time last) (H.stageEndTime last) := by
+    simpa only [zero_pow two_ne_zero, sub_zero] using
+      (show T ∈ Icc (H.time last) (H.stageEndTime last) from ⟨hupper.1.le, hupper.2⟩)
+  have hstart : H.regularizedStageStart T 0 last = 0 :=
+    H.regularizedStageStart_eq_of_mem_Icc le_rfl hupper0
+  have hOldAC (j : Jstage) : Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) :=
+    hAC ⟨j.val, j.property.1, j.property.2.trans i.castSucc_le_succ⟩
+  have hOldInt (j : Jstage) : IntervalIntegrable
+      (H.stageRegularizedLagrangian j.val T (gamma j)) volume
+      (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) :=
+    hInt ⟨j.val, j.property.1, j.property.2.trans i.castSucc_le_succ⟩
+  have hlo0 : 0 ≤ lo jl := by
+    simpa only [jl, hstart] using (hbounds jl).1
+  have hloEnd : lo jl ≤ H.regularizedStageEnd T v last :=
+    (hbounds jl).2.1.trans (hbounds jl).2.2
+  have h0end : 0 ≤ H.regularizedStageEnd T v last := Real.sqrt_nonneg _
+  have hprefixSubset : uIcc 0 (lo jl) ⊆
+      uIcc (H.regularizedStageStart T 0 last) (H.regularizedStageEnd T v last) := by
+    rw [hstart, uIcc_of_le hlo0, uIcc_of_le h0end]
+    exact Icc_subset_Icc le_rfl hloEnd
+  have hprefixAC : Manifold.absolutelyContinuousOnInterval ThreeModel (gamma jl) 0 (lo jl) :=
+    Manifold.absolutelyContinuousOnInterval_mono (hOldAC jl) hprefixSubset
+  obtain ⟨Jclock, U, psi, F, hJclock, hvJclock, hJKT, hJdomain, hAction,
+      hU, hqU, hpsi, hF, hpsi0, hF0, hOldContact, hbranch⟩ :=
+    H.exists_smooth_collar_cost_support first last hle hv hupper hpast Bfloor hscalar
+      gamma lo hi hbounds hiv hprefixAC hOldInt hOldAttain
+      W FC DO DS DT SO SS ST hold hnew ordinary survivor tail
+      hSO hSS hST hmetricO hmetricT hcross hmetricOld hmetricNew hOrd hSurv hTail
+      V hV h0 KO KS KT hKO hKS hKT hregO hregS hregT
+      hfix hjoinOld hjoinNew hjoinTail hcenterO hcenterOld hcenterNew hcenterTail Bframe hexp
+  have hFfull : F (gamma jf v, v) = ∑ j : Jfull,
+      H.stageRegularizedAction j.val T (gammaFull j)
+        (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val) :=
+    hF0.trans hreal.symm
+  have hNewContact : H.regularizedCost first i.succ (hf.trans i.castSucc_le_succ) T Bfloor 0 v
+      (gammaFull ⟨i.succ, hf.trans i.castSucc_le_succ, le_rfl⟩ 0) (gamma jf v) =
+        (F (gamma jf v, v) : WithTop ℝ) :=
+    hattain.symm.trans (hExt.trans (hOldAttain.trans hOldContact))
+  refine ⟨z, hzOld, hzNew, Jclock, U, psi, F, hJclock, hvJclock, hJKT, hJdomain,
+    hAction, hU, hqU, hpsi, hF, hpsi0, hF0, hOldContact, hFfull, hNewContact, ?_⟩
+  intro x hx
+  obtain ⟨hz, hw, hend, hvalue, hOldBound⟩ := hbranch x hx
+  have hcompare := H.regularizedCost_le_of_zero_pole first i hf Bfloor x.2 z x.1
+  rw [hzOld, hzNew] at hcompare
+  exact ⟨hz, hw, hend, hvalue, hOldBound, hcompare.trans hOldBound⟩
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end
+
+end
+
+section
+
+set_option autoImplicit false
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+open _root_.Bundle Set Filter _root_.MeasureTheory
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Perelman
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
+
+universe u
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_physical_cost_upper_support_of_attained_action_at_closed_pole
+    (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
+    {T B v : ℝ} (hv : 0 < v)
+    (hupper : T ∈ Icc (H.time last) (H.stageEndTime last))
+    (hpast : T - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first))
+    (hscalar : ∀ j (t : ℝ), t ∈ H.stageDomain j →
+      ∀ x : (H.stage j).Carrier, -B ≤ metricScalarAt (H.stageMetric j t) x)
+    (gamma : (j : H.StageInterval first last) → ℝ → (H.stage j.val).Carrier)
+    (hgammaAC : ∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+      (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
+    (hgammaInt : ∀ j,
+      IntervalIntegrable (H.stageRegularizedLagrangian j.val T (gamma j)) volume
+        (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v j.val))
+    (hgammaNodes : ∀ (i : Fin H.eventCount)
+      (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
+      ∃ z : (H.event i).old,
+        z.val.val = gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+          (Real.sqrt (T - H.time i.succ)) ∧
+        (H.event i).oldOutput z = gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+          (Real.sqrt (T - H.time i.succ)))
+    (hmin : H.regularizedExtendedAction first last T B 0 v gamma =
+      H.regularizedCost first last hle T B 0 v
+        (gamma ⟨last, hle, le_rfl⟩ 0) (gamma ⟨first, le_rfl, hle⟩ v))
+    (hC1Atv : ContMDiffAt 𝓘(ℝ, ℝ) ThreeModel 1
+      (gamma ⟨first, le_rfl, hle⟩) v)
+    (hcross : ∀ (i : Fin H.eventCount)
+      (hf : first ≤ i.castSucc) (hl : i.succ ≤ last),
+      (H.event i).RegularCrossing
+        (gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+          (Real.sqrt (T - H.time i.succ)))
+        (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+          (Real.sqrt (T - H.time i.succ))))
+    {etaError : ℝ} (hetaError : 0 < etaError) :
+    let jf : H.StageInterval first last := ⟨first, le_rfl, hle⟩;
+    let jl : H.StageInterval first last := ⟨last, hle, le_rfl⟩;
+    let q := gamma jf v;
+    let Loriginal := ∑ x : H.StageInterval first last,
+      H.stageRegularizedAction x.val T (gamma x)
+        (H.regularizedStageStart T 0 x.val) (H.regularizedStageEnd T v x.val);
+    let gOriginal := H.stageMetric first (T - v ^ 2);
+    let Vorig : TangentSpace ThreeModel q := lVelocity (I := ThreeModel) (gamma jf) v;
+    let Roriginal := metricScalarAt gOriginal q;
+    ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
+      IsOpen U ∧ (q, v) ∈ U ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧
+      F (q, v) = Loriginal ∧
+      H.regularizedCost first last hle T B 0 v (gamma jl 0) q = (F (q, v) : WithTop ℝ) ∧
+      (∀ z ∈ U, H.regularizedCost first last hle T B 0 z.2 (gamma jl 0) z.1 ≤
+        (F z : WithTop ℝ)) ∧
+      gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
+      HasDerivAt (fun w => F (q, w))
+        (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
+        3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
+          gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
+    let Omega : Set ((H.stage first).Carrier × ℝ) :=
+      {z | z.2 < T ∧ z.2 ∈ Ioo (H.time first) (H.stageEndTime first) ∧
+        (z.1, Real.sqrt (T - z.2)) ∈ U};
+    let Aphys : (H.stage first).Carrier × ℝ → ℝ :=
+      fun z => 2 * Real.sqrt (T - z.2) * F (z.1, Real.sqrt (T - z.2));
+    IsOpen Omega ∧ (q, T - v ^ 2) ∈ Omega ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 Aphys Omega ∧
+      Aphys (q, T - v ^ 2) = 2 * v * Loriginal ∧
+      (∀ z ∈ Omega, ∃ cost : ℝ,
+        H.regularizedCost first last hle T B 0 (Real.sqrt (T - z.2))
+          (gamma jl 0) z.1 = (cost : WithTop ℝ) ∧
+        2 * Real.sqrt (T - z.2) * cost ≤ Aphys z) ∧
+      H.regularizedCost first last hle T B 0
+        (Real.sqrt (T - (T - v ^ 2))) (gamma jl 0) q = (Loriginal : WithTop ℝ) ∧
+      gradientFun gOriginal (fun y => Aphys (y, T - v ^ 2)) q = (2 * v) • Vorig ∧
+      HasDerivAt (fun t => Aphys (q, t))
+        (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
+        (T - v ^ 2) ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, T - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      -6 - etaError < deriv (fun t => Aphys (q, t)) (T - v ^ 2) -
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, T - v ^ 2)) q := by
+  classical
+  by_cases hstrict : H.time last < T
+  · exact H.exists_physical_cost_upper_support_of_attained_action first last hle hv
+      ⟨hstrict, hupper.2⟩ hpast hscalar gamma hgammaAC hgammaInt hgammaNodes hmin
+      hC1Atv hcross hetaError
+  have hT : T = H.time last := le_antisymm (not_lt.mp hstrict) hupper.1
+  have hfirstlt : first < last := lt_of_le_of_ne hle (by
+    intro heq
+    have htime : H.time first < T := hpast.1.trans_le (sub_le_self T (sq_nonneg v))
+    rw [heq, hT] at htime
+    exact (lt_irrefl _ htime))
+  obtain ⟨i, rfl⟩ : ∃ i : Fin H.eventCount, i.succ = last := by
+    have hvlt : first.val < last.val := hfirstlt
+    have hlastBound := last.isLt
+    refine ⟨⟨last.val - 1, by omega⟩, ?_⟩
+    apply Fin.ext
+    change last.val - 1 + 1 = last.val
+    omega
+  subst T
+  have hf : first ≤ i.castSucc := by
+    change first.val ≤ i.val
+    change first.val < i.val + 1 at hfirstlt
+    omega
+  intro jf jl q Loriginal gOriginal Vorig Roriginal
+  let gammaOld : (j : H.StageInterval first i.castSucc) → ℝ → (H.stage j.val).Carrier :=
+    fun j => gamma ⟨j.val, j.property.1, j.property.2.trans i.castSucc_le_succ⟩
+  obtain ⟨z, hzOld, hzNew⟩ : ∃ z : (H.event i).old,
+      z.val.val = gamma ⟨i.castSucc, hf, i.castSucc_le_succ⟩ 0 ∧
+      (H.event i).oldOutput z = gamma ⟨i.succ, hle, le_rfl⟩ 0 := by
+    simpa only [sub_self, Real.sqrt_zero] using hgammaNodes i hf le_rfl
+  have hpastD := H.mem_stageDomain_of_mem_Ioo hpast
+  obtain ⟨hreal, hExt, hOldAttain⟩ :=
+    H.regularizedCost_attained_of_zero_pole_restriction first i hf hv.le hpastD
+      gamma hgammaAC hgammaInt hgammaNodes hscalar hmin z hzOld hzNew
+  have hupperOld : H.time i.succ ∈ Ioc (H.time i.castSucc) (H.stageEndTime i.castSucc) := by
+    rw [H.stageEndTime_castSucc]
+    exact ⟨H.time_strictMono i.castSucc_lt_succ, le_rfl⟩
+  have hOldAC (j : H.StageInterval first i.castSucc) :
+      Manifold.absolutelyContinuousOnInterval ThreeModel (gammaOld j)
+        (H.regularizedStageStart (H.time i.succ) 0 j.val)
+        (H.regularizedStageEnd (H.time i.succ) v j.val) :=
+    hgammaAC ⟨j.val, j.property.1, j.property.2.trans i.castSucc_le_succ⟩
+  have hOldInt (j : H.StageInterval first i.castSucc) : IntervalIntegrable
+      (H.stageRegularizedLagrangian j.val (H.time i.succ) (gammaOld j)) volume
+        (H.regularizedStageStart (H.time i.succ) 0 j.val)
+        (H.regularizedStageEnd (H.time i.succ) v j.val) :=
+    hgammaInt ⟨j.val, j.property.1, j.property.2.trans i.castSucc_le_succ⟩
+  have hOldNodes : ∀ (k : Fin H.eventCount)
+      (hkf : first ≤ k.castSucc) (hkl : k.succ ≤ i.castSucc),
+      ∃ z : (H.event k).old,
+        z.val.val = gammaOld ⟨k.castSucc, hkf, k.castSucc_le_succ.trans hkl⟩
+          (Real.sqrt (H.time i.succ - H.time k.succ)) ∧
+        (H.event k).oldOutput z = gammaOld ⟨k.succ, hkf.trans k.castSucc_le_succ, hkl⟩
+          (Real.sqrt (H.time i.succ - H.time k.succ)) :=
+    fun k hkf hkl => hgammaNodes k hkf (hkl.trans i.castSucc_le_succ)
+  have hOldCross : ∀ (k : Fin H.eventCount)
+      (hkf : first ≤ k.castSucc) (hkl : k.succ ≤ i.castSucc),
+      (H.event k).RegularCrossing
+        (gammaOld ⟨k.castSucc, hkf, k.castSucc_le_succ.trans hkl⟩
+          (Real.sqrt (H.time i.succ - H.time k.succ)))
+        (gammaOld ⟨k.succ, hkf.trans k.castSucc_le_succ, hkl⟩
+          (Real.sqrt (H.time i.succ - H.time k.succ))) :=
+    fun k hkf hkl => hcross k hkf (hkl.trans i.castSucc_le_succ)
+  obtain ⟨U, F, hU, hqU, hF, hFvalue, hOldContact, hOldBound,
+      hGradient, hDeriv, hLaplacian, hPhysical⟩ :=
+    H.exists_physical_cost_upper_support_of_attained_action first i.castSucc hf hv
+      hupperOld hpast hscalar gammaOld hOldAC hOldInt hOldNodes hOldAttain
+      hC1Atv hOldCross hetaError
+  have hLor : Loriginal = ∑ x : H.StageInterval first i.castSucc,
+      H.stageRegularizedAction x.val (H.time i.succ) (gammaOld x)
+        (H.regularizedStageStart (H.time i.succ) 0 x.val)
+        (H.regularizedStageEnd (H.time i.succ) v x.val) := hreal
+  have hFfull : F (q, v) = Loriginal := hFvalue.trans hreal.symm
+  have hNewContact : H.regularizedCost first i.succ hle (H.time i.succ) B 0 v
+      (gamma jl 0) q = (F (q, v) : WithTop ℝ) :=
+    hmin.symm.trans (hExt.trans (hOldAttain.trans hOldContact))
+  have hNewBound : ∀ y ∈ U,
+      H.regularizedCost first i.succ hle (H.time i.succ) B 0 y.2
+        (gamma jl 0) y.1 ≤ (F y : WithTop ℝ) := by
+    intro y hy
+    have hcompare := H.regularizedCost_le_of_zero_pole first i hf B y.2 z y.1
+    rw [hzOld, hzNew] at hcompare
+    exact hcompare.trans (hOldBound y hy)
+  refine ⟨U, F, hU, hqU, hF, hFfull, hNewContact, hNewBound,
+    hGradient, hDeriv, ?_, ?_⟩
+  · rw [hLor]
+    exact hLaplacian
+  intro Omega Aphys
+  rcases hPhysical with ⟨hOmega, hqOmega, hAphys, hAvalue, hOldPhysical,
+    _hOldPhysicalContact, hAGradient, hADeriv, hALaplacian, hHeat⟩
+  refine ⟨hOmega, hqOmega, hAphys, ?_, ?_, ?_, hAGradient, ?_, hALaplacian, hHeat⟩
+  · rw [hLor]
+    exact hAvalue
+  · intro y hy
+    obtain ⟨oldCost, hOldCost, hPhysicalBound⟩ := hOldPhysical y hy
+    have hcompare := H.regularizedCost_le_of_zero_pole first i hf B
+      (Real.sqrt (H.time i.succ - y.2)) z y.1
+    rw [hzOld, hzNew, hOldCost] at hcompare
+    have hfinite : H.regularizedCost first i.succ hle (H.time i.succ) B 0
+        (Real.sqrt (H.time i.succ - y.2)) (gamma jl 0) y.1 ≠ ⊤ := by
+      intro htop
+      rw [htop] at hcompare
+      exact WithTop.not_top_le_coe _ hcompare
+    obtain ⟨newCost, hNewCost⟩ := WithTop.ne_top_iff_exists.mp hfinite
+    have hcostLe : newCost ≤ oldCost := by
+      apply WithTop.coe_le_coe.mp
+      simpa only [hNewCost] using hcompare
+    refine ⟨newCost, hNewCost.symm, ?_⟩
+    exact (mul_le_mul_of_nonneg_left hcostLe
+      (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))).trans hPhysicalBound
+  · have hsqrt : Real.sqrt (H.time i.succ - (H.time i.succ - v ^ 2)) = v := by
+      rw [sub_sub_cancel, Real.sqrt_sq hv.le]
+    rw [hsqrt, hNewContact, hFfull]
+  · rw [hLor]
+    exact hADeriv
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end
+
+end
+
+section
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Filter _root_.MeasureTheory
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.RicciFlow.Perelman
+open scoped _root_.Manifold ContDiff _root_.Topology BigOperators NNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+
+universe u
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_closed_poles_with_window_scale_bound
+    (a₀ c Rbirth : ℝ) (Cderiv : ℝ≥0)
+    (ha₀ : 0 < a₀) (hc : 0 < c)
+    (hRbirth : StandardCap.transitionEnd ≤ Rbirth) :
+    ∃ request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ,
+      (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        let req := request Aact E rTerm qDeriv ρ
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ Rbirth < req.2.1 ∧
+          4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) ∧
+      (∀ (Aact Ebound rTerm qDeriv ρ : ℝ),
+    0 ≤ Ebound → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+  let req := request Aact Ebound rTerm qDeriv ρ
+  ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} (event : MetricCutCapEvent P Q a s)
+    {fixed : StaticCapScaffold} {Dbig ζ : ℝ} {m : ℕ},
+    req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 →
+    ∀ {b : event.RetainedBoundaryIndex}
+      (raw : event.PresentedStaticCap fixed Dbig m ζ b), raw.hasCanonicalWindow →
+      ∀ x : standardCapWindow Dbig, ‖x.val‖ < Dbig → ∀ ell : ℝ,
+        ell ^ 4 * normSq0S event.outputMetric (raw.window x) 4
+          (metricRm04At event.outputMetric (raw.window x)) ≤ 1 →
+        raw.neck.scale * ell ^ 2 ≤ 18) ∧
+      (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        let req := request Aact E rTerm qDeriv ρ
+    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+      (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
+      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
+    ∀ (t : Icc (0 : ℝ) H.horizon)
+      (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
+      0 ≤ v → v ≤ E → t.val - v ^ 2 ∈ H.stageDomain first →
+    ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
+    ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
+      gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = pole →
+      (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ H.activeStage t),
+        ∃ z : (H.event j).old,
+          z.val.val = gamma ⟨j.castSucc, hf, j.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time j.succ)) ∧
+          (H.event j).oldOutput z = gamma ⟨j.succ, hf.trans j.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time j.succ))) →
+      (∑ j : H.StageInterval first (H.activeStage t),
+        H.stageRegularizedAction j.val t.val (gamma j)
+          (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ≤ Aact →
+    ∀ (i : Fin H.eventCount) (hf : first ≤ i.succ) (hl : i.succ ≤ H.activeStage t),
+      t.val - v ^ 2 ≤ H.time i.succ →
+      parameters.recenterConstant ≤ c →
+      parameters.delta (H.time i.succ) ≤ req.2.2.2 →
+      parameters.neckRadius (H.time i.succ) ≤ ρ →
+      (∀ j : Fin H.eventCount, i.succ ≤ j.castSucc → j.succ ≤ H.activeStage t →
+        ∀ b, (records j).delta b ≤ req.2.2.2) →
+      (∀ j : Fin (H.eventCount + 1), i.succ ≤ j → j ≤ H.activeStage t →
+        ∀ y : (H.stage j).Carrier, ∀ s ∈ Ioo (H.time j) (H.stageEndTime j), s ≤ t.val →
+          qDeriv < metricScalarAt (H.stageMetric j s) y →
+          |derivWithin (fun u => metricScalarAt (H.stageMetric j u) y) (Iic s) s| ≤
+            Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
+      ∀ (b : (H.event i).RetainedBoundaryIndex) (Dbig ζ : ℝ) (m : ℕ)
+        (S : (H.event i).PresentedStaticCap parameters.fixed Dbig m ζ b),
+        req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 → S.hasCanonicalWindow →
+        S.neck.scale = ((records i).static b).neck.scale →
+        gamma ⟨i.succ, hf, hl⟩ (Real.sqrt (t.val - H.time i.succ)) ∉
+          S.window '' {z : standardCapWindow Dbig | ‖z.val‖ ≤ Rbirth}
+      ) ∧
+    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+      (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
+      parameters.recenterConstant ≤ c →
+      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
+    ∀ (t : Icc (0 : ℝ) H.horizon)
+      (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
+      0 < v →
+      t.val - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first) →
+    ∀ (p : (H.stageAt t).Carrier)
+      (nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ),
+      (∀ (i : Fin H.eventCount) (_hf : first ≤ i.castSucc) (_hl : i.succ ≤ H.activeStage t),
+        let req := request (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i)
+        0 ≤ nodeE i ∧ 0 < nodeR i ∧ 0 < nodeQ i ∧ 0 < nodeRho i ∧ v ≤ nodeE i ∧
+        H.isParabolicallyRmControlledBall t p (nodeR i) ∧
+        parameters.delta (H.time i.succ) ≤ req.2.2.2 ∧
+        parameters.neckRadius (H.time i.succ) ≤ nodeRho i ∧
+        (∀ j : Fin H.eventCount, i.succ ≤ j.castSucc → j.succ ≤ H.activeStage t →
+          ∀ b, (records j).delta b ≤ req.2.2.2) ∧
+        (∀ j : Fin (H.eventCount + 1), i.succ ≤ j → j ≤ H.activeStage t →
+          ∀ y : (H.stage j).Carrier, ∀ s ∈ Ioo (H.time j) (H.stageEndTime j), s ≤ t.val →
+            nodeQ i < metricScalarAt (H.stageMetric j s) y →
+            |derivWithin (fun u => metricScalarAt (H.stageMetric j u) y) (Iic s) s| ≤
+              Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) ∧
+        (∀ b : (H.event i).RetainedBoundaryIndex,
+          ∃ (Dbig ζ : ℝ) (m : ℕ)
+            (S : (H.event i).PresentedStaticCap parameters.fixed Dbig m ζ b),
+            req.2.1 ≤ Dbig ∧ req.2.2.1 ≤ m ∧ ζ ≤ req.1 ∧ S.hasCanonicalWindow ∧
+            S.neck.scale = ((records i).static b).neck.scale)) →
+    ∀ q : (H.stage first).Carrier,
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q ≠ ⊤ →
+      (∀ (i : Fin H.eventCount), first ≤ i.castSucc → i.succ ≤ H.activeStage t →
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q <
+          (nodeA i : WithTop ℝ)) →
+    ∃ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
+      gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = p ∧
+      gamma ⟨first, le_rfl, hle⟩ v = q ∧
+      (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ H.activeStage t),
+        ∃ z : (H.event i).old,
+          z.val.val = gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time i.succ)) ∧
+          (H.event i).oldOutput z = gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time i.succ))) ∧
+      H.regularizedExtendedAction first (H.activeStage t) t.val (3 / a₀) 0 v gamma =
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q ∧
+      (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ H.activeStage t),
+        (H.event i).RegularCrossing
+          (gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time i.succ)))
+          (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time i.succ)))) ∧
+    ∀ etaError : ℝ, 0 < etaError →
+    let jf : H.StageInterval first (H.activeStage t) := ⟨first, le_rfl, hle⟩;
+    let jl : H.StageInterval first (H.activeStage t) := ⟨H.activeStage t, hle, le_rfl⟩;
+    let q := gamma jf v;
+    let Loriginal := ∑ x : H.StageInterval first (H.activeStage t),
+      H.stageRegularizedAction x.val t.val (gamma x)
+        (H.regularizedStageStart t.val 0 x.val) (H.regularizedStageEnd t.val v x.val);
+    let gOriginal := H.stageMetric first (t.val - v ^ 2);
+    let Vorig : TangentSpace ThreeModel q := lVelocity (I := ThreeModel) (gamma jf) v;
+    let Roriginal := metricScalarAt gOriginal q;
+    ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
+      IsOpen U ∧ (q, v) ∈ U ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧
+      F (q, v) = Loriginal ∧
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v (gamma jl 0) q = (F (q, v) : WithTop ℝ) ∧
+      (∀ z ∈ U, H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 z.2 (gamma jl 0) z.1 ≤
+        (F z : WithTop ℝ)) ∧
+      gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
+      HasDerivAt (fun w => F (q, w))
+        (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
+        3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
+          gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
+    let Omega : Set ((H.stage first).Carrier × ℝ) :=
+      {z | z.2 < t.val ∧ z.2 ∈ Ioo (H.time first) (H.stageEndTime first) ∧
+        (z.1, Real.sqrt (t.val - z.2)) ∈ U};
+    let Aphys : (H.stage first).Carrier × ℝ → ℝ :=
+      fun z => 2 * Real.sqrt (t.val - z.2) * F (z.1, Real.sqrt (t.val - z.2));
+    IsOpen Omega ∧ (q, t.val - v ^ 2) ∈ Omega ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 Aphys Omega ∧
+      Aphys (q, t.val - v ^ 2) = 2 * v * Loriginal ∧
+      (∀ z ∈ Omega, ∃ cost : ℝ,
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 (Real.sqrt (t.val - z.2))
+          (gamma jl 0) z.1 = (cost : WithTop ℝ) ∧
+        2 * Real.sqrt (t.val - z.2) * cost ≤ Aphys z) ∧
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0
+        (Real.sqrt (t.val - (t.val - v ^ 2))) (gamma jl 0) q = (Loriginal : WithTop ℝ) ∧
+      gradientFun gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q = (2 * v) • Vorig ∧
+      HasDerivAt (fun t => Aphys (q, t))
+        (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
+        (t.val - v ^ 2) ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      -6 - etaError < deriv (fun t => Aphys (q, t)) (t.val - v ^ 2) -
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
+  classical
+  have hboxes := fun (Aact E rTerm qDeriv ρ : ℝ)
+      (h : 0 ≤ E ∧ 0 < rTerm ∧ 0 < qDeriv ∧ 0 < ρ) =>
+    exists_uniform_cap_window_exclusion_of_raw_cap_requests_with_window_scale_bound.{u}
+      Aact E rTerm qDeriv a₀ ρ c Rbirth Cderiv h.1 h.2.1 h.2.2.1 ha₀ h.2.2.2 hc hRbirth
+  choose εreq Rreq mreq δreq hεreq hεhalf hRreq hRbirthReq hmreq hδreq hwindowScale hwindowBarrier using hboxes
+  let request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ :=
+    fun Aact E rTerm qDeriv ρ =>
+      if h : 0 ≤ E ∧ 0 < rTerm ∧ 0 < qDeriv ∧ 0 < ρ then
+        (εreq Aact E rTerm qDeriv ρ h, Rreq Aact E rTerm qDeriv ρ h,
+          mreq Aact E rTerm qDeriv ρ h, δreq Aact E rTerm qDeriv ρ h)
+      else (1, 1, 0, 1)
+  refine ⟨request, ?_, ?_, ?_, ?_⟩
+  · intro Aact E rTerm qDeriv ρ hE hrTerm hqDeriv hρ
+    let h : 0 ≤ E ∧ 0 < rTerm ∧ 0 < qDeriv ∧ 0 < ρ := ⟨hE, hrTerm, hqDeriv, hρ⟩
+    simpa only [request, dite_eq_left h] using
+      And.intro (hεreq Aact E rTerm qDeriv ρ h)
+        (And.intro (hεhalf Aact E rTerm qDeriv ρ h)
+          (And.intro (hRreq Aact E rTerm qDeriv ρ h)
+            (And.intro (hRbirthReq Aact E rTerm qDeriv ρ h)
+              (And.intro (hmreq Aact E rTerm qDeriv ρ h)
+                (hδreq Aact E rTerm qDeriv ρ h)))))
+  · intro Aact Ebound rTerm qDeriv ρ hE hrTerm hqDeriv hρ
+    let h : 0 ≤ Ebound ∧ 0 < rTerm ∧ 0 < qDeriv ∧ 0 < ρ := ⟨hE, hrTerm, hqDeriv, hρ⟩
+    simp only [request, dite_eq_left h]
+    exact @hwindowScale Aact Ebound rTerm qDeriv ρ h
+  · intro Aact E rTerm qDeriv ρ hE hrTerm hqDeriv hρ
+    let h : 0 ≤ E ∧ 0 < rTerm ∧ 0 < qDeriv ∧ 0 < ρ := ⟨hE, hrTerm, hqDeriv, hρ⟩
+    simpa only [request, dite_eq_left h] using
+      hwindowBarrier Aact E rTerm qDeriv ρ h
+  as_aux_lemma =>
+    intro H parameters records hpc hfixed hscalarInitial t first hle v hv hpast
+      p nodeA nodeE nodeR nodeQ nodeRho hdata q hfinite hsmall
+    have hpreserve :=
+      H.fixedHamiltonIveyRegion_and_scalar_lower records ha₀ hfixed hscalarInitial
+    have hscalar : ∀ j (s : ℝ), s ∈ H.stageDomain j →
+        ∀ x : (H.stage j).Carrier,
+          -(3 / a₀) ≤ metricScalarAt (H.stageMetric j s) x := by
+      intro j s hs x
+      have htime := (H.stageDomain_subset j hs).1
+      have hratio : 3 / (a₀ + s) ≤ 3 / a₀ :=
+        div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 3) ha₀
+          (le_add_of_nonneg_right htime)
+      have hneg : -(3 / a₀) ≤ -3 / (a₀ + s) := by
+        simpa only [neg_div] using neg_le_neg hratio
+      exact hneg.trans (hpreserve.1 j s hs x).2
+    have hupper : t.val - (0 : ℝ) ^ 2 ∈ H.stageDomain (H.activeStage t) := by
+      simpa only [zero_pow (by decide : 2 ≠ 0), sub_zero] using H.activeStage_mem t
+    have hupperIcc : t.val - (0 : ℝ) ^ 2 ∈
+        Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) :=
+      ⟨H.time_le_of_mem_stageDomain hupper, H.le_stageEndTime_of_mem_stageDomain hupper⟩
+    have hupperSupport : t.val ∈
+        Icc (H.time (H.activeStage t)) (H.stageEndTime (H.activeStage t)) := by
+      simpa only [zero_pow (by decide : 2 ≠ 0), sub_zero] using hupperIcc
+    have hpastDomain : t.val - v ^ 2 ∈ H.stageDomain first :=
+      H.mem_stageDomain_of_mem_Ioo hpast
+    have hscalarClock (j : H.StageInterval first (H.activeStage t))
+        (r : ℝ) (hr : r ∈ Ioo (H.regularizedStageStart t.val 0 j.val)
+          (H.regularizedStageEnd t.val v j.val)) (x : (H.stage j.val).Carrier) :
+        -(3 / a₀) ≤ metricScalarAt (H.stageMetric j.val (t.val - r ^ 2)) x :=
+      hscalar j.val _ (H.mapsTo_regularizedStage_Ioo t.val 0 v j.val hr) x
+    have hcost := H.regularizedCost_eq_regularizedC1Cost first (H.activeStage t) hle
+      t.val (3 / a₀) 0 v hupper hscalarClock p q
+    have hfiniteC1 : H.regularizedC1Cost first (H.activeStage t) hle
+        t.val 0 v p q ≠ ⊤ := by
+      rw [← hcost]
+      exact hfinite
+    obtain ⟨gamma, hC1, hInt, hp, hq, hNodes, hSumC1⟩ :=
+      H.exists_regularizedC1Cost_minimizer_of_ne_top first (H.activeStage t) hle
+        t.val (3 / a₀) 0 v hupper hscalarClock p q hfiniteC1
+    have hAC (j : H.StageInterval first (H.activeStage t)) :
+        Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+          (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val) :=
+      Manifold.absolutelyContinuousOnInterval_of_contMDiffOn (hC1 j).contMDiffOn
+    have hSumCost : (((∑ j : H.StageInterval first (H.activeStage t),
+        H.stageRegularizedAction j.val t.val (gamma j)
+          (H.regularizedStageStart t.val 0 j.val)
+          (H.regularizedStageEnd t.val v j.val)) : ℝ) : WithTop ℝ) =
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q :=
+      hSumC1.trans hcost.symm
+    have hmin : H.regularizedExtendedAction first (H.activeStage t)
+        t.val (3 / a₀) 0 v gamma =
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q := by
+      have hext := H.regularizedExtendedAction_eq_sum_action first (H.activeStage t)
+        (le_refl 0) hv.le hupperIcc hpastDomain gamma hInt (fun j => by
+          filter_upwards [ae_restrict_mem measurableSet_Ioo] with r hr
+          exact hscalarClock j r hr (gamma j r))
+      exact hext.trans hSumCost
+    have hcrossAll (i : Fin H.eventCount) (hf : first ≤ i.castSucc)
+        (hl : i.succ ≤ H.activeStage t) :
+        (H.event i).RegularCrossing
+          (gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time i.succ)))
+          (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time i.succ))) := by
+      obtain ⟨hE, hrTerm, hqDeriv, hρ, hvE, hball, hδnode, hρnode, hlater, hderiv, hraw⟩ :=
+        hdata i hf hl
+      let hbox : 0 ≤ nodeE i ∧ 0 < nodeR i ∧ 0 < nodeQ i ∧ 0 < nodeRho i :=
+        ⟨hE, hrTerm, hqDeriv, hρ⟩
+      simp only [request, dite_eq_left hbox] at hδnode hlater hraw
+      have hsmallAction : (∑ j : H.StageInterval first (H.activeStage t),
+          H.stageRegularizedAction j.val t.val (gamma j)
+            (H.regularizedStageStart t.val 0 j.val)
+            (H.regularizedStageEnd t.val v j.val)) < nodeA i := by
+        have hh := hsmall i hf hl
+        rw [← hSumCost] at hh
+        exact WithTop.coe_lt_coe.mp hh
+      by_contra hbad
+      obtain ⟨b, z, hcap⟩ :=
+        ((H.event i).regularCrossing_or_cap_of_admissible_node
+          (records i).old_eq_retained (hNodes i hf hl)).resolve_left hbad
+      obtain ⟨Dbig, ζ, m, S, hRadius, hm, hζ, hcanonical, hscaleEq⟩ := hraw b
+      have hpoint : gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+          (Real.sqrt (t.val - H.time i.succ)) = S.inclusion (S.witness.cap z) :=
+        Sum.inl_injective (hcap.symm.trans (S.cap_eq z))
+      have hstart : t.val - v ^ 2 < H.time i.succ := by
+        let start : Icc (0 : ℝ) H.horizon :=
+          ⟨t.val - v ^ 2, H.stageDomain_subset first hpastDomain⟩
+        have hactive : H.activeStage start = first :=
+          (H.mem_stageDomain_iff start first).mp hpastDomain
+        by_contra hn
+        have hi : i.succ ≤ first := by
+          simpa only [hactive] using H.le_activeStage start i.succ (not_lt.mp hn)
+        exact (not_le_of_gt (hf.trans_lt i.castSucc_lt_succ)) hi
+      have hcanonicalCopy := hcanonical
+      obtain ⟨_, _, _, _, _, _, _, hcapWindow⟩ := hcanonicalCopy
+      obtain ⟨xPast, hxPast, hwindowPoint⟩ := hcapWindow z
+      exact hwindowBarrier (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i) hbox
+        H parameters records hfixed hscalarInitial t first hle v hv.le hvE hpastDomain
+        p hball gamma hC1 hInt hp hNodes hsmallAction.le i
+        (hf.trans i.castSucc_le_succ) hl hstart.le hpc hδnode hρnode hlater hderiv
+        b Dbig ζ m S hRadius hm hζ hcanonical hscaleEq
+        ⟨xPast, hxPast.trans hRbirth, hwindowPoint.trans hpoint.symm⟩
+    refine ⟨gamma, hC1, hAC, hInt, hp, hq, hNodes, hmin, hcrossAll, ?_⟩
+    intro etaError hetaError
+    exact H.exists_physical_cost_upper_support_of_attained_action_at_closed_pole first (H.activeStage t) hle
+      hv hupperSupport hpast hscalar gamma hAC hInt hNodes
+      (by simpa only [hp, hq] using hmin)
+      (hC1 ⟨first, le_rfl, hle⟩).contMDiffAt hcrossAll hetaError
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_closed_poles
+    (a₀ c Rbirth : ℝ) (Cderiv : ℝ≥0)
+    (ha₀ : 0 < a₀) (hc : 0 < c)
+    (hRbirth : StandardCap.transitionEnd ≤ Rbirth) :
+    ∃ request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ,
+      (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        let req := request Aact E rTerm qDeriv ρ
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ Rbirth < req.2.1 ∧
+          4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) ∧
+      (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        let req := request Aact E rTerm qDeriv ρ
+    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+      (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
+      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
+    ∀ (t : Icc (0 : ℝ) H.horizon)
+      (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
+      0 ≤ v → v ≤ E → t.val - v ^ 2 ∈ H.stageDomain first →
+    ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
+    ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
+      gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = pole →
+      (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ H.activeStage t),
+        ∃ z : (H.event j).old,
+          z.val.val = gamma ⟨j.castSucc, hf, j.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time j.succ)) ∧
+          (H.event j).oldOutput z = gamma ⟨j.succ, hf.trans j.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time j.succ))) →
+      (∑ j : H.StageInterval first (H.activeStage t),
+        H.stageRegularizedAction j.val t.val (gamma j)
+          (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ≤ Aact →
+    ∀ (i : Fin H.eventCount) (hf : first ≤ i.succ) (hl : i.succ ≤ H.activeStage t),
+      t.val - v ^ 2 ≤ H.time i.succ →
+      parameters.recenterConstant ≤ c →
+      parameters.delta (H.time i.succ) ≤ req.2.2.2 →
+      parameters.neckRadius (H.time i.succ) ≤ ρ →
+      (∀ j : Fin H.eventCount, i.succ ≤ j.castSucc → j.succ ≤ H.activeStage t →
+        ∀ b, (records j).delta b ≤ req.2.2.2) →
+      (∀ j : Fin (H.eventCount + 1), i.succ ≤ j → j ≤ H.activeStage t →
+        ∀ y : (H.stage j).Carrier, ∀ s ∈ Ioo (H.time j) (H.stageEndTime j), s ≤ t.val →
+          qDeriv < metricScalarAt (H.stageMetric j s) y →
+          |derivWithin (fun u => metricScalarAt (H.stageMetric j u) y) (Iic s) s| ≤
+            Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
+      ∀ (b : (H.event i).RetainedBoundaryIndex) (Dbig ζ : ℝ) (m : ℕ)
+        (S : (H.event i).PresentedStaticCap parameters.fixed Dbig m ζ b),
+        req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 → S.hasCanonicalWindow →
+        S.neck.scale = ((records i).static b).neck.scale →
+        gamma ⟨i.succ, hf, hl⟩ (Real.sqrt (t.val - H.time i.succ)) ∉
+          S.window '' {z : standardCapWindow Dbig | ‖z.val‖ ≤ Rbirth}
+      ) ∧
+    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+      (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
+      parameters.recenterConstant ≤ c →
+      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
+    ∀ (t : Icc (0 : ℝ) H.horizon)
+      (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
+      0 < v →
+      t.val - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first) →
+    ∀ (p : (H.stageAt t).Carrier)
+      (nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ),
+      (∀ (i : Fin H.eventCount) (_hf : first ≤ i.castSucc) (_hl : i.succ ≤ H.activeStage t),
+        let req := request (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i)
+        0 ≤ nodeE i ∧ 0 < nodeR i ∧ 0 < nodeQ i ∧ 0 < nodeRho i ∧ v ≤ nodeE i ∧
+        H.isParabolicallyRmControlledBall t p (nodeR i) ∧
+        parameters.delta (H.time i.succ) ≤ req.2.2.2 ∧
+        parameters.neckRadius (H.time i.succ) ≤ nodeRho i ∧
+        (∀ j : Fin H.eventCount, i.succ ≤ j.castSucc → j.succ ≤ H.activeStage t →
+          ∀ b, (records j).delta b ≤ req.2.2.2) ∧
+        (∀ j : Fin (H.eventCount + 1), i.succ ≤ j → j ≤ H.activeStage t →
+          ∀ y : (H.stage j).Carrier, ∀ s ∈ Ioo (H.time j) (H.stageEndTime j), s ≤ t.val →
+            nodeQ i < metricScalarAt (H.stageMetric j s) y →
+            |derivWithin (fun u => metricScalarAt (H.stageMetric j u) y) (Iic s) s| ≤
+              Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) ∧
+        (∀ b : (H.event i).RetainedBoundaryIndex,
+          ∃ (Dbig ζ : ℝ) (m : ℕ)
+            (S : (H.event i).PresentedStaticCap parameters.fixed Dbig m ζ b),
+            req.2.1 ≤ Dbig ∧ req.2.2.1 ≤ m ∧ ζ ≤ req.1 ∧ S.hasCanonicalWindow ∧
+            S.neck.scale = ((records i).static b).neck.scale)) →
+    ∀ q : (H.stage first).Carrier,
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q ≠ ⊤ →
+      (∀ (i : Fin H.eventCount), first ≤ i.castSucc → i.succ ≤ H.activeStage t →
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q <
+          (nodeA i : WithTop ℝ)) →
+    ∃ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
+      gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = p ∧
+      gamma ⟨first, le_rfl, hle⟩ v = q ∧
+      (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ H.activeStage t),
+        ∃ z : (H.event i).old,
+          z.val.val = gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time i.succ)) ∧
+          (H.event i).oldOutput z = gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time i.succ))) ∧
+      H.regularizedExtendedAction first (H.activeStage t) t.val (3 / a₀) 0 v gamma =
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q ∧
+      (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ H.activeStage t),
+        (H.event i).RegularCrossing
+          (gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time i.succ)))
+          (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time i.succ)))) ∧
+    ∀ etaError : ℝ, 0 < etaError →
+    let jf : H.StageInterval first (H.activeStage t) := ⟨first, le_rfl, hle⟩;
+    let jl : H.StageInterval first (H.activeStage t) := ⟨H.activeStage t, hle, le_rfl⟩;
+    let q := gamma jf v;
+    let Loriginal := ∑ x : H.StageInterval first (H.activeStage t),
+      H.stageRegularizedAction x.val t.val (gamma x)
+        (H.regularizedStageStart t.val 0 x.val) (H.regularizedStageEnd t.val v x.val);
+    let gOriginal := H.stageMetric first (t.val - v ^ 2);
+    let Vorig : TangentSpace ThreeModel q := lVelocity (I := ThreeModel) (gamma jf) v;
+    let Roriginal := metricScalarAt gOriginal q;
+    ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
+      IsOpen U ∧ (q, v) ∈ U ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧
+      F (q, v) = Loriginal ∧
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v (gamma jl 0) q = (F (q, v) : WithTop ℝ) ∧
+      (∀ z ∈ U, H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 z.2 (gamma jl 0) z.1 ≤
+        (F z : WithTop ℝ)) ∧
+      gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
+      HasDerivAt (fun w => F (q, w))
+        (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
+        3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
+          gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
+    let Omega : Set ((H.stage first).Carrier × ℝ) :=
+      {z | z.2 < t.val ∧ z.2 ∈ Ioo (H.time first) (H.stageEndTime first) ∧
+        (z.1, Real.sqrt (t.val - z.2)) ∈ U};
+    let Aphys : (H.stage first).Carrier × ℝ → ℝ :=
+      fun z => 2 * Real.sqrt (t.val - z.2) * F (z.1, Real.sqrt (t.val - z.2));
+    IsOpen Omega ∧ (q, t.val - v ^ 2) ∈ Omega ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 Aphys Omega ∧
+      Aphys (q, t.val - v ^ 2) = 2 * v * Loriginal ∧
+      (∀ z ∈ Omega, ∃ cost : ℝ,
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 (Real.sqrt (t.val - z.2))
+          (gamma jl 0) z.1 = (cost : WithTop ℝ) ∧
+        2 * Real.sqrt (t.val - z.2) * cost ≤ Aphys z) ∧
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0
+        (Real.sqrt (t.val - (t.val - v ^ 2))) (gamma jl 0) q = (Loriginal : WithTop ℝ) ∧
+      gradientFun gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q = (2 * v) • Vorig ∧
+      HasDerivAt (fun t => Aphys (q, t))
+        (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
+        (t.val - v ^ 2) ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      -6 - etaError < deriv (fun t => Aphys (q, t)) (t.val - v ^ 2) -
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
+  obtain ⟨request, hmargin, _hwindowScale, hwindow, hsupport⟩ :=
+    exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_closed_poles_with_window_scale_bound.{u}
+      a₀ c Rbirth Cderiv ha₀ hc hRbirth
+  exact ⟨request, hmargin, hwindow, hsupport⟩
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+private theorem exists_physical_cost_support_with_event_local_cap_exclusion_requests
+    (a₀ c Rbirth : ℝ) (Cderiv : ℝ≥0)
+    (ha₀ : 0 < a₀) (hc : 0 < c)
+    (hRbirth : StandardCap.transitionEnd ≤ Rbirth) :
+    ∃ request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ,
+      (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        let req := request Aact E rTerm qDeriv ρ
+        0 < req.1 ∧ req.1 ≤ 1 / 2 ∧ 0 < req.2.1 ∧ Rbirth < req.2.1 ∧
+          4 ≤ req.2.2.1 ∧ 0 < req.2.2.2) ∧
+      (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        let req := request Aact E rTerm qDeriv ρ
+    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+      (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
+      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
+    ∀ (t : Icc (0 : ℝ) H.horizon)
+      (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
+      0 ≤ v → v ≤ E → t.val - v ^ 2 ∈ H.stageDomain first →
+    ∀ (pole : (H.stageAt t).Carrier), H.isParabolicallyRmControlledBall t pole rTerm →
+    ∀ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) →
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) →
+      gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = pole →
+      (∀ (j : Fin H.eventCount) (hf : first ≤ j.castSucc) (hl : j.succ ≤ H.activeStage t),
+        ∃ z : (H.event j).old,
+          z.val.val = gamma ⟨j.castSucc, hf, j.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time j.succ)) ∧
+          (H.event j).oldOutput z = gamma ⟨j.succ, hf.trans j.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time j.succ))) →
+      (∑ j : H.StageInterval first (H.activeStage t),
+        H.stageRegularizedAction j.val t.val (gamma j)
+          (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ≤ Aact →
+    ∀ (i : Fin H.eventCount) (hf : first ≤ i.succ) (hl : i.succ ≤ H.activeStage t),
+      t.val - v ^ 2 ≤ H.time i.succ →
+      parameters.recenterConstant ≤ c →
+      parameters.delta (H.time i.succ) ≤ req.2.2.2 →
+      parameters.neckRadius (H.time i.succ) ≤ ρ →
+      (∀ j : Fin H.eventCount, i.succ ≤ j.castSucc → j.succ ≤ H.activeStage t →
+        ∀ b, (records j).delta b ≤ req.2.2.2) →
+      (∀ j : Fin (H.eventCount + 1), i.succ ≤ j → j ≤ H.activeStage t →
+        ∀ y : (H.stage j).Carrier, ∀ s ∈ Ioo (H.time j) (H.stageEndTime j), s ≤ t.val →
+          qDeriv < metricScalarAt (H.stageMetric j s) y →
+          |derivWithin (fun u => metricScalarAt (H.stageMetric j u) y) (Iic s) s| ≤
+            Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) →
+      ∀ (b : (H.event i).RetainedBoundaryIndex) (Dbig ζ : ℝ) (m : ℕ)
+        (S : (H.event i).PresentedStaticCap parameters.fixed Dbig m ζ b),
+        req.2.1 ≤ Dbig → req.2.2.1 ≤ m → ζ ≤ req.1 → S.hasCanonicalWindow →
+        S.neck.scale = ((records i).static b).neck.scale →
+        gamma ⟨i.succ, hf, hl⟩ (Real.sqrt (t.val - H.time i.succ)) ∉
+          S.window '' {z : standardCapWindow Dbig | ‖z.val‖ ≤ Rbirth}
+      ) ∧
+    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+      (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
+      parameters.recenterConstant ≤ c →
+      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
+    ∀ (t : Icc (0 : ℝ) H.horizon)
+      (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
+      0 < v → H.time (H.activeStage t) < t.val →
+      t.val - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first) →
+    ∀ (p : (H.stageAt t).Carrier)
+      (nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ),
+      (∀ (i : Fin H.eventCount) (_hf : first ≤ i.castSucc) (_hl : i.succ ≤ H.activeStage t),
+        let req := request (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i)
+        0 ≤ nodeE i ∧ 0 < nodeR i ∧ 0 < nodeQ i ∧ 0 < nodeRho i ∧ v ≤ nodeE i ∧
+        H.isParabolicallyRmControlledBall t p (nodeR i) ∧
+        parameters.delta (H.time i.succ) ≤ req.2.2.2 ∧
+        parameters.neckRadius (H.time i.succ) ≤ nodeRho i ∧
+        (∀ j : Fin H.eventCount, i.succ ≤ j.castSucc → j.succ ≤ H.activeStage t →
+          ∀ b, (records j).delta b ≤ req.2.2.2) ∧
+        (∀ j : Fin (H.eventCount + 1), i.succ ≤ j → j ≤ H.activeStage t →
+          ∀ y : (H.stage j).Carrier, ∀ s ∈ Ioo (H.time j) (H.stageEndTime j), s ≤ t.val →
+            nodeQ i < metricScalarAt (H.stageMetric j s) y →
+            |derivWithin (fun u => metricScalarAt (H.stageMetric j u) y) (Iic s) s| ≤
+              Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) ∧
+        (∀ b : (H.event i).RetainedBoundaryIndex,
+          ∃ (Dbig ζ : ℝ) (m : ℕ)
+            (S : (H.event i).PresentedStaticCap parameters.fixed Dbig m ζ b),
+            req.2.1 ≤ Dbig ∧ req.2.2.1 ≤ m ∧ ζ ≤ req.1 ∧ S.hasCanonicalWindow ∧
+            S.neck.scale = ((records i).static b).neck.scale)) →
+    ∀ q : (H.stage first).Carrier,
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q ≠ ⊤ →
+      (∀ (i : Fin H.eventCount), first ≤ i.castSucc → i.succ ≤ H.activeStage t →
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q <
+          (nodeA i : WithTop ℝ)) →
+    ∃ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
+      gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = p ∧
+      gamma ⟨first, le_rfl, hle⟩ v = q ∧
+      (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ H.activeStage t),
+        ∃ z : (H.event i).old,
+          z.val.val = gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time i.succ)) ∧
+          (H.event i).oldOutput z = gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time i.succ))) ∧
+      H.regularizedExtendedAction first (H.activeStage t) t.val (3 / a₀) 0 v gamma =
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q ∧
+      (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ H.activeStage t),
+        (H.event i).RegularCrossing
+          (gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time i.succ)))
+          (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time i.succ)))) ∧
+    ∀ etaError : ℝ, 0 < etaError →
+    let jf : H.StageInterval first (H.activeStage t) := ⟨first, le_rfl, hle⟩;
+    let jl : H.StageInterval first (H.activeStage t) := ⟨H.activeStage t, hle, le_rfl⟩;
+    let q := gamma jf v;
+    let Loriginal := ∑ x : H.StageInterval first (H.activeStage t),
+      H.stageRegularizedAction x.val t.val (gamma x)
+        (H.regularizedStageStart t.val 0 x.val) (H.regularizedStageEnd t.val v x.val);
+    let gOriginal := H.stageMetric first (t.val - v ^ 2);
+    let Vorig : TangentSpace ThreeModel q := lVelocity (I := ThreeModel) (gamma jf) v;
+    let Roriginal := metricScalarAt gOriginal q;
+    ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
+      IsOpen U ∧ (q, v) ∈ U ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧
+      F (q, v) = Loriginal ∧
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v (gamma jl 0) q = (F (q, v) : WithTop ℝ) ∧
+      (∀ z ∈ U, H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 z.2 (gamma jl 0) z.1 ≤
+        (F z : WithTop ℝ)) ∧
+      gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
+      HasDerivAt (fun w => F (q, w))
+        (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
+        3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
+          gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
+    let Omega : Set ((H.stage first).Carrier × ℝ) :=
+      {z | z.2 < t.val ∧ z.2 ∈ Ioo (H.time first) (H.stageEndTime first) ∧
+        (z.1, Real.sqrt (t.val - z.2)) ∈ U};
+    let Aphys : (H.stage first).Carrier × ℝ → ℝ :=
+      fun z => 2 * Real.sqrt (t.val - z.2) * F (z.1, Real.sqrt (t.val - z.2));
+    IsOpen Omega ∧ (q, t.val - v ^ 2) ∈ Omega ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 Aphys Omega ∧
+      Aphys (q, t.val - v ^ 2) = 2 * v * Loriginal ∧
+      (∀ z ∈ Omega, ∃ cost : ℝ,
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 (Real.sqrt (t.val - z.2))
+          (gamma jl 0) z.1 = (cost : WithTop ℝ) ∧
+        2 * Real.sqrt (t.val - z.2) * cost ≤ Aphys z) ∧
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0
+        (Real.sqrt (t.val - (t.val - v ^ 2))) (gamma jl 0) q = (Loriginal : WithTop ℝ) ∧
+      gradientFun gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q = (2 * v) • Vorig ∧
+      HasDerivAt (fun t => Aphys (q, t))
+        (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
+        (t.val - v ^ 2) ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      -6 - etaError < deriv (fun t => Aphys (q, t)) (t.val - v ^ 2) -
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
+  obtain ⟨request, hrequest, hwindow, hSupport⟩ :=
+    exists_physical_cost_support_with_event_local_cap_exclusion_requests_at_closed_poles
+      a₀ c Rbirth Cderiv ha₀ hc hRbirth
+  refine ⟨request, hrequest, hwindow, ?_⟩
+  intro H parameters records hpc hfixed hscalarInitial t first hle v hv _hpole
+  exact hSupport H parameters records hpc hfixed hscalarInitial t first hle v hv
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace in
+theorem exists_physical_cost_support_with_event_local_cap_requests
+    (a₀ c Rbirth : ℝ) (Cderiv : ℝ≥0)
+    (ha₀ : 0 < a₀) (hc : 0 < c)
+    (hRbirth : StandardCap.transitionEnd ≤ Rbirth) :
+    ∃ request : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ × ℝ × ℕ × ℝ,
+      (∀ (Aact E rTerm qDeriv ρ : ℝ), 0 ≤ E → 0 < rTerm → 0 < qDeriv → 0 < ρ →
+        0 < (request Aact E rTerm qDeriv ρ).1 ∧
+        0 < (request Aact E rTerm qDeriv ρ).2.1 ∧
+        0 < (request Aact E rTerm qDeriv ρ).2.2.2) ∧
+    ∀ (H : ObservedHistory.{u}) (parameters : CutoffParameters)
+      (records : ∀ j : Fin H.eventCount, GeometricCutoffRecord H j parameters),
+      parameters.recenterConstant ≤ c →
+      (∀ y, InFixedHamiltonIveyRegion (H.initialMetric 0) a₀ y) →
+      (∀ y, -3 / a₀ ≤ metricScalarAt (H.initialMetric 0) y) →
+    ∀ (t : Icc (0 : ℝ) H.horizon)
+      (first : Fin (H.eventCount + 1)) (hle : first ≤ H.activeStage t) (v : ℝ),
+      0 < v → H.time (H.activeStage t) < t.val →
+      t.val - v ^ 2 ∈ Ioo (H.time first) (H.stageEndTime first) →
+    ∀ (p : (H.stageAt t).Carrier)
+      (nodeA nodeE nodeR nodeQ nodeRho : Fin H.eventCount → ℝ),
+      (∀ (i : Fin H.eventCount) (_hf : first ≤ i.castSucc) (_hl : i.succ ≤ H.activeStage t),
+        let req := request (nodeA i) (nodeE i) (nodeR i) (nodeQ i) (nodeRho i)
+        0 ≤ nodeE i ∧ 0 < nodeR i ∧ 0 < nodeQ i ∧ 0 < nodeRho i ∧ v ≤ nodeE i ∧
+        H.isParabolicallyRmControlledBall t p (nodeR i) ∧
+        parameters.delta (H.time i.succ) ≤ req.2.2.2 ∧
+        parameters.neckRadius (H.time i.succ) ≤ nodeRho i ∧
+        (∀ j : Fin H.eventCount, i.succ ≤ j.castSucc → j.succ ≤ H.activeStage t →
+          ∀ b, (records j).delta b ≤ req.2.2.2) ∧
+        (∀ j : Fin (H.eventCount + 1), i.succ ≤ j → j ≤ H.activeStage t →
+          ∀ y : (H.stage j).Carrier, ∀ s ∈ Ioo (H.time j) (H.stageEndTime j), s ≤ t.val →
+            nodeQ i < metricScalarAt (H.stageMetric j s) y →
+            |derivWithin (fun u => metricScalarAt (H.stageMetric j u) y) (Iic s) s| ≤
+              Cderiv * metricScalarAt (H.stageMetric j s) y ^ 2) ∧
+        (∀ b : (H.event i).RetainedBoundaryIndex,
+          ∃ (Dbig ζ : ℝ) (m : ℕ)
+            (S : (H.event i).PresentedStaticCap parameters.fixed Dbig m ζ b),
+            req.2.1 ≤ Dbig ∧ req.2.2.1 ≤ m ∧ ζ ≤ req.1 ∧ S.hasCanonicalWindow ∧
+            S.neck.scale = ((records i).static b).neck.scale)) →
+    ∀ q : (H.stage first).Carrier,
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q ≠ ⊤ →
+      (∀ (i : Fin H.eventCount), first ≤ i.castSucc → i.succ ≤ H.activeStage t →
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q <
+          (nodeA i : WithTop ℝ)) →
+    ∃ gamma : (j : H.StageInterval first (H.activeStage t)) → ℝ → (H.stage j.val).Carrier,
+      (∀ j, ContMDiff 𝓘(ℝ, ℝ) ThreeModel 1 (gamma j)) ∧
+      (∀ j, Manifold.absolutelyContinuousOnInterval ThreeModel (gamma j)
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
+      (∀ j, IntervalIntegrable (H.stageRegularizedLagrangian j.val t.val (gamma j)) volume
+        (H.regularizedStageStart t.val 0 j.val) (H.regularizedStageEnd t.val v j.val)) ∧
+      gamma ⟨H.activeStage t, hle, le_rfl⟩ 0 = p ∧
+      gamma ⟨first, le_rfl, hle⟩ v = q ∧
+      (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ H.activeStage t),
+        ∃ z : (H.event i).old,
+          z.val.val = gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time i.succ)) ∧
+          (H.event i).oldOutput z = gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time i.succ))) ∧
+      H.regularizedExtendedAction first (H.activeStage t) t.val (3 / a₀) 0 v gamma =
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v p q ∧
+      (∀ (i : Fin H.eventCount) (hf : first ≤ i.castSucc) (hl : i.succ ≤ H.activeStage t),
+        (H.event i).RegularCrossing
+          (gamma ⟨i.castSucc, hf, i.castSucc_le_succ.trans hl⟩
+            (Real.sqrt (t.val - H.time i.succ)))
+          (gamma ⟨i.succ, hf.trans i.castSucc_le_succ, hl⟩
+            (Real.sqrt (t.val - H.time i.succ)))) ∧
+    ∀ etaError : ℝ, 0 < etaError →
+    let jf : H.StageInterval first (H.activeStage t) := ⟨first, le_rfl, hle⟩;
+    let jl : H.StageInterval first (H.activeStage t) := ⟨H.activeStage t, hle, le_rfl⟩;
+    let q := gamma jf v;
+    let Loriginal := ∑ x : H.StageInterval first (H.activeStage t),
+      H.stageRegularizedAction x.val t.val (gamma x)
+        (H.regularizedStageStart t.val 0 x.val) (H.regularizedStageEnd t.val v x.val);
+    let gOriginal := H.stageMetric first (t.val - v ^ 2);
+    let Vorig : TangentSpace ThreeModel q := lVelocity (I := ThreeModel) (gamma jf) v;
+    let Roriginal := metricScalarAt gOriginal q;
+    ∃ (U : Set ((H.stage first).Carrier × ℝ)) (F : (H.stage first).Carrier × ℝ → ℝ),
+      IsOpen U ∧ (q, v) ∈ U ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 F U ∧
+      F (q, v) = Loriginal ∧
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 v (gamma jl 0) q = (F (q, v) : WithTop ℝ) ∧
+      (∀ z ∈ U, H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 z.2 (gamma jl 0) z.1 ≤
+        (F z : WithTop ℝ)) ∧
+      gradientFun gOriginal (fun y => F (y, v)) q = Vorig ∧
+      HasDerivAt (fun w => F (q, w))
+        (2 * v ^ 2 * Roriginal - (1 / 2 : ℝ) * gOriginal.inner q Vorig Vorig) v ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q <
+        3 / v - v * Roriginal - Loriginal / (2 * v ^ 2) +
+          gOriginal.inner q Vorig Vorig / (4 * v) + etaError / (2 * v) ∧
+    let Omega : Set ((H.stage first).Carrier × ℝ) :=
+      {z | z.2 < t.val ∧ z.2 ∈ Ioo (H.time first) (H.stageEndTime first) ∧
+        (z.1, Real.sqrt (t.val - z.2)) ∈ U};
+    let Aphys : (H.stage first).Carrier × ℝ → ℝ :=
+      fun z => 2 * Real.sqrt (t.val - z.2) * F (z.1, Real.sqrt (t.val - z.2));
+    IsOpen Omega ∧ (q, t.val - v ^ 2) ∈ Omega ∧
+      ContMDiffOn (ThreeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) 2 Aphys Omega ∧
+      Aphys (q, t.val - v ^ 2) = 2 * v * Loriginal ∧
+      (∀ z ∈ Omega, ∃ cost : ℝ,
+        H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0 (Real.sqrt (t.val - z.2))
+          (gamma jl 0) z.1 = (cost : WithTop ℝ) ∧
+        2 * Real.sqrt (t.val - z.2) * cost ≤ Aphys z) ∧
+      H.regularizedCost first (H.activeStage t) hle t.val (3 / a₀) 0
+        (Real.sqrt (t.val - (t.val - v ^ 2))) (gamma jl 0) q = (Loriginal : WithTop ℝ) ∧
+      gradientFun gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q = (2 * v) • Vorig ∧
+      HasDerivAt (fun t => Aphys (q, t))
+        (-Loriginal / v - 2 * v ^ 2 * Roriginal + gOriginal.inner q Vorig Vorig / 2)
+        (t.val - v ^ 2) ∧
+      laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q =
+        2 * v * laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => F (y, v)) q ∧
+      -6 - etaError < deriv (fun t => Aphys (q, t)) (t.val - v ^ 2) -
+        laplacian (leviCivitaConnection gOriginal) gOriginal (fun y => Aphys (y, t.val - v ^ 2)) q := by
+  obtain ⟨request, hmargin, _hwindow, hsupport⟩ :=
+    exists_physical_cost_support_with_event_local_cap_exclusion_requests.{u}
+      a₀ c Rbirth Cderiv ha₀ hc hRbirth
+  refine ⟨request, ?_, hsupport⟩
+  intro Aact E rTerm qDeriv ρ hE hrTerm hqDeriv hρ
+  obtain ⟨hε, _hεhalf, hR, _hRbirthR, _hm, hδ⟩ :=
+    hmargin Aact E rTerm qDeriv ρ hE hrTerm hqDeriv hρ
+  exact ⟨hε, hR, hδ⟩
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
+end
+
+end
 
 set_option autoImplicit false
 noncomputable section
