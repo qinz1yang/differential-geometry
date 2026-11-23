@@ -3426,7 +3426,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicJet
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.PeriodicPersistence
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Quasilinear.Flux
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Uniqueness
-public import DifferentialGeometry.Analysis.Parabolic.Galerkin.Energy
 public import DifferentialGeometry.Analysis.Parabolic.Galerkin.ProjectedFixedPoint
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Energy
