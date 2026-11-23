@@ -2766,7 +2766,6 @@ public import DifferentialGeometry.Analysis.Multilinear.Composition
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.CurvatureAction
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.ModelBasis
 public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDerivative
-public import DifferentialGeometry.Analysis.Multilinear.Curry
 public import DifferentialGeometry.Analysis.Multilinear.Curry.Basic
 public import DifferentialGeometry.Analysis.Multilinear.Curry.FiniteNorm
 public import DifferentialGeometry.Analysis.Multilinear.Curry.Products
