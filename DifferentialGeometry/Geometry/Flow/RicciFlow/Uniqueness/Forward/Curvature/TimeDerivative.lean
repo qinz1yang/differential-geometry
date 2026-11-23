@@ -67,13 +67,6 @@ def rmDiffVec (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) g₂) x
 
 omit [SigmaCompactSpace M] in
-@[simp]
-theorem rmDiffVec_self (g : SmoothRiemannianMetric I M) (x : M) :
-    rmDiffVec (I := I) g g x = 0 := by
-  rw [rmDiffVec]
-  exact sub_self (DifferentialGeometry.Geometry.Curvature.riemannOp (metricCov (I := I) g) x)
-
-omit [SigmaCompactSpace M] in
 theorem rmDiffLowAt_eq_lowerTri (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     rmDiffLowAt (I := I) g₁ g₂ x =
       lowerTri (I := I) (metricTensorField (I := I) g₁ x) (rmDiffVec (I := I) g₁ g₂ x) := by
