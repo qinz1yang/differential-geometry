@@ -106,7 +106,7 @@ theorem exists_lift_with_integer_shift (u : C(loopCircle, Circle)) :
   rw [this]
   exact (φ.apply_symm_apply (u t)).symm
 
-private theorem map_loopDegreeClass_CPP2 {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+private theorem map_loopDegreeClass {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) (γ : freeLoop X) :
     FundamentalGroup.map f (γ 0) (loopDegreeClass γ 1) = loopDegreeClass (f.comp γ) 1 := by
   unfold loopDegreeClass
@@ -128,7 +128,7 @@ theorem torusClass_of_lifts (γ : freeLoop DifferentialGeometry.Topology.Torus) 
         (fundamentalGroupChangeBasepoint β' (FundamentalGroup.map f (γ 0) (loopDegreeClass γ 1))) =
           Multiplicative.ofAdd n := by
     intro f F hF n hl hs β'
-    rw [map_loopDegreeClass_CPP2]
+    rw [map_loopDegreeClass]
     exact circleClass_of_lift (f.comp γ) F hF n hl hs β'
   have h1 := key ContinuousMap.fst F₁ hF₁ p hl₁ hs₁ (β.map continuous_fst)
   have h2 := key ContinuousMap.snd F₂ hF₂ q hl₂ hs₂ (β.map continuous_snd)

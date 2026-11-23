@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-private theorem local_extension_closedCell_POLAR2 {m : ℕ} {E' H' N : Type*}
+private theorem local_extension_closedCell {m : ℕ} {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [CompleteSpace E'] [TopologicalSpace H']
     {I : ModelWithCorners ℝ E' H'} [I.Boundaryless] [TopologicalSpace N] [ChartedSpace H' N]
     [IsManifold I ∞ N] {h : ClosedCell (m + 1) → N}
@@ -116,7 +116,7 @@ theorem exists_contMDiffOn_extension_of_closedCell {m : ℕ} {E' H' N : Type*}
         ∀ y : closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1,
           (y : EuclideanSpace ℝ (Fin (m + 1))) ∈ V → U y = u y := by
     intro x
-    exact local_extension_closedCell_POLAR2 hh x
+    exact local_extension_closedCell hh x
   obtain ⟨G, -, hGu, O, hO, hBO, hGO⟩ :=
     DifferentialGeometry.Topology.exists_contMDiffOn_extension_closedBall (I := I) (n := ⊤)
       (0 : EuclideanSpace ℝ (Fin (m + 1))) zero_le_one u hloc

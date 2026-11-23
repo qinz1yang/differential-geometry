@@ -63,7 +63,7 @@ theorem frontier_active (c : rows.circle.Base) (hc : c ∈ frontier rows.circle.
     exact mem_cbase_L.2 ⟨hc'.1.le, hc'.2.1.le, hc'.2.2.le⟩
   exact hc.2 (interior_maximal hsub ho ⟨hs1, hs2, hs3⟩)
 
-private theorem zeroSet_phiL_STR (f : Lab) (U : TopologicalSpace.Opens rows.circle.Base) :
+private theorem zeroSet_phiL (f : Lab) (U : TopologicalSpace.Opens rows.circle.Base) :
     {c' : rows.circle.Base | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧ phiL f c' = 0} =
       {c' : rows.circle.Base | c' ∈ U ∧ c' ∈ rows.circle.cbase ∧
         rows.circle.fibre c' ⊆ circleFaceSet rows.slimPieces rows.edge f} := by
@@ -93,7 +93,7 @@ theorem localFaces_single (c : rows.circle.Base) (f : Lab)
   · intro g hg
     have hgf : g = f := Finset.mem_singleton.mp hg
     rw [hgf]
-    exact ⟨(contMDiff_phiL f).contMDiffOn, hz, zeroSet_phiL_STR f U⟩
+    exact ⟨(contMDiff_phiL f).contMDiffOn, hz, zeroSet_phiL f U⟩
   · intro v
     obtain ⟨w, hw⟩ := Manifold.MFDeriv.surjective_of_ne_zero hreg (v ⟨f, Finset.mem_singleton_self f⟩)
     refine ⟨w, funext fun k => ?_⟩
@@ -145,7 +145,7 @@ theorem localFaces_corner (c : rows.circle.Base) (hV : phiVert c = 0)
   refine ⟨U, hA, {labVert, labBall}, phiL, rfl,
     by rw [hcard]; decide, hcard.le, ?_, ?_, ?_⟩
   · intro g hg
-    refine ⟨(contMDiff_phiL g).contMDiffOn, ?_, zeroSet_phiL_STR g U⟩
+    refine ⟨(contMDiff_phiL g).contMDiffOn, ?_, zeroSet_phiL g U⟩
     rcases Finset.mem_insert.mp hg with rfl | hg
     · exact hV
     · rw [Finset.mem_singleton.mp hg]

@@ -492,7 +492,7 @@ theorem bandCoord_eq_iff {p : BandPiece B} {b : Bool} :
   · simp only [↓reduceIte, bandEndRadius]
     rw [div_eq_one_iff_eq B.sub_ne, sub_left_inj]
 
-private theorem bandEnd_coord_const_XPI {X : Type} [TopologicalSpace X]
+private theorem bandEnd_coord_const {X : Type} [TopologicalSpace X]
     (f : X → ℝ) (hf : Continuous f) {s : Set X} (hs : IsPreconnected s)
     (hvalues : ∀ x ∈ s, f x = 0 ∨ f x = 1) {x y : X} (hx : x ∈ s) (hy : y ∈ s) :
     f x = f y := by

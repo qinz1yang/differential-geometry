@@ -101,7 +101,7 @@ theorem hasFDerivAt_time_comp_of_total_zero
   rw [heq] at hc'
   exact hc'
 
-private theorem exists_diffeomorph_face_of_compact_trace_core_EFC
+private theorem exists_diffeomorph_face_of_compact_trace_core
     (h : Y × ℝ → F) (T : Y × ℝ → ℝ)
     (hh : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ, F) ∞ h)
     (hT : ContMDiff (I.prod 𝓘(ℝ)) 𝓘(ℝ) ∞ T) (a : F) (c : ℝ)
@@ -201,7 +201,7 @@ theorem exists_ambient_diffeomorph_image_diskFibre {E F H Y : Type*}
         range ((Ψ ∘ φ₀) ∘ cellBoundaryInclusion (m + 1)) =
           {y | h (y, 1) = a ∧ T (y, 1) = c}) := by
   obtain ⟨Ψ, hK, himage, hboundary⟩ :=
-    Ehresmann.exists_diffeomorph_face_of_compact_trace_core_EFC h T hh hT a c hreg hface hQ hloc
+    Ehresmann.exists_diffeomorph_face_of_compact_trace_core h T hh hT a c hreg hface hQ hloc
   refine ⟨Ψ, hK, himage, hboundary, ?_⟩
   intro m φ₀ hφ₀ hr
   refine ⟨hφ₀.diffeomorph_comp Ψ, ?_, ?_⟩

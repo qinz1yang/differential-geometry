@@ -246,7 +246,7 @@ theorem ratioBall_regular (p : Wc.Carrier) (hp : ratioBall p = 0) :
   rw [hu] at h1
   exact h1
 
-private lemma cap_inverse_scale_bound_STI {a b : ℝ}
+private lemma cap_inverse_scale_bound {a b : ℝ}
     (hb : 4 / 5 ≤ b) (hab : a ^ 2 = 1 - b ^ 2) :
     (5 / 3 : ℝ) * a ≤ 1 := by
   have hb_sq : (4 / 5 : ℝ) ^ 2 ≤ b ^ 2 :=
@@ -264,7 +264,7 @@ theorem exists_cap_preimage {p : Wc.Carrier} (h : 4 / 5 ≤ (sphereSecond p.val)
   have hnorm := norm_sq_graphInv p.val
   have hle : ‖(5 / 3 : ℝ) • graphInv p.val‖ ≤ 1 := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 5 / 3)]
-    exact cap_inverse_scale_bound_STI h hnorm
+    exact cap_inverse_scale_bound h hnorm
   refine ⟨⟨(5 / 3 : ℝ) • graphInv p.val, hle⟩, ?_, ?_⟩
   · apply Subtype.ext
     change capS ⟨(5 / 3 : ℝ) • graphInv p.val, hle⟩ = p.val
