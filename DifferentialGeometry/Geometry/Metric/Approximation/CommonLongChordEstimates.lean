@@ -15,16 +15,6 @@ namespace DifferentialGeometry.MetricGeometry
 
 variable {k m : ℕ}
 
-private theorem dist_toLp_same_snd {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
-    (a b : α) (c : β) :
-    dist (WithLp.toLp 2 (a, c) : WithLp 2 (α × β)) (WithLp.toLp 2 (b, c)) = dist a b := by
-  rw [WithLp.prod_dist_eq_add (by norm_num)]
-  have h2 : (2 : ENNReal).toReal = 2 := by norm_num
-  simp only [h2]
-  change (dist a b ^ (2 : ℝ) + dist c c ^ (2 : ℝ)) ^ (1 / (2 : ℝ)) = dist a b
-  rw [dist_self, Real.zero_rpow two_ne_zero, add_zero, ← Real.sqrt_eq_rpow, Real.rpow_two,
-    Real.sqrt_sq dist_nonneg]
-
 private theorem ratio_lower_bound {c ℓ s δ E : ℝ} (hδ : 0 ≤ δ) (hE : 0 ≤ E) (hs : 2 * δ < s)
     (hℓ : s - 2 * δ ≤ ℓ) (hℓu : ℓ ≤ s + 2 * δ) (hc : s - δ - 2 * E ≤ c) :
     1 - (3 * δ + 2 * E) / (s - 2 * δ) ≤ c / ℓ := by
@@ -90,7 +80,16 @@ theorem exists_common_long_endpoint {X Z : Type*} [PseudoMetricSpace X] [PseudoM
   set q : WithLp 2 (EuclideanSpace ℝ (Fin m) × Z) := WithLp.toLp 2 (u x + s • v, z x)
   have hs0 : 0 ≤ s := by linarith
   have hφq : dist (φ x) q = s := by
-    rw [dist_toLp_same_snd, dist_eq_norm, show u x - (u x + s • v) = -(s • v) by abel, norm_neg,
+    have hdist : dist (φ x) q = dist (u x) (u x + s • v) := by
+      dsimp only [φ, q]
+      rw [WithLp.prod_dist_eq_add (by norm_num)]
+      have h2 : (2 : ENNReal).toReal = 2 := by norm_num
+      simp only [h2, WithLp.toLp_fst, WithLp.toLp_snd]
+      change (dist (u x) (u x + s • v) ^ (2 : ℝ) + dist (z x) (z x) ^ (2 : ℝ)) ^
+        (1 / (2 : ℝ)) = dist (u x) (u x + s • v)
+      rw [dist_self, Real.zero_rpow two_ne_zero, add_zero, ← Real.sqrt_eq_rpow,
+        Real.rpow_two, Real.sqrt_sq dist_nonneg]
+    rw [hdist, dist_eq_norm, show u x - (u x + s • v) = -(s • v) by abel, norm_neg,
       norm_smul, hv, Real.norm_eq_abs, abs_of_nonneg hs0, mul_one]
   have hφp : φ p = WithLp.toLp 2 (0, z₀) := by simp only [φ, hup, hzp]
   have hxp : dist (φ x) (φ p) ≤ dist x p + δ := by
