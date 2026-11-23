@@ -383,16 +383,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.bridgeTwo_ref
   rw [Geometry.Euclidean.EuclidShape.bridgeTwo, Geometry.Euclidean.EuclidShape.bridgeTwo, Geometry.Euclidean.EuclidShape.modOne, Geometry.Euclidean.EuclidShape.modOne, Geometry.Euclidean.EuclidShape.modTwo, Geometry.Euclidean.EuclidShape.modTwo, h0, h1, hb, Geometry.Euclidean.EuclidShape.wallSide_refl,
     Geometry.Euclidean.twoCircle_neg]
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_canon_zero {z : ℂ} (h : z ≠ σ.vertexOne) :
-    ContDiffAt ℝ ∞ (σ.canon 0) z := by
-  change ContDiffAt ℝ ∞ (fun u => ‖u - σ.vertexOne‖ - σ.radOne) z
-  exact ((contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h)).sub contDiffAt_const
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_canon_one {z : ℂ} (h : z ≠ σ.vertexTwo) :
-    ContDiffAt ℝ ∞ (σ.canon 1) z := by
-  change ContDiffAt ℝ ∞ (fun u => ‖u - σ.vertexTwo‖ - σ.radTwo) z
-  exact ((contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h)).sub contDiffAt_const
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_cofOneThree {z : ℂ} (hz : z ∈ σ.domOne) :
     ContDiffAt ℝ ∞ σ.cofOneThree z := by
   have h0 := σ.ne_zero_of_mem_domOne hz

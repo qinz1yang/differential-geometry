@@ -11,6 +11,8 @@ public import DifferentialGeometry.Analysis.Real.TrigBounds
 public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -43,18 +45,6 @@ theorem halfArg_mem_Ioo_sph {S R J : ℝ} (hSR : 0 < S + R) (hJ : 0 < J) :
 theorem negHalfArg_mem_Ioo_sph {S R J : ℝ} (hSR : 0 < S - R) (hJ : 0 < J) :
     0 < negHalfArg S R J ∧ negHalfArg S R J < Real.pi :=
   ⟨(negHalfArg_mem (S := S) (R := R) (J := J)).1, negHalfArg_lt_pi hSR hJ⟩
-
-theorem im_polar_pos_sph {c S Θ : ℝ} (hS : 0 < S) (hΘ : 0 < Θ ∧ Θ < Real.pi) :
-    0 < ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)).im := by
-  rw [im_real_add_polar]
-  exact mul_pos hS (Real.sin_pos_of_pos_of_lt_pi hΘ.1 hΘ.2)
-
-theorem mul_mem_Ioo_sph {p : ℕ} (hp : 1 ≤ p) {θ ψ : ℝ} (hθ : θ * p = Real.pi) (h0 : 0 < ψ)
-    (h1 : ψ < θ) : 0 < (p : ℝ) * ψ ∧ (p : ℝ) * ψ < Real.pi := by
-  have hp' : (0 : ℝ) < p := by exact_mod_cast hp
-  refine ⟨mul_pos hp' h0, ?_⟩
-  rw [← hθ, mul_comm θ]
-  exact mul_lt_mul_of_pos_left h1 hp'
 
 theorem re_add_nonneg_sph {w : ℂ} {S : ℝ} (h : ‖w‖ = S) : 0 ≤ S + w.re ∧ 0 ≤ S - w.re := by
   have habs := Complex.abs_re_le_norm w
@@ -325,7 +315,7 @@ theorem im_sphApexOne_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < 
   have hne : σ.rotOne z ≠ 0 := Seifert.ne_zero_of_pos_norm_add_re_sph hψ
   rw [sphApexOne, show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
-  have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₁; omega) σ.θ₁_mul_sph d0 d1
+  have hb := Geometry.Euclidean.natCast_mul_mem_Ioo_pi (by have := σ.two_le_p₁; omega) σ.θ₁_mul_sph d0 d1
   have : 0 < ‖σ.rotOne z‖ := norm_pos_iff.2 hne
   exact mul_pos (div_pos (pow_pos this _) two_pos)
     (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
@@ -352,7 +342,7 @@ theorem im_sphApexTwo_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < 
   have hne : σ.rotTwo z ≠ 0 := Seifert.ne_zero_of_pos_norm_add_re_sph hψ
   rw [sphApexTwo, show (-(3 / 2) : ℂ) = ((-(3 / 2) : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
-  have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₂; omega) σ.θ₂_mul_sph d0 d1
+  have hb := Geometry.Euclidean.natCast_mul_mem_Ioo_pi (by have := σ.two_le_p₂; omega) σ.θ₂_mul_sph d0 d1
   have : 0 < ‖σ.rotTwo z‖ := norm_pos_iff.2 hne
   exact mul_pos (div_pos (pow_pos this _) two_pos)
     (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
@@ -377,7 +367,7 @@ theorem im_outerGerm_pos_sph {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0
   obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₃_pos σ.θ₃_le
     (sector_three_pos_sph hpos)
   have hp1 : ‖z‖ ^ σ.p₃ ≤ 1 := pow_le_one₀ (norm_nonneg z) hn
-  have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul d0 d1
+  have hb := Geometry.Euclidean.natCast_mul_mem_Ioo_pi (by have := σ.two_le_p₃; omega) σ.θ₃_mul d0 d1
   rw [im_outerGerm_eq_sph hψ]
   exact mul_pos (by linarith only [hp1]) (Real.sin_pos_of_pos_of_lt_pi hb.1 hb.2)
 
@@ -403,7 +393,7 @@ theorem sphAngleCornerOne_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   obtain ⟨h0, h1, h2⟩ := ne_vertices_of_pos_sph hs hpos
   obtain ⟨-, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₁_pos σ.θ₁_le
     (sector_rotOne_pos_sph hs hz hpos)
-  have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₁; omega) σ.θ₁_mul_sph d0 d1
+  have hb := Geometry.Euclidean.natCast_mul_mem_Ioo_pi (by have := σ.two_le_p₁; omega) σ.θ₁_mul_sph d0 d1
   have hd1 := mem_sphDomOne hs hz h0 h1
   have hd2 := mem_sphDomTwo hs hz h1 h2
   have j1 := im_sphBridgeOne_pos hs hd1 (hpos 1)
@@ -441,7 +431,7 @@ theorem sphAngleCornerTwo_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   obtain ⟨h0, h1, h2⟩ := ne_vertices_of_pos_sph hs hpos
   obtain ⟨-, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₂_pos σ.θ₂_le
     (sector_rotTwo_pos_sph hs hz hpos)
-  have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₂; omega) σ.θ₂_mul_sph d0 d1
+  have hb := Geometry.Euclidean.natCast_mul_mem_Ioo_pi (by have := σ.two_le_p₂; omega) σ.θ₂_mul_sph d0 d1
   have hd2 := mem_sphDomTwo hs hz h1 h2
   have hd0 := mem_sphDomZero hs hz h0 h2
   have j2 := im_sphBridgeTwo_pos hs hd2 (sector_rotTwo_pos_sph hs hz hpos).1
@@ -479,7 +469,7 @@ theorem sphAngleCornerThree_mem_Ioo (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   obtain ⟨h0, h1, h2⟩ := ne_vertices_of_pos_sph hs hpos
   obtain ⟨-, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₃_pos σ.θ₃_le
     (sector_three_pos_sph hpos)
-  have hb := mul_mem_Ioo_sph (by have := σ.two_le_p₃; omega) σ.θ₃_mul d0 d1
+  have hb := Geometry.Euclidean.natCast_mul_mem_Ioo_pi (by have := σ.two_le_p₃; omega) σ.θ₃_mul d0 d1
   have hb' : 0 < Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z < Real.pi :=
     ⟨by linarith only [hb.2], by linarith only [hb.1]⟩
   have hd0 := mem_sphDomZero hs hz h0 h2
@@ -515,7 +505,7 @@ theorem im_sphCornerOne_pos (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle
     (sphTau_lt_one hs 0)
     (norm_pos_iff.2 (rotOne_ne_zero_sph hs (one_add_conj_vertexOne_ne_sph hs hz) h1))
   rw [sphCornerOne]
-  exact im_polar_pos_sph hS0 (sphAngleCornerOne_mem_Ioo hs a b β β' hz hpos)
+  exact Geometry.Euclidean.im_ofReal_add_ofReal_mul_exp_pos hS0 (sphAngleCornerOne_mem_Ioo hs a b β β' hz hpos)
 
 theorem sphCornerTwo_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
@@ -538,7 +528,7 @@ theorem im_sphCornerTwo_pos (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle
     (sphTau_lt_one hs 1)
     (norm_pos_iff.2 (rotTwo_ne_zero_sph hs (one_add_vertexTwo_ne_sph hs hz) h2))
   rw [sphCornerTwo]
-  exact im_polar_pos_sph hS0 (sphAngleCornerTwo_mem_Ioo hs a b β β' hz hpos)
+  exact Geometry.Euclidean.im_ofReal_add_ofReal_mul_exp_pos hS0 (sphAngleCornerTwo_mem_Ioo hs a b β β' hz hpos)
 
 theorem sphCornerThree_bounds {a b : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (w δ : ℝ) {z : ℂ}
     (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
@@ -560,7 +550,7 @@ theorem im_sphCornerThree_pos {a b : ℝ} (hab : a < b) (hb : b ≤ 1 / 5) (w δ
   have hS0 := sphOuterRadial_pos (p := σ.p₃) hab hb (sphTau_pos hs 2).le (norm_nonneg z)
     (by linarith only [norm_le_one_of_mem_sph hs hz])
   rw [sphCornerThree]
-  exact im_polar_pos_sph hS0 (sphAngleCornerThree_mem_Ioo hs a b w δ hz hpos)
+  exact Geometry.Euclidean.im_ofReal_add_ofReal_mul_exp_pos hS0 (sphAngleCornerThree_mem_Ioo hs a b w δ hz hpos)
 
 theorem ne_vertexOne_of_germ_le_sph {z : ℂ} (h : ¬ ‖σ.rotOne z‖ < σ.sphGermRadius) :
     z ≠ σ.vertexOne := by

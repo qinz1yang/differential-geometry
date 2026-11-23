@@ -5,8 +5,6 @@ public import DifferentialGeometry.Analysis.Complex.Continuity
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Real.Reciprocal
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Analysis.Calculus.Derivative
@@ -15,6 +13,8 @@ public import DifferentialGeometry.Topology.Continuous.Eventually
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Analysis.Normed.Group.Continuity
+
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 
 @[expose] public section
 
@@ -632,14 +632,6 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.isOpen_pieceJ
     u c1 c2 c3 c4 c5 c6 c7
   exact ⟨⟨c1, c2, c3, c4, c5⟩, c6, c7⟩
 
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.good_apexOne {z : ℂ} (hz : z ≠ σ.vertexOne) :
-    ContDiffAt ℝ ∞ σ.apexOne z ∧ 0 < (fderiv ℝ σ.apexOne z).det :=
-  ⟨σ.contDiff_apexOne.contDiffAt, σ.det_fderiv_apexOne_pos hz⟩
-
-theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.good_apexTwo {z : ℂ} (hz : z ≠ σ.vertexTwo) :
-    ContDiffAt ℝ ∞ σ.apexTwo z ∧ 0 < (fderiv ℝ σ.apexTwo z).det :=
-  ⟨σ.contDiff_apexTwo.contDiffAt, σ.det_fderiv_apexTwo_pos hz⟩
-
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.good_outer {z : ℂ} (hz : z ∈ σ.pieceOuter) :
     ContDiffAt ℝ ∞ (compactOuterGerm σ.p₃) z ∧
       0 < (fderiv ℝ (compactOuterGerm σ.p₃) z).det := by
@@ -691,9 +683,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.good_preFold 
     ContDiffAt ℝ ∞ σ.preFold z ∧ 0 < (fderiv ℝ σ.preFold z).det := by
   rcases hz with (((((((hz | hz) | hz) | hz) | hz) | hz) | hz) | hz) | hz
   · exact σ.good_of_piece σ.isOpen_pieceApexOne (fun _ hu => σ.preFold_eq_apexOne hu) hz
-      (σ.good_apexOne h1)
+      (σ.contDiffAt_apexOne_and_det_fderiv_pos h1)
   · exact σ.good_of_piece σ.isOpen_pieceApexTwo (fun _ hu => σ.preFold_eq_apexTwo hu) hz
-      (σ.good_apexTwo h2)
+      (σ.contDiffAt_apexTwo_and_det_fderiv_pos h2)
   · exact σ.good_of_piece σ.isOpen_pieceOuter (fun _ hu => σ.preFold_eq_outer hu) hz
       (σ.good_outer hz)
   · exact σ.good_of_piece σ.isOpen_pieceCornerOne (fun _ hu => σ.preFold_eq_cornerOne hu) hz

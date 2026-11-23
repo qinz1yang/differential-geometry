@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatSectors
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatWalls
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryLift
 public import DifferentialGeometry.Analysis.Complex.UnitCircle
@@ -11,7 +10,6 @@ public import DifferentialGeometry.Analysis.Calculus.Complex.ProductLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryOuterSeam
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryPhase
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryOverlap
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldGerms
 public import DifferentialGeometry.Analysis.Complex.Argument
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.CharZero.Defs
@@ -67,6 +65,10 @@ import all Mathlib.Topology.Algebra.MulAction
 import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
+
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 
 @[expose] public section
 

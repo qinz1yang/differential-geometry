@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+public import Mathlib.Tactic.FinCases
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Analysis.Real.TrigBounds
 public import DifferentialGeometry.Analysis.Real.SqrtBounds

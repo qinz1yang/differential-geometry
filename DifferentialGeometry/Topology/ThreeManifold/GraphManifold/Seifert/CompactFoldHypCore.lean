@@ -14,6 +14,8 @@ public import DifferentialGeometry.Geometry.Hyperbolic.HalfPlane
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 public import DifferentialGeometry.Analysis.Real.TrigBounds
 
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+
 @[expose] public section
 
 set_option autoImplicit false
@@ -384,7 +386,7 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
     linarith only [hS1]
-  · rw [cornerOne, im_real_add_polar]
+  · rw [cornerOne, Complex.im_real_add_polar]
     exact mul_nonneg hS0.le (Real.sin_nonneg_of_nonneg_of_le_pi hΘ.1 hΘ.2)
   · obtain ⟨a1, a2⟩ := discAngle_mem_sector_open (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_le σ)
       (ClosedTriangle.Hyp.im_rotOne_pos h hz1 (hpos 1)) (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Hyp.im_rot_rotOne_neg h hz1 (hpos 2))
@@ -399,7 +401,7 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
       (coneStep_le_one β β' _) ⟨hB1, hA1.2⟩ ⟨hA2.1, hB2⟩
     have hΘ' : 0 < angleCornerOne σ a b β β' z ∧ angleCornerOne σ a b β β' z < Real.pi :=
       Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
-    rw [cornerOne, im_real_add_polar]
+    rw [cornerOne, Complex.im_real_add_polar]
     exact mul_pos hS0 (Real.sin_pos_of_pos_of_lt_pi hΘ'.1 hΘ'.2)
 
 theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
@@ -437,7 +439,7 @@ theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_of_neg (by norm_num : (-(3 / 2) : ℝ) < 0)]
     linarith only [hS1]
-  · rw [cornerTwo, im_real_add_polar]
+  · rw [cornerTwo, Complex.im_real_add_polar]
     exact mul_nonneg hS0.le (Real.sin_nonneg_of_nonneg_of_le_pi hΘ.1 hΘ.2)
   · obtain ⟨a1, a2⟩ := discAngle_mem_sector_open (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_le σ)
       (im_rotTwo_pos h (hpos 2)) (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Hyp.im_rot_rotTwo_neg h hz1 (hpos 0))
@@ -452,7 +454,7 @@ theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
       (coneStep_le_one β β' _) ⟨hB2, hA2.2⟩ ⟨hA0'.1, hB3⟩
     have hΘ' : 0 < angleCornerTwo σ a b β β' z ∧ angleCornerTwo σ a b β β' z < Real.pi :=
       Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
-    rw [cornerTwo, im_real_add_polar]
+    rw [cornerTwo, Complex.im_real_add_polar]
     exact mul_pos hS0 (Real.sin_pos_of_pos_of_lt_pi hΘ'.1 hΘ'.2)
 
 theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
@@ -487,7 +489,7 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_zero, zero_add]
     exact hS1
-  · rw [cornerThree, im_real_add_polar]
+  · rw [cornerThree, Complex.im_real_add_polar]
     exact mul_nonneg hS0.le (Real.sin_nonneg_of_nonneg_of_le_pi hΘ.1 hΘ.2)
   · obtain ⟨a1, a2⟩ := discAngle_mem_sector_open (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_pos σ) (DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_le σ) (hpos 0)
       (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Hyp.im_rot_three_neg (hpos 1))
@@ -504,7 +506,7 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
       (coneStep_le_one _ _ _) ⟨hZ.1, hB3⟩ ⟨hB1, hO.2⟩
     have hΘ' : 0 < angleCornerThree σ a b w δ z ∧ angleCornerThree σ a b w δ z < Real.pi :=
       Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
-    rw [cornerThree, im_real_add_polar]
+    rw [cornerThree, Complex.im_real_add_polar]
     exact mul_pos hS0 (Real.sin_pos_of_pos_of_lt_pi hΘ'.1 hΘ'.2)
 
 theorem hypPreFold_image {L : HypLayout} (hg : 0 < L.g) {z : ℂ} (hz : z ∈ σ.triangle)

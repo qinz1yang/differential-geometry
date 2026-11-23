@@ -12,6 +12,8 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Analysis.Complex.Argument
+public import DifferentialGeometry.Analysis.Complex.ConformalJacobian
+public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
 public import DifferentialGeometry.Topology.LoopSpace.RadialLoopExtension
 
@@ -162,6 +164,14 @@ theorem det_fderiv_compactOuterGerm_pos {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz :
   by_contra hneg
   nlinarith [not_lt.1 hneg]
 
+theorem norm_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hm : ‖z‖ ^ p ≤ 7) :
+    ‖compactOuterGerm p z‖ = 7 / 2 - ‖z‖ ^ p / 2 := by
+  have hn : ‖conj z / ((‖z‖ : ℝ) : ℂ)‖ = 1 := by
+    rw [norm_div, Complex.norm_conj, Complex.norm_real, Real.norm_eq_abs, abs_norm,
+      div_self (norm_ne_zero_iff.2 hz)]
+  rw [compactOuterGerm, norm_neg, norm_mul, norm_pow, hn, one_pow, mul_one, Complex.norm_real,
+    Real.norm_eq_abs, abs_of_nonneg (by linarith)]
+
 theorem outerGerm_ray {p : ℕ} {θ : ℝ} (hθ : θ * p = Real.pi) {a : ℝ} (ha : 0 < a) :
     compactOuterGerm p ((a : ℂ) * exp ((θ : ℂ) * I)) = ((7 / 2 - a ^ p / 2 : ℝ) : ℂ) := by
   have hn : ‖(a : ℂ) * exp ((θ : ℂ) * I)‖ = a := by
@@ -228,6 +238,62 @@ theorem germ_wallOne {a : ℝ} (ha : 0 < a) :
 def apexOne (z : ℂ) : ℂ := 3 / 2 + σ.rotOne z ^ σ.p₁ / 2
 
 def apexTwo (z : ℂ) : ℂ := -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2
+
+theorem det_fderiv_apexOne_pos {z : ℂ} (hz : z ≠ σ.vertexOne) :
+    0 < (fderiv ℝ σ.apexOne z).det := by
+  have hd : HasDerivAt σ.apexOne
+      ((σ.p₁ : ℂ) * σ.rotOne z ^ (σ.p₁ - 1) * -exp (-((σ.θ₃ : ℂ) * I)) / 2) z := by
+    exact (((σ.hasDerivAt_rotOne z).pow σ.p₁).div_const 2).const_add (3 / 2)
+  rw [det_fderiv_of_hasDerivAt hd]
+  apply normSq_pos.2
+  have hr : σ.rotOne z ≠ 0 := by
+    intro h
+    apply hz
+    have : exp (-((σ.θ₃ : ℂ) * I)) * (z - σ.vertexOne) = 0 := neg_eq_zero.1 h
+    rcases mul_eq_zero.1 this with h1 | h1
+    · exact absurd h1 (Complex.exp_ne_zero _)
+    · exact sub_eq_zero.1 h1
+  have hp : (σ.p₁ : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by have := σ.two_le_p₁; omega)
+  exact div_ne_zero (mul_ne_zero (mul_ne_zero hp (pow_ne_zero _ hr))
+    (neg_ne_zero.2 (Complex.exp_ne_zero _))) two_ne_zero
+
+theorem det_fderiv_apexTwo_pos {z : ℂ} (hz : z ≠ σ.vertexTwo) :
+    0 < (fderiv ℝ σ.apexTwo z).det := by
+  have hd : HasDerivAt σ.apexTwo
+      ((σ.p₂ : ℂ) * σ.rotTwo z ^ (σ.p₂ - 1) * -exp ((σ.θ₂ : ℂ) * I) / 2) z := by
+    exact (((σ.hasDerivAt_rotTwo z).pow σ.p₂).div_const 2).const_add (-(3 / 2))
+  rw [det_fderiv_of_hasDerivAt hd]
+  apply normSq_pos.2
+  have hr : σ.rotTwo z ≠ 0 := by
+    intro h
+    apply hz
+    have : exp ((σ.θ₂ : ℂ) * I) * (z - σ.vertexTwo) = 0 := neg_eq_zero.1 h
+    rcases mul_eq_zero.1 this with h1 | h1
+    · exact absurd h1 (Complex.exp_ne_zero _)
+    · exact sub_eq_zero.1 h1
+  have hp : (σ.p₂ : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by have := σ.two_le_p₂; omega)
+  exact div_ne_zero (mul_ne_zero (mul_ne_zero hp (pow_ne_zero _ hr))
+    (neg_ne_zero.2 (Complex.exp_ne_zero _))) two_ne_zero
+
+theorem contDiff_apexOne : ContDiff ℝ ∞ σ.apexOne := by
+  have h : ContDiff ℂ ∞ σ.apexOne := by
+    unfold Geometry.Euclidean.EuclidShape.apexOne Geometry.Euclidean.EuclidShape.rotOne
+    fun_prop
+  exact h.restrict_scalars ℝ
+
+theorem contDiff_apexTwo : ContDiff ℝ ∞ σ.apexTwo := by
+  have h : ContDiff ℂ ∞ σ.apexTwo := by
+    unfold Geometry.Euclidean.EuclidShape.apexTwo Geometry.Euclidean.EuclidShape.rotTwo
+    fun_prop
+  exact h.restrict_scalars ℝ
+
+theorem contDiffAt_apexOne_and_det_fderiv_pos {z : ℂ} (hz : z ≠ σ.vertexOne) :
+    ContDiffAt ℝ ∞ σ.apexOne z ∧ 0 < (fderiv ℝ σ.apexOne z).det :=
+  ⟨σ.contDiff_apexOne.contDiffAt, σ.det_fderiv_apexOne_pos hz⟩
+
+theorem contDiffAt_apexTwo_and_det_fderiv_pos {z : ℂ} (hz : z ≠ σ.vertexTwo) :
+    ContDiffAt ℝ ∞ σ.apexTwo z ∧ 0 < (fderiv ℝ σ.apexTwo z).det :=
+  ⟨σ.contDiff_apexTwo.contDiffAt, σ.det_fderiv_apexTwo_pos hz⟩
 
 theorem apexOne_refl_one (z : ℂ) : σ.apexOne (σ.refl 1 z) = conj (σ.apexOne z) := by
   simp only [apexOne, rotOne_refl_one, map_add, map_div₀, map_pow, map_ofNat]
@@ -390,6 +456,16 @@ theorem canon_two_refl (i : Fin 3) (z : ℂ) (h : σ.wallSide i 0 = 0) :
   have h' := σ.norm_refl_sub i z _ h
   rw [sub_zero, sub_zero] at h'
   rw [h']
+
+theorem contDiffAt_canon_zero {z : ℂ} (h : z ≠ σ.vertexOne) :
+    ContDiffAt ℝ ∞ (σ.canon 0) z := by
+  change ContDiffAt ℝ ∞ (fun u => ‖u - σ.vertexOne‖ - σ.radOne) z
+  exact ((contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h)).sub contDiffAt_const
+
+theorem contDiffAt_canon_one {z : ℂ} (h : z ≠ σ.vertexTwo) :
+    ContDiffAt ℝ ∞ (σ.canon 1) z := by
+  change ContDiffAt ℝ ∞ (fun u => ‖u - σ.vertexTwo‖ - σ.radTwo) z
+  exact ((contDiffAt_id.sub contDiffAt_const).norm ℝ (sub_ne_zero.2 h)).sub contDiffAt_const
 
 theorem contDiffAt_canon_two {z : ℂ} (h : z ≠ 0) : ContDiffAt ℝ ∞ (σ.canon 2) z := by
   change ContDiffAt ℝ ∞ (fun u => ‖u‖ - σ.radThree) z

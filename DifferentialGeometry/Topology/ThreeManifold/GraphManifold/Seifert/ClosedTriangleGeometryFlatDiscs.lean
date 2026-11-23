@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatInput
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+public import Mathlib.Tactic.FinCases
 public import Mathlib.Analysis.Complex.Trigonometric
 public import Mathlib.Order.CompletePartialOrder
 public import DifferentialGeometry.Analysis.Complex.NormSq

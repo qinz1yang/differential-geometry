@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryFlatPatches
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -115,6 +114,8 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 
 @[expose] public section
 

@@ -97,6 +97,10 @@ theorem im_pos_and_exp_neg_mul_im_neg_of_angle {r φ θ : ℝ} (hr : 0 < r) (hφ
   exact ⟨mul_pos hr (Real.sin_pos_of_pos_of_lt_pi hφ0 (by linarith)),
     mul_neg_of_pos_of_neg hr (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith) (by linarith))⟩
 
+theorem im_real_add_polar (c S Θ : ℝ) :
+    (((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)).im = S * Real.sin Θ := by
+  rw [add_im, ofReal_im, zero_add, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+
 end Complex
 
 open Complex

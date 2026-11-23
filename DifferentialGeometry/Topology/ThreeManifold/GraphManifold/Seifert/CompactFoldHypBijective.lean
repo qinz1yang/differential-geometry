@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.HalfPlane
 
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+
 @[expose] public section
 
 set_option autoImplicit false

@@ -249,6 +249,14 @@ theorem hasDerivAt_rotTwo (z : ℂ) : HasDerivAt σ.rotTwo (-exp ((σ.θ₂ : �
   rw [mul_one] at h
   exact h
 
+theorem norm_rotOne (z : ℂ) : ‖σ.rotOne z‖ = ‖z - σ.vertexOne‖ := by
+  rw [rotOne, norm_neg, norm_mul,
+    show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
+    Complex.norm_exp_ofReal_mul_I, one_mul]
+
+theorem norm_rotTwo (z : ℂ) : ‖σ.rotTwo z‖ = ‖z - σ.vertexTwo‖ := by
+  rw [rotTwo, norm_neg, norm_mul, Complex.norm_exp_ofReal_mul_I, one_mul]
+
 def wallSide : Fin 3 → ℂ → ℝ
   | 0 => fun z => z.im
   | 1 => fun z => (exp ((σ.θ₃ : ℂ) * I) * conj z).im
@@ -1770,5 +1778,17 @@ theorem im_ofReal_add_ofReal_mul_exp_nonneg {c S Θ : ℝ} (hS : 0 ≤ S) (hΘ :
     0 ≤ ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)).im := by
   rw [add_im, ofReal_im, zero_add, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
   exact mul_nonneg hS (Real.sin_nonneg_of_nonneg_of_le_pi hΘ.1 hΘ.2)
+
+theorem im_ofReal_add_ofReal_mul_exp_pos {c S Θ : ℝ} (hS : 0 < S) (hΘ : 0 < Θ ∧ Θ < Real.pi) :
+    0 < ((c : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)).im := by
+  rw [add_im, ofReal_im, zero_add, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+  exact mul_pos hS (Real.sin_pos_of_pos_of_lt_pi hΘ.1 hΘ.2)
+
+theorem natCast_mul_mem_Ioo_pi {p : ℕ} (hp : 1 ≤ p) {θ ψ : ℝ} (hθ : θ * p = Real.pi) (h0 : 0 < ψ)
+    (h1 : ψ < θ) : 0 < (p : ℝ) * ψ ∧ (p : ℝ) * ψ < Real.pi := by
+  have hp' : (0 : ℝ) < p := by exact_mod_cast hp
+  refine ⟨mul_pos hp' h0, ?_⟩
+  rw [← hθ, mul_comm θ]
+  exact mul_lt_mul_of_pos_left h1 hp'
 
 end DifferentialGeometry.Geometry.Euclidean

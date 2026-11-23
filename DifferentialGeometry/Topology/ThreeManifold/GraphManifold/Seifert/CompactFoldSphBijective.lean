@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidBijective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCore
 
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+
 @[expose] public section
 
 set_option autoImplicit false

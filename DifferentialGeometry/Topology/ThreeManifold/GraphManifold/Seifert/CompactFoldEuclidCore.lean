@@ -2,13 +2,14 @@ module
 
 public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Analysis.Calculus.Derivative
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidWalls
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldCore
 public import DifferentialGeometry.Topology.Order.LiminfSum
 public import DifferentialGeometry.Topology.Connected.Order
 public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
+
+public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 
 @[expose] public section
 
@@ -58,14 +59,6 @@ theorem outside_halfSeven {u : ℂ} (hu : u ∉ openHalfSeven) :
     intro v hv hvp
     have := DifferentialGeometry.Analysis.Complex.norm_mem_ray_ge hv
     linarith [hvp.1]
-
-theorem norm_compactOuterGerm {p : ℕ} {z : ℂ} (hz : z ≠ 0) (hm : ‖z‖ ^ p ≤ 7) :
-    ‖compactOuterGerm p z‖ = 7 / 2 - ‖z‖ ^ p / 2 := by
-  have hn : ‖conj z / ((‖z‖ : ℝ) : ℂ)‖ = 1 := by
-    rw [norm_div, Complex.norm_conj, Complex.norm_real, Real.norm_eq_abs, abs_norm,
-      div_self (norm_ne_zero_iff.2 hz)]
-  rw [compactOuterGerm, norm_neg, norm_mul, norm_pow, hn, one_pow, mul_one, Complex.norm_real,
-    Real.norm_eq_abs, abs_of_nonneg (by linarith)]
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 

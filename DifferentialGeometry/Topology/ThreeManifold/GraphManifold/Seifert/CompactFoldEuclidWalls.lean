@@ -3,9 +3,10 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Analysis.Real.TrigBounds
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidTriangle
 
 public import Mathlib.Topology.Order.OrderClosed
+
+public import DifferentialGeometry.Analysis.Complex.Polar
 
 @[expose] public section
 
@@ -17,10 +18,6 @@ open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem im_real_add_polar (c S Θ : ℝ) :
-    (((c : ℝ) : ℂ) + (S : ℂ) * exp ((Θ : ℂ) * I)).im = S * Real.sin Θ := by
-  rw [add_im, ofReal_im, zero_add, im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -120,25 +117,25 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_preFold_po
   obtain ⟨h0, h1, h2⟩ := σ.ne_of_interior hpos
   rcases σ.mem_regions hz h0 with a | a | a | a
   · have hd : 0 < ‖z - σ.vertexOne‖ := norm_pos_iff.2 (sub_ne_zero.2 h1)
-    rw [σ.preFold_regionOne a, Geometry.Euclidean.EuclidShape.foldCornerOne, Geometry.Euclidean.EuclidShape.cornerOne, im_real_add_polar]
+    rw [σ.preFold_regionOne a, Geometry.Euclidean.EuclidShape.foldCornerOne, Geometry.Euclidean.EuclidShape.cornerOne, Complex.im_real_add_polar]
     have hΘ := σ.angleCornerOne_mem_open hz hpos (by linarith [a.2, σ.cornerShrink_pos])
     exact mul_pos (innerRadial_pos σ.radOne_lt_one hd)
       (Real.sin_pos_of_pos_of_lt_pi hΘ.1 hΘ.2)
   · have hd : 0 < ‖z - σ.vertexTwo‖ := norm_pos_iff.2 (sub_ne_zero.2 h2)
-    rw [σ.preFold_regionTwo a, Geometry.Euclidean.EuclidShape.foldCornerTwo, Geometry.Euclidean.EuclidShape.cornerTwo, im_real_add_polar]
+    rw [σ.preFold_regionTwo a, Geometry.Euclidean.EuclidShape.foldCornerTwo, Geometry.Euclidean.EuclidShape.cornerTwo, Complex.im_real_add_polar]
     have hΘ := σ.angleCornerTwo_mem_open hz hpos (by linarith [a.2, σ.cornerShrink_pos])
     exact mul_pos (innerRadial_pos σ.radTwo_lt_one hd)
       (Real.sin_pos_of_pos_of_lt_pi hΘ.1 hΘ.2)
   · rw [σ.preFold_regionLens a]
     exact σ.im_bridgeTwo_pos (σ.triangle_subset_domTwo hz h1 h2) (hpos 2)
-  · rw [σ.preFold_regionThree a, Geometry.Euclidean.EuclidShape.foldCornerThree, Geometry.Euclidean.EuclidShape.cornerThree, im_real_add_polar]
+  · rw [σ.preFold_regionThree a, Geometry.Euclidean.EuclidShape.foldCornerThree, Geometry.Euclidean.EuclidShape.cornerThree, Complex.im_real_add_polar]
     have hΘ := σ.angleCornerThree_mem_open hz hpos
     exact mul_pos (by linarith [σ.outerRadial_gt hz]) (Real.sin_pos_of_pos_of_lt_pi hΘ.1 hΘ.2)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_preFold_nonneg {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
     0 ≤ (σ.preFold z).im := by
   rcases σ.mem_regions hz h0 with a | a | a | a
-  · rw [σ.preFold_regionOne a, Geometry.Euclidean.EuclidShape.foldCornerOne, Geometry.Euclidean.EuclidShape.cornerOne, im_real_add_polar]
+  · rw [σ.preFold_regionOne a, Geometry.Euclidean.EuclidShape.foldCornerOne, Geometry.Euclidean.EuclidShape.cornerOne, Complex.im_real_add_polar]
     by_cases h1 : z = σ.vertexOne
     · rw [h1, sub_self, norm_zero, innerRadial_zero σ.one_le_p₁ σ.blendStart_nonneg
         σ.params.2.2.1, zero_mul]
@@ -146,7 +143,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_preFold_no
       (by linarith [a.2, σ.cornerShrink_pos])
     exact mul_nonneg (σ.innerOne_nonneg (norm_nonneg _))
       (Real.sin_nonneg_of_nonneg_of_le_pi hΘ.1 hΘ.2)
-  · rw [σ.preFold_regionTwo a, Geometry.Euclidean.EuclidShape.foldCornerTwo, Geometry.Euclidean.EuclidShape.cornerTwo, im_real_add_polar]
+  · rw [σ.preFold_regionTwo a, Geometry.Euclidean.EuclidShape.foldCornerTwo, Geometry.Euclidean.EuclidShape.cornerTwo, Complex.im_real_add_polar]
     by_cases h2 : z = σ.vertexTwo
     · rw [h2, sub_self, norm_zero, innerRadial_zero σ.one_le_p₂ σ.blendStart_nonneg
         σ.params.2.2.1, zero_mul]
@@ -157,7 +154,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_preFold_no
   · rw [σ.preFold_regionLens a]
     exact σ.im_bridgeTwo_nonneg hz
   · obtain ⟨-, -, h1, h2⟩ := σ.facts_regionThree a
-    rw [σ.preFold_regionThree a, Geometry.Euclidean.EuclidShape.foldCornerThree, Geometry.Euclidean.EuclidShape.cornerThree, im_real_add_polar]
+    rw [σ.preFold_regionThree a, Geometry.Euclidean.EuclidShape.foldCornerThree, Geometry.Euclidean.EuclidShape.cornerThree, Complex.im_real_add_polar]
     have hΘ := σ.angleCornerThree_mem hz h0 h1 h2
     exact mul_nonneg (by linarith [σ.outerRadial_gt hz])
       (Real.sin_nonneg_of_nonneg_of_le_pi hΘ.1 hΘ.2)
