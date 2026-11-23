@@ -2010,8 +2010,6 @@ public import DifferentialGeometry.Analysis.Heat.Parametrix.Cutoff
 public import DifferentialGeometry.Analysis.Heat.Parametrix.DiagonalAsymptotics
 public import DifferentialGeometry.Analysis.Heat.Parametrix.KernelComparison
 public import DifferentialGeometry.Analysis.Heat.Parametrix.ParameterCoefficientBounds
-public import DifferentialGeometry.Analysis.Heat.Parametrix.ParameterCoefficientCompatibility
-public import DifferentialGeometry.Analysis.Heat.Parametrix.ParameterCoefficientRegularity
 public import DifferentialGeometry.Analysis.Heat.Parametrix.ResidualBound
 public import DifferentialGeometry.Analysis.Heat.Parametrix.UniformBound
 public import DifferentialGeometry.Analysis.Heat.Parametrix.WeightedDiagonalAsymptotics
