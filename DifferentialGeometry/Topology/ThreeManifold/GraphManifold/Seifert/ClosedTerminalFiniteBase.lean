@@ -38,17 +38,6 @@ theorem closedPantsHomeomorphOfKind_boundaryCircle {k : ℕ} (P : PlanarBase.{u}
   subst k
   exact P.closedPantsHomeomorph_boundaryCircle j t
 
-theorem closedPantsHomeomorph_symm_boundaryCircle (P : PlanarBase.{u} 3)
-    (j : Fin 3) (t : Circle) :
-    P.closedPantsHomeomorph.symm (closedPantsCircle j t) = P.boundaryCircle j t := by
-  apply P.closedPantsHomeomorph.injective
-  rw [Homeomorph.apply_symm_apply, P.closedPantsHomeomorph_boundaryCircle]
-
-theorem closedPantsHomeomorph_symm_boundaryMap (P : PlanarBase.{u} 3) (j : Fin 3) :
-    (P.closedPantsHomeomorph.symm : C(ClosedPants, P.surface.Carrier)).comp
-      (closedPantsCircle j) = P.boundaryCircle j :=
-  ContinuousMap.ext (P.closedPantsHomeomorph_symm_boundaryCircle j)
-
 theorem exists_closedTriangleBoundaryGenerators (P : PlanarBase.{u} 3) :
     ∃ b : P.surface.Carrier, ∃ β : (j : Fin 3) → Path b (P.boundaryCircle j 1),
       let x := fun j => DifferentialGeometry.Topology.markedMap (P.boundaryCircle j) 1 (β j)
@@ -63,7 +52,7 @@ theorem exists_closedTriangleBoundaryGenerators (P : PlanarBase.{u} 3) :
         DifferentialGeometry.Topology.markedMap (P.boundaryCircle j) 1 γ a =
           F (DifferentialGeometry.Topology.markedMap (closedPantsCircle j) 1 (β j) a) := by
     intro j
-    rw [← P.closedPantsHomeomorph_symm_boundaryMap j]
+    rw [← show (P.closedPantsHomeomorph.symm : C(ClosedPants, P.surface.Carrier)).comp (closedPantsCircle j) = P.boundaryCircle j from ContinuousMap.ext fun t => by apply P.closedPantsHomeomorph.injective; change P.closedPantsHomeomorph (P.closedPantsHomeomorph.symm (closedPantsCircle j t)) = P.closedPantsHomeomorph (P.boundaryCircle j t); rw [Homeomorph.apply_symm_apply, P.closedPantsHomeomorph_boundaryCircle]]
     refine ⟨(β j).map e.symm.continuous, fun a => ?_⟩
     exact (DFunLike.congr_fun (fundamentalGroup_map_comp_markedMap (closedPantsCircle j) f 1 (β j)) a).symm
   choose γ hγ using hpaths
