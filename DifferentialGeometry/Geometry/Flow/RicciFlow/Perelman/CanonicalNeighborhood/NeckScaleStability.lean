@@ -1,6 +1,11 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.LocalNeckTransport
+public import DifferentialGeometry.Geometry.Neck.SpatialTransport
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BackgroundJetTransfer
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckTransport
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTower
+public import DifferentialGeometry.Geometry.Metric.Convergence.MetricComparisonTowerNonempty
+public import DifferentialGeometry.Geometry.Metric.Convergence.PartialPullbackComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ParabolicComparisonStability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessTimeRegularity
 
