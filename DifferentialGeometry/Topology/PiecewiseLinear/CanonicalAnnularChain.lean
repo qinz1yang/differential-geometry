@@ -69,10 +69,16 @@ theorem IsCanonicalTower.isAnnularChain_of_eventually_stable_rows [DecidableEq E
     obtain ⟨N, hN⟩ := hstable i
     exact hN N le_rfl ▸ (hX N).centerNotMem i
   have hHP (i : ℤ) : P' ∉ H i := by
+    let dtw : CanonicalTowerData :=
+      { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+        S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+    have hconfig : dtw.config := htw.config
+    have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+      fun n => IsCanonicalTower.boundary_subset_solid dtw hconfig n
     have hinner : S'' (2 * i) ⊆ interior (φ '' S (2 * i)) := by
       simpa using (htw.config (2 * i)).innerSubset 0
     exact fun hx => htw.center_notMem_interior_outer _
-      (hinner (htw.boundary_subset_solid _ (hHT i hx)))
+      (hinner (hbs _ (hHT i hx)))
   refine
     { half := hH
       halfSubset := hHT

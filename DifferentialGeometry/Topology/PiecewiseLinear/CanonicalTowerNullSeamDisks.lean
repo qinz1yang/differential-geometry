@@ -25,14 +25,20 @@ theorem IsCanonicalTower.bounds_disks_of_boundsDisk
     (hG : G ∈ traceCircles (T'' i) (T'' (i + 1)))
     (hnull : boundsDiskIn G (T'' i) ∨ boundsDiskIn G (T'' (i + 1))) :
     boundsDiskIn G (T'' i) ∧ boundsDiskIn G (T'' (i + 1)) := by
-  rcases htw.seam_generator_or_bounds_disks h314 i hG with hgen | hboth
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+    fun n => IsCanonicalTower.boundary_subset_solid dtw hconfig n
+  rcases IsCanonicalTower.seam_generator_or_bounds_disks dtw hconfig h314 i hG with hgen | hboth
   · have hnot : ∀ j ∈ ({i, i + 1} : Set ℤ), ¬ boundsDiskIn G (T'' j) := by
       intro j hj hbound
       obtain ⟨Δ, r, hr, hΔT, hGr⟩ := hbound
       have hGΔ : G ⊆ Δ := by
         rw [hGr]
         exact (image_mono (fun _ hx => hx.1)).trans hr.image_eq.subset
-      have hΔS : Δ ⊆ S'' j := hΔT.trans (htw.boundary_subset_solid j)
+      have hΔS : Δ ⊆ S'' j := hΔT.trans (hbs j)
       have hS : IsCombinatorialSolidTorus (S'' j) := by
         simpa using (htw.config j).isPolyhedralSolidTorus 0
       obtain ⟨x, hxG⟩ := (traceCircles_isPLSphere hG).nonempty

@@ -29,16 +29,41 @@ theorem IsCanonicalTower.exists_mixed_oddPiece_component
       ¬ boundsDiskIn Ghi (T'' (2 * i + 1)) ∧ x ∈ canonicalOddPiece S'' T'' i ∧
       Glo ∪ Ghi ⊆ connectedComponentIn (canonicalOddPiece S'' T'' i) x := by
   classical
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hapart : dtw.apart :=
+    htw.apart
+  have hbe : ∀ n : ℤ, T'' n = frontier (S'' n) :=
+    fun n => IsCanonicalTower.boundary_eq dtw hconfig n
+  have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+    fun n => IsCanonicalTower.boundary_subset_solid dtw hconfig n
+  have hsd : ∀ {i k : ℤ}, 2 ≤ |i - k| → Disjoint (S'' i) (S'' k) :=
+    fun hik => IsCanonicalTower.solid_disjoint dtw hconfig hapart hik
+  have hspoly : ∀ n : ℤ, IsPolyhedron (S'' n) :=
+    fun n => IsCanonicalTower.solid_isPolyhedron dtw hconfig n
+  have hopoly : ∀ i : ℤ, IsPolyhedron (canonicalOddPiece S'' T'' i) :=
+    fun i => IsCanonicalTower.oddPiece_isPolyhedron dtw hconfig i
+  have hcov : ∀ n : ℤ, T'' n ∩ T'' (n + 1) = ⋃ G ∈ traceCircles (T'' n) (T'' (n + 1)), G :=
+    fun n => IsCanonicalTower.traceCircles_cover dtw hconfig n
+  have hoie : ∀ i k : ℤ, canonicalOddPiece dtw.S'' dtw.T'' i ∩ dtw.T'' (2 * k) =
+      dtw.T'' (2 * i + 1) ∩ dtw.T'' (2 * k) :=
+    fun i k => IsCanonicalTower.oddPiece_inter_even dtw hconfig hapart i k
+  have hfots : ∀ i : ℤ, (oddTorusSeams T'' i).Finite :=
+    fun i => IsCanonicalTower.finite_oddTorusSeams dtw hconfig i
+  have hotsd : ∀ i : ℤ, (oddTorusSeams T'' i).PairwiseDisjoint id :=
+    fun i => IsCanonicalTower.oddTorusSeams_pairwiseDisjoint dtw hconfig hapart i
   obtain ⟨Glo, Ghi, B, hlo, hhi, hloe, hhie, hB, hBT, hBdis, -, -, hcomp⟩ :=
-    htw.exists_mixed_oddPiece_annulus i
+    IsCanonicalTower.exists_mixed_oddPiece_annulus dtw hconfig hapart i
   let Γ := {G ∈ oddTorusSeams T'' i | ¬ boundsDiskIn G (T'' (2 * i + 1))}
   let Λ := {G ∈ oddTorusSeams T'' i | boundsDiskIn G (T'' (2 * i + 1))}
-  have hΛfin : Λ.Finite := (htw.finite_oddTorusSeams i).subset fun _ hG => hG.1
+  have hΛfin : Λ.Finite := (hfots i).subset fun _ hG => hG.1
   let _ := hΛfin.to_subtype
   have hlo' : Glo ∈ traceCircles (T'' (2 * i)) (T'' (2 * i + 1)) := by
-    simpa only [traceCircles, htw.oddPiece_inter_even, inter_comm] using hlo
+    simpa only [traceCircles, hoie, inter_comm] using hlo
   have hhi' : Ghi ∈ traceCircles (T'' (2 * i + 1)) (T'' (2 * (i + 1))) := by
-    simpa only [traceCircles, htw.oddPiece_inter_even] using hhi
+    simpa only [traceCircles, hoie] using hhi
   let lo : Γ := ⟨Glo, Or.inl hlo', hloe⟩
   let hi : Γ := ⟨Ghi, Or.inr hhi', hhie⟩
   have hΓsphere : ∀ G : Γ, IsPLSphere 1 (G : Set E3) := by
@@ -53,11 +78,11 @@ theorem IsCanonicalTower.exists_mixed_oddPiece_component
     · exact (traceCircles_subset hG).trans inter_subset_left
   have hΛdis : Pairwise fun G H : Λ => Disjoint (G : Set E3) (H : Set E3) := by
     intro G H hne
-    exact htw.oddTorusSeams_pairwiseDisjoint i G.property.1 H.property.1
+    exact hotsd i G.property.1 H.property.1
       (fun heq => hne (Subtype.ext heq))
   have hΛΓ : ∀ (G : Λ) (H : Γ), Disjoint (G : Set E3) (H : Set E3) := by
     intro G H
-    apply htw.oddTorusSeams_pairwiseDisjoint i G.property.1 H.property.1
+    apply hotsd i G.property.1 H.property.1
     intro heq
     exact H.property.2 (heq ▸ G.property.2)
   have hunion : (⋃ G : Γ, (G : Set E3)) = ⋃ G ∈ Γ, G := by
@@ -80,20 +105,20 @@ theorem IsCanonicalTower.exists_mixed_oddPiece_component
     · exact hUnull.mono Subset.rfl (subset_iUnion (fun H : Λ => (H : Set E3)) ⟨G, hG, hnull⟩)
     · exact hBdis.mono hUB fun x hx => mem_iUnion₂.mpr ⟨G, ⟨hG, hnull⟩, hx⟩
   have hUlo : Disjoint U (frontier (S'' (2 * i))) := by
-    rw [← htw.boundary_eq]
+    rw [← hbe]
     apply disjoint_left.mpr
     intro x hxU hxT
     obtain ⟨G, hG, hxG⟩ := mem_iUnion₂.mp
-      ((htw.traceCircles_cover (2 * i)).subset ⟨hxT, hUT hxU⟩)
+      ((hcov (2 * i)).subset ⟨hxT, hUT hxU⟩)
     exact disjoint_left.mp (hUdis G (Or.inl hG)) hxU hxG
   have hUhi : Disjoint U (frontier (S'' (2 * (i + 1)))) := by
-    rw [← htw.boundary_eq]
+    rw [← hbe]
     apply disjoint_left.mpr
     intro x hxU hxT
     have hcover : T'' (2 * i + 1) ∩ T'' (2 * (i + 1)) =
         ⋃ G ∈ traceCircles (T'' (2 * i + 1)) (T'' (2 * (i + 1))), G := by
       simpa only [show 2 * i + 1 + 1 = 2 * (i + 1) by omega] using
-        htw.traceCircles_cover (2 * i + 1)
+        hcov (2 * i + 1)
     obtain ⟨G, hG, hxG⟩ := mem_iUnion₂.mp (hcover.subset ⟨hUT hxU, hxT⟩)
     exact disjoint_left.mp (hUdis G (Or.inr hG)) hxU hxG
   have houtside (k : ℤ) (H : Set E3) (hH : H.Nonempty) (hHcl : H ⊆ closure U)
@@ -105,15 +130,15 @@ theorem IsCanonicalTower.exists_mixed_oddPiece_component
       DifferentialGeometry.Topology.subset_interior_of_isPreconnected_of_disjoint_frontier
         hU.isPreconnected hUR ⟨x, hxU, hxI⟩
     have hcl : closure U ⊆ S'' k :=
-      closure_minimal (hUI.trans interior_subset) (htw.solid_isPolyhedron k).isClosed
+      closure_minimal (hUI.trans interior_subset) (hspoly k).isClosed
     obtain ⟨y, hy⟩ := hH
     exact disjoint_left.mp hHR hy (hcl (hHcl hy))
   have hsolidDis : Disjoint (S'' (2 * i)) (S'' (2 * (i + 1))) :=
-    htw.solid_disjoint (by rw [le_abs]; omega)
+    hsd (by rw [le_abs]; omega)
   have hloSub : Glo ⊆ S'' (2 * i) :=
-    (traceCircles_subset hlo).trans (inter_subset_right.trans (htw.boundary_subset_solid _))
+    (traceCircles_subset hlo).trans (inter_subset_right.trans (hbs _))
   have hhiSub : Ghi ⊆ S'' (2 * (i + 1)) :=
-    (traceCircles_subset hhi).trans (inter_subset_right.trans (htw.boundary_subset_solid _))
+    (traceCircles_subset hhi).trans (inter_subset_right.trans (hbs _))
   have hlow := houtside (2 * i) Ghi (traceCircles_isPLSphere hhi).nonempty
     (subset_union_right.trans hends) (hsolidDis.symm.mono hhiSub Subset.rfl) hUlo
   have hhigh := houtside (2 * (i + 1)) Glo (traceCircles_isPLSphere hlo).nonempty
@@ -126,7 +151,7 @@ theorem IsCanonicalTower.exists_mixed_oddPiece_component
     · exact disjoint_left.mp hhigh hx (by
         simpa only [show 2 * (i + 1) = 2 * i + 2 by omega] using hxh)
   have hclRow : closure U ⊆ canonicalOddPiece S'' T'' i :=
-    closure_minimal hUrow (htw.oddPiece_isPolyhedron i).isClosed
+    closure_minimal hUrow (hopoly i).isClosed
   obtain ⟨x, hx⟩ := hU.nonempty
   exact ⟨Glo, Ghi, x, hlo, hhi, hloe, hhie, hUrow hx,
     hends.trans (hU.closure.isPreconnected.subset_connectedComponentIn (subset_closure hx) hclRow)⟩

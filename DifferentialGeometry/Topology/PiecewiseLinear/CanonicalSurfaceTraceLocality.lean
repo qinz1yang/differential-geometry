@@ -21,9 +21,15 @@ variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → 
 theorem IsCanonicalTower.boundary_subset_interior_outer
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
     T'' i ⊆ interior (φ '' S i) := by
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+    fun n => IsCanonicalTower.boundary_subset_solid dtw hconfig n
   have hinner : S'' i ⊆ interior (φ '' S i) := by
     simpa using (htw.config i).innerSubset 0
-  exact (htw.boundary_subset_solid i).trans hinner
+  exact (hbs i).trans hinner
 
 theorem IsCanonicalTower.inter_even_of_sdiff_eq
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')

@@ -62,7 +62,16 @@ theorem IsCanonicalTower.exists_initial_bridge_window [DecidableEq E3]
   obtain ⟨Y, hnorm⟩ := hX.exists_window_bridge_normalization ht hu hv huv he htw havoid
     h303 h286 h314 hmodel hwitness rows hFO hXF
   refine ⟨X, Y, hspace, ?_, hnorm⟩
-  rw [htw.initialSurface_eq_iUnion]
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := h '' D {u, v}, Dbdimg := h '' Dbd {u, v}, W := W,
+      I := interior (h '' C u ∪ h '' C v), P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hapart : dtw.apart :=
+    htw.apart
+  have hise : initialSurface S'' T'' P' = (⋃ i, T'' (2 * i) ∪ canonicalOddPiece S'' T'' i) ∪ {P'} :=
+    IsCanonicalTower.initialSurface_eq_iUnion dtw hconfig hapart
+  rw [hise]
   simp only [towerSurface, hspace]
 
 end DifferentialGeometry.Topology.PiecewiseLinear

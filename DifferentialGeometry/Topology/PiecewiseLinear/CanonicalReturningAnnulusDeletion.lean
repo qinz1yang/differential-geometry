@@ -40,6 +40,12 @@ theorem IsCanonicalSurface.exists_annulus_pair_of_returning_component
       B₀ ∩ B₁ = J₀ ∪ J₁ ∧
       (connectedComponentComplex (X i) c).space ∩ T'' (2 * k) = J₀ ∪ J₁ := by
   let _ : Finite (X i).faces := (hX.finiteFaces i).to_subtype
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hbe : ∀ n : ℤ, T'' n = frontier (S'' n) :=
+    fun n => IsCanonicalTower.boundary_eq dtw hconfig n
   let L := connectedComponentComplex (X i) c
   let _ : Finite L.faces := (connectedComponentComplex_faces_finite (X i) c).to_subtype
   have hLX : L.space ⊆ (X i).space :=
@@ -59,15 +65,15 @@ theorem IsCanonicalSurface.exists_annulus_pair_of_returning_component
   have hsolid : IsCombinatorialSolidTorus (S'' (2 * k)) := by
     simpa using (htw.config (2 * k)).isPolyhedralSolidTorus 0
   have h₀S : J₀ ⊆ frontier (S'' (2 * k)) :=
-    fun _ hx => (htw.boundary_eq _).subset (traceCircles_subset h₀ hx).2
+    fun _ hx => (hbe _).subset (traceCircles_subset h₀ hx).2
   have h₁S : J₁ ⊆ frontier (S'' (2 * k)) :=
-    fun _ hx => (htw.boundary_eq _).subset (traceCircles_subset h₁ hx).2
+    fun _ hx => (hbe _).subset (traceCircles_subset h₁ hx).2
   obtain ⟨B, B', hB, hB', hBB', hmeet⟩ :=
     hsolid.exists_annulus_pair_of_essential_circles (traceCircles_isPLSphere h₀)
       (traceCircles_isPLSphere h₁) h₀S h₁S hdis
-      (by simpa only [← htw.boundary_eq] using hess h₀ hess₀)
-      (by simpa only [← htw.boundary_eq] using hess h₁ hess₁)
-  refine ⟨B, B', hB, hB', (htw.boundary_eq _).trans hBB'.symm, hmeet, ?_⟩
+      (by simpa only [← hbe] using hess h₀ hess₀)
+      (by simpa only [← hbe] using hess h₁ hess₁)
+  refine ⟨B, B', hB, hB', (hbe _).trans hBB'.symm, hmeet, ?_⟩
   apply Subset.antisymm
   · rintro x ⟨hxL, hxT⟩
     apply hLb.subset
@@ -118,13 +124,19 @@ theorem IsCanonicalSurface.isSeparatorIn_after_delete_returning_component
     union_subset (union_subset (htw.subsetInterior _) (htw.subsetInterior _))
       (htw.subsetInterior _)
   have hTV : T'' (2 * k) ⊆ interior V := by
+    let dtw : CanonicalTowerData :=
+      { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+        S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+    have hconfig : dtw.config := htw.config
+    have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+      fun n => IsCanonicalTower.boundary_subset_solid dtw hconfig n
     have hinner : S'' (2 * k) ⊆ interior (φ '' S (2 * k)) := by
       simpa using (htw.config (2 * k)).innerSubset 0
     have houter : φ '' S (2 * k) ⊆ V := by
       rcases hk with rfl | rfl
       · exact subset_union_left.trans subset_union_left
       · exact subset_union_right
-    exact (htw.boundary_subset_solid _).trans (hinner.trans (interior_mono houter))
+    exact (hbs _).trans (hinner.trans (interior_mono houter))
   have hCM : L.space ⊆ towerSurface T'' (fun j => (X j).space) P' := by
     intro x hx
     exact Or.inl (mem_iUnion.mpr ⟨i, Or.inr (hLX hx)⟩)

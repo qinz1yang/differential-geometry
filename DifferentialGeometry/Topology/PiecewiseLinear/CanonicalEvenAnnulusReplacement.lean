@@ -33,6 +33,12 @@ theorem IsCanonicalSurface.towerSurface_update_even_eq_sdiff
     towerSurface (Function.update E (2 * k) B₀) (fun j => (X j).space) P' =
       towerSurface E (fun j => (X j).space) P' \ (B₁ \ (J₀ ∪ J₁)) := by
   classical
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+    fun n => IsCanonicalTower.boundary_subset_solid dtw hconfig n
   have hB₀T : B₀ ⊆ T'' (2 * k) := subset_union_left.trans hcover.subset
   have hB₁T : B₁ ⊆ T'' (2 * k) := subset_union_right.trans hcover.subset
   have hother (j : ℤ) (hjk : j ≠ k) : Disjoint (E (2 * j)) (B₁ \ (J₀ ∪ J₁)) :=
@@ -60,7 +66,7 @@ theorem IsCanonicalSurface.towerSurface_update_even_eq_sdiff
     intro hx
     have hinner : S'' (2 * k) ⊆ interior (φ '' S (2 * k)) := by
       simpa using (htw.config (2 * k)).innerSubset 0
-    exact htw.center_notMem_interior_outer _ (hinner (htw.boundary_subset_solid _ (hB₁T hx.1)))
+    exact htw.center_notMem_interior_outer _ (hinner (hbs _ (hB₁T hx.1)))
   have hB₀D : Disjoint B₀ (B₁ \ (J₀ ∪ J₁)) := by
     apply disjoint_left.mpr
     rintro x hx ⟨hxB, hxJ⟩
@@ -109,6 +115,12 @@ theorem IsCanonicalSurface.isSeparatorIn_after_replace_even_annulus
     IsSeparatorIn I
       (towerSurface (Function.update E (2 * k) B₀) (fun j => (X j).space) P') {a} {b} := by
   classical
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+    fun n => IsCanonicalTower.boundary_subset_solid dtw hconfig n
   have hB₀T : B₀ ⊆ T'' (2 * k) := subset_union_left.trans hcover.subset
   have hB₁T : B₁ ⊆ T'' (2 * k) := subset_union_right.trans hcover.subset
   have hB₀closed : IsClosed B₀ := by
@@ -142,7 +154,7 @@ theorem IsCanonicalSurface.isSeparatorIn_after_replace_even_annulus
   have hTV : T'' (2 * k) ⊆ interior V := by
     have hinner : S'' (2 * k) ⊆ interior (φ '' S (2 * k)) := by
       simpa using (htw.config (2 * k)).innerSubset 0
-    exact (htw.boundary_subset_solid _).trans
+    exact (hbs _).trans
       (hinner.trans (interior_mono (subset_union_left.trans subset_union_left)))
   have hVavoid : Disjoint V ({a, b} : Set E3) :=
     ((havoid (2 * k)).union_left (havoid (2 * k + 1))).union_left (havoid (2 * k + 2))
@@ -175,17 +187,23 @@ theorem IsCanonicalSurface.exists_even_annulus_replacement
         towerSurface E (fun j => (X j).space) P' \ (B₁ \ (J₀ ∪ J₁)) := by
   have hsolid : IsCombinatorialSolidTorus (S'' (2 * k)) := by
     simpa using (htw.config (2 * k)).isPolyhedralSolidTorus 0
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hbe : ∀ n : ℤ, T'' n = frontier (S'' n) :=
+    fun n => IsCanonicalTower.boundary_eq dtw hconfig n
   have h₀T : J₀ ⊆ frontier (S'' (2 * k)) :=
-    fun _ hx => (htw.boundary_eq _).subset (hleft.symm.subset hx).2
+    fun _ hx => (hbe _).subset (hleft.symm.subset hx).2
   have h₁T : J₁ ⊆ frontier (S'' (2 * k)) :=
-    fun _ hx => (htw.boundary_eq _).subset (hright.symm.subset hx).2
+    fun _ hx => (hbe _).subset (hright.symm.subset hx).2
   have hdis : Disjoint J₀ J₁ := (hX.piecesDisjoint (by omega : k - 1 ≠ k)).mono
     (hleft.symm.subset.trans inter_subset_left) (hright.symm.subset.trans inter_subset_left)
   obtain ⟨B₀, B₁, hB₀, hB₁, hcover, hmeet⟩ :=
     hsolid.exists_annulus_pair_of_essential_circles h₀ h₁ h₀T h₁T hdis
-      (by simpa only [← htw.boundary_eq] using hess₀)
-      (by simpa only [← htw.boundary_eq] using hess₁)
-  have hcover' : B₀ ∪ B₁ = T'' (2 * k) := hcover.trans (htw.boundary_eq _).symm
+      (by simpa only [← hbe] using hess₀)
+      (by simpa only [← hbe] using hess₁)
+  have hcover' : B₀ ∪ B₁ = T'' (2 * k) := hcover.trans (hbe _).symm
   exact ⟨B₀, B₁, hB₀, hB₁, hcover', hmeet,
     hX.isSeparatorIn_after_replace_even_annulus htw hI havoid E hE hET hM
       k hfull hB₀ hB₁ hcover' hmeet hleft hright,

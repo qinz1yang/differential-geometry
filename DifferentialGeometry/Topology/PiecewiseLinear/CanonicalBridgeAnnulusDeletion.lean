@@ -84,6 +84,14 @@ theorem IsCanonicalSurface.isSeparatorIn_after_delete_bridge_component
     IsSeparatorIn I
       (towerSurface T'' (fun j => (X j).space) P' \
         ((connectedComponentComplex (X i) c).space \ (J₀ ∪ J₁))) {a} {b} := by
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hbe : ∀ n : ℤ, T'' n = frontier (S'' n) :=
+    fun n => IsCanonicalTower.boundary_eq dtw hconfig n
+  have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+    fun n => IsCanonicalTower.boundary_subset_solid dtw hconfig n
   let L := connectedComponentComplex (X i) c
   let R := connectedComponentComplex (X i) d
   have hLX : L.space ⊆ (X i).space :=
@@ -112,21 +120,21 @@ theorem IsCanonicalSurface.isSeparatorIn_after_delete_bridge_component
     ((traceCircles_subset hK₁).trans inter_subset_left)
   have hfront {k : ℤ} {G C : Set E3} (hG : G ∈ traceCircles C (T'' (2 * k))) :
       G ⊆ frontier (S'' (2 * k)) :=
-    fun _ hx => (htw.boundary_eq _).subset (traceCircles_subset hG hx).2
+    fun _ hx => (hbe _).subset (traceCircles_subset hG hx).2
   obtain ⟨B₀, B₀', hB₀, -, hB₀union, hB₀meet⟩ :=
     (hsolid i).exists_annulus_pair_of_essential_circles (traceCircles_isPLSphere hJ₀)
       (traceCircles_isPLSphere hK₀) (hfront hJ₀) (hfront hK₀) hdislo
-      (by simpa only [← htw.boundary_eq] using hJlo)
-      (by simpa only [← htw.boundary_eq] using hKlo)
+      (by simpa only [← hbe] using hJlo)
+      (by simpa only [← hbe] using hKlo)
   obtain ⟨B₁, B₁', hB₁, -, hB₁union, hB₁meet⟩ :=
     (hsolid (i + 1)).exists_annulus_pair_of_essential_circles (traceCircles_isPLSphere hJ₁)
       (traceCircles_isPLSphere hK₁) (hfront hJ₁) (hfront hK₁) hdishi
-      (by simpa only [← htw.boundary_eq] using hJhi)
-      (by simpa only [← htw.boundary_eq] using hKhi)
+      (by simpa only [← hbe] using hJhi)
+      (by simpa only [← hbe] using hKhi)
   have hB₀T : B₀ ⊆ T'' (2 * i) :=
-    subset_union_left.trans (hB₀union.trans (htw.boundary_eq _).symm).subset
+    subset_union_left.trans (hB₀union.trans (hbe _).symm).subset
   have hB₁T : B₁ ⊆ T'' (2 * (i + 1)) :=
-    subset_union_left.trans (hB₁union.trans (htw.boundary_eq _).symm).subset
+    subset_union_left.trans (hB₁union.trans (hbe _).symm).subset
   have hBB : Disjoint B₀ B₁ :=
     (htw.apart (2 * i) (2 * (i + 1)) (by rw [le_abs]; omega)).mono
       (hB₀T.trans (htw.boundary_subset_outer _))
@@ -155,7 +163,7 @@ theorem IsCanonicalSurface.isSeparatorIn_after_delete_bridge_component
   have hTV (k : ℤ) (hk : φ '' S (2 * k) ⊆ V) : T'' (2 * k) ⊆ interior V := by
     have hinner : S'' (2 * k) ⊆ interior (φ '' S (2 * k)) := by
       simpa using (htw.config (2 * k)).innerSubset 0
-    exact (htw.boundary_subset_solid _).trans (hinner.trans (interior_mono hk))
+    exact (hbs _).trans (hinner.trans (interior_mono hk))
   have hQsub : (L.space ∪ R.space) ∪ (B₀ ∪ B₁) ⊆ interior V :=
     union_subset (union_subset (hLX.trans (hX.interiorCarrier i))
       (hRX.trans (hX.interiorCarrier i)))

@@ -31,6 +31,16 @@ theorem IsCanonicalTower.exists_oddPiece_surface [d : DecidableEq E3]
   have hd : d = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
   subst d
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hspoly : ∀ n : ℤ, IsPolyhedron (S'' n) :=
+    fun n => IsCanonicalTower.solid_isPolyhedron dtw hconfig n
+  have hbe : ∀ n : ℤ, T'' n = frontier (S'' n) :=
+    fun n => IsCanonicalTower.boundary_eq dtw hconfig n
+  have hopoly : ∀ i : ℤ, IsPolyhedron (canonicalOddPiece S'' T'' i) :=
+    fun n => IsCanonicalTower.oddPiece_isPolyhedron dtw hconfig n
   let P := canonicalOddPiece S'' T'' i
   let B := P ∩ (T'' (2 * i) ∪ T'' (2 * i + 2))
   have hlo := htw.hasFiniteCollaredTrace_oddPiece i i (Or.inr rfl)
@@ -42,18 +52,18 @@ theorem IsCanonicalTower.exists_oddPiece_surface [d : DecidableEq E3]
     have hxlo : x ∉ S'' (2 * i) := by
       intro hxS
       have hxfr : x ∈ frontier (S'' (2 * i)) := by
-        rw [(htw.solid_isPolyhedron _).isClosed.frontier_eq]
+        rw [(hspoly _).isClosed.frontier_eq]
         exact ⟨hxS, fun hxI => hxP.2 (Or.inl hxI)⟩
-      exact hxB ⟨hxP, Or.inl ((htw.boundary_eq _).symm ▸ hxfr)⟩
+      exact hxB ⟨hxP, Or.inl ((hbe _).symm ▸ hxfr)⟩
     have hxhi : x ∉ S'' (2 * i + 2) := by
       intro hxS
       have hxfr : x ∈ frontier (S'' (2 * i + 2)) := by
-        rw [(htw.solid_isPolyhedron _).isClosed.frontier_eq]
+        rw [(hspoly _).isClosed.frontier_eq]
         exact ⟨hxS, fun hxI => hxP.2 (Or.inr hxI)⟩
-      exact hxB ⟨hxP, Or.inr ((htw.boundary_eq _).symm ▸ hxfr)⟩
+      exact hxB ⟨hxP, Or.inr ((hbe _).symm ▸ hxfr)⟩
     refine mem_nhdsWithin.mpr ⟨(S'' (2 * i) ∪ S'' (2 * i + 2))ᶜ,
-      ((htw.solid_isPolyhedron _).isClosed.union
-        (htw.solid_isPolyhedron _).isClosed).isOpen_compl,
+      ((hspoly _).isClosed.union
+        (hspoly _).isClosed).isOpen_compl,
       fun hx => hx.elim hxlo hxhi, ?_⟩
     rintro y ⟨hyS, hyT⟩
     refine ⟨hyT, ?_⟩
@@ -71,7 +81,7 @@ theorem IsCanonicalTower.exists_oddPiece_surface [d : DecidableEq E3]
   let _ : Finite K.faces := hKfin.to_subtype
   have hPK : P ⊆ K.space := fun x hx => hKspace.symm ▸ hx.1
   obtain ⟨Q, hQfin, hQ, hQspace, hQb⟩ := hK.exists_surface_of_circle_collars K
-    (htw.oddPiece_isPolyhedron i) hPK (fun x hx => hKspace.symm ▸ hnear x hx) hcollar
+    (hopoly i) hPK (fun x hx => hKspace.symm ▸ hnear x hx) hcollar
   let _ : Finite Q.faces := hQfin.to_subtype
   have hQo := (hK.isOrientable_euclidean_three K hKconn).of_space_subset K Q
     (hQspace.subset.trans hPK) hK.isCombinatorialManifoldWithBoundary hQ

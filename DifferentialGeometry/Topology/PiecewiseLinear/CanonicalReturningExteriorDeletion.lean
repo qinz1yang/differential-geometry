@@ -103,13 +103,19 @@ theorem IsCanonicalSurface.exists_returning_exterior_annuli_and_separator
     union_subset (union_subset (htw.subsetInterior _) (htw.subsetInterior _))
       (htw.subsetInterior _)
   have hTV : T'' (2 * k) ⊆ interior V := by
+    let dtw : CanonicalTowerData :=
+      { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+        S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+    have hconfig : dtw.config := htw.config
+    have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+      fun n => IsCanonicalTower.boundary_subset_solid dtw hconfig n
     have hinner : S'' (2 * k) ⊆ interior (φ '' S (2 * k)) := by
       simpa using (htw.config (2 * k)).innerSubset 0
     have houter : φ '' S (2 * k) ⊆ V := by
       rcases hk with rfl | rfl
       · exact subset_union_left.trans subset_union_left
       · exact subset_union_right
-    exact (htw.boundary_subset_solid _).trans (hinner.trans (interior_mono houter))
+    exact (hbs _).trans (hinner.trans (interior_mono houter))
   have hCM : L.space ⊆ towerSurface T'' (fun j => (X j).space) P' := by
     intro x hx
     exact Or.inl (mem_iUnion.mpr ⟨i, Or.inr (hLX hx)⟩)

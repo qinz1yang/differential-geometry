@@ -55,59 +55,70 @@ variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → 
   {Dimg Dbdimg W I : Set E3} {P' : E3}
 
 theorem IsCanonicalTower.solid_isPolyhedron
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    IsPolyhedron (S'' i) := by
-  have hi : IsCombinatorialSolidTorus (S'' i) := by
-    simpa using (htw.config i).isPolyhedralSolidTorus 0
+    (d : CanonicalTowerData) (hconfig : d.config) (i : ℤ) :
+    IsPolyhedron (d.S'' i) := by
+  have hi : IsCombinatorialSolidTorus (d.S'' i) := by
+    simpa using (hconfig i).isPolyhedralSolidTorus 0
   exact hi.isPolyhedron
 
 theorem IsCanonicalTower.boundary_eq
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    T'' i = frontier (S'' i) := by
-  simpa using (htw.config i).boundaryEq 0
+    (d : CanonicalTowerData) (hconfig : d.config) (i : ℤ) :
+    d.T'' i = frontier (d.S'' i) := by
+  simpa using (hconfig i).boundaryEq 0
 
 theorem IsCanonicalTower.boundary_isPolyhedron
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
     IsPolyhedron (T'' i) := by
-  rw [htw.boundary_eq i]
-  exact (htw.solid_isPolyhedron i).frontier
+  let d : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : d.config := htw.config
+  change IsPolyhedron (d.T'' i)
+  rw [IsCanonicalTower.boundary_eq d hconfig i]
+  exact (IsCanonicalTower.solid_isPolyhedron d hconfig i).frontier
 
 theorem IsCanonicalTower.boundary_subset_solid
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    T'' i ⊆ S'' i := by
-  rw [htw.boundary_eq i]
-  exact (htw.solid_isPolyhedron i).isClosed.frontier_subset
+    (d : CanonicalTowerData) (hconfig : d.config) (i : ℤ) :
+    d.T'' i ⊆ d.S'' i := by
+  rw [IsCanonicalTower.boundary_eq d hconfig i]
+  exact (IsCanonicalTower.solid_isPolyhedron d hconfig i).isClosed.frontier_subset
 
 theorem IsCanonicalTower.solid_subset_outer
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    S'' i ⊆ φ '' S i := by
-  have hi : S'' i ⊆ interior (φ '' S i) := by
-    simpa using (htw.config i).innerSubset 0
+    (d : CanonicalTowerData) (hconfig : d.config) (i : ℤ) :
+    d.S'' i ⊆ d.φ '' d.S i := by
+  have hi : d.S'' i ⊆ interior (d.φ '' d.S i) := by
+    simpa using (hconfig i).innerSubset 0
   exact hi.trans interior_subset
 
 theorem IsCanonicalTower.boundary_subset_outer
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    T'' i ⊆ φ '' S i :=
-  (htw.boundary_subset_solid i).trans (htw.solid_subset_outer i)
+    T'' i ⊆ φ '' S i := by
+  let d : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : d.config := htw.config
+  change d.T'' i ⊆ d.φ '' d.S i
+  exact (IsCanonicalTower.boundary_subset_solid d hconfig i).trans
+    (IsCanonicalTower.solid_subset_outer d hconfig i)
 
 theorem IsCanonicalTower.finite_traceCircles
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    (traceCircles (T'' i) (T'' (i + 1))).Finite := by
-  obtain ⟨ι, hι, G, hG, hdis, hcover⟩ := (htw.config i).polygons 0
+    (d : CanonicalTowerData) (hconfig : d.config) (i : ℤ) :
+    (traceCircles (d.T'' i) (d.T'' (i + 1))).Finite := by
+  obtain ⟨ι, hι, G, hG, hdis, hcover⟩ := (hconfig i).polygons 0
   have : Finite ι := hι
-  have heq : T'' i ∩ T'' (i + 1) = ⋃ j, G j := by simpa using hcover
-  change (TraceCircles.traceCircles (T'' i) (T'' (i + 1))).Finite
+  have heq : d.T'' i ∩ d.T'' (i + 1) = ⋃ j, G j := by simpa using hcover
+  change (TraceCircles.traceCircles (d.T'' i) (d.T'' (i + 1))).Finite
   rw [TraceCircles.traceCircles_eq_range_of_finite_circle_union hG hdis heq]
   exact Set.finite_range G
 
 theorem IsCanonicalTower.traceCircles_cover
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    T'' i ∩ T'' (i + 1) = ⋃ G ∈ traceCircles (T'' i) (T'' (i + 1)), G := by
-  obtain ⟨ι, hι, G, hG, hdis, hcover⟩ := (htw.config i).polygons 0
+    (d : CanonicalTowerData) (hconfig : d.config) (i : ℤ) :
+    d.T'' i ∩ d.T'' (i + 1) = ⋃ G ∈ traceCircles (d.T'' i) (d.T'' (i + 1)), G := by
+  obtain ⟨ι, hι, G, hG, hdis, hcover⟩ := (hconfig i).polygons 0
   have : Finite ι := hι
-  have heq : T'' i ∩ T'' (i + 1) = ⋃ j, G j := by simpa using hcover
-  change T'' i ∩ T'' (i + 1) =
-    ⋃ G ∈ TraceCircles.traceCircles (T'' i) (T'' (i + 1)), G
+  have heq : d.T'' i ∩ d.T'' (i + 1) = ⋃ j, G j := by simpa using hcover
+  change d.T'' i ∩ d.T'' (i + 1) =
+    ⋃ G ∈ TraceCircles.traceCircles (d.T'' i) (d.T'' (i + 1)), G
   rw [TraceCircles.traceCircles_eq_range_of_finite_circle_union hG hdis heq]
   simpa using heq
 
@@ -115,22 +126,28 @@ theorem IsCanonicalTower.finite_labelled_seams
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
     (window : Finset ℤ) :
     {p : ℤ × Set E3 | p.1 ∈ window ∧ p.2 ∈ traceCircles (T'' p.1) (T'' (p.1 + 1))}.Finite := by
+  let d : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : d.config := htw.config
+  change {p : ℤ × Set E3 |
+    p.1 ∈ window ∧ p.2 ∈ traceCircles (d.T'' p.1) (d.T'' (p.1 + 1))}.Finite
   refine (window.finite_toSet.biUnion fun i _ =>
-    (htw.finite_traceCircles i).image (fun G => (i, G))).subset ?_
+    (IsCanonicalTower.finite_traceCircles d hconfig i).image (fun G => (i, G))).subset ?_
   rintro ⟨i, G⟩ ⟨hi, hG⟩
   exact mem_biUnion hi ⟨G, hG, rfl⟩
 
 theorem IsCanonicalTower.seam_generator_or_bounds_disks
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
+    (d : CanonicalTowerData) (hconfig : d.config)
     (h314 : plSphereOnCommonBoundarySurjectiveOrBoundsDisk) (i : ℤ) {G : Set E3}
-    (hG : G ∈ traceCircles (T'' i) (T'' (i + 1))) :
-    (∀ k ∈ ({i, i + 1} : Set ℤ), ∀ hsub : G ⊆ S'' k, ∀ x : G,
+    (hG : G ∈ traceCircles (d.T'' i) (d.T'' (i + 1))) :
+    (∀ k ∈ ({i, i + 1} : Set ℤ), ∀ hsub : G ⊆ d.S'' k, ∀ x : G,
       Function.Surjective (FundamentalGroup.map
-        (⟨Set.inclusion hsub, continuous_inclusion hsub⟩ : C(G, S'' k)) x)) ∨
-      (boundsDiskIn G (T'' i) ∧ boundsDiskIn G (T'' (i + 1))) := by
+        (⟨Set.inclusion hsub, continuous_inclusion hsub⟩ : C(G, d.S'' k)) x)) ∨
+      (boundsDiskIn G (d.T'' i) ∧ boundsDiskIn G (d.T'' (i + 1))) := by
   have hpoly := traceCircles_isPLSphere hG
-  have hsub : G ⊆ T'' i ∩ T'' (i + 1) := traceCircles_subset hG
-  have hd := h314 _ _ _ _ _ _ _ _ _ _ _ (htw.config i) 0 G hpoly (by simpa using hsub)
+  have hsub : G ⊆ d.T'' i ∩ d.T'' (i + 1) := traceCircles_subset hG
+  have hd := h314 _ _ _ _ _ _ _ _ _ _ _ (hconfig i) 0 G hpoly (by simpa using hsub)
   rcases hd with hgen | hdisk
   · left
     intro k hk hGS x
@@ -138,7 +155,7 @@ theorem IsCanonicalTower.seam_generator_or_bounds_disks
     · let gen (Y : Set E3) : Prop := ∀ hsub : G ⊆ Y, ∀ y : G,
         Function.Surjective (FundamentalGroup.map
           (⟨Set.inclusion hsub, continuous_inclusion hsub⟩ : C(G, Y)) y)
-      have hg : gen (S'' (k + 0)) := hgen 0 (Or.inl rfl)
+      have hg : gen (d.S'' (k + 0)) := hgen 0 (Or.inl rfl)
       rw [add_zero] at hg
       exact hg hGS x
     · simpa using hgen 1 (Or.inr rfl) (by simpa using hGS) x

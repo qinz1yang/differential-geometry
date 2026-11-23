@@ -87,9 +87,21 @@ theorem IsCanonicalTower.exists_initial_surface_state [d : DecidableEq E3]
   have hd : d = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
   subst d
   let _ : DecidableEq E3 := fun a b => Classical.propDecidable (a = b)
+  let dtw : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : dtw.config := htw.config
+  have hapart : dtw.apart :=
+    htw.apart
+  have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+    fun n => IsCanonicalTower.boundary_subset_solid dtw hconfig n
+  have hoie : ∀ i k : ℤ, canonicalOddPiece S'' T'' i ∩ T'' (2 * k) = T'' (2 * i + 1) ∩ T'' (2 * k) :=
+    fun i k => IsCanonicalTower.oddPiece_inter_even dtw hconfig hapart i k
+  have hise : initialSurface S'' T'' P' = (⋃ i, T'' (2 * i) ∪ canonicalOddPiece S'' T'' i) ∪ {P'} :=
+    IsCanonicalTower.initialSurface_eq_iUnion dtw hconfig hapart
   choose X hXfin hX hXo hXspace hXb using fun i : ℤ => htw.exists_oddPiece_surface i
   have hsurface : towerSurface T'' (fun i => (X i).space) P' = initialSurface S'' T'' P' := by
-    rw [htw.initialSurface_eq_iUnion]
+    rw [hise]
     simp only [towerSurface, hXspace]
   refine ⟨X, ?_, hXspace⟩
   refine
@@ -111,7 +123,7 @@ theorem IsCanonicalTower.exists_initial_surface_state [d : DecidableEq E3]
     have hinner : S'' (2 * i + 1) ⊆ interior (φ '' S (2 * i + 1)) := by
       simpa using (htw.config (2 * i + 1)).innerSubset 0
     exact interior_mono (fun _ hx => Or.inl (Or.inr hx))
-      (hinner (htw.boundary_subset_solid _ hx.1))
+      (hinner (hbs _ hx.1))
   · intro i j hij
     rw [hXspace, hXspace]
     exact (htw.apart (2 * i + 1) (2 * j + 1) (by rw [le_abs]; omega)).mono
@@ -128,16 +140,16 @@ theorem IsCanonicalTower.exists_initial_surface_state [d : DecidableEq E3]
     exact htw.hasFiniteCollaredTrace_oddPiece (i + 1) i (Or.inl (by omega))
   · intro i G hG
     rw [hXspace] at hG
-    simpa only [traceCircles, htw.oddPiece_inter_even] using hG
+    simpa only [traceCircles, hoie] using hG
   · intro i G hG
     rw [hXspace] at hG
-    simpa only [traceCircles, htw.oddPiece_inter_even] using hG
+    simpa only [traceCircles, hoie] using hG
   · intro i hx
     rw [hXspace] at hx
     have hinner : S'' (2 * i + 1) ⊆ interior (φ '' S (2 * i + 1)) := by
       simpa using (htw.config (2 * i + 1)).innerSubset 0
-    exact htw.center_notMem_interior_outer _ (hinner (htw.boundary_subset_solid _ hx.1))
-  · rw [hsurface, htw.initialSurface_eq_iUnion]
+    exact htw.center_notMem_interior_outer _ (hinner (hbs _ hx.1))
+  · rw [hsurface, hise]
     refine union_subset (iUnion_subset fun i => union_subset ?_ ?_)
       (singleton_subset_iff.mpr htw.centerMemInterior)
     · exact (htw.boundary_subset_outer _).trans (htw.subsetInterior _)

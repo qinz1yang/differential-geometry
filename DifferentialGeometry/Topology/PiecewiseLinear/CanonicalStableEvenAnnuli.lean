@@ -48,6 +48,12 @@ theorem IsCanonicalTower.exists_complementary_even_annuli_of_eventually_stable_r
       IsPLAnnulusWithEnds H (Jhi (i - 1)) (Jlo i) ∧
       IsPLAnnulusWithEnds H' (Jhi (i - 1)) (Jlo i) ∧
       H ∪ H' = T'' (2 * i) ∧ H ∩ H' = Jhi (i - 1) ∪ Jlo i := by
+    let dtw : CanonicalTowerData :=
+      { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+        S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+    have hconfig : dtw.config := htw.config
+    have hbe : ∀ n : ℤ, T'' n = frontier (S'' n) :=
+      fun n => IsCanonicalTower.boundary_eq dtw hconfig n
     have hsolid : IsCombinatorialSolidTorus (S'' (2 * i)) := by
       simpa using (htw.config (2 * i)).isPolyhedralSolidTorus 0
     have h₀T : Jhi (i - 1) ⊆ T'' (2 * i) := by
@@ -61,10 +67,10 @@ theorem IsCanonicalTower.exists_complementary_even_annuli_of_eventually_stable_r
     obtain ⟨H, H', hH, hH', hcover, hinter⟩ :=
       hsolid.exists_annulus_pair_of_essential_circles
         (annulus_ends_isPLSphere (hB (i - 1))).2 (annulus_ends_isPLSphere (hB i)).1
-        (h₀T.trans (htw.boundary_eq _).subset) (h₁T.trans (htw.boundary_eq _).subset) hdis
-        (by simpa only [sub_add_cancel, ← htw.boundary_eq] using hhiEss (i - 1))
-        (by simpa only [← htw.boundary_eq] using hloEss i)
-    exact ⟨H, H', hH, hH', hcover.trans (htw.boundary_eq _).symm, hinter⟩
+        (h₀T.trans (hbe _).subset) (h₁T.trans (hbe _).subset) hdis
+        (by simpa only [sub_add_cancel, ← hbe] using hhiEss (i - 1))
+        (by simpa only [← hbe] using hloEss i)
+    exact ⟨H, H', hH, hH', hcover.trans (hbe _).symm, hinter⟩
   choose H H' h using hpairs
   exact ⟨H, H', h⟩
 

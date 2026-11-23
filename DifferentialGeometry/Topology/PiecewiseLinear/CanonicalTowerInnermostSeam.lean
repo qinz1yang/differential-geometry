@@ -32,8 +32,14 @@ variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → 
 theorem IsCanonicalTower.finite_evenTorusSeams
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
     (evenTorusSeams T'' i).Finite := by
-  refine Set.Finite.union ?_ (htw.finite_traceCircles (2 * i))
-  simpa only [sub_add_cancel] using htw.finite_traceCircles (2 * i - 1)
+  let d : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : d.config := htw.config
+  have hftc : ∀ n : ℤ, (traceCircles (T'' n) (T'' (n + 1))).Finite :=
+    fun n => IsCanonicalTower.finite_traceCircles d hconfig n
+  refine Set.Finite.union ?_ (hftc (2 * i))
+  simpa only [sub_add_cancel] using hftc (2 * i - 1)
 
 theorem evenTorusSeams_isPLSphere {T'' : ℤ → Set E3} {i : ℤ} {G : Set E3}
     (hG : G ∈ evenTorusSeams T'' i) : IsPLSphere 1 G := by
@@ -48,17 +54,26 @@ theorem evenTorusSeams_subset {T'' : ℤ → Set E3} {i : ℤ} {G : Set E3}
 theorem IsCanonicalTower.evenTorusSeams_pairwiseDisjoint
     (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
     (evenTorusSeams T'' i).PairwiseDisjoint id := by
+  let d : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : d.config := htw.config
+  have hapart : d.apart := htw.apart
+  have hsd : ∀ {i k : ℤ}, 2 ≤ |i - k| → Disjoint (S'' i) (S'' k) :=
+    fun hik => IsCanonicalTower.solid_disjoint d hconfig hapart hik
+  have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+    fun n => IsCanonicalTower.boundary_subset_solid d hconfig n
   intro C hC D hD hne
   have hcross : ∀ {G H : Set E3},
       G ∈ traceCircles (T'' (2 * i - 1)) (T'' (2 * i)) →
       H ∈ traceCircles (T'' (2 * i)) (T'' (2 * i + 1)) → Disjoint G H := by
     intro G H hG hH
-    refine (htw.solid_disjoint (i := 2 * i - 1) (k := 2 * i + 1)
+    refine (hsd (i := 2 * i - 1) (k := 2 * i + 1)
       (by rw [le_abs]; omega)).mono ?_ ?_
     · exact ((traceCircles_subset hG).trans inter_subset_left).trans
-        (htw.boundary_subset_solid _)
+        (hbs _)
     · exact ((traceCircles_subset hH).trans inter_subset_right).trans
-        (htw.boundary_subset_solid _)
+        (hbs _)
   rcases hC with hC | hC <;> rcases hD with hD | hD
   · exact traceCircles_pairwiseDisjoint hC hD hne
   · exact hcross hC hD
@@ -84,11 +99,17 @@ theorem IsCanonicalTower.exists_innermost_seam_disk
       Δ ⊆ T'' (2 * i) ∧ q '' stdSimplexBoundary 2 = G ∧
       ∀ H ∈ evenTorusSeams T'' i, H ≠ G → Disjoint Δ H := by
   classical
+  let d : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : d.config := htw.config
+  have hbe : ∀ n : ℤ, T'' n = frontier (S'' n) :=
+    fun n => IsCanonicalTower.boundary_eq d hconfig n
   let _ : Finite (evenTorusSeams T'' i) := (htw.finite_evenTorusSeams i).to_subtype
   have hS : IsCombinatorialSolidTorus (S'' (2 * i)) := by
     simpa using (htw.config (2 * i)).isPolyhedralSolidTorus 0
   have hT : IsPLTorus (T'' (2 * i)) := by
-    rw [htw.boundary_eq]
+    rw [hbe]
     exact hS.isPLTorus_frontier
   have hseed : ∃ (G : evenTorusSeams T'' i) (Δ : Set E3) (q : (Fin 3 → ℝ) → E3),
       IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ ∧ Δ ⊆ T'' (2 * i) ∧
@@ -113,6 +134,12 @@ theorem IsCanonicalTower.exists_innermost_seam_neighborhood
       Ω ⊆ I ∧ Ω ⊆ φ '' S (2 * i) ∧ Disjoint Ω ({P', a, b} : Set E3) ∧
       ∀ H ∈ evenTorusSeams T'' i, H ≠ G → Disjoint Ω H := by
   classical
+  let d : CanonicalTowerData :=
+    { φ := φ, Pt := Pt, Dp := Dp, Dpint := Dpint, J := J, A := A, S := S, T := T,
+      S'' := S'', T'' := T'', Dimg := Dimg, Dbdimg := Dbdimg, W := W, I := I, P' := P' }
+  have hconfig : d.config := htw.config
+  have hbs : ∀ n : ℤ, T'' n ⊆ S'' n :=
+    fun n => IsCanonicalTower.boundary_subset_solid d hconfig n
   obtain ⟨G, Δ, q, hG, hq, hΔT, hqG, hdis⟩ := htw.exists_innermost_seam_disk i hnull
   let F : Set E3 := ⋃ H ∈ evenTorusSeams T'' i \ {G}, H
   have hother : (evenTorusSeams T'' i \ {G}).Finite := (htw.finite_evenTorusSeams i).sdiff
@@ -122,7 +149,7 @@ theorem IsCanonicalTower.exists_innermost_seam_neighborhood
   have hinner : T'' (2 * i) ⊆ interior (φ '' S (2 * i)) := by
     have hS : S'' (2 * i) ⊆ interior (φ '' S (2 * i)) := by
       simpa using (htw.config (2 * i)).innerSubset 0
-    exact (htw.boundary_subset_solid _).trans hS
+    exact (hbs _).trans hS
   have hΩ : IsOpen Ω := isOpen_interior.sdiff (hF.union (Set.toFinite _).isClosed)
   have hΔΩ : Δ ⊆ Ω := by
     intro x hx

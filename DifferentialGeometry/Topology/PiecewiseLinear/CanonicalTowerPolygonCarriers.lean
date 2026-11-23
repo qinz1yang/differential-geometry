@@ -36,23 +36,20 @@ theorem IsCanonicalConfiguration.isSpine_image_solid
       (hc.base.chain.halfPlane j) hp
   exact hsp.image_of_isEmbedding (hc.isEmbedding.comp (IsEmbedding.inclusion hSN))
 
-variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → Set E3}
-  {Dimg Dbdimg W I : Set E3} {P' : E3}
-
 theorem IsCanonicalTower.isSpine_outer
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
+    (d : CanonicalTowerData) (hconfig : d.config)
     (i k : ℤ) (hk : k = i ∨ k = i + 1) :
-    IsSpine (φ '' S i) (φ '' J k) := by
+    IsSpine (d.φ '' d.S i) (d.φ '' d.J k) := by
   rcases hk with hk | hk
   · subst k
-    simpa using (htw.config i).isSpine_image_solid 0 0 (Or.inl rfl)
+    simpa using (hconfig i).isSpine_image_solid 0 0 (Or.inl rfl)
   · subst k
-    simpa using (htw.config i).isSpine_image_solid 0 1 (Or.inr rfl)
+    simpa using (hconfig i).isSpine_image_solid 0 1 (Or.inr rfl)
 
 theorem IsCanonicalTower.circle_subset_interior
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (i k : ℤ) (hk : k = i ∨ k = i + 1) : φ '' J k ⊆ interior (S'' i) := by
-  have h := htw.config i
+    (d : CanonicalTowerData) (hconfig : d.config)
+    (i k : ℤ) (hk : k = i ∨ k = i + 1) : d.φ '' d.J k ⊆ interior (d.S'' i) := by
+  have h := hconfig i
   rcases hk with rfl | rfl
   · simpa using (image_mono (h.base.circle_subset_annulus 0 0 (Or.inl rfl))).trans
       (h.annulusImageSubset 0)
@@ -60,83 +57,89 @@ theorem IsCanonicalTower.circle_subset_interior
       (h.annulusImageSubset 0)
 
 theorem IsCanonicalTower.circle_carriesFundamentalGroupOnto
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
+    (d : CanonicalTowerData) (hconfig : d.config)
     (i k : ℤ) (hk : k = i ∨ k = i + 1) :
-    CarriesFundamentalGroupOnto (φ '' J k) (S'' i) := by
-  have hsolid : IsCombinatorialSolidTorus (S'' i) := by
-    simpa using (htw.config i).isPolyhedralSolidTorus 0
-  have hinner : S'' i ⊆ interior (φ '' S i) := by
-    simpa using (htw.config i).innerSubset 0
-  have hsp := htw.isSpine_outer i k hk
-  exact ⟨(htw.circle_subset_interior i k hk).trans interior_subset, fun hsub x =>
+    CarriesFundamentalGroupOnto (d.φ '' d.J k) (d.S'' i) := by
+  have hsolid : IsCombinatorialSolidTorus (d.S'' i) := by
+    simpa using (hconfig i).isPolyhedralSolidTorus 0
+  have hinner : d.S'' i ⊆ interior (d.φ '' d.S i) := by
+    simpa using (hconfig i).innerSubset 0
+  have hsp := IsCanonicalTower.isSpine_outer d hconfig i k hk
+  exact ⟨(IsCanonicalTower.circle_subset_interior d hconfig i k hk).trans interior_subset,
+    fun hsub x =>
     (fundamentalGroup_map_inclusion_bijective_of_isSpine_of_isTopologicalSolidTorus
       hsolid.1 hsp.isTopologicalSolidTorus hinner hsp hsub x).2⟩
 
 theorem IsCanonicalTower.exists_polygon_carrier_lower
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    ∃ K : Set E3, IsPLSphere 1 K ∧ K ⊆ T'' (i + 1) ∩ interior (S'' i) ∧
-      CarriesFundamentalGroupOnto K (S'' (i + 1)) := by
-  have hsolid : ∀ j, IsCombinatorialSolidTorus (S'' j) := fun j => by
-    simpa using (htw.config j).isPolyhedralSolidTorus 0
-  have hinner : ∀ j, S'' j ⊆ interior (φ '' S j) := fun j => by
-    simpa using (htw.config j).innerSubset 0
-  have hsp₁ := htw.isSpine_outer i (i + 1) (Or.inr rfl)
-  have hsp₂ := htw.isSpine_outer (i + 1) (i + 1) (Or.inl rfl)
-  have hsp₀ := htw.isSpine_outer i i (Or.inl rfl)
-  have hother : φ '' J i ⊆ φ '' S (i - 1) :=
-    (htw.circle_subset_interior (i - 1) i (Or.inr (by omega))).trans
-      (interior_subset.trans (htw.solid_subset_outer (i - 1)))
-  have hdis : Disjoint (φ '' J i) (S'' (i + 1)) :=
-    (htw.apart (i - 1) (i + 1) (by rw [le_abs]; omega)).mono hother
-      (htw.solid_subset_outer (i + 1))
+    (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) (i : ℤ) :
+    ∃ K : Set E3, IsPLSphere 1 K ∧ K ⊆ d.T'' (i + 1) ∩ interior (d.S'' i) ∧
+      CarriesFundamentalGroupOnto K (d.S'' (i + 1)) := by
+  have hsolid : ∀ j, IsCombinatorialSolidTorus (d.S'' j) := fun j => by
+    simpa using (hconfig j).isPolyhedralSolidTorus 0
+  have hinner : ∀ j, d.S'' j ⊆ interior (d.φ '' d.S j) := fun j => by
+    simpa using (hconfig j).innerSubset 0
+  have hsp₁ := IsCanonicalTower.isSpine_outer d hconfig i (i + 1) (Or.inr rfl)
+  have hsp₂ := IsCanonicalTower.isSpine_outer d hconfig (i + 1) (i + 1) (Or.inl rfl)
+  have hsp₀ := IsCanonicalTower.isSpine_outer d hconfig i i (Or.inl rfl)
+  have hother : d.φ '' d.J i ⊆ d.φ '' d.S (i - 1) :=
+    (IsCanonicalTower.circle_subset_interior d hconfig (i - 1) i (Or.inr (by omega))).trans
+      (interior_subset.trans (IsCanonicalTower.solid_subset_outer d hconfig (i - 1)))
+  have hdis : Disjoint (d.φ '' d.J i) (d.S'' (i + 1)) :=
+    (hapart (i - 1) (i + 1) (by rw [le_abs]; omega)).mono hother
+      (IsCanonicalTower.solid_subset_outer d hconfig (i + 1))
   obtain ⟨K, hK, hsub, hgen⟩ := exists_polygon_carrier_of_spine
     (hsolid i) (hsolid (i + 1)) hsp₁.isTopologicalSolidTorus
     hsp₂.isTopologicalSolidTorus (hinner i) (hinner (i + 1)) hsp₁ hsp₂
-    (htw.circle_subset_interior i (i + 1) (Or.inr rfl))
-    (htw.circle_subset_interior (i + 1) (i + 1) (Or.inl rfl)) hsp₀.nonempty
-    (htw.circle_subset_interior i i (Or.inl rfl)) hdis
-    (htw.circle_carriesFundamentalGroupOnto i i (Or.inl rfl))
-  exact ⟨K, hK, by rwa [htw.boundary_eq], hgen⟩
+    (IsCanonicalTower.circle_subset_interior d hconfig i (i + 1) (Or.inr rfl))
+    (IsCanonicalTower.circle_subset_interior d hconfig (i + 1) (i + 1) (Or.inl rfl))
+    hsp₀.nonempty
+    (IsCanonicalTower.circle_subset_interior d hconfig i i (Or.inl rfl)) hdis
+    (IsCanonicalTower.circle_carriesFundamentalGroupOnto d hconfig i i (Or.inl rfl))
+  exact ⟨K, hK, by rwa [IsCanonicalTower.boundary_eq d hconfig], hgen⟩
 
 theorem IsCanonicalTower.exists_polygon_carrier_upper
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    ∃ K : Set E3, IsPLSphere 1 K ∧ K ⊆ T'' i ∩ interior (S'' (i + 1)) ∧
-      CarriesFundamentalGroupOnto K (S'' i) := by
-  have hsolid : ∀ j, IsCombinatorialSolidTorus (S'' j) := fun j => by
-    simpa using (htw.config j).isPolyhedralSolidTorus 0
-  have hinner : ∀ j, S'' j ⊆ interior (φ '' S j) := fun j => by
-    simpa using (htw.config j).innerSubset 0
-  have hsp₁ := htw.isSpine_outer (i + 1) (i + 1) (Or.inl rfl)
-  have hsp₂ := htw.isSpine_outer i (i + 1) (Or.inr rfl)
-  have hsp₀ := htw.isSpine_outer (i + 1) (i + 2) (Or.inr (by omega))
-  have hother : φ '' J (i + 2) ⊆ φ '' S (i + 2) :=
-    (htw.circle_subset_interior (i + 2) (i + 2) (Or.inl rfl)).trans
-      (interior_subset.trans (htw.solid_subset_outer (i + 2)))
-  have hdis : Disjoint (φ '' J (i + 2)) (S'' i) :=
-    (htw.apart (i + 2) i (by rw [le_abs]; omega)).mono hother
-      (htw.solid_subset_outer i)
+    (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) (i : ℤ) :
+    ∃ K : Set E3, IsPLSphere 1 K ∧ K ⊆ d.T'' i ∩ interior (d.S'' (i + 1)) ∧
+      CarriesFundamentalGroupOnto K (d.S'' i) := by
+  have hsolid : ∀ j, IsCombinatorialSolidTorus (d.S'' j) := fun j => by
+    simpa using (hconfig j).isPolyhedralSolidTorus 0
+  have hinner : ∀ j, d.S'' j ⊆ interior (d.φ '' d.S j) := fun j => by
+    simpa using (hconfig j).innerSubset 0
+  have hsp₁ := IsCanonicalTower.isSpine_outer d hconfig (i + 1) (i + 1) (Or.inl rfl)
+  have hsp₂ := IsCanonicalTower.isSpine_outer d hconfig i (i + 1) (Or.inr rfl)
+  have hsp₀ := IsCanonicalTower.isSpine_outer d hconfig (i + 1) (i + 2) (Or.inr (by omega))
+  have hother : d.φ '' d.J (i + 2) ⊆ d.φ '' d.S (i + 2) :=
+    (IsCanonicalTower.circle_subset_interior d hconfig (i + 2) (i + 2) (Or.inl rfl)).trans
+      (interior_subset.trans (IsCanonicalTower.solid_subset_outer d hconfig (i + 2)))
+  have hdis : Disjoint (d.φ '' d.J (i + 2)) (d.S'' i) :=
+    (hapart (i + 2) i (by rw [le_abs]; omega)).mono hother
+      (IsCanonicalTower.solid_subset_outer d hconfig i)
   obtain ⟨K, hK, hsub, hgen⟩ := exists_polygon_carrier_of_spine
     (hsolid (i + 1)) (hsolid i) hsp₁.isTopologicalSolidTorus
     hsp₂.isTopologicalSolidTorus (hinner (i + 1)) (hinner i) hsp₁ hsp₂
-    (htw.circle_subset_interior (i + 1) (i + 1) (Or.inl rfl))
-    (htw.circle_subset_interior i (i + 1) (Or.inr rfl)) hsp₀.nonempty
-    (htw.circle_subset_interior (i + 1) (i + 2) (Or.inr (by omega))) hdis
-    (htw.circle_carriesFundamentalGroupOnto (i + 1) (i + 2) (Or.inr (by omega)))
-  exact ⟨K, hK, by rwa [htw.boundary_eq], hgen⟩
+    (IsCanonicalTower.circle_subset_interior d hconfig (i + 1) (i + 1) (Or.inl rfl))
+    (IsCanonicalTower.circle_subset_interior d hconfig i (i + 1) (Or.inr rfl)) hsp₀.nonempty
+    (IsCanonicalTower.circle_subset_interior d hconfig (i + 1) (i + 2) (Or.inr (by omega))) hdis
+    (IsCanonicalTower.circle_carriesFundamentalGroupOnto d hconfig (i + 1) (i + 2)
+      (Or.inr (by omega)))
+  exact ⟨K, hK, by rwa [IsCanonicalTower.boundary_eq d hconfig], hgen⟩
 
 theorem IsCanonicalTower.exists_disjoint_polygon_carriers
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
+    (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) (i : ℤ) :
     ∃ Klo Khi : Set E3, IsPLSphere 1 Klo ∧ IsPLSphere 1 Khi ∧
-      Klo ⊆ T'' i ∩ interior (S'' (i - 1)) ∧
-      Khi ⊆ T'' i ∩ interior (S'' (i + 1)) ∧ Disjoint Klo Khi ∧
-      CarriesFundamentalGroupOnto Klo (S'' i) ∧
-      CarriesFundamentalGroupOnto Khi (S'' i) := by
-  obtain ⟨Klo, hlo, hlosub, hlogen⟩ := htw.exists_polygon_carrier_lower (i - 1)
-  obtain ⟨Khi, hhi, hhisub, hhigen⟩ := htw.exists_polygon_carrier_upper i
-  have hlosub' : Klo ⊆ T'' i ∩ interior (S'' (i - 1)) := by simpa using hlosub
-  have hlogen' : CarriesFundamentalGroupOnto Klo (S'' i) := by simpa using hlogen
+      Klo ⊆ d.T'' i ∩ interior (d.S'' (i - 1)) ∧
+      Khi ⊆ d.T'' i ∩ interior (d.S'' (i + 1)) ∧ Disjoint Klo Khi ∧
+      CarriesFundamentalGroupOnto Klo (d.S'' i) ∧
+      CarriesFundamentalGroupOnto Khi (d.S'' i) := by
+  obtain ⟨Klo, hlo, hlosub, hlogen⟩ :=
+    IsCanonicalTower.exists_polygon_carrier_lower d hconfig hapart (i - 1)
+  obtain ⟨Khi, hhi, hhisub, hhigen⟩ :=
+    IsCanonicalTower.exists_polygon_carrier_upper d hconfig hapart i
+  have hlosub' : Klo ⊆ d.T'' i ∩ interior (d.S'' (i - 1)) := by simpa using hlosub
+  have hlogen' : CarriesFundamentalGroupOnto Klo (d.S'' i) := by simpa using hlogen
   refine ⟨Klo, Khi, hlo, hhi, hlosub', hhisub, ?_, hlogen', hhigen⟩
-  exact (htw.solid_disjoint (i := i - 1) (k := i + 1) (by rw [le_abs]; omega)).mono
+  exact (IsCanonicalTower.solid_disjoint d hconfig hapart
+      (i := i - 1) (k := i + 1) (by rw [le_abs]; omega)).mono
     (hlosub'.trans inter_subset_right |>.trans interior_subset)
     (hhisub.trans inter_subset_right |>.trans interior_subset)
 

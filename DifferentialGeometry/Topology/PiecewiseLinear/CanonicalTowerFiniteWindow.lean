@@ -37,35 +37,41 @@ def towerWindowPiece (S'' T'' : ℤ → Set E3) (i : ℤ) (j : Fin 3) : Set E3 :
   if j = 0 then T'' (2 * i) else if j = 1 then canonicalOddPiece S'' T'' i
     else T'' (2 * i + 2)
 
-variable {φ : E3 → E3} {Pt : ℤ → E3} {Dp Dpint J A S T S'' T'' : ℤ → Set E3}
-  {Dimg Dbdimg W I : Set E3} {P' : E3}
-
 theorem IsCanonicalTower.solid_disjoint
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    {i k : ℤ} (hik : 2 ≤ |i - k|) : Disjoint (S'' i) (S'' k) :=
-  (htw.apart i k hik).mono (htw.solid_subset_outer i) (htw.solid_subset_outer k)
+    (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart)
+    {i k : ℤ} (hik : 2 ≤ |i - k|) : Disjoint (d.S'' i) (d.S'' k) :=
+  (hapart i k hik).mono (IsCanonicalTower.solid_subset_outer d hconfig i)
+    (IsCanonicalTower.solid_subset_outer d hconfig k)
 
 theorem IsCanonicalTower.even_boundary_disjoint_interior
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (i k : ℤ) : Disjoint (T'' (2 * i)) (interior (S'' (2 * k))) := by
+    (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart)
+    (i k : ℤ) : Disjoint (d.T'' (2 * i)) (interior (d.S'' (2 * k))) := by
   by_cases hik : i = k
   · subst k
-    rw [htw.boundary_eq]
+    rw [IsCanonicalTower.boundary_eq d hconfig]
     exact disjoint_interior_frontier.symm
-  · exact (htw.solid_disjoint (by rw [le_abs]; omega)).mono
-      (htw.boundary_subset_solid _) interior_subset
+  · exact (IsCanonicalTower.solid_disjoint d hconfig hapart
+      (by rw [le_abs]; omega)).mono
+      (IsCanonicalTower.boundary_subset_solid d hconfig _) interior_subset
 
 theorem IsCanonicalTower.oddPiece_isPolyhedron
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    IsPolyhedron (canonicalOddPiece S'' T'' i) := by
+    (d : CanonicalTowerData) (hconfig : d.config) (i : ℤ) :
+    IsPolyhedron (canonicalOddPiece d.S'' d.T'' i) := by
+  have hTpoly : ∀ n : ℤ, IsPolyhedron (d.T'' n) := fun n => by
+    rw [IsCanonicalTower.boundary_eq d hconfig n]
+    exact (IsCanonicalTower.solid_isPolyhedron d hconfig n).frontier
   rw [canonicalOddPiece, ← sdiff_sdiff]
   exact polyhedron_sdiff_interior
-    (polyhedron_sdiff_interior (htw.boundary_isPolyhedron _) (htw.solid_isPolyhedron _))
-    (htw.solid_isPolyhedron _)
+    (polyhedron_sdiff_interior (hTpoly _) (IsCanonicalTower.solid_isPolyhedron d hconfig _))
+    (IsCanonicalTower.solid_isPolyhedron d hconfig _)
 
 theorem IsCanonicalTower.oddPiece_eq_sdiff_iUnion
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    canonicalOddPiece S'' T'' i = T'' (2 * i + 1) \ ⋃ k, interior (S'' (2 * k)) := by
+    (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) (i : ℤ) :
+    canonicalOddPiece d.S'' d.T'' i =
+      d.T'' (2 * i + 1) \ ⋃ k, interior (d.S'' (2 * k)) := by
+  have hboundary_subset_outer : ∀ n : ℤ, d.T'' n ⊆ d.φ '' d.S n := fun n =>
+    (IsCanonicalTower.boundary_subset_solid d hconfig n).trans
+      (IsCanonicalTower.solid_subset_outer d hconfig n)
   ext x
   constructor
   · rintro ⟨hxT, hxI⟩
@@ -78,8 +84,9 @@ theorem IsCanonicalTower.oddPiece_eq_sdiff_iUnion
     · apply hxI
       right
       simpa [hkn, mul_add] using hxk
-    · exact disjoint_left.mp (htw.apart (2 * i + 1) (2 * k) (by rw [le_abs]; omega))
-        (htw.boundary_subset_outer _ hxT) (htw.solid_subset_outer _ (interior_subset hxk))
+    · exact disjoint_left.mp (hapart (2 * i + 1) (2 * k) (by rw [le_abs]; omega))
+        (hboundary_subset_outer _ hxT)
+        (IsCanonicalTower.solid_subset_outer d hconfig _ (interior_subset hxk))
   · rintro ⟨hxT, hxU⟩
     refine ⟨hxT, ?_⟩
     rintro (hx | hx)
@@ -89,66 +96,72 @@ theorem IsCanonicalTower.oddPiece_eq_sdiff_iUnion
       simpa [mul_add] using hx
 
 theorem IsCanonicalTower.initialSurface_eq_iUnion
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') :
-    initialSurface S'' T'' P' =
-      (⋃ i, T'' (2 * i) ∪ canonicalOddPiece S'' T'' i) ∪ {P'} := by
-  simp only [initialSurface, htw.oddPiece_eq_sdiff_iUnion, iUnion_union_distrib,
-    iUnion_sdiff]
+    (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) :
+    initialSurface d.S'' d.T'' d.P' =
+      (⋃ i, d.T'' (2 * i) ∪ canonicalOddPiece d.S'' d.T'' i) ∪ {d.P'} := by
+  simp only [initialSurface, IsCanonicalTower.oddPiece_eq_sdiff_iUnion d hconfig hapart,
+    iUnion_union_distrib, iUnion_sdiff]
 
 theorem IsCanonicalTower.oddPiece_inter_even
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
+    (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart)
     (i k : ℤ) :
-    canonicalOddPiece S'' T'' i ∩ T'' (2 * k) = T'' (2 * i + 1) ∩ T'' (2 * k) := by
-  rw [htw.oddPiece_eq_sdiff_iUnion]
+    canonicalOddPiece d.S'' d.T'' i ∩ d.T'' (2 * k) =
+      d.T'' (2 * i + 1) ∩ d.T'' (2 * k) := by
+  rw [IsCanonicalTower.oddPiece_eq_sdiff_iUnion d hconfig hapart]
   refine Subset.antisymm (fun _ hx => ⟨hx.1.1, hx.2⟩) ?_
   rintro x ⟨hxT, hxE⟩
   refine ⟨⟨hxT, ?_⟩, hxE⟩
   intro hxU
   obtain ⟨j, hxj⟩ := mem_iUnion.mp hxU
-  exact disjoint_left.mp (htw.even_boundary_disjoint_interior k j) hxE hxj
+  exact disjoint_left.mp
+    (IsCanonicalTower.even_boundary_disjoint_interior d hconfig hapart k j) hxE hxj
 
 theorem IsCanonicalTower.finite_oddPiece_traceCircles_lower
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    (traceCircles (canonicalOddPiece S'' T'' i) (T'' (2 * i))).Finite := by
-  have heq : traceCircles (canonicalOddPiece S'' T'' i) (T'' (2 * i)) =
-      traceCircles (T'' (2 * i)) (T'' (2 * i + 1)) := by
-    simp only [traceCircles, htw.oddPiece_inter_even, inter_comm]
+    (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) (i : ℤ) :
+    (traceCircles (canonicalOddPiece d.S'' d.T'' i) (d.T'' (2 * i))).Finite := by
+  have heq : traceCircles (canonicalOddPiece d.S'' d.T'' i) (d.T'' (2 * i)) =
+      traceCircles (d.T'' (2 * i)) (d.T'' (2 * i + 1)) := by
+    simp only [traceCircles, IsCanonicalTower.oddPiece_inter_even d hconfig hapart, inter_comm]
   rw [heq]
-  exact htw.finite_traceCircles _
+  exact IsCanonicalTower.finite_traceCircles d hconfig _
 
 theorem IsCanonicalTower.finite_oddPiece_traceCircles_upper
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P') (i : ℤ) :
-    (traceCircles (canonicalOddPiece S'' T'' i) (T'' (2 * (i + 1)))).Finite := by
-  have heq : traceCircles (canonicalOddPiece S'' T'' i) (T'' (2 * (i + 1))) =
-      traceCircles (T'' (2 * i + 1)) (T'' (2 * i + 1 + 1)) := by
+    (d : CanonicalTowerData) (hconfig : d.config) (hapart : d.apart) (i : ℤ) :
+    (traceCircles (canonicalOddPiece d.S'' d.T'' i) (d.T'' (2 * (i + 1)))).Finite := by
+  have heq : traceCircles (canonicalOddPiece d.S'' d.T'' i) (d.T'' (2 * (i + 1))) =
+      traceCircles (d.T'' (2 * i + 1)) (d.T'' (2 * i + 1 + 1)) := by
     unfold traceCircles
-    rw [htw.oddPiece_inter_even i (i + 1)]
+    rw [IsCanonicalTower.oddPiece_inter_even d hconfig hapart i (i + 1)]
     rw [show 2 * (i + 1) = 2 * i + 1 + 1 by omega]
   rw [heq]
-  exact htw.finite_traceCircles _
+  exact IsCanonicalTower.finite_traceCircles d hconfig _
 
 theorem IsCanonicalTower.windowPiece_isPolyhedron
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    (i : ℤ) (j : Fin 3) : IsPolyhedron (towerWindowPiece S'' T'' i j) := by
+    (d : CanonicalTowerData) (hconfig : d.config)
+    (i : ℤ) (j : Fin 3) : IsPolyhedron (towerWindowPiece d.S'' d.T'' i j) := by
+  have hTpoly : ∀ n : ℤ, IsPolyhedron (d.T'' n) := fun n => by
+    rw [IsCanonicalTower.boundary_eq d hconfig n]
+    exact (IsCanonicalTower.solid_isPolyhedron d hconfig n).frontier
   unfold towerWindowPiece
   split
-  · exact htw.boundary_isPolyhedron _
+  · exact hTpoly _
   · split
-    · exact htw.oddPiece_isPolyhedron _
-    · exact htw.boundary_isPolyhedron _
+    · exact IsCanonicalTower.oddPiece_isPolyhedron d hconfig _
+    · exact hTpoly _
 
 theorem IsCanonicalTower.exists_surface_window_triangulation
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
+    (d : CanonicalTowerData) (hconfig : d.config)
     (window : Finset ℤ) :
     ∃ K : Geometry.SimplicialComplex ℝ E3, K.faces.Finite ∧
-      K.space = ⋃ i ∈ window, ⋃ j : Fin 3, towerWindowPiece S'' T'' i j ∧
+      K.space = ⋃ i ∈ window, ⋃ j : Fin 3, towerWindowPiece d.S'' d.T'' i j ∧
       ∀ i ∈ window, ∀ j : Fin 3,
-        towerWindowPiece S'' T'' i j =
-          ⋃ s ∈ {s ∈ K.faces | convexHull ℝ (s : Set E3) ⊆ towerWindowPiece S'' T'' i j},
+        towerWindowPiece d.S'' d.T'' i j =
+          ⋃ s ∈ {s ∈ K.faces | convexHull ℝ (s : Set E3) ⊆ towerWindowPiece d.S'' d.T'' i j},
             convexHull ℝ (s : Set E3) := by
   classical
-  let Q : window × Fin 3 → Set E3 := fun p => towerWindowPiece S'' T'' p.1 p.2
-  have hQ : ∀ p, IsPolyhedron (Q p) := fun p => htw.windowPiece_isPolyhedron p.1 p.2
+  let Q : window × Fin 3 → Set E3 := fun p => towerWindowPiece d.S'' d.T'' p.1 p.2
+  have hQ : ∀ p, IsPolyhedron (Q p) :=
+    fun p => IsCanonicalTower.windowPiece_isPolyhedron d hconfig p.1 p.2
   obtain ⟨K, hKfin, hK⟩ := (IsPolyhedron.iUnion hQ).exists_simplicialComplex
   let _ : Finite K.faces := hKfin.to_subtype
   obtain ⟨R, hRK, hRfin, hcover⟩ := exists_isSubdivision_subcomplexes K Q hQ
@@ -159,14 +172,14 @@ theorem IsCanonicalTower.exists_surface_window_triangulation
   simp only [Q, mem_iUnion, Prod.exists, Subtype.exists]
 
 theorem IsCanonicalTower.exists_finite_carrier_neighborhood
-    (htw : IsCanonicalTower φ Pt Dp Dpint J A S T S'' T'' Dimg Dbdimg W I P')
-    {C : Set E3} (hC : IsCompact C) (hCI : C ⊆ I \ {P'}) :
+    (d : CanonicalTowerData) (hlocallyFinite : d.locallyFinite)
+    {C : Set E3} (hC : IsCompact C) (hCI : C ⊆ d.I \ {d.P'}) :
     ∃ (U : Set E3) (window : Finset ℤ), IsOpen U ∧ C ⊆ U ∧
-      ∀ i : ℤ, (φ '' S i ∩ U).Nonempty → i ∈ window := by
+      ∀ i : ℤ, (d.φ '' d.S i ∩ U).Nonempty → i ∈ window := by
   classical
-  have hlocal : ∀ x ∈ C, ∃ U ∈ 𝓝 x, {i | (φ '' S i ∩ U).Nonempty}.Finite := by
+  have hlocal : ∀ x ∈ C, ∃ U ∈ 𝓝 x, {i | (d.φ '' d.S i ∩ U).Nonempty}.Finite := by
     intro x hx
-    exact htw.locallyFinite x (hCI hx).1 (hCI hx).2
+    exact hlocallyFinite x (hCI hx).1 (hCI hx).2
   obtain ⟨U, hU, hCU, hfin⟩ :=
     DifferentialGeometry.Topology.exists_isOpen_superset_finite_inter_of_isCompact hlocal hC
   exact ⟨U, hfin.toFinset, hU, hCU, fun i hi => hfin.mem_toFinset.mpr hi⟩
