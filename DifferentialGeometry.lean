@@ -8045,7 +8045,6 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeLocal
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShapeTwo
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveConcavity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveFootPoint
-public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralConcavity
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveGeneralShift
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveHinge
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.ShaveMaximalSet
