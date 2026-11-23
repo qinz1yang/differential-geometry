@@ -29388,6 +29388,7 @@ public import DifferentialGeometry.Topology.VanKampen.DisjointSimplyConnectedCov
 public import DifferentialGeometry.Topology.VanKampen.EmbeddedCell
 public import DifferentialGeometry.Topology.VanKampen.EmbeddedCellCollar
 public import DifferentialGeometry.Topology.VanKampen.Evaluation
+public import DifferentialGeometry.Topology.VanKampen.Evaluation.Defs
 public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSum
 public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumAbelianization
 public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
