@@ -4192,7 +4192,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.CompactSupport
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.GlobalMultiplier
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Localized
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Multiply
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuant
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
