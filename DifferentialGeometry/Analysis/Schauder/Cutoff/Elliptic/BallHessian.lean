@@ -21,18 +21,6 @@ abbrev Hess (V : Type*) [NormedAddCommGroup V] [NormedSpace Real V] :=
 abbrev Third (V : Type*) [NormedAddCommGroup V] [NormedSpace Real V] :=
   V →L[Real] Hess V
 
-local instance : NormedAddCommGroup (Hess V) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance : NormedSpace Real (Hess V) :=
-  ContinuousLinearMap.toNormedSpace
-
-local instance : NormedAddCommGroup (Third V) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-
-local instance : NormedSpace Real (Third V) :=
-  ContinuousLinearMap.toNormedSpace
-
 def ballCutoffFDeriv3BoundedContinuousFunction
     (center : V) {r R : Real} (hr : 0 ≤ r) (hrR : r < R) :
     BoundedContinuousFunction V (Third V) :=
