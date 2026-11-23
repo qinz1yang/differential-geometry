@@ -14214,7 +14214,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeAlign
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEarly
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEvent
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateAlign
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateHist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeLateMain
