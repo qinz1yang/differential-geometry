@@ -416,10 +416,6 @@ private theorem det_comp_clm {n : ℕ} (f g : AffineBallIsotopy.Euc n →L[ℝ] 
       = LinearMap.det (f : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n) * LinearMap.det (g : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n)
   rw [hcoe, LinearMap.det_comp]
 
-private theorem det_one_clm {n : ℕ} : (1 : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n).det = 1 := by
-  change LinearMap.det (1 : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n) = 1
-  exact map_one _
-
 private theorem contDiff_of_contMDiff_prod {n : ℕ} {f : ℝ × AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n}
     (hf : ContMDiff ((𝓘(ℝ, ℝ)).prod (𝓘(ℝ, AffineBallIsotopy.Euc n))) (𝓘(ℝ, AffineBallIsotopy.Euc n)) ∞ f) :
     ContDiff ℝ ∞ f := by
@@ -551,7 +547,9 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
     have hlin : fderiv ℝ (fun y : AffineBallIsotopy.Euc n => y - (d - c)) d = 1 :=
       ((hasFDerivAt_id (𝕜 := ℝ) d).sub_const (d - c)).fderiv
     rw [hlin]
-    exact det_one_clm
+    exact show (1 : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n).det = 1 from by
+      change LinearMap.det (1 : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n) = 1
+      exact map_one _
   have hchain : (fderiv ℝ ((φ₀.symm) : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) c).comp
       (fderiv ℝ (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0) = 1 := by
     have hev : ((φ₀.symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) ∘ (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n)) =ᶠ[𝓝 0] id := by
@@ -569,7 +567,9 @@ theorem exists_isotopy_eqOn_closedBall_of_partialDiffeomorphs_of_subset {n : ℕ
   have hBdet : (fderiv ℝ ((φ₀.symm) : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) c).det =
       ((fderiv ℝ (φ₀ : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) 0).det)⁻¹ := by
     have := congrArg ContinuousLinearMap.det hchain
-    rw [det_comp_clm, det_one_clm] at this
+    rw [det_comp_clm, show (1 : AffineBallIsotopy.Euc n →L[ℝ] AffineBallIsotopy.Euc n).det = 1 from by
+      change LinearMap.det (1 : AffineBallIsotopy.Euc n →ₗ[ℝ] AffineBallIsotopy.Euc n) = 1
+      exact map_one _] at this
     exact eq_inv_of_mul_eq_one_left this
   have hTinv_diff : DifferentiableAt ℝ ((T 1).symm : AffineBallIsotopy.Euc n → AffineBallIsotopy.Euc n) d :=
     ((T 1).symm.contDiff.differentiable (by simp)).differentiableAt

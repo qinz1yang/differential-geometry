@@ -321,10 +321,6 @@ private theorem mul_symm_self (A : AffineBallTransport.Euc n ≃L[ℝ] AffineBal
   rw [mul_apply_eq_comp, ContinuousLinearEquiv.coe_coe]
   simp
 
-private theorem det_one_clm : (1 : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det = 1 := by
-  change LinearMap.det (1 : AffineBallTransport.Euc n →ₗ[ℝ] AffineBallTransport.Euc n) = 1
-  exact map_one _
-
 private theorem coe_symm_trans (A₀ A₁ : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n) :
     ((A₀.symm.trans A₁ : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n) : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n)
       = (A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) * (A₀.symm : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n) := rfl
@@ -333,7 +329,9 @@ private theorem det_pos_trans_symm (A₀ A₁ : AffineBallTransport.Euc n ≃L[�
     (h : 0 < (A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det * (A₁ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det) :
     0 < ((A₀.symm.trans A₁ : AffineBallTransport.Euc n ≃L[ℝ] AffineBallTransport.Euc n) : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det := by
   have hdet : (A₀.symm : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det * (A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det = 1 := by
-    rw [← det_mul_clm, mul_symm_self, det_one_clm]
+    rw [← det_mul_clm, mul_symm_self, show (1 : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det = 1 from by
+      change LinearMap.det (1 : AffineBallTransport.Euc n →ₗ[ℝ] AffineBallTransport.Euc n) = 1
+      exact map_one _]
   rw [coe_symm_trans, det_mul_clm]
   have ha : (A₀ : AffineBallTransport.Euc n →L[ℝ] AffineBallTransport.Euc n).det ≠ 0 := by
     intro h0
