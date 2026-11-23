@@ -20,28 +20,26 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-abbrev AngularTransport.E3 := EuclideanSpace ℝ (Fin 3)
-
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace AngularTransport.E3 M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
   (c d c' d' : BallChart 3 (𝓡 3) M)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2))
-  (B : AngularTransport.E3 ≃ₗᵢ[ℝ] AngularTransport.E3)
-  (hc : ∀ x ∈ Metric.closedBall (0 : AngularTransport.E3) 2, c'.chart x = c.chart (B x))
-  (hd : ∀ x ∈ Metric.closedBall (0 : AngularTransport.E3) 2, d'.chart x = d.chart (B x))
+  (B : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3)))
+  (hc : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, c'.chart x = c.chart (B x))
+  (hd : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, d'.chart x = d.chart (B x))
 
 private theorem chart_ball_image_of_isometry
     (e e' : BallChart 3 (𝓡 3) M)
-    (he : ∀ x ∈ Metric.closedBall (0 : AngularTransport.E3) 2, e'.chart x = e.chart (B x)) :
+    (he : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, e'.chart x = e.chart (B x)) :
     e'.chart '' Metric.ball 0 1 = e.chart '' Metric.ball 0 1 := by
   ext y
   constructor
   · rintro ⟨x, hx, rfl⟩
-    have hx2 : x ∈ Metric.closedBall (0 : AngularTransport.E3) 2 :=
+    have hx2 : x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2 :=
       _root_.Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hx)
     exact ⟨B x, by simpa only [Metric.mem_ball, dist_zero_right, B.norm_map] using hx, (he x hx2).symm⟩
   · rintro ⟨x, hx, rfl⟩
-    have hy : B.symm x ∈ Metric.ball (0 : AngularTransport.E3) 1 := by
+    have hy : B.symm x ∈ Metric.ball (0 : (EuclideanSpace ℝ (Fin 3))) 1 := by
       simpa only [Metric.mem_ball, dist_zero_right, B.symm.norm_map] using hx
     refine ⟨B.symm x, hy, ?_⟩
     rw [he _ (_root_.Metric.closedBall_subset_closedBall (by norm_num) (Metric.ball_subset_closedBall hy)), B.apply_symm_apply]

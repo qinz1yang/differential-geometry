@@ -11,9 +11,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.SelfAttachment
 
-abbrev CoreExtension.E3 := EuclideanSpace ℝ (Fin 3)
-
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace CoreExtension.E3 M] [T2Space M]
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [T2Space M]
   (c d : BallChart 3 (𝓡 3) M)
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (a : Sphere (n := 3) ≃ₜ Sphere (n := 3))

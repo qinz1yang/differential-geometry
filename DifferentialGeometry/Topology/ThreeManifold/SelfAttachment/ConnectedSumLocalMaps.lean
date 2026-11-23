@@ -16,8 +16,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology
 
 universe u v
-abbrev ConnectedSumLocalMaps.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev ConnectedSumLocalMaps.CollarModel := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
   (m : OrientedBallChart M.toClosedOrientedManifold) (e c d : OrientedBallChart N.toClosedOrientedManifold)
@@ -26,19 +24,19 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOriente
   (hed : Disjoint (e.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (c' d' : OrientedBallChart (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (hc' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumLocalMaps.E3) 2, ∃ hx,
+  (hc' : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, ∃ hx,
     c'.chart x = ConnectedSumQuotient.inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨c.chart x, hx⟩)
-  (hd' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumLocalMaps.E3) 2, ∃ hx,
+  (hd' : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, ∃ hx,
     d'.chart x = ConnectedSumQuotient.inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨d.chart x, hx⟩)
   (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2))
   (s : SmoothSelfAttachment c d hcd b)
   (e' : OrientedBallChart s.toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (he' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumLocalMaps.E3) 2,
+  (he' : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2,
     ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
       e'.chart x = SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd b.val.toHomeomorph ⟨e.chart x, hx⟩)
 
 include hec hed in
-private theorem e_image_avoids_pair (x : ConnectedSumLocalMaps.E3) (hx : x ∈ Metric.closedBall (0 : ConnectedSumLocalMaps.E3) 2) :
+private theorem e_image_avoids_pair (x : (EuclideanSpace ℝ (Fin 3))) (hx : x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2) :
     e.chart x ∉ c.chart '' Metric.closedBall 0 1 ∪ d.chart '' Metric.closedBall 0 1 := by
   rintro (hc | hd)
   · exact Set.disjoint_left.mp hec ⟨x, hx, rfl⟩
@@ -101,22 +99,22 @@ private theorem upperCollar_not_mem_retained_closedBall :
     exact (Set.ext_iff.mp h _).mp hp
 
 theorem selfAttachmentConnectedSumHomeomorph_lower_localDiffeomorph :
-    let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+    let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
     let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
     let _ := t.charts
     let H : SelfAttachment.Quotient c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph ≃ₜ
         t.toConnectedClosedOrientedManifold.Carrier :=
       selfAttachmentConnectedSumHomeomorph m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he'
-    ∀ z, IsLocalDiffeomorphAt ConnectedSumLocalMaps.CollarModel (𝓡 3) ∞
+    ∀ z, IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (H ∘ SelfAttachment.lowerCollar c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph)
       (SelfAttachment.collarZero z) := by
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
   let _ := t.charts
   dsimp only
   intro z
   let f := innerLowerCollarPunctured e c d hec hed hcd b.val.toHomeomorph e'.toBallChart he'
-  have hf : IsLocalDiffeomorphAt ConnectedSumLocalMaps.CollarModel (𝓡 3) ∞ (fun p => (f p).val) (SelfAttachment.collarZero z) := by
+  have hf : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (fun p => (f p).val) (SelfAttachment.collarZero z) := by
     have heq : (fun p => (f p).val) = SelfAttachment.lowerCollar c.toBallChart d.toBallChart hcd b.val.toHomeomorph :=
       funext (innerLowerCollarPunctured_val e c d hec hed hcd b.val.toHomeomorph e'.toBallChart he')
     rw [heq]
@@ -131,22 +129,22 @@ theorem selfAttachmentConnectedSumHomeomorph_lower_localDiffeomorph :
     (selfAttachmentConnectedSumHomeomorph_lowerCollar m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he')
 
 theorem selfAttachmentConnectedSumHomeomorph_upper_localDiffeomorph :
-    let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+    let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
     let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
     let _ := t.charts
     let H : SelfAttachment.Quotient c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph ≃ₜ
         t.toConnectedClosedOrientedManifold.Carrier :=
       selfAttachmentConnectedSumHomeomorph m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he'
-    ∀ z, IsLocalDiffeomorphAt ConnectedSumLocalMaps.CollarModel (𝓡 3) ∞
+    ∀ z, IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (H ∘ SelfAttachment.upperCollar c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph)
       (SelfAttachment.collarZero z) := by
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
   let _ := t.charts
   dsimp only
   intro z
   let f := innerUpperCollarPunctured e c d hec hed hcd b.val.toHomeomorph e'.toBallChart he'
-  have hf : IsLocalDiffeomorphAt ConnectedSumLocalMaps.CollarModel (𝓡 3) ∞ (fun p => (f p).val) (SelfAttachment.collarZero z) := by
+  have hf : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (fun p => (f p).val) (SelfAttachment.collarZero z) := by
     have heq : (fun p => (f p).val) = SelfAttachment.upperCollar c.toBallChart d.toBallChart hcd b.val.toHomeomorph :=
       funext (innerUpperCollarPunctured_val e c d hec hed hcd b.val.toHomeomorph e'.toBallChart he')
     rw [heq]
@@ -161,15 +159,15 @@ theorem selfAttachmentConnectedSumHomeomorph_upper_localDiffeomorph :
     (selfAttachmentConnectedSumHomeomorph_upperCollar m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he')
 
 theorem selfAttachmentConnectedSumHomeomorph_band_localDiffeomorph :
-    let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+    let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
     let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
     let _ := t.charts
     let H : SelfAttachment.Quotient c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph ≃ₜ
         t.toConnectedClosedOrientedManifold.Carrier :=
       selfAttachmentConnectedSumHomeomorph m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he'
-    IsLocalDiffeomorph ConnectedSumLocalMaps.CollarModel (𝓡 3) ∞
+    IsLocalDiffeomorph ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞
       (H ∘ SelfAttachment.bandInteriorInclusion c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) := by
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
   let _ := t.charts
   dsimp only
@@ -184,7 +182,7 @@ theorem selfAttachmentConnectedSumHomeomorph_band_localDiffeomorph :
     exact SelfAttachment.puncturedBallHomeomorph_cell e.toBallChart c.toBallChart d.toBallChart hec hed hcd
       b.val.toHomeomorph e'.toBallChart he' _
   intro p
-  have hloc : IsLocalDiffeomorphAt ConnectedSumLocalMaps.CollarModel (𝓡 3) ∞ (fun x => (f x).val) p := by
+  have hloc : IsLocalDiffeomorphAt ((𝓡 2).prod 𝓘(ℝ, ℝ)) (𝓡 3) ∞ (fun x => (f x).val) p := by
     rw [hf]
     exact s.band_localDiffeomorph p
   have hx : (f p).val ∈ e'.interior := by
@@ -201,7 +199,7 @@ theorem selfAttachmentConnectedSumHomeomorph_band_localDiffeomorph :
 private def commutationCoreExtension :
     (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.Carrier →
       (smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a).toConnectedClosedOrientedManifold.Carrier := by
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   exact selfAttachmentConnectedSumHomeomorph m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he' ∘
     SelfAttachment.coreExtension c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph
 
@@ -209,7 +207,7 @@ private theorem commutationCoreExtension_left (x : m.interior) :
     commutationCoreExtension m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he'
       (ConnectedSumQuotient.interiorLeft m.toBallChart e.toBallChart a.val x) =
       ConnectedSumQuotient.interiorLeft m.toBallChart e'.toBallChart a.val x := by
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   let y := ConnectedSumQuotient.puncturedPairHomeomorph m e c d a hec hed c' d' hc' hd'
     (adjunctionCell m.toBallChart.boundaryMap
       (e.toBallChart.tripleBoundaryFirst c.toBallChart d.toBallChart hec hed ∘ a.val.toHomeomorph)
@@ -225,7 +223,7 @@ private theorem commutationCoreExtension_outerCollar (p : ConnectedSumQuotient.C
     commutationCoreExtension m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he'
       (ConnectedSumQuotient.collarMap m.toBallChart e.toBallChart a.val p) =
       ConnectedSumQuotient.collarMap m.toBallChart e'.toBallChart a.val p := by
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   let y := connectedSumCoreCollar m e c d a hec hed c' d' hc' hd' p
   have hy : y.val = ConnectedSumQuotient.collarMap m.toBallChart e.toBallChart a.val p :=
     connectedSumCoreCollar_val m e c d a hec hed c' d' hc' hd' p
@@ -244,7 +242,7 @@ private def rightCoreToTriple (x : rightCoreDomain e c d) : e.toBallChart.Triple
     fun h => x.property (Or.inr (Set.image_mono Metric.ball_subset_closedBall h))⟩
 
 private def rightCoreToPunctured (x : rightCoreDomain e c d) : e'.Punctured := by
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   exact SelfAttachment.puncturedBallHomeomorph e.toBallChart c.toBallChart d.toBallChart hec hed hcd b.val.toHomeomorph e'.toBallChart he'
     (adjunctionLower (i := SelfAttachment.boundaryInclusion)
       (SelfAttachment.tripleAttachingMap e.toBallChart c.toBallChart d.toBallChart hec hed hcd b.val.toHomeomorph)
@@ -260,7 +258,7 @@ private theorem commutationCoreExtension_right (x : rightCoreDomain e c d) :
       (ConnectedSumQuotient.interiorRight m.toBallChart e.toBallChart a.val x.val) =
       ConnectedSumQuotient.inr m.toBallChart e'.toBallChart a.val.toHomeomorph
         (rightCoreToPunctured e c d b hec hed hcd s e' he' x) := by
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   let y := ConnectedSumQuotient.puncturedPairHomeomorph m e c d a hec hed c' d' hc' hd'
     (adjunctionLower (i := m.toBallChart.boundaryMap)
       (e.toBallChart.tripleBoundaryFirst c.toBallChart d.toBallChart hec hed ∘ a.val.toHomeomorph) (rightCoreToTriple e c d x))
@@ -271,13 +269,13 @@ private theorem commutationCoreExtension_right (x : rightCoreDomain e c d) :
   exact selfAttachmentConnectedSumHomeomorph_commonCore m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he' _
 
 private theorem rightCoreToPunctured_inr_localDiffeomorph :
-    let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+    let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
     let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
     let _ := t.charts
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
       (fun x : rightCoreDomain e c d => ConnectedSumQuotient.inr m.toBallChart e'.toBallChart a.val.toHomeomorph
         (rightCoreToPunctured e c d b hec hed hcd s e' he' x)) := by
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
   let _ := t.charts
   dsimp only
@@ -306,7 +304,7 @@ private theorem rightCoreToPunctured_inr_localDiffeomorph :
   exact t.isLocalDiffeomorphAt_inr_comp f x (hf x) hx
 
 theorem selfAttachmentConnectedSumHomeomorph_core_localDiffeomorph :
-    let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+    let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
     let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
     let _ := t.charts
     let H : SelfAttachment.Quotient c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph ≃ₜ
@@ -314,12 +312,12 @@ theorem selfAttachmentConnectedSumHomeomorph_core_localDiffeomorph :
       selfAttachmentConnectedSumHomeomorph m e c d a hec hed hcd c' d' hc' hd' hcd' b.val.toHomeomorph e'.toBallChart he'
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
       (H ∘ SelfAttachment.coreInteriorInclusion c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph) := by
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
   let _ := t.charts
   dsimp only
   let S := smoothConnectedSum M N m e a
-  let _ : ChartedSpace ConnectedSumLocalMaps.E3 (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) := S.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) := S.charts
   let f := commutationCoreExtension m e c d a b hec hed hcd c' d' hc' hd' hcd' s e' he'
   have hlocal : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞
       (fun x : SelfAttachment.coreInterior c'.toBallChart d'.toBallChart => f x.val) := by

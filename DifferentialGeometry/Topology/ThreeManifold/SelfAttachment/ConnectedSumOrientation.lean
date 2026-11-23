@@ -27,8 +27,6 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology
 
 universe u v
-abbrev ConnectedSumOrientation.E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev IC := (𝓡 2).prod 𝓘(ℝ, ℝ)
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOrientedManifold.{v} 3}
   (m : OrientedBallChart M.toClosedOrientedManifold) (e c d : OrientedBallChart N.toClosedOrientedManifold)
@@ -37,18 +35,18 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} {N : ConnectedClosedOriente
   (hed : Disjoint (e.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (hcd : Disjoint (c.chart '' Metric.closedBall 0 2) (d.chart '' Metric.closedBall 0 2))
   (c' d' : OrientedBallChart (smoothConnectedSum M N m e a).toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (hc' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumOrientation.E3) 2, ∃ hx,
+  (hc' : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, ∃ hx,
     c'.chart x = ConnectedSumQuotient.inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨c.chart x, hx⟩)
-  (hd' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumOrientation.E3) 2, ∃ hx,
+  (hd' : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, ∃ hx,
     d'.chart x = ConnectedSumQuotient.inr m.toBallChart e.toBallChart a.val.toHomeomorph ⟨d.chart x, hx⟩)
   (hcd' : Disjoint (c'.chart '' Metric.closedBall 0 2) (d'.chart '' Metric.closedBall 0 2))
   (s : SmoothSelfAttachment c d hcd b)
   (e' : OrientedBallChart s.toConnectedClosedOrientedManifold.toClosedOrientedManifold)
-  (he' : ∀ x ∈ Metric.closedBall (0 : ConnectedSumOrientation.E3) 2,
+  (he' : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2,
     ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
       e'.chart x = SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd b.val.toHomeomorph ⟨e.chart x, hx⟩)
 
-local instance sourceCharts : ChartedSpace ConnectedSumOrientation.E3 (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) :=
+local instance sourceCharts : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) :=
   (smoothConnectedSum M N m e a).charts
 
 local instance selfAttachmentSourceSmooth : IsManifold (𝓡 3) ∞ (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) :=
@@ -63,7 +61,7 @@ private def leftCoreMap (x : m.interior) : SelfAttachment.coreInterior c'.toBall
 private theorem leftCoreMap_isLocalDiffeomorph :
     IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ (leftCoreMap m e c d a hec hed c' d' hc' hd') := by
   let S := smoothConnectedSum M N m e a
-  let _ : ChartedSpace ConnectedSumOrientation.E3 (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) := S.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) := S.charts
   have hmap : ∀ x : m.interior, ConnectedSumQuotient.interiorLeft m.toBallChart e.toBallChart a.val x ∈
       SelfAttachment.coreInterior c'.toBallChart d'.toBallChart :=
     fun x => (leftCoreMap m e c d a hec hed c' d' hc' hd' x).property
@@ -79,7 +77,7 @@ private theorem leftCoreMap_orientation :
       (M.orientation.orientation x.val) = (smoothConnectedSum M N m e a).orientation.orientation
         (leftCoreMap m e c d a hec hed c' d' hc' hd' x).val := by
   let S := smoothConnectedSum M N m e a
-  let _ : ChartedSpace ConnectedSumOrientation.E3 (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) := S.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) := S.charts
   let hf := leftCoreMap_isLocalDiffeomorph m e c d a hec hed c' d' hc' hd'
   dsimp only
   intro x
@@ -95,7 +93,7 @@ private theorem leftCoreMap_orientation :
   exact S.interiorLeft_preserves_orientation x
 
 theorem selfAttachmentConnectedSumHomeomorph_core_orientation :
-    let _ : ChartedSpace ConnectedSumOrientation.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+    let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
     let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
     let _ := t.charts
     let _ := t.smooth
@@ -106,9 +104,9 @@ theorem selfAttachmentConnectedSumHomeomorph_core_orientation :
     ∀ x, Orientation.map (Fin 3) (hg.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
       ((smoothConnectedSum M N m e a).orientation.orientation x.val) =
         t.orientation.orientation (H (SelfAttachment.coreInteriorInclusion c'.toBallChart d'.toBallChart hcd' b.val.toHomeomorph x)) := by
-  let _ : ChartedSpace ConnectedSumOrientation.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd b.val.toHomeomorph) := s.charts
   let S := smoothConnectedSum M N m e a
-  let _ : ChartedSpace ConnectedSumOrientation.E3 (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) := S.charts
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (ConnectedSumQuotient m.toBallChart e.toBallChart a.val.toHomeomorph) := S.charts
   let t := smoothConnectedSum M s.toConnectedClosedOrientedManifold m e' a
   let _ := t.charts
   let _ := t.smooth

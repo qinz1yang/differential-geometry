@@ -18,10 +18,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology
 
-private abbrev ConnectedSumTopology.E3 := EuclideanSpace ℝ (Fin 3)
-private abbrev E4 := EuclideanSpace ℝ (Fin 4)
-private abbrev S3 := Metric.sphere (0 : E4) 1
-
 universe u
 
 variable (M : ConnectedClosedOrientedManifold.{u} 3)
@@ -47,7 +43,7 @@ theorem nonempty_orientedDiffeomorph_smoothConnectedSum_sphere_right
         preserves_orientation := preservesOrientation_compPartialDiffeomorph dl.chart
           standardThreeSphereLift.orientation standardThreeSphere.orientation eLift.val.symm
           (Diffeomorph.preservesOrientation_symm eLift.property) dl.preserves_orientation }
-    have hd (x : ConnectedSumTopology.E3) (_hx : x ∈ Metric.closedBall (0 : ConnectedSumTopology.E3) 2) : eLift.val (d.chart x) = dl.chart x :=
+    have hd (x : (EuclideanSpace ℝ (Fin 3))) (_hx : x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2) : eLift.val (d.chart x) = dl.chart x :=
       eLift.val.apply_symm_apply _
     obtain ⟨h₀⟩ := nonempty_orientedDiffeomorph_smoothConnectedSum_of_rightChart
       (orientedBallChart M) (orientedBallChart standardThreeSphere) d boundaryAttachment
@@ -65,17 +61,17 @@ theorem nonempty_selfAttachment_homeomorph_connectedSum_sphereProduct
     (hpq : Disjoint (p.chart '' Metric.closedBall 0 2) (q.chart '' Metric.closedBall 0 2)) :
     Nonempty (SelfAttachment.Quotient p.toBallChart q.toBallChart hpq
       Manifold.antipodalAttachment.toHomeomorph ≃ₜ (connectedSum M sphereTwoTimesCircleLift).Carrier) := by
-  let P : S3 := Classical.choice (inferInstance : Nonempty S3)
+  let P : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) := Classical.choice (inferInstance : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1))
   obtain ⟨c, d, hcd, D, hI, h0, h1, B, hc, hd, O, F, hmark⟩ := exists_positive_sphere_selfAttachment_model P
   let R := Manifold.sphereSelfAttachmentManifold P Manifold.antipodalAttachment D hI h0 h1
     sphereMappingTorusIsotopyRefl Manifold.sphereMappingTorusIsotopyRefl_target O
   let H := positiveSphereAttachmentHomeomorph P c d hcd B hc hd
   let Q := R.pullback H
-  let _ : ChartedSpace ConnectedSumTopology.E3 (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd
+  let _ : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (SelfAttachment.Quotient c.toBallChart d.toBallChart hcd
       Manifold.antipodalAttachment.toHomeomorph) := Q.charts
   let _ : IsManifold (𝓡 3) ∞ Q.Carrier := Q.smooth
   obtain ⟨e, hec, hed⟩ := exists_orientedBallChart_disjoint_pair standardThreeSphere c d hcd
-  have heavoid : ∀ x ∈ Metric.closedBall (0 : ConnectedSumTopology.E3) 2,
+  have heavoid : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2,
       e.chart x ∉ c.chart '' Metric.closedBall 0 1 ∪ d.chart '' Metric.closedBall 0 1 := by
     intro x hx h
     rcases h with h | h
@@ -85,7 +81,7 @@ theorem nonempty_selfAttachment_homeomorph_connectedSum_sphereProduct
         (Set.image_mono (_root_.Metric.closedBall_subset_closedBall (by norm_num : (1 : ℝ) ≤ 2)) h)
   obtain ⟨eP, heP⟩ := hmark e heavoid
   obtain ⟨eQ, heQ⟩ := exists_orientedBallChart_pullback_of_preservesOrientation eP F.val F.property
-  have heQcore : ∀ x ∈ Metric.closedBall (0 : ConnectedSumTopology.E3) 2,
+  have heQcore : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2,
       ∃ hx : e.chart x ∈ (c.chart '' Metric.ball 0 1 ∪ d.chart '' Metric.ball 0 1)ᶜ,
         eQ.chart x = SelfAttachment.coreInclusion c.toBallChart d.toBallChart hcd
           Manifold.antipodalAttachment.toHomeomorph ⟨e.chart x, hx⟩ := by
@@ -105,11 +101,11 @@ theorem nonempty_selfAttachment_homeomorph_connectedSum_sphereProduct
   have hcdM := cS.disjoint_map_closedBall dS U hcdS
   obtain ⟨V, hV, hVp, hVq⟩ := exists_oriented_diffeomorph_ballPair p q cM dM hpq hcdM
   let E := V.trans U.val.symm
-  have hEp (x : ConnectedSumTopology.E3) (hx : x ∈ Metric.closedBall (0 : ConnectedSumTopology.E3) 2) : E (p.chart x) = cS.chart x := by
+  have hEp (x : (EuclideanSpace ℝ (Fin 3))) (hx : x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2) : E (p.chart x) = cS.chart x := by
     change U.val.symm (V (p.chart x)) = _
     rw [hVp x hx]
     exact U.val.symm_apply_apply _
-  have hEq (x : ConnectedSumTopology.E3) (hx : x ∈ Metric.closedBall (0 : ConnectedSumTopology.E3) 2) : E (q.chart x) = dS.chart x := by
+  have hEq (x : (EuclideanSpace ℝ (Fin 3))) (hx : x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2) : E (q.chart x) = dS.chart x := by
     change U.val.symm (V (q.chart x)) = _
     rw [hVq x hx]
     exact U.val.symm_apply_apply _
