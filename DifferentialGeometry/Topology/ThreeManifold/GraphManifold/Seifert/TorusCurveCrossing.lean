@@ -36,7 +36,7 @@ theorem torusCover_mem_of_band {U : Set Torus} (hU : IsOpen U) (hαU : range alp
   exact hεU ⟨⟨by linarith [Int.fract_nonneg p.1], by linarith [Int.fract_lt_one p.1]⟩,
     ⟨hp.1, hp.2⟩⟩
 
-private theorem exists_torusMatrix_eq_shear_of_eqOn (φ : TDiff) {U : Set Torus} (hU : IsOpen U)
+theorem exists_torusMatrix_eq_shear_of_eqOn (φ : TDiff) {U : Set Torus} (hU : IsOpen U)
     (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p) :
     ∃ n : ℤ, torusMatrix φ = !![1, n; 0, 1] := by
   obtain ⟨ε, hε, hεU⟩ := torusCover_mem_of_band hU hαU
@@ -215,25 +215,5 @@ theorem heightOnCircle_cexp {φ : TDiff} {Φ : ℝ × ℝ → ℝ × ℝ}
     rw [torusCover_eq]
     exact Prod.ext rfl cexp_zero.symm
   rw [heightOnCircle, hα, hlift, torusCover_eq]
-
-private theorem forall_heightOnCircle_ne_of_not_hasSameSideArc (φ : TDiff) (h : torusMatrix φ = 1)
-    {s : Circle} (hs : IsRegularHeight φ s) (hno : ¬ HasSameSideArcIn (heightOnCircle φ) s univ) :
-    ∀ z, heightOnCircle φ z ≠ s := by
-  obtain ⟨Φ, hΦ, hlift, hdeck⟩ := exists_torusLift φ
-  set g : ℝ → ℝ := fun t => (Φ (t, 0)).2
-  have hg : ContDiff ℝ ∞ g := hΦ.snd.comp (contDiff_id.prodMk contDiff_const)
-  have hfg (t : ℝ) : heightOnCircle φ (cexp t) = cexp (g t) := heightOnCircle_cexp hlift t
-  obtain ⟨hh, hcross, hreg, hno'⟩ := cross_hypotheses (contMDiff_heightOnCircle φ) hg hfg
-    (cexp_rep s) hs hno
-  have hper (t : ℝ) : (fun x => g x - rep s) (t + 1) = (fun x => g x - rep s) t := by
-    have := (hdeck (t, 0) 1 0).2
-    simp only [h, Int.cast_one, add_zero, Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide),
-      Matrix.one_apply_eq, mul_one, mul_zero, Int.cast_zero] at this
-    simp only [g, this]
-  have hall := _root_.DifferentialGeometry.Analysis.forall_ne_int_of_periodic hh hreg hper
-    (fun t t' htt' hc hc' hnoc => hno' t (mem_univ t) t' (mem_univ t') htt' hc hc' hnoc)
-  intro z hz
-  obtain ⟨k, hk⟩ := (hcross (rep z)).mp (by rw [cexp_rep]; exact hz)
-  exact hall _ k hk
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

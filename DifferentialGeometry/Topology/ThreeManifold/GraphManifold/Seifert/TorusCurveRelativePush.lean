@@ -759,10 +759,4 @@ theorem exists_isotopic_beta_push (φ : TDiff) (h : torusMatrix φ = 1) (U : Set
       rw [this, hg₁, hσ]⟩
   exact ⟨ψ, hψ, hU', hreg, by omega⟩
 
-private theorem exists_isotopic_eqOn_nhds_axes (φ : TDiff) (h : torusMatrix φ = 1) {U : Set Torus}
-    (hU : IsOpen U) (hαU : range alphaCircle ⊆ U) (hφU : ∀ p ∈ U, φ p = p) :
-    ∃ ψ : TDiff, IsotopicDiffeomorph φ ψ ∧ ∃ V : Set Torus, IsOpen V ∧
-      range alphaCircle ∪ range betaCircle ⊆ V ∧ ∀ p ∈ V, ψ p = p :=
-  exists_isotopic_eqOn_nhds_axes_of_push exists_isotopic_beta_push φ h hU hαU hφU
-
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

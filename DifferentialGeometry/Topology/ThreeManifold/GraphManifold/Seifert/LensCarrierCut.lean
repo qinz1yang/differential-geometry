@@ -66,28 +66,6 @@ def lensClopenSumDiffeomorph (C : CompactCarrier.{u})
     · exact ⟨Sum.inl ⟨x, hx⟩, rfl⟩
     · exact ⟨Sum.inr ⟨x, hx⟩, rfl⟩
 
-private theorem lensClopenSumDiffeomorph_inl_aux (C : CompactCarrier.{u})
-    (U V : TopologicalSpace.Opens C.Carrier)
-    (hd : Disjoint (U : Set C.Carrier) V) (hc : (U : Set C.Carrier) ∪ V = Set.univ) (x : U) :
-    lensClopenSumDiffeomorph C U V hd hc (Sum.inl x) = x.val := rfl
-
-private theorem lensClopenSumDiffeomorph_inl (C : CompactCarrier.{u})
-    (U V : TopologicalSpace.Opens C.Carrier)
-    (hd : Disjoint (U : Set C.Carrier) V) (hc : (U : Set C.Carrier) ∪ V = Set.univ) (x : U) :
-    lensClopenSumDiffeomorph C U V hd hc (Sum.inl x) = x.val :=
-  lensClopenSumDiffeomorph_inl_aux C U V hd hc x
-
-private theorem lensClopenSumDiffeomorph_inr_aux (C : CompactCarrier.{u})
-    (U V : TopologicalSpace.Opens C.Carrier)
-    (hd : Disjoint (U : Set C.Carrier) V) (hc : (U : Set C.Carrier) ∪ V = Set.univ) (x : V) :
-    lensClopenSumDiffeomorph C U V hd hc (Sum.inr x) = x.val := rfl
-
-private theorem lensClopenSumDiffeomorph_inr (C : CompactCarrier.{u})
-    (U V : TopologicalSpace.Opens C.Carrier)
-    (hd : Disjoint (U : Set C.Carrier) V) (hc : (U : Set C.Carrier) ∪ V = Set.univ) (x : V) :
-    lensClopenSumDiffeomorph C U V hd hc (Sum.inr x) = x.val :=
-  lensClopenSumDiffeomorph_inr_aux C U V hd hc x
-
 theorem twoComponent_union (C : CompactCarrier.{u}) (D : C.Components) (hc : D.count = 2)
     (i j : Fin D.count) (hne : i ≠ j) :
     (D.piece i : Set C.Carrier) ∪ D.piece j = Set.univ := by

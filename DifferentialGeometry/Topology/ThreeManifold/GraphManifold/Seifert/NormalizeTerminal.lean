@@ -95,10 +95,6 @@ def TerminalBelow (n : ℕ) (A : ConnectedClosedOrientedManifold.{u} 3) : Prop :
   Nonempty (TerminalPresentation A) ∨
     ∃ E : ElementaryPresentation (NoCuts.carrier A), E.complexity < n
 
-private theorem TerminalBelow.elementaryBelow {n : ℕ} {A : ConnectedClosedOrientedManifold.{u} 3}
-    (h : TerminalBelow n A) : ElementaryBelow n A :=
-  h.imp (fun ⟨T⟩ => T.factor) id
-
 namespace TerminalPresentation
 
 def ofMoveFree {Q : ConnectedClosedOrientedManifold.{u} 3}
@@ -106,11 +102,6 @@ def ofMoveFree {Q : ConnectedClosedOrientedManifold.{u} 3}
     TerminalPresentation Q where
   raw := E.toRaw
   factor := moveTerminal' Q E h
-
-@[simp]
-private theorem ofMoveFree_raw {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (E : ElementaryPresentation (NoCuts.carrier Q)) (h : E.IsMoveFree) :
-    (ofMoveFree E h).raw = E.toRaw := rfl
 
 end TerminalPresentation
 
