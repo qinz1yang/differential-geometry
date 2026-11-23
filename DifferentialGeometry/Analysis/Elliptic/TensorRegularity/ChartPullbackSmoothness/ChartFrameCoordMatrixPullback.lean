@@ -78,12 +78,6 @@ private lemma coordMatrixOnEuclid_contDiffOn
   chartFrameNormGlobalSmoothCoordMatrix_pullback_contDiffOn_chartTarget
     (I := I) (M := M) g α i k
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma mvfderiv_apply_scalar
-    (f : M → ℝ) {x : M} (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v = mfderiv I 𝓘(ℝ, ℝ) f x v :=
-  DifferentialGeometry.Analysis.Sobolev.Chart.mvfderiv_apply_scalar (I := I) f v
-
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma partialDeriv_scalarOnE_eq_euclidPartial_pulled
     [I.Boundaryless]
