@@ -32,9 +32,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-local instance WeakDensityGradientEquation.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
 theorem exists_local_lp_weak_gradient_equation_of_weighted_weak_equation
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I_hs) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I_hs) (M := M) D G.metric)

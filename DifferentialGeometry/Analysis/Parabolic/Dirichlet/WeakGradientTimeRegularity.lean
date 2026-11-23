@@ -28,9 +28,6 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-local instance WeakGradientTimeRegularity.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
 theorem exists_timeH1_localWeakPartial_of_spatial_weak_deriv_time_deriv
     (q : SmoothRiemannianMetric I_hs M) {T : ℝ}
     (u : timeL2 (H1ComplDirichlet q) T)

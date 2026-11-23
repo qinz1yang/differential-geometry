@@ -32,9 +32,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-local instance WeakDensityTimeRegularity.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
-
 private theorem sum_integral_mul_eq_of_ae_eq
     {X ι : Type*} [MeasurableSpace X] [Fintype ι] (μ : Measure X)
     (A : ι → ι → X → ℝ) (V K : ι → X → ℝ) (ψ : ι → X → ℝ)
