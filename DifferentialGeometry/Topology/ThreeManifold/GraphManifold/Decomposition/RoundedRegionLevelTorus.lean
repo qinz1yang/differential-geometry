@@ -95,9 +95,6 @@ variable {H : Type*} [TopologicalSpace H] {M : Type u} [TopologicalSpace M] [Cha
   (I : ModelWithCorners ℝ (MorseModel 3) H) [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
   [SigmaCompactSpace M]
 
-abbrev levelRechart : MorseModel 2 ≃L[ℝ] EuclideanSpace ℝ (Fin 2) :=
-  (EuclideanSpace.equiv (Fin 2) ℝ).symm
-
 theorem exists_torus_embedding_of_oriented_level (oM : SmoothOrientation I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hr : ∀ x, f x = 0 → mfderiv I 𝓘(ℝ, ℝ) f x ≠ 0) (hK : IsCompact {x | f x = 0})
@@ -114,10 +111,10 @@ theorem exists_torus_embedding_of_oriented_level (oM : SmoothOrientation I M)
   have hS : IsManifold 𝓘(ℝ, MorseModel 2) ∞ {x : M // f x = 0} := levelIsManifold (m := 2) I hf hr
   have : CompactSpace {x : M // f x = 0} := isCompact_iff_compactSpace.mp hK
   let cS2 : ChartedSpace (EuclideanSpace ℝ (Fin 2)) {x : M // f x = 0} :=
-    linearRechart (M := {x : M // f x = 0}) levelRechart
+    linearRechart (M := {x : M // f x = 0}) ((EuclideanSpace.equiv (Fin 2) ℝ).symm)
   have hS2 : IsManifold (𝓡 2) ∞ {x : M // f x = 0} :=
-    linearRechart_isManifold (M := {x : M // f x = 0}) levelRechart ∞
-  let Φ := linearRechartDiffeomorph (M := {x : M // f x = 0}) levelRechart ∞
+    linearRechart_isManifold (M := {x : M // f x = 0}) ((EuclideanSpace.equiv (Fin 2) ℝ).symm) ∞
+  let Φ := linearRechartDiffeomorph (M := {x : M // f x = 0}) ((EuclideanSpace.equiv (Fin 2) ℝ).symm) ∞
   let ι : {x : M // f x = 0} → M := Subtype.val
   have hemb := isSmoothEmbedding_level_inclusion (m := 2) I hf hr
   have hιM : ContMDiff 𝓘(ℝ, MorseModel 2) I ∞ ι := hemb.contMDiff
