@@ -18,8 +18,6 @@ namespace DifferentialGeometry.Analysis.Sobolev
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-local instance CutoffWeakLimit.instMeasurableSpaceEuclideanSpaceRealFin_differentialGeometry : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
-
 theorem hasWeakPartialDeriv_of_cutoff_diffQuot_uniform_bound
     {Ω Ω₀ : Set E} (hΩ : IsOpen Ω) (hΩ₀ : IsOpen Ω₀)
     (u : Lp ℝ 2 (volume.restrict Ω))

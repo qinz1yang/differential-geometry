@@ -21,9 +21,6 @@ namespace DifferentialGeometry.Analysis.Sobolev
 
 variable {d : ℕ}
 
-local instance : MeasurableSpace (EuclideanSpace ℝ (Fin d)) :=
-  WithLp.measurableSpace 2 ((i : Fin d) → ℝ)
-
 private theorem fderiv_spatial_cutoff_mul
     {d : ℕ} {η : EuclideanSpace ℝ (Fin d) → ℝ}
     {φ : ℝ × EuclideanSpace ℝ (Fin d) → ℝ}

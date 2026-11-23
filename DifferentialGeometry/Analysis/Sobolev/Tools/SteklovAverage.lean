@@ -18,8 +18,6 @@ namespace DifferentialGeometry.Analysis.Sobolev
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-local instance SteklovAverage.instMeasurableSpaceEuclideanSpaceRealFin_differentialGeometry : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
-
 theorem hasWeakPartialDeriv_integral_translate
     {w : E → ℝ} (hw : MemLp w 2 volume) (k : Fin d) (h : ℝ) :
     DeGiorgi.HasWeakPartialDeriv k (diffQuot k h w)

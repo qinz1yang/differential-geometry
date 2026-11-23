@@ -24,9 +24,6 @@ private local instance : MeasurableSpace E := borel _
 private local instance : BorelSpace E := ⟨rfl⟩
 local instance ChartPullbackLp.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-local instance ChartPullbackLp.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ E)) → ℝ)
-
 theorem measurable_chartPullback (α : M) {f : EuStd → ℝ} (hf : Measurable f) :
     Measurable (chartPullback I α f) := by
   classical
