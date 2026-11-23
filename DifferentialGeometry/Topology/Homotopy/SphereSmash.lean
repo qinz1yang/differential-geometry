@@ -465,8 +465,6 @@ def cubeSphereCircleParameter : C(I^(Fin 3), Sphere 2 × DifferentialGeometry.Ri
 def smashCubeParameter : C(I^(Fin 3), SphereCircleSmash) :=
   sphereCircleSmashQuotient.comp cubeSphereCircleParameter
 
-def openCubeCoordinate (t : ℝ) : ℝ := (2 * t - 1) / (t * (1 - t))
-
 def orientedSphereTwoInterior (x : EuclideanSpace ℝ (Fin 2)) : ThreeSpace :=
   let u := openCubeCoordinate (x 0)
   let v := openCubeCoordinate (x 1)
@@ -788,12 +786,6 @@ def sphereThreeCubeParameter : C(I^(Fin 3), Sphere 3) :=
       simpa only [Sphere, Metric.mem_sphere, dist_zero_right] using
         sphereThreeCubeVector_norm z)⟩
 
-private lemma sp_oc_eq_sub (t : ℝ) (h0 : t ≠ 0) (h1 : t ≠ 1) :
-    openCubeCoordinate t = 1 / (1 - t) - 1 / t := by
-  unfold openCubeCoordinate
-  field_simp
-  ring
-
 private lemma sp_oc_inj {s t : ℝ} (hs0 : 0 < s) (hs1 : s < 1) (ht0 : 0 < t) (ht1 : t < 1)
     (h : openCubeCoordinate s = openCubeCoordinate t) : s = t := by
   have hs0' : s ≠ 0 := ne_of_gt hs0
@@ -825,7 +817,7 @@ private lemma sp_oc_surj (u : ℝ) : ∃ t : ℝ, 0 < t ∧ t < 1 ∧ openCubeCo
     have h0 : 1 / (1 - δ) ≤ 2 := by
       rw [div_le_iff₀ (by linarith : (0 : ℝ) < 1 - δ)]
       linarith
-    rw [sp_oc_eq_sub δ (ne_of_gt hδpos) (by linarith)]
+    rw [openCubeCoordinate_eq_sub δ (ne_of_gt hδpos) (by linarith)]
     have h2 : 1 / (1 - δ) - 1 / δ ≤ -1 - |u| := by linarith only [h0, hone]
     linarith only [h2, neg_le_abs u]
   have hright : u < openCubeCoordinate (1 - δ) := by
@@ -833,7 +825,7 @@ private lemma sp_oc_surj (u : ℝ) : ∃ t : ℝ, 0 < t ∧ t < 1 ∧ openCubeCo
     have h1 : 1 / (1 - δ) ≤ 2 := by
       rw [div_le_iff₀ (by linarith : (0 : ℝ) < 1 - δ)]
       linarith
-    rw [sp_oc_eq_sub (1 - δ) (by linarith) (by linarith), h0]
+    rw [openCubeCoordinate_eq_sub (1 - δ) (by linarith) (by linarith), h0]
     have h2 : 1 + |u| ≤ 1 / δ - 1 / (1 - δ) := by linarith only [h1, hone]
     linarith only [h2, le_abs_self u]
   have hcont : ContinuousOn openCubeCoordinate (Icc δ (1 - δ)) := by

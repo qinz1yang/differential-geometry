@@ -40,7 +40,7 @@ theorem sphereCubeVector_norm (x : I^(Fin 2)) : ‖sphereCubeVector x‖ = 1 := 
     ring
   nlinarith [norm_nonneg (sphereCubeVector x)]
 
-private def openCubeCoordinate (t : ℝ) : ℝ := (2 * t - 1) / (t * (1 - t))
+def openCubeCoordinate (t : ℝ) : ℝ := (2 * t - 1) / (t * (1 - t))
 
 private def sphereCubeInteriorParam (p : ℝ × ℝ) : ThreeSpace :=
   WithLp.toLp 2 ![2 * p.1 / (1 + p.1 ^ 2 + p.2 ^ 2), -2 * p.2 / (1 + p.1 ^ 2 + p.2 ^ 2),
@@ -98,7 +98,7 @@ private lemma continuous_sphereCubeInteriorParam : Continuous sphereCubeInterior
       | exact hB.neg.div₀ hD hDne
       | exact hC.div₀ hD hDne
 
-private lemma openCubeCoordinate_eq_sub (t : ℝ) (h0 : t ≠ 0) (h1 : t ≠ 1) :
+lemma openCubeCoordinate_eq_sub (t : ℝ) (h0 : t ≠ 0) (h1 : t ≠ 1) :
     openCubeCoordinate t = 1 / (1 - t) - 1 / t := by
   unfold openCubeCoordinate
   field_simp
