@@ -41,10 +41,6 @@ private theorem ofReal_abs_snd_sub_le
     (standardEuclideanMetric ℝ) p q
   simpa only [riemannianEDistOf_standardEuclideanMetric, edist_dist, Real.dist_eq] using h
 
-private local instance : PreconnectedSpace Neck.Cylinder := by
-  change PreconnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × ℝ)
-  infer_instance
-
 private theorem cylinder_reference_zero_eq_shrinker :
     Neck.cylinderReference.metric 0 = roundThreeCylinderShrinkerMetric := by
   apply SmoothRiemannianMetric.ext_inner
