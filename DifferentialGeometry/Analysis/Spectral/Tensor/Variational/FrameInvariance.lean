@@ -58,16 +58,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private lemma trace_invariance_under_change_of_basis
-    {n : ℕ} (T : Matrix (Fin n) (Fin n) ℝ) (hT : IsUnit T)
-    (G : Matrix (Fin n) (Fin n) ℝ)
-    (B : Matrix (Fin n) (Fin n) ℝ) :
-    let G' := Tᵀ * G * T
-    let B' := Tᵀ * B * T
-    ∑ i : Fin n, ∑ j : Fin n, G'⁻¹ i j * B' i j =
-      ∑ i : Fin n, ∑ j : Fin n, G⁻¹ i j * B i j := by
-  exact Matrix.sum_inv_mul_eq_sum_inv_mul_of_congruent T G B hT
-
 noncomputable def chartTensorCovDerivPointwiseInner
     (g : SmoothRiemannianMetric I M) (α : M) (r s : ℕ)
     (S T : SmoothCcTensor g r s) (b : M) : ℝ :=
