@@ -1688,7 +1688,6 @@ public import DifferentialGeometry.Analysis.Estimates.FirstOrderInterpolation
 public import DifferentialGeometry.Analysis.Estimates.GaussianSeries
 public import DifferentialGeometry.Analysis.Estimates.GeometricTail
 public import DifferentialGeometry.Analysis.Estimates.IteratedApproximationError
-public import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Constants
 public import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Recurrence
 public import DifferentialGeometry.Analysis.Estimates.IteratedCovariant.Sums
 public import DifferentialGeometry.Analysis.Estimates.LocalBoundRescale
