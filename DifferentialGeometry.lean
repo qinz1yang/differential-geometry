@@ -29231,6 +29231,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Core
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreAmbientSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreBoundaryAtlas
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollar
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollar.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarLocalDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreCollarSmooth
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreComponents
