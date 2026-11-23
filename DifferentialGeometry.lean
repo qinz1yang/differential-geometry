@@ -13232,7 +13232,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallScalarVolumeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallTraceAndRicciBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QuarterBallTraceDistanceBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Defect
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Sqrt
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R4FrameSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RSupplyLower
