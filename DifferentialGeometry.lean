@@ -1225,7 +1225,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPot
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.LogSumAtZeros
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.TruncatedGradient
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.PolarDivergence
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Boundary
