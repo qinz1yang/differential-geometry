@@ -52,7 +52,7 @@ theorem hbound_of_slabsUpTo (H : ObservedHistory.{u}) {C : ℝ≥0} {Q : ℝ}
     {y : (H.stageAt t).Carrier}
     (A : BackwardPointTrace H (H.activeStage a) (H.activeStage t) (H.activeStage_mono hat) y) :
     ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
-      H.time (H.activeStage v) < (v : ℝ) → (v : ℝ) < H.horizon →
+      H.time (H.activeStage v) < (v : ℝ) →
       Q < metricScalarAt (H.stageMetric (H.activeStage v) v)
         (A.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)) →
       |derivWithin (fun s => metricScalarAt (H.stageMetric (H.activeStage v) s)
@@ -61,7 +61,7 @@ theorem hbound_of_slabsUpTo (H : ObservedHistory.{u}) {C : ℝ≥0} {Q : ℝ}
         C * metricScalarAt (H.stageMetric (H.activeStage v) v)
           (A.point (H.activeStage v) (H.activeStage_mono hav)
             (H.activeStage_mono hvt)) ^ 2 := by
-  intro v hav hvt htv _ hq
+  intro v hav hvt htv hq
   have hvj : H.activeStage v ≤ j₀.castSucc := hact ▸ H.activeStage_mono hvt
   have hlt : H.activeStage v < Fin.last H.eventCount :=
     lt_of_le_of_lt hvj (Fin.castSucc_lt_last j₀)
@@ -254,8 +254,9 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
       change (Ctime : ℝ) * (H.event i₀).incoming.flow.scalar t z * (t - v') ≤ 1 / 2
       nlinarith only [e1, e2]
     have hgt := BackwardPointTrace.scalar_gt_of_time_local_derivative_control hvtI A hQ
-      (hbound_of_slabsUpTo H i₀ hslab hvtI hact_t A) (by rw [hRz]; exact hB) htime vI le_rfl
-      hvtI
+      (fun v hav hvt htv _hz hq =>
+        hbound_of_slabsUpTo H i₀ hslab hvtI hact_t A v hav hvt htv hq)
+      (by rw [hRz]; exact hB) htime vI le_rfl hvtI
     rw [hRx] at hgt
     exact absurd hgt (not_lt.mpr hA')
   push Not at hB

@@ -99,10 +99,10 @@ theorem hscaleSep_of_hsepX {Hs : ℕ → ObservedHistory.{u}} {pX : ℕ → Cuto
     (i : ∀ n, Fin (Hs n).eventCount)
     (hT₀ : ∀ᶠ n in atTop, T₀X n ≤ (Hs n).time (i n).succ)
     (hwin : ∀ᶠ n in atTop, a n < (Hs n).time (i n).succ) :
-    ∀ QA : ℝ, 0 < QA → ∀ᶠ n in atTop, ∃ (pp : CutoffParameters)
+    ∀ QA : ℝ, ∀ᶠ n in atTop, ∃ (pp : CutoffParameters)
       (Rc : GeometricCutoffRecord (Hs n) (i n) pp),
       (∀ j, Rc.delta j ≤ 1 / 2) ∧ ∀ j, QA * R n < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale := by
-  intro QA _
+  intro QA
   filter_upwards [hsepX (3 * QA), hδ (8646 ^ 2 / 8) (by positivity), hT₀, hwin] with n hs hd hT hw
   refine ⟨pX n, recordsX n (i n) hT, ?_⟩
   have hdn := hd (i n) hT hw
@@ -128,8 +128,8 @@ theorem hscaleSep_ev_of_paramCompat_witness {Hs : ℕ → ObservedHistory.{u}}
     ∀ QA : ℝ, 0 < QA → ∀ᶠ n in atTop, ∃ (pp : CutoffParameters)
       (Rc : GeometricCutoffRecord (Hs n) (i n) pp),
       (∀ j, Rc.delta j ≤ 1 / 2) ∧ ∀ j, QA * R n < (1 - 4323 * Rc.delta j) * (Rc.neck j).scale :=
-  hscaleSep_of_hsepX recordsX
-    (hsepX_of_paramCompat_witness hθ recordsX hpq hpc hTn0 hwin hTn hδ hRlim) hδ i hT₀ hwinI
+  fun QA _ => hscaleSep_of_hsepX recordsX
+    (hsepX_of_paramCompat_witness hθ recordsX hpq hpc hTn0 hwin hTn hδ hRlim) hδ i hT₀ hwinI QA
 
 theorem tnRow_of_sigmaCeil {q : CutoffParameters} {θ : ℝ} (hpc : SurgeryParamCompat q θ)
     {σ Tn R : ℝ} (hσ0 : 0 ≤ σ) (hsT : σ ≤ Tn) (hceil : R ≤ (q.neckRadius σ ^ 2)⁻¹) :

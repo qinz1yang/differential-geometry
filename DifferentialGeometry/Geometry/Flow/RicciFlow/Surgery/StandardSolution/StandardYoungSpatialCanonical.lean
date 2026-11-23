@@ -31,9 +31,9 @@ theorem StandardSolution.youngSpatiallyCanonical_of_bounded_curvature
     {eps Θ : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) (hΘ : Θ < 1)
     (hband : ∀ τ₀ Λ : ℝ, 0 < τ₀ →
       ∃ C : ℝ, 1 ≤ C ∧ StandardSolution.BoundedCurvatureSpatiallyCanonical Θ eps τ₀ Λ C) :
-    ∀ τmin : ℝ, 0 < τmin →
+    ∀ τmin : ℝ,
       ∃ C : ℝ, 1 ≤ C ∧ StandardSolution.YoungSpatiallyCanonical Θ eps C τmin := by
-  intro τmin _
+  intro τmin
   obtain ⟨τ, C₀, hτ, hC₀, hinit⟩ :=
     StandardSolution.exists_initial_spatialCanonicalWitness_with_cap_neck_charts heps hsmall
   obtain ⟨C₁, hC₁, hlate⟩ := hband τ (τmin / τ) hτ
@@ -58,6 +58,6 @@ theorem StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_
       t ∈ Icc 0 Θ →
         ∃ W : Geometry.Neck.SpatialCanonicalWitness (S.val.metric t) eps C C x, W.capTubeHasNeckChart eps :=
   StandardSolution.exists_spatialCanonicalWitness_with_cap_neck_charts_of_young heps hsmall hΘ
-    (StandardSolution.youngSpatiallyCanonical_of_bounded_curvature heps hsmall hΘ hband)
+    (fun τmin _ => StandardSolution.youngSpatiallyCanonical_of_bounded_curvature heps hsmall hΘ hband τmin)
 
 end DifferentialGeometry.RicciFlow
