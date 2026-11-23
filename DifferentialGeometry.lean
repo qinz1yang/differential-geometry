@@ -3168,7 +3168,6 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.AddCircleLift
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.AddCircleUniqueness
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.GlobalGluing
-public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.UniformBijective
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.ClosedInterval
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.OneSidedForwardFlow
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.SeeleyTimeExtension
@@ -3177,7 +3176,6 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExis
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.ChartOverlapUniqueness
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.CompactLocalFlow
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.PicardIntegral
-public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.Selection
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.CutoffExtension
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DeTurckConjugatingFlow
@@ -3212,7 +3210,6 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependen
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.MovingMfderivContinuity
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Parameter
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.VariationalEquation
-public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.Basic
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ChartFactorDerivative
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ConventionBridge
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ChartOperator.ManifoldFlowOrbitODE
@@ -3222,7 +3219,6 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.FlowRealisation.FlatVariationalIdentity
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.FlowRealisation.LocalChart
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.ManifoldFamilyExtension
-public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.ChartGlue
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.EuclideanVariationalODE
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.ForwardIntegralCurveUniqueness
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.VariationalODE.LocalFlowSmoothness
