@@ -36,9 +36,9 @@ theorem tn_gt_two_of_orig (H : RetainedCoreHistory.{u}) {r : ℝ} (hc : 0 < r ^ 
 theorem nrGate_of_rescale {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici 0))
     {c : ℝ} (hc : 0 < c) {Tn R : ℝ} (hTn : 2 ≤ Tn) (hR1 : 1 ≤ R)
     (hR : R ≤ ((q.rescale c hc).neckRadius Tn ^ 2)⁻¹) :
-    ∀ w : ℝ, Tn - 1 ^ 2 / 2 ≤ w → w ≤ Tn →
+    ∀ w : ℝ, Tn - 1 ^ 2 / 2 ≤ w →
       q.neckRadius (4 * (c * w) / 3) / Real.sqrt c ≤ 1 := by
-  intro w hw1 _
+  intro w hw1
   have hpos : 0 < (q.rescale c hc).neckRadius Tn :=
     (q.rescale c hc).neckRadius_pos Tn (by linarith only [hTn])
   have hle1 : (q.rescale c hc).neckRadius Tn ≤ 1 := by
@@ -347,8 +347,8 @@ theorem not_forall_eq_event_time_of_rescaled_stage {P : OrientedThreeStage.{u}} 
     tn_gt_two_of_orig (Ho k) (hc k) (htime k)
   have hnrK : ∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) →
       q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k) ≤ 1 := fun k =>
-    nrGate_of_rescale hanti (hc k) (hTn2K k).le
-      ((le_add_of_nonneg_left (Nat.cast_nonneg k)).trans (hRr k)) (hQρ k)
+    fun w hw1 _ => nrGate_of_rescale hanti (hc k) (hTn2K k).le
+      ((le_add_of_nonneg_left (Nat.cast_nonneg k)).trans (hRr k)) (hQρ k) w hw1
   have hTc : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ) := fun k => by
     have e : c k * (Tn k : ℝ) = Tno k := by
       change r k ^ 2 * ((Tno k : ℝ) / r k ^ 2) = Tno k

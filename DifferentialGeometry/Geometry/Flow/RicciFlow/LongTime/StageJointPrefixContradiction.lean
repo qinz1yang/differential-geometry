@@ -310,8 +310,8 @@ theorem hbd_stage_jointPrefix_gate {P : OrientedThreeStage.{u}} {g : P.Metric}
     tn_gt_two_of_orig (Ho k) (hc k) (htime k)
   have hnrK : ∀ k (w : ℝ), (Tn k : ℝ) - 1 ^ 2 / 2 ≤ w → w ≤ (Tn k : ℝ) →
       q.neckRadius (4 * (c k * w) / 3) / Real.sqrt (c k) ≤ 1 := fun k =>
-    nrGate_of_rescale hanti (hc k) (hTn2K k).le
-      (by linarith only [hRr k, Nat.cast_nonneg (α := ℝ) k]) (hQρ k)
+    fun w hw1 _ => nrGate_of_rescale hanti (hc k) (hTn2K k).le
+      (by linarith only [hRr k, Nat.cast_nonneg (α := ℝ) k]) (hQρ k) w hw1
   have hTc : ∀ k : ℕ, (k : ℝ) + 1 ≤ c k * (Tn k : ℝ) := fun k => by
     have e : c k * (Tn k : ℝ) = Tno k := by
       change r k ^ 2 * ((Tno k : ℝ) / r k ^ 2) = Tno k
