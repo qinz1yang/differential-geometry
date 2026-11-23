@@ -98,16 +98,6 @@ def RegionEquivPiece : Prop :=
       (∀ y, Function.Bijective (FundamentalGroup.map f y)) ∧
         f.comp (G.seamTorusToRight j) = (G.rightPortTorus j).comp (G.matchingMap j)
 
-theorem leftPortTorus_eq (P : SolidTorusPiece G (G.leftPiece j)) :
-    G.leftPortTorus j = P.portMap 0 := by
-  have := P.subsingleton_ownedSide
-  rw [← P.pieceBoundaryTori_boundaryMap 0, leftPortTorus, Subsingleton.elim (P.port 0)]
-
-theorem rightPortTorus_eq (P : SolidTorusPiece G (G.rightPiece j)) :
-    G.rightPortTorus j = P.portMap 0 := by
-  have := P.subsingleton_ownedSide
-  rw [← P.pieceBoundaryTori_boundaryMap 0, rightPortTorus, Subsingleton.elim (P.port 0)]
-
 theorem leftPiece_ne_rightPiece (P : SolidTorusPiece G (G.leftPiece j)) :
     G.leftPiece j ≠ G.rightPiece j := by
   intro h
@@ -254,10 +244,6 @@ private theorem shrink_mem_signedCollarSource (τ : I) {p : Torus × ℝ}
   · constructor <;> nlinarith
   · constructor <;> nlinarith
 
-private theorem symm_mem_signedCollarSource {w : W.Carrier} (hw : w ∈ G.seamCollar j) :
-    (G.seam j).symm w ∈ signedCollarSource :=
-  G.seam_source j ▸ (G.seam j).map_target' hw
-
 def collarShrink (p : I × W.Carrier) : W.Carrier :=
   G.seam j (((G.seam j).symm p.2).1, (1 - (p.1 : ℝ)) * ((G.seam j).symm p.2).2)
 
@@ -271,12 +257,12 @@ theorem continuousOn_collarShrink :
       (((continuous_const.sub (continuous_subtype_val.comp continuous_fst)).continuousOn).mul
         (continuous_snd.comp_continuousOn hs))) fun p hp => ?_
   exact G.mem_seam_source j
-    (shrink_mem_signedCollarSource p.1 (G.symm_mem_signedCollarSource j hp.2))
+    (shrink_mem_signedCollarSource p.1 ((G.seam_source j ▸ (G.seam j).map_target' hp.2)))
 
 theorem collarShrink_mem_seamCollar (τ : I) {w : W.Carrier} (hw : w ∈ G.seamCollar j) :
     G.collarShrink j (τ, w) ∈ G.seamCollar j :=
   (G.seam j).map_source' (G.mem_seam_source j
-    (shrink_mem_signedCollarSource τ (G.symm_mem_signedCollarSource j hw)))
+    (shrink_mem_signedCollarSource τ ((G.seam_source j ▸ (G.seam j).map_target' hw))))
 
 theorem collarShrink_zero {w : W.Carrier} (hw : w ∈ G.seamCollar j) :
     G.collarShrink j (0, w) = w := by
@@ -594,9 +580,13 @@ theorem surjective_seamTorus_of_twoSolidTori (hext : G.externalCount = 0)
     G.regionEquivPiece j hext hc (G.leftPiece_ne_rightPiece j PL)
   refine ⟨DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ f _ hfc torusBase (hf _).1 ?_,
     DifferentialGeometry.Topology.surjective_fundamentalGroup_map_of_comp_eq _ g _ hgc torusBase (hg _).1 ?_⟩
-  · rw [G.leftPortTorus_eq j PL]
+  · rw [show G.leftPortTorus j = PL.portMap 0 from by
+    have := PL.subsingleton_ownedSide
+    rw [← PL.pieceBoundaryTori_boundaryMap 0, leftPortTorus, Subsingleton.elim (PL.port 0)]]
     exact PL.surjective_map_portMap torusBase
-  · rw [G.rightPortTorus_eq j PR]
+  · rw [show G.rightPortTorus j = PR.portMap 0 from by
+    have := PR.subsingleton_ownedSide
+    rw [← PR.pieceBoundaryTori_boundaryMap 0, rightPortTorus, Subsingleton.elim (PR.port 0)]]
     exact DifferentialGeometry.Topology.surjective_fundamentalGroup_map_comp _ _ _
       (PiecewiseLinear.surjective_fundamentalGroup_map_homeomorph _ torusBase) (PR.surjective_map_portMap _)
 
