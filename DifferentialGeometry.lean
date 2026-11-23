@@ -24837,6 +24837,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.OutermostCircleCross
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusEnds
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusReversal
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLAnnulusTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationInwardPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLApproximationOfOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcChainUnion
