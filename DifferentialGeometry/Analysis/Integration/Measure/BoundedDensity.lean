@@ -47,13 +47,6 @@ theorem withDensity_ofReal_le_const_smul_restrict {k : α → ℝ} {s : Set α}
 
 variable {F : Type*} [NormedAddCommGroup F]
 
-theorem integrable_withDensity_ofReal_of_support_subset {k : α → ℝ} {s : Set α}
-    {f : α → F} {C : ℝ} (hs : MeasurableSet s) (hks : Function.support k ⊆ s)
-    (hkC : ∀ x ∈ s, k x ≤ C) (hf : IntegrableOn f s μ) :
-    Integrable f (μ.withDensity (fun x => ENNReal.ofReal (k x))) :=
-  (hf.smul_measure ENNReal.ofReal_ne_top).mono_measure
-    (withDensity_ofReal_le_const_smul_restrict hs hks hkC)
-
 theorem integral_withDensity_ofReal_le_const_mul_setIntegral {k h : α → ℝ} {s : Set α}
     {C : ℝ} (hk : Measurable k) (hk_nonneg : ∀ x, 0 ≤ k x)
     (hs : MeasurableSet s) (hks : Function.support k ⊆ s)
@@ -73,7 +66,8 @@ theorem integral_withDensity_ofReal_le_const_mul_setIntegral {k h : α → ℝ} 
   rw [← setIntegral_eq_integral_of_forall_compl_eq_zero hzero,
     ← integral_const_mul]
   have hkh : IntegrableOn (fun x => k x * h x) s μ := by
-    have hint := integrable_withDensity_ofReal_of_support_subset hs hks hkC hh
+    have hint := (hh.smul_measure ENNReal.ofReal_ne_top).mono_measure
+      (withDensity_ofReal_le_const_smul_restrict hs hks hkC)
     have hprod := (integrable_withDensity_iff_integrable_smul' hk.ennreal_ofReal
       (Filter.Eventually.of_forall fun _ => ENNReal.ofReal_lt_top)).mp hint
     simp only [ENNReal.toReal_ofReal (hk_nonneg _), smul_eq_mul] at hprod
