@@ -670,18 +670,6 @@ theorem nonempty_plCrossSeamReading_seamWitnessCell :
     Nonempty (PLCrossSeamReading (⇑spliceEmbedding) seamWitnessCell) :=
   ⟨seamWitnessReading⟩
 
-theorem seamWitnessReading_sourcePos_nonempty : seamWitnessReading.sourcePos.Nonempty :=
-  seamWitnessReading.sourcePos_nonempty
-
-theorem seamWitnessReading_sourceNeg_nonempty : seamWitnessReading.sourceNeg.Nonempty :=
-  seamWitnessReading.sourceNeg_nonempty
-
-theorem seamWitnessReading_face_nonempty : seamWitnessReading.face.Nonempty :=
-  seamWitnessReading.face_nonempty
-
-theorem seamWitnessReading_tubeSource_ssubset :
-    seamWitnessReading.tubeSource ⊂ seamWitnessCell.domain :=
-  seamWitnessReading.source_ssubset_domain
 
 theorem seamWitnessPoint_pos_mem :
     seamWitnessPlane ((3 / 2 : ℝ), (0 : ℝ)) ∈ seamWitnessReading.sourcePos :=
@@ -732,9 +720,5 @@ theorem seamWitnessCell_notInjOn :
   have h' : ((3 / 2 : ℝ), (0 : ℝ)) = ((7 / 2 : ℝ), (0 : ℝ)) := seamWitnessPlane.injective h
   exact absurd (congrArg Prod.fst h') (by norm_num)
 
-theorem doublePointSet_resolvedCell_seamWitness
-    (C : PLSeamTubeChart (EuclideanSpace ℝ (Fin 3)) ⇑spliceEmbedding) :
-    doublePointSet (seamWitnessReading.resolvedCell C) seamWitnessReading.tubeSource = ∅ :=
-  seamWitnessReading.doublePointSet_resolvedCell C
 
 end DifferentialGeometry.Topology.PiecewiseLinear

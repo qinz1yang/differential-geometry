@@ -670,8 +670,5 @@ theorem image_spliceFigure_ne_image_crossingFigure :
     ⟨Or.inl ⟨by simp only [mem_spliceSquare]; norm_num, rfl⟩,
       Set.mem_Icc.mpr ⟨le_rfl, by norm_num1⟩⟩, rfl⟩
 
-theorem image_closedSeamResolve_nonempty :
-    (closedSeamResolve '' closedSeamSource).Nonempty :=
-  closedSeamSource_nonempty.image closedSeamResolve
 
 end DifferentialGeometry.Topology.PiecewiseLinear
