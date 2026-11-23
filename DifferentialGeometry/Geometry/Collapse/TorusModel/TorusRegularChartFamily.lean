@@ -154,12 +154,6 @@ def torusRegularChartFamilyWithZeroSublevelTypes (Kf : ℕ) (δ εr Λz : ℝ)
       (R.torus_numbers hT hlc).2.2.1 (by decide) p)
   zero_sublevel_types := fun c hc => absurd hc (notMem_empty c)
 
-theorem torusRegularChartFamilyWithZeroSublevelTypes_to_local_chart_family {Kf : ℕ} {δ εr Λz : ℝ}
-    (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorus R) 3) :
-    (torusRegularChartFamilyWithZeroSublevelTypes R hT hlc Kf δ εr Λz oM).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections =
-      torusRegularChartFamily R hT hlc Kf δ εr Λz :=
-  rfl
-
 def torRegOrigin : torRegTorus R :=
   DifferentialGeometry.FlatTorus.torPi (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos) (FlatTorus.torNode 1 0 0)
 

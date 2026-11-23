@@ -237,10 +237,6 @@ variable {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
   {β : ℕ → ℝ} {Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN : ℝ}
   {P : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN)}
 
-theorem ratio_le (h : BoundaryCollarCompletionResidual W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε γc
-    βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN P) : δn ≤ βd ^ 2 / 1000 :=
-  h.1
-
 theorem alternative (h : BoundaryCollarCompletionResidual W g K A δn idx Λ w β Δ σs σc μ b s b' s' ε
     γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN P) :
     (∃ (i j : Fin P.cusp.count), i ≠ j ∧

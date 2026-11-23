@@ -33,11 +33,4 @@ def _root_.DifferentialGeometry.Geometry.Boundary.ClosedModel.cusp {W : CompactC
     (M : Boundary.ClosedModel W g) : CuspCores W (BoundaryTori.empty W) :=
   CuspCores.ofBoundaryEmpty M.boundary_empty
 
-theorem closedMember_cusp {W : CompactCarrier.{u}}
-    (g : SmoothRiemannianMetric W.model W.Carrier) (h : Boundary.ClosedMemberFacts W) :
-    Nonempty (CuspCores W (BoundaryTori.empty W)) ∧
-      ∀ M : Boundary.ClosedModel W g,
-        M.cusp.ports = (CuspCores.ofBoundaryEmpty h.boundary_empty).ports :=
-  ⟨⟨CuspCores.ofBoundaryEmpty h.boundary_empty⟩, fun _ => rfl⟩
-
 end DifferentialGeometry.Geometry.Collapse

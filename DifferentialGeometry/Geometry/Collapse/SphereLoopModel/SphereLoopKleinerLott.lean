@@ -35,9 +35,6 @@ local notation "gS2" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 theorem sphereMetricSpace_dist_eq_sphereDist (s s' : S2) :
     @dist S2 sphereMetricSpace.toDist s s' = sphereDist s s' := rfl
 
-theorem sphereMetricSpaceRescale_dist_eq_inv_mul_sphereDist {R : ℝ} (hR : 0 < R) (s s' : S2) :
-    @dist S2 (sphereMetricSpaceRescale hR).toDist s s' = R⁻¹ * sphereDist s s' := rfl
-
 theorem exists_sphereDiam : ∃ D : ℝ, 0 ≤ D ∧ ∀ a b : S2, sphereDist a b ≤ D := by
   let mS : MetricSpace S2 := sphereMetricSpace
   let mP : PseudoMetricSpace S2 := mS.toPseudoMetricSpace

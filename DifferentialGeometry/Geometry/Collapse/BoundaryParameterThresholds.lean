@@ -194,8 +194,6 @@ def ϑmin (E : BoundaryEarlyOver Θ) : ℝ := min (E.ϑ 0) (min (E.ϑ 1) (E.ϑ 2
 theorem ϑmin_pos (E : BoundaryEarlyOver Θ) : 0 < E.ϑmin :=
   lt_min (E.ϑ_pos 0) (lt_min (E.ϑ_pos 1) (E.ϑ_pos 2))
 
-theorem δ'_pos (E : BoundaryEarlyOver Θ) : 0 < E.δ' := Θ.DP_pos _
-
 theorem εr_pos (E : BoundaryEarlyOver Θ) : 0 < E.εr := Θ.epsilonRUpperBound_pos _
 
 theorem εr_lt_cap (E : BoundaryEarlyOver Θ) : E.εr < E.cap := Θ.epsilonRUpperBound_lt_cap _ E.cap_pos
