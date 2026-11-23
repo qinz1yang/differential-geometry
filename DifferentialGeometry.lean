@@ -11978,7 +11978,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowTra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowTransfer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CappedTowerCollar
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDifferentialInequality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
@@ -13869,7 +13868,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceAnalyti
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBallRicci
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceCapAvoidance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceDerivativeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceLeftWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRegionBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRegionBarrierTower
