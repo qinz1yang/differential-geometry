@@ -1132,7 +1132,8 @@ theorem exists_second_order_solution_with_all_order_spectral_jet_control_of_comp
       tensorHsCongr_refl]
     exact h1.trans h2
   have hstateU : ∀ t ∈ Set.Icc (0 : ℝ) T, ‖timeH1.toFun ucs.lowRegularity t‖ ≤ Rcap :=
-    ucs.lowRegularity.norm_le_of_ae_le hT
+    MeasureTheory.ContinuousOn.norm_le_of_ae_le_Icc hT.ne
+      ucs.lowRegularity.continuousOn_toFun
       (by filter_upwards [hballU] with t ht using ht.trans hRcapLe)
   have hδlt : δ < 1 := lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)
   have hfid0 := hforceId

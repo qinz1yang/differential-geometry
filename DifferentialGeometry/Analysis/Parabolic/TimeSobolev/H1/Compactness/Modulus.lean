@@ -83,13 +83,6 @@ theorem state_le_of_sqrt_floor (u : timeH1 X T) (hinit : u.initial = 0) {B : ℝ
         mul_le_mul_of_nonneg_right (Real.sqrt_le_sqrt ht.2) (norm_nonneg _)
     _ ≤ B := hfloor
 
-omit [CompleteSpace X] in
-theorem norm_le_of_ae_le (u : timeH1 X T) (hT : 0 < T) {R : ℝ}
-    (hae : ∀ᵐ t ∂timeMeasure T, ‖u.toFun t‖ ≤ R) :
-    ∀ t ∈ Set.Icc (0 : ℝ) T, ‖u.toFun t‖ ≤ R := by
-  exact MeasureTheory.ContinuousOn.norm_le_of_ae_le_Icc hT.ne
-    u.continuousOn_toFun hae
-
 end timeH1
 
 end TimeSobolev
