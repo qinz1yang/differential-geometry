@@ -21,16 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem rm_sq_eq_of_open_heq {P : OrientedThreeStage.{u}}
-    {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
-    (gU : SmoothRiemannianMetric ThreeModel U) (gV : SmoothRiemannianMetric ThreeModel V)
-    (hg : HEq gU gV) (xU : U) (xV : V) (hx : HEq xU xV) :
-    normSq0S gU xU 4 (metricRm04At gU xU) = normSq0S gV xV 4 (metricRm04At gV xV) := by
-  subst hUV
-  obtain rfl := eq_of_heq hg
-  obtain rfl := eq_of_heq hx
-  rfl
-
 theorem trace_transfer_point {Hh : ObservedHistory.{u}} {f l f' l' : Fin (Hh.eventCount + 1)}
     (hf : f = f') (hl : l = l') {hle : f ≤ l} {hle' : f' ≤ l'} {x : (Hh.stage l).Carrier}
     {x' : (Hh.stage l').Carrier} (hx : HEq x x') (A : BackwardPointTrace Hh f l hle x)

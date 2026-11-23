@@ -492,46 +492,6 @@ theorem bandCoord_eq_iff {p : BandPiece B} {b : Bool} :
   · simp only [↓reduceIte, bandEndRadius]
     rw [div_eq_one_iff_eq B.sub_ne, sub_left_inj]
 
-private theorem bandEnd_coord_const {X : Type} [TopologicalSpace X]
-    (f : X → ℝ) (hf : Continuous f) {s : Set X} (hs : IsPreconnected s)
-    (hvalues : ∀ x ∈ s, f x = 0 ∨ f x = 1) {x y : X} (hx : x ∈ s) (hy : y ∈ s) :
-    f x = f y := by
-  have hzero : (0 : ℝ) < 1 / 2 := by norm_num
-  have hone : (1 / 2 : ℝ) < 1 := by norm_num
-  have hcover : s ⊆ {z | f z < 1 / 2} ∪ {z | 1 / 2 < f z} := by
-    intro z hz
-    rcases hvalues z hz with h | h
-    · left
-      change f z < 1 / 2
-      rw [h]
-      exact hzero
-    · right
-      change 1 / 2 < f z
-      rw [h]
-      exact hone
-  have hdis : Disjoint {z : X | f z < 1 / 2} {z | 1 / 2 < f z} := by
-    apply Set.disjoint_left.mpr
-    intro z hz hw
-    exact lt_asymm (show f z < 1 / 2 from hz) (show 1 / 2 < f z from hw)
-  rcases hs.subset_or_subset (isOpen_lt hf continuous_const)
-    (isOpen_lt continuous_const hf) hdis hcover with hl | hr
-  · have hconstant : ∀ z ∈ s, f z = 0 := by
-      intro z hz
-      rcases hvalues z hz with h | h
-      · exact h
-      · have hzlt : f z < 1 / 2 := hl hz
-        rw [h] at hzlt
-        exact False.elim (lt_asymm hone hzlt)
-    exact (hconstant x hx).trans (hconstant y hy).symm
-  · have hconstant : ∀ z ∈ s, f z = 1 := by
-      intro z hz
-      rcases hvalues z hz with h | h
-      · have hzlt : 1 / 2 < f z := hr hz
-        rw [h] at hzlt
-        exact False.elim (lt_asymm hzero hzlt)
-      · exact h
-    exact (hconstant x hx).trans (hconstant y hy).symm
-
 theorem bandEnd_component (b : Bool) :
     connectedComponentIn ((𝓡∂ 3).boundary (BandPiece B)) (bandEndPoint B b) =
       range (bandEnd B b) := by

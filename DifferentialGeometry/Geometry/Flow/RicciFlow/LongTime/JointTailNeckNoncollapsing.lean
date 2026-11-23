@@ -51,13 +51,6 @@ private local instance stageSigmaCompact (H : ObservedHistory.{u}) (k : Fin (H.e
 attribute [local instance] OrientedThreeStage.topology OrientedThreeStage.charts
   OrientedThreeStage.smooth OrientedThreeStage.hausdorff OrientedThreeStage.compact
 
-private theorem transport_of_heq {ι : Sort _} {X : ι → Sort _}
-    (P : ∀ i, X i → Prop) {i j : ι} {x : X i} {y : X j}
-    (hij : i = j) (hxy : HEq x y) (hx : P i x) : P j y := by
-  cases hij
-  cases hxy
-  exact hx
-
 theorem j10ResE3_of_seq {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {yK : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier}

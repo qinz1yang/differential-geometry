@@ -117,17 +117,6 @@ variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
   (α : M) (P₀ : TensorCompIdx (E := E) r s)
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartComponentFun_memLp :
-    MemLp (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀) 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
-  unfold eigenvectorChartComponentFun
-  exact tensorL2ChartComponent_memLp_weighted (I := I) (M := M) g r s
-    (tensorResolventEigenbasisVec (I := I) (M := M)
-      (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
-    α P₀
-
-omit [CompleteSpace E] in
 private lemma eigenvectorChartCrossLeftContraction_summand_memLp
     (P Q : TensorCompIdx (E := E) r (s + 1)) :
     MemLp
@@ -159,18 +148,6 @@ private lemma eigenvectorChartCrossLeftContraction_summand_memLp
     (crossLeftLimitComponent_memLp_weighted (I := I) (M := M)
       g r s i α P)
     h_aezero
-
-omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossLeftContraction_memLp :
-    MemLp (eigenvectorChartCrossLeftContraction (I := I) (M := M) g r s i α P₀) 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
-  classical
-  unfold eigenvectorChartCrossLeftContraction
-  exact memLp_finsetSum _
-    (fun P _ => memLp_finsetSum _
-      (fun Q _ => eigenvectorChartCrossLeftContraction_summand_memLp (I := I) (M := M)
-        g r s i α P₀ P Q))
 
 omit [CompleteSpace E] in
 private lemma eigenvectorChartCrossRightContraction_summand_memLp
@@ -206,18 +183,6 @@ private lemma eigenvectorChartCrossRightContraction_summand_memLp
     h_aezero
 
 omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossRightContraction_memLp :
-    MemLp (eigenvectorChartCrossRightContraction (I := I) (M := M) g r s i α P₀) 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
-  classical
-  unfold eigenvectorChartCrossRightContraction
-  exact memLp_finsetSum _
-    (fun P _ => memLp_finsetSum _
-      (fun Q _ => eigenvectorChartCrossRightContraction_summand_memLp (I := I) (M := M)
-        g r s i α P₀ P Q))
-
-omit [CompleteSpace E] in
 private lemma weightedGradCoeffDivLimit_sum_memLp :
     MemLp
       (fun y => ∑ l : Fin (Module.finrank ℝ E),
@@ -242,39 +207,6 @@ private lemma weightedGradCoeffDivLimit_sum_ae_zero_off_chartPouKernel :
     Finset.sum_eq_zero (fun l _ =>
       weightedGradCoeffDivLimit_eq_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ l hy))
-
-omit [CompleteSpace E] in
-private lemma eigenvectorChartWeightedDivergence_memLp :
-    MemLp (eigenvectorChartWeightedDivergence (I := I) (M := M) g r s i α P₀) 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
-  unfold eigenvectorChartWeightedDivergence
-  exact memLp_weighted_contDiffOn_mul (I := I) (M := M) g α
-    (one_div_densityOnEuclid_contDiffOn (I := I) (M := M) g α)
-    (chartPouKernel_isCompact (I := I) (M := M) α)
-    (chartPouKernel_measurableSet (I := I) (M := M) α)
-    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-    (weightedGradCoeffDivLimit_sum_memLp (I := I) (M := M)
-      g r s i α P₀)
-    (weightedGradCoeffDivLimit_sum_ae_zero_off_chartPouKernel
-      (I := I) (M := M) g r s i α P₀)
-
-omit [CompleteSpace E] in
-private lemma eigenvectorChartCrossRightDivergence_memLp :
-    MemLp (eigenvectorChartCrossRightDivergence (I := I) (M := M) g r s i α P₀) 2
-      ((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) := by
-  unfold eigenvectorChartCrossRightDivergence
-  exact memLp_weighted_contDiffOn_mul (I := I) (M := M) g α
-    (one_div_densityOnEuclid_contDiffOn (I := I) (M := M) g α)
-    (chartPouKernel_isCompact (I := I) (M := M) α)
-    (chartPouKernel_measurableSet (I := I) (M := M) α)
-    (chartPouKernel_subset_chartTargetEuclid (I := I) (M := M) α)
-    (crossRightGradCoeffDivLimit_memLp_weighted (I := I) (M := M)
-      g r s i α P₀)
-    (Filter.Eventually.of_forall (fun y hy =>
-      crossRightGradCoeffDivLimit_eq_zero_off_chartPouKernel
-        (I := I) (M := M) g r s i α P₀ hy))
 
 end TermMemLp
 
