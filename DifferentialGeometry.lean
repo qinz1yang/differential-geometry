@@ -12576,7 +12576,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Derivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DerivativeBoundRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DextDriver
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiagonalSupplyTruncation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DisjointCapPush
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DisjointFamilySelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DiskConfinement
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
@@ -13723,7 +13722,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContr
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SharpEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiInitial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShiScale
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShortCollarCurve
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShortWindowScalarControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleModel
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleModelExplicit
@@ -13890,7 +13888,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SuppliesOfAs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryCrossingPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryFromObservations
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryGuardWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryNoShortcutBuffer
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryNoShortcutDisjoint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryParamCompat.Defs
