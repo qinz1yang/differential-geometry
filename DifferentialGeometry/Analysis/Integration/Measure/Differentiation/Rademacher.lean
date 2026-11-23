@@ -25,14 +25,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem local_diff_ae
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ F]
-    {f : E → F} {s : Set E} (hf : LocallyLipschitzOn s f) :
-    ∀ᵐ x ∂(modelHaar (E := E)),
-      x ∈ s → DifferentiableWithinAt ℝ f s x :=
-  LocallyLipschitzOn.ae_differentiableWithinAt_of_mem hf
-
 theorem chart_nondiff_null
     [T2Space M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M) (f : M → ℝ) (x₀ : M) (C : ℝ≥0)
@@ -74,7 +66,7 @@ theorem chart_local_null
     (f ∘ (extChartAt I x₀).symm) (Set.range I) y}
   have hN : modelHaar (E := E) (N ∩ (extChartAt I x₀).target) = 0 := by
     rw [measure_eq_zero_iff_ae_notMem]
-    filter_upwards [local_diff_ae hf] with y hy
+    filter_upwards [LocallyLipschitzOn.ae_differentiableWithinAt_of_mem hf] with y hy
     intro hyN
     exact hyN.1 ((hy hyN.2).congr_nhds
       (nhdsWithin_extChartAt_target_eq_of_mem hyN.2))

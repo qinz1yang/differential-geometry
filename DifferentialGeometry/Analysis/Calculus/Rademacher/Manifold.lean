@@ -48,7 +48,7 @@ theorem ae_mdifferentiableAt_of_locallyLipschitzOn_charts
   intro α
   apply DifferentialGeometry.Geometry.Measure.chartLocalMeasure_null_of_chart_image_null
   rw [measure_eq_zero_iff_ae_notMem]
-  filter_upwards [local_diff_ae (hf α)] with y hy
+  filter_upwards [LocallyLipschitzOn.ae_differentiableWithinAt_of_mem (hf α)] with y hy
   rintro ⟨x, ⟨⟨hxU, hx⟩, hxs⟩, rfl⟩
   have hxt : extChartAt I α x ∈ (extChartAt I α).target :=
     (extChartAt I α).map_source (by simpa only [extChartAt_source] using hxs)
