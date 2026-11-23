@@ -3049,7 +3049,6 @@ public import DifferentialGeometry.Analysis.Order.ENNRealTruncatedSup
 public import DifferentialGeometry.Analysis.Order.ENatSummation
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
 public import DifferentialGeometry.Analysis.Order.EventualBound
-public import DifferentialGeometry.Analysis.Order.Existence
 public import DifferentialGeometry.Analysis.Order.FiniteBounds
 public import DifferentialGeometry.Analysis.Order.FiniteDescent
 public import DifferentialGeometry.Analysis.Order.FinitePositive
@@ -3065,7 +3064,6 @@ public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Analysis.Order.SSup
 public import DifferentialGeometry.Analysis.Order.SmallConstants
 public import DifferentialGeometry.Analysis.Order.SmallParameter
-public import DifferentialGeometry.Analysis.Order.StableLevel
 public import DifferentialGeometry.Analysis.Order.WellFounded
 public import DifferentialGeometry.Analysis.Order.WithTop
 public import DifferentialGeometry.Analysis.Order.WithTopENat
