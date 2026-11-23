@@ -101,19 +101,9 @@ private def puncturedOf (v : ThreeSpace) (hv : ‖v‖ ≤ 1) (hv0 : v ≠ 0) :
     PuncturedClosedCell :=
   ⟨⟨v, hv⟩, hv0⟩
 
-private theorem coe_puncturedOf (v : ThreeSpace) (hv : ‖v‖ ≤ 1) (hv0 : v ≠ 0) :
-    ((puncturedOf v hv hv0).1 : ThreeSpace) = v := rfl
-
 def collarPolarCoordinates (x : PuncturedClosedCell) : Sphere 2 × Icc (0 : ℝ) 1 :=
   (puncturedSpherePoint x,
     ⟨‖(x.1 : ThreeSpace)‖, Set.mem_Icc.mpr ⟨norm_nonneg _, x.1.2⟩⟩)
-
-private theorem coe_puncturedSpherePoint (x : PuncturedClosedCell) :
-    ((puncturedSpherePoint x : Sphere 2) : ThreeSpace) =
-      (‖(x.1 : ThreeSpace)‖)⁻¹ • (x.1 : ThreeSpace) := rfl
-
-private theorem coe_collarPolarCoordinates_snd (x : PuncturedClosedCell) :
-    ((collarPolarCoordinates x).2 : ℝ) = ‖(x.1 : ThreeSpace)‖ := rfl
 
 def collarFilling (x : PuncturedClosedCell) : TubeDomain :=
   (puncturedSpherePoint x, puncturedHeight x)
@@ -415,13 +405,6 @@ private def rayPoint (u : ThreeSpace) (hu : ‖u‖ = 1) (n : ℕ) :
     rw [norm_smul, Real.norm_of_nonneg (rayParam n).2.1, hu, mul_one]
     exact (rayParam n).2.2⟩
 
-private theorem norm_rayPoint (u : ThreeSpace) (hu : ‖u‖ = 1) (n : ℕ) :
-    ‖((rayPoint u hu n : DifferentialGeometry.Topology.ClosedCell 3) : ThreeSpace)‖ =
-      (rayParam n : ℝ) := by
-  rw [show ((rayPoint u hu n : DifferentialGeometry.Topology.ClosedCell 3) : ThreeSpace) =
-      (rayParam n : ℝ) • u from rfl,
-    norm_smul, Real.norm_of_nonneg (rayParam n).2.1, hu, mul_one]
-
 private def rayPunctured (u : ThreeSpace) (hu : ‖u‖ = 1) (n : ℕ) : PuncturedClosedCell :=
   puncturedOf ((rayParam n : ℝ) • u)
     (by
@@ -430,27 +413,6 @@ private def rayPunctured (u : ThreeSpace) (hu : ‖u‖ = 1) (n : ℕ) : Punctur
     (by
       rw [← norm_ne_zero_iff, norm_smul, Real.norm_of_nonneg (rayParam n).2.1, hu, mul_one]
       exact (rayParam_pos n).ne')
-
-private theorem tendsto_rayPoint (u : ThreeSpace) (hu : ‖u‖ = 1) :
-    Tendsto (rayPoint u hu) atTop (𝓝 (DifferentialGeometry.Topology.closedCellCenter 3)) := by
-  rw [tendsto_subtype_rng]
-  have h : Tendsto (fun n : ℕ => (rayParam n : ℝ)) atTop (𝓝 0) :=
-    (tendsto_subtype_rng (f := rayParam)).mp tendsto_rayParam
-  rw [show (DifferentialGeometry.Topology.closedCellCenter 3 : ThreeSpace) = 0 from rfl]
-  simpa [rayPoint] using h.smul_const u
-
-private theorem collarFilling_rayPunctured (u : ThreeSpace) (hu : ‖u‖ = 1) (n : ℕ) :
-    collarFilling (rayPunctured u hu n) =
-      (collarSpherePoint u hu, collarHeight (rayParam n)) := by
-  have hnorm : ‖(rayParam n : ℝ) • u‖ = (rayParam n : ℝ) := by
-    rw [norm_smul, Real.norm_of_nonneg (rayParam n).2.1, hu, mul_one]
-  have hcoe : ((rayPunctured u hu n).1 : ThreeSpace) = (rayParam n : ℝ) • u := rfl
-  refine Prod.ext ?_ ?_
-  · refine Subtype.ext ?_
-    rw [collarFilling_fst, hcoe, hnorm, smul_smul, inv_mul_cancel₀ (rayParam_pos n).ne', one_smul]
-    rfl
-  · refine Subtype.ext ?_
-    rw [collarFilling_snd, hcoe, hnorm, collarHeight]
 
 theorem not_continuous_extension_collarFilling
     (F : DifferentialGeometry.Topology.ClosedCell 3 → TubeDomain) (hF : Continuous F)

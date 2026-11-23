@@ -67,24 +67,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.SpatialCanonicalWitness.scalar
   rw [(DifferentialGeometry.Geometry.Neck.SpatialCanonicalAlternative.eq_connectedComponent_of_isWholeComponent W.alternative) h]
   exact mem_connectedComponent_of_riemannianEDistOf_lt_top g hz
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.sum_range_succ_inv_sqrt_pow (C2 : ℝ) (n : ℕ) :
-    ∑ k ∈ Finset.range (n + 1), (Real.sqrt C2 ^ k)⁻¹ =
-      (Real.sqrt C2)⁻¹ * ∑ k ∈ Finset.range n, (Real.sqrt C2 ^ k)⁻¹ + 1 := by
-  rw [Finset.sum_range_succ', Finset.mul_sum]
-  simp only [pow_succ, mul_inv, pow_zero, inv_one]
-  congr 1
-  exact Finset.sum_congr rfl fun k _ => mul_comm _ _
-
-private theorem _root_.DifferentialGeometry.Geometry.Neck.one_le_sum_range_inv_sqrt_pow (C2 : ℝ) {n : ℕ} (hn : 0 < n) :
-    1 ≤ ∑ k ∈ Finset.range n, (Real.sqrt C2 ^ k)⁻¹ := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_lt hn
-  rw [zero_add, sum_range_succ_inv_sqrt_pow]
-  have : 0 ≤ (Real.sqrt C2)⁻¹ * ∑ k ∈ Finset.range m, (Real.sqrt C2 ^ k)⁻¹ :=
-    mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg _))
-      (Finset.sum_nonneg fun k _ => inv_nonneg.mpr (pow_nonneg (Real.sqrt_nonneg _) k))
-  linarith
-
-
 theorem _root_.DifferentialGeometry.Geometry.Neck.scalar_bounds_of_riemannianEDistOf_lt_of_spatialCanonicalWitness {q : ℝ} (hq : 0 ≤ q)
     (hC2 : 1 ≤ C2)
     (hW : ∀ x : M, q < metricScalarAt g x → Nonempty (SpatialCanonicalWitness g eps C1 C2 x)) :

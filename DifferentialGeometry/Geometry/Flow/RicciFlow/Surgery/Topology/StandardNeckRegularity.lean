@@ -48,9 +48,6 @@ private theorem contMDiff_neckHeight :
   exact hg.comp_contMDiff ((contMDiff_subtypeVal_Icc (x := (-2 : ℝ)) (y := 2)).comp
     contMDiff_snd) (fun z => z.2.2)
 
-private theorem snocR_three (f : Fin 3 → ℝ) (a : ℝ) : snocR f a (3 : Fin 4) = a := by
-  rw [show (3 : Fin 4) = Fin.last 3 from rfl, snocR_last]
-
 private theorem contMDiff_neckCoord_last :
     ContMDiff ((𝓡 2).prod (𝓡∂ 1)) 𝓘(ℝ, ℝ) ∞
       (fun z : TubeDomain => (z.2 : ℝ) / 4) :=
