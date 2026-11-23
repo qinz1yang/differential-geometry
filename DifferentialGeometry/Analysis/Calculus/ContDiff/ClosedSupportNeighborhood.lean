@@ -99,18 +99,12 @@ section Factored
 variable {H Q : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup Q] [NormedSpace ℝ Q]
 
-theorem isOpenMap_of_rightInverse_continuousLinearMap (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
-    (hπι : ∀ q, π (ι q) = q) : IsOpenMap π :=
-  IsOpenMap.of_sections fun x =>
-    ⟨fun q => x + ι (q - π x), (by fun_prop : Continuous fun q => x + ι (q - π x)).continuousAt,
-      by simp, fun q => by simp [hπι]⟩
-
 theorem preimage_relative_tsupport_eq (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
     (hπι : ∀ q, π (ι q) = q) (χ : Q → ℝ) (OQ : Set Q) :
     closure (support (χ ∘ π) ∩ π ⁻¹' OQ) ∩ π ⁻¹' OQ =
       π ⁻¹' (closure (support χ ∩ OQ) ∩ OQ) := by
   rw [support_comp_eq_preimage, ← preimage_inter,
-    ← (isOpenMap_of_rightInverse_continuousLinearMap π ι hπι).preimage_closure_eq_closure_preimage
+    ← (show IsOpenMap π from IsOpenMap.of_sections fun x => ⟨fun q => x + ι (q - π x), (by fun_prop : Continuous fun q => x + ι (q - π x)).continuousAt, by simp, fun q => by simp [hπι]⟩).preimage_closure_eq_closure_preimage
       π.continuous, preimage_inter]
 
 theorem exists_preimage_isOpen_relative_tsupport_subset (π : H →L[ℝ] Q) (ι : Q →L[ℝ] H)
