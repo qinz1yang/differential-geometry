@@ -8,7 +8,6 @@ module
 public import DifferentialGeometry.Topology.LocalDegree.ChartParityTransport
 public import DifferentialGeometry.Topology.Manifold.EmbeddingLocalHomeomorph
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnBoundary
 
 @[expose] public section
 
