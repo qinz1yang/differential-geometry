@@ -19433,6 +19433,7 @@ public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCoverScalin
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelCurvatureRank
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.ModelQuotient
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models
+public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Models.Defs
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.MunteanuWangCompactness
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.NoncompactShrinkerCylinderReduction
 public import DifferentialGeometry.Geometry.Metric.RicciSoliton.Normalized
