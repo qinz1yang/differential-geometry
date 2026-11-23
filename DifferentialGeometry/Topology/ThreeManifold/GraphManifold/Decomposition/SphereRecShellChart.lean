@@ -4,7 +4,10 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.Endo
 public import DifferentialGeometry.Topology.Manifold.OpenImmersionPartialDiffeomorph
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
-public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCellRecognition
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+public import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.ClosedCellBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecLift
 public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

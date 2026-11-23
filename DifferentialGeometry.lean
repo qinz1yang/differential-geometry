@@ -28259,7 +28259,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.Cliffor
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordHeightRegularity
-public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCellRecognition
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.ClosedCellBall
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BallDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BoundaryFrameReduction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedBoundaryOrientation
@@ -28353,7 +28353,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTr
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphereSurgery
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.ThreeBallInterior
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemCoreRetraction
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.TubeSystemDeformationRetract
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.WorldBridges

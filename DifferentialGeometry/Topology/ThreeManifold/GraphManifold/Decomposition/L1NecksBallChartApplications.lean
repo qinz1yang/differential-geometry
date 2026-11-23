@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
-public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCellRecognition
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+public import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.ClosedCellBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksFlip
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NecksSlices
 public import DifferentialGeometry.Topology.Separation.FiniteCompact

@@ -6,7 +6,10 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedPieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutBallRelocationApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellChart
-public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.TwoCellRecognition
+public import DifferentialGeometry.Topology.Manifold.OpenTarget
+public import DifferentialGeometry.Topology.ThreeManifold.TwoBallCover
+public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.ClosedCellBall
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereRecSides
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
