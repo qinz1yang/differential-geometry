@@ -129,7 +129,7 @@ theorem exists_ordered_ricci_frame_upper_bound_reaction
           x (basis 0) (basis 0) := by
   have hsymm : RicciSymAt (I := I) (S.ricciAt t x) := by
     intro v w
-    exact ricciAt_symm S t x v w
+    exact S.ricciAt_symm t x v w
   obtain ⟨basis, r1, r2, r3, horth, h21, h32, hdiag⟩ :=
     ricciEigen3_ordered (S.base.metric t) (S.ricciAt t x) hdim hsymm
   have hcomponents : ∀ i j : Fin 3,

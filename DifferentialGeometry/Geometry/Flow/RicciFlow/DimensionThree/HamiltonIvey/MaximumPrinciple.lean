@@ -2805,7 +2805,7 @@ private theorem fiberRegion_reaction_eq_reactionState
   have hR : ∀ i j : Fin 3, Rf i j = Rf j i := by
     intro i j
     unfold Rf
-    exact ricciAt_symm (I := I) (M := M) S t x (moving i) (moving j)
+    exact S.ricciAt_symm t x (moving i) (moving j)
   have hrm : ∀ a b c d : Fin 3,
       pulledRmComp S basisAt iota t x a b c d = rm Rf a b c d := by
     intro a b c d

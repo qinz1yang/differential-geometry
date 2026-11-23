@@ -368,7 +368,7 @@ private theorem shiftSpatial
           (0 : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
             (n := (∞ : WithTop ℕ∞)) 3) :=
       Tensor0SBundle.zero_realizes_metric (I := I) (S.base.connection t) (S.base.metric t)
-        (ricciMetricComp (I := I) S t)
+        (solution_isMetricCompatible (I := I) S t)
     have hscaled :
         TotalNabla0SRealizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
           2 (S.base.connection t)
@@ -432,9 +432,9 @@ theorem ricci_upper_bound_add_smul_metric_preserved
       parabolic := shiftSec_parabolic (I := I) S hS hdim hTsub hTreg hf
       null := shiftReact_null (I := I) S hdim hgain
       initial := hinit'
-      connection_contMDiff_one := fun t => ricciCov1 (I := I) S t
-      connection_contMDiff_infty := fun t => ricciCovInf (I := I) S t
-      metricCompatible := fun t => ricciMetricComp (I := I) S t
+      connection_contMDiff_one := fun t => S.contMDiffCovariantDerivativeLocally_one t
+      connection_contMDiff_infty := fun t => S.connection_contMDiffLocally t
+      metricCompatible := fun t => solution_isMetricCompatible (I := I) S t
       spatial := shiftSpatial (I := I) S f }
   have h := hnonneg t ht x v
   rw [shiftSec_apply (I := I) S f t x v v, twoTensorSecToFamily_apply] at h

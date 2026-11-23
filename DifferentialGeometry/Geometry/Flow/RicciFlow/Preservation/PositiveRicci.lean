@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Equation.Lichnerowicz
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Tensor.Reaction.PositiveRicciReaction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Regularity
+public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Pinching
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
@@ -731,36 +732,6 @@ def PinchPres
   TwoTensorFamilyNonnegativeOn (I := I) (M := M)
     (pinchTensor (I := I) (M := M) G Ric scalar delta) (Set.Icc 0 T)
 
-theorem ricciCov1
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (I := I) (E := E) (M := M) (S.base.connection t)
-      (1 : WithTop ℕ∞) := by
-  simpa [SolutionFamily.connection] using
-    (leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
-      (I := I) (M := M) (S.base.metric t))
-
-theorem ricciCovInf
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E]
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (I := I) (E := E) (M := M) (S.base.connection t)
-      (∞ : WithTop ℕ∞) := by
-  simpa [SolutionFamily.connection, metricCov] using
-    metricCov_smooth (I := I) (M := M) (S.base.metric t)
-
-theorem ricciMetricComp
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    DifferentialGeometry.Geometry.Connection.IsMetricCompatible
-      (I := I) (S.base.connection t) (S.base.metric t) := by
-  simpa [SolutionFamily.connection] using
-    (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_isMetricCompatible
-      (I := I) (S.base.metric t))
-
 noncomputable def ricciDerivsWeakMaximumPrinciple
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
@@ -769,7 +740,7 @@ noncomputable def ricciDerivsWeakMaximumPrinciple
       (M := M) (S.base.connection t) (S.ricci t) :=
   CanonicalSpatialDerivs0S.ofSmoothConnection
     (E := E) (H := H) (I := I) (M := M)
-    (S.base.connection t) (ricciCovInf (I := I) S t) (S.ricci t)
+    (S.base.connection t) (S.connection_contMDiffLocally t) (S.ricci t)
 
 noncomputable def ricciNablaWeakMaximumPrinciple
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -926,33 +897,6 @@ theorem pinchSec_at_trace
   rw [hscalar]
   simp [sub_eq_add_neg]
 
-theorem ricciAt_symm
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    (t : Real) (x : M) :
-    DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricciAt t x) := by
-  classical
-  let basis : Module.Basis (DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E)
-      Real (TangentSpace I x) :=
-    DifferentialGeometry.Tensor.Coordinates.coordinateFrameAtToBasis (I := I) x
-  let gInv :
-      DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E ->
-        DifferentialGeometry.Tensor.Coordinates.CoordinateIdx (𝕜 := Real) E -> Real := fun k l =>
-    DifferentialGeometry.Tensor.Coordinates.inverseMetricFlatModelInChartComponent
-      (I := I) (S.base.metric t) x k l (extChartAt I x x)
-  have hinv :
-      MetricInverseInBasis (I := I) (S.base.metric t) x basis gInv := by
-    simpa [basis, gInv] using
-      Tensor.Coordinates.inverseMetricFlatModelInChart_metricInverseInBasis_center
-        (I := I) (S.base.metric t) x
-  exact DifferentialGeometry.Geometry.Curvature.ricciSym_of_basis
-    (I := I) basis (S.ricciAt t x)
-    (fun i j => by
-      simpa [SolutionOn.ricciAt, SolutionFamily.ricciAt, basis, gInv] using
-        DifferentialGeometry.Geometry.Curvature.metricRicciSymm (I := I) (M := M) (S.base.metric t)
-          basis gInv hinv i j)
-
 theorem ricciSec_symm
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [T2Space M]
@@ -962,7 +906,7 @@ theorem ricciSec_symm
   intro t _ht x v w
   simpa [twoTensorSecToFamily, SolutionOn.ricci, SolutionFamily.ricci,
     SolutionOn.ricciAt, SolutionFamily.ricciAt] using
-    ricciAt_symm (I := I) S t x v w
+    S.ricciAt_symm t x v w
 
 theorem pinchSec_symm
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -973,7 +917,7 @@ theorem pinchSec_symm
   intro t _ht x v w
   rw [pinchSec_eq (I := I) S delta]
   simp only [pinchTensor]
-  have hRic := ricciAt_symm (I := I) S t x v w
+  have hRic := S.ricciAt_symm t x v w
   have hg := (S.base.metric t).symm x v w
   simpa [twoTensorSecToFamily, SolutionOn.ricci, SolutionFamily.ricci,
     SolutionOn.ricciAt, SolutionFamily.ricciAt, hg] using congrArg
@@ -1495,96 +1439,6 @@ private theorem actualRm04Contr_eq_canonical
           (rm04OfRic3At_comp_orthonormal
             (I := I) (M := M) basis horth Ric i k j l).symm
 
-theorem traceData_metricTrace
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [T2Space M]
-    (S : SolutionOn (I := I) (M := M) D)
-    {t : Real} {x : M}
-    {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
-    (horth : DifferentialGeometry.Geometry.Curvature.OrthonormalBasisAt
-      (I := I) (S.base.metric t) x basis) :
-    DifferentialGeometry.Geometry.Curvature.RiemannFromRicci3DTraceDataAt
-      (I := I) (S.base.metric t) (-(S.ricci t x))
-      (-(metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x)))
-      (S.base.rm04 t x) basis := by
-  have hcov :
-      CovariantDerivative.ContMDiffCovariantDerivativeLocally
-        (I := I) (E := E) (M := M)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (1 : WithTop ℕ∞) :=
-    leviCivitaConnection_contMDiffCovariantDerivativeLocally_one
-      (I := I) (M := M) (S.base.metric t)
-  have hRm13 :
-      DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (S.base.rm13 t) := by
-    change DifferentialGeometry.Geometry.Curvature.rm13RealizesConnection (I := I)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-        (S.base.metric t))
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13
-    exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13Realizes
-  have hRm04 :
-      DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I) (S.base.metric t)
-        (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-          (S.base.metric t)) (S.base.rm04 t) := by
-    change DifferentialGeometry.Geometry.Curvature.rm04RealizesConnection (I := I)
-      (S.base.metric t)
-      (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-        (S.base.metric t))
-      (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04
-    exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm04Realizes
-  have hRic13 :
-      S.ricci t x =
-        DifferentialGeometry.Geometry.Curvature.ricciFromRm13At (I := I) (M := M)
-          (S.base.rm13 t x) := by
-    change (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).ricci x =
-      DifferentialGeometry.Geometry.Curvature.ricciFromRm13At (I := I) (M := M)
-        ((metricCurvatureSections (I := I) (M := M) (S.base.metric t)).rm13 x)
-    exact (metricCurvatureSections (I := I) (M := M) (S.base.metric t)).ricciRealizes x
-  have hLowerAt :
-      DifferentialGeometry.Geometry.Curvature.Rm04LowersRm13At (I := I) (S.base.metric t) x
-        (S.base.rm13 t x) (S.base.rm04 t x) :=
-    DifferentialGeometry.Geometry.Curvature.rm04LowersRm13At_of_realizes
-      (I := I) (g := S.base.metric t)
-      (cov := DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I)
-        (S.base.metric t))
-      (Rm13 := S.base.rm13 t) (Rm04 := S.base.rm04 t)
-      hRm13 hRm04 x
-  have hcurv :
-      DifferentialGeometry.Geometry.Curvature.AlgebraicCurvatureSymmetries3
-        (DifferentialGeometry.Geometry.Curvature.standardRmCompAt
-          (I := I) basis (S.base.rm04 t x)) :=
-    algebraicCurvatureSymmetries3_standardRmCompAt_of_leviCivita_realizes
-      (I := I) (g := S.base.metric t)
-      (Rm04 := S.base.rm04 t) (hRm04 := hRm04) basis
-  have hRicFirst :
-      DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I) (S.ricci t x)
-        (S.base.rm04 t x) DifferentialGeometry.Geometry.Curvature.delta3 basis := by
-    have hinv :
-        MetricInverseInBasis (I := I) (S.base.metric t) x basis
-          DifferentialGeometry.Geometry.Curvature.delta3 :=
-      DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) (S.base.metric t)
-        basis horth
-    exact DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13
-      (I := I) (S.base.metric t) basis DifferentialGeometry.Geometry.Curvature.delta3 hinv
-      (S.ricci t x) (S.base.rm13 t x) (S.base.rm04 t x)
-      hRic13 hLowerAt
-  have hScalarTrace :
-      DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt (I := I)
-        (metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x))
-        (S.ricci t x) DifferentialGeometry.Geometry.Curvature.delta3 basis := by
-    have hinv :
-        MetricInverseInBasis (I := I) (S.base.metric t) x basis
-          DifferentialGeometry.Geometry.Curvature.delta3 :=
-      DifferentialGeometry.Geometry.Curvature.orthonormal_invBasis3 (I := I) (S.base.metric t)
-        basis horth
-    unfold DifferentialGeometry.Geometry.Curvature.ScalarRealizesRicciTraceAt
-    rw [metricTracePair0SAt_eq_sum_basis
-      (I := I) (S.base.metric t) basis DifferentialGeometry.Geometry.Curvature.delta3 hinv
-      (S.ricci t x)]
-  exact DifferentialGeometry.Geometry.Curvature.traceDataOfFirst
-    (I := I) (M := M) horth hcurv hRicFirst hScalarTrace
-
 @[simp]
 theorem pinchSec_quad
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -1929,7 +1783,7 @@ noncomputable def scalarHessSec
     [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     TwoTensorSection (I := I) (M := M) :=
-  hessianSec (I := I) (S.base.connection t) (ricciCovInf (I := I) S t)
+  hessianSec (I := I) (S.base.connection t) (S.connection_contMDiffLocally t)
     (fun x : M => S.scalar t x)
     (by
       simpa [SolutionOn.scalar, SolutionFamily.scalar] using
@@ -2006,8 +1860,8 @@ theorem scalarHessTrace_eq_lap
         (scalarHessSec (I := I) S t x) := by
     simpa [scalarHessSec] using
       (scalarLap_smooth (I := I) (M := M)
-        (cov := S.base.connection t) (ricciCovInf (I := I) S t)
-        (g := S.base.metric t) (ricciMetricComp (I := I) S t)
+        (cov := S.base.connection t) (S.connection_contMDiffLocally t)
+        (g := S.base.metric t) (solution_isMetricCompatible (I := I) S t)
         (f := fun y : M => S.scalar t y)
         (by
           simpa [SolutionOn.scalar, SolutionFamily.scalar] using
@@ -2264,7 +2118,7 @@ theorem scalarHessSec_realizes
   exact totalNabla0S_realizes (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
     1 (S.base.connection t) (scalarDuSec (I := I) S t)
     (totalNabla0S_regularity (E := E) (H := H) (I := I) (M := M)
-      1 (S.base.connection t) (ricciCovInf (I := I) S t)
+      1 (S.base.connection t) (S.connection_contMDiffLocally t)
       (scalarDuSec (I := I) S t))
 
 theorem scalarMetric1Sec_realizes
@@ -2318,7 +2172,7 @@ theorem scalarMetric1Sec_realizes
           (n := (∞ : WithTop ℕ∞)) 3) := by
     simpa [metricSec, SolutionFamily.connection] using
       zero_realizes_metric (I := I) (S.base.connection t) (S.base.metric t)
-        (ricciMetricComp (I := I) S t)
+        (solution_isMetricCompatible (I := I) S t)
   have hmetricEval :=
     TotalNabla0SRealizes.eval_smooth_slots (I := I) hmetricReal X V x
   have hnabla :=
@@ -2461,7 +2315,7 @@ theorem scalarMetric2Sec_realizes
           (n := (∞ : WithTop ℕ∞)) 3) := by
     simpa [metricSec, SolutionFamily.connection] using
       zero_realizes_metric (I := I) (S.base.connection t) (S.base.metric t)
-        (ricciMetricComp (I := I) S t)
+        (solution_isMetricCompatible (I := I) S t)
   have hmetricEval :=
     TotalNabla0SRealizes.eval_smooth_slots (I := I) hmetricReal X W x
   have halphaReal :
@@ -2845,10 +2699,16 @@ theorem ricciReactAt_eq_reaction3
       (I := I) (S.base.metric t) x basis) :
     ricciReactAt (I := I) S t x =
       ricciReaction3At (I := I) (M := M) (S.base.metric t) (S.ricci t x) := by
-  have htrace := traceData_metricTrace (I := I) (M := M) S horth
+  have htrace :
+      DifferentialGeometry.Geometry.Curvature.RiemannFromRicci3DTraceDataAt
+        (I := I) (S.base.metric t) (-(S.ricci t x))
+        (-(metricTracePair0SAt (I := I) (S.base.metric t) (S.ricci t x)))
+        (S.base.rm04 t x) basis := by
+    simpa [SolutionOn.scalar_eq_metricTrace] using
+      S.riemannFromRicci3DTraceDataAt (t := t) (x := x) (basis := basis) horth
   have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricci t x) := by
     simpa [SolutionOn.ricci, SolutionFamily.ricci, SolutionOn.ricciAt,
-      SolutionFamily.ricciAt] using ricciAt_symm (I := I) S t x
+      SolutionFamily.ricciAt] using S.ricciAt_symm t x
   apply ext0S_basis (I := I) basis
   intro slots
   let i : Fin 3 := slots 0
@@ -3047,7 +2907,7 @@ theorem ricciCoordReact_eq_reaction3
       ricciReaction3At (I := I) (M := M) (S.base.metric t) (S.ricci t x)
         (vec2 (I := I) v v) := by
   have hsym : DifferentialGeometry.Geometry.Curvature.RicciSymAt (I := I) (S.ricci t x) :=
-    ricciAt_symm (I := I) S t x
+    S.ricciAt_symm t x
   obtain ⟨basis, _l1, _l2, _l3, horth, _hdiag⟩ :=
     ricciEigen3 (I := I) (M := M) (S.base.metric t) (S.ricci t x) hdim hsym
   rw [ricciCoordReact_eq (I := I) S t x v,

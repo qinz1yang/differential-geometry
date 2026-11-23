@@ -36,8 +36,8 @@ theorem scalarHessSec_metricTrace_tensor0SPullbackCLE_eq_laplacianAt
         (tensor0SPullbackCLE 2 e (scalarHessSec S t y)) =
       laplacianAt (flowG (I := I) S) t (S.scalar t) y := by
   exact metricTracePair0SAt_tensor0SPullbackCLE_hessianSec
-    (S.base.connection t) (ricciCovInf S t) gSource (S.family.metric t)
-    (ricciMetricComp S t) (fun z => S.scalar t z)
+    (S.base.connection t) (S.connection_contMDiffLocally t) gSource (S.family.metric t)
+    (solution_isMetricCompatible (I := I) S t) (fun z => S.scalar t z)
     (by
       simpa [SolutionOn.scalar, SolutionFamily.scalar] using
         DifferentialGeometry.Geometry.Curvature.metricScalar_smooth (I := I) (M := M) (S.base.metric t)) e hiso
@@ -146,7 +146,7 @@ theorem exists_uhlenbeck_hamiltonM_metricTrace_scalarHessian_on_interval
   · intro x X tail
     exact multilinear_pullback_eq_hessianSec (ι clock.time)
       ((hι clock.time ht).of_le (by norm_num))
-      (S.base.connection clock.time) (ricciCovInf S clock.time)
+      (S.base.connection clock.time) (S.connection_contMDiffLocally clock.time)
       (fun z => S.scalar clock.time z)
       (by
         simpa [SolutionOn.scalar, SolutionFamily.scalar] using

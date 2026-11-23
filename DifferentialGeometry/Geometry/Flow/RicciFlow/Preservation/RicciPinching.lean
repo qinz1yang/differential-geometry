@@ -713,9 +713,9 @@ theorem toTensorAssumptions
   parabolic := data.parabolic
   null := data.null
   initial := data.initial
-  connection_contMDiff_one := fun t => ricciCov1 (I := I) S t
-  connection_contMDiff_infty := fun t => ricciCovInf (I := I) S t
-  metricCompatible := fun t => ricciMetricComp (I := I) S t
+  connection_contMDiff_one := fun t => S.contMDiffCovariantDerivativeLocally_one t
+  connection_contMDiff_infty := fun t => S.connection_contMDiffLocally t
+  metricCompatible := fun t => solution_isMetricCompatible (I := I) S t
   spatial := ricciSpatialWeakMaximumPrinciple (I := I) S
 
 end RicciWeakMaximumPrincipleAssumptions
@@ -1004,9 +1004,9 @@ def toRicciPinchingWeakMaximumPrincipleAssumptions
   regularity := data.regularity
   parabolic := data.parabolic
   null := data.null
-  connection_contMDiff_one := fun t => ricciCov1 (I := I) S t
-  connection_contMDiff_infty := fun t => ricciCovInf (I := I) S t
-  metricCompatible := fun t => ricciMetricComp (I := I) S t
+  connection_contMDiff_one := fun t => S.contMDiffCovariantDerivativeLocally_one t
+  connection_contMDiff_infty := fun t => S.connection_contMDiffLocally t
+  metricCompatible := fun t => solution_isMetricCompatible (I := I) S t
   spatial := data.spatial
 
 end RicciPinchingFlowWeakMaximumPrincipleAssumptions

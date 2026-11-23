@@ -983,9 +983,9 @@ theorem ricci_upper_bound_preserved
       parabolic := ricci_upper_bound_parabolic (I := I) S hS hdim hTsub hTreg
       null := ricci_upper_bound_reaction_null (fun t : Real => S.base.metric t) (Set.Icc 0 T) hdim
       initial := hinit
-      connection_contMDiff_one := fun t => ricciCov1 (I := I) S t
-      connection_contMDiff_infty := fun t => ricciCovInf (I := I) S t
-      metricCompatible := fun t => ricciMetricComp (I := I) S t
+      connection_contMDiff_one := fun t => S.contMDiffCovariantDerivativeLocally_one t
+      connection_contMDiff_infty := fun t => S.connection_contMDiffLocally t
+      metricCompatible := fun t => solution_isMetricCompatible (I := I) S t
       spatial := ricciUpperBoundSec_tensorSpatialDerivs (I := I) S }
 
 theorem metric_curvature_operator_nonnegative_preserved
