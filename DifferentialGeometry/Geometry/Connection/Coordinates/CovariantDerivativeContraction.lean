@@ -33,16 +33,6 @@ omit [DecidableEq Idx] in
         A (Fin.snoc (fun i : Fin p => idx (Fin.castAdd q i)) c) *
           B (Fin.snoc (fun j : Fin q => idx (Fin.natAdd p j)) c) := rfl
 
-omit [Fintype Idx] [DecidableEq Idx] in
-private theorem castAdd_append {p q : ℕ} (aPart : Fin p → Idx) (bPart : Fin q → Idx)
-    (i : Fin p) : (Fin.append aPart bPart) (Fin.castAdd q i) = aPart i := by
-  simp [Fin.append_left]
-
-omit [Fintype Idx] [DecidableEq Idx] in
-private theorem natAdd_append {p q : ℕ} (aPart : Fin p → Idx) (bPart : Fin q → Idx)
-    (j : Fin q) : (Fin.append aPart bPart) (Fin.natAdd p j) = bPart j := by
-  simp [Fin.append_right]
-
 theorem castAdd_ne_natAdd {p q : ℕ} (i : Fin p) (j : Fin q) :
     Fin.castAdd q i ≠ Fin.natAdd p j := by
   intro h
@@ -95,28 +85,6 @@ private theorem tail_snoc_cons {p : ℕ} (d : Idx) (Y : Fin p → Idx) (c : Idx)
   · rw [Fin.succ_castSucc, Fin.snoc_castSucc, Fin.cons_succ, Fin.snoc_castSucc]
   · rw [Fin.succ_last, Fin.snoc_last, Fin.snoc_last]
 
-omit [Fintype Idx] [DecidableEq Idx] in
-theorem update_snoc_last {p : ℕ} (Y : Fin p → Idx) (c a : Idx) :
-    Function.update (Fin.snoc Y c : Fin (p + 1) → Idx) (Fin.last p) a =
-      (Fin.snoc Y a : Fin (p + 1) → Idx) := by
-  funext i
-  rcases Fin.eq_castSucc_or_eq_last i with ⟨j, rfl⟩ | rfl
-  · rw [Function.update_of_ne (Fin.castSucc_lt_last j).ne, Fin.snoc_castSucc, Fin.snoc_castSucc]
-  · rw [Function.update_self, Fin.snoc_last]
-
-omit [Fintype Idx] [DecidableEq Idx] in
-theorem update_snoc_castSucc {p : ℕ} (Y : Fin p → Idx) (c a : Idx) (j : Fin p) :
-    Function.update (Fin.snoc Y c : Fin (p + 1) → Idx) (Fin.castSucc j) a =
-      (Fin.snoc (Function.update Y j a) c : Fin (p + 1) → Idx) := by
-  funext i
-  rcases Fin.eq_castSucc_or_eq_last i with ⟨k, rfl⟩ | rfl
-  · rw [Fin.snoc_castSucc]
-    rcases eq_or_ne k j with rfl | hkj
-    · rw [Function.update_self, Function.update_self]
-    · rw [Function.update_of_ne (fun h => hkj (Fin.castSucc_injective _ h)),
-        Function.update_of_ne hkj, Fin.snoc_castSucc]
-  · rw [Function.update_of_ne (Fin.castSucc_lt_last j).ne', Fin.snoc_last, Fin.snoc_last]
-
 def covDerivStepCompU {p : ℕ}
     (ext : (Fin (p + 1) → Idx) → Idx → Real)
     (chr : Idx → Idx → Idx → Real)
@@ -165,13 +133,13 @@ theorem covDerivStepCompU_contrTail_leibniz {p q : ℕ}
           (Fin.append aPart (Fin.cons d bPart)) := by
   classical
   simp only [covDerivStepComp, covDerivStepCompU, contrTail, Fin.tail_cons, Fin.cons_zero,
-    castAdd_append, natAdd_append, snoc_cons_zero, tail_snoc_cons,
-    Fin.snoc_castSucc, Fin.snoc_last, update_snoc_castSucc, update_snoc_last]
+    Fin.append_left, Fin.append_right, snoc_cons_zero, tail_snoc_cons,
+    Fin.snoc_castSucc, Fin.snoc_last, ← Fin.snoc_update, Fin.update_snoc_last]
   rw [hext]
-  simp only [castAdd_append, natAdd_append]
+  simp only [Fin.append_left, Fin.append_right]
   rw [Fin.sum_univ_add]
-  simp only [castAdd_append, natAdd_append, update_append_castAdd, update_append_natAdd,
-    Fin.sum_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last, update_snoc_castSucc, update_snoc_last]
+  simp only [Fin.append_left, Fin.append_right, update_append_castAdd, update_append_natAdd,
+    Fin.sum_univ_castSucc, Fin.snoc_castSucc, Fin.snoc_last, ← Fin.snoc_update, Fin.update_snoc_last]
   have hA :
       (∑ x : Fin p, ∑ x_1 : Idx, chr d (aPart x) x_1 *
           ∑ x_2 : Idx, A (Fin.snoc (Function.update aPart x x_1) x_2) * B (Fin.snoc bPart x_2)) =
