@@ -8718,7 +8718,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation
 public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.Minimizer
 public import DifferentialGeometry.Geometry.Comparison.Variation.SecondVariation.NegativeDirection
 public import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
-public import DifferentialGeometry.Geometry.Comparison.Variation.TailNormBounds
 public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedEnergy
 public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
 public import DifferentialGeometry.Geometry.Comparison.Variation.Variation
