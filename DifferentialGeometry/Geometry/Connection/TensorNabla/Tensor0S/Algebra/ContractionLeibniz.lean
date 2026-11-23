@@ -20,13 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private theorem castAdd_natAdd_ne {s q : ℕ} (a : Fin s) (b : Fin q) :
-    Fin.castAdd q a ≠ Fin.natAdd s b := by
-  intro h
-  have hcoe := Fin.val_eq_of_eq h
-  simp only [Fin.val_castAdd, Fin.val_natAdd] at hcoe
-  omega
-
 theorem tensor0SField_product_apply {s q : ℕ}
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
       (n := (∞ : WithTop ℕ∞)) s)
@@ -153,7 +146,7 @@ theorem nabla0SFun_product_eval {s q : ℕ}
         funext b
         simp only [Function.comp_apply, Vlast]
         rw [Function.update_of_ne (fun h => by
-          exact absurd h.symm (castAdd_natAdd_ne a b))]
+          exact absurd h.symm (by intro hcoe; have hv := Fin.val_eq_of_eq hcoe; simp only [Fin.val_castAdd, Fin.val_natAdd] at hv; omega))]
     · rw [Finset.mul_sum]
       refine Finset.sum_congr rfl fun a _ => ?_
       dsimp only [P]
@@ -168,7 +161,7 @@ theorem nabla0SFun_product_eval {s q : ℕ}
         funext b
         simp only [Function.comp_apply, Vfirst]
         rw [Function.update_of_ne (fun h => by
-          exact absurd h (castAdd_natAdd_ne b a))]
+          exact absurd h (by intro hcoe; have hv := Fin.val_eq_of_eq hcoe; simp only [Fin.val_castAdd, Fin.val_natAdd] at hv; omega))]
       · congr 1
         funext b
         simp only [Function.comp_apply]
