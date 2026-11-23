@@ -32,9 +32,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 theorem mobiusBundleCarrier_connectedSpace : ConnectedSpace mobiusBundleCarrier.{u}.Carrier :=
   mobiusRegularTotalCover_surjective.connectedSpace contMDiff_mobiusRegularTotalCover.continuous
 
-theorem annulusCircleCarrier_connectedSpace : ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
-  connectedSpace_productSet (Or.inl rfl)
-
 theorem exists_rawGraphPresentation_of_solidTorus_diffeomorph {W : CompactCarrier.{u}}
     (e : solidTorusCarrier.{u}.Carrier ≃ₘ⟮solidTorusCarrier.{u}.model, W.model⟯ W.Carrier) :
     ∃ G : RawGraphPresentation W,
@@ -60,7 +57,7 @@ theorem exists_rawGraphPresentation_of_torusProduct_diffeomorph {W : CompactCarr
       G.components.count = 1 ∧ G.pairing.count = 0 ∧ G.externalCount = 2 ∧
       ∀ i t, G.external.torusMap i t =
         e (annulusRawPresentation.{u}.external.torusMap (Fin.cast h i) t) := by
-  have := annulusCircleCarrier_connectedSpace.{u}
+  have := annulusCircleCarrierConnected.{u}
   obtain ⟨G, h, hc, hp, ht⟩ :=
     exists_rawGraphPresentation_of_carrierDiffeomorph annulusRawPresentation.{u} e
   obtain ⟨hc₀, hp₀, he₀⟩ := annulusRawPresentation_counts.{u}

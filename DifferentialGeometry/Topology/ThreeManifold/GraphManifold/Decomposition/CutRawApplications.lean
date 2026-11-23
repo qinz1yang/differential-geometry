@@ -59,7 +59,7 @@ def annulusSelfPiece : PieceFold annulusCircleCarrier.{u} where
   charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 3) (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2))
   manifold := (inferInstance : IsManifold (𝓡∂ 3) ∞ (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2))
   compact := annulusCircleCarrier.{u}.compact
-  connected := annulusCircleCarrier_connectedSpace
+  connected := annulusCircleCarrierConnected
   map := id
   smooth := by
     change ContMDiff (𝓡∂ 3) (𝓡∂ 3) ∞ (id : DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2 → DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2)

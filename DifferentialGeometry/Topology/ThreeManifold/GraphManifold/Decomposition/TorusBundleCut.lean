@@ -128,7 +128,7 @@ def torusCutPiece (W : CompactCarrier.{u}) (Ψ : Torus × ℝ → W.Carrier)
   charts := (inferInstance : ChartedSpace (EuclideanHalfSpace 3) (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2))
   manifold := (inferInstance : IsManifold (𝓡∂ 3) ∞ (DifferentialGeometry.Topology.ThreeManifold.Seifert.productSet.{u} 2))
   compact := annulusCircleCarrier.{u}.compact
-  connected := annulusCircleCarrier_connectedSpace
+  connected := annulusCircleCarrierConnected
   map q := Ψ ((torusMonodromyPolarDiffeomorph.{u} q).1,
     ((torusMonodromyPolarDiffeomorph.{u} q).2 : ℝ))
   smooth := hΨ.comp ((contMDiff_fst.prodMk (contMDiff_subtypeVal_Icc.comp contMDiff_snd)).comp
