@@ -16308,7 +16308,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Trac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedTerminalCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubeFreeFactors
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TubePuncturedCore
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UncutDiscardedClassification
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformBirthSpatialCanonicalWitnessPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowBirthSpatialCanonicalWitnessPort
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.UniformCapWindowSpatialCanonicalWitness
