@@ -23,19 +23,6 @@ open DifferentialGeometry.Tensor0SBundle
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-local instance angularOneNormedAddCommGroup : NormedAddCommGroup (V →L[ℝ] ℝ) := inferInstance
-local instance angularOneNormedSpace : NormedSpace ℝ (V →L[ℝ] ℝ) := inferInstance
-local instance angularTwoNormedAddCommGroup : NormedAddCommGroup (V →L[ℝ] V →L[ℝ] ℝ) :=
-  inferInstance
-local instance angularTwoNormedSpace : NormedSpace ℝ (V →L[ℝ] V →L[ℝ] ℝ) := inferInstance
-local instance productOneNormedAddCommGroup : NormedAddCommGroup ((ℝ × V) →L[ℝ] ℝ) :=
-  inferInstance
-local instance productOneNormedSpace : NormedSpace ℝ ((ℝ × V) →L[ℝ] ℝ) := inferInstance
-local instance productTwoNormedAddCommGroup :
-    NormedAddCommGroup ((ℝ × V) →L[ℝ] (ℝ × V) →L[ℝ] ℝ) := inferInstance
-local instance productTwoNormedSpace :
-    NormedSpace ℝ ((ℝ × V) →L[ℝ] (ℝ × V) →L[ℝ] ℝ) := inferInstance
-
 def coneAngularForm (B : V →L[ℝ] V →L[ℝ] ℝ) :
     (ℝ × V) →L[ℝ] (ℝ × V) →L[ℝ] ℝ :=
   (ContinuousLinearMap.precomp ℝ (ContinuousLinearMap.snd ℝ ℝ V)).comp

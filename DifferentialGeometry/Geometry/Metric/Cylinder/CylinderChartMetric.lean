@@ -32,15 +32,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 abbrev CylinderChartMetric.SphereModel := EuclideanSpace ℝ (Fin 2)
 abbrev CylinderChartMetric.CylinderModel := CylinderChartMetric.SphereModel × ℝ
 
-private local instance cylinderSphereOneNormedGroup : NormedAddCommGroup (CylinderChartMetric.SphereModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderSphereOneNormedSpace : NormedSpace ℝ (CylinderChartMetric.SphereModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderSphereTwoNormedGroup : NormedAddCommGroup (CylinderChartMetric.SphereModel →L[ℝ] CylinderChartMetric.SphereModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderSphereTwoNormedSpace : NormedSpace ℝ (CylinderChartMetric.SphereModel →L[ℝ] CylinderChartMetric.SphereModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderOneNormedGroup : NormedAddCommGroup (CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderOneNormedSpace : NormedSpace ℝ (CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderTwoNormedGroup : NormedAddCommGroup (CylinderChartMetric.CylinderModel →L[ℝ] CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
-private local instance cylinderTwoNormedSpace : NormedSpace ℝ (CylinderChartMetric.CylinderModel →L[ℝ] CylinderChartMetric.CylinderModel →L[ℝ] ℝ) := inferInstance
-
 private theorem cylinder_chart_source (p x : SpatialNeckCylinder)
     (hx : x.1 ∈ (chartAt CylinderChartMetric.SphereModel p.1).source) :
     x ∈ (chartAt (ModelProd CylinderChartMetric.SphereModel ℝ) p).source := by
