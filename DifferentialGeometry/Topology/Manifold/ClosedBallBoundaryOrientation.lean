@@ -85,7 +85,6 @@ private theorem scaledSphere_derivative (L : ℝ) (y : ClosedBallBoundaryOrienta
   simp only [mvfderiv_const, ContinuousLinearMap.zero_smulRight, add_zero] at h
   change mvfderiv (𝓡 2) (fun z : ClosedBallBoundaryOrientation.S2 => L • z.val) y = L • mvfderiv (𝓡 2) (Subtype.val : ClosedBallBoundaryOrientation.S2 → ClosedBallBoundaryOrientation.E3) y
   exact h
-theorem sphereNormal_continuous : Continuous sphereNormal := continuous_subtype_val
 private theorem sphere_frame_eq {L : ℝ} (hL : 0 < L) (y : ClosedBallBoundaryOrientation.S2) :
     hypersurfaceNormalFrame (scaledSphere L) sphereNormal y = (radialSphereNormalFrame hL y : (ℝ × ClosedBallBoundaryOrientation.E2) →L[ℝ] ClosedBallBoundaryOrientation.E3) := by
   apply ContinuousLinearMap.ext
@@ -107,14 +106,14 @@ private theorem sphere_frame_equiv {L : ℝ} (hL : 0 < L) (y : ClosedBallBoundar
 def radialSphereSmoothOrientation {L : ℝ} (hL : 0 < L) (o : Orientation ℝ ClosedBallBoundaryOrientation.E3 (Fin 3)) :
     SmoothOrientation (𝓡 2) ClosedBallBoundaryOrientation.S2 :=
   hypersurfaceSmoothOrientation (scaledSphere L) sphereNormal (scaledSphere_smooth L)
-    sphereNormal_continuous (sphere_frame_bijective hL) o
+    (by change Continuous (Subtype.val : ClosedBallBoundaryOrientation.S2 → ClosedBallBoundaryOrientation.E3); exact continuous_subtype_val) (sphere_frame_bijective hL) o
 
 theorem radialSphereSmoothOrientation_apply {L : ℝ} (hL : 0 < L)
     (o : Orientation ℝ ClosedBallBoundaryOrientation.E3 (Fin 3)) (y : ClosedBallBoundaryOrientation.S2) :
     (radialSphereSmoothOrientation hL o).val y = Orientation.reindex ℝ ClosedBallBoundaryOrientation.E2 ClosedBallBoundaryOrientation.i2
       (normalFirstOrientation (radialSphereNormalFrame hL y).toLinearEquiv ClosedBallBoundaryOrientation.b2 o) := by
   change (hypersurfaceSmoothOrientation (scaledSphere L) sphereNormal (scaledSphere_smooth L)
-    sphereNormal_continuous (sphere_frame_bijective hL) o).val y = _
+    (by change Continuous (Subtype.val : ClosedBallBoundaryOrientation.S2 → ClosedBallBoundaryOrientation.E3); exact continuous_subtype_val) (sphere_frame_bijective hL) o).val y = _
   rw [hypersurfaceSmoothOrientation_apply, sphere_frame_equiv hL y]
   rfl
 
