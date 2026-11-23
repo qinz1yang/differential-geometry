@@ -193,14 +193,6 @@ theorem exists_equiv_torusMap_eq_comp_of_boundary_eq_image {C : CompactCarrier.{
   choose ψ hψ using hψ
   exact ⟨ψ, fun i t => hψ i t⟩
 
-private theorem isPreconnected_collar_target {C : CompactCarrier.{u}}
-    (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
-    (hc : c.source = halfCollarSource) : IsPreconnected c.target := by
-  rw [← c.toPartialEquiv.image_source_eq_target]
-  refine IsPreconnected.image ?_ _ c.contMDiffOn.continuousOn
-  rw [hc]
-  exact isPreconnected_halfCollarSource
-
 private theorem preservesOrientation_of_eqOn_inner {C : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (hc : c.source = halfCollarSource) (Φ : C.Carrier ≃ₘ⟮C.model, C.model⟯ C.Carrier)
@@ -210,7 +202,11 @@ private theorem preservesOrientation_of_eqOn_inner {C : CompactCarrier.{u}}
     ((EuclideanSpace.proj 0).continuous.comp continuous_subtype_val).comp continuous_snd
   refine preservesOrientation_of_preconnected_cover Φ C.orientation fun y => ?_
   by_cases hy : y ∈ c.target
-  · refine Or.inr ⟨c.target, c.open_target, isPreconnected_collar_target c hc, hy, ?_⟩
+  · refine Or.inr ⟨c.target, c.open_target, (by
+    rw [← c.toPartialEquiv.image_source_eq_target]
+    refine IsPreconnected.image ?_ _ c.contMDiffOn.continuousOn
+    rw [hc]
+    exact isPreconnected_halfCollarSource), hy, ?_⟩
     let q : Torus × EuclideanHalfSpace 1 := ((1, 1), halfSpacePoint (3 / 4) (by norm_num))
     have hq : q ∈ c.source := by
       rw [hc]
