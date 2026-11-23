@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.Defs
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.GradientSlotLeibniz
 
 @[expose] public section
@@ -37,12 +38,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M]
-
-noncomputable def pointwiseTensorCurv
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) :
-    SmoothCcTensor g 0 (s + 1) :=
-  rawTensorConnLapSmooth (I := I) g 0 (s + 1) (covGrad (I := I) (M := M) g 0 s S) -
-    covGrad (I := I) (M := M) g 0 s (rawTensorConnLapSmooth (I := I) g 0 s S)
 
 omit [CompactSpace M] in
 omit [I.Boundaryless] [BoundarylessManifold I M] in
@@ -129,14 +124,6 @@ theorem pointwiseTensorCurv_toSection_eq_frame_sum
   rw [covGrad_rawConnLap_toSection_eq_frame_sum_covariantTensor (I := I) (M := M) g s S x]
   rw [← Finset.sum_sub_distrib]
 
-noncomputable def pointwiseTensorCurvPairing
-    (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s) (x : M) : ℝ :=
-  tensorInnerPointwise (I := I) (M := M) g 0 (s + 1) x
-    (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := 0) (s := s + 1) (x := x)
-      ((pointwiseTensorCurv (I := I) (M := M) g s S).toSection x))
-    (TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M) (r := 0) (s := s + 1) (x := x)
-      ((covGrad (I := I) (M := M) g 0 s S).toSection x))
-
 omit [CompactSpace M] in
 omit [I.Boundaryless] [BoundarylessManifold I M] in
 lemma pointwiseTensorCurvPairing_eq_toFun
@@ -212,31 +199,6 @@ theorem pointwiseTensorCurv_pairing_bound
     _ = K_R * riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x
             ((covGrad (I := I) (M := M) g 0 s S).toSection x) +
           K_dR * sqS * sqGrad := by rw [hgrad_sq]
-
-noncomputable def tensor3rdCurvGenuine
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (W : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
-    TensorRSSpace r s I x :=
-  ∑ i : Fin (Module.finrank ℝ E),
-    (riemannSec (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) W
-        (covApply (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) T) x
-      + (tensorCov (I := I) g r s).toFun
-          (fun b : M => riemannSec (tensorCov (I := I) g r s)
-            (smoothOrthoFrame (I := I) g x i) W T b) x
-          (smoothOrthoFrame (I := I) g x i x))
-
-noncomputable def tensor3rdCurvBracket
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (W : Π b : M, TangentSpace I b) (T : Π b : M, TensorRSSpace r s I b) (x : M) :
-    TensorRSSpace r s I x :=
-  ∑ i : Fin (Module.finrank ℝ E),
-    ((tensorCov (I := I) g r s).toFun
-        (covApply (tensorCov (I := I) g r s) (smoothOrthoFrame (I := I) g x i) T) x
-        (VectorField.mlieBracket I (smoothOrthoFrame (I := I) g x i) W x)
-      + (tensorCov (I := I) g r s).toFun
-          (covApply (tensorCov (I := I) g r s)
-            (VectorField.mlieBracket I (smoothOrthoFrame (I := I) g x i) W) T) x
-          (smoothOrthoFrame (I := I) g x i x))
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in

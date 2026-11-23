@@ -9716,6 +9716,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Bochne
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Decomposition
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Norm.Product
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.Basic
+public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.Defs
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FieldDecomposition
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Bounds
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Pointwise.FirstOrder.Fiber
