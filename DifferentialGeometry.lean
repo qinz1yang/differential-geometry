@@ -13447,7 +13447,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NativeCanoni
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIsometryRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearlyCuspidalBoundary
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckBandMembership
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckCurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckCurvaturePinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromLocalCurvatureBounds
