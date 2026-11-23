@@ -975,7 +975,6 @@ public import DifferentialGeometry.Analysis.Calculus.VectorNorm
 public import DifferentialGeometry.Analysis.Calculus.WeightedAffineCutoff
 public import DifferentialGeometry.Analysis.Calculus.WeightedBlendBounds
 public import DifferentialGeometry.Analysis.Calculus.WeightedDerivativeBound
-public import DifferentialGeometry.Analysis.Calculus.WeightedEnergy
 public import DifferentialGeometry.Analysis.Calculus.WeightedGrowth
 public import DifferentialGeometry.Analysis.Calculus.WeightedInequalities
 public import DifferentialGeometry.Analysis.Calculus.WhitneyExtension
@@ -3308,7 +3307,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Energy.DirichletQuotient
 public import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingCaccioppoli
 public import DifferentialGeometry.Analysis.Parabolic.Energy.EvolvingMass
 public import DifferentialGeometry.Analysis.Parabolic.Energy.ParabolicLocalAlgebra
-public import DifferentialGeometry.Analysis.Parabolic.Energy.Supersolution
 public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.BallInterior.LocalSource
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.BallInterior.LowerOrder
