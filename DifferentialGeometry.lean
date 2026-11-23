@@ -13341,7 +13341,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PBaseWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicCurvatureControlledBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescaling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedFromQuarterBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedStrip
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
