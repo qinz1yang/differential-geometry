@@ -90,9 +90,6 @@ theorem scaledCap_edist_zero (ε : ℝ) (hε : 0 < ε) (x : E2) :
 
 def capProductAxis : Set (ℝ × E2) := {p | p.2 = 0}
 
-theorem capProductAxis_closed : IsClosed capProductAxis :=
-  isClosed_eq continuous_snd continuous_const
-
 theorem capProduct_axis_infDist (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
     let capMetric := inducedMetricSpace (capProductMetric ε hε)
     let _ := capMetric.toPseudoMetricSpace
@@ -172,7 +169,7 @@ def capProduct_toThree_Isometry (ε : ℝ) (hε : 0 < ε) :
 def capThreeAxis : Set E3 := capProductCoordinates.symm ⁻¹' capProductAxis
 
 theorem capThreeAxis_closed : IsClosed capThreeAxis :=
-  capProductAxis_closed.preimage capProductCoordinates.symm.continuous
+  (isClosed_eq continuous_snd continuous_const).preimage capProductCoordinates.symm.continuous
 
 theorem capThreeAxis_image : capProductCoordinates '' capProductAxis = capThreeAxis := by
   ext x
