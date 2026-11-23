@@ -6039,6 +6039,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelT
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapBoundaryGraph
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapCover
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapGeometry
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapProduct
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapUnitInterval
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapVertical
