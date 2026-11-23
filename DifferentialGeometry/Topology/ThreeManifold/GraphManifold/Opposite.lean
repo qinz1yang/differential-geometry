@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryOrientationReversal
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.OrientationTransport
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Transport
 
 @[expose] public section
