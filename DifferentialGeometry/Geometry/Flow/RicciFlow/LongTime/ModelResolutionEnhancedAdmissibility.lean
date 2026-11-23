@@ -3,7 +3,19 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InitialRecordSlots
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCollarFromCanonicalEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelBaseParameters
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromDerivativeSupply
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BornJetsCurvatureDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedBackwardTrace
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureDichotomyNormalizedUniform
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedRecords
+public import DifferentialGeometry.Analysis.Estimates.ENNReal
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingTraceWindow
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalBirthConstant
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromBadSequenceDichotomy
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupSequenceExclusionWithUniformConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedConeFlowRayExclusionWithUniformConstants
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoScalarCurvatureBlowupSequenceWithModelBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayLimitWithModelBounds
 
 @[expose] public section
 
@@ -24,6 +36,806 @@ open DifferentialGeometry.RicciFlow.Surgery
 open scoped NNReal Topology ContDiff Manifold ENNReal
 
 namespace DifferentialGeometry.RicciFlow.LongTime
+
+attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
+  PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
+  PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
+
+section NeckCurvatureDerivativeBounds
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
+open scoped _root_.Manifold ContDiff ENNReal _root_.Topology NNReal
+
+theorem uniform_local_curvature_derivative_bound_of_neck_trace_bound (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (Rmod : ℝ) (mmod : ℕ)
+    (hSL1 :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
+      ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
+        {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (q : CutoffParameters), F.tower = S.tower →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → (Rmod ≤ pBase.modelRadius ∧ mmod ≤ pBase.modelOrder) →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
+      ∀ (params : CutoffParameters)
+        (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
+          GeometricCutoffRecord (F.tower.history n).toHistory e params),
+        params.modelRadius = pBase.modelRadius → params.modelOrder = pBase.modelOrder →
+        params.modelAccuracy = pBase.modelAccuracy →
+        (∀ t : ℝ, 0 ≤ t → params.delta t = q.delta t ∧
+          params.neckRadius t = q.neckRadius t) →
+        (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
+        (∀ n e, ((F.tower.history n).toHistory.event e).old =
+          ((F.tower.history n).toHistory.event e).transition.trace.retainedCore) →
+        Tendsto params.delta atTop (𝓝 0) →
+        (∀ η : ℝ, 0 < η → ∃ T : ℝ, 0 < T ∧
+          ∀ t : ℝ, T ≤ t → ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
+            (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
+            ∀ h, (records n e).nominalRadius h ≤ η * params.neckRadius t) →
+      let Cbuf : ℝ := max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
+          ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
+            (StandardCap.transitionEnd + 11) ^ 2)))
+        (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))
+      ∀ Afac : ℝ, 1 < Afac → ∃ H0 : ℝ, 4 ≤ H0 ∧
+        ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
+        ∃ lam0 β0 : ℝ, 0 < lam0 ∧ 0 < β0 ∧
+        ∀ m : ℝ, 1 / 2 ≤ m → ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ n : ℕ,
+        let H := (F.tower.history n).toHistory
+        ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
+        let Q := H0 * (r ^ 2)⁻¹
+        let ell := (lam0 / (m + 1)) / Real.sqrt Q
+        let β := β0 / (m + 1)
+        T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        r < q.neckRadius t →
+        ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
+          (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
+        ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+          (H.activeStage_mono haT) p,
+        ∀ x : (H.stageAt t).Carrier,
+          metricScalarAt (H.stageMetric (H.activeStage t) t) x ≤ m * Q →
+          riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x ≤ ENNReal.ofReal (d0 * r) →
+        (∃ (a : Icc (0 : ℝ) H.horizon) (haa : aSeed ≤ a) (hat : a ≤ t),
+          (a : ℝ) = (t : ℝ) - β / Q ∧ Q * ((t : ℝ) - a) = β ∧
+          ∃ B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+            (H.activeStage_mono hat) x,
+          let A := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
+          ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+            A.pairEDist (hat := hat) B v hav hvt <
+                ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r)) ∧
+              A.pairEDist (hat := hat) B v hav hvt ≤
+                ENNReal.ofReal Cbuf ^ (2 * n₀) *
+                  (A.pairEDist (hat := hat) B t hat le_rfl +
+                    ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
+        ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
+          (t : ℝ) - β / Q < u ∧
+          ∃ e : Fin H.eventCount, H.time e.succ = (u : ℝ) ∧ e.succ = H.activeStage u ∧
+          ∃ B : BackwardPointTrace H (H.activeStage u) (H.activeStage t)
+            (H.activeStage_mono hut) x,
+          (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
+           ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
+            A.pairEDist (hat := hut) B v huv hvt <
+              ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r))) ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            HEq (((records n e).static b).window z)
+              (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
+            ((records n e).static b).neck.scale ≤ 4 * (m * Q)) :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧
+      ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
+        {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (q : CutoffParameters), F.tower = S.tower →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → (Rmod ≤ pBase.modelRadius ∧ mmod ≤ pBase.modelOrder) →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
+      ∀ Afac : ℝ, 1 < Afac →
+      ∃ (Haux : ℝ) (hHaux : 4 ≤ Haux),
+        ∀ d0 Δ gamma : ℝ, 0 ≤ d0 → 0 < Δ → 0 < gamma → d0 + Δ + gamma ≤ Afac →
+        ∀ chi : ℝ, ∀ hchi : 1 ≤ chi,
+        ∀ Rad dAnchor : ℝ, 0 ≤ dAnchor →
+          dAnchor + Rad / Real.sqrt (chi * Haux) ≤ d0 →
+        ∀ idx : ℕ → ℕ,
+        let H : ℕ → ObservedHistory.{u} := fun i => (F.tower.history (idx i)).toHistory
+        ∀ (time : ∀ i, Icc (0 : ℝ) (H i).horizon)
+          (p anchor : ∀ i, ((H i).stageAt (time i)).Carrier) (r : ℕ → ℝ),
+          (∀ i, 2 * r i ^ 2 < (time i : ℝ)) →
+        ∀ hsmall : ∀ i, hasSmallParabolicCurvature (H i) (time i) (p i) (r i),
+          (∀ i, ENNReal.ofReal (Afac⁻¹ * r i ^ 3) ≤
+            ballVolume ((H i).stageMetric ((H i).activeStage (time i)) (time i)) (p i) (r i)) →
+          (∀ i, r i < q.neckRadius (time i)) →
+          Tendsto (fun i => (time i : ℝ)) atTop atTop →
+        let stage : ℕ → OrientedThreeStage.{u} := fun i => (H i).stageAt (time i)
+        let metric : ∀ i, (stage i).Metric :=
+          fun i => (H i).stageMetric ((H i).activeStage (time i)) (time i)
+        let Qbase : ℕ → ℝ := fun i => chi * (Haux * (r i ^ 2)⁻¹)
+        let hQbase : ∀ i, 0 < Qbase i := fun i =>
+          mul_pos (zero_lt_one.trans_le hchi)
+            (mul_pos (by linarith only [hHaux]) (inv_pos.mpr (sq_pos_of_pos (hsmall i).1)))
+        let Xall : PointedRiemannianSeq.{u, 0, 0} ThreeModel :=
+          { obj := fun i =>
+              { M := (stage i).Carrier
+                basepoint := anchor i
+                metric := scaleMetric (Qbase i) (hQbase i) (metric i) } };
+          (∀ i, metricScalarAt (metric i) (anchor i) = Qbase i) →
+          (∀ i, riemannianEDistOf (metric i) (p i) (anchor i) ≤
+            ENNReal.ofReal (dAnchor * r i)) →
+        ∀ R Rwide : ℝ, 0 < R → R < Rwide → Rwide ≤ Rad →
+        ∀ B : ℝ, (∀ᶠ i in atTop, ∀ z : (stage i).Carrier,
+            riemannianEDistOf (Xall.obj i).metric (anchor i) z < ENNReal.ofReal Rwide →
+            metricScalarAt (metric i) z / Qbase i ≤ B) →
+        ∀ k : ℕ, ∃ J : ℝ, 0 ≤ J ∧
+          ∀ᶠ i in atTop, HasLocalCurvDerivBound (Xall.obj i) (Xall.obj i).basepoint R k J := by
+  obtain ⟨ε₁, hε₁, hG1⟩ := rmBounded_or_born_on_ball_of_pointwise_control_and_model_bounds P g Rmod mmod hSL1
+  obtain ⟨ε₂, hε₂, hB2⟩ := exists_uniform_curvatureDerivativeBound_of_bornPatch P g
+  refine ⟨min ε₁ ε₂, lt_min hε₁ hε₂, ?_⟩
+  intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hPB hb Afac hA
+  obtain ⟨params, records, hmR, hmO, hmA, hpar, hlinkW, hold, hdel, hrec⟩ :=
+    exists_linked_records_of_prepared_chain S F hTower q hdiag
+  have hcanW : ∀ n e b, ((records n e).static b).hasCanonicalWindow := fun n e b =>
+    (hlinkW n e b).hasCanonicalWindow
+  obtain ⟨H0, m0, hH0, _hm0, hG1A⟩ := hG1 S F q hTower hdiag (hacc.trans (min_le_left _ _))
+    hrad hord hPB hb params records hmR hmO hmA hpar hcanW hold hdel hrec Afac hA
+  refine ⟨H0, hH0, ?_⟩
+  intro d0 Δ gamma hd0 hΔ hgamma hbuffer
+  obtain ⟨β0, hβ0, hG1M⟩ := hG1A d0 Δ gamma hd0 hΔ hgamma hbuffer
+  intro chi hchi Rad dAnchor hdAnchor hfit idx H time p anchor r htime hsmall hvol hnat htlim
+    stage metric Qbase hQbase Xall _hanchorR hanchorDist R Rwide hR hRRwide hRwRad B hB k
+  have hchip : 0 < chi := zero_lt_one.trans_le hchi
+  have hHpos : 0 < H0 := by linarith only [hH0]
+  have hr (i : ℕ) : 0 < r i := (hsmall i).1
+  have hRwide : 0 < Rwide := hR.trans hRRwide
+  let m : ℝ := max m0 (max 1 (B * chi))
+  have hmm0 : m0 ≤ m := le_max_left _ _
+  have hm1 : 1 ≤ m := (le_max_left _ _).trans (le_max_right _ _)
+  have hmp : 0 < m := zero_lt_one.trans_le hm1
+  have hBm : B * chi ≤ m := (le_max_right _ _).trans (le_max_right _ _)
+  have hden : 0 < m + 1 := by linarith only [hm1]
+  let RadAux : ℝ := Rwide / Real.sqrt chi
+  have hRadAux : 0 < RadAux := div_pos hRwide (Real.sqrt_pos.mpr hchip)
+  have hradEq : ∀ {Q' : ℝ}, 0 < Q' → RadAux / Real.sqrt Q' = Rwide / Real.sqrt (chi * Q') := by
+    intro Q' hQ'
+    change (Rwide / Real.sqrt chi) / Real.sqrt Q' = _
+    rw [Real.sqrt_mul hchip.le]
+    field_simp [(Real.sqrt_pos.mpr hchip).ne', (Real.sqrt_pos.mpr hQ').ne']
+  have hfitAux : dAnchor + RadAux / Real.sqrt H0 ≤ d0 := by
+    have hfitR : Rwide / Real.sqrt (chi * H0) ≤ Rad / Real.sqrt (chi * H0) :=
+      div_le_div_of_nonneg_right hRwRad (Real.sqrt_nonneg _)
+    rw [hradEq hHpos]
+    linarith only [hfitR, hfit]
+  let Km : ℝ := 2 * Real.sqrt 3 * ((2 * m) / 2 + max (2 * m) (2 * Real.exp 4))
+  have hKm : 0 < Km := by dsimp only [Km]; positivity
+  let theta : ℝ := chi * (β0 / (m + 1))
+  let Kprim : ℝ := Km / chi
+  have htheta : 0 < theta := mul_pos hchip (div_pos hβ0 hden)
+  have hKprim : 0 < Kprim := div_pos hKm hchip
+  let cB : ℝ := 4 * m / chi
+  have hcB : 0 < cB := div_pos (by linarith only [hmp]) hchip
+  obtain ⟨Tm, _hTm, hG1N⟩ := hG1M m hmm0
+  obtain ⟨J1, hJ1, hmain⟩ := innerJets_or_born_of_dichotomy R Rwide theta Kprim hR.le
+    hRRwide htheta hKprim
+  obtain ⟨J2, T2, hJ2, hB2N⟩ := hB2 S F q hTower hdiag (hacc.trans (min_le_right _ _)) hrad hord
+    hb params records hmR hmO hmA hpar hlinkW hold hdel hrec R Rwide theta Kprim cB hR hRRwide
+    htheta hKprim hcB k
+  refine ⟨max (J1 k) J2, (zero_le_one.trans (hJ1 k)).trans (le_max_left _ _), ?_⟩
+  filter_upwards [hB, htlim.eventually_ge_atTop (max Tm T2)] with i hi hti
+  let Qaux : ℝ := H0 * (r i ^ 2)⁻¹
+  have hQaux : 0 < Qaux := mul_pos hHpos (inv_pos.mpr (sq_pos_of_pos (hr i)))
+  have hprimary : Qbase i = chi * Qaux := rfl
+  have hradius : RadAux / Real.sqrt Qaux = Rwide / Real.sqrt (Qbase i) := by
+    rw [hprimary]
+    exact hradEq hQaux
+  have hterminal : ∀ w ∈ riemannianBallOf (metric i) (anchor i)
+      (RadAux / Real.sqrt Qaux), metricScalarAt (metric i) w ≤ m * Qaux := by
+    intro w hw
+    have hwN : w ∈ riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
+        (anchor i) Rwide := by
+      have h := riemannianBallOf_scaleMetric (Qbase i) (hQbase i) (metric i) (anchor i)
+        (Rwide / Real.sqrt (Qbase i))
+      rw [mul_div_cancel₀ Rwide (Real.sqrt_pos.mpr (hQbase i)).ne'] at h
+      rw [h, ← hradius]
+      exact hw
+    have hRz : metricScalarAt (metric i) w ≤ B * Qbase i :=
+      (div_le_iff₀ (hQbase i)).mp (hi w hwN)
+    refine hRz.trans ?_
+    rw [hprimary]
+    calc B * (chi * Qaux) = (B * chi) * Qaux := by ring
+         _ ≤ m * Qaux := mul_le_mul_of_nonneg_right hBm hQaux.le
+  obtain ⟨_hradpos, _htaupos, a, hat, ha, hdich⟩ := hG1N (idx i) (time i) (p i) (r i)
+    ((le_max_left _ _).trans hti) (htime i) (hsmall i) (hvol i) (hnat i) (anchor i) RadAux
+    dAnchor hRadAux hdAnchor hfitAux (hanchorDist i) hterminal
+  have hKeq : Km * Qaux = Kprim * Qbase i := by
+    rw [hprimary]
+    change Km * Qaux = Km / chi * (chi * Qaux)
+    field_simp [hchip.ne']
+  have hceq : 4 * (m * Qaux) = cB * Qbase i := by
+    rw [hprimary]
+    change 4 * (m * Qaux) = 4 * m / chi * (chi * Qaux)
+    field_simp [hchip.ne']
+  have ha' : (a : ℝ) = (time i : ℝ) - theta / Qbase i := by
+    rw [ha, hprimary]
+    congr 1
+    change β0 / (m + 1) / Qaux = chi * (β0 / (m + 1)) / (chi * Qaux)
+    field_simp [hchip.ne', hQaux.ne']
+  have hdich' : ∀ x ∈ riemannianBallOf (metric i) (anchor i) (Rwide / Real.sqrt (Qbase i)),
+      (∃ Bt : BackwardPointTrace (H i) ((H i).activeStage a) ((H i).activeStage (time i))
+          ((H i).activeStage_mono hat) x, Bt.isRmBoundedBy (hat := hat) (Kprim * Qbase i)) ∨
+        ∃ (u : Icc (0 : ℝ) (H i).horizon) (hut : u ≤ time i), a < u ∧
+          ∃ e : Fin (H i).eventCount, (H i).time e.succ = (u : ℝ) ∧
+            e.succ = (H i).activeStage u ∧
+          ∃ Bt : BackwardPointTrace (H i) ((H i).activeStage u) ((H i).activeStage (time i))
+              ((H i).activeStage_mono hut) x,
+            Bt.isRmBoundedBy (hat := hut) (Kprim * Qbase i) ∧
+            ∃ (b : ((H i).event e).RetainedBoundaryIndex)
+              (z : standardCapWindow params.modelRadius),
+              ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+              HEq (((records (idx i) e).static b).window z)
+                (Bt.point ((H i).activeStage u) le_rfl ((H i).activeStage_mono hut)) ∧
+              ((records (idx i) e).static b).neck.scale ≤ cB * Qbase i := by
+    intro x hx
+    rw [← hradius] at hx
+    rcases hdich x hx with ⟨Bt, hBt⟩ | ⟨u, hut, hau, e, he1, he2, Bt, hBt, b, z, hz, hw, hsc⟩
+    · exact Or.inl ⟨Bt, hKeq ▸ hBt⟩
+    · exact Or.inr ⟨u, hut, hau, e, he1, he2, Bt, hKeq ▸ hBt, b, z, hz, hw, hceq ▸ hsc⟩
+  intro w hw
+  rcases hmain (H i) (time i) (anchor i) (Qbase i) (hQbase i) a hat ha' _ hdich' with
+    hborn | hjets
+  · exact (hB2N (idx i) (time i) (anchor i) (Qbase i) (hQbase i) a hat
+      ((le_max_right _ _).trans hti) ha' hdich' hborn w hw).trans (le_max_right _ _)
+  · exact (hjets k w hw).trans (le_max_left _ _)
+
+end NeckCurvatureDerivativeBounds
+
+section BackwardTraceWindow
+
+open DifferentialGeometry.Analysis.Calculus
+
+open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery
+open scoped _root_.Manifold ContDiff ENNReal NNReal _root_.Topology
+
+theorem bounded_canonical_window_crossings_of_canonical_windows_and_crossing_exclusion (P : OrientedThreeStage.{u}) (g : P.Metric)
+    (Rmod : ℝ) (mmod : ℕ)
+    (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧
+      ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        F.tower = S.tower → ∀ q : CutoffParameters,
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder →
+        Rmod ≤ pBase.modelRadius → mmod ≤ pBase.modelOrder →
+      ∀ (params : CutoffParameters)
+        (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
+          GeometricCutoffRecord (F.tower.history n).toHistory e params),
+        params.modelRadius = pBase.modelRadius → params.modelOrder = pBase.modelOrder →
+        params.modelAccuracy = pBase.modelAccuracy →
+        (∀ t : ℝ, 0 ≤ t → params.delta t = q.delta t ∧
+          params.neckRadius t = q.neckRadius t) →
+        (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
+        (∀ n e, ((F.tower.history n).toHistory.event e).old =
+          ((F.tower.history n).toHistory.event e).transition.trace.retainedCore) →
+        Tendsto params.delta atTop (𝓝 0) →
+        (∀ η : ℝ, 0 < η → ∃ T : ℝ, 0 < T ∧
+          ∀ t : ℝ, T ≤ t → ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
+            (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
+            ∀ h, (records n e).nominalRadius h ≤ η * params.neckRadius t) →
+      ∀ B : ℝ, 0 < B → ∃ T₀ : ℝ, 0 < T₀ ∧
+      ∀ (n : ℕ) (θ : ℝ), 0 < θ → θ * B ≤ θbar →
+      let H := (F.tower.history n).toHistory
+      ∀ (t : Icc (0 : ℝ) H.horizon), T₀ ≤ (t : ℝ) →
+      ∀ Q : ℝ, (q.neckRadius t ^ 2)⁻¹ < Q →
+      ∀ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t),
+        (t : ℝ) - a ≤ θ / Q →
+      ∀ (y : (H.stageAt t).Carrier)
+        (A : BackwardPointTrace H
+          (H.activeStage a) (H.activeStage t)
+          (H.activeStage_mono hat) y),
+        (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+          metricScalarAt (H.stageMetric (H.activeStage v) v)
+            (A.point (H.activeStage v) (H.activeStage_mono hav)
+              (H.activeStage_mono hvt)) ≤ 2 * B * Q) →
+        Set.ncard {e : Fin H.eventCount |
+          ∃ (hf : H.activeStage a ≤ e.castSucc)
+            (hl : e.succ ≤ H.activeStage t)
+            (b : (H.event e).RetainedBoundaryIndex)
+            (z : standardCapWindow params.modelRadius),
+            StandardCap.transitionEnd < ‖z.val‖ ∧ ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            ((records n e).static b).window z =
+              A.point e.succ (hf.trans e.castSucc_lt_succ.le) hl ∧
+            ((records n e).static b).neck.scale ≤ 4 * (B * Q)} ≤ n₀)
+    (hCE : ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        F.tower = S.tower → ∀ (params : CutoffParameters)
+        (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
+          GeometricCutoffRecord (F.tower.history n).toHistory e params),
+        (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
+        ∀ (n : ℕ) (e : Fin (F.tower.history n).eventCount)
+          (pm : ((F.tower.history n).toHistory.stage e.castSucc).Carrier)
+          (pp : ((F.tower.history n).toHistory.stage e.succ).Carrier),
+          ((F.tower.history n).toHistory.event e).RegularCrossing pm pp →
+          ∀ (b : ((F.tower.history n).toHistory.event e).RetainedBoundaryIndex)
+            (z : standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ StandardCap.transitionEnd → ((records n e).static b).window z ≠ pp) :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ n₀ : ℕ,
+      ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
+        {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+        (q : CutoffParameters), F.tower = S.tower →
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ ε₀ → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder → (Rmod ≤ pBase.modelRadius ∧ mmod ≤ pBase.modelOrder) →
+        CanonicalLateTimeCore F ε C1 C2 Ctime →
+      ∀ (params : CutoffParameters)
+        (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
+          GeometricCutoffRecord (F.tower.history n).toHistory e params),
+        params.modelRadius = pBase.modelRadius → params.modelOrder = pBase.modelOrder →
+        params.modelAccuracy = pBase.modelAccuracy →
+        (∀ t : ℝ, 0 ≤ t → params.delta t = q.delta t ∧
+          params.neckRadius t = q.neckRadius t) →
+        (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
+        (∀ n e, ((F.tower.history n).toHistory.event e).old =
+          ((F.tower.history n).toHistory.event e).transition.trace.retainedCore) →
+        Tendsto params.delta atTop (𝓝 0) →
+        (∀ η : ℝ, 0 < η → ∃ T : ℝ, 0 < T ∧
+          ∀ t : ℝ, T ≤ t → ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
+            (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
+            ∀ h, (records n e).nominalRadius h ≤ η * params.neckRadius t) →
+      let Cbuf : ℝ := max (1 + 4 * (22 / min (1 / (2 * (StandardCap.transitionEnd + 11)))
+          ((params.modelRadius - (StandardCap.transitionEnd + 10)) /
+            (StandardCap.transitionEnd + 11) ^ 2)))
+        (4 * (StandardCap.transitionEnd + 11) * (StandardCap.transitionEnd + 13))
+      ∀ Afac : ℝ, 1 < Afac → ∃ H0 : ℝ, 4 ≤ H0 ∧
+        ∀ d0 Δ γ : ℝ, 0 ≤ d0 → 0 < Δ → 0 < γ → d0 + Δ + γ ≤ Afac →
+        ∃ lam0 β0 : ℝ, 0 < lam0 ∧ 0 < β0 ∧
+        ∀ m : ℝ, 1 / 2 ≤ m → ∃ T₀ : ℝ, 0 < T₀ ∧ ∀ n : ℕ,
+        let H := (F.tower.history n).toHistory
+        ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
+        let Q := H0 * (r ^ 2)⁻¹
+        let ell := (lam0 / (m + 1)) / Real.sqrt Q
+        let β := β0 / (m + 1)
+        T₀ ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
+        ENNReal.ofReal (Afac⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+        r < q.neckRadius t →
+        ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
+          (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
+        ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+          (H.activeStage_mono haT) p,
+        ∀ x : (H.stageAt t).Carrier,
+          metricScalarAt (H.stageMetric (H.activeStage t) t) x ≤ m * Q →
+          riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x ≤ ENNReal.ofReal (d0 * r) →
+        (∃ (a : Icc (0 : ℝ) H.horizon) (haa : aSeed ≤ a) (hat : a ≤ t),
+          (a : ℝ) = (t : ℝ) - β / Q ∧ Q * ((t : ℝ) - a) = β ∧
+          ∃ B : BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+            (H.activeStage_mono hat) x,
+          let A := seedTrace.restrictFirst (H.activeStage_mono haa) (H.activeStage_mono hat)
+          ∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+            A.pairEDist (hat := hat) B v hav hvt <
+                ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r)) ∧
+              A.pairEDist (hat := hat) B v hav hvt ≤
+                ENNReal.ofReal Cbuf ^ (2 * n₀) *
+                  (A.pairEDist (hat := hat) B t hat le_rfl +
+                    ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)))) ∨
+        ∃ (u : Icc (0 : ℝ) H.horizon) (hau : aSeed ≤ u) (hut : u ≤ t),
+          (t : ℝ) - β / Q < u ∧
+          ∃ e : Fin H.eventCount, H.time e.succ = (u : ℝ) ∧ e.succ = H.activeStage u ∧
+          ∃ B : BackwardPointTrace H (H.activeStage u) (H.activeStage t)
+            (H.activeStage_mono hut) x,
+          (let A := seedTrace.restrictFirst (H.activeStage_mono hau) (H.activeStage_mono hut)
+           ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
+            A.pairEDist (hat := hut) B v huv hvt <
+              ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r))) ∧
+          ∃ (b : (H.event e).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ StandardCap.transitionEnd + 10 ∧
+            HEq (((records n e).static b).window z)
+              (B.point (H.activeStage u) le_rfl (H.activeStage_mono hut)) ∧
+            ((records n e).static b).neck.scale ≤ 4 * (m * Q) := by
+  obtain ⟨εC, hεC, θbar, n₀, hθbar, hCCm⟩ := hCC
+  obtain ⟨εF, hεF, hfirst⟩ := exists_pair_firstExit_native.{u}
+  obtain ⟨εL, hεL, hlow⟩ := exists_capWindow_scalar_lower.{u}
+  obtain ⟨a₀, ha₀, hHI⟩ := exists_history_pinching_of_records P g
+  refine ⟨min εC (min εF εL), lt_min hεC (lt_min hεF hεL), n₀, ?_⟩
+  intro pBase Γf ε C1 C2 Ctime S F q hTower hdiag hacc hrad hord hPB hb params records hmR hmO hmA
+    hpar hcan hOld hdecay hrecent Cbuf Afac hA
+  have haccC : pBase.modelAccuracy ≤ εC := hacc.trans (min_le_left _ _)
+  have haccF : params.modelAccuracy ≤ εF := by
+    rw [hmA]
+    exact hacc.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have haccL : params.modelAccuracy ≤ εL := by
+    rw [hmA]
+    exact hacc.trans ((min_le_right _ _).trans (min_le_right _ _))
+  have hord' : 2 ≤ params.modelOrder := by rwa [hmO]
+  have hrad' : StandardCap.transitionEnd + 10 < params.modelRadius := by
+    rw [hmR]
+    unfold capWindowRadius at hrad
+    linarith only [hrad, StandardCap.transitionEnd_pos]
+  have hCb1 : (1 : ℝ) ≤ Cbuf := one_le_cbuf params.modelRadius
+  have hCb0 : (0 : ℝ) < Cbuf := zero_lt_one.trans_le hCb1
+  have hCN1 : (1 : ℝ) ≤ Cbuf ^ (2 * n₀ + 1) := one_le_pow₀ hCb1
+  have hA0 : 0 < Afac := zero_lt_one.trans hA
+  have hA' : 0 < Cbuf ^ (2 * n₀ + 1) * Afac := mul_pos (by positivity) hA0
+  obtain ⟨KG, TG, _hKG, hTG, hGood⟩ := seedGoodWindow_of_timeCore hb hA'
+  let Kwin := max 4 (10000 * KG)
+  let H0 := max 4 (2 * Kwin)
+  have hH0 : 4 ≤ H0 := le_max_left _ _
+  have hKw : 2 * Kwin ≤ H0 := le_max_right _ _
+  refine ⟨H0, hH0, ?_⟩
+  intro d0 Δ γ hd0 hΔ hγ hbuffer
+  obtain ⟨k0, lam0, β0, _hk0, hlam0, hβ0, hscale⟩ :=
+    exists_uniform_seed_window_scale hH0 Ctime C2.toNNReal hΔ hγ
+  refine ⟨lam0, min β0 θbar, hlam0, lt_min hβ0 hθbar, ?_⟩
+  intro m hm
+  have hmpos : 0 < m := lt_of_lt_of_le (by norm_num) hm
+  obtain ⟨TC, hTC, hcc⟩ := hCCm S F hTower q hdiag haccC hrad hord hPB.1 hPB.2 params records hmR
+    hmO hmA
+    hpar hcan hOld hdecay hrecent m hmpos
+  refine ⟨max (2 * TG) TC, (mul_pos (by norm_num) hTG).trans_le (le_max_left _ _), ?_⟩
+  intro n H t p r Q ell β ht htime hsmall hvol hguard aSeed haT hclock seedTrace x
+    hscalar hdist
+  have hr : 0 < r := hsmall.1
+  have hi : 0 < (r ^ 2)⁻¹ := inv_pos.mpr (sq_pos_of_pos hr)
+  obtain ⟨hQ, _hML, hqlo, hqM, hHIeq⟩ := seed_survival_thresholds hH0 hKw hm hr
+  obtain ⟨hell, htau0, htauR0, hage0, _hellR, hellγ, hgrad, hKell, _hKr, hHI0, hbudget0,
+    hdrift0⟩ := hscale m hm r t hr htime
+  have hm1 : 0 < m + 1 := by linarith only [hmpos]
+  have hβ : 0 < β := div_pos (lt_min hβ0 hθbar) hm1
+  have hββ : β ≤ β0 / (m + 1) := div_le_div_of_nonneg_right (min_le_left _ _) hm1.le
+  have hβθ : β * m ≤ θbar := by
+    have h1 : β * m ≤ min β0 θbar := by
+      change min β0 θbar / (m + 1) * m ≤ min β0 θbar
+      rw [div_mul_eq_mul_div, div_le_iff₀ hm1]
+      exact mul_le_mul_of_nonneg_left (lt_add_one m).le (lt_min hβ0 hθbar).le
+    exact h1.trans (min_le_right _ _)
+  let tau := β / Q
+  have htau : 0 < tau := div_pos hβ hQ
+  have htt : tau ≤ (β0 / (m + 1)) / Q := div_le_div_of_nonneg_right hββ hQ.le
+  have htauR : tau ≤ r ^ 2 / 4 := htt.trans htauR0
+  have hbudget : (Ctime : ℝ) * (m * Q) * tau ≤ 1 / 2 :=
+    (mul_le_mul_of_nonneg_left htt (mul_nonneg Ctime.coe_nonneg (by positivity))).trans hbudget0
+  have hdrift : 8 * tau / ell < Δ * r :=
+    (div_le_div_of_nonneg_right (by linarith only [htt]) hell.le).trans_lt hdrift0
+  let a : Icc (0 : ℝ) H.horizon := ⟨(t : ℝ) - tau,
+    ⟨by nlinarith only [htime, htauR, sq_nonneg r],
+      (sub_le_self _ htau.le).trans t.2.2⟩⟩
+  have hage : 1 ≤ Q * (a : ℝ) :=
+    hage0.trans (mul_le_mul_of_nonneg_left (sub_le_sub_left htt _) hQ.le)
+  have haa : aSeed ≤ a := by
+    change (aSeed : ℝ) ≤ (t : ℝ) - tau
+    rw [hclock]
+    nlinarith only [htauR, sq_nonneg r]
+  have hat : a ≤ t := sub_le_self _ htau.le
+  have hhalf : (t : ℝ) - r ^ 2 / 2 ≤ (a : ℝ) := by
+    change (t : ℝ) - r ^ 2 / 2 ≤ (t : ℝ) - tau
+    nlinarith only [htauR, sq_nonneg r]
+  have hta : (t : ℝ) - a = tau := sub_sub_cancel _ _
+  have hdepth : Q * ((t : ℝ) - a) = β := by
+    rw [hta]
+    exact mul_div_cancel₀ _ hQ.ne'
+  obtain ⟨hregion, hmargin⟩ := seed_survival_margin hd0 hΔ hr hell htau.le
+    hbuffer hellγ hdrift hdist
+  have hregion' : Cbuf ^ (2 * n₀ + 1) * ((d0 + Δ) * r) + 2 * ell ≤
+      Cbuf ^ (2 * n₀ + 1) * Afac * r := by
+    have h1 : Cbuf ^ (2 * n₀ + 1) * ((d0 + Δ) * r) + 2 * ell ≤
+        Cbuf ^ (2 * n₀ + 1) * ((d0 + Δ) * r + 2 * ell) := by nlinarith only [hCN1, hell]
+    have h2 := mul_le_mul_of_nonneg_left hregion (zero_le_one.trans hCN1)
+    linarith only [h1, h2]
+  have hQnr : (q.neckRadius t ^ 2)⁻¹ < Q := by
+    have hnr : 0 < q.neckRadius t := hr.trans hguard
+    have h1 : (q.neckRadius t ^ 2)⁻¹ < (r ^ 2)⁻¹ :=
+      inv_strictAnti₀ (sq_pos_of_pos hr) (pow_lt_pow_left₀ hguard hr.le two_ne_zero)
+    exact h1.trans_le (le_mul_of_one_le_left hi.le (by linarith only [hH0]))
+  have hseedQ : 3 / r ^ 2 < Q / 2 := by
+    have h4 : 4 * (r ^ 2)⁻¹ ≤ Q / 2 :=
+      (mul_le_mul_of_nonneg_right (le_max_left 4 (10000 * KG)) hi.le).trans hqlo
+    rw [div_eq_mul_inv]
+    exact (mul_lt_mul_of_pos_right (by norm_num : (3 : ℝ) < 4) hi).trans_le h4
+  have hqG : (10000 * KG) * (r ^ 2)⁻¹ ≤ Q / 2 :=
+    (mul_le_mul_of_nonneg_right (le_max_right 4 (10000 * KG)) hi.le).trans hqlo
+  have hMpos : 0 < m * Q := mul_pos hmpos hQ
+  have hvol' : ENNReal.ofReal ((Cbuf ^ (2 * n₀ + 1) * Afac)⁻¹ * r ^ 3) ≤
+      ballVolume (H.stageMetric (H.activeStage t) t) p r := by
+    refine le_trans (ENNReal.ofReal_le_ofReal ?_) hvol
+    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+    exact inv_anti₀ hA0 (le_mul_of_one_le_left hA0.le hCN1)
+  have hTGt : 2 * TG ≤ (t : ℝ) := (le_max_left _ _).trans ht
+  have hTCt : TC ≤ (t : ℝ) := (le_max_right _ _).trans ht
+  have hwin (u : Icc (0 : ℝ) H.horizon) (hau : a ≤ u) (hut : u ≤ t)
+      (B : BackwardPointTrace H (H.activeStage u) (H.activeStage t) (H.activeStage_mono hut) x) :
+      let A := seedTrace.restrictFirst (H.activeStage_mono (haa.trans hau))
+        (H.activeStage_mono hut)
+      ∀ (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t),
+        A.pairEDist (hat := hut) B v huv hvt <
+            ENNReal.ofReal (Cbuf ^ (2 * n₀ + 1) * ((d0 + Δ) * r)) ∧
+          A.pairEDist (hat := hut) B v huv hvt ≤
+            ENNReal.ofReal Cbuf ^ (2 * n₀) * (A.pairEDist (hat := hut) B t hut le_rfl +
+              ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v))) := by
+    intro A
+    have hseed (w : Icc (0 : ℝ) H.horizon) (huw : u ≤ w) (hwt : w ≤ t) :
+        metricScalarAt (H.stageMetric (H.activeStage w) w)
+          (A.point (H.activeStage w) (H.activeStage_mono huw) (H.activeStage_mono hwt)) ≤
+            3 / r ^ 2 :=
+      H.seed_scalar_le_of_smallParabolic haT hsmall hclock seedTrace w
+        (haa.trans (hau.trans huw)) hwt _ rfl _ _
+    have hscalarA : metricScalarAt (H.stageMetric (H.activeStage t) t) p ≤ m * Q := by
+      have hs := hseed t hut le_rfl
+      rw [A.endpoint_eq] at hs
+      exact hs.trans (hseedQ.le.trans hqM)
+    have hdt : A.pairEDist (hat := hut) B t hut le_rfl =
+        riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x := by
+      unfold BackwardPointTrace.pairEDist
+      rw [A.endpoint_eq, B.endpoint_eq]
+    have hmarginU : A.pairEDist (hat := hut) B t hut le_rfl +
+        ENNReal.ofReal ((8 / ell) * ((t : ℝ) - u)) < ENNReal.ofReal ((d0 + Δ) * r) := by
+      rw [hdt]
+      refine lt_of_le_of_lt (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_)) hmargin
+      rw [← hta]
+      exact mul_le_mul_of_nonneg_left (sub_le_sub_left (show (a : ℝ) ≤ u from hau) _)
+        (div_nonneg (by norm_num) hell.le)
+    have hgoodAt (w : Icc (0 : ℝ) H.horizon) (huw : u ≤ w) (hwt : w ≤ t)
+        (z : (H.stageAt w).Carrier)
+        (hz : z ∈ riemannianBallOf (H.stageMetric (H.activeStage w) w)
+          (A.point (H.activeStage w) (H.activeStage_mono huw) (H.activeStage_mono hwt))
+          (Cbuf ^ (2 * n₀ + 1) * Afac * r))
+        (hR : Q / 2 ≤ metricScalarAt (H.stageMetric (H.activeStage w) w) z) :
+        H.HasSpatialCanonicalTimeControl ε C1 C2 Ctime w z :=
+      hGood n t p r hTGt htime hsmall hvol' aSeed haT hclock seedTrace w
+        (haa.trans (hau.trans huw)) hwt (hhalf.trans (hau.trans huw)) z hz (hqG.trans hR)
+    have hXle : ENNReal.ofReal (Cbuf ^ (2 * n₀ + 1) * ((d0 + Δ) * r)) ≤
+        ENNReal.ofReal (Cbuf ^ (2 * n₀ + 1) * Afac * r) :=
+      ENNReal.ofReal_le_ofReal (by linarith only [hregion', hell])
+    have hres := hfirst hut A B (records n) (hcan n) haccF hord' hrad'
+      (hCE S F hTower params records hcan n) n₀ (Cb := Cbuf) rfl
+      (qcan := Q / 2) (M := m * Q) (Q := Q) (a₀ := a₀) (K := (k0 * (m + 1)) * Q)
+      (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime) (Cgrad := C2.toNNReal)
+      hMpos hqM hscalarA hscalar
+      ((mul_le_mul_of_nonneg_left (sub_le_sub_left (show (a : ℝ) ≤ u from hau) _)
+        (mul_nonneg Ctime.coe_nonneg hMpos.le)).trans (hta ▸ hbudget))
+      (fun a' hua' ha't y A' hR => hcc n β hβ hβθ t hTCt Q hQnr a' ha't
+        (by
+          have h1 : (t : ℝ) - a' ≤ (t : ℝ) - a :=
+            sub_le_sub_left (show (a : ℝ) ≤ a' from hau.trans hua') _
+          rw [hta] at h1
+          exact h1)
+        y A' (fun v hav hvt => (hR v hav hvt).trans_eq (by ring)))
+      hell (X := ENNReal.ofReal (Cbuf ^ (2 * n₀ + 1) * ((d0 + Δ) * r))) ha₀.le hQ
+      (hage.trans (mul_le_mul_of_nonneg_left hau hQ.le)) hgrad hKell
+      (hHIeq.trans_le hHI0)
+      (by
+        have h := DifferentialGeometry.Analysis.Estimates.ofReal_pow_mul_lt_ofReal hCb1 (2 * n₀ + 1) hmarginU
+        refine lt_of_eq_of_lt ?_ h
+        rw [pow_succ' (ENNReal.ofReal Cbuf) (2 * n₀), mul_assoc])
+      (fun v _ _ hstay w haw hwt hvw hwtlt z hz hR => by
+        rcases hz with rfl | rfl
+        · exact False.elim ((not_le_of_gt ((hseed w haw hwt).trans_lt hseedQ)) hR)
+        · exact hgoodAt w haw hwt _ ((hstay w haw hwt hvw hwtlt).trans_le hXle) hR)
+      (fun v _ _ hstay w haw hwt hvw hwtlt _hage z hz hR ξ =>
+        pair_ball_gradient_of_spatial (H.stageMetric (H.activeStage w) w) _ _ hell
+          (hstay w haw hwt hvw hwtlt) hregion'
+          (fun y hy hyR => by
+            obtain ⟨W, _hchart⟩ := (hgoodAt w haw hwt y hy hyR).1
+            exact ⟨W⟩) z hz hR ξ)
+      (fun _v _ _ _ w _ _ _ _ _ z _ => hHI F n (records n) w z)
+    exact hres
+  have hline1 (u : Icc (0 : ℝ) H.horizon) (hau : a ≤ u) (hut : u ≤ t)
+      (B : BackwardPointTrace H (H.activeStage u) (H.activeStage t) (H.activeStage_mono hut) x)
+      (v : Icc (0 : ℝ) H.horizon) (huv : u ≤ v) (hvt : v ≤ t) :
+      (seedTrace.restrictFirst (H.activeStage_mono (haa.trans hau))
+        (H.activeStage_mono hut)).pairEDist (hat := hut) B v huv hvt <
+        ENNReal.ofReal (Cbuf ^ (2 * n₀) * ((d0 + Δ) * r)) := by
+    let A := seedTrace.restrictFirst (H.activeStage_mono (haa.trans hau)) (H.activeStage_mono hut)
+    have h2 := (hwin u hau hut B v huv hvt).2
+    have hdt : A.pairEDist (hat := hut) B t hut le_rfl =
+        riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x := by
+      unfold BackwardPointTrace.pairEDist
+      rw [A.endpoint_eq, B.endpoint_eq]
+    have hy : A.pairEDist (hat := hut) B t hut le_rfl +
+        ENNReal.ofReal ((8 / ell) * ((t : ℝ) - v)) < ENNReal.ofReal ((d0 + Δ) * r) := by
+      rw [hdt]
+      refine lt_of_le_of_lt (add_le_add le_rfl (ENNReal.ofReal_le_ofReal ?_)) hmargin
+      rw [← hta]
+      exact mul_le_mul_of_nonneg_left
+        (sub_le_sub_left ((show (a : ℝ) ≤ u from hau).trans huv) _)
+        (div_nonneg (by norm_num) hell.le)
+    exact h2.trans_lt (DifferentialGeometry.Analysis.Estimates.ofReal_pow_mul_lt_ofReal hCb1 (2 * n₀) hy)
+  by_cases hex : Nonempty (BackwardPointTrace H (H.activeStage a) (H.activeStage t)
+      (H.activeStage_mono hat) x)
+  · obtain ⟨B⟩ := hex
+    refine Or.inl ⟨a, haa, hat, rfl, hdepth, B, ?_⟩
+    intro _A v hav hvt
+    exact ⟨hline1 a le_rfl hat B v hav hvt, (hwin a le_rfl hat B v hav hvt).2⟩
+  · have hempty := not_nonempty_iff.mp hex
+    obtain ⟨j, hf, hl, Bj, b, _z0, z, _hno, _hcap, hnorm, hpoint⟩ :=
+      H.exists_cap_capture (records n) (hcan n) (H.activeStage_mono hat) x hempty
+    let u := H.stageTime j.succ
+    have hact : H.activeStage u = j.succ := H.activeStage_stageTime _
+    have hau : a ≤ u := (lt_time_succ_of_activeStage_le H a j hf).le
+    have hut : u ≤ t :=
+      (H.time_strictMono.monotone hl).trans (H.activeStage_time_le t)
+    let B' := Bj.restrictFirst (le_of_eq hact.symm) (H.activeStage_mono hut)
+    have hwinU := hwin u hau hut B'
+    refine Or.inr ⟨u, haa.trans hau, hut, ?_, j, rfl, hact.symm, B', ?_, b, z,
+      hnorm.trans (le_add_of_nonneg_right (by norm_num)), ?_, ?_⟩
+    · have h1 := lt_time_succ_of_activeStage_le H a j hf
+      change (t : ℝ) - β / Q < H.time j.succ
+      have h2 : (a : ℝ) = (t : ℝ) - β / Q := rfl
+      linarith only [h1, h2]
+    · intro _A v huv hvt
+      exact hline1 u hau hut B' v huv hvt
+    · exact (heq_of_eq hpoint.symm).trans
+        (DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq Bj hact.symm le_rfl hl _ _)
+    · have hRb := B'.scalar_at_stage_time_le_two_mul (s := (u : ℝ)) hut hMpos hqM
+        (fun w huw hwt _huwl _hwtl hR =>
+          hGood n t p r hTGt htime hsmall hvol' aSeed haT hclock seedTrace w
+            (haa.trans (hau.trans huw)) hwt (hhalf.trans (hau.trans huw))
+            (B'.point (H.activeStage w) (H.activeStage_mono huw) (H.activeStage_mono hwt))
+            (((hwinU w huw hwt).1).trans_le
+              (ENNReal.ofReal_le_ofReal (by linarith only [hregion', hell])))
+            (hqG.trans hR)) hscalar
+        ((mul_le_mul_of_nonneg_left (sub_le_sub_left (show (a : ℝ) ≤ u from hau) _)
+          (mul_nonneg Ctime.coe_nonneg hMpos.le)).trans (hta ▸ hbudget))
+        j.succ hact.le hl le_rfl le_rfl
+      have hR2 : metricScalarAt (H.stageMetric j.succ (H.time j.succ))
+          (Bj.point j.succ le_rfl hl) ≤ 2 * (m * Q) := hRb
+      rw [H.stageMetric_succ_time, hpoint] at hR2
+      have hRlow := hlow (H.event j) haccL hord' ((records n j).static b) (hcan n j b) z
+        (hnorm.trans_lt (by linarith only [hrad']))
+      linarith only [hR2, hRlow]
+
+end BackwardTraceWindow
+
+section TwoLevelTimeFromDerivativeSupply
+
+open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.CheegerGromovCompactness
+open DifferentialGeometry.RicciFlow
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Metric
+open DifferentialGeometry.RicciFlow.Surgery
+open scoped _root_.Manifold ContDiff _root_.Topology ENNReal NNReal
+
+theorem twoLevelTime_of_derivativeSupply_and_coreExclusion (P : OrientedThreeStage.{u}) (g : P.Metric) :
+    ∃ Cbirth : ℝ, 0 < Cbirth ∧ ∀ C : ℝ≥0, ∃ (Rmod : ℝ) (mmod : ℕ) (εX : ℝ), 0 < εX ∧
+    ((
+      ∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        F.tower = S.tower → ∀ q : CutoffParameters,
+        (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+          q.neckRadius t = (chainDiagonal S).neckRadius t) →
+        pBase.modelAccuracy ≤ εX → capWindowRadius + 1 ≤ pBase.modelRadius →
+        2 ≤ pBase.modelOrder →
+        Rmod ≤ pBase.modelRadius → mmod ≤ pBase.modelOrder →
+      ∀ (params : CutoffParameters)
+        (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
+          GeometricCutoffRecord (F.tower.history n).toHistory e params),
+        params.modelRadius = pBase.modelRadius → params.modelOrder = pBase.modelOrder →
+        params.modelAccuracy = pBase.modelAccuracy →
+        (∀ t : ℝ, 0 ≤ t → params.delta t = q.delta t ∧
+          params.neckRadius t = q.neckRadius t) →
+        (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
+        (∀ n e, ((F.tower.history n).toHistory.event e).old =
+          ((F.tower.history n).toHistory.event e).transition.trace.retainedCore) →
+        Tendsto params.delta atTop (𝓝 0) →
+        (∀ η : ℝ, 0 < η → ∃ T : ℝ, 0 < T ∧
+          ∀ t : ℝ, T ≤ t → ∀ n : ℕ, ∀ e : Fin (F.tower.history n).eventCount,
+            (F.tower.history n).time e.succ ∈ Icc (t / 2) t →
+            ∀ h, (records n e).nominalRadius h ≤ η * params.neckRadius t) →
+      ∀ B : ℝ, 0 < B → ∃ T₀ : ℝ, 0 < T₀ ∧
+      ∀ (n : ℕ) (θ : ℝ), 0 < θ → θ * B ≤ 1 / 16 →
+      let H := (F.tower.history n).toHistory
+      ∀ (t : Icc (0 : ℝ) H.horizon), T₀ ≤ (t : ℝ) →
+      ∀ Q : ℝ, (q.neckRadius t ^ 2)⁻¹ < Q →
+      ∀ (a : Icc (0 : ℝ) H.horizon) (hat : a ≤ t),
+        (t : ℝ) - a ≤ θ / Q →
+      ∀ (y : (H.stageAt t).Carrier)
+        (A : BackwardPointTrace H
+          (H.activeStage a) (H.activeStage t)
+          (H.activeStage_mono hat) y),
+        (∀ (v : Icc (0 : ℝ) H.horizon) (hav : a ≤ v) (hvt : v ≤ t),
+          metricScalarAt (H.stageMetric (H.activeStage v) v)
+            (A.point (H.activeStage v) (H.activeStage_mono hav)
+              (H.activeStage_mono hvt)) ≤ 2 * B * Q) →
+      ∀ (e₁ e₂ : Fin H.eventCount) (hf₁ : H.activeStage a ≤ e₁.castSucc)
+        (hl₁ : e₁.succ ≤ H.activeStage t) (_hf₂ : H.activeStage a ≤ e₂.castSucc)
+        (_hl₂ : e₂.succ ≤ H.activeStage t), e₁ < e₂ →
+      ∀ (b : (H.event e₁).RetainedBoundaryIndex) (z : standardCapWindow params.modelRadius),
+        StandardCap.transitionEnd < ‖z.val‖ → ‖z.val‖ ≤ StandardCap.transitionEnd + 10 →
+        ((records n e₁).static b).window z =
+          A.point e₁.succ (hf₁.trans e₁.castSucc_lt_succ.le) hl₁ →
+        ((records n e₁).static b).neck.scale ≤ 4 * (B * Q) →
+      ∃ W : ∀ i : Fin (H.eventCount + 1), Set (H.stage i).Carrier, (∀ i, IsOpen (W i)) ∧
+        (∀ (i : Fin (H.eventCount + 1)) (hf : e₁.succ ≤ i), i ≤ e₂.castSucc →
+          ∀ (x' : (H.stage i).Carrier) (A' : BackwardPointTrace H e₁.succ i hf x'),
+            A'.point e₁.succ le_rfl hf ∈
+              ((records n e₁).static b).window '' {z | ‖z.val‖ < Rmod + 1} →
+              x' ∈ W i) ∧
+        (∀ i : Fin H.eventCount, e₁.succ ≤ i.castSucc → i.succ ≤ e₂.castSucc →
+          ∀ x' : (H.stage i.castSucc).Carrier, x' ∈ W i.castSucc →
+          ∀ τ ∈ Ioo (H.time i.castSucc) (H.time i.succ),
+            Cbirth * ((records n e₁).static b).neck.scale < (H.event i).incoming.flow.scalar τ x' →
+            |derivWithin (fun v => (H.event i).incoming.flow.scalar v x') (Iic τ) τ| ≤
+              C * (H.event i).incoming.flow.scalar τ x' ^ 2) ∧
+        (∀ x' : (H.stage e₂.castSucc).Carrier, x' ∈ W e₂.castSucc →
+          ∀ τ ∈ Ioo (H.time e₂.castSucc) (H.time e₂.succ),
+          Cbirth * ((records n e₁).static b).neck.scale < (H.event e₂).incoming.flow.scalar τ x' →
+          |derivWithin (fun v => (H.event e₂).incoming.flow.scalar v x') (Iic τ) τ| ≤
+            C * (H.event e₂).incoming.flow.scalar τ x' ^ 2)) →
+    (∀ {pBase : CutoffParameters} {Γf : ClosedBirthConstants}
+        (S : PreparedSpatialChain pBase Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g),
+        F.tower = S.tower → ∀ (params : CutoffParameters)
+        (records : ∀ n, ∀ e : Fin (F.tower.history n).eventCount,
+          GeometricCutoffRecord (F.tower.history n).toHistory e params),
+        (∀ n e b, ((records n e).static b).hasCanonicalWindow) →
+        ∀ (n : ℕ) (e : Fin (F.tower.history n).eventCount)
+          (pm : ((F.tower.history n).toHistory.stage e.castSucc).Carrier)
+          (pp : ((F.tower.history n).toHistory.stage e.succ).Carrier),
+          ((F.tower.history n).toHistory.event e).RegularCrossing pm pp →
+          ∀ (b : ((F.tower.history n).toHistory.event e).RetainedBoundaryIndex)
+            (z : standardCapWindow params.modelRadius),
+            ‖z.val‖ ≤ StandardCap.transitionEnd → ((records n e).static b).window z ≠ pp) →
+    ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
+      (∀ Γ Γf, 0 < εsp Γ Γf) ∧
+      ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, FineOf.{u} Γf Γ → ∀
+      (S : PreparedSpatialChain pB Γf P g) (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters),
+      F.tower = S.tower →
+      (∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal S).delta t ∧
+        q.neckRadius t = (chainDiagonal S).neckRadius t) →
+      pB.modelAccuracy ≤ εsp Γ Γf → capWindowRadius + 1 ≤ pB.modelRadius →
+      2 ≤ pB.modelOrder → (Rmod ≤ pB.modelRadius ∧ mmod ≤ pB.modelOrder) →
+      ∀ A : ℝ, 1 < A →
+      (∃ κ'' : ℝ, 0 < κ'' ∧ ∃ T : ℝ, 0 < T ∧
+        ∀ n, let H := (F.tower.history n).toHistory;
+        ∀ (t : Icc (0 : ℝ) H.horizon) (p : (H.stageAt t).Carrier) (r : ℝ),
+          T ≤ (t : ℝ) → 2 * r ^ 2 < (t : ℝ) → hasSmallParabolicCurvature H t p r →
+          ENNReal.ofReal (A⁻¹ * r ^ 3) ≤ ballVolume (H.stageMetric (H.activeStage t) t) p r →
+          q.neckRadius t ≤ r →
+          ∀ (aSeed : Icc (0 : ℝ) H.horizon) (haT : aSeed ≤ t),
+            (aSeed : ℝ) = (t : ℝ) - r ^ 2 →
+          ∀ seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
+            (H.activeStage_mono haT) p,
+          ∀ (v : Icc (0 : ℝ) H.horizon) (hav : aSeed ≤ v) (hvt : v ≤ t),
+            (t : ℝ) - r ^ 2 / 2 ≤ (v : ℝ) →
+          ∀ x ∈ riemannianBallOf (H.stageMetric (H.activeStage v) v)
+            (seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt))
+            (A * r),
+          ∀ ρ' : ℝ, 0 ≤ ρ' → ρ' < r / 100 → H.isParabolicallyRmControlledBall v x ρ' →
+            ENNReal.ofReal (κ'' * ρ' ^ 3) ≤
+              ballVolume (H.stageMetric (H.activeStage v) v) x ρ') →
+        CanonicalLateTimeCore F Γ.epsilon (firstClosedTermCeiling.{u} firstStandardAdditionalCeiling.{u} Γ)
+          (secondClosedTermCeiling.{u} secondStandardAdditionalCeiling.{u} Γ) (p6Ctime.{u} Γ) →
+        LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A) := by
+  obtain ⟨Cbirth, hCbirth, h⟩ := CCprime_of_X.{u} P g
+  refine ⟨Cbirth, hCbirth, fun C => ?_⟩
+  obtain ⟨Rmod, mmod, εX, hεX, hXC⟩ := h C
+  refine ⟨Rmod, mmod, εX, hεX, fun hX hCE => ?_⟩
+  exact two_level_time_estimate_of_bad_sequence_dichotomy_with_model_bounds P g Rmod mmod
+    (fun S F q hTower hdiag A hA hnot => regime_glue S F q hTower hdiag A hA hnot)
+    (no_bad_sequence_of_neck_radius_le_radius P g)
+    (not_exists_scalar_blowup_sequence P g Rmod mmod (no_bad_sequence_of_neck_radius_le_radius P g)
+      (no_scalar_curvature_blowup_sequence_of_neck_ratio_zero_exclusion P g Rmod mmod
+        (not_exists_punctured_cone_flow_ray P g Rmod mmod
+          (neck_ray_of_local_curvature_derivative_bound_with_model_bounds P g Rmod mmod
+            (uniform_local_curvature_derivative_bound_of_neck_trace_bound P g Rmod mmod
+              (bounded_canonical_window_crossings_of_canonical_windows_and_crossing_exclusion P g Rmod mmod (hXC hX) hCE))))))
+
+end TwoLevelTimeFromDerivativeSupply
+
 
 theorem enhanced_surgery_full_existence_of_gaps_and_collar_general (P : OrientedThreeStage.{u}) (g : P.Metric)
     (X1 X2 : ClosedBirthConstants → ℝ) (Ct : ClosedBirthConstants → ℝ≥0)

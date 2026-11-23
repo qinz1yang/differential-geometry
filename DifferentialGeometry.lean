@@ -11486,7 +11486,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTrac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceScalarComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceStart
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceExclusionOfNeckRadiusBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceRetainedHalfSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceSplit
@@ -12861,7 +12860,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NativeCanoni
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIsometryRigidity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearlyCuspidalBoundary
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckCurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckCurvaturePinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromLocalCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromSegmentSlices
@@ -13539,7 +13537,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCollarFromGaps
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromBadSequenceDichotomy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromCoreBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromDerivativeSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromGuardAndNativeExclusions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromGuardAndNativeExclusions.SpineFromGuardAndNativeExclusions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromGuardFlow
