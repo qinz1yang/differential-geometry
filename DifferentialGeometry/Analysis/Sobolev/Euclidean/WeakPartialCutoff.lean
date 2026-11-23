@@ -30,8 +30,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-local instance instMeasurableSpaceWeakPartialCutoff : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 omit [NeZero n] [CompactSpace M] [T2Space M] [IsManifold I_hs ∞ M] in
 theorem exists_iteratedWeakSobolevNorm_mul_le_of_contDiff

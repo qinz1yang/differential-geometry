@@ -30,8 +30,6 @@ local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN'" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-local instance instMeasurableSpaceEquivalenceReverse : MeasurableSpace EuN :=
-  WithLp.measurableSpace 2 (Fin n → ℝ)
 private local instance : MeasurableSpace EuN' :=
   WithLp.measurableSpace 2 (Fin (Module.finrank ℝ EuN) → ℝ)
 local instance instMeasurableSpaceEquivalenceReverse2 : MeasurableSpace M := borel M

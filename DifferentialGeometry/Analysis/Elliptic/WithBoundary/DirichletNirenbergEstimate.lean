@@ -127,8 +127,6 @@ local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
 private local instance : MeasurableSpace M := borel _
 private local instance : BorelSpace M := ⟨rfl⟩
-local instance instMeasurableSpaceDirichletNirenbergEstimate : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem exists_integral_sq_weakPartial_diffQuot_chartInverse_le
     (q : SmoothRiemannianMetric I_hs M) (α : M) {Ω K : Set EuStd}
