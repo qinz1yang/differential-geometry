@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Thurston.Models.ConeModelSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.ScrewQuotient
 public import DifferentialGeometry.Topology.Algebra.Group.Bezout
+public import DifferentialGeometry.Geometry.Thurston.ScrewDiffeomorphism
 import all DifferentialGeometry.Geometry.Thurston.Models.ConeModel
 import all DifferentialGeometry.Geometry.Thurston.Models.CoordinateHomogeneity
 import all Mathlib.Algebra.CharZero.Defs
@@ -290,26 +291,6 @@ private theorem recentre_add_fibreShift (m : ConnectionModel) (hm : m.baseCurvat
 theorem recentre_fibreShift (m : ConnectionModel) (hm : m.baseCurvature ≤ 0)
     (v : ModelCoordinates) (t : ℝ) : recentre m hm v (fibreShift t) = v + fibreShift t := by
   simpa only [zero_add, recentre_zero] using recentre_add_fibreShift m hm v 0 t
-
-def screwDiffeomorph (θ s : ℝ) :
-    ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
-  MulAction.smulDiffeomorph (n := ∞) (𝓡 3) (⟨1⟩ : ScrewGroup θ s)
-
-theorem screwDiffeomorph_apply (θ s : ℝ) (x : ModelCoordinates) :
-    screwDiffeomorph θ s x = planeRotation θ x + fibreShift s := by
-  change planeRotation (θ * ((1 : ℤ) : ℝ)) x + fibreShift (s * ((1 : ℤ) : ℝ)) = _
-  simp only [Int.cast_one, mul_one]
-
-def fibreTranslation (s : ℝ) :
-    ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=
-  screwDiffeomorph 0 s
-
-theorem fibreTranslation_apply (s : ℝ) (x : ModelCoordinates) :
-    fibreTranslation s x = x + fibreShift s := by
-  rw [fibreTranslation, screwDiffeomorph_apply]
-  congr 1
-  ext i
-  fin_cases i <;> simp
 
 def screwGenerator (p : ℕ+) (a : ℤ) (ℓ : ℝ) :
     ModelCoordinates ≃ₘ⟮𝓡 3, 𝓡 3⟯ ModelCoordinates :=

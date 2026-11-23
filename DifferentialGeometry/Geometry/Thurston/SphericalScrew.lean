@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Quaternion
 public import DifferentialGeometry.Analysis.InnerProductSpace.Quaternion
-public import DifferentialGeometry.Geometry.Thurston.ScrewLift
+public import DifferentialGeometry.Geometry.Thurston.ScrewDiffeomorphism
 
 @[expose] public section
 

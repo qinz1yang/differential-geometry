@@ -20854,6 +20854,7 @@ public import DifferentialGeometry.Geometry.Thurston.QuaternionPrismRawRecogniti
 public import DifferentialGeometry.Geometry.Thurston.QuaternionProjectiveHopf
 public import DifferentialGeometry.Geometry.Thurston.QuaternionSphereActions
 public import DifferentialGeometry.Geometry.Thurston.Regressions
+public import DifferentialGeometry.Geometry.Thurston.ScrewDiffeomorphism
 public import DifferentialGeometry.Geometry.Thurston.ScrewLift
 public import DifferentialGeometry.Geometry.Thurston.Spherical.HopfDescent
 public import DifferentialGeometry.Geometry.Thurston.Spherical.HopfIsometries
