@@ -5486,7 +5486,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.H1Compl.Defs
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.PreHilbert
 public import DifferentialGeometry.Analysis.Spectral.TraceHarnackAlgebra
-public import DifferentialGeometry.Analysis.TensorProduct.BaseChange
 public import DifferentialGeometry.Analysis.TensorProduct.Fiber
 public import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
 public import DifferentialGeometry.Analysis.TimeInterval
