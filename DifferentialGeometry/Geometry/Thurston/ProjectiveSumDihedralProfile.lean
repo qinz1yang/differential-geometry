@@ -1,9 +1,6 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-public import Mathlib.Analysis.Calculus.Deriv.MeanValue
-public import Mathlib.Topology.Order.IntermediateValue
 
 @[expose] public section
 
