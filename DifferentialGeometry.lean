@@ -1640,7 +1640,6 @@ public import DifferentialGeometry.Analysis.Ergodic.Mautner
 public import DifferentialGeometry.Analysis.Estimates.Absorption
 public import DifferentialGeometry.Analysis.Estimates.AdditiveRecurrence
 public import DifferentialGeometry.Analysis.Estimates.Bernstein
-public import DifferentialGeometry.Analysis.Estimates.Bilinear
 public import DifferentialGeometry.Analysis.Estimates.BilinearFormStability
 public import DifferentialGeometry.Analysis.Estimates.BilinearMapPerturbation
 public import DifferentialGeometry.Analysis.Estimates.Continuity
