@@ -6070,6 +6070,7 @@ public import DifferentialGeometry.Geometry.CenterOfMass.Basic
 public import DifferentialGeometry.Geometry.CenterOfMass.NormalCoordinates.Equation
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Collapse.BindingThresholds
+public import DifferentialGeometry.Geometry.Collapse.Boundary.BoundaryDataGeometry
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Charts
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Cusp
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Dichotomy
