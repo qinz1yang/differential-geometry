@@ -29,14 +29,6 @@ protected theorem ProductCurve.inner_self_nonneg (c : ProductCurve M)
   nlinarith [sq_nonneg ((V x t).2)]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem ProductCurve.inner_X_self_eq_speed_sq (c : ProductCurve M)
-    (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
-    c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) =
-      c.speed g lambda x t ^ 2 := by
-  rw [ProductCurve.speed,
-    Real.sq_sqrt (ProductCurve.inner_self_nonneg c g lambda x t (c.X (I := I)))]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem ProductCurve.inner_unitTangent_self_le_one (c : ProductCurve M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
     c.inner g lambda x t (c.unitTangent g lambda x t) (c.unitTangent g lambda x t) ≤ 1 := by
@@ -48,7 +40,11 @@ theorem ProductCurve.inner_unitTangent_self_le_one (c : ProductCurve M)
         c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) := by
     simp only [map_smul, smul_apply, smul_eq_mul, ProductCurve.inner, Prod.smul_fst, Prod.smul_snd]
     ring
-  rw [hsmul, ProductCurve.inner_X_self_eq_speed_sq]
+  rw [hsmul,
+    show c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) =
+        c.speed g lambda x t ^ 2 from
+      (Real.sq_sqrt (ProductCurve.inner_self_nonneg c g lambda x t
+        (c.X (I := I)))).symm]
   by_cases h : c.speed g lambda x t = 0
   · simp [h]
   · field_simp

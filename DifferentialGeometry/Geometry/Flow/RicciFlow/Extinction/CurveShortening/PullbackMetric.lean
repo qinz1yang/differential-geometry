@@ -65,20 +65,12 @@ theorem pullbackMetric_inner_parameterTangent (c₀ : SmoothImmersion (I := I) (
   rw [pullbackMetric, SmoothRiemannianMetric.pullback_inner,
     c₀.mfderiv_map_parameterTangent]
 
-theorem pullbackMetric_inner_parameterTangent_eq_speed_sq
-    (c₀ : SmoothImmersion (I := I) (M := M)) (g : SmoothRiemannianMetric I M) (x t : ℝ) :
-    (c₀.pullbackMetric g).inner (x : AddCircle (1 : ℝ))
-      (AddCircle.parameterTangent (x : AddCircle (1 : ℝ)))
-      (AddCircle.parameterTangent (x : AddCircle (1 : ℝ))) =
-      CurveMap.speed (fun z _ => c₀.map z) (fun _ => g) x t ^ 2 := by
-  rw [c₀.pullbackMetric_inner_parameterTangent]
-  exact (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g _ _)).symm
-
 theorem metricCoefficient_pullbackMetric
     (c₀ : SmoothImmersion (I := I) (M := M)) (g : SmoothRiemannianMetric I M) (x t : ℝ) :
     AddCircle.metricCoefficient (c₀.pullbackMetric g) (x : AddCircle (1 : ℝ)) =
       CurveMap.speed (fun z _ => c₀.map z) (fun _ => g) x t ^ 2 :=
-  c₀.pullbackMetric_inner_parameterTangent_eq_speed_sq g x t
+  (c₀.pullbackMetric_inner_parameterTangent g x).trans
+    (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g _ _)).symm
 
 end SmoothImmersion
 
@@ -108,7 +100,13 @@ theorem laplacian_pullbackMetric (c₀ : SmoothImmersion (I := I) (M := M))
           (2 * (CurveMap.speed (fun z _ => c₀.map z) (fun _ => g) x t ^ 2) ^ 2) *
             deriv (fun y : ℝ => f (y : AddCircle (1 : ℝ))) x := by
   rw [AddCircle.laplacian_coe (c₀.pullbackMetric g) hf]
-  simp_rw [c₀.pullbackMetric_inner_parameterTangent_eq_speed_sq g _ t]
+  have hspeed : ∀ x : ℝ, (c₀.pullbackMetric g).inner (x : AddCircle (1 : ℝ))
+      (AddCircle.parameterTangent (x : AddCircle (1 : ℝ)))
+      (AddCircle.parameterTangent (x : AddCircle (1 : ℝ))) =
+      CurveMap.speed (fun z _ => c₀.map z) (fun _ => g) x t ^ 2 := fun x =>
+    (c₀.pullbackMetric_inner_parameterTangent g x).trans
+      (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g _ _)).symm
+  simp_rw [hspeed]
 
 theorem laplacianPrincipalCoefficient_pullbackMetric
     (c₀ : SmoothImmersion (I := I) (M := M)) (g : SmoothRiemannianMetric I M) (x t : ℝ) :

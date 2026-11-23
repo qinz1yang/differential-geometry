@@ -85,14 +85,6 @@ private theorem inner_X_self_nonneg {E : Type*} [NormedAddCommGroup E] [NormedSp
     · exact ((g t).pos (c.projection.lift x t) _ h).le
   nlinarith [sq_nonneg (deriv (fun z => c.y z t) x), sq_nonneg lambda]
 
-private theorem speed_sq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (c : ProductCurve M) (g : ℝ → SmoothRiemannianMetric I M) (lambda x t : ℝ) :
-    c.speed g lambda x t ^ 2 =
-      c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) :=
-  Real.sq_sqrt (inner_X_self_nonneg c g lambda x t)
-
 private theorem angle_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -132,7 +124,7 @@ private theorem ramp_angle_sq_le_one {E : Type*} [NormedAddCommGroup E] [NormedS
       field_simp
     have hsp2 : c.speed g lambda x t ^ 2 =
         c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) :=
-      ProductCurve.speed_sq c g lambda x t
+      Real.sq_sqrt (ProductCurve.inner_X_self_nonneg c g lambda x t)
     have hinner : c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) =
         (g t).inner (c.projection.lift x t) (c.projection.X (I := I) x t)
             (c.projection.X (I := I) x t) +
@@ -211,7 +203,9 @@ private theorem ramp_angle_mul_speed {E : Type*} [NormedAddCommGroup E] [NormedS
     (lambda : ℝ) (hlambda : 0 < lambda) (x t : ℝ) :
     c.angle g lambda x t * c.speed g lambda x t = lambda * deriv (fun z => c.y z t) x := by
   rcases eq_or_ne (c.speed g lambda x t) 0 with h0 | h0
-  · have h1 := ProductCurve.speed_sq c g lambda x t
+  · have h1 : c.speed g lambda x t ^ 2 =
+        c.inner g lambda x t (c.X (I := I) x t) (c.X (I := I) x t) :=
+      Real.sq_sqrt (ProductCurve.inner_X_self_nonneg c g lambda x t)
     have h2 := ProductCurve.inner_X_self c g lambda x t
     rw [h0] at h1
     rw [← h1] at h2
