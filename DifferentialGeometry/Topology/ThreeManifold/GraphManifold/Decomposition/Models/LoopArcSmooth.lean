@@ -50,8 +50,13 @@ private theorem arcSlabSource (t : Set.Icc (0 : ℝ) 1) :
   dsimp only [modelSlab, mem_ofPred_eq, Prod.fst, Prod.snd]
   simp only [Nat.cast_one]
   have ht := loopBallArcHeight_bounds t
+  have hpos : 0 < loopBallArcImageRadius t :=
+    mul_pos
+      (Real.sqrt_pos.mpr (by
+        nlinarith [mul_nonneg (sub_nonneg.mpr ht.1) (sub_nonneg.mpr ht.2)]))
+      (ballRatioSq_pos (by norm_num) (by norm_num) _ _)
   constructor
-  · rw [norm_smul, Real.norm_of_nonneg (loopBallArcImageRadius_pos t).le, planeOfCircle,
+  · rw [norm_smul, Real.norm_of_nonneg hpos.le, planeOfCircle,
       LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one]
     exact lt_of_le_of_lt (loopBallArcImageRadius_le t) (by norm_num)
   · constructor <;> linarith only [ht.1, ht.2]
@@ -89,11 +94,17 @@ theorem loopBallArcBase_arg (t : Set.Icc (0 : ℝ) 1) :
     (a := -2) (p := (loopBallArcImageRadius t • planeOfCircle 1, -GraphManifold.latitudeHeight t)) hs
   have hangle : modelSlabAngle 1 (-2) = 0 := by norm_num [modelSlabAngle]
   rw [hangle, neg_zero, Circle.exp_zero, Circle.coe_one, mul_one, sub_zero] at ha
+  have hpos : 0 < loopBallArcImageRadius t :=
+    mul_pos
+      (Real.sqrt_pos.mpr (by
+        have ht := loopBallArcHeight_bounds t
+        nlinarith [mul_nonneg (sub_nonneg.mpr ht.1) (sub_nonneg.mpr ht.2)]))
+      (ballRatioSq_pos (by norm_num) (by norm_num) _ _)
   have hn : ‖loopBallArcImageRadius t • planeOfCircle 1‖ ^ 2 ≤ 2 := by
-    rw [norm_smul, Real.norm_of_nonneg (loopBallArcImageRadius_pos t).le, planeOfCircle,
+    rw [norm_smul, Real.norm_of_nonneg hpos.le, planeOfCircle,
       LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one]
     have h1 : loopBallArcImageRadius t ^ 2 ≤ 1 :=
-      pow_le_one₀ (loopBallArcImageRadius_pos t).le (loopBallArcImageRadius_le t)
+      pow_le_one₀ hpos.le (loopBallArcImageRadius_le t)
     linarith only [h1]
   change Complex.arg (modelPlaneComplex
     (loopCircleProjection ⟨loopBallAnnulus (1, t), loopBallAnnulus_domain 1 t⟩).val) = _

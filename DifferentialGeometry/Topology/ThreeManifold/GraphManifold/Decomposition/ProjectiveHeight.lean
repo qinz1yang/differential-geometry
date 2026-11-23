@@ -124,11 +124,8 @@ theorem rp3Set_isBoundaryPoint_iff {x : rp3Set} :
   SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓡 3) (n := 2) (by simp)
     contMDiff_rp3Defining 0 rp3Defining_regular x
 
-theorem isClosed_rp3Set : IsClosed rp3Set :=
-  isClosed_le contMDiff_rp3Defining.continuous continuous_const
-
 instance rp3Set_compact : CompactSpace rp3Set :=
-  isCompact_iff_compactSpace.mp isClosed_rp3Set.isCompact
+  isCompact_iff_compactSpace.mp (isClosed_le contMDiff_rp3Defining.continuous continuous_const).isCompact
 
 def rp3Band : Set sphereW.Carrier := {x | |sphereHeight x| ≤ 4 / 5}
 
@@ -228,7 +225,7 @@ instance rp3Set_connected : ConnectedSpace rp3Set :=
 
 def rp3Solid : SolidModel.{0, 0} rp3Set where
   Piece := rp3Set
-  compact := isCompact_iff_compactSpace.mp isClosed_rp3Set.isCompact
+  compact := isCompact_iff_compactSpace.mp (isClosed_le contMDiff_rp3Defining.continuous continuous_const).isCompact
   param := Subtype.val
   embedding := rp3Atlas.isSmoothEmbedding_subtype_val
   range_eq := Subtype.range_coe

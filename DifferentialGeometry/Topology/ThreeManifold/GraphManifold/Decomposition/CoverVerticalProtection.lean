@@ -170,10 +170,6 @@ theorem verticalLayer_of_adapted (Pr : Prepared W E)
     VerticalLayer W A.edges A.circ :=
   verticalLayer_of_links Pr.rows A.edges A.components A.circ A.circle
 
-theorem CuspCores.collar_subset_interior (C : CuspCores W E) (i : Fin n) :
-    (E.collar i).target ⊆ interior (range (C.piece i).map) :=
-  interior_maximal (C.collar_owned i) (E.collar i).open_target
-
 theorem disjoint_collar_handle (Rw : Rows W E) {H : EdgeLayer W}
     (L : EdgeComponentsLink Rw.edge Rw.edgeModels H) (i : Fin n) (h : Fin H.handleCount) :
     Disjoint (E.collar i).target (range (H.handle h).map) := by
@@ -184,7 +180,7 @@ theorem disjoint_collar_handle (Rw : Rows W E) {H : EdgeLayer W}
   obtain ⟨w, hwO, hwH⟩ := exists_mem_inter_interior_range (I := (𝓡∂ 2).prod (𝓡∂ 1)) hdim
     (H.handle h).smooth (H.handle h).mfderiv_bijective (E.collar i).open_target hx
   exact Set.disjoint_left.1 (Rw.junctions.interiors_disjoint (i := .inl (.inr (.inl i)))
-    (j := .inr true) Sum.inl_ne_inr) (Rw.cusp.collar_subset_interior i hwO)
+    (j := .inr true) Sum.inl_ne_inr) ((interior_maximal (Rw.cusp.collar_owned i) (E.collar i).open_target) hwO)
     (interior_mono (L.range_handle_subset_edgePiece h) hwH)
 
 theorem disjoint_collar_edgeCircle (Rw : Rows W E) {H : EdgeLayer W}
@@ -196,7 +192,7 @@ theorem disjoint_collar_edgeCircle (Rw : Rows W E) {H : EdgeLayer W}
     (H.edgeCircle j).piece.smooth (H.edgeCircle j).piece.mfderiv_bijective
     (E.collar i).open_target hx
   exact Set.disjoint_left.1 (Rw.junctions.interiors_disjoint (i := .inl (.inr (.inl i)))
-    (j := .inr true) Sum.inl_ne_inr) (Rw.cusp.collar_subset_interior i hwO)
+    (j := .inr true) Sum.inl_ne_inr) ((interior_maximal (Rw.cusp.collar_owned i) (E.collar i).open_target) hwO)
     (interior_mono (L.range_edgeCircle_subset_edgePiece j) hwH)
 
 theorem disjoint_collar_region (Rw : Rows W E) (i : Fin n) :
@@ -205,7 +201,7 @@ theorem disjoint_collar_region (Rw : Rows W E) (i : Fin n) :
   refine Set.disjoint_left.2 fun x hx hx3 => ?_
   have h1 : x ∈ zeroCuspComplement Rw.zero Rw.cusp := hx3.1.1
   exact h1 (interior_mono (fun y hy => Or.inr (mem_iUnion.2 ⟨i, hy⟩))
-    (Rw.cusp.collar_subset_interior i hx))
+    ((interior_maximal (Rw.cusp.collar_owned i) (E.collar i).open_target) hx))
 
 theorem SeamFacesLink.torus_target_subset {Rw : Rows W E} {V : VertexLayer W}
     {vlink : VertexModelLink Rw V} {O : PortLayer W E V} {circ : CircleRegion W}

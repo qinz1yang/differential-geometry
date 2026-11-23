@@ -163,7 +163,7 @@ theorem det_reflectThree :
 
 theorem hasFDerivAt_capMap (b : Bool) {x : EuclideanSpace ℝ (Fin 3)} (hx : x ∈ capSource b) :
     HasFDerivAt (capMap b) (fderiv ℝ (capMap b) x) x :=
-  (((contDiffOn_capMap b).contDiffAt ((isOpen_capSource b).mem_nhds hx)).differentiableAt
+  (((contDiffOn_capMap b).contDiffAt ((isOpen_lt continuous_const (continuous_id.inner continuous_const)).mem_nhds hx)).differentiableAt
     (by simp)).hasFDerivAt
 
 theorem southPole_mem_capSource : ((southPole : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
@@ -205,7 +205,7 @@ theorem bijective_fderiv_capMap_south :
     ((contDiff_capInv false).differentiable (by simp) _).hasFDerivAt
   have h3 := h2.comp p h1
   have hev : (capInv false ∘ capMap false) =ᶠ[𝓝 p] id := by
-    filter_upwards [(isOpen_capSource false).mem_nhds southPole_mem_capSource] with x hx
+    filter_upwards [(isOpen_lt continuous_const (continuous_id.inner continuous_const)).mem_nhds southPole_mem_capSource] with x hx
     exact capInv_capMap hx
   have h4 := (h3.congr_of_eventuallyEq hev.symm).unique (hasFDerivAt_id p)
   have hinj : Injective (fderiv ℝ (capMap false) p) := by

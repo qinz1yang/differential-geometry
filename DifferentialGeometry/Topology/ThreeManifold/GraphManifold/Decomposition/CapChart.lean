@@ -27,9 +27,6 @@ def capSource (b : Bool) : Set (EuclideanSpace ℝ (Fin 3)) :=
 
 def capTarget : Set (EuclideanSpace ℝ (Fin 2) × ℝ) := {q | -1 < q.2 ∧ ‖q.1‖ < 2}
 
-theorem isOpen_capSource (b : Bool) : IsOpen (capSource b) :=
-  isOpen_lt continuous_const (continuous_id.inner continuous_const)
-
 theorem isOpen_capTarget : IsOpen capTarget :=
   (isOpen_lt continuous_const continuous_snd).inter
     (isOpen_lt (continuous_norm.comp continuous_fst) continuous_const)
@@ -235,7 +232,7 @@ def capPD (b : Bool) : PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
   map_target' _ hq := capInv_mem_capSource hq
   left_inv' _ hx := capInv_capMap hx
   right_inv' _ hq := capMap_capInv hq
-  open_source := isOpen_capSource b
+  open_source := isOpen_lt continuous_const (continuous_id.inner continuous_const)
   open_target := isOpen_capTarget
   contMDiffOn_toFun := (contDiffOn_capMap b).contMDiffOn
   contMDiffOn_invFun := (contDiff_capInv b).contMDiff.contMDiffOn

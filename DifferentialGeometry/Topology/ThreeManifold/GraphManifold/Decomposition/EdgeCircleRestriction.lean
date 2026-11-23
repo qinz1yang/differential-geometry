@@ -35,10 +35,6 @@ theorem isOpen_range_circleBase (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g)
     IsOpen (range g) :=
   Manifold.isOpen_range_of_isSmoothEmbedding rfl hg
 
-theorem isCompact_range_circleBase (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) :
-    IsCompact (range g) :=
-  isCompact_range hg.contMDiff.continuous
-
 def circleOpen (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) : TopologicalSpace.Opens P.Base :=
   ⟨range g, isOpen_range_circleBase hg⟩
 
@@ -119,7 +115,7 @@ theorem surjective_mfderiv_projCircle (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) 
   exact hbij.surjective.comp hsurj
 
 abbrev TotalC (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) : Type u :=
-  P.Total (isOpen_range_circleBase hg) (isCompact_range_circleBase hg)
+  P.Total (isOpen_range_circleBase hg) (isCompact_range hg.contMDiff.continuous)
 
 def toUnder (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (x : TotalC hg) :
     underCircle hg :=
@@ -175,7 +171,7 @@ theorem totalProj_eq_iff {hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g} {x : T
 theorem mem_total_of_mem_disk (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) {z : Circle}
     {x : W.Carrier}
     (hx : x ∈ Subtype.val '' {y : P.source | P.proj y = g z ∧ P.height y ≤ P.level}) :
-    P.sublevelFn (isOpen_range_circleBase hg) (isCompact_range_circleBase hg) x ≤
+    P.sublevelFn (isOpen_range_circleBase hg) (isCompact_range hg.contMDiff.continuous) x ≤
       P.level := by
   obtain ⟨y, ⟨hy1, hy2⟩, rfl⟩ := hx
   rw [sublevelFn_le_iff]

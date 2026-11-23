@@ -69,9 +69,6 @@ theorem cuspEnd_in_boundary (b : Bool) : range (cuspEnd b) ⊆ (𝓡∂ 3).bound
   · exact subset_union_left
   · exact subset_union_right
 
-theorem cuspEnd_preconnected (b : Bool) : IsPreconnected (range (cuspEnd b)) :=
-  isPreconnected_range (cuspEnd_continuous b)
-
 def cuspEndPoint (b : Bool) : cuspSet := cuspEnd b (1, 1)
 
 theorem cuspEndPoint_height (b : Bool) :
@@ -135,7 +132,7 @@ theorem cuspEnd_component (b : Bool) :
       · exact hh
       · rw [hh] at hv
         exact absurd (hlt80.trans hv) (lt_irrefl _)
-  · exact (cuspEnd_preconnected b).subset_connectedComponentIn
+  · exact (isPreconnected_range (cuspEnd_continuous b)).subset_connectedComponentIn
       (mem_range_self (1, 1)) (cuspEnd_in_boundary b)
 
 def cuspModelFace (b : Bool) : ModelBoundaryFace cuspPiece :=

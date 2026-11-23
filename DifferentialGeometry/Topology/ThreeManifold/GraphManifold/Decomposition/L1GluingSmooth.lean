@@ -90,12 +90,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ (EuclideanSp
   {X : Type*} [TopologicalSpace X] [ChartedSpace H X] {len : ℕ} {ε : ℝ} {U : Set X}
   (N : CycleNormalForm I X len ε U)
 
-theorem isCompact_range_ball (k : Fin len) : IsCompact (range (N.ball k)) :=
-  isCompact_range (N.ball_smooth k).continuous
-
-theorem isCompact_range_handle (k : Fin len) : IsCompact (range (N.handle k)) :=
-  isCompact_range (N.handle_smooth k).continuous
-
 theorem isCompact_neck_image_filletBox (k : Fin len) (b : Bool) :
     IsCompact (N.neck k b '' filletBox ε) :=
   (isCompact_filletBox ε).image_of_continuousOn
@@ -129,9 +123,9 @@ theorem exists_nhds_mem_pieces [T2Space X] {p : X}
     ⋃ k, ⋃ b, N.neck k b '' filletBox ε
   have hZ : IsClosed Z := by
     refine (((Set.toFinite _).isClosed_biUnion
-      (fun j _ => (N.isCompact_range_ball j).isClosed)).union
+      (fun j _ => (isCompact_range (N.ball_smooth j).continuous).isClosed)).union
       ((Set.toFinite _).isClosed_biUnion
-        (fun j _ => (N.isCompact_range_handle j).isClosed))).union ?_
+        (fun j _ => (isCompact_range (N.handle_smooth j).continuous).isClosed))).union ?_
     exact isClosed_iUnion_of_finite (fun k => isClosed_iUnion_of_finite
       (fun b => (N.isCompact_neck_image_filletBox k b).isClosed))
   have hpZ : p ∉ Z := by

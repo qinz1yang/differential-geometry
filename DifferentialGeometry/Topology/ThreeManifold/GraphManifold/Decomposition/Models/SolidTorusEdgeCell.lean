@@ -78,9 +78,6 @@ theorem rho2_cellPt_le (w : ClosedCell 2) (t : ℝ) : rho2 (cellPt w t) ≤ 1 :=
   have := w.2
   nlinarith [norm_nonneg w.val]
 
-theorem rho2_cellPt_lt (w : ClosedCell 2) (t : ℝ) : rho2 (cellPt w t) < 4 :=
-  lt_of_le_of_lt (rho2_cellPt_le w t) (by norm_num)
-
 theorem cellPt_slice (t : ℝ) :
     IsSmoothEmbedding (𝓡∂ 2) (𝓡 3) ∞ (fun w : ClosedCell 2 => cellPt w t) := by
   have h := ((DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 1).graph
@@ -92,7 +89,7 @@ theorem edgeSlice_immersion (t : ℝ) :
       (fun w : ClosedCell 2 => edgeChartW (cellPt w t)) :=
   IsImmersion.partialDiffeomorph_comp_toHalfSpace (halfSpaceBoundaryShift 0)
     halfSpaceBoundaryShift_two.1 halfSpaceBoundaryShift_two.2
-    (cellPt_slice t).isImmersion edgeChartW (fun w => rho2_cellPt_lt w t)
+    (cellPt_slice t).isImmersion edgeChartW (fun w => lt_of_le_of_lt (rho2_cellPt_le w t) (by norm_num))
 
 theorem cellPt_injective (t : ℝ) : Injective fun w : ClosedCell 2 => cellPt w t := by
   intro w w' h
@@ -113,8 +110,8 @@ theorem edgeToW_injOn : InjOn edgeToW {x | rho2 x < 4} := by
 theorem edgeSlice_injective (t : ℝ) :
     Injective fun w : ClosedCell 2 => edgeToW (cellPt w t) := by
   intro w w' h
-  exact cellPt_injective t (edgeToW_injOn (rho2_cellPt_lt w t)
-    (rho2_cellPt_lt w' t) h)
+  exact cellPt_injective t (edgeToW_injOn (lt_of_le_of_lt (rho2_cellPt_le w t) (by norm_num))
+    (lt_of_le_of_lt (rho2_cellPt_le w' t) (by norm_num)) h)
 
 theorem edgeSlice_embedding (t : ℝ) :
     IsSmoothEmbedding (𝓡∂ 2) (𝓡∂ 3) ∞ (fun w : ClosedCell 2 => edgeToW (cellPt w t)) :=
@@ -154,10 +151,10 @@ theorem range_edgeSlice (τ : ℝ) :
   ext y
   constructor
   · rintro ⟨w, rfl⟩
-    refine ⟨edgeToW_mem_parent (rho2_cellPt_lt w τ), ?_, ?_⟩
-    · rw [tOf_edgeToW (rho2_cellPt_lt w τ)]
+    refine ⟨edgeToW_mem_parent (lt_of_le_of_lt (rho2_cellPt_le w τ) (by norm_num)), ?_, ?_⟩
+    · rw [tOf_edgeToW (lt_of_le_of_lt (rho2_cellPt_le w τ) (by norm_num))]
       simp [cellPt]
-    · rw [sphereFirst_sq_edgeToW (rho2_cellPt_lt w τ), rho2_cellPt]
+    · rw [sphereFirst_sq_edgeToW (lt_of_le_of_lt (rho2_cellPt_le w τ) (by norm_num)), rho2_cellPt]
       have := w.2
       nlinarith [norm_nonneg w.val]
   · rintro ⟨hy, ht, h1⟩
@@ -206,7 +203,7 @@ theorem handleEuclid_bijective (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
 
 theorem rho2_handleEuclid_lt (p : ClosedCell 2 × Icc (0 : ℝ) 1) :
     rho2 (handleEuclid p) < 4 :=
-  rho2_cellPt_lt p.1 p.2.val
+  lt_of_le_of_lt (rho2_cellPt_le p.1 p.2.val) (by norm_num)
 
 def handleMap (p : ClosedCell 2 × Icc (0 : ℝ) 1) : Wc.Carrier :=
   edgeToW (handleEuclid p)
@@ -281,16 +278,16 @@ theorem slice_rim (τ : ℝ) :
   constructor
   · rintro ⟨w, hw, rfl⟩
     have h1 := mem_diskRim_iff.1 hw
-    refine ⟨edgeToW_mem_parent (rho2_cellPt_lt w τ), ?_, ?_⟩
-    · rw [tOf_edgeToW (rho2_cellPt_lt w τ)]
+    refine ⟨edgeToW_mem_parent (lt_of_le_of_lt (rho2_cellPt_le w τ) (by norm_num)), ?_, ?_⟩
+    · rw [tOf_edgeToW (lt_of_le_of_lt (rho2_cellPt_le w τ) (by norm_num))]
       simp [cellPt]
-    · rw [sphereFirst_sq_edgeToW (rho2_cellPt_lt w τ), rho2_cellPt, h1]
+    · rw [sphereFirst_sq_edgeToW (lt_of_le_of_lt (rho2_cellPt_le w τ) (by norm_num)), rho2_cellPt, h1]
       norm_num
   · rintro ⟨hy, ht, h1⟩
     obtain ⟨w, hw⟩ := exists_cell hy h1.le
     rw [ht] at hw
     refine ⟨w, mem_diskRim_iff.2 ?_, hw⟩
-    have h2 := sphereFirst_sq_edgeToW (rho2_cellPt_lt w τ)
+    have h2 := sphereFirst_sq_edgeToW (lt_of_le_of_lt (rho2_cellPt_le w τ) (by norm_num))
     rw [hw, h1, rho2_cellPt] at h2
     have h3 : ‖w.val‖ ^ 2 = 1 := by linarith
     nlinarith [norm_nonneg w.val, w.2]
@@ -321,7 +318,7 @@ theorem edgeProper (K : Set (EuclideanSpace ℝ (Fin 1))) (hK : IsCompact K) :
       (univ ×ˢ ((fun v : EuclideanSpace ℝ (Fin 1) => v 0) '' K))) :=
     (isCompact_univ.prod hK').image
       (continuousOn_edgeToW.comp_continuous continuous_cellPt
-        (fun p => rho2_cellPt_lt p.1 p.2))
+        (fun p => lt_of_le_of_lt (rho2_cellPt_le p.1 p.2) (by norm_num)))
   convert hcomp using 1
   ext y
   constructor
@@ -332,7 +329,7 @@ theorem edgeProper (K : Set (EuclideanSpace ℝ (Fin 1))) (hK : IsCompact K) :
     rw [edgeProj_eq_single] at hk
     exact ⟨_, hk, by simp⟩
   · rintro ⟨⟨w, τ⟩, ⟨-, v, hv, rfl⟩, rfl⟩
-    have hp := rho2_cellPt_lt w (v 0)
+    have hp := (lt_of_le_of_lt (rho2_cellPt_le w (v 0)) (by norm_num) : rho2 (cellPt w (v 0)) < 4)
     refine ⟨edgeToW_mem_parent hp, ?_, ?_⟩
     · rw [edgeProj_eq_single, tOf_edgeToW hp]
       convert hv using 1

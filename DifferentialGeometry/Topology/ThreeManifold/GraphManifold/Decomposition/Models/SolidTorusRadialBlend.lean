@@ -43,9 +43,6 @@ def eta2 (m : ℝ) : ℝ := Real.smoothTransition ((m - 4 / 5) / (1 / 20))
 
 def cut (q : ℂ) : ℝ := eta1 q.re * eta2 (‖q‖ ^ 2)
 
-theorem cut_nonneg (q : ℂ) : 0 ≤ cut q :=
-  mul_nonneg (Real.smoothTransition.nonneg _) (Real.smoothTransition.nonneg _)
-
 theorem cut_le_one (q : ℂ) : cut q ≤ 1 := by
   unfold cut eta1 eta2
   have h1 := Real.smoothTransition.le_one ((kap + 1 / 25 - q.re) / (1 / 50))
@@ -115,7 +112,7 @@ theorem lamMix_pos (q : ℂ) : 0 < lamMix q := by
   · rw [h]
     norm_num
   · have hp := lam1_pos h
-    have h0 : 0 < cut q := lt_of_le_of_ne (cut_nonneg q) (Ne.symm h)
+    have h0 : 0 < cut q := lt_of_le_of_ne (mul_nonneg (Real.smoothTransition.nonneg _) (Real.smoothTransition.nonneg _)) (Ne.symm h)
     have h1 := cut_le_one q
     have h2 : 0 ≤ 1 - cut q := by linarith only [h1]
     rw [add_comm]

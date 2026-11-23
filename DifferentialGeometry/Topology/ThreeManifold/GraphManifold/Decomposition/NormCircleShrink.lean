@@ -342,10 +342,6 @@ theorem shrink_corner_center (b : R.Base) (l l' : Fin R.definingCount) (hll' : l
   rw [shrinkChart_apply, h0]
   exact hk
 
-omit hε1 in
-theorem shrink_cornerScale_pos (k : Fin R.cornerCount) : 0 < ε * R.cornerScale k :=
-  mul_pos hε (R.cornerScale_pos k)
-
 omit hε hε1
 
 def shrink (ε : ℝ) (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) : CircleRegion W :=
@@ -354,7 +350,7 @@ def shrink (ε : ℝ) (hε : 0 < ε) (hε1 : ε ≤ 1 / 2) : CircleRegion W :=
     cornerChart_source := R.shrinkChart_source hε hε1
     cornerChart_disjoint := R.shrink_cornerChart_disjoint hε
     cornerScale := fun k => ε * R.cornerScale k
-    cornerScale_pos := R.shrink_cornerScale_pos hε
+    cornerScale_pos := fun k => mul_pos hε (R.cornerScale_pos k)
     chart_first := R.shrink_chart_first hε hε1
     chart_second := R.shrink_chart_second hε hε1
     chart_other := R.shrink_chart_other hε hε1

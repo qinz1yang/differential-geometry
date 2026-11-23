@@ -42,9 +42,6 @@ private theorem latitudeCoord (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
 def loopBallArcImageRadius (t : Set.Icc (0 : ℝ) 1) : ℝ :=
   ballRadius (1 / 16) (arcPlaneRadius t) (latitudeHeight t)
 
-theorem loopBallArcImageRadius_pos (t : Set.Icc (0 : ℝ) 1) : 0 < loopBallArcImageRadius t :=
-  mul_pos (arcPlaneRadius_pos t) (ballRatioSq_pos (by norm_num) (by norm_num) _ _)
-
 theorem loopBallArcImageRadius_le (t : Set.Icc (0 : ℝ) 1) : loopBallArcImageRadius t ≤ 1 := by
   have hb := (ballMap_range (by norm_num : (0 : ℝ) < 1 / 16)
     (by norm_num : (1 / 16 : ℝ) ≤ 1 / 8) 0 (loopBallLatitudePoint 1 t)).1
@@ -76,12 +73,13 @@ theorem loopBallAnnulus_model (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
 
 theorem loopBallAnnulus_domain (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
     loopBallAnnulus (θ, t) ∈ loopCircleDomain := by
+  have hpos : 0 < loopBallArcImageRadius t :=
+    mul_pos (arcPlaneRadius_pos t) (ballRatioSq_pos (by norm_num) (by norm_num) _ _)
   have hn : ‖loopBallArcImageRadius t • planeOfCircle θ‖ = loopBallArcImageRadius t := by
-    rw [norm_smul, Real.norm_of_nonneg (loopBallArcImageRadius_pos t).le,
-      norm_planeOfCircle_eq_one, mul_one]
+    rw [norm_smul, Real.norm_of_nonneg hpos.le, norm_planeOfCircle_eq_one, mul_one]
   have hs : ‖loopBallArcImageRadius t • planeOfCircle θ‖ ^ 2 ≤ 2 := by
     rw [hn]
-    nlinarith [loopBallArcImageRadius_pos t, loopBallArcImageRadius_le t]
+    nlinarith [hpos, loopBallArcImageRadius_le t]
   change sphereFirst (loopBallAnnulus (θ, t)) ≠ 0
   rw [loopBallAnnulus_model]
   have hf := sphereFirst_modelSphere.{0} 1
@@ -90,7 +88,7 @@ theorem loopBallAnnulus_domain (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
   apply smul_ne_zero (by positivity)
   rw [← modelPlaneComplex.map_zero]
   apply modelPlaneComplex.injective.ne
-  apply smul_ne_zero (loopBallArcImageRadius_pos t).ne'
+  apply smul_ne_zero hpos.ne'
   exact norm_ne_zero_iff.mp (by rw [norm_planeOfCircle_eq_one]; norm_num)
 
 def loopBallArcBase (t : Set.Icc (0 : ℝ) 1) : loopCircleBase :=
@@ -98,13 +96,14 @@ def loopBallArcBase (t : Set.Icc (0 : ℝ) 1) : loopCircleBase :=
 
 theorem loopBallAnnulus_orbit_inverse (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
     loopCircleCoordinates.symm (loopBallAnnulus (θ, t)) = ((loopBallArcBase t).val, θ) := by
+  have hpos : 0 < loopBallArcImageRadius t :=
+    mul_pos (arcPlaneRadius_pos t) (ballRatioSq_pos (by norm_num) (by norm_num) _ _)
   have hn (θ' : Circle) : ‖loopBallArcImageRadius t • planeOfCircle θ'‖ =
       loopBallArcImageRadius t := by
-    rw [norm_smul, Real.norm_of_nonneg (loopBallArcImageRadius_pos t).le,
-      norm_planeOfCircle_eq_one, mul_one]
+    rw [norm_smul, Real.norm_of_nonneg hpos.le, norm_planeOfCircle_eq_one, mul_one]
   have hs (θ' : Circle) : ‖loopBallArcImageRadius t • planeOfCircle θ'‖ ^ 2 ≤ 2 := by
     rw [hn]
-    nlinarith [loopBallArcImageRadius_pos t, loopBallArcImageRadius_le t]
+    nlinarith [hpos, loopBallArcImageRadius_le t]
   rw [loopCircleCoordinates_inverse]
   apply Prod.ext
   · change modelPlaneComplex.symm (sphereSecond (loopBallAnnulus (θ, t))) =
@@ -129,7 +128,7 @@ theorem loopBallAnnulus_orbit_inverse (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
       show modelPlaneComplex (planeOfCircle θ) = (θ : ℂ) from
         LinearIsometryEquiv.symm_apply_apply _ _, smul_smul]
     have hk : 0 < (Real.sqrt (2 : ℝ))⁻¹ := by positivity
-    exact unitOf_smul (mul_pos hk (loopBallArcImageRadius_pos t)) θ
+    exact unitOf_smul (mul_pos hk hpos) θ
 
 theorem loopBallAnnulus_projection (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
     loopCircleProjection ⟨loopBallAnnulus (θ, t), loopBallAnnulus_domain θ t⟩ =
