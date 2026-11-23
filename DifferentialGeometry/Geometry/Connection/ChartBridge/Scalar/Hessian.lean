@@ -339,23 +339,6 @@ lemma chartBasisVecFiber_self
   rw [trivFromE_self_apply, DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma chartE_section_repr_chartBasisVec_apply
-    (x : M) (j : Fin (Module.finrank ℝ E)) {b : M}
-    (hb : b ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
-    chartESectionRepr (I := I) x
-        (fun y : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j y) b =
-      (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j := by
-  classical
-  unfold chartESectionRepr
-  change trivToE (I := I) x b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) =
-    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
-  have h := (trivializationAt E (TangentSpace (I)) (x)).continuousLinearMapAt_symmL (R := ℝ) hb ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)
-  have heq : DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b =
-      trivFromE (I := I) x b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j) := rfl
-  rw [heq]
-  exact h
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma chartE_section_repr_chartBasisVec_pullback_constOn
     (x : M) (j : Fin (Module.finrank ℝ E)) {y : E}
     (hy : (extChartAt I x).symm y ∈
@@ -367,7 +350,11 @@ private lemma chartE_section_repr_chartBasisVec_pullback_constOn
   change chartESectionRepr (I := I) x
       (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) ((extChartAt I x).symm y) =
     (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
-  exact chartE_section_repr_chartBasisVec_apply (I := I) x j hy
+  change (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ ((extChartAt I x).symm y)
+      ((trivializationAt E (TangentSpace I) x).symmL ℝ ((extChartAt I x).symm y)
+        ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) =
+    (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
+  exact (trivializationAt E (TangentSpace I) x).continuousLinearMapAt_symmL hy _
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private lemma chartBasisVec_mdifferentiableAt_self
@@ -662,9 +649,13 @@ private lemma leviCivitaConnection_chartBasisVec_self_basis_apply
   rw [show
         chartESectionRepr (I := I) x
           (fun b : M => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x j b) x =
-        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j from
-      chartE_section_repr_chartBasisVec_apply (I := I) x j
-        (FiberBundle.mem_baseSet_trivializationAt' x)]
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j from by
+      change (trivializationAt E (TangentSpace I) x).continuousLinearMapAt ℝ x
+          ((trivializationAt E (TangentSpace I) x).symmL ℝ x
+            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j)) =
+        (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) j
+      exact (trivializationAt E (TangentSpace I) x).continuousLinearMapAt_symmL
+        (FiberBundle.mem_baseSet_trivializationAt' x) _]
   rw [christoffelCorrection_self_basis_apply (I := I) g x i j]
   simp only [zero_apply, zero_add]
   rw [map_sum]
