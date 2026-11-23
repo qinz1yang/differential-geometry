@@ -20816,7 +20816,6 @@ public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPrime
 public import DifferentialGeometry.Geometry.Thurston.ModelAtlas
-public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Composition
 public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Descent
 public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.LocalPullback
 public import DifferentialGeometry.Geometry.Thurston.Models

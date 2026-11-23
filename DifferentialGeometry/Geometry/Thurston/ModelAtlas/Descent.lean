@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Quotient
-public import DifferentialGeometry.Geometry.Thurston.ModelAtlas.Composition
+public import DifferentialGeometry.Geometry.Metric.ModelAtlas.Composition
 public import DifferentialGeometry.Geometry.Metric.ModelAtlas.Descent
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs

@@ -37,5 +37,11 @@ protected theorem ModelAtlas.trans
       (hder v) (hder w)).trans
     ((he (d z) hz.2 _ _).trans (hd z hz.1 v w))
 
+protected theorem CompleteModelAtlas.trans [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M]
+    {g : SmoothRiemannianMetric I M} {h : SmoothRiemannianMetric J N}
+    {k : SmoothRiemannianMetric K P} (hg : CompleteModelAtlas g h)
+    (hh : ModelAtlas h k) : CompleteModelAtlas g k :=
+  ⟨hg.1, hg.2.trans hh⟩
+
 end
 end DifferentialGeometry.Geometry
