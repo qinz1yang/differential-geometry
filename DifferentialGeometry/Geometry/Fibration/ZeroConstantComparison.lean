@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
-public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.ComparisonTools
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
 public import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
 
@@ -26,36 +26,6 @@ local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
-
-theorem zero_gain (A : ℝ² →L[ℝ] ℝ¹)
-    (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) {ξ : ℝ²}
-    (hAξ : A ξ = EuclideanSpace.single 0 1) {ay ax E₀ β : ℝ} {Wy Wx : ℝ²}
-    (hy : ‖EuclideanSpace.single 0 ay - A Wy‖ < E₀) (hx : ‖EuclideanSpace.single 0 ax - A Wx‖ < E₀)
-    (hl : ‖Wy - Wx - (400 : ℝ) • ξ‖ < 2 * β) :
-    |ay - ax - 400| ≤ 2 * E₀ + 2 * β := by
-  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
-  have hdec : (EuclideanSpace.single 0 (ay - ax - 400) : ℝ¹) =
-      (EuclideanSpace.single 0 ay - A Wy) - (EuclideanSpace.single 0 ax - A Wx) +
-        A (Wy - Wx - (400 : ℝ) • ξ) := by
-    rw [map_sub, map_sub, map_smul, hAξ]
-    ext m
-    fin_cases m
-    simp
-    ring
-  have h3 : ‖A (Wy - Wx - (400 : ℝ) • ξ)‖ ≤ ‖Wy - Wx - (400 : ℝ) • ξ‖ := by
-    calc ‖A (Wy - Wx - (400 : ℝ) • ξ)‖
-        ≤ ‖A‖ * ‖Wy - Wx - (400 : ℝ) • ξ‖ := A.le_opNorm _
-      _ ≤ 1 * ‖Wy - Wx - (400 : ℝ) • ξ‖ :=
-          mul_le_mul_of_nonneg_right hAn (norm_nonneg _)
-      _ = ‖Wy - Wx - (400 : ℝ) • ξ‖ := one_mul _
-  have hn : ‖(EuclideanSpace.single 0 (ay - ax - 400) : ℝ¹)‖ ≤ 2 * E₀ + 2 * β := by
-    rw [hdec]
-    calc _ ≤ ‖(EuclideanSpace.single 0 ay - A Wy) - (EuclideanSpace.single 0 ax - A Wx)‖ +
-          ‖A (Wy - Wx - (400 : ℝ) • ξ)‖ := norm_add_le _ _
-      _ ≤ (‖EuclideanSpace.single 0 ay - A Wy‖ + ‖EuclideanSpace.single 0 ax - A Wx‖) +
-          ‖Wy - Wx - (400 : ℝ) • ξ‖ := by gcongr; exact norm_sub_le _ _
-      _ ≤ 2 * E₀ + 2 * β := by linarith
-  rwa [PiLp.norm_single, Real.norm_eq_abs] at hn
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}

@@ -2,6 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphCentre
+public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.HeightComparison
 

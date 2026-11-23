@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
-public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
+public import DifferentialGeometry.Geometry.Fibration.ComparisonTools
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentApplications
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
@@ -32,71 +32,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
   [CompactSpace X]
 
-theorem exists_scaled_minimizing_seg (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
-    (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {x y : X}
-    (hxy : x ≠ y) :
-    ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧ ∀ t : ℝ, 0 ≤ t → t ≤ dist x y →
-      ∃ z : X, dist x z = t ∧ dist z y = dist x y - t ∧ ∀ (R : ℝ) (hR : 0 < R),
-        let hMc : CompleteSpace X := complete_of_compact
-        letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
-        letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
-        letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
-        letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-          radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
-        letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
-        let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
-          scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
-        have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR :=
-          isMetricNorm_of_riemannianBundle gR
-        intrinsicGeodesic gR hnR x (R • w₀) (dist x z) = z := by
-  let _ : RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x) := ⟨g.toRiemannianMetric⟩
-  have _ : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-    ⟨⟨g.inner, g.contMDiff.continuous, by intro x v w; rfl⟩⟩
-  have _ : IsRiemannianManifold 𝓘(ℝ, E3) X := ⟨fun a b => by
-    change edist a b = riemannianEDistOf g a b
-    rw [edist_dist, hmetric]⟩
-  have _ : CompleteSpace X := complete_of_compact
-  have hEnorm : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) g := isMetricNorm_of_riemannianBundle g
-  have hfin : riemannianEDist 𝓘(ℝ, E3) x y ≠ ⊤ := by
-    rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist]
-    exact ENNReal.ofReal_ne_top
-  obtain ⟨v, hv, hlen⟩ := minExp_of_ne_top g hEnorm x y
-    hfin
-  have hdlen : (riemannianEDist 𝓘(ℝ, E3) x y).toReal = dist x y := by
-    rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
-  rw [hdlen] at hlen
-  have hdpos : 0 < dist x y := dist_pos.mpr hxy
-  have hvpos : 0 < g.inner x v v := Real.sqrt_pos.mp (hlen ▸ hdpos)
-  have hvv : g.inner x v v = dist x y ^ 2 := by
-    rw [← hlen, Real.sq_sqrt hvpos.le]
-  set w₀ : TangentSpace 𝓘(ℝ, E3) x := (dist x y)⁻¹ • v with hw₀def
-  have hw₀ : g.inner x w₀ w₀ = 1 := by
-    rw [hw₀def, SmoothRiemannianMetric.metric_inner_smul_self, hvv]
-    field_simp
-  have hgeo : intrinsicGeodesic g hEnorm x w₀ (dist x y) = y := by
-    rw [← intrinsicGeodesic_smul g hEnorm x w₀ (dist x y), hw₀def, smul_smul,
-      mul_inv_cancel₀ hdpos.ne', one_smul]
-    exact hv
-  have hunit : Real.sqrt (g.inner x w₀ w₀) = 1 := by rw [hw₀, Real.sqrt_one]
-  have hle : ∀ a c : ℝ, a ≤ c → dist (intrinsicGeodesic g hEnorm x w₀ a)
-      (intrinsicGeodesic g hEnorm x w₀ c) ≤ c - a := fun a c hac => by
-    simpa only [hunit, one_mul] using dist_intrinsicGeodesic_le_mul g hEnorm x w₀ hac
-  have h0 : intrinsicGeodesic g hEnorm x w₀ 0 = x := intrinsicGeodesic_zero g hEnorm x w₀
-  refine ⟨w₀, hw₀, fun t ht0 ht1 => ?_⟩
-  set z := intrinsicGeodesic g hEnorm x w₀ t with hz
-  have h1 := hle 0 t ht0
-  have h2 := hle t (dist x y) ht1
-  rw [h0] at h1
-  rw [hgeo] at h2
-  have htri := dist_triangle x z y
-  have hxz : dist x z = t := by linarith
-  refine ⟨z, hxz, by linarith, fun R hR => ?_⟩
-  have hEq := intrinsicGeodesic_radialScaled_eq g hEnorm hR x (R • w₀)
-  simp only at hEq ⊢
-  rw [hEq, intrinsicGeo_smul_apply g hEnorm x _ R, MetricSpace.rescale_dist, ← mul_assoc,
-    mul_inv_cancel₀ hR.ne', one_mul, hxz]
-
 variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -116,52 +51,6 @@ local instance instMetricC_TCP03E_KA4
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
-
-theorem circle_test_of_scaled
-    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {j : X} (hj : j ∈ P.circle.centres) {x z : X} (hx : x ∈ ball j (200 * ρ j))
-    (hz : z ∈ ball j (201 * 10000 * ρ j)) (hd : 201 * ρ j < dist x z)
-    (w₀ : TangentSpace 𝓘(ℝ, E3) x) (hw₀ : g.inner x w₀ w₀ = 1)
-    (hgeo : ∀ (R : ℝ) (hR : 0 < R),
-        let hMc : CompleteSpace X := complete_of_compact
-        letI := mX.rescale R⁻¹ (inv_pos.mpr hR)
-        letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
-        letI : IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x) :=
-          Bundle.instIsContinuousRiemannianBundle ((scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g).toContinuousRiemannianMetric)
-        letI : IsRiemannianManifold 𝓘(ℝ, E3) X :=
-          radialScaledManifold (m := mX) g hmetric R⁻¹ (inv_pos.mpr hR)
-        letI : CompleteSpace X := (mX.rescale_completeSpace_iff R⁻¹ (inv_pos.mpr hR)).mpr hMc
-        let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
-          scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g
-        have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR :=
-          isMetricNorm_of_riemannianBundle gR
-        intrinsicGeodesic gR hnR x (R • w₀) (dist x z) = z) :
-    ‖ρ j • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w₀ -
-      (ρ j / dist x z) • (circleRaw P j z - circleRaw P j x)‖ < γ := by
-  have hrj := hρ j
-  have htest := (P.circleAdapted j hj).test
-  have hgj := hgeo (ρ j) hrj
-  have hxR : (ρ j)⁻¹ * dist x j < 200 := inv_mul_dist_lt_of_mem_ball hrj hx
-  have hzR : (ρ j)⁻¹ * dist z j < 201 * 10000 := by
-    have := inv_mul_dist_lt_of_mem_ball hrj hz
-    linarith
-  have hdR : 201 < (ρ j)⁻¹ * dist x z := by
-    rw [lt_inv_mul_iff₀ hrj]
-    linarith
-  have hunit : (scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hrj) 2) g).inner x (ρ j • w₀)
-      (ρ j • w₀) = 1 := by
-    rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
-    field_simp
-  have hT := htest x hxR z hzR hdR (ρ j • w₀) hunit hgj
-  rw [circleRaw_eq_fst_split P hj, circleRaw_eq_fst_split P hj]
-  have hlin : mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x (ρ j • w₀) =
-      ρ j • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w₀ := map_smul _ _ _
-  have hinv : ((ρ j)⁻¹ * dist x z)⁻¹ = ρ j / dist x z := by
-    rw [mul_inv, inv_inv, div_eq_mul_inv]
-  change ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x (ρ j • w₀) -
-    ((ρ j)⁻¹ * dist x z)⁻¹ • _‖ < γ at hT
-  rw [hlin, hinv] at hT
-  exact hT
 
 theorem edge_test_of_scaled
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
@@ -313,52 +202,6 @@ theorem edge_raw_coarse
     (inv_pos.mpr hrj)) _ _ _ _ f z)
   rw [hf y, hf z, Real.dist_eq] at hfst
   linarith [(abs_le.mp hd).2]
-
-theorem long_test_scalar {T q U σ' ℓ b : ℝ} (hℓ : 5 ≤ ℓ) (hb0 : 0 ≤ b) (hb : b ≤ 1 / 1000)
-    (hq : 1 / (ℓ + 3 * b) ≤ q) (hU : ℓ - 2 * b ≤ U) (hT : |T - q * U| < σ') :
-    1 - (σ' + b) ≤ T := by
-  have hden : 0 < ℓ + 3 * b := by linarith
-  have hfrac : 1 - 5 * b / (ℓ + 3 * b) = 1 / (ℓ + 3 * b) * (ℓ - 2 * b) := by
-    field_simp
-    ring
-  have hsmall : 5 * b / (ℓ + 3 * b) ≤ b := by
-    rw [div_le_iff₀ hden]
-    have h0 : 0 ≤ b * (ℓ - 5 + 3 * b) := mul_nonneg hb0 (by linarith)
-    linarith only [h0]
-  have hq0 : 0 ≤ q := le_trans (by positivity) hq
-  have h1 : 1 / (ℓ + 3 * b) * (ℓ - 2 * b) ≤ q * (ℓ - 2 * b) :=
-    mul_le_mul_of_nonneg_right hq (by linarith)
-  have h2 : q * (ℓ - 2 * b) ≤ q * U := mul_le_mul_of_nonneg_left hU hq0
-  linarith [(abs_lt.mp hT).1]
-
-theorem rank_one_reference_side (A : ℝ² →L[ℝ] ℝ¹)
-    (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
-    {v Wz Wx : ℝ²} {c : ℝ¹} {Uz Ux s E₀ γ G : ℝ}
-    (hz : ‖s • EuclideanSpace.single 0 Uz - A Wz - c‖ < E₀)
-    (hx : ‖s • EuclideanSpace.single 0 Ux - A Wx - c‖ < E₀) (hgain : G ≤ s * (Uz - Ux))
-    (ht : ‖v - (1 / 400 : ℝ) • (Wz - Wx)‖ < γ) :
-    (G - 2 * E₀) / 400 - γ ≤ A v 0 := by
-  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
-  have hd := DifferentialGeometry.Analysis.norm_sub_sub_lt_of_affine A hz hx
-  have h0 := PiLp.norm_apply_le (s • (EuclideanSpace.single 0 Uz - EuclideanSpace.single 0 Ux) -
-    A (Wz - Wx) : ℝ¹) 0
-  have hc0 : (s • (EuclideanSpace.single 0 Uz - EuclideanSpace.single 0 Ux) - A (Wz - Wx) : ℝ¹) 0 =
-      s * (Uz - Ux) - A (Wz - Wx) 0 := by
-    simp [mul_sub]
-  rw [hc0] at h0
-  have hAv : ‖A (v - (1 / 400 : ℝ) • (Wz - Wx))‖ < γ := by
-    refine lt_of_le_of_lt ?_ ht
-    exact (A.le_opNorm _).trans
-      ((mul_le_mul_of_nonneg_right hAn (norm_nonneg _)).trans_eq (one_mul _))
-  have h1 := PiLp.norm_apply_le (A (v - (1 / 400 : ℝ) • (Wz - Wx))) 0
-  have hc1 : A (v - (1 / 400 : ℝ) • (Wz - Wx)) 0 = A v 0 - (1 / 400) * A (Wz - Wx) 0 := by
-    rw [map_sub, map_smul]
-    simp
-  rw [hc1] at h1
-  rw [Real.norm_eq_abs] at h0 h1
-  have h0' := (abs_le.mp h0).2
-  have h1' := (abs_le.mp h1).1
-  linarith only [h0', h1', hd, hAv, hgain]
 
 theorem edge_own_side
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}

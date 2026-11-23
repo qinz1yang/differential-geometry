@@ -4,9 +4,8 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
-public import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
-public import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
+public import DifferentialGeometry.Geometry.Fibration.ComparisonTools
+public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 public import DifferentialGeometry.Geometry.Comparison.MeanValue
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.SmoothRankTwoReference
 import all DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle

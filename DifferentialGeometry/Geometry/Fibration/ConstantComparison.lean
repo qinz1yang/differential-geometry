@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.RawAlignment
 public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
+public import DifferentialGeometry.Geometry.Fibration.ComparisonTools
 
 @[expose] public section
 
@@ -51,17 +52,6 @@ theorem exists_scaled_minimizing_dir (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X
     DifferentialGeometry.Geometry.exists_forall_radial_scale_geodesic
       (I := 𝓘(ℝ, E3)) (M := X) g hmetric x y hxy
   exact ⟨w, hw, hgeo⟩
-
-omit [CompactSpace X] in
-theorem norm_tangent_radialScaled (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {R : ℝ}
-    (hR : 0 < R) (x : X) (w : TangentSpace 𝓘(ℝ, E3) x) :
-    letI := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
-    ‖w‖ = Real.sqrt (R⁻¹ ^ 2 * g.inner x w w) := by
-  let _ := radialScaledBundle g R⁻¹ (inv_pos.mpr hR)
-  have h := isMetricNorm_of_riemannianBundle (I := 𝓘(ℝ, E3)) (M := X)
-    (scaleMetric (R⁻¹ ^ 2) (pow_pos (inv_pos.mpr hR) 2) g) x w
-  rw [scaleMetric_inner, ← ofReal_norm] at h
-  exact (ENNReal.ofReal_eq_ofReal_iff (norm_nonneg _) (Real.sqrt_nonneg _)).mp h
 
 variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -108,27 +98,6 @@ theorem circle_tests_common_dir
   rw [hlin, hinv] at hT
   exact hT
 
-theorem saturation_scalar {c q r γ E₀ β : ℝ} (hq : 1 / (400 + 3 * β) ≤ q)
-    (hβ0 : 0 ≤ β) (hβ : β ≤ 1 / 1000) (hE0 : 0 ≤ E₀) (hE : E₀ ≤ 1)
-    (hr : |r| ≤ 2 * E₀ + 2 * β) (hc : |c - q * (400 + r)| ≤ γ) :
-    1 - (γ + E₀ + β) ≤ c := by
-  have hden : 0 < 400 + 3 * β := by linarith
-  have hfrac : 1 - (5 * β + 2 * E₀) / (400 + 3 * β) =
-      (1 / (400 + 3 * β)) * (400 - 2 * E₀ - 2 * β) := by
-    field_simp
-    ring
-  have h400 : 1 - (5 * β + 2 * E₀) / (400 + 3 * β) ≤ q * (400 - 2 * E₀ - 2 * β) := by
-    rw [hfrac]
-    exact mul_le_mul_of_nonneg_right hq (by linarith)
-  have hsmall : (5 * β + 2 * E₀) / (400 + 3 * β) ≤ E₀ + β := by
-    rw [div_le_iff₀ hden]
-    have h0 : 0 ≤ E₀ * (398 + 3 * β) + β * (395 + 3 * β) := by positivity
-    linarith only [h0]
-  have hq0 : 0 ≤ q := le_trans (by positivity) hq
-  have hlow : q * (400 - 2 * E₀ - 2 * β) ≤ q * (400 + r) :=
-    mul_le_mul_of_nonneg_left (by linarith [(abs_le.mp hr).1]) hq0
-  linarith [(abs_le.mp hc).1]
-
 theorem listed_component_vector {k : ℕ}
     (A : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin k))
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _) (a : Fin k)
@@ -164,60 +133,6 @@ theorem listed_component_vector {k : ℕ}
     ring
   rw [hc] at h
   exact h.trans ht.le
-
-theorem reference_component_vector {ξ v Wy Wx : EuclideanSpace ℝ (Fin 2)} {q γ β : ℝ}
-    (hξ : ‖ξ‖ = 1) (hl : ‖Wy - Wx - (400 : ℝ) • ξ‖ < 2 * β) (ht : ‖v - q • (Wy - Wx)‖ < γ) :
-    ∃ r : ℝ, |r| ≤ 2 * β ∧ |inner ℝ v ξ - q * (400 + r)| ≤ γ := by
-  set e' := Wy - Wx - (400 : ℝ) • ξ with he'
-  refine ⟨inner ℝ e' ξ, ?_, ?_⟩
-  · have := abs_real_inner_le_norm e' ξ
-    rw [hξ, mul_one] at this
-    linarith
-  · have hdec : q • (Wy - Wx) = q • ((400 : ℝ) • ξ + e') := by rw [he', add_sub_cancel]
-    rw [hdec] at ht
-    have h1 := abs_real_inner_le_norm (v - q • ((400 : ℝ) • ξ + e')) ξ
-    rw [hξ, mul_one] at h1
-    have h2 : inner ℝ (v - q • ((400 : ℝ) • ξ + e')) ξ =
-        inner ℝ v ξ - q * (400 + inner ℝ e' ξ) := by
-      rw [inner_sub_left, real_inner_smul_left, inner_add_left, real_inner_smul_left,
-        real_inner_self_eq_norm_sq, hξ]
-      ring
-    rw [h2] at h1
-    exact h1.trans ht.le
-
-theorem circle_reference_lift
-    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i))
-    (hβ : β 2 ≤ 1 / 1000) (ξ : ℝ²) (hξ : ‖ξ‖ = 1) :
-    ∃ y, 397 * ρ i ≤ dist x y ∧ dist x y ≤ (400 + 3 * β 2) * ρ i ∧ dist y i < 415 * ρ i ∧
-      ‖circleRaw P i y - circleRaw P i x - (400 : ℝ) • ξ‖ < 2 * β 2 := by
-  have hri := hρ i
-  let Ai := P.circleAdapted i hi
-  let _ := Ai.instY
-  have hβpos : 0 < β 2 := @KleinerLottApprox.error_pos X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
-    _ _ _ _ Ai.split
-  have hxR : @dist X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)).toDist x i < 10 := by
-    rw [MetricSpace.rescale_dist]
-    exact inv_mul_dist_lt_of_mem_ball hri hx
-  have hroom : 10 + 400 + 2 * β 2 ≤ (β 2)⁻¹ := by
-    have : (1000 : ℝ) ≤ (β 2)⁻¹ := by
-      rw [le_inv_comm₀ (by norm_num) hβpos]; linarith
-    linarith
-  obtain ⟨y, -, hdxy, hlift, hyi⟩ := @DifferentialGeometry.MetricGeometry.KleinerLottApprox.exists_unit_product_lift X Ai.Y (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri))
-    Ai.instY 2 i Ai.a (β 2) Ai.split x 10 400 hxR ξ hξ (by norm_num) hroom
-  rw [MetricSpace.rescale_dist] at hdxy hyi
-  refine ⟨y, ?_, ?_, ?_, ?_⟩
-  · have h' : 397 ≤ (ρ i)⁻¹ * dist x y := by linarith [(abs_le.mp hdxy).1]
-    have := (le_inv_mul_iff₀ hri).mp h'
-    linarith
-  · have h' : (ρ i)⁻¹ * dist x y ≤ 400 + 3 * β 2 := by linarith [(abs_le.mp hdxy).2]
-    have := (inv_mul_le_iff₀ hri).mp h'
-    linarith
-  · have h' : (ρ i)⁻¹ * dist y i < 415 := by linarith
-    have := (inv_mul_lt_iff₀ hri).mp h'
-    linarith
-  · rw [circleRaw_eq_fst_split P hi, circleRaw_eq_fst_split P hi]
-    exact hlift
 
 theorem circle_component_saturation
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
@@ -429,27 +344,6 @@ theorem circle_value_comparison
         ‖A (cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x)‖ := by
         gcongr; exact norm_add_le _ _
     _ < ρ j / ρ i * γ + E₀ + γ := by linarith
-
-theorem circle_quality_nonneg
-    (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
-    {i : X} (hi : i ∈ P.circle.centres) : 0 ≤ γ := by
-  have hA := (P.circleAdapted i hi).adapted
-  have hiB : i ∈ @ball X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))).toPseudoMetricSpace i 200 :=
-    @mem_ball_self X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))).toPseudoMetricSpace i 200
-      (by norm_num)
-  exact (norm_nonneg _).trans (hA i hiB).le
-
-theorem riesz_sqrt_two_budget {θ ε : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hε0 : 0 ≤ ε)
-    (hε : ε ≤ 3 * θ ^ 2 / 1000) : 2 * Real.sqrt (2 * (4 * ε + ε ^ 2)) ≤ θ / 2 := by
-  have hθsq : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
-  have hε1 : ε ≤ 1 := by linarith only [hε, hθsq, hθ1]
-  have hεsq : ε ^ 2 ≤ ε := by nlinarith only [hε0, hε1]
-  have h1 : 2 * (4 * ε + ε ^ 2) ≤ (θ / 4) ^ 2 := by
-    linarith only [hε, hεsq, sq_nonneg θ]
-  have h2 : Real.sqrt (2 * (4 * ε + ε ^ 2)) ≤ θ / 4 := by
-    calc Real.sqrt (2 * (4 * ε + ε ^ 2)) ≤ Real.sqrt ((θ / 4) ^ 2) := Real.sqrt_le_sqrt h1
-      _ = θ / 4 := Real.sqrt_sq (by positivity)
-  linarith only [h2]
 
 theorem circle_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧

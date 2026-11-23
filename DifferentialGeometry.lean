@@ -10359,6 +10359,7 @@ public import DifferentialGeometry.Geometry.Fibration.CloudScaleBounds
 public import DifferentialGeometry.Geometry.Fibration.CloudSmoothingRows
 public import DifferentialGeometry.Geometry.Fibration.CloudSpectralJets
 public import DifferentialGeometry.Geometry.Fibration.CompactCircleRemainder
+public import DifferentialGeometry.Geometry.Fibration.ComparisonTools
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparison
 public import DifferentialGeometry.Geometry.Fibration.ConstantComparisonApplications
 public import DifferentialGeometry.Geometry.Fibration.CutoffSmoothness
