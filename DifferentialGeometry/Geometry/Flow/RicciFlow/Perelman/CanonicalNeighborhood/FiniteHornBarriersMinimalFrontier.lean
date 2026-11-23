@@ -73,16 +73,6 @@ theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.not_endChartTipSide
       _ = (3 / 4) * (d i * Real.sqrt (metricScalarAt g (ray.point (d i)))) := by ring
   linarith
 
-omit [SigmaCompactSpace W] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.FiniteHorn.finite_horn_barriers_of_neckEndScale {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W}
-    (H : Geometry.Neck.FiniteHorn g) (ray : Geometry.EndRay H.endpoint)
-    (d : ℕ → ℝ) (hd : ∀ i, d i ∈ Set.Ioc 0 ray.length)
-    (hzero : Filter.Tendsto d Filter.atTop (nhds 0))
-    (hlarge : Filter.Tendsto (fun i => metricScalarAt g (ray.point (d i)) * d i ^ 2)
-      Filter.atTop Filter.atTop)
-    (hscale : NeckEndScale g H ray d) : Nonempty (Geometry.Neck.FiniteHorn.HornBarriers H ray d) :=
-  nonempty_hornBarriers_of_neckEndScale g H ray d hd hzero hlarge hscale
-
 theorem boundedAtDistanceShell_of_terminalDerivativeBoundShell
     {kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (h : TerminalDerivativeBoundShell.{u} kappa sigma Phi) :
