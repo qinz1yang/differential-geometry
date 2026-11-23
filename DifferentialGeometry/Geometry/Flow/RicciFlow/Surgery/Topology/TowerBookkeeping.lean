@@ -227,11 +227,6 @@ structure AlignedLayer (C : RetainedCoreEventChain P g) (n : ℕ) where
   metric_last_heq : HEq (history.initialMetric (Fin.last history.eventCount)) (C.metric n)
   initial : InitialIdentification P g history.toHistory
 
-theorem nextTimeLt (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
-    L.history.time (Fin.last L.history.eventCount) < ((n : ℝ) + 1) := by
-  rw [L.time_last_eq]
-  exact lt_add_one _
-
 def nextEvent (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     RetainedCoreEvent (L.history.stage (Fin.last L.history.eventCount)) (C.stage (n + 1))
       (L.history.time (Fin.last L.history.eventCount)) ((n : ℝ) + 1) :=
@@ -257,7 +252,7 @@ theorem nextInit (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C 
 
 def nextHistory (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     RetainedCoreHistory.{u} :=
-  L.history.appendEvent (C.nextTimeLt n L) (C.nextEvent n L) (C.nextInit n L)
+  L.history.appendEvent ((by rw [L.time_last_eq]; exact lt_add_one _)) (C.nextEvent n L) (C.nextInit n L)
 
 theorem nextEventCountEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     (C.nextHistory n L).eventCount = n + 1 := by
@@ -265,13 +260,13 @@ theorem nextEventCountEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : Aligned
 
 theorem nextStageZero (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     (C.nextHistory n L).toHistory.stage 0 = L.history.toHistory.stage 0 :=
-  RetainedCoreHistory.appendEvent_toHistory_stage_zero L.history (C.nextTimeLt n L)
+  RetainedCoreHistory.appendEvent_toHistory_stage_zero L.history ((by rw [L.time_last_eq]; exact lt_add_one _))
     (C.nextEvent n L) (C.nextInit n L)
 
 theorem nextInitialMetricHeq (C : RetainedCoreEventChain P g) (n : ℕ)
     (L : AlignedLayer C n) :
     HEq ((C.nextHistory n L).toHistory.initialMetric 0) (L.history.toHistory.initialMetric 0) :=
-  RetainedCoreHistory.appendEvent_toHistory_initialMetric_zero_heq L.history (C.nextTimeLt n L)
+  RetainedCoreHistory.appendEvent_toHistory_initialMetric_zero_heq L.history ((by rw [L.time_last_eq]; exact lt_add_one _))
     (C.nextEvent n L) (C.nextInit n L)
 
 theorem nextHorizonEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
@@ -283,7 +278,7 @@ theorem nextHorizonEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLay
 theorem nextTimeLastEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     (C.nextHistory n L).time (Fin.last (C.nextHistory n L).eventCount) = ((n + 1 : ℕ) : ℝ) := by
   rw [nextHistory]
-  change (L.history.appendEvent (C.nextTimeLt n L) (C.nextEvent n L) (C.nextInit n L)).time
+  change (L.history.appendEvent ((by rw [L.time_last_eq]; exact lt_add_one _)) (C.nextEvent n L) (C.nextInit n L)).time
     (Fin.last (L.history.eventCount + 1)) = ((n + 1 : ℕ) : ℝ)
   rw [RetainedCoreHistory.appendEvent_time_last]
   push_cast
@@ -291,14 +286,14 @@ theorem nextTimeLastEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLa
 
 theorem nextStageLastEq (C : RetainedCoreEventChain P g) (n : ℕ) (L : AlignedLayer C n) :
     (C.nextHistory n L).stage (Fin.last (C.nextHistory n L).eventCount) = C.stage (n + 1) :=
-  RetainedCoreHistory.appendEvent_stage_last L.history (C.nextTimeLt n L) (C.nextEvent n L)
+  RetainedCoreHistory.appendEvent_stage_last L.history ((by rw [L.time_last_eq]; exact lt_add_one _)) (C.nextEvent n L)
     (C.nextInit n L)
 
 theorem nextMetricLastHeq (C : RetainedCoreEventChain P g) (n : ℕ)
     (L : AlignedLayer C n) :
     HEq ((C.nextHistory n L).initialMetric (Fin.last (C.nextHistory n L).eventCount))
       (C.metric (n + 1)) :=
-  (RetainedCoreHistory.appendEvent_initialMetric_last_heq L.history (C.nextTimeLt n L)
+  (RetainedCoreHistory.appendEvent_initialMetric_last_heq L.history ((by rw [L.time_last_eq]; exact lt_add_one _))
       (C.nextEvent n L) (C.nextInit n L)).trans
     ((RetainedCoreEvent.transport_outputMetric_heq L.stage_last_eq.symm rfl L.time_last_eq.symm rfl
       (C.event n)).trans (heq_of_eq (C.event_output n)))
@@ -333,7 +328,7 @@ private theorem alignedLayer_prefix (C : RetainedCoreEventChain P g) (n : ℕ) :
     (C.alignedLayer n).history.toHistory.IsPrefixOf
       (C.alignedLayer (n + 1)).history.toHistory := by
   rw [alignedLayer_succ]
-  refine RetainedCoreHistory.appendEvent_isPrefixOf (C.alignedLayer n).history (C.nextTimeLt n _)
+  refine RetainedCoreHistory.appendEvent_isPrefixOf (C.alignedLayer n).history ((by rw [(C.alignedLayer n).time_last_eq]; exact lt_add_one _))
     (C.nextEvent n _) (C.nextInit n _) ?_ ?_
   · rw [(C.alignedLayer n).horizon_eq]
     exact lt_add_one _
