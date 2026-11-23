@@ -12,7 +12,7 @@ import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 @[expose] public section
 
 noncomputable section
-open Set Manifold TopologicalSpace MeasureTheory
+open Set Filter Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
@@ -20,6 +20,9 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 universe u
+
+section Block1
+
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
 
@@ -104,19 +107,16 @@ theorem eventRegularizedC1Cost_le_of_competitor
     exact WithTop.coe_le_coe.mpr (hL hr)
   · exact ⟨A, hA, rfl⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block1
 
-noncomputable section
+section Block2
+
 open Set Manifold TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -229,14 +229,13 @@ theorem exists_survivor_curve_action_lt_of_confined_event_competitor
     exact hβeq ⟨hdv.le, le_rfl⟩
   · rwa [hin, hout] at hact
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end Block2
 
-universe u
+section Block3
+
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
 
-open scoped DifferentialGeometry.RicciFlow.Surgery.Topology
 
 private local instance (W : Opens E.incoming.terminalRegularOpen) : SigmaCompactSpace W :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
@@ -322,19 +321,16 @@ theorem exists_survivor_solution_approximating_event_competitors
     rw [hd]
     rfl
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block3
 
-noncomputable section
+section Block4
+
 open Set Manifold TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -375,19 +371,16 @@ theorem action_le_event_competitor_of_survivor_minimal
   have hγend : γ v = η v := hfi (hfend.trans hend)
   exact (hmin γ hγ hγzero hγend).trans hact.le
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block4
 
-noncomputable section
+section Block5
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -478,19 +471,16 @@ theorem eventRegularizedC1Cost_eq_of_survivor_minimum_and_action_gap
       · exact hηlow.le.trans (hgap α β hα hβ hiα hiβ hzero hend hnode (Or.inr hβstay))
     · exact hηlow.le.trans (hgap α β hα hβ hiα hiβ hzero hend hnode (Or.inl hαstay))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block5
 
-noncomputable section
+section Block6
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
 
@@ -540,19 +530,16 @@ theorem event_competitor_action_ge_of_leaves_closed_sets
     simp only [sub_zero] at hrest
     linarith only [hratio, hgap, hrest]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block6
 
-noncomputable section
+section Block7
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -611,20 +598,17 @@ theorem eventRegularizedC1Cost_eq_of_survivor_minimum_and_frontier_separation
   · exact Or.inl (fun hstay => h (fun t ht => hKPlusRange (hstay ht)))
   · exact Or.inr (fun hstay => h (fun t ht => hKMinusRange (hstay ht)))
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block7
 
-noncomputable section
+section Block8
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -684,20 +668,17 @@ theorem exists_compact_balls_metric_lower_across_event
     exact (mul_le_mul_of_nonneg_right (min_le_right cp cm)
       (metric_inner_self_nonneg gMinus z w)).trans (hboundm t ht z (hsubm hz) w)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block8
 
-noncomputable section
+section Block9
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -754,19 +735,15 @@ theorem exists_eventRegularizedC1Cost_eq_of_low_survivor_minimum
     rw [hηend, riemannianEDistOf_comm gMinus z (f y),
       riemannianEDistOf_eq_of_mem_frontier_riemannianClosedBallOf gMinus (f y) hz]
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block9
 
-set_option autoImplicit false
-noncomputable section
+section Block10
+
 open Set Manifold
 open DifferentialGeometry.Geometry.Curvature
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -835,20 +812,17 @@ theorem scalar_lower_across_event_of_localPullMetric
     rw [scalar_eq_of_metric_eq_localPullMetric S E.incoming.flow f hf (hbefore t ht) z]
     exact hscalarMinus t ht (f z)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block10
 
-noncomputable section
+section Block11
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman
-open scoped Manifold ContDiff ENNReal Topology
+open scoped Manifold ContDiff ENNReal _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -915,19 +889,16 @@ theorem exists_eventRegularizedC1Cost_minimizer_of_low_seed
   exact ⟨η, hη, hηzero, hηend,
     hevent B hB hplus hminus η hη hηzero hηend hmin hηlow, hmin⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block11
 
-noncomputable section
+section Block12
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -979,20 +950,17 @@ theorem action_mem_eventRegularizedC1ActionValues_of_survivor_curve
   obtain ⟨z, _, hz, hzg⟩ := hcross (η d)
   exact ⟨z, hz, hzg⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block12
 
-noncomputable section
+section Block13
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -1041,20 +1009,17 @@ theorem exists_open_pos_volume_eventRegularizedC1Cost_lt_of_survivor_seed
       riemannianVolumeMeasure_isOpenPosMeasure _
     exact hopen.measure_pos _ ⟨_, ⟨η v, hηV, rfl⟩⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block13
 
-noncomputable section
+section Block14
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman
-open scoped Manifold ContDiff ENNReal Topology
+open scoped Manifold ContDiff ENNReal _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -1105,20 +1070,17 @@ theorem exists_eventRegularizedC1Cost_minimizingVector_of_low_seed
   exact ⟨Z, hZ, hZend, hcost.trans (congrArg (fun r : ℝ => (r : WithTop ℝ)) hact.symm),
     hact.trans_le (hmin α₀ hα₀ hzero hend)⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block14
 
-noncomputable section
+section Block15
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman
 open scoped Manifold ContDiff ENNReal
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -1188,20 +1150,17 @@ theorem exists_open_eventRegularizedC1Cost_eq_of_low_survivor_minimum
     rw [hηend]
     exact ofReal_half_le_riemannianEDistOf_of_mem_ball_of_mem_frontier gMinus (f y₀) hR hy hz
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block15
 
-noncomputable section
+section Block16
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman
-open scoped Manifold ContDiff ENNReal Topology
+open scoped Manifold ContDiff ENNReal _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -1269,20 +1228,17 @@ theorem exists_open_eventRegularizedC1Cost_minimizer_of_low_seed
   exact ⟨η, hη, hηzero, hηend,
     hevent B hB hplus hminus y hy η hη hηzero hηend hmin hηlow, hmin⟩
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block16
 
-noncomputable section
+section Block17
+
 open Set Manifold TopologicalSpace MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.Perelman
-open scoped Manifold ContDiff ENNReal Topology
+open scoped Manifold ContDiff ENNReal _root_.Topology
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
-
-universe u
 variable {P Q : OrientedThreeStage.{u}} {a s b : ℝ} (E : MetricCutCapEvent P Q a s)
   (G : Q.IncomingSlab s b)
   {X : Type u} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
@@ -1344,20 +1300,18 @@ theorem exists_open_eventRegularizedC1Cost_minimizing_vectors_of_low_seed
   exact (hact.trans_le (hmin (α y) (hα y hy.2) ((hαstart y hy.2).trans hstart) (hαend y hy.2))).trans_lt
     (hαact y hy.2)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-end
+end Block17
 
-noncomputable section
+section Block18
 
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
-open scoped Manifold ContDiff Topology Interval
-
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+open scoped Manifold ContDiff _root_.Topology Interval
 
 universe uSurvivorAC vSurvivorAC
+
 
 theorem exists_survivor_curve_action_eq_of_confined_event_competitor
     {P Q : OrientedThreeStage.{uSurvivorAC}} {a s b : ℝ}
@@ -1452,11 +1406,15 @@ theorem exists_survivor_curve_action_eq_of_confined_event_competitor
     (intervalIntegral.integral_congr_ae_restrict hlagLeft)
     (intervalIntegral.integral_congr_ae_restrict hlagRight)
 
-end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
-namespace DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
+end Block18
+
+section Block19
+
+open scoped _root_.Topology
 
 universe uLocalMin vLocalMin
+
 
 private theorem lagrangian_eqOn_of_eqOn_Icc
     {Y : Type uLocalMin} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
@@ -1640,6 +1598,9 @@ theorem lRegularizedAction_le_of_minimal_event_competitor
       (by simpa only [add_assoc] using hwhole)
   exact (add_le_add_iff_right (lRegularizedAction E.incoming.flow T beta d r)).mp
     (by simpa only [add_assoc] using hcancel)
+
+
+end Block19
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
