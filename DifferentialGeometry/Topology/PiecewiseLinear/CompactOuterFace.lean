@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellBoundaryRemainder
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompactPatchRecognition
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellIncidence
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphDualCellResidualTrace
 
