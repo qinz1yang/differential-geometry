@@ -10283,6 +10283,7 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Sections
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi.Defs
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Contractions
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Conventions
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Defs

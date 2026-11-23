@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Field
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Defs
+public import DifferentialGeometry.Geometry.Curvature.Riemann.Bianchi.Defs
 
 @[expose] public section
 
@@ -127,28 +128,12 @@ private theorem mlieBracket_jacobi_cyclic
   rw [h0]
   abel
 
-def vec5 {x : M} (A B C D F : TangentSpace I x) :
-    Fin 5 -> TangentSpace I x :=
-  fun i =>
-    if i = 0 then A
-    else if i = 1 then B
-    else if i = 2 then C
-    else if i = 3 then D
-    else F
-
-def FirstBianchiAt {x : M} (Rm04 : Tensor04At (I := I) (M := M) x) : Prop :=
-  ∀ X Y Z W : TangentSpace I x,
-    Rm04 (vec4 X Y Z W) + Rm04 (vec4 Y Z X W) + Rm04 (vec4 Z X Y W) = 0
-
 omit [FiniteDimensional ℝ E] in
 theorem first_bianchi {x : M} (Rm04 : Tensor04At (I := I) (M := M) x)
     (h : FirstBianchiAt (I := I) Rm04)
     (X Y Z W : TangentSpace I x) :
     Rm04 (vec4 X Y Z W) + Rm04 (vec4 Y Z X W) + Rm04 (vec4 Z X Y W) = 0 :=
   h X Y Z W
-
-def FirstBianchiSection (Rm04 : Tensor04Section (I := I) (M := M)) : Prop :=
-  ∀ x : M, FirstBianchiAt (I := I) (Rm04 x)
 
 theorem first_bianchi_apply
     (Rm04 : Tensor04Section (I := I) (M := M))
@@ -330,39 +315,6 @@ theorem riemannSec_cyclic_sum_eq_zero_of_torsion_free
     rw [hLHS, h1, h2, h3]
   rw [hgoal]
   exact hJacobian_cyc
-
-def curvCovDerivOpAt
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (X Y Z W :
-      ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (x : M) : TangentSpace I x :=
-  (cov (fun p : M =>
-      connectionRiemannCurvatureField (I := I) cov
-        (fun q : M => Y q) (fun q : M => Z q) (fun q : M => W q) p) x)
-      (X x) -
-    connectionRiemannCurvatureField (I := I) cov
-      (fun p : M => (cov (fun q : M => Y q) p) (X p))
-      (fun p : M => Z p) (fun p : M => W p) x -
-    connectionRiemannCurvatureField (I := I) cov
-      (fun p : M => Y p)
-      (fun p : M => (cov (fun q : M => Z q) p) (X p))
-      (fun p : M => W p) x -
-    connectionRiemannCurvatureField (I := I) cov
-      (fun p : M => Y p) (fun p : M => Z p)
-      (fun p : M => (cov (fun q : M => W q) p) (X p)) x
-
-def curvCommAt
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
-    (X Y Z W :
-      ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M -> Type _))
-    (x : M) : TangentSpace I x :=
-  (cov (fun p : M =>
-      connectionRiemannCurvatureField (I := I) cov
-        (fun q : M => Y q) (fun q : M => Z q) (fun q : M => W q) p) x)
-      (X x) -
-    connectionRiemannCurvatureField (I := I) cov
-      (fun p : M => Y p) (fun p : M => Z p)
-      (fun p : M => (cov (fun q : M => W q) p) (X p)) x
 
 omit [FiniteDimensional ℝ E] in
 theorem curvComm_eq_deriv
@@ -847,15 +799,6 @@ theorem curvSecondBianchi
     S = S + T := by rw [hT, add_zero]
     _ = 0 := hsum
 
-def SecondBianchiAt {x : M}
-    (nablaRm04 :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x) :
-    Prop :=
-  ∀ A X Y Z W : TangentSpace I x,
-    nablaRm04 (vec5 A X Y Z W) +
-      nablaRm04 (vec5 X Y A Z W) +
-        nablaRm04 (vec5 Y A X Z W) = 0
-
 omit [FiniteDimensional ℝ E] in
 theorem second_bianchi {x : M}
     (nablaRm04 :
@@ -867,12 +810,6 @@ theorem second_bianchi {x : M}
         nablaRm04 (vec5 Y A X Z W) = 0 :=
   h A X Y Z W
 
-def SecondBianchiSection
-    (nablaRm04 : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x) :
-    Prop :=
-  ∀ x : M, SecondBianchiAt (I := I) (nablaRm04 x)
-
 omit [FiniteDimensional ℝ E] in
 theorem second_bianchi_apply
     (nablaRm04 : (x : M) ->
@@ -883,20 +820,6 @@ theorem second_bianchi_apply
       nablaRm04 x (vec5 X Y A Z W) +
         nablaRm04 x (vec5 Y A X Z W) = 0 :=
   h x A X Y Z W
-
-def ContractedBianchiAt
-    {Idx : Type*} [Fintype Idx]
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  ∀ X : TangentSpace I x,
-    (∑ i : Idx, ∑ j : Idx,
-      gInv i j * nablaRic (vec3 (basis i) (basis j) X)) =
-        (1 / 2 : Real) * dScalar (fun _ : Fin 1 => X)
 
 omit [FiniteDimensional ℝ E] in
 theorem contracted_bianchi
@@ -989,18 +912,6 @@ theorem dR_zero_nablaEin3
     rw [← hBianchi X, htrace]
   nlinarith
 
-def ContrBianchiSec
-    {Idx : Type*} [Fintype Idx]
-    (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
-    (gInv : (x : M) -> Idx -> Idx -> Real)
-    (nablaRic : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  ∀ x : M,
-    ContractedBianchiAt (I := I) (basis x) (gInv x) (nablaRic x) (dScalar x)
-
 omit [FiniteDimensional ℝ E] in
 theorem contrBianchi_apply
     {Idx : Type*} [Fintype Idx]
@@ -1014,31 +925,6 @@ theorem contrBianchi_apply
     (x : M) :
     ContractedBianchiAt (I := I) (basis x) (gInv x) (nablaRic x) (dScalar x) :=
   h x
-
-def DScalarTraceAt
-    {Idx : Type*} [Fintype Idx]
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  ∀ X : TangentSpace I x,
-    dScalar (fun _ : Fin 1 => X) =
-      ∑ i : Idx, ∑ j : Idx,
-        gInv i j * nablaRic (vec3 X (basis i) (basis j))
-
-def DScalarTraceSec
-    {Idx : Type*} [Fintype Idx]
-    (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
-    (gInv : (x : M) -> Idx -> Idx -> Real)
-    (nablaRic : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  ∀ x : M, DScalarTraceAt (I := I) (basis x) (gInv x) (nablaRic x) (dScalar x)
 
 omit [FiniteDimensional ℝ E] in
 theorem dScalarTrace_apply
@@ -1054,31 +940,6 @@ theorem dScalarTrace_apply
     DScalarTraceAt (I := I) (basis x) (gInv x) (nablaRic x) (dScalar x) :=
   h x
 
-def NablaRicTraceAt
-    {Idx : Type*} [Fintype Idx]
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (nablaRm04 :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
-    (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    Prop :=
-  ∀ A B C : TangentSpace I x,
-    nablaRic (vec3 A B C) =
-      ∑ i : Idx, ∑ j : Idx,
-        gInv i j * nablaRm04 (vec5 A (basis i) B C (basis j))
-
-def NablaRicTraceSec
-    {Idx : Type*} [Fintype Idx]
-    (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
-    (gInv : (x : M) -> Idx -> Idx -> Real)
-    (nablaRm04 : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
-    (nablaRic : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    Prop :=
-  ∀ x : M, NablaRicTraceAt (I := I) (basis x) (gInv x) (nablaRm04 x) (nablaRic x)
-
 omit [FiniteDimensional ℝ E] in
 theorem nablaRicTrace_apply
     {Idx : Type*} [Fintype Idx]
@@ -1093,20 +954,6 @@ theorem nablaRicTrace_apply
     NablaRicTraceAt (I := I) (basis x) (gInv x) (nablaRm04 x) (nablaRic x) :=
   h x
 
-def NablaRicSymmAt
-    {x : M}
-    (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    Prop :=
-  ∀ A B C : TangentSpace I x,
-    nablaRic (vec3 A B C) = nablaRic (vec3 A C B)
-
-def NablaRicSymmSec
-    (nablaRic : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    Prop :=
-  ∀ x : M, NablaRicSymmAt (I := I) (nablaRic x)
-
 omit [FiniteDimensional ℝ E] in
 theorem nablaRicSymm_apply
     (nablaRic : (x : M) ->
@@ -1114,24 +961,6 @@ theorem nablaRicSymm_apply
     (h : NablaRicSymmSec (I := I) nablaRic) (x : M) :
     NablaRicSymmAt (I := I) (nablaRic x) :=
   h x
-
-def NablaRmSymmAt
-    {x : M}
-    (nablaRm04 :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x) :
-    Prop :=
-  (∀ A X Y Z W : TangentSpace I x,
-      nablaRm04 (vec5 A X Y Z W) = -nablaRm04 (vec5 A X Y W Z)) ∧
-    (∀ A X Y Z W : TangentSpace I x,
-      nablaRm04 (vec5 A Y X Z W) = -nablaRm04 (vec5 A X Y Z W)) ∧
-      ∀ A X Y Z W : TangentSpace I x,
-        nablaRm04 (vec5 A X Y Z W) = nablaRm04 (vec5 A Z W X Y)
-
-def NablaRmSymmSec
-    (nablaRm04 : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x) :
-    Prop :=
-  ∀ x : M, NablaRmSymmAt (I := I) (nablaRm04 x)
 
 omit [FiniteDimensional ℝ E] in
 theorem nablaRmSymm_apply
@@ -1212,35 +1041,6 @@ theorem contractTracesAt
           (∑ k : Idx, ∑ l : Idx,
             gInv k l * nablaRic (vec3 (basis a) (basis k) (basis l))) := by
             rw [hScalarA]
-
-def ContractedBianchiOfSecondAt
-    {Idx : Type*} [Fintype Idx]
-    {x : M} (basis : Module.Basis Idx Real (TangentSpace I x))
-    (gInv : Idx -> Idx -> Real)
-    (nablaRm04 :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
-    (nablaRic :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar :
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  SecondBianchiAt (I := I) nablaRm04 ->
-    ContractedBianchiAt (I := I) basis gInv nablaRic dScalar
-
-def ContrOfSecondSec
-    {Idx : Type*} [Fintype Idx]
-    (basis : (x : M) -> Module.Basis Idx Real (TangentSpace I x))
-    (gInv : (x : M) -> Idx -> Idx -> Real)
-    (nablaRm04 : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 5 x)
-    (nablaRic : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (dScalar : (x : M) ->
-      Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 1 x) :
-    Prop :=
-  ∀ x : M,
-    ContractedBianchiOfSecondAt (I := I) (basis x) (gInv x)
-      (nablaRm04 x) (nablaRic x) (dScalar x)
 
 omit [FiniteDimensional ℝ E] in
 theorem contrOfSecond_apply
