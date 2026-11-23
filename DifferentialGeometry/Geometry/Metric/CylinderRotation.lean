@@ -54,12 +54,6 @@ namespace DifferentialGeometry.Geometry.Metric
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
-theorem det_hyperplane_reflection {v : E} (hv : v ≠ 0) :
-    LinearMap.det ((ℝ ∙ v)ᗮ.reflection.toLinearMap) = -1 := by
-  rw [Submodule.det_reflection, Submodule.orthogonal_orthogonal]
-  rw [finrank_span_singleton hv]
-  norm_num
-
 theorem exists_sphereDiffeo_det_one (hn : 0 < n)
     (p q : Metric.sphere (0 : E) 1) :
     ∃ e : E ≃ₗᵢ[ℝ] E, LinearMap.det e.toLinearMap = 1 ∧ sphereDiffeo (n := n) e p = q := by
@@ -84,6 +78,11 @@ theorem exists_sphereDiffeo_det_one (hn : 0 < n)
   have hdiff : (p : E) - q ≠ 0 := by
     intro he
     exact hpq (Subtype.ext (sub_eq_zero.mp he))
+  have hdet : ∀ {v : E}, v ≠ 0 →
+      LinearMap.det ((ℝ ∙ v)ᗮ.reflection.toLinearMap) = -1 := by
+    intro v hv
+    rw [Submodule.det_reflection, Submodule.orthogonal_orthogonal, finrank_span_singleton hv]
+    norm_num
   let R := (ℝ ∙ (u : E))ᗮ.reflection
   let S := (ℝ ∙ ((p : E) - q))ᗮ.reflection
   have hRp : R (p : E) = p := by
@@ -94,7 +93,7 @@ theorem exists_sphereDiffeo_det_one (hn : 0 < n)
     exact horth
   refine ⟨R.trans S, ?_, ?_⟩
   · change LinearMap.det (S.toLinearMap.comp R.toLinearMap) = 1
-    rw [LinearMap.det_comp, det_hyperplane_reflection hdiff, det_hyperplane_reflection hu0]
+    rw [LinearMap.det_comp, hdet hdiff, hdet hu0]
     norm_num
   · apply Subtype.ext
     change S (R (p : E)) = (q : E)

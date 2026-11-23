@@ -120,8 +120,14 @@ def firstCoordinateReflection {n : ℕ} (hn : 0 < n) :
 theorem det_firstCoordinateReflection_neg {n : ℕ} (hn : 0 < n) :
     LinearMap.det ((firstCoordinateReflection hn).toLinearEquiv :
       EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin n)) < 0 := by
-  rw [firstCoordinateReflection, Metric.det_hyperplane_reflection
-    ((EuclideanSpace.basisFun (Fin n) ℝ).orthonormal.ne_zero ⟨0, hn⟩)]
+  have hdet :
+      LinearMap.det ((ℝ ∙ (EuclideanSpace.basisFun (Fin n) ℝ) ⟨0, hn⟩)ᗮ.reflection.toLinearMap) =
+        -1 := by
+    rw [Submodule.det_reflection, Submodule.orthogonal_orthogonal,
+      finrank_span_singleton
+        ((EuclideanSpace.basisFun (Fin n) ℝ).orthonormal.ne_zero ⟨0, hn⟩)]
+    norm_num
+  rw [firstCoordinateReflection, hdet]
   norm_num
 
 def orientedEuclideanNormalRotation {n : ℕ} (hn : 0 < n) {M : Type*} [TopologicalSpace M]
