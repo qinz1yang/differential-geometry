@@ -1,15 +1,826 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.CanonicalCapChart
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapPhysicalScalarGluePort
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Geometry.Euclidean.Inversion.Calculus
 public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventDistanceScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
+public import DifferentialGeometry.Geometry.Neck.NeckBoundaryChord
+public import DifferentialGeometry.Topology.MetricSpace.TruncatedDistanceLevel
+public import DifferentialGeometry.Geometry.Neck.NeckAnnulusControlPort
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapCoordinates
+public import DifferentialGeometry.Topology.MetricSpace.BallPasting
+public import DifferentialGeometry.Geometry.Neck.CapAnnulusCoordinates
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CapWindowEllipticity
+
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import all Mathlib.Algebra.Group.Action.Pi
+import all Mathlib.Algebra.Group.Basic
+import all Mathlib.Algebra.Group.Semigroup
+import all Mathlib.Algebra.GroupWithZero.Defs
+import all Mathlib.Algebra.Module.Defs
+import all Mathlib.Algebra.Module.Pi
+import all Mathlib.Algebra.Order.Group.Defs
+import all Mathlib.Algebra.Order.GroupWithZero.Basic
+import all Mathlib.Algebra.Order.GroupWithZero.Defs
+import all Mathlib.Algebra.Order.Monoid.Defs
+import all Mathlib.Algebra.Order.Ring.Defs
+import all Mathlib.Algebra.Order.ZeroLEOne
+import all Mathlib.Algebra.Ring.Defs
+import all Mathlib.Algebra.Ring.Nat
+import all Mathlib.Analysis.Normed.Group.Constructions
+import all Mathlib.Analysis.Normed.Group.Defs
+import all Mathlib.Analysis.Normed.Group.Real
+import all Mathlib.Analysis.Normed.Module.Convex
+import all Mathlib.Analysis.Normed.Module.RCLike.Real
+import all Mathlib.Analysis.Normed.MulAction
+import all Mathlib.Analysis.RCLike.Lemmas
+import all Mathlib.Data.FunLike.Basic
+import all Mathlib.Data.FunLike.Equiv
+import all Mathlib.Order.Notation
+import all Mathlib.Tactic.CancelDenoms.Core
+import all Mathlib.Tactic.Linarith.Lemmas
+import all Mathlib.Tactic.Linarith.Preprocessing
+import all Mathlib.Tactic.NormNum.Basic
+import all Mathlib.Tactic.NormNum.Inv
+import all Mathlib.Tactic.NormNum.Result
+import all Mathlib.Tactic.Ring.Basic
+import all Mathlib.Tactic.Ring.Common
+import all Mathlib.Topology.Algebra.Module.ModuleTopology
+import all Mathlib.Topology.Algebra.Ring.Real
+import all Mathlib.Topology.Compactness.LocallyCompact
+import all Mathlib.Topology.Compactness.Paracompact
+import all Mathlib.Topology.GDelta.MetrizableSpace
+import all Mathlib.Topology.MetricSpace.Basic
+import all Mathlib.Topology.MetricSpace.ProperSpace
+import all Mathlib.Topology.Separation.CompletelyRegular
+import all Mathlib.Topology.Separation.Regular
+import all Mathlib.Topology.VectorBundle.Constructions
+import all DifferentialGeometry.Geometry.Comparison.Soul.NormalBundle
 
 @[expose] public section
+
+section
+
+noncomputable section
+
+open Bundle Manifold Set Function
+open DifferentialGeometry DifferentialGeometry.Geometry
+open scoped Manifold ContDiff ENNReal NNReal
+open scoped EuclideanSpace
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+def capBoundaryCoordinate (y : Sphere 2) : ThreeSpace := Neck.StandardCap.standardCapL • y.val
+
+theorem capBoundaryCoordinate_injective : Injective capBoundaryCoordinate := by
+  intro y z h
+  apply Subtype.ext
+  have hc := congrArg (fun x : ThreeSpace => Neck.StandardCap.standardCapL⁻¹ • x) h
+  simpa only [capBoundaryCoordinate, smul_smul,
+    inv_mul_cancel₀ Neck.StandardCap.standardCapL_pos.ne', one_smul]
+    using hc
+
+def capBoundaryCorePoint (y : Sphere 2) : standardCapClosedCore :=
+  ⟨capBoundaryCoordinate y, by
+    change dist (Neck.StandardCap.standardCapL • y.val) 0 ≤ Neck.StandardCap.standardCapL
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs,
+      abs_of_pos Neck.StandardCap.standardCapL_pos,
+      norm_eq_of_mem_sphere y, mul_one]⟩
+
+namespace MetricCutCapEvent.PresentedStaticCap
+
+universe u
+variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+  {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+  (S : E.PresentedStaticCap fixed D m η b)
+
+def boundaryOldPoint (hOld : E.old = E.transition.trace.retainedCore)
+    (y : Sphere 2) : E.old :=
+  ⟨(S.retainedPoint ⟨(y, 0), le_rfl, inv_pos.mpr S.neck.delta_pos⟩).val,
+    hOld.symm ▸ (S.retainedPoint
+      ⟨(y, 0), le_rfl, inv_pos.mpr S.neck.delta_pos⟩).property⟩
+
+theorem oldTerminal_boundaryOldPoint (hOld : E.old = E.transition.trace.retainedCore)
+    (y : Sphere 2) :
+    E.oldTerminal (S.boundaryOldPoint hOld y) = S.neck.boundaryPoint y := by
+  apply Subtype.ext
+  rw [E.oldTerminal_eq]
+  exact S.retained_point_eq ⟨(y, 0), le_rfl, inv_pos.mpr S.neck.delta_pos⟩ (by
+    have hp := inv_pos.mpr S.neck.delta_pos
+    constructor <;> linarith)
+
+theorem oldOutput_boundaryOldPoint (hOld : E.old = E.transition.trace.retainedCore)
+    (y : Sphere 2) :
+    E.oldOutput (S.boundaryOldPoint hOld y) =
+      S.inclusion (S.witness.capChart (capBoundaryCorePoint y)) := by
+  have hret := S.retained_eq ⟨(y, 0), le_rfl, inv_pos.mpr S.neck.delta_pos⟩
+  have hactual := E.oldOutput_eq (S.boundaryOldPoint hOld y)
+  have heq : E.oldOutput (S.boundaryOldPoint hOld y) =
+      S.inclusion (S.witness.retained ⟨(y, 0), le_rfl, inv_pos.mpr S.neck.delta_pos⟩) :=
+    Sum.inl.inj (hactual.symm.trans hret)
+  rw [heq]
+  exact congrArg S.inclusion
+    (S.witness.capChart_boundary y (capBoundaryCorePoint y).property).symm
+
+theorem exists_boundary_curve (hOld : E.old = E.transition.trace.retainedCore)
+    (y z : Sphere 2) :
+    ∃ σ : ℝ → Sphere 2,
+      ContMDiff 𝓘(ℝ, ℝ) (𝓡 2) ∞ σ ∧ σ 0 = y ∧ σ 1 = z ∧
+      ContMDiff 𝓘(ℝ, ℝ) ThreeModel ∞
+        (fun t => E.oldTerminal (S.boundaryOldPoint hOld (σ t))) ∧
+      metricPathELength E.terminal.metric
+        (fun t => E.oldTerminal (S.boundaryOldPoint hOld (σ t))) 0 1 ≤
+        ENNReal.ofReal (Real.pi / Real.sqrt S.neck.scale * ‖(y : ThreeSpace) - z‖) := by
+  obtain ⟨σ, hσ, h0, h1, hγ, hlength⟩ := S.neck.exists_boundary_curve y z
+  refine ⟨σ, hσ, h0, h1, ?_, ?_⟩
+  · simpa only [S.oldTerminal_boundaryOldPoint hOld, Function.comp_def] using hγ
+  · simpa only [S.oldTerminal_boundaryOldPoint hOld, Function.comp_def] using hlength
+
+def boundaryExtensionConstant : ℝ≥0 :=
+  ⟨Real.pi / (Neck.StandardCap.standardCapL * Real.sqrt S.neck.scale),
+    le_of_lt (div_pos Real.pi_pos (mul_pos Neck.StandardCap.standardCapL_pos
+      (Real.sqrt_pos.mpr S.neck.scale_pos)))⟩
+
+theorem exists_boundary_distance_extension
+    (p : E.incoming.terminalRegularOpen) (N : ℝ≥0) :
+    ∃ f : ThreeSpace → ℝ, LipschitzWith S.boundaryExtensionConstant f ∧
+      ∀ y : Sphere 2, f (capBoundaryCoordinate y) =
+        (min (riemannianEDistOf E.terminal.metric (S.neck.boundaryPoint y) p)
+          (N : ℝ≥0∞)).toReal := by
+  let data : Sphere 2 → ℝ := fun y =>
+    (min (riemannianEDistOf E.terminal.metric (S.neck.boundaryPoint y) p)
+      (N : ℝ≥0∞)).toReal
+  have hdata (y z : Sphere 2) : edist (data y) (data z) ≤
+      riemannianEDistOf E.terminal.metric (S.neck.boundaryPoint y) (S.neck.boundaryPoint z) := by
+    let : RiemannianBundle (TangentSpace ThreeModel : E.incoming.terminalRegularOpen → Type _) :=
+      ⟨E.terminal.metric.toRiemannianMetric⟩
+    let : IsContinuousRiemannianBundle ThreeSpace
+        (TangentSpace ThreeModel : E.incoming.terminalRegularOpen → Type _) :=
+      ⟨E.terminal.metric.inner, E.terminal.metric.contMDiff.continuous, fun _ _ _ => rfl⟩
+    let terminalMetricSpace : PseudoEMetricSpace E.incoming.terminalRegularOpen :=
+      .ofRiemannianMetric ThreeModel E.incoming.terminalRegularOpen
+    have hdist (x z : E.incoming.terminalRegularOpen) :
+        @edist E.incoming.terminalRegularOpen terminalMetricSpace.toEDist x z =
+          riemannianEDistOf E.terminal.metric x z := rfl
+    have h := @EMetric.lipschitzWith_truncated_edist_level
+      E.incoming.terminalRegularOpen terminalMetricSpace p N
+      (S.neck.boundaryPoint y) (S.neck.boundaryPoint z)
+    simpa only [data, ENNReal.coe_one, one_mul, hdist] using h
+  let f₀ : ThreeSpace → ℝ := Function.extend capBoundaryCoordinate data (fun _ => 0)
+  have hf₀ : LipschitzOnWith S.boundaryExtensionConstant f₀ (range capBoundaryCoordinate) := by
+    rintro _ ⟨y, rfl⟩ _ ⟨z, rfl⟩
+    change edist (f₀ (capBoundaryCoordinate y)) (f₀ (capBoundaryCoordinate z)) ≤ _
+    dsimp only [f₀]
+    rw [capBoundaryCoordinate_injective.extend_apply data (fun _ => 0) y,
+      capBoundaryCoordinate_injective.extend_apply data (fun _ => 0) z]
+    apply ((hdata y z).trans (S.neck.edist_boundaryPoint_le_chord y z)).trans_eq
+    rw [edist_dist, dist_eq_norm, capBoundaryCoordinate, capBoundaryCoordinate,
+      ← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos Neck.StandardCap.standardCapL_pos]
+    have hreal : Real.pi / Real.sqrt S.neck.scale * ‖(y : ThreeSpace) - z‖ =
+        (S.boundaryExtensionConstant : ℝ) * (Neck.StandardCap.standardCapL * ‖(y : ThreeSpace) - z‖) := by
+      change _ = (Real.pi / (Neck.StandardCap.standardCapL * Real.sqrt S.neck.scale)) *
+        (Neck.StandardCap.standardCapL * ‖(y : ThreeSpace) - z‖)
+      rw [mul_comm Neck.StandardCap.standardCapL (Real.sqrt S.neck.scale), ← div_div,
+        ← mul_assoc, div_mul_cancel₀ _ Neck.StandardCap.standardCapL_pos.ne']
+    exact (congrArg ENNReal.ofReal hreal).trans
+      ((ENNReal.ofReal_mul S.boundaryExtensionConstant.coe_nonneg).trans
+        (by rw [ENNReal.ofReal_coe_nnreal]))
+  obtain ⟨f, hf, heq⟩ := hf₀.extend_real
+  refine ⟨f, hf, ?_⟩
+  intro y
+  exact (heq (mem_range_self y)).symm.trans
+    (capBoundaryCoordinate_injective.extend_apply data (fun _ => 0) y)
+
+theorem exists_cap_distance_extension
+    (hOld : E.old = E.transition.trace.retainedCore)
+    (p : E.incoming.terminalRegularOpen) (N : ℝ≥0) :
+    ∃ (f : ThreeSpace → ℝ) (F : Q.Carrier → ℝ),
+      LipschitzWith S.boundaryExtensionConstant f ∧
+      (∀ x : standardCapClosedCore, F (S.inclusion (S.witness.capChart x)) = f x.val) ∧
+      ∀ y : Sphere 2, F (E.oldOutput (S.boundaryOldPoint hOld y)) =
+        (min (riemannianEDistOf E.terminal.metric
+          (E.oldTerminal (S.boundaryOldPoint hOld y)) p) (N : ℝ≥0∞)).toReal := by
+  obtain ⟨f, hf, hboundary⟩ := S.exists_boundary_distance_extension p N
+  let j : standardCapClosedCore → Q.Carrier := fun x => S.inclusion (S.witness.capChart x)
+  let : ChartedSpace (EuclideanHalfSpace 3) standardCapClosedCore := S.witness.modelCoreCharts
+  let : IsManifold (𝓡∂ 3) ∞ standardCapClosedCore := S.witness.modelCoreSmooth
+  have hj : Injective j := S.inclusion_smooth.isEmbedding.injective.comp
+    S.witness.capChart_smooth.isEmbedding.injective
+  let F : Q.Carrier → ℝ := Function.extend j (fun x => f x.val) (fun _ => 0)
+  have hF (x : standardCapClosedCore) : F (j x) = f x.val :=
+    hj.extend_apply (fun x => f x.val) (fun _ => 0) x
+  refine ⟨f, F, hf, hF, ?_⟩
+  intro y
+  rw [S.oldOutput_boundaryOldPoint hOld, S.oldTerminal_boundaryOldPoint hOld]
+  exact (hF (capBoundaryCorePoint y)).trans (hboundary y)
+
+end MetricCutCapEvent.PresentedStaticCap
+
+namespace GeometricCutoffRecord
+
+universe u
+
+theorem exists_cap_boundary_distance_extension
+    {H : ObservedHistory.{u}} {i : Fin H.eventCount} {parameters : CutoffParameters}
+    (R : GeometricCutoffRecord H i parameters) (b : (H.event i).RetainedBoundaryIndex)
+    (p : (H.event i).incoming.terminalRegularOpen) (N : ℝ≥0) :
+    let S := R.static b
+    ∃ (f : ThreeSpace → ℝ) (F : (H.stage i.succ).Carrier → ℝ),
+      LipschitzWith S.boundaryExtensionConstant f ∧
+      (∀ x : standardCapClosedCore, F (S.inclusion (S.witness.capChart x)) = f x.val) ∧
+      ∀ y : Sphere 2, F ((H.event i).oldOutput (S.boundaryOldPoint R.old_eq_retained y)) =
+        (min (riemannianEDistOf (H.event i).terminal.metric
+          ((H.event i).oldTerminal (S.boundaryOldPoint R.old_eq_retained y)) p)
+          (N : ℝ≥0∞)).toReal :=
+  (R.static b).exists_cap_distance_extension R.old_eq_retained p N
+
+end GeometricCutoffRecord
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+end
+end
+
+section
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Bundle Manifold Function
+open DifferentialGeometry DifferentialGeometry.Geometry
+open scoped Manifold ContDiff NNReal ENNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+namespace NormalizedNeck
+
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+  [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
+  {g : SmoothRiemannianMetric ThreeModel M} {δ : ℝ} {k : ℕ}
+  (N : NormalizedNeck g δ k)
+
+def truncatedAnnulusDistance (p : M) (R : ℝ≥0) (x : ThreeSpace) : ℝ :=
+  (min (riemannianEDistOf g (N.annulusPoint x) p) (R : ℝ≥0∞)).toReal
+
+theorem truncatedAnnulusDistance_lipschitzOn (p : M) (R : ℝ≥0)
+    {x₀ : ThreeSpace} (hx₀ : ‖x₀‖ = Neck.StandardCap.standardCapL) :
+    LipschitzOnWith N.annulusDerivativeConstant (N.truncatedAnnulusDistance p R)
+      (Metric.ball x₀ Neck.capSeamWidth) := by
+  intro x hx y hy
+  have : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace ThreeSpace M
+  let : RiemannianBundle (TangentSpace ThreeModel : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeModel : M → Type _) :=
+    ⟨g.inner, g.contMDiff.continuous, fun _ _ _ => rfl⟩
+  let : PseudoEMetricSpace M := .ofRiemannianMetric ThreeModel M
+  have h := EMetric.lipschitzWith_truncated_edist_level p R (N.annulusPoint x) (N.annulusPoint y)
+  apply (show edist (N.truncatedAnnulusDistance p R x)
+    (N.truncatedAnnulusDistance p R y) ≤
+      riemannianEDistOf g (N.annulusPoint x) (N.annulusPoint y) by
+        simp only [ENNReal.coe_one, one_mul] at h
+        exact h).trans
+  exact N.annulusPoint_edist_le hx₀ hx hy
+
+end NormalizedNeck
+
+namespace MetricCutCapEvent.PresentedStaticCap
+
+universe u
+variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+  {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+  (S : E.PresentedStaticCap fixed D m η b)
+
+private local instance terminalSigmaCompact : SigmaCompactSpace E.incoming.terminalRegularOpen :=
+  isSigmaCompact_iff_sigmaCompactSpace.mp
+    (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
+      E.incoming.terminalRegularOpen.isOpen)
+
+def collarOldPoint (hOld : E.old = E.transition.trace.retainedCore)
+    (x : neckRetainedCollar S.delta) : E.old :=
+  ⟨(S.retainedPoint x).val, hOld.symm ▸ (S.retainedPoint x).property⟩
+
+theorem oldTerminal_collarOldPoint (hOld : E.old = E.transition.trace.retainedCore)
+    (x : neckRetainedCollar S.delta) (hx : x.val ∈ neckBuffer S.delta) :
+    E.oldTerminal (S.collarOldPoint hOld x) = S.neck.chart ⟨x.val, hx⟩ := by
+  apply Subtype.ext
+  rw [E.oldTerminal_eq]
+  exact S.retained_point_eq x hx
+
+theorem oldOutput_collarOldPoint (hOld : E.old = E.transition.trace.retainedCore)
+    (x : neckRetainedCollar S.delta) :
+    E.oldOutput (S.collarOldPoint hOld x) = S.inclusion (S.witness.retained x) :=
+  Sum.inl.inj ((E.oldOutput_eq (S.collarOldPoint hOld x)).symm.trans (S.retained_eq x))
+
+theorem window_collarOldPoint (hOld : E.old = E.transition.trace.retainedCore)
+    (hcoord : S.witness.HasRadialCoordinates) (x : neckRetainedCollar S.delta)
+    (hx : (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D) :
+    S.inclusion (S.witness.window
+      ⟨(Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+        E.oldOutput (S.collarOldPoint hOld x) := by
+  rw [hcoord.2 x hx, S.oldOutput_collarOldPoint hOld x]
+
+theorem exists_local_scalar_glue (p : E.incoming.terminalRegularOpen) (R : ℝ≥0) :
+    ∃ (f φ : ThreeSpace → ℝ),
+      LipschitzWith S.boundaryExtensionConstant f ∧
+      (∀ x ∈ standardCapClosedCore, φ x = f x) ∧
+      (∀ x, Neck.StandardCap.standardCapL ≤ ‖x‖ → φ x = S.neck.truncatedAnnulusDistance p R x) ∧
+      ∀ x₀ : ThreeSpace, ‖x₀‖ = Neck.StandardCap.standardCapL →
+        LipschitzOnWith (S.boundaryExtensionConstant + S.neck.annulusDerivativeConstant)
+          φ (Metric.ball x₀ Neck.capSeamWidth) := by
+  classical
+  obtain ⟨f, hf, hboundary⟩ := S.exists_boundary_distance_extension p R
+  let exterior := S.neck.truncatedAnnulusDistance p R
+  have hseam : EqOn f exterior (Metric.sphere (0 : ThreeSpace) Neck.StandardCap.standardCapL) := by
+    intro x hx
+    have hnorm : ‖x‖ = Neck.StandardCap.standardCapL := by
+      simpa only [Metric.mem_sphere, dist_zero_right] using hx
+    have hL : 0 < Neck.StandardCap.standardCapL := by
+      rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
+      exact StandardCap.transitionEnd_pos
+    let y : Sphere 2 := (Neck.capRadialCoordinates x).1
+    have hcoord : capBoundaryCoordinate y = x := by
+      change Neck.StandardCap.standardCapL • (DifferentialGeometry.Topology.Manifold.sphereDirection
+        (Classical.choice (inferInstance : Nonempty (Sphere 2))) x : ThreeSpace) = x
+      rw [← hnorm]
+      exact DifferentialGeometry.Topology.Manifold.norm_smul_sphereDirection _
+        (norm_pos_iff.mp (hnorm.symm ▸ hL))
+    rw [← hcoord, hboundary]
+    dsimp only [exterior, NormalizedNeck.truncatedAnnulusDistance, capBoundaryCoordinate]
+    rw [S.neck.annulusPoint_boundary]
+  let φ := (Metric.closedBall (0 : ThreeSpace) Neck.StandardCap.standardCapL).piecewise f exterior
+  refine ⟨f, φ, hf, ?_, ?_, ?_⟩
+  · intro x hx
+    exact Set.piecewise_eq_of_mem _ _ _ hx
+  · intro x hx
+    by_cases hmem : x ∈ Metric.closedBall (0 : ThreeSpace) Neck.StandardCap.standardCapL
+    · have heq : ‖x‖ = Neck.StandardCap.standardCapL := le_antisymm
+        (by simpa only [Metric.mem_closedBall, dist_zero_right] using hmem) hx
+      exact (Set.piecewise_eq_of_mem _ _ _ hmem).trans
+        (hseam (by simpa only [Metric.mem_sphere, dist_zero_right] using heq))
+    · exact Set.piecewise_eq_of_notMem _ _ _ hmem
+  · intro x₀ hx₀
+    apply DifferentialGeometry.Analysis.lipschitzOnWith_piecewise_closedBall_of_eqOn_sphere
+      (convex_ball x₀ Neck.capSeamWidth)
+    · exact hf.lipschitzOnWith
+    · exact (S.neck.truncatedAnnulusDistance_lipschitzOn p R hx₀).mono inter_subset_left
+    · exact hseam.mono inter_subset_right
+
+theorem exists_local_scalar_glue_on_cap
+    (hOld : E.old = E.transition.trace.retainedCore)
+    (hcoord : S.witness.HasRadialCoordinates)
+    (p : E.incoming.terminalRegularOpen) (R : ℝ≥0) :
+    ∃ (f φ : ThreeSpace → ℝ),
+      LipschitzWith S.boundaryExtensionConstant f ∧
+      (∀ (x : ThreeSpace) (hx : x ∈ standardCapWindow D) (hc : x ∈ standardCapClosedCore),
+        S.inclusion (S.witness.window ⟨x, hx⟩) =
+          S.inclusion (S.witness.capChart ⟨x, hc⟩) ∧ φ x = f x) ∧
+      (∀ (x : neckRetainedCollar S.delta)
+        (hx : (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
+        (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
+        S.inclusion (S.witness.window
+          ⟨(Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+            E.oldOutput (S.collarOldPoint hOld x) ∧
+        φ ((Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
+          (min (riemannianEDistOf E.terminal.metric
+            (E.oldTerminal (S.collarOldPoint hOld x)) p) (R : ℝ≥0∞)).toReal) ∧
+      ∀ x₀ : ThreeSpace, ‖x₀‖ = Neck.StandardCap.standardCapL →
+        LipschitzOnWith (S.boundaryExtensionConstant + S.neck.annulusDerivativeConstant)
+          φ (Metric.ball x₀ Neck.capSeamWidth) := by
+  obtain ⟨f, φ, hf, hinside, houtside, hlocal⟩ := S.exists_local_scalar_glue p R
+  refine ⟨f, φ, hf, ?_, ?_, hlocal⟩
+  · intro x hx hc
+    exact ⟨congrArg S.inclusion (hcoord.1 x hx hc), hinside x hc⟩
+  · intro x hx hnear
+    refine ⟨S.window_collarOldPoint hOld hcoord x hx, ?_⟩
+    have hL : 0 < Neck.StandardCap.standardCapL := by
+      rw [Neck.StandardCap.standardCapL_eq_transitionEnd]
+      exact StandardCap.transitionEnd_pos
+    have hr : 0 < Neck.StandardCap.standardCapL + x.val.2 := add_pos_of_pos_of_nonneg hL x.property.1
+    have hnorm : ‖(Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)‖ =
+        Neck.StandardCap.standardCapL + x.val.2 := by
+      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hr, norm_eq_of_mem_sphere, mul_one]
+    have hbuffer : x.val ∈ neckBuffer S.delta := by
+      have hp := inv_pos.mpr S.neck.delta_pos
+      constructor <;> linarith [x.property.1, x.property.2]
+    rw [houtside _ (by rw [hnorm]; linarith [x.property.1])]
+    dsimp only [NormalizedNeck.truncatedAnnulusDistance]
+    rw [S.neck.annulusPoint_retained x hnear hbuffer,
+      S.oldTerminal_collarOldPoint hOld x hbuffer]
+
+end MetricCutCapEvent.PresentedStaticCap
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+end
+end
+
+section
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Bundle Filter Manifold Function
+open DifferentialGeometry DifferentialGeometry.Geometry
+open DifferentialGeometry.Topology.Manifold
+open scoped Manifold ContDiff Topology ENNReal NNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+private theorem inverse_norm_sq_le {Q : OrientedThreeStage.{u}}
+    (g : Q.Metric) (F : PartialDiffeomorph ThreeModel ThreeModel ThreeSpace Q.Carrier
+      (∞ : WithTop ℕ∞)) (L : ℝ)
+    (hlower : ∀ x ∈ F.source, ∀ v : ThreeSpace,
+      ‖v‖ ^ 2 ≤ L ^ 2 * g.inner (F x)
+        (mfderiv ThreeModel ThreeModel (F : ThreeSpace → Q.Carrier) x v)
+        (mfderiv ThreeModel ThreeModel (F : ThreeSpace → Q.Carrier) x v))
+    (y : Q.Carrier) (hy : y ∈ F.target) (v : TangentSpace ThreeModel y) :
+    ‖mfderiv ThreeModel ThreeModel (F.symm : Q.Carrier → ThreeSpace) y v‖ ^ 2 ≤
+      L ^ 2 * g.inner y v v := by
+  have hF := F.mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0) (F.map_target' hy)
+  have hInv := F.symm.mdifferentiableAt (by simp : (∞ : WithTop ℕ∞) ≠ 0) hy
+  have heq : (F : ThreeSpace → Q.Carrier) ∘ (F.symm : Q.Carrier → ThreeSpace) =ᶠ[𝓝 y] id :=
+    Filter.Eventually.mono (F.open_target.mem_nhds hy) fun _ hz => F.right_inv' hz
+  have hder : mfderiv ThreeModel ThreeModel (F : ThreeSpace → Q.Carrier) (F.symm y)
+      (mfderiv ThreeModel ThreeModel (F.symm : Q.Carrier → ThreeSpace) y v) = v := by
+    have hcomp := mfderiv_comp_apply y hF hInv v
+    have hmaps := heq.mfderiv_eq (I := ThreeModel) (I' := ThreeModel)
+    have hid := DFunLike.congr_fun hmaps v
+    rw [mfderiv_id] at hid
+    exact hcomp.symm.trans hid
+  have hb := hlower (F.symm y) (F.map_target' hy)
+    (mfderiv ThreeModel ThreeModel (F.symm : Q.Carrier → ThreeSpace) y v)
+  have hright : (F : ThreeSpace → Q.Carrier) (F.symm y) = y := F.right_inv' hy
+  rw [hder, hright] at hb
+  rw [norm_tangentSpace_vectorSpace]
+  exact hb
+
+private theorem edistOf_euclidean_eq (x y : ThreeSpace) :
+    riemannianEDistOf (I := ThreeModel) (DifferentialGeometry.euclideanMetric (E := ThreeSpace)) x y =
+      edist x y := by
+  exact (IsRiemannianManifold.out (I := ThreeModel) x y).symm
+
+theorem exists_uniform_local_window_inverse_on_closed_core :
+    ∃ Λ : ℝ, 1 ≤ Λ ∧
+      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+        {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+        (S : E.PresentedStaticCap fixed D m ε b),
+        S.hasCanonicalWindow → ε ≤ 1 / 2 → Neck.StandardCap.standardCapL + 1 ≤ D →
+        ∀ x₀ : standardCapWindow D, ‖x₀.val‖ ≤ Neck.StandardCap.standardCapL →
+        ∀ r : ℝ, 0 < r → r ≤ Neck.capSeamWidth →
+        ∃ (U : TopologicalSpace.Opens Q.Carrier) (χ : Q.Carrier → ThreeSpace),
+          S.window x₀ ∈ U ∧
+          (∀ y ∈ U, ∃ x : standardCapWindow D,
+            x.val = χ y ∧ S.window x = y ∧
+              x.val ∈ Metric.ball x₀.val r) ∧
+          (∀ x : standardCapWindow D, S.window x ∈ U → χ (S.window x) = x.val) ∧
+          ∀ y ∈ U, ∀ z ∈ U,
+            edist (χ y) (χ z) ≤ ENNReal.ofReal (Λ * Real.sqrt S.neck.scale) *
+              riemannianEDistOf E.outputMetric y z := by
+  obtain ⟨Λ, hΛ, hmetric⟩ := exists_uniform_presented_window_ellipticity.{u} (Neck.StandardCap.standardCapL + 1 / 2)
+  refine ⟨Λ, hΛ, ?_⟩
+  intro P Q a s E fixed D ε m b S hcanonical hε hD x₀ hx₀ r hr hrwidth
+  classical
+  have hΛpos : 0 < Λ := zero_lt_one.trans_le hΛ
+  let V : Set ThreeSpace := Metric.ball x₀.val r
+  have hx₀V : x₀.val ∈ V := Metric.mem_ball_self hr
+  have hVwindow : V ⊆ (standardCapWindow D : Set ThreeSpace) := by
+    intro x hx
+    have hxnorm : ‖x‖ < Neck.StandardCap.standardCapL + Neck.capSeamWidth := by
+      have hd := Metric.mem_ball.mp hx
+      have hn := norm_le_norm_add_norm_sub' x x₀.val
+      rw [← dist_eq_norm] at hn
+      linarith
+    change ‖x‖ < D + 1
+    have ha := Neck.capSeamWidth_le_one
+    linarith
+  have hVR : ∀ x ∈ V, ‖x‖ ≤ Neck.StandardCap.standardCapL + 1 / 2 := by
+    intro x hx
+    have hd := Metric.mem_ball.mp hx
+    have hn := norm_le_norm_add_norm_sub' x x₀.val
+    rw [← dist_eq_norm] at hn
+    have ha := Neck.capSeamWidth_le_one
+    linarith
+  let F₀ : ThreeSpace → Q.Carrier := Function.extend
+    (Subtype.val : standardCapWindow D → ThreeSpace) S.window (fun _ => S.window x₀)
+  have hF₀ (x : standardCapWindow D) : F₀ x.val = S.window x :=
+    Subtype.val_injective.extend_apply _ _ x
+  have hF₀restrict : (fun x : standardCapWindow D => F₀ x.val) = S.window := funext hF₀
+  have hF₀der (x : standardCapWindow D) :
+      mfderiv ThreeModel ThreeModel F₀ x.val =
+        mfderiv ThreeModel ThreeModel S.window x := by
+    have h := mfderiv_restrict_open (I := ThreeModel) (J := ThreeModel)
+      F₀ (standardCapWindow D) x
+    rw [hF₀restrict] at h
+    exact h.symm
+  have hF₀smooth : ContMDiffOn ThreeModel ThreeModel ∞ F₀ V := by
+    have h := contMDiffOn_extend_from_open (standardCapWindow D) S.window
+      (fun _ => S.window x₀) isOpen_univ S.window_smooth.contMDiff.contMDiffOn
+    apply h.mono
+    intro x hx
+    exact ⟨⟨x, hVwindow hx⟩, mem_univ _, rfl⟩
+  have hF₀inv : ∀ x ∈ V, (mfderiv ThreeModel ThreeModel F₀ x).IsInvertible := by
+    intro x hx
+    rw [hF₀der ⟨x, hVwindow hx⟩]
+    have hb := bijective_mfderiv_of_isImmersionAt ThreeModel ThreeModel S.window
+      ⟨x, hVwindow hx⟩ (S.window_smooth.isImmersion.isImmersionAt _) rfl
+    exact ⟨(LinearEquiv.ofBijective
+      (mfderiv ThreeModel ThreeModel S.window ⟨x, hVwindow hx⟩).toLinearMap hb
+      ).toContinuousLinearEquiv, by ext; rfl⟩
+  have hF₀local := hF₀smooth.isLocalDiffeomorphOn_of_isInvertible_mfderiv
+    Metric.isOpen_ball (by simp : (1 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)) hF₀inv
+  have hF₀inj : InjOn F₀ V := by
+    intro x hx y hy hxy
+    exact congrArg Subtype.val (S.window_smooth.isEmbedding.injective
+      ((hF₀ ⟨x, hVwindow hx⟩).symm.trans (hxy.trans (hF₀ ⟨y, hVwindow hy⟩))))
+  obtain ⟨F, hsource, _, hfun⟩ :=
+    hF₀local.exists_partialDiffeomorph_of_injOn Metric.isOpen_ball ⟨x₀.val, hx₀V⟩ hF₀inj
+  have hFfun : (F : ThreeSpace → Q.Carrier) = F₀ := hfun
+  have hx₀source : x₀.val ∈ F.source := hsource.symm ▸ hx₀V
+  have hFcenter : F x₀.val = S.window x₀ := by rw [hFfun]; exact hF₀ x₀
+  let L : ℝ := Λ * Real.sqrt S.neck.scale
+  have hL : 0 < L := mul_pos hΛpos (Real.sqrt_pos.mpr S.neck.scale_pos)
+  have hlower : ∀ x ∈ F.source, ∀ v : ThreeSpace,
+      ‖v‖ ^ 2 ≤ L ^ 2 * E.outputMetric.inner (F x)
+        (mfderiv ThreeModel ThreeModel (F : ThreeSpace → Q.Carrier) x v)
+        (mfderiv ThreeModel ThreeModel (F : ThreeSpace → Q.Carrier) x v) := by
+    intro x hx v
+    have hxV : x ∈ V := hsource ▸ hx
+    let xw : standardCapWindow D := ⟨x, hVwindow hxV⟩
+    have hb := (hmetric S hcanonical hε (by linarith) xw (hVR x hxV) v).1
+    have hgi := metric_inner_self_nonneg E.outputMetric (S.window xw)
+      (mfderiv ThreeModel ThreeModel S.window xw v)
+    have hscaled := mul_le_mul_of_nonneg_left hb hΛpos.le
+    rw [← mul_assoc, mul_inv_cancel₀ hΛpos.ne', one_mul] at hscaled
+    have hΛsq : Λ ≤ Λ ^ 2 := by nlinarith
+    have hlarger := mul_le_mul_of_nonneg_right hΛsq
+      (mul_nonneg S.neck.scale_pos.le hgi)
+    have hfinal : ‖v‖ ^ 2 ≤ L ^ 2 * E.outputMetric.inner (S.window xw)
+        (mfderiv ThreeModel ThreeModel S.window xw v)
+        (mfderiv ThreeModel ThreeModel S.window xw v) := by
+      dsimp only [L]
+      rw [mul_pow, Real.sq_sqrt S.neck.scale_pos.le]
+      rw [mul_assoc]
+      exact hscaled.trans hlarger
+    rw [hFfun, hF₀der xw, hF₀ xw]
+    exact hfinal
+  obtain ⟨ρ, hρ, hball⟩ := exists_riemannianBallOf_subset_of_mem_nhds E.outputMetric
+    (F x₀.val) (F.open_target.mem_nhds (F.map_source' hx₀source))
+  have hclosed : riemannianClosedBallOf E.outputMetric (F x₀.val) (ρ / 2) ⊆ F.target := by
+    intro y hy
+    apply hball
+    exact hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hρ).mpr (by linarith))
+  have hupper : ∀ y ∈ riemannianClosedBallOf E.outputMetric (F x₀.val) (ρ / 2),
+      ∀ v : TangentSpace ThreeModel y,
+      (DifferentialGeometry.euclideanMetric (E := ThreeSpace)).inner (F.symm y)
+        (mfderiv ThreeModel ThreeModel (F.symm : Q.Carrier → ThreeSpace) y v)
+        (mfderiv ThreeModel ThreeModel (F.symm : Q.Carrier → ThreeSpace) y v) ≤
+          L ^ 2 * E.outputMetric.inner y v v := by
+    intro y hy v
+    simpa only [DifferentialGeometry.euclideanMetric_inner, real_inner_self_eq_norm_sq] using
+      inverse_norm_sq_le E.outputMetric F L hlower y (hclosed hy) v
+  let Uset := riemannianBallOf E.outputMetric (F x₀.val) (ρ / 8)
+  have hUopen : IsOpen Uset := by
+    let : RiemannianBundle (TangentSpace ThreeModel : Q.Carrier → Type _) :=
+      ⟨E.outputMetric.toRiemannianMetric⟩
+    let : IsContinuousRiemannianBundle ThreeSpace (TangentSpace ThreeModel : Q.Carrier → Type _) :=
+      ⟨E.outputMetric.inner, E.outputMetric.contMDiff.continuous, fun _ _ _ => rfl⟩
+    let : PseudoEMetricSpace Q.Carrier := .ofRiemannianMetric ThreeModel Q.Carrier
+    change IsOpen {y : Q.Carrier | edist (F x₀.val) y < ENNReal.ofReal (ρ / 8)}
+    exact isOpen_lt (continuous_const.edist continuous_id) continuous_const
+  let U : TopologicalSpace.Opens Q.Carrier := ⟨Uset, hUopen⟩
+  have hUclosed : (U : Set Q.Carrier) ⊆
+      riemannianClosedBallOf E.outputMetric (F x₀.val) (ρ / 8) :=
+    fun y hy =>
+      (show riemannianEDistOf E.outputMetric (F x₀.val) y < ENNReal.ofReal (ρ / 8) from hy).le
+  have hUtarget : (U : Set Q.Carrier) ⊆ F.target := by
+    intro y hy
+    exact hclosed ((hUclosed hy).trans (ENNReal.ofReal_le_ofReal (by linarith)))
+  have hrepr (y : Q.Carrier) (hy : y ∈ U) : ∃ x : standardCapWindow D,
+      x.val = F.symm y ∧ S.window x = y ∧ x.val ∈ Metric.ball x₀.val r := by
+    have hxV : F.symm y ∈ V := hsource ▸ F.map_target' (hUtarget hy)
+    refine ⟨⟨F.symm y, hVwindow hxV⟩, rfl, ?_, hxV⟩
+    rw [← hF₀ ⟨F.symm y, hVwindow hxV⟩, ← hFfun]
+    exact F.right_inv' (hUtarget hy)
+  refine ⟨U, F.symm, ?_, hrepr, ?_, ?_⟩
+  · change riemannianEDistOf E.outputMetric (F x₀.val) (S.window x₀) < ENNReal.ofReal (ρ / 8)
+    rw [hFcenter, riemannianEDistOf_self]
+    exact ENNReal.ofReal_pos.mpr (by linarith)
+  · intro x hx
+    obtain ⟨z, hz, hzw, _⟩ := hrepr (S.window x) hx
+    exact hz.symm.trans (congrArg Subtype.val (S.window_smooth.isEmbedding.injective hzw))
+  · intro y hy z hz
+    have h := Metric.Comparison.edistOf_map_le_of_metric_upper_on_buffered_ball
+      E.outputMetric (DifferentialGeometry.euclideanMetric (E := ThreeSpace)) F.symm
+      (F x₀.val) y z (by linarith : 0 ≤ ρ / 8) (by linarith : 3 * (ρ / 8) < ρ / 2)
+      hL hclosed hupper (hUclosed hy) (hUclosed hz)
+    rw [edistOf_euclidean_eq] at h
+    exact h
+
+theorem exists_uniform_local_window_inverse :
+    ∃ Λ : ℝ, 1 ≤ Λ ∧
+      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+        {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+        (S : E.PresentedStaticCap fixed D m ε b),
+        S.hasCanonicalWindow → ε ≤ 1 / 2 → Neck.StandardCap.standardCapL + 1 ≤ D →
+        ∀ x₀ : standardCapWindow D, ‖x₀.val‖ = Neck.StandardCap.standardCapL →
+        ∃ (U : TopologicalSpace.Opens Q.Carrier) (χ : Q.Carrier → ThreeSpace),
+          S.window x₀ ∈ U ∧
+          (∀ y ∈ U, ∃ x : standardCapWindow D,
+            x.val = χ y ∧ S.window x = y ∧
+              x.val ∈ Metric.ball x₀.val Neck.capSeamWidth) ∧
+          (∀ x : standardCapWindow D, S.window x ∈ U → χ (S.window x) = x.val) ∧
+          ∀ y ∈ U, ∀ z ∈ U,
+            edist (χ y) (χ z) ≤ ENNReal.ofReal (Λ * Real.sqrt S.neck.scale) *
+              riemannianEDistOf E.outputMetric y z := by
+  obtain ⟨Λ, hΛ, hinverse⟩ := exists_uniform_local_window_inverse_on_closed_core.{u}
+  refine ⟨Λ, hΛ, ?_⟩
+  intro P Q a s E fixed D ε m b S hcanonical hε hD x₀ hx₀
+  exact hinverse S hcanonical hε hD x₀ hx₀.le
+    Neck.capSeamWidth Neck.capSeamWidth_pos le_rfl
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+end
+end
+
+section
+
+set_option autoImplicit false
+noncomputable section
+
+open Set Bundle Manifold Function
+open DifferentialGeometry DifferentialGeometry.Geometry
+open scoped Manifold ContDiff NNReal ENNReal
+
+namespace DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+def capPhysicalScalarConstant (Λ : ℝ) : ℝ≥0 :=
+  ⟨max 1 (Λ * (Real.pi / Neck.StandardCap.standardCapL +
+    Real.sqrt 2 * capRadialDerivativeConstant)),
+    zero_le_one.trans (le_max_left _ _)⟩
+
+private theorem scalar_inverse_constant_cancel
+    {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+    {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+    (S : E.PresentedStaticCap fixed D m η b) (Λ : ℝ) :
+    ((S.boundaryExtensionConstant + S.neck.annulusDerivativeConstant : ℝ≥0) : ℝ) *
+      (Λ * Real.sqrt S.neck.scale) =
+        Λ * (Real.pi / Neck.StandardCap.standardCapL + Real.sqrt 2 * capRadialDerivativeConstant) := by
+  change (Real.pi / (Neck.StandardCap.standardCapL * Real.sqrt S.neck.scale) +
+    Real.sqrt 2 * capRadialDerivativeConstant / Real.sqrt S.neck.scale) *
+      (Λ * Real.sqrt S.neck.scale) = _
+  calc
+    _ = ((Real.pi / Neck.StandardCap.standardCapL + Real.sqrt 2 * capRadialDerivativeConstant) /
+        Real.sqrt S.neck.scale) * (Λ * Real.sqrt S.neck.scale) := by
+      rw [add_div, div_div]
+    _ = Λ * (((Real.pi / Neck.StandardCap.standardCapL + Real.sqrt 2 * capRadialDerivativeConstant) /
+        Real.sqrt S.neck.scale) * Real.sqrt S.neck.scale) := mul_left_comm _ _ _
+    _ = _ := by rw [div_mul_cancel₀ _ (Real.sqrt_pos.mpr S.neck.scale_pos).ne']
+
+theorem exists_uniform_local_physical_scalar_glue_on_closed_core :
+    ∃ C : ℝ≥0, 1 ≤ C ∧
+      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+        {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+        (S : E.PresentedStaticCap fixed D m η b)
+        (hOld : E.old = E.transition.trace.retainedCore),
+        S.witness.HasRadialCoordinates → S.hasCanonicalWindow → η ≤ 1 / 2 →
+        Neck.StandardCap.standardCapL + 1 ≤ D → ∀ (p : E.incoming.terminalRegularOpen) (R : ℝ≥0),
+        ∃ (f φ : ThreeSpace → ℝ),
+          LipschitzWith S.boundaryExtensionConstant f ∧
+          (∀ (x : ThreeSpace) (hx : x ∈ standardCapWindow D) (hc : x ∈ standardCapClosedCore),
+            S.inclusion (S.witness.window ⟨x, hx⟩) =
+              S.inclusion (S.witness.capChart ⟨x, hc⟩) ∧ φ x = f x) ∧
+          (∀ (x : neckRetainedCollar S.delta)
+            (hx : (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
+            (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
+            S.inclusion (S.witness.window
+              ⟨(Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+                E.oldOutput (S.collarOldPoint hOld x) ∧
+            φ ((Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
+              (min (riemannianEDistOf E.terminal.metric
+                (E.oldTerminal (S.collarOldPoint hOld x)) p) (R : ℝ≥0∞)).toReal) ∧
+          ∀ x₀ : standardCapWindow D, ‖x₀.val‖ ≤ Neck.StandardCap.standardCapL →
+            ∃ (U : TopologicalSpace.Opens Q.Carrier) (Ψ : Q.Carrier → ℝ),
+              S.window x₀ ∈ U ∧
+              (∀ y ∈ U, ∀ z ∈ U,
+                edist (Ψ y) (Ψ z) ≤ (C : ℝ≥0∞) * riemannianEDistOf E.outputMetric y z) ∧
+              (∀ x : standardCapWindow D, S.window x ∈ U → Ψ (S.window x) = φ x.val) ∧
+              (U : Set Q.Carrier) ⊆
+                S.window '' {x : standardCapWindow D | x.val ∈ Metric.ball x₀.val Neck.capSeamWidth} := by
+  obtain ⟨Λ, _, hinverse⟩ := exists_uniform_local_window_inverse_on_closed_core.{u}
+  refine ⟨capPhysicalScalarConstant Λ, ?_, ?_⟩
+  · change (1 : ℝ) ≤ max 1 (Λ * (Real.pi / Neck.StandardCap.standardCapL +
+      Real.sqrt 2 * capRadialDerivativeConstant))
+    exact le_max_left _ _
+  intro P Q a s E fixed D η m b S hOld hcoord hcanonical hη hD p R
+  obtain ⟨f, φ, hf, hinside, hretained, hlocal⟩ :=
+    S.exists_local_scalar_glue_on_cap hOld hcoord p R
+  let K : ℝ≥0 := S.boundaryExtensionConstant + S.neck.annulusDerivativeConstant
+  refine ⟨f, φ, hf, hinside, hretained, ?_⟩
+  intro x₀ hx₀
+  have hbuffer : ∃ r : ℝ, 0 < r ∧ r ≤ Neck.capSeamWidth ∧
+      LipschitzOnWith K φ (Metric.ball x₀.val r) := by
+    rcases lt_or_eq_of_le hx₀ with hstrict | hseam
+    · let r : ℝ := min Neck.capSeamWidth ((Neck.StandardCap.standardCapL - ‖x₀.val‖) / 2)
+      have hr : 0 < r := lt_min Neck.capSeamWidth_pos (by linarith)
+      have hrwidth : r ≤ Neck.capSeamWidth := min_le_left _ _
+      have hrgap : r ≤ (Neck.StandardCap.standardCapL - ‖x₀.val‖) / 2 := min_le_right _ _
+      have hφ (x : ThreeSpace) (hx : x ∈ Metric.ball x₀.val r) : φ x = f x := by
+        have hd := Metric.mem_ball.mp hx
+        have hn := norm_le_norm_add_norm_sub' x x₀.val
+        rw [← dist_eq_norm] at hn
+        have hxnorm : ‖x‖ ≤ Neck.StandardCap.standardCapL := by linarith
+        have hxwindow : x ∈ standardCapWindow D := by
+          change ‖x‖ < D + 1
+          linarith
+        have hxcore : x ∈ standardCapClosedCore := by
+          simpa only [standardCapClosedCore, Metric.mem_closedBall, dist_zero_right] using hxnorm
+        exact (hinside x hxwindow hxcore).2
+      refine ⟨r, hr, hrwidth, ?_⟩
+      intro x hx y hy
+      rw [hφ x hx, hφ y hy]
+      have hK : S.boundaryExtensionConstant ≤ K := le_add_of_nonneg_right zero_le
+      exact (hf x y).trans (mul_le_mul' (ENNReal.coe_le_coe.mpr hK) le_rfl)
+    · exact ⟨Neck.capSeamWidth, Neck.capSeamWidth_pos, le_rfl, hlocal x₀.val hseam⟩
+  obtain ⟨r, hr, hrwidth, hφ⟩ := hbuffer
+  obtain ⟨U, χ, hcenter, hrepr, hpullback, hχ⟩ :=
+    hinverse S hcanonical hη hD x₀ hx₀ r hr hrwidth
+  have hfactor : (K : ℝ≥0∞) * ENNReal.ofReal (Λ * Real.sqrt S.neck.scale) ≤
+      (capPhysicalScalarConstant Λ : ℝ≥0∞) := by
+    rw [← ENNReal.ofReal_coe_nnreal (p := K), ← ENNReal.ofReal_mul K.coe_nonneg,
+      scalar_inverse_constant_cancel S Λ]
+    exact ENNReal.ofReal_le_coe.mpr (le_max_right _ _)
+  have hcoords (y : Q.Carrier) (hy : y ∈ U) : χ y ∈ Metric.ball x₀.val r := by
+    obtain ⟨x, hx, _, hball⟩ := hrepr y hy
+    exact hx ▸ hball
+  refine ⟨U, φ ∘ χ, hcenter, ?_, ?_, ?_⟩
+  · intro y hy z hz
+    calc
+      edist ((φ ∘ χ) y) ((φ ∘ χ) z) ≤ (K : ℝ≥0∞) * edist (χ y) (χ z) :=
+        hφ (hcoords y hy) (hcoords z hz)
+      _ ≤ (K : ℝ≥0∞) * (ENNReal.ofReal (Λ * Real.sqrt S.neck.scale) *
+          riemannianEDistOf E.outputMetric y z) := mul_le_mul' le_rfl (hχ y hy z hz)
+      _ = ((K : ℝ≥0∞) * ENNReal.ofReal (Λ * Real.sqrt S.neck.scale)) *
+          riemannianEDistOf E.outputMetric y z := (mul_assoc _ _ _).symm
+      _ ≤ (capPhysicalScalarConstant Λ : ℝ≥0∞) *
+          riemannianEDistOf E.outputMetric y z := mul_le_mul' hfactor le_rfl
+  · intro x hx
+    exact congrArg φ (hpullback x hx)
+  · intro y hy
+    obtain ⟨x, _, hxy, hball⟩ := hrepr y hy
+    exact ⟨x, Metric.mem_ball.mpr ((Metric.mem_ball.mp hball).trans_le hrwidth), hxy⟩
+
+theorem exists_uniform_local_physical_scalar_glue :
+    ∃ C : ℝ≥0, 1 ≤ C ∧
+      ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s}
+        {fixed : StaticCapScaffold} {D η : ℝ} {m : ℕ} {b : E.RetainedBoundaryIndex}
+        (S : E.PresentedStaticCap fixed D m η b)
+        (hOld : E.old = E.transition.trace.retainedCore),
+        S.witness.HasRadialCoordinates → S.hasCanonicalWindow → η ≤ 1 / 2 →
+        Neck.StandardCap.standardCapL + 1 ≤ D → ∀ (p : E.incoming.terminalRegularOpen) (R : ℝ≥0),
+        ∃ (f φ : ThreeSpace → ℝ),
+          LipschitzWith S.boundaryExtensionConstant f ∧
+          (∀ (x : ThreeSpace) (hx : x ∈ standardCapWindow D) (hc : x ∈ standardCapClosedCore),
+            S.inclusion (S.witness.window ⟨x, hx⟩) =
+              S.inclusion (S.witness.capChart ⟨x, hc⟩) ∧ φ x = f x) ∧
+          (∀ (x : neckRetainedCollar S.delta)
+            (hx : (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ standardCapWindow D),
+            (Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace) ∈ capSeamOpen →
+            S.inclusion (S.witness.window
+              ⟨(Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace), hx⟩) =
+                E.oldOutput (S.collarOldPoint hOld x) ∧
+            φ ((Neck.StandardCap.standardCapL + x.val.2) • (x.val.1 : ThreeSpace)) =
+              (min (riemannianEDistOf E.terminal.metric
+                (E.oldTerminal (S.collarOldPoint hOld x)) p) (R : ℝ≥0∞)).toReal) ∧
+          ∀ x₀ : standardCapWindow D, ‖x₀.val‖ = Neck.StandardCap.standardCapL →
+            ∃ (U : TopologicalSpace.Opens Q.Carrier) (Ψ : Q.Carrier → ℝ),
+              S.window x₀ ∈ U ∧
+              (∀ y ∈ U, ∀ z ∈ U,
+                edist (Ψ y) (Ψ z) ≤ (C : ℝ≥0∞) * riemannianEDistOf E.outputMetric y z) ∧
+              (∀ x : standardCapWindow D, S.window x ∈ U → Ψ (S.window x) = φ x.val) ∧
+              (U : Set Q.Carrier) ⊆
+                S.window '' {x : standardCapWindow D | x.val ∈ Metric.ball x₀.val Neck.capSeamWidth} := by
+  obtain ⟨C, hC, hmake⟩ := exists_uniform_local_physical_scalar_glue_on_closed_core.{u}
+  refine ⟨C, hC, ?_⟩
+  intro P Q a s E fixed D η m b S hOld hcoord hcanonical hη hD p R
+  obtain ⟨f, φ, hf, hinside, hretained, hlocal⟩ :=
+    hmake S hOld hcoord hcanonical hη hD p R
+  exact ⟨f, φ, hf, hinside, hretained, fun x₀ hx₀ => hlocal x₀ hx₀.le⟩
+
+end DifferentialGeometry.RicciFlow.Surgery.Topology
+end
+end
 
 set_option autoImplicit false
 noncomputable section
