@@ -13592,7 +13592,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSliceMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularTracedRegionDepthReach
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularizedBadSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaleTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledConeFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledDerivativeBounds
@@ -13624,7 +13623,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RouteWLateSe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SampleChainParameters
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarAnchorSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardDoubling
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadRegime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupExclusionFromVanishingNeckRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupSequenceExclusionWithBirthConstants
