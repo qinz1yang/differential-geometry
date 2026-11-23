@@ -3,6 +3,8 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneCone
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Analysis.Complex.UnitCircle
+public import DifferentialGeometry.Geometry.Euclidean.PolarDistance
 
 @[expose] public section
 
@@ -15,23 +17,8 @@ open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem norm_ofReal_mul_exp (S θ : ℝ) (hS : 0 ≤ S) : ‖(S : ℂ) * exp ((θ : ℂ) * I)‖ = S := by
-  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_nonneg hS]
-
-theorem im_ofReal_mul_exp_nonneg {S θ : ℝ} (hS : 0 ≤ S) (h0 : 0 ≤ θ) (h1 : θ ≤ Real.pi) :
-    0 ≤ ((S : ℂ) * exp ((θ : ℂ) * I)).im := by
-  rw [im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
-  exact mul_nonneg hS (Real.sin_nonneg_of_nonneg_of_le_pi h0 h1)
-
-theorem normSq_polar_sub (R c θ : ℝ) :
-    ‖(R : ℂ) * exp ((θ : ℂ) * I) - c‖ ^ 2 = R ^ 2 - 2 * c * R * Real.cos θ + c ^ 2 := by
-  rw [Complex.sq_norm, normSq_apply]
-  simp only [sub_re, sub_im, re_ofReal_mul, im_ofReal_mul, Complex.exp_ofReal_mul_I_re,
-    Complex.exp_ofReal_mul_I_im, ofReal_re, ofReal_im, sub_zero]
-  have := Real.sin_sq_add_cos_sq θ
-  linear_combination R ^ 2 * this
-
+export Complex (im_ofReal_mul_exp_nonneg norm_ofReal_mul_exp)
+export DifferentialGeometry.Geometry.Euclidean (normSq_polar_sub)
 namespace ConeShape
 
 variable (σ : ConeShape)

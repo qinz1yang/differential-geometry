@@ -112,6 +112,15 @@ theorem unitOf_zpow_eq_exp_arg {w : ℂ} (hw : w ≠ 0) (n : ℤ) :
   rw [show Complex.unitOf w = Circle.exp (Complex.arg w) from Complex.unitOf_eq_exp_arg hw,
     Circle.exp_intCast_mul]
 
+theorem norm_ofReal_mul_exp (S θ : ℝ) (hS : 0 ≤ S) : ‖(S : ℂ) * exp ((θ : ℂ) * I)‖ = S := by
+  rw [norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_nonneg hS]
+
+theorem im_ofReal_mul_exp_nonneg {S θ : ℝ} (hS : 0 ≤ S) (h0 : 0 ≤ θ) (h1 : θ ≤ Real.pi) :
+    0 ≤ ((S : ℂ) * exp ((θ : ℂ) * I)).im := by
+  rw [im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+  exact mul_nonneg hS (Real.sin_nonneg_of_nonneg_of_le_pi h0 h1)
+
 end Complex
 
 namespace Circle

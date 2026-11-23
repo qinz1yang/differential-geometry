@@ -10457,6 +10457,7 @@ public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Geometry.Euclidean.PlaneRotation
+public import DifferentialGeometry.Geometry.Euclidean.PolarDistance
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Geometry.EuclideanDisk.CountablePunctures
 public import DifferentialGeometry.Geometry.EuclideanDisk.DiskMaps
