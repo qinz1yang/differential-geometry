@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.FreeDiskCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.PlanarDiskComplement
+public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 
 @[expose] public section
 
