@@ -13,7 +13,7 @@ open Set
 
 namespace DifferentialGeometry.Analysis.Order
 
-private theorem time_radius_slack {t u r q ρ θ : ℝ}
+theorem time_radius_slack {t u r q ρ θ : ℝ}
     (hρ : 0 < ρ) (hθ : 0 ≤ θ) (hθ1 : θ < 1)
     (hr : ρ ≤ r) (hq : 0 ≤ q) (ht : u ≤ t) (hqr : q ≤ θ * r) :
     u + q ^ 2 ≤ t + r ^ 2 - (1 - θ ^ 2) * ρ ^ 2 := by

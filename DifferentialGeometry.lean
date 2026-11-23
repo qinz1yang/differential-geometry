@@ -3242,7 +3242,6 @@ public import DifferentialGeometry.Analysis.Order.GeometricBands
 public import DifferentialGeometry.Analysis.Order.Interval
 public import DifferentialGeometry.Analysis.Order.Intervals
 public import DifferentialGeometry.Analysis.Order.MinimalBad
-public import DifferentialGeometry.Analysis.Order.MinimalBadSelection
 public import DifferentialGeometry.Analysis.Order.Monotone
 public import DifferentialGeometry.Analysis.Order.MonotoneBound
 public import DifferentialGeometry.Analysis.Order.SSup
