@@ -2287,7 +2287,6 @@ public import DifferentialGeometry.Analysis.Integration.EntropyMix
 public import DifferentialGeometry.Analysis.Integration.EntropyUniform
 public import DifferentialGeometry.Analysis.Integration.Fatou
 public import DifferentialGeometry.Analysis.Integration.FiniteCover
-public import DifferentialGeometry.Analysis.Integration.FiniteSum
 public import DifferentialGeometry.Analysis.Integration.Gaussian.DistanceCoercivity
 public import DifferentialGeometry.Analysis.Integration.Gaussian.Moment
 public import DifferentialGeometry.Analysis.Integration.Gaussian.PositiveDefinite
@@ -2368,7 +2367,6 @@ public import DifferentialGeometry.Analysis.Integration.IntervalIntegral.CauchyS
 public import DifferentialGeometry.Analysis.Integration.IntervalIntegral.Truncation
 public import DifferentialGeometry.Analysis.Integration.IntervalUnion
 public import DifferentialGeometry.Analysis.Integration.Jensen
-public import DifferentialGeometry.Analysis.Integration.L2
 public import DifferentialGeometry.Analysis.Integration.L2.Basic
 public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
 public import DifferentialGeometry.Analysis.Integration.L2.CovariantDerivative
@@ -4549,10 +4547,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDisch
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionIBPExpand
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.ChartBilinearDischarge.SubstitutionSmoothApprox
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CoefficientCutoffGradient
-public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CoefficientDifferenceQuotient
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
-public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmoothCTerm
-public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.ForcingTerm
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.Iteration
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.H2Regularity.SmoothWeakSolutionH2
