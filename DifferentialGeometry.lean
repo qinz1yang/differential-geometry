@@ -6157,6 +6157,7 @@ public import DifferentialGeometry.Geometry.Boundary.ChartAnnulus
 public import DifferentialGeometry.Geometry.Boundary.ChartCrossSection
 public import DifferentialGeometry.Geometry.Boundary.ChartTangent
 public import DifferentialGeometry.Geometry.Boundary.ClosedMemberModel
+public import DifferentialGeometry.Geometry.Boundary.ClosedMemberModel.Defs
 public import DifferentialGeometry.Geometry.Boundary.Collar
 public import DifferentialGeometry.Geometry.Boundary.Collar.Flow
 public import DifferentialGeometry.Geometry.Boundary.CollarCoordinates
