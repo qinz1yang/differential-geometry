@@ -11584,7 +11584,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BarrierFromW
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BaseTimePosition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthConstantChain
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthScaleBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlockCoreAbstract
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlockCoreSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BlowupCoreLocal
@@ -12580,7 +12579,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaS
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedWindowScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWeightedMin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWire
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWireConsts
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWireSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.LowActionRegularMinimizerBlock
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyDecoupledExclusion
