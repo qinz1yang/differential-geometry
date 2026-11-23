@@ -1395,7 +1395,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coeffic
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenExcess
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenReplacement
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LevelSet
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoordinates
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalDiffeomorphism
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
