@@ -15,14 +15,6 @@ namespace DifferentialGeometry.Geometry.Connection
 open _root_.Bundle
 open scoped Manifold ContDiff
 
-private theorem scaleEuclideanLine_bilinear_coercive (c : ℝ) (hc : 0 < c) :
-    IsCoercive (c • (innerSL ℝ : ℝ →L[ℝ] ℝ →L[ℝ] ℝ)) := by
-  refine ⟨c, hc, ?_⟩
-  intro v
-  change c * ‖v‖ * ‖v‖ ≤ c * inner ℝ v v
-  rw [real_inner_self_eq_norm_sq]
-  nlinarith
-
 theorem leviCivita_apply_const_scaleEuclidean (c : ℝ) (hc : 0 < c) (a : ℝ) :
     ∀ y u : ℝ,
       (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := 𝓘(ℝ, ℝ))
@@ -42,7 +34,7 @@ theorem leviCivita_apply_const_scaleEuclidean (c : ℝ) (hc : 0 < c) (a : ℝ) :
     have hcst : B = Function.const ℝ (B y) := rfl
     rw [hcst]
     exact differentiableAt_const _
-  have hco : IsCoercive (B y) := scaleEuclideanLine_bilinear_coercive c hc
+  have hco : IsCoercive (B y) := by refine ⟨c, hc, ?_⟩; intro v; change c * ‖v‖ * ‖v‖ ≤ c * inner ℝ v v; rw [real_inner_self_eq_norm_sq]; nlinarith
   have hkey := DifferentialGeometry.Geometry.Connection.const_cov_eq_koszul
     g B hB hBdiff hco u a
   have hfderiv : fderiv ℝ B y = 0 := by
