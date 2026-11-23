@@ -62,10 +62,6 @@ local instance ContinuousRealization.scalarTensorHsNormedSpace
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
     NormedSpace ℝ (TensorHs g 0 0 a) := inferInstance
 
-local instance ContinuousRealization.vectorTensorHsNormedSpace
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
-    NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
-
 local instance scalarTensorHsSeminormedAddCommGroup
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
     SeminormedAddCommGroup (TensorHs g 0 0 a) := inferInstance
@@ -77,18 +73,6 @@ local instance scalarTensorHsNormedAddCommGroup
 private local instance scalarTensorHsCompleteSpace
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
     CompleteSpace (TensorHs g 0 0 a) := inferInstance
-
-private local instance vectorTensorHsSeminormedAddCommGroup
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
-    SeminormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
-
-local instance vectorTensorHsNormedAddCommGroup
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
-    NormedAddCommGroup (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
-
-private local instance vectorTensorHsCompleteSpace
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
-    CompleteSpace (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
 
 private theorem continuousOn_scalarH1PiToContinuous_apply
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))

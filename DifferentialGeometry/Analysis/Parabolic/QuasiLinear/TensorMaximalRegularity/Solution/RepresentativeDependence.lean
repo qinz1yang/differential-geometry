@@ -25,9 +25,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 variable {g : SmoothRiemannianMetric I M} {r s : ℕ} {a T : ℝ}
 
-private local instance vectorTensorHsNormedSpace (q : ℝ) :
-    NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g r s q)) := inferInstance
-
 theorem norm_sub_le_of_continuousOn_duhamel_representatives
     (hT : 0 < T)
     (F G : timeL2 (HeatTraceLift.HsPi (ι := ι) (g := g) (r := r) (s := s) a) T)

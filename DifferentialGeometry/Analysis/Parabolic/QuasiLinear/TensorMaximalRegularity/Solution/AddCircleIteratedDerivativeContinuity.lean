@@ -380,11 +380,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open DifferentialGeometry.Analysis.Spectral
 
-local instance AddCircleIteratedDerivativeContinuity.vectorTensorHsNormedSpace
-    {ι : Type*} [Fintype ι]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (a : ℝ) :
-    NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 a)) := inferInstance
-
 private def stateInclusion {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (m : ℕ) :=
   ContinuousLinearMap.piLpMap 2 (fun _ : ι => tensorHsInclusion
@@ -1173,8 +1168,6 @@ end
 
 section
 
-attribute [local instance] AddCircleIteratedDerivativeContinuity.vectorTensorHsNormedSpace
-
 private theorem compLpL_piLp_tensorHsInclusion_trans
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -1316,8 +1309,6 @@ private theorem exists_tendsto_timeL2_intermediate_inclusion
 end
 
 section
-
-attribute [local instance] AddCircleIteratedDerivativeContinuity.vectorTensorHsNormedSpace
 
 private theorem exists_tendsto_normalized_duhamel_successor_states
     {ι X : Type*} [Fintype ι] {l : Filter X}

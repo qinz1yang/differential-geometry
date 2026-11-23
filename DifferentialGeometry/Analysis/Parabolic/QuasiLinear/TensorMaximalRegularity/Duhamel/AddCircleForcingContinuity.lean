@@ -22,10 +22,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private local instance vectorTensorHsNormedSpace {ι : Type*} [Fintype ι]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (s : ℝ) :
-    NormedSpace ℝ (PiLp 2 (fun _ : ι => TensorHs g 0 0 s)) := inferInstance
-
 theorem tendsto_timeL2_parabolic_forcing
     {P ι : Type*} [Fintype ι] {l : Filter P}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -181,8 +177,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.QuasiLinear
 open DifferentialGeometry.Analysis.Spectral
 open TensorHeatEquation TensorSpectral TimeSobolev MaximalRegularity
 open _root_.AddCircle
-
-attribute [local instance] _root_.AddCircle.vectorTensorHsNormedSpace
 
 private theorem exists_tendsto_forcing_lift_of_duhamel_equation
     {X ι : Type*} [Fintype ι] {l : Filter X}
