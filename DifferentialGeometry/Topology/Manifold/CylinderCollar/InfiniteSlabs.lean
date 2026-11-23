@@ -12,34 +12,33 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev InfiniteSlabs.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
 structure MatchedSlab
-    (P : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (InfiniteSlabs.S2 × ℝ) M ∞) where
-  map : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (InfiniteSlabs.S2 × ℝ) M ∞
+    (P : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞) where
+  map : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞
   source : univ ×ˢ Icc (0 : ℝ) 1 ⊆ map.source
   image : map '' (univ ×ˢ Icc (0 : ℝ) 1) = P '' (univ ×ˢ Icc (0 : ℝ) 1)
-  upperParam : InfiniteSlabs.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ InfiniteSlabs.S2
+  upperParam : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
   upper : ∀ z, map (z, 1) = P (upperParam z, 1)
 
 private theorem MatchedSlab.exists_next
-    {P Q : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (InfiniteSlabs.S2 × ℝ) M ∞}
-    (S : MatchedSlab P) (η : InfiniteSlabs.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ InfiniteSlabs.S2)
+    {P Q : PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞}
+    (S : MatchedSlab P) (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
     (hQ : univ ×ˢ Icc (0 : ℝ) 1 ⊆ Q.source)
     (hseam : ∀ z, Q (z, 0) = P (η z, 1))
     (hmeet : P '' (univ ×ˢ Icc (0 : ℝ) 1) ∩ Q '' (univ ×ˢ Icc (0 : ℝ) 1) =
       P '' (univ ×ˢ ({1} : Set ℝ))) :
     ∃ T : MatchedSlab Q,
-      ∃ V : Set (InfiniteSlabs.S2 × ℝ), IsOpen V ∧ univ ×ˢ ({0} : Set ℝ) ⊆ V ∧
+      ∃ V : Set ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ), IsOpen V ∧ univ ×ˢ ({0} : Set ℝ) ⊆ V ∧
         ∀ z ∈ V, T.map z = S.map (z.1, z.2 + 1) := by
   let μ := S.upperParam.trans η.symm
   let D := μ.prodCongr (Diffeomorph.refl 𝓘(ℝ) ℝ ∞)
   let Q' := D.toPartialDiffeomorph.trans Q
-  have hD (z : InfiniteSlabs.S2 × ℝ) : D z = (μ z.1, z.2) := rfl
+  have hD (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) : D z = (μ z.1, z.2) := rfl
   have hband : D '' (univ ×ˢ Icc (0 : ℝ) 1) = univ ×ˢ Icc (0 : ℝ) 1 := by
     ext z
     constructor
@@ -109,22 +108,22 @@ private theorem MatchedSlab.exists_next
     exact hh.trans (congrArg S.map (Prod.ext rfl (add_comm 1 z.2)))
 
 theorem exists_compatible_slab_parametrizations
-    (P : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (InfiniteSlabs.S2 × ℝ) M ∞)
-    (η : ℕ → InfiniteSlabs.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ InfiniteSlabs.S2)
+    (P : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞)
+    (η : ℕ → (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
     (hsource : ∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (P n).source)
     (hseam : ∀ n z, P (n + 1) (z, 0) = P n (η n z, 1))
     (hmeet : ∀ n, P n '' (univ ×ˢ Icc (0 : ℝ) 1) ∩
       P (n + 1) '' (univ ×ˢ Icc (0 : ℝ) 1) = P n '' (univ ×ˢ ({1} : Set ℝ))) :
-    ∃ Q : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I (InfiniteSlabs.S2 × ℝ) M ∞,
+    ∃ Q : ℕ → PartialDiffeomorph DifferentialGeometry.Topology.Manifold.SphereCylinderModel I ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ) M ∞,
       Q 0 = P 0 ∧
       (∀ n, univ ×ˢ Icc (0 : ℝ) 1 ⊆ (Q n).source) ∧
       (∀ n, Q n '' (univ ×ˢ Icc (0 : ℝ) 1) = P n '' (univ ×ˢ Icc (0 : ℝ) 1)) ∧
-      (∀ n, ∃ μ : InfiniteSlabs.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ InfiniteSlabs.S2, ∀ z, Q n (z, 1) = P n (μ z, 1)) ∧
-      ∀ n, ∃ V : Set (InfiniteSlabs.S2 × ℝ), IsOpen V ∧ univ ×ˢ ({0} : Set ℝ) ⊆ V ∧
+      (∀ n, ∃ μ : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), ∀ z, Q n (z, 1) = P n (μ z, 1)) ∧
+      ∀ n, ∃ V : Set ((Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × ℝ), IsOpen V ∧ univ ×ˢ ({0} : Set ℝ) ⊆ V ∧
         ∀ z ∈ V, Q (n + 1) z = Q n (z.1, z.2 + 1) := by
   classical
   let S₀ : MatchedSlab (P 0) :=
-    ⟨P 0, hsource 0, rfl, Diffeomorph.refl (𝓡 2) InfiniteSlabs.S2 ∞, fun _ => rfl⟩
+    ⟨P 0, hsource 0, rfl, Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞, fun _ => rfl⟩
   have hnext (n : ℕ) (S : MatchedSlab (P n)) :=
     S.exists_next (η n) (hsource (n + 1)) (hseam n) (hmeet n)
   let next (n : ℕ) (S : MatchedSlab (P n)) : MatchedSlab (P (n + 1)) :=

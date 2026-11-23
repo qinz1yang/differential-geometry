@@ -23,30 +23,29 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev ParametrizedExtension.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
-private def sphereCylinderMap (η : ParametrizedExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ ParametrizedExtension.S2) :
+private def sphereCylinderMap (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :
     SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder :=
   η.prodCongr (Diffeomorph.refl 𝓘(ℝ) ℝ ∞)
 
 theorem exists_supported_diffeomorph_eq_on_parametrized_cylinder_collar
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (η : ParametrizedExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ ParametrizedExtension.S2) (hη : sphereDiffeomorphDegree η = 1)
+    (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (hη : sphereDiffeomorphDegree η = 1)
     {r R l u : ℝ} (hr : 0 < r) (hrR : r < R) (hlR : l < -R) (hRu : R < u)
     (hsource : univ ×ˢ Icc (-R) R ⊆ A.source)
-    (hzero : ∀ p : ParametrizedExtension.S2, A (p, 0) = (η p, 0))
+    (hzero : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), A (p, 0) = (η p, 0))
     (hside : ∀ q ∈ A.source, q.2 ≤ 0 → (A q).2 ≤ 0)
     (himage : A '' (univ ×ˢ Icc (-R) R) ⊆ univ ×ˢ Ioo l u) :
     ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
       (∀ q : SphereCylinder, |q.2| ≤ r → F q = A q) ∧
-      (∀ p : ParametrizedExtension.S2, F (p, 0) = (η p, 0)) ∧
+      (∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F (p, 0) = (η p, 0)) ∧
       ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
         EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
   let B := (sphereCylinderMap η).symm.toPartialDiffeomorph.trans A
   have hBs : univ ×ˢ Icc (-R) R ⊆ B.source := by
     rintro q ⟨_, hq⟩
     exact ⟨mem_univ _, hsource ⟨mem_univ _, hq⟩⟩
-  have hBzero (p : ParametrizedExtension.S2) : B (p, 0) = (p, 0) := by
+  have hBzero (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : B (p, 0) = (p, 0) := by
     change A (η.symm p, 0) = _
     rw [hzero, η.apply_symm_apply]
   have hBside : ∀ q ∈ B.source, q.2 ≤ 0 → (B q).2 ≤ 0 := by

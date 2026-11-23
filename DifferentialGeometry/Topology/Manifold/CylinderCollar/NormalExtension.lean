@@ -13,18 +13,17 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev NormalExtension.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 theorem exists_supported_collar_extension_of_positive_axial_derivative
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (η : NormalExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ NormalExtension.S2) (hη : sphereDiffeomorphDegree η = 1)
-    (hsource : ∀ p : NormalExtension.S2, (p, 0) ∈ A.source)
-    (hzero : ∀ p : NormalExtension.S2, A (p, 0) = (η p, 0))
-    (hpos : ∀ p : NormalExtension.S2, 0 < deriv (fun t => (A (p, t)).2) 0)
+    (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (hη : sphereDiffeomorphDegree η = 1)
+    (hsource : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (p, 0) ∈ A.source)
+    (hzero : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), A (p, 0) = (η p, 0))
+    (hpos : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), 0 < deriv (fun t => (A (p, t)).2) 0)
     (l u : ℝ) (hl : l < 0) (hu : 0 < u) :
     ∃ r : ℝ, 0 < r ∧ ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
       (∀ q : SphereCylinder, |q.2| ≤ r → q ∈ A.source ∧ F q = A q) ∧
-      (∀ p : NormalExtension.S2, F (p, 0) = (η p, 0)) ∧
+      (∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F (p, 0) = (η p, 0)) ∧
       (∀ q : SphereCylinder, q.2 ≤ l ∨ u ≤ q.2 → F q = q ∧ F.symm q = q) ∧
       ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
         EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
@@ -37,7 +36,7 @@ theorem exists_supported_collar_extension_of_positive_axial_derivative
     rintro q ⟨_, hq⟩
     have hqR : q ∈ univ ×ˢ Icc (-R) R := ⟨mem_univ _, by linarith [hq.1], by linarith [hq.2]⟩
     exact ⟨hRs hqR, mem_univ _, by linarith [hq.1], by linarith [hq.2]⟩
-  have hBzero (p : NormalExtension.S2) : B (p, 0) = (η p, 0) := hzero p
+  have hBzero (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : B (p, 0) = (η p, 0) := hzero p
   have hBside : ∀ q ∈ B.source, q.2 ≤ 0 → (B q).2 ≤ 0 :=
     fun q hq hq0 => hRside q hq.2 hq0
   have hBi : B '' (univ ×ˢ Icc (-(R / 2)) (R / 2)) ⊆ univ ×ˢ Ioo l u := by

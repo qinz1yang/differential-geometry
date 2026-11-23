@@ -45,15 +45,14 @@ open scoped EuclideanSpace
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev SphereMatching.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 theorem exists_signed_supported_collar_matching_of_sphere
     (φ : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
     (F₀ : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder)
-    (η : SphereMatching.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereMatching.S2) (hη : sphereDiffeomorphDegree η = 1)
+    (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (hη : sphereDiffeomorphDegree η = 1)
     {r R ρ a : ℝ} (hr : 0 < r) (hrR : r < R) (hρa : ρ + R < a)
     (hsource : univ ×ˢ Icc (-R) R ⊆ φ.source)
-    (hzero : ∀ p : SphereMatching.S2, F₀ (η p,a) = φ (p,0))
+    (hzero : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F₀ (η p,a) = φ (p,0))
     (hdepth : ∀ q ∈ univ ×ˢ Icc (-R) R, ρ < (φ q).2)
     (K₀ : Set SphereCylinder) (hK₀ : IsCompact K₀) (hK₀ρ : K₀ ⊆ univ ×ˢ Ioi ρ)
     (hfix₀ : EqOn F₀ id K₀ᶜ) :
@@ -71,7 +70,7 @@ theorem exists_signed_supported_collar_matching_of_sphere
   have hAq (q : SphereCylinder) : A q = ((F₀.symm (φ q)).1,(F₀.symm (φ q)).2-a) := by
     change ((F₀.symm (φ q)).1,((F₀.symm (φ q)).2-a) / 1) = _
     rw [div_one]
-  have hA0 (p : SphereMatching.S2) : A (p,0) = (η p,0) := by
+  have hA0 (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : A (p,0) = (η p,0) := by
     rw [hAq,← hzero,F₀.symm_apply_apply,sub_self]
   have hlow (q : SphereCylinder) (hq : q ∈ univ ×ˢ Icc (-R) R) : ρ-a < (A q).2 := by
     have hFi : ρ < (F₀.symm (φ q)).2 := by
@@ -155,26 +154,26 @@ private theorem exists_partialDiffeomorph_of_open_cylinder_embedding
 theorem exists_reflected_supported_collar_matching_of_sphere
     (φ : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
     (F₀ : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder)
-    (η : SphereMatching.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereMatching.S2)
+    (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
     {r R ρ a : ℝ} (hr : 0 < r) (hrR : r < R) (hρa : ρ + R < a)
     (hsource : univ ×ˢ Icc (-R) R ⊆ φ.source)
-    (hzero : ∀ p : SphereMatching.S2, F₀ (η p,a) = φ (p,0))
+    (hzero : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F₀ (η p,a) = φ (p,0))
     (hdepth : ∀ q ∈ univ ×ˢ Icc (-R) R, ρ < (φ q).2)
     (K₀ : Set SphereCylinder) (hK₀ : IsCompact K₀) (hK₀ρ : K₀ ⊆ univ ×ˢ Ioi ρ)
     (hfix₀ : EqOn F₀ id K₀ᶜ) :
-    ∃ (β : SphereMatching.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereMatching.S2) (σ : ℝ),
-      (β = Diffeomorph.refl (𝓡 2) SphereMatching.S2 ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
+    ∃ (β : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (σ : ℝ),
+      (β = Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
       (σ = 1 ∨ σ = -1) ∧
       ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
         (∀ q : SphereCylinder, |q.2| ≤ r → F (q.1,a + q.2) = φ (β q.1,σ * q.2)) ∧
         ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioi ρ ∧
           EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
-  have hβ : ∃ β : SphereMatching.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereMatching.S2,
-      (β = Diffeomorph.refl (𝓡 2) SphereMatching.S2 ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
+  have hβ : ∃ β : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1),
+      (β = Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
       sphereDiffeomorphDegree (β.trans η) = 1 := by
     rcases sphereDiffeomorphDegree_eq_one_or_neg_one η with h | h
-    · refine ⟨Diffeomorph.refl (𝓡 2) SphereMatching.S2 ∞,Or.inl rfl,?_⟩
-      have heq : (Diffeomorph.refl (𝓡 2) SphereMatching.S2 ∞).trans η = η := by ext p; rfl
+    · refine ⟨Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞,Or.inl rfl,?_⟩
+      have heq : (Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞).trans η = η := by ext p; rfl
       rw [heq]
       exact h
     · exact ⟨sphereAntipodalDiffeomorph (n := 2),Or.inr rfl,
@@ -184,7 +183,7 @@ theorem exists_reflected_supported_collar_matching_of_sphere
   let ψ := D.toPartialDiffeomorph.trans φ
   have hs : univ ×ˢ Icc (-R) R ⊆ ψ.source :=
     fun q hq => ⟨mem_univ _,hsource ⟨mem_univ _,hq.2⟩⟩
-  have hz (p : SphereMatching.S2) : F₀ ((β.trans η) p,a) = ψ (p,0) := hzero (β p)
+  have hz (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : F₀ ((β.trans η) p,a) = ψ (p,0) := hzero (β p)
   have hd : ∀ q ∈ univ ×ˢ Icc (-R) R, ρ < (ψ q).2 :=
     fun q hq => hdepth (β q.1,q.2) ⟨mem_univ _,hq.2⟩
   obtain ⟨σ,hσ,F,hF,K,hK,hKρ,hfix,hfixi⟩ :=
@@ -196,26 +195,26 @@ theorem exists_reflected_supported_collar_matching_of_embedding
     (U : TopologicalSpace.Opens SphereCylinder)
     (f : U → SphereCylinder) (hf : IsSmoothEmbedding SphereCylinderModel SphereCylinderModel ∞ f)
     (F₀ : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder)
-    (η : SphereMatching.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereMatching.S2)
+    (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1))
     {r R ρ a : ℝ} (hr : 0 < r) (hrR : r < R) (hρa : ρ + R < a)
     (hsource : univ ×ˢ Icc (-R) R ⊆ (U : Set SphereCylinder))
-    (hz : ∀ p : SphereMatching.S2, (p,(0 : ℝ)) ∈ (U : Set SphereCylinder))
-    (hzero : ∀ p : SphereMatching.S2, F₀ (η p,a) = f ⟨(p,0),hz p⟩)
+    (hz : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (p,(0 : ℝ)) ∈ (U : Set SphereCylinder))
+    (hzero : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F₀ (η p,a) = f ⟨(p,0),hz p⟩)
     (hdepth : ∀ q : U, q.val ∈ univ ×ˢ Icc (-R) R → ρ < (f q).2)
     (K₀ : Set SphereCylinder) (hK₀ : IsCompact K₀) (hK₀ρ : K₀ ⊆ univ ×ˢ Ioi ρ)
     (hfix₀ : EqOn F₀ id K₀ᶜ) :
-    ∃ (β : SphereMatching.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ SphereMatching.S2) (σ : ℝ),
-      (β = Diffeomorph.refl (𝓡 2) SphereMatching.S2 ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
+    ∃ (β : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (σ : ℝ),
+      (β = Diffeomorph.refl (𝓡 2) (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ∞ ∨ β = sphereAntipodalDiffeomorph (n := 2)) ∧
       (σ = 1 ∨ σ = -1) ∧
       ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
         (∀ q : SphereCylinder, |q.2| ≤ r →
           ∃ hq : (β q.1,σ*q.2) ∈ U, F (q.1,a+q.2) = f ⟨(β q.1,σ*q.2),hq⟩) ∧
         ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioi ρ ∧
           EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
-  let v : SphereMatching.S2 := ⟨EuclideanSpace.single 0 1,by simp⟩
+  let v : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := ⟨EuclideanSpace.single 0 1,by simp⟩
   obtain ⟨φ,hφs,hφt,hφ⟩ := exists_partialDiffeomorph_of_open_cylinder_embedding U ⟨(v,0),hz v⟩ f hf
   have hs : univ ×ˢ Icc (-R) R ⊆ φ.source := hφs.symm ▸ hsource
-  have hzero' (p : SphereMatching.S2) : F₀ (η p,a) = φ (p,0) := (hzero p).trans (hφ ⟨(p,0),hz p⟩).symm
+  have hzero' (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : F₀ (η p,a) = φ (p,0) := (hzero p).trans (hφ ⟨(p,0),hz p⟩).symm
   have hdepth' : ∀ q ∈ univ ×ˢ Icc (-R) R, ρ < (φ q).2 := by
     intro q hq
     rw [hφ ⟨q,hsource hq⟩]

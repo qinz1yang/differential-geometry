@@ -38,18 +38,17 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev CoorientedExtension.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 theorem exists_signed_supported_collar_extension
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (η : CoorientedExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ CoorientedExtension.S2) (hη : sphereDiffeomorphDegree η = 1)
-    (hsource : ∀ p : CoorientedExtension.S2, (p, 0) ∈ A.source)
-    (hzero : ∀ p : CoorientedExtension.S2, A (p, 0) = (η p, 0))
+    (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (hη : sphereDiffeomorphDegree η = 1)
+    (hsource : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), (p, 0) ∈ A.source)
+    (hzero : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), A (p, 0) = (η p, 0))
     (l u : ℝ) (hl : l < 0) (hu : 0 < u) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
       ∃ r : ℝ, 0 < r ∧ ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
         (∀ q : SphereCylinder, |q.2| ≤ r → (q.1, σ * q.2) ∈ A.source ∧ F q = A (q.1, σ * q.2)) ∧
-        (∀ p : CoorientedExtension.S2, F (p, 0) = (η p, 0)) ∧
+        (∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F (p, 0) = (η p, 0)) ∧
         ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
           EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
   obtain ⟨σ, hσ, hpos⟩ := exists_constant_axial_sign A hsource (fun p => congrArg Prod.snd (hzero p))
@@ -58,14 +57,14 @@ theorem exists_signed_supported_collar_extension
     Diffeomorph.fiberwiseAffine (fun _ => 0) (fun _ => σ)
       contMDiff_const contMDiff_const (fun _ => hσne)
   let B := D.toPartialDiffeomorph.trans A
-  have hBs (p : CoorientedExtension.S2) : (p, (0 : ℝ)) ∈ B.source := by
+  have hBs (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : (p, (0 : ℝ)) ∈ B.source := by
     refine ⟨mem_univ _, ?_⟩
     change (p, 0 + σ * 0) ∈ A.source
     simpa only [mul_zero, add_zero] using hsource p
-  have hB0 (p : CoorientedExtension.S2) : B (p, 0) = (η p, 0) := by
+  have hB0 (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : B (p, 0) = (η p, 0) := by
     change A (p, 0 + σ * 0) = _
     simpa only [mul_zero, add_zero] using hzero p
-  have hBp (p : CoorientedExtension.S2) : 0 < deriv (fun t => (B (p, t)).2) 0 := by
+  have hBp (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : 0 < deriv (fun t => (B (p, t)).2) 0 := by
     have hf : DifferentiableAt ℝ (fun t => (A (p, t)).2) 0 := by
       have hm := (A.contMDiffOn_toFun.contMDiffAt (A.open_source.mem_nhds (hsource p))).comp 0
         (contMDiffAt_const.prodMk contMDiffAt_id)
@@ -93,19 +92,19 @@ theorem exists_signed_supported_collar_extension
 
 theorem exists_signed_supported_compact_collar_extension
     (A : PartialDiffeomorph SphereCylinderModel SphereCylinderModel SphereCylinder SphereCylinder ∞)
-    (η : CoorientedExtension.S2 ≃ₘ⟮𝓡 2, 𝓡 2⟯ CoorientedExtension.S2) (hη : sphereDiffeomorphDegree η = 1)
+    (η : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) ≃ₘ⟮𝓡 2, 𝓡 2⟯ (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) (hη : sphereDiffeomorphDegree η = 1)
     {r R l u : ℝ} (hr : 0 < r) (hrR : r < R) (hlR : l < -R) (hRu : R < u)
     (hsource : univ ×ˢ Icc (-R) R ⊆ A.source)
-    (hzero : ∀ p : CoorientedExtension.S2, A (p,0) = (η p,0))
+    (hzero : ∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), A (p,0) = (η p,0))
     (himage : A '' (univ ×ˢ Icc (-R) R) ⊆ univ ×ˢ Ioo l u) :
     ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
       ∃ F : SphereCylinder ≃ₘ⟮SphereCylinderModel, SphereCylinderModel⟯ SphereCylinder,
         (∀ q : SphereCylinder, |q.2| ≤ r → F q = A (q.1,σ * q.2)) ∧
-        (∀ p : CoorientedExtension.S2, F (p,0) = (η p,0)) ∧
+        (∀ p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1), F (p,0) = (η p,0)) ∧
         ∃ K : Set SphereCylinder, IsCompact K ∧ K ⊆ univ ×ˢ Ioo l u ∧
           EqOn F id Kᶜ ∧ EqOn F.symm id Kᶜ := by
   have hR : 0 < R := hr.trans hrR
-  have hz (p : CoorientedExtension.S2) : (p,(0 : ℝ)) ∈ A.source :=
+  have hz (p : (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) : (p,(0 : ℝ)) ∈ A.source :=
     hsource ⟨mem_univ _,by constructor <;> linarith⟩
   obtain ⟨σ,hσ,ε,hε,G,hG,hGzero,K₀,hK₀,hK₀band,hGfix,_⟩ :=
     exists_signed_supported_collar_extension A η hη hz hzero l u (by linarith) (by linarith)
