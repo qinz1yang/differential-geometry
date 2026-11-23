@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
+public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientEquation
 
 @[expose] public section
 

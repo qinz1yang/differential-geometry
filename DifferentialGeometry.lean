@@ -3438,7 +3438,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatSecondTimeDe
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatThirdOrderRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatThirdWeakDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeDerivativeHessian
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatTimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatWeakEquationChart
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HessianTimeDual
