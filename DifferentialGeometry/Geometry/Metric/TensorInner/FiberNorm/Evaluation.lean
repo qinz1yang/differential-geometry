@@ -52,14 +52,6 @@ lemma flatTensor_eval
   refine Finset.prod_congr rfl (fun i _ => ?_)
   simp
 
-private lemma sum_prod_sq {r n : ℕ} (f : Fin r → Fin n → ℝ) :
-    (∑ K : Fin r → Fin n, ∏ i : Fin r, f i (K i) ^ 2) =
-      ∏ i : Fin r, ∑ k : Fin n, f i k ^ 2 := by
-  classical
-  simpa using
-    (Finset.prod_univ_sum (fun _ : Fin r => (Finset.univ : Finset (Fin n)))
-      (fun i k => f i k ^ 2)).symm
-
 omit [FiniteDimensional ℝ E] in
 private lemma sum_coeff_sq
     (g : SmoothRiemannianMetric I M) (x : M) {n : ℕ}
@@ -79,8 +71,11 @@ private lemma sum_coeff_sq
   calc
     (∑ K : Fin r → Fin n,
       ∏ i : Fin r, g.inner x (a i) (e (K i)) ^ 2) =
-        ∏ i : Fin r, ∑ k : Fin n, g.inner x (a i) (e k) ^ 2 :=
-          sum_prod_sq (fun i k => g.inner x (a i) (e k))
+        ∏ i : Fin r, ∑ k : Fin n, g.inner x (a i) (e k) ^ 2 := by
+          classical
+          simpa using
+            (Finset.prod_univ_sum (fun _ : Fin r => (Finset.univ : Finset (Fin n)))
+              (fun i k => g.inner x (a i) (e k) ^ 2)).symm
     _ = ∏ i : Fin r, g.inner x (a i) (a i) := by
           refine Finset.prod_congr rfl (fun i _ => ?_)
           calc
