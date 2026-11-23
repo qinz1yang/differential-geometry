@@ -4121,7 +4121,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.Itera
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Completeness.IteratedSobolevQuot
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Composition
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.CoordinateTransition
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.CoordinateTransition.LinearIsometry
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DifferentiatedEquation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.Composition
