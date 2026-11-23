@@ -54,11 +54,10 @@ theorem framedPairwiseApproximateIsometries_of_seqBoundedGeometry
         let _ : TopologicalSpace (Y.obj i).M := (Y.obj i).topology
         ConnectedSpace (Y.obj i).M),
       BaseInjBound (I := I) Y →
-      Nonempty (SeqBallFramedCoordMetricBounds (I := I) Y) →
       HasSubsequencePairwiseApproximateIsometries (I := I) Y
         (fun k => properMetricOn (I := I) (Y.obj k)
           (hcomplete.complete k) (hconnected k)) := by
-  intro hcomplete hconnected hinj _hbounds
+  intro hcomplete hconnected hinj
   exact hasSubsequencePairwiseApproximateIsometries_of_seqBoundedGeometry (I := I) Y
     hcomplete hconnected hgeom hinj
 
