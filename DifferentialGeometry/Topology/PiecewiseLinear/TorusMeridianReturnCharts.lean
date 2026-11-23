@@ -5,7 +5,10 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CurveCrossingExtrema
+public import Mathlib.Analysis.Convex.PathConnected
+public import Mathlib.Topology.Order.LocalExtr
+public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusMeridianReturn
 

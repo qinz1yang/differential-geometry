@@ -5,7 +5,11 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonLift
-public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonStrip
+public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
+public import Mathlib.Topology.Homotopy.Lifting
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianLocalHeightSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
 
@@ -231,7 +235,6 @@ theorem IsCylindricalDiagram.exists_returning_disk_of_upper_height_arc
 
 end DifferentialGeometry.Topology.PiecewiseLinear
 end
-
 
 open Set Topology
 

@@ -28,7 +28,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCurveLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalFrontier
-public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Topology.Homotopy.Lifting
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
@@ -50,7 +50,7 @@ public import Mathlib.LinearAlgebra.FreeModule.PID
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamRotation
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonArc
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonLift
-public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianBigonStrip
+public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianLocalHeightSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.MeridianSlideInvariants
 

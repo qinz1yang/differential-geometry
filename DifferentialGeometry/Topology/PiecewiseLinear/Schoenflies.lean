@@ -5,7 +5,9 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.FiberFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
+public import DifferentialGeometry.Topology.PlanarJordan.RegionRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightRotation
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceFilling
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles

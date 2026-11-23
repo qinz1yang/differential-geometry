@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCover
-public import DifferentialGeometry.Topology.PiecewiseLinear.FiberFilling
+public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
+public import DifferentialGeometry.Topology.PlanarJordan.RegionRecognition
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSection
 
 @[expose] public section

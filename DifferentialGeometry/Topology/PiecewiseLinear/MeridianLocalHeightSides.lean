@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Topology.Covering.RealLiftSides
-public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightSides
+public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightLevels
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Topology.Homotopy.Lifting

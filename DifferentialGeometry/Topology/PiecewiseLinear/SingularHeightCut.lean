@@ -6,7 +6,10 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightCut
-public import DifferentialGeometry.Topology.PiecewiseLinear.InnermostLevel
+public import DifferentialGeometry.Topology.ConvexFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons
+public import DifferentialGeometry.Topology.PlanarJordan.Innermost
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCut
 
 @[expose] public section
