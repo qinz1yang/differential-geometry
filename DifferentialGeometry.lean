@@ -13165,7 +13165,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullba
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorFromNormalizedCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorFromShiCurvatureBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlue
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLateRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalBackward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLocalCone
