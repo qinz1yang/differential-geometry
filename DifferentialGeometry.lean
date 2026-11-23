@@ -8867,7 +8867,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingAttai
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstScaleStrictAnti
 public import DifferentialGeometry.Geometry.Comparison.Volume.FlatNoncollapsed
-public import DifferentialGeometry.Geometry.Comparison.Volume.HalfEuclideanScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicGrowth
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel
 public import DifferentialGeometry.Geometry.Comparison.Volume.HyperbolicModel.Defs
