@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
 
 set_option autoImplicit false
 
+open Metric
+
 namespace DifferentialGeometry
 namespace Metric
 
@@ -43,6 +45,12 @@ theorem ball_rescale_subset_ball_of_le {X : Type*} (m : MetricSpace X)
       nlinarith
     rw [inv_mul_lt_iff₀ hR] at h2
     linarith
+
+theorem inv_mul_dist_lt_of_mem_ball {X : Type*} [MetricSpace X] {ρ : X → ℝ} {j x : X}
+    {k : ℝ} (hj : 0 < ρ j) (hx : x ∈ ball j (k * ρ j)) : (ρ j)⁻¹ * dist x j < k := by
+  rw [inv_mul_lt_iff₀ hj]
+  have := mem_ball.mp hx
+  linarith
 
 end Metric
 end DifferentialGeometry

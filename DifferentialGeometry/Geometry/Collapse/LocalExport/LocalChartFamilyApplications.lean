@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Topology.MetricSpace.RescaledBalls
 
 @[expose] public section
 
@@ -19,6 +20,8 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
+
+export DifferentialGeometry.Metric (inv_mul_dist_lt_of_mem_ball)
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
@@ -61,12 +64,6 @@ theorem SlimChart.cutoff_eq_one_of_dist_lt (c : SlimChart g hEnorm Δ σ α) (h�
   refine c.cutoff_eq_one x (mem_ball.mpr (by nlinarith)) (by nlinarith)
 
 end Abstract
-
-theorem inv_mul_dist_lt_of_mem_ball {X : Type*} [MetricSpace X] {ρ : X → ℝ} {j x : X}
-    {k : ℝ} (hj : 0 < ρ j) (hx : x ∈ ball j (k * ρ j)) : (ρ j)⁻¹ * dist x j < k := by
-  rw [inv_mul_lt_iff₀ hj]
-  have := mem_ball.mp hx
-  linarith
 
 section Family
 
