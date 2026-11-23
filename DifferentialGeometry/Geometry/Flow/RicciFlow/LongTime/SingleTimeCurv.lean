@@ -304,13 +304,13 @@ theorem hUp_single (hs : 0 < s) (hsm : ContMDiffOn (𝓡 3) (𝓡 3) ∞ φ U)
 
 end Single
 
-private theorem singleTime_metric_factor_four_O81 {ε a b : ℝ} (ha : 0 ≤ a)
+private theorem singleTime_metric_factor_four {ε a b : ℝ} (ha : 0 ≤ a)
     (hε : ε ≤ 1 / 2) (h : (1 - ε) * a ≤ b) : a ≤ (2 : ℝ) ^ 2 * b := by
   have hhalf : (1 / 2 : ℝ) * a ≤ b :=
     (mul_le_mul_of_nonneg_right (by linarith only [hε]) ha).trans h
   linarith only [hhalf, ha]
 
-private theorem singleTime_radius_bounds_O81 {C : ℝ} (hC : 1 ≤ C) :
+private theorem singleTime_radius_bounds {C : ℝ} (hC : 1 ≤ C) :
     0 < min 1 (1 / C) ∧ C ≤ ((min 1 (1 / C)) ^ 2)⁻¹ := by
   have hCp : 0 < C := lt_of_lt_of_le zero_lt_one hC
   have hc0 : 0 < min 1 (1 / C) := lt_min one_pos (one_div_pos.mpr hCp)
@@ -347,7 +347,7 @@ theorem hLow_single (Hm : FiniteVolumeHyperbolicModel.{u}) :
   set Cs : ℝ := 1 + C0 with hCs
   have hCs1 : 1 ≤ Cs := by linarith only [hCpos0, hCs]
   have hCle : C0 ≤ Cs := by linarith only [hCs]
-  have hradius := singleTime_radius_bounds_O81 hCs1
+  have hradius := singleTime_radius_bounds hCs1
   refine ⟨min 1 (1 / Cs), hradius.1,
     fun F s hs δ U φ hsm hf hU hck hδ hacc1 y hy q hq => ?_⟩
   have hnpos : 0 < δ⁻¹ := inv_pos.mpr hδ
@@ -367,7 +367,7 @@ theorem hLow_single (Hm : FiniteVolumeHyperbolicModel.{u}) :
     have hlo := metric_lower_single hs hck x
       (closedBall_subset_buffer_single hδ y hy hfour hx) v
     have hnn := metric_inner_self_nonneg Hm.metric x v
-    exact singleTime_metric_factor_four_O81 hnn hacc hlo
+    exact singleTime_metric_factor_four hnn hacc hlo
   have hcap := ambient_ball_subset_image_single hsm hf
     (scaleMetric s⁻¹ (inv_pos.mpr hs) (postMetric F.observation s))
     y hyd (R := 4) (L := 2) (by norm_num) (by norm_num) hsource hlow4

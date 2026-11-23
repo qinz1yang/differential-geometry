@@ -22,7 +22,7 @@ universe u
 
 open Perelman.CanonicalNeighborhood
 
-private theorem radius_div_le_of_four_mul_le_P6BT {r L s : ℝ}
+private theorem radius_div_le_of_four_mul_le {r L s : ℝ}
     (hs : 0 < s) (h : 4 * r ≤ L) : 2 * r / s ≤ L / (2 * s) := by
   apply (div_le_div_iff₀ hs (mul_pos zero_lt_two hs)).2
   calc
@@ -357,7 +357,7 @@ theorem localTerminalScalarBound_at_regularCrossing_of_supplies {P : OrientedThr
     hqd.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hRk.le)
   have hqpos : 0 < max 4 Cd * R k := mul_pos (lt_max_of_lt_left (by norm_num)) hRk
   have hr : 2 * Rad / Real.sqrt (R k) ≤ L k / (2 * Real.sqrt (R k)) :=
-    radius_div_le_of_four_mul_le_P6BT hsR ((le_max_left _ _).trans hLk)
+    radius_div_le_of_four_mul_le hsR ((le_max_left _ _).trans hLk)
   have hδ : 0 < L k / (2 * Real.sqrt (R k)) :=
     div_pos hLpos (mul_pos zero_lt_two hsR)
   have hCN := @RetainedCoreHistory.eventually_witness_of_hwin

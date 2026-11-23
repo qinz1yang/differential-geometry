@@ -21,7 +21,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem rm_sq_eq_of_open_heq_P6X3 {P : OrientedThreeStage.{u}}
+private theorem rm_sq_eq_of_open_heq {P : OrientedThreeStage.{u}}
     {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
     (gU : SmoothRiemannianMetric ThreeModel U) (gV : SmoothRiemannianMetric ThreeModel V)
     (hg : HEq gU gV) (xU : U) (xV : V) (hx : HEq xU xV) :

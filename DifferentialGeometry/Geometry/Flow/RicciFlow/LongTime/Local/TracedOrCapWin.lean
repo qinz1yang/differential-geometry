@@ -107,7 +107,7 @@ theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul_window
   rw [hx, H.toHistory.event_output i, ← H.toHistory.stageMetric_initial]
   exact hb
 
-private theorem backwardSurvivorInitialMetric_inner_le_exp_of_trace_normSq_le_P6LLW
+private theorem backwardSurvivorInitialMetric_inner_le_exp_of_trace_normSq_le
     (K : ObservedHistory.{u}) {first : Fin (K.eventCount + 1)}
     {t : Icc (0 : ℝ) K.horizon} (hle : first ≤ K.activeStage t) {Λ : ℝ} (hΛ : 0 ≤ Λ)
     (q : K.backwardSurvivorDomain first (K.activeStage t) hle)
@@ -292,7 +292,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_win
     metT dom y' z' (fun w hw => htr w hw) hzs
   have hsub := riemannianBallOf_subset_of_inner_le_mul
     (metT.restrictOpen dom) (metIn j.succ le_rfl hlj) y' (r := r) (Real.exp_pos _) (fun q hq v =>
-      backwardSurvivorInitialMetric_inner_le_exp_of_trace_normSq_le_P6LLW H.toHistory hlj hΛ0 q
+      backwardSurvivorInitialMetric_inner_le_exp_of_trace_normSq_le H.toHistory hlj hΛ0 q
         (fun s hs hst _ _ =>
           (H.normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul_window hphi hpinch hu't
             hj hlast ((Classical.choice q.property).restrictFirst hle_u' hmono) hM

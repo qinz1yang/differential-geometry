@@ -24,7 +24,7 @@ namespace RetainedCoreHistory
 
 universe u
 
-private theorem capWindow_radius_bound_P6HN {r ρ C : ℝ}
+private theorem capWindow_radius_bound {r ρ C : ℝ}
     (hρ : 1 / 2 ≤ ρ) (hr : 0 ≤ r) (hup : r ≤ C / Real.sqrt ρ) :
     2 * r < 4 * C + 1 := by
   have hs : 1 / 2 ≤ Real.sqrt ρ := by
@@ -33,7 +33,7 @@ private theorem capWindow_radius_bound_P6HN {r ρ C : ℝ}
   rw [le_div_iff₀ (Real.sqrt_pos.mpr (by linarith only [hρ]))] at hup
   linarith only [mul_le_mul_of_nonneg_left hs hr, hup]
 
-private theorem capWindow_inverse_window_bound_P6HN {δ ρ T : ℝ}
+private theorem capWindow_inverse_window_bound {δ ρ T : ℝ}
     (hδ : 0 < δ) (hρ : 0 < ρ) (hage : δ⁻¹ ≤ T * ρ) :
     (δ * ρ)⁻¹ ≤ T := by
   rw [inv_le_iff_one_le_mul₀ (mul_pos hδ hρ)]
@@ -207,7 +207,7 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
   have hreg : Ioo (T - (δ * S.scalar T z)⁻¹) T ⊆
       (RealTimeInterval.closed 0 T hT0).regular := by
     have hinv : (δ * S.scalar T z)⁻¹ ≤ T :=
-      capWindow_inverse_window_bound_P6HN hδ hRS' ((le_max_right _ _).trans hτ)
+      capWindow_inverse_window_bound hδ hRS' ((le_max_right _ _).trans hτ)
     intro v hv
     exact ⟨by linarith only [hv.1, hinv], hv.2⟩
   obtain ⟨B, hB⟩ := hbuf standardModelKappa (standardCapWindow DW) _ S hS3 δ
@@ -225,7 +225,7 @@ theorem capWindow_trace_spatialWitness {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 
     refine ⟨K.toSpatial, K.capTubeHasNeckChart_toSpatial hK, ?_⟩
     have hr0 : 0 ≤ K.toSpatial.radius :=
       (inv_nonneg.mpr (Real.sqrt_nonneg _)).trans K.toSpatial.radius_lower
-    exact capWindow_radius_bound_P6HN hRS hr0 K.toSpatial.radius_upper
+    exact capWindow_radius_bound hRS hr0 K.toSpatial.radius_upper
   obtain ⟨W, hW, hWr⟩ := key
   rw [hST] at hcpt
   have hscale : scaleMetric q⁻¹ (inv_pos.mpr hq) (scaleMetric q hq (Gk.flow.base.metric t)) =

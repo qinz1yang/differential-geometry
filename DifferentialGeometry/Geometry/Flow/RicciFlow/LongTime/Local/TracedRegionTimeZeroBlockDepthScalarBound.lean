@@ -52,14 +52,14 @@ attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.to
   CheegerGromovCompactness.PointedRiemannianManifold.t2
   CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
-private theorem depth_schedule_fraction_bounds_P6L2 (k : ℕ) :
+private theorem depth_schedule_fraction_bounds (k : ℕ) :
     0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) ∧
       ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) ≤ 1 := by
   have hden : (0 : ℝ) < ((k + 2 : ℕ) : ℝ) := by positivity
   refine ⟨div_pos (by positivity) hden, (div_le_one hden).mpr ?_⟩
   exact Nat.cast_le.mpr (Nat.add_le_add_left (by decide : 1 ≤ 2) k)
 
-private theorem finite_exceptional_normalized_times_P6L2 {ι : Type*} [Finite ι]
+private theorem finite_exceptional_normalized_times {ι : Type*} [Finite ι]
     (T Q : ℝ) (hQ : 0 < Q) (events : ι → ℝ) :
     ((Iic 0 ∩ ({s | T ≤ T + s / Q} ∪ {s | ∃ i, T + s / Q = events i})) \
       Icc (-(0 : ℝ)) 0).Finite := by
@@ -80,7 +80,7 @@ private theorem finite_exceptional_normalized_times_P6L2 {ι : Type*} [Finite ι
     rw [← this, mul_div_assoc']
     exact mul_div_cancel_left₀ s hQ.ne'
 
-private theorem neck_slice_accuracy_bounds_P6L2 {η : ℝ} (hη : 0 < η) :
+private theorem neck_slice_accuracy_bounds {η : ℝ} (hη : 0 < η) :
     0 < min (η / 2) (1 / 44) ∧ 2 * min (η / 2) (1 / 44) ≤ η ∧
       2 * min (η / 2) (1 / 44) < 1 / 11 := by
   refine ⟨lt_min (div_pos hη (by norm_num)) (by norm_num), ?_, ?_⟩
@@ -155,10 +155,10 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_block_depth_schedule
   let _ : ConnectedSpace P.M := hconn
   obtain ⟨hVmono, hVcover⟩ := Geometry.Metric.monotone_and_cover_of_riemannianBallOf_eq hconn hV
   have hβτ : ∀ k : ℕ, 0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k := fun k =>
-    mul_pos (depth_schedule_fraction_bounds_P6L2 k).1 (hτ k)
+    mul_pos (depth_schedule_fraction_bounds k).1 (hτ k)
   have hβτle : ∀ k : ℕ, ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) * τ k ≤ τ k := fun k => by
     have h1 : ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) ≤ 1 :=
-      (depth_schedule_fraction_bounds_P6L2 k).2
+      (depth_schedule_fraction_bounds k).2
     calc
       _ ≤ 1 * τ k := mul_le_mul_of_nonneg_right h1 (hτ k).le
       _ = τ k := one_mul _
@@ -185,7 +185,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_block_depth_schedule
     obtain ⟨h1, h2⟩ := hsE hs
     exact ⟨not_le.mp h1, h2⟩
   have hE' : ∀ m, (E' m \ Icc (-(0 : ℝ)) 0).Finite := fun m =>
-    finite_exceptional_normalized_times_P6L2 (t m) (R m) (hR m) (H m).time
+    finite_exceptional_normalized_times (t m) (R m) (hR m) (H m).time
   obtain ⟨σ₀, hσ₀, hσ₀E⟩ := exists_tendsto_forall_notMem_of_finite_diff_Icc (ζ := fun _ => (0 : ℝ))
     tendsto_const_nhds hE' le_rfl
   obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_of_survivor_maps_local.{u}
@@ -216,7 +216,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_block_depth_schedule
   let alpha := min (η₀ / 2) (1 / 44)
   have halpha_def : alpha = min (η₀ / 2) (1 / 44) := rfl
   have halpha_bounds : 0 < alpha ∧ 2 * alpha ≤ η₀ ∧ 2 * alpha < 1 / 11 :=
-    neck_slice_accuracy_bounds_P6L2 hη₀
+    neck_slice_accuracy_bounds hη₀
   obtain ⟨halpha, h2α, hsmall2⟩ := halpha_bounds
   have hnmt : Geometry.Neck.neckModelTolerance alpha < 1 / 11 :=
     (Geometry.Neck.neckModelTolerance_le alpha).trans_lt (by linarith only [hsmall2, halpha])

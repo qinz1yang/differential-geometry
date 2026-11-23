@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem ceiling_absorption_CXW (q : CutoffParameters)
+private theorem ceiling_absorption (q : CutoffParameters)
     (hanti : AntitoneOn q.neckRadius (Ici 0)) {t N : ℝ} (ht : 0 ≤ t) (hN : 0 ≤ N) :
     N * max N (q.neckRadius t ^ 2)⁻¹ ≤
       max N (N ^ 2 * q.neckRadius 0 ^ 2) * (q.neckRadius t ^ 2)⁻¹ := by
@@ -74,7 +74,7 @@ theorem sepRhoPlus_young_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
     hr t htr n i ⟨by linarith only [hhalf], hupper⟩
   have hs := sepRhoPlus'_of_recent (records n i) b hΛδ
     (q.neckRadius_pos t ht0) hrec hbudget
-  exact (ceiling_absorption_CXW q hanti ht0 hN.le).trans hs
+  exact (ceiling_absorption q hanti ht0 hN.le).trans hs
 
 theorem sepSeq_of_recent {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (records : CutoffRecords F q)

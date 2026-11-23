@@ -43,7 +43,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
 
 open scoped TopologicalSpace.Opens
 
-private theorem metric_inner_le_exp_two_of_pinching_le_P6L {M : Type*} [TopologicalSpace M]
+private theorem metric_inner_le_exp_two_of_pinching_le {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M] [T2Space M]
     {T T₂ : ℝ} (hT : 0 < T) (hT₂ : 0 ≤ T₂)
     (S : SolutionOn (I := ThreeModel) (M := M)
@@ -433,7 +433,7 @@ theorem exists_ancient_pointed_flow_limit_with_time_lipschitz_survivor_maps_of_t
     have hS : IsSolutionOn S :=
       hn.2.1 ((k + 2 : ℕ) : ℝ) (Nat.cast_nonneg _)
         (by push_cast; linarith only [show (0 : ℝ) ≤ (k : ℝ) from Nat.cast_nonneg _])
-    refine metric_inner_le_exp_two_of_pinching_le_P6L hk1 (Nat.cast_nonneg _) S hS hs hsk x u
+    refine metric_inner_le_exp_two_of_pinching_le hk1 (Nat.cast_nonneg _) S hS hs hsk x u
       (fun q => DifferentialGeometry.Analysis.rescalePinchingFunction (R n) Phi (metricScalarAt (h k n q) x)) ?_ ?_
     · intro q hq
       have hqθ : q ∈ Icc (-(2 * ((k + 2 : ℕ) : ℝ))) 0 :=

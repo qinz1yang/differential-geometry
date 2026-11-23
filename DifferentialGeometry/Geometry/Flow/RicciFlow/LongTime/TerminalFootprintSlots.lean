@@ -27,7 +27,7 @@ universe u
 open Perelman.CanonicalNeighborhood
 open ObservedHistory
 
-private theorem radius_le_of_four_mul_le_gate_P6F4 (rad l s : ℝ) (hs : 0 < s)
+private theorem radius_le_of_four_mul_le_gate (rad l s : ℝ) (hs : 0 < s)
     (h : 4 * rad ≤ l) : 2 * rad / s ≤ l / (2 * s) := by
   apply (div_le_div_iff₀ hs (mul_pos two_pos hs)).mpr
   calc
@@ -466,7 +466,7 @@ theorem localTerminalScalarBound_at_regularCrossing_of_localSupplies {P : Orient
     mul_le_mul_of_nonneg_right (le_max_right _ _) hRk.le
   have hqpos : 0 < max 4 Cg * R k := mul_pos (lt_max_of_lt_left (by norm_num)) hRk
   have hr : 2 * Rad / Real.sqrt (R k) ≤ L k / (2 * Real.sqrt (R k)) :=
-    radius_le_of_four_mul_le_gate_P6F4 Rad (L k) (Real.sqrt (R k)) hsR
+    radius_le_of_four_mul_le_gate Rad (L k) (Real.sqrt (R k)) hsR
       ((le_max_left _ _).trans hLk)
   have hδ : 0 < L k / (2 * Real.sqrt (R k)) :=
     div_pos hLpos (mul_pos two_pos hsR)

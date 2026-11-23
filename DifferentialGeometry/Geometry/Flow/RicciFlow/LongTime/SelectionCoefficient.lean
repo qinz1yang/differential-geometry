@@ -116,13 +116,13 @@ end ObservedHistory
 
 namespace RetainedCoreHistory
 
-private theorem exists_trace_of_stage_eq_Cg_Cg_P6M33 (H : ObservedHistory.{u})
+private theorem exists_trace_of_stage_eq_Cg_Cg (H : ObservedHistory.{u})
     {f l : Fin (H.eventCount + 1)} (h : f = l) (hle : f ≤ l) (x : (H.stage l).Carrier) :
     ∃ tr : BackwardPointTrace H f l hle x, HEq (tr.point f le_rfl hle) x := by
   subst h
   exact ⟨BackwardPointTrace.singleton H f x, HEq.rfl⟩
 
-private theorem activeStage_eq_of_mem_slab_Cg_Cg_P6M33 (K : RetainedCoreHistory.{u})
+private theorem activeStage_eq_of_mem_slab_Cg_Cg (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
     K.toHistory.activeStage τ = j.castSucc :=
@@ -130,7 +130,7 @@ private theorem activeStage_eq_of_mem_slab_Cg_Cg_P6M33 (K : RetainedCoreHistory.
     simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
       (show (τ : ℝ) ∈ Ico (K.time j.castSucc) (K.time j.succ) from ⟨h1, h2⟩))
 
-private theorem mem_ball_of_incoming_Cg_P6M3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+private theorem mem_ball_of_incoming_Cg (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)
     (z yG : (K.stage j.castSucc).Carrier) (x y : (K.stage m).Carrier) (hx : HEq x z)
     (hy : HEq y yG)
@@ -142,7 +142,7 @@ private theorem mem_ball_of_incoming_Cg_P6M3 (K : RetainedCoreHistory.{u}) (j : 
   rw [ObservedHistory.stageMetric_castSucc_apply]
   exact h
 
-private theorem scalar_of_incoming_Cg_P6M3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+private theorem scalar_of_incoming_Cg (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ)
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z) :
     metricScalarAt (K.toHistory.stageMetric m v) x =
@@ -152,7 +152,7 @@ private theorem scalar_of_incoming_Cg_P6M3 (K : RetainedCoreHistory.{u}) (j : Fi
   rw [ObservedHistory.stageMetric_castSucc_apply]
   rfl
 
-private theorem witness_of_stage_Cg_P6M3 (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
+private theorem witness_of_stage_Cg (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v : ℝ) {ε C1 C2 : ℝ}
     (z : (K.stage j.castSucc).Carrier) (x : (K.stage m).Carrier) (hx : HEq x z)
     (h : ∃ W : Geometry.Neck.SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1 C2 x,
@@ -209,7 +209,7 @@ theorem hW_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
   filter_upwards [hL.eventually_ge_atTop (max Rad 1)] with n hLn
   intro x hx hq
   have hσact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_Cg_Cg_P6M33 (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
+    (K n).activeStage_eq_of_mem_slab_Cg_Cg (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
       (by rw [hσ n]; exact htj n)
   let x' : ((K n).toHistory.stageAt (σ n)).Carrier :=
     cast (congrArg (fun m => ((K n).stage m).Carrier) hσact.symm) x
@@ -217,15 +217,15 @@ theorem hW_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
   have hx' : x' ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (max Rad 1 / Real.sqrt (R n)) := by
-    refine (K n).mem_ball_of_incoming_Cg_P6M3 (j n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
+    refine (K n).mem_ball_of_incoming_Cg (j n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
       (hyG n) ?_
     rw [hσ n, ← hRn n] at *
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
   have hL11 := (K n).toHistory.hasSpatialCanonicalTimeControl_at_terminal_of_selection_Cg
     (haT n) (hsT n) (has n) (seedTrace n) (y n) (hR n) (hgood n) hLn
-  have hsc := (K n).scalar_of_incoming_Cg_P6M3 (j n) hσact.symm (σ n) x x' hxx
+  have hsc := (K n).scalar_of_incoming_Cg (j n) hσact.symm (σ n) x x' hxx
   have hgoodx := hL11 x' hx' (by rw [hsc, hσ n]; exact hq.le)
-  have hw := (K n).witness_of_stage_Cg_P6M3 (j n) hσact.symm (σ n) x x' hxx hgoodx.1
+  have hw := (K n).witness_of_stage_Cg (j n) hσact.symm (σ n) x x' hxx hgoodx.1
   rw [hσ n] at hw
   exact hw
 
@@ -298,25 +298,25 @@ theorem hgrad_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} 
   intro x hx v hv hBv hq w
   have hsR : 0 < Real.sqrt (R n) := Real.sqrt_pos.mpr (hR n)
   have hσact : (K n).toHistory.activeStage (σ n) = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_Cg_Cg_P6M33 (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
+    (K n).activeStage_eq_of_mem_slab_Cg_Cg (j n) (σ n) (by rw [hσ n]; exact (hjt n).le)
       (by rw [hσ n]; exact htj n)
   have hv0 : 0 ≤ v := ((K n).toHistory.time_nonneg _).trans hv.1.le
   have hvH : v ≤ (K n).horizon :=
     (hv.2.trans (htj n)).le.trans ((K n).toHistory.time_le_horizon_at (j n).succ)
   let v' : Icc (0 : ℝ) (K n).toHistory.horizon := ⟨v, hv0, hvH⟩
   have hvact : (K n).toHistory.activeStage v' = (j n).castSucc :=
-    (K n).activeStage_eq_of_mem_slab_Cg_Cg_P6M33 (j n) v' hv.1.le (hv.2.trans (htj n))
+    (K n).activeStage_eq_of_mem_slab_Cg_Cg (j n) v' hv.1.le (hv.2.trans (htj n))
   have hvt : v' ≤ σ n := show v ≤ (σ n : ℝ) by rw [hσ n]; exact hv.2.le
   let x' : ((K n).toHistory.stageAt (σ n)).Carrier :=
     cast (congrArg (fun m => ((K n).stage m).Carrier) hσact.symm) x
   have hxx : HEq x' x := cast_heq _ _
   have hx' : x' ∈ riemannianBallOf ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) (max Rad 1 / Real.sqrt (R n)) := by
-    refine (K n).mem_ball_of_incoming_Cg_P6M3 (j n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
+    refine (K n).mem_ball_of_incoming_Cg (j n) hσact.symm (σ n) _ x (yG n) x' (y n) hxx
       (hyG n) ?_
     rw [hσ n, ← hRn n] at *
     exact riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (le_max_left _ _) hsR.le) hx
-  obtain ⟨tr, htr⟩ := RetainedCoreHistory.exists_trace_of_stage_eq_Cg_Cg_P6M33 (K n).toHistory
+  obtain ⟨tr, htr⟩ := RetainedCoreHistory.exists_trace_of_stage_eq_Cg_Cg (K n).toHistory
     (hvact.trans hσact.symm) ((K n).toHistory.activeStage_mono hvt) x'
   have hBv' : (σ n : ℝ) - max B 1 / R n ≤ v' := by
     change (σ n : ℝ) - max B 1 / R n ≤ v
@@ -328,9 +328,9 @@ theorem hgrad_of_selection_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ} 
     (hsT n) (has n) (seedTrace n) (y n) (hR n) (hgood n) hsc.1 hw hd
   have hptx : HEq (tr.point ((K n).toHistory.activeStage v') le_rfl
       ((K n).toHistory.activeStage_mono hvt)) x := htr.trans hxx
-  have hsc' := (K n).scalar_of_incoming_Cg_P6M3 (j n) hvact.symm v x _ hptx
+  have hsc' := (K n).scalar_of_incoming_Cg (j n) hvact.symm v x _ hptx
   have hgoodv := hL9 x' hx' v' hvt hBv' tr (by rw [hsc']; exact hq.le)
-  have hW := (K n).witness_of_stage_Cg_P6M3 (j n) hvact.symm v x _ hptx hgoodv.1
+  have hW := (K n).witness_of_stage_Cg (j n) hvact.symm v x _ hptx hgoodv.1
   obtain ⟨W, -⟩ := hW
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w

@@ -263,7 +263,7 @@ theorem exists_local_backward_limit_of_local_volume_test
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
-private theorem scalar_product_compact_radius_bounds_O3 {c R Q d delta : ℝ}
+private theorem scalar_product_compact_radius_bounds {c R Q d delta : ℝ}
     (hc : 0 < c) (hR : R ≤ Real.sqrt c / 8) (hQ : 2 ≤ Q) (hd : 0 ≤ d)
     (hlower : c ≤ Q * d ^ 2) (hdelta : d < delta / 2) :
     4 * R / Real.sqrt Q < d ∧ d + 4 * R / Real.sqrt Q ≤ delta := by
@@ -282,7 +282,7 @@ private theorem scalar_product_compact_radius_bounds_O3 {c R Q d delta : ℝ}
     nlinarith only [hR, hcd]
   exact ⟨by linarith only [hrad, hdpos], by linarith only [hrad, hdelta, hdpos]⟩
 
-private theorem scalar_product_rescale_bounds_O3 {s a d c B : ℝ}
+private theorem scalar_product_rescale_bounds {s a d c B : ℝ}
     (ha : 0 < a) (hd : 0 ≤ d) (hlower : c ≤ s * d ^ 2) (hupper : s * d ^ 2 ≤ B)
     (hcmp : s / 2 ≤ a ∧ a ≤ 2 * s) :
     Real.sqrt (c / 2) ≤ Real.sqrt a * d ∧
@@ -408,7 +408,7 @@ theorem terminal_slab_punctured_cone_end_exclusion_local
     have hRn : 0 < metricScalarAt Pl.metric (xW' n : Pl.M) :=
       lt_of_lt_of_le (zero_lt_two : (0 : ℝ) < 2) h1
     have hsR := Real.sqrt_pos.mpr hRn
-    obtain ⟨hradlt, hraddelta⟩ := scalar_product_compact_radius_bounds_O3
+    obtain ⟨hradlt, hraddelta⟩ := scalar_product_compact_radius_bounds
       (R := R₀) (Q := metricScalarAt Pl.metric (xW' n : Pl.M))
       (d := dist (xW' n : UniformSpace.Completion W) qW) (delta := delta)
       hc (min_le_right _ _) h1 dist_nonneg h2 h4
@@ -528,7 +528,7 @@ theorem terminal_slab_punctured_cone_end_exclusion_local
     change c ≤ metricScalarAt Pl.metric (xW' (j n) : Pl.M) * d ^ 2 at h2
     change metricScalarAt Pl.metric (xW' (j n) : Pl.M) * d ^ 2 ≤ B at h3
     rw [hdiv]
-    exact scalar_product_rescale_bounds_O3 (hA₂ n) dist_nonneg h2 h3 hn
+    exact scalar_product_rescale_bounds (hA₂ n) dist_nonneg h2 h3 hn
   · filter_upwards [hcap] with n hn
     rw [← hballH n, ← hballP]
     exact hn.2

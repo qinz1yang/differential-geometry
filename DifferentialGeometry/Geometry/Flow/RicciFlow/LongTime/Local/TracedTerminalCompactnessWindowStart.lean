@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem
-    exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_window_P6WA
+    exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_window
     (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {a r A θ : ℝ} {C : ℝ≥0} (ha : 0 ≤ a) (hr : 0 < r) (hA : 1 ≤ A)
     (hθ : 0 < θ) (htime : 6 * C * (A * θ) ≤ 1) :
@@ -174,7 +174,7 @@ theorem
   intro R hR hRrho p
   obtain ⟨r, A, θ, hr, hRr, hA, hθ, htime, hbuf⟩ := hbuffer R hR hRrho
   obtain ⟨B, hB, hbound⟩ :=
-    exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_window_P6WA
+    exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_window
     Phi hPhi hR.le hr hA hθ htime
   refine ⟨B p, hB p, ?_⟩
   filter_upwards [hbuf, hQa.eventually_ge_atTop θ] with n hn hθn

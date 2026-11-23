@@ -77,7 +77,7 @@ theorem rm_scaled_le {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡 3) (M :=
         apply mul_le_mul_of_nonneg_left hsq (by positivity)
     _ ≤ 189 ^ 2 := by simpa using h1
 
-private theorem mul_pow_le_of_time_doubling_S122
+private theorem mul_pow_le_of_time_doubling
     {t r a c B K : ℝ} (n : ℕ) (ht : 0 < t)
     (hr : r ∈ Icc t (2 * t)) (hK : 0 ≤ K) (hc : 0 ≤ c)
     (ha : a ≤ K * c) (hB : t ^ n * c ≤ B) :
@@ -115,7 +115,7 @@ theorem ricTower_le_of_scaled {D : RealTimeInterval} (S' : SolutionOn (I := 𝓡
       3 ^ (s + 4) * nablaKRm04NormSqIntrinsic S' s r y := by
     rw [(curvNormSq_eq S' s r y).symm]
     exact DifferentialGeometry.Geometry.Curvature.ricTower_normSq_le _ s y
-  exact mul_pow_le_of_time_doubling_S122 (2 + s) ht hr
+  exact mul_pow_le_of_time_doubling (2 + s) ht hr
     (pow_nonneg (by norm_num : (0 : ℝ) ≤ 3) (s + 4))
     (nablaKRm04NormSqIntrinsic_nonneg S' s r y) hric h1
 

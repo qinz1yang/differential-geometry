@@ -26,7 +26,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-private theorem rayNeck_workRadius_bounds_P6XS (A H rho : ℝ)
+private theorem rayNeck_workRadius_bounds (A H rho : ℝ)
     (hA : 0 < A) (hH : 4 ≤ H) (hrho : rho + 2 ≤ A * Real.sqrt H + 3) :
     A ≤ 4 * A + 4 ∧ A + (rho + 1) / Real.sqrt H < 4 * A + 4 := by
   have hHpos : 0 < H := (by norm_num : (0 : ℝ) < 4).trans_le hH
@@ -238,7 +238,7 @@ theorem hflowNRay_of_NJseg_SupFn (P : OrientedThreeStage.{u}) (g : P.Metric)
     hQ' hscaleDiv hratio' f hf Pl maps0 M hcanonical
   let Awork : ℝ := 4 * A + 4
   have hAwork : 0 < Awork := add_pos (mul_pos (by norm_num) hA) (by norm_num)
-  obtain ⟨hAAwork, hfit⟩ := rayNeck_workRadius_bounds_P6XS A Hbase rho hA hHbase hrhoBound
+  obtain ⟨hAAwork, hfit⟩ := rayNeck_workRadius_bounds A Hbase rho hA hHbase hrhoBound
   have hvol' (i : ℕ) : ENNReal.ofReal (Awork⁻¹ * r' i ^ 3) ≤
       ballVolume (metric i) (p' i) (r' i) :=
     seed_volume_of_parameter_le (hsmall' i) hA hAAwork (hvol (φ (ind i)))

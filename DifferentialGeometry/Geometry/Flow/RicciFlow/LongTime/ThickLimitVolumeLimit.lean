@@ -106,7 +106,7 @@ theorem defect_quad_le (g : SmoothRiemannianMetric ThreeModel M) (p : M)
     _ = sSup (defectSet g p) * g.inner p V V := by rw [hinv]; ring
 
 omit [SigmaCompactSpace M] in
-private theorem scaled_defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel M) (p : M)
+private theorem scaled_defect_quad_le (g : SmoothRiemannianMetric ThreeModel M) (p : M)
     (V : TangentSpace ThreeModel p) (τ t s : ℝ) (hτ : τ = t * s)
     (hτpos : 0 < τ) (ht : 0 < t) (hs : 0 < s) (ε : ℝ)
     (hD : sSup (defectSet
@@ -131,12 +131,12 @@ private theorem scaled_defect_quad_le_O5 (g : SmoothRiemannianMetric ThreeModel 
 
 end Static
 
-private theorem epsilon_mul_div_lt_O5 (B e : ℝ) (hB : 0 ≤ B) (he : 0 < e) :
+private theorem epsilon_mul_div_lt (B e : ℝ) (hB : 0 ≤ B) (he : 0 < e) :
     e / (B + 1) * B < e := by
   rw [div_mul_eq_mul_div, div_lt_iff₀ (add_pos_of_nonneg_of_pos hB zero_lt_one)]
   nlinarith only [he]
 
-private theorem ricci_scalar_of_defect_limit_O5 (a b : ℕ → ℝ) (A B s : ℝ)
+private theorem ricci_scalar_of_defect_limit (a b : ℕ → ℝ) (A B s : ℝ)
     (hB : 0 ≤ s⁻¹ * B) (ha : Tendsto a atTop (𝓝 A)) (hb : Tendsto b atTop (𝓝 B))
     (hineq : ∀ ε : ℝ, 0 < ε → ∀ᶠ k in atTop,
       |2 * a k + s⁻¹ * b k| ≤ ε * (s⁻¹ * b k)) :
@@ -155,7 +155,7 @@ private theorem ricci_scalar_of_defect_limit_O5 (a b : ℕ → ℝ) (A B s : ℝ
       intro e he
       have h1 := hlim (e / (s⁻¹ * B + 1))
         (div_pos he (add_pos_of_nonneg_of_pos hB zero_lt_one))
-      have h2 := epsilon_mul_div_lt_O5 (s⁻¹ * B) e hB he
+      have h2 := epsilon_mul_div_lt (s⁻¹ * B) e hB he
       simpa only [zero_add] using lt_of_le_of_lt h1 h2
     exact abs_nonpos_iff.mp hle
   rw [mul_inv]

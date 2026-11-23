@@ -28,7 +28,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 universe u
 
 private theorem
-    exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_age_C11KS2
+    exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_age
     (Phi : ℝ → ℝ) (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi)
     {a r A θ : ℝ} {C : ℝ≥0} (ha : 0 ≤ a) (hr : 0 < r) (hA : 1 ≤ A)
     (hθ : 0 < θ) (htime : 6 * C * (A * θ) ≤ 1) :
@@ -185,7 +185,7 @@ theorem
     (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hθθ₁ (zero_le_one.trans hA))
       (by positivity)).trans htime₁
   obtain ⟨B, hB, hbound⟩ :=
-    exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_age_C11KS2
+    exists_normalized_curvature_derivative_bounds_of_buffered_backward_traces_age
     Phi hPhi hR.le hr hA hθ htime
   refine ⟨B p, hB p, ?_⟩
   filter_upwards [hbuf, hQaβ] with n hn hθn

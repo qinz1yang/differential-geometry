@@ -46,7 +46,7 @@ theorem seedVol_of_orig (H : RetainedCoreHistory.{u}) {r : ℝ} (hr : 0 < r) (hc
   rw [hs] at h
   exact h
 
-private theorem scaled_seedTime_lower_P6F4 {c t a s n : ℝ} (hc : 0 < c)
+private theorem scaled_seedTime_lower {c t a s n : ℝ} (hc : 0 < c)
     (hclock : a = t - 1 ^ (2 : ℕ)) (h1 : 1 ≤ a) (has : a ≤ s)
     (hT : n + 1 ≤ c * t) : (n + 1) / 2 ≤ c * s := by
   have ht : t ≤ 2 * a := by
@@ -345,7 +345,7 @@ theorem hbd_stage_jointPrefix_seedVol {P : OrientedThreeStage.{u}} {g : P.Metric
       ((tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).atTop_div_const
         two_pos)
     rw [← hi k]
-    exact scaled_seedTime_lower_P6F4 (hc k) (hclock k) (h1 k)
+    exact scaled_seedTime_lower (hc k) (hclock k) (h1 k)
       (Subtype.coe_le_coe.mpr (has k)) (hTc k)
   have hlo : ∀ k, (Kh k).time (i k).castSucc < σ k := fun k => by
     rw [hi k]
