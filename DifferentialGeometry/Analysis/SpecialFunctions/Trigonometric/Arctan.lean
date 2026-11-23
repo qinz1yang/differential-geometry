@@ -29,10 +29,6 @@ theorem arctan_lt_add_of_lt_tan_add {x y z : ℝ} (hx : 0 < x) (hx1 : x ≤ 1) (
     rw [Real.arctan_one] at hz
     linarith [Real.pi_pos]
 
-theorem hasDerivAt_mul_arctan (c t : ℝ) :
-    HasDerivAt (fun s : ℝ => c * Real.arctan s) (c * (1 / (1 + t ^ 2))) t :=
-  (Real.hasDerivAt_arctan t).const_mul c
-
 theorem abs_mul_arctan_lt {c : ℝ} (hc : 0 < c) (t : ℝ) : |c * Real.arctan t| < 2 * c := by
   have h1 := Real.arctan_lt_pi_div_two t
   have h2 := Real.neg_pi_div_two_lt_arctan t
@@ -46,7 +42,7 @@ theorem bijective_mfderiv_mul_arctan {c : ℝ} (hc : c ≠ 0) (t : ℝ) :
   have hd : c * (1 / (1 + t ^ 2)) ≠ 0 := mul_ne_zero hc (by positivity)
   have hF : (fderiv ℝ (fun s : ℝ => c * Real.arctan s) t : ℝ → ℝ) =
       fun v => v * (c * (1 / (1 + t ^ 2))) := by
-    rw [(hasDerivAt_mul_arctan c t).hasFDerivAt.fderiv]
+    rw [((Real.hasDerivAt_arctan t).const_mul c).hasFDerivAt.fderiv]
     funext v
     simp
   rw [mfderiv_eq_fderiv]
