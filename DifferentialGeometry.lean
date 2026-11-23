@@ -7176,6 +7176,7 @@ public import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 public import DifferentialGeometry.Geometry.Collapse.StaticRegister
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterBranchOuts
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain
+public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.RowFaceGeometry
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCaps
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerDescent
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCorners
