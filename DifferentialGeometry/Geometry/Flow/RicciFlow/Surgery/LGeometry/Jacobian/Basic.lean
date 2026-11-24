@@ -148,9 +148,6 @@ theorem historyLJacobianDensity_nonneg (j : H.StageInterval first last) (s : ℝ
     0 ≤ H.historyLJacobianDensity hle T v p Z₀ j s :=
   Real.sqrt_nonneg _
 
-theorem historyLSourceDensity_nonneg : 0 ≤ H.historyLSourceDensity T p :=
-  Real.sqrt_nonneg _
-
 theorem historyLSourceDensity_pos : 0 < H.historyLSourceDensity T p :=
   Real.sqrt_pos.2 (DifferentialGeometry.Geometry.Riemannian.Variation.curveGram_det_pos
     (I := ThreeModel) (H.stageMetric last T) (fun _ => p) (fun i _ => chartModelBasis ThreeSpace i)
@@ -163,10 +160,6 @@ theorem historyLJacobianDensity_pos (j : H.StageInterval first last) (s : ℝ)
     (I := ThreeModel) (H.stageMetric j.val (T - s ^ 2))
     (fun r => H.historyLCurveMap hle T v p Z₀ j r Z₀.1)
     (fun i r => H.historyLJacobiField hle T v p Z₀ j i r) s hli)
-
-theorem historyReducedJacobian_nonneg : 0 ≤ H.historyReducedJacobian hle T v p Z₀ :=
-  mul_nonneg (div_nonneg (historyLJacobianDensity_nonneg _ _) historyLSourceDensity_nonneg)
-    (Real.exp_pos _).le
 
 private theorem paramDensity_congr {X : Type*} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X]
@@ -228,9 +221,11 @@ theorem ofReal_historyReducedJacobian_eq (hv : 0 < v)
       ENNReal.ofReal (H.historyLJacobianDensity hle T v p Z₀ ⟨first, le_rfl, hle⟩ v /
         H.historyLSourceDensity T p) *
         H.regularizedDensity first last hle T B v p (H.historyLExp hle T v p Z₀) := by
+  have hden : 0 ≤ H.historyLJacobianDensity hle T v p Z₀ ⟨first, le_rfl, hle⟩ v /
+      H.historyLSourceDensity T p :=
+    div_nonneg (historyLJacobianDensity_nonneg _ _) (Real.sqrt_nonneg _)
   rw [regularizedDensity_historyLExp_eq hfloor hv Z₀ hZ, historyReducedJacobian,
-    ENNReal.ofReal_mul (div_nonneg (historyLJacobianDensity_nonneg _ _)
-      historyLSourceDensity_nonneg)]
+    ENNReal.ofReal_mul hden]
 
 end Basic
 
