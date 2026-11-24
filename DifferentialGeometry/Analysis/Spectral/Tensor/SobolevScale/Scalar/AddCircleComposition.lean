@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped Manifold ContDiff BigOperators
 

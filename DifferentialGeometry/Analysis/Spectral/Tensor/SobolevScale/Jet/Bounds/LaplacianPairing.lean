@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Boc
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped Manifold Topology ContDiff BigOperators RealInnerProductSpace
 

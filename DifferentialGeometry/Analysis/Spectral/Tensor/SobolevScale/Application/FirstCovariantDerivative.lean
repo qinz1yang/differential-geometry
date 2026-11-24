@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embeddi
 
 @[expose] public section
 
-noncomputable section
+section
 
 open DifferentialGeometry.RicciFlow
 
