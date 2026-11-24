@@ -2003,7 +2003,6 @@ public import DifferentialGeometry.Analysis.Integration.Convolution.Estimates
 public import DifferentialGeometry.Analysis.Integration.Convolution.Holder
 public import DifferentialGeometry.Analysis.Integration.Convolution.IteratedDerivative
 public import DifferentialGeometry.Analysis.Integration.Convolution.Laplacian
-public import DifferentialGeometry.Analysis.Integration.Convolution.Range
 public import DifferentialGeometry.Analysis.Integration.Convolution.SecondDifference
 public import DifferentialGeometry.Analysis.Integration.CurveConcatenation
 public import DifferentialGeometry.Analysis.Integration.CurveEnergy
@@ -2091,7 +2090,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelect
 public import DifferentialGeometry.Analysis.Integration.Integral.LogarithmicLowerBound
 public import DifferentialGeometry.Analysis.Integration.Integral.LowerBounded
 public import DifferentialGeometry.Analysis.Integration.Integral.LpSupBound
-public import DifferentialGeometry.Analysis.Integration.Integral.MeanNeighborhood
 public import DifferentialGeometry.Analysis.Integration.Integral.MeanSquareDeviation
 public import DifferentialGeometry.Analysis.Integration.Integral.MovingEndpointDerivative
 public import DifferentialGeometry.Analysis.Integration.Integral.ParametricDerivative
