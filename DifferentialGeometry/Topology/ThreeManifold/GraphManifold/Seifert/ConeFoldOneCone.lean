@@ -83,10 +83,6 @@ theorem contDiffAt_blendFn (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im) (hzv :
   exact ((((contDiffAt_const.mul reCLM.contDiff.contDiffAt).div_const _).sub
     contDiffAt_const)).add ((contDiffAt_const.mul (h0.sub h1)).div (h0.add h1) hne)
 
-theorem contDiffAt_blendWeight (hθ : σ.θ₂ = 0) {z : ℂ} (hz : 0 < z.im)
-    (hzv : z ≠ σ.vertexOne) : ContDiffAt ℝ ∞ σ.blendWeight z :=
-  (Analysis.Parabolic.Energy.contDiff_timeCutoff _ _).contDiffAt.comp z (σ.contDiffAt_blendFn hθ hz hzv)
-
 theorem contDiffAt_cornerZero (hθ : σ.θ₂ = 0) (a b : ℝ) {z : ℂ} (hz : z ∈ σ.domTwo) :
     ContDiffAt ℝ ∞ (σ.cornerZero a b) z := by
   have h1 : ContDiffAt ℝ ∞ (fun u => ((coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight u) : ℝ) : ℂ)) z :=
@@ -449,8 +445,10 @@ theorem foldE_local_inf {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
   have hzv := σ.ne_vertexOne_of_foldA₁_le h₁ h₂ (by linarith)
   have hz1 := σ.mem_domOne_of_mem_triangle hz hzv
   refine ⟨σ.cornerInfW σ.blendWeight σ.foldY₁ σ.foldY₂, σ.domOne, σ.isOpen_domOne, hz1,
-    fun w hw => (σ.contDiffAt_cornerInfW _ _ hw (σ.contDiffAt_blendWeight hθ hw.1
-      (σ.vertexOne_ne_of_domOne hw))).contDiffWithinAt, ?_, fun _ => ?_⟩
+    fun w hw => (σ.contDiffAt_cornerInfW _ _ hw
+      ((Analysis.Parabolic.Energy.contDiff_timeCutoff _ _).contDiffAt.comp w
+        (σ.contDiffAt_blendFn hθ hw.1 (σ.vertexOne_ne_of_domOne hw)))).contDiffWithinAt, ?_,
+      fun _ => ?_⟩
   · filter_upwards [continuousAt_const.eventually_lt (DifferentialGeometry.Geometry.Hyperbolic.continuousAt_cuspZeroHeight hz.1) h0,
       continuousAt_const.eventually_lt (σ.continuousAt_etaOne hz.1) h1,
       continuousAt_const.eventually_lt
@@ -461,7 +459,9 @@ theorem foldE_local_inf {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle)
   · obtain ⟨d, hd, hdd⟩ := σ.exists_hasDerivAt_blendWeight hz.1 hzv (fun h => absurd hθ h)
       (σ.re_nonneg_of_triangle hz) (σ.re_le_width_of_mem_triangle hz)
     exact σ.det_fderiv_cornerInfW_ne_zero σ.foldY₁_pos.le σ.foldY₁_lt_foldY₂ σ.foldY₂_lt_sqrt
-      σ.sqrt_constK_le_half hz1 (σ.contDiffAt_blendWeight hθ hz.1 hzv) hdd hd
+      σ.sqrt_constK_le_half hz1
+        ((Analysis.Parabolic.Energy.contDiff_timeCutoff _ _).contDiffAt.comp z
+          (σ.contDiffAt_blendFn hθ hz.1 hzv)) hdd hd
       (σ.blendWeight_nonneg z) (σ.blendWeight_le_one z)
 
 include hθ h₁ in
