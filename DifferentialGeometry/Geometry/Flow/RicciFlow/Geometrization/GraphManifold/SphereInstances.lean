@@ -34,15 +34,6 @@ theorem geometrizes_of_rawGraphPresentation_of_graphPrimeStructure
   geometrizes_of_rawGraphPresentation_of_structure hS
     standardThreeSphereLiftRawGraphPresentation hgeo M G
 
-theorem rawGraphPresentation_sphereSummand_of_graphPrimeStructure_of_unique
-    (hS : GraphPrimeStructure.{u}) (hU : PrimeDecompositionUnique.{u})
-    {M P : ConnectedClosedOrientedManifold.{u} 3}
-    (G : RawGraphPresentation (NoCuts.carrier M)) (S : DifferentialGeometry.Topology.SphereSummand M P)
-    (hP : DifferentialGeometry.Topology.ThreeManifold.IsPrime P) :
-    Nonempty (RawGraphPresentation (NoCuts.carrier P)) :=
-  rawGraphPresentation_of_sphere_summand_of_structure_of_unique hS hU
-    standardThreeSphereLiftRawGraphPresentation G S hP
-
 theorem rawGraphPresentation_sphereSummand_of_graphPrimeStructure_of_occurrence
     (hS : GraphPrimeStructure.{u}) (hO : NonsphereFactorOccurrence.{u})
     {M P : ConnectedClosedOrientedManifold.{u} 3}
