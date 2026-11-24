@@ -440,14 +440,6 @@ private theorem holderIccExtension_holderWith
   rw [heq] at hcomp
   simpa only [NNReal.one_rpow, mul_one] using hcomp
 
-omit [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X] in
-private theorem holderIccExtension_apply
-    (F : ℝ → X) {T : ℝ} (hT : 0 ≤ T) {t : ℝ}
-    (ht : t ∈ Set.Icc 0 T) :
-    holderIccExtension F T hT t = F t := by
-  simp only [holderIccExtension]
-  rw [Set.projIcc_of_mem hT ht]
-
 private theorem abstractSpectralDuhamel_eq_holderIccExtension
     (b : HilbertBasis ι ℝ X) {lam : ι → ℝ} (hlam : ∀ i, 0 ≤ lam i)
     (u₀ : X) (F : ℝ → X) {T : ℝ} (hT : 0 ≤ T) {t : ℝ}
@@ -461,7 +453,9 @@ private theorem abstractSpectralDuhamel_eq_holderIccExtension
   rw [Set.uIcc_of_le ht.1] at hs
   exact congrArg
     (fun v : X => abstractSpectralBoundedC0Semigroup b hlam (t - s) v)
-    (holderIccExtension_apply F hT ⟨hs.1, hs.2.trans ht.2⟩).symm
+    (show holderIccExtension F T hT s = F s from by
+      simp only [holderIccExtension]
+      rw [Set.projIcc_of_mem hT ⟨hs.1, hs.2.trans ht.2⟩]).symm
 
 omit [CompleteSpace X] in
 private theorem abstractSpectralDuhamelHolderCorrection_eq_holderIccExtension
@@ -476,8 +470,12 @@ private theorem abstractSpectralDuhamelHolderCorrection_eq_holderIccExtension
   rw [Set.uIcc_of_le ht.1] at hs
   by_cases hst : s < t
   · simp only [ite_eq_left hst]
-    rw [holderIccExtension_apply F hT ⟨hs.1, hs.2.trans ht.2⟩,
-      holderIccExtension_apply F hT ht]
+    rw [show holderIccExtension F T hT s = F s from by
+        simp only [holderIccExtension]
+        rw [Set.projIcc_of_mem hT ⟨hs.1, hs.2.trans ht.2⟩],
+      show holderIccExtension F T hT t = F t from by
+        simp only [holderIccExtension]
+        rw [Set.projIcc_of_mem hT ht]]
   · simp only [ite_eq_right hst]
 
 private theorem abstractSpectralDuhamelHolderDeriv_eq_holderIccExtension
@@ -488,7 +486,9 @@ private theorem abstractSpectralDuhamelHolderDeriv_eq_holderIccExtension
       abstractSpectralDuhamelHolderDeriv b hlam u₀
         (holderIccExtension F T hT) t := by
   unfold abstractSpectralDuhamelHolderDeriv
-  rw [holderIccExtension_apply F hT ht,
+  rw [show holderIccExtension F T hT t = F t from by
+        simp only [holderIccExtension]
+        rw [Set.projIcc_of_mem hT ht],
     abstractSpectralDuhamelHolderCorrection_eq_holderIccExtension
       b lam F hT ht]
 
@@ -509,7 +509,9 @@ theorem abstractSpectralDuhamelHolderDeriv_repr_apply_of_holderOn
     b hlam u₀ hα hFext ht.1 i
   have hFt : Fext t = F t := by
     simpa only [Fext] using
-      holderIccExtension_apply F hT ⟨ht.1.le, ht.2.le⟩
+      (show holderIccExtension F T hT t = F t from by
+        simp only [holderIccExtension]
+        rw [Set.projIcc_of_mem hT ⟨ht.1.le, ht.2.le⟩])
   rw [← abstractSpectralDuhamelHolderDeriv_eq_holderIccExtension
       b hlam u₀ F hT ⟨ht.1.le, ht.2.le⟩,
     ← abstractSpectralDuhamel_eq_holderIccExtension
