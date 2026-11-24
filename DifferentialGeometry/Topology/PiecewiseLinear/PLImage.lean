@@ -42,7 +42,7 @@ theorem affineIndependent_image_of_injOn_convexHull [DecidableEq F] (A : E →�
     rw [Finset.sum_sub_distrib, ha₀, sub_zero]
   have hc0 : 0 ≤ ∑ v ∈ σ, max (a (A v)) 0 := Finset.sum_nonneg fun v _ => le_max_right _ _
   rcases hc0.lt_or_eq with hpos | hzero
-  · set c := ∑ v ∈ σ, max (a (A v)) 0 with hc
+  · set c := ∑ v ∈ σ, max (a (A v)) 0
     have hμ₁ : ∑ v ∈ σ, max (a (A v)) 0 * c⁻¹ = 1 := by
       rw [← Finset.sum_mul, mul_inv_cancel₀ hpos.ne']
     have hν₁ : ∑ v ∈ σ, max (-a (A v)) 0 * c⁻¹ = 1 := by
