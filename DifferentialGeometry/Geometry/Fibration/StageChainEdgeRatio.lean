@@ -35,7 +35,7 @@ theorem ratio_numbers {Δ k ζ η a u : ℝ} (hΔ : 2 ≤ Δ)
   have h4 : k * Δ ≤ 10001 / 5120000 * Δ := mul_le_mul_of_nonneg_right hk (by linarith only [hΔ])
   linarith only [h1, h2, h3, h4, hζη, hu, hk, hΔ]
 
-private theorem clm_error_bounds_FDC {E F : Type*}
+private theorem clm_error_bounds {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : E →L[ℝ] F) (hf : ‖f‖ ≤ 1) (x y : E) :
     ‖f x - f y‖ ≤ ‖x - y‖ ∧ ‖f y‖ ≤ ‖f x‖ + ‖x - y‖ := by
@@ -48,7 +48,7 @@ private theorem clm_error_bounds_FDC {E F : Type*}
   rw [norm_sub_rev] at htri
   linarith only [htri, hsub]
 
-private theorem fdc02_ratio_scaled_numbers_FDC {Δ r ζ η v U err : ℝ}
+private theorem ratio_scaled_numbers {Δ r ζ η v U err : ℝ}
     (hΔ : 2 ≤ Δ) (hr : 0 < r) (hk : err ≤ 10001 / 5120000 * r)
     (hv : 9 / 10 * r < v) (hu : U < 4 * Δ * v)
     (hm : |v - r * ζ| < err) (hU : r * (ζ * |η|) < U + err) :
@@ -147,18 +147,18 @@ theorem ratio_original (C : StageChain P Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
       (cgpEdgeBlockTag P.toLocalChartFamily P.zero j)).fst‖ = _
     rw [hblk.1, norm_smul, norm_planeAxis, Real.norm_eq_abs,
       abs_of_nonneg (mul_nonneg hrj.le hζI.1), mul_assoc]
-  have hmd := (clm_error_bounds_FDC
+  have hmd := (clm_error_bounds
     (blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j)))) (norm_blockMarkerCLM_le _) (C.E q)
     (cgpGlobalMap P.toLocalChartFamily P.zero q)).1
   rw [Real.norm_eq_abs, hm0] at hmd
-  have hvd := (clm_error_bounds_FDC
+  have hvd := (clm_error_bounds
     (blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
       (.inr (.inr (.inl j)))) (norm_blockVectorCLM_le _) (C.E q)
     (cgpGlobalMap P.toLocalChartFamily P.zero q)).2
   rw [hv0] at hvd
   have hvector := lt_of_le_of_lt hvd (add_lt_add_right herr _)
-  obtain ⟨h1, h2⟩ := fdc02_ratio_scaled_numbers_FDC hΔ hrj hk hv hu
+  obtain ⟨h1, h2⟩ := ratio_scaled_numbers hΔ hrj hk hv hu
     (lt_of_le_of_lt hmd herr) hvector
   exact ⟨hball, h1, h2⟩
 

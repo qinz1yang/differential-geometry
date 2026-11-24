@@ -64,7 +64,7 @@ theorem isOpen_slimRegion (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c c
           (blockMarkerCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) _).continuous))
   · exact (isCompact_range C.continuous_slimMap).isClosed.isOpen_compl
 
-private theorem contMDiff_comp_endomorphism_EFE {Y F : Type}
+private theorem contMDiff_comp_endomorphism {Y F : Type}
     [TopologicalSpace Y] [ChartedSpace E3 Y] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (L : F →L[ℝ] F) {f : Y → F} (hf : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, F) ∞ f) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, F) ∞ (L ∘ f) :=
@@ -73,7 +73,7 @@ private theorem contMDiff_comp_endomorphism_EFE {Y F : Type}
 theorem contMDiff_slimMap (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)) ∞
       C.slimMap := by
-  exact contMDiff_comp_endomorphism_EFE
+  exact contMDiff_comp_endomorphism
     (gafStageQ P.toLocalChartFamily P.zero 2).starProjection C.toChain.stage_smooth.2.2
 
 def slimSubmersion (C : StageChainWithAdjustmentBound P Kj Ξ Γ S eg c cw cadj) :

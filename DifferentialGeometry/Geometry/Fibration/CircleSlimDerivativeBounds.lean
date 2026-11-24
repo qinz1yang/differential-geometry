@@ -37,7 +37,7 @@ theorem norm_inv_smul_blockVector_le {κ : Type*} [Fintype κ] (t : κ) {R : ℝ
     nlinarith [norm_nonneg y, norm_nonneg (blockVectorCLM (V := fun _ : κ => ℝ²) t)]
   exact mul_le_mul_of_nonneg_left h3 (inv_pos.mpr hR).le
 
-private theorem inv_smul_proj_planeAxis_GAFC {R : ℝ} (hR : R ≠ 0) (t : ℝ) :
+private theorem proj_inv_smul_planeAxis {R : ℝ} (hR : R ≠ 0) (t : ℝ) :
     EuclideanSpace.proj (0 : Fin 2) (R⁻¹ • (R • planeAxis t)) = t := by
   rw [smul_smul, inv_mul_cancel₀ hR, one_smul, proj_planeAxis]
 
@@ -48,7 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem abs_mvfderiv_comp_sub_le_GAFC (ℓ : F →L[ℝ] ℝ)
+private theorem abs_mvfderiv_comp_sub_le (ℓ : F →L[ℝ] ℝ)
     {f f₀ : M → F} {η : M → ℝ} {p : M} (W : TangentSpace I p) {a b : ℝ}
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f p)
     (hf₀ : MDifferentiableAt I 𝓘(ℝ, F) f₀ p)
@@ -203,7 +203,7 @@ theorem slim_derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
       blockVectorCLM (V := fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²)
         (.inr (.inl i)) (cgpGlobalMap P.toLocalChartFamily P.zero y)) = _
     exact (congrArg (fun v : ℝ² => EuclideanSpace.proj (0 : Fin 2) ((ρ i.1)⁻¹ • v)) hu).trans
-      (inv_smul_proj_planeAxis_GAFC hri.ne' _)
+      (proj_inv_smul_planeAxis hri.ne' _)
   have hpr : ∀ v : ℝ², |EuclideanSpace.proj (0 : Fin 2) v| ≤ ‖v‖ := fun v => by
     simpa using PiLp.norm_apply_le v (0 : Fin 2)
   have hℓbound : ∀ v, |ℓ v| ≤ (ρ i.1)⁻¹ * ‖v‖ := by
@@ -211,7 +211,7 @@ theorem slim_derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
     rw [hℓ, ContinuousLinearMap.comp_apply, smul_apply]
     exact (hpr _).trans (norm_inv_smul_blockVector_le _ hri _)
   rw [(C.slim_smooth i).1]
-  refine (abs_mvfderiv_comp_sub_le_GAFC ℓ W
+  refine (abs_mvfderiv_comp_sub_le ℓ W
     ((hE p).mdifferentiableAt (by simp)) ((hF p).mdifferentiableAt (by simp))
     hev hℓbound (inv_pos.mpr hri).le (hder p W)).trans_eq ?_
   rw [DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul hri]

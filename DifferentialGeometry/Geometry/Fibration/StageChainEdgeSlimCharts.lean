@@ -188,7 +188,7 @@ theorem circle_stage_plateau (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
   rw [C.stageMap_zero_eq]
   exact (C.circle_marker_and_chart i).2.2.2 p hp hη
 
-private theorem gaf05_row_assemble_GAFD {A B C D E F G : Prop}
+private theorem assemble_row {A B C D E F G : Prop}
     (hA : A) (hB : B) (hC : C) (hchart : D ∧ E ∧ F) (hG : G) :
     A ∧ B ∧ C ∧ D ∧ E ∧ F ∧ G :=
   ⟨hA, hB, hC, hchart.1, hchart.2.1, hchart.2.2, hG⟩
@@ -293,15 +293,15 @@ theorem stageChain_marker_chart_row (C : StageChainWithPlanes P Kj Ξ Γ S eg c 
         gafSlimMarker P.toLocalChartFamily P.zero i (C.toChain.stageMap 2 p) = ρ i.1 ∧
           gafSlimMarker P.toLocalChartFamily P.zero i (C.toChain.E p) = ρ i.1 := by
   refine ⟨fun i => ?_, fun i => ?_, fun i => ?_⟩
-  · exact gaf05_row_assemble_GAFD (C.circlePatch_marker i)
+  · exact assemble_row (C.circlePatch_marker i)
       (C.toChain.finalBase_inter_circle i) (C.circleBase_marker i)
       (C.circleBase_chart i)
       (fun p hp hη => C.circle_stage_plateau i hp hη)
-  · exact gaf05_row_assemble_GAFD (C.edgePatch_marker i)
+  · exact assemble_row (C.edgePatch_marker i)
       (C.toChain.finalBase_inter_edge i) (C.edgeBase_marker i)
       (C.edgeBase_chart i)
       (fun p hp hη ht => C.edge_stage_plateau i hp hη ht)
-  · exact gaf05_row_assemble_GAFD (C.slimPatch_marker i)
+  · exact assemble_row (C.slimPatch_marker i)
       (C.toChain.finalBase_inter_slim i) (C.slimBase_marker i)
       (C.slimBase_chart i)
       (fun p hp hη => C.slim_stage_plateau i hp hη)

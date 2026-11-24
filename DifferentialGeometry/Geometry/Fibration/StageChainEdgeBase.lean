@@ -78,7 +78,7 @@ end StageChain
 
 namespace StageChainWithPlanes
 
-private theorem fdc01_base_marker_bounds_FDC {d r m u : ℝ}
+private theorem base_marker_bounds {d r m u : ℝ}
     (hd : 0 < d) (hr : 0 < r) (hm : m = r) (hu : u / r < 3 * d) :
     9 / 10 * r < m ∧ u < 4 * d * m := by
   rw [hm]
@@ -129,7 +129,7 @@ theorem base_clauses (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw) (hΔ : 100 
       (mul_lt_mul_of_pos_right (by norm_num : (7 : ℝ) < 100) hΔpos) hrk)
   have hW := C.toChain.stageTwo_mem_finalBase k hball
     (by linarith only [hηk, hΔ]) (by linarith only [ht, hΔ])
-  have hbounds := fdc01_base_marker_bounds_FDC hΔpos hrk h56.1 h56.2
+  have hbounds := base_marker_bounds hΔpos hrk h56.1 h56.2
   exact ⟨h56.1, h56.2, hW, hbounds.1, hbounds.2⟩
 
 end StageChainWithPlanes

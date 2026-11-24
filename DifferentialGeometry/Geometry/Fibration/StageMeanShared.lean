@@ -18,7 +18,7 @@ open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-private theorem cfs15_shared_threshold_GAFS4 (k K m : ℕ) :
+private theorem exists_shared_threshold (k K m : ℕ) :
     let ε : ℝ := (1 / 2 : ℝ) ^ (m + 4)
     ∃ δ : ℝ, 0 < δ ∧ ∀ Γ, 0 < Γ → Γ ≤ δ →
       smoothingModulusAt k K (5 / 3) (fun _ => ε) Γ ∧
@@ -110,7 +110,7 @@ private theorem cfs15_shared_threshold_GAFS4 (k K m : ℕ) :
   obtain ⟨x, hx, hyx⟩ := mem_iUnion₂.mp hy
   exact (hcd y (hΩ x hx y hyx)).contDiffWithinAt
 
-private theorem cfs15_modulus_at_point_GAFS4 (k K : ℕ) (Ξ : ℝ → ℝ) (Γ : ℝ)
+private theorem smoothingModulusAt_of_const (k K : ℕ) (Ξ : ℝ → ℝ) (Γ : ℝ)
     (h : smoothingModulusAt k K (5 / 3) (fun _ => Ξ Γ) Γ) :
     smoothingModulusAt k K (5 / 3) Ξ Γ := by
   exact h
@@ -180,10 +180,10 @@ theorem shared_modulus (k K : ℕ) :
                 (∀ i ∈ S, (closedBall i (80 * ε⁻¹ * r i) ∩
                     ball x (8 * ε⁻¹ * r x)).Nonempty → |ℓ i - R₀| ≤ β) →
                 |ℓ (a z) - R₀| ≤ β ∧ ‖ℓ.comp (fderiv ℝ a z)‖ ≤ 2 * cw * β / r x)
-    (fun m => cfs15_shared_threshold_GAFS4 k K m)
+    (fun m => exists_shared_threshold k K m)
   refine ⟨θ₁, hθ₁, Ξ, hΞ, fun Γ hΓ hθΓ => ?_⟩
   obtain ⟨hm, hK, hA, cw, hcw, hmean⟩ := hstage Γ hΓ hθΓ
-  exact ⟨hm, cfs15_modulus_at_point_GAFS4 k K Ξ Γ hK, hA, cw, hcw, hmean⟩
+  exact ⟨hm, smoothingModulusAt_of_const k K Ξ Γ hK, hA, cw, hcw, hmean⟩
 
 theorem shared_modulus_out (k K : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, isSmoothingModulus k K (5 / 3) Ξ ∧

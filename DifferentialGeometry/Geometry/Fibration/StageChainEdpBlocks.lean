@@ -34,7 +34,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-private theorem mvfderiv_proj_block_sub_le_EDPE {κ : Type*} [Fintype κ] (i : κ)
+private theorem mvfderiv_proj_block_sub_le {κ : Type*} [Fintype κ] (i : κ)
     {f f' : M → BlockSpace (fun _ : κ => ℝ²)} {p : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : κ => ℝ²)) f p)
     (hf' : MDifferentiableAt I 𝓘(ℝ, BlockSpace (fun _ : κ => ℝ²)) f' p)
@@ -54,7 +54,7 @@ private theorem mvfderiv_proj_block_sub_le_EDPE {κ : Type*} [Fintype κ] (i : �
 
 end
 
-private theorem abs_inv_mul_sub_le_EDPE {r a b Hd q : ℝ} (hr : 0 < r)
+private theorem abs_inv_mul_sub_le {r a b Hd q : ℝ} (hr : 0 < r)
     (h : |a - r * b| ≤ Hd * q) : |r⁻¹ * a - b| ≤ Hd * (r⁻¹ * q) := by
   have heq : r⁻¹ * a - b = r⁻¹ * (a - r * b) := by
     rw [mul_sub, ← mul_assoc, inv_mul_cancel₀ hr.ne', one_mul]
@@ -320,7 +320,7 @@ theorem derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
             (cgpGlobalMap P.toLocalChartFamily P.zero y))) p W| ≤
         Hd * Real.sqrt (g.inner p W W) := by
     intro p W
-    exact (mvfderiv_proj_block_sub_le_EDPE (cgpEdgeTag P.toLocalChartFamily P.zero)
+    exact (mvfderiv_proj_block_sub_le (cgpEdgeTag P.toLocalChartFamily P.zero)
       ((hE p).mdifferentiableAt (by simp)) ((hF p).mdifferentiableAt (by simp)) W).trans
       (hder p W)
   have hU : ∀ (j : P.edge.finite_centres.toFinset) p (W : TangentSpace 𝓘(ℝ, E3) p),
@@ -331,7 +331,7 @@ theorem derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
             (cgpGlobalMap P.toLocalChartFamily P.zero y))) p W| ≤
         Hd * Real.sqrt (g.inner p W W) := by
     intro j p W
-    exact (mvfderiv_proj_block_sub_le_EDPE (cgpEdgeBlockTag P.toLocalChartFamily P.zero j)
+    exact (mvfderiv_proj_block_sub_le (cgpEdgeBlockTag P.toLocalChartFamily P.zero j)
       ((hE p).mdifferentiableAt (by simp)) ((hF p).mdifferentiableAt (by simp)) W).trans
       (hder p W)
   have hAfun : (fun y => EuclideanSpace.proj (0 : Fin 2)
@@ -384,7 +384,7 @@ theorem derivative (C : StageChain P Kj Ξ Γ S eg c cw) :
         DifferentialGeometry.Geometry.Operator.mvfderiv_const_mul_apply
           (I := 𝓘(ℝ, E3)) (ρ j.1)⁻¹ W hud
     rw [hdiv, DifferentialGeometry.Analysis.Real.sqrt_inv_sq_mul (hρ j.1)]
-    exact abs_inv_mul_sub_le_EDPE (hρ j.1) (by
+    exact abs_inv_mul_sub_le (hρ j.1) (by
       simpa only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] using h1)
 
 theorem low_branch (C : StageChain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100000) :

@@ -81,25 +81,25 @@ end Model
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
-private theorem fc27_use_thresholds_GAF4 {R : ℝ → ℝ → Prop} {Q : Prop}
+private theorem exists_thresholds_imp {R : ℝ → ℝ → Prop} {Q : Prop}
     (h : ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ R Lc η₀)
     (k : ∀ Lc η₀ : ℝ, 0 < Lc → 0 < η₀ → R Lc η₀ → Q) : Q := by
   obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := h
   exact k Lc η₀ hLc hη₀ hrow
 
-private theorem fc27_use_model_row_GAF4 {A B : Type*} {Q : Prop}
+private theorem exists_model_row_imp {A B : Type*} {Q : Prop}
     {H1 H2 H3 H4 H5 H6 H7 H8 : A → B → Prop}
     (h : ∃ a b, H1 a b ∧ H2 a b ∧ H3 a b ∧ H4 a b ∧ H5 a b ∧ H6 a b ∧ H7 a b ∧ H8 a b)
     (k : ∀ a b, H4 a b → H5 a b → H7 a b → H8 a b → Q) : Q := by
   obtain ⟨a, b, hdata⟩ := h
   exact k a b hdata.2.2.2.1 hdata.2.2.2.2.1 hdata.2.2.2.2.2.2.1 hdata.2.2.2.2.2.2.2
 
-private theorem fc27_forall_image_GAF4 {A B : Type*} {S : Set A} {f : A → B}
+private theorem image_forall_of_forall_mem {A B : Type*} {S : Set A} {f : A → B}
     {Q : B → Prop} (h : ∀ p ∈ S, Q (f p)) : ∀ x ∈ f '' S, Q x := by
   rintro x ⟨p, hp, rfl⟩
   exact h p hp
 
-private theorem fc27_assemble_pointwise_planes_GAF4 {A B C : Type*} [Nonempty B]
+private theorem assemble_pointwise_planes {A B C : Type*} [Nonempty B]
     {S : Set A} {H : C → Prop} {D R K : (A → B) → A → Prop}
     {T : (A → B) → C → A → Prop}
     (hlocal : ∀ f x,
@@ -184,7 +184,7 @@ theorem edge_test_pp {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
                 (cgpMarkerTag P.toLocalChartFamily P.zero a) :
                   BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →L[ℝ] ℝ) :
                 BlockSpace (fun _ : GlobalBlockIndex P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
-  refine fc27_use_thresholds_GAF4 (edge_cloud_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin) ?_
+  refine exists_thresholds_imp (edge_cloud_coverage hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin) ?_
   intro Lc η₀ hLc hη₀ hrow
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
@@ -192,10 +192,10 @@ theorem edge_test_pp {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
   have hrowP := hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hb hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr
   have hΔ0 : 0 ≤ Δ := le_trans zero_le_one hΔ
-  refine fc27_assemble_pointwise_planes_GAF4 ?_ ?_
+  refine assemble_pointwise_planes ?_ ?_
   · intro f x h
     with_reducible exact h
-  · refine fc27_forall_image_GAF4 (S := edgeCloudSet P.toLocalChartFamily 7)
+  · refine image_forall_of_forall_mem (S := edgeCloudSet P.toLocalChartFamily 7)
       (f := cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero)) ?_
     intro p hp7
     refine Exists.elim hp7 (fun j hpj => ?_)
@@ -203,7 +203,7 @@ theorem edge_test_pp {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
     have hηp := hpj.2.1
     have htp := hpj.2.2
     have hj : j.1 ∈ P.edge.centres := (Set.Finite.mem_toFinset _).mp j.2
-    refine fc27_use_model_row_GAF4 (hrowP j.1 hj) ?_
+    refine exists_model_row_imp (hrowP j.1 hj) ?_
     intro sgn c hlow hQ2 hrk hcov
     have hx : cgpProjMap P.toLocalChartFamily P.zero (cgpEdgeProjectionTags P.toLocalChartFamily P.zero) p ∈
         gafCloud P.toLocalChartFamily P.zero 1 := ⟨p, hp7, rfl⟩

@@ -61,7 +61,7 @@ variable {Lmax τ γ vs ζ Λz : ℝ} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → �
   {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz}
 
-private theorem zero_face_pointwise_local_EFE {Y B ι : Type*}
+private theorem zero_face_pointwise_local {Y B ι : Type*}
     [TopologicalSpace Y] [CompactSpace Y] [TopologicalSpace B] [T2Space B] [Finite ι]
     (Zs : ι → Set Y) (hcl : ∀ i, IsClosed (Zs i))
     (hdisj : ∀ i j, i ≠ j → Disjoint (Zs i) (Zs j))
@@ -140,7 +140,7 @@ theorem zero_face_pointwise_gen (Ĉ : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
         (by norm_num : (9 : ℝ) / 10 ≤ 99 / 100) hR.le).trans hv.le, ?_⟩
       exact (div_eq_iff hv0.ne').mp (sub_eq_zero.mp hr0)
     exact hfr.symm ▸ hyF
-  exact zero_face_pointwise_local_EFE
+  exact zero_face_pointwise_local
     (fun l : P.zero.finite_centres.toFinset => zspDomain P.toLocalChartFamily P.zero l Ĉ.E)
     hclk (fun l l' hll => Ĉ.disjoint hεr hll) f hf k q O hO
     (fun y hy => hFO (hfr ▸ hy)) _ hrc (fun y hy => (hOprop y hy).2.2) hF
