@@ -155,11 +155,6 @@ private noncomputable def chartPulledWeightedConst
   Real.sqrt (chartPulledWeightedMeasure_le_smul_volume_on_kPouCompact (I := I) (M := M) g α).choose
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma chartPulledWeightedConst_nonneg
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    0 ≤ chartPulledWeightedConst (I := I) (M := M) g α := Real.sqrt_nonneg _
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma eLpNorm_chartPulledWeighted_le_eLpNorm_volume_of_support_in_kPou
     (g : SmoothRiemannianMetric I M) (α : M)
     {f : EuclN → ℝ} (hf_support : Function.support f ⊆ kPouCompact (I := I) (M := M) α) :
@@ -450,8 +445,7 @@ theorem chartPushedPartial_h1_lipschitz
     eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul (I := I) (M := M) g α
       (p := (2 : ℝ≥0∞)) (by norm_num : (1 : ℝ≥0∞) ≤ 2) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
   set M_sqrt : ℝ := chartPulledWeightedConst (I := I) (M := M) g α with hM_sqrt_def
-  have hM_sqrt_nn : 0 ≤ M_sqrt :=
-    chartPulledWeightedConst_nonneg (I := I) (M := M) g α
+  have hM_sqrt_nn : 0 ≤ M_sqrt := by rw [hM_sqrt_def]; exact Real.sqrt_nonneg _
   set C : ℝ := M_sqrt * 2 * C_grad with hC_def
   have hC_nn : 0 ≤ C := by
     apply mul_nonneg
