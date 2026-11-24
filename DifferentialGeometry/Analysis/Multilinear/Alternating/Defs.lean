@@ -34,17 +34,11 @@ theorem elapsed_pos (clock : HarnackClock) : 0 < clock.elapsed := by
 theorem elapsed_ne_zero (clock : HarnackClock) : clock.elapsed ≠ 0 :=
   ne_of_gt clock.elapsed_pos
 
-theorem origin_ne_time (clock : HarnackClock) : clock.origin ≠ clock.time :=
-  ne_of_lt clock.origin_lt_time
-
-theorem one_div_elapsed_pos (clock : HarnackClock) : 0 < 1 / clock.elapsed := by
-  exact one_div_pos.mpr clock.elapsed_pos
-
 theorem not_exists_at_same_time (t : Real) :
     ¬Nonempty {clock : HarnackClock // clock.origin = t ∧ clock.time = t} := by
   intro h
   obtain ⟨clock⟩ := h
-  exact clock.1.origin_ne_time (clock.2.1.trans clock.2.2.symm)
+  exact ne_of_lt clock.1.origin_lt_time (clock.2.1.trans clock.2.2.symm)
 
 end HarnackClock
 
