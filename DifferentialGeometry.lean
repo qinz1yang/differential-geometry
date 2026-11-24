@@ -1414,7 +1414,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Gradient
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientLipschitz
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientLipschitzBound
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Intrinsic
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Submodule
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.WeakPartialLimit
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Invariance
