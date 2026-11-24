@@ -22,11 +22,6 @@ open DifferentialGeometry.RicciFlow (metric_derivWithin_eq_neg_two_ricci)
 namespace DifferentialGeometry
 namespace CheegerGromovCompactness
 
-private theorem function_le_max_zero_one_two
-    (C : Nat → Real) {a : Nat} (ha : a ≤ 2) :
-    C a ≤ max (C 0) (max (C 1) (C 2)) := by
-  interval_cases a <;> simp only [le_max_iff] <;> aesop
-
 private theorem le_max_zero_add_one_of_le_add
     {target err source Cmax : Real}
     (htri : target ≤ source + err) (herr : err < 1)
@@ -1082,8 +1077,11 @@ theorem FlowMetricConvergenceData.gInf_pde
   have hB0 : 0 ≤ B0 := by
     exact le_max_left _ _
   have hCmax : ∀ a : Nat, a ≤ 2 → C a ≤ Cmax := by
+    have hmax : ∀ a, a ≤ 2 → C a ≤ max (C 0) (max (C 1) (C 2)) := by
+      intro a ha
+      interval_cases a <;> simp only [le_max_iff] <;> aesop
     intro a ha
-    exact function_le_max_zero_one_two C ha
+    exact hmax a ha
   have hbddSeqC : ∀ k : Nat, ∀ u ∈ Set.Icc β ψ, ∀ a : Nat, a ≤ 2 →
       metricCovDerivNorm (I := I) a (gTail k u) R x ≤ C a := by
     intro k u hu a _ha
@@ -1317,8 +1315,11 @@ theorem FlowMetricConvergenceData.scalar_convergence_at
   let B0 : Real := max 0 (Cmax + 1)
   have hB0 : 0 ≤ B0 := le_max_left _ _
   have hCmax : ∀ a : Nat, a ≤ 2 → C a ≤ Cmax := by
+    have hmax : ∀ a, a ≤ 2 → C a ≤ max (C 0) (max (C 1) (C 2)) := by
+      intro a ha
+      interval_cases a <;> simp only [le_max_iff] <;> aesop
     intro a ha
-    exact function_le_max_zero_one_two C ha
+    exact hmax a ha
   have hbddSeqC : ∀ k : Nat, ∀ u ∈ Set.Icc β ψ, ∀ a : Nat, a ≤ 2 →
       metricCovDerivNorm (I := I) a (gTail k u) R x ≤ C a := by
     intro k u hu a _ha
@@ -1474,8 +1475,11 @@ theorem FlowMetricConvergenceData.ricci_convergence_at
   let B0 : Real := max 0 (Cmax + 1)
   have hB0 : 0 ≤ B0 := le_max_left _ _
   have hCmax : ∀ a : Nat, a ≤ 2 → C a ≤ Cmax := by
+    have hmax : ∀ a, a ≤ 2 → C a ≤ max (C 0) (max (C 1) (C 2)) := by
+      intro a ha
+      interval_cases a <;> simp only [le_max_iff] <;> aesop
     intro a ha
-    exact function_le_max_zero_one_two C ha
+    exact hmax a ha
   have hbddSeqC : ∀ k : Nat, ∀ u ∈ Set.Icc β ψ, ∀ a : Nat, a ≤ 2 →
       metricCovDerivNorm (I := I) a (gTail k u) R x ≤ C a := by
     intro k u hu a _ha
@@ -1659,8 +1663,11 @@ theorem FlowMetricConvergenceData.ricNorm_convergence_at
   let B0 : Real := max 0 (Cmax + 1)
   have hB0 : 0 ≤ B0 := le_max_left _ _
   have hCmax : ∀ a : Nat, a ≤ 2 → C a ≤ Cmax := by
+    have hmax : ∀ a, a ≤ 2 → C a ≤ max (C 0) (max (C 1) (C 2)) := by
+      intro a ha
+      interval_cases a <;> simp only [le_max_iff] <;> aesop
     intro a ha
-    exact function_le_max_zero_one_two C ha
+    exact hmax a ha
   have hbddSeqC : ∀ k : Nat, ∀ u ∈ Set.Icc β ψ, ∀ a : Nat, a ≤ 2 →
       metricCovDerivNorm (I := I) a (gTail k u) R x ≤ C a := by
     intro k u hu a _ha
