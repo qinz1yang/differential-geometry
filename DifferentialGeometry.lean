@@ -3317,7 +3317,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Ne
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Piece
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Scale
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Series
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Shell
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Summation
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.TailScale
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Flux.Value
