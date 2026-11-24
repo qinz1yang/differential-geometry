@@ -30,16 +30,6 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private theorem memLp_time_space_of_volume_restrict
-    {P : Type*} [MeasurableSpace P] {η : Measure P} [SFinite η]
-    {T t₀ t₁ : ℝ} {Ω Ω₀ : Set P} {p : ℝ≥0∞} {f : ℝ × P → ℝ}
-    (hf : MemLp f p (((volume : Measure ℝ).prod η).restrict (Icc 0 T ×ˢ Ω)))
-    (hΩ : Ω₀ ⊆ Ω) :
-    MemLp f p (((timeMeasure T).restrict (Icc t₀ t₁)).prod (η.restrict Ω₀)) := by
-  rw [← Measure.prod_restrict] at hf
-  exact hf.mono_measure
-    (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hΩ le_rfl))
-
 omit [T2Space M] [CompactSpace M] in
 private theorem local_coefficient_memLp
     {D : RealTimeInterval}
@@ -61,11 +51,15 @@ private theorem local_coefficient_memLp
   · intro i j
     have hb := MetricExtension.weightedInvGramOnEuclid_family_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) i j (volume.prod volume)
-    exact memLp_time_space_of_volume_restrict hb Subset.rfl
+    rw [← Measure.prod_restrict] at hb
+    exact hb.mono_measure
+      (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono Subset.rfl le_rfl))
   · intro i j
     have hb := MetricExtension.weightedInvGramOnEuclid_family_fderiv_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c hΩ₀s i j j (volume.prod volume)
-    exact memLp_time_space_of_volume_restrict hb Subset.rfl
+    rw [← Measure.prod_restrict] at hb
+    exact hb.mono_measure
+      (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono Subset.rfl le_rfl))
 
 omit [T2Space M] [CompactSpace M] in
 private theorem density_local_block
@@ -101,7 +95,9 @@ private theorem density_local_block
     have h := (hc.mono (Set.prod_mono hreg hΩV)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
       (Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
-    exact memLp_time_space_of_volume_restrict h hsub
+    rw [← Measure.prod_restrict] at h
+    exact h.mono_measure
+      (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl))
   have hDρ : MemLp (fun p => fderiv ℝ ρ p (1, 0)) ∞ ν := by
     have hc : ContDiffOn ℝ (⊤ : ℕ∞) (fun p => fderiv ℝ ρ p (1, 0))
         (D.regular ×ˢ chartTarget) :=
@@ -110,7 +106,9 @@ private theorem density_local_block
     have h := (hc.continuousOn.mono (Set.prod_mono hreg hΩV)).memLp_top_of_subset_isCompact
       (isCompact_Icc.prod hΩc) (measurableSet_Icc.prod hΩ.measurableSet)
       (Set.prod_mono Subset.rfl subset_closure) (μ := (volume : Measure ℝ).prod volume)
-    exact memLp_time_space_of_volume_restrict h hsub
+    rw [← Measure.prod_restrict] at h
+    exact h.mono_measure
+      (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono hsub le_rfl))
   exact ⟨hΩV, hρsmooth, hρne, hρinv, hDρ⟩
 
 private theorem ae_local_divergence_source
@@ -492,23 +490,31 @@ theorem IsWeakEvolutionSolution.norm_weak_time_derivative_le
   have hρ : MemLp ρ ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.densityOnEuclid_family_memLp_top hG isCompact_Icc hreg α
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume)
-    exact memLp_time_space_of_volume_restrict hb Subset.rfl
+    rw [← Measure.prod_restrict] at hb
+    exact hb.mono_measure
+      (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono Subset.rfl le_rfl))
   have hB (i) : MemLp (B i) ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top X isCompact_Icc
       measurableSet_Icc α (hXcont.mono (prod_mono Subset.rfl (subset_univ _)))
       hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) i (volume.prod volume)
-    exact memLp_time_space_of_volume_restrict hb Subset.rfl
+    rw [← Measure.prod_restrict] at hb
+    exact hb.mono_measure
+      (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono Subset.rfl le_rfl))
   have hτ : MemLp τ ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hb := MetricExtension.traceTimeDerivMetric_comp_chartInverse_memLp_top hG isCompact_Icc
       hreg α hΩ₀.measurableSet hΩ₀c (hΩ₀s.trans (image_mono interior_subset)) (volume.prod volume)
-    exact memLp_time_space_of_volume_restrict hb Subset.rfl
+    rw [← Measure.prod_restrict] at hb
+    exact hb.mono_measure
+      (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono Subset.rfl le_rfl))
   have ha : MemLp (fun p : ℝ × EuStd => a p.1) ∞ (μ.prod (volume.restrict Ω₀)) := by
     have hc := hacont.comp continuousOn_fst (fun _ hp => hp.1 : MapsTo Prod.fst
       (Icc (0 : ℝ) T ×ˢ closure Ω₀) (Icc (0 : ℝ) T))
     have hb := hc.memLp_top_of_subset_isCompact (isCompact_Icc.prod hΩ₀c)
       (measurableSet_Icc.prod hΩ₀.measurableSet) (prod_mono Subset.rfl subset_closure)
       (μ := (volume : Measure ℝ).prod volume)
-    exact memLp_time_space_of_volume_restrict hb Subset.rfl
+    rw [← Measure.prod_restrict] at hb
+    exact hb.mono_measure
+      (Measure.prod_mono Measure.restrict_le_self (Measure.restrict_mono Subset.rfl le_rfl))
   have hC (i) : MemLp (C i) ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) (hB i)
   have hC₀ : MemLp C₀ ∞ (μ.prod (volume.restrict Ω₀)) := hρ.fun_mul (r := ∞) ((hτ.const_mul (1 / 2 : ℝ)).sub ha)
   obtain ⟨_, _, _, hρinv, hDρ⟩ := density_local_block (hG := hG) (hreg := hreg)
