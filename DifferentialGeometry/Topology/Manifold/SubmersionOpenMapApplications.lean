@@ -39,9 +39,4 @@ theorem isOpenMap_proj_of_submersion (R : CircleRegion W) : IsOpenMap R.proj := 
     exact ⟨q.val, hq, (R.projection_trivialization _ q).symm⟩
   · exact ⟨_, ⟨_, ⟨⟨a, haV⟩, ha, rfl⟩, rfl⟩, R.projection_trivialization _ _⟩
 
-theorem proj_map_nhds_of_submersion (R : CircleRegion W) (x : R.domain) :
-    map R.proj (𝓝 x) = 𝓝 (R.proj x) :=
-  le_antisymm R.proj.continuous.continuousAt
-    (R.isOpenMap_proj_of_submersion.nhds_le x)
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleRegion
