@@ -26,27 +26,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 open DifferentialGeometry.Integral.Measure
 
-theorem exists_continuous_representative_of_memWkpChart_isRegular
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    [NeZero (Module.finrank ℝ E)]
-    (g : SmoothRiemannianMetric I M)
-    {k : ℕ} (hk : Module.finrank ℝ E < 2 * k)
-    (hreg : RegularExponent.IsRegular (Module.finrank ℝ E : ℝ) 2 k)
-    {u : M → ℝ} (hu_meas : Measurable u)
-    (hu : MemWkpChart (I := I) (M := M) k 2 u) :
-    ∃ ũ : M → ℝ, Continuous ũ ∧
-      ũ =ᵐ[riemannianVolumeMeasure I M g] u := by
-  obtain ⟨ũ, _C, hũ_cont, _hC_nn, hũ_ae, _hũ_bound⟩ :=
-    sobolev_embedding_chart_C0_Hk (I := I) (M := M) g hk hreg
-      hu_meas hu
-  refine ⟨ũ, hũ_cont, ?_⟩
-  have hμ_eq :
-      riemannianMeasure (I := I) g (chartAtlasPOU I M) =
-        riemannianVolumeMeasure I M g :=
-    (riemannianVolumeMeasure_def (I := I) (M := M) g).symm
-  rw [hμ_eq] at hũ_ae
-  exact hũ_ae
-
 theorem exists_continuous_representative_of_memWkpChart
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     [NeZero (Module.finrank ℝ E)]
