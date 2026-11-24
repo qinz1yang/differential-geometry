@@ -66,18 +66,6 @@ private theorem iteratedCovGrad_smul_real (g : SmoothRiemannianMetric I M) (r s 
   | succ j ih => rw [iteratedCovGrad_succ, iteratedCovGrad_succ, ih,
       DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad_smul]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma riemannianFiberNormSq_smul_value (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (x : M) (c : ℝ) (v : TensorRSSpace r s I x) :
-    riemannianFiberNormSq (I := I) (M := M) g r s x (c • v) =
-      c ^ 2 * riemannianFiberNormSq (I := I) (M := M) g r s x v := by
-  rw [riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x (c • v),
-    riemannianFiberNormSq_eq_tensorInnerPointwise (I := I) (M := M) g r s x v]
-  rw [TensorRSSpace.toModel_smul, tensorInnerPointwise_smul_left,
-    tensorInnerPointwise_smul_right]
-  ring
-
 end NormedScalarHelpers
 
 omit [I.Boundaryless] in
@@ -283,21 +271,6 @@ private lemma sharpGradKoszul_double_pair_bound
       (le_trans h34 (add_le_add
         (mul_le_mul_of_nonneg_left h3 htwo) (mul_le_mul_of_nonneg_left h4 htwo))) htwo)
 
-private lemma sharpGradKoszul_grid_convolution_bound
-    (i : ℕ) (b c1 c2 p q : ℕ → ℝ)
-    (hb : ∀ l, 0 ≤ b l) (hc1 : ∀ u, 0 ≤ c1 u) (hc2 : ∀ w, 0 ≤ c2 w)
-    (hp : ∀ u, u ≤ i →
-      p u ≤ c1 u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1))
-    (hq : ∀ w, w ≤ i →
-      q w ≤ c2 w * Combinatorics.boundedFactorGridWindow b (i + 1) (w + 3))
-    (hq_nn : ∀ w, 0 ≤ q w) :
-    (∑ u ∈ Finset.range (i + 1), p u * ∑ w ∈ Finset.range (i + 1 - u), q w) ≤
-      (∑ u ∈ Finset.range (i + 1), c1 u *
-        ∑ w ∈ Finset.range (i + 1 - u),
-          c2 w * Combinatorics.windowPairCellCount (u + 1) (w + 3)) *
-        Combinatorics.boundedFactorGridWindow b (i + 1) (i + 3) :=
-  Combinatorics.boundedFactorGridWindow_convolution_le b c1 c2 p q i hb hc1 hc2 hp hq hq_nn
-
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 private lemma sharpGradKoszul_four_weight_norm_bound
     (g₀ : SmoothRiemannianMetric I M) (w : ℕ) (x : M)
@@ -485,7 +458,7 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
     rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 i (2 : ℝ) _,
       SmoothCcTensor.toSection_smul]
     rfl
-  rw [hsm, riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (2 : ℝ) _,
+  rw [hsm, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (2 : ℝ) _,
     show ((2 : ℝ)) ^ 2 = 4 from by norm_num]
   have hPT : ∀ u : ℕ, u ≤ i →
       t u ≤ CPT u * Combinatorics.boundedFactorGridWindow b (i + 1) (u + 1) :=
@@ -518,7 +491,7 @@ theorem ricciCovariantTermSharpGradKoszulResidualField_metric_difference_jet_nor
     (by norm_num : (0 : ℝ) ≤ 4)) ?_
   have hq_nn : ∀ w, 0 ≤ q w := fun w =>
     riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (6 + w) x _
-  have hsum := sharpGradKoszul_grid_convolution_bound i b CPT CX t q
+  have hsum := Combinatorics.boundedFactorGridWindow_convolution_le b CPT CX t q i
     hb_nn hCPT_nn hCX_nn hPT hWX hq_nn
   calc (4 : ℝ) * (diagonalGridGrowthFactor (E := E) i *
         ∑ u ∈ Finset.range (i + 1), t u * ∑ w ∈ Finset.range (i + 1 - u), q w)
@@ -611,7 +584,7 @@ theorem
     rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 i (-(1 / 2) : ℝ) _,
       SmoothCcTensor.toSection_smul]
     rfl
-  rw [hsm, riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (-(1 / 2) : ℝ) _,
+  rw [hsm, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (-(1 / 2) : ℝ) _,
     show ((-(1 / 2) : ℝ)) ^ 2 = 1 / 4 from by norm_num]
   have hPT : ∀ u : ℕ, u ≤ i →
       riemannianFiberNormSq (I := I) (M := M) g₀ 6 (2 + u) x
@@ -777,23 +750,6 @@ theorem
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-private theorem operatorFieldComposition_smul_left_local (g : SmoothRiemannianMetric I M) (a b c : ℕ)
-    (k : ℝ) (Φ : SmoothCcTensor g b c) (W : SmoothCcTensor g a b) :
-    ccOperatorFieldComp (I := I) (M := M) g a b c (k • Φ) W =
-      k • ccOperatorFieldComp (I := I) (M := M) g a b c Φ W := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [show ((k • ccOperatorFieldComp (I := I) (M := M) g a b c Φ W).toSection x) =
-      k • (ccOperatorFieldComp (I := I) (M := M) g a b c Φ W).toSection x from by
-    rw [SmoothCcTensor.toSection_smul]; rfl]
-  rw [operatorFieldComposition_toSection, operatorFieldComposition_toSection]
-  rw [show ((k • Φ).toSection x : TensorRSSpace b c I x) = k • Φ.toSection x from by
-    rw [SmoothCcTensor.toSection_smul]; rfl]
-  rw [ContinuousLinearMap.smul_comp]
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
-    [SigmaCompactSpace M] in
 @[simp] private theorem operatorFieldComposition_ccSlotSwapField_involutive (g : SmoothRiemannianMetric I M)
     (C : SmoothCcTensor g 2 2) :
     ccOperatorFieldComp (I := I) (M := M) g 2 2 2
@@ -928,7 +884,7 @@ theorem backgroundRicciCommutatorDiffDecompositionRemainderField_input_symm_jet_
               (ricciCovariantTermSharpGradKoszulResidualField (I := I) (M := M) g₀ g₁
                 (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁))).toSection x from by
             rw [SmoothCcTensor.toSection_smul]; rfl,
-          riemannianFiberNormSq_smul_value,
+          DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul,
           show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
         have hnn := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 (2 + n) x
           ((iteratedCovGrad (I := I) g₀ 2 2 n
@@ -994,7 +950,7 @@ theorem backgroundRicciCommutatorDiffDecompositionRemainderField_input_symm_jet_
                 (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁)
             - ricciContractionRemainderField (I := I) (M := M) g₀ g₁
                 (metricDifferenceCcTensor (I := I) (M := M) g₀ g₁) from rfl]
-      simp only [operatorFieldComposition_sub_left, operatorFieldComposition_add_left, operatorFieldComposition_smul_left_local,
+      simp only [operatorFieldComposition_sub_left, operatorFieldComposition_add_left, DifferentialGeometry.Analysis.Spectral.ccOperatorFieldComp_smul_left,
         operatorFieldComposition_ccSlotSwapField_involutive]
       abel
     rw [hsubject]
@@ -1009,7 +965,7 @@ theorem backgroundRicciCommutatorDiffDecompositionRemainderField_input_symm_jet_
       rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 i (1 / 2 : ℝ) _,
         SmoothCcTensor.toSection_smul]
       rfl
-    rw [hsm, riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
+    rw [hsm, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
       show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
     have hsplit2 : (iteratedCovGrad (I := I) g₀ 2 2 i
         (BD
@@ -1674,7 +1630,7 @@ theorem ricciOrderZeroCommutatorCoefficientField_inputSlotSymm_fiberNormSq_jet_l
       rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 i (1 / 2 : ℝ) _,
         SmoothCcTensor.toSection_smul]
       rfl
-    rw [hsm, riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
+    rw [hsm, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
       show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
     have hsplit : (iteratedCovGrad (I := I) g₀ 2 2 i
         (ricciOrderZeroConnectionDifferenceCommutatorCoefficientField (I := I) (M := M) g₀ g₁
@@ -2069,7 +2025,7 @@ private theorem exists_riemannianFiberNormSq_iteratedCovGrad_decompositionKernel
       SmoothCcTensor.toSection_add]
     rfl
   rw [hker, hsm, hsplit]
-  rw [riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
+  rw [DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
     show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
   have h1 := hC1 g₁ P htie hδ_le hδ0 hbound i x
   have h2 := hC2 g₁ P htie hδ_le hδ0 hbound i x
@@ -2167,7 +2123,7 @@ theorem decompositionKernelContractionField_input_symm_jet_norm_sq_le_gridWindow
       rw [iteratedCovGrad_smul_real (I := I) g₀ 2 2 i (1 / 2 : ℝ) _,
         SmoothCcTensor.toSection_smul]
       rfl
-    rw [hsm, riemannianFiberNormSq_smul_value (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
+    rw [hsm, DifferentialGeometry.TensorMetric.riemannianFiberNormSq_smul (I := I) (M := M) g₀ 2 (2 + i) x (1 / 2 : ℝ) _,
       show (1 / 2 : ℝ) ^ 2 = 1 / 4 from by norm_num]
     have hsplit : (iteratedCovGrad (I := I) g₀ 2 2 i
         (K + ccOperatorFieldComp (I := I) (M := M) g₀ 2 2 2 K
