@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

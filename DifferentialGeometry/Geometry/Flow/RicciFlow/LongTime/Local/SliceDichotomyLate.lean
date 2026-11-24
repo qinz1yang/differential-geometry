@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CapWindowStdCompLate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomy
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExten
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminalWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageMetric
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

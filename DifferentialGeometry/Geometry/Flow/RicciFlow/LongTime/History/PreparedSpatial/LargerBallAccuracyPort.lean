@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.Decay
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargerBallAccuracy
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.Decay
-import all Mathlib.Data.Nat.Find
 
 @[expose] public section
 
