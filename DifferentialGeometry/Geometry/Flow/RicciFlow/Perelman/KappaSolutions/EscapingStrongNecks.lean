@@ -3,7 +3,13 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientKappaFixedCompactness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeckDetection
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.DomainEmbedding
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ComparisonTimeJets
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PointedFlowSlices
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.CrossTensorPullback
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
+public import DifferentialGeometry.Geometry.Neck.ModelWitness
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeckRecognition
 public import DifferentialGeometry.Geometry.Neck.SpatialNeckDetection
 
 @[expose] public section

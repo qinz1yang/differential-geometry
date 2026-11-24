@@ -2,7 +2,12 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHornGeometry.Defs
 public import DifferentialGeometry.Geometry.Neck.CylinderReferenceModel
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeckPartialDiffeomorph
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeck
+public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDiffeomorph
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.RingTheory.TotallySplit
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.StrongNeckRecognition
 public import DifferentialGeometry.Geometry.Metric.Construction.TensorOpenExtension
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.Locality
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.OpenTensorJets
