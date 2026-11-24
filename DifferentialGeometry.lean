@@ -1060,7 +1060,6 @@ public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModul
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.DiskCoordinates
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.InverseBoundary
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.LipschitzExtension
-public import DifferentialGeometry.Analysis.Complex.RiemannMapping.Onto
 public import DifferentialGeometry.Analysis.Complex.Smooth
 public import DifferentialGeometry.Analysis.Complex.SmoothMul
 public import DifferentialGeometry.Analysis.Complex.SquareDifference
