@@ -86,12 +86,6 @@ theorem postMetric_contDiffAt (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤
   filter_upwards [isOpen_Ioo.mem_nhds ht₁] with s hs
   rw [hmeq s hs]
 
-theorem postMetric_smooth_in_time (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
-    (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b)
-    (x : (postStage O t₀).Carrier) (v w : TangentSpace ThreeModel x) :
-    ContDiffOn ℝ ∞ (fun s : ℝ => (postMetricAt O t₀ s).inner x v w) (Ioo a b) :=
-  fun _ ht₁ => (postMetric_contDiffAt O ha hno ht₀ ht₁ x v w).contDiffWithinAt
-
 theorem postMetric_hasDerivAt_ricci (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t₀ : ℝ} (ht₀ : t₀ ∈ Ioo a b) :
     ∃ (D : RealTimeInterval) (S : SolutionOn (I := ThreeModel) (M := (postStage O t₀).Carrier) D),
