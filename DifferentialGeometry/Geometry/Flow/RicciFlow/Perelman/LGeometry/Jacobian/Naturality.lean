@@ -232,31 +232,6 @@ theorem lRegularizedAction_comp_of_localPullMetric
     inner_localPullMetric_eq (hg s hs), scalar_eq_comp_of_localPullMetric S S' (hg s hs),
     Function.comp_apply]
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold J ∞ N] [T2Space M] [T2Space N] in
-private theorem vec2_map (f : M → N) (x : M) (u w : TangentSpace I x) :
-    (fun i => mfderiv I J f x (vec2 u w i)) =
-      vec2 (mfderiv I J f x u) (mfderiv I J f x w) := by
-  funext i
-  fin_cases i <;> rfl
-
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold J ∞ N] [T2Space M] [T2Space N] in
-private theorem vec3_map (f : M → N) (x : M) (u v w : TangentSpace I x) :
-    (fun i => mfderiv I J f x (vec3 u v w i)) =
-      vec3 (mfderiv I J f x u) (mfderiv I J f x v) (mfderiv I J f x w) := by
-  funext i
-  fin_cases i <;> rfl
-
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I.Boundaryless] [J.Boundaryless]
-  [IsManifold I ∞ M] [IsManifold J ∞ N] [T2Space M] [T2Space N] in
-private theorem vec4_map (f : M → N) (x : M) (a b c d : TangentSpace I x) :
-    (fun i => mfderiv I J f x (vec4 a b c d i)) =
-      vec4 (mfderiv I J f x a) (mfderiv I J f x b) (mfderiv I J f x c)
-        (mfderiv I J f x d) := by
-  funext i
-  fin_cases i <;> rfl
-
 omit [I.Boundaryless] [J.Boundaryless] in
 private theorem rm04_of_localPullMetric
     (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
@@ -268,8 +243,13 @@ private theorem rm04_of_localPullMetric
   let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
   let _ : CompleteSpace F := FiniteDimensional.complete ℝ F
   change metricRm04 (S'.base.metric t) (f x) _ = metricRm04 (S.base.metric t) x _
+  have hvec4 : (fun i => mfderiv I J f x (vec4 a b c d i)) =
+      vec4 (mfderiv I J f x a) (mfderiv I J f x b) (mfderiv I J f x c)
+        (mfderiv I J f x d) := by
+    funext i
+    fin_cases i <;> rfl
   rw [metricRm04_apply, metricRm04_apply, hg,
-    DifferentialGeometry.Geometry.Tensor.metricRm04At_localPullMetric, vec4_map]
+    DifferentialGeometry.Geometry.Tensor.metricRm04At_localPullMetric, hvec4]
 
 private theorem nablaRicci_of_localPullMetric
     (S : SolutionOn (I := I) (M := M) D) (S' : SolutionOn (I := J) (M := N) D')
@@ -287,7 +267,11 @@ private theorem nablaRicci_of_localPullMetric
       rw [metricRicci_apply, metricRicci_apply]
       exact DifferentialGeometry.Geometry.Tensor.metricRicciAt_localPullMetric _ f hf y v)
     1 x (vec3 u v w)
-  rw [← hg, vec3_map] at key
+  have hvec3 : (fun i => mfderiv I J f x (vec3 u v w i)) =
+      vec3 (mfderiv I J f x u) (mfderiv I J f x v) (mfderiv I J f x w) := by
+    funext i
+    fin_cases i <;> rfl
+  rw [← hg, hvec3] at key
   exact key.symm
 
 omit [I.Boundaryless] [J.Boundaryless] in
@@ -307,7 +291,11 @@ private theorem iterCov_two_of_localPullMetric
       CheegerGromovCompactness.iterCov g 0 A 2 x (vec2 u w) := by
   have key := DifferentialGeometry.Geometry.Tensor.iter_cov_localPullMetric g' f hf A B hAB 2 x
     (vec2 u w)
-  rw [← hg, vec2_map] at key
+  have hvec2 : (fun i => mfderiv I J f x (vec2 u w i)) =
+      vec2 (mfderiv I J f x u) (mfderiv I J f x w) := by
+    funext i
+    fin_cases i <;> rfl
+  rw [← hg, hvec2] at key
   exact key.symm
 
 private theorem hessianScalar_of_localPullMetric
