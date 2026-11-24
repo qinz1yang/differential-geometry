@@ -32,16 +32,11 @@ theorem normSq_recentre (v : ℂ) :
   rw [normSq_mul, normSq_conj, normSq_ofReal, ← cNorm_sq v]
   ring
 
-theorem normSq_recentreInv (v : ℂ) :
-    normSq (cNorm v : ℂ) + normSq (-((cNorm v : ℂ) * conj v)) = 1 := by
-  rw [normSq_neg]
-  exact normSq_recentre v
-
 def recentreS3 (v : ℂ) : S3Lift :=
   suLift (cNorm v) ((cNorm v : ℂ) * conj v) (normSq_recentre v) 0
 
 def recentreInvS3 (v : ℂ) : S3Lift :=
-  suLift (cNorm v) (-((cNorm v : ℂ) * conj v)) (normSq_recentreInv v) 0
+  suLift (cNorm v) (-((cNorm v : ℂ) * conj v)) (by rw [normSq_neg]; exact normSq_recentre v) 0
 
 theorem recentreInvS3_mul_recentreS3 (v : ℂ) : recentreInvS3 v * recentreS3 v = 1 := by
   have h := cNorm_sq v
