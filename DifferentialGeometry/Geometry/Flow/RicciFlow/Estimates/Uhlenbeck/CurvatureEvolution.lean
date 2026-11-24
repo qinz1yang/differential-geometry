@@ -523,15 +523,6 @@ theorem rm04BaseEvolution_at
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem ricci_symmetric_in_frame
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    {Idx : Type*} (frame : Idx -> (x : M) -> TangentSpace I x) :
-    RicciSymmetricInFrameOn (I := I) S frame :=
-  fun t x i j => SolutionOn.ricciAt_symm (I := I) S t x (frame i x) (frame j x)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
 theorem rmBaseDeriv_basis
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (x₀ : M)
