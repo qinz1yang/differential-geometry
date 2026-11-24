@@ -32,8 +32,12 @@ variable {Z : ZeroDomains W} {C : CuspCores W E} (S : SlimPieces W Z C)
 
 theorem isClosed_residualSet (Fl : S.ResidualFace) : IsClosed (S.residualSet Fl) := by
   rcases Fl with ⟨F | F, _⟩ | e
-  · exact ((isCompact_modelBoundaryFace F.2).image (Z.piece F.1).continuous_map).isClosed
-  · exact ((isCompact_modelBoundaryFace F.2.1).image (C.piece F.1).continuous_map).isClosed
+  · exact ((Component.isClosed (ModelWithCorners.isClosed_boundary (I := 𝓡∂ 3)
+    (M := (Z.piece F.1).Piece) (n := ∞) (by simp)) F.2).isCompact.image
+    (Z.piece F.1).continuous_map).isClosed
+  · exact ((Component.isClosed (ModelWithCorners.isClosed_boundary (I := 𝓡∂ 3)
+    (M := (C.piece F.1).Piece) (n := ∞) (by simp)) F.2.1).isCompact.image
+    (C.piece F.1).continuous_map).isClosed
   · exact (S.isCompact_endSet e.1).isClosed
 
 end SlimPieces

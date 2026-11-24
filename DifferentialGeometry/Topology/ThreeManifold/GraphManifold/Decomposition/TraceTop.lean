@@ -56,11 +56,6 @@ theorem finite_actualComponent_boundary {M : Type*} [TopologicalSpace M]
 theorem finite_modelBoundaryFace_of_piece (P : PieceEmbedding W) : Finite (ModelBoundaryFace P) :=
   finite_actualComponent_boundary
 
-theorem isCompact_modelBoundaryFace {P : PieceEmbedding W} (F : ModelBoundaryFace P) :
-    IsCompact F.1 :=
-  (Component.isClosed (ModelWithCorners.isClosed_boundary (I := 𝓡∂ 3) (M := P.Piece)
-    (n := ∞) (by simp)) F).isCompact
-
 namespace CircleBundle
 
 variable (R : CircleBundle W)
@@ -170,16 +165,16 @@ theorem finite_circleFace : Finite Rw.CircleFace := by
   exact Finite.of_equiv _ (CircleFaceLabel.equivSum _ _).symm
 
 theorem isCompact_neighbourSet : ∀ F : NeighbourFace Rw.zero Rw.cusp, IsCompact (neighbourSet F)
-  | .inl F => (isCompact_modelBoundaryFace F.2).image (Rw.zero.piece F.1).continuous_map
-  | .inr F => (isCompact_modelBoundaryFace F.2.1).image (Rw.cusp.piece F.1).continuous_map
+  | .inl F => (Component.isClosed (ModelWithCorners.isClosed_boundary (I := 𝓡∂ 3)
+    (M := (Rw.zero.piece F.1).Piece) (n := ∞) (by simp)) F.2).isCompact.image
+    (Rw.zero.piece F.1).continuous_map
+  | .inr F => (Component.isClosed (ModelWithCorners.isClosed_boundary (I := 𝓡∂ 3)
+    (M := (Rw.cusp.piece F.1).Piece) (n := ∞) (by simp)) F.2.1).isCompact.image
+    (Rw.cusp.piece F.1).continuous_map
 
 theorem isCompact_residualSet : ∀ F : Rw.slim.ResidualFace, IsCompact (Rw.slim.residualSet F)
   | .inl F => Rw.isCompact_neighbourSet F.1
   | .inr e => Rw.slim.isCompact_endSet e.1
-
-theorem isCompact_edgeBaseComponent (C : Rw.edge.EdgeBaseComponent) : IsCompact C.1 :=
-  Rw.edge.cbase_compact.of_isClosed_subset
-    (Component.isClosed Rw.edge.cbase_compact.isClosed C) C.subset
 
 theorem wholeVertical_eq (C : Rw.edge.EdgeBaseComponent) :
     Rw.edge.wholeVertical C = Rw.edge.wholeComponent C ∩ Rw.circle.region := by
@@ -205,7 +200,8 @@ theorem isCompact_circleFaceSet :
   | .vertical C => by
     change IsCompact (Rw.edge.wholeVertical C)
     rw [Rw.wholeVertical_eq]
-    exact (Rw.edge.proper _ (Rw.isCompact_edgeBaseComponent C)).inter_right
+    exact (Rw.edge.proper _ (Rw.edge.cbase_compact.of_isClosed_subset
+      (Component.isClosed Rw.edge.cbase_compact.isClosed C) C.subset)).inter_right
       Rw.isClosed_region
 
 theorem isCompact_baseTrace (f : Rw.CircleFace) : IsCompact (Rw.baseTrace f) :=
