@@ -73,12 +73,6 @@ end PointFibre
 
 section Interval
 
-theorem contMDiff_one_add_fst_sub_snd_sq :
-    ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2) := by
-  have hcd : ContDiff ℝ ∞ (fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2) :=
-    (contDiff_const.add contDiff_fst).sub (contDiff_snd.pow 2)
-  exact hcd.contMDiff.comp (contMDiff_fst.prodMk_space contMDiff_snd)
-
 theorem exists_smooth_isotopy_sublevel_interval :
     ∃ Φ : ℝ → ℝ ≃ₘ^∞⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ,
       ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × ℝ => Φ q.1 q.2) ∧
@@ -119,7 +113,12 @@ theorem exists_smooth_isotopy_sublevel_interval :
     exists_smooth_isotopy_fibre (I := 𝓘(ℝ, ℝ)) (M := ℝ) (G := Fin 0 → ℝ)
       (F := fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2)
       (φ := fun _ : ℝ => (0 : Fin 0 → ℝ)) (β := id)
-      contMDiff_one_add_fst_sub_snd_sq.contMDiffOn contDiff_const contDiff_id rfl rfl htrans htransb
+      (show ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
+          (fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2) from by
+        have hcd : ContDiff ℝ ∞ (fun q : ℝ × ℝ => 1 + q.1 - q.2 ^ 2) :=
+          (contDiff_const.add contDiff_fst).sub (contDiff_snd.pow 2)
+        exact hcd.contMDiff.comp (contMDiff_fst.prodMk_space contMDiff_snd)).contMDiffOn
+        contDiff_const contDiff_id rfl rfl htrans htransb
       (Q := Icc (-2) 2) isCompact_Icc
       (fun t ht x hx => by
         have h : 0 ≤ 1 + t - x ^ 2 := hx.2
