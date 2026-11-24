@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.OneSidedForwardFlow
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.InteriorInterval
 public import DifferentialGeometry.Geometry.Metric.DeTurck.VectorField
 
 @[expose] public section
@@ -27,32 +28,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [BoundarylessManifold I M]
       [I.Boundaryless] [T2Space M]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-  [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] in
-private theorem contMDiffWithinAt_neg_tangentBundleSection
-    (X : ℝ → ∀ x : M, TangentSpace I x)
-    {u : Set (ℝ × M)} {q₀ : ℝ × M}
-    (hX : ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X q.1 q.2) : TangentBundle I M)) u q₀) :
-    ContMDiffWithinAt (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
-      (fun q : ℝ × M => (TotalSpace.mk' E q.2 (-(X q.1 q.2)) : TangentBundle I M))
-      u q₀ := by
-  rw [Bundle.contMDiffWithinAt_totalSpace] at hX ⊢
-  obtain ⟨hXproj, hXfib⟩ := hX
-  refine ⟨hXproj, ?_⟩
-  set e := trivializationAt E (TangentSpace I) (q₀.2) with he
-  have hfib := hXfib.neg
-  have hbase : ContinuousWithinAt (fun q : ℝ × M => q.2) u q₀ :=
-    continuous_snd.continuousWithinAt
-  have hmem : e.baseSet ∈ 𝓝 (q₀.2) :=
-    e.open_baseSet.mem_nhds (FiberBundle.mem_baseSet_trivializationAt' q₀.2)
-  have hpre : (fun q : ℝ × M => q.2) ⁻¹' e.baseSet ∈ 𝓝[u] q₀ := hbase hmem
-  refine hfib.congr_of_eventuallyEq ?_ ?_
-  · filter_upwards [hpre] with x hx
-    simpa using (e.linear ℝ hx).map_neg (X x.1 x.2)
-  · simpa using
-      (e.linear ℝ (FiberBundle.mem_baseSet_trivializationAt' q₀.2)).map_neg (X q₀.1 q₀.2)
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem conjugating_diffeo_family_jointsmooth
@@ -87,9 +62,12 @@ theorem conjugating_diffeo_family_jointsmooth
     fun s x => -(deTurckVF (I := I) (g_DT s) g_bg x) with hXDT
   have hsmooth0_X : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun q : ℝ × M => (TotalSpace.mk' E q.2 (X_DT q.1 q.2) : TangentBundle I M))
-      (Set.Icc (0 : ℝ) T_DT ×ˢ Set.univ) :=
-    fun q hq => contMDiffWithinAt_neg_tangentBundleSection
-      (fun s x => (deTurckVF (I := I) (g_DT s) g_bg x : TangentSpace I x)) (h_smooth0 q hq)
+      (Set.Icc (0 : ℝ) T_DT ×ˢ Set.univ) := by
+    intro q hq
+    simpa only [hXDT, neg_one_smul] using
+      smul_tangentBundleSection_contMDiffWithinAt
+        (X := fun s x => (deTurckVF (I := I) (g_DT s) g_bg x : TangentSpace I x))
+        (η := fun _ : ℝ => (-1 : ℝ)) contMDiffWithinAt_const (h_smooth0 q hq)
   obtain ⟨Φ, hΦ0, hdiffeo, hflow, hΦcont0,
       hΦbundle0, hΦorbit_joint, hΦsection_joint, lo, hi, hlo, hhi, hΦsm⟩ :=
     forward_flow_existence_smooth_neighborhood_of_jointsmooth_field
