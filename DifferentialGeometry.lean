@@ -26827,7 +26827,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.UncappingLocalMap
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingOrientationUniqueness
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingProjection
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingReparametrization
-public import DifferentialGeometry.Topology.ThreeManifold.UncappingSeam
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingSmoothStructure
 public import DifferentialGeometry.Topology.ThreeManifold.schoenflies
 public import DifferentialGeometry.Topology.Torus.Basic
