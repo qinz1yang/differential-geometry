@@ -363,9 +363,6 @@ theorem hasNormalSideFlipAt_trans
 def zeroSectionSource : Set X :=
   {x | (x, 0) ∈ e.source}
 
-theorem isOpen_zeroSectionSource : IsOpen (zeroSectionSource e) := by
-  exact (e.open_source).preimage (continuous_id.prodMk continuous_const)
-
 noncomputable def normalSideFlipAt
     (hzero : ∀ q ∈ e.source, (e q).2 = 0 ↔ q.2 = 0)
     (x : zeroSectionSource e) : Bool :=
