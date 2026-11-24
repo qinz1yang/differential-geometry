@@ -6352,7 +6352,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidit
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRim
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimFacePartition
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfDecomposition

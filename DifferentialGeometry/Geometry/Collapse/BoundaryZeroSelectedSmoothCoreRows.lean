@@ -2,7 +2,9 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroSelectedSmoothCoreExistence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspExit
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfSourceBufferedDecomposition
+public import DifferentialGeometry.Geometry.Collapse.BoundaryZeroDomainsOfSelectedCores
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.LocalRowsLayer
 
 @[expose] public section
