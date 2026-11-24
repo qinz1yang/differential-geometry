@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarCoordinateBound
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryValuesBoundedSplittingRank
 
 @[expose] public section
