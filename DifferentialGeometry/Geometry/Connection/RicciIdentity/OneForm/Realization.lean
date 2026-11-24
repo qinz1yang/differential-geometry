@@ -244,22 +244,6 @@ theorem one_form_third_covDeriv_comm
       -Rm13 x alpha (vec3 X Y Z) :=
   h X Y Z
 
-def swapFirstTwo0S {x : M}
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x) :
-    Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x :=
-  A.domDomCongr (Equiv.swap (0 : Fin 3) 1)
-
-omit [FiniteDimensional ℝ E] in
-@[simp] theorem swapFirstTwo0S_apply_vec3 {x : M}
-    (A : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x)
-    (X Y Z : TangentSpace I x) :
-    swapFirstTwo0S (I := I) A (vec3 X Y Z) = A (vec3 Y X Z) := by
-  change A (fun i => (vec3 X Y Z) ((Equiv.swap (0 : Fin 3) 1) i)) =
-    A (vec3 Y X Z)
-  congr 1
-  funext q
-  fin_cases q <;> simp [Equiv.swap_apply_def, vec3, DifferentialGeometry.Geometry.Curvature.vec3]
-
 theorem one_form_third_comm_of_coord
     {Idx : Type*} [Finite Idx]
     (Rm13 : Tensor13Section (I := I) (M := M))
@@ -275,7 +259,8 @@ theorem one_form_third_comm_of_coord
           -Rm13 x alpha (fun a => basis (slots a))) :
     OneFormThirdCovDerivCommAt (I := I) Rm13 alpha nabla2Alpha := by
   have htensor :
-      nabla2Alpha - swapFirstTwo0S (I := I) nabla2Alpha = -Rm13 x alpha := by
+      nabla2Alpha - nabla2Alpha.domDomCongr (Equiv.swap (0 : Fin 3) 1) =
+        -Rm13 x alpha := by
     apply ext0S_basis (I := I) basis
     intro slots
     change nabla2Alpha (fun a ↦ basis (slots a)) -
@@ -288,9 +273,17 @@ theorem one_form_third_comm_of_coord
       Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 3 x =>
         A (vec3 X Y Z)) htensor
   change nabla2Alpha (vec3 X Y Z) -
-      swapFirstTwo0S (I := I) nabla2Alpha (vec3 X Y Z) =
+      nabla2Alpha.domDomCongr (Equiv.swap (0 : Fin 3) 1) (vec3 X Y Z) =
     -(Rm13 x alpha (vec3 X Y Z)) at h_eval
-  rw [swapFirstTwo0S_apply_vec3] at h_eval
+  have hswap :
+      nabla2Alpha.domDomCongr (Equiv.swap (0 : Fin 3) 1) (vec3 X Y Z) =
+        nabla2Alpha (vec3 Y X Z) := by
+    rw [Tensor0SSpace.domDomCongr_apply]
+    congr 1
+    funext q
+    fin_cases q <;> simp [Equiv.swap_apply_def, vec3,
+      DifferentialGeometry.Geometry.Curvature.vec3]
+  rw [hswap] at h_eval
   exact h_eval
 
 theorem one_form_third_comm_of_coord_ijk
