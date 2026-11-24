@@ -27,14 +27,6 @@ theorem contDiff_hornHeightProfile (delta : ℝ) : ContDiff ℝ ∞ (hornHeightP
   unfold hornHeightProfile
   fun_prop
 
-theorem deriv_hornHeightProfile (delta : ℝ) :
-    deriv (hornHeightProfile delta) = fun _ => -delta := by
-  funext s
-  change deriv (fun t : ℝ => (-delta) * t) s = -delta
-  have h := ((hasDerivAt_id s).const_mul (-delta)).deriv
-  rw [mul_one] at h
-  exact h
-
 def conformalCylinderMetric (delta : ℝ) : SmoothRiemannianMetric Neck.CylinderModel Neck.Cylinder :=
   conformalMetricOfContDiff (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
     (fun y : Neck.Cylinder => hornHeightProfile delta y.2)
@@ -51,9 +43,12 @@ theorem metricScalarAt_conformalCylinderMetric (delta : ℝ) (x : Neck.Cylinder)
       ⟨fun y : Neck.Cylinder => hornHeightProfile delta y.2,
         (contDiff_hornHeightProfile delta).contMDiff.comp contMDiff_snd⟩ x = 0 := by
     rw [hcyl]
+    have hderiv : deriv (hornHeightProfile delta) = fun _ => -delta := by
+      change deriv (fun t : ℝ => (-delta) * t) = fun _ => -delta
+      exact deriv_const_mul_id' (-delta)
     rw [laplaceBeltrami_comp_height_cylinderMetric (g := scaleMetric 2 (by norm_num)
       (DifferentialGeometry.Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)))
-      (hf := contDiff_hornHeightProfile delta) x, deriv_hornHeightProfile delta]
+      (hf := contDiff_hornHeightProfile delta) x, hderiv]
     simp
   have hgrad : (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner x
       (gradFun (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
@@ -61,9 +56,12 @@ theorem metricScalarAt_conformalCylinderMetric (delta : ℝ) (x : Neck.Cylinder)
       (gradFun (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))
         (fun y : Neck.Cylinder => hornHeightProfile delta y.2) x) = delta ^ 2 := by
     rw [hcyl]
+    have hderiv : deriv (hornHeightProfile delta) = fun _ => -delta := by
+      change deriv (fun t : ℝ => (-delta) * t) = fun _ => -delta
+      exact deriv_const_mul_id' (-delta)
     rw [inner_gradFun_comp_height_cylinderMetric (g := scaleMetric 2 (by norm_num)
       (DifferentialGeometry.Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)))
-      (hf := contDiff_hornHeightProfile delta) x, deriv_hornHeightProfile delta]
+      (hf := contDiff_hornHeightProfile delta) x, hderiv]
     ring
   rw [conformalCylinderMetric,
     metricScalarAt_conformalMetric_three _ _ _ Real.fact_finrank_euclideanTwoProd.out x,
