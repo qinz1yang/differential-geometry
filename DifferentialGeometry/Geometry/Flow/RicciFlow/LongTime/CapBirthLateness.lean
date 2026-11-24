@@ -30,11 +30,6 @@ private local instance (P : OrientedThreeStage.{u}) : BorelSpace P.Carrier := �
 def stageVolume {P : OrientedThreeStage.{u}} (g : P.Metric) : ℝ≥0∞ :=
   riemannianVolumeMeasure ThreeModel P.Carrier g univ
 
-private theorem stageVolume_ne_top_P6EV {P : OrientedThreeStage.{u}} (g : P.Metric) :
-    stageVolume g ≠ (⊤ : ℝ≥0∞) := by
-  let := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
-  exact measure_ne_top _ univ
-
 private theorem stageVolume_heq_P6EV {P Q : OrientedThreeStage.{u}} (h : P = Q)
     {g : P.Metric} {k : Q.Metric} (hk : HEq g k) :
     stageVolume g = stageVolume k := by
@@ -83,7 +78,10 @@ theorem exists_static_scale_volume_lower (q : CutoffParameters)
   have hv := hvol (H.initialMetric i.succ) S.window S.window_smooth
     S.neck.scale S.neck.scale_pos hbounds p (by simp [p]) r hr hr1 (by simpa [p] using hrD)
   have hv' := hv.trans (measure_mono (subset_univ _))
-  have ht := ENNReal.toReal_mono (stageVolume_ne_top_P6EV (H.initialMetric i.succ)) hv'
+  have ht := ENNReal.toReal_mono
+    (show stageVolume (H.initialMetric i.succ) ≠ (⊤ : ℝ≥0∞) from by
+      let := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (H.initialMetric i.succ)
+      exact measure_ne_top _ univ) hv'
   have hfrac : 0 ≤ r / Real.sqrt S.neck.scale :=
     div_nonneg hr.le (Real.sqrt_nonneg _)
   simpa only [ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal hκ.le,
