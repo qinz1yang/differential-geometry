@@ -199,22 +199,13 @@ theorem forward_orbit_dist_le
   simpa [sub_zero] using h
 
 omit [NormedSpace ℝ E] [CompleteSpace E] in
-theorem forward_flow_jointContinuousOn
-    {Φ : E → ℝ → E} {x₀ : E} {r : ℝ} {K : ℝ≥0} {δ : ℝ}
-    (hcont_t : ∀ x ∈ closedBall x₀ r, ContinuousOn (fun s : ℝ => Φ x s) (Icc (0 : ℝ) δ))
-    (hlip_x : ∀ s ∈ Icc (0 : ℝ) δ, LipschitzOnWith K (fun x : E => Φ x s) (closedBall x₀ r)) :
-    ContinuousOn (fun p : E × ℝ => Φ p.1 p.2) (closedBall x₀ r ×ˢ Icc (0 : ℝ) δ) :=
-  continuousOn_prod_of_continuousOn_lipschitzOnWith
-    (fun p : E × ℝ => Φ p.1 p.2) K hcont_t hlip_x
-
-omit [NormedSpace ℝ E] [CompleteSpace E] in
 theorem forward_orbit_jointContinuousAt_zero
     {Φ : E → ℝ → E} {x₀ : E} {r : ℝ} {K : ℝ≥0} {δ : ℝ} (hr : 0 ≤ r) (hδ : 0 ≤ δ)
     (hcont_t : ∀ x ∈ closedBall x₀ r, ContinuousOn (fun s : ℝ => Φ x s) (Icc (0 : ℝ) δ))
     (hlip_x : ∀ s ∈ Icc (0 : ℝ) δ, LipschitzOnWith K (fun x : E => Φ x s) (closedBall x₀ r)) :
     ContinuousWithinAt (fun p : E × ℝ => Φ p.1 p.2)
       (closedBall x₀ r ×ˢ Icc (0 : ℝ) δ) (x₀, 0) := by
-  have hjoint := forward_flow_jointContinuousOn hcont_t hlip_x
+  have hjoint := continuousOn_prod_of_continuousOn_lipschitzOnWith (fun p : E × ℝ => Φ p.1 p.2) K hcont_t hlip_x
   have hmem : ((x₀, 0) : E × ℝ) ∈ closedBall x₀ r ×ˢ Icc (0 : ℝ) δ :=
     ⟨Metric.mem_closedBall_self hr, ⟨le_rfl, hδ⟩⟩
   exact hjoint (x₀, 0) hmem
