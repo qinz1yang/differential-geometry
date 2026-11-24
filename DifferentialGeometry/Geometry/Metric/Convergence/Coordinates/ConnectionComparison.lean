@@ -158,24 +158,6 @@ theorem akActTerm_eq {q : ℕ} (A : (Fin (2 + 1) → Idx) → Real)
           rfl
         · exact absurd rfl hs
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M]
-    [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem contMDiffOn_finsetSum' {ι : Type*} {u : Set M} (t : Finset ι)
-    (F : ι → M → Real)
-    (hF : ∀ i ∈ t, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (F i) u) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ i ∈ t, F i y) u := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using contMDiffOn_const (c := (0 : ℝ))
-  | insert a s has ih =>
-    have hsum : (fun y => ∑ i ∈ insert a s, F i y) =
-        fun y => F a y + ∑ i ∈ s, F i y := by
-      funext y
-      rw [Finset.sum_insert has]
-    rw [hsum]
-    exact (hF a (Finset.mem_insert_self a s)).add
-      (ih fun i hi => hF i (Finset.mem_insert_of_mem hi))
-
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M]
     [DecidableEq Idx] in
 theorem iterCovComp_sum {r : ℕ} {u : Set M} (hu : IsOpen u)
@@ -211,7 +193,7 @@ theorem iterCovComp_sum {r : ℕ} {u : Set M} (hu : IsOpen u)
     rw [hsplit,
       iterCovComp_add hu frame chr (F b) (fun z k => ∑ i ∈ s, F i z k) hframe hchr
         (hF b (Finset.mem_insert_self b s))
-        (fun m => contMDiffOn_finsetSum' s (fun i y => F i y m)
+        (fun m => contMDiffOn_finsetSum
           (fun i hi => hF i (Finset.mem_insert_of_mem hi) m)) a y hy n,
       ih (fun i hi => hF i (Finset.mem_insert_of_mem hi)) y hy n,
       Finset.sum_insert hbs]
@@ -370,8 +352,8 @@ theorem exists_iterated_covariant_component_bound_of_connection_change {u : Set 
                 ((![k 0, Fin.tail k s, p] : Fin 3 → Idx) 2)) *
               B y (Function.update (Fin.tail k) s p) := rfl
         rw [hexp]
-        exact contMDiffOn_finsetSum' _ _ fun s _ =>
-          contMDiffOn_finsetSum' _ _ fun p _ =>
+        exact contMDiffOn_finsetSum fun s _ =>
+          contMDiffOn_finsetSum fun p _ =>
             (hakSm ![k 0, Fin.tail k s, p]).mul (hB _)
       have hKt' : ∀ j, j ≤ a' → ∀ y ∈ u,
           compL2 (iterCovComp (I := I) frame chrK
