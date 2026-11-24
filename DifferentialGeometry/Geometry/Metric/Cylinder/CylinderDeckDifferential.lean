@@ -24,18 +24,6 @@ local notation "SphereTwo" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev CylinderDeckDifferential.CylinderI := (𝓡 2).prod (𝓘(ℝ, ℝ))
 local notation "sphereMetric" => roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)
 
-private theorem cylinderDeck_two_coefficients {T t₀ t₁ S B L Q : ℝ}
-    (hdifferent : t₀ ≠ t₁)
-    (h₀ : 2 * (T - t₀) * S + L = 2 * (T - t₀) * B + Q)
-    (h₁ : 2 * (T - t₁) * S + L = 2 * (T - t₁) * B + Q) :
-    S = B ∧ L = Q := by
-  have hfactor : (t₁ - t₀) * (S - B) = 0 := by nlinarith [h₀, h₁]
-  have htime : t₁ - t₀ ≠ 0 := sub_ne_zero.mpr hdifferent.symm
-  have hsphere := sub_eq_zero.mp ((mul_eq_zero.mp hfactor).resolve_left htime)
-  refine ⟨hsphere, ?_⟩
-  rw [hsphere] at h₀
-  exact add_left_cancel h₀
-
 variable (Phi : (SphereTwo × ℝ) ≃ₘ⟮CylinderDeckDifferential.CylinderI, CylinderDeckDifferential.CylinderI⟯ (SphereTwo × ℝ))
   {T t₀ t₁ : ℝ} (hdifferent : t₀ ≠ t₁)
   (hmetric : ∀ t : ℝ, t = t₀ ∨ t = t₁ →
@@ -57,7 +45,17 @@ theorem cylinderDeck_mfderiv_block_inner (p : SphereTwo × ℝ)
       (sphereMetric).inner p.1 v w ∧
     (mfderiv CylinderDeckDifferential.CylinderI CylinderDeckDifferential.CylinderI Phi p (v, a)).2 *
         (mfderiv CylinderDeckDifferential.CylinderI CylinderDeckDifferential.CylinderI Phi p (w, c)).2 = a * c := by
-  exact cylinderDeck_two_coefficients hdifferent
+  have hcoeff : ∀ {T t₀ t₁ S B L Q : ℝ}, t₀ ≠ t₁ →
+      2 * (T - t₀) * S + L = 2 * (T - t₀) * B + Q →
+      2 * (T - t₁) * S + L = 2 * (T - t₁) * B + Q → S = B ∧ L = Q := by
+    intro T t₀ t₁ S B L Q hdifferent h₀ h₁
+    have hfactor : (t₁ - t₀) * (S - B) = 0 := by nlinarith [h₀, h₁]
+    have htime : t₁ - t₀ ≠ 0 := sub_ne_zero.mpr hdifferent.symm
+    have hsphere := sub_eq_zero.mp ((mul_eq_zero.mp hfactor).resolve_left htime)
+    refine ⟨hsphere, ?_⟩
+    rw [hsphere] at h₀
+    exact add_left_cancel h₀
+  exact hcoeff hdifferent
     (hmetric t₀ (Or.inl rfl) p v w a c) (hmetric t₁ (Or.inr rfl) p v w a c)
 
 theorem cylinderDeck_mfderiv_preserves_factors (p : SphereTwo × ℝ)
