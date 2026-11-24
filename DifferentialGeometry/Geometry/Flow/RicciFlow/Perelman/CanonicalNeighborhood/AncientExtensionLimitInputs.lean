@@ -109,13 +109,6 @@ def HalfLineAncientLimitFrontier {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
         SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval),
       IsAncientKappaSolution (I := Topology.Manifold.ThreeSpaceModel) kappa (flowOfMetric ancientTimeInterval L.space g hsol)
 
-theorem halfLineExtensionExists_of_halfLineAncientLimitFrontier {eps kappa sigma : ℝ}
-    {Phi : ℝ → ℝ} {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {J : RealTimeInterval} {B : BackwardExtension L J}
-    (h : HalfLineAncientLimitFrontier B) : HalfLineExtensionExists B := by
-  obtain ⟨g, hg, _⟩ := h
-  exact ⟨g, hg⟩
-
 theorem halfLineAncientLimitFrontier_of_exists_ancient {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {J : RealTimeInterval} {B : BackwardExtension L J}
