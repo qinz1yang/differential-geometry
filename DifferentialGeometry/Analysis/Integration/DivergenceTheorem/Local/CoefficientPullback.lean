@@ -10,7 +10,6 @@ public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
-public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 public import DifferentialGeometry.Geometry.Coordinates.Fields.Vector
 public import DifferentialGeometry.Geometry.Bundle.Section
 import all Mathlib.Algebra.Group.Basic
