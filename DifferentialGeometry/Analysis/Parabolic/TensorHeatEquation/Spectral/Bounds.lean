@@ -6,13 +6,6 @@ public import DifferentialGeometry.Analysis.Heat.Semigroup.SpectralBounds
 
 namespace DifferentialGeometry.Analysis.HeatEquation
 
-lemma heatPowerCoeffBound_nonneg (k : ℕ) {t : ℝ} (ht : 0 < t) :
-    0 ≤ heatPowerCoeffBound k t := by
-  unfold heatPowerCoeffBound
-  apply mul_nonneg
-  · exact pow_nonneg (div_nonneg (Nat.cast_nonneg _) ht.le) k
-  · exact (Real.exp_pos _).le
-
 lemma pow_mul_exp_neg_le_heatPowerCoeffBound
     (k : ℕ) {t : ℝ} (ht : 0 < t) {lam : ℝ} (hlam : 0 ≤ lam) :
     lam ^ k * Real.exp (-(lam * t)) ≤ heatPowerCoeffBound k t := by
