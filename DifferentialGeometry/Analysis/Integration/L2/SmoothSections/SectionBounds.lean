@@ -118,11 +118,6 @@ theorem iterCovGrad_smoothCompactTensorOfField (g : SmoothRiemannianMetric I M) 
 def riemannCurvatureSection (g : SmoothRiemannianMetric I M) : SmoothCcTensor g 0 4 :=
   smoothCompactTensorOfField (I := I) g 4 (metricRm04 (I := I) (M := M) g)
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-@[simp] theorem riemannCurvatureSection_unit (g : SmoothRiemannianMetric I M) :
-    ccUnitField (I := I) g 4 (riemannCurvatureSection (I := I) (M := M) g) =
-      metricRm04 (I := I) (M := M) g :=
-  smoothCompactTensorOfField_unit (I := I) g 4 (metricRm04 (I := I) (M := M) g)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem riemannianFiberNormSq_riemannCurvatureSection_eq (g : SmoothRiemannianMetric I M) (j : ℕ) (x : M) :
@@ -132,12 +127,6 @@ theorem riemannianFiberNormSq_riemannCurvatureSection_eq (g : SmoothRiemannianMe
         (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) j x) :=
   riemannianFiberNormSq_smoothCompactTensorOfField_eq (I := I) g 4 j (metricRm04 (I := I) (M := M) g) x
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-theorem iterCovGrad_riemannCurvatureSection (g : SmoothRiemannianMetric I M) (a : ℕ) :
-    iteratedCovGrad (I := I) g 0 4 a (riemannCurvatureSection (I := I) (M := M) g) =
-      smoothCompactTensorOfField (I := I) g (4 + a)
-        (iterCov (I := I) g 4 (metricRm04 (I := I) (M := M) g) a) :=
-  iterCovGrad_smoothCompactTensorOfField (I := I) g 4 a (metricRm04 (I := I) (M := M) g)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem exists_riemannCurvatureSection_jet_bound (g : SmoothRiemannianMetric I M) (a : ℕ) :
