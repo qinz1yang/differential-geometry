@@ -86,12 +86,6 @@ theorem tensorRSSpace_norm_eq_carrier_opNorm {b : M} (T : TensorRSSpace r s I b)
           ‖(T : Tensor0SSpace r I b →L[𝕜] Tensor0SSpace s I b) x‖ ≤ c * ‖x‖} :=
       ContinuousLinearMap.norm_def _
 
-omit [FiniteDimensional 𝕜 E] in
-private lemma _bounds_bddBelow_carrier {b : M} (T : TensorRSSpace r s I b) :
-    BddBelow {c : ℝ | 0 ≤ c ∧
-      ∀ x : Tensor0SSpace r I b,
-        ‖(T : Tensor0SSpace r I b →L[𝕜] Tensor0SSpace s I b) x‖ ≤ c * ‖x‖} :=
-  ⟨0, fun _ ⟨hn, _⟩ => hn⟩
 
 theorem tensorRSSpace_norm_apply_le {b : M} (T : TensorRSSpace r s I b)
     (x : Tensor0SSpace r I b) :

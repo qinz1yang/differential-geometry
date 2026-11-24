@@ -31,12 +31,6 @@ def upperRicciRayleighAt (g : SmoothRiemannianMetric (𝓡 3) RicciRayleigh.E3) 
 def leastUpperRicciAt (g : SmoothRiemannianMetric (𝓡 3) RicciRayleigh.E3) (x : RicciRayleigh.E3) : ℝ :=
   sInf (Set.range fun v : ↥(Metric.sphere (0 : RicciRayleigh.E3) 1) => upperRicciRayleighAt g x v.val)
 
-private theorem unitSphere_univ_nonempty :
-    (Set.univ : Set ↥(Metric.sphere (0 : RicciRayleigh.E3) 1)).Nonempty := by
-  obtain ⟨v, hv⟩ :=
-    (NormedSpace.sphere_nonempty (E := RicciRayleigh.E3) (x := (0 : RicciRayleigh.E3)) (r := 1)).mpr
-      (by norm_num)
-  exact ⟨⟨v, hv⟩, Set.mem_univ _⟩
 
 theorem upperRicciTensorAt_apply
     (g : SmoothRiemannianMetric (𝓡 3) RicciRayleigh.E3) (x : RicciRayleigh.E3) (v w : RicciRayleigh.E3) :
@@ -73,11 +67,6 @@ private theorem upperRicciBilin_symm
   simp only [upperRicciBilin, sub_apply, smul_apply, smul_eq_mul]
   rw [g.symm x v w, ricciTensor_symm g x v w]
 
-private theorem upperRicciEndo_symm
-    (g : SmoothRiemannianMetric (𝓡 3) RicciRayleigh.E3) (x : RicciRayleigh.E3)
-    (v w : TangentSpace (𝓡 3) x) :
-    g.inner x (upperRicciEndo g x v) w = g.inner x (upperRicciEndo g x w) v := by
-  rw [upperRicciEndo_inner, upperRicciEndo_inner, upperRicciBilin_symm]
 
 theorem continuous_upperRicciRayleighAt_unitSphere
     (g : SmoothRiemannianMetric (𝓡 3) RicciRayleigh.E3) (x : RicciRayleigh.E3) :

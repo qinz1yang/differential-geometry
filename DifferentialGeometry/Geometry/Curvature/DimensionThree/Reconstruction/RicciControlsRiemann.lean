@@ -501,13 +501,6 @@ theorem normSq0S_four_eq_standardRmNormSq3
   rw [normSq0S_eq_coord (I := I) g x 4 basis delta3 hinv Rm04]
   exact coordInner0S_four_delta3_eq_standardRmNormSq3 (I := I)
 
-private theorem sq_le_of_abs_le {a b : Real} (h : |a| <= b) :
-    a ^ 2 <= b ^ 2 := by
-  rcases abs_le.mp h with ⟨hlo, hhi⟩
-  have hleft : 0 <= b + a := by linarith
-  have hright : 0 <= b - a := by linarith
-  have hprod : 0 <= (b + a) * (b - a) := mul_nonneg hleft hright
-  nlinarith
 
 theorem secAbsLe3
     (l1 l2 l3 : Real) (h1 : 0 <= l1) (h2 : 0 <= l2) (h3 : 0 <= l3) :

@@ -30,8 +30,6 @@ private theorem continuousOn_scaleSection {s : Set ℝ} {b : ℝ → M} {ξ : �
 private def holonomyCoeff (σ : ℤˣ) (k : ℤ) : ℝ :=
   (((σ ^ k : ℤˣ) : ℤ) : ℝ)
 
-private theorem holonomyCoeff_zero (σ : ℤˣ) : holonomyCoeff σ 0 = 1 := by
-  simp only [holonomyCoeff, zpow_zero, Units.val_one, Int.cast_one]
 
 private theorem holonomyCoeff_succ (σ : ℤˣ) (k : ℤ) :
     holonomyCoeff σ (k + 1) = holonomyCoeff σ k * ((σ : ℤ) : ℝ) := by
@@ -44,12 +42,6 @@ private theorem holonomyCoeff_mul_self (σ : ℤˣ) (k : ℤ) :
   · simp only [holonomyCoeff, h, Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one]
     norm_num
 
-private theorem holonomyCoeff_eq_one_or_neg_one (σ : ℤˣ) (k : ℤ) :
-    holonomyCoeff σ k = 1 ∨ holonomyCoeff σ k = -1 := by
-  rcases Int.units_eq_one_or (σ ^ k) with h | h
-  · left; simp only [holonomyCoeff, h, Units.val_one, Int.cast_one]
-  · right; simp only [holonomyCoeff, h, Units.val_neg, Units.val_one, Int.cast_neg,
-      Int.cast_one]
 
 omit [TopologicalSpace M] in
 private theorem periodic_add_int_mul {b : ℝ → M} {ℓ : ℝ}

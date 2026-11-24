@@ -67,25 +67,6 @@ private theorem lowJetSq_nonneg
   unfold covariantJetNormSq
   exact Finset.sum_nonneg fun q _ => sq_nonneg _
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private theorem gBound_mono
-    (g : SmoothRiemannianMetric I M)
-    (h : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
-    {δ δ' : ℝ} (hδδ' : δ ≤ δ')
-    (hb : gFibreOpBound (I := I) (M := M) g h δ) :
-    gFibreOpBound (I := I) (M := M) g h δ' := by
-  intro x v w
-  refine (hb x v w).trans ?_
-  have hnn : 0 ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) :=
-    mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  calc
-    δ * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) =
-        δ * (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) := by ring
-    _ ≤ δ' * (Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w)) :=
-      mul_le_mul_of_nonneg_right hδδ' hnn
-    _ = δ' * Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) := by ring
 
 private theorem hs3_of_jet3
     (g : SmoothRiemannianMetric I M) :
@@ -118,23 +99,6 @@ private theorem hs3_of_jet3
     _ ≤ C * (2 * A) := mul_le_mul_of_nonneg_left hJ hC
     _ = D * A := by simp only [D]; ring
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-private theorem h2Jet_sub
-    (g : SmoothRiemannianMetric I M) (r s n : ℕ)
-    (W Z : SmoothCcTensor g r s) (A B : ℝ)
-    (hW : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j W‖ ^ 2) ≤ A ^ 2)
-    (hZ : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j Z‖ ^ 2) ≤ B ^ 2) :
-    (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j (W - Z)‖ ^ 2) ≤
-      2 * (A ^ 2 + B ^ 2) := by
-  have hZneg : (∑ j ∈ Finset.range n,
-      ‖iteratedCovGrad (I := I) g r s j (-Z)‖ ^ 2) ≤ B ^ 2 := by
-    simpa only [iteratedCovGrad_neg, norm_neg] using hZ
-  simpa only [sub_eq_add_neg] using
-    sum_iteratedCovGrad_normSq_add_le (I := I) (M := M) g r s n W (-Z) A B hW hZneg
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in

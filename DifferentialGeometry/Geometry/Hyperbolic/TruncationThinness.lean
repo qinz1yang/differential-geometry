@@ -19,16 +19,6 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.Geometry.Hyperbolic.HyperbolicTruncation
 
-private theorem le_log_div_of_le_mul_exp_neg {A w s : ℝ}
-    (hA : 0 < A) (hw : 0 < w) (h : w ≤ A * Real.exp (-s)) :
-    s ≤ Real.log (A / w) := by
-  have hdiv : w / A ≤ Real.exp (-s) := by
-    apply (div_le_iff₀ hA).mpr
-    simpa only [mul_comm] using h
-  have hlog := (Real.log_le_iff_le_exp (div_pos hw hA)).mpr hdiv
-  rw [Real.log_div hw.ne' hA.ne'] at hlog
-  rw [Real.log_div hA.ne' hw.ne']
-  linarith
 
 private theorem exists_pos_log_inv_lt_reciprocal (C₀ C₁ c : ℝ) (hc : 0 < c) :
     ∃ δ > 0, ∀ w : ℝ, 0 < w → w < δ →

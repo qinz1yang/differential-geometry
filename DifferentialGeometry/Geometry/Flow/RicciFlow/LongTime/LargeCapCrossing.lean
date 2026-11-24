@@ -484,14 +484,6 @@ theorem pairEDist_window_of_largeCap_count
       v w hav hvt haw hwt hw hv hG
     rwa [one_mul] at hj
 
-private theorem timeCore_absorb {C d0 Δ γ Afac : ℝ} (N : ℕ) (hC : 1 ≤ C) (hA : 1 < Afac)
-    (hbud : d0 + Δ + γ ≤ Afac) :
-    1 < C ^ N * Afac ∧ C ^ N * d0 + C ^ N * Δ + C ^ N * γ ≤ C ^ N * Afac := by
-  have hCN : 1 ≤ C ^ N := one_le_pow₀ hC
-  refine ⟨?_, ?_⟩
-  · nlinarith
-  · rw [← mul_add, ← mul_add]
-    exact mul_le_mul_of_nonneg_left hbud (zero_le_one.trans hCN)
 
 theorem pairEDist_window_le_of_crossing_count (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hCC : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ (θbar : ℝ) (n₀ : ℕ), 0 < θbar ∧

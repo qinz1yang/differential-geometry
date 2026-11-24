@@ -55,10 +55,6 @@ theorem parabolicBackward_time {τ R s : Real} (hR : R ≠ 0) :
   field_simp [hR]
   ring
 
-private theorem mul_parabolicTime_eq {τ R s : Real} (hR : R ≠ 0) :
-    R * parabolicTime τ R s = R * τ + s := by
-  unfold parabolicTime
-  field_simp [hR]
 
 def parabolicInterval
     (D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval) (τ R : Real) (hτ : τ ∈ D.carrier) : DifferentialGeometry.Geometry.Curvature.RealTimeInterval where
