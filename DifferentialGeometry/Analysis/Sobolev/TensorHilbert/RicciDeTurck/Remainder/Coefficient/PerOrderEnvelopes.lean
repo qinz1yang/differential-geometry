@@ -1149,11 +1149,6 @@ theorem ricciFirstOrderKoszulCoeff_eq_raisedKoszul_contract_cometricDoubleTraceC
 section RaisedKoszulOrder0SumHelpers
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
-private lemma raisedKoszul_norm_eq_of_sq_eq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (h : a ^ 2 = b ^ 2) : a = b := by
-  have hsqrt := congrArg Real.sqrt h
-  rwa [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, abs_of_nonneg ha, abs_of_nonneg hb] at hsqrt
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma norm_iteratedCovGrad_raisedKoszul_eq_norm_iteratedCovGrad_koszulCovecCc
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1161,7 +1156,7 @@ lemma norm_iteratedCovGrad_raisedKoszul_eq_norm_iteratedCovGrad_koszulCovecCc
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 1 2 n (raisedKoszul (I := I) g₀ g₁)‖ =
       ‖iteratedCovGrad (I := I) g₀ 0 3 n (koszulCovecCc (I := I) g₀ P)‖ := by
-  refine raisedKoszul_norm_eq_of_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_
   rw [raisedKoszul_eq_cometricRaiseSlot0Field_koszulCovecCc (I := I) g₀ g₁ P htie,
     SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
