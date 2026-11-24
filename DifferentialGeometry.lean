@@ -5730,7 +5730,6 @@ public import DifferentialGeometry.Geometry.Collapse.Boundary.BoundaryDataGeomet
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Charts
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Cusp
 public import DifferentialGeometry.Geometry.Collapse.Boundary.Scale
-public import DifferentialGeometry.Geometry.Collapse.BoundaryChainConditions
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistenceFromCirclePlane
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseFaces
