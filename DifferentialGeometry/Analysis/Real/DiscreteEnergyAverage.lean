@@ -35,7 +35,7 @@ theorem sum_sq_le_four_mul_sum_of_sq_le_half_add
     (hrec : ∀ j < n, u (j + 1) ^ 2 ≤ u j ^ 2 / 2 + 2 * e (j + 1)) :
     (∑ j ∈ Finset.range (n + 1), u j ^ 2) ≤
       4 * ∑ j ∈ Finset.range (n + 1), e j := by
-  have h := sum_sq_add_last_le_four_mul_sum u e n hinit hrec
+  have := sum_sq_add_last_le_four_mul_sum u e n hinit hrec
   linarith [sq_nonneg (u n)]
 
 theorem exists_sq_le_four_mul_sum_div_of_sq_le_half_add

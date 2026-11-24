@@ -20,11 +20,11 @@ def toSkewBilinear : (V [⋀^Fin 2]→L[ℝ] ℝ) →ₗ[ℝ] (V →L[ℝ] V →
   toFun f :=
     (oneFormToCLM (V := V)).toContinuousLinearEquiv.toContinuousLinearMap.comp f.curryLeft
   map_add' := by
-    intro f g
+    intro f _
     ext v w
     simp [oneFormToCLM]
   map_smul' := by
-    intro c f
+    intro _ f
     ext v w
     simp [oneFormToCLM]
 
@@ -57,7 +57,7 @@ theorem toSkewBilinear_skew (f : V [⋀^Fin 2]→L[ℝ] ℝ) (u v : V) :
 
 theorem toSkewBilinear_injective :
     Function.Injective (toSkewBilinear (V := V)) := by
-  intro f g h
+  intro _ _ h
   ext m
   have hm : m = ![m 0, m 1] := by
     funext i

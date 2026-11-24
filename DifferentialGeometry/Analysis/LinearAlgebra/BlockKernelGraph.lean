@@ -12,8 +12,7 @@ open scoped BigOperators
 
 namespace Matrix
 
-variable {𝕜 : Type*} [Field 𝕜]
-variable {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m]
+variable {𝕜 : Type*} [Field 𝕜] {m n : Type*} [Fintype m] [Fintype n] [DecidableEq m]
 
 private def blockTopRow (D : Matrix m m 𝕜) (B : Matrix m n 𝕜) :
     (m ⊕ n → 𝕜) →ₗ[𝕜] (m → 𝕜) :=

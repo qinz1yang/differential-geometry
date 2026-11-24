@@ -8,8 +8,7 @@ noncomputable section
 
 namespace ContinuousLinearMap
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
-variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 def evalCurriedFourLastTwo
     (F : E →L[𝕜] E →L[𝕜] E →L[𝕜] E →L[𝕜] 𝕜) (u w : E) :

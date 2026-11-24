@@ -27,7 +27,7 @@ private theorem iteratedDeriv_neg_mul (v q : ℝ → ℝ) (j : ℕ) (x : ℝ)
       ∑ i ∈ Finset.range j,
         (j.choose i : ℝ) * iteratedDeriv (j - i) q x * iteratedDeriv i v x := by
     apply Finset.sum_congr rfl
-    intro i hi
+    intro i _
     ring
   rw [hsum]
   ring

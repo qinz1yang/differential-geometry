@@ -73,9 +73,7 @@ theorem norm_le_of_weighted_coeff {ι : Type uι} {X : Type uX}
 
 namespace SpectralFrame
 
-variable {ι : Type uι} {X : Type uX}
-variable [NormedAddCommGroup X] [NormedSpace Real X] [CompleteSpace X]
-variable {T : Real}
+variable {ι : Type uι} {X : Type uX} [NormedAddCommGroup X] [NormedSpace Real X] [CompleteSpace X] {T : Real}
 
 theorem norm_le (F : SpectralFrame ι X T) {v f : timeL2 X T}
     (hsumv : Summable (fun i => F.weight i * ‖F.coeff v i‖ ^ 2))

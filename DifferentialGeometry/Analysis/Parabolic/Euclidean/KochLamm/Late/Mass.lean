@@ -20,8 +20,7 @@ variable {V : Type*}
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [Nontrivial V]
 
-omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] in
-omit [FiniteDimensional ℝ V] in
+omit [MeasurableSpace V] [BorelSpace V] [Nontrivial V] [FiniteDimensional ℝ V] in
 theorem kochLammBasePow_pos {p : ℝ} (hp : 0 < p) :
     0 < basePowMass V p := by
   unfold basePowMass

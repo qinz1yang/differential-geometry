@@ -53,7 +53,7 @@ private theorem finRange_eq_univ {n : ℕ} (g : Fin n → Fin n) :
   · intro h
     apply Finset.eq_univ_of_forall
     intro y
-    obtain ⟨x, rfl⟩ := h y
+    obtain ⟨_, rfl⟩ := h y
     simp [finRange]
 
 private theorem mu_upper_sum {n : ℕ} (g : Fin n → Fin n) :
@@ -238,7 +238,7 @@ def polarConst (n : ℕ) : ℝ :=
 theorem polarConst_nonneg (n : ℕ) : 0 ≤ polarConst n := by
   classical
   apply Finset.sum_nonneg
-  intro s _
+  intro _ _
   positivity
 
 private theorem unit_apply_le
