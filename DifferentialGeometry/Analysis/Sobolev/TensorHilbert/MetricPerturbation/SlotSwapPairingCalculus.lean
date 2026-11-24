@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Fin.VecNotation
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Commutation.CovariantDivergence
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -46,55 +47,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private lemma cons_cons_comp_swap01 {α : Type*} {t : ℕ} (a b : α) (m : Fin t → α) :
-    (fun k : Fin (t + 2) =>
-        (Fin.cons a (Fin.cons b m) : Fin (t + 2) → α)
-          ((Equiv.swap (0 : Fin (t + 2)) (1 : Fin (t + 2))) k)) =
-      Fin.cons b (Fin.cons a m) := by
-  funext k
-  refine Fin.cases ?_ (fun k' => ?_) k
-  · rw [Equiv.swap_apply_left]
-    rfl
-  · refine Fin.cases ?_ (fun k'' => ?_) k'
-    · rw [show ((0 : Fin (t + 1)).succ) = (1 : Fin (t + 2)) from rfl, Equiv.swap_apply_right]
-      rfl
-    · have hne0 : (k''.succ.succ : Fin (t + 2)) ≠ 0 := Fin.succ_ne_zero _
-      have hne1 : (k''.succ.succ : Fin (t + 2)) ≠ 1 := by
-        rw [show (1 : Fin (t + 2)) = (0 : Fin (t + 1)).succ from rfl]
-        exact fun h => Fin.succ_ne_zero k'' (Fin.succ_injective _ h)
-      rw [Equiv.swap_apply_of_ne_of_ne hne0 hne1]
-      rfl
-
-private lemma comp_decomposeFin_symm_zero {α : Type*} {s : ℕ} (σ : Equiv.Perm (Fin s))
-    (w : Fin (s + 1) → α) :
-    (fun k : Fin (s + 1) => w ((Equiv.Perm.decomposeFin.symm (0, σ)) k)) =
-      Fin.cons (w 0) (fun j : Fin s => Matrix.vecTail w (σ j)) := by
-  funext k
-  refine Fin.cases ?_ (fun k' => ?_) k
-  · rw [Equiv.Perm.decomposeFin_symm_apply_zero]
-    rfl
-  · rw [Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.swap_self]
-    rfl
-
-private lemma cons_cons_comp_decomposeFin_double {α : Type*} {t : ℕ}
-    (tau : Equiv.Perm (Fin (t + 2))) (a b : α) (v : Fin (t + 2) → α) :
-    (fun k : Fin (t + 4) =>
-        (Fin.cons a (Fin.cons b v) : Fin (t + 4) → α)
-          ((Equiv.Perm.decomposeFin.symm
-            (0, Equiv.Perm.decomposeFin.symm (0, tau))) k)) =
-      Fin.cons a (Fin.cons b (fun j => v (tau j))) := by
-  funext k
-  refine Fin.cases ?_ (fun k' => ?_) k
-  · rw [Equiv.Perm.decomposeFin_symm_apply_zero]
-    rfl
-  · rw [Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.swap_self]
-    simp only [Equiv.refl_apply, Fin.cons_succ]
-    refine Fin.cases ?_ (fun k'' => ?_) k'
-    · rw [Equiv.Perm.decomposeFin_symm_apply_zero]
-      rfl
-    · rw [Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.swap_self]
-      simp only [Equiv.refl_apply, Fin.cons_succ]
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
 theorem unitModel_homTensorRSFieldApply_swap_eq_domDomCongr
@@ -120,7 +72,12 @@ theorem unitModel_homTensorRSFieldApply_swap_eq_domDomCongr
   rw [show w = Fin.cons (w 0) (Matrix.vecTail w) from (Fin.cons_self_tail w).symm]
   rw [show (Matrix.vecTail w) = Fin.cons (Matrix.vecTail w 0) (Matrix.vecTail (Matrix.vecTail w))
     from (Fin.cons_self_tail (Matrix.vecTail w)).symm]
-  rw [cons_cons_comp_swap01 (w 0) (Matrix.vecTail w 0) (Matrix.vecTail (Matrix.vecTail w))]
+  have hswap : (fun i : Fin (t + 2) => (Fin.cons (w 0) (Fin.cons (Matrix.vecTail w 0) (Matrix.vecTail (Matrix.vecTail w))) : Fin (t + 2) → E) ((Equiv.swap (0 : Fin (t + 2)) (1 : Fin (t + 2))) i)) =
+      Fin.cons (Matrix.vecTail w 0) (Fin.cons (w 0) (Matrix.vecTail (Matrix.vecTail w))) := by
+    funext i
+    simpa only [Matrix.vecCons, Function.comp_apply] using
+      congrFun (Matrix.cons_cons_comp_swap_zero_one (w 0) (Matrix.vecTail w 0) (Matrix.vecTail (Matrix.vecTail w))) i
+  rw [hswap]
   exact hF y (U.toSection y) (unitTensor (I := I) (M := M) y) (w 0) (Matrix.vecTail w 0)
     (Matrix.vecTail (Matrix.vecTail w))
 
@@ -258,7 +215,14 @@ theorem unitModel_covGrad_of_unitModel_domDomCongr
   rw [unitModel, unitModel]
   rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 s S' y
     (unitTensor (I := I) (M := M) y) w]
-  rw [comp_decomposeFin_symm_zero σ w]
+  rw [show (fun k : Fin (s + 1) => w ((Equiv.Perm.decomposeFin.symm (0, σ)) k)) =
+      Fin.cons (w 0) (fun j : Fin s => Matrix.vecTail w (σ j)) from by
+    funext k
+    refine Fin.cases ?_ (fun k' => ?_) k
+    · rw [Equiv.Perm.decomposeFin_symm_apply_zero]
+      rfl
+    · rw [Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.swap_self]
+      rfl]
   rw [covGrad_toSection_apply_eval (I := I) (M := M) g 0 s S y
     (unitTensor (I := I) (M := M) y)
     (Fin.cons (w 0) (fun j : Fin s => Matrix.vecTail w (σ j)))]
@@ -338,12 +302,34 @@ theorem homTensorRSFieldApply_swap_rawConnLap_comm (g : SmoothRiemannianMetric I
             (smoothOrthoFrame (I := I) g x i x))
           (fun j => (v j : E))))) (h2 x)
   simp only [ContinuousMultilinearMap.domDomCongr_apply] at h2x
-  rw [cons_cons_comp_decomposeFin_double tau
-    (tangentSpaceModelContinuousLinearEquiv (I := I) x
-      (smoothOrthoFrame (I := I) g x i x))
-    (tangentSpaceModelContinuousLinearEquiv (I := I) x
-      (smoothOrthoFrame (I := I) g x i x))
-    (fun j => (v j : E))] at h2x
+  have hdouble : (fun k : Fin (t + 4) =>
+      (Fin.cons
+        (tangentSpaceModelContinuousLinearEquiv (I := I) x
+          (smoothOrthoFrame (I := I) g x i x))
+        (Fin.cons
+          (tangentSpaceModelContinuousLinearEquiv (I := I) x
+            (smoothOrthoFrame (I := I) g x i x))
+          (fun j => (v j : E))) : Fin (t + 4) → E)
+        ((Equiv.Perm.decomposeFin.symm (0, Equiv.Perm.decomposeFin.symm (0, tau))) k)) =
+      Fin.cons
+        (tangentSpaceModelContinuousLinearEquiv (I := I) x
+          (smoothOrthoFrame (I := I) g x i x))
+        (Fin.cons
+          (tangentSpaceModelContinuousLinearEquiv (I := I) x
+            (smoothOrthoFrame (I := I) g x i x))
+          (fun j => (v (tau j) : E))) := by
+    funext k
+    refine Fin.cases ?_ (fun k' => ?_) k
+    · rw [Equiv.Perm.decomposeFin_symm_apply_zero]
+      rfl
+    · rw [Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.swap_self]
+      simp only [Equiv.refl_apply, Fin.cons_succ]
+      refine Fin.cases ?_ (fun k'' => ?_) k'
+      · rw [Equiv.Perm.decomposeFin_symm_apply_zero]
+        rfl
+      · rw [Equiv.Perm.decomposeFin_symm_apply_succ, Equiv.swap_self]
+        simp only [Equiv.refl_apply, Fin.cons_succ]
+  rw [hdouble] at h2x
   exact h2x
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
@@ -462,15 +448,20 @@ theorem operatorFieldApplication_slotExtend_slotInsert_homTensorRSFieldApply_swa
           (Fin.cons (w 0) (Matrix.vecTail (Matrix.vecTail w)))) from by
     rw [unitModel_homTensorRSFieldApply_swap_eq_domDomCongr (I := I) (M := M) g s' F hF U x,
       ContinuousMultilinearMap.domDomCongr_apply,
-      cons_cons_comp_swap01 (w 0)
-        (tangentLinearMapToModel (I := I) (Λ x) (Matrix.vecTail w 0))
-        (Matrix.vecTail (Matrix.vecTail w))]]
+      (show (fun i : Fin (s' + 2) => (Fin.cons (w 0) (Fin.cons (tangentLinearMapToModel (I := I) (Λ x) (Matrix.vecTail w 0)) (Matrix.vecTail (Matrix.vecTail w))) : Fin (s' + 2) → E) ((Equiv.swap (0 : Fin (s' + 2)) (1 : Fin (s' + 2))) i)) =
+        Fin.cons (tangentLinearMapToModel (I := I) (Λ x) (Matrix.vecTail w 0)) (Fin.cons (w 0) (Matrix.vecTail (Matrix.vecTail w))) from by
+        funext i
+        simpa only [Matrix.vecCons, Function.comp_apply] using
+          congrFun (Matrix.cons_cons_comp_swap_zero_one (w 0) (tangentLinearMapToModel (I := I) (Λ x) (Matrix.vecTail w 0)) (Matrix.vecTail (Matrix.vecTail w))) i)]]
   rw [unitModel_homTensorRSFieldApply_swap_eq_domDomCongr (I := I) (M := M) g s' F hF
     (operatorFieldApply (I := I) (M := M) g (s' + 2) (s' + 2)
       (endoSlotZeroCcTensor (I := I) (M := M) g (s' + 1) Λ) U) x,
     ContinuousMultilinearMap.domDomCongr_apply,
-    cons_cons_comp_swap01 (w 0) (Matrix.vecTail w 0)
-      (Matrix.vecTail (Matrix.vecTail w))]
+    (show (fun i : Fin (s' + 2) => (Fin.cons (w 0) (Fin.cons (Matrix.vecTail w 0) (Matrix.vecTail (Matrix.vecTail w))) : Fin (s' + 2) → E) ((Equiv.swap (0 : Fin (s' + 2)) (1 : Fin (s' + 2))) i)) =
+      Fin.cons (Matrix.vecTail w 0) (Fin.cons (w 0) (Matrix.vecTail (Matrix.vecTail w))) from by
+      funext i
+      simpa only [Matrix.vecCons, Function.comp_apply] using
+        congrFun (Matrix.cons_cons_comp_swap_zero_one (w 0) (Matrix.vecTail w 0) (Matrix.vecTail (Matrix.vecTail w))) i)]
   rw [show (Fin.cons (Matrix.vecTail w 0)
       (Fin.cons (w 0) (Matrix.vecTail (Matrix.vecTail w))) : Fin (s' + 2) → E) =
       Fin.cons (Matrix.vecTail w 0)
