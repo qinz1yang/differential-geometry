@@ -31,14 +31,4 @@ theorem strictMonoOn_div_of_pos_sub_mul_deriv {H : ℝ → ℝ} {s : Set ℝ}
     rw [hder]
     exact div_pos (hm x hx') (sq_pos_of_pos hHx)
 
-theorem hasDerivAt_div {H : ℝ → ℝ} {r : ℝ} (hd : HasDerivAt H (deriv H r) r)
-    (hH : H r ≠ 0) :
-    HasDerivAt (fun t => t / H t) ((H r - r * deriv H r) / H r ^ 2) r := by
-  have h := (hasDerivAt_id r).div hd hH
-  convert h using 1
-  · ext t
-    rfl
-  · simp only [id_eq]
-    ring
-
 end DifferentialGeometry

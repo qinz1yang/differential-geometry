@@ -803,7 +803,21 @@ theorem normalOuterTubeRadius_deriv_pos {r : ℝ} (hr : 0 ≤ r) (hr2 : r < 5 / 
   have hd : HasDerivAt normalOuterRadialDenominator
       (deriv normalOuterRadialDenominator r) r :=
     (normalOuterRadialDenominator_hasDerivAt r).differentiableAt.hasDerivAt
-  rw [(hasDerivAt_div hd hH.ne').deriv]
+  have hderiv : deriv (fun t => t / normalOuterRadialDenominator t) r =
+      (normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r) /
+        normalOuterRadialDenominator r ^ 2 := by
+    change deriv ((id : ℝ → ℝ) / normalOuterRadialDenominator) r =
+      (normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r) /
+        normalOuterRadialDenominator r ^ 2
+    have h := (hasDerivAt_id r).div hd hH.ne'
+    have h2 : deriv ((id : ℝ → ℝ) / normalOuterRadialDenominator) r =
+        (normalOuterRadialDenominator r - r * deriv normalOuterRadialDenominator r) /
+          normalOuterRadialDenominator r ^ 2 := by
+      rw [h.deriv]
+      simp only [id_eq]
+      ring
+    simpa only [Pi.div_apply, id_eq] using h2
+  rw [hderiv]
   exact div_pos (normalOuterRadialDenominator_deriv_margin hr) (sq_pos_of_pos hH)
 
 def normalOuterRadialNormalize (z : ℂ) : ℂ :=
