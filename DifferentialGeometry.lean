@@ -3120,7 +3120,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Re
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Schauder
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Jet
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Interpolation.BoundedJet
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantSubmanifold
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.BasisPotential
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Carleson
