@@ -1,15 +1,400 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.BackgroundDeTurckConnectionBlock
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.ConnectionSquareBlock
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Basic
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.Curvature
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.FirstDerivativeRemainder
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.MetricDerivativeBlock
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.MixedBackgroundConnectionBlock
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.ZeroOrderCorrection
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.LieCorrection.Zero.NormalForm.ZeroOrderVectorCorrection
 
 @[expose] public section
+
+section
+
+noncomputable section
+
+open scoped BigOperators
+
+namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+
+private lemma four_right {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (A B : Fin n → Fin n → Fin n → ℝ)
+    (hfs : ∀ a b, f a b = f b a) (hAs : ∀ a b k, A a b k = A b a k)
+    (i j : Fin n) :
+    (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+      ig b2 b3 * B b2 b3 b0 * (A b0 i b1 * f b1 j)) =
+      ∑ a, ∑ b, ∑ c, ∑ d, f j a * A i b a * B c d b * ig c d := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
+  rw [hAs b i a, hfs a j]
+  ring
+
+private lemma four_left {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (A B : Fin n → Fin n → Fin n → ℝ)
+    (hAs : ∀ a b k, A a b k = A b a k) (i j : Fin n) :
+    (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+      ig b2 b3 * B b2 b3 b0 * (A b0 j b1 * f i b1)) =
+      ∑ a, ∑ b, ∑ c, ∑ d, f i a * A j b a * B c d b * ig c d := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
+  rw [hAs b j a]
+  ring
+
+theorem background_deTurck_connection_block_normal_form {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)
+    (hfs : ∀ a b, f a b = f b a)
+    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
+    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k) (i j : Fin n) :
+    backgroundDeTurckConnectionBlock ig ga1 ga0 gbg f i j =
+      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga1 c d b * ig c d)
+      + (-(∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * gbg c d b * ig c d))
+      + (-(∑ a, ∑ b, ∑ c, ∑ d, f i a * ga1 j b a * ga1 c d b * ig c d))
+      + (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga1 j b a * gbg c d b * ig c d)
+      + (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga1 c d b * ig c d)
+      + (-(∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * gbg c d b * ig c d))
+      + (-(∑ a, ∑ b, ∑ c, ∑ d, f j a * ga1 i b a * ga1 c d b * ig c d))
+      + (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga1 i b a * gbg c d b * ig c d) := by
+  have h1 : backgroundDeTurckConnectionBlock ig ga1 ga0 gbg f i j =
+      -((∑ b0, ∑ b1, ∑ b2, ∑ b3,
+        ig b2 b3 * ga1 b2 b3 b0 * (ga1 b0 i b1 * f b1 j)) -
+        (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+          ig b2 b3 * gbg b2 b3 b0 * (ga1 b0 i b1 * f b1 j)) -
+        ((∑ b0, ∑ b1, ∑ b2, ∑ b3,
+          ig b2 b3 * ga1 b2 b3 b0 * (ga0 b0 i b1 * f b1 j)) -
+        (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+          ig b2 b3 * gbg b2 b3 b0 * (ga0 b0 i b1 * f b1 j)))) +
+      (-((∑ b0, ∑ b1, ∑ b2, ∑ b3,
+        ig b2 b3 * ga1 b2 b3 b0 * (ga1 b0 j b1 * f i b1)) -
+        (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+          ig b2 b3 * gbg b2 b3 b0 * (ga1 b0 j b1 * f i b1)) -
+        ((∑ b0, ∑ b1, ∑ b2, ∑ b3,
+          ig b2 b3 * ga1 b2 b3 b0 * (ga0 b0 j b1 * f i b1)) -
+        (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+          ig b2 b3 * gbg b2 b3 b0 * (ga0 b0 j b1 * f i b1))))) := by
+    simp only [backgroundDeTurckConnectionBlock]
+    simp (config := { maxSteps := 10000000 }) only [Finset.sum_mul, mul_sub, sub_mul,
+      Finset.sum_sub_distrib]
+  rw [h1,
+    four_right ig f ga1 ga1 hfs hga1s i j,
+    four_right ig f ga1 gbg hfs hga1s i j,
+    four_right ig f ga0 ga1 hfs hga0s i j,
+    four_right ig f ga0 gbg hfs hga0s i j,
+    four_left ig f ga1 ga1 hga1s i j,
+    four_left ig f ga1 gbg hga1s i j,
+    four_left ig f ga0 ga1 hga0s i j,
+    four_left ig f ga0 gbg hga0s i j]
+  ring
+
+end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end
+
+section
+
+noncomputable section
+
+open scoped BigOperators
+
+namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+
+lemma connectionSquareBlock_quadratic_term_eq {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga1 : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
+    (i j : Fin n) :
+    (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+      (2 : ℝ) * (ig b2 b3 * ga1 b2 b3 b0 * (ga1 i j b1 * f b0 b1))) =
+      (2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d,
+        f a b * ga1 i j a * ga1 c d b * ig c d) := by
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
+  rw [hfs b a]
+  ring
+
+private lemma p2_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ) (i j : Fin n) :
+    (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+      (2 : ℝ) * (ig b2 b3 * ga0 b2 b3 b0 * (ga1 i j b1 * f b0 b1))) =
+      (2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d,
+        f a b * ga0 c d a * ga1 i j b * ig c d) := by
+  simp only [Finset.mul_sum]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
+  ring
+
+private lemma p2_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
+    (i j : Fin n) :
+    (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+      (2 : ℝ) * (ig b2 b3 * ga1 b2 b3 b0 * (ga0 i j b1 * f b0 b1))) =
+      (2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d,
+        f a b * ga0 i j a * ga1 c d b * ig c d) := by
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
+  rw [hfs b a]
+  ring
+
+theorem connection_square_block_normal_form {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
+    connectionSquareBlock ig ga1 ga0 f i j =
+      ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d))
+      + ((-2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga1 c d b * ig c d))
+      + ((-2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j b * ig c d))
+      + ((2 : ℝ) * (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga1 i j a * ga1 c d b * ig c d)) := by
+  have h1 : connectionSquareBlock ig ga1 ga0 f i j =
+      (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+        (2 : ℝ) * (ig b2 b3 * ga1 b2 b3 b0 * (ga1 i j b1 * f b0 b1))) -
+      (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+        (2 : ℝ) * (ig b2 b3 * ga0 b2 b3 b0 * (ga1 i j b1 * f b0 b1))) -
+      ((∑ b0, ∑ b1, ∑ b2, ∑ b3,
+        (2 : ℝ) * (ig b2 b3 * ga1 b2 b3 b0 * (ga0 i j b1 * f b0 b1))) -
+      (∑ b0, ∑ b1, ∑ b2, ∑ b3,
+        (2 : ℝ) * (ig b2 b3 * ga0 b2 b3 b0 * (ga0 i j b1 * f b0 b1)))) := by
+    simp only [connectionSquareBlock]
+    simp (config := { maxSteps := 10000000 }) only [Finset.mul_sum, Finset.sum_mul,
+      mul_sub, sub_mul, Finset.sum_sub_distrib]
+  rw [h1, connectionSquareBlock_quadratic_term_eq ig f ga1 hfs i j, p2_h2 ig f ga0 ga1 i j,
+    p2_h3 ig f ga0 ga1 hfs i j, connectionSquareBlock_quadratic_term_eq ig f ga0 hfs i j]
+  ring
+
+end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end
+
+section
+
+noncomputable section
+
+open scoped BigOperators
+
+namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+
+private lemma six_reindex {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
+    (A B : Fin n → Fin n → Fin n → ℝ)
+    (higs : ∀ a b, ig a b = ig b a) (hcgs : ∀ a b, cg a b = cg b a)
+    (hBs : ∀ a b k, B a b k = B b a k) (i j : Fin n) :
+    (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5,
+      ig b0 b1 * (ig b2 b3 * (A i b1 b4 * (f b4 b3 * (B b0 b2 b5 * cg b5 j))))) =
+      ∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r,
+        cg j a * f b c * A i d b * B e r a * ig c e * ig d r := by
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_congr rfl (fun x2 _ =>
+      Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_congr rfl (fun x2 _ =>
+      Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_congr rfl (fun x2 _ =>
+      Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
+  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) =>
+    Finset.sum_congr rfl (fun x1 _ => Finset.sum_congr rfl (fun x2 _ =>
+      Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ =>
+      Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
+  rw [higs r d, higs e c, hBs r e a, hcgs a j]
+  ring
+
+theorem mixed_background_connection_block_normal_form {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
+    (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)
+    (higs : ∀ a b, ig a b = ig b a) (hcgs : ∀ a b, cg a b = cg b a)
+    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
+    (hgbgs : ∀ a b k, gbg a b k = gbg b a k) (i j : Fin n) :
+    mixedBackgroundHalfBlock ig cg ga1 ga0 gbg f i j =
+      (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r,
+        cg j a * f b c * ga0 i d b * ga1 e r a * ig c e * ig d r))
+      + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r,
+        cg j a * f b c * ga0 i d b * gbg e r a * ig c e * ig d r)
+      + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r,
+        cg j a * f b c * ga1 i d b * ga1 e r a * ig c e * ig d r)
+      + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r,
+        cg j a * f b c * ga1 i d b * gbg e r a * ig c e * ig d r)) := by
+  have h1 : mixedBackgroundHalfBlock ig cg ga1 ga0 gbg f i j =
+      (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5,
+        ig b0 b1 * (ig b2 b3 * (ga1 i b1 b4 *
+          (f b4 b3 * (ga1 b0 b2 b5 * cg b5 j))))) -
+      (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5,
+        ig b0 b1 * (ig b2 b3 * (ga1 i b1 b4 *
+          (f b4 b3 * (gbg b0 b2 b5 * cg b5 j))))) -
+      ((∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5,
+        ig b0 b1 * (ig b2 b3 * (ga0 i b1 b4 *
+          (f b4 b3 * (ga1 b0 b2 b5 * cg b5 j))))) -
+      (∑ b0, ∑ b1, ∑ b2, ∑ b3, ∑ b4, ∑ b5,
+        ig b0 b1 * (ig b2 b3 * (ga0 i b1 b4 *
+          (f b4 b3 * (gbg b0 b2 b5 * cg b5 j)))))) := by
+    simp only [mixedBackgroundHalfBlock]
+    simp (config := { maxSteps := 10000000 }) only [mul_sub, sub_mul,
+      Finset.sum_sub_distrib]
+    ring
+  rw [h1, six_reindex ig cg f ga1 ga1 higs hcgs hga1s i j,
+    six_reindex ig cg f ga1 gbg higs hcgs hgbgs i j,
+    six_reindex ig cg f ga0 ga1 higs hcgs hga1s i j,
+    six_reindex ig cg f ga0 gbg higs hcgs hgbgs i j]
+  ring
+
+theorem mixed_background_connection_block_normal_form_swap {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
+    (ga0 ga1 gbg : Fin n → Fin n → Fin n → ℝ)
+    (higs : ∀ a b, ig a b = ig b a) (hcgs : ∀ a b, cg a b = cg b a)
+    (hga1s : ∀ a b k, ga1 a b k = ga1 b a k)
+    (hgbgs : ∀ a b k, gbg a b k = gbg b a k) (i j : Fin n) :
+    mixedBackgroundHalfBlock ig cg ga1 ga0 gbg f j i =
+      (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r,
+        cg i a * f b c * ga0 j d b * ga1 e r a * ig c e * ig d r))
+      + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r,
+        cg i a * f b c * ga0 j d b * gbg e r a * ig c e * ig d r)
+      + (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r,
+        cg i a * f b c * ga1 j d b * ga1 e r a * ig c e * ig d r)
+      + (-(∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r,
+        cg i a * f b c * ga1 j d b * gbg e r a * ig c e * ig d r)) :=
+  mixed_background_connection_block_normal_form ig cg f ga0 ga1 gbg higs hcgs hga1s hgbgs j i
+
+end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end
+
+section
+
+noncomputable section
+
+open scoped BigOperators
+
+namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+
+private lemma triple_right {n : ℕ} (f P : Fin n → Fin n → ℝ)
+    (Q : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
+    (j : Fin n) :
+    (∑ c, ∑ a, ∑ b, P a b * Q a b c * f c j) =
+      ∑ a, ∑ b, ∑ c, P a b * f j c * Q a b c := by
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun _ (_ : _ ∈ Finset.univ) => Finset.sum_comm)]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => ?_)))
+  rw [hfs c j]
+  ring
+
+private lemma triple_right_swap {n : ℕ} (f P : Fin n → Fin n → ℝ)
+    (Q : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
+    (j : Fin n) :
+    (∑ c, ∑ a, ∑ b, P a b * Q a b c * f c j) =
+      ∑ a, ∑ b, ∑ c, Q a b c * f j c * P a b := by
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun _ (_ : _ ∈ Finset.univ) => Finset.sum_comm)]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => ?_)))
+  rw [hfs c j]
+  ring
+
+private lemma triple_left {n : ℕ} (f P : Fin n → Fin n → ℝ)
+    (Q : Fin n → Fin n → Fin n → ℝ) (i : Fin n) :
+    (∑ c, ∑ a, ∑ b, P a b * Q a b c * f i c) =
+      ∑ a, ∑ b, ∑ c, P a b * f i c * Q a b c := by
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun _ (_ : _ ∈ Finset.univ) => Finset.sum_comm)]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => ?_)))
+  ring
+
+private lemma triple_left_swap {n : ℕ} (f P : Fin n → Fin n → ℝ)
+    (Q : Fin n → Fin n → Fin n → ℝ) (i : Fin n) :
+    (∑ c, ∑ a, ∑ b, P a b * Q a b c * f i c) =
+      ∑ a, ∑ b, ∑ c, Q a b c * f i c * P a b := by
+  rw [Finset.sum_comm]
+  rw [Finset.sum_congr rfl (fun _ (_ : _ ∈ Finset.univ) => Finset.sum_comm)]
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => ?_)))
+  ring
+
+private lemma metric_derivative_four_right {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (A B : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
+    (i j : Fin n) :
+    (∑ a, ∑ b, ∑ c, ∑ d, A i b a * (ig c d * B c d b) * f a j) =
+      ∑ a, ∑ b, ∑ c, ∑ d, f j a * A i b a * B c d b * ig c d := by
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
+  rw [hfs a j]
+  ring
+
+private lemma metric_derivative_four_left {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (A B : Fin n → Fin n → Fin n → ℝ) (i j : Fin n) :
+    (∑ a, ∑ b, ∑ c, ∑ d, A j b a * (ig c d * B c d b) * f i a) =
+      ∑ a, ∑ b, ∑ c, ∑ d, f i a * A j b a * B c d b * ig c d := by
+  refine Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ =>
+    Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
+  ring
+
+theorem metric_derivative_block_normal_form {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (dig ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (dga0 dga1 : Fin n → Fin n → Fin n → Fin n → ℝ)
+    (hfs : ∀ a b, f a b = f b a) (i j : Fin n) :
+    metricDerivativeBlock ig dig ga1 ga0 dga1 dga0 f i j =
+      (∑ a, ∑ b, ∑ c, dga0 i a b c * f j c * ig a b)
+      + (∑ a, ∑ b, ∑ c, dga0 j a b c * f i c * ig a b)
+      + (-(∑ a, ∑ b, ∑ c, dga1 i a b c * f j c * ig a b))
+      + (-(∑ a, ∑ b, ∑ c, dga1 j a b c * f i c * ig a b))
+      + (∑ a, ∑ b, ∑ c, dig i a b * f j c * ga0 a b c)
+      + (-(∑ a, ∑ b, ∑ c, dig i a b * f j c * ga1 a b c))
+      + (∑ a, ∑ b, ∑ c, dig j a b * f i c * ga0 a b c)
+      + (-(∑ a, ∑ b, ∑ c, dig j a b * f i c * ga1 a b c))
+      + (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga0 c d b * ig c d)
+      + (-(∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga1 c d b * ig c d))
+      + (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga0 c d b * ig c d)
+      + (-(∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga1 c d b * ig c d)) := by
+  have h1 : metricDerivativeBlock ig dig ga1 ga0 dga1 dga0 f i j =
+      -((∑ b0, ∑ b1, ∑ b2, dig i b1 b2 * ga1 b1 b2 b0 * f b0 j) -
+        (∑ b0, ∑ b1, ∑ b2, dig i b1 b2 * ga0 b1 b2 b0 * f b0 j) +
+        ((∑ b0, ∑ b1, ∑ b2, ig b1 b2 * dga1 i b1 b2 b0 * f b0 j) -
+          (∑ b0, ∑ b1, ∑ b2, ig b1 b2 * dga0 i b1 b2 b0 * f b0 j)) +
+        ((∑ b0, ∑ b3, ∑ b4, ∑ b5,
+          ga0 i b3 b0 * (ig b4 b5 * ga1 b4 b5 b3) * f b0 j) -
+          (∑ b0, ∑ b3, ∑ b4, ∑ b5,
+            ga0 i b3 b0 * (ig b4 b5 * ga0 b4 b5 b3) * f b0 j))) +
+      (-((∑ b6, ∑ b7, ∑ b8, dig j b7 b8 * ga1 b7 b8 b6 * f i b6) -
+        (∑ b6, ∑ b7, ∑ b8, dig j b7 b8 * ga0 b7 b8 b6 * f i b6) +
+        ((∑ b6, ∑ b7, ∑ b8, ig b7 b8 * dga1 j b7 b8 b6 * f i b6) -
+          (∑ b6, ∑ b7, ∑ b8, ig b7 b8 * dga0 j b7 b8 b6 * f i b6)) +
+        ((∑ b6, ∑ b9, ∑ b10, ∑ b11,
+          ga0 j b9 b6 * (ig b10 b11 * ga1 b10 b11 b9) * f i b6) -
+          (∑ b6, ∑ b9, ∑ b10, ∑ b11,
+            ga0 j b9 b6 * (ig b10 b11 * ga0 b10 b11 b9) * f i b6)))) := by
+    simp only [metricDerivativeBlock]
+    simp (config := { maxSteps := 10000000 }) only [Finset.mul_sum, Finset.sum_mul,
+      add_mul, mul_sub, sub_mul, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+    try ring
+  rw [h1,
+    triple_right f (fun a b => dig i a b) ga1 hfs j,
+    triple_right f (fun a b => dig i a b) ga0 hfs j,
+    triple_right_swap f ig (fun a b c => dga1 i a b c) hfs j,
+    triple_right_swap f ig (fun a b c => dga0 i a b c) hfs j,
+    metric_derivative_four_right ig f ga0 ga1 hfs i j,
+    metric_derivative_four_right ig f ga0 ga0 hfs i j,
+    triple_left f (fun a b => dig j a b) ga1 i,
+    triple_left f (fun a b => dig j a b) ga0 i,
+    triple_left_swap f ig (fun a b c => dga1 j a b c) i,
+    triple_left_swap f ig (fun a b c => dga0 j a b c) i,
+    metric_derivative_four_left ig f ga0 ga1 i j,
+    metric_derivative_four_left ig f ga0 ga0 i j]
+  ring
+
+end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
+end
 
 noncomputable section
 
