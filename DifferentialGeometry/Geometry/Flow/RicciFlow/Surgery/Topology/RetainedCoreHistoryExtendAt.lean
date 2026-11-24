@@ -45,10 +45,8 @@ theorem capWindowPoint_extendHorizon_iff (H : RetainedCoreHistory.{u}) {p : Cuto
       (∀ i b, ((records' i).static b).neck.scale = ((records i).static b).neck.scale) ∧
       ∀ y t D θ, (H.extendHorizon T hT S hS).CapWindowPoint records' (Fin.last _) y t D θ ↔
         H.CapWindowPoint records (Fin.last H.eventCount) y t D θ := by
-  refine ⟨fun i => (records i).extendHorizon T hT S hS, fun p₀ δ₀ ρ₀ hrec => ?_,
+  refine ⟨fun i => (records i).extendHorizon T hT S hS, fun _ _ _ hrec => hrec,
     fun _ _ => rfl, fun y t D θ => ⟨?_, ?_⟩⟩
-  · obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := hrec
-    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
   · rintro ⟨j, hl, A, b, x, h1, h2, h3⟩
     exact ⟨j, hl, ⟨A.point, A.endpoint_eq, A.crossing⟩, b, x, h1, h2, h3⟩
   · rintro ⟨j, hl, A, b, x, h1, h2, h3⟩
