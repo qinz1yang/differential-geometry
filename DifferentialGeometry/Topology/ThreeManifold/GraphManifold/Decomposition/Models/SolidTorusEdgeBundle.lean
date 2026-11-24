@@ -72,11 +72,6 @@ theorem rim_eq (c : Base1) :
     fin_cases i
     simp
 
-theorem isPreconnected_cbase :
-    IsPreconnected (Subtype.val ⁻¹' edgeC2 : Set Base1) := by
-  rw [cbase_eq]
-  exact coordHomeo.isPreconnected_preimage.mpr isPreconnected_Icc
-
 def cbasePoint : Base1 := ⟨EuclideanSpace.single (0 : Fin 1) 0, trivial⟩
 
 theorem cbasePoint_mem : cbasePoint ∈ (Subtype.val ⁻¹' edgeC2 : Set Base1) := by
@@ -87,14 +82,18 @@ def cbaseComp : Component (Subtype.val ⁻¹' edgeC2 : Set Base1) :=
 
 theorem cbaseComp_val :
     cbaseComp.1 = (Subtype.val ⁻¹' edgeC2 : Set Base1) :=
-  isPreconnected_cbase.connectedComponentIn cbasePoint_mem
+  (show IsPreconnected (Subtype.val ⁻¹' edgeC2 : Set Base1) from by
+    rw [cbase_eq]
+    exact coordHomeo.isPreconnected_preimage.mpr isPreconnected_Icc).connectedComponentIn cbasePoint_mem
 
 theorem actualComponent_eq (C : Component (Subtype.val ⁻¹' edgeC2 : Set Base1)) :
     C = cbaseComp := by
   apply Subtype.ext
   obtain ⟨x, hx, hC⟩ := C.2
   rw [hC, cbaseComp_val]
-  exact isPreconnected_cbase.connectedComponentIn hx
+  exact (show IsPreconnected (Subtype.val ⁻¹' edgeC2 : Set Base1) from by
+    rw [cbase_eq]
+    exact coordHomeo.isPreconnected_preimage.mpr isPreconnected_Icc).connectedComponentIn hx
 
 def componentEquiv :
     (Fin 1 ⊕ Fin 0) ≃ Component (Subtype.val ⁻¹' edgeC2 : Set Base1) where
