@@ -119,30 +119,6 @@ theorem hnR_dominated_fine (Γ : ClosedBirthConstants) :
   ⟨(retainedWitnessSpatialCeiling_le_combinedSpatialCeiling.{u} _).trans (combinedSpatialCeiling_le_coarseCeiling _),
     (retainedWitnessTimeCeiling_le_combinedTimeCeiling.{u} _).trans (combinedTimeCeiling_le_toNNReal_coarseCeiling _)⟩
 
-theorem driverResidualEstimateWithRetainedEventWindowWithUniformRates_of_ceilingBounds (Γ : ClosedBirthConstants)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    {q : CutoffParameters} {records : CutoffRecords F q}
-    {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (h1 : firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ≤ C1) (h2 : secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ ≤ C2)
-    (h3 : retainedTimeCeiling.{u} Γ ≤ Ctime)
-    (h : DriverResidualEstimateWithRetainedEventWindowWithSequenceRates F q records Γ.epsilon C1 C2 Ctime T₀ Qt) :
-    DriverResidualEstimateWithRetainedEventWindowWithUniformRates F q records Γ.epsilon C1 C2 Ctime T₀ Qt :=
-  uniformDriverResidualEstimateWithRetainedEventWindow_of_sequenceRateEstimate_and_joint_bounds.{u} (epsilon_mem Γ).1 (epsilon_mem Γ).2
-    ((hnR_dominated.{u} Γ).1.trans h1) ((hnR_dominated.{u} Γ).2.1.trans h2)
-    ((hnR_dominated.{u} Γ).2.2.trans h3) h
-
-theorem driverResidualEstimateWithUniformRates_of_ceilingBounds (Γ : ClosedBirthConstants)
-    {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
-    {q : CutoffParameters} {records : CutoffRecords F q}
-    {C1 C2 : ℝ} {Ctime : ℝ≥0} {T₀ Qt : ℕ → ℝ}
-    (h1 : firstClosedTermCeiling.{u} retainedFirstParameter.{u} Γ ≤ C1) (h2 : secondClosedTermCeiling.{u} retainedSecondParameter.{u} Γ ≤ C2)
-    (h3 : retainedTimeCeiling.{u} Γ ≤ Ctime)
-    (h : DriverResidualEstimateWithSequenceRates F q records Γ.epsilon C1 C2 Ctime T₀ Qt) :
-    DriverResidualEstimateWithUniformRates F q records Γ.epsilon C1 C2 Ctime T₀ Qt :=
-  uniformDriverResidualEstimate_of_sequenceRateEstimate_and_joint_bounds.{u} (epsilon_mem Γ).1 (epsilon_mem Γ).2
-    ((hnR_dominated.{u} Γ).1.trans h1) ((hnR_dominated.{u} Γ).2.1.trans h2)
-    ((hnR_dominated.{u} Γ).2.2.trans h3) h
-
 end DifferentialGeometry.RicciFlow.LongTime
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
