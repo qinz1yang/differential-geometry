@@ -62,13 +62,6 @@ theorem qcanSup_time_last_le {pBase : CutoffParameters} {C : ClosedBirthConstant
     qcanSup S (H.time (Fin.last H.eventCount)) ≤ qcanSup S H.horizon :=
   qcanSup_mono S H.time_le_horizon
 
-theorem hsepLoc_of_hsep {pBase : CutoffParameters} {C : ClosedBirthConstants}
-    {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
-    (Ho : ℕ → RetainedCoreHistory.{u}) {x : ℕ → ℝ}
-    (hsep : ∀ n, qcanSup S (Ho n).horizon < x n) :
-    ∀ n, qcanSup S ((Ho n).time (Fin.last (Ho n).eventCount)) < x n :=
-  fun n => (qcanSup_time_last_le S (Ho n)).trans_lt (hsep n)
-
 theorem eventSlabsDerivative_and_scalarScaleSeparation_at_lastEvent {pBase : CutoffParameters}
     {C : ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (S : PreparedSpatialChain pBase C P g)
