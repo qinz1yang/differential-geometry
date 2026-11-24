@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarD
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

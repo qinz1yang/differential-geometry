@@ -9,7 +9,6 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -66,9 +65,5 @@ theorem seed_guard_late_or_native_of_chainDiagonal
 
 end Antitone
 
-section Hsec
-
-
-end Hsec
 
 end DifferentialGeometry.RicciFlow.LongTime

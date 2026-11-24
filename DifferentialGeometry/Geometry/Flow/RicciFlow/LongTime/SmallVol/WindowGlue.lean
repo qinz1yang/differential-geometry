@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappa
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 
 open Set DifferentialGeometry
 open DifferentialGeometry.Geometry.Curvature
