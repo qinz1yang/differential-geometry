@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.CenterOfMass.Average.Weights.Basic
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Quotient
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 public import DifferentialGeometry.Analysis.Convex.Weights
 
 @[expose] public section

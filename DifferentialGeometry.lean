@@ -584,7 +584,6 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.TensorFiberNormBou
 public import DifferentialGeometry.Analysis.Calculus.Manifold.ValZeroDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.WeightedBlendBounds
 public import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.AddConst
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.AlmostIsometry
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
@@ -621,7 +620,6 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingCoordi
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingInputs
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.QuadraticEvaluation
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Quotient
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SupportedProduct
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.TransverseIntersection

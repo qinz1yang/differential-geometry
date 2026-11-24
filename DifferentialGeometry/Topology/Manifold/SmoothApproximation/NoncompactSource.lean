@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FiniteSupported
 public import DifferentialGeometry.Topology.Manifold.Embedding.CompactRetraction
 public import DifferentialGeometry.Topology.UniformConvergence
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.AddConst
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 
 @[expose] public section
 
