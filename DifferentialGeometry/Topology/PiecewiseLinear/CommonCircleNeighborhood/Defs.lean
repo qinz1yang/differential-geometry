@@ -7,7 +7,6 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
-public import DifferentialGeometry.Topology.PiecewiseLinear.Subdivision
 
 @[expose] public section
 
