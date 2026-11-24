@@ -1674,7 +1674,6 @@ public import DifferentialGeometry.Analysis.FiniteSum.RangeSplit
 public import DifferentialGeometry.Analysis.FiniteSum.Reindex
 public import DifferentialGeometry.Analysis.FiniteSum.Swaps
 public import DifferentialGeometry.Analysis.FiniteSum.WeightedSum
-public import DifferentialGeometry.Analysis.Fourier.LpCompatibility
 public import DifferentialGeometry.Analysis.Fourier.PeriodicVariations
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivity
 public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearOperatorNorm
@@ -3260,7 +3259,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Deriv
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Derivatives.Higher
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.LowerOrder
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Duhamel.SpatialIntegrationByParts
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Flux
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Global
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.EarlyTime.Near
@@ -3270,7 +3268,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Hessi
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Hessian.L2
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Hessian.Realization
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.PositiveDefinite.Basic
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Resolvent
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.SecondDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.ThirdDerivative
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Schauder.TimeDerivative
