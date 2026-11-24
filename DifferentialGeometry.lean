@@ -2120,7 +2120,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.WeightedDerivat
 public import DifferentialGeometry.Analysis.Integration.Integral.WeightedFamilyLimit
 public import DifferentialGeometry.Analysis.Integration.Integral.WeightedFluxLimit
 public import DifferentialGeometry.Analysis.Integration.Integral.WeightedLowerSemicontinuity
-public import DifferentialGeometry.Analysis.Integration.Integral.WeightedTimeDerivative
 public import DifferentialGeometry.Analysis.Integration.Integral.WeightedVariance
 public import DifferentialGeometry.Analysis.Integration.IntegralMinkowski
 public import DifferentialGeometry.Analysis.Integration.Interpolation.GagliardoNirenbergProduct
