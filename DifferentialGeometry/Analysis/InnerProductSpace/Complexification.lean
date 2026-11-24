@@ -116,21 +116,17 @@ theorem norm_complexify (A : H →L[ℝ] K) : ‖A.complexify‖ = ‖A‖ := by
     have h := A.complexify.le_opNorm (1 ⊗ₜ[ℝ] x)
     simpa only [complexify_tmul, TensorProduct.norm_tmul, norm_one, one_mul] using h
 
-@[simp] theorem complexify_add (A B : H →L[ℝ] K) :
-    (A + B).complexify = A.complexify + B.complexify := by
-  ext v
-  exact congrArg (fun f => f v) (LinearMap.baseChange_add (f := A.toLinearMap) (g := B.toLinearMap) (A := ℂ))
-
-@[simp] theorem complexify_smul (r : ℝ) (A : H →L[ℝ] K) :
-    (r • A).complexify = r • A.complexify := by
-  ext v
-  exact congrArg (fun f => f v) (LinearMap.baseChange_smul (f := A.toLinearMap) (A := ℂ) r)
-
 noncomputable def complexifyₗᵢ :
     (H →L[ℝ] K) →ₗᵢ[ℝ] ((ℂ ⊗[ℝ] H) →L[ℂ] (ℂ ⊗[ℝ] K)) where
   toFun := complexify
-  map_add' := complexify_add
-  map_smul' := complexify_smul
+  map_add' := fun A B => by
+    ext v
+    exact congrArg (fun f => f v)
+      (LinearMap.baseChange_add (f := A.toLinearMap) (g := B.toLinearMap) (A := ℂ))
+  map_smul' := fun r A => by
+    ext v
+    exact congrArg (fun f => f v)
+      (LinearMap.baseChange_smul (f := A.toLinearMap) (A := ℂ) r)
   norm_map' := norm_complexify
 
 end ContinuousLinearMap
