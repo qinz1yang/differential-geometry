@@ -17,17 +17,6 @@ open MeasureTheory Real Set
 
 variable {α : Type*} [MeasurableSpace α]
 
-theorem withDensity_prob
-    (μ : Measure α) {ρ : α -> Real}
-    (hρi : Integrable ρ μ) (hρ0 : 0 ≤ᵐ[μ] ρ)
-    (hmass : (∫ x, ρ x ∂μ) = 1) :
-    IsProbabilityMeasure (μ.withDensity fun x => ENNReal.ofReal (ρ x)) := by
-  constructor
-  rw [withDensity_apply _ MeasurableSet.univ]
-  simp only [Measure.restrict_univ]
-  rw [← ofReal_integral_eq_lintegral_ofReal hρi hρ0, hmass]
-  norm_num
-
 theorem int_log_le_moment
     {ν : Measure α} [IsProbabilityMeasure ν]
     {X : α -> Real} {p : Real} (hp : 0 < p)
@@ -85,7 +74,11 @@ theorem entropy_le_moment
     Filter.Eventually.of_forall fun x => sq_nonneg (v x)
   let : IsProbabilityMeasure ν := by
     dsimp only [ν, ρ]
-    exact withDensity_prob μ hv2 hsq0 hmass
+    constructor
+    rw [withDensity_apply _ MeasurableSet.univ]
+    simp only [Measure.restrict_univ]
+    rw [← ofReal_integral_eq_lintegral_ofReal hv2 hsq0, hmass]
+    norm_num
   have hvposν : ∀ᵐ x ∂ν, 0 < v x := by
     exact (withDensity_absolutelyContinuous μ ρ).ae_le hvpos
   have hlogν : Integrable (fun x => Real.log (v x)) ν := by
@@ -151,7 +144,12 @@ theorem entropy_support_le
     simp only [ρ, ENNReal.ofReal_lt_top]
   let : IsProbabilityMeasure ν := by
     dsimp only [ν, ρ]
-    exact withDensity_prob μ hwi (Filter.Eventually.of_forall hw0) hmass
+    constructor
+    rw [withDensity_apply _ MeasurableSet.univ]
+    simp only [Measure.restrict_univ]
+    rw [← ofReal_integral_eq_lintegral_ofReal hwi
+      (Filter.Eventually.of_forall hw0), hmass]
+    norm_num
   have hXmeas : Measurable X := by
     dsimp only [X]
     exact Measurable.ite (hwmeas (measurableSet_singleton 0))
