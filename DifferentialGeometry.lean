@@ -2451,7 +2451,6 @@ public import DifferentialGeometry.Analysis.Integration.PolarAnnulus
 public import DifferentialGeometry.Analysis.Integration.PolarAnnulus.Centered
 public import DifferentialGeometry.Analysis.Integration.PolarDisk
 public import DifferentialGeometry.Analysis.Integration.RadialIntegral
-public import DifferentialGeometry.Analysis.Integration.RadialIntegralCongruence
 public import DifferentialGeometry.Analysis.Integration.RadialIntegralParameter
 public import DifferentialGeometry.Analysis.Integration.RadialIntegralSmoothness
 public import DifferentialGeometry.Analysis.Integration.Riemannian.Energy
