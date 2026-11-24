@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import DifferentialGeometry.Geometry.Measure.Area.Riemannian
-public import DifferentialGeometry.Analysis.Calculus.GramDeterminant
+public import DifferentialGeometry.Analysis.Calculus.SqrtGramDerivative
 
 @[expose] public section
 

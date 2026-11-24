@@ -341,7 +341,6 @@ public import DifferentialGeometry.Analysis.Calculus.FlatTailDerivativeBounds
 public import DifferentialGeometry.Analysis.Calculus.FreezeScale
 public import DifferentialGeometry.Analysis.Calculus.GaussianNormalization
 public import DifferentialGeometry.Analysis.Calculus.GaussianNormalizationDerivative
-public import DifferentialGeometry.Analysis.Calculus.GramDeterminant
 public import DifferentialGeometry.Analysis.Calculus.GraphCoverage
 public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
 public import DifferentialGeometry.Analysis.Calculus.GraphRankAdjustment
