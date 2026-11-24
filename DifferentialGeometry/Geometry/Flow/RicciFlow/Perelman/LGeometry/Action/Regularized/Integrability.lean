@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Chart.KineticEnergy
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.Scalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Defs
-public import DifferentialGeometry.Topology.Manifold.CurveChart.Subdivision
 public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
 @[expose] public section

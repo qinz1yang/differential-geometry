@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ac
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.Integrability
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
-public import DifferentialGeometry.Geometry.Metric.Comparison.CurveEnergy
 
 @[expose] public section
 

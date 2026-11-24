@@ -2,7 +2,6 @@ module
 
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 
 @[expose] public section
 

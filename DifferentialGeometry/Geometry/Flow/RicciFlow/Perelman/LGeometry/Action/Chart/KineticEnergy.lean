@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Quadratic.Basic
 public import DifferentialGeometry.Geometry.Operator.Family.Gram.KineticEnergy
-public import DifferentialGeometry.Geometry.Metric.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 
 @[expose] public section

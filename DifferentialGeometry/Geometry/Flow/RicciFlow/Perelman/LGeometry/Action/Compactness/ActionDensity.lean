@@ -1,9 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Chart.H1
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Density
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.FlatEndpoints
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Compactness.Basic
 public import DifferentialGeometry.Topology.UniformConvergence.CompactTarget
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Curve.GeometricDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Compactness.LowerSemicontinuity
