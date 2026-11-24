@@ -69,18 +69,12 @@ lemma partialDerivWithin_eq_partialDeriv_of_mem_interior
   unfold partialDerivWithin DifferentialGeometry.Tensor.Coordinates.partialDeriv
   rw [fderivWithin_of_mem_nhds hnhds]
 
-lemma partialDerivWithin_congr {u v : E → ℝ}
-    (huv : EqOn u v s) (hy : u y = v y) :
-    partialDerivWithin (E := E) s i u y =
-      partialDerivWithin (E := E) s i v y := by
-  unfold partialDerivWithin
-  rw [fderivWithin_congr huv hy]
-
 lemma partialDerivWithin_congr_of_eqOn_of_mem {u v : E → ℝ}
     (huv : EqOn u v s) (hy : y ∈ s) :
     partialDerivWithin (E := E) s i u y =
-      partialDerivWithin (E := E) s i v y :=
-  partialDerivWithin_congr huv (huv hy)
+      partialDerivWithin (E := E) s i v y := by
+  unfold partialDerivWithin
+  rw [fderivWithin_congr huv (huv hy)]
 
 end ComparisonWithFDeriv
 
