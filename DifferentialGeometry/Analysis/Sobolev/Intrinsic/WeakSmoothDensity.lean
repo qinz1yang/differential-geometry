@@ -153,7 +153,15 @@ theorem HasWeakRiemannianGradLp.exists_smooth_metricL2_approx
     simpa only [hV] using Equivalence.hasWeakRiemannianGradLp_gradFun g (hf n)
   have hG' : HasWeakRiemannianGradLp g u₀ G' :=
     HasWeakRiemannianGradLp.of_metricL2_limit V hfn hu₀ hweak hpoint hscalar hmetric
-  have hG'n := memLp_metric_norm_of_smooth_limit g V hmetric
+  have hG'n : MemLp (fun x => Real.sqrt (g.inner x (G' x) (G' x))) 2 μ :=
+    Lp.memLp_of_cauchy_tendsto (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+      (fun n => (Real.continuous_sqrt.comp
+        (TangentBundle.continuous_g_inner_of_smooth_sections g (V n) (V n))).memLp_of_hasCompactSupport
+          (isClosed_tsupport _).isCompact)
+      (fun x => Real.sqrt (g.inner x (G' x) (G' x)))
+      (tendsto_eLpNorm_metric_norm_sub_of_metricL2_tendsto g
+        (fun n => (Real.continuous_sqrt.comp
+          (TangentBundle.continuous_g_inner_of_smooth_sections g (V n) (V n))).aestronglyMeasurable) hmetric)
   have heq : G' =ᵐ[μ] G := hG'.ae_eq hG₀
     (hG'n.mono_exponent hp) (hGn.mono_exponent hp)
   refine ⟨f, hf, ?_, ?_, ?_⟩

@@ -81,23 +81,6 @@ theorem tendsto_eLpNorm_metric_norm_sub_of_metricL2_tendsto
   simpa only [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _)] using
     abs_sqrt_inner_sub_le g x (V n x) (G x)
 
-theorem memLp_metric_norm_of_smooth_limit (g : SmoothRiemannianMetric I M)
-    (V : ℕ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    {G : ∀ x : M, TangentSpace I x}
-    (hmetric : Tendsto (fun n => eLpNorm (fun x => Real.sqrt
-      (g.inner x (V n x - G x) (V n x - G x))) 2
-      (riemannianVolumeMeasure I M g)) atTop (𝓝 0)) :
-    MemLp (fun x => Real.sqrt (g.inner x (G x) (G x))) 2
-      (riemannianVolumeMeasure I M g) := by
-  let μ := riemannianVolumeMeasure I M g
-  let : IsFiniteMeasure μ := riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g
-  have hV (n : ℕ) : Continuous (fun x => Real.sqrt (g.inner x (V n x) (V n x))) :=
-    Real.continuous_sqrt.comp (TangentBundle.continuous_g_inner_of_smooth_sections g (V n) (V n))
-  apply Lp.memLp_of_cauchy_tendsto (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-    (fun n => (hV n).memLp_of_hasCompactSupport (isClosed_tsupport _).isCompact) _
-  exact tendsto_eLpNorm_metric_norm_sub_of_metricL2_tendsto g
-    (fun n => (hV n).aestronglyMeasurable) hmetric
-
 theorem HasWeakRiemannianGradLp.of_metricL2_limit [I.Boundaryless]
     {g : SmoothRiemannianMetric I M} {f : ℕ → M → ℝ} {u : M → ℝ}
     (V : ℕ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
@@ -180,7 +163,12 @@ theorem tendsto_integral_metric_energy_of_smooth_limit (g : SmoothRiemannianMetr
   have hV (n : ℕ) : MemLp (fun x => Real.sqrt (g.inner x (V n x) (V n x))) 2 μ :=
     (Real.continuous_sqrt.comp (TangentBundle.continuous_g_inner_of_smooth_sections g (V n) (V n))).memLp_of_hasCompactSupport
       (isClosed_tsupport _).isCompact
-  have hG := memLp_metric_norm_of_smooth_limit g V hmetric
+  have hG : MemLp (fun x => Real.sqrt (g.inner x (G x) (G x))) 2 μ :=
+    Lp.memLp_of_cauchy_tendsto (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+      (fun n => hV n)
+      (fun x => Real.sqrt (g.inner x (G x) (G x)))
+      (tendsto_eLpNorm_metric_norm_sub_of_metricL2_tendsto g
+        (fun n => (hV n).aestronglyMeasurable) hmetric)
   have hnorm := tendsto_eLpNorm_metric_norm_sub_of_metricL2_tendsto g
     (fun n => (hV n).aestronglyMeasurable) hmetric
   have hnonneg (x : M) (v : TangentSpace I x) : 0 ≤ g.inner x v v := by
