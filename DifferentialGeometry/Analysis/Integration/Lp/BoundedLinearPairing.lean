@@ -69,20 +69,6 @@ theorem tendsto_integral_clm_apply_of_tendsto_integral_norm_sub
   simpa only [sub_add_cancel, zero_add] using
     herr.add (tendsto_const_nhds (x := ∫ x, b x (g x) ∂μ))
 
-theorem tendsto_integral_clm_apply_of_tendsto_l1
-    {l : Filter A} (b : X → E →L[ℝ] F)
-    (hb : ∀ v, AEStronglyMeasurable (fun x ↦ b x v) μ)
-    {M : ℝ} (hM : ∀ᵐ x ∂μ, ‖b x‖ ≤ M)
-    {f : A → Lp E 1 μ} {g : Lp E 1 μ} (hlim : Tendsto f l (𝓝 g)) :
-    Tendsto (fun i ↦ ∫ x, b x (f i x) ∂μ) l (𝓝 (∫ x, b x (g x) ∂μ)) := by
-  apply tendsto_integral_clm_apply_of_tendsto_integral_norm_sub b hb hM
-    (Eventually.of_forall fun i ↦ memLp_one_iff_integrable.mp (Lp.memLp (f i)))
-    (memLp_one_iff_integrable.mp (Lp.memLp g))
-  have hdist := hlim.dist (tendsto_const_nhds (x := g))
-  simp only [dist_self] at hdist
-  simp_rw [L1.dist_eq_integral_dist, dist_eq_norm] at hdist
-  exact hdist
-
 theorem tendsto_integral_mul_of_tendsto_integral_norm_sub
     {l : Filter A} (c : X → ℝ) (hc : AEStronglyMeasurable c μ)
     {M : ℝ} (hM : ∀ᵐ x ∂μ, ‖c x‖ ≤ M)
