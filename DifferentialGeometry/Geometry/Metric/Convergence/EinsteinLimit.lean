@@ -141,17 +141,6 @@ private theorem scaled_ricciDefect_quad_le (g : SmoothRiemannianMetric I M) (p :
   exact hq.trans (mul_le_mul_of_nonneg_right hD
     (mul_nonneg (inv_pos.mpr hc).le (metric_inner_self_nonneg g p V)))
 
-private theorem bilin_eq_of_quad_eq {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    (A B : V →L[ℝ] V →L[ℝ] ℝ) (c : ℝ) (hA : ∀ v w, A v w = A w v)
-    (hB : ∀ v w, B v w = B w v) (h : ∀ v, A v v = c * B v v) (v w : V) :
-    A v w = c * B v w := by
-  have h1 := h (v + w)
-  have h2 := h v
-  have h3 := h w
-  simp only [map_add, add_apply] at h1
-  rw [hA w v, hB w v] at h1
-  linarith
-
 end Static
 
 theorem ricci_eq_of_ricciDefect_tendsto_zero
@@ -167,49 +156,68 @@ theorem ricci_eq_of_ricciDefect_tendsto_zero
         ((X.obj (σ n)).metric)) (Φ.map n x)) < ε) :
     ∀ v w : TangentSpace I x,
       ricciTensor L.metric x v w = -(1 / (2 * c)) * L.metric.inner x v w := by
-  apply bilin_eq_of_quad_eq _ _ _ (ricciTensor_symm L.metric x) (L.metric.symm x)
-  intro v
-  let a : ℕ → ℝ := fun n => ricciTensor (X.obj (σ n)).metric (Φ.map n x)
-    (mfderiv I I (Φ.map n) x v) (mfderiv I I (Φ.map n) x v)
-  let b : ℕ → ℝ := fun n => (X.obj (σ n)).metric.inner (Φ.map n x)
-    (mfderiv I I (Φ.map n) x v) (mfderiv I I (Φ.map n) x v)
-  let A := ricciTensor L.metric x v v
-  let B := L.metric.inner x v v
-  have hB : 0 ≤ B := metric_inner_self_nonneg L.metric x v
-  have ha : Tendsto a atTop (𝓝 A) :=
-    Geometry.Curvature.pointedRicci_tendsto_of_metricCG_canonical_domains
-      C hcan x v
-  have hb : Tendsto b atTop (𝓝 B) := by
-    apply pointed_metric_inner_tendsto (Phi := Φ) _ x v v
-    intro K hK
-    simpa only [show C.domain = CanonicalMetricCompactness.canonicalSourceData Φ from
-      funext hcan] using C.converges K hK 0
-  have hineq : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
-      |2 * a n + c⁻¹ * b n| ≤ ε * (c⁻¹ * b n) := by
-    intro ε hε
-    filter_upwards [hdef ε hε] with n hn
-    exact scaled_ricciDefect_quad_le (X.obj (σ n)).metric (Φ.map n x)
-      (mfderiv I I (Φ.map n) x v) hc ε hn.le
-  have hlim : ∀ ε : ℝ, 0 < ε → |2 * A + c⁻¹ * B| ≤ ε * (c⁻¹ * B) := by
-    intro ε hε
-    exact le_of_tendsto_of_tendsto
-      (((ha.const_mul 2).add (hb.const_mul c⁻¹)).abs)
-      ((hb.const_mul c⁻¹).const_mul ε) (hineq ε hε)
-  have hzero : 2 * A + c⁻¹ * B = 0 := by
-    apply abs_nonpos_iff.mp
-    apply le_of_forall_pos_lt_add
-    intro ε hε
-    have h1 := hlim (ε / (c⁻¹ * B + 1))
-      (div_pos hε (add_pos_of_nonneg_of_pos
-        (mul_nonneg (inv_pos.mpr hc).le hB) zero_lt_one))
-    have h2 : ε / (c⁻¹ * B + 1) * (c⁻¹ * B) < ε := by
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (add_pos_of_nonneg_of_pos
-        (mul_nonneg (inv_pos.mpr hc).le hB) zero_lt_one)]
-      nlinarith
-    linarith
-  change A = -(1 / (2 * c)) * B
-  have hA : A = -(c⁻¹ * B) / 2 := by linarith
-  rw [hA]
-  field_simp [hc.ne']
+  intro v w
+  have hdiag : ∀ y : TangentSpace I x,
+      ricciTensor L.metric x y y = -(1 / (2 * c)) * L.metric.inner x y y := by
+    intro y
+    let a : ℕ → ℝ := fun n => ricciTensor (X.obj (σ n)).metric (Φ.map n x)
+      (mfderiv I I (Φ.map n) x y) (mfderiv I I (Φ.map n) x y)
+    let b : ℕ → ℝ := fun n => (X.obj (σ n)).metric.inner (Φ.map n x)
+      (mfderiv I I (Φ.map n) x y) (mfderiv I I (Φ.map n) x y)
+    let A := ricciTensor L.metric x y y
+    let B := L.metric.inner x y y
+    have hB : 0 ≤ B := metric_inner_self_nonneg L.metric x y
+    have ha : Tendsto a atTop (𝓝 A) :=
+      Geometry.Curvature.pointedRicci_tendsto_of_metricCG_canonical_domains
+        C hcan x y
+    have hb : Tendsto b atTop (𝓝 B) := by
+      apply pointed_metric_inner_tendsto (Phi := Φ) _ x y y
+      intro K hK
+      simpa only [show C.domain = CanonicalMetricCompactness.canonicalSourceData Φ from
+        funext hcan] using C.converges K hK 0
+    have hineq : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
+        |2 * a n + c⁻¹ * b n| ≤ ε * (c⁻¹ * b n) := by
+      intro ε hε
+      filter_upwards [hdef ε hε] with n hn
+      exact scaled_ricciDefect_quad_le (X.obj (σ n)).metric (Φ.map n x)
+        (mfderiv I I (Φ.map n) x y) hc ε hn.le
+    have hlim : ∀ ε : ℝ, 0 < ε → |2 * A + c⁻¹ * B| ≤ ε * (c⁻¹ * B) := by
+      intro ε hε
+      exact le_of_tendsto_of_tendsto
+        (((ha.const_mul 2).add (hb.const_mul c⁻¹)).abs)
+        ((hb.const_mul c⁻¹).const_mul ε) (hineq ε hε)
+    have hzero : 2 * A + c⁻¹ * B = 0 := by
+      apply abs_nonpos_iff.mp
+      apply le_of_forall_pos_lt_add
+      intro ε hε
+      have h1 := hlim (ε / (c⁻¹ * B + 1))
+        (div_pos hε (add_pos_of_nonneg_of_pos
+          (mul_nonneg (inv_pos.mpr hc).le hB) zero_lt_one))
+      have h2 : ε / (c⁻¹ * B + 1) * (c⁻¹ * B) < ε := by
+        rw [div_mul_eq_mul_div, div_lt_iff₀ (add_pos_of_nonneg_of_pos
+          (mul_nonneg (inv_pos.mpr hc).le hB) zero_lt_one)]
+        nlinarith
+      linarith
+    change A = -(1 / (2 * c)) * B
+    have hA : A = -(c⁻¹ * B) / 2 := by linarith
+    rw [hA]
+    field_simp [hc.ne']
+  let Aform : LinearMap.BilinForm ℝ (TangentSpace I x) :=
+    (ricciTensor L.metric x).toBilinForm
+  let Bform : LinearMap.BilinForm ℝ (TangentSpace I x) :=
+    (L.metric.inner x).toBilinForm
+  have hAform : Aform.IsSymm := ⟨ricciTensor_symm L.metric x⟩
+  have hBform : Bform.IsSymm := ⟨L.metric.symm x⟩
+  have hform : Aform = (-(1 / (2 * c))) • Bform := by
+    apply LinearMap.BilinForm.ext_of_isSymm hAform (hBform.smul _)
+    intro y
+    change ((ricciTensor L.metric x).toBilinForm) y y =
+      (-(1 / (2 * c))) * (((L.metric.inner x).toBilinForm) y y)
+    exact hdiag y
+  have hpoint : Aform v w = ((-(1 / (2 * c))) • Bform) v w := by
+    rw [hform]
+  change ((ricciTensor L.metric x).toBilinForm) v w =
+    (-(1 / (2 * c))) * (((L.metric.inner x).toBilinForm) v w)
+  exact hpoint
 
 end DifferentialGeometry.CheegerGromovCompactness
