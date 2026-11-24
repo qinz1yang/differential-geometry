@@ -1694,7 +1694,6 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Isoperimetric.Isope
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Integrality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.TangentialDifferential
-public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.AnnularMonotonicity
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.DensityBounds
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.Formula
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.LpMonotonicity
