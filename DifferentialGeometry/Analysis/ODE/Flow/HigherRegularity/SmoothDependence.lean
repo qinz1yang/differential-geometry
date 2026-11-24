@@ -868,30 +868,6 @@ private lemma exists_closedBall_time_mapsTo_of_lipschitz
 
 end Neighborhoods
 
-section OrbitUniquenessLocal
-
-variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
-
-omit [CompleteSpace E] in
-private theorem orbit_unique_Ioo_local
-    {a b : ℝ} {y₁ y₂ : ℝ → E} {K : ℝ≥0} {c : E} {ρ : ℝ}
-    (ht₀ : t₀ ∈ Ioo a b)
-    (hLip : ∀ t ∈ Ioo a b, LipschitzOnWith K (f t) (closedBall c ρ))
-    (hy₁ : ∀ t ∈ Ioo a b, HasDerivAt y₁ (f t (y₁ t)) t)
-    (hy₂ : ∀ t ∈ Ioo a b, HasDerivAt y₂ (f t (y₂ t)) t)
-    (hy₁_mem : ∀ t ∈ Ioo a b, y₁ t ∈ closedBall c ρ)
-    (hy₂_mem : ∀ t ∈ Ioo a b, y₂ t ∈ closedBall c ρ)
-    (hinit : y₁ t₀ = y₂ t₀) :
-    EqOn y₁ y₂ (Ioo a b) := by
-  exact ODE_solution_unique_of_mem_Ioo (v := fun t y => f t y)
-    (s := fun _ => closedBall c ρ) (K := K)
-    hLip ht₀
-    (fun t ht => ⟨hy₁ t ht, hy₁_mem t ht⟩)
-    (fun t ht => ⟨hy₂ t ht, hy₂_mem t ht⟩)
-    hinit
-
-end OrbitUniquenessLocal
-
 section SmoothnessHelpers
 
 omit [CompleteSpace E] in

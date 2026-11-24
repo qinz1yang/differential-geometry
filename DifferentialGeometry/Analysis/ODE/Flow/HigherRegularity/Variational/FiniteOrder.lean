@@ -775,24 +775,6 @@ section OrbitUniqueness
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
 omit [CompleteSpace E] in
-theorem orbit_unique_Ioo
-    {a b : ℝ} {y₁ y₂ : ℝ → E} {K : ℝ≥0} {c : E} {ρ : ℝ}
-    (ht₀ : t₀ ∈ Ioo a b)
-    (hLip : ∀ t ∈ Ioo a b, LipschitzOnWith K (f t) (closedBall c ρ))
-    (hy₁ : ∀ t ∈ Ioo a b, HasDerivAt y₁ (f t (y₁ t)) t)
-    (hy₂ : ∀ t ∈ Ioo a b, HasDerivAt y₂ (f t (y₂ t)) t)
-    (hy₁_mem : ∀ t ∈ Ioo a b, y₁ t ∈ closedBall c ρ)
-    (hy₂_mem : ∀ t ∈ Ioo a b, y₂ t ∈ closedBall c ρ)
-    (hinit : y₁ t₀ = y₂ t₀) :
-    EqOn y₁ y₂ (Ioo a b) := by
-  exact ODE_solution_unique_of_mem_Ioo (v := fun t y => f t y)
-    (s := fun _ => closedBall c ρ) (K := K)
-    hLip ht₀
-    (fun t ht => ⟨hy₁ t ht, hy₁_mem t ht⟩)
-    (fun t ht => ⟨hy₂ t ht, hy₂_mem t ht⟩)
-    hinit
-
-omit [CompleteSpace E] in
 theorem augmentedFlow_fst_eq_flow
     {aΦ : (E × (E →L[ℝ] E)) × ℝ → E × (E →L[ℝ] E)}
     {R : ℝ≥0} {tmin' tmax' : ℝ} {p₀ : E × (E →L[ℝ] E)}
@@ -844,7 +826,12 @@ theorem augmentedFlow_fst_eq_flow
       change Φ ⟨x, t₀⟩ = x
       exact hΦ.apply_initial x hx
     rw [h1, h2]
-  exact orbit_unique_Ioo ht₀ hLip hy₁_deriv hy₂_deriv hy₁_mem hy₂_mem hinit
+  exact ODE_solution_unique_of_mem_Ioo (v := fun t y => f t y)
+    (s := fun _ => closedBall c ρ_b) (K := K)
+    hLip ht₀
+    (fun t ht => ⟨hy₁_deriv t ht, hy₁_mem t ht⟩)
+    (fun t ht => ⟨hy₂_deriv t ht, hy₂_mem t ht⟩)
+    hinit
 
 end OrbitUniqueness
 
