@@ -47,12 +47,6 @@ theorem mem_stageDomain_iff (t : Icc (0 : ℝ) H.horizon)
     rw [← he]
     exact H.activeStage_mem t
 
-theorem iUnion_stageDomain : (⋃ j, H.stageDomain j) = Icc 0 H.horizon := by
-  apply Subset.antisymm
-  · exact iUnion_subset fun j => H.stageDomain_subset j
-  · intro t ht
-    exact mem_iUnion.mpr ⟨H.activeStage ⟨t, ht⟩, H.activeStage_mem ⟨t, ht⟩⟩
-
 theorem pairwise_disjoint_stageDomain :
     Pairwise (fun i j => Disjoint (H.stageDomain i) (H.stageDomain j)) := by
   intro i j hij
