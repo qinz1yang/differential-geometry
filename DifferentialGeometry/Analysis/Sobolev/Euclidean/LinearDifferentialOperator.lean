@@ -16,14 +16,6 @@ namespace Euclidean
 
 variable {d : ℕ}
 
-private theorem eventuallyEq_finset_sum
-    {ι α β : Type*} [Fintype ι] [AddCommMonoid β] [MeasurableSpace α]
-    {μ : Measure α} {f g : ι → α → β}
-    (h : ∀ i, f i =ᵐ[μ] g i) :
-    (fun x => ∑ i, f i x) =ᵐ[μ] (fun x => ∑ i, g i x) := by
-  filter_upwards [Filter.eventually_all.2 (fun i => h i)] with x hx
-  exact Finset.sum_congr rfl (fun i _ => hx i)
-
 theorem weak_sobolev_norm_linear_differential_operator_le
     [NeZero d] {k : ℕ}
     {Ω : Set (EuclideanSpace ℝ (Fin d))} (hΩ : IsOpen Ω)
@@ -95,11 +87,20 @@ theorem weak_sobolev_norm_linear_differential_operator_le
           a p.1 p.2 y *
             iterClassicalPartial (d := d) 2
               (fun q : Fin 2 => if q = 0 then p.1 else p.2) u y) := by
-    refine eventuallyEq_finset_sum (μ := volume.restrict Ω) (β := ℝ) ?_
-    intro p
-    exact Filter.EventuallyEq.rfl.mul
-      (iterWeakPartial_smooth_ae_eq_iterClassicalPartial (d := d) hp hΩ 2
-        (fun q : Fin 2 => if q = 0 then p.1 else p.2) hu_smooth hu_compact hu_support)
+    have hsum : ∀ᶠ y in ae (volume.restrict Ω), ∀ p : Fin d × Fin d,
+        a p.1 p.2 y *
+          iterWeakPartial (d := d) 2 2
+            (fun q : Fin 2 => if q = 0 then p.1 else p.2) u Ω y =
+        a p.1 p.2 y *
+          iterClassicalPartial (d := d) 2
+            (fun q : Fin 2 => if q = 0 then p.1 else p.2) u y := by
+      rw [Filter.eventually_all]
+      intro p
+      exact Filter.EventuallyEq.rfl.mul
+        (iterWeakPartial_smooth_ae_eq_iterClassicalPartial (d := d) hp hΩ 2
+          (fun q : Fin 2 => if q = 0 then p.1 else p.2) hu_smooth hu_compact hu_support)
+    filter_upwards [hsum] with y hy
+    exact Finset.sum_congr rfl (fun p _ => hy p)
   have hS₁_ae : (fun y : EuclideanSpace ℝ (Fin d) =>
       ∑ i : Fin d,
         b i y * iterWeakPartial (d := d) 2 1 (fun _ : Fin 1 => i) u Ω y) =ᵐ[
@@ -107,11 +108,16 @@ theorem weak_sobolev_norm_linear_differential_operator_le
       (fun y : EuclideanSpace ℝ (Fin d) =>
         ∑ i : Fin d,
           b i y * fderiv ℝ u y (EuclideanSpace.single i 1)) := by
-    refine eventuallyEq_finset_sum (μ := volume.restrict Ω) (β := ℝ) ?_
-    intro i
-    filter_upwards [iterWeakPartial_smooth_ae_eq_iterClassicalPartial (d := d) hp hΩ 1
-      (fun _ : Fin 1 => i) hu_smooth hu_compact hu_support] with y hy
-    simpa [iterClassicalPartial_succ] using congrArg (fun z => b i y * z) hy
+    have hsum : ∀ᶠ y in ae (volume.restrict Ω), ∀ i : Fin d,
+        b i y * iterWeakPartial (d := d) 2 1 (fun _ : Fin 1 => i) u Ω y =
+        b i y * fderiv ℝ u y (EuclideanSpace.single i 1) := by
+      rw [Filter.eventually_all]
+      intro i
+      filter_upwards [iterWeakPartial_smooth_ae_eq_iterClassicalPartial (d := d) hp hΩ 1
+        (fun _ : Fin 1 => i) hu_smooth hu_compact hu_support] with y hy
+      simpa [iterClassicalPartial_succ] using congrArg (fun z => b i y * z) hy
+    filter_upwards [hsum] with y hy
+    exact Finset.sum_congr rfl (fun i _ => hy i)
   have hS₀_ae : (fun y : EuclideanSpace ℝ (Fin d) =>
       ∑ _ : Unit,
         c y * iterWeakPartial (d := d) 2 0 (fun i : Fin 0 => i.elim0) u Ω y) =ᵐ[
