@@ -15,16 +15,6 @@ open Bundle Filter Manifold Set
 open scoped ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.Geometry.Metric
 
-private theorem exists_real_closedEBall_subset {X : Type*} [PseudoEMetricSpace X]
-    {U : Set X} {x : X} (hU : U ∈ 𝓝 x) :
-    ∃ R : ℝ, 0 < R ∧ Metric.closedEBall x (ENNReal.ofReal R) ⊆ U := by
-  obtain ⟨r, hr, hsub⟩ := EMetric.mem_nhds_iff.mp hU
-  obtain ⟨s, hs, hsr⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hr
-  refine ⟨s, by exact_mod_cast hs, ?_⟩
-  intro y hy
-  apply hsub
-  exact lt_of_le_of_lt (by simpa using hy) hsr
-
 private theorem centered_buffer {X : Type*} [PseudoEMetricSpace X]
     {p x y : X} {R : ℝ} (hR : 0 < R)
     (hx : x ∈ Metric.eball p (ENNReal.ofReal (R / 3)))
@@ -61,7 +51,18 @@ private theorem local_nonexpanding {f : M → N} {U : Set M} (hU : IsOpen U)
     (hspeed : ∀ z ∈ U, ∀ v : TangentSpace I z, ‖mfderiv I J f z v‖ₑ ≤ ‖v‖ₑ)
     {p : M} (hp : p ∈ U) :
     ∃ V : Set M, V ∈ 𝓝 p ∧ V ⊆ U ∧ LipschitzOnWith 1 f V := by
-  obtain ⟨R, hR, hsub⟩ := exists_real_closedEBall_subset (hU.mem_nhds hp)
+  obtain ⟨ε, hε, hsubε⟩ := Metric.nhds_basis_closedEBall.mem_iff.mp (hU.mem_nhds hp)
+  obtain ⟨Rnn, hR0, hRε⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hε
+  let R : ℝ := Rnn
+  have hR : 0 < R := by exact_mod_cast hR0
+  have hsub : Metric.closedEBall p (ENNReal.ofReal R) ⊆ U := by
+    intro y hy
+    apply hsubε
+    rw [Metric.mem_closedEBall] at hy ⊢
+    calc
+      edist y p ≤ ENNReal.ofReal R := hy
+      _ = (Rnn : ℝ≥0∞) := by rw [show R = (Rnn : ℝ) from rfl, ENNReal.ofReal_coe_nnreal]
+      _ ≤ ε := hRε.le
   refine ⟨Metric.eball p (ENNReal.ofReal (R/3)), Metric.eball_mem_nhds _ (by positivity), ?_, ?_⟩
   · intro z hz
     apply hsub
