@@ -428,8 +428,8 @@ private theorem eventually_measure_ball_of_mem_support {N : ℕ}
   exact ((measure_mono Metric.ball_subset_closedBall).trans_lt (hfin _ (isCompact_closedBall x ρ)
     ((Metric.closedBall_subset_ball (hρ.2.trans (half_lt_self hε))).trans hεU))).ne
 
-private theorem blowUp_gaussGreen_identity : ∀ (n : ℕ) (U E : Set (EuclideanSpace ℝ (Fin (n + 1)))) (μ : Measure (EuclideanSpace ℝ (Fin (n + 1)))) (ν : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))) (x : EuclideanSpace ℝ (Fin (n + 1))) (r : ℝ), IsOpen U → NullMeasurableSet E volume → IsGaussGreenPair U E μ ν → 0 < r → ∀ g : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1)), ContDiff ℝ 1 g → HasCompactSupport g → tsupport g ⊆ blowUp x r '' U → ∫ z in blowUp x r '' E, DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation.euclideanDivergence g z = -((r ^ n)⁻¹ * ∫ y, inner ℝ (g (blowUp x r y)) (ν y) ∂μ) := by
-  intro n U E μ ν x r hU _ hGG hr g hg hgc hgU
+private theorem blowUp_gaussGreen_identity : ∀ (n : ℕ) (U E : Set (EuclideanSpace ℝ (Fin (n + 1)))) (μ : Measure (EuclideanSpace ℝ (Fin (n + 1)))) (ν : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))) (x : EuclideanSpace ℝ (Fin (n + 1))) (r : ℝ), IsOpen U → IsGaussGreenPair U E μ ν → 0 < r → ∀ g : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1)), ContDiff ℝ 1 g → HasCompactSupport g → tsupport g ⊆ blowUp x r '' U → ∫ z in blowUp x r '' E, DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation.euclideanDivergence g z = -((r ^ n)⁻¹ * ∫ y, inner ℝ (g (blowUp x r y)) (ν y) ∂μ) := by
+  intro n U E μ ν x r hU hGG hr g hg hgc hgU
   obtain ⟨-, -, -, -, hGG⟩ := hGG
   set φ : EuclideanSpace ℝ (Fin (n + 1)) ≃ₜ EuclideanSpace ℝ (Fin (n + 1)) :=
     (Homeomorph.subRight x).trans (Homeomorph.smulOfNeZero r⁻¹ (inv_ne_zero hr.ne'))
@@ -787,7 +787,7 @@ theorem IsGaussGreenPair.hasApproxTangentPlaneWithMultiplicity_of_mem_reducedBou
             Real.norm_of_nonneg hr.1.le]
           exact (mul_le_mul_of_nonneg_left hzR.le hr.1.le).trans_lt hrR
         · simp [blowUp, smul_smul, inv_mul_cancel₀ hr.1.ne']
-      have h := blowUp_gaussGreen_identity n U E μ ν x r hU hE hGG hr.1
+      have h := blowUp_gaussGreen_identity n U E μ ν x r hU hGG hr.1
         (fun z ↦ φ z • e) (hφ.smul contDiff_const) (hφc.smul_right (f' := fun _ ↦ e)) hgU
       simp only [hdiv, real_inner_smul_left] at h
       rw [h, neg_neg]
