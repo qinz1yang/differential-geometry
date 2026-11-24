@@ -34,13 +34,6 @@ theorem rimBox_one_subset_rimClosedBox : rimBox 1 ⊆ rimClosedBox :=
 theorem rimClosedBox_subset_rimBox_two : rimClosedBox ⊆ rimBox 2 :=
   fun _ hv => ⟨hv.1.trans_lt (by norm_num), hv.2.trans_lt (by norm_num)⟩
 
-theorem isCompact_rimClosedBox : IsCompact rimClosedBox := by
-  have he : rimClosedBox = Icc (-1 : ℝ) 1 ×ˢ Icc (-1 : ℝ) 1 := by
-    ext v
-    simp only [rimClosedBox, Set.mem_prod, Set.mem_Icc, Set.mem_ofPred_eq, abs_le]
-  rw [he]
-  exact isCompact_Icc.prod isCompact_Icc
-
 namespace CircleRegion
 
 variable {W : CompactCarrier.{u}}
@@ -64,7 +57,13 @@ def rimCore : Set W.Carrier :=
 theorem isClosed_rimCore : IsClosed D.rimCore := by
   refine isClosed_iUnion_of_finite fun h => isClosed_iUnion_of_finite fun b => ?_
   have hK : IsCompact {p : Circle × (ℝ × ℝ) | p.2 ∈ rimClosedBox} := by
-    convert (isCompact_univ (X := Circle)).prod isCompact_rimClosedBox using 1
+    convert (isCompact_univ (X := Circle)).prod
+      (show IsCompact rimClosedBox from by
+        have he : rimClosedBox = Icc (-1 : ℝ) 1 ×ˢ Icc (-1 : ℝ) 1 := by
+          ext v
+          simp only [rimClosedBox, Set.mem_prod, Set.mem_Icc, Set.mem_ofPred_eq, abs_le]
+        rw [he]
+        exact isCompact_Icc.prod isCompact_Icc) using 1
     ext p
     simp
   refine (hK.image_of_continuousOn ((D.rimChart h b).contMDiffOn.continuousOn.mono ?_)).isClosed
