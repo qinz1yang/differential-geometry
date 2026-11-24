@@ -300,34 +300,6 @@ theorem exists_relative_collar_isotopy_supported_manifold
         (e.symm (Φ₀ (p, t))) = e.symm (D t (e (e.symm (Φ₀ (p, t))))) from ite_eq_left hxs,
       e.right_inv (htarget ▸ Set.mem_univ (Φ₀ (p, t))), hDcollar p hp t ht]
 
-private theorem contMDiffOn_prodDomain_iff_contDiff
-    {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] {f : ℝ × E → E'} :
-    ContMDiffOn ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E)) 𝓘(ℝ, E') ∞ f univ ↔ ContDiff ℝ ∞ f := by
-  rw [contMDiffOn_univ]
-  constructor
-  · intro h
-    refine contMDiff_iff_contDiff.mp ?_
-    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    exact h
-  · intro h
-    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
-    exact contMDiff_iff_contDiff.mpr h
-
-private theorem contMDiffOn_prodCodomain_iff_contDiff
-    {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup E'] [NormedSpace ℝ E'] {f : E → ℝ × E'} :
-    ContMDiffOn 𝓘(ℝ, E) ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E')) ∞ f univ ↔ ContDiff ℝ ∞ f := by
-  rw [contMDiffOn_univ]
-  constructor
-  · intro h
-    refine contMDiff_iff_contDiff.mp ?_
-    rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
-    exact h
-  · intro h
-    rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
-    exact contMDiff_iff_contDiff.mpr h
-
 private def collarId : OpenPartialHomeomorph (ℝ × ℝ) (ℝ × ℝ) where
   toFun := fun q => q
   invFun := fun y => y
@@ -370,24 +342,28 @@ theorem exists_diffeomorph_family_eq_dilation_on_strip :
         Ψ t (p, t) = (p, 2 * t) := by
   have hΦ₀ : ContMDiffOn ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞
       (collarId) univ :=
-    (contMDiffOn_prodDomain_iff_contDiff (E := ℝ) (E' := ℝ × ℝ)).mpr
-      (show ContDiff ℝ ∞ (⇑collarId) from contDiff_id)
+    (by
+      rw [contMDiffOn_univ, ← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
+      exact contMDiff_iff_contDiff.mpr (show ContDiff ℝ ∞ (⇑collarId) from contDiff_id))
   have hi₀ : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ)) ∞
       (collarId).symm univ :=
-    (contMDiffOn_prodCodomain_iff_contDiff (E := ℝ × ℝ) (E' := ℝ)).mpr
-      (show ContDiff ℝ ∞ (⇑(collarId).symm) from contDiff_id)
+    (by
+      rw [contMDiffOn_univ, ← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
+      exact contMDiff_iff_contDiff.mpr (show ContDiff ℝ ∞ (⇑(collarId).symm) from contDiff_id))
   have hΦ₁ : ContMDiffOn ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ)) 𝓘(ℝ, ℝ × ℝ) ∞
       (collarShift) univ :=
-    (contMDiffOn_prodDomain_iff_contDiff (E := ℝ) (E' := ℝ × ℝ)).mpr
-      (show ContDiff ℝ ∞ (⇑collarShift) from by
+    (by
+      rw [contMDiffOn_univ, ← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
+      exact contMDiff_iff_contDiff.mpr (show ContDiff ℝ ∞ (⇑collarShift) from by
         change ContDiff ℝ ∞ (fun q : ℝ × ℝ => (q.1, 2 * q.2))
-        fun_prop)
+        fun_prop))
   have hi₁ : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) ((𝓘(ℝ, ℝ)).prod 𝓘(ℝ)) ∞
       (collarShift).symm univ :=
-    (contMDiffOn_prodCodomain_iff_contDiff (E := ℝ × ℝ) (E' := ℝ)).mpr
-      (show ContDiff ℝ ∞ (⇑(collarShift).symm) from by
+    (by
+      rw [contMDiffOn_univ, ← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
+      exact contMDiff_iff_contDiff.mpr (show ContDiff ℝ ∞ (⇑(collarShift).symm) from by
         change ContDiff ℝ ∞ (fun y : ℝ × ℝ => (y.1, (1 / 2) * y.2))
-        fun_prop)
+        fun_prop))
   have hcore : ∀ p ∈ Metric.closedBall (0 : ℝ) 1,
       collarId (p, 0) = collarShift (p, 0) := by
     intro p _
