@@ -17,6 +17,11 @@ open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix
 
 namespace DifferentialGeometry
+
+private local instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] {n : ℕ} :
+    NormedSpace ℝ (Tensor0SBundle.Tensor0SModel n ℝ E) :=
+  Tensor0SBundle.tensor0SModelNormedSpace n
+
 namespace Tensor
 namespace TensorRSRiemannian
 
@@ -30,10 +35,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private local instance {n : ℕ} :
-    NormedSpace ℝ (Tensor0SModel n ℝ E) :=
-  Tensor0SBundle.tensor0SModelNormedSpace n
 
 private local instance {n : ℕ} :
     NormedAddCommGroup (Tensor0SModel n ℝ E) := inferInstance
@@ -156,10 +157,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-
-private local instance {n : ℕ} :
-    NormedSpace ℝ (Tensor0SModel n ℝ E) :=
-  Tensor0SBundle.tensor0SModelNormedSpace n
 
 theorem contMDiff_inner_of_smooth_sections
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

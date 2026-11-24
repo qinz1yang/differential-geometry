@@ -18,6 +18,12 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Integral.Measure
 
+private local instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    MeasurableSpace E := borel E
+
+private local instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] :
+    BorelSpace E := ⟨rfl⟩
+
 section General
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -30,8 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 local instance Exponential.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
@@ -199,8 +203,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
 local instance instMeasurableSpaceExponential : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
