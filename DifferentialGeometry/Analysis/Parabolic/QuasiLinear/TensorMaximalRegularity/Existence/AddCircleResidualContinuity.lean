@@ -304,15 +304,6 @@ private theorem parameter_coefficient_norm_bound_tendsto :
       ((hb0.const_mul (driftCoefficientConstant g : ℝ)).const_mul (Real.sqrt (1 + T)))
 
 include ha hb in
-private theorem parameter_residual_norm_tendsto :
-    Tendsto (fun x => parameterResidualDifferenceNorm g hT
-      (a x) a0 (b x) b0 (C x) C0 (hC x) hC0) l (𝓝 0) := by
-  exact squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _)
-    (Eventually.of_forall fun x =>
-      parameter_residual_sub_norm_le g hT (a x) a0 (b x) b0 (C x) C0 (hC x) hC0)
-    (parameter_coefficient_norm_bound_tendsto g a a0 b b0 ha hb)
-
-include ha hb in
 private theorem parameter_residual_tendsto :
     Tendsto (fun x => parameterResidualL g hT (a x) (b x) (C x) (hC x)) l
       (𝓝 (parameterResidualL g hT a0 b0 C0 hC0)) := by
@@ -321,7 +312,10 @@ private theorem parameter_residual_tendsto :
     try change Tendsto (fun x => parameterResidualDifferenceNorm (ι := ι) (T := T)
       g hT (a x) a0 (b x) b0 (C x) C0 (hC x) hC0) l (𝓝 0)
   with_reducible_and_instances
-    exact parameter_residual_norm_tendsto g hT a a0 b b0 ha hb C C0 hC hC0
+    exact squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _)
+      (Eventually.of_forall fun x =>
+        parameter_residual_sub_norm_le g hT (a x) a0 (b x) b0 (C x) C0 (hC x) hC0)
+      (parameter_coefficient_norm_bound_tendsto g a a0 b b0 ha hb)
 
 include ha hb in
 theorem tendsto_heatVectorForcingResidualL_parameterOperators :
