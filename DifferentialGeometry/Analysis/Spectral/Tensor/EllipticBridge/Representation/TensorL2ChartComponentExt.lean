@@ -111,22 +111,14 @@ private lemma pouSq_pos (x : M) : 0 < pouSq (I := I) (M := M) x := by
     ((chartAtlasPOU I M) α x) * ((chartAtlasPOU I M) α x))
     (fun α hα => mul_nonneg (h_nonneg α hα) (h_nonneg α hα)) hα₀_mem
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma pouSq_ne_zero (x : M) : pouSq (I := I) (M := M) x ≠ 0 :=
-  (pouSq_pos (I := I) (M := M) x).ne'
-
 private def pouSqRecip (x : M) : ℝ := (pouSq (I := I) (M := M) x)⁻¹
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma contMDiff_pouSqRecip :
-    ContMDiff I (𝓘(ℝ, ℝ)) ∞ (pouSqRecip (I := I) (M := M)) :=
-  (contMDiff_pouSq (I := I) (M := M)).inv₀ (pouSq_ne_zero (I := I) (M := M))
 
 private def reconSeed
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
     SmoothCcTensor g r s :=
   smoothFnSmul (I := I) (M := M) g r s
-    (pouSqRecip (I := I) (M := M)) (contMDiff_pouSqRecip (I := I) (M := M)) T
+    (pouSqRecip (I := I) (M := M))
+    (by change ContMDiff I (𝓘(ℝ, ℝ)) ∞ (fun x => (pouSq (I := I) (M := M) x)⁻¹); exact (contMDiff_pouSq (I := I) (M := M)).inv₀ (fun x => (pouSq_pos (I := I) (M := M) x).ne')) T
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma sum_pouSmul_pouSmul_reconSeed_eq
@@ -182,7 +174,8 @@ private lemma sum_pouSmul_pouSmul_reconSeed_eq
     rw [pouSmul_toSection_apply, pouSmul_toSection_apply]
     rw [show (reconSeed (I := I) (M := M) g r s T) =
         smoothFnSmul (I := I) (M := M) g r s
-          (pouSqRecip (I := I) (M := M)) (contMDiff_pouSqRecip (I := I) (M := M))
+          (pouSqRecip (I := I) (M := M))
+          (by change ContMDiff I (𝓘(ℝ, ℝ)) ∞ (fun x => (pouSq (I := I) (M := M) x)⁻¹); exact (contMDiff_pouSq (I := I) (M := M)).inv₀ (fun x => (pouSq_pos (I := I) (M := M) x).ne'))
           T from rfl,
       smoothFnSmul_toSection_apply, smul_smul, smul_smul]
   rw [Finset.sum_congr rfl (fun α _ => h_summand α), ← Finset.sum_smul]
@@ -192,7 +185,7 @@ private lemma sum_pouSmul_pouSmul_reconSeed_eq
             pouSqRecip (I := I) (M := M) x = 1 := by
     rw [← Finset.sum_mul]
     change pouSq (I := I) (M := M) x * (pouSq (I := I) (M := M) x)⁻¹ = 1
-    exact mul_inv_cancel₀ (pouSq_ne_zero (I := I) (M := M) x)
+    exact mul_inv_cancel₀ (pouSq_pos (I := I) (M := M) x).ne'
   rw [h_weight, one_smul]
 
 omit [CompleteSpace E] in
