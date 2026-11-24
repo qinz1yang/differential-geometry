@@ -12412,7 +12412,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R4FrameSuppl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RSupplyLower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RSupplyNoGo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialNeckCurvatureDerivativeBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialTraceWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialTraceWindowFamily
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialWindowTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadiusAntitone
@@ -12905,7 +12904,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromGuardAndNativeExclusions.SpineFromGuardAndNativeExclusions
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromGuardFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromLateLinkedRecords
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRadialRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRecentData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRecentSupplyWithExtendedCeilings
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRecentSupplyWithStandardCeilings
@@ -12913,7 +12911,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRegularSlices
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRegularSlices.NeckRadiusRegime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromSeedVolume
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromSeparationAtRho
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromSlotsRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromVanishingNeckRatio
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTraceWindow
