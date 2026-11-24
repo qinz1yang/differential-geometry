@@ -6208,7 +6208,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFro
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimPiece
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiece
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPiecesFromProduct
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspProductEmbedding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSaturation
