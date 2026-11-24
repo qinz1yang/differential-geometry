@@ -24,10 +24,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-private theorem _root_.DifferentialGeometry.Geometry.Neck.metric_lower_of_quarter_comparison (a b : ℝ)
-    (ha : 0 ≤ a) (h : (1 - (1 / 4 : ℝ)) * a ≤ b) : a ≤ (2 : ℝ) ^ 2 * b := by
-  linarith only [h, ha]
-
 theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
     (P : ℕ → PointedFlowData.{u, 0, 0} Topology.Manifold.ThreeSpaceModel ancientTimeInterval)
     {kappa : ℕ → ℝ} (hP : ∀ i, IsAncientKappaSolution (kappa i) (P i))
@@ -77,8 +73,9 @@ theorem CanonicalWitness.eventually_ancient_curvature_bounds_of_comparisons
     change (1 - (1 / 4 : ℝ)) * (L.S.base.metric 0).inner z v v ≤
       (Q.S.base.metric 0).inner (F.map i z)
         (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.map i) z v) (mfderiv Topology.Manifold.ThreeSpaceModel Topology.Manifold.ThreeSpaceModel (F.map i) z v) at hh
-    exact _root_.DifferentialGeometry.Geometry.Neck.metric_lower_of_quarter_comparison _ _
-      (HasCurvDerivBound.inner_self_nonneg (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0) z v) hh
+    have ha : 0 ≤ (L.S.base.metric 0).inner z v v :=
+      HasCurvDerivBound.inner_self_nonneg (I := Topology.Manifold.ThreeSpaceModel) (L.S.base.metric 0) z v
+    linarith only [hh, ha]
   have hcapture := Geometry.Metric.Comparison.closedBall_subset_image_of_metric_lower
     (L.S.base.metric 0) (Q.S.base.metric 0) (F.partialDiffeomorph i)
     L.basepoint (R := 9) (L := 2) (r := 2) (by norm_num) (by norm_num)
