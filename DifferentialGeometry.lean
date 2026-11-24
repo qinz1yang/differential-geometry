@@ -4426,7 +4426,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Solution.StrongUniqueness
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.GramRealizeDifferenceJet
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.JetLipschitzClosure
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.LieDerivativeStructuralDifference
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.MetricGramDifference
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RawComponentIdentification
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Chart.RemainderPolynomial
