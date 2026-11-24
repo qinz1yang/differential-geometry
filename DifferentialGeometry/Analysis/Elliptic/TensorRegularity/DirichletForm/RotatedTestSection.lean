@@ -39,18 +39,6 @@ noncomputable abbrev rsTriv (r s : ℕ) (α : M) :
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-private lemma rsTriv_symmL_sum (r s : ℕ) (α b : M) {ι : Type*} (t : Finset ι)
-    (u : ι → TensorRSModel r s ℝ E) :
-    (rsTriv (I := I) (M := M) r s α).symmL ℝ b (∑ i ∈ t, u i) =
-      ∑ i ∈ t, (rsTriv (I := I) (M := M) r s α).symmL ℝ b (u i) := by
-  classical
-  induction t using Finset.induction with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, ContinuousLinearMap.map_zero]
-  | insert i A hi ih =>
-      rw [Finset.sum_insert hi, Finset.sum_insert hi, ContinuousLinearMap.map_add, ih]
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
 private lemma rsTriv_baseSet (r s : ℕ) (α : M) :
     (rsTriv (I := I) (M := M) r s α).baseSet = (chartAt H α).source := by
   change ((trivializationAt (Tensor0SModel r ℝ E)
@@ -224,20 +212,6 @@ noncomputable def gramInvWeight
   covChartMetricGramInv (I := I) (M := M) g r s α
     (toEuclidean (E := E) ((extChartAt I α) b)) Q P₀
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma toEuclidean_extChartAt_contMDiffOn (α : M) :
-    ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) ∞
-      (fun b : M => toEuclidean (E := E) ((extChartAt I α) b))
-      ((chartAt H α).source) := by
-  have hext : ContMDiffOn I 𝓘(ℝ, E) ∞ (extChartAt I α)
-      ((chartAt H α).source) := contMDiffOn_extChartAt (I := I) (x := α)
-  have htoEuc : ContMDiff 𝓘(ℝ, E)
-      𝓘(ℝ, EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) ∞
-      (toEuclidean (E := E)) :=
-    (toEuclidean (E := E)).toContinuousLinearMap.contMDiff
-  exact htoEuc.comp_contMDiffOn hext
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 private lemma toEuclidean_extChartAt_mapsTo (α : M) :
@@ -263,7 +237,9 @@ private lemma gramInvWeight_contMDiffOn
       (chartTargetEuclid (I := I) (M := M) α) :=
     (contMDiffOn_iff_contDiffOn).mpr
       (covChartMetricGramInv_entry_contDiffOn (I := I) (M := M) g r s α Q P₀)
-  exact hentry.comp (toEuclidean_extChartAt_contMDiffOn (I := I) (M := M) α)
+  exact hentry.comp
+    ((toEuclidean (E := E)).toContinuousLinearMap.contMDiff.comp_contMDiffOn
+      (contMDiffOn_extChartAt (I := I) (x := α)))
     (toEuclidean_extChartAt_mapsTo (I := I) (M := M) α)
 
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
@@ -341,22 +317,6 @@ lemma tensorTrivProj_finsetSum
   | insert i A hi ih =>
       rw [Finset.sum_insert hi, Finset.sum_insert hi, hadd, ih]
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma tensorChartComponentRaw_finsetSum
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    {ι : Type*} (t : Finset ι) (S : ι → SmoothCcTensor g r s)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) (b : M) :
-    tensorChartComponentRaw (I := I) (M := M) g r s (∑ i ∈ t, S i)
-        α Idx Jdx b =
-      ∑ i ∈ t, tensorChartComponentRaw (I := I) (M := M) g r s (S i)
-        α Idx Jdx b := by
-  classical
-  unfold tensorChartComponentRaw
-  rw [tensorTrivProj_finsetSum (I := I) (M := M) g r s α t S b]
-  exact map_sum (tensorChartComponentProjection (E := E) r s Idx Jdx) _ _
-
 omit [CompleteSpace E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 theorem rotatedTestSection_chartComp
@@ -373,10 +333,15 @@ theorem rotatedTestSection_chartComp
       covChartMetricGramInv (I := I) (M := M) g r s α y Q P₀ *
         chartPushedRaw I α χ y := by
   classical
-  rw [rotatedTestSection,
-    tensorChartComponentRaw_finsetSum (I := I) (M := M) g r s α
-      Finset.univ _ Q.1 Q.2 ((extChartAt I α).symm
-        ((toEuclidean (E := E)).symm y))]
+  have hsum : ∀ (t : Finset (CompIdx E r s))
+      (S : CompIdx E r s → SmoothCcTensor g r s),
+      tensorChartComponentRaw (I := I) (M := M) g r s (∑ i ∈ t, S i)
+          α Q.1 Q.2 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
+        ∑ i ∈ t, tensorChartComponentRaw (I := I) (M := M) g r s (S i)
+          α Q.1 Q.2 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
+    intro t S
+    simp only [tensorChartComponentRaw, tensorTrivProj_finsetSum, map_sum]
+  rw [rotatedTestSection, hsum]
   have hterm : ∀ Q' : CompIdx E r s,
       tensorChartComponentRaw (I := I) (M := M) g r s
           (chartBasisTensorSection (I := I) (M := M) g r s α
@@ -449,9 +414,9 @@ theorem toSection_eq_sum_chartBasisFiberSection
               (tensorTrivProj (I := I) (M := M) g r s S α b) •
             (rsTriv (I := I) (M := M) r s α).symmL ℝ b
               (tensorChartBasisElement (E := E) r s Idx Jdx) := by
-        rw [rsTriv_symmL_sum (I := I) (M := M) r s α b]
+        rw [map_sum]
         refine Finset.sum_congr rfl (fun Idx _ => ?_)
-        rw [rsTriv_symmL_sum (I := I) (M := M) r s α b]
+        rw [map_sum]
         refine Finset.sum_congr rfl (fun Jdx _ => ?_)
         rw [ContinuousLinearMap.map_smul]
     _ = ∑ Q : CompIdx E r s,

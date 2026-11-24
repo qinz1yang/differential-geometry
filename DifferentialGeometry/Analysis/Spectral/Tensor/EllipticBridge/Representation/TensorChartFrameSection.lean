@@ -147,8 +147,15 @@ theorem tensorChartComponentRaw_tensorBundleSectionOfChartComponents
   classical
   rw [tensorBundleSectionOfChartComponents_eq (I := I) (M := M) g r s α
     u hu hsupp]
-  rw [tensorChartComponentRaw_finsetSum (I := I) (M := M) g r s α Finset.univ _
-    P.1 P.2 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))]
+  have hsum : ∀ (t : Finset (TensorCompIdx (E := E) r s))
+      (S : TensorCompIdx (E := E) r s → SmoothCcTensor g r s),
+      tensorChartComponentRaw (I := I) (M := M) g r s (∑ i ∈ t, S i)
+          α P.1 P.2 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
+        ∑ i ∈ t, tensorChartComponentRaw (I := I) (M := M) g r s (S i)
+          α P.1 P.2 ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
+    intro t S
+    simp only [tensorChartComponentRaw, tensorTrivProj_finsetSum, map_sum]
+  rw [hsum]
   have hterm : ∀ Q : TensorCompIdx (E := E) r s,
       tensorChartComponentRaw (I := I) (M := M) g r s
           (chartBasisTensorSection (I := I) (M := M) g r s α
