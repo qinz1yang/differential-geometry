@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
 
 @[expose] public section
 

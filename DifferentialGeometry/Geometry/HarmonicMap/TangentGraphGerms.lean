@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingPlane
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientZero
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TransversePlanes

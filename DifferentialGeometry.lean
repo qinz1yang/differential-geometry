@@ -397,7 +397,6 @@ public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.Parametric
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegralMonotonicity
 public import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
 public import DifferentialGeometry.Analysis.Calculus.Inverse.BoundaryLocalInverse
-public import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ContractionGraph
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ContractionGraphJets
