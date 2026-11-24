@@ -411,15 +411,6 @@ private theorem measurable_redLength_of_ancient
   rw [heq]
   exact (hlog.neg.sub measurable_const).sub measurable_const
 
-omit [I.Boundaryless] in
-private theorem redLength_nonneg_of_ancient_time
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    {T tau : ℝ} (hT : T ≤ 0) (htau : 0 ≤ tau) (p x : F.M) :
-    0 ≤ redLength F.S T p x tau := by
-  obtain ⟨R, hR⟩ := hF.globalScalarBound
-  exact div_nonneg (lCost_nonneg_of_scalar_nonneg F.S T htau
-    (fun s hs z => (hR _ ((sub_le_self T hs.1).trans hT) z).1) p x) (by positivity)
-
 theorem poleEndpoint_integral_exp_redLength_sub_tendsto_zero
     (hdim : 2 ≤ Module.finrank ℝ E) {kappa : ℝ}
     (hF : IsAncientKappaSolution kappa F) {b : ℝ} (hb : b < 0)
@@ -460,11 +451,15 @@ theorem poleEndpoint_integral_exp_redLength_sub_tendsto_zero
     have heq : g i = fun x => redLength F.S b p x (tau i + b) := funext (hgEq i)
     rw [heq]
     exact (measurable_redLength_of_ancient F hF hb.le (hsigma i) p).aemeasurable
-  · exact Eventually.of_forall fun i => Eventually.of_forall fun x =>
-      redLength_nonneg_of_ancient_time F hF le_rfl (htau i).le p x
+  · exact Eventually.of_forall fun i => Eventually.of_forall fun x => by
+      obtain ⟨R, hR⟩ := hF.globalScalarBound
+      exact div_nonneg (lCost_nonneg_of_scalar_nonneg F.S 0 (htau i).le
+        (fun s hs z => (hR _ ((sub_le_self 0 hs.1).trans le_rfl) z).1) p x) (by positivity)
   · exact Eventually.of_forall fun i => Eventually.of_forall fun x => by
       rw [hgEq]
-      exact redLength_nonneg_of_ancient_time F hF hb.le (hsigma i).le p x
+      obtain ⟨R, hR⟩ := hF.globalScalarBound
+      exact div_nonneg (lCost_nonneg_of_scalar_nonneg F.S b (hsigma i).le
+        (fun s hs z => (hR _ ((sub_le_self b hs.1).trans hb.le) z).1) p x) (by positivity)
   · apply Eventually.of_forall
     intro i
     rw [hCeq]
