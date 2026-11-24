@@ -2831,7 +2831,6 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.VariationalEqu
 public import DifferentialGeometry.Analysis.ODE.UniformTime
 public import DifferentialGeometry.Analysis.ODE.Uniqueness
 public import DifferentialGeometry.Analysis.ODE.Uniqueness.Interval
-public import DifferentialGeometry.Analysis.ODE.WidthComparisonBound
 public import DifferentialGeometry.Analysis.Order.AntitoneLimit
 public import DifferentialGeometry.Analysis.Order.Approximation
 public import DifferentialGeometry.Analysis.Order.Archimedean
