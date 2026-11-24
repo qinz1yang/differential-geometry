@@ -64,16 +64,6 @@ private lemma chain_step_le
       rw [ENNReal.ofReal_add (show (0 : ℝ) ≤ 1 from zero_le_one) hc, ENNReal.ofReal_one],
     ← ENNReal.ofReal_mul ha]
 
-omit [NeZero dimE] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-private lemma sum_componentNorm_mono_order
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (F : SmoothCcTensor g r s)
-    (α : M) {Ω'' : Set EuclN} {n n' : ℕ} (hn : n ≤ n') :
-    (∑ Q : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) n 2
-        (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'') ≤
-      ∑ Q : CompIdx E r s, iteratedWeakSobolevNorm (d := dimE) n' 2
-        (tensorComponentEuclid (I := I) (M := M) g r s F α Q) Ω'' :=
-  Finset.sum_le_sum (fun _Q _ => wkpNorm_mono_order (d := dimE) hn _ _)
-
 theorem tensorComponent_aPriori_estimate
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     {K : Set EuclN} (hK : IsCompact K)
@@ -159,11 +149,11 @@ theorem tensorComponent_aPriori_estimate
           ENNReal.ofReal B * (normSum F (2 * k + 2) + normSum T (2 * k + 1 + 2)) :=
         hB T F hT_support hF_support hT_K hF_K hweak
       have hF01 : normSum F (2 * k) ≤ normSum F (2 * k + 1) :=
-        sum_componentNorm_mono_order (I := I) (M := M) g r s F α
-          (Ω'' := Ω'') (Nat.le_succ (2 * k))
+        Finset.sum_le_sum (fun _Q _ =>
+          wkpNorm_mono_order (d := dimE) (Nat.le_succ (2 * k)) _ _)
       have hF12 : normSum F (2 * k + 1) ≤ normSum F (2 * k + 2) :=
-        sum_componentNorm_mono_order (I := I) (M := M) g r s F α
-          (Ω'' := Ω'') (Nat.le_succ (2 * k + 1))
+        Finset.sum_le_sum (fun _Q _ =>
+          wkpNorm_mono_order (d := dimE) (Nat.le_succ (2 * k + 1)) _ _)
       have h_23 : normSum T (2 * k + 1 + 2) ≤
           ENNReal.ofReal (A * (1 + Ck)) * (normSum F (2 * k + 1) + L) :=
         chain_step_le hA_nn hCk_nn hF01 h_ih h_step1
