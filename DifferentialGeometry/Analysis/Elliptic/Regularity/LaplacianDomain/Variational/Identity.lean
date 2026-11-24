@@ -560,15 +560,6 @@ private lemma smoothMulLp_chartWeight_eq_smoothToLp_rhoWeightOn
   rw [hx_w, hx_rhs]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [CompactSpace M] in
-private lemma densityPsi_contDiffOn
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) :
-    ContDiffOn ℝ ∞ (fun y : EuclN => densityOnEuclid (I := I) g α y * ψ y)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  (densityOnEuclid_contDiffOn (I := I) g α).mul hψ.contDiffOn
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -605,7 +596,7 @@ lemma chartPulledIntegralCLM_smoothMulLp_oneSubLap_tendsto
     densityPsi_support (I := I) (M := M) (g := g) (α := α) hψ_support
   have hθ_contDiffOn : ContDiffOn ℝ ∞ θ
       (chartTargetEuclid (I := I) (M := M) α) :=
-    densityPsi_contDiffOn (I := I) (M := M) g α hψ
+    (densityOnEuclid_contDiffOn (I := I) g α).mul hψ.contDiffOn
   let w_smooth : SmoothScalar g :=
     rhoChartWeightSmoothScalarOn (I := I) (M := M) g α
       hθ_contDiffOn
