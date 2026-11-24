@@ -47,9 +47,6 @@ theorem isPrime_of_hyperbolicStructure (P : ConnectedClosedOrientedManifold.{u} 
     IsPrime P :=
   isPrime_of_isIrreducible P (isIrreducible_of_hyperbolicStructure P g hg)
 
-theorem hyperbolicStructurePrime : HyperbolicStructurePrime.{u} :=
-  fun P g hg => isPrime_of_hyperbolicStructure P g hg
-
 theorem geometricDecomposition_of_hyperbolicStructure
     (P : ConnectedClosedOrientedManifold.{u} 3)
     (g : DifferentialGeometry.Geometry.GeometricStructure (𝓡 3) P.Carrier) (hg : g.model = .hyperbolic) :
