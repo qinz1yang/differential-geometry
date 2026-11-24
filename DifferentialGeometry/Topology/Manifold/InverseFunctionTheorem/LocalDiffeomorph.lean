@@ -18,17 +18,6 @@ section Model
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace E]
 
-private theorem eventually_isInvertible_fderiv {G : E → F} {V : Set E} {x : E}
-    (hV : IsOpen V) (hx : x ∈ V) (hG : ContDiffOn ℝ ∞ G V)
-    (hinv : (fderiv ℝ G x).IsInvertible) :
-    ∀ᶠ y in 𝓝 x, (fderiv ℝ G y).IsInvertible := by
-  obtain ⟨e, he⟩ := hinv
-  have hinv_nhds : {L : E →L[ℝ] F | L.IsInvertible} ∈ 𝓝 (fderiv ℝ G x) := by
-    rw [← he]
-    exact e.nhds
-  exact ((hG.contDiffAt (hV.mem_nhds hx)).continuousAt_fderiv (by simp)).preimage_mem_nhds
-    hinv_nhds
-
 end Model
 
 section Manifold
@@ -73,7 +62,13 @@ theorem isLocalDiffeomorphAt_of_contMDiffOn_of_isInvertible {U : Set M}
       (hf.comp (c.contMDiffOn_invFun.mono inter_subset_left)
         (fun _ hz => hz.2.1)) (fun _ hz => hz.2.2)).contDiffOn
   have hinvK : (fderiv ℝ K (c x)).IsInvertible := hinv
-  have hevent := eventually_isInvertible_fderiv hV hcxV hK hinvK
+  have hevent : ∀ᶠ y in 𝓝 (c x), (fderiv ℝ K y).IsInvertible := by
+    obtain ⟨e, he⟩ := hinvK
+    have hinv_nhds : {L : E →L[ℝ] F | L.IsInvertible} ∈ 𝓝 (fderiv ℝ K (c x)) := by
+      rw [← he]
+      exact e.nhds
+    exact ((hK.contDiffAt (hV.mem_nhds hcxV)).continuousAt_fderiv (by simp)).preimage_mem_nhds
+      hinv_nhds
   have hgood : {z : E | (fderiv ℝ K z).IsInvertible} ∩ V ∈ 𝓝 (c x) :=
     inter_mem hevent (hV.mem_nhds hcxV)
   obtain ⟨W, hWsub, hW, hcxW⟩ := mem_nhds_iff.mp hgood
