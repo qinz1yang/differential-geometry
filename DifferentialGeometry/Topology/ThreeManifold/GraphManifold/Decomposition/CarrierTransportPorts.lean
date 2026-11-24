@@ -15,9 +15,8 @@ import all Mathlib.Order.Notation
 
 noncomputable section
 
-open Set Function
+open Set
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 universe u

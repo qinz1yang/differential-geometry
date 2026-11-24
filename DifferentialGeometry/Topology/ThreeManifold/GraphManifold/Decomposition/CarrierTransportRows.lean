@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierTransport
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Edges
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 
 @[expose] public section
@@ -10,7 +9,6 @@ noncomputable section
 
 open Set Function
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open Manifold TopologicalSpace
 open scoped Manifold ContDiff Topology
 
 universe u

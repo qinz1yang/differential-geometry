@@ -1,19 +1,12 @@
 module
 
-public import Mathlib.Analysis.Calculus.ContDiff.Bounds
-public import Mathlib.Geometry.Euclidean.Inversion.Calculus
-public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
-public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Topology.Embedding.Extension
 public import DifferentialGeometry.Topology.Manifold.ClosedBall
 public import DifferentialGeometry.Topology.Manifold.ImmersionDifferential
-public import DifferentialGeometry.Topology.Manifold.InverseFunction
-public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Analysis.LinearAlgebra.Basic
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
-public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import DifferentialGeometry.Topology.Morse.Attachment.ModelCell
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusPresentation
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
@@ -25,7 +18,7 @@ set_option autoImplicit false
 noncomputable section
 
 open Set Function Metric Filter
-open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
+open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold Manifold
 open scoped Manifold ContDiff Topology
 
 universe u

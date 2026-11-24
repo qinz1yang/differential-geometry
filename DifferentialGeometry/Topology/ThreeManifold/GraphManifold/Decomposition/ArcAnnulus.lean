@@ -10,7 +10,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Filter Topology DifferentialGeometry.Topology.ThreeManifold
+open Set Function Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold Topology
 
 universe u

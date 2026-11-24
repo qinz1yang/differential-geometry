@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function
+open Set
 open DifferentialGeometry.Topology.ThreeManifold
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 

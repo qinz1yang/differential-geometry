@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 noncomputable section
 
 open DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 universe u
 

@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SphereProduct
 
@@ -9,7 +7,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.SpherePr
 
 set_option autoImplicit false
 noncomputable section
-open Set Function Metric Filter
+open Set Metric
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold
 open scoped Manifold ContDiff Topology
 
