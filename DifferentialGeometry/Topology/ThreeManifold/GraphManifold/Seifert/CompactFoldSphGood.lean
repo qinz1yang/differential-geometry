@@ -428,11 +428,11 @@ theorem sphPreFold_eq_junctionTwo {z : ℂ} (hz : z ∈ σ.sphPieceJunctionTwo) 
 
 theorem sphGood_apexOne {z : ℂ} (hz : z ∈ σ.sphPieceApexOne) (h1 : z ≠ σ.vertexOne) :
     ContDiffAt ℝ ∞ σ.sphApexOne z ∧ 0 < (fderiv ℝ σ.sphApexOne z).det :=
-  ⟨contDiffAt_sphApexOne hs hz.1, det_fderiv_sphApexOne_pos hs hz.1 (rotOne_ne_zero_sph hs hz.1 h1)⟩
+  ⟨(contDiffAt_const.add (((contDiffAt_rotOne_sph hs hz.1).pow σ.p₁).div_const 2)), det_fderiv_sphApexOne_pos hs hz.1 (rotOne_ne_zero_sph hs hz.1 h1)⟩
 
 theorem sphGood_apexTwo {z : ℂ} (hz : z ∈ σ.sphPieceApexTwo) (h2 : z ≠ σ.vertexTwo) :
     ContDiffAt ℝ ∞ σ.sphApexTwo z ∧ 0 < (fderiv ℝ σ.sphApexTwo z).det :=
-  ⟨contDiffAt_sphApexTwo hs hz.1, det_fderiv_sphApexTwo_pos hs hz.1 (rotTwo_ne_zero_sph hs hz.1 h2)⟩
+  ⟨(contDiffAt_const.add (((contDiffAt_rotTwo_sph hs hz.1).pow σ.p₂).div_const 2)), det_fderiv_sphApexTwo_pos hs hz.1 (rotTwo_ne_zero_sph hs hz.1 h2)⟩
 
 theorem sphGood_outer {z : ℂ} (hz : z ∈ σ.sphPieceOuter) :
     ContDiffAt ℝ ∞ (compactOuterGerm σ.p₃) z ∧
@@ -509,45 +509,6 @@ theorem sphGood_junctionTwo {z : ℂ} (hz : z ∈ σ.sphPieceJunctionTwo) :
   exact ⟨contDiffAt_sphBridgeZero hs h0,
     det_fderiv_sphBridgeZero_pos hs h0 (by linarith [sphModTwo_pos hs z])⟩
 
-theorem sphContAt_hlam {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0) :
-    ContinuousAt (fun u => ((σ.rotTwo u - σ.sphTOneTwo) *
-      (1 + σ.sphTOneTwo * σ.rotTwo u)).re) z :=
-  (Complex.contDiffAt_re_comp (((contDiffAt_rotTwo_sph hs hv2).sub contDiffAt_const).mul
-    (contDiffAt_const.add (contDiffAt_const.mul (contDiffAt_rotTwo_sph hs hv2))))).continuousAt
-
-theorem sphContAt_side {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0) :
-    ContinuousAt σ.sphSideTwo z :=
-  (contDiffAt_sphSideTwo hs hv2).continuousAt
-
-theorem sphContAt_absSide {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0) :
-    ContinuousAt (fun u => |σ.sphSideTwo u|) z :=
-  continuous_abs.continuousAt.comp (sphContAt_side hs hv2)
-
-theorem sphContAt_reRotTwo {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0) :
-    ContinuousAt (fun u => (σ.rotTwo u).re) z :=
-  (Complex.contDiffAt_re_comp (contDiffAt_rotTwo_sph hs hv2)).continuousAt
-
-theorem sphContAt_psiOne {z : ℂ} (hv1 : 1 + conj σ.vertexOne * z ≠ 0) :
-    ContinuousAt (fun u => ‖σ.rotOne u‖ + (σ.rotOne u).re) z :=
-  (continuousAt_normRotOne_sph hs hv1).add
-    (Complex.contDiffAt_re_comp (contDiffAt_rotOne_sph hs hv1)).continuousAt
-
-theorem sphContAt_reBridgeOne {z : ℂ} (hz : z ∈ σ.sphDomOne) :
-    ContinuousAt (fun u => (σ.sphBridgeOne u).re) z :=
-  (Complex.contDiffAt_re_comp (contDiffAt_sphBridgeOne hs hz)).continuousAt
-
-theorem sphContAt_reBridgeTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo) :
-    ContinuousAt (fun u => (σ.sphBridgeTwo u).re) z :=
-  (Complex.contDiffAt_re_comp (contDiffAt_sphBridgeTwo hs hz)).continuousAt
-
-theorem sphContAt_reBridgeZero {z : ℂ} (hz : z ∈ σ.sphDomZero) :
-    ContinuousAt (fun u => (σ.sphBridgeZero u).re) z :=
-  (Complex.contDiffAt_re_comp (contDiffAt_sphBridgeZero hs hz)).continuousAt
-
-theorem sphContAt_blend {z : ℂ} (hψ : 0 < ‖z‖ + z.re) (hv1 : 1 + conj σ.vertexOne * z ≠ 0)
-    (hv2 : 1 + σ.vertexTwo * z ≠ 0) : ContinuousAt σ.sphFoldBlend z :=
-  continuousAt_sphBlendThree_sph hs 1 σ.sphCornerShrink hψ hv1 hv2
-
 
 theorem isOpen_sphPieceApexOne : IsOpen σ.sphPieceApexOne := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
@@ -581,16 +542,16 @@ theorem isOpen_sphPieceCornerOne : IsOpen σ.sphPieceCornerOne := by
       (1 + σ.sphTOneTwo * σ.rotTwo u)).re < 0 ∨
       σ.sphSwitchTop < σ.sphSideTwo u ∨ σ.sphSideTwo u < σ.sphLensWidth := by
     rcases hl with h | h | h
-    · exact ((sphContAt_hlam hs hv2).eventually_lt continuousAt_const h).mono fun u hu => Or.inl hu
-    · exact (continuousAt_const.eventually_lt (sphContAt_side hs hv2) h).mono fun u hu => Or.inr (Or.inl hu)
-    · exact ((sphContAt_side hs hv2).eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
+    · exact (((Complex.contDiffAt_re_comp (((contDiffAt_rotTwo_sph hs hv2).sub contDiffAt_const).mul (contDiffAt_const.add (contDiffAt_const.mul (contDiffAt_rotTwo_sph hs hv2))))).continuousAt).eventually_lt continuousAt_const h).mono fun u hu => Or.inl hu
+    · exact (continuousAt_const.eventually_lt ((contDiffAt_sphSideTwo hs hv2).continuousAt) h).mono fun u hu => Or.inr (Or.inl hu)
+    · exact (((contDiffAt_sphSideTwo hs hv2).continuousAt).eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
   filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a1,
     (continuousAt_normRotOne_sph hs hv1).eventually_lt continuousAt_const a2,
     continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a3,
     continuousAt_const.eventually_lt continuous_norm.continuousAt a4, isOpen_sphDomOne.mem_nhds h1,
-    (isOpen_sphDomTwo hs).mem_nhds h2, continuousAt_const.eventually_lt (sphContAt_psiOne hs hv1) hψ,
-    continuousAt_const.eventually_lt (sphContAt_reBridgeOne hs h1) b1,
-    (sphContAt_reBridgeTwo hs h2).eventually_lt continuousAt_const b2, hl'] with
+    (isOpen_sphDomTwo hs).mem_nhds h2, continuousAt_const.eventually_lt ((continuousAt_normRotOne_sph hs hv1).add (Complex.contDiffAt_re_comp (contDiffAt_rotOne_sph hs hv1)).continuousAt) hψ,
+    continuousAt_const.eventually_lt ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeOne hs h1)).continuousAt) b1,
+    ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeTwo hs h2)).continuousAt).eventually_lt continuousAt_const b2, hl'] with
     u c1 c2 c3 c4 c5 c6 c7 c8 c9 c10
   exact ⟨⟨c1, c2, c3, c4⟩, c5, c6, c7, c8, c9, c10⟩
 
@@ -602,15 +563,15 @@ theorem isOpen_sphPieceCornerTwo : IsOpen σ.sphPieceCornerTwo := by
   have hl' : ∀ᶠ u in 𝓝 z, 0 < (σ.rotTwo u).re ∨
       σ.sphSwitchTop < σ.sphSideTwo u ∨ σ.sphSideTwo u < σ.sphLensWidth := by
     rcases hl with h | h | h
-    · exact (continuousAt_const.eventually_lt (sphContAt_reRotTwo hs hv2) h).mono fun u hu => Or.inl hu
-    · exact (continuousAt_const.eventually_lt (sphContAt_side hs hv2) h).mono fun u hu => Or.inr (Or.inl hu)
-    · exact ((sphContAt_side hs hv2).eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
+    · exact (continuousAt_const.eventually_lt ((Complex.contDiffAt_re_comp (contDiffAt_rotTwo_sph hs hv2)).continuousAt) h).mono fun u hu => Or.inl hu
+    · exact (continuousAt_const.eventually_lt ((contDiffAt_sphSideTwo hs hv2).continuousAt) h).mono fun u hu => Or.inr (Or.inl hu)
+    · exact (((contDiffAt_sphSideTwo hs hv2).continuousAt).eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
   filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a1,
     (continuousAt_normRotTwo_sph hs hv2).eventually_lt continuousAt_const a2,
     continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a3,
     continuousAt_const.eventually_lt continuous_norm.continuousAt a4, (isOpen_sphDomTwo hs).mem_nhds h2,
-    isOpen_sphDomZero.mem_nhds h0, continuousAt_const.eventually_lt (sphContAt_reBridgeTwo hs h2) b1,
-    (sphContAt_reBridgeZero hs h0).eventually_lt continuousAt_const b2, hl'] with
+    isOpen_sphDomZero.mem_nhds h0, continuousAt_const.eventually_lt ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeTwo hs h2)).continuousAt) b1,
+    ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeZero hs h0)).continuousAt).eventually_lt continuousAt_const b2, hl'] with
     u c1 c2 c3 c4 c5 c6 c7 c8 c9
   exact ⟨⟨c1, c2, c3, c4⟩, c5, c6, c7, c8, c9⟩
 
@@ -621,10 +582,10 @@ theorem isOpen_sphPieceLens : IsOpen σ.sphPieceLens := by
   have hv2 : 1 + σ.vertexTwo * z ≠ 0 := h2.1
   filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a1,
     continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a2,
-    (sphContAt_absSide hs hv2).eventually_lt continuousAt_const a3,
+    (continuous_abs.continuousAt.comp ((contDiffAt_sphSideTwo hs hv2).continuousAt)).eventually_lt continuousAt_const a3,
     continuousAt_const.eventually_lt continuous_norm.continuousAt a4, (isOpen_sphDomTwo hs).mem_nhds h2,
-    continuousAt_const.eventually_lt (sphContAt_reBridgeTwo hs h2) b1,
-    (sphContAt_reBridgeTwo hs h2).eventually_lt continuousAt_const b2] with u c1 c2 c3 c4 c5 c6 c7
+    continuousAt_const.eventually_lt ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeTwo hs h2)).continuousAt) b1,
+    ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeTwo hs h2)).continuousAt).eventually_lt continuousAt_const b2] with u c1 c2 c3 c4 c5 c6 c7
   exact ⟨⟨c1, c2, c3, c4⟩, c5, c6, c7⟩
 
 theorem isOpen_sphPieceCornerThree : IsOpen σ.sphPieceCornerThree := by
@@ -634,7 +595,7 @@ theorem isOpen_sphPieceCornerThree : IsOpen σ.sphPieceCornerThree := by
   have hv2 : 1 + σ.vertexTwo * z ≠ 0 := by
     have := one_add_vertexTwo_ne_of_domZero h0
     rwa [conj_vertexTwo_sph] at this
-  have hb := sphContAt_blend hs h0.1 hv1 hv2
+  have hb := (continuousAt_sphBlendThree_sph hs 1 σ.sphCornerShrink h0.1 hv1 hv2)
   have hside' : ∀ᶠ u in 𝓝 z, (0 < σ.wallSide 0 u ∧ 0 < σ.wallSide 1 u) ∨
       1 < σ.sphFoldBlend u ∨ σ.sphFoldBlend u < -1 := by
     rcases hside with ⟨p, q⟩ | h | h
@@ -645,10 +606,10 @@ theorem isOpen_sphPieceCornerThree : IsOpen σ.sphPieceCornerThree := by
     · exact (hb.eventually_lt continuousAt_const h).mono fun u hu => Or.inr (Or.inr hu)
   filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a1,
     continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a2,
-    continuousAt_const.eventually_lt (sphContAt_absSide hs hv2) a3,
+    continuousAt_const.eventually_lt (continuous_abs.continuousAt.comp ((contDiffAt_sphSideTwo hs hv2).continuousAt)) a3,
     continuousAt_const.eventually_lt continuous_norm.continuousAt a4, isOpen_sphDomOne.mem_nhds h1,
-    isOpen_sphDomZero.mem_nhds h0, continuousAt_const.eventually_lt (sphContAt_reBridgeOne hs h1) b1,
-    (sphContAt_reBridgeZero hs h0).eventually_lt continuousAt_const b2, hside'] with
+    isOpen_sphDomZero.mem_nhds h0, continuousAt_const.eventually_lt ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeOne hs h1)).continuousAt) b1,
+    ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeZero hs h0)).continuousAt).eventually_lt continuousAt_const b2, hside'] with
     u c1 c2 c3 c4 c5 c6 c7 c8 c9
   exact ⟨⟨c1, c2, c3, c4⟩, c5, c6, c7, c8, c9⟩
 
@@ -658,11 +619,11 @@ theorem isOpen_sphPieceJunctionOne : IsOpen σ.sphPieceJunctionOne := by
   have hv1 : 1 + conj σ.vertexOne * z ≠ 0 := one_add_conj_vertexOne_ne_of_domOne h1
   filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a1,
     continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a2,
-    continuousAt_const.eventually_lt (sphContAt_side hs hv2) a3,
+    continuousAt_const.eventually_lt ((contDiffAt_sphSideTwo hs hv2).continuousAt) a3,
     continuousAt_const.eventually_lt continuous_norm.continuousAt a4,
-    continuousAt_const.eventually_lt (sphContAt_blend hs hψ hv1 hv2) a5, isOpen_sphDomOne.mem_nhds h1,
+    continuousAt_const.eventually_lt ((continuousAt_sphBlendThree_sph hs 1 σ.sphCornerShrink hψ hv1 hv2)) a5, isOpen_sphDomOne.mem_nhds h1,
     continuousAt_const.eventually_lt (Geometry.Euclidean.EuclidShape.contAt_normAddRe z) hψ, ev_chartTwo_sph hv2,
-    continuousAt_const.eventually_lt (sphContAt_reBridgeOne hs h1) b1] with u c1 c2 c3 c4 c5 c6 c7 c8 c9
+    continuousAt_const.eventually_lt ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeOne hs h1)).continuousAt) b1] with u c1 c2 c3 c4 c5 c6 c7 c8 c9
   exact ⟨⟨c1, c2, c3, c4, c5⟩, c6, c7, c8, c9⟩
 
 theorem isOpen_sphPieceJunctionTwo : IsOpen σ.sphPieceJunctionTwo := by
@@ -673,10 +634,10 @@ theorem isOpen_sphPieceJunctionTwo : IsOpen σ.sphPieceJunctionTwo := by
     rwa [conj_vertexTwo_sph] at this
   filter_upwards [continuousAt_const.eventually_lt (continuousAt_normRotTwo_sph hs hv2) a1,
     continuousAt_const.eventually_lt (continuousAt_normRotOne_sph hs hv1) a2,
-    continuousAt_const.eventually_lt (sphContAt_side hs hv2) a3,
+    continuousAt_const.eventually_lt ((contDiffAt_sphSideTwo hs hv2).continuousAt) a3,
     continuousAt_const.eventually_lt continuous_norm.continuousAt a4,
-    (sphContAt_blend hs h0.1 hv1 hv2).eventually_lt continuousAt_const a5, isOpen_sphDomZero.mem_nhds h0,
-    ev_chartOne_sph hv1, (sphContAt_reBridgeZero hs h0).eventually_lt continuousAt_const b1] with
+    ((continuousAt_sphBlendThree_sph hs 1 σ.sphCornerShrink h0.1 hv1 hv2)).eventually_lt continuousAt_const a5, isOpen_sphDomZero.mem_nhds h0,
+    ev_chartOne_sph hv1, ((Complex.contDiffAt_re_comp (contDiffAt_sphBridgeZero hs h0)).continuousAt).eventually_lt continuousAt_const b1] with
     u c1 c2 c3 c4 c5 c6 c7 c8
   exact ⟨⟨c1, c2, c3, c4, c5⟩, c6, c7, c8⟩
 
@@ -747,13 +708,13 @@ theorem contDiffAt_sphPreFold_of_good {z : ℂ} (hz : z ∈ σ.sphGoodSet) :
   by_cases h1 : z = σ.vertexOne
   · subst h1
     have hp := vertexOne_mem_sphPieceApexOne hs
-    exact (contDiffAt_sphApexOne hs hp.1).congr_of_eventuallyEq
+    exact ((contDiffAt_const.add (((contDiffAt_rotOne_sph hs hp.1).pow σ.p₁).div_const 2))).congr_of_eventuallyEq
       (Filter.eventually_of_mem ((isOpen_sphPieceApexOne hs).mem_nhds hp)
         fun _ hu => sphPreFold_eq_apexOne hu)
   by_cases h2 : z = σ.vertexTwo
   · subst h2
     have hp := vertexTwo_mem_sphPieceApexTwo hs
-    exact (contDiffAt_sphApexTwo hs hp.1).congr_of_eventuallyEq
+    exact ((contDiffAt_const.add (((contDiffAt_rotTwo_sph hs hp.1).pow σ.p₂).div_const 2))).congr_of_eventuallyEq
       (Filter.eventually_of_mem ((isOpen_sphPieceApexTwo hs).mem_nhds hp)
         fun _ hu => sphPreFold_eq_apexTwo hu)
   exact (sphGood_sphPreFold hs hz h1 h2).1

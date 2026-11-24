@@ -42,14 +42,6 @@ theorem hasDerivAt_rotTwo_sph {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
   rw [rotTwo_eq_fun_sph hs]
   exact (Complex.hasDerivAt_sphMoeb (by rwa [conj_vertexTwo_sph])).const_mul _
 
-theorem contDiffAt_sphApexOne {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0) :
-    ContDiffAt ℝ ∞ σ.sphApexOne z :=
-  contDiffAt_const.add (((contDiffAt_rotOne_sph hs h).pow σ.p₁).div_const 2)
-
-theorem contDiffAt_sphApexTwo {z : ℂ} (h : 1 + σ.vertexTwo * z ≠ 0) :
-    ContDiffAt ℝ ∞ σ.sphApexTwo z :=
-  contDiffAt_const.add (((contDiffAt_rotTwo_sph hs h).pow σ.p₂).div_const 2)
-
 theorem det_fderiv_sphApexOne_pos {z : ℂ} (h : 1 + conj σ.vertexOne * z ≠ 0)
     (hz : σ.rotOne z ≠ 0) : 0 < (fderiv ℝ σ.sphApexOne z).det := by
   have hd : HasDerivAt σ.sphApexOne ((σ.p₁ : ℂ) * σ.rotOne z ^ (σ.p₁ - 1) *
