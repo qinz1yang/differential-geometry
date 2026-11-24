@@ -62,11 +62,6 @@ theorem contDiff_halfPlaneFlip : ContDiff ℝ ∞ halfPlaneFlip :=
   (((DifferentialGeometry.Analysis.contDiff_euclideanSpace_apply 1).comp contDiff_fst).prodMk contDiff_snd).prodMk
     ((DifferentialGeometry.Analysis.contDiff_euclideanSpace_apply 0).comp contDiff_fst)
 
-theorem contDiff_halfPlaneUnflip : ContDiff ℝ ∞ halfPlaneUnflip :=
-  ((contDiff_snd.smul contDiff_const).add
-    ((contDiff_fst.comp contDiff_fst).smul contDiff_const)).prodMk
-    (contDiff_snd.comp contDiff_fst)
-
 theorem halfPlaneUnflip_flip (p : EuclideanSpace ℝ (Fin 2) × ℝ) :
     halfPlaneUnflip (halfPlaneFlip p) = p := by
   refine Prod.ext ?_ rfl
@@ -86,7 +81,9 @@ theorem exists_extension_halfPlane {f : EuclideanSpace ℝ (Fin 2) × ℝ → �
     (DifferentialGeometry.Analysis.contDiff_euclideanSpace_apply 0).continuous.comp continuous_fst
   rcases eq_or_lt_of_le hp₀r with h0 | hpos
   · let U' := halfPlaneUnflip ⁻¹' N
-    have hU' : IsOpen U' := hN.preimage contDiff_halfPlaneUnflip.continuous
+    have hU' : IsOpen U' := hN.preimage (((contDiff_snd.smul contDiff_const).add
+        ((contDiff_fst.comp contDiff_fst).smul contDiff_const)).prodMk
+        (contDiff_snd.comp contDiff_fst) : ContDiff ℝ ∞ halfPlaneUnflip).continuous
     have hq : ((p₀.1 1, p₀.2), (0 : ℝ)) ∈ U' := by
       change halfPlaneUnflip ((p₀.1 1, p₀.2), 0) ∈ N
       have h := halfPlaneUnflip_flip p₀
@@ -94,7 +91,10 @@ theorem exists_extension_halfPlane {f : EuclideanSpace ℝ (Fin 2) × ℝ → �
       rw [h]
       exact hp₀
     have hf' : ContDiffOn ℝ ∞ (f ∘ halfPlaneUnflip) (U' ∩ (univ ×ˢ Ici (0 : ℝ))) := by
-      refine hf.comp contDiff_halfPlaneUnflip.contDiffOn fun q hq => ⟨hq.1, ?_⟩
+      refine hf.comp (((contDiff_snd.smul contDiff_const).add
+          ((contDiff_fst.comp contDiff_fst).smul contDiff_const)).prodMk
+          (contDiff_snd.comp contDiff_fst) : ContDiff ℝ ∞ halfPlaneUnflip).contDiffOn
+        fun q hq => ⟨hq.1, ?_⟩
       change 0 ≤ (halfPlaneUnflip q).1 0
       rw [halfPlaneUnflip_fst_zero]
       exact hq.2.2
