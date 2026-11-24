@@ -9,7 +9,6 @@ open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology

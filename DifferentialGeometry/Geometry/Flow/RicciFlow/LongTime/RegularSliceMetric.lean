@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSli
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.Geometry.Curvature
