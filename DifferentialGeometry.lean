@@ -7967,8 +7967,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalDoubling
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.MeanCurvature
-public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Measure
-public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.PolarFramed
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovBoundary
