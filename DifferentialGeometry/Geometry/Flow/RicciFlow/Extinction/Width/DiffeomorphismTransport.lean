@@ -302,7 +302,7 @@ theorem chartRepAt_straightLine_differentiableAt {F : ℂ → Q} {z v : ℂ}
       (fun y hy => hy.mdifferentiableAt (by decide))
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => F (z + t • v)) 0 :=
     (show ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (F ∘ fun t : ℝ => z + t • v) 0 from
-      hF.comp_of_eq (DifferentialGeometry.Manifold.contMDiffAt_add_smul_real z v 0) (by simp))
+      hF.comp_of_eq ((by fun_prop : ContDiffAt ℝ ∞ (fun t : ℝ => z + t • v) 0).contMDiffAt) (by simp))
   refine (Variation.velocity_rep_diffAt (I := I) _ _ hγ).congr_of_eventuallyEq ?_
   have hline : Tendsto (fun t : ℝ => z + t • v) (𝓝 (0 : ℝ)) (𝓝 z) := by
     have hc : Continuous fun t : ℝ => z + t • v := by fun_prop
@@ -340,7 +340,7 @@ theorem covDerivAlong_straightLine_natCross [I.Boundaryless] [T2Space Q] [T2Spac
     have hc : Continuous fun t : ℝ => z + t • v := by fun_prop
     simpa only [zero_smul, add_zero] using hc.tendsto (0 : ℝ)
   have hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun t : ℝ => F (z + t • v)) 0 := by
-    have h := hF.comp_of_eq (DifferentialGeometry.Manifold.contMDiffAt_add_smul_real z v 0) (by simp)
+    have h := hF.comp_of_eq ((by fun_prop : ContDiffAt ℝ ∞ (fun t : ℝ => z + t • v) 0).contMDiffAt) (by simp)
     simpa only [Function.comp_def] using h
   have hV : DifferentiableAt ℝ (chartRepAt (I := I) (fun t : ℝ => F (z + t • v))
       (fun t : ℝ => mfderiv 𝓘(ℝ, ℂ) I F (z + t • v) v) 0) 0 :=

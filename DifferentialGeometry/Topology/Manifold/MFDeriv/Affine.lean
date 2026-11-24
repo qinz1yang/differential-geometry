@@ -74,10 +74,6 @@ theorem mfderiv_add_smul_real_apply_one (z v : ℂ) (s : ℝ) :
   change ((1 : ℝ →L[ℝ] ℝ) (1 : ℝ)) • v = v
   simp
 
-theorem contMDiffAt_add_smul_real (z v : ℂ) (s : ℝ) :
-    ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) ∞ (fun t : ℝ => z + t • v) s :=
-  (by fun_prop : ContDiffAt ℝ ∞ (fun t : ℝ => z + t • v) s).contMDiffAt
-
 theorem mfderiv_comp_add_smul_real {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q]
@@ -87,7 +83,7 @@ theorem mfderiv_comp_add_smul_real {E : Type*} [NormedAddCommGroup E] [NormedSpa
       mfderiv 𝓘(ℝ, ℂ) I F (z + s • v) v := by
   have h1 := mfderiv_comp_apply (I := 𝓘(ℝ, ℝ)) (I' := 𝓘(ℝ, ℂ)) (I'' := I)
     (f := fun t : ℝ => z + t • v) (g := F) (x := s) hF
-    ((contMDiffAt_add_smul_real z v s).mdifferentiableAt (by decide))
+    (((by fun_prop : ContDiffAt ℝ ∞ (fun t : ℝ => z + t • v) s).contMDiffAt).mdifferentiableAt (by decide))
     (1 : ℝ)
   have hlin : (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℂ) (fun t : ℝ => z + t • v) s)
       (1 : ℝ) = v :=
