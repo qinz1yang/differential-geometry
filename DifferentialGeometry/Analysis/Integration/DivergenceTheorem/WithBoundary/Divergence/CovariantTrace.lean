@@ -36,22 +36,6 @@ theorem divergence_g_with_boundary_eq_divergence_metricCov [T2Space M]
   exact (divergence_g_with_boundary_eq_divergence_g_of_isInteriorPoint g X hyint).trans
     (divergence_g_eq_leviCivita_divergence_of_isInteriorPoint g X hyint)
 
-theorem divergence_g_with_boundary_pullbackCross [T2Space M] [T2Space N]
-    (g : SmoothRiemannianMetric J N) (Φ : M ≃ₘ⟮I, J⟯ N)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    divergenceGWithBoundary (Diffeomorph.pullbackMetricCross g Φ) X x =
-      divergenceGWithBoundary g (pushFwdSectionCross Φ X) (Φ x) := by
-  rw [divergence_g_with_boundary_eq_divergence_metricCov, divergence_g_with_boundary_eq_divergence_metricCov]
-  exact divergence_metricCov_pullbackCross g Φ X x
-
-theorem divergence_g_with_boundary_restrictOpen [T2Space M]
-    (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : U) :
-    divergenceGWithBoundary (g.restrictOpen U) (restrictOpenTangentSection U X) x =
-      divergenceGWithBoundary g X x.1 := by
-  rw [divergence_g_with_boundary_eq_divergence_metricCov, divergence_g_with_boundary_eq_divergence_metricCov]
-  exact divergence_metricCov_restrictOpen g U X x
-
 end
 
 end DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary

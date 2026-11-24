@@ -132,9 +132,27 @@ private theorem divergence_sublevelTangentSection_of_lt [T2Space M]
     change mfderiv (modelWithCornersEuclideanHalfSpace (m + 1)) I
       (Subtype.val : SublevelSpace f a → M) w.1 (Xs w.1) = X w.1.1
     exact mfderiv_sublevelTangentSection I f a hf hreg X w.1
-  have hleft := WithBoundary.divergence_g_with_boundary_restrictOpen (sublevelMetric I g f a hf hreg) V Xs y
-  have hright := WithBoundary.divergence_g_with_boundary_restrictOpen g U X (Φ y)
-  have hmid := WithBoundary.divergence_g_with_boundary_pullbackCross (g.restrictOpen U) Φ XV y
+  have hleft :
+      WithBoundary.divergenceGWithBoundary ((sublevelMetric I g f a hf hreg).restrictOpen V)
+        (restrictOpenTangentSection V Xs) y =
+      WithBoundary.divergenceGWithBoundary (sublevelMetric I g f a hf hreg) Xs y.1 := by
+    rw [WithBoundary.divergence_g_with_boundary_eq_divergence_metricCov,
+      WithBoundary.divergence_g_with_boundary_eq_divergence_metricCov]
+    exact divergence_metricCov_restrictOpen (sublevelMetric I g f a hf hreg) V Xs y
+  have hright :
+      WithBoundary.divergenceGWithBoundary (g.restrictOpen U) (restrictOpenTangentSection U X)
+        (Φ y) =
+      WithBoundary.divergenceGWithBoundary g X (Φ y).1 := by
+    rw [WithBoundary.divergence_g_with_boundary_eq_divergence_metricCov,
+      WithBoundary.divergence_g_with_boundary_eq_divergence_metricCov]
+    exact divergence_metricCov_restrictOpen g U X (Φ y)
+  have hmid :
+      WithBoundary.divergenceGWithBoundary
+        (Diffeomorph.pullbackMetricCross (g.restrictOpen U) Φ) XV y =
+      WithBoundary.divergenceGWithBoundary (g.restrictOpen U) (pushFwdSectionCross Φ XV) (Φ y) := by
+    rw [WithBoundary.divergence_g_with_boundary_eq_divergence_metricCov,
+      WithBoundary.divergence_g_with_boundary_eq_divergence_metricCov]
+    exact divergence_metricCov_pullbackCross (g.restrictOpen U) Φ XV y
   rw [hX, ← sublevelMetric_restrictInterior_eq_pullback I g f a hf hreg] at hmid
   exact hleft.symm.trans (hmid.trans hright)
 
