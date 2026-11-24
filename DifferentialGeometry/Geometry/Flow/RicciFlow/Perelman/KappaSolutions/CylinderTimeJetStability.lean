@@ -27,12 +27,6 @@ private theorem covNorm_add_le {δ : ℝ}
     covDerivOfField_add, ContMDiffSection.coe_add, Pi.add_apply]
   exact _root_.DifferentialGeometry.Tensor0SBundle.sqrt_normSq0S_add_le g x (r + 2) _ _
 
-private theorem coefficient_mul {q Q : ℝ} (hq : q ≠ 0) (hQ : Q ≠ 0) (b : ℕ) :
-    ((Q / q) * (Q / q)⁻¹ ^ b) * (q * q⁻¹ ^ b) = Q * Q⁻¹ ^ b := by
-  simp only [inv_div, div_pow]
-  field_simp
-  simp only [← mul_pow, mul_one_div_cancel hq, mul_one_div_cancel hQ]
-
 private theorem covNorm_error_decomposition {δ : ℝ}
     (g : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer δ))
     (A T C₀ C₁ : Tensor0SField (I := SpatialNeckCylinderModel) (M := spatialNeckBuffer δ) ∞ 2)
@@ -91,8 +85,13 @@ theorem tensor02CovDerivNormWith_rescaled_timeJet_error_le
       (M := spatialNeckBuffer δ) ∞ 2 := shrinkingCylinderTimeJet δ b v
   let gV : SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer δ) :=
     strongNeckBackgroundMetric δ v
+  have hcoeff : d * (q * q⁻¹ ^ b) = e := by
+    dsimp only [d, e, c]
+    simp only [inv_div, div_pow]
+    field_simp
+    simp only [← mul_pow, mul_one_div_cancel hq.ne', mul_one_div_cancel hQ.ne']
   have htri := covNorm_error_decomposition gV A T C₀ C₁ d e (q * q⁻¹ ^ b)
-    (coefficient_mul hq.ne' hQ.ne' b) r x
+    hcoeff r x
   have hsource := covNorm_cylinder_time_le hu hv ((q * q⁻¹ ^ b) • A - C₀) r x
   have htime := covNorm_cylinder_time_le (by norm_num : (0 : ℝ) ∈ Icc (-1 : ℝ) 0)
     hv (T - A) r x
