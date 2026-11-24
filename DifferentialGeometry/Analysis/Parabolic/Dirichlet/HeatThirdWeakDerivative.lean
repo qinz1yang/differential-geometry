@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatGradientScalarSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.LocalSecondDerivative
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 

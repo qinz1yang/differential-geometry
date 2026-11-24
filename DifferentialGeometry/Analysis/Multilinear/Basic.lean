@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.TrilinearBasis
-public import DifferentialGeometry.Geometry.TensorField.Defs
 public import DifferentialGeometry.Geometry.TensorField.OutputLowering
 
 @[expose] public section

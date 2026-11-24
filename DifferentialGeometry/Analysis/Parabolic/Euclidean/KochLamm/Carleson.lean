@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
 
 @[expose] public section
 
