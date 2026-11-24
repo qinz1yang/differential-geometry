@@ -75,28 +75,6 @@ theorem mono
 
 end IsLaplacianLEDistributionalOn
 
-omit [I.Boundaryless] in
-private theorem integrable_mul_test
-    {g : SmoothRiemannianMetric I M} {f : M → Real} {U : Set M}
-    (hf : LocallyIntegrableOn f U
-      (riemannianVolumeMeasure (I := I) (M := M) g))
-    (φ : C^∞⟮I, M; Real⟯)
-    (hφ : φ ∈ compactlySupportedSmoothFunctions I M)
-    (hφU : tsupport (φ : M → Real) ⊆ U) :
-    Integrable (fun x : M ↦ f x * φ x)
-      (riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have hφ_cs : HasCompactSupport (φ : M → Real) := hφ
-  have hf_on : IntegrableOn f (tsupport (φ : M → Real))
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    hf.integrableOn_compact_subset hφU hφ_cs
-  have hmul_on : IntegrableOn (fun x : M ↦ f x * φ x)
-      (tsupport (φ : M → Real))
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    hf_on.mul_continuousOn φ.contMDiff.continuous.continuousOn hφ_cs
-  exact (integrableOn_iff_integrable_of_support_subset
-    ((support_mul_subset_right f (φ : M → Real)).trans
-      (subset_tsupport (φ : M → Real)))).mp hmul_on
-
 omit [SigmaCompactSpace M] in
 private theorem tsupport_laplacian_subset
     (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; Real⟯) :
@@ -153,19 +131,53 @@ theorem add
         (riemannianVolumeMeasure (I := I) (M := M) g) := by
       change Integrable (fun x : M ↦ u₁ x * (ψ : M → Real) x)
         (riemannianVolumeMeasure (I := I) (M := M) g)
-      exact integrable_mul_test (I := I) h₁.function_locallyIntegrableOn ψ hψ_cs hψU
+      have hu₁_on : IntegrableOn u₁ (tsupport (ψ : M → Real))
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+        h₁.function_locallyIntegrableOn.integrableOn_compact_subset hψU hψ_cs
+      have hu₁ψ_on : IntegrableOn (fun x : M ↦ u₁ x * (ψ : M → Real) x)
+          (tsupport (ψ : M → Real))
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+        hu₁_on.mul_continuousOn ψ.contMDiff.continuous.continuousOn hψ_cs
+      exact (integrableOn_iff_integrable_of_support_subset
+        ((support_mul_subset_right u₁ (ψ : M → Real)).trans
+          (subset_tsupport (ψ : M → Real)))).mp hu₁ψ_on
     have hu₂Δ_int : Integrable
         (fun x : M ↦ u₂ x * ΔG (I := I) g φ x)
         (riemannianVolumeMeasure (I := I) (M := M) g) := by
       change Integrable (fun x : M ↦ u₂ x * (ψ : M → Real) x)
         (riemannianVolumeMeasure (I := I) (M := M) g)
-      exact integrable_mul_test (I := I) h₂.function_locallyIntegrableOn ψ hψ_cs hψU
+      have hu₂_on : IntegrableOn u₂ (tsupport (ψ : M → Real))
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+        h₂.function_locallyIntegrableOn.integrableOn_compact_subset hψU hψ_cs
+      have hu₂ψ_on : IntegrableOn (fun x : M ↦ u₂ x * (ψ : M → Real) x)
+          (tsupport (ψ : M → Real))
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+        hu₂_on.mul_continuousOn ψ.contMDiff.continuous.continuousOn hψ_cs
+      exact (integrableOn_iff_integrable_of_support_subset
+        ((support_mul_subset_right u₂ (ψ : M → Real)).trans
+          (subset_tsupport (ψ : M → Real)))).mp hu₂ψ_on
     have hb₁φ_int : Integrable (fun x : M ↦ b₁ x * φ x)
-        (riemannianVolumeMeasure (I := I) (M := M) g) :=
-      integrable_mul_test (I := I) h₁.bound_locallyIntegrableOn φ hφ hφU
+        (riemannianVolumeMeasure (I := I) (M := M) g) := by
+      have hb₁_on : IntegrableOn b₁ (tsupport (φ : M → Real))
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+        h₁.bound_locallyIntegrableOn.integrableOn_compact_subset hφU hφ
+      have hb₁φ_on : IntegrableOn (fun x : M ↦ b₁ x * φ x) (tsupport (φ : M → Real))
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+        hb₁_on.mul_continuousOn φ.contMDiff.continuous.continuousOn hφ
+      exact (integrableOn_iff_integrable_of_support_subset
+        ((support_mul_subset_right b₁ (φ : M → Real)).trans
+          (subset_tsupport (φ : M → Real)))).mp hb₁φ_on
     have hb₂φ_int : Integrable (fun x : M ↦ b₂ x * φ x)
-        (riemannianVolumeMeasure (I := I) (M := M) g) :=
-      integrable_mul_test (I := I) h₂.bound_locallyIntegrableOn φ hφ hφU
+        (riemannianVolumeMeasure (I := I) (M := M) g) := by
+      have hb₂_on : IntegrableOn b₂ (tsupport (φ : M → Real))
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+        h₂.bound_locallyIntegrableOn.integrableOn_compact_subset hφU hφ
+      have hb₂φ_on : IntegrableOn (fun x : M ↦ b₂ x * φ x) (tsupport (φ : M → Real))
+          (riemannianVolumeMeasure (I := I) (M := M) g) :=
+        hb₂_on.mul_continuousOn φ.contMDiff.continuous.continuousOn hφ
+      exact (integrableOn_iff_integrable_of_support_subset
+        ((support_mul_subset_right b₂ (φ : M → Real)).trans
+          (subset_tsupport (φ : M → Real)))).mp hb₂φ_on
     calc
       (∫ x, (u₁ + u₂) x * ΔG (I := I) g φ x
           ∂(riemannianVolumeMeasure (I := I) (M := M) g)) =
@@ -213,8 +225,16 @@ theorem of_smooth
       (Δ_g_contMDiff (I := I) g ⟨u, hu⟩).continuous).integrable_of_hasCompactSupport
         hφ_cs.mul_right
   have hbφ_int : Integrable (fun x : M ↦ b x * φ x)
-      (riemannianVolumeMeasure (I := I) (M := M) g) :=
-    integrable_mul_test (I := I) hb φ hφ hφU
+      (riemannianVolumeMeasure (I := I) (M := M) g) := by
+    have hb_on : IntegrableOn b (tsupport (φ : M → Real))
+        (riemannianVolumeMeasure (I := I) (M := M) g) :=
+      hb.integrableOn_compact_subset hφU hφ
+    have hbφ_on : IntegrableOn (fun x : M ↦ b x * φ x) (tsupport (φ : M → Real))
+        (riemannianVolumeMeasure (I := I) (M := M) g) :=
+      hb_on.mul_continuousOn φ.contMDiff.continuous.continuousOn hφ
+    exact (integrableOn_iff_integrable_of_support_subset
+      ((support_mul_subset_right b (φ : M → Real)).trans
+        (subset_tsupport (φ : M → Real)))).mp hbφ_on
   have hgreen := green_second_identity_of_hasCompactSupport (I := I) g
     (f := u) (h := (φ : M → Real)) hu φ.contMDiff (Or.inr hφ_cs)
   have hφ_eta :
@@ -320,7 +340,14 @@ theorem laplacian_le
       exact mul_comm _ _)
   have hbχ_int : Integrable (fun y : M => b y * χ y) μ := by
     change Integrable (fun y : M => b y * (φ : M → Real) y) μ
-    exact integrable_mul_test (I := I) h.bound_locallyIntegrableOn φ hφ_comp hφU
+    have hb_on : IntegrableOn b (tsupport (φ : M → Real)) μ :=
+      h.bound_locallyIntegrableOn.integrableOn_compact_subset hφU hφ_comp
+    have hbφ_on : IntegrableOn (fun y : M => b y * (φ : M → Real) y)
+        (tsupport (φ : M → Real)) μ :=
+      hb_on.mul_continuousOn φ.contMDiff.continuous.continuousOn hφ_comp
+    exact (integrableOn_iff_integrable_of_support_subset
+      ((support_mul_subset_right b (φ : M → Real)).trans
+        (subset_tsupport (φ : M → Real)))).mp hbφ_on
   have hgreen :
       ∫ y, (u y * ΔG (I := I) g φ y -
           χ y * ΔG (I := I) g ⟨u, hu⟩ y) ∂μ = 0 := by
