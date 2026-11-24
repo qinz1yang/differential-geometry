@@ -76,10 +76,4 @@ theorem memLp_exp_neg_mul_fderiv_of_locallyLipschitzOn
   exact (memLp_congr_ae (fderiv_exp_neg_ae hΩ (hC.mono subset_closure) i)).mp
     (memLp_fderiv_of_locallyLipschitzOn hΩ hΩc (locallyLipschitzOn_exp_neg hf) p i)
 
-theorem memW1p_exp_neg_of_locallyLipschitzOn
-    {Ω : Set E} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
-    {f : E → ℝ} (hf : LocallyLipschitzOn (closure Ω) f) (p : ℝ≥0∞) :
-    DeGiorgi.MemW1p p (fun x => Real.exp (-f x)) Ω :=
-  memW1p_of_locallyLipschitzOn hΩ hΩc (locallyLipschitzOn_exp_neg hf) p
-
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
