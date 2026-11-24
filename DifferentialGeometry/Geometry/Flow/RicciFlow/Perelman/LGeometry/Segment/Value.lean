@@ -184,16 +184,6 @@ private theorem lSegmentValue_add
     (bddBelow_lSegmentCosts S T K Ω ha hab hR x y)
     (bddBelow_lSegmentCosts S T K Ω hb hbc hR y z)).symm
 
-private theorem lSegmentValue_eq_coe_sInf
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
-    (Ω : Set (M × ℝ)) (a b : ℝ) (x y : M)
-    (hne : (lSegmentCosts S T Ω a b x y).Nonempty)
-    (hbdd : BddBelow (lSegmentCosts S T Ω a b x y)) :
-    lSegmentValue S T Ω a b x y =
-      ((sInf (lSegmentCosts S T Ω a b x y) : ℝ) : WithTop ℝ) := by
-  unfold lSegmentValue
-  exact (WithTop.coe_sInf' hne hbdd).symm
-
 theorem lSegmentValue_le_lLength
     (S : SolutionOn (I := I) (M := M) D) (T K : ℝ)
     (Ω : Set (M × ℝ)) {a b : ℝ}
@@ -207,7 +197,7 @@ theorem lSegmentValue_le_lLength
   have hmem : lLength S T gamma a b ∈ lSegmentCosts S T Ω a b x y :=
     ⟨gamma, hgamma, hxa, hyb, rfl⟩
   have hbdd := bddBelow_lSegmentCosts S T K Ω ha hab hR x y
-  rw [lSegmentValue_eq_coe_sInf S T Ω a b x y ⟨_, hmem⟩ hbdd]
+  rw [lSegmentValue, ← WithTop.coe_sInf' ⟨_, hmem⟩ hbdd]
   exact WithTop.coe_le_coe.2 (csInf_le hbdd hmem)
 
 theorem lSegmentValue_le_lLength_of_scalar_lower_bound_on_time_interval
@@ -229,7 +219,7 @@ theorem lSegmentValue_le_lLength_of_scalar_lower_bound_on_time_interval
     rcases hr with ⟨eta, heta, _, _, rfl⟩
     exact lLength_ge_of_scalar_lower_bound S T a b K ha hab eta
       (fun s hs ↦ hR s hs (eta s)) heta.2.2.1
-  rw [lSegmentValue_eq_coe_sInf S T Ω a b x y ⟨_, hmem⟩ hbdd]
+  rw [lSegmentValue, ← WithTop.coe_sInf' ⟨_, hmem⟩ hbdd]
   exact WithTop.coe_le_coe.2 (csInf_le hbdd hmem)
 
 theorem le_lSegmentValue_of_scalar_lower_bound
@@ -244,18 +234,6 @@ theorem le_lSegmentValue_of_scalar_lower_bound
   intro gamma hgamma _ _
   exact WithTop.coe_le_coe.2 (lLength_ge_of_scalar_lower_bound S T a b K ha hab gamma
     (fun s hs ↦ hR (gamma s, T - s) (hgamma.2.2.2 s hs)) hgamma.2.2.1)
-
-theorem lSegmentValue_ne_top
-    (S : SolutionOn (I := I) (M := M) D) (T K : ℝ)
-    (Ω : Set (M × ℝ)) {a b : ℝ}
-    (ha : 0 ≤ a) (hab : a ≤ b)
-    (hR : ∀ q ∈ Ω, -K ≤ S.scalar q.2 q.1)
-    (x y : M)
-    (gamma : ℝ → M) (hgamma : isFiniteActionLCurve S T Ω a b gamma)
-    (hxa : gamma a = x) (hyb : gamma b = y) :
-    lSegmentValue S T Ω a b x y ≠ ⊤ := by
-  exact ne_top_of_le_ne_top WithTop.coe_ne_top
-    (lSegmentValue_le_lLength S T K Ω ha hab hR x y gamma hgamma hxa hyb)
 
 theorem lSegmentValue_le_of_subset
     (S : SolutionOn (I := I) (M := M) D)
