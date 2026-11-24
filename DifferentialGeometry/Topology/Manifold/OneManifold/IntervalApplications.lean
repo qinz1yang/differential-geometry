@@ -27,9 +27,6 @@ theorem ncard_boundary_Icc_of_lt {a b : ℝ} [Fact (a < b)] :
   have : Fact (a ≤ b) := ⟨(Fact.out : a < b).le⟩
   exact ncard_boundary_eq_two_of_boundary_nonempty ⟨⊥, Icc_isBoundaryPoint_bot⟩
 
-theorem nonempty_diffeomorph_Icc_self : Nonempty (Icc (0 : ℝ) 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) :=
-  nonempty_diffeomorph_Icc_of_lt
-
 theorem two_intervals_components :
     Finite (ConnectedComponents (Icc (0 : ℝ) 1 ⊕ Icc (0 : ℝ) 1)) ∧ ∀ x : Icc (0 : ℝ) 1 ⊕ Icc (0 : ℝ) 1,
       Nonempty (componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) ∨
