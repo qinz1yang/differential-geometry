@@ -3642,9 +3642,7 @@ public import DifferentialGeometry.Analysis.Parabolic.SecondOrderWeakRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Semilinear
 public import DifferentialGeometry.Analysis.Parabolic.SlotContraction
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.ConstantSource
-public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.HolderRegularity
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.MildSolution
-public import DifferentialGeometry.Analysis.Parabolic.TensorHeat.Duhamel.TimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Invariance
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.TimeInterior
