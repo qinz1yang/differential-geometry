@@ -2091,7 +2091,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticCompar
 public import DifferentialGeometry.Analysis.Integration.Integral.QuadraticDerivative
 public import DifferentialGeometry.Analysis.Integration.Integral.Recovery
 public import DifferentialGeometry.Analysis.Integration.Integral.Resolvent
-public import DifferentialGeometry.Analysis.Integration.Integral.Selection
 public import DifferentialGeometry.Analysis.Integration.Integral.SmallBalls
 public import DifferentialGeometry.Analysis.Integration.Integral.SpatialResidual
 public import DifferentialGeometry.Analysis.Integration.Integral.Subsequence
@@ -4017,7 +4016,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Interpolation.Cylinder
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.MonotoneInterpolation
 public import DifferentialGeometry.Analysis.Sobolev.Interval.ArcEnergy
 public import DifferentialGeometry.Analysis.Sobolev.Interval.Poincare
-public import DifferentialGeometry.Analysis.Sobolev.Interval.UniformConvergence
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Cutoff
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.Basic
