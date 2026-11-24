@@ -22,23 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I ∞ M] [IsManifold I 1 M]
   {Idx : Type*} [Fintype Idx]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [IsManifold I 1 M] [T2Space M] in
-private theorem slabChange_sum_smooth {ι : Type*} {u : Set M} (s : Finset ι)
-    (F : ι → M → ℝ)
-    (hF : ∀ i ∈ s, ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (F i) u) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => ∑ i ∈ s, F i y) u := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using contMDiffOn_const (c := (0 : ℝ))
-  | insert a s has ih =>
-    have heq : (fun y => ∑ i ∈ insert a s, F i y) =
-        fun y => F a y + ∑ i ∈ s, F i y := by
-      funext y
-      rw [Finset.sum_insert has]
-    rw [heq]
-    exact (hF a (Finset.mem_insert_self a s)).add
-      (ih fun i hi => hF i (Finset.mem_insert_of_mem hi))
-
 theorem exists_uniform_covariant_connection_change_bound
     {u : Set M} (hu : IsOpen u)
     (frame : Idx → (x : M) → TangentSpace I x)
@@ -107,8 +90,8 @@ theorem exists_uniform_covariant_connection_change_bound
           ∑ s : Fin (Q + 1), ∑ p : Idx,
             (chrK z (k 0) (Fin.tail k s) p - chrR z (k 0) (Fin.tail k s) p) *
               B z (Function.update (Fin.tail k) s p)) u
-        exact slabChange_sum_smooth _ _ fun s _ =>
-          slabChange_sum_smooth _ _ fun p _ =>
+        exact contMDiffOn_finsetSum fun s _ =>
+          contMDiffOn_finsetSum fun p _ =>
             (hakSm ![k 0, Fin.tail k s, p]).mul (hB _)
       have hKt' : ∀ j, j ≤ a' → ∀ z ∈ u,
           compL2 (iterCovComp (I := I) frame chrK
