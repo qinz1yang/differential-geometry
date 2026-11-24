@@ -14,9 +14,6 @@ noncomputable def regularizedExp (r : ℝ) : ℝ :=
   else if log (3 / 2) < r then 3 / 2 + (3 / 2) * (r - log (3 / 2))
   else exp r
 
-private theorem log_half_le_log_three_halves : log (1 / 2 : ℝ) ≤ log (3 / 2 : ℝ) :=
-  log_le_log (by norm_num) (by norm_num)
-
 theorem regularizedExp_eq_exp {x : ℝ}
     (hx : x ∈ Set.Icc (log (1 / 2 : ℝ)) (log (3 / 2 : ℝ))) :
     regularizedExp x = exp x := by
@@ -27,17 +24,17 @@ theorem regularizedExp_of_le {x : ℝ} (hx : x ≤ log (1 / 2 : ℝ)) :
   rcases hx.lt_or_eq with hx | rfl
   · rw [regularizedExp, ite_eq_left hx]
   · rw [regularizedExp, ite_eq_right (lt_irrefl _),
-      ite_eq_right (not_lt.mpr log_half_le_log_three_halves)]
+      ite_eq_right (not_lt.mpr (log_le_log (by norm_num) (by norm_num)))]
     rw [exp_log (by norm_num : 0 < (1 / 2 : ℝ))]
     ring
 
 theorem regularizedExp_of_ge {x : ℝ} (hx : log (3 / 2 : ℝ) ≤ x) :
     regularizedExp x = 3 / 2 + (3 / 2) * (x - log (3 / 2)) := by
   rcases hx.lt_or_eq with hx | hx
-  · rw [regularizedExp, ite_eq_right (not_lt.mpr (log_half_le_log_three_halves.trans hx.le)),
+  · rw [regularizedExp, ite_eq_right (not_lt.mpr ((log_le_log (by norm_num) (by norm_num)).trans hx.le)),
       ite_eq_left hx]
   · subst x
-    rw [regularizedExp, ite_eq_right (not_lt.mpr log_half_le_log_three_halves),
+    rw [regularizedExp, ite_eq_right (not_lt.mpr (log_le_log (by norm_num) (by norm_num))),
       ite_eq_right (lt_irrefl _), exp_log (by norm_num : 0 < (3 / 2 : ℝ))]
     ring
 
@@ -78,7 +75,7 @@ theorem regularizedExp_sub_bounds {x y : ℝ} (hxy : x ≤ y) :
         constructor <;> linarith
       · rw [regularizedExp_of_ge hyb.le]
         obtain ⟨hlo, hup⟩ := exp_sub_bounds (x := log (1 / 2)) (y := log (3 / 2))
-          le_rfl log_half_le_log_three_halves le_rfl
+          le_rfl (log_le_log (by norm_num) (by norm_num)) le_rfl
         rw [exp_log (by norm_num : 0 < (1 / 2 : ℝ)),
           exp_log (by norm_num : 0 < (3 / 2 : ℝ))] at hlo hup
         constructor <;> linarith
