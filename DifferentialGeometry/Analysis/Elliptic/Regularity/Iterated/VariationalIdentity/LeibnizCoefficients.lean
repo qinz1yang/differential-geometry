@@ -73,18 +73,6 @@ private theorem recD_eq_iterated_on {E F : Type*} [NormedAddCommGroup E] [Normed
       rw [← iteratedFDeriv_succ_apply_left (f := f) (x := y)
         (m := fun k => idx (Fin.rev k))]
 
-private theorem contDiffOn_iteratedFDeriv_right_apply
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {U : Set E} (hU : IsOpen U) {f : E → F} (hf : ContDiffOn ℝ ∞ f U)
-    (m : ℕ) (v : Fin m → E) :
-    ContDiffOn ℝ ∞ (fun x => iteratedFDeriv ℝ m f x v) U := by
-  rw [hU.contDiffOn_iff]
-  intro x hx
-  have hfd : ContDiffAt ℝ ∞ (iteratedFDeriv ℝ m f) x :=
-    (hf.contDiffAt (hU.mem_nhds hx)).iteratedFDeriv_right (m := ∞) (by simp)
-  exact (ContinuousMultilinearMap.apply ℝ (fun _ : Fin m => E) F v).contDiff.contDiffAt.comp x hfd
-
 noncomputable def weightedInvGramMthDerivOnEuclid
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E)) :
@@ -287,9 +275,12 @@ lemma weightedInvGramMthDerivOnEuclid_contDiffOn
   have hmain : ContDiffOn ℝ ∞ (fun y =>
       iteratedFDeriv ℝ m (weightedInvGramOnEuclid (I := I) g α i j) y
         (fun k => EuclideanSpace.single (idx (Fin.rev k)) 1))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    contDiffOn_iteratedFDeriv_right_apply hU
-      (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j) m _
+      (chartTargetEuclid (I := I) (M := M) α) := by
+    rw [hU.contDiffOn_iff]
+    intro y hy
+    have hfd : ContDiffAt ℝ ∞ (iteratedFDeriv ℝ m (weightedInvGramOnEuclid (I := I) g α i j)) y :=
+      (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j).contDiffAt (hU.mem_nhds hy) |>.iteratedFDeriv_right (m := ∞) (by simp)
+    exact (ContinuousMultilinearMap.apply ℝ (fun _ : Fin m => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) ℝ (fun k => EuclideanSpace.single (idx (Fin.rev k)) 1)).contDiff.contDiffAt.comp y hfd
   rw [hU.contDiffOn_iff]
   intro y hy
   exact ContDiffAt.congr_of_eventuallyEq (hmain.contDiffAt (hU.mem_nhds hy))
@@ -308,9 +299,12 @@ lemma densityMthDerivOnEuclid_contDiffOn
   have hmain : ContDiffOn ℝ ∞ (fun y =>
       iteratedFDeriv ℝ m (densityOnEuclid (I := I) g α) y
         (fun k => EuclideanSpace.single (idx (Fin.rev k)) 1))
-      (chartTargetEuclid (I := I) (M := M) α) :=
-    contDiffOn_iteratedFDeriv_right_apply hU
-      (densityOnEuclid_contDiffOn (I := I) g α) m _
+      (chartTargetEuclid (I := I) (M := M) α) := by
+    rw [hU.contDiffOn_iff]
+    intro y hy
+    have hfd : ContDiffAt ℝ ∞ (iteratedFDeriv ℝ m (densityOnEuclid (I := I) g α)) y :=
+      (densityOnEuclid_contDiffOn (I := I) g α).contDiffAt (hU.mem_nhds hy) |>.iteratedFDeriv_right (m := ∞) (by simp)
+    exact (ContinuousMultilinearMap.apply ℝ (fun _ : Fin m => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) ℝ (fun k => EuclideanSpace.single (idx (Fin.rev k)) 1)).contDiff.contDiffAt.comp y hfd
   rw [hU.contDiffOn_iff]
   intro y hy
   exact ContDiffAt.congr_of_eventuallyEq (hmain.contDiffAt (hU.mem_nhds hy))
