@@ -56,12 +56,12 @@ theorem limitingComparisonAngle_mem_Icc {X : Type*} [MetricSpace X]
     (fun s t => comparisonAngleNegCurvature κ s t (dist (γ s) (β t)))
   have hne : T.Nonempty := ⟨_, R, ⟨hR, le_rfl⟩, S, ⟨hS, le_rfl⟩, rfl⟩
   have hB : BddAbove T := ⟨Real.pi, by
-    rintro v ⟨s, hs, t, ht, rfl⟩
+    rintro _ ⟨_, _, _, _, rfl⟩
     exact (comparisonAngleNegCurvature_mem_Icc _ _ _ _).2⟩
   exact ⟨(comparisonAngleNegCurvature_mem_Icc κ R S _).1.trans
     (le_csSup hB ⟨R, ⟨hR, le_rfl⟩, S, ⟨hS, le_rfl⟩, rfl⟩),
     csSup_le hne (by
-      rintro v ⟨s, hs, t, ht, rfl⟩
+      rintro _ ⟨_, _, _, _, rfl⟩
       exact (comparisonAngleNegCurvature_mem_Icc _ _ _ _).2)⟩
 
 theorem comparisonAngleNegCurvature_le_limitingComparisonAngle
@@ -72,7 +72,7 @@ theorem comparisonAngleNegCurvature_le_limitingComparisonAngle
   apply le_csSup (show BddAbove (positiveRectangleValues R S
     (fun s t => comparisonAngleNegCurvature κ s t (dist (γ s) (β t)))) from ?_)
     ⟨s, hs, t, ht, rfl⟩
-  exact ⟨Real.pi, by rintro v ⟨u, hu, w, hw, rfl⟩
+  exact ⟨Real.pi, by rintro _ ⟨_, _, _, _, rfl⟩
                      exact (comparisonAngleNegCurvature_mem_Icc _ _ _ _).2⟩
 
 theorem tendsto_limitingComparisonAngle_of_fourPointComparison
@@ -93,7 +93,7 @@ theorem tendsto_limitingComparisonAngle_of_fourPointComparison
   apply tendsto_sSup_positiveRectangle hR hS
     (comparisonAngleNegCurvature_antitone_on_segments hκ hcomp hp
       hγrad hβrad hγmin hβmin hγmem hβmem)
-  exact ⟨Real.pi, by rintro v ⟨s, hs, t, ht, rfl⟩
+  exact ⟨Real.pi, by rintro _ ⟨_, _, _, _, rfl⟩
                      exact (comparisonAngleNegCurvature_mem_Icc _ _ _ _).2⟩
 
 theorem limitingComparisonAngle_comm {X : Type*} [MetricSpace X]

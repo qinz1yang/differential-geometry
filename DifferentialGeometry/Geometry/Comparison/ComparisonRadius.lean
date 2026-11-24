@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 theorem endpointHingeComparison_of_nonpos {X : Type*} [MetricSpace X]
     (κ : ℝ) (p : X) {r : ℝ} (hr : r ≤ 0) : endpointHingeComparison κ p r := by
-  intro x R S γ β hR hS hsum
+  intro _ _ _ _ _ hR hS hsum
   exfalso
   linarith
 
@@ -36,7 +36,7 @@ theorem cappedEndpointComparisonRadius_mem_Icc {X : Type*} [MetricSpace X]
 theorem endpointHingeComparison_of_lt_cappedRadius {X : Type*} [MetricSpace X]
     {κ M r : ℝ} {p : X} (hM : 0 ≤ M) (hr : r < cappedEndpointComparisonRadius κ p M) :
     endpointHingeComparison κ p r := by
-  obtain ⟨s, hs, hrs⟩ := exists_lt_of_lt_csSup
+  obtain ⟨_, hs, hrs⟩ := exists_lt_of_lt_csSup
     (show Set.Nonempty {s : ℝ | 0 ≤ s ∧ s ≤ M ∧ endpointHingeComparison κ p s} from
       ⟨0, le_rfl, hM, endpointHingeComparison_of_nonpos κ p le_rfl⟩) hr
   exact hs.2.2.mono hrs.le
@@ -56,7 +56,7 @@ theorem cappedEndpointComparisonRadius_pos_of_local_fourPointComparison
     {X : Type*} [MetricSpace X] {κ M : ℝ} (hκ : 0 ≤ κ) (hM : 0 < M)
     {Ω : Set X} (hΩ : IsOpen Ω) (hcomp : fourPointComparison κ Ω) {p : X} (hp : p ∈ Ω) :
     0 < cappedEndpointComparisonRadius κ p M := by
-  obtain ⟨a, c, ha, hc, hbound⟩ := exists_uniform_cappedComparisonRadius_lower_bound hκ hM hΩ hcomp hp
+  obtain ⟨_, c, ha, hc, hbound⟩ := exists_uniform_cappedComparisonRadius_lower_bound hκ hM hΩ hcomp hp
   exact hc.trans_le (hbound p (by simpa only [mem_ball, dist_self] using ha))
 
 theorem cappedEndpointComparisonRadius_le_armSum_of_bad_hinge
@@ -65,7 +65,7 @@ theorem cappedEndpointComparisonRadius_le_armSum_of_bad_hinge
     cappedEndpointComparisonRadius κ p M ≤ dist H.center p + dist H.center q := by
   apply csSup_le (show Set.Nonempty {r : ℝ | 0 ≤ r ∧ r ≤ M ∧ endpointHingeComparison κ p r} from
     ⟨0, le_rfl, hM, endpointHingeComparison_of_nonpos κ p le_rfl⟩)
-  intro r hr
+  intro _ hr
   by_contra hn
   exact (not_le_of_gt hbad)
     (H.modelSide_ge_dist_of_endpoint_comparison hκ hr.2.2 (lt_of_not_ge hn))
