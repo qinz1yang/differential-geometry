@@ -101,121 +101,6 @@ def ofSubseq
 
 end PointedCGHMaps
 
-namespace MetricInnerPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) P inner}
-    {gInf : letI : TopologicalSpace P.M := P.topology
-      letI : ChartedSpace H P.M := P.charted
-      letI : IsManifold I ∞ P.M := P.smooth
-      Real -> SmoothRiemannianMetric I P.M}
-    (h : MetricInnerPullbackTendsto (I := I) Φ gInf) :
-    MetricInnerPullbackTendsto (I := I) (Φ.ofSeqSubseq f) gInf := by
-  intro t ht x v w
-  refine Filter.Tendsto.congr' ?_ (h t ht x v w)
-  filter_upwards with k
-  rfl
-
-end MetricInnerPullbackTendsto
-
-namespace MetricPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) (L.atTime 0) inner}
-    (h : MetricPullbackTendsto (I := I) Φ) :
-    MetricPullbackTendsto (I := I) (Φ.ofSeqSubseq f) :=
-  MetricInnerPullbackTendsto.ofSeqSubseq (I := I) f h
-
-end MetricPullbackTendsto
-
-namespace MetricRicciPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) P inner}
-    {gInf : letI : TopologicalSpace P.M := P.topology
-      letI : ChartedSpace H P.M := P.charted
-      letI : IsManifold I ∞ P.M := P.smooth
-      Real -> SmoothRiemannianMetric I P.M}
-    (h : MetricRicciPullbackTendsto (I := I) Φ gInf) :
-    MetricRicciPullbackTendsto (I := I) (Φ.ofSeqSubseq f) gInf := by
-  intro t ht x v w
-  refine Filter.Tendsto.congr' ?_ (h t ht x v w)
-  filter_upwards with k
-  rfl
-
-end MetricRicciPullbackTendsto
-
-namespace RicciPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) (L.atTime 0) inner}
-    (h : RicciPullbackTendsto (I := I) Φ) :
-    RicciPullbackTendsto (I := I) (Φ.ofSeqSubseq f) :=
-  MetricRicciPullbackTendsto.ofSeqSubseq (I := I) f h
-
-end RicciPullbackTendsto
-
-namespace FunctionPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) P inner}
-    {uSeq : forall k : Nat, Real -> ((X.subseq f).term (inner k)).M -> Real}
-    {uInf : Real -> P.M -> Real}
-    (h : FunctionPullbackTendsto (I := I) Φ uSeq uInf) :
-    FunctionPullbackTendsto (I := I) (Φ.ofSeqSubseq f) uSeq uInf := by
-  intro t ht x
-  refine Filter.Tendsto.congr' ?_ (h t ht x)
-  filter_upwards with k
-  rfl
-
-end FunctionPullbackTendsto
-
-namespace ScalarPullbackTendsto
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) (L.atTime 0) inner}
-    (h : ScalarPullbackTendsto (I := I) Φ) :
-    ScalarPullbackTendsto (I := I) (Φ.ofSeqSubseq f) := by
-  intro t ht x
-  refine Filter.Tendsto.congr' ?_ (h t ht x)
-  filter_upwards with k
-  rfl
-
-end ScalarPullbackTendsto
-
-namespace RicNormPullback
-
-theorem ofSeqSubseq
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {L : PointedFlowData.{u, uE, uH} (I := I) X.D}
-    {inner : Nat -> Nat} (f : Nat -> Nat)
-    {Φ : PointedCGHMaps (I := I) (X.subseq f) (L.atTime 0) inner}
-    (h : RicNormPullback (I := I) Φ) :
-    RicNormPullback (I := I) (Φ.ofSeqSubseq f) := by
-  intro t ht x
-  refine Filter.Tendsto.congr' ?_ (h t ht x)
-  filter_upwards with k
-  rfl
-
-end RicNormPullback
 
 namespace SourceDomainMetricData
 
@@ -320,10 +205,26 @@ def ofSeqSubseq
     (h : SmoothCGHConverges (I := I) (X.subseq f) L inner) :
     SmoothCGHConverges (I := I) X L (f ∘ inner) where
   spatial := h.spatial.ofSeqSubseq f
-  metric_converges := h.metric_converges.ofSeqSubseq f
-  scalar_converges := h.scalar_converges.ofSeqSubseq f
-  ricci_converges := h.ricci_converges.ofSeqSubseq f
-  ricciNorm_converges := h.ricciNorm_converges.ofSeqSubseq f
+  metric_converges := by
+    intro t ht x v w
+    refine Filter.Tendsto.congr' ?_ (h.metric_converges t ht x v w)
+    filter_upwards with k
+    rfl
+  scalar_converges := by
+    intro t ht x
+    refine Filter.Tendsto.congr' ?_ (h.scalar_converges t ht x)
+    filter_upwards with k
+    rfl
+  ricci_converges := by
+    intro t ht x v w
+    refine Filter.Tendsto.congr' ?_ (h.ricci_converges t ht x v w)
+    filter_upwards with k
+    rfl
+  ricciNorm_converges := by
+    intro t ht x
+    refine Filter.Tendsto.congr' ?_ (h.ricciNorm_converges t ht x)
+    filter_upwards with k
+    rfl
   spacetime := h.spacetime.ofSeqSubseq f
 
 def ofSubseq
