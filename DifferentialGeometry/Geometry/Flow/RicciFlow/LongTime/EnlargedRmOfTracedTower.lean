@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlice
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature

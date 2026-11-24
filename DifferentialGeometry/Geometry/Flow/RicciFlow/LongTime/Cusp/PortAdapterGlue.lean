@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open scoped Manifold ContDiff

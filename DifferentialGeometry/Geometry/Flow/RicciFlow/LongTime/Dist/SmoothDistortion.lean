@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Tensor0SBundle

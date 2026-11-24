@@ -10,7 +10,6 @@ open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature

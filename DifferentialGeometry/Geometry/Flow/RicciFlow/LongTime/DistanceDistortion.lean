@@ -7,7 +7,6 @@ public import DifferentialGeometry.Analysis.Calculus.LocalComparison
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
