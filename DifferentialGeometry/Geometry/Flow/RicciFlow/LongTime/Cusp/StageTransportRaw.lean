@@ -27,10 +27,6 @@ def backwardSurvivorContinuousMap (j : Fin (H.eventCount + 1)) (hj : first ≤ j
     continuous_iff_continuousAt.mpr fun x =>
       ((H.backwardSurvivorMap_isLocalDiffeomorph first last hle j hj hl) x).contMDiffAt.continuousAt⟩
 
-@[simp] theorem backwardSurvivorContinuousMap_apply (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ last)
-    (x : H.backwardSurvivorDomain first last hle) :
-    backwardSurvivorContinuousMap H first last hle j hj hl x = H.backwardSurvivorMap first last hle j hj hl x := rfl
-
 end Survivor
 
 section ActiveStage
