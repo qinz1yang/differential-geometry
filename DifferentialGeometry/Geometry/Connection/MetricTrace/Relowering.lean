@@ -26,38 +26,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable [SigmaCompactSpace M] [T2Space M] [I.Boundaryless]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-private theorem traceInput_last {k : ℕ} {x : M} (a b : TangentSpace I x)
-    (tail : Fin (k + 1) -> TangentSpace I x) :
-    metricTraceInput (I := I) a b tail (Fin.last (k + 2)) = tail (Fin.last k) := by
-  have hv : ((Fin.last (k + 2) : Fin (k + 1 + 2)) : ℕ) = k + 2 := rfl
-  rw [metricTraceInput_apply]
-  simp only [hv]
-  rw [dite_eq_right (by omega : ¬(k + 2 = 0)), dite_eq_right (by omega : ¬(k + 2 = 1))]
-  exact congrArg tail (Fin.ext (by simp))
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-private theorem traceInput_update_last {k : ℕ} {x : M} (a b : TangentSpace I x)
-    (tail : Fin (k + 1) -> TangentSpace I x) (v : TangentSpace I x) :
-    Function.update (metricTraceInput (I := I) a b tail) (Fin.last (k + 2)) v =
-      metricTraceInput (I := I) a b (Function.update tail (Fin.last k) v) := by
-  classical
-  funext p
-  have hp : (p : ℕ) < k + 1 + 2 := p.isLt
-  by_cases hlast : p = Fin.last (k + 2)
-  · subst hlast
-    rw [Function.update_self, traceInput_last, Function.update_self]
-  · have hpv : (p : ℕ) ≠ k + 2 := fun hc => hlast (Fin.ext (by rw [hc]; rfl))
-    rw [Function.update_of_ne hlast, metricTraceInput_apply, metricTraceInput_apply]
-    split_ifs with h0 h1
-    · rfl
-    · rfl
-    · have hne : (⟨(p : ℕ) - 2, by omega⟩ : Fin (k + 1)) ≠ Fin.last k := by
-        intro hc
-        have hval : (p : ℕ) - 2 = k := congrArg Fin.val hc
-        omega
-      exact (Function.update_of_ne hne v tail).symm
-
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 theorem trace_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
     (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
@@ -84,6 +52,34 @@ theorem trace_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
     rw [traceField_eq_sum (I := I) g₂ (reLower (I := I) g₁ g₂ A) basis gInv hinv tail,
       reLower_eval (I := I) g₁ g₂
         (metricTraceFirstTwoField (I := I) (M := M) (s := k + 1) g₂ A) basis gInv hinv tail]
+  have htl : ∀ (k : ℕ) (a b : TangentSpace I x) (tail : Fin (k + 1) -> TangentSpace I x),
+      metricTraceInput (I := I) a b tail (Fin.last (k + 2)) = tail (Fin.last k) := by
+    intro k a b tail
+    have hv : ((Fin.last (k + 2) : Fin (k + 1 + 2)) : ℕ) = k + 2 := rfl
+    rw [metricTraceInput_apply]
+    simp only [hv]
+    rw [dite_eq_right (by omega : ¬(k + 2 = 0)), dite_eq_right (by omega : ¬(k + 2 = 1))]
+    exact congrArg tail (Fin.ext (by simp))
+  have htu : ∀ (k : ℕ) (a b : TangentSpace I x) (tail : Fin (k + 1) -> TangentSpace I x) (v : TangentSpace I x),
+      Function.update (metricTraceInput (I := I) a b tail) (Fin.last (k + 2)) v =
+        metricTraceInput (I := I) a b (Function.update tail (Fin.last k) v) := by
+    intro k a b tail v
+    classical
+    funext p
+    have hp : (p : ℕ) < k + 1 + 2 := p.isLt
+    by_cases hlast : p = Fin.last (k + 2)
+    · subst hlast
+      rw [Function.update_self, htl k a b (Function.update tail (Fin.last k) v), Function.update_self]
+    · have hpv : (p : ℕ) ≠ k + 2 := fun hc => hlast (Fin.ext (by rw [hc]; rfl))
+      rw [Function.update_of_ne hlast, metricTraceInput_apply, metricTraceInput_apply]
+      split_ifs with h0 h1
+      · rfl
+      · rfl
+      · have hne : (⟨(p : ℕ) - 2, by omega⟩ : Fin (k + 1)) ≠ Fin.last k := by
+          intro hc
+          have hval : (p : ℕ) - 2 = k := congrArg Fin.val hc
+          omega
+        exact (Function.update_of_ne hne v tail).symm
   have hL : ∀ a b : Fin (Module.finrank Real (TangentSpace I x)),
       gInv a b * Tensor0SSpace.eval ((reLower (I := I) g₁ g₂ A) x)
           (metricTraceInput (I := I) (basis a) (basis b) tail) =
@@ -97,7 +93,7 @@ theorem trace_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [traceInput_update_last, traceInput_last]
+    rw [htu, htl]
     ring
   have hR : ∀ i j : Fin (Module.finrank Real (TangentSpace I x)),
       gInv i j * (Tensor0SSpace.eval
