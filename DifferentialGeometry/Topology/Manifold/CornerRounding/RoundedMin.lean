@@ -22,27 +22,38 @@ noncomputable def roundedMin (ε a b : ℝ) : ℝ :=
 noncomputable def roundedMinWeight (ε a b : ℝ) : ℝ :=
   (1 + deriv (Real.smoothAbs ε) (a - b)) / 2
 
-private theorem min_eq_half (a b : ℝ) : min a b = (a + b - |a - b|) / 2 := by
-  rcases le_total a b with h | h
-  · rw [min_eq_left h, abs_of_nonpos (sub_nonpos.mpr h)]
-    ring
-  · rw [min_eq_right h, abs_of_nonneg (sub_nonneg.mpr h)]
-    ring
-
 theorem roundedMin_le_min {ε : ℝ} (hε : 0 < ε) (a b : ℝ) : roundedMin ε a b ≤ min a b := by
   have h := (Real.smoothAbs.sub_abs_mem_Icc hε (a - b)).1
-  rw [min_eq_half, roundedMin]
+  have hm : min a b = (a + b - |a - b|) / 2 := by
+    rcases le_total a b with hle | hle
+    · rw [min_eq_left hle, abs_of_nonpos (sub_nonpos.mpr hle)]
+      ring
+    · rw [min_eq_right hle, abs_of_nonneg (sub_nonneg.mpr hle)]
+      ring
+  rw [hm, roundedMin]
   linarith
 
 theorem min_sub_le_roundedMin {ε : ℝ} (hε : 0 < ε) (a b : ℝ) :
     min a b - ε ≤ roundedMin ε a b := by
   have h := (Real.smoothAbs.sub_abs_mem_Icc hε (a - b)).2
-  rw [min_eq_half, roundedMin]
+  have hm : min a b = (a + b - |a - b|) / 2 := by
+    rcases le_total a b with hle | hle
+    · rw [min_eq_left hle, abs_of_nonpos (sub_nonpos.mpr hle)]
+      ring
+    · rw [min_eq_right hle, abs_of_nonneg (sub_nonneg.mpr hle)]
+      ring
+  rw [hm, roundedMin]
   linarith
 
 theorem roundedMin_eq_min {ε a b : ℝ} (hε : 0 < ε) (h : ε ≤ |a - b|) :
     roundedMin ε a b = min a b := by
-  rw [min_eq_half, roundedMin, Real.smoothAbs.eq_abs_of_le hε h]
+  have hm : min a b = (a + b - |a - b|) / 2 := by
+    rcases le_total a b with hle | hle
+    · rw [min_eq_left hle, abs_of_nonpos (sub_nonpos.mpr hle)]
+      ring
+    · rw [min_eq_right hle, abs_of_nonneg (sub_nonneg.mpr hle)]
+      ring
+  rw [hm, roundedMin, Real.smoothAbs.eq_abs_of_le hε h]
 
 theorem roundedMin_mono_left (ε : ℝ) {a a' : ℝ} (b : ℝ) (h : a ≤ a') :
     roundedMin ε a b ≤ roundedMin ε a' b := by
