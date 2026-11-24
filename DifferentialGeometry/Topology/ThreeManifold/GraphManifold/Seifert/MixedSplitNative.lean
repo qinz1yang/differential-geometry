@@ -51,10 +51,6 @@ def passivePt {k : Fin σ.toTorus.components.count} (q : (capCut D hC).Piece k) 
     (capTorus D hC).cutCarrier.Carrier :=
   Subtype.val (show ↥((capTorus D hC).components.piece k) from q)
 
-theorem passivePt_mem {k : Fin σ.toTorus.components.count} (q : (capCut D hC).Piece k) :
-    passivePt D hC q ∈ (capTorus D hC).components.piece k :=
-  Subtype.property (show ↥((capTorus D hC).components.piece k) from q)
-
 theorem capCut_map {k : Fin σ.toTorus.components.count} (q : (capCut D hC).Piece k) :
     (capCut D hC).map k q = σ.toTorus.cutMap (passivePt D hC q) := rfl
 
@@ -125,7 +121,7 @@ theorem passive_core (k : {k : Fin σ.toTorus.components.count //
     k ≠ σ.seamPiece j b ∧ k ≠ σ.hostPiece j b}) (q : (capCut D hC).Piece k.1) :
     σ.toTorus.cutMap (passivePt D hC q) ∈ T.core ∧
       ∀ b' z, T.boundarySphere b' z ≠ σ.toTorus.cutMap (passivePt D hC q) :=
-  hC.piece k.1 k.2.1 k.2.2 _ (passivePt_mem D hC q)
+  hC.piece k.1 k.2.1 k.2.2 _ (Subtype.property (show ↥((capTorus D hC).components.piece k.1) from q))
 
 theorem isLocalDiffeomorphAt_coreMap_passive (k : {k : Fin σ.toTorus.components.count //
     k ≠ σ.seamPiece j b ∧ k ≠ σ.hostPiece j b}) (q : (capCut D hC).Piece k.1) :

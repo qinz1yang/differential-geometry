@@ -76,12 +76,13 @@ theorem passive_eq_solid (k : {k : Fin σ.toTorus.components.count //
     have hcut := SplitTube.coreMap_injOn K hcore hycore he
     have hxy : passivePt D hC q ≠ y := by
       intro hxy
-      have hk := passivePt_mem D hC q
+      have hk : passivePt D hC q ∈ (capTorus D hC).components.piece k.1 :=
+        Subtype.property (show ↥((capTorus D hC).components.piece k.1) from q)
       rw [hxy] at hk
       rcases hy with hy | hy
       · exact k.2.1 (TorusPresentation.eq_of_mem_piece _ hk hy)
       · exact k.2.2 (TorusPresentation.eq_of_mem_piece _ hk hy)
-    exact exists_capSeam_of_cutMap_eq D hC k.2 (passivePt_mem D hC q) hxy hcut
+    exact exists_capSeam_of_cutMap_eq D hC k.2 (Subtype.property (show ↥((capTorus D hC).components.piece k.1) from q)) hxy hcut
 
 theorem solid_boundary_seam (t : Bool) (p : Torus) :
     ∃ c τ, D.solid t ((discPlanarBase.{u} 1).collar 0 (p.1, halfZero), p.2) =
@@ -109,13 +110,16 @@ theorem capMap_overlap : ∀ (i i' : CapPiece σ j b) (q : capPart D hC i) (q' :
       (passive_core D hC k' q').1 he
     by_cases hxy : passivePt D hC q = passivePt D hC q'
     · left
-      have hk : k = k' := Subtype.ext (TorusPresentation.eq_of_mem_piece _
-        (passivePt_mem D hC q) (hxy ▸ passivePt_mem D hC q'))
+      have hk : k = k' := Subtype.ext (by
+        apply TorusPresentation.eq_of_mem_piece (x := passivePt D hC q)
+        · exact Subtype.property (show ↥((capTorus D hC).components.piece k.1) from q)
+        · rw [hxy]
+          exact Subtype.property (show ↥((capTorus D hC).components.piece k'.1) from q'))
       subst hk
       have hq : q = q' := Subtype.ext hxy
       subst hq
       rfl
-    · exact Or.inr (exists_capSeam_of_cutMap_eq D hC k.2 (passivePt_mem D hC q) hxy hcut)
+    · exact Or.inr (exists_capSeam_of_cutMap_eq D hC k.2 (Subtype.property (show ↥((capTorus D hC).components.piece k.1) from q)) hxy hcut)
   | .inl k, .inr t, q, q', he => Or.inr (passive_eq_solid D hC k q t _ he)
   | .inr t, .inl k, q, q', he => by
     right
@@ -187,7 +191,7 @@ def capSystem : MixedClosedSystem.{u} N.Carrier .withBoundary where
   side_bijective := capSide_bijective D hC
   matching := capMatching D hC
   seam := capSeam D hC
-  seam_source := capSeam_source D hC
+  seam_source := fun c => (exists_capSeam D hC c).choose_spec.1
   seam_neg := capSeam_neg D hC
   seam_pos := capSeam_pos D hC
   overlap := capMap_overlap D hC

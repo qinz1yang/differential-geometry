@@ -66,9 +66,6 @@ def capSeam (c : CapSeam σ j) :
     PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) N.Carrier ∞ :=
   (exists_capSeam D hC c).choose
 
-theorem capSeam_source (c : CapSeam σ j) : (capSeam D hC c).source = signedCollarSource :=
-  (exists_capSeam D hC c).choose_spec.1
-
 theorem capSeam_apply (c : CapSeam σ j) (p : Torus × ℝ) :
     capSeam D hC c p = capSeamFun D hC c p :=
   congrFun (exists_capSeam D hC c).choose_spec.2.2 p
