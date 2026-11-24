@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
-public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
@@ -18,7 +17,7 @@ import all Mathlib.Topology.Metrizable.Basic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace
 open Bundle Manifold MeasureTheory Set Filter

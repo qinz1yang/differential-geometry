@@ -34,7 +34,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 open DifferentialGeometry.Geometry.Curvature
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter Topology
 open scoped Manifold Topology ContDiff ENNReal BigOperators

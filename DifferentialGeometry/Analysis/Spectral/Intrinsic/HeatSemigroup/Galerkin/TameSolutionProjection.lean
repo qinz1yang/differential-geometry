@@ -40,7 +40,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal InnerProductSpace

@@ -2,13 +2,12 @@ module
 
 public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupContinuity
 public import DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.Semigroup.Basic
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators

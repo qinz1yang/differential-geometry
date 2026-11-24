@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Trace
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 namespace Analysis

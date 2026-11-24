@@ -21,7 +21,7 @@ import all Mathlib.Tactic.Ring.Common
 
 @[expose] public section
 
-noncomputable section
+section
 
 open DifferentialGeometry.Analysis.Sobolev
 open Bundle Manifold MeasureTheory Set Filter Topology DifferentialGeometry.Tensor0SBundle

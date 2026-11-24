@@ -30,7 +30,7 @@ import all Mathlib.Topology.Algebra.Ring.Real
 @[expose] public section
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
-noncomputable section
+section
 
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff

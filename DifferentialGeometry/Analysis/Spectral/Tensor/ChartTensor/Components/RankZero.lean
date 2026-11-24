@@ -8,7 +8,7 @@ import all DifferentialGeometry.Geometry.TensorField.Defs
 
 open DifferentialGeometry.Geometry.Curvature
 
-noncomputable section
+section
 set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold Set DifferentialGeometry.Tensor0SBundle

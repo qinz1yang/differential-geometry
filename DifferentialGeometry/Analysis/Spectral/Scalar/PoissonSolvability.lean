@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Spectral.Scalar.Enumeration
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal BigOperators lp

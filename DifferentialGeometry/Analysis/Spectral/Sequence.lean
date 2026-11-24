@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Normed.Group.InfiniteSum
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 namespace Analysis

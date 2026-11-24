@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Tensor.Components
 
 open DifferentialGeometry.Geometry.Curvature
 
-noncomputable section
+section
 
 open Bundle Manifold Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff BigOperators
