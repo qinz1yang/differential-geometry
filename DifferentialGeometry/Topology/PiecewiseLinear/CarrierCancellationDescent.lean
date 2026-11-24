@@ -53,7 +53,6 @@ theorem IsPLHomeomorphInto.exists_single_carrier_trace_of_annular_disks
       EqOn ψ id Kᶜ ∧ IsPLOn 3 3 ψ (interior (u '' P)) ∧
       Disjoint K (Aa₀ ∪ Aa₁) ∧ Disjoint K (Ba₀ ∪ Ba₁) ∧
       Disjoint K (closure (Bb \ Ba)) ∧ Disjoint K (J k) ∧ Ab ∩ ψ '' Bb = J k := by
-  classical
   by_cases hall : ∀ j, j = k
   · refine ⟨∅, Homeomorph.refl M, isCompact_empty, empty_subset _, ?_,
       hu.isPLOn_id_interior_image, by simp, by simp, by simp, by simp, ?_⟩
