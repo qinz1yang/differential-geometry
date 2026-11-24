@@ -197,14 +197,6 @@ theorem cubicBarrier_hasDerivWithinAt
     exact hquot.hasDerivWithinAt
   exact hfinal
 
-theorem cubicBarrier_continuousOn
-    {c0 Q0 T : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
-    (hT : T ≤ cubicDoublingTime c0 Q0) :
-    ContinuousOn (cubicBarrier c0 Q0) (Set.Icc 0 T) := by
-  intro t ht
-  exact (cubicBarrier_hasDerivWithinAt (Set.Icc 0 T) hc0 hQ0
-    (le_trans ht.2 hT)).continuousWithinAt
-
 theorem cubicBarrier_le_four_mul_sq
     {c0 Q0 t : Real} (hc0 : 0 < c0) (hQ0 : 0 < Q0)
     (ht : t ≤ cubicDoublingTime c0 Q0) :
@@ -239,8 +231,10 @@ theorem heat_subsolution_le_of_cubic_reaction
   classical
   have hu_cont : ContinuousOn (fun p : Real × M => u p.1 p.2)
       (spacetimeSlab (M := M) T) := hsub.jointCont
-  have hc_cont : ContinuousOn (cubicBarrier c0 Q0) (Set.Icc 0 T) :=
-    cubicBarrier_continuousOn hc0 hQ0 hTspan
+  have hc_cont : ContinuousOn (cubicBarrier c0 Q0) (Set.Icc 0 T) := by
+    intro t ht
+    exact (cubicBarrier_hasDerivWithinAt (Set.Icc 0 T) hc0 hQ0
+      (le_trans ht.2 hTspan)).continuousWithinAt
   have hvs : IsCompact
       (scalarWeakMaximumPrincipleValueSet (M := M) T u (cubicBarrier c0 Q0)) :=
     scalarWeakMaximumPrincipleValueSet_isCompact (M := M) T u
