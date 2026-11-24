@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Filter Set
 open scoped Manifold Topology ContDiff

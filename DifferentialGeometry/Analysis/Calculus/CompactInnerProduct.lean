@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.FunctionalAnalysis.BilinearCoercivit
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 

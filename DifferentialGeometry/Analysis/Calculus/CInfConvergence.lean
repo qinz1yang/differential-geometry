@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Calculus
 

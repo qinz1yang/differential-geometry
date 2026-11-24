@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Complex
 

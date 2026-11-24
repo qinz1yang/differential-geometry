@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Bilinear
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Calculus
 

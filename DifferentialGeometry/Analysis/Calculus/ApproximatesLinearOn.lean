@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 @[expose] public section
 
-noncomputable section
+section
 
 theorem ApproximatesLinearOn.fderiv_sub_le
     {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]

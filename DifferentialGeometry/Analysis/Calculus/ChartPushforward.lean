@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureCom
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set Filter Topology Bundle Manifold
 open DifferentialGeometry.Analysis.Sobolev.Chart

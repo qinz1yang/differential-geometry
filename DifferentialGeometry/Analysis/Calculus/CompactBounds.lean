@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.ODE.Comparison
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

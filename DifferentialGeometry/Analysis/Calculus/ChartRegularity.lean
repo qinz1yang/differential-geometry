@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 

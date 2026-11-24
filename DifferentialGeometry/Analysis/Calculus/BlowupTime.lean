@@ -7,7 +7,7 @@ public import Mathlib.Topology.Algebra.Ring.Real
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology

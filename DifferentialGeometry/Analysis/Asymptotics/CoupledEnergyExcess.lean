@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.PowerDecay
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 

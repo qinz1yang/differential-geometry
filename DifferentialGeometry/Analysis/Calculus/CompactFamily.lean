@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Metric
 open scoped Topology
 namespace DifferentialGeometry.Analysis

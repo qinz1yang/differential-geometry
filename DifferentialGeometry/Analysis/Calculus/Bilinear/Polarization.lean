@@ -5,7 +5,7 @@ public import Mathlib.Topology.ContinuousOn
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

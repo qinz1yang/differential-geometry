@@ -10,7 +10,7 @@ open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
-noncomputable section
+section
 open Set Filter Topology
 
 namespace DifferentialGeometry.Analysis.Asymptotics

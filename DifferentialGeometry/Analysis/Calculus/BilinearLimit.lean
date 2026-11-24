@@ -8,7 +8,7 @@ public import Mathlib.Topology.Algebra.Ring.Real
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter
 open scoped Topology

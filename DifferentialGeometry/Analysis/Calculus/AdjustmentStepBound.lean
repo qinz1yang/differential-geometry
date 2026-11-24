@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepPointwise
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Function Filter
 
