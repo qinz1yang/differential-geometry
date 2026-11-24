@@ -45,53 +45,6 @@ lemma deTurckChartLocal_def (g g' : SmoothRiemannianMetric I M) (α : M) (x : M)
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) := rfl
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] [BoundarylessManifold I M] in
-private lemma clm_bilinear_expand_two_sums_vector
-    {x : M}
-    (B : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
-    {n : ℕ} (a b : Fin n → ℝ) (u w : Fin n → TangentSpace I x) :
-    B (∑ p : Fin n, a p • u p) (∑ q : Fin n, b q • w q) =
-      ∑ p : Fin n, ∑ q : Fin n, (a p * b q) • B (u p) (w q) := by
-  classical
-  have houter : B (∑ p : Fin n, a p • u p) = ∑ p : Fin n, a p • B (u p) := by
-    rw [map_sum]
-    refine Finset.sum_congr rfl ?_
-    intro p _
-    rw [map_smul]
-  rw [houter, sum_apply]
-  refine Finset.sum_congr rfl ?_
-  intro p _
-  rw [smul_apply]
-  rw [map_sum, Finset.smul_sum]
-  refine Finset.sum_congr rfl ?_
-  intro q _
-  rw [map_smul, smul_smul]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
-    [BoundarylessManifold I M] in
-private lemma clm_bilinear_expand_two_sums_scalar
-    (g : SmoothRiemannianMetric I M) (x : M)
-    {n : ℕ} (a b : Fin n → ℝ) (u w : Fin n → TangentSpace I x) :
-    g.inner x (∑ p : Fin n, a p • u p) (∑ q : Fin n, b q • w q) =
-      ∑ p : Fin n, ∑ q : Fin n, (a p * b q) * g.inner x (u p) (w q) := by
-  classical
-  have houter : g.inner x (∑ p : Fin n, a p • u p) =
-      ∑ p : Fin n, a p • g.inner x (u p) := by
-    rw [map_sum]
-    refine Finset.sum_congr rfl ?_
-    intro p _
-    rw [map_smul]
-  rw [houter, sum_apply]
-  refine Finset.sum_congr rfl ?_
-  intro p _
-  rw [smul_apply, smul_eq_mul]
-  rw [map_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl ?_
-  intro q _
-  rw [map_smul, smul_eq_mul]
-  ring
-
 private def deTurckCobMatrix (α : M) (x : M) :
     Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ :=
   Matrix.of fun i k =>
@@ -172,10 +125,29 @@ private lemma chartGramMatrix_eq_cob_conj (g : SmoothRiemannianMetric I M)
             (P i k * P j l) *
               g.inner x (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
                 (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l) := by
+    have hscalar : ∀ {n : ℕ} (a b : Fin n → ℝ) (u w : Fin n → TangentSpace I x),
+        g.inner x (∑ p : Fin n, a p • u p) (∑ q : Fin n, b q • w q) =
+          ∑ p : Fin n, ∑ q : Fin n, (a p * b q) * g.inner x (u p) (w q) := by
+      intro n a b u w
+      classical
+      have houter : g.inner x (∑ p : Fin n, a p • u p) =
+          ∑ p : Fin n, a p • g.inner x (u p) := by
+        rw [map_sum]
+        refine Finset.sum_congr rfl ?_
+        intro p _
+        rw [map_smul]
+      rw [houter, sum_apply]
+      refine Finset.sum_congr rfl ?_
+      intro p _
+      rw [smul_apply, smul_eq_mul]
+      rw [map_sum, Finset.mul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro q _
+      rw [map_smul, smul_eq_mul]
+      ring
     rw [chartBasisVecFiber_eq_sum_model (I := I) α x i,
         chartBasisVecFiber_eq_sum_model (I := I) α x j]
-    exact clm_bilinear_expand_two_sums_scalar (n := Module.finrank ℝ E) g x
-      (fun k => P i k) (fun l => P j l)
+    exact hscalar (fun k => P i k) (fun l => P j l)
       (fun k => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x k)
       (fun l => DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x l)
   rw [hbilinear]
@@ -221,10 +193,28 @@ private lemma deTurckChartLocal_eq_modelTrace (g g' : SmoothRiemannianMetric I M
       A (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j x)
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k x) =
         ∑ p : Fin n, ∑ q : Fin n, (P j p * P k q) • A (e p) (e q) := by
+    have hvector : ∀ {m : ℕ} (B : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x)
+        (a b : Fin m → ℝ) (u w : Fin m → TangentSpace I x),
+        B (∑ p : Fin m, a p • u p) (∑ q : Fin m, b q • w q) =
+          ∑ p : Fin m, ∑ q : Fin m, (a p * b q) • B (u p) (w q) := by
+      intro m B a b u w
+      classical
+      have houter : B (∑ p : Fin m, a p • u p) = ∑ p : Fin m, a p • B (u p) := by
+        rw [map_sum]
+        refine Finset.sum_congr rfl ?_
+        intro p _
+        rw [map_smul]
+      rw [houter, sum_apply]
+      refine Finset.sum_congr rfl ?_
+      intro p _
+      rw [smul_apply]
+      rw [map_sum, Finset.smul_sum]
+      refine Finset.sum_congr rfl ?_
+      intro q _
+      rw [map_smul, smul_smul]
     intro j k
     rw [hframe j, hframe k]
-    exact clm_bilinear_expand_two_sums_vector A
-      (fun p => P j p) (fun q => P k q) e e
+    exact hvector A (fun p => P j p) (fun q => P k q) e e
   have hcoeff : ∀ j k : Fin n,
       chartInvGramMatrix (I := I) g α x j k = Gα⁻¹ j k := fun _ _ => rfl
   calc
