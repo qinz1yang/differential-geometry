@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Collapse.StaticRegisterProvenance
 public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 public import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
 public import DifferentialGeometry.Geometry.Fibration.StageMeanShared
-import all Mathlib.Geometry.Manifold.Submersion
 
 @[expose] public section
 
@@ -12,9 +11,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric Filter
+open Metric Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.MetricGeometry DifferentialGeometry.Analysis
+open DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.Geometry.Collapse
 
