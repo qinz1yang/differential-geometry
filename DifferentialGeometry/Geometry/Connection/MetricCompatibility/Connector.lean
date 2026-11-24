@@ -24,22 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H' : Type*} [TopologicalSpace H'] {IP : ModelWithCorners ℝ E' H'}
   {P : Type*} [TopologicalSpace P] [ChartedSpace H' P]
 
-omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle I 1 F V] in
-private theorem mdifferentiableWithinAt_fiber_coord
-    (e : Trivialization F (π F V)) [MemTrivializationAtlas e]
-    {b : P → M} {Z : ∀ p, V (b p)} {s : Set P} {p : P} (he : b p ∈ e.baseSet)
-    (hZ : MDifferentiableWithinAt IP (I.prod 𝓘(ℝ, F))
-      (fun q => (⟨b q, Z q⟩ : TotalSpace F V)) s p) :
-    MDifferentiableWithinAt IP 𝓘(ℝ, F)
-      (fun q => e.continuousLinearMapAt ℝ (b q) (Z q)) s p := by
-  have h := (e.mdifferentiableWithinAt_totalSpace_iff I
-    (fun q => (⟨b q, Z q⟩ : TotalSpace F V)) (e.mem_source.mpr he)).mp hZ
-  apply h.2.congr_of_eventuallyEq
-  · filter_upwards [h.1.continuousWithinAt.preimage_mem_nhdsWithin
-      (e.open_baseSet.mem_nhds he)] with q hq
-    exact e.continuousLinearMapAt_apply_of_mem ℝ hq (Z q)
-  · exact e.continuousLinearMapAt_apply_of_mem ℝ he (Z p)
-
 theorem IsMetricCompatible.mvfderivWithin_inner
     {cov : CovariantDerivative I F V} (hcov : cov.IsMetricCompatible)
     {b : P → M} {Z W : ∀ p, V (b p)} {s : Set P} {p : P}
@@ -82,10 +66,24 @@ theorem IsMetricCompatible.mvfderivWithin_inner
     hB.mdifferentiableAt (by simp)
   have hBb : MDifferentiableWithinAt IP 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)
       (fun q => B (b q)) s p := hBdiff.comp_mdifferentiableWithinAt p hb
-  have hz : MDifferentiableWithinAt IP 𝓘(ℝ, F) z s p :=
-    mdifferentiableWithinAt_fiber_coord e he hZ
-  have hw : MDifferentiableWithinAt IP 𝓘(ℝ, F) w s p :=
-    mdifferentiableWithinAt_fiber_coord e he hW
+  have hz : MDifferentiableWithinAt IP 𝓘(ℝ, F)
+      (fun q => e.continuousLinearMapAt ℝ (b q) (Z q)) s p := by
+    have h := (e.mdifferentiableWithinAt_totalSpace_iff I
+      (fun q => (⟨b q, Z q⟩ : TotalSpace F V)) (e.mem_source.mpr he)).mp hZ
+    apply h.2.congr_of_eventuallyEq
+    · filter_upwards [h.1.continuousWithinAt.preimage_mem_nhdsWithin
+        (e.open_baseSet.mem_nhds he)] with q hq
+      exact e.continuousLinearMapAt_apply_of_mem ℝ hq (Z q)
+    · exact e.continuousLinearMapAt_apply_of_mem ℝ he (Z p)
+  have hw : MDifferentiableWithinAt IP 𝓘(ℝ, F)
+      (fun q => e.continuousLinearMapAt ℝ (b q) (W q)) s p := by
+    have h := (e.mdifferentiableWithinAt_totalSpace_iff I
+      (fun q => (⟨b q, W q⟩ : TotalSpace F V)) (e.mem_source.mpr he)).mp hW
+    apply h.2.congr_of_eventuallyEq
+    · filter_upwards [h.1.continuousWithinAt.preimage_mem_nhdsWithin
+        (e.open_baseSet.mem_nhds he)] with q hq
+      exact e.continuousLinearMapAt_apply_of_mem ℝ hq (W q)
+    · exact e.continuousLinearMapAt_apply_of_mem ℝ he (W p)
   have heq : (fun q => inner ℝ (Z q) (W q)) =ᶠ[𝓝[s] p]
       (fun q => B (b q) (z q) (w q)) := by
     filter_upwards [hb.continuousWithinAt.preimage_mem_nhdsWithin
