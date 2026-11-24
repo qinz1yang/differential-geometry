@@ -138,19 +138,6 @@ noncomputable def extendSection (U : Opens M) (σ : Π x : U, V x) : Π x : M, V
   classical
   exact fun y => if hy : y ∈ U then σ ⟨y, hy⟩ else 0
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [∀ (x : M), Module ℝ (V x)]
-  [∀ (x : M), IsTopologicalAddGroup (V x)] [∀ (x : M), ContinuousSMul ℝ (V x)]
-  [VectorBundle ℝ F V] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] in
-private theorem mdifferentiableAt_extendSection
-    (U : Opens M) (σ : Π x : U, V x) (x : U)
-    (hσ : MDiffAt (fun y : U => (⟨y, σ y⟩ : TotalSpace F V)) x) :
-    MDiffAt (fun y : M => (⟨y, extendSection U σ y⟩ : TotalSpace F V)) (x : M) := by
-  rw [← mdifferentiableAt_subtype_iff (U := U)
-    (f := fun y : M => (⟨y, extendSection U σ y⟩ : TotalSpace F V)) (x := x)]
-  apply hσ.congr_of_eventuallyEq
-  filter_upwards with y
-  simp [extendSection]
-
 noncomputable def _root_.CovariantDerivative.restrictOpen
     (cov : CovariantDerivative I F V) (U : Opens M)
     (σ : Π x : U, V x) (x : U) : TangentSpace I x →L[ℝ] V x :=
@@ -168,7 +155,11 @@ theorem _root_.CovariantDerivative.restrictOpen_apply
     (mdifferentiableAt_subtype_iff (U := U)
       (f := fun y : M => (⟨y, σ y⟩ : TotalSpace F V)) (x := x)).mpr hσ
   apply cov.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
-  · exact mdifferentiableAt_extendSection U (fun y : U => σ y) x hσU
+  · rw [← mdifferentiableAt_subtype_iff (U := U)
+      (f := fun y : M => (⟨y, extendSection U (fun z : U => σ z) y⟩ : TotalSpace F V)) (x := x)]
+    apply hσU.congr_of_eventuallyEq
+    filter_upwards with y
+    simp [extendSection]
   · exact hσ
   · exact Filter.univ_mem
   · filter_upwards [U.isOpen.mem_nhds x.2] with y hy
