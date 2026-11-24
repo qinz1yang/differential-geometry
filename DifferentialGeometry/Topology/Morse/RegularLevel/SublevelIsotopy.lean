@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
-public import DifferentialGeometry.Analysis.Calculus.Derivative.BandBarrier
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
 public import DifferentialGeometry.Analysis.ODE.Flow.InvariantInterval
 public import Mathlib.Geometry.Manifold.Instances.Icc
 public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport

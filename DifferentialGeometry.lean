@@ -226,7 +226,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineCurveFamil
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineLineSecond
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AntitoneOffFinite
-public import DifferentialGeometry.Analysis.Calculus.Derivative.BandBarrier
 public import DifferentialGeometry.Analysis.Calculus.Derivative.BilinearForm
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
@@ -417,7 +416,6 @@ public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.ParametricFTC
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegralMonotonicity
 public import DifferentialGeometry.Analysis.Calculus.IntervalPartition
-public import DifferentialGeometry.Analysis.Calculus.InvSqrtBarrier
 public import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
 public import DifferentialGeometry.Analysis.Calculus.Inverse.BoundaryLocalInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection

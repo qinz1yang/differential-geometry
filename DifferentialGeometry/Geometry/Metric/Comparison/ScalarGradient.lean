@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Analysis.Calculus.Deriv.Inv
 public import DifferentialGeometry.Geometry.Metric.Comparison.ScalarBarrier
-public import DifferentialGeometry.Analysis.Calculus.InvSqrtBarrier
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
 
 @[expose] public section
 
