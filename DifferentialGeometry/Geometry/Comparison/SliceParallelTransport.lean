@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.ODE.Gronwall
 public import DifferentialGeometry.Geometry.Comparison.ConvexTangentSpace
+public import DifferentialGeometry.Geometry.Comparison.Soul.SliceTangent
 public import DifferentialGeometry.Geometry.Comparison.Nonnegative.RauchParallel
 public import Mathlib.Algebra.Module.ZLattice.Summable
 public import DifferentialGeometry.Analysis.ODE.Gronwall.ZeroUniqueness
@@ -936,28 +937,6 @@ private theorem forall_mem_sliceTangent_of_hasFamilies
   have hmem : (⟨t, ht⟩ : ↥(Icc a b)) ∈ T := by rw [huniv]; exact Set.mem_univ _
   exact hmem
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
-  [T2Space (TangentBundle I M)] in
-private theorem mfderiv_symm_apply_mfderiv
-    {c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞} {x : M} (hxc : x ∈ c.source)
-    (v : TangentSpace I x) :
-    mfderiv 𝓘(ℝ, E) I c.symm (c x) (mfderiv I 𝓘(ℝ, E) c x v) = v := by
-  have hcdiff : MDifferentiableAt I 𝓘(ℝ, E) c x := c.mdifferentiableAt (by simp) hxc
-  have hcx : c x ∈ c.target := c.toPartialEquiv.map_source hxc
-  have hsymm : MDifferentiableAt 𝓘(ℝ, E) I c.symm (c x) :=
-    c.symm.mdifferentiableAt (by simp) hcx
-  have hcomp : mfderiv I I (fun y : M => c.symm (c y)) x =
-      (mfderiv 𝓘(ℝ, E) I c.symm (c x)).comp (mfderiv I 𝓘(ℝ, E) c x) :=
-    mfderiv_comp x hsymm hcdiff
-  have heq : (fun y : M => c.symm (c y)) =ᶠ[𝓝 x] id := by
-    filter_upwards [c.open_source.mem_nhds hxc] with y hy
-    exact c.toPartialEquiv.left_inv hy
-  rw [heq.mfderiv_eq, mfderiv_id] at hcomp
-  exact congrArg (fun L : TangentSpace I x →L[ℝ] TangentSpace I x => L v) hcomp.symm
-
 omit [T2Space (TangentBundle I M)] in
 theorem hasSliceDefiningFamilies_of_totallyConvex
     {g : SmoothRiemannianMetric I M} (hEnorm : IsMetricNorm (I := I) g)
@@ -1066,8 +1045,8 @@ theorem hasSliceDefiningFamilies_of_totallyConvex
       have hinj : Function.Injective
           ((mfderiv I 𝓘(ℝ, E) c z).toLinearMap : TangentSpace I z →ₗ[ℝ] E) := by
         intro v w hvw
-        have h1 := mfderiv_symm_apply_mfderiv (c := c) (hWc z hz) v
-        have h2 := mfderiv_symm_apply_mfderiv (c := c) (hWc z hz) w
+        have h1 := DifferentialGeometry.Geometry.mfderiv_symm_apply_mfderiv (c := c) (hWc z hz) v
+        have h2 := DifferentialGeometry.Geometry.mfderiv_symm_apply_mfderiv (c := c) (hWc z hz) w
         rw [← h1, ← h2]
         exact congrArg _ hvw
       have hfin : Module.finrank ℝ (TangentSpace I z) = Module.finrank ℝ E := rfl

@@ -59,7 +59,7 @@ theorem sliceTangent_mono {S T : Set M} (h : S ⊆ T) (x : M) :
   rintro v ⟨f, h0, hS, hf, hv⟩
   exact ⟨f, h0, hS.mono fun t ht => h ht, hf, hv⟩
 
-private theorem mfderiv_symm_apply_mfderiv
+theorem mfderiv_symm_apply_mfderiv
     {c : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞} {x : M} (hxc : x ∈ c.source)
     (v : TangentSpace I x) :
     mfderiv 𝓘(ℝ, E) I c.symm (c x) (mfderiv I 𝓘(ℝ, E) c x v) = v := by
