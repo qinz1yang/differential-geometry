@@ -270,7 +270,7 @@ theorem tendsto_dist_mul_div_of_ray (hcomp : fourPointComparison 0 (univ : Set Y
           Real.sqrt_sq (NNReal.coe_nonneg a)]
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop 0] with t ht using (key t ht).symm
-  · set m := min a b with hmdef
+  · set m := min a b
     have hscale : Tendsto (fun t : ℝ≥0 => m * t) atTop atTop := tendsto_id.const_mul_atTop hm
     have hlim : Tendsto (fun t : ℝ≥0 => dist (γ (m * t)) (σ (m * t)) / ((m * t : ℝ≥0) : ℝ))
         atTop (𝓝 (rayChordLimit γ σ)) :=

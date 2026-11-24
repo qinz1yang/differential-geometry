@@ -100,7 +100,7 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
     IsCoercive.continuousDualEquivOfFiniteDimensional
   have hmem : ∀ q : TangentBundle I M × ℝ, q ∈ g.geodesicFlowDomain := fun q => by
     rw [hdom]; exact mem_univ q
-  set Φ : ℝ × ℝ → TangentBundle I M := fun p => g.geodesicFlow (c p.1) p.2 with hΦ
+  set Φ : ℝ × ℝ → TangentBundle I M := fun p => g.geodesicFlow (c p.1) p.2
   have hΦc : ∀ t : ℝ, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent r Φ (0, t) := by
     intro t
     have h1 : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I.tangent r (fun p : ℝ × ℝ => c p.1) (0, t) :=
@@ -111,7 +111,7 @@ theorem hasDerivAt_gauss_pairing_curve (hr : 2 ≤ r) {c : ℝ → TangentBundle
       h1.prodMk (contDiff_snd.contMDiff.contMDiffAt)
     exact ((g.contMDiffOn_geodesicFlow hr1).contMDiffAt
       ((g.isOpen_geodesicFlowDomain hr1).mem_nhds (hmem _))).comp ((0 : ℝ), t) hin
-  set q₀ := Φ (0, t₀) with hq₀
+  set q₀ := Φ (0, t₀)
   set Z : ℝ × ℝ → E × E := fun p => extChartAt I.tangent q₀ (Φ p) with hZdef
   have hprojc : ContinuousAt (fun p => (Φ p).proj) ((0 : ℝ), t₀) :=
     (FiberBundle.continuous_proj E (TangentSpace I : M → Type _)).continuousAt.comp
@@ -179,7 +179,7 @@ theorem inner_transverseShift_gauss (hr : 2 ≤ r) (hdom : g.geodesicFlowDomain 
   have hr1 : 1 ≤ r := le_trans (by norm_num) hr
   have hmem : ∀ q : TangentBundle I M × ℝ, q ∈ g.geodesicFlowDomain := fun q => by
     rw [hdom]; exact mem_univ q
-  set V : ℝ → TangentBundle I M := fun t => ⟨(g.geodesicFlow p t).proj, ξ t⟩ with hVdef
+  set V : ℝ → TangentBundle I M := fun t => ⟨(g.geodesicFlow p t).proj, ξ t⟩
   set c : ℝ → TangentBundle I M := fun s => V (t₀ + s) with hcdef
   have hc : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent r c 0 := by
     have htr : ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) r (fun s : ℝ => t₀ + s) 0 :=
