@@ -42,8 +42,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert in
 private theorem cometricCastG0_sup_and_jetL2_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)

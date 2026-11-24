@@ -52,8 +52,6 @@ lemma quarter_mul_le_ten_mul_of_le_ten_mul {S R2 : ℝ} (hS : S ≤ 10 * R2) (hS
     (1 / 2 : ℝ) ^ 2 * S ≤ 10 * R2 := by
   nlinarith [hS, hS0]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
