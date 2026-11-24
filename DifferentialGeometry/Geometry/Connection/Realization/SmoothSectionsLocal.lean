@@ -22,22 +22,6 @@ variable
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-theorem contMDiffOn_dual_apply
-    (α : Cₛ^∞⟮I; E →L[ℝ] ℝ, (_root_.Bundle.dual ℝ (TangentSpace I : M → Type _))⟯)
-    {V : (y : M) → TangentSpace I y} {u : Set M}
-    (hV : ContMDiffOn I (I.prod 𝓘(ℝ, E)) ∞
-      (fun y => TotalSpace.mk' E (E := TangentSpace I) y (V y)) u) :
-    ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun y => α y (V y)) u := by
-  have hα : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
-      (fun y => TotalSpace.mk' (E →L[ℝ] ℝ)
-        (E := fun x : M => (TangentSpace I x →L[ℝ] (_root_.Bundle.Trivial M ℝ) x))
-        y (α y)) u := α.contMDiff.contMDiffOn
-  have hap : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
-      (fun y => TotalSpace.mk' ℝ (E := _root_.Bundle.Trivial M ℝ) y (α y (V y))) u :=
-    ContMDiffOn.clm_bundle_apply (b := id) hα hV
-  intro y hy
-  exact (contMDiffWithinAt_section (F := ℝ) (E := _root_.Bundle.Trivial M ℝ)).mp (hap y hy)
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 theorem contMDiffAt_mvfderiv_apply
@@ -68,8 +52,16 @@ theorem contMDiffAt_mvfderiv_apply
     ⟨fun y => mvfderiv (I := I) ftil y,
       contMDiff_mvfderiv_section (I := I) (M := M) ⟨ftil, hftil⟩⟩
   have hpair : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
-      (fun y => mvfderiv (I := I) ftil y (V y)) u :=
-    contMDiffOn_dual_apply (I := I) dα hV
+      (fun y => mvfderiv (I := I) ftil y (V y)) u := by
+    have hα : ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) ∞
+        (fun y => TotalSpace.mk' (E →L[ℝ] ℝ)
+          (E := fun x : M => (TangentSpace I x →L[ℝ] (_root_.Bundle.Trivial M ℝ) x))
+          y (dα y)) u := dα.contMDiff.contMDiffOn
+    have hap : ContMDiffOn I (I.prod 𝓘(ℝ, ℝ)) ∞
+        (fun y => TotalSpace.mk' ℝ (E := _root_.Bundle.Trivial M ℝ) y (dα y (V y))) u :=
+      ContMDiffOn.clm_bundle_apply (b := id) hα hV
+    intro y hy
+    exact (contMDiffWithinAt_section (F := ℝ) (E := _root_.Bundle.Trivial M ℝ)).mp (hap y hy)
   have hAt : ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun y => mvfderiv (I := I) ftil y (V y)) x :=
     hpair.contMDiffAt (hu.mem_nhds hx)
