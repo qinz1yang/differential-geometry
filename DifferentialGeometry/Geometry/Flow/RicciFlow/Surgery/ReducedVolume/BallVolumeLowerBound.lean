@@ -11,7 +11,6 @@ noncomputable section
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.RicciFlow.Surgery.Topology
-open scoped Manifold ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Perelman.ReducedVolume
 
