@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Topology.Manifold.SphereDegreeReflection
 public import DifferentialGeometry.Topology.ThreeManifold.CapCollarMatching
 public import DifferentialGeometry.Topology.ThreeManifold.RadialTube

@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensGluing
-public import DifferentialGeometry.Topology.ThreeManifold.LensCover
 
 @[expose] public section
 

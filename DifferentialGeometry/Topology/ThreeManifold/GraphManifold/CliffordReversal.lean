@@ -1,11 +1,8 @@
 module
 
-public import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 public import DifferentialGeometry.Analysis.LinearAlgebra.Orientation
 public import DifferentialGeometry.Topology.Manifold.TorusCollar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordGluing
-public import Mathlib.Geometry.Manifold.MFDeriv.Basic
-public import DifferentialGeometry.Analysis.Calculus.Manifold.MFDeriv
 public import Mathlib.RingTheory.TotallySplit
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

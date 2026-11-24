@@ -2,8 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSeam
 public import Mathlib.Data.Int.Star
-public import Mathlib.Geometry.Manifold.MFDeriv.Basic
-public import DifferentialGeometry.Analysis.Complex.Circle
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
 import all Mathlib.Algebra.Group.Semigroup
