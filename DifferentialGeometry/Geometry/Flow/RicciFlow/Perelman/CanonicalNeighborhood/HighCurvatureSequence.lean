@@ -126,15 +126,6 @@ noncomputable def highCurvatureFlowSequence {T : ℝ} (hT : 0 < T)
         (highCurvatureInterval_carrier_subset hT S x t htpos hpos htmem i)
         (highCurvatureInterval_regular_subset hT S x t htpos hpos htmem i) }
 
-@[simp] theorem highCurvatureFlowSequence_interval {T : ℝ} (hT : 0 < T)
-    (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
-    (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
-    (htmem : ∀ i, t i ∈ Set.Ico (0 : ℝ) T) (htpos : ∀ i, 0 < t i)
-    (hpos : ∀ i, 0 < S.scalar (t i) (x i)) (i : ℕ) :
-    (highCurvatureFlowSequence hT S hS x t htmem htpos hpos).interval i =
-      highCurvatureInterval hT S x t htpos hpos i :=
-  rfl
-
 @[simp] theorem highCurvatureFlowSequence_basepoint {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := M) (RealTimeInterval.closedOpen 0 T hT))
     (hS : IsSolutionOn S) (x : ℕ → M) (t : ℕ → ℝ)
