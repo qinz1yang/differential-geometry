@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedBackwardTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureDichotomyNormalized
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformLocalCurvatureDerivativeBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRecords
 
 @[expose] public section
