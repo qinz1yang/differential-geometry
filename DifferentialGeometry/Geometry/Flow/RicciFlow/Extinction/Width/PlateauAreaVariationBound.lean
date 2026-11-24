@@ -107,15 +107,6 @@ theorem SmoothDisk.integral_boundaryCurvatureDensity_sub_boundaryFlux_le_areaErr
     (fun x hx => SmoothDisk.boundaryCurvatureDensity_sub_boundaryFluxDensity_le
       u g gamma sigma htrace hU V x (hconf x hx))
 
-private theorem not_variation_le_of_curvatureFlux_of_reversed_flux :
-    ¬ (∀ B C D F Err S A Mv : ℝ, Mv = -2 * B - C → 2 * Real.pi ≤ B + D →
-      F - D ≤ Err → S * A ≤ C →
-      (1 / 2 : ℝ) * Mv - F ≤ -2 * Real.pi - S * A / 2 + Err) := by
-  intro h
-  have hc := h (-1) 1 (2 * Real.pi + 1) 0 0 1 1 1 (by norm_num)
-    (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]) (by norm_num)
-  linarith [Real.pi_pos]
-
 theorem SmoothDisk.transportedAreaVariation_le
     (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
@@ -148,12 +139,5 @@ theorem SmoothDisk.transportedAreaVariation_le
         ∫ x in (0 : ℝ)..1, u.boundaryCurvatureDensity g gamma sigma htrace x := by
     linarith
   exact DifferentialGeometry.Analysis.variation_le_of_curvatureFlux hMv hcurv hflux' hscal
-
-private theorem exists_variation_le_of_curvatureFlux_tight :
-    ∃ B C D F Err S A Mv : ℝ, Mv = -2 * B - C ∧ 2 * Real.pi ≤ B + D ∧
-      -Err ≤ F - D ∧ S * A ≤ C ∧
-      (1 / 2 : ℝ) * Mv - F = -2 * Real.pi - S * A / 2 + Err :=
-  ⟨0, 0, 2 * Real.pi, 2 * Real.pi, 0, 0, 1, 0, by norm_num, by linarith [Real.pi_pos],
-    by linarith [Real.pi_pos], by norm_num, by ring⟩
 
 end DifferentialGeometry.RicciFlow.Extinction.Width
