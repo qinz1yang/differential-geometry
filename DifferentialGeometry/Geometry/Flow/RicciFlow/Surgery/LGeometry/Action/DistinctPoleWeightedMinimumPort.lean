@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
+public import DifferentialGeometry.Topology.Order.Semicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AbsoluteContinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.CostSemicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HamiltonIveyPinching
@@ -170,12 +171,18 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
   have hsubPos : ∀ y : K, 0 < weight y := fun y =>
     DifferentialGeometry.Analysis.SingularBarrier.pos (hargInside y (hinsideK y y.property))
   have hsubLsc : LowerSemicontinuous (fun y : K => W y) := by
-    have hh := lowerSemicontinuous_positive_affine_map (fun y : K => C y)
-      (hcostLSC.comp continuous_subtype_val) (fun y : K => weight y) hsubWeight hsubPos v r hv
+    have hh := DifferentialGeometry.Topology.lowerSemicontinuous_positive_affine_map
+      (fun y : K => C y) (hcostLSC.comp continuous_subtype_val)
+      (fun y : K => weight y * (2 * v)) (fun y : K => weight y * (2 * r * v))
+      (hsubWeight.mul continuous_const) (hsubWeight.mul continuous_const)
+      (fun y => mul_pos (hsubPos y) (by positivity))
     convert hh using 1
     funext y
     dsimp only [W, physicalWeightedCost, C, weight, arg, dist, shift, g]
     rw [ite_eq_left (hinsideK y y.property)]
+    congr 1
+    funext L
+    ring
   have hWon : LowerSemicontinuousOn W K :=
     lowerSemicontinuous_restrict_iff.mp hsubLsc
   obtain ⟨q, hqK, hminK⟩ := LowerSemicontinuousOn.exists_isMinOn ⟨O, hOK⟩ hKcompact hWon

@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Metric.Distance.Defs
+public import DifferentialGeometry.Geometry.Metric.Distance.Finiteness
+public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import Mathlib.Geometry.Manifold.Riemannian.PathELength
 public import Mathlib.Topology.Connected.PathConnected
 public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
@@ -250,6 +252,20 @@ theorem subset_ball_of_scaled_tip_distance_bounds
       apply (ENNReal.ofReal_lt_ofReal_iff (mul_pos (by positivity) (Real.sqrt_pos.mpr hC))).mpr
       have hsqrt : Real.sqrt (S / q) < Real.sqrt C := Real.sqrt_lt_sqrt hc.le hscale
       nlinarith
+
+section MetricDistance
+
+variable {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
+  [IsManifold Topology.Manifold.ThreeSpaceModel ∞ X]
+
+theorem metricDistance_ge_of_not_mem_riemannianBallOf [PreconnectedSpace X]
+    (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel X) {x y : X} {r : ℝ}
+    (h : y ∉ riemannianBallOf (I := Topology.Manifold.ThreeSpaceModel) g x r) :
+    r ≤ metricDistance g x y :=
+  (ENNReal.ofReal_le_iff_le_toReal (riemannianEDistOf_ne_top (I := Topology.Manifold.ThreeSpaceModel) g x y)).mp
+    (not_lt.mp h)
+
+end MetricDistance
 
 end Geometry.Metric
 

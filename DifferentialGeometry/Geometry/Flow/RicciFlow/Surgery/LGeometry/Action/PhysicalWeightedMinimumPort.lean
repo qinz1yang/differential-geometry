@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Semicontinuity.Basic
 public import Mathlib.Topology.Order.WithTop
+public import DifferentialGeometry.Topology.Order.Semicontinuity
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPoleAction
@@ -29,39 +30,6 @@ noncomputable def physicalWeightedCost
     WithTop.map (fun L : ℝ => DifferentialGeometry.Analysis.SingularBarrier.value arg *
       (2 * v * L + 2 * r * v)) (H.regularizedCost first last hle T B 0 v p q)
   else ⊤
-
-theorem lowerSemicontinuous_positive_affine_map
-    {X : Type*} [TopologicalSpace X]
-    (f : X → WithTop ℝ) (hf : LowerSemicontinuous f)
-    (w : X → ℝ) (hw : Continuous w) (hwpos : ∀ x, 0 < w x)
-    (v r : ℝ) (hv : 0 < v) :
-    LowerSemicontinuous (fun x =>
-      WithTop.map (fun L : ℝ => w x * (2 * v * L + 2 * r * v)) (f x)) := by
-  rw [lowerSemicontinuous_iff_isClosed_preimage]
-  intro b
-  cases b using WithTop.recTopCoe with
-  | top => simpa only [Iic_top, preimage_univ] using isClosed_univ
-  | coe b =>
-    have hepi : IsClosed {z : X × WithTop ℝ | f z.1 ≤ z.2} :=
-      lowerSemicontinuous_iff_isClosed_epigraph.mp hf
-    have hden : ∀ x, 0 < 2 * v * w x := fun x => by
-      exact mul_pos (mul_pos (by norm_num) hv) (hwpos x)
-    have hbnd : Continuous (fun x => b / (2 * v * w x) - r) :=
-      (continuous_const.div (continuous_const.mul hw) (fun x => (hden x).ne')).sub
-        continuous_const
-    have hpair : Continuous (fun x : X =>
-        (x, ((b / (2 * v * w x) - r : ℝ) : WithTop ℝ))) :=
-      continuous_id.prodMk (WithTop.continuous_coe.comp hbnd)
-    convert hepi.preimage hpair using 1
-    ext x
-    change WithTop.map (fun L : ℝ => w x * (2 * v * L + 2 * r * v)) (f x) ≤
-      (b : WithTop ℝ) ↔ f x ≤ ((b / (2 * v * w x) - r : ℝ) : WithTop ℝ)
-    cases f x using WithTop.recTopCoe with
-    | top => simp only [WithTop.map_top, WithTop.not_top_le_coe]
-    | coe L =>
-      simp only [WithTop.map_coe, WithTop.coe_le_coe]
-      rw [le_sub_iff_add_le, le_div_iff₀ (hden x)]
-      constructor <;> intro h <;> nlinarith only [h]
 
 theorem two_lt_singularBarrier_value_one_twelfth :
     (2 : ℝ) < DifferentialGeometry.Analysis.SingularBarrier.value (1 / 12) := by
@@ -247,12 +215,18 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
   have hsubPos : ∀ y : K, 0 < weight y := fun y =>
     DifferentialGeometry.Analysis.SingularBarrier.pos (hargInside y (hinsideK y y.property))
   have hsubLsc : LowerSemicontinuous (fun y : K => W y) := by
-    have hh := lowerSemicontinuous_positive_affine_map (fun y : K => C y)
-      (hcostLsc.comp continuous_subtype_val) (fun y : K => weight y) hsubWeight hsubPos v r hv
+    have hh := DifferentialGeometry.Topology.lowerSemicontinuous_positive_affine_map
+      (fun y : K => C y) (hcostLsc.comp continuous_subtype_val)
+      (fun y : K => weight y * (2 * v)) (fun y : K => weight y * (2 * r * v))
+      (hsubWeight.mul continuous_const) (hsubWeight.mul continuous_const)
+      (fun y => mul_pos (hsubPos y) (by positivity))
     convert hh using 1
     funext y
     dsimp only [W, physicalWeightedCost, C, weight, arg, dist, shift, g]
     rw [ite_eq_left (hinsideK y y.property)]
+    congr 1
+    funext L
+    ring
   have hWon : LowerSemicontinuousOn W K :=
     lowerSemicontinuous_restrict_iff.mp hsubLsc
   obtain ⟨q, hqK, hminK⟩ := LowerSemicontinuousOn.exists_isMinOn ⟨O, hOK⟩ hKcompact hWon

@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBoundary
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Topology.PuncturedConnected
 public import DifferentialGeometry.Topology.ThreeManifold.CapCore
 
@@ -34,14 +35,6 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
 
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem _root_.DifferentialGeometry.Geometry.Neck.metricDistance_ge_of_not_mem_riemannianBallOf [PreconnectedSpace M]
-    (g : SmoothRiemannianMetric ThreeSpaceModel M) {x y : M} {r : ℝ}
-    (h : y ∉ riemannianBallOf (I := ThreeSpaceModel) g x r) :
-    r ≤ metricDistance g x y :=
-  (ENNReal.ofReal_le_iff_le_toReal (riemannianEDistOf_ne_top (I := ThreeSpaceModel) g x y)).mp
-    (not_lt.mp h)
-
-omit [T2Space M] [SigmaCompactSpace M] in
 theorem canonicalAlternative_cap_of_tube_disjoint_ball [PreconnectedSpace M]
     {eps C : ℝ} {x : M} {t : ℝ} {U : Set M} {S : SolutionOn (I := ThreeSpaceModel) (M := M) D}
     (L : LocalCap S eps x t U) {r : ℝ}
@@ -49,7 +42,7 @@ theorem canonicalAlternative_cap_of_tube_disjoint_ball [PreconnectedSpace M]
     (havoid : ∀ y ∈ L.tube, y ∉ riemannianBallOf (I := ThreeSpaceModel) (S.base.metric t) x r) :
     Nonempty (CanonicalAlternative S eps C x t U) :=
   ⟨CanonicalAlternative.cap L fun y hy =>
-    hr.trans (metricDistance_ge_of_not_mem_riemannianBallOf (S.base.metric t) (havoid y hy))⟩
+    hr.trans (DifferentialGeometry.Geometry.Metric.metricDistance_ge_of_not_mem_riemannianBallOf (S.base.metric t) (havoid y hy))⟩
 
 section NeckChain
 
@@ -203,7 +196,7 @@ theorem LocalCap.tube_depth_of_ball_subset_core_interior
     (hball : riemannianBallOf g p r ⊆ interior cap.core.carrier) :
     ∀ y ∈ cap.tube, r ≤ metricDistance g p y := by
   intro y hy
-  apply metricDistance_ge_of_not_mem_riemannianBallOf g
+  apply DifferentialGeometry.Geometry.Metric.metricDistance_ge_of_not_mem_riemannianBallOf g
   intro hnear
   have hboth : y ∈ cap.core.carrier ∩ cap.tube := ⟨interior_subset (hball hnear), hy⟩
   have hfront : y ∈ frontier cap.core.carrier := cap.overlap_eq ▸ hboth
