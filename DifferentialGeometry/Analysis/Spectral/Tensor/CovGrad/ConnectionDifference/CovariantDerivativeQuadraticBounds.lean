@@ -79,8 +79,6 @@ local instance CovariantDerivativeQuadraticBounds.tensorRSRiemannianNormedAddCom
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
-
 attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [I.Boundaryless] [SigmaCompactSpace M] in

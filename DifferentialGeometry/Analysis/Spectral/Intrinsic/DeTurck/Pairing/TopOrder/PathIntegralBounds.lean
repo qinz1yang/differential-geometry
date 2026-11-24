@@ -30,8 +30,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-private local instance : CompleteSpace E := FiniteDimensional.complete Real E
-
 private abbrev pathIntegralBoundsJointRS
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : Set Real)
     (Φ : Real → SmoothCcTensor g r s) : Prop :=
