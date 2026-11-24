@@ -349,61 +349,6 @@ private theorem line_centered_segment
     exact (neg_sub s t).symm
   · rw [dist_comm, hordered ht hs hts, abs_of_nonneg (sub_nonneg.mpr hts)]
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem line_initial_of_compact_level
-    [IsRiemannianManifold I M] [CompleteSpace M]
-    [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
-    (g : SmoothRiemannianMetric I M)
-    (hEnorm : IsMetricNorm (I := I) g) (f : M → ℝ) (hf : Continuous f)
-    (hfSurj : Surjective f) (hzero : IsCompact {x : M | f x = 0}) :
-    ∃ u : MetricUnitTangent g, f (MetricUnitTangent.base u) = 0 ∧
-      ∀ s t : ℝ, dist (lineEval g hEnorm u s) (lineEval g hEnorm u t) = |s - t| := by
-  let F : ℕ → Set (MetricUnitTangent g) := fun N ↦
-    {u | f (MetricUnitTangent.base u) = 0 ∧
-      ∀ s ∈ Icc (-(N : ℝ)) (N : ℝ), ∀ t ∈ Icc (-(N : ℝ)) (N : ℝ),
-        dist (lineEval g hEnorm u s) (lineEval g hEnorm u t) = |s - t|}
-  have hbase : Continuous (fun u : MetricUnitTangent g ↦ MetricUnitTangent.base u) :=
-    (FiberBundle.continuous_proj E (TangentSpace I)).comp continuous_subtype_val
-  have heval (t : ℝ) : Continuous (fun u : MetricUnitTangent g ↦ lineEval g hEnorm u t) :=
-    (line_eval_continuous g hEnorm).comp (continuous_id.prodMk continuous_const)
-  have hclosed (N : ℕ) : IsClosed (F N) := by
-    have hlevel : IsClosed {u : MetricUnitTangent g | f (MetricUnitTangent.base u) = 0} :=
-      isClosed_eq (hf.comp hbase) continuous_const
-    have hdist : IsClosed {u : MetricUnitTangent g |
-        ∀ s ∈ Icc (-(N : ℝ)) (N : ℝ), ∀ t ∈ Icc (-(N : ℝ)) (N : ℝ),
-          dist (lineEval g hEnorm u s) (lineEval g hEnorm u t) = |s - t|} := by
-      simp only [Set.ofPred_forall]
-      exact isClosed_iInter (fun s ↦ isClosed_iInter (fun _hs ↦
-        isClosed_iInter (fun t ↦ isClosed_iInter (fun _ht ↦
-          isClosed_eq ((heval s).dist (heval t)) continuous_const))))
-    exact hlevel.inter hdist
-  have hnonempty (N : ℕ) : (F N).Nonempty :=
-    line_centered_segment g hEnorm f hf hfSurj hzero (N : ℝ) (Nat.cast_nonneg N)
-  have hdecreasing (N : ℕ) : F (N + 1) ⊆ F N := by
-    intro u hu
-    refine ⟨hu.1, fun s hs t ht ↦ ?_⟩
-    have hN : (N : ℝ) ≤ ((N + 1 : ℕ) : ℝ) := Nat.cast_le.mpr (Nat.le_succ N)
-    have hs' : s ∈ Icc (-((N + 1 : ℕ) : ℝ)) ((N + 1 : ℕ) : ℝ) :=
-      ⟨(neg_le_neg hN).trans hs.1, hs.2.trans hN⟩
-    have ht' : t ∈ Icc (-((N + 1 : ℕ) : ℝ)) ((N + 1 : ℕ) : ℝ) :=
-      ⟨(neg_le_neg hN).trans ht.1, ht.2.trans hN⟩
-    exact hu.2 s hs' t ht'
-  have hcompact : IsCompact (F 0) :=
-    (metricUnitOn_compact g hzero).of_isClosed_subset (hclosed 0)
-      (fun _ hu ↦ hu.1)
-  obtain ⟨u, hu⟩ :=
-    IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
-      F hdecreasing hnonempty hcompact hclosed
-  have hmem (N : ℕ) : u ∈ F N := Set.mem_iInter.mp hu N
-  refine ⟨u, (hmem 0).1, fun s t ↦ ?_⟩
-  obtain ⟨N, hN⟩ := exists_nat_gt (max |s| |t|)
-  have hs : s ∈ Icc (-(N : ℝ)) (N : ℝ) :=
-    abs_le.mp ((le_max_left |s| |t|).trans hN.le)
-  have ht : t ∈ Icc (-(N : ℝ)) (N : ℝ) :=
-    abs_le.mp ((le_max_right |s| |t|).trans hN.le)
-  exact (hmem N).2 s hs t ht
-
 end CompleteGeodesics
 
 abbrev CylinderMinimizingLine.Sphere3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
