@@ -26,18 +26,6 @@ variable {I : ModelWithCorners Real E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private def metricPairing0312 : Equiv.Perm (Fin 4) where
-  toFun i := ![0, 3, 1, 2] i
-  invFun i := ![0, 2, 3, 1] i
-  left_inv i := by fin_cases i <;> rfl
-  right_inv i := by fin_cases i <;> rfl
-
-private def metricPairing0213 : Equiv.Perm (Fin 4) where
-  toFun i := ![0, 2, 1, 3] i
-  invFun i := ![0, 2, 1, 3] i
-  left_inv i := by fin_cases i <;> rfl
-  right_inv i := by fin_cases i <;> rfl
-
 omit [I.Boundaryless] [T2Space M] in
 theorem exists_orthonormalBasis_of_finrank_two
     (g : SmoothRiemannianMetric I M) (x : M)

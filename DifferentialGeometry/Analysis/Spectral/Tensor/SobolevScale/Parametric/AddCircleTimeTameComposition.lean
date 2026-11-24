@@ -21,14 +21,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 variable {ι : Type*} [Fintype ι]
 
-private theorem one_add_add_le_mul_two_add (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    1 + x + y ≤ (2 + x) * (1 + y) := by
-  nlinarith only [hx, hy, mul_nonneg hx hy]
-
-private theorem one_add_mul_le_mul_one_add (x y : ℝ) (hy : 0 ≤ y) :
-    1 + x * (1 + y) ≤ (1 + x) * (1 + y) := by
-  nlinarith only [hy]
-
 private theorem mul_add_add_mul_le (a b c d : ℝ) (habd : 0 ≤ a * b * d) :
     a * (c + (c * b + d)) ≤ (a * (1 + b)) * (c + d) := by
   nlinarith only [habd]

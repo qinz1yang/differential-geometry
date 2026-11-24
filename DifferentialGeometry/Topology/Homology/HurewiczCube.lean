@@ -681,11 +681,6 @@ private theorem concat_half_upper {X : Type u} [TopologicalSpace X] {x : X}
       rw [he, min_eq_right hz1, max_eq_right hz0]
     · simp [concatHalf, Function.update_of_ne hi]
 
-private theorem concatPerms_inverse (k : Fin 6) (i : Fin 3) :
-    (concatPerms k).symm i =
-      ![![0, 1, 2], ![0, 2, 1], ![1, 0, 2], ![2, 0, 1], ![1, 2, 0], ![2, 1, 0]] k i := by
-  fin_cases k <;> fin_cases i <;> rfl
-
 private def concatEndVertexValues : Fin 18 → Fin 4 → Fin 3 → ℝ :=
   ![![![1 / 2, 0, 0], ![1, 0, 0], ![1, 1, 0], ![1, 1, 1]],
     ![![1 / 2, 0, 0], ![1, 0, 0], ![1, 0, 1], ![1, 1, 1]],

@@ -26,22 +26,6 @@ private theorem normalJacobiSecondVariation_shape_identity (a b c : ℝ) :
       2 * (a ^ 2 + b ^ 2 + (b ^ 2 + c ^ 2)) - (a + c) ^ 2 := by
   ring
 
-private theorem normalJacobiSecondVariation_shape_sum_identity
-    (q N : Fin 2 → Fin 2 → ℝ)
-    (hnorm : ∀ i j, N i j = (q i j) ^ 2)
-    (hsym : q 1 0 = q 0 1) :
-    (q 0 0 - q 1 1) ^ 2 + 4 * (q 0 1) ^ 2 =
-      2 * (∑ i : Fin 2, ∑ j : Fin 2, N i j) -
-        (∑ i : Fin 2, q i i) ^ 2 := by
-  simp only [Fin.sum_univ_two, hnorm, hsym]
-  exact normalJacobiSecondVariation_shape_identity _ _ _
-
-private theorem normalJacobiSecondVariation_normal_sum_identity
-    (q : Option (Fin 2) → ℝ) (hz : ∀ i, q (some i) = 0) :
-    (∑ i : Option (Fin 2), (q i) ^ 2) = (q none) ^ 2 := by
-  simp only [Fintype.sum_option, hz, zero_pow (by decide : 2 ≠ 0),
-    Finset.sum_const_zero, add_zero]
-
 private theorem normalJacobiSecondVariation_density_identity (ρ e f s c m a : ℝ) :
     ρ * (e + f ^ 2 * s + a - f ^ 2 * c - f ^ 2 * (2 * s - m ^ 2)) =
       ρ * (e - f ^ 2 * (c + s) + f ^ 2 * m ^ 2 + a) := by
