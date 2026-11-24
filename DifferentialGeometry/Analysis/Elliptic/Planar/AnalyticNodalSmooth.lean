@@ -1,11 +1,230 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcPoint
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolar
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipal
-public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
+public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
+public import Mathlib.Analysis.Calculus.TaylorIntegral
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Geometry.Manifold.Metrizable
+public import Mathlib.Geometry.Manifold.PartitionOfUnity
+public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.Analysis.Calculus.ContDiff.CPolynomial
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 
 @[expose] public section
+section AnalyticNodalArcPointSource
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Metric
+open scoped Topology ContDiff
+
+namespace DifferentialGeometry.Analysis
+
+theorem iteratedFDeriv_affine_comp (w : ℂ → ℝ) (p : ℂ) (T : ℂ ≃L[ℝ] ℂ) (j : ℕ)
+    (m : Fin j → ℂ) :
+    iteratedFDeriv ℝ j (fun y => w (p + T y)) 0 m = iteratedFDeriv ℝ j w p (fun i => T (m i)) := by
+  have h1 : (fun y => w (p + T y)) = (fun z => w (p + z)) ∘ T := rfl
+  have h2 := T.iteratedFDerivWithin_comp_right (fun z => w (p + z)) uniqueDiffOn_univ
+    (show T 0 ∈ (univ : Set ℂ) from mem_univ _) j
+  simp only [preimage_univ, iteratedFDerivWithin_univ] at h2
+  rw [h1, h2]
+  rw [iteratedFDeriv_comp_add_left]
+  simp
+
+def arcPoint (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r θ : ℝ) : ℂ :=
+  p + T ((r : ℂ) * Complex.exp ((θ : ℂ) * Complex.I))
+
+theorem norm_symm_arcPoint (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r θ : ℝ) :
+    ‖T.symm (arcPoint T p r θ - p)‖ = |r| := by
+  simp only [arcPoint, add_sub_cancel_left, ContinuousLinearEquiv.symm_apply_apply,
+    norm_mul, Complex.norm_real, Real.norm_eq_abs]
+  rw [Complex.norm_exp_ofReal_mul_I, mul_one]
+
+theorem arcPoint_zero (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (θ : ℝ) : arcPoint T p 0 θ = p := by
+  simp [arcPoint]
+
+theorem hasDerivAt_arcPoint (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) {ϑ : ℝ → ℝ} {ϑ' r : ℝ}
+    (h : HasDerivAt ϑ ϑ' r) :
+    HasDerivAt (fun s => arcPoint T p s (ϑ s))
+      (T (Complex.exp ((ϑ r : ℝ) * Complex.I) *
+        (1 + ((r * ϑ' : ℝ) : ℂ) * Complex.I))) r := by
+  have h1 : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 r := (hasDerivAt_id r).ofReal_comp
+  have h2 : HasDerivAt (fun s : ℝ => Complex.exp ((ϑ s : ℝ) * Complex.I))
+      (Complex.exp ((ϑ r : ℝ) * Complex.I) * ((ϑ' : ℂ) * Complex.I)) r := by
+    have := (h.ofReal_comp.mul_const Complex.I).cexp
+    simpa using this
+  have h3 := h1.mul h2
+  have h4 := T.hasFDerivAt.comp_hasDerivAt r h3
+  have h5 := h4.const_add p
+  convert h5 using 1
+  · funext s
+    rfl
+  · change T _ = T _
+    congr 1
+    push_cast
+    ring
+
+theorem hasDerivAt_arcPoint_angle (T : ℂ ≃L[ℝ] ℂ) (p : ℂ) (r t : ℝ) :
+    HasDerivAt (fun s : ℝ => arcPoint T p r s)
+      (T ((r : ℂ) * (Complex.exp ((t : ℂ) * Complex.I) * Complex.I))) t := by
+  have h1 : HasDerivAt (fun s : ℝ => ((s : ℂ) * Complex.I)) Complex.I t := by
+    simpa using (hasDerivAt_id t).ofReal_comp.mul_const Complex.I
+  have h2 := (h1.cexp).const_mul (r : ℂ)
+  have h3 := T.hasFDerivAt.comp_hasDerivAt t h2
+  have h4 := h3.const_add p
+  convert h4 using 1
+  · funext s
+    rfl
+  · change T _ = T _
+    congr 1
+
+theorem arcDeriv_ne_zero (T : ℂ ≃L[ℝ] ℂ) (ϑ x : ℝ) :
+    T (Complex.exp ((ϑ : ℝ) * Complex.I) * (1 + ((x : ℝ) : ℂ) * Complex.I)) ≠ 0 := by
+  intro h
+  have h0 : Complex.exp ((ϑ : ℝ) * Complex.I) * (1 + ((x : ℝ) : ℂ) * Complex.I) = 0 := by
+    simpa using h
+  rcases mul_eq_zero.mp h0 with h1 | h1
+  · exact Complex.exp_ne_zero _ h1
+  · have := congrArg Complex.re h1
+    simp at this
+
+end DifferentialGeometry.Analysis
+
+end
+
+end AnalyticNodalArcPointSource
+
+section PolarBlowupSource
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Set Filter Metric MeasureTheory
+open scoped Topology ContDiff Interval
+
+namespace DifferentialGeometry.Analysis
+
+private theorem global_polar_blowup (g : ℂ → ℝ) (hg : ContDiff ℝ ∞ g)
+    (a : ℂ) (m : ℕ) (hj : ∀ k < m + 1, iteratedFDeriv ℝ k g a = 0) :
+    ∃ W : (ℝ × ℝ) → ℝ, ContDiff ℝ ∞ W ∧
+      (∀ r θ : ℝ, g (a + r • Complex.exp ((θ : ℂ) * Complex.I)) =
+        r ^ (m + 1) * W (r, θ)) ∧
+      (∀ θ : ℝ, W (0, θ) = ((m + 1).factorial : ℝ)⁻¹ •
+        iteratedFDeriv ℝ (m + 1) g a (fun _ => Complex.exp ((θ : ℂ) * Complex.I))) ∧
+      (∀ r : ℝ, Function.Periodic (fun θ => W (r, θ)) (2 * Real.pi)) := by
+  let c : ℝ → ℂ := fun θ => Complex.exp ((θ : ℂ) * Complex.I)
+  have hc : ContDiff ℝ ∞ c :=
+    Complex.contDiff_exp.comp (Complex.ofRealCLM.contDiff.mul contDiff_const)
+  let f : (ℝ × ℝ) → ℝ → ℝ := fun p t =>
+    (1 - t) ^ m * iteratedFDeriv ℝ (m + 1) g (a + t • (p.1 • c p.2))
+      (fun _ => c p.2)
+  let W : (ℝ × ℝ) → ℝ := fun p => (m.factorial : ℝ)⁻¹ * ∫ t in (0 : ℝ)..1, f p t
+  have hd : ContDiff ℝ ∞ (iteratedFDeriv ℝ (m + 1) g) :=
+    hg.iteratedFDeriv_right (by simp)
+  have heval : ContDiff ℝ ∞ (fun p : (ℂ [×(m + 1)]→L[ℝ] ℝ) × (Fin (m + 1) → ℂ) =>
+      p.1 p.2) := by
+    exact contDiffOn_univ.mp
+      (ContinuousLinearMap.id ℝ (ℂ [×(m + 1)]→L[ℝ] ℝ)).cpolynomialOn_uncurry_of_multilinear.contDiffOn
+  have hf : ContDiff ℝ ∞ (fun p : (ℝ × ℝ) × ℝ => f p.1 p.2) := by
+    have harg : ContDiff ℝ ∞ (fun p : (ℝ × ℝ) × ℝ => a + p.2 • (p.1.1 • c p.1.2)) := by
+      fun_prop
+    have hvec : ContDiff ℝ ∞ (fun p : (ℝ × ℝ) × ℝ => fun _ : Fin (m + 1) => c p.1.2) := by
+      fun_prop
+    exact (by fun_prop : ContDiff ℝ ∞ (fun p : (ℝ × ℝ) × ℝ => (1 - p.2) ^ m)).mul
+      (heval.comp ((hd.comp harg).prodMk hvec))
+  have hW : ContDiff ℝ ∞ W :=
+    contDiff_const.mul (contDiffOn_univ.mp
+      (Calculus.contDiffOn_paramIntervalIntegral f hf.contDiffOn))
+  refine ⟨W, hW, ?_, ?_, ?_⟩
+  · intro r θ
+    have ht := map_add_eq_sum_add_integral_iteratedFDeriv
+      (f := g) (x := a) (y := r • c θ) (n := m)
+      (fun t _ => (hg.of_le (by simp)).contDiffAt)
+    have hsum : ∑ k ∈ Finset.range (m + 1), (k.factorial : ℝ)⁻¹ •
+        iteratedFDeriv ℝ k g a (fun _ => r • c θ) = 0 := by
+      apply Finset.sum_eq_zero
+      intro k hk
+      simp [hj k (Finset.mem_range.mp hk)]
+    rw [hsum, zero_add] at ht
+    have hscale (t : ℝ) :
+        iteratedFDeriv ℝ (m + 1) g (a + t • (r • c θ)) (fun _ => r • c θ) =
+          r ^ (m + 1) * iteratedFDeriv ℝ (m + 1) g (a + t • (r • c θ)) (fun _ => c θ) := by
+      simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] using
+        (iteratedFDeriv ℝ (m + 1) g (a + t • (r • c θ))).map_smul_univ
+          (fun _ => r) (fun _ => c θ)
+    simp_rw [hscale, smul_eq_mul] at ht
+    have hint : (∫ t in (0 : ℝ)..1, (1 - t) ^ m *
+        (r ^ (m + 1) * iteratedFDeriv ℝ (m + 1) g (a + t • (r • c θ)) (fun _ => c θ))) =
+        r ^ (m + 1) * ∫ t in (0 : ℝ)..1, f (r, θ) t := by
+      rw [← intervalIntegral.integral_const_mul]
+      apply intervalIntegral.integral_congr
+      intro t _
+      dsimp [f]
+      ring
+    rw [hint] at ht
+    change g (a + r • c θ) = r ^ (m + 1) * W (r, θ)
+    rw [ht]
+    dsimp [W]
+    ring
+  · intro θ
+    have hint : (∫ t in (0 : ℝ)..1, (1 - t) ^ m) = ((m + 1 : ℕ) : ℝ)⁻¹ := by
+      rw [intervalIntegral.integral_comp_sub_left (fun t : ℝ => t ^ m) 1]
+      simp [integral_pow]
+    change (m.factorial : ℝ)⁻¹ * (∫ t in (0 : ℝ)..1, f (0, θ) t) = _
+    simp only [f, zero_smul, smul_zero, add_zero]
+    rw [intervalIntegral.integral_mul_const, hint]
+    simp only [Nat.factorial_succ, Nat.cast_mul, smul_eq_mul, mul_inv_rev]
+    ring
+  · intro r θ
+    have hcperiod : c (θ + 2 * Real.pi) = c θ := by
+      simpa only [c, Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_ofNat] using
+        Complex.exp_mul_I_periodic (θ : ℂ)
+    dsimp [W, f]
+    rw [hcperiod]
+
+theorem exists_smooth_polar_blowup_of_vanishing_jets
+    {Ω : Set ℂ} (hΩ : IsOpen Ω) {a : ℂ} (ha : a ∈ Ω)
+    {n : ℕ} (hn : 1 ≤ n) {v : ℂ → ℝ} (hv : ContDiffOn ℝ ∞ v Ω)
+    (hj : ∀ k < n, iteratedFDeriv ℝ k v a = 0) :
+    ∃ ε : ℝ, ∃ W : (ℝ × ℝ) → ℝ, 0 < ε ∧ closedBall a ε ⊆ Ω ∧
+      ContDiffOn ℝ ∞ W {p : ℝ × ℝ | |p.1| < ε} ∧
+      (∀ r θ : ℝ, |r| < ε → v (a + r • Complex.exp ((θ : ℂ) * Complex.I)) =
+        r ^ n * W (r, θ)) ∧
+      (∀ θ : ℝ, W (0, θ) = (n.factorial : ℝ)⁻¹ •
+        iteratedFDeriv ℝ n v a (fun _ => Complex.exp ((θ : ℂ) * Complex.I))) ∧
+      (∀ r : ℝ, |r| < ε → Function.Periodic (fun θ => W (r, θ)) (2 * Real.pi)) := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
+  obtain ⟨g, hg, _, hgv⟩ := exists_contDiffOn_cutoff_extension
+    (S := (univ : Set ℂ)) hΩ (by simpa only [univ_inter] using hv) ha
+  have hgd : ContDiff ℝ ∞ g := contDiffOn_univ.mp hg
+  have hgjet (k : ℕ) : iteratedFDeriv ℝ k g a = iteratedFDeriv ℝ k v a :=
+    (hgv.iteratedFDeriv ℝ k).self_of_nhds
+  obtain ⟨W, hW, heq, hzero, hper⟩ := global_polar_blowup g hgd a m
+    (fun k hk => (hgjet k).trans (hj k hk))
+  obtain ⟨δ, hδ, hball⟩ := Metric.mem_nhds_iff.mp (inter_mem (hΩ.mem_nhds ha) hgv)
+  refine ⟨δ / 2, W, half_pos hδ, ?_, hW.contDiffOn, ?_, ?_, fun r _ => hper r⟩
+  · exact (fun z hz => (hball (closedBall_subset_ball (half_lt_self hδ) hz)).1)
+  · intro r θ hr
+    have hx : a + r • Complex.exp ((θ : ℂ) * Complex.I) ∈ ball a δ := by
+      rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul,
+        Complex.norm_exp_ofReal_mul_I, mul_one, Real.norm_eq_abs]
+      exact hr.trans (half_lt_self hδ)
+    exact (hball hx).2.symm.trans (heq r θ)
+  · intro θ
+    rw [hzero, hgjet]
+
+end DifferentialGeometry.Analysis
+
+end
+
+end PolarBlowupSource
 
 set_option autoImplicit false
 
