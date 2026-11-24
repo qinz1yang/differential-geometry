@@ -22,14 +22,6 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-lemma exists_norm_bound_of_continuous_compactSupport
-    {η : E → ℝ} (hη_cont : Continuous η) (hη_compact : HasCompactSupport η) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ y, ‖η y‖ ≤ C := by
-  rcases hη_cont.bounded_above_of_compact_support hη_compact with ⟨C, hC⟩
-  refine ⟨max C 0, le_max_right _ _, fun y => ?_⟩
-  exact (hC y).trans (le_max_left _ _)
-
-omit [NeZero d] in
 lemma lipschitz_of_contDiff_compactSupport
     {η : E → ℝ} (hη_C1 : ContDiff ℝ 1 η) (hη_compact : HasCompactSupport η) :
     ∃ L : ℝ, 0 ≤ L ∧ ∀ x y, ‖η x - η y‖ ≤ L * ‖x - y‖ := by
@@ -113,8 +105,12 @@ theorem convolution_lipschitz_with
       (f ⋆[ContinuousLinearMap.lsmul ℝ ℝ, volume] η) y‖ ≤
       L * (∫ t, ‖f t‖ ∂volume) * ‖x - y‖ := by
   classical
-  rcases exists_norm_bound_of_continuous_compactSupport (d := d) hη_cont hη_compact with
-    ⟨M, -, hη_bnd⟩
+  rcases hη_cont.bounded_above_of_compact_support hη_compact with ⟨M, hM_le⟩
+  have hM_nn : 0 ≤ max M 0 := le_max_right _ _
+  have hη_bnd : ∀ y, ‖η y‖ ≤ max M 0 :=
+    fun y =>
+      (show ‖η y‖ ≤ M from by simpa only [Real.norm_eq_abs] using hM_le y).trans
+        (le_max_left _ _)
   exact MeasureTheory.norm_convolution_sub_le (μ := (volume : Measure E))
     hf_int hη_lip hη_bnd x y
 
