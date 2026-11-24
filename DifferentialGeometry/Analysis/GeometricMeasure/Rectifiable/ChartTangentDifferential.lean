@@ -161,7 +161,7 @@ private theorem setIntegral_image_eq_setIntegral_mul_normDet_of_injOn : ∀ (n N
               simpa only [map_sub] using hG x hx y hy
           _ ≤ δ * (K * ‖L x - L y‖) := mul_le_mul_of_nonneg_left hb δ.2
           _ = (δ : ℝ) * K * ‖L x - L y‖ := by ring
-      have htri : ‖L x - L y‖ ≤ ‖G x - G y‖ + ‖G x - G y - (L x - L y)‖ := by
+      have : ‖L x - L y‖ ≤ ‖G x - G y‖ + ‖G x - G y - (L x - L y)‖ := by
         simpa only [norm_sub_rev, add_comm] using norm_le_norm_sub_add (L x - L y) (G x - G y)
       rw [dist_eq_norm, dist_eq_norm, NNReal.coe_inv, NNReal.coe_sub hδ.le, NNReal.coe_one,
         NNReal.coe_mul, inv_mul_eq_div, le_div_iff₀ (sub_pos.mpr hδR)]
@@ -259,7 +259,7 @@ private theorem setIntegral_image_eq_setIntegral_mul_normDet_of_injOn : ∀ (n N
       simp only [mem_smul_set, image_add_left, mem_preimage, singleton_add] at hy
       rcases hy with ⟨a, az, ha⟩
       exact ⟨a, az, by simp only [ha, add_neg_cancel_left]⟩
-    have norm_a : ‖a‖ ≤ ‖z‖ + ε :=
+    have : ‖a‖ ≤ ‖z‖ + ε :=
       calc
         ‖a‖ = ‖z + (a - z)‖ := by simp only [add_sub_cancel]
         _ ≤ ‖z‖ + ‖a - z‖ := norm_add_le _ _
@@ -927,7 +927,7 @@ private theorem tendsto_blowUp_integral_zero_of_density_zero : ∀ (n N : ℕ) (
   refine squeeze_zero_norm' ?_ hmaj
   filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
   have hrn : 0 < r ^ n := pow_pos hr n
-  have hRn : 0 < R ^ n := pow_pos hR n
+  have : 0 < R ^ n := pow_pos hR n
   rw [norm_mul, norm_inv, norm_pow, Real.norm_of_nonneg hr.le]
   calc (r ^ n)⁻¹ * ‖∫ z in S, f (blowUp x r z) * w z ∂μHE[n]‖
       ≤ (r ^ n)⁻¹ * (C * ∫ z in S ∩ Metric.ball x (R * r), |w z| ∂μHE[n]) :=
@@ -1043,7 +1043,7 @@ private theorem exists_ball_biLipschitz_of_contDiffOn_injective_fderiv : ∀ (n 
     exact (convex_ball u₀ r).norm_image_sub_le_of_norm_fderiv_le (𝕜 := ℝ)
       (fun u hu ↦ hdiff u (hball u hu).1) hbound hy hx
   · intro u hu u' hu'
-    have hmv := (convex_ball u₀ r).norm_image_sub_le_of_norm_fderiv_le' (𝕜 := ℝ) (φ := L)
+    have := (convex_ball u₀ r).norm_image_sub_le_of_norm_fderiv_le' (𝕜 := ℝ) (φ := L)
       (fun x hx ↦ hdiff x (hball x hx).1) (fun x hx ↦ (hball x hx).2) hu' hu
     have h2 := hlow (u - u')
     have h3 : ‖L (u - u')‖ ≤ ‖ψ u - ψ u'‖ + ‖ψ u - ψ u' - L (u - u')‖ := by
@@ -1323,7 +1323,7 @@ private theorem ae_notMem_tendsto_density_zero : ∀ (n N : ℕ) (A : Set (Eucli
     _ < ε := by simpa [one_div] using hk
 
 private theorem ae_mem_tendsto_lebesgue_point_density : ∀ (n N : ℕ) (S : Set (EuclideanSpace ℝ (Fin N))) (w : EuclideanSpace ℝ (Fin N) → ℝ) (C : ℝ), NullMeasurableSet S μHE[n] → μHE[n] S < ∞ → IntegrableOn w S μHE[n] → (∀ x ∈ S, ∀ ρ : ℝ, 0 < ρ → μHE[n] (S ∩ Metric.closedBall x ρ) ≤ ENNReal.ofReal (C * ρ ^ n)) → ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))), x ∈ S → Tendsto (fun ρ : ℝ ↦ (ρ ^ n)⁻¹ * ∫ z in S ∩ Metric.ball x ρ, |w z - w x| ∂μHE[n]) (𝓝[>] 0) (𝓝 0) := by
-  intro n N S w C hS hSfin hw hC
+  intro n N S w C hS _ hw hC
   have : IsFiniteMeasure ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict S) :=
     ⟨by rwa [Measure.restrict_apply_univ]⟩
   have hw' : Integrable w ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict S) := hw

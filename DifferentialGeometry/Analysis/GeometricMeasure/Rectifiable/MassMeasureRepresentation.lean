@@ -340,7 +340,7 @@ private theorem potential_estimate_kernel_locallyIntegrable : ∀ (m : ℕ) (j :
     rcases eq_or_ne t 0 with rfl | ht
     · simp only [PiLp.zero_apply, zero_div, norm_zero]
       positivity
-    have htpos : 0 < ‖t‖ := norm_pos_iff.2 ht
+    have : 0 < ‖t‖ := norm_pos_iff.2 ht
     rw [norm_div, norm_mul, norm_pow, norm_norm, Real.norm_eq_abs c]
     calc ‖t j‖ / (|c| * ‖t‖ ^ (m + 1)) ≤ ‖t‖ / (|c| * ‖t‖ ^ (m + 1)) := by
           gcongr
@@ -969,7 +969,7 @@ private theorem compact_null_of_le_mul_diff : ∀ (P : ℕ) (U K : Set (Euclidea
   have hanti : Antitone fun q : ℕ => thickening (r₀ / ((q : ℝ) + 1)) K := by
     intro p q hpq
     refine thickening_mono (div_le_div_of_nonneg_left hr₀.le (Nat.cast_add_one_pos p) ?_) K
-    have hpq' : (p : ℝ) ≤ q := Nat.cast_le.mpr hpq
+    have : (p : ℝ) ≤ q := Nat.cast_le.mpr hpq
     linarith
   have hInter : ∀ x, (∀ q : ℕ, x ∈ thickening (r₀ / ((q : ℝ) + 1)) K) → x ∈ K := by
     intro x hx
@@ -1258,10 +1258,10 @@ theorem mass_measure_representation : ∀ (P k : ℕ) (U : Set (EuclideanSpace �
         have h := hdiff (Wg g) (hWg g hg hgc hgU) (ηg g n) (ηg g m) _
           (hηgW g hg hgc hgU n) (hηgW g hg hgc hgU m) hδ
         have hB0 : 0 ≤ B := ENNReal.toReal_nonneg
-        have hn' : 1 / ((n : ℝ) + 1) ≤ 1 / ((M : ℝ) + 1) := by
+        have : 1 / ((n : ℝ) + 1) ≤ 1 / ((M : ℝ) + 1) := by
           apply one_div_le_one_div_of_le (by positivity)
           exact_mod_cast Nat.add_le_add_right hn 1
-        have hm' : 1 / ((m : ℝ) + 1) ≤ 1 / ((M : ℝ) + 1) := by
+        have : 1 / ((m : ℝ) + 1) ≤ 1 / ((M : ℝ) + 1) := by
           apply one_div_le_one_div_of_le (by positivity)
           exact_mod_cast Nat.add_le_add_right hm 1
         calc |T (ηg g n) - T (ηg g m)| ≤ B * (1 / ((n : ℝ) + 1) + 1 / ((m : ℝ) + 1)) := h
@@ -1329,7 +1329,7 @@ theorem mass_measure_representation : ∀ (P k : ℕ) (U : Set (EuclideanSpace �
       · simpa using hinv.const_mul 2
       · intro j x
         have e1 := hηg g₁ h1 h1c h1U j x
-        have e2 := hηg g₂ h2 h2c h2U j x
+        have := hηg g₂ h2 h2c h2U j x
         have := hN_add (g₁ x - (ηg g₁ j : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x)
           (g₂ x - (ηg g₂ j : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x)
         have hrw : (g₁ + g₂) x - ((ηg g₁ j + ηg g₂ j : TestFormOn U k) : EuclideanForm (EuclideanSpace ℝ (Fin P)) k) x

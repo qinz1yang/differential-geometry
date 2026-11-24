@@ -44,14 +44,14 @@ theorem range_fderiv_le_tangentSpace
   rcases eq_or_ne w 0 with rfl | hw
   · simp
   obtain ⟨ρ, hρ, hball⟩ := Metric.isOpen_iff.mp hV x₀ hx₀
-  have hw' : 0 < ‖w‖ := norm_pos_iff.mpr hw
+  have : 0 < ‖w‖ := norm_pos_iff.mpr hw
   set κ : ℝ := ρ / (2 * ‖w‖) with hκ
   have hκ0 : 0 < κ := div_pos hρ (by positivity)
   set ℓ : ℝ → E := fun t ↦ x₀ + (κ * t) • w with hℓ
   have hℓV : MapsTo ℓ (Ioo (-1) 1) V := by
     intro t ht
     apply hball
-    have ht' : |t| < 1 := abs_lt.mpr ht
+    have : |t| < 1 := abs_lt.mpr ht
     have hκw : κ * ‖w‖ = ρ / 2 := by rw [hκ]; field_simp
     rw [Metric.mem_ball, dist_eq_norm, hℓ, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
       abs_mul, abs_of_pos hκ0, mul_right_comm, hκw]

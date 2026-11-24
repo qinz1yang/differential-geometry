@@ -147,7 +147,7 @@ private theorem exp_neg_integral_eq_add_integral : ∀ (g : ℝ → ℝ) (R : �
         (ae_of_all _ fun τ hτ ↦ ?_) (hagxz.const_mul c)
       rw [Real.norm_eq_abs, abs_mul, mul_comm]
       exact mul_le_mul_of_nonneg_right (hFxz τ (Ioc_subset_Icc_self hτ)) (abs_nonneg _)
-    have hbound2 : |a| ≤ ∫ τ in x..z, |g τ| := by
+    have : |a| ≤ ∫ τ in x..z, |g τ| := by
       have h := intervalIntegral.norm_integral_le_integral_norm (f := g) (μ := volume) hxz
       simpa only [Real.norm_eq_abs] using h
     have hFx : 0 < F x := by
@@ -213,7 +213,7 @@ private theorem exp_neg_integral_eq_add_integral : ∀ (g : ℝ → ℝ) (R : �
         rw [hDσ, hJσ]
         simp
       · rintro x ⟨hxs, hσx, hxt⟩
-        have hxs' : |D x| ≤ 2 * c * J x := by
+        have : |D x| ≤ 2 * c * J x := by
           have h : 0 ≤ 2 * c * J x - |D x| := hxs
           linarith
         have hx0 : 0 ≤ x := hσ.trans hσx
@@ -230,7 +230,7 @@ private theorem exp_neg_integral_eq_add_integral : ∀ (g : ℝ → ℝ) (R : �
           rw [hz]
           exact min_le_right _ _
         refine ⟨z, ?_, hxz, hzt⟩
-        have hloc := hstep c hc x z hσx hxz.le hzt (fun τ hτ ↦ by
+        have := hstep c hc x z hσx hxz.le hzt (fun τ hτ ↦ by
           have hτR : τ ∈ Icc 0 R := ⟨hx0.trans hτ.1, hτ.2.trans (hzt.trans htR)⟩
           have hd : dist τ x < δ := by
             rw [Real.dist_eq, abs_of_nonneg (by linarith [hτ.1])]
@@ -253,7 +253,7 @@ private theorem exp_neg_integral_eq_add_integral : ∀ (g : ℝ → ℝ) (R : �
         nlinarith
     have h : 0 ≤ 2 * c * J t - |D t| := hmem
     linarith
-  have hJt : 0 ≤ J t := by
+  have : 0 ≤ J t := by
     rw [hJ]
     exact intervalIntegral.integral_nonneg hσt fun τ _ ↦ abs_nonneg _
   have hDt : D t = 0 := by
@@ -264,7 +264,7 @@ private theorem exp_neg_integral_eq_add_integral : ∀ (g : ℝ → ℝ) (R : �
     have hc0 : 0 < c := by
       rw [hc]
       exact div_pos hpos h4
-    have hcJ : c * (4 * (J t + 1)) = |D t| := by
+    have : c * (4 * (J t + 1)) = |D t| := by
       rw [hc]
       exact div_mul_cancel₀ _ h4.ne'
     have h := hmain c hc0
@@ -920,7 +920,7 @@ theorem RectifiableVarifold.lp_monotonicity
   set e : ℝ → ℝ := fun τ ↦
     (∫ x in closedBall ξ τ, inner ℝ (x - ξ) (H x) ∂V.weight) / τ ^ (n + 1)
   set w : E → ℝ := fun x ↦ (‖(P x).normalProjection (x - ξ)‖ ^ 2 / ‖x - ξ‖ ^ 2) / ‖x - ξ‖ ^ n
-  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have hp : 0 < p := by linarith
   have hκ : 0 < ((p - n) / (4 * p)) := by
     exact div_pos (by linarith) (by linarith)
@@ -967,7 +967,7 @@ theorem RectifiableVarifold.lp_monotonicity
       show -(n : ℝ) / p + 1 = 1 - (n : ℝ) / p by ring, Real.zero_rpow hθ.ne', sub_zero,
       Real.div_rpow hρ.1.le hR.le, Real.rpow_sub hR, Real.rpow_one]
     have hRn : 0 < R ^ ((n : ℝ) / p) := Real.rpow_pos_of_pos hR _
-    have hpn : p - n ≠ 0 := sub_ne_zero.2 hnp.ne'
+    have : p - n ≠ 0 := sub_ne_zero.2 hnp.ne'
     have hθ' : 1 - (n : ℝ) / p = (p - n) / p := by field_simp
     generalize ρ ^ (1 - (n : ℝ) / p) = X
     rw [hθ']
@@ -1142,8 +1142,8 @@ theorem RectifiableVarifold.lp_monotonicity
     exact ⟨hG, (key σ ρ hσ hσρ hρR).2.trans hIGD⟩
   · intro σ hσ ρ hρ hσρ
     obtain ⟨hG, hIGD⟩ := hGI σ ρ hσ.1 hσρ hρ.2
-    have hdiff := (key σ ρ hσ.1 hσρ hρ.2).2.trans hIGD
-    have hGD := mul_nonneg ((Real.exp_pos _).le.trans hG.1) (hD0 σ ρ)
+    have := (key σ ρ hσ.1 hσρ hρ.2).2.trans hIGD
+    have := mul_nonneg ((Real.exp_pos _).le.trans hG.1) (hD0 σ ρ)
     change F σ * a σ + (F σ - 1) ≤ F ρ * a ρ + (F ρ - 1)
     linarith
 

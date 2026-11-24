@@ -276,7 +276,7 @@ private theorem eventually_weight_cone_le :
       exact le_of_mul_le_mul_left h0 hβ
     · rw [hplane 0 le_rfl, ENNReal.ofReal_zero, zero_pow hn.ne', mul_zero]
   have hthick : ∀ r : ℝ, 0 ≤ r → r ≤ 1 → cthickening r C ⊆ closedBall 0 2 := by
-    intro r hr0 hr1
+    intro r hr0 _
     calc cthickening r C ⊆ cthickening r (closedBall (0 : EuclideanSpace ℝ (Fin N)) 1) :=
           cthickening_subset_of_subset r hC_ball
       _ = closedBall 0 (r + 1) := cthickening_closedBall hr0 zero_le_one 0
@@ -493,7 +493,7 @@ private theorem mem_cone_of_tilted :
     intro S u
     refine (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).1 ?_
     linarith [pythagoras S u, sq_nonneg ‖S.starProjection u‖]
-  have step1 : L / 2 * ‖v‖ < ‖v - P.starProjection v‖ := by
+  have : L / 2 * ‖v‖ < ‖v - P.starProjection v‖ := by
     have hpyth := pythagoras P v
     have h1 : (L * ‖P.starProjection v‖) ^ 2 < ‖v - P.starProjection v‖ ^ 2 :=
       pow_lt_pow_left₀ hv (mul_nonneg hL0.le (norm_nonneg _)) two_ne_zero
@@ -505,9 +505,9 @@ private theorem mem_cone_of_tilted :
       ring
     have h4 : (L * ‖v‖) ^ 2 < (2 * ‖v - P.starProjection v‖) ^ 2 := by
       nlinarith [sq_nonneg ‖v - P.starProjection v‖]
-    have h5 := (sq_lt_sq₀ (mul_nonneg hL0.le (norm_nonneg v)) (by positivity)).1 h4
+    have := (sq_lt_sq₀ (mul_nonneg hL0.le (norm_nonneg v)) (by positivity)).1 h4
     linarith
-  have step2 : L / 4 * ‖v‖ < ‖v - T.starProjection v‖ := by
+  have : L / 4 * ‖v‖ < ‖v - T.starProjection v‖ := by
     have h := norm_sub_le_norm_sub_add_norm_sub v (T.starProjection v)
       (P.starProjection v)
     linarith [htilt v]
@@ -582,11 +582,11 @@ theorem exists_closed_lipschitz_graph_cover :
     have h16 : (L / 16) ^ n * (2 * ‖y - z‖) ^ n = (L / 8 * ‖y - z‖) ^ n := by
       rw [← mul_pow]
       ring
-    have heq : 1 / ((m : ℝ) + 1) * ((L / 16) ^ n / 2) * (2 * ‖y - z‖) ^ n =
+    have : 1 / ((m : ℝ) + 1) * ((L / 16) ^ n / 2) * (2 * ‖y - z‖) ^ n =
         1 / ((m : ℝ) + 1) * (L / 8 * ‖y - z‖) ^ n / 2 := by
       rw [← h16]
       ring
-    have hpos : 0 < 1 / ((m : ℝ) + 1) * (L / 8 * ‖y - z‖) ^ n := by positivity
+    have : 0 < 1 / ((m : ℝ) + 1) * (L / 8 * ‖y - z‖) ^ n := by positivity
     linarith
   choose Γ hΓclosed hΓgraph hΓcover using fun m k : ℕ ↦
     exists_closed_cover_of_local_graph N n L (1 / ((k : ℝ) + 1) / 2) P (E m k)

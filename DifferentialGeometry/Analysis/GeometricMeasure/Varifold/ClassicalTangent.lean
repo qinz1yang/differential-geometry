@@ -38,7 +38,7 @@ private theorem uniform_lower_density
     rw [hVeq]
     exact RectifiableVarifold.ofTangentField_hasAETangentPlane hM hθ' hPm hPt
   obtain ⟨Θ, hΘlim, -, hOne, -⟩ := V.lp_support_representation hn hU hH hp hLp hmult
-  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn
+  have : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have hp0 : 0 < p := by linarith
   have hκ : 0 < ((p - n) / (4 * p)) := by
     apply div_pos <;> linarith
@@ -120,7 +120,7 @@ private theorem uniform_lower_density
     obtain ⟨hF₁, hF₂, hF₃⟩ := hF s ⟨hs, hsR⟩
     refine ⟨F s, hF₁, hF₂, ?_⟩
     linarith [(abs_le.mp hF₃).2]
-  have hlog : 0 < Real.log (3 / 2) := Real.log_pos (by norm_num)
+  have : 0 < Real.log (3 / 2) := Real.log_pos (by norm_num)
   have hC : 0 ≤ Real.exp (Λ / 2) / 2 * Λ := by positivity
   obtain ⟨t₀, ht₀def⟩ : ∃ t₀ : ℝ, t₀ = min (min 1 (euclideanUnitBallVolume n / (4 * (Real.exp (Λ / 2) / 2 * Λ + 1))))
       (Real.log (3 / 2) / (Λ / 2 + 1)) := ⟨_, rfl⟩
@@ -164,11 +164,11 @@ private theorem uniform_lower_density
     key ζ ⟨hζs, closedBall_subset_closedBall hρ₀R hζx⟩ s hs (hsρ.trans hρ₀R)
   have htt := hts s hs hsρ
   have hF0 : 0 < F := (Real.exp_pos _).trans_le hF₁
-  have hF32 : F ≤ 3 / 2 :=
+  have : F ≤ 3 / 2 :=
     hF₂.trans ((Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left htt (by positivity))).trans ht₀Λ)
-  have hFa : 3 / 4 * euclideanUnitBallVolume n ≤ F * (V.weight.real (closedBall ζ s) / s ^ n) := by
+  have : 3 / 4 * euclideanUnitBallVolume n ≤ F * (V.weight.real (closedBall ζ s) / s ^ n) := by
     linarith [mul_le_mul_of_nonneg_left htt hC]
-  have ha0 : 0 < V.weight.real (closedBall ζ s) / s ^ n :=
+  have : 0 < V.weight.real (closedBall ζ s) / s ^ n :=
     pos_of_mul_pos_right (by linarith) hF0.le
   have ha2 : euclideanUnitBallVolume n / 2 ≤ V.weight.real (closedBall ζ s) / s ^ n := by nlinarith
   have hsn : 0 < s ^ n := pow_pos hs n
@@ -273,7 +273,7 @@ private theorem support_flatness : ∀ (μ : Measure (EuclideanSpace ℝ (Fin (n
   have h2ρ : 0 < 2 * ρ := by positivity
   have hρρ₀ : 2 * ρ ≤ ρ₀ := by linarith [min_le_left ρ₀ ρ₁]
   have hρρ₁ : 2 * ρ < ρ₁ := by linarith [min_le_right ρ₀ ρ₁]
-  have hA : μ.real (closedBall x (2 * ρ) \
+  have : μ.real (closedBall x (2 * ρ) \
       {y | infDist (y - x) (P : Set (EuclideanSpace ℝ (Fin (n + ℓ)))) < η / 8 * (2 * ρ)}) <
       (2 * ρ) ^ n * (a * α ^ n) := by
     have h : dist (((2 * ρ) ^ n)⁻¹ * μ.real (closedBall x (2 * ρ) \

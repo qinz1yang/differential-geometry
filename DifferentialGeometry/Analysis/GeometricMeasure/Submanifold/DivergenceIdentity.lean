@@ -341,7 +341,7 @@ private theorem chart_setIntegral_eq_zero_of_trace_fderiv_eq : ∀ (n N : ℕ) (
             _ ≤ δ * ‖x - y‖ := by simpa only [map_sub] using hf x hx y hy
             _ ≤ δ * (K * ‖L x - L y‖) := mul_le_mul_of_nonneg_left hb δ.2
             _ = _ := by ring
-        have htriangle : ‖L x - L y‖ ≤ ‖φ x - φ y‖ + ‖φ x - φ y - (L x - L y)‖ := by
+        have : ‖L x - L y‖ ≤ ‖φ x - φ y‖ + ‖φ x - φ y - (L x - L y)‖ := by
           simpa only [norm_sub_rev, add_comm] using
             (norm_le_norm_sub_add (L x - L y) (φ x - φ y))
         simp only [dist_eq_norm, NNReal.coe_inv, NNReal.coe_sub hδ.le, NNReal.coe_one,
@@ -402,7 +402,7 @@ private theorem chart_setIntegral_eq_zero_of_trace_fderiv_eq : ∀ (n N : ℕ) (
       have hJ : 0 < L.toLinearMap.normDet := by
         apply lt_of_le_of_ne L.toLinearMap.normDet_nonneg
         exact Ne.symm ((L.toLinearMap.normDet_ne_zero_tfae.out 5 1).mp hL)
-      have hqR : (1 : ℝ) < q := hq
+      have : (1 : ℝ) < q := hq
       have hmul : L.toLinearMap.normDet < (q : ℝ) * L.toLinearMap.normDet := by nlinarith
       have hnear : ∀ᶠ B : E →L[ℝ] F in 𝓝 L,
           B.toLinearMap.normDet < (q : ℝ) * L.toLinearMap.normDet ∧
@@ -460,7 +460,7 @@ private theorem chart_setIntegral_eq_zero_of_trace_fderiv_eq : ∀ (n N : ℕ) (
         simp only [mem_smul_set, image_add_left, mem_preimage, singleton_add] at hy
         rcases hy with ⟨a, az, ha⟩
         exact ⟨a, az, by simp only [ha, add_neg_cancel_left]⟩
-      have norm_a : ‖a‖ ≤ ‖z‖ + ε :=
+      have : ‖a‖ ≤ ‖z‖ + ε :=
         calc
           ‖a‖ = ‖z + (a - z)‖ := by simp only [add_sub_cancel]
           _ ≤ ‖z‖ + ‖a - z‖ := norm_add_le _ _
@@ -568,7 +568,7 @@ private theorem chart_setIntegral_eq_zero_of_trace_fderiv_eq : ∀ (n N : ℕ) (
                 filter_upwards [hderiv] with x hx
                 exact (hJ (fderiv ℝ Φ x) hx).1
               _ = _ := by rw [setLIntegral_const, mul_assoc]
-          have hJlower : ENNReal.ofReal (L i).toLinearMap.normDet * volume (B ∩ t i) ≤
+          have : ENNReal.ofReal (L i).toLinearMap.normDet * volume (B ∩ t i) ≤
               q * ∫⁻ x in B ∩ t i, ENNReal.ofReal (fderiv ℝ Φ x).toLinearMap.normDet := by
             calc
               _ = ∫⁻ _ in B ∩ t i, ENNReal.ofReal (L i).toLinearMap.normDet :=
@@ -894,7 +894,7 @@ private theorem inner_fderiv_normal_field_eq_neg_second_fundamental_form : ∀ (
     filter_upwards [hV.mem_nhds hxV] with x' hx'
     have hmem : ψ x' ∈ M := (hrep.image_eq ▸ mem_image_of_mem ψ hx').2
     exact hnorm _ hmem _ (by rw [hR V W ψ hrep x' hx']; exact ⟨b, rfl⟩)
-  have h4 : inner ℝ (Y (ψ x)) (fderiv ℝ (fderiv ℝ ψ) x a b) +
+  have : inner ℝ (Y (ψ x)) (fderiv ℝ (fderiv ℝ ψ) x a b) +
       inner ℝ (fderiv ℝ Y (ψ x) (fderiv ℝ ψ x a)) (fderiv ℝ ψ x b) = 0 := by
     simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply,
       fderivInnerCLM_apply, Function.comp_apply, ContinuousLinearMap.comp_zero, zero_add,
@@ -905,7 +905,7 @@ private theorem inner_fderiv_normal_field_eq_neg_second_fundamental_form : ∀ (
     rw [tangentProjection_of_mem hy, tangentSpace_of_mem hy]
     exact Submodule.starProjection_apply_mem _ _
   rw [hC V W ψ hrep x hxV a b, normalPartT, inner_sub_right, h5, sub_zero]
-  have h6 := real_inner_comm (fderiv ℝ ψ x b) (fderiv ℝ Y (ψ x) (fderiv ℝ ψ x a))
+  have := real_inner_comm (fderiv ℝ ψ x b) (fderiv ℝ Y (ψ x) (fderiv ℝ ψ x a))
   linarith
 private theorem mean_curvature_eq_normalPart_gram_trace : ∀ (n N : ℕ) (M : Set (Rn N)) (y : Rn N) (A : Rn n →L[ℝ] Rn N) (S : Rn n →L[ℝ] Rn n →L[ℝ] Rn N), Function.Injective A → tangentSpaceT M y = LinearMap.range A.toLinearMap → (∀ a b : Rn n, secondFundamentalFormT M y (A a) (A b) = normalPartT M y (S a b)) → meanCurvatureT M y = normalPartT M y (∑ k : Fin n, ∑ l : Fin n, inner ℝ (EuclideanSpace.single k (1 : ℝ)) (Ring.inverse (ContinuousLinearMap.adjoint A ∘L A) (EuclideanSpace.single l (1 : ℝ))) • S (EuclideanSpace.single k (1 : ℝ)) (EuclideanSpace.single l (1 : ℝ))) := by
   intro n N M y A S hA hT hB
