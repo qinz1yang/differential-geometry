@@ -12901,7 +12901,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleModelP
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeCurv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeFam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleTimeHLow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabForward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabSeedFirstExit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabStayEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabThreshold
