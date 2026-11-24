@@ -842,7 +842,6 @@ public import DifferentialGeometry.Analysis.Calculus.UniformConvergenceRatio
 public import DifferentialGeometry.Analysis.Calculus.UniformEllipticity
 public import DifferentialGeometry.Analysis.Calculus.UniformInversePowerBounds
 public import DifferentialGeometry.Analysis.Calculus.UniformLimit
-public import DifferentialGeometry.Analysis.Calculus.UniformLimitsDeriv
 public import DifferentialGeometry.Analysis.Calculus.UniformParameter
 public import DifferentialGeometry.Analysis.Calculus.UniformRelativeContinuity
 public import DifferentialGeometry.Analysis.Calculus.UniformSeedWindowConstants

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Topology.MetricSpace.Cauchy
-public import DifferentialGeometry.Analysis.Calculus.UniformLimitsDeriv
+public import DifferentialGeometry.Analysis.Calculus.UniformConvergence
 
 @[expose] public section
 
