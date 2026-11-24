@@ -111,22 +111,6 @@ private theorem inwardRadialChart_sphere
     inwardRadialChart T v (q : E3) = T (q, 0) := by
   simpa only [one_smul, sub_self, mul_zero] using inwardRadialChart_apply T v q 1 zero_lt_one
 
-private theorem image_ball_of_image_closedBall
-    (F : E3 ≃ₘ[ℝ] E3) (hF : F '' closedBall (0 : E3) 1 = closedBall (0 : E3) 1) :
-    F '' ball (0 : E3) 1 = ball (0 : E3) 1 := by
-  have h := congrArg interior hF
-  change interior (F.toHomeomorph '' closedBall (0 : E3) 1) = interior (closedBall (0 : E3) 1) at h
-  rw [← F.toHomeomorph.image_interior, interior_closedBall _ one_ne_zero] at h
-  exact h
-
-private theorem image_sphere_of_image_closedBall
-    (F : E3 ≃ₘ[ℝ] E3) (hF : F '' closedBall (0 : E3) 1 = closedBall (0 : E3) 1) :
-    F '' sphere (0 : E3) 1 = sphere (0 : E3) 1 := by
-  have h := congrArg frontier hF
-  change frontier (F.toHomeomorph '' closedBall (0 : E3) 1) = frontier (closedBall (0 : E3) 1) at h
-  rw [← F.toHomeomorph.image_frontier, frontier_closedBall _ one_ne_zero] at h
-  exact h
-
 variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace E3 Z] [T2Space Z] [CompactSpace Z]
   [T2Space M]
 
@@ -247,8 +231,16 @@ theorem exists_ball_complement_chart_of_ball_complement_and_cylinder
     linarith
   obtain ⟨F, hFball, V, hVo, hSV, hVH, hFH⟩ :=
     exists_diffeomorph_eqOn_neighborhood_of_sphere_preserving_partialDiffeomorph H hHs hHimage hHmap
-  have hFopen := image_ball_of_image_closedBall F hFball
-  have hFsphere := image_sphere_of_image_closedBall F hFball
+  have hFopen : F '' ball (0 : E3) 1 = ball (0 : E3) 1 := by
+    have h := congrArg interior hFball
+    change interior (F.toHomeomorph '' closedBall (0 : E3) 1) = interior (closedBall (0 : E3) 1) at h
+    rw [← F.toHomeomorph.image_interior, interior_closedBall _ one_ne_zero] at h
+    exact h
+  have hFsphere : F '' sphere (0 : E3) 1 = sphere (0 : E3) 1 := by
+    have h := congrArg frontier hFball
+    change frontier (F.toHomeomorph '' closedBall (0 : E3) 1) = frontier (closedBall (0 : E3) 1) at h
+    rw [← F.toHomeomorph.image_frontier, frontier_closedBall _ one_ne_zero] at h
+    exact h
   let Q := (b.symm.trans F.symm.toPartialDiffeomorph).trans R
   let J : Set Z := (b ∘ F) '' L
   have hJc : IsCompact J := by
