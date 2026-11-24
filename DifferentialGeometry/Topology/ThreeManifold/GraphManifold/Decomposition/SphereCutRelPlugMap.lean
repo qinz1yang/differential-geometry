@@ -182,12 +182,6 @@ private theorem placedMap_eventuallyEq (t : Fin 2) {x : Y.cut.Q.Carrier} (hx : x
 
 variable {Ψ φ Θ}
 
-private theorem contMDiff_placedSide
-    (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source) (t : Fin 2) :
-    ContMDiff Y.cut.Q.model X.Q.model ∞ (Y.placedSide Ψ φ Θ t) :=
-  Ψ.symm.contMDiff.comp ((contMDiff_solidTubeFill (h3 t)).comp
-    ((Θ t).contMDiff.comp (Y.solid t).symm.contMDiff))
-
 private theorem bijective_mfderiv_placedSide
     (h3 : ∀ t, {p : PlaneLift.{u} × Circle | ‖p.1.down‖ ≤ 3} ⊆ (φ t).source) (t : Fin 2)
     (x : Y.piece t) :
@@ -223,7 +217,8 @@ theorem contMDiff_placedMap
   have hi : ContMDiffAt Y.cut.Q.model Y.cut.Q.model ∞ (Y.pieceInv t) x :=
     (Y.pieceInv t).contMDiffOn.contMDiffAt
       ((Y.pieceInv t).open_source.mem_nhds (by rw [Y.pieceInv_source]; exact hx))
-  exact ((Y.contMDiff_placedSide h3 t).contMDiffAt.comp x hi).congr_of_eventuallyEq
+  exact ((Ψ.symm.contMDiff.comp ((contMDiff_solidTubeFill (h3 t)).comp
+    ((Θ t).contMDiff.comp (Y.solid t).symm.contMDiff))).contMDiffAt.comp x hi).congr_of_eventuallyEq
     (Y.placedMap_eventuallyEq Ψ φ Θ t hx)
 
 theorem bijective_mfderiv_placedMap
@@ -237,7 +232,8 @@ theorem bijective_mfderiv_placedMap
     ((Y.pieceInv t).contMDiffOn.contMDiffAt
       ((Y.pieceInv t).open_source.mem_nhds hxs)).mdifferentiableAt (by simp)
   have hs : MDifferentiableAt Y.cut.Q.model X.Q.model (Y.placedSide Ψ φ Θ t) (Y.pieceInv t x) :=
-    (Y.contMDiff_placedSide h3 t).mdifferentiableAt (by simp)
+    ((Ψ.symm.contMDiff.comp ((contMDiff_solidTubeFill (h3 t)).comp
+    ((Θ t).contMDiff.comp (Y.solid t).symm.contMDiff)))).mdifferentiableAt (by simp)
   exact bijective_mfderiv_comp_of_mdifferentiableAt hi hs (PartialDiffeomorph.bijective_mfderiv_of_mem_source _ hxs)
     (Y.bijective_mfderiv_placedSide h3 t _)
 
