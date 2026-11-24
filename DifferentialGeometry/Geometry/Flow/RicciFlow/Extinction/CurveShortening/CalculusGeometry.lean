@@ -60,17 +60,11 @@ private theorem slice_covAlong_contMDiff
     (hV.comp contMDiff_fst)
   exact htwo.comp (contMDiff_id.prodMk (contMDiff_const (c := (0 : ℝ))))
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-private theorem slice_space_smooth (c : CurveMap M) (J : Set ℝ)
-    (hc : c.SmoothOn (I := I) J) (t : ℝ) (ht : t ∈ J) :
-    ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x => c.lift x t) :=
-  contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
 theorem CurveMap.speed_sq_contDiff (g : ℝ → SmoothRiemannianMetric I M) (c : CurveMap M)
     (J : Set ℝ) (hc : c.SmoothOn (I := I) J) (t : ℝ) (ht : t ∈ J) :
     ContDiff ℝ ∞ (fun x => c.speed g x t ^ 2) := by
-  have hg := slice_space_smooth c J hc t ht
+  have hg := contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
   have hX := Geometry.Curve.TensorJetBounds.curve_velocity_contMDiff (fun x => c.lift x t) hg
   have hsq := Geometry.Curve.TensorJetBounds.curve_inner_contDiff (g t) (fun x => c.lift x t)
     (fun x => c.X x t) (fun x => c.X x t) hg hX hX
@@ -88,7 +82,7 @@ theorem CurveMap.speed_contDiff (g : ℝ → SmoothRiemannianMetric I M) (c : Cu
     (J : Set ℝ) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (t : ℝ) (ht : t ∈ J) :
     ContDiff ℝ ∞ (fun x => c.speed g x t) := by
-  have hg := slice_space_smooth c J hc t ht
+  have hg := contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
   have hX := Geometry.Curve.TensorJetBounds.curve_velocity_contMDiff (fun x => c.lift x t) hg
   have hsq := Geometry.Curve.TensorJetBounds.curve_inner_contDiff (g t) (fun x => c.lift x t)
     (fun x => c.X x t) (fun x => c.X x t) hg hX hX
@@ -100,7 +94,7 @@ theorem CurveMap.unitTangent_contMDiff (g : ℝ → SmoothRiemannianMetric I M)
     (hi : c.ImmersedOn (I := I) J) (t : ℝ) (ht : t ∈ J) :
     ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (c.lift x t) (c.unitTangent g x t)) := by
-  have hg := slice_space_smooth c J hc t ht
+  have hg := contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
   have hX := Geometry.Curve.TensorJetBounds.curve_velocity_contMDiff (fun x => c.lift x t) hg
   have hs := c.speed_contDiff g J hc hi t ht
   exact slice_smul_contMDiff (fun x => c.lift x t) (fun x => c.X x t)
@@ -114,7 +108,7 @@ theorem CurveMap.curvatureVector_contMDiff
     (hi : c.ImmersedOn (I := I) J) (t : ℝ) (ht : t ∈ J) :
     ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun x => TotalSpace.mk' E (c.lift x t) (c.curvatureVector g x t)) := by
-  have hg := slice_space_smooth c J hc t ht
+  have hg := contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
   have hs := c.speed_contDiff g J hc hi t ht
   have hDT := slice_covAlong_contMDiff (g t) (fun x => c.lift x t)
     (fun x => c.unitTangent g x t) (c.unitTangent_contMDiff g J hc hi t ht)
@@ -128,7 +122,7 @@ theorem CurveMap.curvatureSq_contDiff
     (c : CurveMap M) (J : Set ℝ) (hc : c.SmoothOn (I := I) J)
     (hi : c.ImmersedOn (I := I) J) (t : ℝ) (ht : t ∈ J) :
     ContDiff ℝ ∞ (fun x => c.curvatureSq g x t) := by
-  have hg := slice_space_smooth c J hc t ht
+  have hg := contMDiffOn_univ.mp (CurveMap.space_slice_contMDiffOn c J hc t ht)
   have hH := c.curvatureVector_contMDiff g J hc hi t ht
   have hsq := Geometry.Curve.TensorJetBounds.curve_inner_contDiff (g t) (fun x => c.lift x t)
     (fun x => c.curvatureVector g x t) (fun x => c.curvatureVector g x t) hg hH hH
@@ -197,19 +191,14 @@ theorem Dx_add_period (g : ℝ → SmoothRiemannianMetric I M)
   rw [hd, one_smul] at hcomp
   exact hcomp.symm
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-private theorem slice_mdifferentiableAt (c : CurveMap M) (J : Set ℝ) (hc : c.SmoothOn (I := I) J)
-    (t : ℝ) (ht : t ∈ J) (y : ℝ) :
-    MDifferentiableAt 𝓘(ℝ, ℝ) I (fun z => c.lift z t) y :=
-  (slice_space_smooth c J hc t ht).mdifferentiableAt (by norm_num)
-
 omit [CompleteSpace E] in
 private theorem curvatureSq_add_period (g : ℝ → SmoothRiemannianMetric I M)
     (c : CurveMap M) (J : Set ℝ) (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)
     (t : ℝ) (ht : t ∈ J) (x : ℝ) :
     c.curvatureSq g (x + 1) t = c.curvatureSq g x t := by
   have hγ : ∀ y, MDifferentiableAt 𝓘(ℝ, ℝ) I (fun z => c.lift z t) y :=
-    fun y => slice_mdifferentiableAt c J hc t ht y
+    fun y => ((contMDiffOn_univ.mp
+      (CurveMap.space_slice_contMDiffOn c J hc t ht)).mdifferentiableAt (by norm_num))
   have hs : c.speed g (x + 1) t = c.speed g x t := c.speed_add_period g t x (hγ (x + 1))
   have hD : c.Dx g (c.unitTangent g) (x + 1) t = c.Dx g (c.unitTangent g) x t :=
     c.Dx_add_period g t x (c.unitTangent g)
@@ -235,7 +224,8 @@ theorem curvatureSq_speed_periodic (g : ℝ → SmoothRiemannianMetric I M)
     change c.curvatureSq g (x + 1) t * c.speed g (x + 1) t =
       c.curvatureSq g x t * c.speed g x t
     rw [curvatureSq_add_period g c J hc hi t ht x,
-      c.speed_add_period g t x (slice_mdifferentiableAt c J hc t ht (x + 1))]
+      c.speed_add_period g t x (((contMDiffOn_univ.mp
+        (CurveMap.space_slice_contMDiffOn c J hc t ht)).mdifferentiableAt (by norm_num)))]
 
 end CurveMap
 
