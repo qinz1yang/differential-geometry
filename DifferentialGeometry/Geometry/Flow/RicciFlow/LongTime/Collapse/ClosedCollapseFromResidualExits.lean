@@ -72,15 +72,6 @@ theorem certificate_gate (hK : 10 ≤ K) (A : ℝ → ℝ)
   closed_register_with_eventual_decomposition_certificate_of_rows K hK A hA Wseq gseq hf hg
     (closed_rowsAt_all_of_residuals K hres)
 
-theorem closedSeq_gate (hK : 10 ≤ K) (A : ℝ → ℝ)
-    (hA : ∀ x, 0 < x → 0 < A x)
-    (W : ℕ → CompactCarrier.{0}) [hW : ∀ m, ConnectedSpace (W m).Carrier]
-    (g : ∀ m, SmoothRiemannianMetric (W m).model (W m).Carrier)
-    (hseq : ∀ m, (∀ p, curvatureRadius (g m) p ≠ ⊤) ∧
-      closedCollapseHypotheses (W m) (g m) K A (closedCounterexampleRatio (m + 2))) :
-    ∃ N : ℕ, ∀ m : ℕ, N ≤ m → ∃ Dc : ClosedDecompositionCertificate (W m), Dc.cert.RimProduct :=
-  eventually_closed_decomposition_certificate K hK A hA (closed_rowsAt_all_of_residuals K hres) W g hseq
-
 theorem threshold_gate (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
