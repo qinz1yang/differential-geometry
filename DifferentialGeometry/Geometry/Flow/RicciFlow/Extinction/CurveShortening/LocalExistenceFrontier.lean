@@ -21,14 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
   [IsManifold I ∞ M] in
-theorem CurveMap.velocity_congr_set {c : CurveMap M} {J J' : Set ℝ} {x t : ℝ}
-    (h : J =ᶠ[𝓝[{t}ᶜ] t] J') :
-    c.velocity (I := I) J x t = c.velocity (I := I) J' x t := by
-  simp only [CurveMap.velocity]
-  rw [mfderivWithin_congr_set' (I := 𝓘(ℝ, ℝ)) (I' := I) t h]
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-  [IsManifold I ∞ M] in
 theorem CurveMap.velocity_Icc_of_lt {c : CurveMap M} {t₀ σ τ : ℝ}
     (hσ : 0 < σ) (hστ : σ < τ)
     (hsm : c.SmoothOn (I := I) (Icc t₀ (t₀ + τ))) {x t : ℝ}
