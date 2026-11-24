@@ -56,19 +56,4 @@ theorem norm_integral_quadratic_add_div_two_le
       · exact norm_integral_quadratic_le_integral_norm_sq A hA hC hb
     _ = _ := by ring
 
-theorem tendsto_integral_quadratic_add_div_two_of_tendsto_integral_norm_sq
-    (μn : ℕ → Measure P) (A : ℕ → P → X →L[ℝ] X →L[ℝ] ℝ)
-    (hA : ∀ n v w, AEStronglyMeasurable (fun x => A n x v w) (μn n))
-    {C : ℝ} (hC : ∀ n, ∀ᵐ x ∂μn n, ‖A n x‖ ≤ C)
-    (a b : ℕ → P → X)
-    (ha : ∀ n, MemLp (a n) 2 (μn n)) (hb : ∀ n, MemLp (b n) 2 (μn n))
-    (hlim : Tendsto (fun n => ∫ x, (‖a n x‖ ^ 2 + ‖b n x‖ ^ 2) / 2 ∂μn n)
-      atTop (𝓝 0)) :
-    Tendsto
-      (fun n => ∫ x, (A n x (a n x) (a n x) + A n x (b n x) (b n x)) / 2 ∂μn n)
-      atTop (𝓝 0) := by
-  apply squeeze_zero_norm (fun n =>
-    norm_integral_quadratic_add_div_two_le (A n) (hA n) (hC n) (ha n) (hb n))
-  simpa only [mul_zero] using hlim.const_mul C
-
 end MeasureTheory
