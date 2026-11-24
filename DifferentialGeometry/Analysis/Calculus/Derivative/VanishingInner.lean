@@ -51,11 +51,6 @@ theorem inner_comm {F : Type*} [AddCommGroup F] [Module ℝ F]
     g.inner x y = g.inner y x := by
   simpa using g.conj_inner_symm y x
 
-private theorem inner_zero_left_core {F : Type*} [AddCommGroup F] [Module ℝ F]
-    (g : InnerProductSpace.Core ℝ F) (y : F) :
-    g.inner 0 y = 0 := by
-  simpa using g.smul_left (0 : F) y (0 : ℝ)
-
 private theorem inner_eq_sum_repr_core {F : Type*} [AddCommGroup F] [Module ℝ F]
     {ι : Type*} [Fintype ι] (g : InnerProductSpace.Core ℝ F)
     (bas : Module.Basis ι ℝ F) (X Y : F) :
@@ -152,7 +147,7 @@ private theorem hasDerivWithinAt_inner_of_vanishing_family_orthonormal {F : Type
     ring
   have halpha0 : ∀ k, alpha s k = 0 := by
     intro k
-    simp only [halpha, hV0, inner_zero_left_core]
+    simp only [halpha, hV0, InnerProductSpace.Core.inner_zero_left]
   have hgam0 : ∀ k, gam s k = 0 := by
     intro k
     simp only [hgam, hdd]
@@ -210,7 +205,7 @@ private theorem hasDerivWithinAt_inner_of_vanishing_family_orthonormal {F : Type
             (𝓝[K] s) (𝓝 ((g s).inner (V s) (e l))) :=
           (hF (e l)).continuousWithinAt
         rw [hV0] at hc
-        simpa [inner_zero_left_core] using hc.abs
+        simpa [InnerProductSpace.Core.inner_zero_left] using hc.abs
       have h := tendsto_finsetSum (Finset.univ)
         (fun l (_ : l ∈ Finset.univ) => hcont l)
       have h2 : Tendsto (fun r : ℝ => ∑ l, |(g r).inner (V r) (e l)|)
