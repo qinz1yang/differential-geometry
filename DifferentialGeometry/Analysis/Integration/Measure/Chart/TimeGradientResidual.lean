@@ -80,13 +80,6 @@ theorem time_spatial_residual_eq_zero_of_notMem_tsupport
   simp only [zero_apply, zero_add, mul_zero]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem tsupport_time_spatial_residual_subset
-    (u ψ : ℝ × M → ℝ) (V : (t : ℝ) → (x : M) → TangentSpace I x) :
-    tsupport (fun z : ℝ × M => u z * (deriv (fun t => ψ (t, z.2)) z.1 +
-      mvfderiv I (fun x => ψ (z.1, x)) z.2 (V z.1 z.2))) ⊆ tsupport ψ := by
-  exact DifferentialGeometry.Analysis.Calculus.tsupport_differentialOperator_subset u ψ V
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem tsupport_time_spatial_residual_slice_subset
     (u ψ : ℝ × M → ℝ)
     (V : (t : ℝ) → (x : M) → TangentSpace I x) (t : ℝ) :
@@ -102,7 +95,8 @@ private theorem tsupport_time_spatial_residual_slice_subset
       (fun z : ℝ × M => u z * (deriv (fun s => ψ (s, z.2)) z.1 +
         mvfderiv I (fun y => ψ (z.1, y)) z.2 (V z.1 z.2)))
       (continuous_const.prodMk continuous_id) hx
-  exact hslice.trans (Set.image_mono (tsupport_time_spatial_residual_subset u ψ V))
+  exact hslice.trans (Set.image_mono
+    (DifferentialGeometry.Analysis.Calculus.tsupport_differentialOperator_subset u ψ V))
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 theorem hasCompactSupport_time_spatial_residual_slice
