@@ -324,16 +324,6 @@ private theorem sum_mul_sum_symm
       rw [hw i j]
       exact (mul_assoc _ _ _).trans (mul_left_comm _ _ _)
 
-private theorem integrable_mul_of_memLp_two
-    {X : Type*} [TopologicalSpace X] [T2Space X]
-    [MeasurableSpace X] [OpensMeasurableSpace X]
-    {μ : Measure X} [IsLocallyFiniteMeasure μ] {f q : X → ℝ}
-    (hf : MemLp f 2 μ) (hq : Continuous q) (hq_compact : HasCompactSupport q) :
-    Integrable (fun x => f x * q x) μ := by
-  have hf_loc : LocallyIntegrable f μ := hf.locallyIntegrable (by norm_num)
-  simpa only [smul_eq_mul] using
-    hf_loc.integrable_smul_right_of_hasCompactSupport hq hq_compact
-
 theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     [NeZero (Module.finrank ℝ E)]
@@ -463,12 +453,19 @@ theorem isSupersolution_chartPushedRaw_of_isLaplacianLEDistributionalOn
         (fun y => (fderiv ℝ (q i) y) (EuclideanSpace.single i (1 : ℝ)))
       exact HasCompactSupport.fderiv_apply ℝ (hq_compact i)
         (EuclideanSpace.single i (1 : ℝ))
-    exact integrable_mul_of_memLp_two hwv.memLp hpartial_cont hpartial_compact
+    have hf_loc : LocallyIntegrable v ((volume : Measure EuclN).restrict Omega) :=
+      hwv.memLp.locallyIntegrable (by norm_num)
+    simpa only [smul_eq_mul] using
+      hf_loc.integrable_smul_right_of_hasCompactSupport hpartial_cont hpartial_compact
   have hright_int (i : Fin (Module.finrank ℝ E)) :
       Integrable (fun y => hwv.weakGrad y i * q i y)
         ((volume : Measure EuclN).restrict Omega) := by
-    exact integrable_mul_of_memLp_two (hwv.weakGrad_component_memLp i)
-      (hq_smooth i).continuous (hq_compact i)
+    have hf_loc : LocallyIntegrable (fun y => hwv.weakGrad y i)
+        ((volume : Measure EuclN).restrict Omega) :=
+      (hwv.weakGrad_component_memLp i).locallyIntegrable (by norm_num)
+    simpa only [smul_eq_mul] using
+      hf_loc.integrable_smul_right_of_hasCompactSupport
+        (hq_smooth i).continuous (hq_compact i)
   have hibp (i : Fin (Module.finrank ℝ E)) :
       (∫ y in Omega, v y * euclidPartial (E := E) i (q i) y
           ∂(volume : Measure EuclN)) =
