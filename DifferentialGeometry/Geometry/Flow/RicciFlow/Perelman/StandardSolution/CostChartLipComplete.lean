@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Bundle Filter Function MeasureTheory Set
 open DifferentialGeometry
@@ -526,4 +525,3 @@ theorem lCost_chart_lip_of_rm
 
 end DifferentialGeometry.RicciFlow
 
-end

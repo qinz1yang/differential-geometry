@@ -8,7 +8,6 @@ public import DifferentialGeometry.Topology.Manifold.CurveIntervalExtension
 
 @[expose] public section
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
@@ -263,4 +262,3 @@ theorem exists_lRegularizedGeodesic_extension_Ioc_of_contMDiff_one
 
 end DifferentialGeometry.RicciFlow.Perelman
 
-end

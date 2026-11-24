@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Compactness.
 
 @[expose] public section
 
-noncomputable section
 
 
 namespace DifferentialGeometry.CheegerGromovCompactness

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ra
 
 set_option autoImplicit false
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

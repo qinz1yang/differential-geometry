@@ -61,7 +61,6 @@ end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

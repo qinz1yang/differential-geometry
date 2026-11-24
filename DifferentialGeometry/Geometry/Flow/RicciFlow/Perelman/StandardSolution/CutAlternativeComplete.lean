@@ -51,7 +51,6 @@ import all Mathlib.Topology.Order.OrderClosed
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Bornology Bundle Filter Function MeasureTheory Set
 open DifferentialGeometry
@@ -470,4 +469,3 @@ theorem lCut_split_of_rm
 
 end DifferentialGeometry.RicciFlow
 
-end

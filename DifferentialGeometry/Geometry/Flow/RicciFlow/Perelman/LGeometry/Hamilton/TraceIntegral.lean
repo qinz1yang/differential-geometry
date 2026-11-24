@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Integration.IntervalIntegral.Truncat
 
 set_option autoImplicit false
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

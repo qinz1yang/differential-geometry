@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cu
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
