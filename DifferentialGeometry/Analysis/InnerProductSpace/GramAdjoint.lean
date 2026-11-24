@@ -41,7 +41,7 @@ theorem gram_adjoint_upper (A : V →L[ℝ] F) {γ : ℝ} (hγ : 0 ≤ γ)
   rcases eq_or_ne ‖y‖ 0 with h0 | h0
   · rw [h0]; positivity
   have hpos : 0 < ‖y‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm h0)
-  have h4 : ‖y‖ ^ 2 ≤ (1 + γ) * ‖y‖ * ‖ξ‖ :=
+  have : ‖y‖ ^ 2 ≤ (1 + γ) * ‖y‖ * ‖ξ‖ :=
     h1 ▸ h2.trans (mul_le_mul_of_nonneg_right h3 (norm_nonneg _))
   have h5 : ‖y‖ * ‖y‖ ≤ ‖y‖ * ((1 + γ) * ‖ξ‖) := by nlinarith
   exact le_of_mul_le_mul_left h5 hpos

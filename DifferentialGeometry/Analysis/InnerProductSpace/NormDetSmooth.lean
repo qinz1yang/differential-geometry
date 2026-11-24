@@ -77,7 +77,7 @@ theorem contDiff_continuousLinearMap_adjoint :
     ContDiff ℝ 1 (fun A : E →L[ℝ] E => A.adjoint) := by
   have h : IsBoundedLinearMap ℝ (fun A : E →L[ℝ] E => A.adjoint) := by
     refine ⟨⟨?_, ?_⟩, 1, one_pos, fun A => ?_⟩
-    · intro A B
+    · intro A _
       simp
     · intro c A
       simp
@@ -110,7 +110,7 @@ def gramProjection (L π : E →L[ℝ] E) : E →L[ℝ] E :=
 
 theorem contDiff_gramProjection :
     ContDiff ℝ 1 (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => gramProjection p.1 p.2) := by
-  have hadj : ContDiff ℝ 1 (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.adjoint) :=
+  have : ContDiff ℝ 1 (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => p.1.adjoint) :=
     contDiff_continuousLinearMap_adjoint.comp contDiff_fst
   have h : (fun p : (E →L[ℝ] E) × (E →L[ℝ] E) => gramProjection p.1 p.2) =
       fun p => p.2.comp (p.1.adjoint.comp (p.1.comp p.2)) +
@@ -137,7 +137,7 @@ theorem normDet_comp_subtype_sq_eq_det_gramProjection
       S.starProjection_apply_eq_zero_iff.mpr y.property
     have hxy : S.starProjection ((x : E) + y) = x := by
       simp [map_add, hx, hy]
-    have hsub : ((x : E) + y) - S.starProjection ((x : E) + y) = y := by
+    have : ((x : E) + y) - S.starProjection ((x : E) + y) = y := by
       rw [hxy, add_sub_cancel_left]
     have hproj : S.starProjection (L.adjoint (L (x : E))) = ((A x : S) : E) := by
       have hmem : ((A x : S) : E) ∈ S := (A x).property

@@ -351,7 +351,7 @@ private theorem norm_sq_complex_clm_le_twice {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (L : ℂ →L[ℝ] E) :
     ‖L‖ ^ 2 ≤ 2 * (‖L 1‖ ^ 2 + ‖L Complex.I‖ ^ 2) := by
   have h := norm_complex_clm_le_add L
-  have hsq := (sq_le_sq₀ (norm_nonneg _) (by positivity)).mpr h
+  have := (sq_le_sq₀ (norm_nonneg _) (by positivity)).mpr h
   nlinarith [sq_nonneg (‖L 1‖ - ‖L Complex.I‖)]
 
 theorem ContDiffAt.norm_laplacian_clm_comp_le_of_energy_bound

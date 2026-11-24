@@ -15,26 +15,26 @@ private lemma abs_mul_le_sum_sq
     {n : Type*} [Fintype n] (ξ : n → ℝ) (i j : n) :
     |ξ i * ξ j| ≤ ∑ k : n, ξ k ^ 2 := by
   classical
-  have hAMGM : 2 * |ξ i * ξ j| ≤ ξ i ^ 2 + ξ j ^ 2 := by
-    have h := sq_nonneg (|ξ i| - |ξ j|)
+  have : 2 * |ξ i * ξ j| ≤ ξ i ^ 2 + ξ j ^ 2 := by
+    have := sq_nonneg (|ξ i| - |ξ j|)
     have h_abs_sq_i : |ξ i| ^ 2 = ξ i ^ 2 := sq_abs (ξ i)
     have h_abs_sq_j : |ξ j| ^ 2 = ξ j ^ 2 := sq_abs (ξ j)
     have h_abs_mul : |ξ i * ξ j| = |ξ i| * |ξ j| := abs_mul _ _
     nlinarith [h_abs_sq_i, h_abs_sq_j, h_abs_mul,
       abs_nonneg (ξ i), abs_nonneg (ξ j)]
   have h_half_le : |ξ i * ξ j| ≤ (ξ i ^ 2 + ξ j ^ 2) / 2 := by linarith
-  have h_i_le : ξ i ^ 2 ≤ ∑ k : n, ξ k ^ 2 := by
+  have : ξ i ^ 2 ≤ ∑ k : n, ξ k ^ 2 := by
     refine Finset.single_le_sum (s := Finset.univ)
       (f := fun k : n => ξ k ^ 2) ?_ (Finset.mem_univ i)
     intro k _
     exact sq_nonneg _
-  have h_j_le : ξ j ^ 2 ≤ ∑ k : n, ξ k ^ 2 := by
+  have : ξ j ^ 2 ≤ ∑ k : n, ξ k ^ 2 := by
     refine Finset.single_le_sum (s := Finset.univ)
       (f := fun k : n => ξ k ^ 2) ?_ (Finset.mem_univ j)
     intro k _
     exact sq_nonneg _
   have h_half_total : (ξ i ^ 2 + ξ j ^ 2) / 2 ≤ ∑ k : n, ξ k ^ 2 := by
-    have h_sum_le : ξ i ^ 2 + ξ j ^ 2 ≤ 2 * ∑ k : n, ξ k ^ 2 := by linarith
+    have : ξ i ^ 2 + ξ j ^ 2 ≤ 2 * ∑ k : n, ξ k ^ 2 := by linarith
     linarith
   exact le_trans h_half_le h_half_total
 

@@ -28,7 +28,7 @@ private theorem abs_pairing_le_sqrt_mul_sqrt
     · subst v
       simp
     · exact (hpos v hv).le
-  have hw_nn : 0 ≤ g w w := by
+  have : 0 ≤ g w w := by
     by_cases hw : w = 0
     · subst w
       simp
@@ -61,7 +61,7 @@ private theorem abs_pairing_le_sqrt_mul_sqrt
       exact mul_nonneg hwpos.le hnonneg
     have hcalc : c * (b - a * a / c) = b * c - a * a := by
       field_simp [hc]
-    have hmul' : 0 ≤ b * c - a * a := by
+    have : 0 ≤ b * c - a * a := by
       simpa [hcalc] using hmul
     nlinarith
   calc
@@ -134,7 +134,7 @@ theorem metricComparisonDifferenceEndomorphism_inner_le
       rw [← Real.sqrt_mul (hg0_nonneg _), Real.sqrt_mul_self (hg0_nonneg _)]
     have hb : |h (D v) (D v)| ≤ δ * g₀ (D v) (D v) := by
       simpa only [mul_assoc, hsqrt_sq] using hδ (D v) (D v)
-    have hbm := (abs_le.mp hb).1
+    have := (abs_le.mp hb).1
     rw [htie (D v) (D v)]
     nlinarith
   have hgate : |h v (D v)| ≤ δ * Nv * N := by
@@ -146,11 +146,11 @@ theorem metricComparisonDifferenceEndomorphism_inner_le
     rw [hN_sq]
     exact hlow.trans hg1_le
   by_cases hN0 : N = 0
-  · have hg0D : g₀ (D v) (D v) = 0 := by
+  · have : g₀ (D v) (D v) = 0 := by
       rw [← hN_sq, hN0, mul_zero]
     have hDzero : D v = 0 := by
       by_contra hne
-      have hp := h0pos (D v) hne
+      have := h0pos (D v) hne
       linarith
     have hz : g₀ (D v) w = 0 := by
       rw [hDzero]

@@ -107,7 +107,7 @@ private theorem gramSchmidt_orth_strong
     intro i hi_le
     by_cases hi_lt : i.val ≤ k
     · exact ih i hi_lt
-    · have hi_eq : i.val = k + 1 := by omega
+    · have : i.val = k + 1 := by omega
       have ih_below : ∀ j : Fin m, j.val < i.val →
           raw B v j ≠ 0 ∧
           (∀ j' : Fin m, j'.val < j.val →

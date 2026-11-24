@@ -246,7 +246,7 @@ theorem exists_glide_lattice_normal_form (hV : finrank ℝ V = 2) (Λ : Submodul
   have hdw : d • w ∈ Λ := (hPw _).mp ((hPw_iff _).mpr ⟨1, by rw [Int.cast_one, one_mul]⟩)
   refine ⟨a • u, d • w, (γ / 2) • w, k, ?_, ?_, fun z => ⟨fun hz => ?_, ?_⟩, ?_, ?_, ?_⟩
   · rw [LinearIndependent.pair_iff]
-    intro s t hst
+    intro _ t hst
     have h1 := congrArg (fun z => ⟪u, z⟫_ℝ) hst
     have h2 := congrArg (fun z => ⟪w, z⟫_ℝ) hst
     have huw' : ⟪w, u⟫_ℝ = 0 := by rw [real_inner_comm]; exact huw

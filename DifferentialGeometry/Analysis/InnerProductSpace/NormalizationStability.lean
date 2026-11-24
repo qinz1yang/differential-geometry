@@ -36,21 +36,21 @@ theorem normalization_stability_of_inner_perturbation
     linarith [(abs_le.mp hclose).2]
   let s := Real.sqrt (g v v)
   have hs2 : s ^ 2 = g v v := Real.sq_sqrt (by linarith)
-  have hslo : 1 - δ ≤ s := by
+  have : 1 - δ ≤ s := by
     have h := (Real.le_sqrt (by linarith) (by linarith)).mpr
       (show (1 - δ) ^ 2 ≤ 1 - δ by nlinarith)
     exact h.trans (Real.sqrt_le_sqrt hlow)
-  have hshi : s ≤ 1 + δ := by
+  have : s ≤ 1 + δ := by
     have h : Real.sqrt (1 + δ) ≤ 1 + δ :=
       (Real.sqrt_le_iff).mpr ⟨by linarith, by nlinarith⟩
     exact (Real.sqrt_le_sqrt hhigh).trans h
   have hs0 : 0 < s := by linarith
-  have hsdiff : |s - 1| ≤ δ := abs_le.mpr ⟨by linarith, by linarith⟩
+  have : |s - 1| ≤ δ := abs_le.mpr ⟨by linarith, by linarith⟩
   have hi : |s⁻¹ - 1| ≤ 2 * δ := by
     have he : s⁻¹ - 1 = (1 - s) / s := by field_simp
     rw [he, abs_div, abs_of_pos hs0, abs_sub_comm]
     apply (div_le_iff₀ hs0).mpr
-    have hm := mul_le_mul_of_nonneg_left (show 1 / 2 ≤ s by linarith) hδ0
+    have := mul_le_mul_of_nonneg_left (show 1 / 2 ≤ s by linarith) hδ0
     nlinarith
   dsimp only
   constructor

@@ -62,7 +62,7 @@ private theorem norm_le_of_inner_le {ι : Type*} [Fintype ι] (b : OrthonormalBa
     rw [norm_sq_eq_sum_inner_sq b y]; simp [sq_abs]
   rw [hx, hy] at hcs
   have hcs' : ∑ j, |⟪b j, x⟫| * |⟪b j, y⟫| ≤ ‖x‖ * ‖y‖ := by
-    have hnn : 0 ≤ ‖x‖ * ‖y‖ := by positivity
+    have : 0 ≤ ‖x‖ * ‖y‖ := by positivity
     nlinarith [sq_nonneg (∑ j, |⟪b j, x⟫| * |⟪b j, y⟫| - ‖x‖ * ‖y‖),
       sq_nonneg (∑ j, |⟪b j, x⟫| * |⟪b j, y⟫| + ‖x‖ * ‖y‖)]
   have hq : ‖q‖ ^ 2 ≤ (C * ‖x‖ + D * ‖y‖) ^ 2 := by
@@ -99,7 +99,7 @@ theorem exists_linearIsometryEquiv_close_of_distortion_le [FiniteDimensional ℝ
   rcases Nat.eq_zero_or_pos n with hn0 | hnpos
   · have hz : ∀ x : E, x = 0 := finrank_zero_iff_forall_zero.mp hn0
     exact ⟨LinearIsometryEquiv.refl ℝ E, fun v _ => by rw [hz (f v - _)]; simp [hn0]⟩
-  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hnpos
+  have : (1 : ℝ) ≤ n := by exact_mod_cast hnpos
   have hδa20 : 20 * δ ≤ a := by nlinarith
   set D : Set E := {v | ‖v‖ < 2 * a} with hD
   have hD0 : (0 : E) ∈ D := by simp only [hD, Set.mem_ofPred_eq, norm_zero]; linarith
@@ -250,7 +250,7 @@ theorem exists_linearIsometryEquiv_close_of_distortion_le [FiniteDimensional ℝ
   let z : E := LinearMap.adjoint VL y
   have hz_inner : ∀ x, ⟪z, x⟫ = ⟪y, V x⟫ := fun x => by
     simp only [z, LinearMap.adjoint_inner_left]; rfl
-  have hzv : ‖z - v‖ ≤ 6 * Real.sqrt n * δ := by
+  have : ‖z - v‖ ≤ 6 * Real.sqrt n * δ := by
     have hcoord : ∀ i, |⟪b i, z - v⟫| ≤ 6 * δ := by
       intro i
       have key := hpol hvD (hbD i)
@@ -300,7 +300,7 @@ theorem exists_linearIsometryEquiv_close_of_distortion_le [FiniteDimensional ℝ
   have hfinal : ‖f v - Q v‖ = ‖Q.symm y - v‖ := by
     rw [← Q.symm.norm_map, map_sub, LinearIsometryEquiv.symm_apply_apply]
   rw [hfinal]
-  have hsqrtn : Real.sqrt n ≤ n := by
+  have : Real.sqrt n ≤ n := by
     rw [Real.sqrt_le_left (by positivity)]
     nlinarith
   calc ‖Q.symm y - v‖ ≤ 2 * ‖z - v‖ + 2 * η * ‖v‖ := hQ

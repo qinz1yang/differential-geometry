@@ -121,7 +121,7 @@ theorem inner_sum_second_deriv_of_eventually_kernel
       rw [sum_apply, sum_inner]
     _ = ∑ j, 2 * inner ℝ (A0 (deriv (v j) x)) (deriv (v j) x) := by
       apply Finset.sum_congr rfl
-      intro j _hj
+      intro j _
       simpa only [hA0 j, hv0 j] using
         DifferentialGeometry.Analysis.inner_deriv_deriv_eq_two_mul_inner_of_eventually_kernel (hA j) (hv j) (hsym j) (hker j)
     _ = _ := (Finset.mul_sum ..).symm

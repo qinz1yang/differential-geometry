@@ -50,14 +50,14 @@ private theorem normal_graph_truncation_witnesses
       change ‖orthogonalCoordinateSum L (v, g v)‖ ≤ ‖c • t‖ + a at hsum
       linarith
     refine ⟨o + orthogonalCoordinateSum L (v, g v), ⟨hgraph v hv, hwball⟩, ?_⟩
-    have hqt : dist q (o + (t : H)) ≤ d := by
+    have : dist q (o + (t : H)) ≤ d := by
       rw [dist_eq_norm]
       change ‖q - (o + L.starProjection (q - o))‖ ≤ d
       simpa only [sub_add_eq_sub_sub] using hnormal q hq
     have htv : dist (o + (t : H)) (o + (v : H)) ≤ 2 * a := by
       rw [dist_eq_norm, add_sub_add_left_eq_sub]
       exact hmove
-    have hvg : dist (o + (v : H))
+    have : dist (o + (v : H))
         (o + orthogonalCoordinateSum L (v, g v)) ≤ a := by
       rw [dist_eq_norm]
       have heq : (o + (v : H)) - (o + orthogonalCoordinateSum L (v, g v)) =
@@ -90,7 +90,7 @@ private theorem normal_graph_truncation_witnesses
     let v : L := c • t
     have hv : ‖v‖ ≤ s := by change ‖c • t‖ ≤ s; linarith
     obtain ⟨q, hq, hqclose⟩ := hcloud v hv
-    have hvcenter : dist (o + (v : H)) o ≤ s - 3 * d := by
+    have : dist (o + (v : H)) o ≤ s - 3 * d := by
       rw [dist_eq_norm, add_sub_cancel_left]
       exact hshort
     have hqball : q ∈ ball o s := by
@@ -99,7 +99,7 @@ private theorem normal_graph_truncation_witnesses
       change dist q o < s
       linarith
     refine ⟨q, ⟨hq, hqball⟩, ?_⟩
-    have hwt : dist w (o + (t : H)) ≤ a := by
+    have : dist w (o + (t : H)) ≤ a := by
       rw [ht, dist_eq_norm]
       have heq : (o + orthogonalCoordinateSum L (t, g t)) - (o + (t : H)) =
           (g t : H) := by

@@ -53,7 +53,7 @@ theorem linearIndependent_of_inner_pos_of_pairwise_inner_nonpos
     intro j hj
     rw [inner_sum]
     apply Finset.sum_nonpos
-    intro k hk
+    intro k _
     rw [real_inner_smul_left, inner_smul_right]
     by_cases hjk : j = k
     · subst k
