@@ -56,14 +56,12 @@ theorem mfderiv_glueMetricFamilyOn_inner (V : Opens M) (hU : ∀ i, U i ≤ V)
 
 private def tm {x : ℝ} (v : TangentSpace 𝓘(ℝ) x) : ℝ := v
 
-private def lineFormL : ℝ →L[ℝ] (ℝ →L[ℝ] ℝ →L[ℝ] ℝ) :=
+private def lineForm (c : ℝ) : ℝ →L[ℝ] ℝ →L[ℝ] ℝ :=
   smulRight (1 : ℝ →L[ℝ] ℝ)
-    (smulRight (smulRight (1 : ℝ →L[ℝ] ℝ) (1 : ℝ)) (1 : ℝ →L[ℝ] ℝ))
-
-private def lineForm (c : ℝ) : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := lineFormL c
+    (smulRight (smulRight (1 : ℝ →L[ℝ] ℝ) (1 : ℝ)) (1 : ℝ →L[ℝ] ℝ)) c
 
 private theorem lineForm_apply (c v w : ℝ) : lineForm c v w = c * (v * w) := by
-  simp only [lineForm, lineFormL, smulRight_apply, one_apply_eq_self, smul_apply, smul_eq_mul]
+  simp only [lineForm, smulRight_apply, one_apply_eq_self, smul_apply, smul_eq_mul]
   ring
 
 private abbrev standardLineMetric : SmoothRiemannianMetric 𝓘(ℝ) ℝ :=
