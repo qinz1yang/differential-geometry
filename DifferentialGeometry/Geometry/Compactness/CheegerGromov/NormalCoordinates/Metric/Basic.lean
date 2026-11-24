@@ -37,10 +37,10 @@ variable [NeZero (Module.finrank Real E)] [CompleteSpace E]
 variable {I : ModelWithCorners Real E H}
 variable [I.Boundaryless]
 
-local instance Basic.instNormedAddCommGroupContinuousLinearMapRealId_differentialGeometry : NormedAddCommGroup (E →L[Real] Real) :=
+local instance Basic.instNormedAddCommGroupContinuousLinearMapReal : NormedAddCommGroup (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-local instance Basic.instNormedSpaceRealContinuousLinearMapId_differentialGeometry : NormedSpace Real (E →L[Real] Real) :=
+local instance Basic.instNormedSpaceRealContinuousLinearMap : NormedSpace Real (E →L[Real] Real) :=
   ContinuousLinearMap.toNormedSpace
 
 local instance Basic.instNormedAddCommGroupContinuousLinearMapRealId_differentialGeometry_1 : NormedAddCommGroup (E →L[Real] E →L[Real] Real) :=
