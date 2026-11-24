@@ -19,7 +19,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.ExponentialDecay
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialDistortion
 public import DifferentialGeometry.Analysis.Asymptotics.GeometricBands
 public import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
-public import DifferentialGeometry.Analysis.Asymptotics.Landau
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
 public import DifferentialGeometry.Analysis.Asymptotics.LogarithmicGrowth
 public import DifferentialGeometry.Analysis.Asymptotics.MultiplicativeComparison
