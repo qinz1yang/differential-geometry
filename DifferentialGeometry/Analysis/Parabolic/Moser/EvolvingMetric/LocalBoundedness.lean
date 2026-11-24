@@ -437,7 +437,12 @@ theorem evolvingMoserLocalizedMass_succ_le_of_subsolution
   have hL : 0 ≤ L := evolvingMoserLocalizedMass_nonneg
     (I := I) (M := M) n g rho u haτ hτt₁
       (fun t x => (hpos t x).le) k
-  have hD : 0 ≤ D := moserTimeDerivativeCost_nonneg haτ k
+  have hD : 0 ≤ D :=
+    mul_nonneg
+      (div_nonneg
+        (mul_nonneg (by norm_num) timeCutoffDerivConstant_nonneg)
+        (sub_pos.mpr haτ).le)
+      (pow_nonneg (by norm_num) k)
   have hK : 0 ≤ K := by
     exact mul_nonneg hG (pow_nonneg (by norm_num) _)
   have hbridge := evolvingMoserLocalizedMass_succ_le
@@ -521,7 +526,12 @@ theorem evolvingMoserStepCoefficient_nonneg
   exact add_nonneg
     (mul_nonneg hduration
       (add_nonneg
-        (add_nonneg (moserTimeDerivativeCost_nonneg haτ k)
+        (add_nonneg
+          (mul_nonneg
+            (div_nonneg
+              (mul_nonneg (by norm_num) timeCutoffDerivConstant_nonneg)
+              (sub_pos.mpr haτ).le)
+            (pow_nonneg (by norm_num) k))
           (mul_nonneg (by norm_num)
             (mul_nonneg hG (pow_nonneg (by norm_num) _))))
         (mul_nonneg (by norm_num) hB)))

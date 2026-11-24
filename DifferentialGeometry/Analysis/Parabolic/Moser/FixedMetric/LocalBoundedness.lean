@@ -554,22 +554,6 @@ theorem moserLocalizedMass_succ_le_of_subsolution
             ((t₁ - moserTimeLevel a τ (k + 1) + 1) * (D + 4 * K) + K) * L
         ring
 
-theorem moserTimeDerivativeCost_nonneg
-    {a τ : ℝ} (haτ : a < τ) (k : ℕ) :
-    0 ≤ moserTimeDerivativeCost a τ k := by
-  exact mul_nonneg
-    (div_nonneg
-      (mul_nonneg (by norm_num) timeCutoffDerivConstant_nonneg)
-      (sub_pos.mpr haτ).le)
-    (pow_nonneg (by norm_num) k)
-
-omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
-theorem moserSpatialGradientCost_nonneg
-    {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g) (k : ℕ) :
-    0 ≤ moserSpatialGradientCost (I := I) rho k := by
-  exact mul_nonneg (spatialMoserCutoffGradientConstant_nonneg (I := I) g rho)
-    (pow_nonneg (by norm_num) _)
-
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
 theorem moserStepCoefficient_nonneg
     {g : SmoothRiemannianMetric I M} (rho : SmoothScalar g)
@@ -579,9 +563,17 @@ theorem moserStepCoefficient_nonneg
     add_nonneg (sub_nonneg.mpr ((moserTimeLevel_lt haτ (k + 1)).le.trans hτt₁)) zero_le_one
   exact add_nonneg
     (mul_nonneg hduration
-      (add_nonneg (moserTimeDerivativeCost_nonneg haτ k)
-        (mul_nonneg (by norm_num) (moserSpatialGradientCost_nonneg rho k))))
-    (moserSpatialGradientCost_nonneg rho k)
+      (add_nonneg
+        (mul_nonneg
+          (div_nonneg
+            (mul_nonneg (by norm_num) timeCutoffDerivConstant_nonneg)
+            (sub_pos.mpr haτ).le)
+          (pow_nonneg (by norm_num) k))
+        (mul_nonneg (by norm_num)
+          (mul_nonneg (spatialMoserCutoffGradientConstant_nonneg (I := I) g rho)
+            (pow_nonneg (by norm_num) (2 * k))))))
+    (mul_nonneg (spatialMoserCutoffGradientConstant_nonneg (I := I) g rho)
+      (pow_nonneg (by norm_num) (2 * k)))
 
 omit [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M] in
 theorem moserStepConstant_nonneg
