@@ -56,13 +56,6 @@ private theorem mfderiv_dilation (lambda : ℝ) (hlambda : lambda ≠ 0) (p : M 
     (L.toDiffeomorph.mdifferentiable (by decide) p.2), mfderiv_id, hL]
   rfl
 
-theorem physicalLift_eq_prodCongr (c : ProductCurve M) (lambda : ℝ) (hlambda : lambda ≠ 0)
-    (x t : ℝ) :
-    c.physicalLift lambda x t =
-      ((Diffeomorph.refl I M ∞).prodCongr
-        (LinearEquiv.smulOfNeZero ℝ ℝ lambda hlambda).toContinuousLinearEquiv.toDiffeomorph)
-        (c.coverLift x t) := rfl
-
 set_option backward.isDefEq.respectTransparency false in
 theorem physicalLift_spatial_derivative (c : ProductCurve M) (lambda : ℝ)
     (hlambda : lambda ≠ 0) {J : Set ℝ} (hc : c.SmoothOn (I := I) J)
