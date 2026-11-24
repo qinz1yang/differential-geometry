@@ -28,8 +28,9 @@ private theorem contMDiffOn_of_contDiffOn_comp {N : ℕ}
     {e : SmoothLoopEmbedding (I := I) (Q := Q) N} (R : SmoothTubularRetraction e)
     {g : F → Q} {s : Set F} {n : ℕ∞ω} (hn : n ≤ ∞)
     (hg : ContDiffOn ℝ n (e.map ∘ g) s) : ContMDiffOn 𝓘(ℝ, F) I n g s := by
-  exact R.leftInverse.contMDiffOn_of_comp (R.smoothOn.of_le hn) hg.contMDiffOn
-    (fun x _ => R.range_subset (Set.mem_range_self (g x)))
+  exact ((R.smoothOn.of_le hn).comp hg.contMDiffOn
+    (fun x _ => R.range_subset (Set.mem_range_self (g x)))).congr
+    (fun x _ => (R.leftInverse (g x)).symm)
 
 end DifferentialGeometry.RicciFlow.Extinction.Width.SmoothTubularRetraction
 
