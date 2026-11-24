@@ -18,9 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private local instance (P : OrientedThreeStage.{u}) : MeasurableSpace P.Carrier :=
-  borel P.Carrier
-
 namespace ObservedHistory
 
 variable (H : ObservedHistory.{u})
