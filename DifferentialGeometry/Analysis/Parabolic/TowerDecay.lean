@@ -5,6 +5,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
 public import Mathlib.Topology.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Comparison
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Slice
 
 @[expose] public section
 

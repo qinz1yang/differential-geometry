@@ -5,6 +5,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
 public import DifferentialGeometry.Analysis.Parabolic.TowerDecay
+public import DifferentialGeometry.Analysis.Calculus.Manifold.Slice
 
 @[expose] public section
 

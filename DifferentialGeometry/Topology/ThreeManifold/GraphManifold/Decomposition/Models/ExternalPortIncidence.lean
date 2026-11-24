@@ -10,6 +10,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Existence
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
 public import DifferentialGeometry.Geometry.Fibration.StageChain
 public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
+public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import DifferentialGeometry.Analysis.TimeInterval.Basic
 
 @[expose] public section
 
