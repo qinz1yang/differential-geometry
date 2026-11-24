@@ -4370,7 +4370,6 @@ public import DifferentialGeometry.Analysis.Spectral.HamiltonBlockCoercivity
 public import DifferentialGeometry.Analysis.Spectral.HamiltonGram
 public import DifferentialGeometry.Analysis.Spectral.HamiltonTraceQuadratic
 public import DifferentialGeometry.Analysis.Spectral.HeatTrace
-public import DifferentialGeometry.Analysis.Spectral.HilbertBasisCoefficientBound
 public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Coefficients
 public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Continuity
 public import DifferentialGeometry.Analysis.Spectral.HilbertScale.Defs
