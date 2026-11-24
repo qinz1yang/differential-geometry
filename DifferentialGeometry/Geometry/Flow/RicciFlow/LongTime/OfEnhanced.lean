@@ -12,7 +12,6 @@ open DifferentialGeometry.RicciFlow.Perelman DifferentialGeometry.RicciFlow.Pere
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter TopologicalSpace Manifold
 open DifferentialGeometry DifferentialGeometry.Topology

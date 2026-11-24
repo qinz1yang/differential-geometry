@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSli
 
 set_option autoImplicit false
 
-noncomputable section
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open Manifold DifferentialGeometry.RicciFlow.LongTime

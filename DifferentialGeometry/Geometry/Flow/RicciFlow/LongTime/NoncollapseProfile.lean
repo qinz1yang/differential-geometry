@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Hist
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set
 open DifferentialGeometry DifferentialGeometry.RicciFlow

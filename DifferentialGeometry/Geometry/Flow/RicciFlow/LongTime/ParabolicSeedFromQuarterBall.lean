@@ -10,7 +10,6 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
