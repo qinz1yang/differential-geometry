@@ -101,17 +101,6 @@ end DifferentialGeometry
 
 namespace DifferentialGeometry.Geometry.Metric
 
-private theorem component_range_subset
-    {X : Type*} [TopologicalSpace X]
-    {γ : ℝ → X} (hγ : Continuous γ) {p x : X}
-    (hx : x ∈ connectedComponent p) (hγ0 : γ 0 = x) :
-    ∀ t, γ t ∈ connectedComponent p := by
-  have hsub : range γ ⊆ connectedComponent x :=
-    (isPreconnected_range hγ).subset_connectedComponent ⟨0, hγ0⟩
-  intro t
-  rw [connectedComponent_eq hx]
-  exact hsub ⟨t, rfl⟩
-
 variable {E H M : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -216,8 +205,13 @@ theorem edistOf_restrictOpen_connCompOpen
     obtain ⟨γ, hγ0, hγ1, hγ, hlen, _hflat0, _hflat1⟩ :=
       exists_lt_locally_constant_of_riemannianEDist_lt
         (lt_of_not_ge hnot) (a := (0 : ℝ)) (b := 1) zero_lt_one
-    have hmem : ∀ t, γ t ∈ C :=
-      component_range_subset hγ.continuous x.property hγ0
+    have hmem : ∀ t, γ t ∈ C := by
+      have hsub : range γ ⊆ connectedComponent x :=
+        (isPreconnected_range hγ.continuous).subset_connectedComponent ⟨0, hγ0⟩
+      intro t
+      change γ t ∈ connectedComponent p
+      rw [connectedComponent_eq x.property]
+      exact hsub ⟨t, rfl⟩
     let γC : ℝ → C := fun t => ⟨γ t, hmem t⟩
     have hγC : ContMDiff 𝓘(ℝ) I 1 γC := component_codRestrict_c1 C hγ hmem
     have hγC0 : γC 0 = x := Subtype.ext hγ0
@@ -245,8 +239,8 @@ theorem edistOf_ball_subset_connCompOpen
   obtain ⟨γ, hγ0, hγ1, hγ, _hlen, _hflat0, _hflat1⟩ :=
     exists_lt_locally_constant_of_riemannianEDist_lt hy
       (a := (0 : ℝ)) (b := 1) zero_lt_one
-  have hyC := component_range_subset hγ.continuous
-    (p := p) mem_connectedComponent hγ0 1
+  have hyC : γ 1 ∈ connectedComponent p :=
+    (isPreconnected_range hγ.continuous).subset_connectedComponent ⟨0, hγ0⟩ ⟨1, rfl⟩
   change y ∈ connectedComponent p
   simpa only [hγ1] using hyC
 
