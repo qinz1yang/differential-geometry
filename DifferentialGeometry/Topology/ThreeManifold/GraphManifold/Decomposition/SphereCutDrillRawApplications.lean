@@ -6,11 +6,10 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.Seifert
-open scoped Manifold ContDiff Topology
+open scoped ContDiff
 
 universe u
 

@@ -9,10 +9,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 
 set_option autoImplicit false
 
-noncomputable section
 
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
-open scoped Manifold ContDiff Topology
+open scoped Manifold ContDiff
 
 universe u v
 
