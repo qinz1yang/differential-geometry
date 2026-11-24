@@ -20,25 +20,26 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-private def mderivR (I : ModelWithCorners ℝ E H) (f : M → ℝ) (x : M) : E →L[ℝ] ℝ :=
-  mfderiv I 𝓘(ℝ, ℝ) f x
-
 theorem hasMFDerivAt_mul_of_tsupport {β ψ : M → ℝ} {U : Set M} (hU : IsOpen U)
     (hβU : tsupport β ⊆ U) (hβ : ContMDiff I 𝓘(ℝ, ℝ) ∞ β)
     (hψ : ContMDiffOn I 𝓘(ℝ, ℝ) ∞ ψ U) {z : M} (hz0 : z ∈ U → ψ z = 0) :
     HasMFDerivAt I 𝓘(ℝ, ℝ) (fun u => β u * ψ u) z (β z • mfderiv I 𝓘(ℝ, ℝ) ψ z) := by
-  change HasMFDerivAt I 𝓘(ℝ, ℝ) (fun u => β u * ψ u) z (β z • mderivR I ψ z)
   by_cases hzU : z ∈ U
   · have hψd : MDifferentiableAt I 𝓘(ℝ, ℝ) ψ z :=
       ((hψ z hzU).contMDiffAt (hU.mem_nhds hzU)).mdifferentiableAt (by simp)
     have hβd : MDifferentiableAt I 𝓘(ℝ, ℝ) β z := (hβ z).mdifferentiableAt (by simp)
     have h := hβd.hasMFDerivAt.mul hψd.hasMFDerivAt
     refine h.congr_mfderiv ?_
-    ext w
-    rw [hz0 hzU]
-    change β z * mderivR I ψ z w + 0 * mderivR I β z w =
-      β z * mderivR I ψ z w
-    ring
+    change (β z • ((NormedSpace.fromTangentSpace (ψ z)).toContinuousLinearMap ∘L
+        mfderiv I 𝓘(ℝ, ℝ) ψ z) +
+      ψ z • ((NormedSpace.fromTangentSpace (β z)).toContinuousLinearMap ∘L
+        mfderiv I 𝓘(ℝ, ℝ) β z) =
+      β z • ((NormedSpace.fromTangentSpace (ψ z)).toContinuousLinearMap ∘L
+        mfderiv I 𝓘(ℝ, ℝ) ψ z))
+    have hzero : ψ z • ((NormedSpace.fromTangentSpace (β z)).toContinuousLinearMap ∘L
+        mfderiv I 𝓘(ℝ, ℝ) β z) = 0 := by
+      rw [hz0 hzU, zero_smul]
+    rw [hzero, add_zero]
   · have hz : z ∉ tsupport β := fun h => hzU (hβU h)
     have hev : (fun u => β u * ψ u) =ᶠ[𝓝 z] fun _ => (0 : ℝ) := by
       filter_upwards [notMem_tsupport_iff_eventuallyEq.1 hz] with u hu
@@ -63,7 +64,7 @@ theorem hasMFDerivAt_finset_sum_mul_of_eq_zero {J : Type*} [Fintype J]
     simp [Finset.sum_apply]
   rw [hfun]
   change HasMFDerivAt I 𝓘(ℝ, ℝ) (∑ j, (fun u => beta j u * psi j u)) z
-    (∑ j, beta j z • mderivR I (psi j) z)
+    (∑ j, beta j z • mfderiv I 𝓘(ℝ, ℝ) (psi j) z)
   exact h
 
 section
