@@ -154,17 +154,6 @@ private theorem standardParabolicSequence_intrinsic_properties (B : ℝ) (hB : 0
     have hh := phiAlmostNonnegative_paraSolution (S i).toSolutionOn hB (htime i).1 hp
     exact hh s (hdom i s hs) x
 
-private theorem standard_parabolic_inverse_bound {eps B Q : ℝ}
-    (heps : 0 < eps) (heB : 2 / eps ≤ B) (hQ : 2 ≤ Q) :
-    (eps * Q)⁻¹ ≤ B / 4 := by
-  have hprod : 2 ≤ eps * B := by simpa [mul_comm] using (div_le_iff₀ heps).mp heB
-  have heQ : 0 < eps * Q := mul_pos heps (lt_of_lt_of_le (by norm_num) hQ)
-  rw [inv_eq_one_div]
-  apply (div_le_iff₀ heQ).mpr
-  have hfour := mul_le_mul hprod hQ (by norm_num : (0 : ℝ) ≤ 2)
-    (le_trans (by norm_num : (0 : ℝ) ≤ 2) hprod)
-  nlinarith only [hfour]
-
 private theorem standardNormalizedSource_orientedWitness (S : PartialStandardSolution)
     (t B : ℝ) (ht : t ∈ S.domain) (hB : 0 < B) (htlate : 3 / 4 ≤ t) (p : StandardParabolicSequence.E3)
     (o : Surgery.Topology.TangentOrientationSection StandardParabolicSequence.E3) {eps s : ℝ}
@@ -180,8 +169,15 @@ private theorem standardNormalizedSource_orientedWitness (S : PartialStandardSol
   apply orientedWitness_timeRestrict (RealTimeInterval.closed (-(B / 2)) 0
     (by linarith only [hB])) hsfull ?_ hp
   intro u hu
-  have hinv : (eps * Y.S.scalar s x)⁻¹ ≤ B / 4 :=
-    standard_parabolic_inverse_bound heps heB hx
+  have hinv : (eps * Y.S.scalar s x)⁻¹ ≤ B / 4 := by
+    have hprod : 2 ≤ eps * B := by simpa [mul_comm] using (div_le_iff₀ heps).mp heB
+    have heQ : 0 < eps * Y.S.scalar s x :=
+      mul_pos heps (lt_of_lt_of_le (by norm_num) hx)
+    rw [inv_eq_one_div]
+    apply (div_le_iff₀ heQ).mpr
+    have hfour := mul_le_mul hprod hx (by norm_num : (0 : ℝ) ≤ 2)
+      (le_trans (by norm_num : (0 : ℝ) ≤ 2) hprod)
+    nlinarith only [hfour]
   change -(B / 2) ≤ u ∧ u ≤ 0
   exact ⟨by
     have hlo : s - (eps * Y.S.scalar s x)⁻¹ ≤ u := hu.1
