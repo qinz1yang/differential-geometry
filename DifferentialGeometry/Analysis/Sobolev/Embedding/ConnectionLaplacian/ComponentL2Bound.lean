@@ -39,16 +39,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-private lemma measurable_sqrtPou
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (T : Integral.L2.SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    Measurable
-      (tensorChartComponentSqrtPou (I := I) (M := M) g r s T α Idx Jdx) :=
-  (continuous_tensorChartComponentSqrtPou (I := I) (M := M) g r s T α Idx Jdx).measurable
-
 omit [BoundarylessManifold I M] in
 private lemma sq_eLpNorm_scalar_le_const_mul_hsNorm_zero_summand
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
@@ -84,7 +74,7 @@ private lemma sq_eLpNorm_scalar_le_const_mul_hsNorm_zero_summand
   intro T Idx Jdx
   set w : M → ℝ := tensorChartComponentSqrtPou (I := I) (M := M) g r s T α Idx Jdx with hw_def
   have hw_meas : Measurable w :=
-    measurable_sqrtPou (I := I) (M := M) g r s T α Idx Jdx
+    (continuous_tensorChartComponentSqrtPou (I := I) (M := M) g r s T α Idx Jdx).measurable
   have hw_support : tsupport w ⊆ Kα :=
     tsupport_tensorChartComponentSqrtPou_subset (I := I) (M := M) g r s T α Idx Jdx
   have h_ptwise : ∀ x : M,
