@@ -20685,6 +20685,7 @@ public import DifferentialGeometry.Topology.LoopSpace.SmoothRepresentatives
 public import DifferentialGeometry.Topology.LoopSpace.SmoothingCoherence
 public import DifferentialGeometry.Topology.LoopSpace.SmoothingLipschitz
 public import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
+public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic
 public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Reparametrization
 public import DifferentialGeometry.Topology.LoopSpace.ThinAnnulus
 public import DifferentialGeometry.Topology.LoopSpace.TransversePerturbation

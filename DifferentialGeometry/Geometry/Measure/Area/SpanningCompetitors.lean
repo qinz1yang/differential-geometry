@@ -4,6 +4,7 @@ public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace
 public import DifferentialGeometry.Geometry.Measure.Area.GeodesicAnnulus
 public import DifferentialGeometry.Geometry.Metric.ManifoldApproximation
 public import DifferentialGeometry.Topology.LoopSpace.AttachAnnulus
+public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic
 
 @[expose] public section
 
@@ -73,5 +74,14 @@ theorem spanningDiskCompetitor_integrable
     IntegrableOn (riemannianAreaDensity g (diskExtension u)) (Metric.closedBall (0 : ℂ) 1) := by
   obtain ⟨_, L, hL⟩ := hu
   exact integrable_riemannianDiskAreaDensity g hL
+
+omit [FiniteDimensional ℝ E] [CompactSpace M] [T3Space M] in
+theorem mem_spanningDiskCompetitors_iff (g : SmoothRiemannianMetric 𝓘(ℝ, E) M)
+    (γ : freeLoop M) (u : C(closedDisk, M)) :
+    u ∈ spanningDiskCompetitors g γ ↔
+      (∀ θ : loopCircle, u (diskBoundary θ) = γ θ) ∧
+        ∃ L : ℝ≥0, ∀ z w : closedDisk,
+          riemannianEDistOf g (u z) (u w) ≤ (L : ℝ≥0∞) * edist z w := by
+  rw [spanningDiskCompetitors, Set.mem_ofPred_eq, DifferentialGeometry.Topology.diskTrace_eq_iff]
 
 end DifferentialGeometry.Geometry

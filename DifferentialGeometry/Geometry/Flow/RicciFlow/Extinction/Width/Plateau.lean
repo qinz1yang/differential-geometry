@@ -8,6 +8,8 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TracePhaseAnn
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothTraceLift
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Lp.Basic
+public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 
 @[expose] public section
 
@@ -479,7 +481,7 @@ theorem smooth_exact_disk_density (g : SmoothRiemannianMetric I Q)
       (fun t : ℝ => γ' (t : Surgery.Topology.Circle)) :=
     c.equiv.contMDiff.comp hγ
   have hv' : v' ∈ Geometry.spanningDiskCompetitors g' γ' := by
-    apply (mem_spanningDiskCompetitors_iff g' γ' v').mpr
+    apply (Geometry.mem_spanningDiskCompetitors_iff g' γ' v').mpr
     refine ⟨fun θ => ?_, ?_⟩
     · exact congrArg c.equiv (v.2 θ)
     · obtain ⟨L, hL⟩ := v.1.isLipschitz
@@ -512,7 +514,9 @@ theorem smooth_exact_disk_density (g : SmoothRiemannianMetric I Q)
   refine ⟨w, ?_, ?_⟩
   · intro j θ
     change c.equiv.symm (vj j (diskBoundary θ)) = γ θ
-    rw [(diskTrace_eq_iff (vj j) γ').mp (hdata j).2 θ]
+    have hb := (DifferentialGeometry.Topology.diskTrace_eq_iff (vj j) γ').mp (hdata j).2 θ
+    rw [diskBoundary_eq_topologicalDiskBoundary] at hb
+    rw [hb]
     exact c.equiv.symm_apply_apply (γ θ)
   · have hw j : diskArea g (w j).map = Geometry.riemannianDiskArea g' (vj j) :=
       harea (vj j)

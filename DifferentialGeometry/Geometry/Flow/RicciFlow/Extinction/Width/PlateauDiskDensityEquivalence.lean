@@ -2,6 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonDensity
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MinimalDiskAreaDensityFrontier
+public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic
+public import DifferentialGeometry.Geometry.Measure.Area.SpanningCompetitors
 
 @[expose] public section
 
@@ -23,7 +25,7 @@ theorem smoothDiskAreaDensity_of_plateauDiskDensity (g : SmoothRiemannianMetric 
     (γ : ContinuousFreeLoop Q) (h : PlateauDiskDensity (I := 𝓘(ℝ, E)) (Q := Q) g γ) :
     Geometry.SmoothDiskAreaDensity (E := E) g γ := by
   intro v hv
-  obtain ⟨htr, hlip⟩ := (mem_spanningDiskCompetitors_iff g γ v).mp hv
+  obtain ⟨htr, hlip⟩ := (Geometry.mem_spanningDiskCompetitors_iff g γ v).mp hv
   let v' : DiskCompetitor g γ := ⟨⟨v, hlip⟩, htr⟩
   obtain ⟨w, hwtr, htend⟩ := h v'
   have hdata (j : ℕ) : ∃ U : ℂ → Q, Geometry.SmoothDiskExtension (E := E) (w j).map U :=
@@ -43,7 +45,7 @@ theorem smoothDiskAreaDensity_of_plateauDiskDensity (g : SmoothRiemannianMetric 
     rw [hflat, htarget] at htend
     exact htend
   exact Geometry.diskAreaDensityAt_of_tendsto g (fun j => hU j)
-    (fun j => (diskTrace_eq_iff (w j).map γ).mpr (hwtr j)) htend'
+    (fun j => (DifferentialGeometry.Topology.diskTrace_eq_iff (w j).map γ).mpr (hwtr j)) htend'
 
 omit [FiniteDimensional ℝ E] in
 theorem plateauDiskDensity_of_smoothDiskAreaDensity (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
@@ -51,7 +53,7 @@ theorem plateauDiskDensity_of_smoothDiskAreaDensity (g : SmoothRiemannianMetric 
     PlateauDiskDensity (I := 𝓘(ℝ, E)) (Q := Q) g γ := by
   intro v
   have hv : v.1.map ∈ Geometry.spanningDiskCompetitors g γ :=
-    (mem_spanningDiskCompetitors_iff g γ v.1.map).mpr
+    (Geometry.mem_spanningDiskCompetitors_iff g γ v.1.map).mpr
       ⟨v.2, v.1.isLipschitz⟩
   obtain ⟨vj, Uj, hdata, htend⟩ :=
     Geometry.exists_smooth_spanning_disks_smooth_extension_tendsto_area_of_density g h hv
@@ -59,7 +61,7 @@ theorem plateauDiskDensity_of_smoothDiskAreaDensity (g : SmoothRiemannianMetric 
   · intro j θ
     have hmap : ⇑(smoothDiskOfSmoothDiskExtension (hdata j).1).map = vj j := rfl
     rw [hmap]
-    exact (diskTrace_eq_iff (vj j) γ).mp (hdata j).2 θ
+    exact (DifferentialGeometry.Topology.diskTrace_eq_iff (vj j) γ).mp (hdata j).2 θ
   · have hflat : (fun j => diskArea g
         (⇑(smoothDiskOfSmoothDiskExtension (hdata j).1).map)) =
         fun j => Geometry.riemannianDiskArea g (vj j) := by

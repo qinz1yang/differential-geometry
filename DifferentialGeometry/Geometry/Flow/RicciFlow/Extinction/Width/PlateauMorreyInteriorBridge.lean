@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.InteriorConstDiskWitness
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.MorreyDiskCriterion
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothDiskAreaDensity
+public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic
 
 @[expose] public section
 
@@ -102,7 +103,7 @@ theorem diskArea_le_of_isMorreyDisk_smoothDisk (g : SmoothRiemannianMetric 𝓘(
     (hw : ∀ theta, w.map (diskBoundary theta) = γ theta) :
     diskArea g (⇑u) ≤ diskArea g (⇑w.map) := by
   have hle := h.minimizesSmooth w.map (SmoothDisk.diskSmoothUpToBoundary w)
-    ((diskTrace_eq_iff w.map γ.toContinuousLoop).mpr hw)
+    ((DifferentialGeometry.Topology.diskTrace_eq_iff w.map γ.toContinuousLoop).mpr hw)
   rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea]
   exact hle
 

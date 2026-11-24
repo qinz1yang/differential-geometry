@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiffeomorphismTransport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CompactConformalDisk
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskTransport
+public import DifferentialGeometry.Topology.LoopSpace.SpanningDisk.Basic
 
 @[expose] public section
 
@@ -43,14 +44,14 @@ private theorem conformal_disk_producer_standard_model
       increment := hinc
       lift_eq := fun t => (hlift t).symm }
   refine ⟨u, σ, ?_, ?_, ?_, ?_⟩
-  · exact (diskTrace_eq_iff q (γ.toContinuousLoop.comp τ)).mp hq.trace
+  · exact (DifferentialGeometry.Topology.diskTrace_eq_iff q (γ.toContinuousLoop.comp τ)).mp hq.trace
   · exact (u.isConformal_iff_diskMapConformalAt g hq.extension).mpr hq.conformal
   · exact u.isHarmonic_of_diskMapTension_eq_zero_on_ball g hq.extension
       (fun z hz => hq.harmonic z (Metric.ball_subset_closedBall hz))
   · intro v hv
     rw [diskArea_eq_riemannianDiskArea, diskArea_eq_riemannianDiskArea]
     exact hq.minimizesSmooth v.map v.diskSmoothUpToBoundary
-      ((diskTrace_eq_iff v.map γ.toContinuousLoop).mpr hv)
+      ((DifferentialGeometry.Topology.diskTrace_eq_iff v.map γ.toContinuousLoop).mpr hv)
 
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
