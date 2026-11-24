@@ -7308,7 +7308,6 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUppe
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedCoray
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CalibratedRay
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.CorayGradient
-public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.MetricOppositeRays
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeSumDifferentiability
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.RemoteLevel
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Support.ApproximateSupportConvexity
