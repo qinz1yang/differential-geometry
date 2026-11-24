@@ -24,11 +24,11 @@ theorem negSmoothOrientation_apply (o : SmoothOrientation I M) (x : M) :
 
 theorem smoothOrientation_agreement_locallyConstant (o₁ o₂ : SmoothOrientation I M) :
     IsLocallyConstant (fun x : M => o₁.val x = o₂.val x) := by
-  apply isLocallyConstant_of_open_neighborhoods
-  intro p
+  intro s
+  apply isOpen_iff_mem_nhds.2
+  intro p hp
   let U : Opens M := ⟨(chartAt H p).source, (chartAt H p).open_source⟩
   have h := (o₁.property p).comp₂ (o₂.property p) (fun a b => a = b)
-  refine ⟨U, mem_chart_source H p, ?_⟩
   have he : (fun x : U =>
       Orientation.map _ (preferredChartTangentEquiv I p x.val x.property).toLinearEquiv (o₁.val x.val) =
         Orientation.map _ (preferredChartTangentEquiv I p x.val x.property).toLinearEquiv (o₂.val x.val)) =
@@ -40,7 +40,10 @@ theorem smoothOrientation_agreement_locallyConstant (o₁ o₂ : SmoothOrientati
       Orientation.map _ (preferredChartTangentEquiv I p x.val x.property).toLinearEquiv (o₁.val x.val) =
         Orientation.map _ (preferredChartTangentEquiv I p x.val x.property).toLinearEquiv (o₂.val x.val)) := h
   rw [he] at h'
-  exact h'
+  let W : Set U := (fun x : U => o₁.val x.val = o₂.val x.val) ⁻¹' s
+  have hW : IsOpen (Subtype.val '' W : Set M) := U.isOpen.isOpenMap_subtype_val W (h' s)
+  have hpW : p ∈ (Subtype.val '' W : Set M) := ⟨⟨p, mem_chart_source H p⟩, hp, rfl⟩
+  exact Filter.mem_of_superset (hW.mem_nhds hpW) (by rintro y ⟨z, hz, rfl⟩; exact hz)
 
 theorem smoothOrientation_eq_of_eq_at [PreconnectedSpace M]
     (o₁ o₂ : SmoothOrientation I M) (p : M) (hp : o₁.val p = o₂.val p) :

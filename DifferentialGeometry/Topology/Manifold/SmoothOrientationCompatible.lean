@@ -167,13 +167,25 @@ def smoothOrientationOfManifoldOrientation
     exact congrArg (fun L => Orientation.map (Fin (Module.finrank ℝ E)) L (o.orientation y.val))
       (tangentChartEquiv_eq_preferredChartTangentEquiv I p y.val y.property).symm
   rw [hfun]
-  apply isLocallyConstant_of_open_neighborhoods
-  intro x
+  intro s
+  apply isOpen_iff_mem_nhds.2
+  intro x hx
   obtain ⟨U, hUopen, hxU, hUsrc, hconst⟩ := o.locally_constant p x.val x.property
-  refine ⟨⟨Subtype.val ⁻¹' U, hUopen.preimage continuous_subtype_val⟩, hxU, ?_⟩
-  refine (IsLocallyConstant.iff_exists_open _).2 ?_
-  intro z
-  exact ⟨Set.univ, isOpen_univ, mem_univ z, fun y _ =>
-    (hconst y.val y.property).trans (hconst z.val z.property).symm⟩
+  let V : Opens (chartAt H p).source :=
+    ⟨Subtype.val ⁻¹' U, hUopen.preimage continuous_subtype_val⟩
+  have hxV : x ∈ V := hxU
+  have hloc : IsLocallyConstant (fun y : V =>
+      Orientation.map (Fin (Module.finrank ℝ E))
+        (tangentChartEquiv I M p y.val.val y.val.property) (o.orientation y.val.val)) := by
+    refine (IsLocallyConstant.iff_exists_open _).2 ?_
+    intro z
+    exact ⟨Set.univ, isOpen_univ, mem_univ z, fun y _ =>
+      (hconst y.val.val y.property).trans (hconst z.val.val z.property).symm⟩
+  let W : Set V := (fun y : V => Orientation.map (Fin (Module.finrank ℝ E))
+        (tangentChartEquiv I M p y.val.val y.val.property) (o.orientation y.val.val)) ⁻¹' s
+  have hW : IsOpen (Subtype.val '' W : Set (chartAt H p).source) :=
+    V.isOpen.isOpenMap_subtype_val W (hloc s)
+  have hxW : x ∈ (Subtype.val '' W : Set (chartAt H p).source) := ⟨⟨x, hxV⟩, hx, rfl⟩
+  exact Filter.mem_of_superset (hW.mem_nhds hxW) (by rintro y ⟨z, hz, rfl⟩; exact hz)
 
 end DifferentialGeometry.Topology.Manifold
