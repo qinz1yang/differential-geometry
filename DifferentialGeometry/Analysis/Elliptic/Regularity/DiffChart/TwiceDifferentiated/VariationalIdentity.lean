@@ -65,6 +65,9 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
+private abbrev K_α (α : M) : Set EuclN :=
+  chartImagePOUTsupport (I := I) (M := M) α
+
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma K_α_compact (α : M) : IsCompact (K_α (I := I) (M := M) α) :=
   chartImagePOUTsupport_isCompact (I := I) (M := M) α
