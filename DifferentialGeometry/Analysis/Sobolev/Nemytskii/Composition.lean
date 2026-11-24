@@ -21,19 +21,6 @@ variable [PseudoMetricSpace H] [CompleteSpace H]
 variable [MetricSpace Y] [CompleteSpace Y] [Zero Y]
 variable [PseudoMetricSpace X] [LocallyCompactSpace X]
 
-private structure NemytskiiBallData
-    (e : E → H) (A : H → C(M, X)) (B : Y → C(M, ℝ)) (F : X → ℝ)
-    (U : Set X) (f : E → Y) (u : H) where
-  r : ℝ
-  hr : 0 < r
-  C : ℝ≥0
-  N : Metric.ball u r → Y
-  lipschitz : LipschitzWith C N
-  range_subset : ∀ v ∈ Metric.ball u r, range (A v) ⊆ U
-  eval : ∀ (v : H) (hv : v ∈ Metric.ball u r) (x : M),
-    B (N ⟨v, hv⟩) x = F (A v x)
-  core : ∀ (S : E) (hS : e S ∈ Metric.ball u r), N ⟨e S, hS⟩ = f S
-
 omit [CompleteSpace H] [Zero Y] in
 private theorem exists_nemytskii_ball_data
     (e : E → H) (he : DenseRange e)
@@ -48,7 +35,12 @@ private theorem exists_nemytskii_ball_data
       dist (f S) (f T) ≤ C * dist (e S) (e T))
     (hagree : ∀ S : E, (∀ x, A (e S) x ∈ U) →
       ∀ x, B (f S) x = F (A (e S) x)) :
-    Nonempty (NemytskiiBallData e A B F U f u0) := by
+    ∃ r : ℝ, 0 < r ∧ ∃ C : ℝ≥0, ∃ N : Metric.ball u0 r → Y,
+      LipschitzWith C N ∧
+      (∀ u ∈ Metric.ball u0 r, range (A u) ⊆ U) ∧
+      (∀ (u : H) (hu : u ∈ Metric.ball u0 r) (x : M),
+        B (N ⟨u, hu⟩) x = F (A u x)) ∧
+      ∀ (S : E) (hS : e S ∈ Metric.ball u0 r), N ⟨e S, hS⟩ = f S := by
   classical
   obtain ⟨K, hK, hKU, hball⟩ :=
     hA.continuousAt.exists_isCompact_range_subset hU hu0
@@ -67,7 +59,7 @@ private theorem exists_nemytskii_ball_data
   have heB : DenseRange (Bball.restrictPreimage e) :=
     he.restrictPreimage_of_isOpen Metric.isOpen_ball
   obtain ⟨N, hN, hNe⟩ := heB.exists_lipschitz_extension f' hf'
-  refine ⟨⟨r, hr, Real.toNNReal C, N, hN, ?_, ?_, ?_⟩⟩
+  refine ⟨r, hr, Real.toNNReal C, N, hN, ?_, ?_, ?_⟩
   · intro u hu
     exact (hrange hu).trans hKU
   · intro u hu x
@@ -109,8 +101,7 @@ theorem exists_lipschitzWith_nemytskii
       (∀ (u : H) (hu : u ∈ Metric.ball u0 r) (x : M),
         B (N ⟨u, hu⟩) x = F (A u x)) ∧
       ∀ (S : E) (hS : e S ∈ Metric.ball u0 r), N ⟨e S, hS⟩ = f S := by
-  obtain ⟨D⟩ := exists_nemytskii_ball_data e he A hA B hB F hF hU u0 hu0 f hbound hagree
-  exact ⟨D.r, D.hr, D.C, D.N, D.lipschitz, D.range_subset, D.eval, D.core⟩
+  exact exists_nemytskii_ball_data e he A hA B hB F hF hU u0 hu0 f hbound hagree
 
 omit [CompleteSpace H] in
 theorem exists_continuous_nemytskii
@@ -134,57 +125,68 @@ theorem exists_continuous_nemytskii
       (∀ S : E, range (A (e S)) ⊆ U → N (e S) = f S) := by
   classical
   let D (u : H) (hu : range (A u) ⊆ U) :=
-    Classical.choice (exists_nemytskii_ball_data e he A hA B hB F hF hU u hu f hbound hagree)
+    Classical.choice (Nonempty.intro
+      (exists_nemytskii_ball_data e he A hA B hB F hF hU u hu f hbound hagree))
   let N : H → Y := fun u =>
     if hu : range (A u) ⊆ U then
-      (D u hu).N ⟨u, Metric.mem_ball_self (D u hu).hr⟩
+      (D u hu).choose_spec.2.choose_spec.choose
+        ⟨u, Metric.mem_ball_self (D u hu).choose_spec.1⟩
     else 0
   have hN_eval (u : H) (hu : range (A u) ⊆ U) :
       ∀ x : M, B (N u) x = F (A u x) := by
     dsimp only [N]
     rw [dite_eq_left hu]
-    exact (D u hu).eval u (Metric.mem_ball_self (D u hu).hr)
+    exact (D u hu).choose_spec.2.choose_spec.choose_spec.2.2.1 u
+      (Metric.mem_ball_self (D u hu).choose_spec.1)
   have hN_core (S : E) (hSU : range (A (e S)) ⊆ U) : N (e S) = f S := by
     dsimp only [N]
     rw [dite_eq_left hSU]
-    exact (D (e S) hSU).core S (Metric.mem_ball_self (D (e S) hSU).hr)
+    exact (D (e S) hSU).choose_spec.2.choose_spec.choose_spec.2.2.2 S
+      (Metric.mem_ball_self (D (e S) hSU).choose_spec.1)
   have hN_agree (u : H) (hu : range (A u) ⊆ U) :
-      ∀ (v : H) (hv : v ∈ Metric.ball u (D u hu).r),
-        N v = (D u hu).N ⟨v, hv⟩ := by
+      ∀ (v : H) (hv : v ∈ Metric.ball u (D u hu).choose),
+        N v = (D u hu).choose_spec.2.choose_spec.choose ⟨v, hv⟩ := by
     intro v hv
     apply hBinj
     apply ContinuousMap.ext
     intro x
-    rw [hN_eval v ((D u hu).range_subset v hv), (D u hu).eval v hv]
+    rw [hN_eval v ((D u hu).choose_spec.2.choose_spec.choose_spec.2.1 v hv),
+      (D u hu).choose_spec.2.choose_spec.choose_spec.2.2.1 v hv]
   have hN_cont : ContinuousOn N {u : H | range (A u) ⊆ U} := by
     intro u hu
-    have hmem := Metric.ball_mem_nhds u (D u hu).hr
+    have hmem := Metric.ball_mem_nhds u (D u hu).choose_spec.1
     let g : H → Y := fun v =>
-      if hv : v ∈ Metric.ball u (D u hu).r then (D u hu).N ⟨v, hv⟩ else 0
-    have hg : ContinuousOn g (Metric.ball u (D u hu).r) := by
+      if hv : v ∈ Metric.ball u (D u hu).choose then
+        (D u hu).choose_spec.2.choose_spec.choose ⟨v, hv⟩ else 0
+    have hg : ContinuousOn g (Metric.ball u (D u hu).choose) := by
       apply continuousOn_iff_continuous_domRestrict.mpr
-      have heq : (Metric.ball u (D u hu).r).domRestrict g = (D u hu).N := by
+      have heq : (Metric.ball u (D u hu).choose).domRestrict g =
+          (D u hu).choose_spec.2.choose_spec.choose := by
         funext v
-        change (if hv : (v : H) ∈ Metric.ball u (D u hu).r then
-          (D u hu).N ⟨v, hv⟩ else 0) = (D u hu).N v
+        change (if hv : (v : H) ∈ Metric.ball u (D u hu).choose then
+          (D u hu).choose_spec.2.choose_spec.choose ⟨v, hv⟩ else 0) =
+          (D u hu).choose_spec.2.choose_spec.choose v
         rw [dite_eq_left v.property]
       rw [heq]
-      exact (D u hu).lipschitz.continuous
+      exact (D u hu).choose_spec.2.choose_spec.choose_spec.1.continuous
     have hgu : ContinuousAt g u :=
-      (hg u (Metric.mem_ball_self (D u hu).hr)).continuousAt hmem
+      (hg u (Metric.mem_ball_self (D u hu).choose_spec.1)).continuousAt hmem
     have hEq : N =ᶠ[𝓝 u] g := by
       filter_upwards [hmem] with v hv
-      change N v = (if h : v ∈ Metric.ball u (D u hu).r then
-        (D u hu).N ⟨v, h⟩ else 0)
+      change N v = (if h : v ∈ Metric.ball u (D u hu).choose then
+        (D u hu).choose_spec.2.choose_spec.choose ⟨v, h⟩ else 0)
       rw [dite_eq_left hv]
       exact hN_agree u hu v hv
     exact (hgu.congr hEq.symm).continuousWithinAt
   refine ⟨N, hN_cont, hN_eval, ?_, hN_core⟩
   intro u hu
-  refine ⟨(D u hu).r, (D u hu).hr, (D u hu).C, (D u hu).range_subset, ?_⟩
+  refine ⟨(D u hu).choose, (D u hu).choose_spec.1,
+    (D u hu).choose_spec.2.choose,
+    (D u hu).choose_spec.2.choose_spec.choose_spec.2.1, ?_⟩
   rw [lipschitzOnWith_iff_dist_le_mul]
   intro v hv w hw
   rw [hN_agree u hu v hv, hN_agree u hu w hw]
-  simpa [Subtype.dist_eq] using (D u hu).lipschitz.dist_le_mul ⟨v, hv⟩ ⟨w, hw⟩
+  simpa [Subtype.dist_eq] using
+    (D u hu).choose_spec.2.choose_spec.choose_spec.1.dist_le_mul ⟨v, hv⟩ ⟨w, hw⟩
 
 end DifferentialGeometry.Analysis.Sobolev
