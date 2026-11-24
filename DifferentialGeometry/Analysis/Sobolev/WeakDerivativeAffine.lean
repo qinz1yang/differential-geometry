@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Affine
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set
 open scoped ContDiff

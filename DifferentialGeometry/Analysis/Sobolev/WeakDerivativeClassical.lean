@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegratio
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set
 open scoped ContDiff

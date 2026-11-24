@@ -28,7 +28,7 @@ private theorem sq_sub_le_pi_sq_mul_cos_sub_of_le {a b : ℝ}
     have heq : (a - b) / 2 = -((b - a) / 2) := by ring
     rw [heq, sin_neg]
     ring
-  have hj' : (b - a) ^ 2 ≤ Real.pi ^ 2 * sin ((b - a) / 2) ^ 2 := by
+  have : (b - a) ^ 2 ≤ Real.pi ^ 2 * sin ((b - a) / 2) ^ 2 := by
     field_simp at hjsq
     nlinarith
   rw [hid]
@@ -53,7 +53,7 @@ theorem abs_sub_le_pi_mul_sqrt_of_abs_cos_sub_le {a b ε : ℝ}
     linarith
   · have h := sq_sub_le_pi_sq_mul_cos_sub_of_le hb.1 ha.2 hba
     have hcos' : cos b - cos a ≤ 2 * ε := by
-      have h' := neg_le_abs (cos a - cos b)
+      have := neg_le_abs (cos a - cos b)
       linarith
     have hsq : (a - b) ^ 2 ≤ (Real.pi * sqrt ε) ^ 2 := by
       rw [mul_pow, sq_sqrt hε]

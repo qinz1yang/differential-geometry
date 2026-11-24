@@ -23,8 +23,8 @@ theorem vol_le_of_normalized {V₁ V₀ a t T c : ℝ} (hc : 0 < c) (ha : 0 ≤ 
     Real.rpow_le_rpow (by linarith) (by linarith) (by norm_num)
   rw [mul_div_assoc', le_div_iff₀ hcp]
   have : V₁ * (a + c) ^ (3 / 2 : ℝ) ≤ V₀ * (t + c) ^ (3 / 2 : ℝ) := h
-  have hV1 : V₁ * c ^ (3 / 2 : ℝ) ≤ V₁ * (a + c) ^ (3 / 2 : ℝ) := mul_le_mul_of_nonneg_left h1 hV₁
-  have hV2 : V₀ * (t + c) ^ (3 / 2 : ℝ) ≤ V₀ * (T + c) ^ (3 / 2 : ℝ) := mul_le_mul_of_nonneg_left h2 hV₀
+  have : V₁ * c ^ (3 / 2 : ℝ) ≤ V₁ * (a + c) ^ (3 / 2 : ℝ) := mul_le_mul_of_nonneg_left h1 hV₁
+  have : V₀ * (t + c) ^ (3 / 2 : ℝ) ≤ V₀ * (T + c) ^ (3 / 2 : ℝ) := mul_le_mul_of_nonneg_left h2 hV₀
   linarith
 
 end DifferentialGeometry.Analysis

@@ -241,7 +241,7 @@ lemma contDiff_etaEuclid [I.Boundaryless] (α : M) (η_M : M → ℝ)
       exact hy_target
     have hz_source : z ∈ (extChartAt I α).source :=
       (extChartAt I α).map_target hsymm_target
-    have hz_chart : z ∈ (chartAt H α).source := by
+    have : z ∈ (chartAt H α).source := by
       rw [extChartAt_source] at hz_source; exact hz_source
     have hη_at : ContMDiffAt I (modelWithCornersSelf ℝ ℝ) ∞ η_M z :=
       hη_smooth.contMDiffAt

@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 
@@ -21,10 +21,10 @@ theorem earlier_smaller_normalized_radius {b r q t v : ℝ}
   rw [mul_pow, Real.sq_sqrt ht] at hr2
   have hq2 := pow_le_pow_left₀ hq hqr 2
   rw [div_pow] at hq2
-  have hbt : b ^ 2 * t ≤ b ^ 2 * (2 * v) :=
+  have : b ^ 2 * t ≤ b ^ 2 * (2 * v) :=
     mul_le_mul_of_nonneg_left (by linarith) (sq_nonneg b)
-  have hsqrt : (b * Real.sqrt v) ^ 2 = b ^ 2 * v := by rw [mul_pow, Real.sq_sqrt hv]
-  have hpos : 0 ≤ b * Real.sqrt v := mul_nonneg hb (Real.sqrt_nonneg _)
+  have : (b * Real.sqrt v) ^ 2 = b ^ 2 * v := by rw [mul_pow, Real.sq_sqrt hv]
+  have : 0 ≤ b * Real.sqrt v := mul_nonneg hb (Real.sqrt_nonneg _)
   nlinarith [mul_nonneg (sq_nonneg b) hv]
 
 theorem lt_div_of_sqrt_mul_sqrt_lt {Q a t : ℝ} (hQ : 0 ≤ Q) (ht : 0 < t)

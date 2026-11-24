@@ -6,7 +6,7 @@ public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 

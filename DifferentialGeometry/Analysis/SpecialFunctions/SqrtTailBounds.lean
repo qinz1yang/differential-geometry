@@ -12,7 +12,7 @@ theorem min_sqrt_sub_le_sqrt_sub_max_half {δ tau a : ℝ} (h : δ ≤ tau) :
   have hsqrt := sqrt_le_sqrt h
   rcases le_total a (sqrt tau / 2) with ha | ha
   · rw [max_eq_right ha]
-    have hm := min_le_right (sqrt δ - a) (sqrt δ / 2)
+    have := min_le_right (sqrt δ - a) (sqrt δ / 2)
     linarith
   · rw [max_eq_left ha]
     exact (min_le_left _ _).trans (sub_le_sub_right hsqrt a)

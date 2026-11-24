@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set
 open scoped ContDiff ENNReal

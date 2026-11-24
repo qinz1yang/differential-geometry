@@ -14,7 +14,7 @@ namespace Real
 theorem sinh_add_log_le_mul_sinh (A : ℝ) {q : ℝ} (hq : 0 < q) (hq1 : q ≤ 1) :
     sinh (A + log q) ≤ q * sinh A := by
   have hsq : q ^ 2 ≤ 1 := by nlinarith
-  have hneg : q * exp (-A) ≤ exp (-A) / q := by
+  have : q * exp (-A) ≤ exp (-A) / q := by
     apply (le_div_iff₀ hq).mpr
     nlinarith [mul_nonneg (exp_pos (-A)).le (sub_nonneg.mpr hsq)]
   have hne : exp (-(A + log q)) = exp (-A) / q := by

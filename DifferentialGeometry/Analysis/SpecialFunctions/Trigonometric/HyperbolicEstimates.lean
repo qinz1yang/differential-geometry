@@ -21,7 +21,7 @@ theorem cosh_sub_one_le_sq {t : ℝ} (ht : 0 ≤ t) (ht1 : t ≤ 1) :
     (show (1 - t ^ 2) + t ^ 2 = 1 by ring)
   simp only [smul_eq_mul, mul_zero, mul_one, zero_add, sqrt_sq ht, sqrt_zero,
     sqrt_one, cosh_zero] at h
-  have he : exp (-1 : ℝ) ≤ 1 := by simp
+  have : exp (-1 : ℝ) ≤ 1 := by simp
   have hc : cosh 1 ≤ 2 := by rw [cosh_eq]; linarith [exp_one_lt_three]
   nlinarith
 
@@ -43,7 +43,7 @@ theorem abs_cosh_sub_linear_le {r c t R : ℝ}
     (hr : 0 ≤ r - t) (hR : r + t ≤ R) (hc : |c - r| ≤ t) :
     |cosh c - cosh r - (c - r) * sinh r| ≤ cosh R * t ^ 2 := by
   have ht : 0 ≤ t := (abs_nonneg _).trans hc
-  have hr0 : 0 ≤ r := by linarith
+  have : 0 ≤ r := by linarith
   have hR0 : 0 ≤ R := by linarith
   have hmemr : r ∈ Icc (r - t) (r + t) := by constructor <;> linarith
   have hmemc : c ∈ Icc (r - t) (r + t) := by

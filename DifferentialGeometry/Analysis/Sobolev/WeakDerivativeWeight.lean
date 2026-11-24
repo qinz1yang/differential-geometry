@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set
 open scoped ENNReal

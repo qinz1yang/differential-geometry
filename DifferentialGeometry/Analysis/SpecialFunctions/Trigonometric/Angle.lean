@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arcta
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace Real.Angle
 
@@ -73,14 +73,14 @@ theorem tan_add_tan_of_add_eq_arctan {x y t : ℝ} (hx0 : 0 < x) (hx : x < Real.
     (hy : y < Real.pi / 4) (hxy : x + y = Real.arctan t) :
     Real.tan x + Real.tan y = t * (1 - Real.tan x * Real.tan y) := by
   have hpi := Real.pi_pos
-  have htx : Real.tan x < 1 := by
+  have : Real.tan x < 1 := by
     rw [← Real.tan_pi_div_four]
     exact Real.tan_lt_tan_of_lt_of_lt_pi_div_two (by linarith) (by linarith) hx
-  have hty : Real.tan y < 1 := by
+  have : Real.tan y < 1 := by
     rw [← Real.tan_pi_div_four]
     exact Real.tan_lt_tan_of_lt_of_lt_pi_div_two (by linarith) (by linarith) hy
-  have hx' := Real.tan_pos_of_pos_of_lt_pi_div_two hx0 (by linarith)
-  have hy' := Real.tan_pos_of_pos_of_lt_pi_div_two hy0 (by linarith)
+  have := Real.tan_pos_of_pos_of_lt_pi_div_two hx0 (by linarith)
+  have := Real.tan_pos_of_pos_of_lt_pi_div_two hy0 (by linarith)
   have hlt : Real.tan x * Real.tan y < 1 := by nlinarith
   have e : Real.arctan ((Real.tan x + Real.tan y) / (1 - Real.tan x * Real.tan y)) =
       Real.arctan t := by

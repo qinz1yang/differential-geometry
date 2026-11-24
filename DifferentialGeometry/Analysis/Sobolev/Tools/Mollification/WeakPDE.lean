@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.Mollification.Local
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Metric Set
 open scoped Convolution

@@ -30,9 +30,9 @@ theorem angle_triangle_of_cosine_distance_triangle {a b c : ℝ}
           sqrt (v ^ 2 + w ^ 2 - 2 * v * w * cos b)) :
     c ≤ a + b := by
   by_contra h
-  have habc : a + b < c := lt_of_not_ge h
+  have : a + b < c := lt_of_not_ge h
   let e := (c - a - b) / 4
-  have he : 0 < e := by dsimp [e]; linarith
+  have : 0 < e := by dsimp [e]; linarith
   let a' := a + e
   let b' := b + e
   have ha' : 0 < a' := by dsimp [a']; linarith [ha.1]
@@ -69,15 +69,15 @@ theorem angle_triangle_of_cosine_distance_triangle {a b c : ℝ}
       nlinarith [hid]
     rw [heq]
     exact sub_le_sub_left (mul_le_mul_of_nonneg_left hcb (by positivity)) _
-  have hbound := (htri (sin b') (sin (a' + b') / 2) (sin a') hsb
+  have := (htri (sin b') (sin (a' + b') / 2) (sin a') hsb
     (div_pos hsab (by norm_num)) hsa).trans (add_le_add h1 h2)
   have hrad : D < sin b' ^ 2 + sin a' ^ 2 - 2 * sin b' * sin a' * cos c := by
     dsimp only [D]
     nlinarith [mul_pos (mul_pos hsb hsa) (sub_pos.mpr hcc)]
-  have hsquare := sq_sqrt (show 0 ≤ D / 4 by positivity)
-  have hsquare' := sq_sqrt (hD.trans hrad.le)
-  have hroot := sqrt_nonneg (sin b' ^ 2 + sin a' ^ 2 - 2 * sin b' * sin a' * cos c)
-  have hrootD := sqrt_nonneg (D / 4)
+  have := sq_sqrt (show 0 ≤ D / 4 by positivity)
+  have := sq_sqrt (hD.trans hrad.le)
+  have := sqrt_nonneg (sin b' ^ 2 + sin a' ^ 2 - 2 * sin b' * sin a' * cos c)
+  have := sqrt_nonneg (D / 4)
   nlinarith
 
 end Real
