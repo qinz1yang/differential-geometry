@@ -79,15 +79,6 @@ theorem not_nonempty_childCarrierCollaredStarCover_of_capRange_eq_univ
   E.not_nonempty_childCarrierCollaredStarCover_of_not_simplyConnectedSpace c hcore
     (not_simplyConnectedSpace_childCarrier_of_capRange_eq_univ E c hne huniv)
 
-theorem not_nonempty_childCarrierCollaredStarCover_of_componentwisePuncturedCoreOfParent
-    (hpc : E.ComponentwisePuncturedCoreOfParent) (c : ConnectedComponents Q.Carrier)
-    [SimplyConnectedSpace (P.component (E.childParent c)).Carrier]
-    {b₁ b₂ : E.ChildCapBoundary c} (hne : b₁ ≠ b₂)
-    (huniv : (⋃ b : E.ChildCapBoundary c, Set.range (E.childCap c b)) = Set.univ) :
-    ¬ Nonempty (E.ChildCarrierCollaredStarCover c) :=
-  E.not_nonempty_childCarrierCollaredStarCover_of_capRange_eq_univ c hne huniv
-    ((E.simplyConnectedSpace_puncturedCoreComponent_iff_childCore c).mp (hpc c inferInstance))
-
 end SmoothCutCapTransition
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
