@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 public import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 public import DifferentialGeometry.Analysis.Sobolev.Interpolation.BoundaryRecovery

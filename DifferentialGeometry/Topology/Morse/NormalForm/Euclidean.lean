@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Comp
 public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Local
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Topology.Morse.NormalForm.Local
 public import Mathlib.Algebra.Module.ZLattice.Summable
 

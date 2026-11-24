@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 
 @[expose] public section
 

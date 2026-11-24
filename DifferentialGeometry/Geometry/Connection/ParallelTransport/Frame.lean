@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Matrix.Inverse
 public import DifferentialGeometry.Geometry.Connection.MetricCompatibility.Defs
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 public import DifferentialGeometry.Geometry.Metric.OrthonormalFrame
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Smoothness
 
 @[expose] public section

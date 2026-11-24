@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Topology.Order.ProjIcc
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Curve
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Analysis.Calculus.Smoothness.ExtendInterval
 public import DifferentialGeometry.Topology.Manifold.SmoothExtension
 

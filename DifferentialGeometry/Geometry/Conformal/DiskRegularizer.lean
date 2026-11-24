@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerBoundary
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.RegularizerLaplacian
 public import DifferentialGeometry.Geometry.Curvature.ConformalCircle

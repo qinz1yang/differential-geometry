@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.ConvexOpen
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Topology.Embedding.Stability
 public import DifferentialGeometry.Topology.Manifold.IntervalExtension
 

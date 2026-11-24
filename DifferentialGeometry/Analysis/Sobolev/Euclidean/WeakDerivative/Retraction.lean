@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundedDerivative
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Analysis.Integration.Lp.Compact
 public import DifferentialGeometry.Analysis.Integration.Lp.Composition
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Mollification

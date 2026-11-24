@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.ConvexOpen
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Topology.Diffeomorph.SphereCollar
 
 @[expose] public section

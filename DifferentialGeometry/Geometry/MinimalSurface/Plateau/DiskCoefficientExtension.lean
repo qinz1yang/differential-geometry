@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Ball
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricCoefficient
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
 
