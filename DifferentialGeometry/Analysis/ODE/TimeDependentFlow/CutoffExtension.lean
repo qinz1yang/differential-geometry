@@ -15,16 +15,16 @@ open scoped Topology Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis.ODE
 
-private def cutoffWindow (a b δ : ℝ) (s : ℝ) : ℝ :=
+def cutoffWindow (a b δ : ℝ) (s : ℝ) : ℝ :=
   Real.smoothTransition ((s - (a - 2 * δ)) / δ) *
     Real.smoothTransition (((b + 2 * δ) - s) / δ)
 
-private theorem cutoffWindow_contDiff (a b δ : ℝ) : ContDiff ℝ ∞ (cutoffWindow a b δ) := by
+theorem cutoffWindow_contDiff (a b δ : ℝ) : ContDiff ℝ ∞ (cutoffWindow a b δ) := by
   unfold cutoffWindow
   exact (Real.smoothTransition.contDiff.comp (by fun_prop)).mul
     (Real.smoothTransition.contDiff.comp (by fun_prop))
 
-private theorem cutoffWindow_eq_one (a b δ s : ℝ) (hδ : 0 < δ) (hs : s ∈ Set.Ioo (a - δ) (b + δ)) :
+theorem cutoffWindow_eq_one (a b δ s : ℝ) (hδ : 0 < δ) (hs : s ∈ Set.Ioo (a - δ) (b + δ)) :
     cutoffWindow a b δ s = 1 := by
   obtain ⟨hs1, hs2⟩ := hs
   unfold cutoffWindow
@@ -32,7 +32,7 @@ private theorem cutoffWindow_eq_one (a b δ s : ℝ) (hδ : 0 < δ) (hs : s ∈ 
   · rw [le_div_iff₀ hδ]; linarith
   · rw [le_div_iff₀ hδ]; linarith
 
-private theorem cutoffWindow_mem_Icc_of_ne_zero (a b δ s : ℝ) (hδ : 0 < δ)
+theorem cutoffWindow_mem_Icc_of_ne_zero (a b δ s : ℝ) (hδ : 0 < δ)
     (hs : cutoffWindow a b δ s ≠ 0) : s ∈ Set.Icc (a - 2 * δ) (b + 2 * δ) := by
   unfold cutoffWindow at hs
   refine ⟨?_, ?_⟩
