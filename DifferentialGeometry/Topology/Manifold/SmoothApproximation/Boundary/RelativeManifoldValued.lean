@@ -33,14 +33,6 @@ theorem eventually_forall_mem_of_isCompact_nhdsWithin {X : Type*} [TopologicalSp
     obtain ⟨N, hN, hev⟩ := hP x hx
     refine ⟨S ∩ N, inter_mem_nhdsWithin S hN, hev⟩
 
-theorem eventually_mem_of_tendstoUniformly_of_isCompact {α X : Type*} [PseudoMetricSpace X]
-    {fs : ℕ → α → X} {f : α → X} (hu : TendstoUniformly fs f atTop) {C V : Set X}
-    (hC : IsCompact C) (hV : IsOpen V) (hCV : C ⊆ V) :
-    ∀ᶠ j in atTop, ∀ x, f x ∈ C → fs j x ∈ V := by
-  obtain ⟨δ, hδ, hsub⟩ := hC.exists_thickening_subset_open hV hCV
-  filter_upwards [Metric.tendstoUniformly_iff.mp hu δ hδ] with j hj x hx
-  exact hsub (Metric.mem_thickening_iff.mpr ⟨f x, hx, by rw [dist_comm]; exact hj x⟩)
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {A : Type*} [TopologicalSpace A] [ChartedSpace H A] [IsManifold I ∞ A]
@@ -98,7 +90,10 @@ theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMD
     exists_smooth_seq_rel_chart_tendsto_normedSpace k hu hO hbO' hO'O husm
   have huC : IsCompact (e '' (h '' O'ᶜ)) := hCc.image he.continuous
   obtain ⟨j₀, hj₀⟩ := eventually_atTop.mp
-    (eventually_mem_of_tendstoUniformly_of_isCompact hunif huC hU hCU)
+    (show ∀ᶠ j in atTop, ∀ x, u x ∈ e '' (h '' O'ᶜ) → us j x ∈ U from by
+      obtain ⟨δ, hδ, hsub⟩ := huC.exists_thickening_subset_open hU hCU
+      filter_upwards [Metric.tendstoUniformly_iff.mp hunif δ hδ] with j hj x hx
+      exact hsub (Metric.mem_thickening_iff.mpr ⟨_, hx, by rw [dist_comm]; exact hj x⟩))
   have husU : ∀ j x, x ∉ O' → us (j + j₀) x ∈ U := fun j x hx =>
     hj₀ (j + j₀) (Nat.le_add_left j₀ j) x ⟨h x, ⟨x, hx, rfl⟩, rfl⟩
   have hshift : StrictMono fun j : ℕ => j + j₀ := fun a b hab => Nat.add_lt_add_right hab j₀
@@ -223,7 +218,11 @@ theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMD
         have hLV : (fun z => u (φ.symm z)) '' closedBall y (ε / 2) ⊆ Vt :=
           (hmapW.mono_left hcb).image_subset
         have hev := (tendsto_add_atTop_nat j₀).eventually
-          (eventually_mem_of_tendstoUniformly_of_isCompact hunif hL hVt hLV)
+          (show ∀ᶠ j in atTop, ∀ x, u x ∈ (fun z => u (φ.symm z)) '' closedBall y (ε / 2) →
+              us j x ∈ Vt from by
+            obtain ⟨δ, hδ, hsub⟩ := hL.exists_thickening_subset_open hVt hLV
+            filter_upwards [Metric.tendstoUniformly_iff.mp hunif δ hδ] with j hj x hx
+            exact hsub (Metric.mem_thickening_iff.mpr ⟨_, hx, by rw [dist_comm]; exact hj x⟩))
         have hevV : ∀ᶠ j in atTop, ∀ z ∈ closedBall y (ε / 2), us (j + j₀) (φ.symm z) ∈ Vt := by
           filter_upwards [hev] with j hj z hz
           exact hj (φ.symm z) ⟨z, hz, rfl⟩
@@ -254,7 +253,11 @@ theorem exists_smooth_seq_rel_chart_tendsto (k : ℕ) {h : A → B} (hh : ContMD
             have hLU' : (fun z => u (φ.symm z)) '' closedBall y (ε / 2 + ε / 4) ⊆ U :=
               fun w hw => ((hmapW.mono_left hcb').image_subset hw).1
             have hev' := (tendsto_add_atTop_nat j₀).eventually
-              (eventually_mem_of_tendstoUniformly_of_isCompact hunif hL' hU hLU')
+              (show ∀ᶠ j in atTop, ∀ x, u x ∈ (fun z => u (φ.symm z)) '' closedBall y (ε / 2 + ε / 4) →
+                us j x ∈ U from by
+                obtain ⟨δ, hδ, hsub⟩ := hL'.exists_thickening_subset_open hU hLU'
+                filter_upwards [Metric.tendstoUniformly_iff.mp hunif δ hδ] with j hj x hx
+                exact hsub (Metric.mem_thickening_iff.mpr ⟨_, hx, by rw [dist_comm]; exact hj x⟩))
             filter_upwards [hev'] with j hj z hz
             change ψ (hs j (φ.symm z)) = ψ (r (us (j + j₀) (φ.symm z)))
             rw [hsU j _ (hj (φ.symm z) ⟨z, ball_subset_closedBall hz, rfl⟩)]
