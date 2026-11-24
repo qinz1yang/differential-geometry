@@ -828,12 +828,6 @@ private def activeChartSupport
   { α : M | (Function.support
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ)).Nonempty }
 
-private theorem activeChartSupport_finite
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] :
-    (activeChartSupport (I := I) (M := M)).Finite :=
-  ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I
-    M).locallyFinite).finite_nonempty_of_compact
-
 private theorem chartPushed_eq_zero_off_activeChartSupport
     [T2Space M] [SigmaCompactSpace M]
     (α : M) (hα : α ∉ activeChartSupport (I := I) (M := M)) (u : M → ℝ) :
@@ -862,7 +856,7 @@ private theorem wkpInnerChartL2_eq_finsum
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (k : ℕ) (u v : M → ℝ) :
     wkpInnerChartL2 (I := I) (M := M) k u v =
-      ∑ α ∈ (activeChartSupport_finite (I := I) (M := M)).toFinset,
+      ∑ α ∈ (show (activeChartSupport (I := I) (M := M)).Finite from ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).locallyFinite).finite_nonempty_of_compact).toFinset,
         DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpInnerL2
           (d := Module.finrank ℝ E) k
           (chartPushed (I := I) (M := M)
@@ -906,7 +900,7 @@ private theorem wkpNormChartL2Sq_toReal_eq_finsum
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     {k : ℕ} {u : M → ℝ} (hu : MemWkpChart (I := I) (M := M) k 2 u) :
     (wkpNormChartL2Sq (I := I) (M := M) k u).toReal =
-      ∑ α ∈ (activeChartSupport_finite (I := I) (M := M)).toFinset,
+      ∑ α ∈ (show (activeChartSupport (I := I) (M := M)).Finite from ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).locallyFinite).finite_nonempty_of_compact).toFinset,
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormL2Sq
           (d := Module.finrank ℝ E) k
           (chartPushed (I := I) (M := M)
@@ -915,7 +909,7 @@ private theorem wkpNormChartL2Sq_toReal_eq_finsum
   classical
   unfold wkpNormChartL2Sq
   have h_zero_outside : ∀ α : M,
-      α ∉ (activeChartSupport_finite (I := I) (M := M)).toFinset →
+      α ∉ (show (activeChartSupport (I := I) (M := M)).Finite from ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).locallyFinite).finite_nonempty_of_compact).toFinset →
       DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormL2Sq
         (d := Module.finrank ℝ E) k
         (chartPushed (I := I) (M := M)
@@ -928,7 +922,7 @@ private theorem wkpNormChartL2Sq_toReal_eq_finsum
     exact DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormL2Sq_zero_fun_zero
       (d := Module.finrank ℝ E)
       (chartTargetEuclid_isOpen (I := I) (M := M) α)
-  have h_finiteness : ∀ α ∈ (activeChartSupport_finite (I := I) (M := M)).toFinset,
+  have h_finiteness : ∀ α ∈ (show (activeChartSupport (I := I) (M := M)).Finite from ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).locallyFinite).finite_nonempty_of_compact).toFinset,
       DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormL2Sq
         (d := Module.finrank ℝ E) k
         (chartPushed (I := I) (M := M)
@@ -944,7 +938,7 @@ private theorem wkpInnerChartL2_self_eq_finsum
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (k : ℕ) (u : M → ℝ) :
     wkpInnerChartL2 (I := I) (M := M) k u u =
-      ∑ α ∈ (activeChartSupport_finite (I := I) (M := M)).toFinset,
+      ∑ α ∈ (show (activeChartSupport (I := I) (M := M)).Finite from ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).locallyFinite).finite_nonempty_of_compact).toFinset,
         DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpInnerL2
           (d := Module.finrank ℝ E) k
           (chartPushed (I := I) (M := M)
