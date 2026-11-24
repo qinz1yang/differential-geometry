@@ -85,8 +85,14 @@ theorem dist_prod_circle_eq_iInf {Z : Type*} [MetricSpace Z] {l : ℝ} (hl : 0 <
     dist (WithLp.toLp 2 (z, (t : AddCircle l)))
       (WithLp.toLp 2 (z', (s : AddCircle l))) =
       ⨅ n : ℤ, Real.sqrt (dist z z' ^ 2 + (t - s - n * l) ^ 2) := by
-  rw [WithLp.prod_dist_eq_sqrt_sq_add_sq]
-  simp only [WithLp.toLp_fst, WithLp.toLp_snd]
+  have hdist : dist (WithLp.toLp 2 (z, (t : AddCircle l)))
+      (WithLp.toLp 2 (z', (s : AddCircle l))) =
+      Real.sqrt (dist z z' ^ 2 +
+        dist (t : AddCircle l) (s : AddCircle l) ^ 2) := by
+    simpa [Real.sqrt_eq_rpow, Real.rpow_two, WithLp.toLp_fst, WithLp.toLp_snd] using
+      (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal)
+        (WithLp.toLp 2 (z, (t : AddCircle l))) (WithLp.toLp 2 (z', (s : AddCircle l))))
+  rw [hdist]
   rw [AddCircle.dist_coe_coe_eq_abs_sub_round hl, sq_abs]
   have hbdd : BddBelow (Set.range fun n : ℤ =>
       Real.sqrt (dist z z' ^ 2 + (t - s - n * l) ^ 2)) :=

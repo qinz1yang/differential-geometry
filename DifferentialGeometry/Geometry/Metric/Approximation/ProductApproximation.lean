@@ -36,7 +36,15 @@ variable {E X Y : Type*} [MetricSpace E] [MetricSpace X] [MetricSpace Y]
 theorem prod_dist_dist_sub_le (u v : E) (x x' : X) (y y' : Y) :
     |dist (toLp 2 (u, x)) (toLp 2 (v, x')) -
       dist (toLp 2 (u, y)) (toLp 2 (v, y'))| ≤ |dist x x' - dist y y'| := by
-  rw [prod_dist_eq_sqrt_sq_add_sq, prod_dist_eq_sqrt_sq_add_sq]
+  have hdistX : ∀ (a b : WithLp 2 (E × X)),
+      dist a b = Real.sqrt (dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2) := fun a b => by
+    simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+      (prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) a b)
+  have hdistY : ∀ (a b : WithLp 2 (E × Y)),
+      dist a b = Real.sqrt (dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2) := fun a b => by
+    simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+      (prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) a b)
+  rw [hdistX, hdistY]
   exact Real.abs_sqrt_sq_add_sq_sub_le _ _ _ dist_nonneg dist_nonneg
 
 instance instProperSpaceL2Prod [ProperSpace E] [ProperSpace X] :

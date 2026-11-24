@@ -36,7 +36,10 @@ def normedProdRescale (c : ℝ) (hc : 0 < c) (u : E) :
   intro x y
   change @dist _ (MetricSpace.scaledProduct inferInstance mA c hc).toDist (e x) (e y) =
     c * dist x y
-  rw [MetricSpace.scaledProduct_dist, he, he, WithLp.prod_dist_eq_sqrt_sq_add_sq]
+  have hdist : dist x y = Real.sqrt (dist x.fst y.fst ^ 2 + dist x.snd y.snd ^ 2) := by
+    simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+      (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) x y)
+  rw [MetricSpace.scaledProduct_dist, he, he, hdist]
   have hv : dist (c • (x.fst - u)) (c • (y.fst - u)) = c * dist x.fst y.fst := by
     rw [dist_eq_norm, ← smul_sub, sub_sub_sub_cancel_right, norm_smul,
       Real.norm_eq_abs, abs_of_pos hc, dist_eq_norm]

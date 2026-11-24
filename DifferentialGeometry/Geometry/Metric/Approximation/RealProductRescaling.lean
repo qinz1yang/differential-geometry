@@ -45,7 +45,10 @@ noncomputable def realProdRescale (c : ℝ) (hc : 0 < c) (u : ℝ) :
   intro x y
   change @dist _ (MetricSpace.scaledProduct inferInstance mY c hc).toDist (e x) (e y) =
     c * dist x y
-  rw [MetricSpace.scaledProduct_dist, WithLp.prod_dist_eq_sqrt_sq_add_sq]
+  have hdist : dist x y = Real.sqrt (dist x.fst y.fst ^ 2 + dist x.snd y.snd ^ 2) := by
+    simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+      (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) x y)
+  rw [MetricSpace.scaledProduct_dist, hdist]
   have hfst : dist (e x).fst (e y).fst = c * dist x.fst y.fst := by
     change dist (c * (x.fst - u)) (c * (y.fst - u)) = c * dist x.fst y.fst
     rw [Real.dist_eq, ← mul_sub, abs_mul, abs_of_pos hc, sub_sub_sub_cancel_right,

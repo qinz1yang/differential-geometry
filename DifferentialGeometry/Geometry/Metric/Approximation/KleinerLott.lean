@@ -53,9 +53,13 @@ theorem exists_recentered_product_approx {X Y : Type*} [MetricSpace X] [MetricSp
   have hb := α.error_pos
   have hδ0 : 0 < δ := by linarith
   set c : ℝ := (α.toFun y).fst
+  have hdist : ∀ (a b : WithLp 2 (ℝ × Y)),
+      dist a b = Real.sqrt (dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2) := fun a b => by
+    simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+      (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) a b)
   let e : WithLp 2 (ℝ × Y) → WithLp 2 (ℝ × Y) := fun w => WithLp.toLp 2 (w.fst - c, w.snd)
   have he (w w' : WithLp 2 (ℝ × Y)) : dist (e w) (e w') = dist w w' := by
-    rw [WithLp.prod_dist_eq_sqrt_sq_add_sq, WithLp.prod_dist_eq_sqrt_sq_add_sq]
+    rw [hdist, hdist]
     change Real.sqrt (dist (w.fst - c) (w'.fst - c) ^ 2 + dist w.snd w'.snd ^ 2) = _
     rw [dist_sub_right]
   have hyp : y ∈ ball p b⁻¹ := mem_ball.mpr (by have := inv_pos.mpr hδ0; linarith)

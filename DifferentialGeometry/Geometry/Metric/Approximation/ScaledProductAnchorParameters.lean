@@ -106,14 +106,24 @@ theorem exists_scaled_product_anchor_parameters {L R ε : ℝ} (hL : 0 < L) (hR 
   have hGfst (x : X) : (G.toFun x).fst = L⁻¹ * (u x - u q) := rfl
   have hdX (a b : X) : dist a b = L⁻¹ * @dist X mX.toDist a b := rfl
   have hcoverPlus : dist (WithLp.toLp 2 (s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)) < δ⁻¹ - δ := by
-    rw [WithLp.prod_dist_eq_sqrt_sq_add_sq]
+    have hdist : dist (WithLp.toLp 2 (s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)) =
+        Real.sqrt (dist s 0 ^ 2 + dist y₀ y₀ ^ 2) := by
+      simpa [Real.sqrt_eq_rpow, Real.rpow_two, WithLp.toLp_fst, WithLp.toLp_snd] using
+        (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal)
+          (WithLp.toLp 2 (s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)))
+    rw [hdist]
     change Real.sqrt (dist s 0 ^ 2 + dist y₀ y₀ ^ 2) < δ⁻¹ - δ
     rw [dist_self, Real.dist_eq, sub_zero, abs_of_pos hs0, zero_pow two_ne_zero, add_zero,
       Real.sqrt_sq hs0.le]
     linarith
   have hcoverMinus :
       dist (WithLp.toLp 2 (-s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)) < δ⁻¹ - δ := by
-    rw [WithLp.prod_dist_eq_sqrt_sq_add_sq]
+    have hdist : dist (WithLp.toLp 2 (-s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)) =
+        Real.sqrt (dist (-s) 0 ^ 2 + dist y₀ y₀ ^ 2) := by
+      simpa [Real.sqrt_eq_rpow, Real.rpow_two, WithLp.toLp_fst, WithLp.toLp_snd] using
+        (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal)
+          (WithLp.toLp 2 (-s, y₀)) (WithLp.toLp 2 ((0 : ℝ), y₀)))
+    rw [hdist]
     change Real.sqrt (dist (-s) 0 ^ 2 + dist y₀ y₀ ^ 2) < δ⁻¹ - δ
     rw [dist_self, Real.dist_eq, sub_zero, abs_neg, abs_of_pos hs0, zero_pow two_ne_zero,
       add_zero, Real.sqrt_sq hs0.le]

@@ -20,15 +20,14 @@ instance instCompactSpaceProd {p : ENNReal} {X Y : Type*}
 
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 
-theorem prod_dist_eq_sqrt_sq_add_sq (a b : WithLp 2 (X × Y)) :
-    dist a b = Real.sqrt (dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2) := by
-  rw [prod_dist_eq_add (by norm_num : 0 < (2 : ENNReal).toReal)]
-  norm_num [Real.sqrt_eq_rpow, Real.rpow_two]
-
 theorem prod_dist_sub_dist_fst_le (a b : WithLp 2 (X × Y)) :
     |dist a b - dist a.fst b.fst| ≤ dist a.snd b.snd := by
   rw [abs_of_nonneg (sub_nonneg.mpr (dist_fst_le a b))]
-  rw [prod_dist_eq_sqrt_sq_add_sq]
+  have hdist : dist a b =
+      Real.sqrt (dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2) := by
+    simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+      (prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) a b)
+  rw [hdist]
   have hsum : 0 ≤ dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2 := by positivity
   have hsqrt := Real.sq_sqrt hsum
   have hnonneg := Real.sqrt_nonneg (dist a.fst b.fst ^ 2 + dist a.snd b.snd ^ 2)
@@ -85,7 +84,13 @@ def productFstApprox {X Y : Type*} [MetricSpace X] [MetricSpace Y]
       ((Metric.dist_le_diam_of_mem isCompact_univ.isBounded (mem_univ _) (mem_univ _)).trans_lt hdiam)
   coverage x hx := by
     have hd : dist (WithLp.toLp 2 (x, q)) (WithLp.toLp 2 (p, q)) = dist x p := by
-      rw [WithLp.prod_dist_eq_sqrt_sq_add_sq]
+      have hdist : dist (WithLp.toLp 2 (x, q)) (WithLp.toLp 2 (p, q)) =
+          Real.sqrt (dist (WithLp.toLp 2 (x, q)).fst (WithLp.toLp 2 (p, q)).fst ^ 2 +
+            dist (WithLp.toLp 2 (x, q)).snd (WithLp.toLp 2 (p, q)).snd ^ 2) := by
+        simpa [Real.sqrt_eq_rpow, Real.rpow_two, WithLp.toLp_fst, WithLp.toLp_snd] using
+          (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal)
+            (WithLp.toLp 2 (x, q)) (WithLp.toLp 2 (p, q)))
+      rw [hdist]
       simp
     refine ⟨⟨WithLp.toLp 2 (x, q), ?_⟩, by simpa using hε⟩
     rw [hd]

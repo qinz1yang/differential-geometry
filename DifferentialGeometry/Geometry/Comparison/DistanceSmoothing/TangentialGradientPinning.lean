@@ -122,7 +122,11 @@ theorem exists_tangential_gradient_pinning {ι : ℝ} (hι : 0 < ι) :
   have hlball : l ∈ ball p b⁻¹ :=
     mem_ball.mpr (by linarith only [hlp', hbone, hbinv, hΔ])
   have htgt : dist (α.toFun y) tgt = T₀ := by
-    rw [WithLp.prod_dist_eq_sqrt_sq_add_sq]
+    have hdist : dist (α.toFun y) tgt =
+        Real.sqrt (dist (α.toFun y).fst tgt.fst ^ 2 + dist (α.toFun y).snd tgt.snd ^ 2) := by
+      simpa [Real.sqrt_eq_rpow, Real.rpow_two] using
+        (WithLp.prod_dist_eq_add (p := 2) (by norm_num : 0 < (2 : ENNReal).toReal) (α.toFun y) tgt)
+    rw [hdist]
     change Real.sqrt (dist (α.toFun y).fst ((α.toFun y).fst + T₀) ^ 2 +
       dist (α.toFun y).snd (α.toFun y).snd ^ 2) = T₀
     rw [dist_self, Real.dist_eq, show (α.toFun y).fst - ((α.toFun y).fst + T₀) = -T₀ by ring,
