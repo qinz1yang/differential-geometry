@@ -73,17 +73,6 @@ theorem sliceTowerTraceAt_ceil (F : DifferentialGeometry.RicciFlow.Surgery.RawSu
     rw [hy] at hr
     exact hr
 
-theorem tower_isTracedRegion_of_slice_ceil (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
-    (s : RegularSlice F.observation)
-    (t : Icc (0 : ℝ) (F.tower.history (Nat.ceil s.time)).toHistory.horizon)
-    (ht : (t : ℝ) = s.time) (x : s.stage.Carrier)
-    (y : ((F.tower.history (Nat.ceil s.time)).toHistory.stageAt t).Carrier) (hxy : HEq x y)
-    {ρ τ K : ℝ}
-    (htr : ∀ xt : (s.history.stageAt ⟨s.time, s.positive.le, le_rfl⟩).Carrier, HEq xt x →
-      s.history.isTracedRegion ⟨s.time, s.positive.le, le_rfl⟩ xt ρ τ K) :
-    (F.tower.history (Nat.ceil s.time)).toHistory.isTracedRegion t y ρ τ K :=
-  (sliceTowerTraceAt_ceil F s _ rfl t ht).2.2 x y hxy ρ τ K htr
-
 end DifferentialGeometry.RicciFlow.LongTime
 
 end
