@@ -115,12 +115,6 @@ def fFunctional [MeasurableSpace M] (mu : Measure M)
   ∫ x, fFunctionalBracket scalarCurvature gradPotentialNormSq x
     ∂(expNegPotentialWeightedMeasure mu potential)
 
-theorem fFunctional_eq_integral [MeasurableSpace M] (mu : Measure M)
-    (scalarCurvature gradPotentialNormSq potential : M -> Real) :
-    fFunctional mu scalarCurvature gradPotentialNormSq potential =
-      ∫ x, fFunctionalBracket scalarCurvature gradPotentialNormSq x
-        ∂(expNegPotentialWeightedMeasure mu potential) := rfl
-
 def fFunctionalAlong [MeasurableSpace M] (mu : Real -> Measure M)
     (scalarCurvature gradPotentialNormSq potential : Real -> M -> Real) :
     Real -> Real :=
