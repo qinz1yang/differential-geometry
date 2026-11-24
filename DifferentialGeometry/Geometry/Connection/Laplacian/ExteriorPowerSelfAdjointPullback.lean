@@ -132,27 +132,6 @@ local notation "S₂" => exteriorSelfAdjoint (I := I) (F := F₂) (V := V₂) k
 
 namespace CovariantDerivative
 
-omit [ContMDiffVectorBundle ∞ F₁ V₁ I] [IsContMDiffRiemannianBundle I ∞ F₁ V₁]
-  [ContMDiffVectorBundle ∞ F₂ V₂ I] [IsContMDiffRiemannianBundle I ∞ F₂ V₂] in
-private theorem contMDiff_pullback_isometry
-    (φ : ∀ x, V₁ x ≃ₗᵢ[ℝ] V₂ x)
-    (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) ∞
-      (fun x => TotalSpace.mk' (F₁ →L[ℝ] F₂) x
-        (φ x).toContinuousLinearEquiv.toContinuousLinearMap))
-    (cov : CovariantDerivative I F₂ V₂) [ContMDiffCovariantDerivative cov ∞] :
-    ContMDiffCovariantDerivative
-      (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv)
-        (hφ.of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)).clm_bundle_map cov) ∞ := by
-  let : CompleteSpace F₁ := FiniteDimensional.complete ℝ F₁
-  have hφinv : ContMDiff I (I.prod 𝓘(ℝ, F₂ →L[ℝ] F₁)) ∞
-      (fun y => TotalSpace.mk' (F₂ →L[ℝ] F₁) y
-        (φ y).symm.toContinuousLinearEquiv.toContinuousLinearMap) := by
-    simpa only [ContinuousLinearMap.inverse_equiv,
-      LinearIsometryEquiv.toContinuousLinearEquiv_symm] using
-      hφ.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
-  exact ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
-    (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map hφinv.clm_bundle_map cov
-
 def pullbackIsometryConnection
     (φ : ∀ x, V₁ x ≃ₗᵢ[ℝ] V₂ x)
     (hφ : ContMDiff I (I.prod 𝓘(ℝ, F₁ →L[ℝ] F₂)) ∞
@@ -263,7 +242,16 @@ theorem map_exteriorPower_selfAdjoint_hessian_conjugate
   let d := pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ₁.clm_bundle_map cov
   have hd := hcov.pullbackFiberwiseLinearEquiv
     (fun y => (φ y).toLinearEquiv) hφ₁.clm_bundle_map (fun y v w => (φ y).inner_map_map v w)
-  let : ContMDiffCovariantDerivative d ∞ := contMDiff_pullback_isometry φ hφ cov
+  let : ContMDiffCovariantDerivative d ∞ := by
+    let : CompleteSpace F₁ := FiniteDimensional.complete ℝ F₁
+    have hφinv : ContMDiff I (I.prod 𝓘(ℝ, F₂ →L[ℝ] F₁)) ∞
+        (fun y => TotalSpace.mk' (F₂ →L[ℝ] F₁) y
+          (φ y).symm.toContinuousLinearEquiv.toContinuousLinearMap) := by
+      simpa only [ContinuousLinearMap.inverse_equiv,
+        LinearIsometryEquiv.toContinuousLinearEquiv_symm] using
+        hφ.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
+    exact ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
+      (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map hφinv.clm_bundle_map cov
   let := d.exteriorPower_contMDiff k
   let := cov.exteriorPower_contMDiff k
   exact map_selfAdjoint_hessian_conjugate Q hQ (d.exteriorPower k) (hd.exteriorPower k)
@@ -305,7 +293,16 @@ theorem map_rawBundleConnLap_exteriorPower_selfAdjoint_conjugate
   let d := pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ₁.clm_bundle_map cov
   have hd := hcov.pullbackFiberwiseLinearEquiv
     (fun y => (φ y).toLinearEquiv) hφ₁.clm_bundle_map (fun y v w => (φ y).inner_map_map v w)
-  let : ContMDiffCovariantDerivative d ∞ := contMDiff_pullback_isometry φ hφ cov
+  let : ContMDiffCovariantDerivative d ∞ := by
+    let : CompleteSpace F₁ := FiniteDimensional.complete ℝ F₁
+    have hφinv : ContMDiff I (I.prod 𝓘(ℝ, F₂ →L[ℝ] F₁)) ∞
+        (fun y => TotalSpace.mk' (F₂ →L[ℝ] F₁) y
+          (φ y).symm.toContinuousLinearEquiv.toContinuousLinearMap) := by
+      simpa only [ContinuousLinearMap.inverse_equiv,
+        LinearIsometryEquiv.toContinuousLinearEquiv_symm] using
+        hφ.clm_bundle_inverse (fun _ => ContinuousLinearMap.isInvertible_equiv)
+    exact ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
+      (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map hφinv.clm_bundle_map cov
   let := d.exteriorPower_contMDiff k
   let := cov.exteriorPower_contMDiff k
   exact map_rawBundleConnLap_selfAdjoint_conjugate Q hQ (d.exteriorPower k) (hd.exteriorPower k)
