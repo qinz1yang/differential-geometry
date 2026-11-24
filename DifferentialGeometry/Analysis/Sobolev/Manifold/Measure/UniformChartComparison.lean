@@ -46,14 +46,6 @@ lemma image_extChartAt_compact_subset_target_of_subset
       exact hK_sub hx
     exact (extChartAt I α).map_source hxsrc
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-lemma image_extChartAt_tsupport_subset_image_K
-    {u : M → ℝ} {K : Set M} {α : M}
-    (hu_support : tsupport u ⊆ K) :
-    (extChartAt I α) '' (tsupport u) ⊆ (extChartAt I α) '' K := by
-  rintro y ⟨x, hx, rfl⟩
-  exact ⟨x, hu_support hx, rfl⟩
-
 theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform_of_subset
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (α : M)
@@ -82,8 +74,7 @@ theorem eLpNorm_riemannianMeasure_le_const_mul_eLpNorm_chartPushedRaw_uniform_of
     intro u hu_meas hu_support
     have hu_chart_support : tsupport u ⊆ (chartAt H α).source := hu_support.trans hK_sub
     have hu_K_E : (extChartAt I α) '' (tsupport u) ⊆ (extChartAt I α) '' K :=
-      image_extChartAt_tsupport_subset_image_K (I := I) (u := u) (K := K) (α := α)
-        hu_support
+      Set.image_mono hu_support
     exact hC_bnd hu_meas hu_chart_support hu_K_E
   · rw [Set.not_nonempty_iff_eq_empty] at hK_ne
     refine ⟨1, one_pos, ?_⟩
@@ -125,8 +116,7 @@ theorem eLpNorm_chartPushedRaw_le_const_mul_eLpNorm_riemannianMeasure_uniform_of
     intro u hu_meas hu_support
     have hu_chart_support : tsupport u ⊆ (chartAt H α).source := hu_support.trans hK_sub
     have hu_K_E : (extChartAt I α) '' (tsupport u) ⊆ (extChartAt I α) '' K :=
-      image_extChartAt_tsupport_subset_image_K (I := I) (u := u) (K := K) (α := α)
-        hu_support
+      Set.image_mono hu_support
     exact hC_bnd hu_meas hu_chart_support hu_K_E
   · rw [Set.not_nonempty_iff_eq_empty] at hK_ne
     refine ⟨1, one_pos, ?_⟩
