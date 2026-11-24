@@ -58,7 +58,7 @@ theorem exists_rank_one_pairedAngleComparison_in_open_set
   refine ⟨x, hx, y, hy, z, hz, hL, ?_⟩
   constructor
   · intro p hp i
-    have hpz : p = z := mem_singleton_iff.mp hp
+    have : p = z := mem_singleton_iff.mp hp
     subst p
     exact hang
   · intro p hp i j hij

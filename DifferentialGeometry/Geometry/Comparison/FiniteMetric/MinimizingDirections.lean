@@ -73,7 +73,7 @@ theorem exists_nhds_chart_geodesicFlow_expansion
       hF.eventually (Metric.ball_mem_nhds (F (p₀, 0)) (half_pos hε))] with q h1 h2 hq
     refine ⟨h1, h2, ?_⟩
     rwa [dist_eq_norm] at hq
-  obtain ⟨W, hW, V, hV, hWV⟩ := mem_nhds_prod_iff.mp hev
+  obtain ⟨W, hW, _, hV, hWV⟩ := mem_nhds_prod_iff.mp hev
   obtain ⟨δ', hδ', hball⟩ := Metric.mem_nhds_iff.mp hV
   refine ⟨W, hW, δ' / 2, by positivity, fun p hp s hs => ?_⟩
   have hgood : ∀ σ ∈ Icc (0 : ℝ) s, (p, σ) ∈ D ∧ g.geodesicFlow p σ ∈ T.source ∧
