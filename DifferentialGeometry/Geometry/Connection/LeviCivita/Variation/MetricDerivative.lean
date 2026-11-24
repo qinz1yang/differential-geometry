@@ -251,19 +251,6 @@ theorem leviCivita_variation_koszul
   rw [← hZ] at hv
   linarith
 
-omit [T2Space M] [BoundarylessManifold I M] in
-private theorem pairSmoothAt_of_metricFamilySmoothOn
-    {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
-    (hg : MetricFamilySmoothOn (I := I) D g) {t : ℝ} (ht : D.regular ∈ 𝓝 t) :
-    ∀ (Y Z : ContMDiffSection I E ∞ (TangentSpace I)), ∀ x,
-      ContMDiffAt (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) 2
-        (fun p : ℝ × M => (g p.1).inner p.2 (Y p.2) (Z p.2)) (t, x) := by
-  intro Y Z y
-  simpa using (hg.pairSmoothAt (x := y) ht ![Y, Z]).of_le
-    (show (2 : WithTop ℕ∞) ≤ ∞ from by
-      change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
-      exact WithTop.coe_le_coe.mpr le_top)
-
 theorem leviCivita_difference_hasDerivAt_of_metricFamilySmoothOn
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hg : MetricFamilySmoothOn (I := I) D g) {t : ℝ} (ht : D.regular ∈ 𝓝 t)
@@ -274,7 +261,11 @@ theorem leviCivita_difference_hasDerivAt_of_metricFamilySmoothOn
       (fun s => CovariantDerivative.difference (leviCivitaConnection (g s)) (leviCivitaConnection (g t)) x)
       (leviCivitaVariation g t x) t := by
   apply leviCivita_difference_hasDerivAt g h t hderiv
-  exact pairSmoothAt_of_metricFamilySmoothOn hg ht
+  exact fun Y Z y => by
+    simpa using (hg.pairSmoothAt (x := y) ht ![Y, Z]).of_le
+      (show (2 : WithTop ℕ∞) ≤ ∞ from by
+        change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
+        exact WithTop.coe_le_coe.mpr le_top)
 
 theorem leviCivita_variation_koszul_of_metricFamilySmoothOn
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
@@ -287,6 +278,10 @@ theorem leviCivita_variation_koszul_of_metricFamilySmoothOn
       totalNabla0SFun 2 (leviCivitaConnection (g t)) h x (Fin.cons w (vec2 v z)) -
       totalNabla0SFun 2 (leviCivitaConnection (g t)) h x (Fin.cons z (vec2 v w)) := by
   apply leviCivita_variation_koszul g h t hderiv
-  exact pairSmoothAt_of_metricFamilySmoothOn hg ht
+  exact fun Y Z y => by
+    simpa using (hg.pairSmoothAt (x := y) ht ![Y, Z]).of_le
+      (show (2 : WithTop ℕ∞) ≤ ∞ from by
+        change ((2 : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
+        exact WithTop.coe_le_coe.mpr le_top)
 
 end DifferentialGeometry.Geometry.Connection
