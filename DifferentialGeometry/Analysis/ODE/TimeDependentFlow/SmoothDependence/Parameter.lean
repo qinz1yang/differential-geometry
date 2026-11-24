@@ -98,12 +98,6 @@ theorem projected_ode_initial
       simpa [hpar] using hfst
     simpa [hzdef] using hfst'
 
-theorem reindex_contDiff_top
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] :
-    ContDiff ℝ ∞ (fun w : P × E × ℝ => (((w.2.1, w.1) : E × P), w.2.2)) :=
-  ((contDiff_snd.fst).prodMk contDiff_fst).prodMk contDiff_snd.snd
-
 theorem projected_contDiffOn
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -119,7 +113,7 @@ theorem projected_contDiffOn
       (Metric.ball z₀ ρ ×ˢ Set.Ioo (t₀ - T) (t₀ + T)) := hΨsmooth.fst
   have hf : ContDiffOn ℝ ∞ (fun w : P × E × ℝ => (((w.2.1, w.1) : E × P), w.2.2))
       (Metric.ball lam₀ ρP ×ˢ Metric.ball x₀ ρE ×ˢ Set.Ioo (t₀ - T) (t₀ + T)) :=
-    (reindex_contDiff_top).contDiffOn
+    (show ContDiff ℝ ∞ (fun w : P × E × ℝ => (((w.2.1, w.1) : E × P), w.2.2)) from ((contDiff_snd.fst).prodMk contDiff_fst).prodMk contDiff_snd.snd).contDiffOn
   exact hg.comp hf hmaps
 
 theorem exists_isLocalFlow_param_contDiffOn_top
