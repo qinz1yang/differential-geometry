@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapSpatialWitnessCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCutoffRecordsWithSpatialWitnessCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffCanonicalNeighborhood
 
 @[expose] public section
