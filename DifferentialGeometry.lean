@@ -3213,7 +3213,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HarmonicMapFlow.
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatEquation.Mollification
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Approximation
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Beta
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.LinearChangeOfVariables
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Lp
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.LpPower
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatKernel.Convolution.Supremum
