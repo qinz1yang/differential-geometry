@@ -1259,9 +1259,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzen
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzenbock.IntegratedMixedTensor
 public import DifferentialGeometry.Analysis.Elliptic.DistributionalSupersolution
 public import DifferentialGeometry.Analysis.Elliptic.EndomorphismKernel
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.AffineDirichlet
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Dirichlet.AffineBoundary
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Dirichlet.SmoothSolution
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DirichletGapAttainment
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceMaximumPrinciple
@@ -1352,7 +1350,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalDi
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalPerturbation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalSolution
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.StreamFunction
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformEnergyExcess
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Univalent
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
