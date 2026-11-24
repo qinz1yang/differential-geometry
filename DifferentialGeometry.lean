@@ -474,7 +474,6 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Weighted
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.WithinTower
 public import DifferentialGeometry.Analysis.Calculus.JetBound
 public import DifferentialGeometry.Analysis.Calculus.JetComposition
-public import DifferentialGeometry.Analysis.Calculus.JetLipschitz
 public import DifferentialGeometry.Analysis.Calculus.JointCutoffCalculus
 public import DifferentialGeometry.Analysis.Calculus.JointCutoffNetwork
 public import DifferentialGeometry.Analysis.Calculus.KappaLoss
