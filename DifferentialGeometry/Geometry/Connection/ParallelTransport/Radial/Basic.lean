@@ -472,26 +472,6 @@ private lemma radial_curve_eq_rescale (g : SmoothRiemannianMetric I M) (p : M)
   congr 1
   ring
 
-private lemma smul_mem_Ioo_neg_one_two {c t : ℝ} (hc : c ∈ Set.Ioo (-1 : ℝ) 1)
-    (ht : t ∈ Set.Icc (0 : ℝ) 1) :
-    c • t ∈ Set.Ioo (-1 : ℝ) 2 := by
-  constructor
-  · by_cases hc0 : 0 ≤ c
-    · have hnn : 0 ≤ c • t := mul_nonneg hc0 ht.1
-      linarith
-    · have hcneg : c ≤ 0 := le_of_not_ge hc0
-      calc (-1 : ℝ) < c := hc.1
-        _ = c • 1 := by simp
-        _ ≤ c • t := by exact mul_le_mul_of_nonpos_left ht.2 hcneg
-  · by_cases hc0 : 0 ≤ c
-    · have hle : c • t ≤ c • 1 := smul_le_smul_of_nonneg_left ht.2 hc0
-      calc c • t ≤ c • 1 := hle
-        _ = c := by simp
-        _ < 1 := hc.2
-        _ < 2 := by norm_num
-    · have hneg : c • t ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hc0) ht.1
-      linarith
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem radialParallelTransportSection_rescale (g : SmoothRiemannianMetric I M) (p : M)
     {v : TangentSpace I p} (hv : ‖(v : E)‖ < radialRadius (I := I) g p)
@@ -563,8 +543,25 @@ theorem radialParallelTransportSection_rescale (g : SmoothRiemannianMetric I M) 
           (deriv (chartCurve (I := I) p γcv) τ) (Yv (c • τ))
           (chartCurve (I := I) p γcv τ)) (Set.Icc (0 : ℝ) 1) τ := by
     intro τ hτ
-    have hcτ_gt : (-1 : ℝ) < c • τ := (smul_mem_Ioo_neg_one_two hc hτ).1
-    have hcτ_lt : c • τ < 2 := (smul_mem_Ioo_neg_one_two hc hτ).2
+    have hmem : c • τ ∈ Set.Ioo (-1 : ℝ) 2 := by
+      constructor
+      · by_cases hc0 : 0 ≤ c
+        · have hnn : 0 ≤ c • τ := mul_nonneg hc0 hτ.1
+          linarith
+        · have hcneg : c ≤ 0 := le_of_not_ge hc0
+          calc (-1 : ℝ) < c := hc.1
+            _ = c • 1 := by simp
+            _ ≤ c • τ := by exact mul_le_mul_of_nonpos_left hτ.2 hcneg
+      · by_cases hc0 : 0 ≤ c
+        · have hle : c • τ ≤ c • 1 := smul_le_smul_of_nonneg_left hτ.2 hc0
+          calc c • τ ≤ c • 1 := hle
+            _ = c := by simp
+            _ < 1 := hc.2
+            _ < 2 := by norm_num
+        · have hneg : c • τ ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hc0) hτ.1
+          linarith
+    have hcτ_gt : (-1 : ℝ) < c • τ := hmem.1
+    have hcτ_lt : c • τ < 2 := hmem.2
     have hcτ_mem : c • τ ∈ Set.Icc (-1 : ℝ) 2 := ⟨hcτ_gt.le, hcτ_lt.le⟩
     let d : E := - chartChristoffelContraction (I := I) g p
         (deriv (chartCurve (I := I) p γv) (c • τ)) (Yv (c • τ))
@@ -637,7 +634,23 @@ theorem radialParallelTransportSection_rescale (g : SmoothRiemannianMetric I M) 
     exact hEq_t
   have hmem : γv (c • t) ∈ (trivializationAt E (TangentSpace I) p).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]
-    have hct_mem : c • t ∈ Set.Ioo (-1 : ℝ) 2 := smul_mem_Ioo_neg_one_two hc ht
+    have hct_mem : c • t ∈ Set.Ioo (-1 : ℝ) 2 := by
+      constructor
+      · by_cases hc0 : 0 ≤ c
+        · have hnn : 0 ≤ c • t := mul_nonneg hc0 ht.1
+          linarith
+        · have hcneg : c ≤ 0 := le_of_not_ge hc0
+          calc (-1 : ℝ) < c := hc.1
+            _ = c • 1 := by simp
+            _ ≤ c • t := by exact mul_le_mul_of_nonpos_left ht.2 hcneg
+      · by_cases hc0 : 0 ≤ c
+        · have hle : c • t ≤ c • 1 := smul_le_smul_of_nonneg_left ht.2 hc0
+          calc c • t ≤ c • 1 := hle
+            _ = c := by simp
+            _ < 1 := hc.2
+            _ < 2 := by norm_num
+        · have hneg : c • t ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hc0) ht.1
+          linarith
     exact radialCurve_mem_chartAt_source_of_lt_radialRadius (I := I) g p hv
       ⟨hct_mem.1.le, hct_mem.2.le⟩
   have hsec : Pcv t = Pv (c • t) := by
