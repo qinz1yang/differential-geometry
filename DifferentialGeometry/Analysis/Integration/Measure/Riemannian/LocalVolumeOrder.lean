@@ -38,16 +38,6 @@ theorem riemannianVolumeMeasure_le_on
   have h' := Measure.le_iff.mp h U hU
   simpa only [Measure.restrict_apply hU, Measure.smul_apply, smul_eq_mul, inter_self] using h'
 
-theorem riemannianVolumeMeasure_restrict_le_of_inner_le_on
-    (g h : SmoothRiemannianMetric I M) {U : Set M} (hU : MeasurableSet U)
-    {Q : ℝ} (hQ : 0 < Q)
-    (hcomp : ∀ x ∈ U, ∀ v : TangentSpace I x,
-      h.inner x v v ≤ Q * g.inner x v v) :
-    (riemannianVolumeMeasure (I := I) (M := M) h).restrict U ≤
-      ENNReal.ofReal (Real.sqrt (Q ^ Module.finrank ℝ E)) •
-        (riemannianVolumeMeasure (I := I) (M := M) g).restrict U :=
-  DifferentialGeometry.Integral.Measure.volumeMeasure_restrict_le g h hQ hU hcomp
-
 end DifferentialGeometry.Geometry.Measure
 
 end
