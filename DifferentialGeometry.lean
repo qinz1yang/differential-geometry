@@ -13179,7 +13179,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionPinchedSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionRadiusReduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionRegularCrossing
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionResidual
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionScaleRelaxation
