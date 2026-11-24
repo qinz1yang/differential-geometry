@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainCircleFibration
-public import DifferentialGeometry.Geometry.Fibration.SlimLevelSet
+public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
 
 @[expose] public section
 

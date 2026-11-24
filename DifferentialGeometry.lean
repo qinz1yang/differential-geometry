@@ -10060,7 +10060,6 @@ public import DifferentialGeometry.Geometry.Fibration.SlimDerivativeComparison
 public import DifferentialGeometry.Geometry.Fibration.SlimEdgeAxisMarkerBounds
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphApprox
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
-public import DifferentialGeometry.Geometry.Fibration.SlimLevelSet
 public import DifferentialGeometry.Geometry.Fibration.SlimPieceDecomposition
 public import DifferentialGeometry.Geometry.Fibration.SlimPlaneField
 public import DifferentialGeometry.Geometry.Fibration.SlimRank

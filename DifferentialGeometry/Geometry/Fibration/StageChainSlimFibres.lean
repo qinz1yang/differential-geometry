@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.BaseImages
-public import DifferentialGeometry.Geometry.Fibration.SlimLevelSet
+public import DifferentialGeometry.Geometry.Fibration.CircleFibreType
 public import DifferentialGeometry.Geometry.Fibration.StageChainMarkerPlateaus
 
 @[expose] public section
