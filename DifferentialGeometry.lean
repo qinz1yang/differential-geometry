@@ -8028,7 +8028,6 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.Collapse
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactFamily
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompleteSupportMeetingMultiplicitySol
-public import DifferentialGeometry.Geometry.Comparison.Volume.ConvexBoundaryPolarComparison
 public import DifferentialGeometry.Geometry.Comparison.Volume.CurvatureScale
 public import DifferentialGeometry.Geometry.Comparison.Volume.CutTime
 public import DifferentialGeometry.Geometry.Comparison.Volume.Cylinder
