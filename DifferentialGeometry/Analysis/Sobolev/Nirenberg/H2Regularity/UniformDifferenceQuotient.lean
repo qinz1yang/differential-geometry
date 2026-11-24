@@ -18,12 +18,6 @@ variable {d : ℕ} [NeZero d]
 
 local notation "Eucl" => EuclideanSpace ℝ (Fin d)
 
-private lemma sq_le_finset_sum_sq
-    {n : ℕ} {α : Type*} (f : Fin n → α → ℝ) (i : Fin n) (x : α) :
-    (f i x)^2 ≤ ∑ l : Fin n, (f l x)^2 :=
-  Finset.single_le_sum (f := fun l => (f l x)^2)
-    (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
-
 private lemma lintegral_ofReal_eq_ofReal_integral
     {α : Type*} [MeasurableSpace α] {μ : Measure α}
     {g : α → ℝ} (hg_int : Integrable g μ) (hg_nn : 0 ≤ᵐ[μ] g) :
@@ -52,7 +46,7 @@ private lemma sq_eLpNorm_two_le_of_integral_sum_sq_le
       rw [Real.enorm_eq_ofReal_abs, ← ENNReal.ofReal_pow (abs_nonneg _) 2,
         sq_abs]
     rw [h_lhs_eq]
-    exact ENNReal.ofReal_le_ofReal (sq_le_finset_sum_sq f i x)
+    exact ENNReal.ofReal_le_ofReal (Finset.single_le_sum (f := fun l => (f l x)^2) (fun _ _ => sq_nonneg _) (Finset.mem_univ i))
   have h_lint_le :
       ∫⁻ x, (‖f i x‖ₑ : ℝ≥0∞)^ 2 ∂μ ≤
         ∫⁻ x, ENNReal.ofReal (∑ l : Fin n, (f l x)^2) ∂μ := by
