@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Analysis.Calculus.NoCrossing
-public import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
+public import DifferentialGeometry.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Geometry.Operator.GradientEstimate
 import all DifferentialGeometry.Analysis.Calculus.SqrtComparison

@@ -376,7 +376,6 @@ public import DifferentialGeometry.Analysis.Calculus.InnerProduct
 public import DifferentialGeometry.Analysis.Calculus.InnerProductSpace.Radial
 public import DifferentialGeometry.Analysis.Calculus.Integral.ExponentialConvolution
 public import DifferentialGeometry.Analysis.Calculus.IntegralComparison
-public import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
 public import DifferentialGeometry.Analysis.Calculus.IntegratedHarnackCalculus
 public import DifferentialGeometry.Analysis.Calculus.Integration.WeightedIdentity
 public import DifferentialGeometry.Analysis.Calculus.IntermediateValue
