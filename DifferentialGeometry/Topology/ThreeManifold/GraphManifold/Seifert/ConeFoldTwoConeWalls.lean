@@ -84,9 +84,6 @@ theorem isOpen_wallSetOneC (hθ : 0 < σ.θ₂) : IsOpen σ.wallSetOneC := by
         with w hw hw2 hwφ hwd hws hwb
       exact ⟨hw, hw2, Or.inr ⟨hwd, hwφ, Or.inr ⟨hws, hwb⟩⟩⟩
 
-theorem isOpen_wallSetZeroC (hθ : 0 < σ.θ₂) : IsOpen (σ.wallSetZeroC hθ) :=
-  ((σ.swap hθ).isOpen_wallSetOneC σ.θ₁_pos).preimage σ.continuous_swapPt
-
 theorem isOpen_conePartTwo : IsOpen σ.conePartTwo := by
   rw [isOpen_iff_mem_nhds]
   rintro z ⟨hz0, h⟩
@@ -114,7 +111,7 @@ theorem isOpen_wallSetTwoC (hθ : 0 < σ.θ₂) : IsOpen (σ.wallSetTwoC hθ) :=
 
 theorem isOpen_wallSetC (hθ : 0 < σ.θ₂) (i : Fin 3) : IsOpen (σ.wallSetC hθ i) := by
   fin_cases i
-  · exact σ.isOpen_wallSetZeroC hθ
+  · exact ((σ.swap hθ).isOpen_wallSetOneC σ.θ₁_pos).preimage σ.continuous_swapPt
   · exact σ.isOpen_wallSetOneC hθ
   · exact σ.isOpen_wallSetTwoC hθ
 
