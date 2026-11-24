@@ -250,11 +250,6 @@ theorem secondLevelTraceDepth_pos {K C2 Kc θ : ℝ} (Ctime : ℝ≥0) (hθ : 0 
   unfold secondLevelTraceDepth
   exact lt_min (by positivity) (by positivity)
 
-theorem two_mul_lt_of_mul_sub_one_lt {Q L R : ℝ} (hQ : 0 < Q) (hL : 3 ≤ L)
-    (h : Q * (L - 1) < R) : 2 * Q < R := by
-  have : 2 * Q ≤ Q * (L - 1) := by nlinarith
-  linarith
-
 theorem max_le_secondLevel_mul {K C2 Kc L Q Rn K₃ : ℝ} (hK₃6 : 6 * (K + 1) ≤ K₃)
     (hK₃C : 2 * C2 ≤ K₃) (hK₃K : Kc ≤ K₃) (hK₃1 : 1 ≤ K₃) (hK : 1 ≤ K) (hQ : 1 ≤ Q)
     (hL : 3 ≤ L) (hRn : Rn < Q * (L + 1)) (hC2 : 1 ≤ C2) :
@@ -312,14 +307,6 @@ theorem ctime_mul_le_half {C M τ K₃ θ₂ : ℝ} (hC : 0 ≤ C) (hτ : M * τ
   have h2 : C * (3 / 2 * K₃ * θ₂) ≤ 1 / 2 := by
     have : 0 ≤ K₃ * θ₂ := by nlinarith
     nlinarith
-  linarith
-
-theorem four_mul_le_of_depth {M τ K₃ θ₂ θ : ℝ} (hτ : M * τ ≤ 3 / 2 * K₃ * θ₂)
-    (hθ₂ : θ₂ ≤ θ / (6 * K₃)) (hK : 1 ≤ K₃) : 4 * M * τ ≤ θ := by
-  have hpos : 0 < 6 * K₃ := by linarith
-  rw [le_div_iff₀ hpos] at hθ₂
-  have : 4 * M * τ = 4 * (M * τ) := by ring
-  rw [this]
   linarith
 
 theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
@@ -384,7 +371,9 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
   have hθ₂b : θ₂ ≤ 1 / (3 * ((Ctime : ℝ) + 1) * K₃) := min_le_right _ _
   have hQpos : 0 < Q := zero_lt_one.trans_le hQ
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQpos
-  have hRnQ : 2 * Q < Rn := two_mul_lt_of_mul_sub_one_lt hQpos hL hyl
+  have hRnQ : 2 * Q < Rn := by
+    have h : 2 * Q ≤ Q * (L - 1) := by nlinarith
+    linarith
   have hQ2 : Q ≤ 2 * Q := le_mul_of_one_le_left hQpos.le (by norm_num)
   have hQRn : Q ≤ Rn := hQ2.trans hRnQ.le
   have hRnpos : 0 < Rn := hQpos.trans_le hQRn
@@ -419,7 +408,12 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain
   refine RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball H A x htrace
     hgradient p hp0 hMb (hqQ.trans ?_) hpR (fun k hk => ?_) hRnpos hlast hM6 hMC hMK
     hM1 hθ₂0.le ?_ (ctime_mul_le_half Ctime.coe_nonneg hτ hθ₂b hK₃1 hθ₂0.le)
-    (four_mul_le_of_depth hτ hθ₂a hK₃1) ?_
+    (by
+    have hpos : 0 < 6 * K₃ := by linarith
+    rw [le_div_iff₀ hpos] at hθ₂a
+    have h4eq : 4 * M * (θ₂ / Rn) = 4 * (M * (θ₂ / Rn)) := by ring
+    rw [h4eq]
+    linarith) ?_
   · exact le_mul_of_one_le_left hQpos.le (one_le_mul_of_one_le_of_one_le hK1 hL1)
   · change riemannianEDistOf _ _ _ < _
     rw [hr₀]

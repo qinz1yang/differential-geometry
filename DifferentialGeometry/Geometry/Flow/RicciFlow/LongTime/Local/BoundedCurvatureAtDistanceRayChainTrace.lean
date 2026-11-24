@@ -88,7 +88,9 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_on_r
   have hθ₂b : θ₂ ≤ 1 / (3 * ((Ctime : ℝ) + 1) * K₃) := min_le_right _ _
   have hQpos : 0 < Q := zero_lt_one.trans_le hQ
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQpos
-  have hRnQ : 2 * Q < Rn := two_mul_lt_of_mul_sub_one_lt hQpos hL hyl
+  have hRnQ : 2 * Q < Rn := by
+    have h : 2 * Q ≤ Q * (L - 1) := by nlinarith
+    linarith
   have hRnpos : 0 < Rn := by linarith
   have hqRn : q < Rn := by linarith
   obtain ⟨Wy, -⟩ := hW (p N) hendU hqRn
@@ -119,7 +121,12 @@ theorem RetainedCoreHistory.exists_trace_first_on_witness_ball_of_ray_chain_on_r
   refine Topology.RetainedCoreHistory.exists_trace_first_of_chain_trace_on_witness_ball_on_region H A x htrace
     U hgradient p hp0 hMb (hqQ.trans ?_) hpR hchainU (fun k hk => ?_) hRnpos hlast hM6 hMC hMK
     hM1 hθ₂0.le ?_ (ctime_mul_le_half Ctime.coe_nonneg hτ hθ₂b hK₃1 hθ₂0.le)
-    (four_mul_le_of_depth hτ hθ₂a hK₃1) ?_
+    (by
+    have hpos : 0 < 6 * K₃ := by linarith
+    rw [le_div_iff₀ hpos] at hθ₂a
+    have h4eq : 4 * M * (θ₂ / Rn) = 4 * (M * (θ₂ / Rn)) := by ring
+    rw [h4eq]
+    linarith) ?_
   · calc Q = 1 * 1 * Q := by ring
       _ ≤ (K + 1) * L * Q := by
         apply mul_le_mul_of_nonneg_right _ hQpos.le
