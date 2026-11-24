@@ -23,7 +23,7 @@ theorem second_deriv_nonneg_of_isLocalMin {f : ℝ → ℝ} {x : ℝ}
   have hd : deriv f =ᶠ[𝓝 x] (fun _ => 0) := by
     filter_upwards [heq.deriv] with y hy
     simpa only [deriv_const] using hy
-  have hdd : deriv (deriv f) x = 0 := by
+  have : deriv (deriv f) x = 0 := by
     simpa only [deriv_const] using hd.deriv_eq
   linarith
 

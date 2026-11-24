@@ -142,7 +142,7 @@ theorem lowScaleCutoff_sub_le
       have hgeo : ‖ι U‖ - ρ ≤ ‖ι U - ι V‖ := by
         have h1 : ‖ι U‖ - ‖ι V‖ ≤ ‖ι U - ι V‖ := norm_sub_norm_le _ _
         linarith
-      have hstep : (1 - ρ / ‖ι U‖) * ‖U‖ ≤ (1 / ρ) * max ‖U‖ ‖V‖ * ‖ι U - ι V‖ := by
+      have : (1 - ρ / ‖ι U‖) * ‖U‖ ≤ (1 / ρ) * max ‖U‖ ‖V‖ * ‖ι U - ι V‖ := by
         have e1 : (1 - ρ / ‖ι U‖) * ‖U‖ = ((‖ι U‖ - ρ) / ‖ι U‖) * ‖U‖ := by
           field_simp
         rw [e1]
@@ -170,7 +170,7 @@ theorem lowScaleCutoff_sub_le
       rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs]
       have hlu0 : 0 ≤ ρ / ‖ι U‖ := by positivity
       have hlu1 : ρ / ‖ι U‖ ≤ 1 := (div_le_one hu0).2 (le_of_lt hu)
-      have hterm1 : |ρ / ‖ι U‖| * ‖U - V‖ ≤ ‖U - V‖ := by
+      have : |ρ / ‖ι U‖| * ‖U - V‖ ≤ ‖U - V‖ := by
         rw [abs_of_nonneg hlu0]
         nlinarith [norm_nonneg (U - V), hlu1]
       have hdiff : |ρ / ‖ι U‖ - ρ / ‖ι V‖| ≤ ρ * ‖ι U - ι V‖ / (‖ι U‖ * ‖ι V‖) := by
@@ -185,7 +185,7 @@ theorem lowScaleCutoff_sub_le
         have h2 : ‖ι V‖ - ‖ι U‖ ≤ ‖ι U - ι V‖ := by
           have := norm_sub_norm_le (ι V) (ι U); rw [norm_sub_rev] at this; linarith
         rw [abs_sub_le_iff]; exact ⟨h1, h2⟩
-      have hterm2 : |ρ / ‖ι U‖ - ρ / ‖ι V‖| * ‖V‖ ≤
+      have : |ρ / ‖ι U‖ - ρ / ‖ι V‖| * ‖V‖ ≤
           (1 / ρ) * max ‖U‖ ‖V‖ * ‖ι U - ι V‖ := by
         have hjn : 0 ≤ ‖V‖ := norm_nonneg _
         have hRsq : ρ * ρ ≤ ‖ι U‖ * ‖ι V‖ :=

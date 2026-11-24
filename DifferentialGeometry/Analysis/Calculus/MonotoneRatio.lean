@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Order.MonotoneBound
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Set
 open scoped Topology
@@ -76,7 +76,7 @@ theorem inv_mul_sq_le_of_antitoneOn_of_ratio_unit_window {ρ : ℝ → ℝ} (hρ
     {H Tno σo r Q : ℝ} (hσo : 0 ≤ σo) (hH0 : 0 ≤ H) (hind : H ≤ Tno + 1)
     (hsel : Tno - σo ≤ r ^ 2 / 2) (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
     (hQ : Λ ^ 2 * (ρ σo ^ 2)⁻¹ ≤ Q) : (ρ H ^ 2)⁻¹ ≤ Q := by
-  have hr2 : r ^ 2 ≤ 1 := pow_le_one₀ hr0 hr1
+  have : r ^ 2 ≤ 1 := pow_le_one₀ hr0 hr1
   exact inv_mul_sq_le_of_antitoneOn_of_ratio_window hρ hpos hΛ hratio hσo hH0 hind hsel
     (by linarith) hQ
 

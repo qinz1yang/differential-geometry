@@ -53,7 +53,7 @@ theorem normalizedTensor_id : normalizedTensor (ContinuousLinearMap.id ℝ E) =
     ContinuousLinearMap.id ℝ E := by
   ext1 u
   apply ext_inner_right ℝ
-  intro v
+  intro
   simp [inner_normalizedTensor]
 
 omit [FiniteDimensional ℝ E] in
@@ -70,7 +70,7 @@ theorem normalizedTensor_conformal_left (A S : E →L[ℝ] E) (hS : IsConformalM
   have hS0 : ‖S‖ ^ 2 ≠ 0 := pow_ne_zero _ (norm_ne_zero_iff.mpr hS.ne_zero)
   ext1 u
   apply ext_inner_right ℝ
-  intro v
+  intro
   rw [inner_normalizedTensor, inner_normalizedTensor, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.comp_apply, inner_conformal S hS,
     norm_comp_conformal_left A S hS, mul_pow, mul_inv_rev]
@@ -89,7 +89,7 @@ theorem normalizedTensor_isometric_right (A : E →L[ℝ] E) (R : E ≃ₗᵢ[�
         ((normalizedTensor A).comp R.toContinuousLinearEquiv.toContinuousLinearMap) := by
   ext1 u
   apply ext_inner_right ℝ
-  intro v
+  intro
   simp only [inner_normalizedTensor, norm_comp_isometryEquiv, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.adjoint_inner_left]
 

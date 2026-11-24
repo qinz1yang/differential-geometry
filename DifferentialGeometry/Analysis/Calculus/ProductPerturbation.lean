@@ -43,7 +43,7 @@ private lemma abs_prod_sub_prod_le_finset {ι : Type*} [LinearOrder ι]
   | empty => simp
   | insert x s hxs ih =>
       have hx_not_mem : x ∉ s := fun h => (lt_irrefl x) (hxs x h)
-      have hprodA : ∏ i ∈ s, |a i| ≤ ∏ i ∈ s, B i :=
+      have : ∏ i ∈ s, |a i| ≤ ∏ i ∈ s, B i :=
         Finset.prod_le_prod₀ (fun i _ => abs_nonneg _) fun i _ => ha i
       have hprodB : |∏ i ∈ s, b i| ≤ ∏ i ∈ s, A i := by
         rw [Finset.abs_prod]
@@ -53,7 +53,7 @@ private lemma abs_prod_sub_prod_le_finset {ι : Type*} [LinearOrder ι]
         refine Finset.sum_nonneg fun i _ => mul_nonneg (mul_nonneg (hC i) ?_) ?_
         · exact Finset.prod_nonneg fun j _ => hA j
         · exact Finset.prod_nonneg fun j _ => hB j
-      have hterm_nn : ∀ i ∈ s, 0 ≤ C i * (∏ j ∈ s.filter (· < i), A j) *
+      have : ∀ i ∈ s, 0 ≤ C i * (∏ j ∈ s.filter (· < i), A j) *
           (∏ j ∈ s.filter (i < ·), B j) := by
         intro i hi
         exact mul_nonneg (mul_nonneg (hC i)

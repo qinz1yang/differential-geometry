@@ -40,7 +40,7 @@ theorem le_of_local_step {P : ℝ → Prop} {delta : ℝ} (hdelta : 0 < delta)
   intro t ht
   obtain ⟨n, hn⟩ := exists_nat_gt (t / delta)
   have htle : t ≤ delta / 2 + n * delta := by
-    have htlt : t < n * delta := (div_lt_iff₀ hdelta).mp hn
+    have : t < n * delta := (div_lt_iff₀ hdelta).mp hn
     linarith
   exact hcover n t ⟨ht.1, htle⟩
 

@@ -24,7 +24,7 @@ theorem no_single_profile :
   obtain ⟨n, hn⟩ := exists_nat_one_div_lt (K := ℝ) hd
   have hB : 1 ≤ (n + 1 : ℝ) := by
     exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
-  have hle := (hδ (n + 1) hB 1 zero_le_one hB).2
+  have := (hδ (n + 1) hB 1 zero_le_one hB).2
   linarith
 
 theorem finite_horizon_choice_does_not_supply_one_profile :

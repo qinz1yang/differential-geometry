@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Topology Function
 
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Analysis
 
 theorem eq_zero_of_abs_add_mul_lt {len : ℕ} (hlen : 0 < len) {x y : ℝ} {m : ℤ}
     (h : y = x + 4 * len * m) (hxy : |y - x| < 4) : m = 0 := by
-  have hL : (1 : ℝ) ≤ len := Nat.one_le_cast.mpr hlen
+  have : (1 : ℝ) ≤ len := Nat.one_le_cast.mpr hlen
   have h1 : |(4 * len : ℝ) * m| < 4 := by
     have : y - x = 4 * len * m := by linarith
     rw [← this]

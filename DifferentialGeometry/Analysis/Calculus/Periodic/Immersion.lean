@@ -77,7 +77,7 @@ theorem exists_uniform_injective_radius_of_deriv_close
   · intro r hz
     have hh := hclose r
     rw [hz, (hderiv p r).deriv, zero_sub, norm_neg] at hh
-    have hb := hbound (p, (r : AddCircle T)) (mem_univ _)
+    have := hbound (p, (r : AddCircle T)) (mem_univ _)
     linarith
   intro z w hzw heq
   obtain ⟨x, hx⟩ := QuotientAddGroup.mk_surjective z

@@ -24,7 +24,7 @@ theorem exists_continuousOn_section_of_strictMonoOn {X : Type*} [TopologicalSpac
   set S : Set ℝ := Icc p q
   have hsub : Icc u v ⊆ φ '' S :=
     (Icc_subset_Icc hu hv).trans (intermediate_value_Icc hpq hφ)
-  have hconn : OrdConnected (φ '' S) :=
+  have : OrdConnected (φ '' S) :=
     isPreconnected_iff_ordConnected.mp (isPreconnected_Icc.image φ hφ)
   let e : S ≃o φ '' S := StrictMonoOn.orderIso φ S hmono
   have he (x : S) : ((e x : φ '' S) : ℝ) = φ x := rfl

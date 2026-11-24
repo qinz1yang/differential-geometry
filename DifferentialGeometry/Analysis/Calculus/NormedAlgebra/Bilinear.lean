@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Calculus.NormedAlgebra
 
@@ -52,8 +52,8 @@ theorem norm_bilinear_sub_le_two
   have hXU0 : 0 ≤ XU := (norm_nonneg _).trans hXU
   have hYT0 : 0 ≤ YT := (norm_nonneg _).trans hYT
   have hYd0 : 0 ≤ Yd := (norm_nonneg _).trans hYd
-  have hterm1 : 0 ≤ C * Xd * YT := mul_nonneg (mul_nonneg hC hXd0) hYT0
-  have hterm2 : 0 ≤ C * XU * Yd := mul_nonneg (mul_nonneg hC hXU0) hYd0
+  have : 0 ≤ C * Xd * YT := mul_nonneg (mul_nonneg hC hXd0) hYT0
+  have : 0 ≤ C * XU * Yd := mul_nonneg (mul_nonneg hC hXU0) hYd0
   have hfirst : C * (‖x1 - x2‖ * ‖y1‖) ≤ C * (Xd * YT) := by
     gcongr
   have hsecond : C * (‖x2‖ * ‖y1 - y2‖) ≤ C * (XU * Yd) := by
@@ -83,15 +83,15 @@ theorem seminorm_bilinear_sub_le_two
   have hXU0 : 0 ≤ XU := (hPX0 _).trans hXU
   have hYT0 : 0 ≤ YT := (hPY0 _).trans hYT
   have hYd0 : 0 ≤ Yd := (hPY0 _).trans hYd
-  have hterm1 : 0 ≤ C * Xd * YT := mul_nonneg (mul_nonneg hC hXd0) hYT0
-  have hterm2 : 0 ≤ C * XU * Yd := mul_nonneg (mul_nonneg hC hXU0) hYd0
-  have hfirst : C * PX (x1 - x2) * PY y1 ≤ C * Xd * YT := by
+  have : 0 ≤ C * Xd * YT := mul_nonneg (mul_nonneg hC hXd0) hYT0
+  have : 0 ≤ C * XU * Yd := mul_nonneg (mul_nonneg hC hXU0) hYd0
+  have : C * PX (x1 - x2) * PY y1 ≤ C * Xd * YT := by
     calc
       C * PX (x1 - x2) * PY y1 ≤ C * Xd * PY y1 :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hXd hC) (hPY0 _)
       _ ≤ C * Xd * YT :=
         mul_le_mul_of_nonneg_left hYT (mul_nonneg hC hXd0)
-  have hsecond : C * PX x2 * PY (y1 - y2) ≤ C * XU * Yd := by
+  have : C * PX x2 * PY (y1 - y2) ≤ C * XU * Yd := by
     calc
       C * PX x2 * PY (y1 - y2) ≤ C * XU * PY (y1 - y2) :=
         mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hXU hC) (hPY0 _)

@@ -8,7 +8,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory intervalIntegral
 open scoped ENNReal
@@ -40,7 +40,7 @@ theorem sq_slope_le_integral_sq_fderiv {E : Type*} [NormedAddCommGroup E] [Norme
       (f := fun s : ℝ => f (x + s • v)) (f' := φ) (a := 0) (b := 1)
       (fun t _ => hcomp t) hφ_int
     simpa using h
-  have hμprob : IsProbabilityMeasure ((volume : Measure ℝ).restrict (Set.Ioc (0 : ℝ) 1)) := by
+  have : IsProbabilityMeasure ((volume : Measure ℝ).restrict (Set.Ioc (0 : ℝ) 1)) := by
     refine ⟨?_⟩
     rw [Measure.restrict_apply MeasurableSet.univ]
     simp [Real.volume_Ioc]

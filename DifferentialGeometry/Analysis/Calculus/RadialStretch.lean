@@ -47,7 +47,7 @@ theorem radialStretch_left_inverse {φ : ℝ → ℝ} {r : ℝ} (hφ : ∀ x, 0 
     radialStretchInv φ r (radialStretch φ r p) = p := by
   obtain ⟨a, b⟩ := p
   have hden : 0 < ‖a‖ ^ 2 + r ^ 2 := by nlinarith [sq_nonneg ‖a‖, sq_pos_of_ne_zero hr]
-  have hA : 0 ≤ φ (‖a‖ ^ 2) / (‖a‖ ^ 2 + r ^ 2) :=
+  have : 0 ≤ φ (‖a‖ ^ 2) / (‖a‖ ^ 2 + r ^ 2) :=
     le_of_lt (div_pos (hφ _) hden)
   have hB : 0 ≤ (‖a‖ ^ 2 + r ^ 2) / φ (‖a‖ ^ 2) :=
     le_of_lt (div_pos hden (hφ _))

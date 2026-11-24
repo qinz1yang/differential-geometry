@@ -77,7 +77,7 @@ theorem scaledCutoffBlock_derivative_bounds {φ : E → ℝ} (hφ : ContDiff ℝ
       simpa only [Metric.mem_closedBall, dist_zero_right, S, smul_apply,
         ContinuousLinearMap.id_apply, norm_smul, Real.norm_eq_abs,
         abs_of_pos (inv_pos.mpr hs)] using hz
-    have hy' : ‖y‖ ≤ s * C := by
+    have : ‖y‖ ≤ s * C := by
       have hh := mul_le_mul_of_nonneg_left hz' hs.le
       rwa [← mul_assoc, mul_inv_cancel₀ hs.ne', one_mul] at hh
     have hLy : ‖L y‖ = ‖y‖ := WithLp.norm_toLp_fst 2 E ℝ y
@@ -99,7 +99,7 @@ theorem scaledCutoffBlock_derivative_bounds {φ : E → ℝ} (hφ : ContDiff ℝ
   have h1 : L₁ * s⁻¹ * (s * (C + 1)) = (C + 1) * L₁ := by field_simp
   have h2 : L₂ * s⁻¹ ^ 2 * (s * (C + 1)) = (C + 1) * L₂ / s := by field_simp
   rw [h1, h2] at hh
-  have h3 := mul_le_mul_of_nonneg_left hL (show 0 ≤ 2 * (L₁ * s⁻¹) by positivity)
+  have := mul_le_mul_of_nonneg_left hL (show 0 ≤ 2 * (L₁ * s⁻¹) by positivity)
   constructor
   · nlinarith [hh.1]
   · calc
@@ -142,10 +142,10 @@ theorem scaledCutoffBlock_arg_norm_lt {F : Type*} [NormedAddCommGroup F] [Normed
   rw [hdiff] at hclose
   have hsnd : ‖s - s * m‖ < e :=
     lt_of_le_of_lt (WithLp.norm_snd_le (x := WithLp.toLp 2 (s • η - m • u, s - s * m))) hclose
-  have hfst : ‖s • η - m • u‖ < e :=
+  have : ‖s • η - m • u‖ < e :=
     lt_of_le_of_lt (WithLp.norm_fst_le (x := WithLp.toLp 2 (s • η - m • u, s - s * m))) hclose
   rw [Real.norm_eq_abs] at hsnd
-  have hes : e / s < 1 := (div_lt_one hs).mpr he
+  have : e / s < 1 := (div_lt_one hs).mpr he
   have hm1 : 1 - e / s < m := by
     have h1 : s * (1 - m) < e := by
       have := (abs_lt.mp hsnd).2
@@ -155,10 +155,10 @@ theorem scaledCutoffBlock_arg_norm_lt {F : Type*} [NormedAddCommGroup F] [Normed
       linarith
     linarith
   have hm0 : 0 < m := by linarith
-  have hsη : ‖s • η‖ ≤ s * M := by
+  have : ‖s • η‖ ≤ s * M := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs]
     exact mul_le_mul_of_nonneg_left hη hs.le
-  have hmu : m * ‖u‖ < s * M + e := by
+  have : m * ‖u‖ < s * M + e := by
     have h1 : ‖m • u‖ ≤ ‖s • η‖ + ‖s • η - m • u‖ := by
       have := norm_sub_le (s • η) (s • η - m • u)
       rwa [sub_sub_cancel] at this
@@ -169,9 +169,9 @@ theorem scaledCutoffBlock_arg_norm_lt {F : Type*} [NormedAddCommGroup F] [Normed
   rw [hgoal, div_lt_iff₀ hs]
   have hk : 0 < 1 - e / s := by linarith
   have hu0 : 0 ≤ ‖u‖ := norm_nonneg u
-  have h1 : (1 - e / s) * ‖u‖ ≤ m * ‖u‖ := mul_le_mul_of_nonneg_right hm1.le hu0
-  have h2 : s * M + e = s * (M + e / s) := by field_simp
-  have h3 : s * (M + e / s) ≤ s * (r * (1 - e / s)) := mul_le_mul_of_nonneg_left hr hs.le
+  have : (1 - e / s) * ‖u‖ ≤ m * ‖u‖ := mul_le_mul_of_nonneg_right hm1.le hu0
+  have : s * M + e = s * (M + e / s) := by field_simp
+  have : s * (M + e / s) ≤ s * (r * (1 - e / s)) := mul_le_mul_of_nonneg_left hr hs.le
   have h4 : (1 - e / s) * ‖u‖ < (1 - e / s) * (r * s) := by nlinarith
   exact lt_of_mul_lt_mul_left h4 hk.le
 

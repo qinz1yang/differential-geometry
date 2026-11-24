@@ -14,8 +14,8 @@ namespace DifferentialGeometry.Analysis.Calculus
 theorem seed_threshold_constants (Kb : ℝ) :
     0 < max 4 (2 * Kb) ∧ 3 < max 4 (2 * Kb) ∧
       Kb ≤ max 4 (2 * Kb) / 2 := by
-  have h4 : (4 : ℝ) ≤ max 4 (2 * Kb) := le_max_left _ _
-  have hKb : 2 * Kb ≤ max 4 (2 * Kb) := le_max_right _ _
+  have : (4 : ℝ) ≤ max 4 (2 * Kb) := le_max_left _ _
+  have : 2 * Kb ≤ max 4 (2 * Kb) := le_max_right _ _
   constructor
   · linarith
   constructor <;> linarith
@@ -46,18 +46,18 @@ theorem seed_tail_length_lt_normalized {A H r ℓ : ℝ}
     (hA : 0 < A) (hH : 0 < H) (hr : 0 < r) (hℓ : ℓ < A * r) :
     ℓ < (2 * A * Real.sqrt H) / Real.sqrt (H * (r ^ 2)⁻¹) := by
   rw [seed_distance_normalization A hH hr]
-  have hAr : 0 < A * r := mul_pos hA hr
+  have : 0 < A * r := mul_pos hA hr
   linarith
 
 theorem claim2_output_constants (C C2 : ℝ) :
     0 < max 1 (max C (10 * max C2 1 + 1)) ∧
       C ≤ max 1 (max C (10 * max C2 1 + 1)) ∧
       10 * C2 < max 1 (max C (10 * max C2 1 + 1)) := by
-  have h1 : (1 : ℝ) ≤ max 1 (max C (10 * max C2 1 + 1)) := le_max_left _ _
+  have : (1 : ℝ) ≤ max 1 (max C (10 * max C2 1 + 1)) := le_max_left _ _
   have hC : C ≤ max 1 (max C (10 * max C2 1 + 1)) :=
     (le_max_left _ _).trans (le_max_right _ _)
-  have hC2 : C2 ≤ max C2 1 := le_max_left _ _
-  have h10 : 10 * max C2 1 + 1 ≤ max 1 (max C (10 * max C2 1 + 1)) :=
+  have : C2 ≤ max C2 1 := le_max_left _ _
+  have : 10 * max C2 1 + 1 ≤ max 1 (max C (10 * max C2 1 + 1)) :=
     (le_max_right _ _).trans (le_max_right _ _)
   exact ⟨by linarith, hC, by linarith⟩
 

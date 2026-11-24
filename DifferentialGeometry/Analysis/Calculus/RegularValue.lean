@@ -12,7 +12,7 @@ public import Mathlib.Tactic
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Metric Filter Function MeasureTheory MeasureTheory.Measure
 open scoped Topology ContDiff
 namespace DifferentialGeometry.Calculus
@@ -62,7 +62,7 @@ theorem finite_regular_fiber {f : E → E} {K : Set E} (hK : IsCompact K)
   · intro hy
     exact Set.mem_singleton_iff.mpr (hfiber y hy.1 (hy.2.2.trans hx.2.symm))
   · intro hy
-    have hyx : y = x := hy
+    have : y = x := hy
     subst y
     exact ⟨hxV,hx⟩
 
@@ -139,7 +139,7 @@ theorem finite_zeros_of_rayInvariant {k l : ℕ} (hkl : k = l + 1)
     filter_upwards [hrt.eventually hLo, (φ.continuous.tendsto w).eventually
       (lt_mem_nhds (by rw [hφw]; exact zero_lt_one : (0 : ℝ) < φ w))] with v hv1 hv2 hvZ
     obtain ⟨hvU, hv1n, hv0⟩ := hvZ
-    have hvne : v ≠ 0 := hray.1 v hvU
+    have : v ≠ 0 := hray.1 v hvU
     have hSr : S ((φ v)⁻¹ • v) = 0 := by
       rw [(hray.2 v hvU _ (inv_pos.2 hv2)).2]
       exact hv0
@@ -155,9 +155,9 @@ theorem finite_zeros_of_rayInvariant {k l : ℕ} (hkl : k = l + 1)
     have hx0 : x = 0 := by
       have h1 := hKle x
       rw [hTx] at h1
-      have h2 : (K : ℝ) * ‖L x‖ ≤ K * (1 / (2 * K) * ‖x‖) :=
+      have : (K : ℝ) * ‖L x‖ ≤ K * (1 / (2 * K) * ‖x‖) :=
         mul_le_mul_of_nonneg_left hLx hKpos.le
-      have h3 : (K : ℝ) * (1 / (2 * K) * ‖x‖) = ‖x‖ / 2 := by field_simp
+      have : (K : ℝ) * (1 / (2 * K) * ‖x‖) = ‖x‖ / 2 := by field_simp
       have h4 : ‖x‖ ≤ 0 := by linarith [norm_nonneg x]
       exact norm_le_zero_iff.1 h4
     have hvw : v = φ v • w := by

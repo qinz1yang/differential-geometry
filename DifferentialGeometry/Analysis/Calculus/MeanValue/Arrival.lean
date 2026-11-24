@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
-noncomputable section
+section
 open Set
 
 namespace DifferentialGeometry.Analysis
@@ -30,12 +30,12 @@ theorem exists_arrival {ℓ μ ε t₁ : ℝ} (hε : 0 < ε) (hμℓ : μ ≤ �
     push Not at hlt
     have hmem : ∀ t ∈ Icc t₁ t₂, h t ∈ Icc μ ℓ := fun t ht =>
       ⟨h1.trans (hmono ht.1), ((hmono ht.2).trans hlt.le)⟩
-    have hmvt := Convex.mul_sub_le_image_sub_of_le_deriv (convex_Icc t₁ t₂)
+    have := Convex.mul_sub_le_image_sub_of_le_deriv (convex_Icc t₁ t₂)
       hcont.continuousOn (fun t ht => (hd t).differentiableAt.differentiableWithinAt)
       (C := ε) (fun t ht => by
         rw [(hd t).deriv]
         exact hrate t (hmem t (interior_subset ht))) t₁ ⟨le_rfl, h12⟩ t₂ ⟨h12, le_rfl⟩ h12
-    have hε' : ε * (t₂ - t₁) = ℓ - μ := by
+    have : ε * (t₂ - t₁) = ℓ - μ := by
       rw [ht₂]
       field_simp
       ring
@@ -63,8 +63,8 @@ theorem le_arrival {α β ν T : ℝ} (hν : 0 < ν) (hαβ : α ≤ β) (h0 : h
         exact hmono ht.2.le) ta ⟨le_rfl, htb.1⟩ tb ⟨htb.1, le_rfl⟩ htb.1
   rw [htav, htbv] at hmvt
   rw [div_le_iff₀ hν]
-  have hA : β - α ≤ h tb - h ta := by linarith [htav, htbv, htb.2]
-  have hC : ν * (tb - ta) ≤ ν * T :=
+  have : β - α ≤ h tb - h ta := by linarith [htav, htbv, htb.2]
+  have : ν * (tb - ta) ≤ ν * T :=
     mul_le_mul_of_nonneg_left (by linarith [hta.1, htb.2]) hν.le
   linarith
 
