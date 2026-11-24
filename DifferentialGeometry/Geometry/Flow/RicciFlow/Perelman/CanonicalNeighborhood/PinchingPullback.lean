@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 
 @[expose] public section
 
-noncomputable section
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.Perelman

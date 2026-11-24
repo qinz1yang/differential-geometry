@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Neck.StaticCap
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 open Set Filter Manifold TopologicalSpace DifferentialGeometry
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Metric.Comparison (MetricComparisonOn)

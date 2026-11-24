@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Soliton.Classificatio
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 open Bundle Filter
 open scoped Manifold ContDiff Topology
 open scoped EuclideanSpace

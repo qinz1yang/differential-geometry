@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Bundle Filter Set
 open DifferentialGeometry

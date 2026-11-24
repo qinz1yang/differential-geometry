@@ -7,7 +7,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.SliceInjectivity
 
 set_option autoImplicit false
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
