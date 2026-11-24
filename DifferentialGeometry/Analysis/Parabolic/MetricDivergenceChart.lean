@@ -108,28 +108,26 @@ variable {n : ℕ} [NeZero n]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 open Geometry.Curvature Laplacian.MetricExtension
 open scoped _root_.Matrix
-local notation "EuN" => EuclideanSpace ℝ (Fin n)
-local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
-local instance instMeasurableSpaceMetricDivergenceChart : MeasurableSpace EuN := borel EuN
-private local instance : BorelSpace EuN := ⟨rfl⟩
-private local instance : MeasurableSpace EuStd :=
-  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
+local instance instMeasurableSpaceMetricDivergenceChart : MeasurableSpace (EuclideanSpace ℝ (Fin n)) := borel (EuclideanSpace ℝ (Fin n))
+private local instance : BorelSpace (EuclideanSpace ℝ (Fin n)) := ⟨rfl⟩
+private local instance : MeasurableSpace (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) :=
+  WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) → ℝ)
 
 theorem contDiffOn_of_chart_weak_equation
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn D g) {a b : ℝ} (hreg : Ioo a b ⊆ D.regular)
-    (α : M) {Ω₀ : Set EuN} (hΩ₀ : IsOpen Ω₀)
-    (hΩ₀s : Ω₀ ⊆ interior (extChartAt I α).target) {U : ℝ × EuN → ℝ}
+    (α : M) {Ω₀ : Set (EuclideanSpace ℝ (Fin n))} (hΩ₀ : IsOpen Ω₀)
+    (hΩ₀s : Ω₀ ⊆ interior (extChartAt I α).target) {U : ℝ × (EuclideanSpace ℝ (Fin n)) → ℝ}
     (hU : LocallyLipschitzOn (Ioo a b ×ˢ Ω₀) U)
-    (hweak : ∀ φ : ℝ × EuN → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+    (hweak : ∀ φ : ℝ × (EuclideanSpace ℝ (Fin n)) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ Ioo a b ×ˢ Ω₀ →
       (∫ z, chartDensityOnE (g z.1) α z.2 * U z * fderiv ℝ φ z (1, 0)
-        ∂volume.prod (modelHaar (E := EuN))) =
+        ∂volume.prod (modelHaar (E := (EuclideanSpace ℝ (Fin n))))) =
         ∑ i, ∑ j, ∫ z, (chartInvGramOnE (g z.1) α i j z.2 * chartDensityOnE (g z.1) α z.2) *
-          lineDeriv ℝ U z (0, chartModelBasis EuN j) * fderiv ℝ φ z (0, chartModelBasis EuN i)
-            ∂volume.prod (modelHaar (E := EuN))) :
+          lineDeriv ℝ U z (0, chartModelBasis (EuclideanSpace ℝ (Fin n)) j) * fderiv ℝ φ z (0, chartModelBasis (EuclideanSpace ℝ (Fin n)) i)
+            ∂volume.prod (modelHaar (E := (EuclideanSpace ℝ (Fin n))))) :
     ContDiffOn ℝ (⊤ : ℕ∞) U (Ioo a b ×ˢ Ω₀) := by
-  let e := toEuclidean (E := EuN)
+  let e := toEuclidean (E := (EuclideanSpace ℝ (Fin n)))
   let ep := (ContinuousLinearEquiv.refl ℝ ℝ).prodCongr e
   let Ω := e '' Ω₀
   have hΩ : IsOpen Ω := e.toHomeomorph.isOpenMap _ hΩ₀
@@ -147,11 +145,11 @@ theorem contDiffOn_of_chart_weak_equation
         (Ioo a b ×ˢ Ω₀) :=
       hsm.comp ep.contDiff.contDiffOn (fun z hz => ⟨hz.1, mem_image_of_mem e hz.2⟩)
     simpa only [Function.comp_def, ContinuousLinearEquiv.symm_apply_apply] using hc
-  · let ρ := fun p : ℝ × EuStd => densityOnEuclid (g p.1) α p.2
-    let A := fun p : ℝ × EuStd => Matrix.of fun i j => weightedInvGramOnEuclid (g p.1) α i j p.2
-    let V : ℝ × EuStd → ℝ := U ∘ ep.symm
-    let ν : Measure (ℝ × EuStd) := (volume.restrict (Ioo a b)).prod (volume.restrict Ω)
-    have htest (f : ℝ × EuStd → ℝ) (v : ℝ × EuStd) :
+  · let ρ := fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) => densityOnEuclid (g p.1) α p.2
+    let A := fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) => Matrix.of fun i j => weightedInvGramOnEuclid (g p.1) α i j p.2
+    let V : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) → ℝ := U ∘ ep.symm
+    let ν : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))) := (volume.restrict (Ioo a b)).prod (volume.restrict Ω)
+    have htest (f : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n))))) → ℝ) (v : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))) :
         (∫ z, f z * fderiv ℝ φ z v
           ∂(volume.restrict (Ioo a b)).prod (volume.restrict Ω)) =
         ∫ z, f z * fderiv ℝ φ z v ∂volume.prod volume := by
@@ -183,7 +181,7 @@ theorem contDiffOn_of_chart_weak_equation
             exact Measure.restrict_le_self)
     dsimp only
     rw [htest]
-    have hρeq (z : ℝ × EuStd) :
+    have hρeq (z : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))))) :
         densityOnEuclid (g z.1) α z.2 = chartDensityOnE (g z.1) α (e.symm z.2) := rfl
     simp only [hρeq]
     have h' : (∫ z, chartDensityOnE (g z.1) α (e.symm z.2) * V z * fderiv ℝ φ z (1, 0)

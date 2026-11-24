@@ -21,25 +21,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 theorem integral_fixed_density_eq_of_weighted_identity
     {D : RealTimeInterval} {g : ℝ → SmoothRiemannianMetric I M}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D g)
     (q : SmoothRiemannianMetric I M) (α : M)
     {J : Set ℝ} (hJ : IsOpen J) (hJD : J ⊆ D.regular)
-    {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩs : Ω ⊆ chartTargetEuclid (I := I) α)
-    {ν : Measure (ℝ × EuStd)} {U F : ℝ × EuStd → ℝ}
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : IsOpen Ω) (hΩs : Ω ⊆ chartTargetEuclid (I := I) α)
+    {ν : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))} {U F : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) → ℝ}
     (hU : LocallyIntegrable (fun p => densityOnEuclid (I := I) q α p.2 * U p) ν)
-    (hF : LocallyIntegrable F ν) (L : ((ℝ × EuStd) → ℝ) → ℝ)
-    (hweak : ∀ φ : ℝ × EuStd → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+    (hF : LocallyIntegrable F ν) (L : ((ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) → ℝ) → ℝ)
+    (hweak : ∀ φ : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
       tsupport φ ⊆ J ×ˢ Ω →
       (∫ p, densityOnEuclid (I := I) (g p.1) α p.2 * U p * fderiv ℝ φ p (1, 0) ∂ν) =
         L φ - ∫ p, F p * φ p ∂ν)
-    {φ : ℝ × EuStd → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ)
+    {φ : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ J ×ˢ Ω) :
-    let σ := fun p : ℝ × EuStd => densityOnEuclid (I := I) q α p.2
-    let r := fun p : ℝ × EuStd => densityOnEuclid (I := I) (g p.1) α p.2 / σ p
+    let σ := fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => densityOnEuclid (I := I) q α p.2
+    let r := fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => densityOnEuclid (I := I) (g p.1) α p.2 / σ p
     (∫ p, σ p * U p * fderiv ℝ φ p (1, 0) ∂ν) = L (fun p => φ p / r p) -
       ∫ p, ((r p)⁻¹ * F p - ((r p)⁻¹ * fderiv ℝ r p (1, 0)) * (σ p * U p)) * φ p ∂ν := by
   intro σ r
@@ -51,10 +50,10 @@ theorem integral_fixed_density_eq_of_weighted_identity
     (prod_mono Subset.rfl hΩs)
   have hσ : ContDiffOn ℝ (⊤ : ℕ∞) σ (J ×ˢ Ω) :=
     (densityOnEuclid_contDiffOn q α).comp contDiff_snd.contDiffOn (fun p hp => hΩs hp.2)
-  have hσne (p : ℝ × EuStd) (hp : p ∈ J ×ˢ Ω) : σ p ≠ 0 :=
+  have hσne (p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) (hp : p ∈ J ×ˢ Ω) : σ p ≠ 0 :=
     (densityOnEuclid_pos q α (hΩs hp.2)).ne'
   have hr : ContDiffOn ℝ (⊤ : ℕ∞) r (J ×ˢ Ω) := hρ.div hσ hσne
-  have hrne (p : ℝ × EuStd) (hp : p ∈ J ×ˢ Ω) : r p ≠ 0 :=
+  have hrne (p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) (hp : p ∈ J ×ˢ Ω) : r p ≠ 0 :=
     div_ne_zero (densityOnEuclid_pos (g p.1) α (hΩs hp.2)).ne' (hσne p hp)
   apply Sobolev.integral_fderiv_eq_of_weighted_identity
     (hJ.prod hΩ) (1, 0) hU hF hr hrne L

@@ -23,7 +23,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M]
 
-local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 theorem exists_uniform_chart_coefficients_translate_diffQuot_bound
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
@@ -34,7 +33,7 @@ theorem exists_uniform_chart_coefficients_translate_diffQuot_bound
     (hX : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun p : ℝ × M => TotalSpace.mk' E p.2 (X p.1 p.2))
       (D.regular ×ˢ (trivializationAt E (TangentSpace I) α).baseSet))
-    {Ω K : Set EuclN} (hΩ : IsOpen Ω)
+    {Ω K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
     (hK : IsCompact K) (hKs : K ⊆ Ω) :
     let A := fun t i j z => invGramOnEuclid (I := I) (G.metric t) α i j z
@@ -50,10 +49,10 @@ theorem exists_uniform_chart_coefficients_translate_diffQuot_bound
         (∀ i, |Sobolev.translate k s (B t i) z| ≤ L ∧ |diffQuot k s (B t i) z| ≤ L) := by
   intro A P R B
   let Ix := Fin (Module.finrank ℝ E)
-  let c : ((Ix × Ix) ⊕ ((Ix × Ix) ⊕ Ix)) → ℝ → EuclN → ℝ :=
+  let c : ((Ix × Ix) ⊕ ((Ix × Ix) ⊕ Ix)) → ℝ → (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) → ℝ :=
     Sum.elim (fun p t => A t p.1 p.2)
       (Sum.elim (fun p t => R t p.1 p.2) (fun i t => B t i))
-  have hc : ∀ i, ContDiffOn ℝ ∞ (fun p : ℝ × EuclN => c i p.1 p.2) (D.regular ×ˢ Ω) := by
+  have hc : ∀ i, ContDiffOn ℝ ∞ (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => c i p.1 p.2) (D.regular ×ˢ Ω) := by
     intro i
     rcases i with ij | ij | i
     · exact invGramOnEuclid_family_contDiffOn hG Subset.rfl α hΩs ij.1 ij.2
@@ -61,7 +60,7 @@ theorem exists_uniform_chart_coefficients_translate_diffQuot_bound
         hG Subset.rfl q α φ hΩ hΩs ij.1 ij.2
     · exact (chartCoeffOnE_comp_toEuclidean_symm_family_contDiffOn X α hX i).mono
         (prod_mono Subset.rfl (hΩs.trans (image_mono interior_subset)))
-  have hDc : ∀ i, ContinuousOn (fun p : ℝ × EuclN => fderiv ℝ (c i p.1) p.2)
+  have hDc : ∀ i, ContinuousOn (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => fderiv ℝ (c i p.1) p.2)
       (J ×ˢ Ω) := by
     intro i
     rcases i with ij | ij | i
@@ -93,10 +92,10 @@ theorem weightedInvGramOnEuclid_family_fderiv_memLp_top
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
-    {Ω : Set EuclN} (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
-    (i j k : Fin (Module.finrank ℝ E)) (μ : Measure (ℝ × EuclN)) :
-    MemLp (fun p : ℝ × EuclN => fderiv ℝ
+    (i j k : Fin (Module.finrank ℝ E)) (μ : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) :
+    MemLp (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => fderiv ℝ
       (weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j) p.2 (EuclideanSpace.single k 1))
       ∞ (μ.restrict (J ×ˢ Ω)) := by
   let U := toEuclidean (E := E) '' interior (extChartAt I α).target

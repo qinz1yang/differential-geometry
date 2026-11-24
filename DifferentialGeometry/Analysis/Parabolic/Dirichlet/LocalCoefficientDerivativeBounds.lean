@@ -21,15 +21,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 theorem densityOnEuclid_family_fderiv_contDiffOn
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJ : J ⊆ D.regular) (α : M)
-    {Ω : Set EuclN} (hΩ : IsOpen Ω)
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ chartTargetEuclid (I := I) α) :
-    ContDiffOn ℝ ∞ (fun p : ℝ × EuclN =>
+    ContDiffOn ℝ ∞ (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
       fderiv ℝ (densityOnEuclid (I := I) (G.metric p.1) α) p.2) (J ×ˢ Ω) := by
   exact (DifferentialGeometry.Analysis.spatialFDeriv_contDiffOn
     (G := fun t y => densityOnEuclid (I := I) (G.metric t) α y)
@@ -41,10 +40,10 @@ theorem weightedInvGramOnEuclid_family_fderiv_fderiv_contDiffOn
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJ : J ⊆ D.regular) (α : M)
-    {Ω : Set EuclN} (hΩ : IsOpen Ω)
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : IsOpen Ω)
     (hΩs : Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
-    (i j : Fin (Module.finrank ℝ E)) (v : EuclN) :
-    ContDiffOn ℝ ∞ (fun p : ℝ × EuclN =>
+    (i j : Fin (Module.finrank ℝ E)) (v : (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) :
+    ContDiffOn ℝ ∞ (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
       fderiv ℝ (fun y =>
         fderiv ℝ (weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j) y v) p.2)
       (J ×ˢ Ω) := by
@@ -58,10 +57,10 @@ theorem weightedInvGramOnEuclid_family_fderiv_fderiv_memLp_top
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
-    {Ω : Set EuclN} (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
-    (i j : Fin (Module.finrank ℝ E)) (v w : EuclN) (μ : Measure (ℝ × EuclN)) :
-    MemLp (fun p : ℝ × EuclN =>
+    (i j : Fin (Module.finrank ℝ E)) (v w : (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) (μ : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) :
+    MemLp (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
       fderiv ℝ (fun y =>
         fderiv ℝ (weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j) y v) p.2 w)
       ∞ (μ.restrict (J ×ˢ Ω)) := by
@@ -76,10 +75,10 @@ theorem densityOnEuclid_family_fderiv_memLp_top
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
-    {Ω : Set EuclN} (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
-    (v : EuclN) (μ : Measure (ℝ × EuclN)) :
-    MemLp (fun p : ℝ × EuclN =>
+    (v : (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) (μ : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) :
+    MemLp (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
       fderiv ℝ (densityOnEuclid (I := I) (G.metric p.1) α) p.2 v)
       ∞ (μ.restrict (J ×ˢ Ω)) := by
   let U := toEuclidean (E := E) '' interior (extChartAt I α).target
@@ -93,11 +92,11 @@ theorem densityOnEuclid_family_fderiv_fderiv_time_memLp_top
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
-    {Ω : Set EuclN} (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
-    (v : EuclN) (μ : Measure (ℝ × EuclN)) :
-    MemLp (fun p : ℝ × EuclN => fderiv ℝ
-      (fun z : ℝ × EuclN => fderiv ℝ
+    (v : (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) (μ : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) :
+    MemLp (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => fderiv ℝ
+      (fun z : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => fderiv ℝ
         (densityOnEuclid (I := I) (G.metric z.1) α) z.2 v) p (1, 0))
       ∞ (μ.restrict (J ×ˢ Ω)) := by
   let U := toEuclidean (E := E) '' interior (extChartAt I α).target
@@ -105,7 +104,7 @@ theorem densityOnEuclid_family_fderiv_fderiv_time_memLp_top
   have hc := (densityOnEuclid_family_fderiv_contDiffOn hG Subset.rfl α hU
     (image_mono interior_subset)).clm_apply (contDiffOn_const (c := v))
   have hd := (hc.fderiv_of_isOpen (m := ∞) (D.regular_isOpen.prod hU) (by simp)).clm_apply
-    (contDiffOn_const (c := ((1, 0) : ℝ × EuclN)))
+    (contDiffOn_const (c := ((1, 0) : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))))
   exact (hd.continuousOn.mono (prod_mono hJ hΩs)).memLp_top_of_subset_isCompact
     (hJc.prod hΩc) (hJc.measurableSet.prod hΩ) (prod_mono Subset.rfl subset_closure)
 
@@ -117,10 +116,10 @@ theorem densityOnEuclid_mul_chartCoeffOnE_family_fderiv_memLp_top
     (hX : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E)) ∞
       (fun p : ℝ × M => TotalSpace.mk' E p.2 (X p.1 p.2))
       (D.regular ×ˢ (trivializationAt E (TangentSpace I) α).baseSet))
-    {Ω : Set EuclN} (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩ : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ toEuclidean (E := E) '' interior (extChartAt I α).target)
-    (i : Fin (Module.finrank ℝ E)) (v : EuclN) (μ : Measure (ℝ × EuclN)) :
-    MemLp (fun p : ℝ × EuclN => fderiv ℝ (fun y =>
+    (i : Fin (Module.finrank ℝ E)) (v : (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))) (μ : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) :
+    MemLp (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => fderiv ℝ (fun y =>
       densityOnEuclid (I := I) (G.metric p.1) α y *
         chartCoeffOnE (I := I) α (X p.1) i ((toEuclidean (E := E)).symm y)) p.2 v)
       ∞ (μ.restrict (J ×ˢ Ω)) := by

@@ -26,12 +26,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [IsManifold I ∞ M] in
 private theorem chartInverse_prod_continuousOn {Z : Type*} [TopologicalSpace Z] (α : M) (J : Set Z) :
     ContinuousOn
-      (fun p : Z × EuclN =>
+      (fun p : Z × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
         (p.1, (extChartAt I α).symm ((toEuclidean (E := E)).symm p.2)))
       (J ×ˢ chartTargetEuclid (I := I) α) := by
   apply continuous_fst.continuousOn.prodMk
@@ -42,7 +41,7 @@ private theorem chartInverse_prod_continuousOn {Z : Type*} [TopologicalSpace Z] 
 
 private theorem chartInverse_prod_mapsTo_baseSet {Z : Type*} (α : M) (J : Set Z) :
     MapsTo
-      (fun p : Z × EuclN =>
+      (fun p : Z × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
         (p.1, (extChartAt I α).symm ((toEuclidean (E := E)).symm p.2)))
       (J ×ˢ chartTargetEuclid (I := I) α)
       (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) := by
@@ -56,7 +55,7 @@ theorem densityOnEuclid_family_continuousOn
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (α : M) :
-    ContinuousOn (fun p : ℝ × EuclN => densityOnEuclid (I := I) (G.metric p.1) α p.2)
+    ContinuousOn (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => densityOnEuclid (I := I) (G.metric p.1) α p.2)
       (J ×ˢ chartTargetEuclid (I := I) α) := by
   have hd : ContinuousOn (fun p : ℝ × M => chartDensity (I := I) (G.metric p.1) α p.2)
       (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet) :=
@@ -70,7 +69,7 @@ theorem gramOnEuclid_family_continuousOn
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (α : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun p : ℝ × EuclN => gramOnEuclid (I := I) (G.metric p.1) α i j p.2)
+    ContinuousOn (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => gramOnEuclid (I := I) (G.metric p.1) α i j p.2)
       (J ×ˢ chartTargetEuclid (I := I) α) := by
   have hg := hG.chartGramMatrix_continuousOn (I := I) hJ α i j
   have hc := hg.comp (chartInverse_prod_continuousOn (I := I) α J)
@@ -81,9 +80,9 @@ theorem invGramOnEuclid_family_continuousOn
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (α : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun p : ℝ × EuclN => invGramOnEuclid (I := I) (G.metric p.1) α i j p.2)
+    ContinuousOn (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => invGramOnEuclid (I := I) (G.metric p.1) α i j p.2)
       (J ×ˢ chartTargetEuclid (I := I) α) := by
-  let A := fun p : ℝ × EuclN =>
+  let A := fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
     chartGramMatrix (I := I) (G.metric p.1) α
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm p.2))
   have hA : ContinuousOn A (J ×ˢ chartTargetEuclid (I := I) α) := by
@@ -106,13 +105,13 @@ theorem exists_uniform_inv_gram_quadratic_lower_bound
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
-    {K : Set EuclN} (hKc : IsCompact K) (hKs : K ⊆ chartTargetEuclid (I := I) α) :
-    ∃ c : ℝ, 0 < c ∧ ∀ t ∈ J, ∀ y ∈ K, ∀ ξ : EuclN,
+    {K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hKc : IsCompact K) (hKs : K ⊆ chartTargetEuclid (I := I) α) :
+    ∃ c : ℝ, 0 < c ∧ ∀ t ∈ J, ∀ y ∈ K, ∀ ξ : (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))),
       c * ‖ξ‖ ^ 2 ≤
         ⟪ξ, DeGiorgi.matMulE (Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
           invGramOnEuclid (I := I) (G.metric t) α i j y)) ξ⟫_ℝ := by
   obtain ⟨c, hc, hbound⟩ := Schauder.exists_uniform_matrix_quadratic_lower_bound (hJc.prod hKc)
-    (fun p : ℝ × EuclN => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
+    (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
       invGramOnEuclid (I := I) (G.metric p.1) α i j p.2))
     (fun i j => (invGramOnEuclid_family_continuousOn hG hJ α i j).mono
       (prod_mono Subset.rfl hKs))
@@ -127,13 +126,13 @@ theorem exists_uniform_weighted_inv_gram_quadratic_lower_bound
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
-    {K : Set EuclN} (hKc : IsCompact K) (hKs : K ⊆ chartTargetEuclid (I := I) α) :
-    ∃ c : ℝ, 0 < c ∧ ∀ t ∈ J, ∀ y ∈ K, ∀ ξ : EuclN,
+    {K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hKc : IsCompact K) (hKs : K ⊆ chartTargetEuclid (I := I) α) :
+    ∃ c : ℝ, 0 < c ∧ ∀ t ∈ J, ∀ y ∈ K, ∀ ξ : (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))),
       c * ‖ξ‖ ^ 2 ≤
         ⟪ξ, DeGiorgi.matMulE (Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
           weightedInvGramOnEuclid (I := I) (G.metric t) α i j y)) ξ⟫_ℝ := by
   obtain ⟨c, hc, hbound⟩ := Schauder.exists_uniform_matrix_quadratic_lower_bound (hJc.prod hKc)
-    (fun p : ℝ × EuclN => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
+    (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => Matrix.of (fun i j : Fin (Module.finrank ℝ E) =>
       weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j p.2))
     (fun i j => ((densityOnEuclid_family_continuousOn hG hJ α).mul
       (invGramOnEuclid_family_continuousOn hG hJ α i j)).mono (prod_mono Subset.rfl hKs))
@@ -172,7 +171,7 @@ theorem chartCoeffOnE_comp_toEuclidean_symm_family_continuousOn
     (X : Z → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) {J : Set Z} (α : M)
     (hX : ContinuousOn (fun p : Z × M => TotalSpace.mk' E p.2 (X p.1 p.2))
       (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet)) (i : Fin (Module.finrank ℝ E)) :
-    ContinuousOn (fun p : Z × EuclN =>
+    ContinuousOn (fun p : Z × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
       chartCoeffOnE (I := I) α (X p.1) i ((toEuclidean (E := E)).symm p.2))
       (J ×ˢ chartTargetEuclid (I := I) α) := by
   have hc := chartCoeff_family_continuousOn (I := I) X α
@@ -185,7 +184,7 @@ theorem traceTimeDerivMetric_comp_chartInverse_continuousOn
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric) {J : Set ℝ} (hJ : J ⊆ D.regular)
     (α : M) :
-    ContinuousOn (fun p : ℝ × EuclN =>
+    ContinuousOn (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
       traceTimeDerivMetric (I := I) G.metric p.1
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm p.2)))
       (J ×ˢ chartTargetEuclid (I := I) α) := by
@@ -199,9 +198,9 @@ theorem densityOnEuclid_family_memLp_top
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
-    {Ω : Set EuclN} (hΩm : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
-    (hΩs : closure Ω ⊆ chartTargetEuclid (I := I) α) (μ : Measure (ℝ × EuclN)) :
-    MemLp (fun p : ℝ × EuclN => densityOnEuclid (I := I) (G.metric p.1) α p.2) ∞
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩm : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ chartTargetEuclid (I := I) α) (μ : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) :
+    MemLp (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => densityOnEuclid (I := I) (G.metric p.1) α p.2) ∞
       (μ.restrict (J ×ˢ Ω)) := by
   exact (densityOnEuclid_family_continuousOn hG hJ α).mono
     (prod_mono Subset.rfl hΩs) |>.memLp_top_of_subset_isCompact
@@ -212,9 +211,9 @@ theorem invGramOnEuclid_family_memLp_top
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
-    {Ω : Set EuclN} (hΩm : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
-    (hΩs : closure Ω ⊆ chartTargetEuclid (I := I) α) (i j : Fin (Module.finrank ℝ E)) (μ : Measure (ℝ × EuclN)) :
-    MemLp (fun p : ℝ × EuclN => invGramOnEuclid (I := I) (G.metric p.1) α i j p.2) ∞
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩm : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ chartTargetEuclid (I := I) α) (i j : Fin (Module.finrank ℝ E)) (μ : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) :
+    MemLp (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => invGramOnEuclid (I := I) (G.metric p.1) α i j p.2) ∞
       (μ.restrict (J ×ˢ Ω)) := by
   exact (invGramOnEuclid_family_continuousOn hG hJ α i j).mono
     (prod_mono Subset.rfl hΩs) |>.memLp_top_of_subset_isCompact
@@ -225,9 +224,9 @@ theorem weightedInvGramOnEuclid_family_memLp_top
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
-    {Ω : Set EuclN} (hΩm : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
-    (hΩs : closure Ω ⊆ chartTargetEuclid (I := I) α) (i j : Fin (Module.finrank ℝ E)) (μ : Measure (ℝ × EuclN)) :
-    MemLp (fun p : ℝ × EuclN => weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j p.2) ∞
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩm : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ chartTargetEuclid (I := I) α) (i j : Fin (Module.finrank ℝ E)) (μ : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) :
+    MemLp (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) => weightedInvGramOnEuclid (I := I) (G.metric p.1) α i j p.2) ∞
       (μ.restrict (J ×ˢ Ω)) := by
   exact MemLp.fun_mul (p := ∞) (q := ∞) (r := ∞)
     (densityOnEuclid_family_memLp_top hG hJc hJ α hΩm hΩc hΩs μ)
@@ -239,10 +238,10 @@ theorem chartCoeffOnE_comp_toEuclidean_symm_family_memLp_top
     {J : Set Z} (hJc : IsCompact J) (hJm : MeasurableSet J) (α : M)
     (hX : ContinuousOn (fun p : Z × M => TotalSpace.mk' E p.2 (X p.1 p.2))
       (J ×ˢ (trivializationAt E (TangentSpace I) α).baseSet))
-    {Ω : Set EuclN} (hΩm : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩm : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
     (hΩs : closure Ω ⊆ chartTargetEuclid (I := I) α)
-    (i : Fin (Module.finrank ℝ E)) (μ : Measure (Z × EuclN)) :
-    MemLp (fun p : Z × EuclN =>
+    (i : Fin (Module.finrank ℝ E)) (μ : Measure (Z × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) :
+    MemLp (fun p : Z × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
       chartCoeffOnE (I := I) α (X p.1) i ((toEuclidean (E := E)).symm p.2)) ∞
       (μ.restrict (J ×ˢ Ω)) := by
   exact (chartCoeffOnE_comp_toEuclidean_symm_family_continuousOn X α hX i).mono
@@ -254,9 +253,9 @@ theorem traceTimeDerivMetric_comp_chartInverse_memLp_top
     {D : RealTimeInterval} {G : MetricConnectionFamilyOn (I := I) (M := M) D}
     (hG : MetricFamilySmoothOn (I := I) (M := M) D G.metric)
     {J : Set ℝ} (hJc : IsCompact J) (hJ : J ⊆ D.regular) (α : M)
-    {Ω : Set EuclN} (hΩm : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
-    (hΩs : closure Ω ⊆ chartTargetEuclid (I := I) α) (μ : Measure (ℝ × EuclN)) :
-    MemLp (fun p : ℝ × EuclN =>
+    {Ω : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))} (hΩm : MeasurableSet Ω) (hΩc : IsCompact (closure Ω))
+    (hΩs : closure Ω ⊆ chartTargetEuclid (I := I) α) (μ : Measure (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))) :
+    MemLp (fun p : ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) =>
       traceTimeDerivMetric (I := I) G.metric p.1
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm p.2))) ∞
       (μ.restrict (J ×ˢ Ω)) := by
