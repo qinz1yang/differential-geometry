@@ -72,12 +72,6 @@ theorem cutoffMin_le_of_noEventWindow {P : OrientedThreeStage.{u}} {g : P.Metric
   exact weightedMinBound_of_traced R identification records ha₀ hinit hBf hbt seedTrace hb
     x hT hbound
 
-private theorem halfClock_shift_zero {r : ℝ} (hr : 0 < r) :
-    1 - 2 * (r / Real.sqrt 2) ^ 2 / r ^ 2 = 0 := by
-  rw [div_pow, Real.sq_sqrt (by norm_num)]
-  field_simp
-  ring
-
 theorem cutoffMin_halfClock_eq (R : RetainedCoreHistory.{u}) {Bf r : ℝ} (hr : 0 < r)
     (A A' : ℝ) {t b : Icc (0 : ℝ) R.toHistory.horizon} (hbt : b ≤ t)
     {p : (R.toHistory.stageAt t).Carrier}
@@ -86,7 +80,10 @@ theorem cutoffMin_halfClock_eq (R : RetainedCoreHistory.{u}) {Bf r : ℝ} (hr : 
     (x : (R.toHistory.stageAt t).Carrier) :
     cutoffMin R Bf r A hbt seedTrace x (r / Real.sqrt 2) =
       cutoffMin R Bf r A' hbt seedTrace x (r / Real.sqrt 2) := by
-  have h0 := halfClock_shift_zero hr
+  have h0 : 1 - 2 * (r / Real.sqrt 2) ^ 2 / r ^ 2 = 0 := by
+    rw [div_pow, Real.sq_sqrt (by norm_num)]
+    field_simp
+    ring
   unfold cutoffMin cutoffValue ObservedHistory.physicalWeightedCost
   simp only [h0, mul_zero]
 
