@@ -3951,7 +3951,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Clo
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Commutation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.FiniteSum
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.LinearOperator
