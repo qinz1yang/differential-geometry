@@ -53,15 +53,6 @@ private theorem hFEcore_depth_bound_T_S150 {θ θ' ρ t R : ℝ}
   have heq : (1600 * (t + t)) * (θ' * ρ / 40) ^ 2 = (2 * t) * (θ' * ρ) ^ 2 := by ring
   linarith only [heq, h2]
 
-private theorem hFEcore_curvature_rescale_T_S150 (K r : ℝ) :
-    K / (r / 40) ^ 2 = 1600 * K * (r ^ 2)⁻¹ := by
-  rw [div_pow, show (40 : ℝ) ^ 2 = 1600 by norm_num]
-  simp only [div_eq_mul_inv, mul_inv_rev, inv_inv]
-  ring
-
-private theorem hFEcore_depth_rescale_T_S150 (t r : ℝ) :
-    1600 * t * (r / 40) ^ 2 = t * r ^ 2 := by ring
-
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
 theorem forward_evolution_core_of_trace
@@ -311,10 +302,10 @@ theorem forward_evolution_core_of_trace
   have hτB9 : 9 * K' * τB ≤ 1 := by
     rw [hτBK]
     exact h28b.trans (by norm_num)
-  have hτBdepth : τB * (θ' * ρ / 40) ^ 2 = (τs + τs) * (θ' * ρ) ^ 2 :=
-    hFEcore_depth_rescale_T_S150 (τs + τs) (θ' * ρ)
-  have hτGdepth : τG * (θ' * ρ / 40) ^ 2 = τs * (θ' * ρ) ^ 2 :=
-    hFEcore_depth_rescale_T_S150 τs (θ' * ρ)
+  have hτBdepth : τB * (θ' * ρ / 40) ^ 2 = (τs + τs) * (θ' * ρ) ^ 2 := by
+    ring
+  have hτGdepth : τG * (θ' * ρ / 40) ^ 2 = τs * (θ' * ρ) ^ 2 := by
+    ring
   have hexpG : Real.exp (9 * K' * τG) < 2 := by
     rw [hτG]
     exact hFEcore_exp_bound_T_S150 hK' hτs h28b
@@ -414,7 +405,9 @@ theorem forward_evolution_core_of_trace
       (le_of_eq ?_) (mul_nonneg hK'.le (inv_nonneg.mpr (sq_nonneg _)))
       (le_of_eq ?_)
     · rw [hτG]; ring
-    · exact hFEcore_curvature_rescale_T_S150 K' (θ' * ρ)
+    · rw [div_pow, show (40 : ℝ) ^ 2 = 1600 by norm_num]
+      simp only [div_eq_mul_inv, mul_inv_rev, inv_inv]
+      ring
   exact key
 
 end DifferentialGeometry.RicciFlow.LongTime
