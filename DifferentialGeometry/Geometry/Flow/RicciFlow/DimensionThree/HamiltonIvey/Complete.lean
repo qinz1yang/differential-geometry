@@ -568,14 +568,6 @@ private theorem continuousOn_least_curvature_eigenvalue_on_slab
     (S.timeRestrict (RealTimeInterval.closed 0 T hT.le)) hclosed
     (fun x => (VectorBundle.finrank_eq ℝ E (TangentSpace I) x).trans hdim) O
 
-private theorem continuousOn_time_slice
-    {M : Type*} [TopologicalSpace M] (u : ℝ → M → ℝ) {J : Set ℝ}
-    (hu : ContinuousOn (fun p : ℝ × M => u p.1 p.2) (J ×ˢ (univ : Set M)))
-    {T : ℝ} (hslab : Icc 0 T ⊆ J) (O : M) :
-    ContinuousOn (fun t => u t O) (Icc 0 T) := by
-  have hmap : Continuous (fun t : ℝ => (t, O)) := continuous_id.prodMk continuous_const
-  exact hu.comp hmap.continuousOn (fun t ht => ⟨hslab ht, Set.mem_univ O⟩)
-
 theorem hamilton_ivey_inequality_of_complete
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T : ℝ} (hT : 0 < T) (hslab : Icc 0 T ⊆ D.carrier)
@@ -596,7 +588,9 @@ theorem hamilton_ivey_inequality_of_complete
   have hνcont : ContinuousOn ν (Icc 0 T) :=
     continuousOn_const.mul (continuousOn_least_curvature_eigenvalue_on_slab
       S hS hT hslab hregular hdim O)
-  have hrcont := continuousOn_time_slice S.scalar hS.scalarCont hslab O
+  have hrcont := hS.scalarCont.comp
+    (continuous_id.prodMk continuous_const).continuousOn
+    (fun t ht => ⟨hslab ht, Set.mem_univ O⟩)
   change (-ν T) * (Real.log (T * (-ν T)) - 3) ≤ S.scalar T O
   apply endpoint_logarithmic_estimate (q := fun t => -ν t) (r := fun t => S.scalar t O)
     hT hνcont.neg hrcont
