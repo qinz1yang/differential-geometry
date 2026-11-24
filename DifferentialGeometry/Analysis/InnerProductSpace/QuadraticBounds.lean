@@ -31,7 +31,7 @@ theorem inner_sq_bounds_of_norm_le_and_dual_lower_bound
   · obtain ⟨w, hw, hlt⟩ := hlow ξ hξ
     have hpos : 0 < 1 - (γ + β) := by linarith
     refine ⟨w, hw, hpos.trans hlt, ?_⟩
-    have h2 : (1 - (γ + β)) ^ 2 ≤ inner ℝ (A w) ξ ^ 2 :=
+    have : (1 - (γ + β)) ^ 2 ≤ inner ℝ (A w) ξ ^ 2 :=
       pow_le_pow_left₀ hpos.le hlt.le 2
     nlinarith
 

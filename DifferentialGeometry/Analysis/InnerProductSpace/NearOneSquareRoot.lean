@@ -28,7 +28,7 @@ theorem eq_zero_of_mul_add_mul_eq_zero {Y Z D : 𝔸} (hY : ‖Y - 1‖ < 1) (hZ
   have key : (2 : ℝ) • D = -((Y - 1) * D + D * (Z - 1)) := by
     rw [hsplit, h]
     simp
-  have hn : 2 * ‖D‖ ≤ (‖Y - 1‖ + ‖Z - 1‖) * ‖D‖ := by
+  have : 2 * ‖D‖ ≤ (‖Y - 1‖ + ‖Z - 1‖) * ‖D‖ := by
     calc 2 * ‖D‖ = ‖(2 : ℝ) • D‖ := by rw [norm_smul]; norm_num
       _ = ‖(Y - 1) * D + D * (Z - 1)‖ := by rw [key, norm_neg]
       _ ≤ ‖(Y - 1) * D‖ + ‖D * (Z - 1)‖ := norm_add_le _ _
@@ -89,7 +89,7 @@ theorem exists_contDiffAt_sqrt :
   have hf : ContDiffAt ℝ ∞ f 1 := (contDiff_id.mul contDiff_id).contDiffAt
   have hcoe : ∀ u : (𝔸 →L[ℝ] 𝔸)ˣ,
       ((ContinuousLinearEquiv.unitsEquiv ℝ 𝔸 u : 𝔸 ≃L[ℝ] 𝔸) : 𝔸 →L[ℝ] 𝔸) = u := by
-    intro u
+    intro
     ext H
     rfl
   have hf' : HasFDerivAt f

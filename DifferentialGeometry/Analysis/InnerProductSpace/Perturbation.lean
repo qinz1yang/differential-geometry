@@ -31,7 +31,7 @@ theorem perturbedInner_self_lower_bound {E : Type*} [NormedAddCommGroup E] [Norm
       |h v v| ≤ δ * Real.sqrt (g v v) * Real.sqrt (g v v) := hδ v v
       _ = δ * (Real.sqrt (g v v) * Real.sqrt (g v v)) := by ring
       _ = δ * g v v := by rw [hsq]
-  have hge : -(δ * g v v) ≤ h v v := neg_le_of_abs_le hdiag
+  have : -(δ * g v v) ≤ h v v := neg_le_of_abs_le hdiag
   rw [perturbedInner_apply]
   nlinarith
 
@@ -75,7 +75,7 @@ theorem isVonNBounded_sublevel_smul {E : Type*} [NormedAddCommGroup E] [NormedSp
       · have hscale : g (sr⁻¹ • v) (sr⁻¹ • v) = sr⁻¹ * (sr⁻¹ * g v v) := by
           simp only [map_smul, smul_apply, smul_eq_mul]
         rw [hscale]
-        have hsr_ne : sr ≠ 0 := ne_of_gt hsr_pos
+        have : sr ≠ 0 := ne_of_gt hsr_pos
         have : sr⁻¹ * (sr⁻¹ * g v v) = g v v / r := by
           field_simp
           rw [← hsr_sq]; ring

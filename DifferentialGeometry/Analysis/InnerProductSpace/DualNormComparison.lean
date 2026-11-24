@@ -105,7 +105,7 @@ theorem dualNormSq_le_of_forall_apply_self_le {g h : LinearMap.BilinForm ℝ V}
     LinearMap.BilinForm.apply_sq_le_of_symm g hg_nonneg ⟨hgsymm⟩ w u
   have hgu : g u u ≤ C * q := by
     simpa only [q] using hle u
-  have hq2 : q ^ 2 ≤ p * (C * q) := by
+  have : q ^ 2 ≤ p * (C * q) := by
     calc
       q ^ 2 = (g w u) ^ 2 := by rw [hq_eq]
       _ ≤ g w w * g u u := hcs
@@ -161,12 +161,12 @@ theorem abs_dualNormSq_sub_le (g h : LinearMap.BilinForm ℝ V)
   let p : ℝ := dualNormSq g xi
   let q : ℝ := dualNormSq h xi
   have hp0 : 0 ≤ p := dualNormSq_nonneg hg xi
-  have hq0 : 0 ≤ q := dualNormSq_nonneg hh xi
-  have hupper : q ≤ p / (1 - delta) := by
+  have : 0 ≤ q := dualNormSq_nonneg hh xi
+  have : q ≤ p / (1 - delta) := by
     have h := h1'
     rw [inv_mul_eq_div] at h
     exact h
-  have hlower : p / (1 + delta) ≤ q := by
+  have : p / (1 + delta) ≤ q := by
     rw [div_le_iff₀ hd']
     simpa only [mul_comm] using h2'
   have hmain : |q - p| ≤ delta * p / (1 - delta) := by
@@ -184,7 +184,7 @@ theorem abs_dualNormSq_sub_le (g h : LinearMap.BilinForm ℝ V)
         simpa only [neg_div] using hle'
       linarith
     · have hstep : q - p ≤ p / (1 - delta) - p := by linarith
-      have hfrac : p / (1 - delta) - p = delta * p / (1 - delta) := by
+      have : p / (1 - delta) - p = delta * p / (1 - delta) := by
         field_simp
         ring
       linarith

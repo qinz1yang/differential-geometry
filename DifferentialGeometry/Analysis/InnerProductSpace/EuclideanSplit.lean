@@ -19,7 +19,7 @@ noncomputable def equivProdLast (n : ℕ) :
       ext i
       cases i using Fin.lastCases <;> simp
     right_inv := by
-      intro p
+      intro
       apply Prod.ext
       · ext i
         simp

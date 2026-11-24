@@ -25,7 +25,7 @@ private theorem inner_unitRay (s t : ℝ) :
     Real.cos_sub]
 
 private theorem norm_unitRay (t : ℝ) : ‖unitRay t‖ = 1 := by
-  have hsq : ‖unitRay t‖ ^ 2 = 1 := by
+  have : ‖unitRay t‖ ^ 2 = 1 := by
     rw [← real_inner_self_eq_norm_sq, inner_unitRay]
     simp
   nlinarith [norm_nonneg (unitRay t)]
@@ -76,7 +76,7 @@ theorem exists_euclideanSector_interpolation {A B : ℝ} (hA : 0 ≤ A) (hB : 0 
     · have hA_pi : A ≤ Real.pi := by linarith
       have hB_pi : B ≤ Real.pi := by linarith
       have hsinA : 0 < Real.sin A := Real.sin_pos_of_pos_of_lt_pi hA_pos (by linarith)
-      have hsinB : 0 < Real.sin B := Real.sin_pos_of_pos_of_lt_pi hB_pos (by linarith)
+      have : 0 < Real.sin B := Real.sin_pos_of_pos_of_lt_pi hB_pos (by linarith)
       have hsinSum : 0 < Real.sin (A + B) :=
         Real.sin_pos_of_pos_of_lt_pi (add_pos hA_pos hB_pos) hsum
       let denominator : ℝ := Real.sin A + Real.sin B

@@ -41,8 +41,8 @@ theorem norm_orthogonalCoordinateSum_le (L : Submodule ℝ H) :
   apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
   intro p
   change ‖(p.1 : H) + (p.2 : H)‖ ≤ 2 * ‖p‖
-  have h1 : ‖p.1‖ ≤ ‖p‖ := le_max_left _ _
-  have h2 : ‖p.2‖ ≤ ‖p‖ := le_max_right _ _
+  have : ‖p.1‖ ≤ ‖p‖ := le_max_left _ _
+  have : ‖p.2‖ ≤ ‖p‖ := le_max_right _ _
   have ht := norm_add_le (p.1 : H) (p.2 : H)
   change ‖(p.1 : H) + (p.2 : H)‖ ≤ ‖p.1‖ + ‖p.2‖ at ht
   linarith

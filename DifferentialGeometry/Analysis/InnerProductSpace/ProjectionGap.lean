@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Positivity
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open scoped InnerProductSpace
 
 namespace Submodule
@@ -44,7 +44,7 @@ theorem norm_starProjection_sub_le_two_mul {H : Type*} [NormedAddCommGroup H]
         _ = ⟪w, z⟫_ℝ - ⟪R.starProjection w, z⟫_ℝ := by
           rw [R.inner_starProjection_left_eq_right w z]
         _ = ⟪w - R.starProjection w, z⟫_ℝ := by rw [inner_sub_left]
-    have hle : ‖w‖ ^ 2 ≤ a * ‖w‖ * ‖z‖ := by
+    have : ‖w‖ ^ 2 ≤ a * ‖w‖ * ‖z‖ := by
       rw [hinner]
       calc ⟪w - R.starProjection w, z⟫_ℝ ≤ ‖w - R.starProjection w‖ * ‖z‖ :=
             real_inner_le_norm _ _
@@ -121,7 +121,7 @@ theorem norm_starProjection_sub_le_of_one_sided_bound
     have hsquare : ‖z‖ ^ 2 ≤ (c * ‖y‖) * ‖z‖ := by
       have h := re_inner_le_norm (𝕜 := 𝕜) (z - P.starProjection z) y
       rw [hinner] at h
-      have hmul := mul_le_mul_of_nonneg_right hzbound (norm_nonneg y)
+      have := mul_le_mul_of_nonneg_right hzbound (norm_nonneg y)
       nlinarith
     have hz : ‖z‖ ≤ c * ‖y‖ := by
       by_cases hzero : ‖z‖ = 0
@@ -156,7 +156,7 @@ theorem norm_starProjection_sub_le_three_mul_of_one_sided_bound
     (hbound : ∀ u ∈ P, ‖u - Q.starProjection u‖ ≤ b * ‖u‖) :
     ‖P.starProjection - Q.starProjection‖ ≤ 3 * b := by
   have hb1 : b < 1 := by linarith
-  have hratio : b / (1 - b) ≤ 2 * b := by
+  have : b / (1 - b) ≤ 2 * b := by
     apply (div_le_iff₀ (sub_pos.mpr hb1)).mpr
     nlinarith
   exact (norm_starProjection_sub_le_of_one_sided_bound P Q hdim hb hb1 hbound).trans

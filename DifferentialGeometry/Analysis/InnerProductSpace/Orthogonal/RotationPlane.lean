@@ -71,12 +71,12 @@ theorem exists_rotation_plane [FiniteDimensional ℝ E] [Nontrivial E]
     nlinarith [real_inner_comm (A v) v]
   have hi' : inner ℝ v (A v) = c := (real_inner_comm (A v) v).trans hi
   have hn : ‖A v‖ = 1 := (A.norm_map v).trans hv
-  have hc1 : c < 1 := by
+  have : c < 1 := by
     have hs := norm_sub_sq_real (A v) v
     have hp0 : 0 < ‖A v - v‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hp)
     rw [hn, hv, hi] at hs
     nlinarith [sq_pos_of_pos hp0]
-  have hcm : -1 < c := by
+  have : -1 < c := by
     have hs := norm_add_sq_real (A v) v
     have hm0 : A v + v ≠ 0 := fun h => hm (eq_neg_of_add_eq_zero_left h)
     have hp0 : 0 < ‖A v + v‖ := norm_pos_iff.mpr hm0
@@ -95,7 +95,7 @@ theorem exists_rotation_plane [FiniteDimensional ℝ E] [Nontrivial E]
   have hw : ‖w‖ = 1 := by
     have hnorm := norm_sub_sq_real (A v) (c • v)
     rw [hn, norm_smul, hv, Real.norm_eq_abs, inner_smul_right, hi] at hnorm
-    have hnorm' : ‖A v - c • v‖ ^ 2 = s ^ 2 := by
+    have : ‖A v - c • v‖ ^ 2 = s ^ 2 := by
       nlinarith [sq_abs c]
     have hroot : ‖A v - c • v‖ = s := by
       nlinarith [norm_nonneg (A v - c • v)]

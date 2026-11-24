@@ -19,7 +19,7 @@ theorem twoByTwo_det_nonneg_of_posSemidef
   set a : ℝ := A e1 e1 with ha
   set b : ℝ := A e2 e2 with hbdef
   set c : ℝ := A e1 e2 with hcdef
-  have hb : 0 ≤ b := by
+  have : 0 ≤ b := by
     rw [hbdef]
     exact hpsd e2
   have ha_nonneg : 0 ≤ a := by

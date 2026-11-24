@@ -35,7 +35,7 @@ theorem exists_linearEquiv_image_closedBall_subset_of_disk_subset {n : ℕ}
     dsimp [f]
     simp only [add_zero, zero_mul]
     apply hKU
-    have hz' : ‖z‖ ≤ 1 := mem_closedBall_zero_iff.mp hz
+    have : ‖z‖ ≤ 1 := mem_closedBall_zero_iff.mp hz
     have hfst : ‖(L z).1‖ ≤ 1 := by
       have he := norm_sq_equivProdLast (𝕜 := ℝ) n z
       change ‖z‖ ^ 2 = ‖(L z).1‖ ^ 2 + ‖(L z).2‖ ^ 2 at he
@@ -65,7 +65,7 @@ theorem exists_linearEquiv_image_closedBall_subset_of_disk_subset {n : ℕ}
       rw [norm_sq_equivProdLast_symm]
       simp only [norm_zero, zero_pow (by decide : 2 ≠ 0), add_zero, norm_smul,
         Real.norm_eq_abs, abs_of_pos (inv_pos.mpr ha), one_pow]
-      have hlt : (r + ε)⁻¹ * ‖x‖ < 1 := by
+      have : (r + ε)⁻¹ * ‖x‖ < 1 := by
         rw [inv_mul_lt_iff₀ ha]
         linarith
       nlinarith [mul_nonneg (inv_nonneg.mpr ha.le) (norm_nonneg x)]

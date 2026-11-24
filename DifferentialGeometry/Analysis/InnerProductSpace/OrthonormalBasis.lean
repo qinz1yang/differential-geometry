@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 
@@ -28,12 +28,12 @@ theorem exists_orthonormalBasis_head_eq_normalized
     have hinv_nonneg : 0 ≤ (‖v‖)⁻¹ := inv_nonneg.mpr (norm_nonneg v)
     rw [Real.norm_of_nonneg hinv_nonneg]
     exact inv_mul_cancel₀ hvnorm
-  have he0_inner : Inner.inner ℝ e0 e0 = 1 :=
+  have : Inner.inner ℝ e0 e0 = 1 :=
     inner_self_eq_one_of_norm_eq_one he0_norm
   have horth : Orthonormal ℝ (s.domRestrict f) := by
     rw [orthonormal_iff_ite]
     intro i j
-    have hij : i = j := Subtype.ext (i.2.trans j.2.symm)
+    have : i = j := Subtype.ext (i.2.trans j.2.symm)
     subst j
     have hval : s.domRestrict f i = e0 := by
       change f i = e0

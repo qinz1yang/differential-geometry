@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped InnerProductSpace
 
@@ -26,12 +26,12 @@ theorem range_eq_of_le_of_bounded_below_of_close_of_close_to_comparison {E F H :
     by_contra hne
     have hNpos := hN v hv hne
     have hlow := hC v hv
-    have hdiff := hclose v hv
+    have := hclose v hv
     have hCB : ‖C v‖ = ‖B v - C v‖ := by rw [hBv]; simp
-    have hleε : μ * N v ≤ ε * N v := by
+    have : μ * N v ≤ ε * N v := by
       rw [hCB] at hlow
       linarith
-    have hpos : 0 < (μ - ε) * N v := mul_pos (sub_pos.mpr hε) hNpos
+    have : 0 < (μ - ε) * N v := mul_pos (sub_pos.mpr hε) hNpos
     nlinarith
   have hinj : Function.Injective (B.domRestrict V) := by
     intro x y hxy
@@ -42,11 +42,11 @@ theorem range_eq_of_le_of_bounded_below_of_close_of_close_to_comparison {E F H :
     have hzero' := hzero ((x : F) - (y : F)) hsub hBsub
     exact Subtype.ext (sub_eq_zero.mp hzero')
   let _ : FiniteDimensional ℝ B.range := Submodule.finiteDimensional_of_le hle
-  have hk : k ≤ Module.finrank ℝ B.range := by
+  have : k ≤ Module.finrank ℝ B.range := by
     rw [← hV, ← LinearMap.finrank_range_of_inj (f := (B.domRestrict V).toLinearMap)]
     · exact Submodule.finrank_mono (LinearMap.range_domRestrict_le_range B.toLinearMap V)
     · exact hinj
-  have hdimle : Module.finrank ℝ B.range ≤ Module.finrank ℝ A.range :=
+  have : Module.finrank ℝ B.range ≤ Module.finrank ℝ A.range :=
     Submodule.finrank_mono hle
   have hAle : Module.finrank ℝ A.range ≤ Module.finrank ℝ B.range := by omega
   exact Submodule.eq_of_le_of_finrank_le hle hAle

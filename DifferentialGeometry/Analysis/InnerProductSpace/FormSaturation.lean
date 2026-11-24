@@ -6,7 +6,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 
@@ -65,11 +65,11 @@ theorem abs_apply_le_of_form_saturation {V : Type*} [NormedAddCommGroup V] [Norm
         rw [hk]; ring
       rw [h4, div_mul_eq_mul_div, div_le_iff₀ hden] at h3
       have h5 : (1 + ε) ^ 2 ≤ 9 * (1 - ε) ^ 2 := by nlinarith
-      have h6 : 0 < (1 - ε) ^ 2 := by nlinarith
+      have : 0 < (1 - ε) ^ 2 := by nlinarith
       nlinarith [mul_le_mul_of_nonneg_left h5 (show 0 ≤ 4 * ε * n2 by positivity)]
   have hr : Real.sqrt (c ^ 2) ≤ Real.sqrt (36 * ε * n2) := Real.sqrt_le_sqrt hsq
   rw [Real.sqrt_sq_eq_abs] at hr
-  have he : Real.sqrt (36 * ε * n2) = 6 * Real.sqrt ε * Real.sqrt n2 := by
+  have : Real.sqrt (36 * ε * n2) = 6 * Real.sqrt ε * Real.sqrt n2 := by
     rw [Real.sqrt_mul (by positivity), Real.sqrt_mul (by norm_num)]
     rw [show (36 : ℝ) = 6 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   linarith
@@ -93,22 +93,22 @@ theorem abs_sub_le_of_form_saturation {V : Type*} [NormedAddCommGroup V] [Normed
   have hz : z = t • w + u := by rw [hu]; abel
   have hfu := abs_apply_le_of_form_saturation B hsymm hpos f hε hε1 hf w hw hfw u hwu
   have hhu := abs_apply_le_of_form_saturation B hsymm hpos h hε hε1 hh w hw hhw u hwu
-  have hfw1 : f w ≤ 1 + ε := by
+  have : f w ≤ 1 + ε := by
     have := hf w; rw [hw, Real.sqrt_one, mul_one] at this; linarith [le_abs_self (f w)]
-  have hhw1 : h w ≤ 1 + ε := by
+  have : h w ≤ 1 + ε := by
     have := hh w; rw [hw, Real.sqrt_one, mul_one] at this; linarith [le_abs_self (h w)]
-  have hdiff : |f w - h w| ≤ 2 * ε := abs_le.mpr ⟨by linarith, by linarith⟩
+  have : |f w - h w| ≤ 2 * ε := abs_le.mpr ⟨by linarith, by linarith⟩
   have hsplit : f z - h z = t * (f w - h w) + (f u - h u) := by
     conv_lhs => rw [hz]
     simp only [map_add, map_smul, smul_eq_mul]
     ring
-  have hBz : 0 ≤ B z z := hpos z
+  have : 0 ≤ B z z := hpos z
   have ht2 : t ^ 2 ≤ B z z := by have := hpos u; linarith
-  have hta : |t| ≤ Real.sqrt (B z z) := by
+  have : |t| ≤ Real.sqrt (B z z) := by
     rw [← Real.sqrt_sq_eq_abs]; exact Real.sqrt_le_sqrt ht2
-  have hua : Real.sqrt (B u u) ≤ Real.sqrt (B z z) :=
+  have : Real.sqrt (B u u) ≤ Real.sqrt (B z z) :=
     Real.sqrt_le_sqrt (by rw [huu]; nlinarith [sq_nonneg t])
-  have hsε := Real.sqrt_nonneg ε
+  have := Real.sqrt_nonneg ε
   rw [hsplit]
   calc |t * (f w - h w) + (f u - h u)| ≤ |t| * |f w - h w| + (|f u| + |h u|) := by
         refine (abs_add_le _ _).trans ?_

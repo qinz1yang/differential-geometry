@@ -17,7 +17,7 @@ theorem finSuccProdIsometry_snd (k : ℕ) (v : EuclideanSpace ℝ (Fin (k + 1)))
   ext i
   simp only [LinearIsometryEquiv.apply_symm_apply, PiLp.toLp_apply,
     OrthonormalBasis.singleton_repr]
-  have hi : i = 0 := Subsingleton.elim _ _
+  have : i = 0 := Subsingleton.elim _ _
   subst i
   rfl
 
