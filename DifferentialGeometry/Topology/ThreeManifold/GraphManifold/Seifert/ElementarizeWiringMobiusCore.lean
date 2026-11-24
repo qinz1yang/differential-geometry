@@ -111,12 +111,6 @@ theorem isInteriorPoint_ιM (m : Q.MobiusPieceIndex) (x : (Q.mob m).surface.Carr
     (SurfaceModel.model B.kind).IsInteriorPoint (Q.ιM m x) :=
   D.isInteriorPoint_of_pos (D.level_zero_pos.trans_le (Q.level_le_ιM m x))
 
-theorem injective_ιP (j : Q.PlanarPieceIndex) : Injective (Q.ιP j) :=
-  Subtype.val_injective.comp (Q.emb j).isEmbedding.injective
-
-theorem injective_ιM (m : Q.MobiusPieceIndex) : Injective (Q.ιM m) :=
-  Subtype.val_injective.comp (Q.embM m).isEmbedding.injective
-
 theorem isSmoothEmbedding_ιP (j : Q.PlanarPieceIndex) :
     Manifold.IsSmoothEmbedding (SurfaceModel.model (Q.base j).surface.kind)
       (SurfaceModel.model B.kind) ∞ (Q.ιP j) :=
@@ -309,7 +303,7 @@ theorem bottom_unique {w w' : P.pieces.Side} (h : P.IsBottom w) (h' : P.IsBottom
   rcases w with ⟨j, l⟩ | m <;> rcases w' with ⟨j', l'⟩ | m'
   · by_cases hjj : j = j'
     · subst hjj
-      have he' := P.pieces.injective_ιP j he
+      have he' := (show Injective (P.pieces.ιP j) from Subtype.val_injective.comp (P.pieces.emb j).isEmbedding.injective) he
       by_contra hne
       have hll : l ≠ l' := fun e => hne (by rw [e])
       exact ((P.pieces.base j).disjoint hll).le_bot

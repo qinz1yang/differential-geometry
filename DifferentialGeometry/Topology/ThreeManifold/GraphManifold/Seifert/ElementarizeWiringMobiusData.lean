@@ -112,7 +112,7 @@ theorem range_sideTorus_planar {j : P.pieces.PlanarPieceIndex} (l : Fin (P.piece
     range (sideTorus (P.pieces.base j) l Φ) = F.projection ⁻¹' P.zeroSec (.inl ⟨j, l⟩) := by
   obtain ⟨cB, -, b, σ, -, hcol, -, -⟩ := MobiusCore.exists_sideData F P (.inl ⟨j, l⟩)
   rw [P.zeroSec_eq_bicollar hcol]
-  refine range_sideTorus_eq F (P.pieces.base j) (P.pieces.injective_ιP j) hπ hrange l
+  refine range_sideTorus_eq F (P.pieces.base j) (show Injective (P.pieces.ιP j) from Subtype.val_injective.comp (P.pieces.emb j).isEmbedding.injective) hπ hrange l
     (σ := σ) fun t => ?_
   have h := hcol t 0 le_rfl one_pos
   rw [CorePieces.sidePt_inl] at h
