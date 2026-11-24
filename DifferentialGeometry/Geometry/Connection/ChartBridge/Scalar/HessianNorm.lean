@@ -123,56 +123,6 @@ private theorem hessSec_chart_comp
       simp only [chartBasisFamily_apply, chartBasisVecFiber_self]]
   exact chartHessianMatrixIdentity_holds (I := I) g hf x i j
 
-omit [NeZero (Module.finrank Real E)] in
-omit [SigmaCompactSpace M] in
-private theorem hessSec_norm_coord
-    (g : SmoothRiemannianMetric I M)
-    {f : M -> Real} (hf : ContMDiff I 𝓘(Real, Real) ∞ f)
-    (x : M) (hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet) :
-    normSq0S (I := I) g x 2 (leviHessSec (I := I) g f hf x) =
-      ∑ i : Fin (Module.finrank Real E),
-      ∑ j : Fin (Module.finrank Real E),
-      ∑ k : Fin (Module.finrank Real E),
-      ∑ l : Fin (Module.finrank Real E),
-        chartInvGramMatrix (I := I) g x x i k *
-          chartInvGramMatrix (I := I) g x x j l *
-            leviHessSec (I := I) g f hf x
-              (fun a : Fin 2 => if a = 0 then
-                chartBasisFamily (I := I) x hx i else
-                  chartBasisFamily (I := I) x hx j) *
-            leviHessSec (I := I) g f hf x
-              (fun a : Fin 2 => if a = 0 then
-                chartBasisFamily (I := I) x hx k else
-                  chartBasisFamily (I := I) x hx l) := by
-  have hinv : MetricInverseInBasis (I := I) g x
-      (chartBasisFamily (I := I) x hx)
-      (fun i j => chartInvGramMatrix (I := I) g x x i j) := by
-    intro i j
-    refine ⟨?_, ?_⟩
-    · have hmul := chartInvGramMatrix_mul_chartGramMatrix (I := I) g x hx
-      have hentry :
-          (chartInvGramMatrix (I := I) g x x *
-            chartGramMatrix (I := I) g x x) i j =
-              (1 : Matrix _ _ Real) i j := by
-        rw [hmul]
-      rw [Matrix.mul_apply, Matrix.one_apply] at hentry
-      rw [← hentry]
-      exact Finset.sum_congr rfl fun k _ => by
-        rw [chartGramMatrix_apply, chartBasisFamily_apply, chartBasisFamily_apply]
-    · have hmul := chartGramMatrix_mul_chartInvGramMatrix (I := I) g x hx
-      have hentry :
-          (chartGramMatrix (I := I) g x x *
-            chartInvGramMatrix (I := I) g x x) i j =
-              (1 : Matrix _ _ Real) i j := by
-        rw [hmul]
-      rw [Matrix.mul_apply, Matrix.one_apply] at hentry
-      rw [← hentry]
-      exact Finset.sum_congr rfl fun k _ => by
-        rw [chartGramMatrix_apply, chartBasisFamily_apply, chartBasisFamily_apply]
-  exact normSq0S_two_eq_coord (I := I) g x
-    (chartBasisFamily (I := I) x hx)
-    (fun i j => chartInvGramMatrix (I := I) g x x i j)
-    hinv (leviHessSec (I := I) g f hf x)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 theorem chartHessFrobeniusSq_eq_frobeniusSqFun_hessFun_of_orthonormal
@@ -281,7 +231,53 @@ theorem hessSec_normSq [I.Boundaryless]
   classical
   let hx : x ∈ (trivializationAt E (TangentSpace I) x).baseSet :=
     mem_baseSet_trivializationAt E (TangentSpace I) x
-  rw [hessSec_norm_coord (I := I) g hf x hx]
+  have hnorm :
+      normSq0S (I := I) g x 2 (leviHessSec (I := I) g f hf x) =
+        ∑ i : Fin (Module.finrank Real E),
+        ∑ j : Fin (Module.finrank Real E),
+        ∑ k : Fin (Module.finrank Real E),
+        ∑ l : Fin (Module.finrank Real E),
+          chartInvGramMatrix (I := I) g x x i k *
+            chartInvGramMatrix (I := I) g x x j l *
+              leviHessSec (I := I) g f hf x
+                (fun a : Fin 2 => if a = 0 then
+                  chartBasisFamily (I := I) x hx i else
+                    chartBasisFamily (I := I) x hx j) *
+              leviHessSec (I := I) g f hf x
+                (fun a : Fin 2 => if a = 0 then
+                  chartBasisFamily (I := I) x hx k else
+                    chartBasisFamily (I := I) x hx l)
+      := by
+        have hinv : MetricInverseInBasis (I := I) g x
+            (chartBasisFamily (I := I) x hx)
+            (fun i j => chartInvGramMatrix (I := I) g x x i j) := by
+          intro i j
+          refine ⟨?_, ?_⟩
+          · have hmul := chartInvGramMatrix_mul_chartGramMatrix (I := I) g x hx
+            have hentry :
+                (chartInvGramMatrix (I := I) g x x *
+                  chartGramMatrix (I := I) g x x) i j =
+                    (1 : Matrix _ _ Real) i j := by
+              rw [hmul]
+            rw [Matrix.mul_apply, Matrix.one_apply] at hentry
+            rw [← hentry]
+            exact Finset.sum_congr rfl fun k _ => by
+              rw [chartGramMatrix_apply, chartBasisFamily_apply, chartBasisFamily_apply]
+          · have hmul := chartGramMatrix_mul_chartInvGramMatrix (I := I) g x hx
+            have hentry :
+                (chartGramMatrix (I := I) g x x *
+                  chartInvGramMatrix (I := I) g x x) i j =
+                    (1 : Matrix _ _ Real) i j := by
+              rw [hmul]
+            rw [Matrix.mul_apply, Matrix.one_apply] at hentry
+            rw [← hentry]
+            exact Finset.sum_congr rfl fun k _ => by
+              rw [chartGramMatrix_apply, chartBasisFamily_apply, chartBasisFamily_apply]
+        exact normSq0S_two_eq_coord (I := I) g x
+          (chartBasisFamily (I := I) x hx)
+          (fun i j => chartInvGramMatrix (I := I) g x x i j)
+          hinv (leviHessSec (I := I) g f hf x)
+  rw [hnorm]
   rw [chartHessFrobeniusSq_def]
   apply Finset.sum_congr rfl
   intro i _
