@@ -35,18 +35,6 @@ noncomputable section
 private local instance (m : ℕ) : MeasurableSpace (MorseModel m) := borel (MorseModel m)
 private local instance (m : ℕ) : BorelSpace (MorseModel m) := ⟨rfl⟩
 
-private theorem modelHaar_frontier_morseHalfSpace_eq_zero (m : ℕ) :
-    modelHaar (E := MorseModel (m + 1)) (frontier (range (morseModelWithCornersHalfSpace m))) = 0 := by
-  rw [frontier_morseHalfSpace_range]
-  let L : MorseModel (m + 1) →ₗ[ℝ] ℝ := LinearMap.proj (Fin.last m)
-  change modelHaar (E := MorseModel (m + 1)) (LinearMap.ker L : Set (MorseModel (m + 1))) = 0
-  apply Measure.addHaar_submodule
-  intro htop
-  have h : (fun _ : Fin (m + 1) => (1 : ℝ)) ∈ LinearMap.ker L := by
-    rw [htop]
-    trivial
-  exact one_ne_zero h
-
 variable {m : ℕ} {H : Type} [TopologicalSpace H] {M : Type} [TopologicalSpace M]
   [ChartedSpace H M] (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
   [I.Boundaryless] [IsManifold I ∞ M]
@@ -124,9 +112,21 @@ theorem riemannianVolumeMeasure_levelSet_eq_zero [T2Space M] [SigmaCompactSpace 
   let := manifoldSublevelIsManifold I f a hf hreg
   let : SigmaCompactSpace (SublevelSpace f a) :=
     (isClosed_le hf.continuous continuous_const).sigmaCompactSpace
+  have hfront : modelHaar (E := MorseModel (m + 1))
+      (frontier (range (morseModelWithCornersHalfSpace m))) = 0 := by
+    rw [frontier_morseHalfSpace_range]
+    let L : MorseModel (m + 1) →ₗ[ℝ] ℝ := LinearMap.proj (Fin.last m)
+    change modelHaar (E := MorseModel (m + 1))
+      (LinearMap.ker L : Set (MorseModel (m + 1))) = 0
+    apply Measure.addHaar_submodule
+    intro htop
+    have h : (fun _ : Fin (m + 1) => (1 : ℝ)) ∈ LinearMap.ker L := by
+      rw [htop]
+      trivial
+    exact one_ne_zero h
   have hvol := riemannianVolumeMeasure_image_boundary_eq_zero_of_modelHaar_frontier_eq_zero g
     ((contMDiff_manifoldSublevelInclusion I f a hf hreg).mdifferentiable (by simp))
-    (modelHaar_frontier_morseHalfSpace_eq_zero m)
+    hfront
   have he : (Subtype.val : SublevelSpace f a → M) ''
       (morseModelWithCornersHalfSpace m).boundary (SublevelSpace f a) = {x | f x = a} := by
     ext x
