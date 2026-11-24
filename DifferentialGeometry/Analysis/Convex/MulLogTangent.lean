@@ -45,12 +45,6 @@ theorem mul_log_add_mul_le_tangent (b a y : ℝ) (hy : 0 ≤ y) :
       rwa [hleft] at hmul
     simpa [mul_comm] using hmul'
 
-theorem mul_log_add_mul_eq_tangent (b a : ℝ) :
-    a * Real.exp (a - b - 1) - Real.exp (a - b - 1) =
-      Real.exp (a - b - 1) * (Real.log (Real.exp (a - b - 1)) + b) := by
-  rw [Real.log_exp]
-  ring
-
 theorem strictMonoOn_mul_log_add_mul (b : ℝ) :
     StrictMonoOn (fun x : ℝ => x * (Real.log x + b))
       (Set.Ici (Real.exp (-b - 1))) := by

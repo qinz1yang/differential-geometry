@@ -1025,9 +1025,8 @@ theorem hamiltonIveyTangentLine_eq_barrier_at_tangent_point
   rw [htan, hbar]
   have hgen : a * Real.exp (a + 2) - Real.exp (a + 2) =
       Real.exp (a + 2) * (Real.log (Real.exp (a + 2)) - 3) := by
-    have h := mul_log_add_mul_eq_tangent (-3) a
-    have harg : a + 3 - 1 = a + 2 := by ring
-    simpa [harg, sub_eq_add_neg] using h
+    rw [Real.log_exp]
+    ring
   rw [hgen]
 
 theorem hamiltonIveyBarrier_eq_tangentLine_of_slope
