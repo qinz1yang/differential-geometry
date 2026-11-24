@@ -11071,7 +11071,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointP
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointPrefixRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseJointPrefixSeedVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoarseLateHamiltonIveyExclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BindingThresholdsApplications
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseAugmented
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseRankTwo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryCollapseRankTwoIndex
