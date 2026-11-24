@@ -37,13 +37,6 @@ theorem sgn_mul_sgn (s : ℝ) : sgn s * sgn s = 1 := by
   unfold sgn
   split_ifs <;> norm_num
 
-theorem mul_eq_abs_of_pos {σ a : ℝ} (hσ : |σ| = 1) (h : 0 < σ * a) : σ * a = |a| := by
-  rw [← abs_of_pos h, abs_mul, hσ, one_mul]
-
-theorem mul_abs_eq_of_pos {σ a : ℝ} (hσ : |σ| = 1) (h : 0 < σ * a) : σ * |a| = a := by
-  rw [← mul_eq_abs_of_pos hσ h, ← mul_assoc]
-  rcases abs_eq (zero_le_one' ℝ) |>.mp hσ with h1 | h1 <;> rw [h1] <;> ring
-
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
   [IsManifold (𝓡∂ 1) ∞ M] [CompactSpace M]
 
@@ -183,7 +176,10 @@ def sheetChart [T2Space M] (e : OpenPartialHomeomorph M (EuclideanHalfSpace 1))
       rw [halfPt_chartCoord, e.left_inv hq.1]
     · change sgn s₀ * bdryFn (e.symm (halfPt (chartCoord e q.1.1))) = q.1.2
       rw [halfPt_chartCoord, e.left_inv hq.1, ← double_snd_abs]
-      exact mul_abs_eq_of_pos (abs_sgn s₀) hq.2
+      have habs : sgn s₀ * q.1.2 = |q.1.2| := by
+        rw [← abs_of_pos hq.2, abs_mul, abs_sgn, one_mul]
+      rw [← habs, ← mul_assoc]
+      rcases abs_eq (zero_le_one' ℝ) |>.mp (abs_sgn s₀) with h1 | h1 <;> rw [h1] <;> ring
   right_inv' := fun t ht => chartCoord_symm_halfPt e ht.1.le ht.2
   open_source := (e.open_source.preimage (continuous_fst.comp continuous_subtype_val)).inter
     (isOpen_lt continuous_const
