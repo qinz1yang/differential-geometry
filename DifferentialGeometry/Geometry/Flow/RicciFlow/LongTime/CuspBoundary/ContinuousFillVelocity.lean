@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.ContinuousFillLength
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Velocity
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Transported
 
 @[expose] public section
 

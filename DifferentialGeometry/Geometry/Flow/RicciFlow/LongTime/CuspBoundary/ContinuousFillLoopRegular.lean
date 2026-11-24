@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.LoopRegular
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Transported
 public import DifferentialGeometry.Geometry.Geodesic.ClosedLoop
 
 @[expose] public section

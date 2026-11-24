@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Length
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspBoundary.Transported
 public import DifferentialGeometry.Geometry.Metric.CurveLength
 
 @[expose] public section
