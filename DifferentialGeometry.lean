@@ -883,7 +883,6 @@ public import DifferentialGeometry.Analysis.Calculus.WeightedAffineCutoff
 public import DifferentialGeometry.Analysis.Calculus.WeightedBlendBounds
 public import DifferentialGeometry.Analysis.Calculus.WeightedDerivativeBound
 public import DifferentialGeometry.Analysis.Calculus.WeightedGrowth
-public import DifferentialGeometry.Analysis.Calculus.WeightedInequalities
 public import DifferentialGeometry.Analysis.Calculus.WhitneyExtension
 public import DifferentialGeometry.Analysis.Calculus.Young
 public import DifferentialGeometry.Analysis.Calculus.ZeroSet
