@@ -119,7 +119,7 @@ theorem IsWeakEvolutionSolution.exists_timeH1_integral_chart
     exact integral_mul_smooth_test_eq_integral_chart
       (G.metric t) α (H1ComplDirichletToLp q (u t)) v hv hc
 
-local instance WeakEquationChart.instMeasurableSpaceEuclideanSpaceRealFinFinrank_differentialGeometry : MeasurableSpace EuStd :=
+local instance WeakEquationChart.euclideanMeasurableSpace : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 theorem IsWeakEvolutionSolution.exists_timeH1_integral_euclidean
