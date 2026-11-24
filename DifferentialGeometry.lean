@@ -3964,7 +3964,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakPartialWkpTwo
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeightedDivergence
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WitnessCongruence
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroBoundaryGraph
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroExtension
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Ball
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.ZeroTrace.Composition
 public import DifferentialGeometry.Analysis.Sobolev.FiniteSumAggregation
