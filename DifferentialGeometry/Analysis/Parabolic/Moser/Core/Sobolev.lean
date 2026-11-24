@@ -433,8 +433,8 @@ theorem localized_parabolic_sobolev_time_le
           (smoothScalarSlice (I := I) g u hu t))
         (localizedDirichletEnergy_nonneg (I := I) (M := M) cutoff
           (smoothScalarSlice (I := I) g u hu t)))
-      (cutoffGradientError_nonneg (I := I) (M := M) cutoff
-        (smoothScalarSlice (I := I) g u hu t))
+      (integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
+        (metric_inner_self_nonneg (I := I) (M := M) g x _)))
   have hpoint : ∀ t ∈ Icc a b,
       lhs t ≤ C * mass t ^ (2 / (Module.finrank ℝ E : ℝ)) * energy t := by
     intro t _
@@ -626,8 +626,8 @@ theorem localized_parabolic_sobolev_of_mass_and_dirichlet_bound_le
       _ = (b - a) * A := by simp
   have herror_nonneg : 0 ≤ ∫ t in a..b, error t :=
     intervalIntegral.integral_nonneg hab (fun t _ => by
-      exact cutoffGradientError_nonneg (I := I) (M := M) cutoff
-        (smoothScalarSlice (I := I) g u hu t))
+      exact integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
+        (metric_inner_self_nonneg (I := I) (M := M) g x _)))
   have hAleB : A ≤ B := by
     dsimp only [B]
     nlinarith
@@ -739,8 +739,8 @@ theorem localized_parabolic_sobolev_of_nested_cutoffs_le
         cutoffGradientError (I := I) (M := M) cutoff
           (smoothScalarSlice (I := I) g u hu t) :=
     intervalIntegral.integral_nonneg hab (fun t _ =>
-      cutoffGradientError_nonneg (I := I) (M := M) cutoff
-        (smoothScalarSlice (I := I) g u hu t))
+      integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
+        (metric_inner_self_nonneg (I := I) (M := M) g x _)))
   have hduration : 0 ≤ b - a + 1 := by linarith
   have hleft_nonneg :
       0 ≤ (b - a + 1) * A +

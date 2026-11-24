@@ -131,8 +131,8 @@ theorem positive_rpow_reverse_holder_step
       ht.1 ht.2 ht₁b hC hD hK hmass_cont herror_cont houter_cont
       (fun s _ => localizedL2Mass_nonneg (I := I) (M := M) cutoff
         (smoothScalarSlice (I := I) g w huHalf s))
-      (fun s _ => cutoffGradientError_nonneg (I := I) (M := M) cutoff
-        (smoothScalarSlice (I := I) g w huHalf s))
+      (fun s _ => integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
+        (metric_inner_self_nonneg (I := I) (M := M) g x _)))
       (fun s _ => localizedL2Mass_nonneg (I := I) (M := M) outer
         (smoothScalarSlice (I := I) g w huHalf s))
       hmass_le herror_le

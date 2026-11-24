@@ -101,13 +101,6 @@ theorem localizedDirichletEnergy_nonneg {g : SmoothRiemannianMetric I M}
   exact integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
     (metric_inner_self_nonneg (I := I) (M := M) g x _))
 
-omit [I.Boundaryless] [CompactSpace M] in
-theorem cutoffGradientError_nonneg {g : SmoothRiemannianMetric I M}
-    (cutoff u : SmoothScalar g) :
-    0 ≤ cutoffGradientError (I := I) (M := M) cutoff u := by
-  exact integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
-    (metric_inner_self_nonneg (I := I) (M := M) g x _))
-
 omit [I.Boundaryless] in
 theorem localizedL2Mass_le_of_sq_le
     {g : SmoothRiemannianMetric I M}
@@ -432,8 +425,8 @@ theorem timeCutoff_caccioppoli_rhs_le
     exact localizedL2Mass_nonneg (I := I) (M := M) cutoff
       (smoothScalarSlice (I := I) g u hu s)
   · intro s _
-    exact cutoffGradientError_nonneg (I := I) (M := M) cutoff
-      (smoothScalarSlice (I := I) g u hu s)
+    exact integral_nonneg (fun x => mul_nonneg (sq_nonneg _)
+      (metric_inner_self_nonneg (I := I) (M := M) g x _))
   · intro s _
     exact localizedL2Mass_nonneg (I := I) (M := M) outer
       (smoothScalarSlice (I := I) g u hu s)
