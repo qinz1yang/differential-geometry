@@ -1034,21 +1034,6 @@ end SharpAtomBounds
 
 section SharpMainBound
 
-private lemma eLpNorm_add_sub_add_add_le_five
-    {α : Type*} [MeasurableSpace α] (f g h k l : α → ℝ) (μ : Measure α) :
-    eLpNorm (fun y => f y + g y - h y + k y + l y) 2 μ
-      ≤ eLpNorm f 2 μ + eLpNorm g 2 μ + eLpNorm h 2 μ +
-        eLpNorm k 2 μ + eLpNorm l 2 μ := by
-  have h_pi : (fun y => f y + g y - h y + k y + l y) = f + g - h + k + l := by
-    rfl
-  rw [h_pi]
-  refine le_trans (eLpNorm_add_le one_le_two) ?_
-  refine add_le_add ?_ (le_refl _)
-  refine le_trans (eLpNorm_add_le one_le_two) ?_
-  refine add_le_add ?_ (le_refl _)
-  refine le_trans (eLpNorm_sub_le one_le_two) ?_
-  refine add_le_add ?_ (le_refl _)
-  exact eLpNorm_add_le one_le_two
 
 private lemma add_five_le_ofReal_mul
     {a b c d e : ℝ≥0∞} {α β γ δ ε : ℝ} {R : ℝ≥0∞}
@@ -1259,7 +1244,21 @@ theorem eigenvectorChartRHSDiffNumerator_eLpNorm_le_eigenIndexUniform
     exact ofReal_const_pow_eigen_inv_le (I := I) (M := M) g r s i
       hCE_prod_nn heE
   rw [h_num_eq]
-  have h_tri := eLpNorm_add_sub_add_add_le_five layerA layerB layerC layerD layerE μ
+  have h_tri :
+      eLpNorm (fun y => layerA y + layerB y - layerC y + layerD y + layerE y) 2 μ
+        ≤ eLpNorm layerA 2 μ + eLpNorm layerB 2 μ + eLpNorm layerC 2 μ +
+          eLpNorm layerD 2 μ + eLpNorm layerE 2 μ := by
+    have h_pi : (fun y => layerA y + layerB y - layerC y + layerD y + layerE y) =
+        layerA + layerB - layerC + layerD + layerE := by
+      rfl
+    rw [h_pi]
+    refine le_trans (eLpNorm_add_le one_le_two) ?_
+    refine add_le_add ?_ (le_refl _)
+    refine le_trans (eLpNorm_add_le one_le_two) ?_
+    refine add_le_add ?_ (le_refl _)
+    refine le_trans (eLpNorm_sub_le one_le_two) ?_
+    refine add_le_add ?_ (le_refl _)
+    exact eLpNorm_add_le one_le_two
   refine le_trans h_tri ?_
   have hμi_nn : 0 ≤ (i.fst.val)⁻¹ ^ e := by
     have h1 : 1 ≤ (i.fst.val)⁻¹ :=
