@@ -94,52 +94,10 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] [SigmaCompac
     (S.timeRestrict D').base.metric t = S.base.metric t := rfl
 
 omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
-@[simp] theorem cast_family_metric
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    (S.timeRestrict D').family.metric t = S.family.metric t := rfl
-
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 @[simp] theorem cast_family_connection
     {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) :
     (S.timeRestrict D').family.connection t = S.family.connection t := rfl
-
-omit [SigmaCompactSpace M] in
-@[simp] theorem cast_rm04
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
-    (S.timeRestrict D').base.rm04 t x = S.base.rm04 t x := rfl
-
-omit [SigmaCompactSpace M] in
-@[simp] theorem cast_ricci
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) :
-    (S.timeRestrict D').ricci t = S.ricci t := rfl
-
-omit [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem cast_ricciAt
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
-    (S.timeRestrict D').ricciAt t x = S.ricciAt t x := rfl
-
-omit [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem cast_scalar
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
-    (S.timeRestrict D').scalar t x = S.scalar t x := rfl
-
-omit [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
-@[simp] theorem cast_flowG
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) :
-    flowG (I := I) (S.timeRestrict D') = flowG (I := I) S := rfl
-
-omit [SigmaCompactSpace M] in
-@[simp] theorem cast_ricciNorm
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M) :
-    ricciNorm (I := I) (S.timeRestrict D') t x = ricciNorm (I := I) S t x := rfl
 
 end SolutionOn
 
