@@ -200,28 +200,4 @@ theorem SmoothDisk.boundaryFluxDensity_sub_boundaryCurvatureDensity_le
     rw [hsp]
     simp
 
-theorem SmoothDisk.boundaryFlux_sub_integral_boundaryCurvatureDensity_le_areaError
-    (u : SmoothDisk (I := 𝓘(ℝ, E)) (Q := Q)) (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
-    (gamma : RegularLoop 𝓘(ℝ, E) Q) (sigma : SmoothWeaklyMonotoneCircleMap)
-    (htrace : ∀ theta, u.map (diskBoundary theta) = gamma.toContinuousLoop (sigma.map theta))
-    {U : ℂ → Q} (hU : SmoothDiskExtension (E := E) u.map U)
-    (hconf : ∀ x ∈ Icc (0 : ℝ) 1, DiskMapConformalAt g U (circleMap 0 1 (2 * Real.pi * x)))
-    (V : ∀ z : Disk, TangentSpace 𝓘(ℝ, E) (u.map z))
-    (hintFlux : IntervalIntegrable (u.boundaryFluxDensity g V) volume (0 : ℝ) 1)
-    (hintCurv : IntervalIntegrable (u.boundaryCurvatureDensity g gamma sigma htrace)
-      volume (0 : ℝ) 1)
-    (hintError : IntervalIntegrable (fun x => Real.sqrt
-      (g.inner (u.map (diskBoundary (x : Surgery.Topology.Circle)))
-        (u.boundaryNormalVelocityError g gamma sigma htrace V x)
-        (u.boundaryNormalVelocityError g gamma sigma htrace V x)) * u.boundarySpeed g x)
-      volume (0 : ℝ) 1) :
-    u.boundaryFlux g V -
-      ∫ x in (0 : ℝ)..1, u.boundaryCurvatureDensity g gamma sigma htrace x ≤
-      u.boundaryAreaError g gamma sigma htrace V := by
-  rw [SmoothDisk.boundaryFlux, SmoothDisk.boundaryAreaError,
-    ← intervalIntegral.integral_sub hintFlux hintCurv]
-  exact intervalIntegral.integral_mono_on (by norm_num) (hintFlux.sub hintCurv) hintError
-    (fun x hx => SmoothDisk.boundaryFluxDensity_sub_boundaryCurvatureDensity_le
-      u g gamma sigma htrace hU V x (hconf x hx))
-
 end DifferentialGeometry.RicciFlow.Extinction.Width
