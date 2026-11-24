@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.Interior
-public import DifferentialGeometry.Analysis.Calculus.StarShaped
+public import DifferentialGeometry.Analysis.Calculus.RadialProjection
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.Curvature
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.RiemannianDistance
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Inverse
-public import DifferentialGeometry.Analysis.Calculus.Radial
+public import DifferentialGeometry.Analysis.Calculus.RadialProjection
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs

@@ -695,7 +695,6 @@ public import DifferentialGeometry.Analysis.Calculus.Quasiconformal.NullSets
 public import DifferentialGeometry.Analysis.Calculus.RSupplyNumeric
 public import DifferentialGeometry.Analysis.Calculus.Rademacher
 public import DifferentialGeometry.Analysis.Calculus.Rademacher.Manifold
-public import DifferentialGeometry.Analysis.Calculus.Radial
 public import DifferentialGeometry.Analysis.Calculus.RadialMapDerivative
 public import DifferentialGeometry.Analysis.Calculus.RadialProfile
 public import DifferentialGeometry.Analysis.Calculus.RadialProfileCylinder
@@ -705,7 +704,6 @@ public import DifferentialGeometry.Analysis.Calculus.RadialReparametrization.Smo
 public import DifferentialGeometry.Analysis.Calculus.RadialScale
 public import DifferentialGeometry.Analysis.Calculus.RadialSmooth
 public import DifferentialGeometry.Analysis.Calculus.RadialStretch
-public import DifferentialGeometry.Analysis.Calculus.RadialVectorField
 public import DifferentialGeometry.Analysis.Calculus.RatioMonotonicity
 public import DifferentialGeometry.Analysis.Calculus.Real.CosineInterpolation
 public import DifferentialGeometry.Analysis.Calculus.Real.Elementary
@@ -801,7 +799,6 @@ public import DifferentialGeometry.Analysis.Calculus.SqrtGramDerivative
 public import DifferentialGeometry.Analysis.Calculus.SqrtInequalities
 public import DifferentialGeometry.Analysis.Calculus.SqrtLipschitz
 public import DifferentialGeometry.Analysis.Calculus.SqrtPerturbation
-public import DifferentialGeometry.Analysis.Calculus.StarShaped
 public import DifferentialGeometry.Analysis.Calculus.StepApproximation
 public import DifferentialGeometry.Analysis.Calculus.Stepanov
 public import DifferentialGeometry.Analysis.Calculus.Subsequence
