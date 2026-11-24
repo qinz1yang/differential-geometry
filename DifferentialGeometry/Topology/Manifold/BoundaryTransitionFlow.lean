@@ -12,26 +12,6 @@ namespace Diffeomorph
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-private theorem contMDiff_tangentSection_self_of_contDiff {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {v : E → E} (hv : ContDiff ℝ ∞ v) :
-    ContMDiff 𝓘(ℝ, E) (𝓘(ℝ, E)).tangent ∞
-      (fun x : E => (⟨x, v x⟩ : TangentBundle 𝓘(ℝ, E) E)) := by
-  intro x
-  rw [Bundle.contMDiffAt_totalSpace]
-  refine ⟨contMDiffAt_id, ?_⟩
-  refine hv.contMDiff.contMDiffAt.congr_of_eventuallyEq ?_
-  filter_upwards with y
-  rw [trivializationAt_model_space_apply]
-
-private theorem image_eq_self_of_mem_iff {α : Type*} {f : α ≃ α} {S : Set α}
-    (h : ∀ x, f x ∈ S ↔ x ∈ S) : f '' S = S := by
-  apply Set.Subset.antisymm
-  · rintro y ⟨x, hx, rfl⟩
-    exact (h x).mpr hx
-  · intro y hy
-    refine ⟨f.symm y, ?_, f.apply_symm_apply y⟩
-    exact (h (f.symm y)).mp (by simpa using hy)
-
 private noncomputable def halfSpaceIdentityPD :
     PartialDiffeomorph 𝓘(ℝ, ℝ × G) 𝓘(ℝ, ℝ × G) (ℝ × G) (ℝ × G) ∞ where
   toFun := id
@@ -112,14 +92,30 @@ theorem compactSupportFlow_halfSpace_image_eq
   have hmem := compactSupportFlow_halfSpace_mem_iff X hX hsupp htangent
   dsimp only at hmem
   have hpt := hmem t
+  have himage : ∀ {f g : ℝ × G → ℝ × G}, Function.LeftInverse f g →
+      ∀ {S : Set (ℝ × G)}, (∀ x, f x ∈ S ↔ x ∈ S) → f '' S = S := by
+    intro f g hgf S h
+    refine Set.Subset.antisymm ?_ ?_
+    · rintro y ⟨x, hx, rfl⟩
+      exact (h x).mpr hx
+    · intro y hy
+      exact ⟨g y, (h (g y)).mp (by rw [hgf]; exact hy), hgf y⟩
   have hD : Φ t '' {z : ℝ × G | 0 ≤ z.1} = {z : ℝ × G | 0 ≤ z.1} :=
-    image_eq_self_of_mem_iff (f := (Φ t).toEquiv) (fun x => (hpt x).2.1)
+    himage (f := fun x => Φ t x) (g := fun x => (Φ t).symm x)
+      (fun y => (Φ t).apply_symm_apply y) (S := {z : ℝ × G | 0 ≤ z.1})
+      (fun x => (hpt x).2.1)
   have hF : Φ t '' {z : ℝ × G | z.1 = 0} = {z : ℝ × G | z.1 = 0} :=
-    image_eq_self_of_mem_iff (f := (Φ t).toEquiv) (fun x => (hpt x).1)
+    himage (f := fun x => Φ t x) (g := fun x => (Φ t).symm x)
+      (fun y => (Φ t).apply_symm_apply y) (S := {z : ℝ × G | z.1 = 0})
+      (fun x => (hpt x).1)
   have hD' : (Φ t).symm '' {z : ℝ × G | 0 ≤ z.1} = {z : ℝ × G | 0 ≤ z.1} :=
-    image_eq_self_of_mem_iff (f := (Φ t).symm.toEquiv) (fun x => (hpt x).2.2.2)
+    himage (f := fun x => (Φ t).symm x) (g := fun x => Φ t x)
+      (fun y => (Φ t).symm.apply_symm_apply y) (S := {z : ℝ × G | 0 ≤ z.1})
+      (fun x => (hpt x).2.2.2)
   have hF' : (Φ t).symm '' {z : ℝ × G | z.1 = 0} = {z : ℝ × G | z.1 = 0} :=
-    image_eq_self_of_mem_iff (f := (Φ t).symm.toEquiv) (fun x => (hpt x).2.2.1)
+    himage (f := fun x => (Φ t).symm x) (g := fun x => Φ t x)
+      (fun y => (Φ t).symm.apply_symm_apply y) (S := {z : ℝ × G | z.1 = 0})
+      (fun x => (hpt x).2.2.1)
   have hsplit : {z : ℝ × G | 0 < z.1} =
       {z : ℝ × G | 0 ≤ z.1} \ {z : ℝ × G | z.1 = 0} := by
     ext z
@@ -175,8 +171,13 @@ theorem exists_nontrivial_halfSpace_transitionFlow :
     contDiff_const.prodMk ((b.contDiff.comp contDiff_fst).mul (b'.contDiff.comp contDiff_snd))
   let X : (z : ℝ × ℝ) → TangentSpace 𝓘(ℝ, ℝ × ℝ) z := v
   have hX : ContMDiff 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ, ℝ × ℝ)).tangent ∞
-      (fun z : ℝ × ℝ => (⟨z, X z⟩ : TangentBundle (𝓘(ℝ, ℝ × ℝ)) (ℝ × ℝ))) :=
-    contMDiff_tangentSection_self_of_contDiff hv
+      (fun z : ℝ × ℝ => (⟨z, X z⟩ : TangentBundle (𝓘(ℝ, ℝ × ℝ)) (ℝ × ℝ))) := by
+    intro z
+    rw [Bundle.contMDiffAt_totalSpace]
+    refine ⟨contMDiffAt_id, ?_⟩
+    refine hv.contMDiff.contMDiffAt.congr_of_eventuallyEq ?_
+    filter_upwards with y
+    rw [trivializationAt_model_space_apply]
   have hsupp : IsCompact (tsupport X) := by
     have hsub : Function.support X ⊆ tsupport b ×ˢ tsupport b' := by
       rintro z hz
