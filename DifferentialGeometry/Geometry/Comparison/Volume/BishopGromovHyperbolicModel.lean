@@ -8,8 +8,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CurvatureRadius
 
 set_option autoImplicit false
 
-noncomputable section
-open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Hyperbolic

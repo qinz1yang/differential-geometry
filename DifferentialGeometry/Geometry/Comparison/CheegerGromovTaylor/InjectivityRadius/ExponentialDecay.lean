@@ -10,7 +10,6 @@ public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
 
 set_option autoImplicit false
 
-noncomputable section
 
 open scoped ContDiff ENNReal Manifold Topology
 
@@ -26,7 +25,6 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.Measure
 
 universe u uE uH
