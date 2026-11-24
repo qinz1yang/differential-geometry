@@ -28,19 +28,6 @@ private def mixedRecurrence (r : ℕ) (a b : ℝ) : ℕ → ℕ → ℝ
       ((r + k : ℕ) : ℝ) * ∑ c ∈ Finset.range (l + 1),
         (l.choose c : ℝ) * a * mixedRecurrence r a b k (l - c)
 
-private theorem mixedRecurrence_nonneg (r : ℕ) (a b : ℝ)
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (k l : ℕ) :
-    0 ≤ mixedRecurrence r a b k l := by
-  induction k generalizing l with
-  | zero => exact hb
-  | succ k ih =>
-    change 0 ≤ mixedRecurrence r a b k (l + 1) +
-      ((r + k : ℕ) : ℝ) * ∑ c ∈ Finset.range (l + 1),
-        (l.choose c : ℝ) * a * mixedRecurrence r a b k (l - c)
-    exact add_nonneg (ih (l + 1)) (mul_nonneg (by positivity)
-      (Finset.sum_nonneg fun c _ => mul_nonneg
-        (mul_nonneg (Nat.cast_nonneg _) ha) (ih (l - c))))
-
 section Local
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -321,7 +308,17 @@ theorem exists_mixed_iterCov_bound
   let ae := Real.sqrt (Module.finrank ℝ E : ℝ) * a
   have hae : 0 ≤ ae := mul_nonneg (Real.sqrt_nonneg _) ha
   let P := mixedRecurrence r ae b
-  have hP : ∀ k l, 0 ≤ P k l := mixedRecurrence_nonneg r ae b hae hb
+  have hP : ∀ k l, 0 ≤ P k l := by
+    intro k l
+    induction k generalizing l with
+    | zero => exact hb
+    | succ k ih =>
+      change 0 ≤ mixedRecurrence r ae b k (l + 1) +
+        ((r + k : ℕ) : ℝ) * ∑ c ∈ Finset.range (l + 1),
+          (l.choose c : ℝ) * ae * mixedRecurrence r ae b k (l - c)
+      exact add_nonneg (ih (l + 1)) (mul_nonneg (by positivity)
+        (Finset.sum_nonneg fun c _ => mul_nonneg
+          (mul_nonneg (Nat.cast_nonneg _) hae) (ih (l - c))))
   let C := 1 + ∑ k ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1), P k l
   have hC : 0 < C := by
     have hsum : 0 ≤ ∑ k ∈ Finset.range (j + 1),
@@ -363,7 +360,17 @@ theorem exists_mixed_iterCov_bound_on_opens
   let ae := Real.sqrt (Module.finrank ℝ E : ℝ) * a
   have hae : 0 ≤ ae := mul_nonneg (Real.sqrt_nonneg _) ha
   let P := mixedRecurrence r ae b
-  have hP : ∀ k l, 0 ≤ P k l := mixedRecurrence_nonneg r ae b hae hb
+  have hP : ∀ k l, 0 ≤ P k l := by
+    intro k l
+    induction k generalizing l with
+    | zero => exact hb
+    | succ k ih =>
+      change 0 ≤ mixedRecurrence r ae b k (l + 1) +
+        ((r + k : ℕ) : ℝ) * ∑ c ∈ Finset.range (l + 1),
+          (l.choose c : ℝ) * ae * mixedRecurrence r ae b k (l - c)
+      exact add_nonneg (ih (l + 1)) (mul_nonneg (by positivity)
+        (Finset.sum_nonneg fun c _ => mul_nonneg
+          (mul_nonneg (Nat.cast_nonneg _) hae) (ih (l - c))))
   let C := 1 + ∑ k ∈ Finset.range (j + 1), ∑ l ∈ Finset.range (j + 1), P k l
   have hC : 0 < C := by
     have hsum : 0 ≤ ∑ k ∈ Finset.range (j + 1),
