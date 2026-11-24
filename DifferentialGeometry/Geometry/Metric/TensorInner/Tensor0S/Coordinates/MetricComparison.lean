@@ -846,17 +846,6 @@ theorem normSq0S_two_eq_sum_orthonormal
   funext i
   fin_cases i <;> rfl
 
-private theorem sqrt_prod {α : Type*} (s : Finset α) (f : α -> Real)
-    (hf : ∀ a ∈ s, 0 <= f a) :
-    Real.sqrt (∏ a ∈ s, f a) = ∏ a ∈ s, Real.sqrt (f a) := by
-  classical
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s ha ih =>
-      rw [Finset.prod_cons, Finset.prod_cons,
-        Real.sqrt_mul (hf a (Finset.mem_cons_self a s)),
-        ih (fun b hb => hf b (Finset.mem_cons_of_mem hb))]
-
 omit [Fintype Idx] in
 theorem abs_apply_le_sqrt_normSq0S [Finite Idx]
     (g : SmoothRiemannianMetric I M) (x : M) (s : Nat)
@@ -934,7 +923,7 @@ theorem abs_apply_le_sqrt_normSq0S [Finite Idx]
     rw [component0S_apply]
   rw [hfac1, hfac2, mul_comm]
   refine mul_le_mul_of_nonneg_left (le_of_eq ?_) (Real.sqrt_nonneg _)
-  rw [sqrt_prod Finset.univ _ (fun a _ =>
+  rw [Real.sqrt_prod Finset.univ (fun a _ =>
     Finset.sum_nonneg fun _ _ => sq_nonneg _)]
   refine Finset.prod_congr rfl fun a _ => ?_
   rw [hPar a]
