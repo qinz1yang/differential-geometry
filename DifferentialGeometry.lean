@@ -4900,7 +4900,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartia
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial.PartialL2Transfer
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Evaluation.HighRegularity
 public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient.ChartBound
-public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient.NormComparison
 public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.Gradient.PartitionOfUnityWeightedBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.NormComparison
 public import DifferentialGeometry.Analysis.Spectral.Tensor.NormEstimates.TensorComponent.GradientL2Atoms.Basic
