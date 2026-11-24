@@ -2620,8 +2620,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variationa
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderSmoothness
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.OrbitComparison
-public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.SuccessorExistence
-public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.ZerothOrderExistence
 public import DifferentialGeometry.Analysis.ODE.Flow.HittingTime
 public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 public import DifferentialGeometry.Analysis.ODE.Flow.Interval
