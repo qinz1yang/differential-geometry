@@ -42,49 +42,6 @@ def VecSmooth (Y : Π b : M, TangentSpace I b) : Prop :=
   ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
     (fun b : M => TotalSpace.mk' E (E := fun x : M => TangentSpace I x) b (Y b))
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-  [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma curry_symm_cons (s : ℕ) {b : M}
-    (Φ : TangentSpace I b →L[ℝ] Tensor0SSpace s I b)
-    (v : TangentSpace I b) (m : Fin s → TangentSpace I b) :
-    (show ContinuousMultilinearMap ℝ
-        (fun _ : Fin (s + 1) => TangentSpace I b) ℝ from
-      (tensor0SCurry (I := I) (M := M) s b).symm Φ)
-        (Fin.cons v m) =
-      (show ContinuousMultilinearMap ℝ
-          (fun _ : Fin s => TangentSpace I b) ℝ from Φ v) m := by
-  classical
-  set P : Tensor0SSpace (s + 1) I b :=
-    (tensor0SCurry (I := I) (M := M) s b).symm Φ
-  have hroundtrip : tensor0SCurry (I := I) (M := M) s b P = Φ :=
-    (tensor0SCurry (I := I) (M := M) s b).apply_symm_apply Φ
-  have hev := TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-    (T := P) (v0 := v) (vs := m)
-  have hcur : (show ContinuousMultilinearMap ℝ
-        (fun _ : Fin s => TangentSpace I b) ℝ from
-      tensor0SCurry (I := I) (M := M) s b P v) m =
-      (show ContinuousMultilinearMap ℝ
-          (fun _ : Fin (s + 1) => TangentSpace I b) ℝ from P)
-        (Fin.cons v m) := hev.symm
-  rw [hroundtrip] at hcur
-  exact hcur.symm
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)]
-  [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-private lemma cmlm_cons_eq_curry (s : ℕ) {x : M}
-    (T : Π b : M, Tensor0SSpace (s + 1) I b) (v0 : TangentSpace I x)
-    (m : Fin s → TangentSpace I x) :
-    Tensor0SSpace.eval (T x) (Fin.cons v0 m) =
-      Tensor0SSpace.eval (curriedSection I M T x v0) m := by
-  calc
-    Tensor0SSpace.eval (T x) (Fin.cons v0 m) = (T x) (Fin.cons v0 m) :=
-      Tensor0SSpace.eval_eq _ _
-    _ = (tensor0SCurry (I := I) (M := M) s x (T x) v0) m :=
-      (TensorMultilinear.tensor0S_curry_apply_eval (I := I) (M := M)
-        (T := T x) (v0 := v0) (vs := m)).symm
-    _ = Tensor0SSpace.eval (curriedSection I M T x v0) m :=
-      (Tensor0SSpace.eval_eq _ _).symm
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
 theorem tensor0SCovariantDerivative_eval
