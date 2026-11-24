@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceInd
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 
 namespace DifferentialGeometry.Topology
 

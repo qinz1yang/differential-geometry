@@ -11,13 +11,11 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Compression
 
 set_option autoImplicit false
 
-noncomputable section
 open Set Topology
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.Topology.PiecewiseLinear
 
 namespace DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology
 universe u v
 
 section Loops
