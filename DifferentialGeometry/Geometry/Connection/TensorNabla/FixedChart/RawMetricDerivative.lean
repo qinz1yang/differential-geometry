@@ -65,28 +65,6 @@ private theorem mvfderiv_tangentConstInChart_eq_fderivWithin
   rw [mvfderiv_real_eq_mfderiv, hfield]
   exact hchain_apply.symm
 
-private theorem tensor0SModelInChart_contDiffWithinAt_of_contMDiffAt
-    (n s : ℕ) (A : (p : M) → Tensor0SSpace s I p) (x₀ : M)
-    {y : E} (hy : y ∈ (extChartAt I x₀).target)
-    (hA : ContMDiffAt I (I.prod 𝓘(ℝ, Tensor0SModel s ℝ E)) n
-      (fun p => (⟨p, A p⟩ : TotalSpace (Tensor0SModel s ℝ E)
-        (fun q => Tensor0SSpace s I q))) ((extChartAt I x₀).symm y)) :
-    ContDiffWithinAt ℝ n (tensor0SModelInChart s x₀ A) (Set.range I) y := by
-  let := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
-  let e := trivializationAt (Tensor0SModel s ℝ E) (fun p => Tensor0SSpace s I p) x₀
-  have hp : (extChartAt I x₀).symm y ∈ e.baseSet := by
-    change (extChartAt I x₀).symm y ∈
-      (trivializationAt E (TangentSpace I : M → Type _) x₀).baseSet
-    simpa only [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
-      (extChartAt I x₀).map_target hy
-  have hcoord : ContMDiffAt I 𝓘(ℝ, Tensor0SModel s ℝ E) n
-      (fun p => (e ⟨p, A p⟩).2) ((extChartAt I x₀).symm y) :=
-    (e.contMDiffAt_section_iff hp).mp hA
-  have hcomp := hcoord.comp_contMDiffWithinAt (x := y)
-    (contMDiffWithinAt_extChartAt_symm_range (I := I) (n := n) x₀ hy)
-  change ContDiffWithinAt ℝ n
-    ((fun p : M => (e ⟨p, A p⟩).2) ∘ (extChartAt I x₀).symm) (Set.range I) y
-  exact hcomp.contDiffWithinAt
 
 theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
     (g : SmoothRiemannianMetric I M) (s : ℕ)
@@ -109,9 +87,28 @@ theorem tensor0SModelInChart_metricCovariantDerivative [T2Space M]
   have hpbase : p ∈ e.baseSet := by
     simpa only [e, TangentBundle.trivializationAt_baseSet] using hpchart
   have hpy : extChartAt I x₀ p = y := (extChartAt I x₀).right_inv hy
+  let n := 1
+  have hmodelC :
+      ContDiffWithinAt ℝ n (tensor0SModelInChart s x₀ A) (Set.range I) y
+      := by
+        let := tensor0SBundleTopology (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s
+        let e := trivializationAt (Tensor0SModel s ℝ E) (fun p => Tensor0SSpace s I p) x₀
+        have hp : (extChartAt I x₀).symm y ∈ e.baseSet := by
+          change (extChartAt I x₀).symm y ∈
+            (trivializationAt E (TangentSpace I : M → Type _) x₀).baseSet
+          simpa only [TangentBundle.trivializationAt_baseSet, extChartAt_source] using
+            (extChartAt I x₀).map_target hy
+        have hcoord : ContMDiffAt I 𝓘(ℝ, Tensor0SModel s ℝ E) n
+            (fun p => (e ⟨p, A p⟩).2) ((extChartAt I x₀).symm y) :=
+          (e.contMDiffAt_section_iff hp).mp hA
+        have hcomp := hcoord.comp_contMDiffWithinAt (x := y)
+          (contMDiffWithinAt_extChartAt_symm_range (I := I) (n := n) x₀ hy)
+        change ContDiffWithinAt ℝ n
+          ((fun p : M => (e ⟨p, A p⟩).2) ∘ (extChartAt I x₀).symm) (Set.range I) y
+        exact hcomp.contDiffWithinAt
   have hmodel : DifferentiableWithinAt ℝ (tensor0SModelInChart s x₀ A)
       (Set.range I) y :=
-    (tensor0SModelInChart_contDiffWithinAt_of_contMDiffAt 1 s A x₀ hy hA).differentiableWithinAt
+    hmodelC.differentiableWithinAt
       (by norm_num)
   apply ContinuousMultilinearMap.ext
   intro slots
