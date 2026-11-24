@@ -141,10 +141,6 @@ theorem natCast_add_one_le_comp_of_strictMono {T : ℕ → ℝ} (hT : ∀ k : �
   have : (k : ℝ) ≤ (χ k : ℝ) := by exact_mod_cast hχ.id_le k
   linarith [hT (χ k)]
 
-theorem eventually_comp_of_strictMono {Q : ℕ → Prop} (hQ : ∀ᶠ k in atTop, Q k) {χ : ℕ → ℕ}
-    (hχ : StrictMono χ) : ∀ᶠ n in atTop, Q (χ n) :=
-  hχ.tendsto_atTop.eventually hQ
-
 theorem guard_or_native_of_tendsto {nr : ℝ → ℝ} {t r : ℕ → ℝ}
     (htop : Tendsto t atTop atTop) :
     (∃ φ : ℕ → ℕ, StrictMono φ ∧ (∀ n, nr (t (φ n)) ≤ r (φ n)) ∧
