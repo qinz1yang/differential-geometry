@@ -125,61 +125,9 @@ theorem exists_arcsS (S : BoundarySurgeryCellData hD c Gd)
     ∃ U₁ U₂ U₃ : Set (EuclideanSpace ℝ (Fin 2)), arcsS S U₁ U₂ U₃ :=
   h.2.2.2.2.2.2.2.2
 
-theorem isPLBall_A (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    IsPLBall 1 S.A :=
-  h.1
-
-theorem isPLBall_C (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    IsPLBall 1 S.C :=
-  h.2.1
-
-theorem disjoint_A_C (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    Disjoint S.A S.C :=
-  h.2.2.1
-
 theorem branchPreimage_eq (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
     hD.branchPreimage c = S.A ∪ S.C :=
   h.2.2.2.1
-
-theorem isPLBall_U (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    IsPLBall 1 S.U :=
-  h.2.2.2.2.1
-
-theorem isPLBall_V (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    IsPLBall 1 S.V :=
-  h.2.2.2.2.2.1
-
-theorem disjoint_U_V (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    Disjoint S.U S.V :=
-  h.2.2.2.2.2.2.1
-
-theorem isPLHomeomorphOn_g (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    IsPLHomeomorphOn S.g S.A S.C :=
-  h.2.2.2.2.2.2.2.1
-
-theorem p_mem_A (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    S.p ∈ S.A :=
-  h.2.2.2.2.2.2.2.2.1
-
-theorem q_mem_A (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    S.q ∈ S.A :=
-  h.2.2.2.2.2.2.2.2.2.1
-
-theorem r_mem_C (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    S.r ∈ S.C :=
-  h.2.2.2.2.2.2.2.2.2.2.1
-
-theorem s_mem_C (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    S.s ∈ S.C :=
-  h.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem eqOn_D_comp_g (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    EqOn D (D ∘ S.g) S.A :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem maps_endpoints (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    ((S.g S.p = S.r ∧ S.g S.q = S.s) ∨ (S.g S.p = S.s ∧ S.g S.q = S.r)) :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem mapsTo_pullback (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
     MapsTo S.pullback Gd.domain D.domain :=
@@ -193,37 +141,9 @@ theorem eqOn_D_comp_pullback (S : BoundarySurgeryCellData hD c Gd) (h : S.proper
     EqOn (D ∘ S.pullback) Gd Gd.domain :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
-theorem disjoint_pullback_C (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    Disjoint (S.pullback '' Gd.domain) S.C :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
 theorem image_subset (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
     Gd '' Gd.domain ⊆ D '' D.domain :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem range_boundary_eq (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    Set.range Gd.boundary = D '' (S.U ∪ S.V) :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem image_inter_bdM_eq_range_boundary (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    Gd '' Gd.domain ∩ BdM = Set.range Gd.boundary :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem range_boundary_subset_B (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    Set.range Gd.boundary ⊆ B :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem image_inter_bdM_subset_B (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    Gd '' Gd.domain ∩ BdM ⊆ B :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem locallyInjective (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    (∀ x ∈ Gd.domain, ∃ W ∈ 𝓝[Gd.domain] x, Set.InjOn Gd W) :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem fiber_le_two (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    (∀ y, (Gd.domain ∩ Gd ⁻¹' {y}).encard ≤ 2) :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem doublePointSet_subset (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
     doublePointSet Gd Gd.domain ⊆ doublePointSet D D.domain :=
@@ -232,10 +152,6 @@ theorem doublePointSet_subset (S : BoundarySurgeryCellData hD c Gd) (h : S.prope
 theorem disjoint_doublePointSet_branchCarrier (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
     Disjoint (doublePointSet Gd Gd.domain) (hD.singularSet.branchCarrier c) :=
   h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem nonempty_normalSingularSetTriangulation (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
-    Nonempty (NormalSingularSetTriangulation Gd BdM) :=
-  h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 theorem nonempty_normalSingularCellData (S : BoundarySurgeryCellData hD c Gd) (h : S.properties) :
     Nonempty (NormalSingularCellData Gd BdM B) :=
