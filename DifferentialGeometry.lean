@@ -4120,7 +4120,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.CutoffDiffQuot
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.FluxBounds
-public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.IntegralBound
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Integration
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.NormBounds
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Operator
