@@ -57,8 +57,8 @@ theorem IsPLOn.isPLHomeomorphInto {f : M₁ → M₂} {K : Set M₁} (hf : IsPLO
   refine ⟨hf, hinj, Function.invFunOn f K, ?_, hleft⟩
   rintro _ ⟨x, hx, rfl⟩
   change IsPLWithinAt n n (Function.invFunOn f K) (f '' K) (f x)
-  set e := chartAt (EuclideanSpace ℝ (Fin n)) x with he_def
-  set e' := chartAt (EuclideanSpace ℝ (Fin n)) (f x) with he'_def
+  set e := chartAt (EuclideanSpace ℝ (Fin n)) x
+  set e' := chartAt (EuclideanSpace ℝ (Fin n)) (f x)
   have hex : x ∈ e.source := mem_chart_source _ x
   have hey : f x ∈ e'.source := mem_chart_source _ (f x)
   have hmaxe : e ∈ (plGroupoid n).maximalAtlas M₁ :=
