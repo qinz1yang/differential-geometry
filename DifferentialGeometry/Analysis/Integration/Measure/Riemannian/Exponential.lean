@@ -18,10 +18,10 @@ namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Integral.Measure
 
-private local instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] :
+private local instance {E : Type*} [NormedAddCommGroup E] :
     MeasurableSpace E := borel E
 
-private local instance {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] :
+private local instance {E : Type*} [NormedAddCommGroup E] :
     BorelSpace E := ⟨rfl⟩
 
 section General
