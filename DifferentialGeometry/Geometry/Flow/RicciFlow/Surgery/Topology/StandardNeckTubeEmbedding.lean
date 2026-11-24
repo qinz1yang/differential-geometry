@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 public import DifferentialGeometry.Geometry.Boundary.ProductHalfSpace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StandardNeckCutCap
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingCompositionBoundarySource
