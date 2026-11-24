@@ -1,9 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
-public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanOne
 public import DifferentialGeometry.Geometry.Fibration.FirstGraph
-public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
 
 @[expose] public section
 

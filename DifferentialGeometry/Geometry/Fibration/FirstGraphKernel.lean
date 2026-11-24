@@ -2,8 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 public import DifferentialGeometry.Geometry.Fibration.GraphModelBlocks
-public import DifferentialGeometry.Analysis.Calculus.CompositionBounds
-public import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
 
 @[expose] public section

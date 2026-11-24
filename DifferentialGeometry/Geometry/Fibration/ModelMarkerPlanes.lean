@@ -3,8 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
 public import DifferentialGeometry.Geometry.Fibration.SlimGraphModel
 public import DifferentialGeometry.Geometry.Fibration.StageOneCutoff
-public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
-public import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
 
 @[expose] public section
 
