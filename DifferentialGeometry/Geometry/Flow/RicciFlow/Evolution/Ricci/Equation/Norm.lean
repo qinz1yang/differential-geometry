@@ -164,9 +164,6 @@ private abbrev generalSumFin4Slot {Idx α : Type*} [Fintype Idx] [AddCommMonoid 
 private def slot4ikjl {Idx : Type*} (i j k l : Idx) : Fin 4 -> Idx :=
   fun a => if a = 0 then i else if a = 1 then k else if a = 2 then j else l
 
-private theorem slot4ikjl_eq_general {Idx : Type*} :
-    (slot4ikjl (Idx := Idx)) = generalSlot4ikjl := rfl
-
 private def fin4ikjl {Idx : Type*} :
     (Fin 4 -> Idx) ≃ (((Idx × Idx) × Idx) × Idx) where
   toFun u := (((u 0, u 2), u 1), u 3)
@@ -177,9 +174,6 @@ private def fin4ikjl {Idx : Type*} :
   right_inv p := by
     rcases p with ⟨⟨⟨i, j⟩, k⟩, l⟩
     simp [slot4ikjl]
-
-private theorem fin4ikjl_eq_general {Idx : Type*} :
-    (fin4ikjl (Idx := Idx)) = generalFin4ikjl (Idx := Idx) := rfl
 
 private theorem sumFin4Slot {Idx α : Type*} [Fintype Idx] [AddCommMonoid α]
     (F : (Fin 4 -> Idx) -> α) :
