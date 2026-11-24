@@ -3,15 +3,12 @@ module
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ExponentialMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
-public import Mathlib.RingTheory.Etale.Weakly
-public import Mathlib.RingTheory.Flat.TorsionFree
-public import Mathlib.RingTheory.TotallySplit
 
 @[expose] public section
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
