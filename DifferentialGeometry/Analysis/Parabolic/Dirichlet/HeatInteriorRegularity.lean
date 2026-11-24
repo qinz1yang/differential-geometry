@@ -253,12 +253,6 @@ private theorem eventually_eq_add_of_eventuallyEq
   (hd.and hb).mono fun t ht hp z =>
     (ht.1 hp z).trans (congrArg (fun x => e t hp z + ev x z) ht.2)
 
-private theorem coeFn_sub_toLp_ae
-    {X : Type*} [NormedAddCommGroup X] {μ : Measure ℝ}
-    (u : Lp X 2 μ) {A : ℝ → X} (hA : MemLp A 2 μ) :
-    (fun t => (u - hA.toLp A) t) =ᵐ[μ] fun t => u t - A t :=
-  (Lp.coeFn_sub u (hA.toLp A)).trans (Filter.EventuallyEq.rfl.sub hA.coeFn_toLp)
-
 private theorem eventually_eq_add_inner_sub
     {ι X Z : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
     {l : Filter ι} {P : ι → Prop} (J : Z → X)
@@ -342,7 +336,7 @@ theorem exists_local_dirichlet_heat_solution_with_interior_h2
     (Laplacian.continuousOn_smoothMulLp_apply q a (ha.mono (prod_mono hreg Subset.rfl)) hcont)
   let f := f₀ - hA.toLp A
   have hf : ∀ᵐ t ∂timeMeasure T, f t = f₀ t - A t := by
-    exact coeFn_sub_toLp_ae f₀ hA
+    exact (Lp.coeFn_sub f₀ (hA.toLp A)).trans (Filter.EventuallyEq.rfl.sub hA.coeFn_toLp)
   have hwmass : ∀ᵐ t ∂timeMeasure T, ∀ z,
       w.toFun t z = inner ℝ (J (V t)) (J z) := by
     exact ((ae_restrict_mem measurableSet_Icc).and hfield).mono fun t ht z =>
