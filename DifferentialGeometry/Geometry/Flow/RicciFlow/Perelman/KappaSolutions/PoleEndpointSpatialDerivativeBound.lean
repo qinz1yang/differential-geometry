@@ -6,8 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 
 @[expose] public section
 
-noncomputable section
-
 namespace DifferentialGeometry.CheegerGromovCompactness
 
 open _root_.Bundle Filter _root_.Manifold MeasureTheory Set
@@ -30,12 +28,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
   PointedFlowData.t2 PointedFlowData.sigmaCompact
-
-private local instance : TopologicalSpace F.M := F.topology
-private local instance : ChartedSpace H F.M := F.charted
-private local instance : IsManifold I ∞ F.M := F.smooth
-private local instance : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance : T2Space F.M := F.t2
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
