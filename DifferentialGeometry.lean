@@ -10097,7 +10097,6 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainEReplacement
 public import DifferentialGeometry.Geometry.Fibration.StageChainERow
 public import DifferentialGeometry.Geometry.Fibration.StageChainESmallBlock
 public import DifferentialGeometry.Geometry.Fibration.StageChainESmallBlockApplications
-public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomainsSupported
 public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesRegular

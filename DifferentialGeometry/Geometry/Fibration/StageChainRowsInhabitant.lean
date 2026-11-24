@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainRealization
-public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroBlock
+public import DifferentialGeometry.Geometry.Fibration.StageChainEZeroDomains
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocksApplications
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpHeightApplications
 public import DifferentialGeometry.Geometry.Fibration.StageChainReplacement
