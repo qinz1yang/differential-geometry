@@ -41,13 +41,6 @@ theorem goodWindowUnion_singleton (w d : ℝ) :
   ext t
   simp [goodWindowUnion]
 
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-  hT2 hCompact hConnected hBoundary in
-theorem goodWindowUnion_singleton_nonempty {w d : ℝ} (hd : 0 ≤ d) :
-    (goodWindowUnion {w} d).Nonempty := by
-  rw [goodWindowUnion_singleton]
-  exact ⟨w + 5 * d / 8, left_mem_Icc.mpr (by linarith)⟩
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
