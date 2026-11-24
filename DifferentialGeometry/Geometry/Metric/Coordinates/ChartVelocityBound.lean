@@ -31,14 +31,6 @@ private theorem sqrt_inner_sum_le
       exact (DifferentialGeometry.SmoothRiemannianMetric.gNorm_add_le g q _ _).trans
         (add_le_add le_rfl ih)
 
-omit [FiniteDimensional ℝ E] in
-private theorem sqrt_inner_smul
-    (g : SmoothRiemannianMetric I M) (q : M) (r : ℝ) (v : TangentSpace I q) :
-    Real.sqrt (g.inner q (r • v) (r • v)) =
-      |r| * Real.sqrt (g.inner q v v) := by
-  rw [DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self,
-    Real.sqrt_mul (sq_nonneg r), Real.sqrt_sq_eq_abs]
-
 theorem exists_pos_sqrt_inner_symmL_le_mul_norm_on_compact
     (g : SmoothRiemannianMetric I M) (p : M) {K : Set M}
     (hK : IsCompact K)
@@ -73,7 +65,8 @@ theorem exists_pos_sqrt_inner_symmL_le_mul_norm_on_compact
           (chartBasisVecFiber (I := I) p i q)) := by
       apply Finset.sum_congr rfl
       intro i _
-      exact sqrt_inner_smul g q _ _
+      rw [DifferentialGeometry.SmoothRiemannianMetric.metric_inner_smul_self,
+        Real.sqrt_mul (sq_nonneg ((chartModelBasis E).repr w i)), Real.sqrt_sq_eq_abs]
     _ ≤ ∑ i, (‖((chartModelBasis E).coord i).toContinuousLinearMap‖ * ‖w‖) * R := by
       apply Finset.sum_le_sum
       intro i _
