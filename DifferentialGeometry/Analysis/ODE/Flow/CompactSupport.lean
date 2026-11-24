@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.Manifold
-public import DifferentialGeometry.Analysis.ODE.GlobalExistence
+public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
 
 @[expose] public section
 
