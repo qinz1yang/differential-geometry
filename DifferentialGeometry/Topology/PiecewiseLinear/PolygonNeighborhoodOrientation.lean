@@ -8,7 +8,6 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.OrientationCocycle
 public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
-public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section
 
