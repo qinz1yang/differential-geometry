@@ -16,23 +16,6 @@ open scoped Topology ContDiff ComplexConjugate
 
 namespace DifferentialGeometry.Analysis
 
-private theorem integrable_continuousOn_mul_test
-    {Ω : Set ℂ} (hΩ : IsOpen Ω) {f φ : ℂ → ℝ}
-    (hf : ContinuousOn f Ω) (hφ : Continuous φ)
-    (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :
-    Integrable (fun z => f z * φ z) :=
-  ((hf.mul hφ.continuousOn).continuous_of_tsupport_subset hΩ
-    (tsupport_mul_subset_right.trans hs)).integrable_of_hasCompactSupport hc.mul_left
-
-private theorem integrable_locallyIntegrableOn_mul_test
-    {Ω : Set ℂ} {f φ : ℂ → ℝ}
-    (hf : LocallyIntegrableOn f Ω) (hφ : Continuous φ)
-    (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :
-    Integrable (fun z => f z * φ z) := by
-  apply (integrableOn_iff_integrable_of_support_subset
-    ((Function.support_mul_subset_right f φ).trans (subset_tsupport φ))).mp
-  exact (hf.integrableOn_compact_subset hs hc).mul_continuousOn hφ.continuousOn hc
-
 private theorem integral_mul_fderiv_test
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {v φ : ℂ → ℝ}
     (hv : ContDiffOn ℝ 1 v Ω) (e : ℂ)
@@ -43,10 +26,15 @@ private theorem integral_mul_fderiv_test
   have hDφ : Continuous (fun z => fderiv ℝ φ z e) :=
     (hφ.continuous_fderiv (by simp)).clm_apply continuous_const
   exact integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable
-    (integrable_continuousOn_mul_test hΩ hDv hφ.continuous hc hs)
-    (integrable_continuousOn_mul_test hΩ hv.continuousOn hDφ
-      (hc.fderiv_apply ℝ e) ((tsupport_fderiv_apply_subset ℝ e).trans hs))
-    (integrable_continuousOn_mul_test hΩ hv.continuousOn hφ.continuous hc hs)
+    (by
+      exact ((hDv.mul hφ.continuous.continuousOn).continuous_of_tsupport_subset hΩ
+        (tsupport_mul_subset_right.trans hs)).integrable_of_hasCompactSupport hc.mul_left)
+    (by
+      exact ((hv.continuousOn.mul hDφ.continuousOn).continuous_of_tsupport_subset hΩ
+        (tsupport_mul_subset_right.trans ((tsupport_fderiv_apply_subset ℝ e).trans hs))).integrable_of_hasCompactSupport (hc.fderiv_apply ℝ e).mul_left)
+    (by
+      exact ((hv.continuousOn.mul hφ.continuous.continuousOn).continuous_of_tsupport_subset hΩ
+        (tsupport_mul_subset_right.trans hs)).integrable_of_hasCompactSupport hc.mul_left)
     (fun z hz => (hv.contDiffAt (hΩ.mem_nhds (hs hz))).differentiableAt one_ne_zero)
     (fun z _ => hφ.differentiable (by simp) z)
 
@@ -88,15 +76,34 @@ theorem integral_realTestDbar_smul_planarGradientSection_of_weak_laplacian
   have hyc : HasCompactSupport y := hc.fderiv_apply ℝ Complex.I
   have hxs : tsupport x ⊆ Ω := (tsupport_fderiv_apply_subset ℝ 1).trans hs
   have hys : tsupport y ⊆ Ω := (tsupport_fderiv_apply_subset ℝ Complex.I).trans hs
-  have hux := integrable_continuousOn_mul_test hΩ hu hx hxc hxs
-  have hty := integrable_continuousOn_mul_test hΩ ht hy hyc hys
-  have huy := integrable_continuousOn_mul_test hΩ hu hy hyc hys
-  have htx := integrable_continuousOn_mul_test hΩ ht hx hxc hxs
-  have hvx := integrable_continuousOn_mul_test hΩ hv.continuousOn hx hxc hxs
-  have hvy := integrable_continuousOn_mul_test hΩ hv.continuousOn hy hyc hys
-  have hup := integrable_continuousOn_mul_test hΩ hu hφ.continuous hc hs
-  have htp := integrable_continuousOn_mul_test hΩ ht hφ.continuous hc hs
-  have hSp := integrable_locallyIntegrableOn_mul_test hS hφ.continuous hc hs
+  have hux : Integrable (fun z => u z * x z) := by
+    exact ((hu.mul hx.continuousOn).continuous_of_tsupport_subset hΩ
+      (tsupport_mul_subset_right.trans hxs)).integrable_of_hasCompactSupport hxc.mul_left
+  have hty : Integrable (fun z => t z * y z) := by
+    exact ((ht.mul hy.continuousOn).continuous_of_tsupport_subset hΩ
+      (tsupport_mul_subset_right.trans hys)).integrable_of_hasCompactSupport hyc.mul_left
+  have huy : Integrable (fun z => u z * y z) := by
+    exact ((hu.mul hy.continuousOn).continuous_of_tsupport_subset hΩ
+      (tsupport_mul_subset_right.trans hys)).integrable_of_hasCompactSupport hyc.mul_left
+  have htx : Integrable (fun z => t z * x z) := by
+    exact ((ht.mul hx.continuousOn).continuous_of_tsupport_subset hΩ
+      (tsupport_mul_subset_right.trans hxs)).integrable_of_hasCompactSupport hxc.mul_left
+  have hvx : Integrable (fun z => v z * x z) := by
+    exact ((hv.continuousOn.mul hx.continuousOn).continuous_of_tsupport_subset hΩ
+      (tsupport_mul_subset_right.trans hxs)).integrable_of_hasCompactSupport hxc.mul_left
+  have hvy : Integrable (fun z => v z * y z) := by
+    exact ((hv.continuousOn.mul hy.continuousOn).continuous_of_tsupport_subset hΩ
+      (tsupport_mul_subset_right.trans hys)).integrable_of_hasCompactSupport hyc.mul_left
+  have hup : Integrable (fun z => u z * φ z) := by
+    exact ((hu.mul hφ.continuous.continuousOn).continuous_of_tsupport_subset hΩ
+      (tsupport_mul_subset_right.trans hs)).integrable_of_hasCompactSupport hc.mul_left
+  have htp : Integrable (fun z => t z * φ z) := by
+    exact ((ht.mul hφ.continuous.continuousOn).continuous_of_tsupport_subset hΩ
+      (tsupport_mul_subset_right.trans hs)).integrable_of_hasCompactSupport hc.mul_left
+  have hSp : Integrable (fun z => S z * φ z) := by
+    apply (integrableOn_iff_integrable_of_support_subset
+      ((Function.support_mul_subset_right S φ).trans (subset_tsupport φ))).mp
+    exact (hS.integrableOn_compact_subset hs hc).mul_continuousOn hφ.continuous.continuousOn hc
   have hcomm : (∫ z, u z * y z) = ∫ z, t z * x z :=
     Sobolev.integral_weak_deriv_fderiv_comm (Ω := Ω) (μ := volume) 1 Complex.I
       (fun ψ hψ hψc hψs => integral_mul_fderiv_test hΩ hv 1 hψ hψc hψs)
