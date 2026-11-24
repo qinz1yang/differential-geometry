@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import Mathlib.Tactic
-public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Rescaling
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
 
 @[expose] public section
 

@@ -474,7 +474,6 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.PiLp
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ProductDifferenceBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Regularity
-public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Rescaling
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ResolventBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.ScalarJets
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SeminormCalculus
