@@ -3141,7 +3141,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.FourthOrderRegul
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.Galerkin
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinSequence
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinTimeL2
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinWeakIdentity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GivenGradientCommutator
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientFluxBound
