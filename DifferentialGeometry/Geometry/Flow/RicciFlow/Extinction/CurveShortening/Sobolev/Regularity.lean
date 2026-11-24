@@ -3130,22 +3130,6 @@ variable (hr : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) I ∞ r U)
 variable (hEU : Set.range e ⊆ U) (hleft : ∀ p, r (e p) = p) (β : U)
 variable (hG : MetricFamilySmoothOn D (fun t => Geometry.Riemannian.retractionMetric (g t) he hr))
 
-private theorem exists_solution_with_property
-    {A : Sort*} {B : A → Sort*} {D : ∀ a, B a → Sort*}
-    {X : ∀ a b, D a b → Sort*} {Y : ∀ a b d, X a b d → Sort*}
-    {P₀ P₁ P₂ P₃ : A → Prop}
-    {R : ∀ a b, D a b → Prop}
-    {F H Q : ∀ a b d x, Y a b d x → Prop}
-    (hsource : ∃ a, P₀ a ∧ P₁ a ∧ P₂ a ∧ P₃ a ∧
-      ∃ b d, R a b d ∧ ∃ x y, F a b d x y ∧ H a b d x y)
-    (hproperty : ∀ a b d, R a b d → P₁ a → P₃ a →
-      ∀ x y, F a b d x y → H a b d x y → Q a b d x y) :
-    ∃ a, P₀ a ∧ P₁ a ∧ P₂ a ∧ P₃ a ∧
-      ∃ b d, R a b d ∧ ∃ x y, F a b d x y ∧ H a b d x y ∧ Q a b d x y := by
-  rcases hsource with ⟨a, hp₀, hp₁, hp₂, hp₃, b, d, hr, x, y, hf, hh⟩
-  exact ⟨a, hp₀, hp₁, hp₂, hp₃, b, d, hr, x, y, hf, hh,
-    hproperty a b d hr hp₁ hp₃ x y hf hh⟩
-
 theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_sobolev_solution_with_parameterDerivative_lift_le
     {δ : ℝ} (hδ : 0 < δ)
     (hlift : ambientParameterDerivativeLiftAtRadius c₀ g ht he hr hEU hleft β hG δ) :
@@ -3222,10 +3206,8 @@ theorem _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothI
     c₀ g ht he hr hEU hleft β hG control.property.1
     (ambient_parameterDerivative_forcing_lift_at_small_state c₀ g ht he hr hEU hleft β hG)
   whnf at hsource
-  refine exists_solution_with_property hsource ?_
-  intro ρ T hT hTρ hρC hρδ u gforce hfacts hlift
-  with_reducible exact (_root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_h2_forcing_and_principal_norm_bounds
-    c₀ g ht he hr hEU hleft β hG hT hTρ hρC hρδ u gforce hfacts hlift)
+  rcases hsource with ⟨ρ, hρ, hρC, hρ1, hρδ, T, hT, hTρ, u, gforce, hfacts, hlift⟩
+  with_reducible exact ⟨ρ, hρ, hρC, hρ1, hρδ, T, hT, hTρ, u, gforce, hfacts, hlift, _root_.DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion.ambient_exists_h2_forcing_and_principal_norm_bounds c₀ g ht he hr hEU hleft β hG hT hTρ hρC hρδ u gforce hfacts hlift⟩
 
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 
