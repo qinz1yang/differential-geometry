@@ -905,7 +905,6 @@ public import DifferentialGeometry.Analysis.Complex.BoundaryLens.Geometry
 public import DifferentialGeometry.Analysis.Complex.BoundaryLens.Parametrization
 public import DifferentialGeometry.Analysis.Complex.BoundaryLens.Rotation
 public import DifferentialGeometry.Analysis.Complex.BoundaryTrace
-public import DifferentialGeometry.Analysis.Complex.BoundaryUniqueness
 public import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
 public import DifferentialGeometry.Analysis.Complex.BranchedCoordinateFibers
 public import DifferentialGeometry.Analysis.Complex.BranchedPower
