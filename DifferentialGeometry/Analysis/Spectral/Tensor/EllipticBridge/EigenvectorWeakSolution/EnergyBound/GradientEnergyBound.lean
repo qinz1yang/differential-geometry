@@ -172,17 +172,6 @@ theorem tensorCovGradL2Compl_eigenvectorResolvent_l2Norm_le
   exact h_grad.trans
     (eigenvectorResolvent_h1Norm_le (I := I) (M := M) g r s i)
 
-private lemma inv_mul_sqrt_eq_sqrt_inv {μ : ℝ} (hμ : 0 < μ) :
-    μ⁻¹ * Real.sqrt μ = Real.sqrt μ⁻¹ := by
-  have h_sqrt_pos : 0 < Real.sqrt μ := Real.sqrt_pos.mpr hμ
-  have h_sqrt_ne : Real.sqrt μ ≠ 0 := ne_of_gt h_sqrt_pos
-  have hμ_ne : μ ≠ 0 := ne_of_gt hμ
-  have h_mul_self : Real.sqrt μ * Real.sqrt μ = μ :=
-    Real.mul_self_sqrt (le_of_lt hμ)
-  rw [Real.sqrt_inv]
-  field_simp
-  linarith [h_mul_self]
-
 private lemma eigenvectorChartPartialCLM_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (P₀ : TensorCompIdx (E := E) r s)
@@ -297,7 +286,19 @@ theorem eigenvectorChartWeakPartial_eLpNorm_le
             ‖tensorResolventEigenbasisVec (I := I) (M := M)
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i‖ := by
-            rw [inv_mul_sqrt_eq_sqrt_inv hμ_pos]
+            have hsqrt : (i.fst.val)⁻¹ * Real.sqrt i.fst.val =
+                Real.sqrt (i.fst.val)⁻¹ := by
+              have h_sqrt_pos : 0 < Real.sqrt i.fst.val :=
+                Real.sqrt_pos.mpr hμ_pos
+              have h_sqrt_ne : Real.sqrt i.fst.val ≠ 0 := ne_of_gt h_sqrt_pos
+              have hμ_ne : i.fst.val ≠ 0 := ne_of_gt hμ_pos
+              have h_mul_self : Real.sqrt i.fst.val * Real.sqrt i.fst.val =
+                  i.fst.val :=
+                Real.mul_self_sqrt (le_of_lt hμ_pos)
+              rw [Real.sqrt_inv]
+              field_simp
+              linarith [h_mul_self]
+            rw [hsqrt]
   have h_factor_nn :
       0 ≤ ‖eigenvectorChartPartialCLM (I := I) (M := M) g r s α P₀ k‖ *
         Real.sqrt (i.fst.val)⁻¹ :=
