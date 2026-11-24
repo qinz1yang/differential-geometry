@@ -28,15 +28,6 @@ private theorem sum_identity_fderiv_fderiv_eq_laplacian
     Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
   norm_num
 
-private theorem harmonicAt_one_sub_re_mul_conj (p z : ℂ) :
-    HarmonicAt (fun w : ℂ => 1 - (w * conj p).re) z := by
-  have hfun : (fun w : ℂ => 1 - (w * conj p).re) =
-      fun w : ℂ => (1 - w * conj p).re := by
-    funext w
-    simp
-  rw [hfun]
-  exact (analyticAt_const.sub (analyticAt_id.mul analyticAt_const)).harmonicAt_re
-
 theorem annulus_hopf_radial
     {q : ℂ → ℝ} {r : ℝ} (hr : 0 < r) (hr1 : r < 1)
     (hq : ∀ z ∈ closedBall (0 : ℂ) 1 ∩ (ball (0 : ℂ) r)ᶜ,
@@ -199,7 +190,12 @@ theorem annulus_hopf_radial
   have hεc : ε < c := half_lt_self hc
   let B' : ℂ → ℝ := B + ε • h
   let u : ℂ → ℝ := B' - q
-  have hh (z : ℂ) : HarmonicAt h z := harmonicAt_one_sub_re_mul_conj p z
+  have hh (z : ℂ) : HarmonicAt h z := by
+    have hfun : h = fun w : ℂ => (1 - w * conj p).re := by
+      funext w
+      simp [h]
+    rw [hfun]
+    exact (analyticAt_const.sub (analyticAt_id.mul analyticAt_const)).harmonicAt_re
   have hB' (z : ℂ) (hz : z ∈ K) : HarmonicAt B' z :=
     (hB z hz).add ((hh z).const_smul (c := ε))
   have hqle' (z : ℂ) (hz : z ∈ K) : q z ≤ B' z := by
