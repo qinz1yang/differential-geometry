@@ -6584,7 +6584,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreSmooth
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimSurfaceFactor
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterface
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceBoundary
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.StaticInterfaceDisj
