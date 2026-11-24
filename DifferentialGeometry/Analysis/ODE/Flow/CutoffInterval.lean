@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.IntegralCurveNaturality
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Set
 open scoped ContDiff Manifold Topology

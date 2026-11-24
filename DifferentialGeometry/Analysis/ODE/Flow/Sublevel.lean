@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Morse.RegularLevel.Sublevel
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 open scoped Manifold ContDiff

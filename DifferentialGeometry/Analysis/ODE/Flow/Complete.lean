@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Filter Set
 open scoped ContDiff Manifold Topology

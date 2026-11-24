@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Diffeomorphism
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Function Filter
 open scoped ContDiff Topology

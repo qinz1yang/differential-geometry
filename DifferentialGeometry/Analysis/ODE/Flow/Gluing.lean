@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Defs
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Function Filter
 open scoped ContDiff Topology

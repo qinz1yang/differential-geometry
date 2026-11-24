@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Uniqueness
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory
 open scoped Manifold Topology ContDiff

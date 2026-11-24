@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter
 

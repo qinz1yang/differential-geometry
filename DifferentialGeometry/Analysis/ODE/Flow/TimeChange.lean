@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.IntegralCurveTransport
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 open scoped Topology NNReal ContDiff

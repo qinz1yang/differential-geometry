@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.BoundaryTransitionFlow
 open Set Filter
 open scoped ContDiff Manifold Topology
 set_option autoImplicit false
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.ODE
 

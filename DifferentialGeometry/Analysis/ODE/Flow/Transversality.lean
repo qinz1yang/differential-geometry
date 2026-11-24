@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.CompactSupport
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set Filter
 open scoped Manifold ContDiff Topology

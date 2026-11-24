@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothInSpace.
 @[expose] public section
 
 open DifferentialGeometry.Analysis.ODE
-noncomputable section
+section
 
 open Filter Function Metric Set
 open scoped ContDiff NNReal Topology

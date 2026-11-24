@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Manifold ContDiff Topology

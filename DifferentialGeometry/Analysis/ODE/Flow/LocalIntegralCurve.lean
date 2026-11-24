@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependen
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter Metric
 open scoped Topology NNReal ContDiff

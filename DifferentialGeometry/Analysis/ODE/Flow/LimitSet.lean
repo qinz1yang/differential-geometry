@@ -7,7 +7,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter
 
