@@ -1854,7 +1854,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.FibrationGraphRows
 public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteBoxPacking
 public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteNormalReduction
 public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteParseval
-public import DifferentialGeometry.Analysis.InnerProductSpace.FiniteRankProjection
 public import DifferentialGeometry.Analysis.InnerProductSpace.FormSaturation
 public import DifferentialGeometry.Analysis.InnerProductSpace.GlideLattice
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramAdjoint
