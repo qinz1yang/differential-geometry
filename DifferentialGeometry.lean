@@ -9729,7 +9729,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeCloudCoverageApplicati
 public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircle
 public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleTolerances
-public import DifferentialGeometry.Geometry.Fibration.EdgeCompactDomainComponents
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList
 public import DifferentialGeometry.Geometry.Fibration.EdgeComparisonList.Defs
 public import DifferentialGeometry.Geometry.Fibration.EdgeConstantComparison
