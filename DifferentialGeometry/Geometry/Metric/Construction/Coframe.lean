@@ -30,13 +30,6 @@ private theorem coframeBilin_apply {ι : Type*} [Fintype ι]
   simp only [sum_apply, ContinuousLinearMap.smulRight_apply, smul_apply, smul_eq_mul]
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem coframeBilin_symm {ι : Type*} [Fintype ι]
-    (θ : (x : M) → ι → TangentSpace I x →L[ℝ] ℝ) (x : M)
-    (v w : TangentSpace I x) : coframeBilin (I := I) θ x v w = coframeBilin (I := I) θ x w v := by
-  rw [coframeBilin_apply, coframeBilin_apply]
-  exact Finset.sum_congr rfl fun i _ => mul_comm (θ x i v) (θ x i w)
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem coframeBilin_pos {ι : Type*} [Fintype ι]
     (θ : (x : M) → ι → TangentSpace I x →L[ℝ] ℝ)
     (hpos : ∀ (x : M) (v : TangentSpace I x), v ≠ 0 → 0 < ∑ i, (θ x i v) ^ 2)
@@ -73,11 +66,17 @@ theorem exists_ofTrivializedCoframe {ι : Type*} [Fintype ι]
     (hpos : ∀ (x : M) (v : TangentSpace I x), v ≠ 0 → 0 < ∑ i, (θ x i v) ^ 2) :
     ∃ g : SmoothRiemannianMetric I M,
       ∀ (x : M) (v w : TangentSpace I x), g.inner x v w = ∑ i, θ x i v * θ x i w := by
+  have hsymm : ∀ (θ : (x : M) → ι → TangentSpace I x →L[ℝ] ℝ) (x : M)
+      (v w : TangentSpace I x),
+      coframeBilin (I := I) θ x v w = coframeBilin (I := I) θ x w v := by
+    intro θ x v w
+    rw [coframeBilin_apply, coframeBilin_apply]
+    exact Finset.sum_congr rfl fun i _ => mul_comm (θ x i v) (θ x i w)
   refine ⟨(DifferentialGeometry.Geometry.smoothMetric_of_localCoeff (coframeBilin (I := I) θ)
-    (coframeBilin_symm (I := I) θ) (coframeBilin_pos (I := I) θ hpos) (coframeBilin_coeff (I := I) θ hθ)).choose, ?_⟩
+    (hsymm θ) (coframeBilin_pos (I := I) θ hpos) (coframeBilin_coeff (I := I) θ hθ)).choose, ?_⟩
   intro x v w
   have h := (DifferentialGeometry.Geometry.smoothMetric_of_localCoeff (coframeBilin (I := I) θ)
-    (coframeBilin_symm (I := I) θ) (coframeBilin_pos (I := I) θ hpos) (coframeBilin_coeff (I := I) θ hθ)).choose_spec x v w
+    (hsymm θ) (coframeBilin_pos (I := I) θ hpos) (coframeBilin_coeff (I := I) θ hθ)).choose_spec x v w
   rw [h]
   exact coframeBilin_apply (I := I) θ x v w
 
