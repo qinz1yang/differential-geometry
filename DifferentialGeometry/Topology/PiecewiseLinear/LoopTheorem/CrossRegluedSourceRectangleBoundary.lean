@@ -6,8 +6,156 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceProductCut
+public import Mathlib.Analysis.Convex.Join
+public import Mathlib.Analysis.Convex.Visible
+public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+public import Mathlib.Combinatorics.Graph.Delete
+public import Mathlib.Combinatorics.Graph.Maps
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Combinatorics.SimpleGraph.Matching
+public import Mathlib.Data.ENat.BigOperators
+public import Mathlib.Data.Nat.Nth
+public import Mathlib.Geometry.Euclidean.Inversion.Basic
+public import Mathlib.Topology.Homotopy.Lifting
+public import Mathlib.Topology.Instances.ENat
+public import Mathlib.Topology.LocalAtTarget
+public import Mathlib.Topology.Separation.Connected
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLGluing
 
 @[expose] public section
+
+section
+
+open Set Topology
+
+namespace DifferentialGeometry.Topology.PiecewiseLinear
+
+universe u
+
+theorem preimage_frontier_of_isPLHomeomorphOn_of_subset
+    {P Q W : Set (EuclideanSpace ℝ (Fin 2))}
+    {f : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
+    (hP : IsClosed P) (hQW : Q ⊆ W)
+    (hf : IsPLHomeomorphOn f P Q) {x : EuclideanSpace ℝ (Fin 2)}
+    (hx : x ∈ P) (hxf : f x ∈ frontier W) : x ∈ frontier P := by
+  exact IsPLHomeomorphOn.preimage_frontier_of_subset hf (by simp) hP hQW hx hxf
+
+theorem preimage_boundary_eq_frontier_of_cross_reglued_source
+    {M : Type u} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
+    {D H G : SingularTwoCell M} {BdM : Set M}
+    {P Q P' Q' U₁ U₂ U₃ A C R₀ T₀ R T :
+      Set (EuclideanSpace ℝ (Fin 2))}
+    {p q a₀ a₁ a b : EuclideanSpace ℝ (Fin 2)}
+    {f₁ f₂ h f₃ : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)}
+    (hDproper : D.domain ∩ D ⁻¹' BdM = frontier D.domain)
+    (hP : IsPLBall 2 P) (hQ : IsPLBall 2 Q)
+    (hP' : IsPLBall 2 P') (hQ' : IsPLBall 2 Q')
+    (hHdomain : H.domain = P ∪ Q) (hGdomain : G.domain = P' ∪ Q')
+    (hf₁ : IsPLHomeomorphOn f₁ P U₁)
+    (hf₂ : IsPLHomeomorphOn f₂ Q U₂)
+    (hh : IsPLHomeomorphOn h P' H.domain)
+    (hf₃ : IsPLHomeomorphOn f₃ Q' U₃)
+    (hU₁sub : U₁ ⊆ D.domain) (hU₂sub : U₂ ⊆ D.domain)
+    (hU₃sub : U₃ ⊆ D.domain)
+    (hf₁seam : f₁ '' (P ∩ Q) = A)
+    (hf₃seam : f₃ '' (P' ∩ Q') = C)
+    (hH₁ : EqOn H (D ∘ f₁) P) (hH₂ : EqOn H (D ∘ f₂) Q)
+    (hGH : EqOn G (H ∘ h) P') (hG₃ : EqOn G (D ∘ f₃) Q')
+    (hcutP : Schoenflies.IsCutPair (frontier P) a₀ a₁ (P ∩ Q) R₀)
+    (hcutQ : Schoenflies.IsCutPair (frontier Q) a₀ a₁ (P ∩ Q) T₀)
+    (hfrontH : frontier H.domain = R₀ ∪ T₀)
+    (hf₁a₀ : f₁ a₀ = p) (hf₁a₁ : f₁ a₁ = q)
+    (hcut₁ : Schoenflies.IsCutPair (frontier U₁)
+      p q A (U₁ ∩ frontier D.domain))
+    (hcutP' : Schoenflies.IsCutPair (frontier P') a b (P' ∩ Q') R)
+    (hcutQ' : Schoenflies.IsCutPair (frontier Q') a b (P' ∩ Q') T)
+    (hfrontG : frontier G.domain = R ∪ T)
+    (hcut₃ : Schoenflies.IsCutPair (frontier U₃)
+      (f₃ a) (f₃ b) C (U₃ ∩ frontier D.domain))
+    (hRboundary : ∀ x ∈ R, (H ∘ h) x ∈ BdM)
+    (hTboundary : ∀ x ∈ T, (D ∘ f₃) x ∈ BdM) :
+    G.domain ∩ G ⁻¹' BdM = frontier G.domain := by
+  have hleft₁ : ∀ x ∈ P, (D ∘ f₁) x ∈ BdM → x ∈ frontier P := by
+    intro x hx hxb
+    change D (f₁ x) ∈ BdM at hxb
+    have hfx : f₁ x ∈ frontier D.domain := by
+      rw [← hDproper]
+      exact ⟨hU₁sub (hf₁.bijOn.mapsTo hx), hxb⟩
+    exact preimage_frontier_of_isPLHomeomorphOn_of_subset
+      hP.isPolyhedron.isClosed hU₁sub hf₁ hx hfx
+  have hright₁ : ∀ x ∈ Q, (D ∘ f₂) x ∈ BdM → x ∈ frontier Q := by
+    intro x hx hxb
+    change D (f₂ x) ∈ BdM at hxb
+    have hfx : f₂ x ∈ frontier D.domain := by
+      rw [← hDproper]
+      exact ⟨hU₂sub (hf₂.bijOn.mapsTo hx), hxb⟩
+    exact preimage_frontier_of_isPLHomeomorphOn_of_subset
+      hQ.isPolyhedron.isClosed hU₂sub hf₂ hx hfx
+  have hseam₁ : ∀ x ∈ P ∩ Q, (D ∘ f₁) x ∈ BdM → x = a₀ ∨ x = a₁ := by
+    intro x hx hxb
+    change D (f₁ x) ∈ BdM at hxb
+    have hfx : f₁ x ∈ frontier D.domain := by
+      rw [← hDproper]
+      exact ⟨hU₁sub (hf₁.bijOn.mapsTo hx.1), hxb⟩
+    have hfxA : f₁ x ∈ A := by
+      rw [← hf₁seam]
+      exact ⟨x, hx, rfl⟩
+    have hfxTrace : f₁ x ∈ U₁ ∩ frontier D.domain :=
+      ⟨hf₁.bijOn.mapsTo hx.1, hfx⟩
+    rcases hcut₁.inter_eq.subset ⟨hfxA, hfxTrace⟩ with hxp | hxq
+    · left
+      have ha₀ : a₀ ∈ P ∩ Q := hcutP.fst.left_mem
+      exact hf₁.bijOn.injOn hx.1 ha₀.1 (hxp.trans hf₁a₀.symm)
+    · right
+      have ha₁ : a₁ ∈ P ∩ Q := hcutP.fst.right_mem
+      exact hf₁.bijOn.injOn hx.1 ha₁.1 (hxq.trans hf₁a₁.symm)
+  have hHforward : H.domain ∩ H ⁻¹' BdM ⊆ frontier H.domain :=
+    preimage_boundary_subset_frontier_of_two_piece_glue hHdomain
+      hleft₁ hright₁ hseam₁ hcutP hcutQ hfrontH hH₁ hH₂
+  have hleft₂ : ∀ x ∈ P', (H ∘ h) x ∈ BdM → x ∈ frontier P' := by
+    intro x hx hxb
+    change H (h x) ∈ BdM at hxb
+    have hxH : h x ∈ H.domain := hh.bijOn.mapsTo hx
+    have hHxfront : h x ∈ frontier H.domain := hHforward ⟨hxH, hxb⟩
+    exact preimage_frontier_of_isPLHomeomorphOn_of_subset
+      hP'.isPolyhedron.isClosed
+      subset_rfl hh hx hHxfront
+  have hright₂ : ∀ x ∈ Q', (D ∘ f₃) x ∈ BdM → x ∈ frontier Q' := by
+    intro x hx hxb
+    change D (f₃ x) ∈ BdM at hxb
+    have hfx : f₃ x ∈ frontier D.domain := by
+      rw [← hDproper]
+      exact ⟨hU₃sub (hf₃.bijOn.mapsTo hx), hxb⟩
+    exact preimage_frontier_of_isPLHomeomorphOn_of_subset
+      hQ'.isPolyhedron.isClosed hU₃sub hf₃ hx hfx
+  have hseam₂ : ∀ x ∈ P' ∩ Q', (H ∘ h) x ∈ BdM → x = a ∨ x = b := by
+    intro x hx hxb
+    have hFxb : (D ∘ f₃) x ∈ BdM := by
+      rw [← hG₃ hx.2, hGH hx.1]
+      exact hxb
+    change D (f₃ x) ∈ BdM at hFxb
+    have hfx : f₃ x ∈ frontier D.domain := by
+      rw [← hDproper]
+      exact ⟨hU₃sub (hf₃.bijOn.mapsTo hx.2), hFxb⟩
+    have hfxC : f₃ x ∈ C := by
+      rw [← hf₃seam]
+      exact ⟨x, hx, rfl⟩
+    have hfxTrace : f₃ x ∈ U₃ ∩ frontier D.domain :=
+      ⟨hf₃.bijOn.mapsTo hx.2, hfx⟩
+    rcases hcut₃.inter_eq.subset ⟨hfxC, hfxTrace⟩ with hxa | hxb'
+    · left
+      have ha : a ∈ P' ∩ Q' := hcutP'.fst.left_mem
+      exact hf₃.bijOn.injOn hx.2 ha.2 hxa
+    · right
+      have hb : b ∈ P' ∩ Q' := hcutP'.fst.right_mem
+      exact hf₃.bijOn.injOn hx.2 hb.2 hxb'
+  exact preimage_boundary_eq_frontier_of_two_piece_glue hP' hQ'
+    hGdomain hleft₂ hright₂ hseam₂ hRboundary hTboundary hcutP' hcutQ'
+    hfrontG hGH hG₃
+
+end DifferentialGeometry.Topology.PiecewiseLinear
+end
 
 open Set Topology
 
