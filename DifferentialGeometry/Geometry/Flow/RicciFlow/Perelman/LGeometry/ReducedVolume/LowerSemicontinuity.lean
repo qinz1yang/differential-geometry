@@ -66,26 +66,6 @@ private theorem back_slab {R tau : Real} {U : Set Real}
   have hsSq : s ^ 2 = R - t := Real.sq_sqrt hsub
   simpa only [s, hsSq, sub_sub_cancel] using hback s hs
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
-  [CompactSpace M] in
-private theorem uscAt_of_seq
-    {X : Type*} [TopologicalSpace X] [FrechetUrysohnSpace X]
-    {f : X → Real} {x : X}
-    (hseq : ∀ q : Nat → X, Tendsto q atTop (nhds x) →
-      ∀ A, f x < A → ∀ᶠ n in atTop, f (q n) < A) :
-    UpperSemicontinuousAt f x :=
-  DifferentialGeometry.Topology.upperSemicontinuousAt_iff_forall_seq_lt.2 hseq
-
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
-  [CompactSpace M] in
-private theorem lscAt_of_seq
-    {X : Type*} [TopologicalSpace X] [FrechetUrysohnSpace X]
-    {f : X → ENNReal} {x : X}
-    (hseq : ∀ q : Nat → X, Tendsto q atTop (nhds x) →
-      f x ≤ liminf (fun n ↦ f (q n)) atTop) :
-    LowerSemicontinuousAt f x :=
-  DifferentialGeometry.Topology.lowerSemicontinuousAt_iff_forall_liminf_le.2 hseq
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank Real E)] in
@@ -97,7 +77,7 @@ private theorem lCost_param_usc
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     UpperSemicontinuousAt
       (fun p : Real × M ↦ lCost S p.1 p.2 y tau) (T, x) := by
-  apply uscAt_of_seq
+  apply DifferentialGeometry.Topology.upperSemicontinuousAt_iff_forall_seq_lt.2
   intro q hq A hA
   obtain ⟨alpha, halpha, hstart, hend, halphaA⟩ :=
     exists_lRegularizedAction_lt_of_lCost_lt_of_preconnected S T x y tau htau A hA
@@ -120,7 +100,7 @@ private theorem lCost_y_usc
     (hslab : Icc (T - tau) T ⊆ D.regular) :
     UpperSemicontinuous (fun y : M ↦ lCost S T x y tau) := by
   intro y
-  apply uscAt_of_seq
+  apply DifferentialGeometry.Topology.upperSemicontinuousAt_iff_forall_seq_lt.2
   intro q hq A hA
   obtain ⟨alpha, halpha, hstart, hend, halphaA⟩ :=
     exists_lRegularizedAction_lt_of_lCost_lt_of_preconnected S T x y tau htau A hA
@@ -425,7 +405,7 @@ private theorem chartRedTerm_lsc
     (hslab : Icc (T - tau) T ⊆ D.regular) (alpha : M) :
     LowerSemicontinuousAt
       (fun p : Real × M ↦ chartRedTerm (I := I) S tau p alpha) (T, x) := by
-  apply lscAt_of_seq
+  apply DifferentialGeometry.Topology.lowerSemicontinuousAt_iff_forall_liminf_le.2
   intro q hq
   exact chartRedTerm_seq (I := I) S hS T x tau htau hslab alpha q hq
 
