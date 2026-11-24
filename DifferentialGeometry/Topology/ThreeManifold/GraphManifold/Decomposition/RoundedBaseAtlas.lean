@@ -114,10 +114,6 @@ theorem roundedBaseSurface_kind (j : ConnectedComponents R.roundedBase) :
     (R.roundedBaseSurface j).kind = .withBoundary :=
   rfl
 
-def roundedBaseSurfaceEquiv (j : ConnectedComponents R.roundedBase) :
-    (R.roundedBaseSurface j).Carrier ≃ R.roundedBaseComponent j :=
-  Equiv.refl _
-
 def roundedBaseIncl (j : ConnectedComponents R.roundedBase) :
     (R.roundedBaseSurface j).Carrier → R.Base :=
   fun b => ((show R.roundedBaseComponent j from b) : R.roundedBase).val
