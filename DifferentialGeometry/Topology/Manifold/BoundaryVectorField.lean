@@ -53,13 +53,6 @@ private theorem fderiv_preserves_boundary_hyperplane
   filter_upwards [Φ.open_source.mem_nhds hx] with y hy
   exact hboundary y hy
 
-private theorem frontier_coordinate_halfspace (n : ℕ) :
-    frontier {x : Fin (n + 1) → ℝ | 0 ≤ x 0} = {x | x 0 = 0} := by
-  change frontier ((fun x : Fin (n + 1) → ℝ => x 0) ⁻¹' Set.Ici 0) =
-    (fun x : Fin (n + 1) → ℝ => x 0) ⁻¹' {0}
-  rw [← (isOpenMap_eval (0 : Fin (n + 1))).preimage_frontier_eq_frontier_preimage
-    (continuous_apply 0) (Set.Ici 0), frontier_Ici]
-
 private theorem fderiv_preserves_boundary_hyperplane_of_isImage
     {n m : ℕ} (Φ : OpenPartialHomeomorph (Fin (n + 1) → ℝ) (Fin (m + 1) → ℝ))
     (hhalf : Φ.IsImage {x | 0 ≤ x 0} {y | 0 ≤ y 0})
@@ -68,8 +61,15 @@ private theorem fderiv_preserves_boundary_hyperplane_of_isImage
     (fderiv ℝ Φ x v) 0 = 0 := by
   apply fderiv_preserves_boundary_hyperplane Φ hx hΦ hx0 hv0
   intro y hy hy0
+  have hfront (k : ℕ) : frontier {x : Fin (k + 1) → ℝ | 0 ≤ x 0} = {x | x 0 = 0} := by
+    change frontier ((fun x : Fin (k + 1) → ℝ => x 0) ⁻¹' Set.Ici 0) =
+      (fun x : Fin (k + 1) → ℝ => x 0) ⁻¹' {0}
+    rw [← (isOpenMap_eval (0 : Fin (k + 1))).preimage_frontier_eq_frontier_preimage
+      (continuous_apply 0) (Set.Ici 0), frontier_Ici]
   have h := hhalf.frontier hy
-  rw [frontier_coordinate_halfspace, frontier_coordinate_halfspace] at h
+  change Φ y ∈ frontier {x : Fin (m + 1) → ℝ | 0 ≤ x 0} ↔
+    y ∈ frontier {x : Fin (n + 1) → ℝ | 0 ≤ x 0} at h
+  rw [hfront m, hfront n] at h
   exact h.mpr hy0
 
 private theorem contMDiff_normalized_chart_vector_field
@@ -211,8 +211,13 @@ private theorem exists_contMDiff_boundary_tangent_unit_field_in_chart
   intro m d hd y hy hyd
   have hyc : y ∈ c.source := hy.1.1
   have hcy0 : c y 0 = 0 := by
+    have hfront : frontier {x : Fin (n + 1) → ℝ | 0 ≤ x 0} = {x | x 0 = 0} := by
+      change frontier ((fun x : Fin (n + 1) → ℝ => x 0) ⁻¹' Set.Ici 0) =
+        (fun x : Fin (n + 1) → ℝ => x 0) ⁻¹' {0}
+      rw [← (isOpenMap_eval (0 : Fin (n + 1))).preimage_frontier_eq_frontier_preimage
+        (continuous_apply 0) (Set.Ici 0), frontier_Ici]
     have h := (hD.frontier hyc).mpr hy.2
-    rw [frontier_coordinate_halfspace] at h
+    rw [hfront] at h
     exact h
   let T := c.symm.trans d
   have hTy : c y ∈ T.source := by
@@ -341,8 +346,13 @@ theorem exists_contMDiff_boundary_tangent_vector_field
     by_cases hp : (p : M) ∈ frontier D
     · obtain ⟨c, hpc, hcD, hboundary⟩ := hcharts p ⟨p.property, hp⟩
       have hp0 : c p 0 = 0 := by
+        have hfront : frontier {x : Fin (n + 1) → ℝ | 0 ≤ x 0} = {x | x 0 = 0} := by
+          change frontier ((fun x : Fin (n + 1) → ℝ => x 0) ⁻¹' Set.Ici 0) =
+            (fun x : Fin (n + 1) → ℝ => x 0) ⁻¹' {0}
+          rw [← (isOpenMap_eval (0 : Fin (n + 1))).preimage_frontier_eq_frontier_preimage
+            (continuous_apply 0) (Set.Ici 0), frontier_Ici]
         have h := (hcD.frontier hpc).mpr hp
-        rw [frontier_coordinate_halfspace] at h
+        rw [hfront] at h
         exact h
       obtain ⟨W, X, hW, hpW, _, hX, hrate, htangent⟩ :=
         exists_contMDiff_boundary_tangent_unit_field_in_chart c hcD hpc hp0 hg hboundary
