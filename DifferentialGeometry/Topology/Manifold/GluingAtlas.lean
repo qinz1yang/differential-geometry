@@ -91,14 +91,6 @@ private theorem gluingInclusion_cover :
   obtain ⟨i, x, hx⟩ := (D).ι_jointly_surjective q
   exact ⟨i, ⟨x, Set.mem_univ _, hx⟩⟩
 
-omit [Nonempty U] in
-private theorem contMDiffOn_restrict_open {F : E → E}
-    (hF : ContDiffOn ℝ ∞ F U) :
-    ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) ∞ (fun v : U => F v) := by
-  intro v
-  apply contMDiffAt_subtype_iff.mpr
-  exact (hF.contDiffAt (U.isOpen.mem_nhds v.property)).contMDiffAt
-
 private theorem gluingInclusion_transition_contMDiff
     (hsmooth : ∀ a, ContDiffOn ℝ ∞ (J a) U) (i j : ι) :
     ContMDiffOn (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) ∞
@@ -118,8 +110,10 @@ private theorem gluingInclusion_transition_contMDiff
   obtain ⟨z, rfl⟩ := hx
   change (transitionOverlap (U : Set E) U.isOpen near J hJ i j) at z
   let hij : near i j = true := z.property.choose
-  have hcomp := contMDiffOn_restrict_open U (hsmooth ⟨(i, j), hij⟩)
-    (show U from z.val)
+  have hcomp : ContMDiffAt (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) ∞
+      (fun v : U => J ⟨(i, j), hij⟩ v) z.val := by
+    apply contMDiffAt_subtype_iff.mpr
+    exact ((hsmooth ⟨(i, j), hij⟩).contDiffAt (U.isOpen.mem_nhds z.val.property)).contMDiffAt
   apply hcomp.contMDiffWithinAt.congr
   · intro y hy
     rw [hsource] at hy
