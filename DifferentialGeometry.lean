@@ -4303,7 +4303,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Manifold.Rellich.OnManifold
 public import DifferentialGeometry.Analysis.Sobolev.MarkedTupleGrid
 public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.Compactness
 public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
-public import DifferentialGeometry.Analysis.Sobolev.Mollification.Commutation
 public import DifferentialGeometry.Analysis.Sobolev.Mollification.Lp
 public import DifferentialGeometry.Analysis.Sobolev.MoserTameProduct
 public import DifferentialGeometry.Analysis.Sobolev.Multiplication
