@@ -12705,7 +12705,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopCeilingUp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopScalarCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerFirstExitEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerGapObstructions
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerIncomingSlabBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerParabolicSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TowerTransfer
