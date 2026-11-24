@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
 @[expose] public section
 
-noncomputable section
 
 open Set
 open DifferentialGeometry.Geometry.Curvature

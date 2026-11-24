@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Comparison.Jacobi.FrameBounds
 
 set_option autoImplicit false
 
-noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
@@ -17,7 +16,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Riemannian.NormalCoordinates
 open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Integral.Measure
-open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
+open scoped ContDiff
 
 universe u uE uH
 

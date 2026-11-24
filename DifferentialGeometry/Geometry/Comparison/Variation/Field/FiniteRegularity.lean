@@ -5,11 +5,10 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Coordinates.Fix
 
 @[expose] public section
 
-noncomputable section
 
 namespace DifferentialGeometry.Geometry.Riemannian.Variation
 
-open _root_.Bundle Manifold
+open _root_.Bundle
 open scoped ContDiff Manifold _root_.Topology
 
 universe u uE uH
@@ -89,4 +88,3 @@ theorem IsSmoothVariation.varField_contMDiff
 
 end DifferentialGeometry.Geometry.Riemannian.Variation
 
-end

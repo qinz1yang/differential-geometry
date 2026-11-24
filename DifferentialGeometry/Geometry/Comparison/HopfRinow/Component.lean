@@ -10,10 +10,8 @@ section
 
 set_option autoImplicit false
 
-noncomputable section
 
-open Bundle
-open scoped Bundle Manifold ContDiff
+open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
@@ -46,6 +44,5 @@ theorem RiemannianMetricComplete.isCompact_intrinsicClosedBall_connectedComponen
 
 end DifferentialGeometry.Geometry
 
-end
 
 end
