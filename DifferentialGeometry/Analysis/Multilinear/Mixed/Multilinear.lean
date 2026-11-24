@@ -33,14 +33,6 @@ theorem mixedMultilinearEquiv_apply (r s : ℕ)
     mixedMultilinearEquiv (𝕜 := 𝕜) (F := F) r s A v α =
       A (tensorOfDualLinearForms 𝕜 F r α) v := rfl
 
-theorem mixedMultilinearEquiv_symm_apply_tensorOfDualLinearForms (r s : ℕ)
-    (A : ContinuousMultilinearMap 𝕜 (fun _ : Fin s => F)
-      (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => F →L[𝕜] 𝕜) 𝕜))
-    (v : Fin s → F) (α : Fin r → F →L[𝕜] 𝕜) :
-    (mixedMultilinearEquiv (𝕜 := 𝕜) (F := F) r s).symm A
-      (tensorOfDualLinearForms 𝕜 F r α) v = A v α := by
-  rw [← mixedMultilinearEquiv_apply, ContinuousLinearEquiv.apply_symm_apply]
-
 end ContinuousMultilinearMap
 
 namespace Bundle.continuousMultilinearMap
@@ -67,13 +59,5 @@ theorem mixedMultilinearFiberEquiv_apply (r s : ℕ) (x : B)
     (v : Fin s → V x) (α : Fin r → V x →L[𝕜] 𝕜) :
     mixedMultilinearFiberEquiv (𝕜 := 𝕜) (F := F) (V := V) r s x A v α =
       A (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 (V x) r α) v := rfl
-
-theorem mixedMultilinearFiberEquiv_symm_apply_tensorOfDualLinearForms (r s : ℕ) (x : B)
-    (A : ContinuousMultilinearMap 𝕜 (fun _ : Fin s => V x)
-      (ContinuousMultilinearMap 𝕜 (fun _ : Fin r => V x →L[𝕜] 𝕜) 𝕜))
-    (v : Fin s → V x) (α : Fin r → V x →L[𝕜] 𝕜) :
-    (mixedMultilinearFiberEquiv (𝕜 := 𝕜) (F := F) (V := V) r s x).symm A
-        (ContinuousMultilinearMap.tensorOfDualLinearForms 𝕜 (V x) r α) v = A v α := by
-  rw [← mixedMultilinearFiberEquiv_apply, ContinuousLinearEquiv.apply_symm_apply]
 
 end Bundle.continuousMultilinearMap
