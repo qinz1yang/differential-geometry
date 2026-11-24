@@ -23450,7 +23450,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteGraphCircles
-public import DifferentialGeometry.Topology.PiecewiseLinear.FoldCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.FoldPlaneCrossing
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeLabels
