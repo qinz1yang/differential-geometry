@@ -23,11 +23,6 @@ def IsSeparatorIn (I M H K : Set E3) : Prop :=
     Separates (((↑) : I → E3) ⁻¹' M) (((↑) : I → E3) ⁻¹' H)
       (((↑) : I → E3) ⁻¹' K)
 
-def IsInnermostSplitStep (I H K C C' L L' T F Ω : Set E3) : Prop :=
-  IsSeparatorIn I C' H K ∧ IsProtectedReplacement C C' F Ω ∧
-    C' = T ∪ L' ∧ T ⊆ C' ∧ (traceCircles L T).Finite ∧ (traceCircles L' T).Finite ∧
-      nullTraceCount L' T < nullTraceCount L T
-
 theorem pairwiseDisjoint_traceCircles (L T : Set E3) :
     (traceCircles L T).PairwiseDisjoint id := by
   rintro C ⟨x, -, rfl, -⟩ D ⟨y, -, rfl, -⟩ hne
