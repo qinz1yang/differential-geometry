@@ -495,9 +495,6 @@ private theorem exists_linearODE_solution_on_Icc_subset
   have hd := hZ_LR_deriv t ht'
   exact hd.mono h_Icc_sub
 
-private def subIntervalSeq (a h₀ b : ℝ) (n : ℕ) : ℝ × ℝ :=
-  (a + (h₀ - a) / ((n : ℝ) + 2), b - (b - h₀) / ((n : ℝ) + 2))
-
 theorem hasLinearODESolution_of_continuousOn
     {F G : Type*} [NormedAddCommGroup F]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]

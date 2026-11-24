@@ -78,20 +78,6 @@ private theorem exists_integral_ratio_bounds {rho : ℝ → ℝ} {a b t : ℝ}
     rw [hdiff] at h5
     nlinarith [h5, h3]
 
-private theorem exp_sub_one_sub_id_abs_le (u : ℝ) (hu : |u| ≤ 1) :
-    |Real.exp u - 1 - u| ≤ u ^ 2 := by
-  have hu1 : ‖(u : ℂ)‖ ≤ 1 := by
-    rw [Complex.norm_real, Real.norm_eq_abs]
-    exact hu
-  have h3 : ((Real.exp u - 1 - u : ℝ) : ℂ) = Complex.exp (u : ℂ) - 1 - (u : ℂ) := by
-    rw [Complex.ofReal_sub, Complex.ofReal_sub, Complex.ofReal_exp, Complex.ofReal_one]
-  have h4 : ‖((Real.exp u - 1 - u : ℝ) : ℂ)‖ ≤ u ^ 2 := by
-    rw [h3]
-    calc ‖Complex.exp (u : ℂ) - 1 - (u : ℂ)‖ ≤ ‖(u : ℂ)‖ ^ 2 :=
-          Complex.norm_exp_sub_one_sub_id_le hu1
-      _ = u ^ 2 := by rw [Complex.norm_real, Real.norm_eq_abs, sq_abs]
-  simpa only [Complex.norm_real, Real.norm_eq_abs] using h4
-
 private theorem exists_exp_integral_slope_bound {rho : ℝ → ℝ} {a b t : ℝ}
     (hrho : ContinuousOn rho (Icc a b)) (ht : t ∈ Ico a b) {η : ℝ} (hη : 0 < η) :
     ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, t + h ≤ b →
@@ -117,7 +103,7 @@ private theorem exists_exp_integral_slope_bound {rho : ℝ → ℝ} {a b t : ℝ
     have h3 : (1 / R) * R = 1 := by field_simp
     have h4 : h * R < 1 := by linarith [h2, h3.le, h3.ge]
     exact le_of_lt (lt_of_le_of_lt hu_bnd h4)
-  have hexp := exp_sub_one_sub_id_abs_le u hu1
+  have hexp := Real.abs_exp_sub_one_sub_id_le hu1
   have hfirst : |u / h - rho t| ≤ η / 2 := by
     have h2 : h⁻¹ * (∫ w in t..(t + h), rho w) = u / h := by
       rw [hu, div_eq_mul_inv, mul_comm]

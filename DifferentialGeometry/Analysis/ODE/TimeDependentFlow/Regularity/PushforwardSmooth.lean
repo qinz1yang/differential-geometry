@@ -81,33 +81,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [CompactSpace M]
 
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private theorem flowFamily_regularity
-    (X : ℝ → ∀ x : M, TangentSpace I x)
-    (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
-    (hbare : ∀ s : ℝ, 0 < s → s < T → ∀ x : M,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => Φ_fam u x) (Ici 0) s
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (X s (Φ_fam s x)))) :
-    (∀ s : ℝ, ContMDiff I I ∞ (Φ_fam s : M → M)) ∧
-    (∀ (s : ℝ) (Y : ∀ x : M, TangentSpace I x),
-      ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (fun x : M => TotalSpace.mk' E (E := TangentSpace I) x (Y x)) →
-      ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
-        (fun x : M => TotalSpace.mk' E (E := TangentSpace I) x
-          (DifferentialGeometry.Diffeomorph.pushforward (Φ_fam s) Y x))) ∧
-    (∀ (s : ℝ) (x : M), MDifferentiableAt I I (Φ_fam s : M → M) x) ∧
-    (∀ s : ℝ, 0 < s → s < T → ∀ x : M,
-      HasMFDerivWithinAt 𝓘(ℝ, ℝ) I (fun u : ℝ => Φ_fam u x) (Ici 0) s
-        ((1 : ℝ →L[ℝ] ℝ).smulRight (X s (Φ_fam s x)))) ∧
-    (∀ s : ℝ, 0 < s → s < T → ∀ x : M,
-      ContinuousWithinAt (fun u : ℝ => Φ_fam u x) (Ici 0) s) :=
-  ⟨fun s => (Φ_fam s).contMDiff,
-   fun s _Y hY => flowFamily_pushforward_contMDiff Φ_fam s hY,
-   fun s x => flowFamily_mdifferentiableAt_fixed_time Φ_fam s x,
-   hbare,
-   fun s hs hsT x => (hbare s hs hsT x).continuousWithinAt⟩
-
 end RegularityPackage
 
 end DifferentialGeometry.Analysis.ODE
