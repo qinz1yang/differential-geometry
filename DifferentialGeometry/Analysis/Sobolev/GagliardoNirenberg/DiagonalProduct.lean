@@ -67,17 +67,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-private lemma tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (S : SmoothCcTensor g r s) :
-    tensorL2Norm (I := I) (M := M) g r s S.toFun ^ 2 =
-      ∫ x, riemannianFiberNormSq (I := I) (M := M) g r s x (S.toSection x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  have hfun : S.toFun = fun x => TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
-      (r := r) (s := s) (x := x) (S.toSection x) := rfl
-  rw [hfun]
-  exact tensorL2Norm_sq_eq_integral_riemannianFiberNormSq (I := I) (M := M) g r s _
-
 omit [BoundarylessManifold I M] in
 theorem exists_integral_diagonalProductGrid_riemannianFiberNormSq_le
     (g : SmoothRiemannianMetric I M) (r s a : ℕ)
