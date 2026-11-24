@@ -345,7 +345,7 @@ theorem hrec6'_of_hrec6 {P : OrientedThreeStage.{u}} {g : P.Metric}
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   intro ind c hc Kh i hlate' εcap Rcap mcap hεcap
-  exact hrec6 ind c hc i (DifferentialGeometry.Analysis.Calculus.tendsto_atTop_of_half_succ_le hlate') εcap Rcap mcap hεcap
+  exact hrec6 ind c hc i (tendsto_atTop_mono hlate' ((tendsto_atTop_add_const_right atTop (1 : ℝ) tendsto_natCast_atTop_atTop).atTop_div_const two_pos)) εcap Rcap mcap hεcap
 
 theorem hcompat_of_decay {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} (ind : ℕ → ℕ) (c : ℕ → ℝ)
@@ -431,7 +431,7 @@ theorem six_lt_neck_scale_of_lateLinkedRecordsSupply_of_linear_time_lower_bound 
           (∀ b, (Rc.static b).hasCanonicalWindow) ∧ pp.modelAccuracy ≤ εcap ∧
             Rcap ≤ pp.modelRadius ∧ mcap ≤ pp.modelOrder ∧ ∀ b, 6 < (Rc.static b).neck.scale := by
   intro ind c hc Kh i hlate' εcap Rcap mcap hεcap
-  have hlate := DifferentialGeometry.Analysis.Calculus.tendsto_atTop_of_half_succ_le hlate'
+  have hlate := (tendsto_atTop_mono hlate' ((tendsto_atTop_add_const_right atTop (1 : ℝ) tendsto_natCast_atTop_atTop).atTop_div_const two_pos))
   obtain ⟨T, hT⟩ := hP5L Rcap εcap mcap hεcap
   have hΛ : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
   obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp

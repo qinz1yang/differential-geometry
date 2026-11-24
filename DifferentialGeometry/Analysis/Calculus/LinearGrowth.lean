@@ -44,10 +44,4 @@ theorem eventually_two_mul_max_lt_succ_mul
       mul_lt_mul_of_pos_right h2C hRpos
     linarith
 
-theorem tendsto_atTop_of_half_succ_le {x : ℕ → ℝ}
-    (h : ∀ k : ℕ, ((k : ℝ) + 1) / 2 ≤ x k) :
-    Tendsto x atTop atTop :=
-  tendsto_atTop_mono h ((tendsto_atTop_add_const_right atTop (1 : ℝ)
-    tendsto_natCast_atTop_atTop).atTop_div_const two_pos)
-
 end DifferentialGeometry.Analysis.Calculus
