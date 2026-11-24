@@ -254,15 +254,6 @@ theorem tensorChartComp_eq_zero_of_section_eq_zero
   rw [hS]
   exact tensorChartComp_zero (I := I) (M := M) g r s α Idx Jdx
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-theorem card_tensorChartComp_index (r s : ℕ) :
-    Fintype.card
-        ((Fin r → Fin (Module.finrank ℝ E)) ×
-          (Fin s → Fin (Module.finrank ℝ E))) =
-      (Module.finrank ℝ E) ^ (r + s) := by
-  rw [Fintype.card_prod, Fintype.card_fun, Fintype.card_fun,
-    Fintype.card_fin, Fintype.card_fin, Fintype.card_fin, ← pow_add]
-
 end Tensor
 end Sobolev
 end Analysis
