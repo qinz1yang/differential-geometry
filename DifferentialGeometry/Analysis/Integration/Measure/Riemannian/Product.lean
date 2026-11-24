@@ -4,8 +4,6 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.LinearAlgebra.Determinant
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
-public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
-public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.ProductModel
 
 @[expose] public section
