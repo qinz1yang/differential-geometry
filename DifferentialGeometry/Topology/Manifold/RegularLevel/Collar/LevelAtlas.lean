@@ -19,15 +19,6 @@ def insertZero (m : ℕ) (z : MorseModel m) : MorseModel (m + 1) :=
 theorem contDiff_insertZero (m : ℕ) : ContDiff ℝ ∞ (insertZero m) :=
   (levelSetSplit m).toContinuousLinearEquiv.contDiff.comp (contDiff_id.prodMk contDiff_const)
 
-private theorem insertZero_fst {m : ℕ} {z : MorseModel (m + 1)}
-    (hz : z (Fin.last m) = 0) : insertZero m (levelSetSplitFst m z) = z := by
-  have h := (levelSetSplit m).apply_symm_apply z
-  change levelSetSplit m (levelSetSplitFst m z, z (Fin.last m)) = z at h
-  rwa [hz] at h
-
-private theorem fst_insertZero {m : ℕ} (z : MorseModel m) :
-    levelSetSplitFst m (insertZero m z) = z := levelSetSplitFst_split m z 0
-
 variable {m : ℕ} {H : Type*} [TopologicalSpace H]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   (I : ModelWithCorners ℝ (MorseModel (m + 1)) H)
@@ -57,8 +48,12 @@ theorem levelCoordinates_insert {f : M → ℝ} {a : ℝ}
     (x y : {y : M // f y = a}) (hy : (y : M) ∈ (levelCoordinates I hf hr x).source) :
     insertZero m (levelSetSplitFst m (levelCoordinates I hf hr x y)) =
       levelCoordinates I hf hr x y := by
-  apply insertZero_fst
-  rw [(levelCoordinates_spec I hf hr x).2 y hy, y.2, sub_self]
+  have hz : (levelCoordinates I hf hr x y) (Fin.last m) = 0 := by
+    rw [(levelCoordinates_spec I hf hr x).2 y hy, y.2, sub_self]
+  have h := (levelSetSplit m).apply_symm_apply (levelCoordinates I hf hr x y)
+  change levelSetSplit m (levelSetSplitFst m (levelCoordinates I hf hr x y),
+    (levelCoordinates I hf hr x y) (Fin.last m)) = levelCoordinates I hf hr x y at h
+  rwa [hz] at h
 
 theorem levelCoordinates_inverse_mem {f : M → ℝ} {a : ℝ}
     (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -110,7 +105,7 @@ def levelChart {f : M → ℝ} {a : ℝ}
       rw [dite_eq_left hz]
       change levelSetSplitFst m (Φ (Φ.symm (insertZero m z))) = z
       erw [Φ.right_inv hz]
-      exact fst_insertZero z
+      exact levelSetSplitFst_split m z 0
     open_source := Φ.open_source.preimage continuous_subtype_val
     open_target := Φ.open_target.preimage (contDiff_insertZero m).continuous
     continuousOn_toFun := (levelSetSplitFst m).continuous.comp_continuousOn
