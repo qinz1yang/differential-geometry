@@ -36,22 +36,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 variable [IsManifold I 1 M]
 
-private theorem mapsTo_prod_slice
-    {α β γ : Type*} {s : Set α} {t : Set β} {u : Set γ} {f : α × β → γ}
-    (hf : Set.MapsTo f (s ×ˢ t) u) {a : α} (ha : a ∈ s) :
-    Set.MapsTo (fun b => f (a, b)) t u :=
-  fun _b hb => hf ⟨ha, hb⟩
-
-private theorem continuousOn_subtype_prod
-    {α β γ : Type*} [TopologicalSpace α] [TopologicalSpace β] [TopologicalSpace γ]
-    {s : Set α} {t : Set β} {f : α × β → γ}
-    (hf : ContinuousOn f (s ×ˢ t)) :
-    ContinuousOn
-      (fun q : {a : α // a ∈ s} × β => f (q.1.1, q.2))
-      {q : {a : α // a ∈ s} × β | q.2 ∈ t} :=
-  hf.comp ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
-    (fun q hq => ⟨q.1.2, hq⟩)
-
 omit [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 private theorem metricCLMSection_Ioo
     (g : ℝ → SmoothRiemannianMetric I M) (a b : ℝ)
@@ -864,19 +848,6 @@ private theorem gramPiJet_contOn
     (continuousOn_id.prodMk continuousOn_const)
     (fun t ht => ⟨ht, hy⟩)).congr fun t _ => rfl
 
-private theorem uniform_comp_compact
-    {ι X₀ Y Z : Type*} [UniformSpace Y] [UniformSpace Z]
-    {F : ι → X₀ → Y} {f : X₀ → Y} {l : Filter ι} {K : Set X₀}
-    {g : Y → Z}
-    (h : TendstoUniformlyOn F f l K)
-    (hK : IsCompact (f '' K))
-    (hg : ∀ y ∈ f '' K, ContinuousAt g y) :
-    TendstoUniformlyOn (fun i x => g (F i x)) (fun x => g (f x)) l K := by
-  intro r hr
-  have hlocal := hK.uniformContinuousAt_of_continuousAt g hg hr
-  filter_upwards [h _ hlocal] with i hi x hx
-  exact hi x hx ⟨x, hx, rfl⟩
-
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem gramJet_tendsto
     {R : letI : TopologicalSpace P.M := P.topology
@@ -1088,8 +1059,14 @@ private theorem gramRHS_tendsto
       (fun p : Analysis.MatJet E (Module.finrank Real E) =>
         Analysis.jetRicciFlow (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) p i j) (Jinf t)
     exact (contDiffAt_pi.mp (contDiffAt_pi.mp hΦ i) j).continuousAt
-  have hcomp := uniform_comp_compact (g := op) hJ
-    (isCompact_Icc.image_of_continuousOn hJinf) hop
+  have hcomp : TendstoUniformlyOn (fun k t => op (J k t)) (fun t => op (Jinf t))
+      atTop (Set.Icc β ψ) := by
+    intro r hr
+    have hlocal :=
+      (isCompact_Icc.image_of_continuousOn hJinf).uniformContinuousAt_of_continuousAt
+        op hop hr
+    filter_upwards [hJ _ hlocal] with k hk x hx
+    exact hk x hx ⟨x, hx, rfl⟩
   simpa only [J, Jinf, op] using hcomp
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -1564,8 +1541,10 @@ theorem gramSmooth
     exact (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_det_pos (I := I) (co.gInf t) x₀ hxbase).ne'
   have hRhsSlices : ∀ t ∈ J, ContDiffOn Real ∞ (RHS t) V := by
     intro t ht
-    have hmaps : Set.MapsTo (fun y => Analysis.jet2 (G t) y) V Ω :=
-      mapsTo_prod_slice hJetMaps ht
+    have hmaps : Set.MapsTo (fun y => Analysis.jet2 (G t) y) V Ω := by
+      change Set.MapsTo
+        (fun y => Function.uncurry (fun t y => Analysis.jet2 (G t) y) (t, y)) V Ω
+      exact fun _ hb => hJetMaps ⟨ht, hb⟩
     exact (hΦ.comp (hJetSlices t ht) hmaps).congr fun y _ => rfl
   have hpde : ∀ t ∈ J, ∀ y ∈ V,
       HasDerivAt (fun s => G s y) (RHS t y) t := by
@@ -1836,8 +1815,10 @@ theorem gramSmoothIcc
         (I := I) (co.gInf t) x₀ hxbase).ne'
   have hRhsSlices : ∀ t ∈ J, ContDiffOn Real ∞ (RHS t) V := by
     intro t ht
-    have hmaps : Set.MapsTo (fun y => Analysis.jet2 (G t) y) V Ω :=
-      mapsTo_prod_slice hJetMaps ht
+    have hmaps : Set.MapsTo (fun y => Analysis.jet2 (G t) y) V Ω := by
+      change Set.MapsTo
+        (fun y => Function.uncurry (fun t y => Analysis.jet2 (G t) y) (t, y)) V Ω
+      exact fun _ hb => hJetMaps ⟨ht, hb⟩
     exact (hΦ.comp (hJetSlices t ht) hmaps).congr fun y _ => rfl
   have hbase : Analysis.SpaceJetDiff 0 G J V := by
     intro r
@@ -2083,7 +2064,10 @@ theorem smoothMetric
       (Set.Ioo a b) (fun t x => metricTensorField (I := I) (co.gInf t) x) := by
     apply metricTensorCont_of_chartGram (I := I) (K := Set.Ioo a b) co.gInf
     intro x₀ i j
-    exact continuousOn_subtype_prod (hgram x₀ i j).continuousOn
+    have hcomp := (hgram x₀ i j).continuousOn.comp
+      ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd).continuousOn
+      (fun q hq => ⟨q.1.2, hq⟩)
+    exact hcomp.congr fun q _ => rfl
   refine ⟨?_, ?_, hcontTensor, ?_⟩
   · intro x X Y
     have hcurve : ContMDiffOn 𝓘(ℝ, ℝ) (𝓘(ℝ, ℝ).prod I) ∞
