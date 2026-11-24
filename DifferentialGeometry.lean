@@ -22833,7 +22833,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInvariance
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryInwardPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryIsotopyExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkDirections
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryLinkGerm
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMatch
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMatchMobius
