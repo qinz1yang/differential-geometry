@@ -229,26 +229,6 @@ def duhamelReprL2
         g r s a hT u₀ f).repr t)
 
 omit [BoundarylessManifold I M] in
-theorem duhamelReprL2_ae
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
-    {T : ℝ} (hT : 0 < T)
-    (u₀ : TensorHs (I := I) (M := M) g r s (a + 2))
-    (f : timeL2 (TensorHs (I := I) (M := M) g r s a) T)
-    {R : ℝ} (hR : 0 ≤ R)
-    (hball : ∀ᵐ t ∂(timeMeasure T),
-      ‖tensorHsInclusion (I := I) (M := M)
-        (g := g) (r := r) (s := s)
-        (show a + 1 ≤ a + 2 by linarith)
-        (maximalRegularityDuhamelSolutionField (I := I) (M := M)
-          a hT u₀ f t)‖ ≤ R) :
-    duhamelReprL2 (I := I) (M := M)
-        g r s a hT u₀ f hR hball =ᵐ[timeMeasure T]
-      fun t => (duhamelCross (I := I) (M := M)
-        g r s a hT u₀ f).repr t :=
-  (duhamelRepr_memLp (I := I) (M := M)
-    g r s a hT u₀ f hR hball).coeFn_toLp
-
-omit [BoundarylessManifold I M] in
 theorem duhamelReprL2_ae_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ)
     {T : ℝ} (hT : 0 < T)
@@ -265,8 +245,12 @@ theorem duhamelReprL2_ae_le
       ‖duhamelReprL2 (I := I) (M := M)
         g r s a hT u₀ f hR hball t‖ ≤ R := by
   filter_upwards [
-    duhamelReprL2_ae (I := I) (M := M)
-      g r s a hT u₀ f hR hball,
+    (show duhamelReprL2 (I := I) (M := M)
+        g r s a hT u₀ f hR hball =ᵐ[timeMeasure T]
+      fun t => (duhamelCross (I := I) (M := M)
+        g r s a hT u₀ f).repr t from
+      (duhamelRepr_memLp (I := I) (M := M)
+        g r s a hT u₀ f hR hball).coeFn_toLp),
     duhamelRepr_field_ae (I := I) (M := M)
       g r s a hT u₀ f,
     hball] with t hcoe hrepr ht

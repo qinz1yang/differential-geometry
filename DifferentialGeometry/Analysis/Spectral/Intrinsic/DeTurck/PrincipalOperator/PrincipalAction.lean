@@ -81,8 +81,12 @@ theorem lowRegularityState_ae
       (p := 2) (μ := timeMeasure T)
       (Analysis.Parabolic.duhamelReprL2 (I := I) (M := M)
         g 0 2 (1 : ℝ) hT 0 f hR hball)
-  have hcoe := Analysis.Parabolic.duhamelReprL2_ae (I := I) (M := M)
-    g 0 2 (1 : ℝ) hT 0 f hR hball
+  have hcoe := (show Analysis.Parabolic.duhamelReprL2 (I := I) (M := M)
+      g 0 2 (1 : ℝ) hT 0 f hR hball =ᵐ[timeMeasure T]
+    fun t => (Analysis.Parabolic.duhamelCross (I := I) (M := M)
+      g 0 2 (1 : ℝ) hT 0 f).repr t from
+    (Analysis.Parabolic.duhamelRepr_memLp (I := I) (M := M)
+      g 0 2 (1 : ℝ) hT 0 f hR hball).coeFn_toLp)
   have hfield := Analysis.Parabolic.duhamelRepr_field_ae (I := I) (M := M)
     g 0 2 (1 : ℝ) hT 0 f
   filter_upwards [hmap, hcoe, hfield] with t hm hc hf
