@@ -715,23 +715,6 @@ theorem weightedGradCoeffDiv_tendsto
       from funext h_termN, h_termLim]
   exact h_add
 
-omit [CompleteSpace E] in
-theorem weightedGradCoeffDivSum_tendsto
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    Filter.Tendsto
-      (fun n => ∑ l : Fin (Module.finrank ℝ E),
-        (euclidPartial_weightedGradCoeff_pouSmul_memLp (I := I) (M := M)
-          g r s i α P₀ l n).toLp _)
-      atTop
-      (𝓝 (∑ l : Fin (Module.finrank ℝ E),
-        (weightedGradCoeffDivLimit_memLp (I := I) (M := M)
-          g r s i α P₀ l).toLp _)) :=
-  tendsto_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-    (fun l _ => weightedGradCoeffDiv_tendsto (I := I) (M := M)
-      g r s i α P₀ l)
-
 noncomputable def covLowerOrderRotationValueCoeffLimit
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)

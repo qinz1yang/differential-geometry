@@ -326,8 +326,9 @@ theorem weightedGradCoeffDivSum_source_tendsto
     intro y hy
     rw [image_eq_zero_of_notMem_tsupport (fun h => hy (hψ_support h)), mul_zero]
   have h_tendsto_lp : Filter.Tendsto gseq atTop (𝓝 glim) :=
-    weightedGradCoeffDivSum_tendsto (I := I) (M := M)
-      g r s i α P₀
+    tendsto_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+      (fun l _ => weightedGradCoeffDiv_tendsto (I := I) (M := M)
+        g r s i α P₀ l)
   have h_main := tendsto_lp_inner_integral
     (μ := chartLebesgueMeasure (I := I) (M := M) α) m h_tendsto_lp
   rw [h_int_lim] at h_main
