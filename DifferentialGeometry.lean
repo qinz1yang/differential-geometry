@@ -550,7 +550,6 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.ValZeroDerivative
 public import DifferentialGeometry.Analysis.Calculus.Manifold.WeightedBlendBounds
 public import DifferentialGeometry.Analysis.Calculus.ManifoldDerivative
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.AlmostIsometry
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.CompactLocalization
