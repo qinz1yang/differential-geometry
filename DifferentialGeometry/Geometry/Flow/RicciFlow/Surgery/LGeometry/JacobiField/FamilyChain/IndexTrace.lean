@@ -201,17 +201,6 @@ private theorem intervalIntegrable_lagrangian {k : ℕ} (hk : k < ch.n) :
     (fun t ht => (ch.W k).mem_carrier (ch.piece k hk ht))
   exact hh.intervalIntegrable_of_Icc (ch.lt k hk).le
 
-private theorem sum_lRegularizedIndex_piece_integrand_algebra (s b A R L : ℝ) :
-    (s / b) ^ 2 * A + 3 / (2 * b ^ 2) - (2 * s ^ 2 / b ^ 2) * R =
-      ((L / 4 + (s ^ 2 * A - 2 * s ^ 2 * R)) - L / 4) / b ^ 2 + 3 / (2 * b ^ 2) := by
-  rw [div_pow]
-  ring
-
-private theorem sum_lRegularizedIndex_piece_derivative_algebra (b D L C : ℝ) (hb : b ≠ 0) :
-    b ^ 2 * (((D - L / 4) / b ^ 2 + C) - C) + L / 4 = D := by
-  rw [add_sub_cancel_right, mul_comm (b ^ 2) ((D - L / 4) / b ^ 2),
-    div_mul_cancel₀ _ (pow_ne_zero 2 hb), sub_add_cancel]
-
 private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {k : ℕ}
     (hk : k < ch.n) {b : ℝ} (hb : 0 < b) :
     ∑ l, lRegularizedIndex (ch.W k).S T (ch.γ k) (fun r => (r / b) • P l k r)
@@ -245,9 +234,15 @@ private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 <
     rw [huIcc] at hs
     simp only [hF, hD']
     rw [ch.sum_integrand_eq hP hn hk hb hs]
-    exact sum_lRegularizedIndex_piece_integrand_algebra s b
-      (∑ l, lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k) (P l k) (P l k) s)
-      ((ch.W k).S.scalar (T - s ^ 2) (ch.γ k s)) (L s)
+    have halg : (s / b) ^ 2 * (∑ l, lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k)
+        (P l k) (P l k) s) + 3 / (2 * b ^ 2) -
+        (2 * s ^ 2 / b ^ 2) * ((ch.W k).S.scalar (T - s ^ 2) (ch.γ k s)) =
+        ((L s / 4 + (s ^ 2 * (∑ l, lRegularizedIndexIntegrand (ch.W k).S T (ch.γ k)
+          (P l k) (P l k) s) - 2 * s ^ 2 * ((ch.W k).S.scalar (T - s ^ 2) (ch.γ k s)))) -
+          L s / 4) / b ^ 2 + 3 / (2 * b ^ 2) := by
+      rw [div_pow]
+      ring
+    exact halg
   have hFint : IntervalIntegrable F MeasureTheory.volume (ch.c k) (ch.c (k + 1)) := by
     have h := IntervalIntegrable.sum Finset.univ fun l _ => hInt l
     rw [Finset.sum_fn] at h
@@ -258,8 +253,11 @@ private theorem sum_lRegularizedIndex_piece (hP : ch.IsAdaptedFrame P) (hn : 0 <
         MeasureTheory.volume (ch.c k) (ch.c (k + 1)))).const_mul (b ^ 2)).add (hLag.div_const 4))
     have h := hpt s (uIoc_subset_uIcc hs)
     rw [h]
-    exact sum_lRegularizedIndex_piece_derivative_algebra b (D' s) (L s)
-      (3 / (2 * b ^ 2)) hb.ne'
+    have halg : b ^ 2 * (((D' s - L s / 4) / b ^ 2 + 3 / (2 * b ^ 2)) - 3 / (2 * b ^ 2)) +
+        L s / 4 = D' s := by
+      rw [add_sub_cancel_right, mul_comm (b ^ 2) ((D' s - L s / 4) / b ^ 2),
+        div_mul_cancel₀ _ (pow_ne_zero 2 hb.ne'), sub_add_cancel]
+    exact halg
   have hFTC : ∫ s in (ch.c k)..(ch.c (k + 1)), D' s =
       ch.energy k (ch.c (k + 1)) - ch.energy k (ch.c k) :=
     intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -316,9 +314,6 @@ private theorem energy_node {k : ℕ} (hk : k + 1 < ch.n) :
   simp only [energy, lRegularizedLagrangian]
   rw [hI, hR]
 
-private theorem energy_zero_zero : ch.energy 0 (ch.c 0) = 0 := by
-  simp [energy, ch.c_zero]
-
 private theorem sum_range_energy :
     ∑ k ∈ Finset.range ch.n, (ch.energy k (ch.c (k + 1)) - ch.energy k (ch.c k)) =
       ch.energy (ch.n - 1) (ch.c ch.n) := by
@@ -332,10 +327,9 @@ private theorem sum_range_energy :
       rw [ch.energy_node (k := j) hk]
   rw [Finset.sum_congr rfl fun k hk => hstep k (Finset.mem_range.1 hk), Finset.sum_range_sub]
   change ch.energy (ch.n - 1) (ch.c ch.n) - ch.energy 0 (ch.c 0) = _
-  rw [ch.energy_zero_zero, sub_zero]
-
-private theorem sum_range_sub_c : ∑ k ∈ Finset.range ch.n, (ch.c (k + 1) - ch.c k) = v := by
-  rw [Finset.sum_range_sub, ch.c_n, ch.c_zero, sub_zero]
+  have hzero : ch.energy 0 (ch.c 0) = 0 := by
+    simp [energy, ch.c_zero]
+  rw [hzero, sub_zero]
 
 theorem sum_historyLIndex (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {b : ℝ} (hb : 0 < b) :
     ∑ l, ch.toLWindowChain.historyLIndex (fun k s => (s / b) • P l k s)
@@ -346,9 +340,11 @@ theorem sum_historyLIndex (hP : ch.IsAdaptedFrame P) (hn : 0 < ch.n) {b : ℝ} (
   simp only [LWindowChain.historyLIndex]
   rw [Finset.sum_comm, Finset.sum_congr rfl fun k hk =>
     ch.sum_lRegularizedIndex_piece hP hn (Finset.mem_range.1 hk) hb]
+  have hsumc : ∑ k ∈ Finset.range ch.n, (ch.c (k + 1) - ch.c k) = v := by
+    rw [Finset.sum_range_sub, ch.c_n, ch.c_zero, sub_zero]
   have hc : ∑ k ∈ Finset.range ch.n, 3 * (ch.c (k + 1) - ch.c k) / (2 * b ^ 2) =
       3 * v / (2 * b ^ 2) := by
-    rw [← Finset.sum_div, ← Finset.mul_sum, ch.sum_range_sub_c]
+    rw [← Finset.sum_div, ← Finset.mul_sum, hsumc]
   rw [Finset.sum_add_distrib, hc, ← Finset.sum_div, Finset.sum_sub_distrib, ← Finset.sum_div,
     ch.sum_range_energy]
 
