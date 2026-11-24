@@ -15,23 +15,6 @@ open scoped ContDiff Manifold
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-private theorem exists_open_neighborhoods_of_compact_union
-    {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X] [RegularSpace X]
-    {C D V T₀ : Set X} (hC : IsCompact C) (hD : IsCompact D)
-    (hV : IsOpen V) (hT₀ : IsOpen T₀) (hCV : C ⊆ V) (hDT₀ : D ⊆ T₀) :
-    ∃ A T W : Set X, IsOpen A ∧ IsOpen T ∧ IsOpen W ∧
-      IsCompact (closure A) ∧ IsCompact (closure T) ∧ IsCompact (closure W) ∧
-      C ⊆ A ∧ D ⊆ T ∧ C ∪ D ⊆ W ∧
-      closure A ⊆ V ∧ closure T ⊆ T₀ ∧ closure W ⊆ A ∪ T := by
-  obtain ⟨A, hA, hCA, hAV, hAc⟩ :=
-    exists_open_between_and_isCompact_closure hC hV hCV
-  obtain ⟨T, hT, hDT, hTT₀, hTc⟩ :=
-    exists_open_between_and_isCompact_closure hD hT₀ hDT₀
-  obtain ⟨W, hW, hCDW, hWAT, hWc⟩ :=
-    exists_open_between_and_isCompact_closure (hC.union hD) (hA.union hT)
-      (union_subset_union hCA hDT)
-  exact ⟨A, T, W, hA, hT, hW, hAc, hTc, hWc, hCA, hDT, hCDW, hAV, hTT₀, hWAT⟩
-
 private theorem chart_map_coordinate_convergence
     {E X α : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
     [TopologicalSpace X] [ChartedSpace E X]
@@ -167,9 +150,22 @@ theorem exists_contMDiffOn_with_chart_convergence_on_finite_union
       have hK : IsCompact K :=
         (S.isCompact_biUnion fun b hb ↦ hC b (Finset.mem_insert_of_mem hb)).union
           isCompact_singleton
-      obtain ⟨A, T, W, hA, hT, hW, hAc, hTc, hWc, hKA, hCT, hKW, hAV, hTσ, hWAT⟩ :=
-        exists_open_neighborhoods_of_compact_union hK (hC a (Finset.mem_insert_self a S))
-          hV (σ a).open_target hCV (hCσ a (Finset.mem_insert_self a S))
+      have hmain : ∃ A T W : Set X, IsOpen A ∧ IsOpen T ∧ IsOpen W ∧
+          IsCompact (closure A) ∧ IsCompact (closure T) ∧ IsCompact (closure W) ∧
+          K ⊆ A ∧ C a ⊆ T ∧
+          K ∪ C a ⊆ W ∧
+          closure A ⊆ V ∧ closure T ⊆ (σ a).target ∧ closure W ⊆ A ∪ T := by
+        obtain ⟨A, hA, hCA, hAV, hAc⟩ :=
+          exists_open_between_and_isCompact_closure hK hV hCV
+        obtain ⟨T, hT, hDT, hTT₀, hTc⟩ :=
+          exists_open_between_and_isCompact_closure (hC a (Finset.mem_insert_self a S))
+            (σ a).open_target (hCσ a (Finset.mem_insert_self a S))
+        obtain ⟨W, hW, hCDW, hWAT, hWc⟩ :=
+          exists_open_between_and_isCompact_closure
+            (hK.union (hC a (Finset.mem_insert_self a S))) (hA.union hT)
+            (union_subset_union hCA hDT)
+        exact ⟨A, T, W, hA, hT, hW, hAc, hTc, hWc, hCA, hDT, hCDW, hAV, hTT₀, hWAT⟩
+      obtain ⟨A, T, W, hA, hT, hW, hAc, hTc, hWc, hKA, hCT, hKW, hAV, hTσ, hWAT⟩ := hmain
       have hAV' : A ⊆ V := subset_closure.trans hAV
       have hTσ' : T ⊆ (σ a).target := subset_closure.trans hTσ
       have hpointK : x₀ ∈ K := Or.inr rfl
