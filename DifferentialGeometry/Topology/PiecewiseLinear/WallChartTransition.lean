@@ -31,7 +31,7 @@ theorem AffineIndependent.comp_affineMap_of_injOn {ι E F : Type*} [Finite ι]
   have hn : (0 : ℝ) < Fintype.card ι := Nat.cast_pos.mpr Fintype.card_pos
   set n : ℝ := (Fintype.card ι : ℝ) with hndef
   have hn' : n ≠ 0 := hn.ne'
-  set B : ℝ := ∑ i, (|w₁ i| + |w₂ i|) with hBdef
+  set B : ℝ := ∑ i, (|w₁ i| + |w₂ i|)
   have hB : 0 ≤ B := Finset.sum_nonneg fun i _ => by positivity
   have hle₁ : ∀ i, |w₁ i| ≤ B := fun i =>
     (le_add_of_nonneg_right (abs_nonneg _)).trans
