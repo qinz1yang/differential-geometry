@@ -29,33 +29,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M]
 
-private lemma model_eval_deriv {s : ℕ}
-    (A : E → Tensor0SModel (𝕜 := Real) (E := E) s)
-    (u : Real → E) (V : Fin s → Real → E) (t : Real)
-    (hA : DifferentiableAt Real A (u t))
-    (hu : DifferentiableAt Real u t)
-    (hV : ∀ a, DifferentiableAt Real (V a) t) :
-    HasDerivAt (fun r => A (u r) (fun a => V a r))
-      (fderiv Real A (u t) (deriv u t) (fun a => V a t) +
-        ∑ a, A (u t)
-          (Function.update (fun b => V b t) a (deriv (V a) t))) t := by
-  classical
-  let : CompleteSpace E := FiniteDimensional.complete Real E
-  have hAc := (hA.comp t hu).hasDerivAt
-  have h := hAc.hasFDerivAt.continuousMultilinearMap_apply
-    (fun a => (hV a).hasDerivAt.hasFDerivAt)
-  have hcomp : deriv (A ∘ u) t =
-      fderiv Real A (u t) (deriv u t) := by
-    exact fderiv_comp_deriv t hA hu
-  convert h.hasDerivAt using 1 <;>
-    first
-    | rfl
-    | simp only [add_apply, ContinuousLinearMap.comp_apply,
-        ContinuousMultilinearMap.apply_apply,
-        ContinuousMultilinearMap.toContinuousLinearMap_apply,
-        FunLike.coe_sum, Finset.sum_apply,
-        ContinuousLinearMap.toSpanSingleton_apply, one_smul, hcomp,
-        Function.comp_apply]
 
 theorem tensor0SField_hasDerivAt_evalAlong {s : ℕ}
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -106,7 +79,29 @@ theorem tensor0SField_hasDerivAt_evalAlong {s : ℕ}
         range_mem_nhds_isInteriorPoint (I := I) hint
       simpa [u, x] using hmdiff.mdifferentiableAt (by simpa using hmem)
     exact mdifferentiableAt_iff_differentiableAt.mp hat
-  have hmodel := model_eval_deriv Am u Vm t hAm hu hV
+  have hmodel :
+      HasDerivAt (fun r => Am (u r) (fun a => Vm a r))
+        (fderiv Real Am (u t) (deriv u t) (fun a => Vm a t) +
+          ∑ a, Am (u t)
+            (Function.update (fun b => Vm b t) a (deriv (Vm a) t))) t
+      := by
+        classical
+        let : CompleteSpace E := FiniteDimensional.complete Real E
+        have hAc := (hAm.comp t hu).hasDerivAt
+        have h := hAc.hasFDerivAt.continuousMultilinearMap_apply
+          (fun a => (hV a).hasDerivAt.hasFDerivAt)
+        have hcomp : deriv (Am ∘ u) t =
+            fderiv Real Am (u t) (deriv u t) := by
+          exact fderiv_comp_deriv t hAm hu
+        convert h.hasDerivAt using 1 <;>
+          first
+          | rfl
+          | simp only [add_apply, ContinuousLinearMap.comp_apply,
+              ContinuousMultilinearMap.apply_apply,
+              ContinuousMultilinearMap.toContinuousLinearMap_apply,
+              FunLike.coe_sum, Finset.sum_apply,
+              ContinuousLinearMap.toSpanSingleton_apply, one_smul, hcomp,
+              Function.comp_apply, Vm]
   have hbase : x ∈ e.baseSet :=
     FiberBundle.mem_baseSet_trivializationAt E (TangentSpace I) x
   have hsrc : {r : Real | γ r ∈ e.baseSet} ∈ 𝓝 t :=
