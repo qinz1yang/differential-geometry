@@ -24,16 +24,6 @@ variable {E H M F K N : Type*}
   [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
   [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N] [T2Space N]
 
-omit [T2Space M] in
-private theorem leviCivitaConnection_scaleMetric_eq
-    (g : SmoothRiemannianMetric I M) {c : ℝ} (hc : 0 < c) :
-    leviCivitaConnection (scaleMetric c hc g) = leviCivitaConnection g := by
-  ext Y x v
-  by_cases hY : MDiffAt (T% Y) x
-  · exact lcConn_scaleMetric_apply (I := I) c hc g Y x hY v
-  · simp [leviCivitaConnection, CovariantDerivative.leviCivitaConnection,
-      CovariantDerivative.leviCivitaAux, hY]
-
 theorem leviCivita_prod_scale_left_eq
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     {c : ℝ} (hc : 0 < c) :
@@ -61,8 +51,13 @@ theorem leviCivita_prod_scale_left_eq
         (trivializationAt (E × F) (TangentSpace (I.prod J)) x) x) v') w =
         (((leviCivitaConnection (g.prod h)).connectionForm
           (trivializationAt (E × F) (TangentSpace (I.prod J)) x) x) v') w
-      rw [connectionForm_leviCivita_prod, connectionForm_leviCivita_prod,
-        leviCivitaConnection_scaleMetric_eq (I := I) g hc]
+      have hscale : leviCivitaConnection (scaleMetric c hc g) = leviCivitaConnection g := by
+        ext Y x v
+        by_cases hY : MDiffAt (T% Y) x
+        · exact lcConn_scaleMetric_apply (I := I) c hc g Y x hY v
+        · simp [leviCivitaConnection, CovariantDerivative.leviCivitaConnection,
+            CovariantDerivative.leviCivitaAux, hY]
+      rw [connectionForm_leviCivita_prod, connectionForm_leviCivita_prod, hscale]
     rw [hform] at hleft
     have h := congrArg (fun z : E × F => e.symmL ℝ x z) (hleft.trans hright.symm)
     simpa only [e.symmL_continuousLinearMapAt (R := ℝ) hx] using h
