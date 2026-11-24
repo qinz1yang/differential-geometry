@@ -4966,10 +4966,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.F
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.FiberNorm.SummandBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.ChartGramContinuity
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Metric.UniformUpperBound
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.ChartTwistBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberFromModel
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.FiberToModel
-public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.IntrinsicDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.Tensor.SlotChartSmoothness
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continuity
