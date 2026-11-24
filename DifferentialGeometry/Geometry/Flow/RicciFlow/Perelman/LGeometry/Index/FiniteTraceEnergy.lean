@@ -19,19 +19,6 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators
 
 universe uM uE uH
 
-private theorem linearCutoff_hamWeight_div (t a delta h : ℝ)
-    (hdelta : delta ≠ 0) (ht : t ≠ 0) :
-    (((t - a) / delta) / t) ^ 2 * h = (((t - a) / t) ^ 2 * h) / delta ^ 2 := by
-  field_simp [hdelta, ht]
-
-private theorem linearCutoff_trace_energy_normalize (m delta v r energy speedSq : ℝ)
-    (hdelta : delta ≠ 0) (hv : v ≠ 0) :
-    (2 * m * delta - 4 * (v * delta ^ 2 * r) - energy +
-      (delta ^ 2 / v) * ((1 / 2 : ℝ) * speedSq + 2 * v ^ 2 * r)) /
-        (2 * delta ^ 2) =
-      m / delta - v * r - energy / (2 * delta ^ 2) + speedSq / (4 * v) := by
-  field_simp [hdelta, hv]; ring
-
 private theorem sum_sub_of_fin_matching {n : ℕ} (f g : Fin (n + 1) → ℝ)
     (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
     (∑ i : Fin (n + 1), (f i - g i)) = f (Fin.last n) - g 0 := by
@@ -55,26 +42,6 @@ private theorem sum_sub_of_fin_matching {n : ℕ} (f g : Fin (n + 1) → ℝ)
     Fin.sum_univ_eq_sum_range (fun k => L (k + 1) - L k) n,
     Finset.sum_range_sub L n, hLn, hL0]
   ring
-
-private theorem linearCutoff_trace_rescale
-    (m a delta left right scalarRight scalarLeft hamEnergy : ℝ)
-    (hdelta : delta ≠ 0) :
-    4 * delta ^ 2 *
-        ((m / 2) * ((right - left) * (1 / delta) ^ 2) -
-          (right * ((right - a) / delta) ^ 2 * scalarRight -
-            left * ((left - a) / delta) ^ 2 * scalarLeft) - hamEnergy / delta ^ 2) =
-      2 * m * (right - left) -
-        4 * (right * (right - a) ^ 2 * scalarRight -
-          left * (left - a) ^ 2 * scalarLeft) - 4 * hamEnergy := by
-  field_simp [hdelta]
-  ring
-
-private theorem linearCutoff_trace_substitute
-    (x m length q energy f ham : ℝ)
-    (ht : x = 2 * m * length - 4 * q - 4 * ham)
-    (he : 4 * ham = energy - f) :
-    x = 2 * m * length - 4 * q - energy + f := by
-  linarith only [ht, he]
 
 theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
     {n : ℕ} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -185,7 +152,7 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
       intro t ht
       have ht0 := hnonzero t (by simpa only [uIcc_of_le (hordered i)] using ht)
       dsimp only [chi]
-      exact linearCutoff_hamWeight_div t a delta _ hd.ne' ht0
+      field_simp [hd.ne', ht0]
     have ht : 4 * delta ^ 2 * J i =
         2 * (Module.finrank ℝ E : ℝ) * (s i.succ - s i.castSucc) -
           4 * (Q i (s i.succ) - Q i (s i.castSucc)) -
@@ -195,18 +162,14 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
       rw [htrace, hHamEq, intervalIntegral.integral_const]
       dsimp only [Q, R, chi]
       simp only [smul_eq_mul]
-      convert linearCutoff_trace_rescale (Module.finrank ℝ E : ℝ) a delta
-        (s i.castSucc) (s i.succ)
-        ((S i).scalar (T - (s i.succ) ^ 2) (alpha i (s i.succ)))
-        ((S i).scalar (T - (s i.castSucc) ^ 2) (alpha i (s i.castSucc)))
-        (∫ t in (s i.castSucc)..(s i.succ),
-          ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) hd.ne' using 1
+      field_simp [hd.ne']
+      ring
     have he := integral_lHamSq_mul_eq_of_geodesic (S i) (hS i) T (alpha i) (a := a)
       (ha.trans_le (hleft i)) (hordered i) (hgeo i) (hLag i) (hHam i)
     change 4 * (∫ t in (s i.castSucc)..(s i.succ),
       ((t - a) / t) ^ 2 * lHamSq (S i) T (alpha i) t) =
         A i - (F i (s i.succ) - F i (s i.castSucc)) at he
-    exact linearCutoff_trace_substitute _ _ _ _ _ _ _ ht he
+    linarith only [ht, he]
   have telescope (f g : Fin (n + 1) → ℝ)
       (hmatch : ∀ i : Fin n, f i.castSucc = g i.succ) :
       (∑ i : Fin (n + 1), (f i - g i)) = f (Fin.last n) - g 0 := by
@@ -253,6 +216,6 @@ theorem sum_lRegularizedIndex_trace_linear_cutoff_eq_energy
         (2 * (∑ i : Fin (n + 1), J i)) * (2 * delta ^ 2) =
             4 * delta ^ 2 * (∑ i : Fin (n + 1), J i) := by ring
         _ = _ := hsum
-    _ = _ := linearCutoff_trace_energy_normalize _ delta v _ _ speedSq hd.ne' hv.ne'
+    _ = _ := by field_simp [hd.ne', hv.ne']; ring
 
 end DifferentialGeometry.RicciFlow.Perelman
