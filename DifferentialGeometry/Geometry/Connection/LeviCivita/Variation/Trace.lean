@@ -22,33 +22,6 @@ private def ricciVariationContraction {y : M}
     (u w v : TangentSpace I y) : ℝ :=
   -NRy (vec3 u w v) - NRy (vec3 w u v) + NRy (vec3 v u w)
 
-private theorem ricciVariationContraction_trace_eq_zero
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (g : SmoothRiemannianMetric I M) {x : M}
-    (basis : Module.Basis Idx ℝ (TangentSpace I x)) (gInv : Idx → Idx → ℝ)
-    (hinv : MetricInverseInBasis (I := I) g x basis gInv) (v : TangentSpace I x) :
-    ∑ i, ∑ j, gInv i j * ricciVariationContraction (I := I)
-      (metricNablaRic (I := I) g x) (basis i) (basis j) v = 0 := by
-  classical
-  obtain ⟨nRm, hsecond, hsymm, hric, hscalar⟩ :=
-    exists_levi_civita_bianchi_trace_identities (I := I) g basis gInv hinv
-  have hinvSymm := hinv.symmetric (I := I) g x basis gInv
-  have hc := contracted_bianchi_of_second (I := I) basis gInv nRm _ _
-    (contractOfSecond (I := I) basis gInv nRm _ _ hsymm hric hscalar hinvSymm) hsecond v
-  have hs := hscalar v
-  change (∑ i, ∑ j, gInv i j * metricNablaRic (I := I) g x
-      (vec3 (basis i) (basis j) v)) = _ at hc
-  change _ = ∑ i, ∑ j, gInv i j * metricNablaRic (I := I) g x
-      (vec3 v (basis i) (basis j)) at hs
-  have hswap : (∑ i, ∑ j, gInv i j * metricNablaRic (I := I) g x
-      (vec3 (basis j) (basis i) v)) = ∑ i, ∑ j, gInv i j * metricNablaRic (I := I) g x
-      (vec3 (basis i) (basis j) v) := by
-    rw [Finset.sum_comm]
-    exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by rw [hinvSymm i j]
-  simp only [ricciVariationContraction, mul_add, mul_sub, mul_neg,
-    Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_neg_distrib]
-  rw [hswap]
-  linarith
 
 theorem metricTracePair0SAt_connectionDifferenceOutput_leviCivitaVariation_eq_zero_of_ricci_deriv
     [BoundarylessManifold I M]
@@ -100,7 +73,30 @@ theorem metricTracePair0SAt_connectionDifferenceOutput_leviCivitaVariation_eq_ze
         c * metricNablaRic (I := I) (g t) x (vec3 v (basis i) (basis j)) at hk
       linarith
     simp only [he]
-    have hc := ricciVariationContraction_trace_eq_zero (g t) basis B hB v
+    have hc :
+        ∑ i, ∑ j, B i j * ricciVariationContraction (I := I)
+          (metricNablaRic (I := I) (g t) x) (basis i) (basis j) v = 0
+        := by
+          classical
+          obtain ⟨nRm, hsecond, hsymm, hric, hscalar⟩ :=
+            exists_levi_civita_bianchi_trace_identities (I := I) (g t) basis B hB
+          have hinvSymm := hB.symmetric (I := I) (g t) x basis B
+          have hc := contracted_bianchi_of_second (I := I) basis B nRm _ _
+            (contractOfSecond (I := I) basis B nRm _ _ hsymm hric hscalar hinvSymm) hsecond v
+          have hs := hscalar v
+          change (∑ i, ∑ j, B i j * metricNablaRic (I := I) (g t) x
+              (vec3 (basis i) (basis j) v)) = _ at hc
+          change _ = ∑ i, ∑ j, B i j * metricNablaRic (I := I) (g t) x
+              (vec3 v (basis i) (basis j)) at hs
+          have hswap : (∑ i, ∑ j, B i j * metricNablaRic (I := I) (g t) x
+              (vec3 (basis j) (basis i) v)) = ∑ i, ∑ j, B i j * metricNablaRic (I := I) (g t) x
+              (vec3 (basis i) (basis j) v) := by
+            rw [Finset.sum_comm]
+            exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by rw [hinvSymm i j]
+          simp only [ricciVariationContraction, mul_add, mul_sub, mul_neg,
+            Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_neg_distrib]
+          rw [hswap]
+          linarith
     calc
       _ = (-c / 2) * ∑ i, ∑ j, B i j * ricciVariationContraction (I := I)
           (metricNablaRic (I := I) (g t) x) (basis i) (basis j) v := by
