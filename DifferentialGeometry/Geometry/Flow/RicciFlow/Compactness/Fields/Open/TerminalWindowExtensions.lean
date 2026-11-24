@@ -32,11 +32,6 @@ def StaticTerminalLimit.windowSequence {X : FlowSequence.{u}} {depthBound : ℝ}
   X.timeRestrict (RealTimeInterval.closed (-depthBound) 0 (neg_nonpos.mpr hdepth))
     L.carrier_window L.regular_window
 
-@[simp] theorem StaticTerminalLimit.windowSequence_atTime
-    {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
-    (hdepth : 0 ≤ depthBound) (t : ℝ) :
-    (L.windowSequence hdepth).atTime t = X.atTime t := rfl
-
 theorem StaticTerminalLimit.exists_metric_extensions_on_window
     {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
     {width : ℝ} (hw : 0 < width) (hwd : width < depthBound) :
