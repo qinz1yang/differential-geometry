@@ -42,8 +42,9 @@ theorem radon_nikodym_eq_lintegral_upperDensity_add_restrict
   have htrim : (@OuterMeasure.toMeasure X μ₀.caratheodory μ₀ le_rfl).trim hle =
       hμ₀.toBorelMeasure := by
     refine @Measure.ext X (borel X) _ _ fun s hs => ?_
-    rw [trim_measurableSet_eq hle hs, hμ₀.toBorelMeasure_apply hs]
-    exact toMeasure_apply (ms := μ₀.caratheodory) μ₀ le_rfl (hle s hs)
+    rw [trim_measurableSet_eq hle hs]
+    exact (toMeasure_apply (ms := μ₀.caratheodory) μ₀ le_rfl (hle s hs)).trans
+      (@MeasureTheory.toMeasure_apply X (borel X) μ₀ hμ₀.1 s hs).symm
   let _ : MeasurableSpace X := borel X
   let _ : BorelSpace X := ⟨rfl⟩
   have hmeas : AEMeasurable (outerRelativeUpperDensity μ μ₀)

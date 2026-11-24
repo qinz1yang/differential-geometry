@@ -52,8 +52,9 @@ theorem lebesgue_differentiation
     (MeasurableSpace.measurableSet_generateFrom isClosed_closedBall.isOpen_compl).of_compl
   have htrim : (@OuterMeasure.toMeasure X μ.caratheodory μ le_rfl).trim hm = hμ.toBorelMeasure := by
     refine @Measure.ext X (borel X) _ _ fun s hs => ?_
-    rw [trim_measurableSet_eq hm hs, hμ.toBorelMeasure_apply hs]
-    exact toMeasure_apply (ms := μ.caratheodory) μ le_rfl (hm s hs)
+    rw [trim_measurableSet_eq hm hs]
+    exact (toMeasure_apply (ms := μ.caratheodory) μ le_rfl (hm s hs)).trans
+      (@MeasureTheory.toMeasure_apply X (borel X) μ hμ.1 s hs).symm
   let _ : MeasurableSpace X := borel X
   let _ : BorelSpace X := ⟨rfl⟩
   have hfae : AEMeasurable f hμ.toBorelMeasure :=

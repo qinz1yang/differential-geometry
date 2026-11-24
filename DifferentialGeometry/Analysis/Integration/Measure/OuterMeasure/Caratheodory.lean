@@ -151,12 +151,6 @@ noncomputable def IsBorelRegular.toBorelMeasure [TopologicalSpace X]
     {μ : OuterMeasure X} (hμ : IsBorelRegular μ) : @Measure X (borel X) :=
   @OuterMeasure.toMeasure X (borel X) μ hμ.1
 
-@[simp] theorem IsBorelRegular.toBorelMeasure_apply [TopologicalSpace X]
-    {μ : OuterMeasure X} (hμ : IsBorelRegular μ) {B : Set X}
-    (hB : @MeasurableSet X (borel X) B) :
-    hμ.toBorelMeasure B = μ B :=
-  @MeasureTheory.toMeasure_apply X (borel X) μ hμ.1 B hB
-
 @[simp] theorem IsBorelRegular.toBorelMeasure_apply_all [TopologicalSpace X]
     {μ : OuterMeasure X} (hμ : IsBorelRegular μ) (A : Set X) :
     hμ.toBorelMeasure A = μ A := by
@@ -164,7 +158,7 @@ noncomputable def IsBorelRegular.toBorelMeasure [TopologicalSpace X]
   apply le_antisymm
   · calc
       hμ.toBorelMeasure A ≤ hμ.toBorelMeasure B := MeasureTheory.measure_mono hAB
-      _ = μ B := hμ.toBorelMeasure_apply hB
+      _ = μ B := @MeasureTheory.toMeasure_apply X (borel X) μ hμ.1 B hB
       _ = μ A := hBA
   · exact @MeasureTheory.le_toMeasure_apply X (borel X) μ hμ.1 A
 
