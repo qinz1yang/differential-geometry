@@ -419,7 +419,6 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialCone
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialContraction
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeIntervalDiffeomorph
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeRectangleDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeRectangleExtension
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.SmallPerturbation
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.VerticalInterpolation

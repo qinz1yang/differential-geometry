@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeRectangleDiffeomorph
+public import DifferentialGeometry.Analysis.Calculus.Diffeomorph.RelativeBox
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.RelativeSquareFlow
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SquareExitTime
 
