@@ -98,7 +98,6 @@ public import DifferentialGeometry.Analysis.Calculus.CompactSupportExtension
 public import DifferentialGeometry.Analysis.Calculus.CompactSupportSection
 public import DifferentialGeometry.Analysis.Calculus.CompactSupportShear
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
-public import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
 public import DifferentialGeometry.Analysis.Calculus.Compactness.BoundedOnBall
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ChartCompactness
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence

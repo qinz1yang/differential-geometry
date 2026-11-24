@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Compactness.BilinearForm
+public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.QuadraticEvaluation
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.AtomWeights.Basic
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Gluing.CenterMap.Indexing
