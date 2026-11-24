@@ -30,21 +30,15 @@ def radialShellProjection (p : E) (a b : sphere (0 : E) 1 → ℝ)
   let u := sphereDirection v (x - p)
   (u, projIcc 0 1 zero_le_one ((‖x - p‖ - a u) / (b u - a u)))
 
-private theorem radial_interpolation_mem (a b : ℝ) (hab : a < b) (t : unitInterval) :
-    a + (b - a) * t.1 ∈ Icc a b := by
-  constructor
-  · nlinarith [t.2.1]
-  · nlinarith [t.2.2]
-
-private theorem normalized_radius_mem {a b t : ℝ} (hab : a < b) (ht : t ∈ Icc a b) :
-    (t - a) / (b - a) ∈ Icc (0 : ℝ) 1 := by
-  rw [mem_Icc, le_div_iff₀ (sub_pos.mpr hab), zero_mul, div_le_one (sub_pos.mpr hab)]
-  constructor <;> linarith [ht.1, ht.2]
-
 theorem norm_radialShellInclusion_sub (p : E) (a b : sphere (0 : E) 1 → ℝ)
     (ha : ∀ u, 0 < a u) (hab : ∀ u, a u < b u) (q : sphere (0 : E) 1 × unitInterval) :
     ‖radialShellInclusion p a b q - p‖ = a q.1 + (b q.1 - a q.1) * q.2.1 := by
-  have hpos := lt_of_lt_of_le (ha q.1) (radial_interpolation_mem _ _ (hab q.1) q.2).1
+  have h0 : 0 ≤ (q.2 : ℝ) := q.2.2.1
+  have h1 : (q.2 : ℝ) ≤ 1 := q.2.2.2
+  have habq : a q.1 < b q.1 := hab q.1
+  have hmem : a q.1 + (b q.1 - a q.1) * (q.2 : ℝ) ∈ Icc (a q.1) (b q.1) := by
+    constructor <;> nlinarith
+  have hpos := lt_of_lt_of_le (ha q.1) hmem.1
   simp only [radialShellInclusion, add_sub_cancel_right, norm_smul, Real.norm_eq_abs,
     abs_of_pos hpos, norm_eq_of_mem_sphere, mul_one]
 
@@ -52,7 +46,12 @@ theorem radialShellProjection_inclusion (p : E) (a b : sphere (0 : E) 1 → ℝ)
     (v : sphere (0 : E) 1) (ha : ∀ u, 0 < a u) (hab : ∀ u, a u < b u)
     (q : sphere (0 : E) 1 × unitInterval) :
     radialShellProjection p a b v (radialShellInclusion p a b q) = q := by
-  have hpos := lt_of_lt_of_le (ha q.1) (radial_interpolation_mem _ _ (hab q.1) q.2).1
+  have h0 : 0 ≤ (q.2 : ℝ) := q.2.2.1
+  have h1 : (q.2 : ℝ) ≤ 1 := q.2.2.2
+  have habq : a q.1 < b q.1 := hab q.1
+  have hmem : a q.1 + (b q.1 - a q.1) * (q.2 : ℝ) ∈ Icc (a q.1) (b q.1) := by
+    constructor <;> nlinarith
+  have hpos := lt_of_lt_of_le (ha q.1) hmem.1
   have hdir : sphereDirection v (radialShellInclusion p a b q - p) = q.1 := by
     simp only [radialShellInclusion, add_sub_cancel_right]
     exact sphereDirection_pos_smul v q.1 hpos
@@ -73,7 +72,9 @@ theorem radialShellInclusion_projection (p : E) (a b : sphere (0 : E) 1 → ℝ)
     {x : E} (hx : x ∈ radialShell p a b v) :
     radialShellInclusion p a b (radialShellProjection p a b v x) = x := by
   let u := sphereDirection v (x - p)
-  have ht := normalized_radius_mem (hab u) hx.2
+  have ht : (‖x - p‖ - a u) / (b u - a u) ∈ Icc (0 : ℝ) 1 := by
+    rw [mem_Icc, le_div_iff₀ (sub_pos.mpr (hab u)), zero_mul, div_le_one (sub_pos.mpr (hab u))]
+    constructor <;> linarith [hx.2.1, hx.2.2]
   change (a u + (b u - a u) * (projIcc 0 1 zero_le_one ((‖x - p‖ - a u) / (b u - a u))).1) •
       (u : E) + p = x
   rw [projIcc_of_mem _ ht]
@@ -93,7 +94,11 @@ def radialShellEquiv (p : E) (a b : sphere (0 : E) 1 → ℝ) (v : sphere (0 : E
   map_source' := by
     intro q _
     have hnorm := norm_radialShellInclusion_sub p a b ha hab q
-    have hrange := radial_interpolation_mem _ _ (hab q.1) q.2
+    have h0 : 0 ≤ (q.2 : ℝ) := q.2.2.1
+    have h1 : (q.2 : ℝ) ≤ 1 := q.2.2.2
+    have habq : a q.1 < b q.1 := hab q.1
+    have hrange : a q.1 + (b q.1 - a q.1) * (q.2 : ℝ) ∈ Icc (a q.1) (b q.1) := by
+      constructor <;> nlinarith
     have hpos := lt_of_lt_of_le (ha q.1) hrange.1
     have hdir : sphereDirection v (radialShellInclusion p a b q - p) = q.1 := by
       simp only [radialShellInclusion, add_sub_cancel_right]
@@ -145,7 +150,12 @@ theorem contMDiffOn_radialShellProjection (p : E) (a b : sphere (0 : E) 1 → �
     intro x _
     exact (div_eq_mul_inv _ _).symm
   exact hd.prodMk (contMDiffOn_projIcc.comp ht
-    (fun _ hx ↦ normalized_radius_mem (hab _) hx.2))
+    (fun x hx ↦ by
+      change (‖x - p‖ - a (sphereDirection v (x - p))) /
+          (b (sphereDirection v (x - p)) - a (sphereDirection v (x - p))) ∈ Icc (0 : ℝ) 1
+      rw [mem_Icc, le_div_iff₀ (sub_pos.mpr (hab _)), zero_mul,
+        div_le_one (sub_pos.mpr (hab _))]
+      constructor <;> linarith [hx.2.1, hx.2.2]))
 
 end Smooth
 end DifferentialGeometry.Topology.Manifold
