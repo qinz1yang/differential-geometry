@@ -157,25 +157,6 @@ theorem eLpNorm_riemannianVolumeMeasure_le_const_mul_wkpNormChart_uniform
   rw [show (∑ α ∈ S, ENNReal.ofReal (Cα α)) = ENNReal.ofReal (∑ α ∈ S, Cα α) from ?_]
   refine (ENNReal.ofReal_sum_of_nonneg (fun α _ => (hCα_pos α).le)).symm
 
-theorem eLpNorm_le_const_mul_wkpNormChart_smooth_uniform
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ⊤) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ {u : M → ℝ}, ContMDiff I 𝓘(ℝ, ℝ) ∞ u →
-        eLpNorm u p
-            (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g) ≤
-          ENNReal.ofReal C *
-            wkpNormChart (I := I) (M := M) 1 p u := by
-  obtain ⟨C, hC_nn, hbound⟩ :=
-    eLpNorm_riemannianVolumeMeasure_le_const_mul_wkpNormChart_uniform
-      (I := I) (M := M) g hp_one hp_top
-  refine ⟨C, hC_nn, ?_⟩
-  intro u hu_smooth
-  exact hbound hu_smooth.continuous.measurable
-
 end Equivalence
 end Sobolev
 end Analysis
