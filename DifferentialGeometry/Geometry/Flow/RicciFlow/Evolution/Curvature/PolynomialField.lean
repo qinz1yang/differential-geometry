@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Coordina
 public import DifferentialGeometry.Geometry.Metric.LinearAlgebra.MetricForm
 public import DifferentialGeometry.Geometry.Metric.Family.Continuity
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Chart.Inner
-public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialConvergence
 
 @[expose] public section
 

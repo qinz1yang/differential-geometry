@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialConvergence
 public import Mathlib.Topology.Instances.Matrix
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.JetPolynomials
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramMatrix

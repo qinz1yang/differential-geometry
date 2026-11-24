@@ -850,7 +850,6 @@ public import DifferentialGeometry.Analysis.Calculus.TimeJet.ParabolicTowerEstim
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ParametricSmoothing
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.PartialDerivatives
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialConvergence
-public import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.Seam
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceBootstrap
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.SliceDerivative
