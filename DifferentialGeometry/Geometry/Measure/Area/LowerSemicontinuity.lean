@@ -37,11 +37,20 @@ theorem lintegral_euclideanAreaDensity_le_liminf {u : ℂ → E} {v : ℕ → �
       Tendsto (fun j => euclideanAreaDensity (v j) z) atTop (𝓝 (euclideanAreaDensity u z))) :
     ∫⁻ z in s, ENNReal.ofReal (euclideanAreaDensity u z) ≤
       liminf (fun j => ∫⁻ z in s, ENNReal.ofReal (euclideanAreaDensity (v j) z)) atTop := by
-  exact DifferentialGeometry.Analysis.lintegral_le_liminf_of_tendsto_ae
-    (f := fun z => ENNReal.ofReal (euclideanAreaDensity u z))
-    (g := fun j z => ENNReal.ofReal (euclideanAreaDensity (v j) z))
-    (fun j => (measurable_euclideanAreaDensity (v j)).ennreal_ofReal.aemeasurable)
-    (h.mono fun z hz => (ENNReal.continuous_ofReal.tendsto _).comp hz)
+  have hlim : ∀ᵐ z ∂(volume.restrict s),
+      liminf (fun j => ENNReal.ofReal (euclideanAreaDensity (v j) z)) atTop =
+        ENNReal.ofReal (euclideanAreaDensity u z) :=
+    (h.mono fun z hz => (ENNReal.continuous_ofReal.tendsto _).comp hz).mono
+      fun _ hx => hx.liminf_eq
+  calc
+    ∫⁻ z in s, ENNReal.ofReal (euclideanAreaDensity u z) =
+        ∫⁻ z in s,
+          liminf (fun j => ENNReal.ofReal (euclideanAreaDensity (v j) z)) atTop :=
+      (lintegral_congr_ae hlim).symm
+    _ ≤ liminf (fun j => ∫⁻ z in s,
+          ENNReal.ofReal (euclideanAreaDensity (v j) z)) atTop :=
+      lintegral_liminf_le' fun j =>
+        (measurable_euclideanAreaDensity (v j)).ennreal_ofReal.aemeasurable
 
 theorem euclideanArea_le_of_tendsto {u : ℂ → E} {v : ℕ → ℂ → E} {s : Set ℂ} {a : ℝ}
     (hint : ∀ j, IntegrableOn (euclideanAreaDensity (v j)) s)

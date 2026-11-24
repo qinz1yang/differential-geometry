@@ -16,19 +16,6 @@ open scoped ENNReal Topology
 
 namespace DifferentialGeometry.Analysis
 
-theorem lintegral_le_liminf_of_tendsto_ae {α : Type*} [MeasurableSpace α]
-    {μ : Measure α} {f : α → ℝ≥0∞} {g : ℕ → α → ℝ≥0∞}
-    (hg : ∀ n, AEMeasurable (g n) μ)
-    (h : ∀ᵐ x ∂μ, Tendsto (fun n => g n x) atTop (𝓝 (f x))) :
-    ∫⁻ x, f x ∂μ ≤ liminf (fun n => ∫⁻ x, g n x ∂μ) atTop := by
-  have hlim : ∀ᵐ x ∂μ, liminf (fun n => g n x) atTop = f x :=
-    h.mono fun _ hx => hx.liminf_eq
-  calc
-    ∫⁻ x, f x ∂μ = ∫⁻ x, liminf (fun n => g n x) atTop ∂μ :=
-      (lintegral_congr_ae hlim).symm
-    _ ≤ liminf (fun n => ∫⁻ x, g n x ∂μ) atTop :=
-      lintegral_liminf_le' hg
-
 theorem integral_le_liminf_of_tendsto_ae_of_nonneg {α : Type*} [MeasurableSpace α]
     {μ : Measure α} {f : α → ℝ} {g : ℕ → α → ℝ}
     (hfm : AEStronglyMeasurable f μ) (hg : ∀ n, Integrable (g n) μ)
@@ -57,11 +44,16 @@ theorem integral_le_liminf_of_tendsto_ae_of_nonneg {α : Type*} [MeasurableSpace
     obtain ⟨n, hn, hC⟩ := (hb.and hL_bound).exists
     exact hn.trans hC
   have hfatou : ∫⁻ x, ENNReal.ofReal (f x) ∂μ ≤ liminf (fun n => L n) atTop := by
-    refine lintegral_le_liminf_of_tendsto_ae (f := fun x => ENNReal.ofReal (f x)) ?_ ?_
-    · intro n
-      exact (hg n).aemeasurable.ennreal_ofReal
-    · filter_upwards [h] with x hx
-      exact (ENNReal.continuous_ofReal.tendsto (f x)).comp hx
+    have hlim : ∀ᵐ x ∂μ, liminf (fun n => ENNReal.ofReal (g n x)) atTop =
+        ENNReal.ofReal (f x) :=
+      (h.mono fun x hx => (ENNReal.continuous_ofReal.tendsto (f x)).comp hx).mono
+        fun _ hx => hx.liminf_eq
+    calc
+      ∫⁻ x, ENNReal.ofReal (f x) ∂μ =
+          ∫⁻ x, liminf (fun n => ENNReal.ofReal (g n x)) atTop ∂μ :=
+        (lintegral_congr_ae hlim).symm
+      _ ≤ liminf (fun n => L n) atTop :=
+        lintegral_liminf_le' fun n => (hg n).aemeasurable.ennreal_ofReal
   have hreal_liminf : liminf (fun n => ∫ x, g n x ∂μ) atTop =
       (liminf (fun n => L n) atTop).toReal := by
     have htoReal := ENNReal.liminf_toReal_eq (u := L) (f := atTop)
