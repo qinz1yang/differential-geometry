@@ -46,7 +46,6 @@ lemma tensorRSChartESectionRepr_fderiv_apply_contDiffAt_two
             (B.toFun ((extChartAt I α).symm y))))
       (extChartAt I α b) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
   set U : Set E := (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α
     with hU_def
   have hU_open : IsOpen U := chartLeviCivitaGoodSet_image_isOpen (I := I) α
@@ -118,7 +117,6 @@ lemma chartTensorRSInputSlotCorrection_chart_pulled_contDiffAt_two
             ((extChartAt I α).symm y) k))
       (extChartAt I α b) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hU_open := chartLeviCivitaGoodSet_image_isOpen (I := I) α
   have hx_mem : extChartAt I α b ∈
       (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α :=
@@ -168,7 +166,6 @@ lemma chartTensorRSOutputSlotCorrection_chart_pulled_contDiffAt_two
             ((extChartAt I α).symm y) l))
       (extChartAt I α b) := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
   set U : Set E := (extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α
     with hU_def
   have hU_open : IsOpen U := chartLeviCivitaGoodSet_image_isOpen (I := I) α

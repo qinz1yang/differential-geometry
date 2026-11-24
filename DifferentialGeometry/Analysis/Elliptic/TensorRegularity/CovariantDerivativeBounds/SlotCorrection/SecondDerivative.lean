@@ -42,7 +42,6 @@ lemma inputSlotChartKernel_iteratedFDeriv_two_norm_bounded_on_chartAtlasPOU_tsup
                             ((extChartAt I α).symm y))
             (extChartAt I α b)‖ ≤ K := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
   set K_set : Set M := tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_set_def
   have hK_compact : IsCompact K_set :=
@@ -93,7 +92,6 @@ lemma outputSlotChartKernel_iteratedFDeriv_two_norm_bounded_on_chartAtlasPOU_tsu
                             ((extChartAt I α).symm y))
             (extChartAt I α b)‖ ≤ K := by
   classical
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
   set K_set : Set M := tsupport (fun x : M =>
       ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hK_set_def
   have hK_compact : IsCompact K_set :=
