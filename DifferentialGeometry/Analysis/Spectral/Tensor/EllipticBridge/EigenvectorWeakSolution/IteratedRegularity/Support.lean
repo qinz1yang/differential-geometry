@@ -87,13 +87,6 @@ private lemma chartTargetEuclid_sdiff_chartPouKernel_isOpen (α : M) :
     (M := M) α).sdiff
     (chartPouKernel_isCompact (I := I) (M := M) α).isClosed
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma chartTargetEuclid_sdiff_chartPouKernel_subset (α : M) :
-    chartTargetEuclid (I := I) (M := M) α \
-        chartPouKernel (I := I) (M := M) α ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-  Set.sdiff_subset
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
 lemma chosenWeakPartialOrZero_ae_zero_off_chartPouKernel_of_ae_zero
     (α : M) {u : EuclN → ℝ}
@@ -131,7 +124,7 @@ lemma eigenvectorChartWeakPartial_ae_zero_off_chartPouKernel
   have hV_open : IsOpen V :=
     chartTargetEuclid_sdiff_chartPouKernel_isOpen (I := I) (M := M) α
   have hV_sub : V ⊆ Ω :=
-    chartTargetEuclid_sdiff_chartPouKernel_subset (I := I) (M := M) α
+    Set.sdiff_subset
   have hV_meas : MeasurableSet V := hV_open.measurableSet
   set uVec :=
     tensorResolventEigenbasisVec (I := I) (M := M)
@@ -233,7 +226,7 @@ lemma eigenvectorChartComponentFun_ae_zero_off_chartPouKernel
         eigenvectorChartComponentFun (I := I) (M := M)
           g r s i α P₀ y = 0 :=
     ae_mono (Measure.restrict_mono_set _
-      (chartTargetEuclid_sdiff_chartPouKernel_subset (I := I) (M := M) α)) h_ae
+      (Set.sdiff_subset)) h_ae
   rw [Filter.EventuallyEq, ae_restrict_iff' hV_meas]
   filter_upwards [(ae_restrict_iff' hV_meas).mp h_ae_V] with y hy
   intro hy_V
