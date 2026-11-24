@@ -102,10 +102,6 @@ private theorem cylinder_mfderiv_ne_zero (a b : ℝ) (p : EuclideanSpace ℝ (Fi
     · exact hb e2''
     · exact ht (by linarith only [e2''])
 
-private theorem side_nonneg_iff {z : EuclideanSpace ℝ (Fin 2)} :
-    0 ≤ 1 - ‖z‖ ^ 2 ↔ ‖z‖ ≤ 1 := by
-  rw [sub_nonneg, sq_le_one_iff_abs_le_one, abs_of_nonneg (norm_nonneg z)]
-
 private theorem ends_nonneg_iff {t : ℝ} : 0 ≤ t * (1 - t) ↔ t ∈ Icc (0 : ℝ) 1 := by
   constructor
   · intro h
@@ -218,7 +214,8 @@ theorem roundedSolidCylinder {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 12) :
       closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ×ˢ Icc (0 : ℝ) 1 := by
     ext p
     simp only [mem_ofPred_eq, mem_prod, mem_closedBall, dist_zero_right, hφdef, hψdef,
-      side_nonneg_iff, ends_nonneg_iff]
+      sub_nonneg, sq_le_one_iff_abs_le_one, abs_of_nonneg (norm_nonneg _),
+      ends_nonneg_iff]
   have hsub' : {p : EuclideanSpace ℝ (Fin 2) × ℝ | 0 ≤ roundedMin ε (φ p) (ψ p)} ⊆
       closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1 ×ˢ Icc (0 : ℝ) 1 := hcyl ▸ hsub
   obtain ⟨m₁, hm₁, cs₁, hman₁, -, -, hbd₁⟩ :=
