@@ -686,12 +686,6 @@ theorem wkpNorm_lt_top_of_memWkp
   have h_iter := iterWeakPartial_memLp_of_memWkp (d := d) (p := p) h_uWj α
   exact h_iter.eLpNorm_lt_top
 
-theorem MemWkp.eLpNorm_lt_top
-    {k : ℕ} {p : ℝ≥0∞} {u : E → ℝ} {Ω : Set E}
-    (h : MemWkp (d := d) k p u Ω) :
-    eLpNorm u p (volume.restrict Ω) < (⊤ : ℝ≥0∞) :=
-  h.memLp.eLpNorm_lt_top
-
 theorem iterWeakPartial_ae_congr
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω : Set E} (hΩ : IsOpen Ω)
     (j : ℕ) (α : Fin j → Fin d) {u v : E → ℝ}
