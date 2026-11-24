@@ -5,8 +5,6 @@ Authors: Zhengyang Zhang
 -/
 module
 
-public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Basic
-public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Forms
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FormsDuality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.LocalEquality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Mass
