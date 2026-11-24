@@ -724,12 +724,10 @@ public import DifferentialGeometry.Analysis.Calculus.RegularizedExp
 public import DifferentialGeometry.Analysis.Calculus.RescaledTimeTower
 public import DifferentialGeometry.Analysis.Calculus.Rescaling
 public import DifferentialGeometry.Analysis.Calculus.Resolvent
-public import DifferentialGeometry.Analysis.Calculus.Retraction.Approximation
 public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
 public import DifferentialGeometry.Analysis.Calculus.Retraction.DenseLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Retraction.FiniteCover
 public import DifferentialGeometry.Analysis.Calculus.Retraction.LowScaleCutoff
-public import DifferentialGeometry.Analysis.Calculus.Retraction.Normalization
 public import DifferentialGeometry.Analysis.Calculus.Retraction.RadialMixedBound
 public import DifferentialGeometry.Analysis.Calculus.RightSlope
 public import DifferentialGeometry.Analysis.Calculus.RoundCylindricalProfile

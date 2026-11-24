@@ -25,7 +25,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic
-public import DifferentialGeometry.Analysis.Calculus.Retraction.Approximation
+public import DifferentialGeometry.Analysis.Calculus.Retraction.RadialMixedBound
 public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction

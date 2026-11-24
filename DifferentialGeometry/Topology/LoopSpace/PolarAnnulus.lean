@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Retraction.Normalization
+public import DifferentialGeometry.Analysis.Calculus.Retraction.RadialMixedBound
 public import DifferentialGeometry.Topology.LoopSpace.CircleMetric
 
 @[expose] public section
