@@ -321,17 +321,17 @@ private theorem exists_partition_of_unity_of_finite_overlap_cover
     exact div_self (hSpos x hx).ne'
   · intro s x hx hφ0
     have hθ : b s x ≠ 0 := fun h0 => hφ0 (by rw [hφ, h0, zero_div])
-    have hlt := hbne s x (hJpos s) hθ
+    have := hbne s x (hJpos s) hθ
     have h1 : infDist (s : EuclideanSpace ℝ (Fin n)) A ≤
         infDist x A + dist (s : EuclideanSpace ℝ (Fin n)) x :=
       infDist_le_infDist_add_dist
     rw [dist_eq_norm, norm_sub_rev] at h1
     have h2 := hda s
     rw [dist_eq_norm] at h2
-    have h3 := norm_sub_le_norm_sub_add_norm_sub x (s : EuclideanSpace ℝ (Fin n)) (a s)
-    have h4 := (hcomp x s (by linarith [hJpos s])).1
-    have h5 := hr20 x
-    have h6 := hr0 x
+    have := norm_sub_le_norm_sub_add_norm_sub x (s : EuclideanSpace ℝ (Fin n)) (a s)
+    have := (hcomp x s (by linarith [hJpos s])).1
+    have := hr20 x
+    have := hr0 x
     linarith
   · intro x hx hd1
     have hrx := hrpos x hx
@@ -595,7 +595,7 @@ private theorem whitney_gluing_hasFDerivAt
           _ ≤ ‖x - a‖ + ‖x - p i‖ := norm_sub_le _ _
           _ ≤ ‖x - a‖ + C * ‖x - a‖ := by linarith
           _ = (C + 1) * ‖x - a‖ := by ring
-      have hpa_lt : ‖p i - a‖ < r := by
+      have : ‖p i - a‖ < r := by
         have : (C + 1) * ‖x - a‖ ≤ (C + 1) * ρ := mul_le_mul_of_nonneg_left hxa.le (by linarith)
         linarith
       have hνi : ‖ν (p i) - ν a‖ ≤ ε := by
@@ -653,7 +653,7 @@ private theorem whitney_gluing_continuousAt_fderiv
   intro a ha
   rw [Metric.continuousAt_iff]
   intro η hη
-  have hB : 0 < 1 + (3 * C + 1) * M := by nlinarith
+  have : 0 < 1 + (3 * C + 1) * M := by nlinarith
   set ε := η / (2 * (1 + (3 * C + 1) * M)) with hε_def
   have hε : 0 < ε := div_pos hη (by linarith)
   have hεB : ε * (1 + (3 * C + 1) * M) < η := by
@@ -669,7 +669,7 @@ private theorem whitney_gluing_continuousAt_fderiv
   obtain ⟨τ, hτ, hντ⟩ := Metric.continuousWithinAt_iff.mp (hν a ha) ε hε
   set r := min 1 (min δ₁ τ) with hr_def
   have hr : 0 < r := lt_min one_pos (lt_min hδ₁ hτ)
-  have hr1 : r ≤ 1 := min_le_left _ _
+  have : r ≤ 1 := min_le_left _ _
   have hrδ : r ≤ δ₁ := (min_le_right _ _).trans (min_le_left _ _)
   have hrτ : r ≤ τ := (min_le_right _ _).trans (min_le_right _ _)
   have hC2 : 0 < C + 2 := by linarith
@@ -702,7 +702,7 @@ private theorem whitney_gluing_continuousAt_fderiv
     exact (hνa x hxA (by linarith)).trans hεη
   · obtain ⟨S, hS, hS1, hD0, hDbound, hfd⟩ := hrep x hxA
     have hne : A.Nonempty := ⟨a, ha⟩
-    have hdpos : 0 < infDist x A := (hA.notMem_iff_infDist_pos hne).mp hxA
+    have : 0 < infDist x A := (hA.notMem_iff_infDist_pos hne).mp hxA
     have hdx : infDist x A ≤ ‖x - a‖ := by rw [← dist_eq_norm]; exact infDist_le_dist_of_mem ha
     have hd1 : infDist x A ≤ 1 := by linarith
     obtain ⟨a', ha', hda'⟩ := hA.exists_infDist_eq_dist hne x

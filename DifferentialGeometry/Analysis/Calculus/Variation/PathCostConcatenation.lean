@@ -25,7 +25,7 @@ theorem cost_le_cost_add_action
   classical
   have hne' := hne
   obtain ⟨_, γ₀, hγ₀, _⟩ := hne
-  have hrn : (Set.image A {γ | start γ = p ∧ finish γ = r}).Nonempty := by
+  have : (Set.image A {γ | start γ = p ∧ finish γ = r}).Nonempty := by
     obtain ⟨γ, hstart, hfinish, _⟩ := hsmooth γ₀ σ (by rw [hγ₀.2, hσ]) 1 zero_lt_one
     exact ⟨A γ, γ, ⟨hstart.trans hγ₀.1, hfinish.trans hfin⟩, rfl⟩
   refine le_of_forall_pos_le_add ?_
@@ -36,7 +36,7 @@ theorem cost_le_cost_add_action
     hsmooth τ σ (by rw [hτ.2, hσ]) (ε / 2) (half_pos hε)
   have hmem : A γ ∈ Set.image A {γ | start γ = p ∧ finish γ = r} :=
     ⟨γ, ⟨hstart.trans hτ.1, hfinish.trans hfin⟩, rfl⟩
-  have hcost := csInf_le hbdd hmem
+  have := csInf_le hbdd hmem
   linarith
 
 end DifferentialGeometry.Analysis.Calculus
@@ -50,7 +50,7 @@ theorem le_sInf_add_of_forall_le
   refine le_of_forall_pos_le_add ?_
   intro ε hε
   obtain ⟨x, hx, hxlt⟩ := Real.lt_sInf_add_pos hne (half_pos hε)
-  have hxle := h x hx
+  have := h x hx
   linarith
 
 end DifferentialGeometry.Analysis.Calculus

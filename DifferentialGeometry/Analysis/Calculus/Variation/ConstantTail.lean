@@ -48,7 +48,7 @@ theorem exists_const_tail_action_lt_of_continuous
       have h2 : (a + v) / 2 ≤ c := le_of_lt (lt_of_le_of_lt (le_max_right _ _) hc.1)
       linarith
     have hcv : c < v := hc.2
-    have hc_lo : v - ε / 2 < c := lt_of_le_of_lt (le_max_left _ _) hc.1
+    have : v - ε / 2 < c := lt_of_le_of_lt (le_max_left _ _) hc.1
     have hcIoc : c ∈ Ioc a v := ⟨hac, hcv.le⟩
     have hstrict : ∀ r ∈ Icc c v, W c r < L r := by
       intro r hr
@@ -106,7 +106,7 @@ theorem exists_const_tail_action_lt
       (continuous_snd.prodMk (hγ.continuous.comp continuous_fst)).continuousOn
     exact hV.comp hmap (fun q hq => ⟨⟨hq.2.1.le, hq.2.2⟩, trivial⟩)
   have hpos : 0 < L v - W v v := by
-    have hp := (g v).pos (γ v) ((mfderiv% γ v) (1 : ℝ)) hvel
+    have := (g v).pos (γ v) ((mfderiv% γ v) (1 : ℝ)) hvel
     simp only [L, W]
     nlinarith
   exact exists_const_tail_action_lt_of_continuous hav hL hW hpos

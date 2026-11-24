@@ -51,10 +51,10 @@ theorem isMinOn_subinterval_of_isMinOn
       delta d = gamma d → F gamma c d ≤ F delta c d := by
   classical
   intro delta hdelta hdeltaC hdeltaD
-  have hab : a ≤ b := hac.trans (hcd.trans hdb)
+  have : a ≤ b := hac.trans (hcd.trans hdb)
   have hgammaAC : Adm gamma a c := hsub hgamma le_rfl hac (hcd.trans hdb)
   have hgammaAD : Adm gamma a d := hsub hgamma le_rfl (hac.trans hcd) hdb
-  have hgammaCD : Adm gamma c d := hsub hgamma hac hcd hdb
+  have : Adm gamma c d := hsub hgamma hac hcd hdb
   have hgammaDB : Adm gamma d b := hsub hgamma (hac.trans hcd) hdb le_rfl
   let beta : Real → X := piecewise (Iic c) gamma delta
   have hbetaLeft (r : Real) (hr : r ≤ c) : beta r = gamma r :=
@@ -97,10 +97,10 @@ theorem isMinOn_subinterval_of_isMinOn
     exact hright ⟨hr.1.le, hr.2.le⟩
   have hwhole : F gamma a b ≤ F eta a b :=
     hmin eta heta (hleft ⟨le_rfl, hac⟩) (hright ⟨hdb, le_rfl⟩)
-  have hetaAC : Adm eta a c := hsub heta le_rfl hac (hcd.trans hdb)
-  have hetaCD : Adm eta c d := hsub heta hac hcd hdb
+  have : Adm eta a c := hsub heta le_rfl hac (hcd.trans hdb)
+  have : Adm eta c d := hsub heta hac hcd hdb
   have hetaAD : Adm eta a d := hsub heta le_rfl (hac.trans hcd) hdb
-  have hetaDB : Adm eta d b := hsub heta (hac.trans hcd) hdb le_rfl
+  have : Adm eta d b := hsub heta (hac.trans hcd) hdb le_rfl
   have hgammaAD_split : F gamma a d = F gamma a c + F gamma c d :=
     (hadd (eta := gamma) (s := a) (u := d) (t := c)
       hgammaAD hac hcd).symm

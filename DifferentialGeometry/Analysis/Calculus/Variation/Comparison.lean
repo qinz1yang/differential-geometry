@@ -19,7 +19,7 @@ theorem eVariationOn_le_of_dist_le
     eVariationOn f s ≤ eVariationOn ν s := by
   apply iSup_le
   rintro ⟨n, u, hu, hs⟩
-  apply (Finset.sum_le_sum (fun i _ => ?_)).trans (eVariationOn.sum_le hu hs)
+  apply (Finset.sum_le_sum (fun _ _ => ?_)).trans (eVariationOn.sum_le hu hs)
   simp only [edist_dist]
   exact ENNReal.ofReal_le_ofReal (h _ (hs _) _ (hs _))
 

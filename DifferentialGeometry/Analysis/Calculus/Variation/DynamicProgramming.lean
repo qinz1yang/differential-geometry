@@ -73,7 +73,7 @@ theorem sInf_iUnion_image2_add_eq_sInf_range {ι : Type*} [Nonempty ι]
           = sInf (Set.range fun y => sInf (F y)) := hOuter
       _ = sInf (Set.range fun y => sInf (A y) + sInf (B y)) := by
         rw [← hV]
-  · have hRangeNot : ¬ BddBelow (Set.range fun y => sInf (F y)) :=
+  · have : ¬ BddBelow (Set.range fun y => sInf (F y)) :=
       fun h => hUbdd (hU_bdd.mpr h)
     have hRangeEq : Set.range (fun y => sInf (F y)) = Set.range V :=
       (congrArg Set.range hV).symm

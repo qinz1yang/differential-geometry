@@ -92,7 +92,7 @@ theorem adjustedScale_bounds {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ
     rw [this, abs_mul, abs_of_nonneg hχ0]
     calc χ * |z - ρ| ≤ 1 * |z - ρ| := mul_le_mul_of_nonneg_right hχ1 (abs_nonneg _)
       _ ≤ K₁ * Λ * ρ := by rw [one_mul]; exact hz
-  · have hterm3 : |z - ρ| * ‖χ'‖ ≤ K₁ * K₃ * Λ := by
+  · have : |z - ρ| * ‖χ'‖ ≤ K₁ * K₃ * Λ := by
       calc |z - ρ| * ‖χ'‖ ≤ (K₁ * Λ * ρ) * (K₃ / ρ) :=
             mul_le_mul hz hχ' (norm_nonneg _) ((abs_nonneg _).trans hz)
         _ = K₁ * K₃ * Λ := by field_simp

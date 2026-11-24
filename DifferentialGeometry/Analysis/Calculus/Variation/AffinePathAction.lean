@@ -25,8 +25,8 @@ theorem action_lineMap_le {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 
       (Cg / 2) * ‖z - y‖ ^ 2 / L + Cs * L := by
   let v : E := (1 / L) • (z - y)
   have hmem0 : (0 : ℝ) ∈ Icc 0 L := ⟨le_rfl, hL.le⟩
-  have hCg : 0 ≤ Cg := (norm_nonneg (A 0)).trans (hA 0 hmem0)
-  have hCs : 0 ≤ Cs := (abs_nonneg (φ 0)).trans (hφ 0 hmem0)
+  have : 0 ≤ Cg := (norm_nonneg (A 0)).trans (hA 0 hmem0)
+  have : 0 ≤ Cs := (abs_nonneg (φ 0)).trans (hφ 0 hmem0)
   have hvnorm : ‖v‖ = ‖z - y‖ / L := by
     dsimp only [v]
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (one_div_pos.mpr hL), one_div,

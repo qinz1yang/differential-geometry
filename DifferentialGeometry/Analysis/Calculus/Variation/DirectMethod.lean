@@ -52,8 +52,8 @@ theorem exists_minimizer_of_compact_sublevel_lsc
     have hsmallTop : ∀ᶠ n in atTop, A (γ n) < A z - 1 := by
       obtain ⟨N, hN⟩ := exists_nat_gt (-(A z - 1))
       refine eventually_atTop.mpr ⟨N, fun n hn => ?_⟩
-      have hn' : (N : Real) ≤ n := by exact_mod_cast hn
-      have hlt' : u n < -(n : Real) := hlt n
+      have : (N : Real) ≤ n := by exact_mod_cast hn
+      have : u n < -(n : Real) := hlt n
       rw [hA n]
       linarith
     have hsmallMap : ∀ᶠ x in map γ atTop, A x < A z - 1 :=
@@ -95,7 +95,7 @@ theorem exists_minimizer_of_compact_sublevel_lsc
   have hmz : m ≤ A z := csInf_le hbdd ⟨z, hzC, rfl⟩
   have hzm : A z ≤ m := by
     by_contra h
-    have hmz' : m < A z := lt_of_not_ge h
+    have : m < A z := lt_of_not_ge h
     let y : Real := (m + A z) / 2
     have hym : m < y := by dsimp only [y]; linarith
     have hyz : y < A z := by dsimp only [y]; linarith

@@ -21,7 +21,7 @@ theorem minimalAction_lipschitzOn
     |A b - A a| ≤ P * (b - a) := by
   rcases lt_or_eq_of_le hab with hlt | rfl
   · have hb : 0 < b := ha.trans hlt
-    have hupper : A b ≤ A a + P * (b - a) := by
+    have : A b ≤ A a + P * (b - a) := by
       refine le_of_forall_pos_lt_add fun ε hε => ?_
       have hlt' : sInf {r : ℝ | ∃ γ : ℝ → X, C γ ∧ γ 0 = x ∧
           r = ∫ s in (0 : ℝ)..a, L γ s} < A a + ε := by
@@ -35,7 +35,7 @@ theorem minimalAction_lipschitzOn
       obtain ⟨γ, hC, hγ0, rfl⟩ := hr
       have h := hext a b γ ha hlt hbR hC hγ0
       linarith
-    have hlower : A a ≤ A b + P * (b - a) := by
+    have : A a ≤ A b + P * (b - a) := by
       refine le_of_forall_pos_lt_add fun ε hε => ?_
       have hlt' : sInf {r : ℝ | ∃ γ : ℝ → X, C γ ∧ γ 0 = x ∧
           r = ∫ s in (0 : ℝ)..b, L γ s} < A b + ε := by

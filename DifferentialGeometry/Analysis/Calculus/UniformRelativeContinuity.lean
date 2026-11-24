@@ -22,9 +22,9 @@ theorem exists_mul_le_of_continuousOn_pos {f : ℝ → ℝ} {σ0 : ℝ}
   by_cases hσ : σ0 ≤ 1 / 2
   · have hne : (Icc σ0 (1 / 2)).Nonempty := ⟨σ0, le_rfl, hσ⟩
     have hcont' : ContinuousOn f (Icc σ0 (1 / 2)) :=
-      hcont.mono fun x hx => ⟨hx.1, hx.2.trans (by norm_num)⟩
+      hcont.mono fun _ hx => ⟨hx.1, hx.2.trans (by norm_num)⟩
     obtain ⟨x0, hx0, hmin⟩ := isCompact_Icc.exists_isMinOn hne hcont'
-    have hfx0 : 0 < f x0 := hpos x0 hx0
+    have : 0 < f x0 := hpos x0 hx0
     have huc : UniformContinuousOn f (Icc σ0 1) :=
       isCompact_Icc.uniformContinuousOn_of_continuous hcont
     obtain ⟨δ0, hδ0, hδ0f⟩ :=
@@ -32,7 +32,7 @@ theorem exists_mul_le_of_continuousOn_pos {f : ℝ → ℝ} {σ0 : ℝ}
     refine ⟨min (δ0 / 2) (1 / 2), by positivity, min_le_right _ _, ?_⟩
     intro s t hs hs2 ht htδ
     have hs1 : s ∈ Icc σ0 1 := ⟨hs, hs2.trans (by norm_num)⟩
-    have ht2 : t ≤ 1 / 2 := htδ.trans (min_le_right _ _)
+    have : t ≤ 1 / 2 := htδ.trans (min_le_right _ _)
     have hst : s + t ∈ Icc σ0 1 := ⟨by linarith, by linarith⟩
     have htδ0 : t < δ0 := lt_of_le_of_lt (htδ.trans (min_le_left _ _)) (by linarith)
     have hdist : dist (s + t) s < δ0 := by
@@ -41,9 +41,9 @@ theorem exists_mul_le_of_continuousOn_pos {f : ℝ → ℝ} {σ0 : ℝ}
     have hd := hδ0f (s + t) hst s hs1 hdist
     have hde : |f (s + t) - f s| < ε * f x0 := by
       simpa only [Real.dist_eq] using hd
-    have hupper : f (s + t) - f s < ε * f x0 := (abs_lt.mp hde).2
+    have : f (s + t) - f s < ε * f x0 := (abs_lt.mp hde).2
     have hle : f x0 ≤ f s := (isMinOn_iff.mp hmin) s ⟨hs, hs2⟩
-    have hmul : ε * f x0 ≤ ε * f s := mul_le_mul_of_nonneg_left hle hε.le
+    have : ε * f x0 ≤ ε * f s := mul_le_mul_of_nonneg_left hle hε.le
     nlinarith
   · refine ⟨1 / 2, by norm_num, le_rfl, ?_⟩
     intro s t hs hs2 _ _

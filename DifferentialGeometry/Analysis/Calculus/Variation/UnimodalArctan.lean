@@ -82,12 +82,12 @@ theorem intervalIntegral_abs_deriv_arctan_comp_le_pi {psi : ℝ → ℝ} {c lamb
     rw [hflat x, hflat y, Real.arctan_le_arctan_iff, h1', h2']
     exact mul_le_mul_of_nonneg_left h3 hcoef
   have hleq : g (1 / 2) ≤ Real.pi / 2 := (Real.arctan_lt_pi_div_two _).le
-  have hleft : (∫ x in (0 : ℝ)..(1 / 2), |deriv g x|) ≤ Real.pi / 2 := by
+  have : (∫ x in (0 : ℝ)..(1 / 2), |deriv g x|) ≤ Real.pi / 2 := by
     have h := intervalIntegral_abs_deriv_le_sub_of_monotoneOn
       (by norm_num : (0 : ℝ) ≤ 1 / 2) hgmono
     rw [hg0, sub_zero] at h
     exact h.trans hleq
-  have hright : (∫ x in (1 / 2 : ℝ)..1, |deriv g x|) ≤ Real.pi / 2 := by
+  have : (∫ x in (1 / 2 : ℝ)..1, |deriv g x|) ≤ Real.pi / 2 := by
     have h := intervalIntegral_abs_deriv_le_sub_of_antitoneOn
       (by norm_num : (1 / 2 : ℝ) ≤ 1) hganti
     rw [hg1, sub_zero] at h
