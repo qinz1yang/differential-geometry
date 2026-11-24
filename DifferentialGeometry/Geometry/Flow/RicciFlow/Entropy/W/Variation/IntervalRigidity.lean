@@ -29,19 +29,6 @@ variable {M : Type*} [MeasurableSpace M]
 variable {mu : Real -> Measure M} {n : Nat} {tau : Real -> Real}
 variable {scalarCurvature gradPotentialNormSq potential : Real -> M -> Real}
 
-theorem wFunctionalAlong_eq_of_hasFirstVariationAt_zero_on_Icc
-    {a b : Real} (hab : a ≤ b)
-    (hcont : ContinuousOn
-      (wFunctionalAlong mu n tau scalarCurvature gradPotentialNormSq potential)
-      (Set.Icc a b))
-    (hzero : ∀ s ∈ Set.Ioo a b,
-      WEntropyHasFirstVariationAt mu n tau scalarCurvature gradPotentialNormSq
-        potential s 0) :
-    ∀ s ∈ Set.Icc a b,
-      wFunctionalAlong mu n tau scalarCurvature gradPotentialNormSq potential s =
-        wFunctionalAlong mu n tau scalarCurvature gradPotentialNormSq potential a :=
-  DifferentialGeometry.eq_of_hasDerivAt_zero_on_Icc hab hcont hzero
-
 end Along
 
 variable {M : Type u}
