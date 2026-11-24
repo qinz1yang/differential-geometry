@@ -22,23 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle 1 F V I]
   [IsContMDiffRiemannianBundle I 1 F V]
 
-omit [FiniteDimensional ℝ F] [IsContMDiffRiemannianBundle I 1 F V] in
-private theorem differentiableWithinAt_coord_along
-    (e : Trivialization F (TotalSpace.proj : TotalSpace F V → M))
-    [MemTrivializationAtlas e] {γ : ℝ → M} {Z : ∀ t : ℝ, V (γ t)}
-    {J : Set ℝ} {t : ℝ} (he : γ t ∈ e.baseSet)
-    (hZ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
-      (fun s => (⟨γ s, Z s⟩ : TotalSpace F V)) J t) :
-    DifferentiableWithinAt ℝ (fun s => e.continuousLinearMapAt ℝ (γ s) (Z s)) J t := by
-  have h := (e.mdifferentiableWithinAt_totalSpace_iff I
-    (fun s => (⟨γ s, Z s⟩ : TotalSpace F V)) (e.mem_source.mpr he)).mp hZ
-  apply mdifferentiableWithinAt_iff_differentiableWithinAt.mp
-  apply h.2.congr_of_eventuallyEq
-  · filter_upwards [h.1.continuousWithinAt.preimage_mem_nhdsWithin
-      (e.open_baseSet.mem_nhds he)] with s hs
-    exact e.continuousLinearMapAt_apply_of_mem ℝ hs (Z s)
-  · exact e.continuousLinearMapAt_apply_of_mem ℝ he (Z t)
-
 theorem IsMetricCompatible.derivAlongWithin_inner
     {cov : CovariantDerivative I F V} (hcov : cov.IsMetricCompatible)
     {γ : ℝ → M} {Z W : ∀ t : ℝ, V (γ t)} {J : Set ℝ} {t : ℝ}
