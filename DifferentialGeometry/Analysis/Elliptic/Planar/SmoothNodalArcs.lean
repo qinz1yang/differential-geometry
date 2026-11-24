@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Order.Filter.Finite
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Order.FinitePositive
-public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
+public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.Taylor

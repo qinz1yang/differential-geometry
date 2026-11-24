@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.WeakHessian
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.TensorChartSmooth
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.Invariance
 import all DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Chart.WeakHessian
 
 @[expose] public section

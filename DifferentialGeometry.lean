@@ -1195,7 +1195,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
 public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
 public import DifferentialGeometry.Analysis.Elliptic.Operator.Variational
 public import DifferentialGeometry.Analysis.Elliptic.Operator.VariationalLaplacian
-public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcPoint
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcs
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolar
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipal
@@ -1219,7 +1218,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientGauge
 public import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
 public import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
-public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
 public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarRoot
 public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarZeroLocalization
 public import DifferentialGeometry.Analysis.Elliptic.Planar.PowerPullback
@@ -1302,7 +1300,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.TensorLp
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.LpClass
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.PairingIdentification
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCase.TensorChartSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.BilinearRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.MemWkpTwoTwo
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.PolymorphicRegularity

@@ -1,8 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcPoint
+public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPolar
-public import DifferentialGeometry.Analysis.Elliptic.Planar.PolarBlowup
 public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalPrincipal
 
 @[expose] public section
