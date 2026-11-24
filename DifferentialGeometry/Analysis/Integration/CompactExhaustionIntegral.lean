@@ -75,18 +75,6 @@ theorem integrable_compactExhaustionCutoff_mul
     hf.bdd_mul hχ hχ_bound
   simpa only [χ] using hχf
 
-theorem integrable_one_sub_compactExhaustionCutoff_mul
-    (K : CompactExhaustion M) {μ : Measure M} {f : M → ℝ}
-    (hf : Integrable f μ) :
-    ∀ n, Integrable
-      (fun x => (1 - compactExhaustionCutoff (I := I) (M := M) K n x) * f x) μ := by
-  intro n
-  have hsub := hf.sub (integrable_compactExhaustionCutoff_mul
-    (I := I) (M := M) K hf n)
-  change Integrable (fun x => f x -
-    compactExhaustionCutoff (I := I) (M := M) K n x * f x) μ at hsub
-  simpa only [sub_mul, one_mul] using hsub
-
 theorem tendsto_integral_one_sub_compactExhaustionCutoff_mul
     (K : CompactExhaustion M) {μ : Measure M} {f : M → ℝ}
     (hf : Integrable f μ) :
