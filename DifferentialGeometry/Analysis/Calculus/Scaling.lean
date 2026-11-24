@@ -9,7 +9,7 @@ public import Mathlib.Tactic.FieldSimp
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

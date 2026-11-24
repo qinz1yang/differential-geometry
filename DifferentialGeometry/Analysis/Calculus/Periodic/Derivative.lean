@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Function
 open scoped ContDiff NNReal

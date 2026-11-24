@@ -8,7 +8,7 @@ public import Mathlib.Tactic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

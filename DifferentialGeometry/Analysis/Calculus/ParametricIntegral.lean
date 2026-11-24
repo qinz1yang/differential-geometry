@@ -13,7 +13,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Fields.Scalar
 
 universe u v w
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set
 open DifferentialGeometry DifferentialGeometry.Geometry

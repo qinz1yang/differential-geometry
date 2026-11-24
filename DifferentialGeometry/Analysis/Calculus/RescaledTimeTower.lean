@@ -6,7 +6,7 @@ public import Mathlib.Data.Set.Operations
 
 @[expose] public section
 
-noncomputable section
+section
 open Set
 
 namespace DifferentialGeometry.Analysis

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Equiv
 
 @[expose] public section
 
-noncomputable section
+section
 
 theorem ContinuousLinearEquiv.comp_right_fderiv_fderiv
     {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]

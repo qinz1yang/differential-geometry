@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open scoped ContDiff
 

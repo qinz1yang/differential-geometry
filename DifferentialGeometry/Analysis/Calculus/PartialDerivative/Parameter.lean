@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set
 open scoped ContDiff Topology
 

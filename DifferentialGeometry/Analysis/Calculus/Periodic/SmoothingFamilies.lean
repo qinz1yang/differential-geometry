@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Filter Function ContinuousLinearMap Set
 open scoped Topology ContDiff Convolution

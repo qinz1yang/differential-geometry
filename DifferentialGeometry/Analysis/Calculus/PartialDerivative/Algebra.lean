@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Multilinear.Coordinates.PartialDeriv
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped BigOperators
 
