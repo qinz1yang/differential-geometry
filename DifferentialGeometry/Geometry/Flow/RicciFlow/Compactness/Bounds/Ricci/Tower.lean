@@ -120,10 +120,6 @@ noncomputable def ricTowerCoeffs
     offset := velFrameC d ^ (2 + N) *
       (ricCompC d N Bmax Cg KShi).2 }
 
-private theorem ricKg_nonneg (N : Nat) (Cg : Nat → Real) :
-    0 ≤ velKg N Cg := by
-  exact Finset.sum_nonneg fun j _ => by positivity
-
 private theorem ricShiC_nonneg
     {N : Nat} {Bmax KShi : Real} (hBmax1 : 1 ≤ Bmax) (hKShi0 : 0 ≤ KShi) :
     0 ≤ velShiC N Bmax KShi := by
@@ -139,7 +135,11 @@ private theorem ricDBound_nonneg
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (c : Nat) :
     0 ≤ ricDBound d N Bmax Cg c := by
   exact mul_nonneg (ricciRecurrenceConstant_nonneg d N Bmax Cg c)
-    (by linarith [ricKg_nonneg N Cg])
+    (by
+      have hkg : 0 ≤ velKg N Cg := by
+        rw [velKg]
+        exact Finset.sum_nonneg fun j _ => by positivity
+      linarith)
 
 private theorem ricCompC_fst_nonneg
     (d N : Nat) (Bmax : Real) (Cg : Nat → Real) (KShi : Real)
@@ -235,7 +235,9 @@ private theorem perDomain_bound
               (ricCompC (Module.finrank Real E) N Bmax Cg KShi).2 := by
   classical
   have hBmax0 : (0 : Real) < Bmax := lt_of_lt_of_le one_pos hBmax1
-  have hKg0 : 0 ≤ velKg N Cg := ricKg_nonneg N Cg
+  have hKg0 : 0 ≤ velKg N Cg := by
+    rw [velKg]
+    exact Finset.sum_nonneg fun j _ => by positivity
   have hKShiC0 : 0 ≤ velShiC N Bmax KShi :=
     ricShiC_nonneg hBmax1 hKShi0
   have hCLb := fun c : ℕ => connection_difference_component_bound_in_frame (I := I) hwopen gRef
