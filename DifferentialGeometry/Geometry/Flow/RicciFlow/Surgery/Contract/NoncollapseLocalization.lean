@@ -206,12 +206,6 @@ theorem isSurgeryNoncollapsingStep.agrees {S S' : SolutionOn (I := I) (M := M) D
     surgeryRegionAgreesOnParabolicBalls S S' rho :=
   h.2
 
-omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
-theorem isSurgeryNoncollapsingStep_mono {S S' : SolutionOn (I := I) (M := M) D} {rho rho' : Real}
-    (h : rho ≤ rho') (hstep : isSurgeryNoncollapsingStep S S' rho') :
-    isSurgeryNoncollapsingStep S S' rho :=
-  ⟨fun t r hr hrle => hstep.1 t r hr (le_trans hrle h),
-    fun t B' hr => hstep.2 t B' (le_trans hr h)⟩
 
 omit [FiniteDimensional Real E] [IsManifold I 1 M] [T2Space M] [SigmaCompactSpace M] in
 theorem surgeryRegionAgreesOnParabolicBalls_self (S : SolutionOn (I := I) (M := M) D)
