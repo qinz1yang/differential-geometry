@@ -27,8 +27,8 @@ theorem eventually_mul_lt_of_le_mul_max {s q R : ℕ → ℝ} (hRpos : ∀ n, 0 
       linarith
     have hmaxpos : (0 : ℝ) < max ((n : ℝ) + 1) (q n) :=
       lt_of_lt_of_le hshift (le_max_left _ _)
-    have hspos : 0 < s n := lt_of_lt_of_le (mul_pos hshift hmaxpos) (hscale n)
-    have hMR : M * R n ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hM (hRpos n).le
+    have : 0 < s n := lt_of_lt_of_le (mul_pos hshift hmaxpos) (hscale n)
+    have : M * R n ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hM (hRpos n).le
     linarith
   · have hshift : ∀ᶠ n : ℕ in atTop, M < (n : ℝ) + 1 := by
       filter_upwards [tendsto_natCast_atTop_atTop.eventually_gt_atTop M] with n hn
@@ -82,13 +82,13 @@ theorem exists_add_nat_inv_le_and_lt {ε₀ : ℝ} (hε₀ : 0 < ε₀) (B : ℝ
   obtain ⟨N, hN⟩ := exists_nat_gt (max (1 / ε₀) B)
   refine ⟨N, fun m => ⟨?_, ?_⟩⟩
   · have h1 : 1 / ε₀ < (N : ℝ) := (le_max_left _ _).trans_lt hN
-    have h2 : 1 < (N : ℝ) * ε₀ := (div_lt_iff₀ hε₀).1 h1
+    have : 1 < (N : ℝ) * ε₀ := (div_lt_iff₀ hε₀).1 h1
     have hm : (0 : ℝ) ≤ m := m.cast_nonneg
     rw [div_le_iff₀ (by positivity)]
     push_cast
     nlinarith
   · have h1 : B < (N : ℝ) := (le_max_right _ _).trans_lt hN
-    have hm : (0 : ℝ) ≤ m := m.cast_nonneg
+    have : (0 : ℝ) ≤ m := m.cast_nonneg
     push_cast
     linarith
 

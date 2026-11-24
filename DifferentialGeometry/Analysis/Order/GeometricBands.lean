@@ -7,7 +7,7 @@ public import Mathlib.Tactic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter
 
@@ -31,8 +31,8 @@ theorem exists_lt_le_succ_of_strictMono_tendsto_atTop {a : ℕ → ℝ}
   refine ⟨k, ?_, ?_, ?_⟩
   · by_contra hNk
     have hkN : k + 1 ≤ N := Nat.succ_le_of_lt (Nat.lt_of_not_ge hNk)
-    have hle : a (k + 1) ≤ a N := ha.monotone hkN
-    have hupper : t ≤ a (k + 1) := by simpa only [hk] using hm
+    have : a (k + 1) ≤ a N := ha.monotone hkN
+    have : t ≤ a (k + 1) := by simpa only [hk] using hm
     linarith
   · have hnot : ¬ t ≤ a k := by
       apply Nat.find_min hex

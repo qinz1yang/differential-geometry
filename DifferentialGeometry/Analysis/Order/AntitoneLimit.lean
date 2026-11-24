@@ -10,7 +10,7 @@ public import Mathlib.Tactic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Set
 open scoped Topology ENNReal
@@ -36,8 +36,8 @@ theorem seedWin_dilate_of_ratio {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0
     {t r : ℕ → ℝ} (htime : ∀ n, 2 * r n ^ 2 < t n) (hratio : ∀ᶠ n in atTop, nr (t n) ≤ r n) :
     ∀ᶠ n in atTop, (fun w => nr (4 * w / 3)) (t n - r n ^ 2 / 2) ≤ r n := by
   filter_upwards [hratio] with n hn
-  have ht := htime n
-  have hr2 := sq_nonneg (r n)
+  have := htime n
+  have := sq_nonneg (r n)
   change nr (4 * (t n - r n ^ 2 / 2) / 3) ≤ r n
   exact (hanti (show t n ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ t n; linarith)
     (show 4 * (t n - r n ^ 2 / 2) / 3 ∈ Ici (0 : ℝ) from by
@@ -47,8 +47,8 @@ theorem ratio_of_seedWin {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) {t r
     (htime : ∀ n, 2 * r n ^ 2 < t n) (hseed : ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n) :
     ∀ᶠ n in atTop, nr (t n) ≤ r n := by
   filter_upwards [hseed] with n hn
-  have ht := htime n
-  have hr2 := sq_nonneg (r n)
+  have := htime n
+  have := sq_nonneg (r n)
   exact (hanti (show t n - r n ^ 2 / 2 ∈ Ici (0 : ℝ) from by
       change (0 : ℝ) ≤ t n - r n ^ 2 / 2; linarith)
     (show t n ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ t n; linarith) (by linarith)).trans hn

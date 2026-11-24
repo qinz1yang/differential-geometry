@@ -42,7 +42,7 @@ theorem integralCurve_mem_Ioo_of_vanish_at_endpoints {v : ℝ → ℝ} (hv : Con
     {a b : ℝ} (hab : a < b) (hva : v a = 0) (hvb : v b = 0) {σ : ℝ → ℝ}
     (hσ : ∀ t, HasDerivAt σ (v (σ t)) t) (h0 : σ 0 ∈ Set.Ioo a b) :
     ∀ t, σ t ∈ Set.Ioo a b := by
-  have _ : a ≤ b := le_of_lt hab
+  have : a ≤ b := le_of_lt hab
   intro t
   by_contra ht
   have hcont : Continuous σ := continuous_iff_continuousAt.mpr fun u => (hσ u).continuousAt

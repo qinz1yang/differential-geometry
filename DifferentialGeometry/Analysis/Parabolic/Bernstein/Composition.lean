@@ -5,7 +5,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
@@ -49,7 +49,7 @@ theorem cutoff_profile_operator_bound
     positivity
   have hPu :
       -(a * E * (2 * c / r + Q)) ≤ a * P := by
-    have h := mul_le_mul_of_nonneg_left hP ha0
+    have := mul_le_mul_of_nonneg_left hP ha0
     nlinarith
   have hep_neg : -ep ≤ Ceta := by
     linarith [(abs_le.mp hep).1]

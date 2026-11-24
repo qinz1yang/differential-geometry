@@ -69,7 +69,7 @@ theorem variational_jacobian_gronwall_bound
     ∀ s ∈ Set.Icc (0 : ℝ) T, ‖J s‖ ≤ ‖J 0‖ * Real.exp (CA * s) := by
   set f : ℝ → ℝ := fun s => ‖J s‖ with hf_def
   have hf_cont : ContinuousOn f (Set.Icc 0 T) := hJcont.norm
-  have hf_nn : ∀ t ∈ Set.Icc (0 : ℝ) T, 0 ≤ f t := fun t _ => norm_nonneg _
+  have : ∀ t ∈ Set.Icc (0 : ℝ) T, 0 ≤ f t := fun t _ => norm_nonneg _
   have hAfJ_cont : ContinuousOn (fun r : ℝ => A r (J r)) (Set.Icc 0 T) :=
     hAcont.clm_apply hJcont
   have hf_int : ∀ t ∈ Set.Icc (0 : ℝ) T, f t ≤ ‖J 0‖ + CA * ∫ τ in (0:ℝ)..t, f τ := by
@@ -82,7 +82,7 @@ theorem variational_jacobian_gronwall_bound
       apply ContinuousOn.intervalIntegrable
       rw [Set.uIcc_of_le ht0]
       exact hAfJ_cont.mono (Set.Icc_subset_Icc le_rfl ht.2)
-    have hnormint : ‖∫ r in (0 : ℝ)..t, A r (J r)‖ ≤ ∫ r in (0:ℝ)..t, ‖A r (J r)‖ :=
+    have : ‖∫ r in (0 : ℝ)..t, A r (J r)‖ ≤ ∫ r in (0:ℝ)..t, ‖A r (J r)‖ :=
       intervalIntegral.norm_integral_le_integral_norm ht0
     have hint_normAfJ : IntervalIntegrable (fun r : ℝ => ‖A r (J r)‖) volume 0 t :=
       hint_AfJ.norm
@@ -90,7 +90,7 @@ theorem variational_jacobian_gronwall_bound
       apply ContinuousOn.intervalIntegrable
       rw [Set.uIcc_of_le ht0]
       exact continuous_const.continuousOn.mul (hf_cont.mono (Set.Icc_subset_Icc le_rfl ht.2))
-    have hmono : (∫ r in (0:ℝ)..t, ‖A r (J r)‖) ≤ ∫ r in (0:ℝ)..t, CA * f r := by
+    have : (∫ r in (0:ℝ)..t, ‖A r (J r)‖) ≤ ∫ r in (0:ℝ)..t, CA * f r := by
       refine intervalIntegral.integral_mono_on ht0 hint_normAfJ hint_CAf ?_
       intro r hr
       have hrT : r ∈ Set.Icc (0 : ℝ) T := ⟨hr.1, le_trans hr.2 ht.2⟩

@@ -51,7 +51,7 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle
 open scoped Manifold ContDiff NNReal ENNReal Topology BigOperators
@@ -234,8 +234,8 @@ private theorem hom_majorant_summable
     have hAB_eq : Real.sqrt wσ * Real.exp (-lam * ε) * B = A * B := by
       rw [hA, Real.sqrt_mul hwσ_nn, hexp_sqrt]
     rw [hAB_eq]
-    have hAnn : 0 ≤ A := Real.sqrt_nonneg _
-    have hBnn : 0 ≤ B := abs_nonneg _
+    have : 0 ≤ A := Real.sqrt_nonneg _
+    have : 0 ≤ B := abs_nonneg _
     have hkey : 2 * A * B ≤ A^2 + B^2 := two_mul_le_add_sq A B
     have hA2 : A^2 = wσ * Real.exp (-(2 * lam * ε)) := by
       rw [hA, Real.sq_sqrt (by positivity)]
@@ -290,9 +290,9 @@ private theorem duhamel_majorant_summable
               * Real.sqrt ((1 + lam) ^ (-p))) * nm by ring,
         ← Real.sqrt_mul (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ+p)) ((1+lam)^(-p)),
         hw_split]
-    have hAnn : 0 ≤ A :=
+    have : 0 ≤ A :=
       mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)
-    have hBnn : 0 ≤ B := Real.sqrt_nonneg _
+    have : 0 ≤ B := Real.sqrt_nonneg _
     have hkey : 2 * A * B ≤ A^2 + B^2 := two_mul_le_add_sq A B
     have hA2 : A^2 = forcingMass (I := I) (M := M) gforce (σ + p) i := by
       rw [hA, mul_pow, Real.sq_sqrt (tensorSobolevWeight_nonneg (I := I) (M := M) i (σ+p)),

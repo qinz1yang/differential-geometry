@@ -70,7 +70,7 @@ theorem isMIntegralCurveOn_forward_eqOn_Icc_of_contMDiffAt [BoundarylessManifold
     have hxball : x ∈ Metric.ball t₁ ε := by
       rw [Metric.mem_ball, Real.dist_eq, abs_lt]
       refine ⟨by linarith [hx.1], ?_⟩
-      have hδle : δ ≤ ε / 2 := min_le_left _ _
+      have : δ ≤ ε / 2 := min_le_left _ _
       have := hx.2; linarith
     have hxW : x ∈ W := hε_sub hxball
     have := hW_sub ⟨hxW, hxb⟩
@@ -196,7 +196,7 @@ theorem isMIntegralCurveOn_Icc_eqOn_left_of_contMDiff [BoundarylessManifold IN N
       have hγ'c : ContinuousWithinAt γ' (Icc a b) c := hγ'cont c hc_mem_Icc
       have hclos : c ∈ closure (Ico a c) := by
         rw [closure_Ico (ne_of_lt hca)]; exact ⟨le_of_lt hca, le_refl c⟩
-      have hcluster : (𝓝[Ico a c] c).NeBot := by
+      have : (𝓝[Ico a c] c).NeBot := by
         rw [mem_closure_iff_clusterPt] at hclos; exact hclos
       have hγ_lim : Tendsto γ (𝓝[Ico a c] c) (𝓝 (γ c)) := (hγc.mono hac_subset).tendsto
       have hγ'_lim : Tendsto γ' (𝓝[Ico a c] c) (𝓝 (γ' c)) := (hγ'c.mono hac_subset).tendsto

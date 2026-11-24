@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.PowerBounds
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -87,11 +87,11 @@ private theorem bernstein_first_order_algebra
   have hqv : 0 ≤ q * v := mul_nonneg hq.1 hv
   have hqu : q * u ≤ K ^ 2 :=
     (mul_le_of_le_one_left hu hq.2).trans huK
-  have hprod : q * (c * u * Real.sqrt u) ≤ c * K ^ 3 := by
+  have : q * (c * u * Real.sqrt u) ≤ c * K ^ 3 := by
     have h := mul_le_mul hqu hsqrt (Real.sqrt_nonneg u) (sq_nonneg K)
     have hc' := mul_le_mul_of_nonneg_left h hc
     nlinarith only [hc']
-  have herr := mul_le_mul_of_nonneg_left huK (mul_nonneg (by norm_num : (0 : ℝ) ≤ 9) hε)
+  have := mul_le_mul_of_nonneg_left huK (mul_nonneg (by norm_num : (0 : ℝ) ≤ 9) hε)
   have hzero : P₀ ≤ -(3 / 2) * q * v + c * K ^ 3 + 9 * ε * K ^ 2 := by
     linarith
   have hsp : 0 ≤ 2 * c * Real.sqrt u := by positivity
@@ -309,7 +309,7 @@ theorem ParabolicCutoff.bernstein_first_order_estimate
     have hsupp : ∀ t ∈ Icc 0 T, 0 < t → ∀ x, w t x < 0 →
         ParabolicUpperSupportAt G T (fun _ y => (0 : TangentSpace I y)) w t x := by
       intro t ht htpos x hneg
-      have hpos : 0 < F t x := by
+      have : 0 < F t x := by
         have := add_nonneg hA (mul_nonneg hB ht.1)
         dsimp only [w] at hneg
         linarith

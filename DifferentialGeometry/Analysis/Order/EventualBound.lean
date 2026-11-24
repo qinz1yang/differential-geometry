@@ -46,7 +46,7 @@ theorem exists_positive_test_bound_of_pointwise_eventual_bounds
           linarith)
       · have hDn : D n ≤ C := hC ⟨⟨n, Nat.lt_of_not_ge hn⟩, rfl⟩
         exact (hD n i).trans (hDn.trans (by
-          have hh := (le_max_right B C).trans (le_max_right 0 (max B C))
+          have := (le_max_right B C).trans (le_max_right 0 (max B C))
           dsimp [A]
           linarith))
     · exact ⟨1, zero_lt_one, fun _ => rfl, fun h => (hw h).elim⟩
@@ -70,7 +70,7 @@ theorem eventually_half_le {R R' : ℕ → ℝ} (hR : ∀ n, 0 < R n)
 theorem hhalf_of_room {Tn σ R r L : ℕ → ℝ} (hR : ∀ n, 0 < R n)
     (hroom : ∀ n, Tn n - r n ^ 2 / 2 ≤ σ n - L n ^ 2 / R n) :
     ∀ n, Tn n - r n ^ 2 / 2 ≤ σ n := fun n => by
-  have h : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hR n).le
+  have : 0 ≤ L n ^ 2 / R n := div_nonneg (sq_nonneg _) (hR n).le
   linarith [hroom n]
 
 theorem hlate_of_hwin_hRa (R a s : ℕ → ℝ) (hR : ∀ n, 0 < R n)
@@ -100,7 +100,7 @@ theorem exists_const_eventually_of_subseq_mono {P : ℕ → ℝ → Prop} {G : �
   obtain ⟨ψ, hψ, C₀, hC₀, hev⟩ := h φ hφ hG
   obtain ⟨N, hN⟩ := exists_nat_ge C₀
   obtain ⟨i, hi, hiN⟩ := (hev.and (eventually_ge_atTop N)).exists
-  have hψi : (N : ℝ) ≤ (ψ i : ℝ) := by exact_mod_cast hiN.trans (hψ.id_le i)
+  have : (N : ℝ) ≤ (ψ i : ℝ) := by exact_mod_cast hiN.trans (hψ.id_le i)
   exact hbad (ψ i) (hmono _ _ _ hC₀ (by linarith) hi)
 
 theorem late_of_window_seq {c Tno Tn σ R : ℕ → ℝ} (hc : ∀ k, 0 < c k)

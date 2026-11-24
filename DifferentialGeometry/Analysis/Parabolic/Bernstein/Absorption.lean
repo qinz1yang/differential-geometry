@@ -10,7 +10,7 @@ public import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Parabolic
 
@@ -22,10 +22,10 @@ theorem bernstein_absorption {a b C F Y t T L : Real}
     L ≤ -(1 / (5 * b ^ 2) / t) * F ^ 2 +
       (5 * b ^ 2 / 4 * (C / a) ^ 2 + C * T ^ 2) / t := by
   have hb : 0 < b := lt_of_lt_of_le ha hab
-  have hane : a ≠ 0 := ne_of_gt ha
-  have hbne : b ≠ 0 := ne_of_gt hb
-  have htne : t ≠ 0 := ne_of_gt ht
-  have hbsq : (0 : Real) < b ^ 2 := by positivity
+  have : a ≠ 0 := ne_of_gt ha
+  have : b ≠ 0 := ne_of_gt hb
+  have : t ≠ 0 := ne_of_gt ht
+  have : (0 : Real) < b ^ 2 := by positivity
   have hF0 : 0 ≤ F := le_trans (mul_nonneg ha.le hY) hlow
   have hFsq : F ^ 2 ≤ b ^ 2 * Y ^ 2 := by
     nlinarith [mul_self_le_mul_self hF0 hhigh]
@@ -44,13 +44,13 @@ theorem bernstein_absorption {a b C F Y t T L : Real}
       field_simp
       ring
     rw [hid]
-    have h1 : (0 : Real) ≤ 2 * (b ^ 2 * Y ^ 2 - F ^ 2) / (5 * b ^ 2) := by
-      have hd : (0 : Real) ≤ b ^ 2 * Y ^ 2 - F ^ 2 := by linarith [hFsq]
+    have : (0 : Real) ≤ 2 * (b ^ 2 * Y ^ 2 - F ^ 2) / (5 * b ^ 2) := by
+      have : (0 : Real) ≤ b ^ 2 * Y ^ 2 - F ^ 2 := by linarith [hFsq]
       positivity
-    have h2 : (0 : Real) ≤ (2 * F - 5 * b ^ 2 * (C / a)) ^ 2 / (20 * b ^ 2) := by positivity
-    have h3 : (0 : Real) ≤ C / a * (F - a * Y) :=
+    have : (0 : Real) ≤ (2 * F - 5 * b ^ 2 * (C / a)) ^ 2 / (20 * b ^ 2) := by positivity
+    have : (0 : Real) ≤ C / a * (F - a * Y) :=
       mul_nonneg (by positivity) (by linarith [hlow])
-    have h4 : (0 : Real) ≤ C * (T ^ 2 - t ^ 2) :=
+    have : (0 : Real) ≤ C * (T ^ 2 - t ^ 2) :=
       mul_nonneg hC (by nlinarith [mul_self_le_mul_self ht.le htT])
     linarith
   have hsrc : -(2 / 5) * Y ^ 2 / t + C * (Y / t) + C * t =

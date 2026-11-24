@@ -16,7 +16,7 @@ theorem inv_sq_le_of_antitoneOn_of_ratio {ρ : ℝ → ℝ}
     ∀ t, 0 ≤ t → t ≤ σ + τ → (ρ t ^ 2)⁻¹ ≤ Λ ^ 2 * (ρ σ ^ 2)⁻¹ := by
   intro t ht0 htT
   have hs2 : 0 < ρ σ ^ 2 := pow_pos (hpos σ hσ) 2
-  have ht2 : 0 < ρ t ^ 2 := pow_pos (hpos t ht0) 2
+  have : 0 < ρ t ^ 2 := pow_pos (hpos t ht0) 2
   have hΛ2 : 1 ≤ Λ ^ 2 := one_le_pow₀ hΛ
   have hinv0 : 0 ≤ (ρ σ ^ 2)⁻¹ := (inv_pos.mpr hs2).le
   rcases le_or_gt t σ with hts | hst

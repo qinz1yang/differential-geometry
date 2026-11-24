@@ -11,7 +11,7 @@ public import Mathlib.Tactic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 open scoped ENNReal
@@ -33,7 +33,7 @@ theorem first_exit_le_of_conditional_chain {α : Type*} [ConditionallyCompleteLi
   have hσle : f σ ≤ b σ := hchain σ ⟨ha, le_rfl⟩ (by
     intro t ht
     exact (not_lt_of_ge ht.2 ht.1).elim)
-  have hσX : f σ < X := lt_of_le_of_lt hσle (hbud σ ⟨ha, le_rfl⟩)
+  have : f σ < X := lt_of_le_of_lt hσle (hbud σ ⟨ha, le_rfl⟩)
   have hσS : σ ∈ S := by
     refine ⟨ha, le_rfl, fun s' hs' => ?_⟩
     have h : s' = σ := le_antisymm hs'.2 hs'.1
@@ -170,7 +170,7 @@ theorem compact_forward_first_exit {a b : ℝ} {f : ℝ → ℝ≥0∞} {L R : �
     isCompact_Icc.of_isClosed_subset (isClosed_Icc.isClosed_le continuousOn_const hcont)
       (fun q hq => hq.1)
   obtain ⟨t, ht, hmin⟩ := hAc.exists_isLeast ⟨v, hv, hfv⟩
-  have hta : a < t := lt_of_le_of_ne ht.1.1 (by
+  have : a < t := lt_of_le_of_ne ht.1.1 (by
     intro h
     exact (not_le_of_gt hinit) (h ▸ ht.2))
   have hbefore : ∀ w ∈ Ico a t, f w < R := by

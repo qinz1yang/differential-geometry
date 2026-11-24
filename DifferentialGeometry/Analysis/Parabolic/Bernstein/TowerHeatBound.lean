@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 namespace Analysis
@@ -31,7 +31,7 @@ theorem iteratedTower_heatBound
     TowerHeatBoundOn (D := D) w wLap c k := by
   intro t x
   refine ⟨_, hHeatEq t x, ?_⟩
-  have hle : reaction (t : ℝ) x ≤
+  have : reaction (t : ℝ) x ≤
       towerReactionSum (M := M) w c k (t : ℝ) x := by
     simpa only [towerReactionSum] using
       (le_abs_self (reaction (t : ℝ) x)).trans (hReact t x)

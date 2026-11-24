@@ -41,8 +41,8 @@ theorem gate_mono {ι : Type*} (τ : ι → ℝ) (P : ι → Prop) {a b : ℝ} (
 theorem antitoneOn_dilate {nr : ℝ → ℝ} (hanti : AntitoneOn nr (Ici 0)) :
     AntitoneOn (fun w => nr (4 * w / 3)) (Ici 0) := by
   intro a ha b hb hab
-  have ha0 : (0 : ℝ) ≤ a := ha
-  have hb0 : (0 : ℝ) ≤ b := hb
+  have : (0 : ℝ) ≤ a := ha
+  have : (0 : ℝ) ≤ b := hb
   exact hanti (show 4 * a / 3 ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ 4 * a / 3; linarith)
     (show 4 * b / 3 ∈ Ici (0 : ℝ) from by change (0 : ℝ) ≤ 4 * b / 3; linarith) (by linarith)
 

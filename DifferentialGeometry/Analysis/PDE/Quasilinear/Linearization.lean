@@ -261,13 +261,13 @@ theorem exists_linearized_quasilinear_equation
     (∑ i : Fin 2, beta y i * (fderiv ℝ h₁ y - fderiv ℝ h₂ y) (![1, Complex.I] i)) + c y * w y
       at hdiff
   rw [← hDw y hy] at hdiff
-  have hsplitP : P y (J₁ y) (fderiv ℝ (fderiv ℝ h₁) y) - R y (J₁ y) =
+  have : P y (J₁ y) (fderiv ℝ (fderiv ℝ h₁) y) - R y (J₁ y) =
       ∑ i : Fin 2, ∑ j : Fin 2,
         A y (J₁ y) i j * fderiv ℝ (fderiv ℝ w) y (![1, Complex.I] i) (![1, Complex.I] j) := by
     rw [hD2w]
     exact hAffine y (J₁ y) _ _
-  have hzero₁ : P y (J₁ y) (fderiv ℝ (fderiv ℝ h₁) y) = 0 := hEq₁ y hy
-  have hzero₂ : R y (J₂ y) = 0 := hEq₂ y hy
+  have : P y (J₁ y) (fderiv ℝ (fderiv ℝ h₁) y) = 0 := hEq₁ y hy
+  have : R y (J₂ y) = 0 := hEq₂ y hy
   linarith
 
 end DifferentialGeometry.Analysis

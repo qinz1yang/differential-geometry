@@ -182,7 +182,7 @@ theorem bundle_closed_convex_time_dependent_heat_reaction_with_drift_mem_of_supp
         have hinit' : u 0 q₀.2 ∈ C 0 q₀.2 := hinit q₀.2
         have hinitC : u q₀.1 q₀.2 ∈ C q₀.1 q₀.2 := by
           simpa [hzero] using hinit'
-        have hz : Metric.infDist (u q₀.1 q₀.2) (C q₀.1 q₀.2) = 0 :=
+        have : Metric.infDist (u q₀.1 q₀.2) (C q₀.1 q₀.2) = 0 :=
           Metric.infDist_zero_of_mem hinitC
         dsimp [d]
         rw [hzero]

@@ -32,7 +32,7 @@ private lemma differentiableAt_chartTrivRepr_of_contMDiff_section
       (fun x : M => (TotalSpace.mk' E x (X t x) : TangentBundle I M)))
     (z : E) (hz_int : z ∈ interior ((extChartAt I α).target : Set E)) :
     DifferentiableAt ℝ (fun y : E => chartTrivRepr (I := I) α (X t) y) z := by
-  have hz : z ∈ (extChartAt I α).target := interior_subset hz_int
+  have : z ∈ (extChartAt I α).target := interior_subset hz_int
   have hpull : ContDiffOn ℝ ∞
       (chartESectionRepr (I := I) α (X t) ∘ (extChartAt I α).symm)
       ((extChartAt I α) ''
