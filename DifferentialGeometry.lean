@@ -3670,7 +3670,6 @@ public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 public import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
 public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 public import DifferentialGeometry.Analysis.Schauder.Holder.Compactness
-public import DifferentialGeometry.Analysis.Schauder.Holder.CompleteSpace
 public import DifferentialGeometry.Analysis.Schauder.Holder.Composition
 public import DifferentialGeometry.Analysis.Schauder.Holder.Cutoff
 public import DifferentialGeometry.Analysis.Schauder.Holder.Derivative
