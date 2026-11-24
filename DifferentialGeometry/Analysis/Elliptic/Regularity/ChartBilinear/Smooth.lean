@@ -110,30 +110,13 @@ private lemma chartTestPullback_support_subset (α : M) (ψ : EuclN → ℝ) :
     exact (hx rfl).elim
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma chartTestPullback_tsupport_subset [T2Space M] (α : M)
-    {ψ : EuclN → ℝ} (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    tsupport (chartTestPullback (I := I) (M := M) α ψ) ⊆
-      manifoldTestSupport (I := I) (M := M) α ψ :=
-  closure_minimal (chartTestPullback_support_subset (I := I) (M := M) α ψ)
-    (manifoldTestSupport_isClosed (I := I) (M := M) α hψ_cs hψ_support)
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-private lemma chartTestPullback_hasCompactSupport [T2Space M] (α : M)
-    {ψ : EuclN → ℝ} (hψ_cs : HasCompactSupport ψ)
-    (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    HasCompactSupport (chartTestPullback (I := I) (M := M) α ψ) :=
-  HasCompactSupport.of_support_subset_isCompact
-    (manifoldTestSupport_isCompact (I := I) (M := M) α hψ_cs hψ_support)
-    (chartTestPullback_support_subset (I := I) (M := M) α ψ)
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma chartTestPullback_tsupport_subset_chart_source [T2Space M] (α : M)
     {ψ : EuclN → ℝ} (hψ_cs : HasCompactSupport ψ)
     (hψ_support : tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α) :
     tsupport (chartTestPullback (I := I) (M := M) α ψ) ⊆ (chartAt H α).source :=
-  (chartTestPullback_tsupport_subset (I := I) (M := M) α hψ_cs hψ_support).trans
-    (manifoldTestSupport_subset_source (I := I) (M := M) α ψ hψ_support)
+  ((closure_minimal (chartTestPullback_support_subset (I := I) (M := M) α ψ)
+      (manifoldTestSupport_isClosed (I := I) (M := M) α hψ_cs hψ_support)).trans
+    (manifoldTestSupport_subset_source (I := I) (M := M) α ψ hψ_support))
 
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma compose_psi_contMDiffOn_chart_source (α : M)
