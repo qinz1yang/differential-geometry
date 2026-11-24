@@ -77,20 +77,6 @@ theorem eventually_lt_riemannianVolumeMeasure_on_compact
   filter_upwards [eventually_mul_riemannianVolumeMeasure_le_on_compact g hg hp hK ha] with q hq
   exact hstrict.trans_le hq
 
-theorem eventually_lt_riemannianVolumeMeasure_on_compact_of_continuousAt
-    (g : P → SmoothRiemannianMetric I M) {J : Set P}
-    (hg : ∀ (z : M) (i j : Fin (Module.finrank ℝ E)),
-      ContinuousOn (fun p : P × M => chartGramMatrix (g p.1) z p.2 i j)
-        (J ×ˢ (trivializationAt E (TangentSpace I) z).baseSet))
-    {p : P} (hp : J ∈ 𝓝 p) {K : Set M} (hK : IsCompact K)
-    {b : P → ℝ≥0∞} (hb : ContinuousAt b p)
-    (hbound : b p < riemannianVolumeMeasure I M (g p) K) :
-    ∀ᶠ q in 𝓝 p, b q < riemannianVolumeMeasure I M (g q) K := by
-  obtain ⟨c, hbc, hc⟩ := exists_between hbound
-  filter_upwards [hb.eventually (Iio_mem_nhds hbc),
-    eventually_lt_riemannianVolumeMeasure_on_compact g hg hp hK hc] with q hq hqc
-  exact hq.trans hqc
-
 end DifferentialGeometry.Integral.Measure
 
 end
