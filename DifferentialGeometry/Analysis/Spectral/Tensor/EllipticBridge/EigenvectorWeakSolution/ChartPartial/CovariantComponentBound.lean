@@ -175,12 +175,6 @@ private lemma covNormSumFun_continuous
 omit [CompleteSpace E] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma covNormSumFun_measurable
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M) :
-    Measurable (covNormSumFun (I := I) (M := M) g r s S α) :=
-  (covNormSumFun_continuous (I := I) (M := M) g r s S α).measurable
-
 omit [CompleteSpace E] [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
@@ -488,7 +482,7 @@ private lemma exists_const_eLpNorm_pou_covDerivComponent_le_uniform
   have hC_proj_enorm : ‖C_proj‖ₑ = ENNReal.ofReal C_proj := by
     rw [Real.enorm_eq_ofReal_abs, abs_of_nonneg hC_proj_nn]
   have hv_meas : Measurable v :=
-    covNormSumFun_measurable (I := I) (M := M) g r s S.toCcTensor α
+    (covNormSumFun_continuous (I := I) (M := M) g r s S.toCcTensor α).measurable
   have hv_support : tsupport v ⊆ Kα :=
     covNormSumFun_tsupport_subset (I := I) (M := M) g r s S.toCcTensor α
   have h_bridge :
