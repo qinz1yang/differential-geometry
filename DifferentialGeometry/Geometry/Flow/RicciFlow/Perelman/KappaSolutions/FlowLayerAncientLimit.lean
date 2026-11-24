@@ -46,25 +46,6 @@ theorem compSubseq
   filter_upwards with k
   rfl
 
-theorem limit_unique
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X P subseq}
-    {g₁ g₂ : letI : TopologicalSpace P.M := P.topology
-      letI : ChartedSpace H P.M := P.charted
-      letI : IsManifold I ∞ P.M := P.smooth
-      Real -> SmoothRiemannianMetric I P.M}
-    (h₁ : MetricInnerPullbackTendsto (I := I) Φ g₁)
-    (h₂ : MetricInnerPullbackTendsto (I := I) Φ g₂) :
-    ∀ t : Real, t ∈ X.D.carrier -> g₁ t = g₂ t := by
-  let : TopologicalSpace P.M := P.topology
-  let : ChartedSpace H P.M := P.charted
-  let : IsManifold I ∞ P.M := P.smooth
-  intro t ht
-  refine SmoothRiemannianMetric.ext_inner (fun x v w => ?_)
-  exact tendsto_nhds_unique (h₁ t ht x v w) (h₂ t ht x v w)
-
 end MetricInnerPullbackTendsto
 
 namespace MetricPullbackTendsto
@@ -100,28 +81,6 @@ theorem compSubseq
   filter_upwards with k
   rfl
 
-theorem limit_unique
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X P subseq}
-    {g₁ g₂ : letI : TopologicalSpace P.M := P.topology
-      letI : ChartedSpace H P.M := P.charted
-      letI : IsManifold I ∞ P.M := P.smooth
-      Real -> SmoothRiemannianMetric I P.M}
-    (h₁ : MetricRicciPullbackTendsto (I := I) Φ g₁)
-    (h₂ : MetricRicciPullbackTendsto (I := I) Φ g₂) :
-    letI : TopologicalSpace P.M := P.topology
-    letI : ChartedSpace H P.M := P.charted
-    letI : IsManifold I ∞ P.M := P.smooth
-    ∀ t : Real, t ∈ X.D.carrier -> ∀ (x : P.M) (v w : TangentSpace I x),
-      Geometry.Curvature.metricRicciAt (I := I) (g₁ t) x
-        (Geometry.Curvature.vec2 v w) =
-      Geometry.Curvature.metricRicciAt (I := I) (g₂ t) x
-        (Geometry.Curvature.vec2 v w) := by
-  intro t ht x v w
-  exact tendsto_nhds_unique (h₁ t ht x v w) (h₂ t ht x v w)
-
 end MetricRicciPullbackTendsto
 
 namespace RicciPullbackTendsto
@@ -139,19 +98,6 @@ theorem compSubseq
 end RicciPullbackTendsto
 
 namespace FunctionPullbackTendsto
-
-theorem limit_unique
-    {X : PointedFlowSeq.{u, uE, uH} (I := I)}
-    {P : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : Nat -> Nat}
-    {Φ : PointedCGHMaps (I := I) X P subseq}
-    {uSeq : ∀ k : Nat, Real -> (X.term (subseq k)).M -> Real}
-    {u₁ u₂ : Real -> P.M -> Real}
-    (h₁ : FunctionPullbackTendsto (I := I) Φ uSeq u₁)
-    (h₂ : FunctionPullbackTendsto (I := I) Φ uSeq u₂) :
-    ∀ t : Real, t ∈ X.D.carrier -> ∀ x : P.M, u₁ t x = u₂ t x := by
-  intro t ht x
-  exact tendsto_nhds_unique (h₁ t ht x) (h₂ t ht x)
 
 end FunctionPullbackTendsto
 
