@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.LipschitzApproximation
+public import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
 public import DifferentialGeometry.Geometry.Metric.ChartLipschitz.DistanceComparison
 
 @[expose] public section

@@ -537,7 +537,6 @@ public import DifferentialGeometry.Analysis.Calculus.LinearPerturbation
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DerivativeBound
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.DistanceDependence
 public import DifferentialGeometry.Analysis.Calculus.Lipschitz.FrontierExtension
-public import DifferentialGeometry.Analysis.Calculus.LipschitzApproximation
 public import DifferentialGeometry.Analysis.Calculus.LipschitzConvolution
 public import DifferentialGeometry.Analysis.Calculus.LipschitzFamily
 public import DifferentialGeometry.Analysis.Calculus.LipschitzRescaling
