@@ -2599,7 +2599,6 @@ public import DifferentialGeometry.Analysis.ODE.BackwardBarrier
 public import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
 public import DifferentialGeometry.Analysis.ODE.Comparison
 public import DifferentialGeometry.Analysis.ODE.Comparison.Bernoulli
-public import DifferentialGeometry.Analysis.ODE.Comparison.Ceiling
 public import DifferentialGeometry.Analysis.ODE.Comparison.GapComparison
 public import DifferentialGeometry.Analysis.ODE.Comparison.WeightedComparison
 public import DifferentialGeometry.Analysis.ODE.Continuation
@@ -2767,7 +2766,6 @@ public import DifferentialGeometry.Analysis.ODE.QuadraticLevelScaling
 public import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurve
 public import DifferentialGeometry.Analysis.ODE.QuadraticRadialCurveManifold
 public import DifferentialGeometry.Analysis.ODE.RadialFlow
-public import DifferentialGeometry.Analysis.ODE.ReciprocalTimeBarrier
 public import DifferentialGeometry.Analysis.ODE.Regularity.CInfinityConvergence
 public import DifferentialGeometry.Analysis.ODE.Regularity.FirstOrderSmoothness
 public import DifferentialGeometry.Analysis.ODE.Regularity.ScalarJetContinuity
