@@ -150,14 +150,4 @@ theorem tsupport_subset_of_tendstoUniformly
     tendsto_nhds_unique htend (by simpa only [hzero] using tendsto_const_nhds)
   exact hx hg
 
-theorem hasCompactSupport_of_tendstoUniformly
-    {X : Type*} [TopologicalSpace X] [T2Space X]
-    {f : ℕ → X → ℝ} {g : X → ℝ} {K : Set X}
-    (hK : IsCompact K) (hsub : ∀ n, tsupport (f n) ⊆ K)
-    (hlim : TendstoUniformly f g atTop) :
-    HasCompactSupport g :=
-  HasCompactSupport.of_support_subset_isCompact hK
-    ((subset_tsupport g).trans (tsupport_subset_of_tendstoUniformly hK hsub hlim))
-
-
 end DifferentialGeometry.Analysis.Calculus

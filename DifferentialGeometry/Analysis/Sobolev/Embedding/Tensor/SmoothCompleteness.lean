@@ -545,11 +545,13 @@ theorem exists_chartComponent_limit_smooth_compactSupport
   · intro P
     exact (hu_smooth P).contDiffOn
   · intro P
-    refine ⟨hasCompactSupport_of_tendstoUniformly
+    refine ⟨HasCompactSupport.of_support_subset_isCompact
       (chartPouKernel_isCompact (I := I) (M := M) α)
-      (fun n => tensorChartComponent_tsupport_subset_chartPouKernel
-        (I := I) (M := M) g r s (F n) α P.1 P.2)
-      (h0unif P), ?_⟩
+      ((subset_tsupport _).trans (tsupport_subset_of_tendstoUniformly
+        (chartPouKernel_isCompact (I := I) (M := M) α)
+        (fun n => tensorChartComponent_tsupport_subset_chartPouKernel
+          (I := I) (M := M) g r s (F n) α P.1 P.2)
+        (h0unif P))), ?_⟩
     exact (tsupport_subset_of_tendstoUniformly
       (chartPouKernel_isCompact (I := I) (M := M) α)
       (fun n => tensorChartComponent_tsupport_subset_chartPouKernel
