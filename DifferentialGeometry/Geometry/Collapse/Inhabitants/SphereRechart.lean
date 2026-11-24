@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Metric Manifold DifferentialGeometry DifferentialGeometry.Topology
+open Metric DifferentialGeometry.Topology
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Collapse
