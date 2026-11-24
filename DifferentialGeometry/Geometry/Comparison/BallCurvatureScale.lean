@@ -41,13 +41,6 @@ theorem le_inv_sq_curvatureScale {L ε : ℝ} (hε : 0 ≤ ε) (hH : 0 < curvatu
     calc ε = (ε⁻¹)⁻¹ := (inv_inv ε).symm
       _ ≤ (min L (Real.sqrt ε)⁻¹ ^ 2)⁻¹ := inv_anti₀ (pow_pos hH 2) hsq
 
-theorem exists_curvature_scale_of_tendsto {L ε : ℕ → ℝ} (hL : Tendsto L atTop atTop)
-    (hε0 : ∀ i, 0 ≤ ε i) (hε : Tendsto ε atTop (𝓝 0)) :
-    ∃ Hs : ℕ → ℝ, Tendsto Hs atTop atTop ∧ (∀ i, Hs i ≤ L i) ∧
-      ∀ i, 0 < Hs i → ε i ≤ (Hs i ^ 2)⁻¹ :=
-  DifferentialGeometry.Analysis.exists_tendsto_atTop_le_and_inv_sq_le
-    (l := atTop) hL hε0 hε
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {X : ℕ → Type*} [∀ i, TopologicalSpace (X i)] [∀ i, ChartedSpace H (X i)]
