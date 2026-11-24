@@ -271,18 +271,6 @@ theorem MemWkp.smul_smooth_bounded
         exact MemWkp.add (d := d) hp hΩ hT1 hT2
       exact (MemWkp_congr_ae (d := d) hp hΩ hae).mpr hRHS_in_Wk
 
-theorem wkpNorm_smul_smooth_bounded_lt_top
-    (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω : Set E} (hΩ : IsOpen Ω)
-    {η : E → ℝ}
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η)
-    {C : ℝ}
-    (hη_bound : ∀ j ≤ k, ∀ x ∈ Ω, ‖iteratedFDeriv ℝ j η x‖ ≤ C)
-    {u : E → ℝ} (hu : MemWkp (d := d) k p u Ω) :
-    iteratedWeakSobolevNorm (d := d) k p (fun x => η x * u x) Ω < (⊤ : ℝ≥0∞) :=
-  wkpNorm_lt_top_of_memWkp
-    (MemWkp.smul_smooth_bounded (d := d) k hp hΩ hη hη_bound hu)
-
 end Euclidean
 end Sobolev
 end Analysis
