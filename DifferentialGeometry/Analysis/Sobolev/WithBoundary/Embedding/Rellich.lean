@@ -306,19 +306,6 @@ private lemma chartSmoothExt_sub (α : M) (f h : M → ℝ) :
   unfold chartSmoothExt
   split_ifs <;> ring
 
-private lemma tsupport_sub_subset_union
-    {X : Type*} [TopologicalSpace X] (f h : X → ℝ) :
-    tsupport (fun x => f x - h x) ⊆ tsupport f ∪ tsupport h := by
-  rw [tsupport]
-  refine ((isClosed_tsupport f).union (isClosed_tsupport h)).closure_subset_iff.mpr ?_
-  intro x hx
-  by_contra hx_union
-  rw [Set.mem_union, not_or] at hx_union
-  apply hx
-  change f x - h x = 0
-  rw [image_eq_zero_of_notMem_tsupport hx_union.1,
-    image_eq_zero_of_notMem_tsupport hx_union.2, sub_zero]
-
 private lemma tsupport_pou_mul_sub_subset_tsupport_pou
     (α : M) (f h : M → ℝ) :
     tsupport (fun x =>
@@ -329,7 +316,7 @@ private lemma tsupport_pou_mul_sub_subset_tsupport_pou
       tsupport
         ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
           : C^∞⟮I_hs, M; ℝ⟯) : M → ℝ) := by
-  refine (tsupport_sub_subset_union
+  refine (tsupport_sub
     (fun x =>
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I_hs M α
         : C^∞⟮I_hs, M; ℝ⟯) x * f x)
@@ -464,7 +451,7 @@ private lemma eLpNorm_pou_mul_sub_cauchy_of_chart_tendsto
       (chartSmoothExt (n := n) (M := M) α (fun x => f x - h x)) ⊆
         Metric.ball (0 : EuN) R := by
     rw [chartSmoothExt_sub (n := n) (M := M)]
-    exact (tsupport_sub_subset_union (v j) (v k)).trans
+    exact (tsupport_sub (v j) (v k)).trans
       (union_subset (hsupp j) (hsupp k))
   have hraw := hA_bound (fun x => f x - h x) hext_supp
   rw [chartSmoothExt_sub (n := n) (M := M)] at hraw
