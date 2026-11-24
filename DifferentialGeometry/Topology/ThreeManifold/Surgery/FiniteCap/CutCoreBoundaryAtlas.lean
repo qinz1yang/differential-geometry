@@ -1,10 +1,7 @@
 module
 
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import DifferentialGeometry.Topology.Manifold.HalfClosedInterval
-public import DifferentialGeometry.Topology.Manifold.HalfSpaceInteriorChart
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreComponents
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 
 @[expose] public section
 
