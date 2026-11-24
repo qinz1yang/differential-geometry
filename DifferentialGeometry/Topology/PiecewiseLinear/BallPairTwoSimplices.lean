@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPair
-public import DifferentialGeometry.Topology.PiecewiseLinear.SimplexPush
 public import DifferentialGeometry.Analysis.Convex.SimplexCut
 
 @[expose] public section
