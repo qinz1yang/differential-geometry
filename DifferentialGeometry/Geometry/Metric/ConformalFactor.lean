@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.FlatJoin
+public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Seam
 public import DifferentialGeometry.Analysis.Calculus.ConformalCoordinate
 public import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
 

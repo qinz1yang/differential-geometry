@@ -812,7 +812,6 @@ public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Closed
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpace
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.HalfSpaceExtension
-public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.FlatJoin
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Parametric
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.ProductMatching
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.JetGluing.Seam
