@@ -2203,7 +2203,6 @@ public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticBounds
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticConvergence
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticDomination
 public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicontinuity
-public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticResidual
 public import DifferentialGeometry.Analysis.Integration.Lp.ReciprocalCoefficient
 public import DifferentialGeometry.Analysis.Integration.Lp.SmoothCompactSupport
 public import DifferentialGeometry.Analysis.Integration.Lp.SmoothPairing
