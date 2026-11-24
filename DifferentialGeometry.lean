@@ -2180,7 +2180,6 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.SlotPermutatio
 public import DifferentialGeometry.Analysis.Integration.L2.WeightedConvergence
 public import DifferentialGeometry.Analysis.Integration.L2Convergence
 public import DifferentialGeometry.Analysis.Integration.LipschitzIntegralBound
-public import DifferentialGeometry.Analysis.Integration.LocalNonvanishing
 public import DifferentialGeometry.Analysis.Integration.LocallyIntegrable.QuadraticForm
 public import DifferentialGeometry.Analysis.Integration.Lp.AffineDilation
 public import DifferentialGeometry.Analysis.Integration.Lp.Bilinear
