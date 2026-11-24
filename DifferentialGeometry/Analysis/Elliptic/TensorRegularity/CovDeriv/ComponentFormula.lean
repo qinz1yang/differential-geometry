@@ -185,64 +185,6 @@ private lemma wrappedComponentProj_outputSlot_eq
   exact chartTensorRSOutputSlotCorrection_component_eq
     (I := I) (M := M) g r s S α m l Idx Jdx hy
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma inputSlot_sum_reindex
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (m : Fin (Module.finrank ℝ E)) (k : Fin r)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
-    (b : M) :
-    (∑ Idx' : Fin r → Fin (Module.finrank ℝ E),
-        inputSlotCoeff (I := I) (M := M) g r α m k Idx Idx' y *
-          tensorChartComponentRaw (I := I) (M := M) g r s S α Idx' Jdx b) =
-      ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E)),
-        inputSlotCoeff (I := I) (M := M) g r α m k Idx p.1 y *
-          (if p.2 = Jdx then (1 : ℝ) else 0) *
-          tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2 b := by
-  classical
-  refine Eq.symm ?_
-  rw [Fintype.sum_prod_type]
-  refine Finset.sum_congr rfl (fun Idx' _ => ?_)
-  rw [Finset.sum_eq_single Jdx]
-  · rw [ite_eq_left rfl, mul_one]
-  · intro Jdx' _ hJdx'
-    rw [ite_eq_right hJdx', mul_zero, zero_mul]
-  · intro h
-    exact absurd (Finset.mem_univ Jdx) h
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma outputSlot_sum_reindex
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (m : Fin (Module.finrank ℝ E)) (l : Fin s)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E))
-    (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))
-    (b : M) :
-    (∑ Jdx' : Fin s → Fin (Module.finrank ℝ E),
-        outputSlotCoeff (I := I) (M := M) g s α m l Jdx Jdx' y *
-          tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx' b) =
-      ∑ p : (Fin r → Fin (Module.finrank ℝ E)) ×
-            (Fin s → Fin (Module.finrank ℝ E)),
-        outputSlotCoeff (I := I) (M := M) g s α m l Jdx p.2 y *
-          (if p.1 = Idx then (1 : ℝ) else 0) *
-          tensorChartComponentRaw (I := I) (M := M) g r s S α p.1 p.2 b := by
-  classical
-  refine Eq.symm ?_
-  rw [Fintype.sum_prod_type, Finset.sum_eq_single Idx]
-  · refine Finset.sum_congr rfl (fun Jdx' _ => ?_)
-    rw [ite_eq_left rfl, mul_one]
-  · intro Idx' _ hIdx'
-    refine Finset.sum_eq_zero (fun Jdx' _ => ?_)
-    rw [ite_eq_right hIdx', mul_zero, zero_mul]
-  · intro h
-    exact absurd (Finset.mem_univ Idx) h
-
 noncomputable def covDerivLowerOrderTerm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
@@ -310,7 +252,15 @@ private lemma sum_inputSlot_eq
     refine Finset.sum_congr rfl (fun k _ => ?_)
     rw [wrappedComponentProj_inputSlot_eq (I := I) (M := M) g r s S α m k
       Idx Jdx hy]
-    exact inputSlot_sum_reindex (I := I) (M := M) g r s S α m k Idx Jdx y b
+    refine Eq.symm ?_
+    rw [Fintype.sum_prod_type]
+    refine Finset.sum_congr rfl (fun Idx' _ => ?_)
+    rw [Finset.sum_eq_single Jdx]
+    · rw [ite_eq_left rfl, mul_one]
+    · intro Jdx' _ hJdx'
+      rw [ite_eq_right hJdx', mul_zero, zero_mul]
+    · intro h
+      exact absurd (Finset.mem_univ Jdx) h
   rw [hstep, Finset.sum_comm]
   refine Finset.sum_congr rfl (fun p _ => ?_)
   rw [Finset.sum_mul]
@@ -353,7 +303,15 @@ private lemma sum_outputSlot_eq
     refine Finset.sum_congr rfl (fun l _ => ?_)
     rw [wrappedComponentProj_outputSlot_eq (I := I) (M := M) g r s S α m l
       Idx Jdx hy]
-    exact outputSlot_sum_reindex (I := I) (M := M) g r s S α m l Idx Jdx y b
+    refine Eq.symm ?_
+    rw [Fintype.sum_prod_type, Finset.sum_eq_single Idx]
+    · refine Finset.sum_congr rfl (fun Jdx' _ => ?_)
+      rw [ite_eq_left rfl, mul_one]
+    · intro Idx' _ hIdx'
+      refine Finset.sum_eq_zero (fun Jdx' _ => ?_)
+      rw [ite_eq_right hIdx', mul_zero, zero_mul]
+    · intro h
+      exact absurd (Finset.mem_univ Idx) h
   rw [hstep, Finset.sum_comm]
   refine Finset.sum_congr rfl (fun p _ => ?_)
   rw [Finset.sum_mul]
