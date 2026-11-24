@@ -34,24 +34,6 @@ private def normalFirstBasis (e : (ℝ × F) ≃ₗ[ℝ] E) (b : Basis (Fin m) �
   (((Basis.singleton (Fin 1) ℝ).prod b).reindex
     (finSumFinEquiv.trans (finCongr (Nat.add_comm 1 m)))).map e
 
-private theorem normalFirstBasis_zero (e : (ℝ × F) ≃ₗ[ℝ] E) (b : Basis (Fin m) ℝ F) :
-    normalFirstBasis e b 0 = e (1, 0) := by
-  simp only [normalFirstBasis, Basis.map_apply, Basis.coe_reindex]
-  change e (((Basis.singleton (Fin 1) ℝ).prod b) (Sum.inl 0)) = e (1, 0)
-  simp [Basis.prod_apply]
-
-private theorem normalFirstBasis_succ (e : (ℝ × F) ≃ₗ[ℝ] E) (b : Basis (Fin m) ℝ F)
-    (i : Fin m) :
-    normalFirstBasis e b i.succ = e (0, b i) := by
-  simp only [normalFirstBasis, Basis.map_apply, Basis.coe_reindex]
-  have hi : (finSumFinEquiv.trans (finCongr (Nat.add_comm 1 m))).symm i.succ = Sum.inr i := by
-    apply (finSumFinEquiv.trans (finCongr (Nat.add_comm 1 m))).injective
-    simp [finSumFinEquiv_apply_right]
-  change e (((Basis.singleton (Fin 1) ℝ).prod b)
-    ((finSumFinEquiv.trans (finCongr (Nat.add_comm 1 m))).symm i.succ)) = e (0, b i)
-  rw [hi]
-  simp [Basis.prod_apply]
-
 def normalFirstContraction (e : (ℝ × F) ≃ₗ[ℝ] E) :
     (E [⋀^Fin (m + 1)]→ₗ[ℝ] ℝ) →ₗ[ℝ] (F [⋀^Fin m]→ₗ[ℝ] ℝ) where
   toFun form := (form.curryLeft (e (1, 0))).compLinearMap
@@ -73,8 +55,21 @@ theorem normalFirstContraction_ne_zero (e : (ℝ × F) ≃ₗ[ℝ] E)
     congr 1
     funext i
     cases i using Fin.cases with
-    | zero => exact (normalFirstBasis_zero e b).symm
-    | succ i => exact (normalFirstBasis_succ e b i).symm
+    | zero =>
+      exact (show normalFirstBasis e b 0 = e (1, 0) from by
+        simp only [normalFirstBasis, Basis.map_apply, Basis.coe_reindex]
+        change e (((Basis.singleton (Fin 1) ℝ).prod b) (Sum.inl 0)) = e (1, 0)
+        simp [Basis.prod_apply]).symm
+    | succ i =>
+      exact (show normalFirstBasis e b i.succ = e (0, b i) from by
+        simp only [normalFirstBasis, Basis.map_apply, Basis.coe_reindex]
+        have hi : (finSumFinEquiv.trans (finCongr (Nat.add_comm 1 m))).symm i.succ = Sum.inr i := by
+          apply (finSumFinEquiv.trans (finCongr (Nat.add_comm 1 m))).injective
+          simp [finSumFinEquiv_apply_right]
+        change e (((Basis.singleton (Fin 1) ℝ).prod b)
+          ((finSumFinEquiv.trans (finCongr (Nat.add_comm 1 m))).symm i.succ)) = e (0, b i)
+        rw [hi]
+        simp [Basis.prod_apply]).symm
   have hne := (form.map_basis_ne_zero_iff (normalFirstBasis e b)).mpr hform
   apply hne
   rw [← hval, hz]
