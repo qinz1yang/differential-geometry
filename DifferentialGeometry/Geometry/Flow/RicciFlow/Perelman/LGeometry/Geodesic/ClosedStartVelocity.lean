@@ -4,8 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarDeriv
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.SpeedBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.WindowSolutionMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Data.UniformBounds
-public import DifferentialGeometry.Geometry.Metric.Family.UniformBounds
-public import DifferentialGeometry.Geometry.Metric.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
 import all Mathlib.Algebra.GroupWithZero.Defs
@@ -55,8 +53,6 @@ import all Mathlib.Topology.VectorBundle.Constructions
 @[expose] public section
 
 set_option autoImplicit false
-
-noncomputable section
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology

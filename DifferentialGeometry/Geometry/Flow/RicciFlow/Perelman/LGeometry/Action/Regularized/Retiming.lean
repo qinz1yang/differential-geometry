@@ -1,11 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Continuity.CarrierBaseTime
-public import DifferentialGeometry.Geometry.Metric.Defs
 
 @[expose] public section
-
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

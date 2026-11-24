@@ -1,15 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ClosedStartPhase
-public import DifferentialGeometry.Geometry.Metric.Defs
-
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 
 @[expose] public section
 
 set_option autoImplicit false
-
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
