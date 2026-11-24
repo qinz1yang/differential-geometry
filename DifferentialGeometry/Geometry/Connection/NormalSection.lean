@@ -32,28 +32,6 @@ variable {V : M → Type*} [∀ x, AddCommGroup (V x)] [∀ x, Module ℝ (V x)]
   [∀ x, ContinuousSMul ℝ (V x)] [TopologicalSpace (TotalSpace F V)]
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-  [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I] in
-private theorem covariantDerivative_finset_sum
-    {J : Type*} (cov : CovariantDerivative I F V) (s : Finset J)
-    (A : J → (x : M) → V x) {x : M}
-    (hA : ∀ j, MDiffAt (T% (A j)) x) :
-    cov (fun y ↦ ∑ j ∈ s, A j y) x = ∑ j ∈ s, cov (A j) x := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-      change cov (0 : (y : M) → V y) x = 0
-      exact cov.isCovariantDerivativeOnUniv.zero
-  | @insert j s hj ih =>
-      have hsum : MDiffAt (T% (fun y ↦ ∑ k ∈ s, A k y)) x :=
-        MDifferentiableAt.sum_section fun k hk ↦ hA k
-      have hfun :
-          (fun y ↦ ∑ k ∈ insert j s, A k y) = A j + fun y ↦ ∑ k ∈ s, A k y := by
-        funext y
-        simp [Finset.sum_insert, hj]
-      rw [hfun, cov.isCovariantDerivativeOnUniv.add (hA j) hsum, ih]
-      simp [Finset.sum_insert, hj]
-
 private theorem exists_section_with_value_zero_and_covariantDerivative
     (cov : CovariantDerivative I F V) (x : M)
     (L : TangentSpace I x →L[ℝ] V x) :
@@ -142,10 +120,26 @@ private theorem exists_section_with_value_zero_and_covariantDerivative
       simpa only [Pi.smul_apply, add_apply, ContinuousLinearMap.smulRight_apply,
         hψ_value, zero_smul, zero_add] using happ
     rw [show (cov σ x) u = cov C x u from rfl]
-    rw [covariantDerivative_finset_sum cov Finset.univ
-      (fun i y ↦ ψ i y • Y i y)
-      (fun i ↦ (hψ_smooth i).mdifferentiableAt (by simp) |>.smul_section
-        ((Y i).contMDiff.mdifferentiableAt (by simp)))]
+    have hcovsum : cov (fun y => ∑ i, ψ i y • Y i y) x =
+        ∑ i, cov (fun y => ψ i y • Y i y) x := by
+      classical
+      induction (Finset.univ : Finset (Fin (Module.finrank ℝ F))) using Finset.induction_on with
+      | empty =>
+          change cov (0 : (y : M) → V y) x = 0
+          exact cov.isCovariantDerivativeOnUniv.zero
+      | @insert j s hj ih =>
+          have hA (k : Fin (Module.finrank ℝ F)) : MDiffAt (T% (fun y => ψ k y • Y k y)) x :=
+            (hψ_smooth k).mdifferentiableAt (by simp) |>.smul_section
+              ((Y k).contMDiff.mdifferentiableAt (by simp))
+          have hsum : MDiffAt (T% (fun y => ∑ k ∈ s, ψ k y • Y k y)) x :=
+            MDifferentiableAt.sum_section fun k hk => hA k
+          have hfun : (fun y => ∑ k ∈ insert j s, ψ k y • Y k y) =
+              (fun y => ψ j y • Y j y) + fun y => ∑ k ∈ s, ψ k y • Y k y := by
+            funext y
+            simp [Finset.sum_insert, hj]
+          rw [hfun, cov.isCovariantDerivativeOnUniv.add (hA j) hsum, ih]
+          simp [Finset.sum_insert, hj]
+    rw [hcovsum]
     simp_rw [sum_apply, hterm, hY]
     simp_rw [hψ_deriv_apply]
     change
@@ -261,9 +255,27 @@ private theorem exists_orthonormal_normal_section_snoc
     simp [haValue i, haDeriv i, heCov i, mvfderiv]
   have hsumCov :
       cov (fun y ↦ ∑ i, a i y • e i y) x = 0 := by
-    rw [covariantDerivative_finset_sum cov Finset.univ (fun i y ↦ a i y • e i y)
-      (fun i ↦ ((a i).contMDiff.mdifferentiableAt (by simp)).smul_section
-        ((e i).contMDiff.mdifferentiableAt (by simp)))]
+    let A : Fin k → (y : M) → V y := fun i y => a i y • e i y
+    have hA : ∀ i, MDiffAt (T% (A i)) x := fun i =>
+      ((a i).contMDiff.mdifferentiableAt (by simp)).smul_section
+        ((e i).contMDiff.mdifferentiableAt (by simp))
+    have hcovsum : cov (fun y => ∑ i, A i y) x = ∑ i, cov (A i) x := by
+      classical
+      induction (Finset.univ : Finset (Fin k)) using Finset.induction_on with
+      | empty =>
+          change cov (0 : (y : M) → V y) x = 0
+          exact cov.isCovariantDerivativeOnUniv.zero
+      | @insert j s hj ih =>
+          have hsum : MDiffAt (T% (fun y => ∑ k ∈ s, A k y)) x :=
+            MDifferentiableAt.sum_section fun k hk => hA k
+          have hfun : (fun y => ∑ k ∈ insert j s, A k y) =
+              A j + fun y => ∑ k ∈ s, A k y := by
+            funext y
+            simp [Finset.sum_insert, hj]
+          rw [hfun, cov.isCovariantDerivativeOnUniv.add (hA j) hsum, ih]
+          simp [Finset.sum_insert, hj]
+    change cov (fun y => ∑ i, a i y • e i y) x = ∑ i, cov (fun y => a i y • e i y) x at hcovsum
+    rw [hcovsum]
     simp [htermCov]
   have hrawCov : cov raw x = 0 := by
     have hσdiff : MDiffAt (T% (fun y : M ↦ σ y)) x :=
