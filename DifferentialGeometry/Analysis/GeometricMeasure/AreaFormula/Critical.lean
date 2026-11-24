@@ -44,12 +44,6 @@ private theorem graphLift_injective (f : E → F) {ε : ℝ} (hε : ε ≠ 0) :
 private theorem graphLiftLinear_injective (L : E →L[ℝ] F) {ε : ℝ} (hε : ε ≠ 0) :
     Injective (graphLiftLinear L ε) := graphLift_injective L hε
 
-private theorem hasFDerivAt_graphLift {f : E → F} {L : E →L[ℝ] F} {x : E}
-    (hf : HasFDerivAt f L x) (ε : ℝ) :
-    HasFDerivAt (graphLift f ε) (graphLiftLinear L ε) x := by
-  exact (WithLp.prodContinuousLinearEquiv 2 ℝ F E).symm.toContinuousLinearMap.hasFDerivAt.comp x
-    (hf.prodMk ((hasFDerivAt_id x).const_smul ε))
-
 private theorem continuous_graphLiftLinear :
     Continuous (fun p : (E →L[ℝ] F) × ℝ ↦ graphLiftLinear p.1 p.2) := by
   unfold graphLiftLinear
@@ -103,7 +97,9 @@ private theorem area_image_le_lintegral_graphJacobian
       (hp.lipschitzOnWith (s := graphLift f ε '' s)).euclideanHausdorffMeasure_image_le
         (finrank ℝ E)
   rw [injective_area_formula_of_injective_derivative hs
-    (fun x hx ↦ (hasFDerivAt_graphLift (hf x hx).hasFDerivAt ε).hasFDerivWithinAt)
+    (fun x hx ↦ ((show HasFDerivAt (graphLift f ε) (graphLiftLinear (fderiv ℝ f x) ε) x from
+    (WithLp.prodContinuousLinearEquiv 2 ℝ F E).symm.toContinuousLinearMap.hasFDerivAt.comp x
+      ((hf x hx).hasFDerivAt.prodMk ((hasFDerivAt_id x).const_smul ε))).hasFDerivWithinAt))
     (fun x _ ↦ graphLiftLinear_injective (fderiv ℝ f x) hε)
     (graphLift_injective f hε).injOn,
     InnerProductSpace.euclideanHausdorffMeasure_eq_volume] at hproj
