@@ -68,16 +68,6 @@ theorem integral_sumsq_cplx (Ω : Set ℂ) (φ : ℂ → ℝ) (hφ : Differentia
   filter_upwards with x
   exact sumsq_fderiv_cplx φ x (hφ _)
 
-theorem tsupport_comp_cplx (φ' : E2 → ℝ) :
-    tsupport (φ' ∘ cplxEquiv) = cplxEquiv ⁻¹' tsupport φ' := by
-  rw [tsupport, tsupport, Function.support_comp_eq_preimage]
-  exact (cplxEquiv.toHomeomorph.preimage_closure (Function.support φ')).symm
-
-theorem tsupport_comp_symm_cplx (φ : ℂ → ℝ) :
-    tsupport (φ ∘ cplxEquiv.symm) = cplxEquiv.symm ⁻¹' tsupport φ := by
-  rw [tsupport, tsupport, Function.support_comp_eq_preimage]
-  exact (cplxEquiv.symm.toHomeomorph.preimage_closure (Function.support φ)).symm
-
 theorem exists_positive_first_eigenfunction_complex
     {Ω U : Set ℂ} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω) (hΩc : IsPreconnected Ω)
     (hne : Ω.Nonempty) (hU : IsOpen U) (hΩU : closure Ω ⊆ U) {ρ W : ℂ → ℝ}
@@ -126,7 +116,7 @@ theorem exists_positive_first_eigenfunction_complex
     have hφ1 : ContDiff ℝ (⊤ : ℕ∞) φ := h1.comp T.contDiff
     have hφ2 : HasCompactSupport φ := h2.comp_homeomorph T.toHomeomorph
     have hφ3 : tsupport φ ⊆ Ω := by
-      rw [tsupport_comp_cplx]
+      rw [show tsupport (φ' ∘ cplxEquiv) = cplxEquiv ⁻¹' tsupport φ' from by simpa only [LinearIsometryEquiv.coe_toHomeomorph] using tsupport_comp_eq_preimage φ' cplxEquiv.toHomeomorph]
       intro z hz
       obtain ⟨y, hy, hyz⟩ := h3 hz
       have : y = z := T.injective hyz
@@ -175,7 +165,7 @@ theorem exists_positive_first_eigenfunction_complex
       · intro hx
         exact ⟨T.symm x, hx, by simp⟩
     have h3 : tsupport φ' ⊆ Ω' := by
-      rw [tsupport_comp_symm_cplx]
+      rw [show tsupport (φ ∘ cplxEquiv.symm) = cplxEquiv.symm ⁻¹' tsupport φ from by simpa only [LinearIsometryEquiv.coe_toHomeomorph] using tsupport_comp_eq_preimage φ cplxEquiv.symm.toHomeomorph]
       change T.symm ⁻¹' tsupport φ ⊆ T '' Ω
       rw [hset]
       exact Set.preimage_mono hφ3
