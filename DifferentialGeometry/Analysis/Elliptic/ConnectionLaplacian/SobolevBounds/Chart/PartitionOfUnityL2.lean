@@ -4,9 +4,730 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.TensorPull
 public import DifferentialGeometry.Analysis.Sobolev.Chart.BanachCompleteness.CompletenessLp
 public import DifferentialGeometry.Geometry.Connection.Laplacian.TensorConnLaplacian
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.Norm
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovariantDerivativeBounds.SlotCorrection.OperatorNorm
+public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
 
 @[expose] public section
+
+section DensityBound
+
+noncomputable section
+
+open Bundle Manifold Set MeasureTheory Filter Topology
+open scoped Manifold Topology ContDiff ENNReal
+
+namespace DifferentialGeometry
+namespace Integral
+namespace Measure
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [Module.Finite ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+theorem exists_pou_chartDensity_bound_on_chartTarget
+    [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) (α : M) :
+    ∃ M_α : ℝ, 0 ≤ M_α ∧
+      ∀ y ∈ (extChartAt I α).target,
+        (chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm y) *
+            chartDensity g α ((extChartAt I α).symm y) ≤ M_α := by
+  classical
+  set ρα : M → ℝ := fun x => (chartAtlasPOU I M α : M → ℝ) x with hρα_def
+  set T : Set M := tsupport ρα with hT_def
+  have hT_closed : IsClosed T := isClosed_tsupport _
+  have hT_compact : IsCompact T := hT_closed.isCompact
+  have hT_sub_chart : T ⊆ (chartAt H α).source :=
+    (chartAtlasPOU_isSubordinate (I := I) (M := M) α)
+  have hT_sub_extSource : T ⊆ (extChartAt I α).source := by
+    intro x hx
+    rw [extChartAt_source_eq_chartAt_source (I := I) (M := M)]
+    exact hT_sub_chart hx
+  have hext_contOn : ContinuousOn (extChartAt I α) T :=
+    (continuousOn_extChartAt α).mono hT_sub_extSource
+  set K : Set E := (extChartAt I α) '' T with hK_def
+  have hK_compact : IsCompact K := hT_compact.image_of_continuousOn hext_contOn
+  have hK_sub_target : K ⊆ (extChartAt I α).target := by
+    rintro y ⟨x, hxT, rfl⟩
+    exact (extChartAt I α).map_source (hT_sub_extSource hxT)
+  have hρα_cont : Continuous ρα := ((chartAtlasPOU I M α)).contMDiff.continuous
+  have hρα_le_one : ∀ x, ρα x ≤ 1 :=
+    fun x => (chartAtlasPOU (I := I) (M := M)).le_one _ _
+  have hρα_nonneg : ∀ x, 0 ≤ ρα x :=
+    fun x => (chartAtlasPOU (I := I) (M := M)).nonneg _ _
+  have hdens_contOn : ContinuousOn (chartDensity g α) (chartAt H α).source := by
+    have := chartDensity_continuousOn (I := I) g α
+    simpa [trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M)] using this
+  by_cases hK_ne : K.Nonempty
+  · obtain ⟨M_sup, hM_sup_pos, hM_sup_le⟩ :=
+      (by
+        have hdens_pos_target : ∀ y ∈ (extChartAt I α).target,
+            0 < chartDensity g α ((extChartAt I α).symm y) := by
+          intro y hy
+          have hsource : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
+            (extChartAt I α).map_target hy
+          have hsource' : (extChartAt I α).symm y ∈ (chartAt H α).source := by
+            rw [extChartAt_source_eq_chartAt_source (I := I) (M := M)] at hsource
+            exact hsource
+          have hsymm_in_base :
+              (extChartAt I α).symm y ∈
+                (trivializationAt E (TangentSpace I) α).baseSet := by
+            rw [trivializationAt_baseSet_eq_chartAt_source (I := I) (M := M)]
+            exact hsource'
+          exact chartDensity_pos (I := I) g α hsymm_in_base
+        have hdens_symm_contOn :
+            ContinuousOn
+              (fun y : E => chartDensity g α ((extChartAt I α).symm y))
+              (extChartAt I α).target := by
+          refine (hdens_contOn).comp (continuousOn_extChartAt_symm (I := I) α) ?_
+          intro y hy
+          have hsource : (extChartAt I α).symm y ∈ (extChartAt I α).source :=
+            (extChartAt I α).map_target hy
+          rwa [extChartAt_source_eq_chartAt_source (I := I) (M := M)] at hsource
+        have hdens_symm_contOn_K :
+            ContinuousOn
+              (fun y : E => chartDensity g α ((extChartAt I α).symm y)) K :=
+          hdens_symm_contOn.mono hK_sub_target
+        obtain ⟨y₀, hy₀_mem, hy₀_max⟩ :=
+          hK_compact.exists_isMaxOn hK_ne hdens_symm_contOn_K
+        refine ⟨chartDensity g α ((extChartAt I α).symm y₀),
+          hdens_pos_target y₀ (hK_sub_target hy₀_mem), ?_⟩
+        intro y hy
+        exact hy₀_max hy : ∃ M_sup : ℝ, 0 < M_sup ∧ ∀ y ∈ K,
+          chartDensity g α ((extChartAt I α).symm y) ≤ M_sup)
+    refine ⟨M_sup, hM_sup_pos.le, ?_⟩
+    intro y hy_target
+    by_cases hy_K : y ∈ K
+    · have hdens_le : chartDensity g α ((extChartAt I α).symm y) ≤ M_sup :=
+        hM_sup_le y hy_K
+      have hdens_nn : 0 ≤ chartDensity g α ((extChartAt I α).symm y) :=
+        Real.sqrt_nonneg _
+      have hρ_le : ρα ((extChartAt I α).symm y) ≤ 1 := hρα_le_one _
+      have hρ_nn : 0 ≤ ρα ((extChartAt I α).symm y) := hρα_nonneg _
+      have step₁ :
+          ρα ((extChartAt I α).symm y) *
+              chartDensity g α ((extChartAt I α).symm y)
+            ≤ 1 * chartDensity g α ((extChartAt I α).symm y) :=
+        mul_le_mul_of_nonneg_right hρ_le hdens_nn
+      have step₂ :
+          1 * chartDensity g α ((extChartAt I α).symm y) ≤ 1 * M_sup :=
+        mul_le_mul_of_nonneg_left hdens_le zero_le_one
+      have hM_sup_le' :
+          ρα ((extChartAt I α).symm y) *
+              chartDensity g α ((extChartAt I α).symm y) ≤ M_sup := by
+        have h₁ : ρα ((extChartAt I α).symm y) *
+              chartDensity g α ((extChartAt I α).symm y) ≤ 1 * M_sup :=
+          le_trans step₁ step₂
+        simpa using h₁
+      exact hM_sup_le'
+    · have hρα_zero : ρα ((extChartAt I α).symm y) = 0 := by
+        by_contra h_ne
+        have hmem : (extChartAt I α).symm y ∈ Function.support ρα :=
+          Function.mem_support.mpr h_ne
+        have hmem_T : (extChartAt I α).symm y ∈ T :=
+          subset_tsupport _ hmem
+        have hy_back : (extChartAt I α) ((extChartAt I α).symm y) = y :=
+          (extChartAt I α).right_inv hy_target
+        have : y ∈ K := ⟨(extChartAt I α).symm y, hmem_T, hy_back⟩
+        exact hy_K this
+      have : ρα ((extChartAt I α).symm y) *
+            chartDensity g α ((extChartAt I α).symm y) = 0 := by
+        rw [hρα_zero]; ring
+      rw [this]
+      exact hM_sup_pos.le
+  · rw [Set.not_nonempty_iff_eq_empty] at hK_ne
+    refine ⟨0, le_rfl, ?_⟩
+    intro y hy_target
+    have hρα_zero : ρα ((extChartAt I α).symm y) = 0 := by
+      by_contra h_ne
+      have hmem : (extChartAt I α).symm y ∈ Function.support ρα :=
+        Function.mem_support.mpr h_ne
+      have hmem_T : (extChartAt I α).symm y ∈ T :=
+        subset_tsupport _ hmem
+      have hy_back : (extChartAt I α) ((extChartAt I α).symm y) = y :=
+        (extChartAt I α).right_inv hy_target
+      have hyK : y ∈ K := ⟨(extChartAt I α).symm y, hmem_T, hy_back⟩
+      rw [hK_ne] at hyK
+      exact hyK
+    have hprod_zero :
+        ρα ((extChartAt I α).symm y) *
+            chartDensity g α ((extChartAt I α).symm y) = 0 := by
+      rw [hρα_zero]; ring
+    rw [hprod_zero]
+
+end Measure
+end Integral
+end DifferentialGeometry
+
+end
+
+end DensityBound
+
+section L2TargetBound
+
+noncomputable section
+
+open MeasureTheory Set Filter Topology Bundle Manifold Function DifferentialGeometry.Tensor0SBundle
+open scoped Manifold ContDiff ENNReal NNReal BigOperators
+
+namespace DifferentialGeometry
+namespace Integral
+namespace Measure
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+local instance L2TargetBound.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+local notation "EuclN" =>
+  EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+open DifferentialGeometry.Analysis.Sobolev.Chart
+
+variable (I M) in
+private noncomputable def chartL2BridgeMα
+    [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) (α : M) : ℝ :=
+  (exists_pou_chartDensity_bound_on_chartTarget
+    (I := I) (M := M) g α).choose
+
+private lemma chartL2BridgeMα_nonneg
+    [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) (α : M) :
+    0 ≤ chartL2BridgeMα (I := I) (M := M) g α :=
+  (exists_pou_chartDensity_bound_on_chartTarget
+    (I := I) (M := M) g α).choose_spec.1
+
+private lemma chartL2BridgeMα_le
+    [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {y : E} (hy : y ∈ (extChartAt I α).target) :
+    (chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm y) *
+        chartDensity g α ((extChartAt I α).symm y) ≤
+      chartL2BridgeMα (I := I) (M := M) g α :=
+  (exists_pou_chartDensity_bound_on_chartTarget
+    (I := I) (M := M) g α).choose_spec.2 y hy
+
+variable (I M) in
+private noncomputable def chartTargetL2BridgeConstant
+    [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) : ℝ :=
+  (euclideanHaarFactor E : ℝ) *
+    ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+      (chartL2BridgeMα (I := I) (M := M) g α + 1)
+
+private lemma chartTargetL2BridgeConstant_nonneg
+    [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) :
+    0 ≤ chartTargetL2BridgeConstant (I := I) (M := M) g := by
+  refine mul_nonneg ?_ ?_
+  · exact (euclideanHaarFactor_pos (E := E)).le
+  · refine Finset.sum_nonneg ?_
+    intro α _
+    have := chartL2BridgeMα_nonneg (I := I) (M := M) g α
+    linarith
+
+private lemma norm_eq_norm_toModel
+    {r s : ℕ} {x : M} (T : TensorRSSpace r s I x) :
+    ‖T‖ = ‖TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
+      (r := r) (s := s) (x := x) T‖ := rfl
+
+private lemma enorm_sq_apply_eq_ofReal_pushedNormSq
+    (r s : ℕ) (α : M)
+    (S : Π b : M, TensorRSSpace r s I b)
+    {y : EuclN}
+    (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
+    (‖S ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖ₑ : ℝ≥0∞) ^ 2
+      = ENNReal.ofReal
+          (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y) := by
+  classical
+  set x : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y) with hx_def
+  have hnorm_eq : ‖S x‖ = ‖TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I)
+      (M := M) (r := r) (s := s) (x := x) (S x)‖ :=
+    norm_eq_norm_toModel (S x)
+  have henorm_eq : ‖S x‖ₑ = ENNReal.ofReal ‖S x‖ := (ofReal_norm _).symm
+  have hpush_eq :
+      tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y
+        = ‖TensorRSSpace.toModel (𝕜 := ℝ) (E := E) (I := I) (M := M)
+            (r := r) (s := s) (x := x) (S x)‖ ^ 2 := by
+    rw [tensorTrivProjPushedNormSq_apply_of_mem (I := I) (M := M) r s α S hy]
+  rw [henorm_eq, hpush_eq, ← hnorm_eq]
+  rw [← ENNReal.ofReal_pow (norm_nonneg _) 2]
+
+private theorem manifold_l2_norm_sq_le_chartTargetL2BridgeConstant
+    [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : Π b : M, TensorRSSpace r s I b)
+    (hS_meas : Measurable (fun x : M => ‖S x‖ ^ 2)) :
+    ∫⁻ x, (‖S x‖ₑ : ℝ≥0∞) ^ 2
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
+      ENNReal.ofReal
+          (chartTargetL2BridgeConstant (I := I) (M := M) g) *
+        ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+            ENNReal.ofReal
+              (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+            ∂(volume : Measure EuclN) := by
+  classical
+  set Sfin : Finset M := chartAtlasPOUFinset (I := I) (M := M) with hSfin_def
+  set F : M → ℝ≥0∞ := fun x => (‖S x‖ₑ : ℝ≥0∞) ^ 2 with hF_def
+  have hF_meas : Measurable F := by
+    have heq : F = fun x : M => ENNReal.ofReal (‖S x‖ ^ 2) := by
+      funext x
+      have hen : ‖S x‖ₑ = ENNReal.ofReal ‖S x‖ := (ofReal_norm _).symm
+      change (‖S x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (‖S x‖ ^ 2)
+      rw [hen, ← ENNReal.ofReal_pow (norm_nonneg _) 2]
+    rw [heq]
+    exact ENNReal.measurable_ofReal.comp hS_meas
+  let Mα : M → ℝ := fun α =>
+    chartL2BridgeMα (I := I) (M := M) g α
+  have hMα_nn : ∀ α : M, 0 ≤ Mα α := fun α =>
+    chartL2BridgeMα_nonneg (I := I) (M := M) g α
+  have hMα_le : ∀ α : M, ∀ y ∈ (extChartAt I α).target,
+      (chartAtlasPOU I M α : M → ℝ) ((extChartAt I α).symm y) *
+          chartDensity g α ((extChartAt I α).symm y) ≤ Mα α :=
+    fun α y hy => chartL2BridgeMα_le (I := I) (M := M) g α hy
+  set cE : ℝ := (euclideanHaarFactor E : ℝ) with hcE_def
+  have hcE_nn : 0 ≤ cE := (euclideanHaarFactor_pos (E := E)).le
+  set C : ℝ := chartTargetL2BridgeConstant (I := I) (M := M) g
+    with hC_def
+  have hC_unfold : C = cE * ∑ α ∈ Sfin, (Mα α + 1) := by
+    rw [hC_def, hcE_def, hSfin_def]
+    rfl
+  rw [riemannianVolumeMeasure_def]
+  rw [riemannianMeasure_lintegral_eq (I := I) g (chartAtlasPOU I M) hF_meas]
+  have htsum_eq_finsum :
+      ∑' β : M, ∫⁻ x, ENNReal.ofReal
+              ((chartAtlasPOU I M β : M → ℝ) x) * F x
+            ∂(chartLocalMeasure (I := I) g β) =
+        ∑ β ∈ Sfin, ∫⁻ x, ENNReal.ofReal
+              ((chartAtlasPOU I M β : M → ℝ) x) * F x
+            ∂(chartLocalMeasure (I := I) g β) := by
+    rw [tsum_eq_sum]
+    intro β hβ
+    have hρ_zero : ∀ x : M, (chartAtlasPOU I M β : M → ℝ) x = 0 := fun x =>
+      chartAtlasPOU_weight_zero_of_notMem (I := I) (M := M) hβ x
+    have hint_zero : ∀ x : M, ENNReal.ofReal
+        ((chartAtlasPOU I M β : M → ℝ) x) * F x = 0 := by
+      intro x
+      rw [hρ_zero x]
+      simp
+    have hintegrand : (fun x : M => ENNReal.ofReal
+        ((chartAtlasPOU I M β : M → ℝ) x) * F x) =
+        (fun _ : M => (0 : ℝ≥0∞)) := by
+      funext x
+      exact hint_zero x
+    rw [hintegrand]
+    simp
+  rw [htsum_eq_finsum]
+  refine
+    le_trans
+      (b := ∑ α ∈ Sfin,
+        ENNReal.ofReal (cE * (Mα α + 1)) *
+          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+            ENNReal.ofReal
+              (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+            ∂(volume : Measure EuclN))
+      (Finset.sum_le_sum ?_) ?_
+  · intro α hα_mem
+    have hρα_meas : Measurable (fun x : M =>
+        ENNReal.ofReal ((chartAtlasPOU I M α : M → ℝ) x)) :=
+      measurable_ofReal_pou_weight (chartAtlasPOU I M) α
+    have hgα_meas : Measurable
+        (fun x : M => ENNReal.ofReal ((chartAtlasPOU I M α : M → ℝ) x) * F x) :=
+      hρα_meas.mul hF_meas
+    have hbridge :=
+      chartLocalMeasure_lintegral_eq_chartTargetEuclid
+        (I := I) (M := M) g α (F := fun x : M =>
+          ENNReal.ofReal ((chartAtlasPOU I M α : M → ℝ) x) * F x) hgα_meas
+    rw [hbridge]
+    have hpt_bound : ∀ y, y ∈ chartTargetEuclid (I := I) (M := M) α →
+        ENNReal.ofReal
+            (chartDensity g α
+              ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+          (ENNReal.ofReal
+              ((chartAtlasPOU I M α : M → ℝ)
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+            F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
+        ≤ ENNReal.ofReal (Mα α + 1) *
+            ENNReal.ofReal
+              (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y) := by
+      intro y hy
+      have hy_target : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by
+        rw [chartTargetEuclid_eq_preimage_symm (I := I) (M := M)] at hy
+        exact hy
+      have hdens_pos := chartDensity_pos_on_target
+        (I := I) (M := M) g α hy_target
+      have hdens_nn := hdens_pos.le
+      have hρα_nn := (chartAtlasPOU I M).nonneg α
+        ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
+      have hprod_le := hMα_le α ((toEuclidean (E := E)).symm y) hy_target
+      have hkey :
+          ENNReal.ofReal
+              (chartDensity g α
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+            ENNReal.ofReal
+              ((chartAtlasPOU I M α : M → ℝ)
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
+            ≤ ENNReal.ofReal (Mα α + 1) := by
+        have hbase :
+            chartDensity g α
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
+              (chartAtlasPOU I M α : M → ℝ)
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
+              ≤ Mα α + 1 := by
+          have hsym : (chartAtlasPOU I M α : M → ℝ)
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
+              chartDensity g α
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
+              ≤ Mα α := hprod_le
+          have : chartDensity g α
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
+              (chartAtlasPOU I M α : M → ℝ)
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
+              ≤ Mα α := by
+            rw [mul_comm]; exact hsym
+          linarith
+        rw [← ENNReal.ofReal_mul hdens_nn]
+        exact ENNReal.ofReal_le_ofReal hbase
+      have hF_eq :
+          F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) =
+            ENNReal.ofReal
+              (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y) := by
+        rw [hF_def]
+        exact enorm_sq_apply_eq_ofReal_pushedNormSq
+          (I := I) (M := M) r s α S hy
+      calc ENNReal.ofReal
+              (chartDensity g α
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+            (ENNReal.ofReal
+                ((chartAtlasPOU I M α : M → ℝ)
+                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+              F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
+          = (ENNReal.ofReal
+                (chartDensity g α
+                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+              ENNReal.ofReal
+                ((chartAtlasPOU I M α : M → ℝ)
+                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))) *
+              F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
+            ring
+        _ ≤ ENNReal.ofReal (Mα α + 1) *
+              F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
+            exact mul_le_mul_left hkey _
+        _ = ENNReal.ofReal (Mα α + 1) *
+              ENNReal.ofReal
+                (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y) := by
+            rw [hF_eq]
+    have hint_le :
+        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+          ENNReal.ofReal
+              (chartDensity g α
+                ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+            (ENNReal.ofReal
+                ((chartAtlasPOU I M α : M → ℝ)
+                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+              F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
+            ∂(volume : Measure EuclN)
+          ≤ ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+              ENNReal.ofReal (Mα α + 1) *
+                ENNReal.ofReal
+                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+              ∂(volume : Measure EuclN) := by
+      exact MeasureTheory.setLIntegral_mono_ae'
+        (chartTargetEuclid_measurableSet (I := I) (M := M) α)
+        (Filter.Eventually.of_forall hpt_bound)
+    have hpull :
+        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+            ENNReal.ofReal (Mα α + 1) *
+              ENNReal.ofReal
+                (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+            ∂(volume : Measure EuclN)
+          = ENNReal.ofReal (Mα α + 1) *
+              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+                ENNReal.ofReal
+                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+                ∂(volume : Measure EuclN) := by
+      rw [MeasureTheory.lintegral_const_mul']
+      exact ENNReal.ofReal_ne_top
+    calc (euclideanHaarFactor E : ℝ≥0∞) *
+          ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+            ENNReal.ofReal
+                (chartDensity g α
+                  ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+              (ENNReal.ofReal
+                  ((chartAtlasPOU I M α : M → ℝ)
+                    ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
+                F ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
+            ∂(volume : Measure EuclN)
+        ≤ (euclideanHaarFactor E : ℝ≥0∞) *
+            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+              ENNReal.ofReal (Mα α + 1) *
+                ENNReal.ofReal
+                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+              ∂(volume : Measure EuclN) := by
+          exact mul_le_mul_right hint_le _
+      _ = (euclideanHaarFactor E : ℝ≥0∞) *
+            (ENNReal.ofReal (Mα α + 1) *
+              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+                ENNReal.ofReal
+                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+                ∂(volume : Measure EuclN)) := by
+          rw [hpull]
+      _ = ((euclideanHaarFactor E : ℝ≥0∞) *
+            ENNReal.ofReal (Mα α + 1)) *
+              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+                ENNReal.ofReal
+                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+                ∂(volume : Measure EuclN) := by
+          ring
+      _ = ENNReal.ofReal (cE * (Mα α + 1)) *
+            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+              ENNReal.ofReal
+                (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+              ∂(volume : Measure EuclN) := by
+          congr 1
+          rw [hcE_def]
+          have hMα1_nn : 0 ≤ Mα α + 1 := by have := hMα_nn α; linarith
+          rw [ENNReal.ofReal_mul (NNReal.coe_nonneg _)]
+          congr 1
+          rw [ENNReal.ofReal_coe_nnreal]
+  · have hper_term_le : ∀ α ∈ Sfin,
+        ENNReal.ofReal (cE * (Mα α + 1)) ≤ ENNReal.ofReal C := by
+      intro α hα_mem
+      refine ENNReal.ofReal_le_ofReal ?_
+      have h_term_le : Mα α + 1 ≤ ∑ β ∈ Sfin, (Mα β + 1) := by
+        have hsum_nn : ∀ β ∈ Sfin, 0 ≤ Mα β + 1 := by
+          intro β _; have := hMα_nn β; linarith
+        exact Finset.single_le_sum (f := fun β => Mα β + 1) hsum_nn hα_mem
+      rw [hC_unfold]
+      exact mul_le_mul_of_nonneg_left h_term_le hcE_nn
+    have hper_term_bound : ∀ α ∈ Sfin,
+        ENNReal.ofReal (cE * (Mα α + 1)) *
+            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+              ENNReal.ofReal
+                (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+              ∂(volume : Measure EuclN)
+          ≤ ENNReal.ofReal C *
+              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+                ENNReal.ofReal
+                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+                ∂(volume : Measure EuclN) := by
+      intro α hα_mem
+      exact mul_le_mul_left (hper_term_le α hα_mem) _
+    have hsum_bound :=
+      Finset.sum_le_sum hper_term_bound
+    have hpull_out :
+        ∑ α ∈ Sfin,
+            ENNReal.ofReal C *
+              ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+                ENNReal.ofReal
+                  (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+                ∂(volume : Measure EuclN)
+          = ENNReal.ofReal C *
+              ∑ α ∈ Sfin,
+                ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+                  ENNReal.ofReal
+                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+                  ∂(volume : Measure EuclN) := by
+      rw [← Finset.mul_sum]
+    rw [← hpull_out]
+    exact hsum_bound
+
+theorem uniform_manifold_l2_norm_sq_le_finset_sum_chart_target_l2_norm_sq
+    [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (r s : ℕ) (S : Π b : M, TensorRSSpace r s I b),
+        Measurable (fun x : M => ‖S x‖ ^ 2) →
+          ∫⁻ x, (‖S x‖ₑ : ℝ≥0∞) ^ 2
+              ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
+            ENNReal.ofReal C *
+              ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+                ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+                  ENNReal.ofReal
+                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+                  ∂(volume : Measure EuclN) :=
+  ⟨chartTargetL2BridgeConstant (I := I) (M := M) g,
+    chartTargetL2BridgeConstant_nonneg (I := I) (M := M) g,
+    fun r s S hS =>
+      manifold_l2_norm_sq_le_chartTargetL2BridgeConstant (I := I) (M := M) g r s S hS⟩
+
+theorem manifold_l2_norm_sq_le_finset_sum_chart_target_l2_norm_sq
+    [T2Space M] [CompactSpace M]
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (S : Π b : M, TensorRSSpace r s I b)
+    (hS_meas : Measurable (fun x : M => ‖S x‖ ^ 2)) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∫⁻ x, (‖S x‖ₑ : ℝ≥0∞) ^ 2
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
+        ENNReal.ofReal C *
+          ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+            ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+              ENNReal.ofReal
+                (tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y)
+              ∂(volume : Measure EuclN) := by
+  obtain ⟨C, hC, hbound⟩ :=
+    uniform_manifold_l2_norm_sq_le_finset_sum_chart_target_l2_norm_sq
+      (I := I) (M := M) g
+  exact ⟨C, hC, hbound r s S hS_meas⟩
+
+end Measure
+end Integral
+end DifferentialGeometry
+
+end
+
+end L2TargetBound
+
+section Norm
+
+open DifferentialGeometry.Analysis.Elliptic
+open DifferentialGeometry.Geometry.Connection
+
+noncomputable section
+
+open Bundle Manifold Set FiberBundle NormedSpace Filter CovariantDerivative
+open MeasureTheory
+open scoped Manifold Topology ContDiff BigOperators ENNReal NNReal
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Elliptic
+
+open DifferentialGeometry.Tensor
+open DifferentialGeometry.Tensor0SBundle
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.L2
+open DifferentialGeometry.Analysis.Sobolev.Chart
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
+  [T2Space M] [SigmaCompactSpace M]
+
+private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
+
+local notation "EuclN" =>
+  EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+local instance Norm.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+noncomputable def chartSobolevRawNorm
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
+    ℝ≥0∞ :=
+  ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+    ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+      ENNReal.ofReal
+        (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
+          (fun b : M =>
+            rawTensorConnLap (I := I) g r s
+              (fun z : M => T.toSection z) b)
+          y)
+      ∂(volume : Measure EuclN)
+
+omit [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
+@[simp] lemma chartSobolevRawNorm_def
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) (T : SmoothCcTensor g r s) :
+    chartSobolevRawNorm (I := I) (M := M) g r s T =
+      ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+        ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+          ENNReal.ofReal
+            (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
+              (fun b : M =>
+                rawTensorConnLap (I := I) g r s
+                  (fun z : M => T.toSection z) b)
+              y)
+          ∂(volume : Measure EuclN) := rfl
+
+omit [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
+theorem rawTensorConnLap_L2NormSq_le_chartSobolevRawNorm
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (T : SmoothCcTensor g r s),
+        Measurable
+          (fun x : M =>
+            ‖rawTensorConnLap (I := I) g r s
+              (fun z : M => T.toSection z) x‖ ^ 2) →
+          ∫⁻ x,
+              (‖rawTensorConnLap (I := I) g r s
+                  (fun z : M => T.toSection z) x‖ₑ : ℝ≥0∞) ^ 2
+              ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
+            ENNReal.ofReal C *
+              chartSobolevRawNorm (I := I) (M := M) g r s T := by
+  classical
+  obtain ⟨C, hC, hbound⟩ :=
+    uniform_manifold_l2_norm_sq_le_finset_sum_chart_target_l2_norm_sq
+      (I := I) (M := M) g
+  refine ⟨C, hC, ?_⟩
+  intro T hΔT_meas
+  rw [chartSobolevRawNorm_def]
+  exact hbound r s
+    (fun b : M => rawTensorConnLap (I := I) g r s (fun z : M => T.toSection z) b)
+    hΔT_meas
+
+omit [I.Boundaryless] in
+omit [NeZero (Module.finrank ℝ E)] in
+omit [BoundarylessManifold I M] in
+theorem rawTensorConnLap_L2NormSq_le_chartSobolevRawNorm_of_section
+    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (T₀ : Cₛ^∞⟮I; TensorRSModel r s ℝ E,
+              (fun x : M => TensorRSSpace r s I x)⟯),
+        Measurable
+          (fun x : M =>
+            ‖rawTensorConnLap (I := I) g r s
+              (fun z : M => T₀ z) x‖ ^ 2) →
+          ∫⁻ x,
+              (‖rawTensorConnLap (I := I) g r s
+                  (fun z : M => T₀ z) x‖ₑ : ℝ≥0∞) ^ 2
+              ∂(riemannianVolumeMeasure (I := I) (M := M) g) ≤
+            ENNReal.ofReal C *
+              ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
+                ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
+                  ENNReal.ofReal
+                    (tensorTrivProjPushedNormSq (I := I) (M := M) r s α
+                      (fun b : M =>
+                        rawTensorConnLap (I := I) g r s
+                          (fun z : M => T₀ z) b)
+                      y)
+                  ∂(volume : Measure EuclN) := by
+  classical
+  obtain ⟨C, hC, hbound⟩ :=
+    uniform_manifold_l2_norm_sq_le_finset_sum_chart_target_l2_norm_sq
+      (I := I) (M := M) g
+  refine ⟨C, hC, ?_⟩
+  intro T₀ hΔT_meas
+  exact hbound r s
+    (fun b : M => rawTensorConnLap (I := I) g r s (fun z : M => T₀ z) b)
+    hΔT_meas
+
+end Elliptic
+end Analysis
+end DifferentialGeometry
+
+end
+
+end Norm
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature

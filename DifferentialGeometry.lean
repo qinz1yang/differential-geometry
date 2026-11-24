@@ -1243,7 +1243,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Pointwi
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.PointwiseBounds.UniformRiemannianNormCoordinateBound
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.RawConnLapL2SobolevBounds.RawTensorConnLapWtwokTwoZeroSquaredAggregate
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.FirstDerivativeRepresentation
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.Norm
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.PartitionOfUnityDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.PartitionOfUnityL2
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.SobolevBounds.Chart.Representation
@@ -2365,11 +2364,9 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Convergenc
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.HaarBasis
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Integrability
-public import DifferentialGeometry.Analysis.Integration.Measure.Chart.L2TargetBound
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Localization
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.NullSets
-public import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.DensityBound
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.DominatedCutoff
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Integral
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.PartitionOfUnity.Thickening
