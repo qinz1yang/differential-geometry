@@ -102,12 +102,6 @@ def HalfLineExtensionAncient {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
         SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := L.space.M) ancientTimeInterval),
       IsAncientKappaSolution kappa (flowOfMetric ancientTimeInterval L.space g hsol)
 
-theorem halfLineExtensionIsFlow_of_ancient {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
-    {J : RealTimeInterval} {B : BackwardExtension L J} (h : HalfLineExtensionAncient B) :
-    HalfLineExtensionIsFlow B :=
-  fun g hg => (h g hg).1
-
 theorem pointedFlowScalarAtBase_flowOfMetric {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi} {L : TerminalLimit X}
     {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M} (hg : g 0 = L.space.metric)
