@@ -998,7 +998,6 @@ public import DifferentialGeometry.Analysis.Convex.Compact
 public import DifferentialGeometry.Analysis.Convex.CompactFrontier
 public import DifferentialGeometry.Analysis.Convex.Concavity
 public import DifferentialGeometry.Analysis.Convex.Connected
-public import DifferentialGeometry.Analysis.Convex.Convolution
 public import DifferentialGeometry.Analysis.Convex.CoordinateBox
 public import DifferentialGeometry.Analysis.Convex.Differentiability
 public import DifferentialGeometry.Analysis.Convex.DistanceSupport
@@ -2056,7 +2055,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportD
 public import DifferentialGeometry.Analysis.Integration.Integral.Comparison
 public import DifferentialGeometry.Analysis.Integration.Integral.ComplexDerivative
 public import DifferentialGeometry.Analysis.Integration.Integral.ComplexSquare
-public import DifferentialGeometry.Analysis.Integration.Integral.Convergence
 public import DifferentialGeometry.Analysis.Integration.Integral.CutoffProfile
 public import DifferentialGeometry.Analysis.Integration.Integral.DivergenceForm
 public import DifferentialGeometry.Analysis.Integration.Integral.DominatedConvergence
