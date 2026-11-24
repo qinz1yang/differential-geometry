@@ -218,10 +218,6 @@ theorem fundamentalGroup_cellAdjunctionLower_bijective_of_three_le
   exact (fundamentalGroup_outerInclusion_bijective_everywhere_of_three_le hn φ hφ (k x)).comp
     (fundamentalGroup_outerLower_bijective n φ hφ x)
 
-def embeddedCellComplementInclusion {n : ℕ} {M : Type u} [TopologicalSpace M]
-    (c : ClosedCell n → M) : C(embeddedCellComplement c, M) :=
-  ⟨Subtype.val, continuous_subtype_val⟩
-
 end EmbeddedCell
 
 open EmbeddedCell
@@ -232,12 +228,12 @@ theorem fundamental_group_embedded_cell_complement_inclusion_bijective
     (hopen : IsOpen (embeddedCellInteriorImage c))
     [PathConnectedSpace (embeddedCellComplement c)] (x : embeddedCellComplement c) :
     Function.Bijective
-      (FundamentalGroup.map (embeddedCellComplementInclusion c) x) := by
+      (FundamentalGroup.map (⟨Subtype.val, continuous_subtype_val⟩ : C(embeddedCellComplement c, M)) x) := by
   let φ := embeddedCellBoundaryMap c hc
   let l := cellAdjunctionLowerContinuousMap n φ
   let e := cellAdjunctionHomeomorphOfEmbeddedCell c hc hcont hopen
   let emap : C(CellAdjunctionSpace n φ, M) := e
-  have hi : embeddedCellComplementInclusion c = emap.comp l := by
+  have hi : (⟨Subtype.val, continuous_subtype_val⟩ : C(embeddedCellComplement c, M)) = emap.comp l := by
     ext y
     exact (cellAdjunctionHomeomorphOfEmbeddedCell_lower c hc hcont hopen y).symm
   rw [hi]
