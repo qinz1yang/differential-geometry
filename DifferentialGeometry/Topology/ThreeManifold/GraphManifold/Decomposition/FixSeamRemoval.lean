@@ -88,11 +88,6 @@ def seamOpenSideInterval : Bool → Set ℝ
   | true => Ioo (-1) 0
   | false => Ioo 0 1
 
-theorem isOpen_seamOpenSideInterval (b : Bool) : IsOpen (seamOpenSideInterval b) := by
-  cases b
-  · exact isOpen_Ioo
-  · exact isOpen_Ioo
-
 theorem seamOpenSideInterval_subset (b : Bool) : seamOpenSideInterval b ⊆ seamSideInterval b := by
   cases b
   · exact Ioo_subset_Ico_self
@@ -127,7 +122,7 @@ theorem torusSeam_exists_of_mem_target (σ : TorusSeam W) {x : W.Carrier}
 theorem sphereSeam_isOpen_side (σ : SphereSeam W) (b : Bool) :
     IsOpen (σ.collar '' (univ ×ˢ seamOpenSideInterval b)) := by
   refine σ.collar.toOpenPartialHomeomorph.isOpen_image_of_subset_source
-    (isOpen_univ.prod (isOpen_seamOpenSideInterval b)) ?_
+    (isOpen_univ.prod (by cases b <;> exact isOpen_Ioo)) ?_
   intro p hp
   change p ∈ σ.collar.source
   rw [σ.source_eq, sphereSignedCollarSource]
@@ -136,7 +131,7 @@ theorem sphereSeam_isOpen_side (σ : SphereSeam W) (b : Bool) :
 theorem torusSeam_isOpen_side (σ : TorusSeam W) (b : Bool) :
     IsOpen (σ.collar '' (univ ×ˢ seamOpenSideInterval b)) := by
   refine σ.collar.toOpenPartialHomeomorph.isOpen_image_of_subset_source
-    (isOpen_univ.prod (isOpen_seamOpenSideInterval b)) ?_
+    (isOpen_univ.prod (by cases b <;> exact isOpen_Ioo)) ?_
   intro p hp
   change p ∈ σ.collar.source
   rw [σ.source_eq, signedCollarSource]
