@@ -27,16 +27,6 @@ omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space 
 def staticCurve (c₀ : AddCircle (1 : ℝ) → M) : CurveMap M := fun z _ => c₀ z
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-  [TopologicalSpace M] in
-@[simp] theorem staticCurve_apply (c₀ : AddCircle (1 : ℝ) → M) (z : AddCircle (1 : ℝ)) (t : ℝ) :
-    staticCurve c₀ z t = c₀ z := rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
-  [TopologicalSpace M] in
-@[simp] theorem staticCurve_lift (c₀ : AddCircle (1 : ℝ) → M) (x t : ℝ) :
-    (staticCurve c₀).lift x t = c₀ (x : AddCircle (1 : ℝ)) := rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
   [IsManifold I ∞ M] in
 theorem staticCurve_smoothOn (c₀ : AddCircle (1 : ℝ) → M)
     (h : ContMDiff 𝓘(ℝ, ℝ) I ∞ (fun x : ℝ => c₀ (x : AddCircle (1 : ℝ)))) (J : Set ℝ) :
