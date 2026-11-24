@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import DifferentialGeometry.Geometry.Metric.LipschitzCurves
 public import DifferentialGeometry.Geometry.Metric.ScalarCurveComparison
 public import DifferentialGeometry.Topology.EMetricSpace.FiniteDistanceLipschitz
-public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.EnergyDistance
+public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
 
 @[expose] public section
 

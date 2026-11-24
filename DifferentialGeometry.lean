@@ -41,7 +41,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.WindowBounds
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.DifferenceQuotient
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.Energy
-public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous.EnergyDistance
 public import DifferentialGeometry.Analysis.Calculus.AdapterTrunc
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepBound
