@@ -564,18 +564,6 @@ theorem exists_arc_pair_interior_of_isPLSphere_one [FiniteDimensional ℝ E]
     · rw [hζ0, hζ1]
       exact hout p' hp'A₀
 
-theorem exists_isPLPseudoIsotopicToId_map_eq_of_isPLSphere_one [FiniteDimensional ℝ E]
-    {S : Set E} (hS : IsPLSphere 1 S) {p p' : E} (hp : p ∈ S) (hp' : p' ∈ S) :
-    ∃ r : E → E, IsPLHomeomorphOn r S S ∧ IsPLPseudoIsotopicToId r S ∧ r p' = p := by
-  by_cases hpp : p = p'
-  · exact ⟨id, hS.isPolyhedron.isPLHomeomorphOn_id,
-      isPLPseudoIsotopicToId_id hS.isPolyhedron, hpp.symm⟩
-  · obtain ⟨A, B, ε, ξ, hε, hξ, hunion, hinter, hpA, hp'A⟩ :=
-      exists_arc_pair_interior_of_isPLSphere_one hS hp hp' hpp
-    obtain ⟨r, hr, hrid, hrp, -⟩ := exists_isPLPseudoIsotopicToId_map_eq_of_arc hε
-      ((isPLBall_Icc zero_lt_one).of_isPLHomeomorphOn hξ).isPolyhedron hunion hinter hpA hp'A
-    exact ⟨r, hr, hrid, hrp⟩
-
 theorem isPLPseudoIsotopicToId_of_comp_left [FiniteDimensional ℝ E] {S : Set E} {u r : E → E}
     (hu : IsPLHomeomorphOn u S S) (hr : IsPLHomeomorphOn r S S)
     (hrid : IsPLPseudoIsotopicToId r S) (hcomp : IsPLPseudoIsotopicToId (r ∘ u) S) :
