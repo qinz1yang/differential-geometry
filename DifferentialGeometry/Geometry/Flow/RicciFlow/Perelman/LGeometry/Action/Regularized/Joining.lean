@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Filter MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology Interval
@@ -93,7 +93,7 @@ end DifferentialGeometry.RicciFlow.Perelman
 
 end
 
-noncomputable section
+section
 open Set
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff BigOperators

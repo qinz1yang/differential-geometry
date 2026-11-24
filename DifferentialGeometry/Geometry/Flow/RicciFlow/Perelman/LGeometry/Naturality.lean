@@ -20,7 +20,7 @@ import all Mathlib.Topology.Order.OrderClosed
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Operator.Family.Gram.Basic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
