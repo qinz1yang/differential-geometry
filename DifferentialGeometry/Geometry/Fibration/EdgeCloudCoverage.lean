@@ -4,9 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.GraphCoverageAdapters
 public import DifferentialGeometry.Analysis.Calculus.Scaling
 public import DifferentialGeometry.Analysis.Normed.Affine.AffineSubspace
 public import DifferentialGeometry.Geometry.Metric.Approximation.GraphCoverage
-public import DifferentialGeometry.Geometry.Metric.L2Product
 public import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
-public import DifferentialGeometry.Topology.MetricSpace.GromovHausdorff
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
 @[expose] public section

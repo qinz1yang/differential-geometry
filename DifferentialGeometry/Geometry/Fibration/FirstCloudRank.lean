@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.SlimRank
-public import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 public import DifferentialGeometry.Analysis.InnerProductSpace.ProjectedRank
 
 @[expose] public section

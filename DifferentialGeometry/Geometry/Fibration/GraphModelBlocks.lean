@@ -4,7 +4,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import DifferentialGeometry.Analysis.Calculus.AnnularCutoff
 public import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
-public import DifferentialGeometry.Analysis.Calculus.CompositionBounds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartCutoffProfiles
 
 @[expose] public section

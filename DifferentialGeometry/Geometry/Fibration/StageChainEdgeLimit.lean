@@ -3,9 +3,7 @@ module
 public import DifferentialGeometry.Topology.Maps.CompactRelativeRemoval
 public import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
 public import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
-public import DifferentialGeometry.Topology.Sequences.Subsequence
 public import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
-public import DifferentialGeometry.Topology.Compactness.FiniteWitness
 
 @[expose] public section
 

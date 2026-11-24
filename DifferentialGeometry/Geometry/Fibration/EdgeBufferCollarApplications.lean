@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterRefinement
 public import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
-public import DifferentialGeometry.Analysis.LinearAlgebra.Conorm
 
 @[expose] public section
 
