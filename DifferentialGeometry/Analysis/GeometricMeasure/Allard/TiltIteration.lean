@@ -323,7 +323,7 @@ theorem exists_tiltExcess_le_rpow_of_tiltExcessStar_decay (n : ℕ) {p η cl cu 
   set CII : ℝ := 4 * (cl * ω)⁻¹ * (η ^ n)⁻¹ / (1 - Real.sqrt lam) ^ 2 with hCII_def
   have hCII0 : 0 < CII := by positivity
   set D : ℝ := max cu 0 * ω with hD_def
-  have hD0 : 0 ≤ D := mul_nonneg (le_max_right _ _) hω.le
+  have : 0 ≤ D := mul_nonneg (le_max_right _ _) hω.le
   refine ⟨CII, (2 * (η ^ n)⁻¹ + 2 * D * CII) * lam⁻¹, hCII0, by positivity, ?_⟩
   intro E _ _ _ _ _ U V H δ σ hσ0 hσU hdens hdecay S₀
   set A : ℝ≥0∞ := V.tiltExcessStar H p δ 0 σ S₀ with hA_def

@@ -20,7 +20,7 @@ theorem accuracy_lt_of_diagonal_smallness {δ : ℝ → ℝ} {α : ℝ → ℝ �
     {A t : ℝ} (hA : 0 < A) (ht : A ≤ t) :
     ∀ s ∈ Icc (t / 2) t, δ s < α A s := by
   intro s hs
-  have htpos : 0 < t := hA.trans_le ht
+  have : 0 < t := hA.trans_le ht
   have hspos : 0 < s := lt_of_lt_of_le (by linarith : 0 < t / 2) hs.1
   have hAs : A ≤ 2 * s := by linarith [hs.1]
   have h2s : 0 < 2 * s := by linarith

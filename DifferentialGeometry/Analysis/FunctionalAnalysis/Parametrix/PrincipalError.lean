@@ -185,7 +185,7 @@ theorem principalOsc_const
             mul_le_mul_of_nonneg_right (ha i j) (norm_nonneg _)
     _ = ∑ i, δ * ∑ j, ‖D2u i j‖ := by
       apply Finset.sum_congr rfl
-      intro i hi
+      intro i _
       rw [Finset.mul_sum]
     _ = δ * ∑ i, ∑ j, ‖D2u i j‖ := by
       rw [Finset.mul_sum]

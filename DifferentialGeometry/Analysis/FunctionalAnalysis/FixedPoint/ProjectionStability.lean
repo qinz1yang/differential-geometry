@@ -16,7 +16,7 @@ theorem dist_projectedFixedPoint_le
     (hL : L < 1) (h : dist xN (P x) ≤ L * dist xN x) :
     dist xN x ≤ (1 - L)⁻¹ * dist (P x) x := by
   have hpos : 0 < 1 - L := by linarith
-  have htri : dist xN x ≤ L * dist xN x + dist (P x) x := by
+  have : dist xN x ≤ L * dist xN x + dist (P x) x := by
     calc dist xN x ≤ dist xN (P x) + dist (P x) x := dist_triangle _ _ _
       _ ≤ L * dist xN x + dist (P x) x := by linarith
   rw [inv_mul_eq_div, le_div_iff₀ hpos]

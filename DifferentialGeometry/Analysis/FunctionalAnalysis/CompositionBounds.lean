@@ -36,7 +36,7 @@ theorem lipschitzWith_add_comp_explicit {W H₁ H₂ : Type*} [NormedAddCommGrou
         _ = ‖N 0‖ + (K : ℝ) * ‖E w‖ := by ring
     have hD_bd : ‖D w‖ ≤ ‖D‖ * ‖w‖ := D.le_opNorm w
     have hR_bd : ‖Rmap (N (E w))‖ ≤ ‖Rmap‖ * ‖N (E w)‖ := Rmap.le_opNorm _
-    have hE_bd : ‖E w‖ ≤ ‖E‖ * ‖w‖ := E.le_opNorm w
+    have : ‖E w‖ ≤ ‖E‖ * ‖w‖ := E.le_opNorm w
     have hRnn : 0 ≤ ‖Rmap‖ := norm_nonneg Rmap
     calc ‖D w + Rmap (N (E w))‖
         ≤ ‖D w‖ + ‖Rmap (N (E w))‖ := norm_add_le _ _

@@ -24,7 +24,7 @@ theorem dense_lowerCore {D : Set X} (hD : Dense D)
     (J : X →L[ℝ] Y) {R : ℝ} (hR : 0 < R) :
     Dense (lowerCore D J R) := by
   rw [dense_iff_inter_open]
-  intro U hU hUne
+  intro _ hU hUne
   obtain ⟨u, hu⟩ := hUne
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hU u hu
   set η : ℝ := min (1 / 2) (ε / (2 * (‖(u : X)‖ + 1))) with hηdef

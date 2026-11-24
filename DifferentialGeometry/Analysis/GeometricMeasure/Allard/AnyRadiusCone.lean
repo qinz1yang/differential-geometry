@@ -1206,7 +1206,7 @@ theorem conical_height_bound_of_allardBounds
         _ ≤ a ^ (1 - q) * x ^ q + a := by linarith
   have hexp : ∀ L : ℝ, 0 ≤ L → L ≤ 1 / 4 →
       Real.exp L ≤ 3 ∧ Real.exp (2 * L) ≤ 1 + 6 * L ∧ 1 - L ≤ Real.exp (-L) := by
-    intro L hL0 hL1
+    intro L hL0 _
     have aux : ∀ x : ℝ, Real.exp x * (1 - x) ≤ 1 := by
       intro x
       have h1 := Real.add_one_le_exp (-x)
@@ -1243,7 +1243,7 @@ theorem conical_height_bound_of_allardBounds
     rw [hC1_def]; linarith only [this]
   obtain ⟨C9, hC9⟩ := hConical n ℓ hn (2 * ω) (by positivity)
   set C9' : ℝ := max C9 0
-  have hC9' : 0 ≤ C9' := le_max_right _ _
+  have : 0 ≤ C9' := le_max_right _ _
   set target : ℝ := ω * (κ / 16) ^ n / 2 with htarget_def
   have htarget : 0 < target := by positivity
   obtain ⟨δ5, hδ5, hδ5'⟩ : ∃ δ5 : ℝ, 0 < δ5 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ5 →
@@ -1266,7 +1266,7 @@ theorem conical_height_bound_of_allardBounds
       _ < target := h
   refine ⟨min (1 / (4 * b)) (min (ω / (3 * b)) (min (1 / (48 * C1)) (min (1 / 8)
     (min (c₀ / 4) δ5)))), by positivity, ?_⟩
-  intro U hU V H δ ρ hδ hδC hA T hT y hy
+  intro U _ V H δ ρ hδ hδC hA T hT y hy
   simp only [le_min_iff] at hδC
   obtain ⟨hδb, hδω, hδC1, hδ8, hδc₀, hδδ5⟩ := hδC
   have hA' := hA

@@ -87,10 +87,10 @@ theorem exists_pos_radius_pos_diagonal (B : E →L[ℝ] E →L[ℝ] ℝ)
   have herr : |A v v - B v v| ≤ ‖A - B‖ * ‖v‖ * ‖v‖ := by
     simpa only [sub_apply, Real.norm_eq_abs] using
       (A - B).le_opNorm₂ v v
-  have hstrict : ‖A - B‖ * ‖v‖ * ‖v‖ < c * ‖v‖ * ‖v‖ :=
+  have : ‖A - B‖ * ‖v‖ * ‖v‖ < c * ‖v‖ * ‖v‖ :=
     mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right hA (norm_pos_iff.mpr hv))
       (norm_pos_iff.mpr hv)
-  have habs := (abs_le.mp herr).1
+  have := (abs_le.mp herr).1
   linarith [hcoerc v]
 
 theorem isOpen_pos_diagonal :

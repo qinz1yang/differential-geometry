@@ -27,7 +27,7 @@ private theorem norm_sub_le_of_coercive_of_operator_perturbation
       C * (‖J (x₁ - x₀)‖ + ‖Q₁ x₁ - Q₀ x₀‖ +
         ‖Q₁ - Q₀‖ * ‖x₀‖) / (1 - C * ‖Q₁ - Q₀‖) := by
   have hden : 0 < 1 - C * ‖Q₁ - Q₀‖ := sub_pos.mpr hsmall
-  have hq : ‖Q₀ (x₁ - x₀)‖ ≤
+  have : ‖Q₀ (x₁ - x₀)‖ ≤
       ‖Q₁ x₁ - Q₀ x₀‖ + ‖Q₁ - Q₀‖ * ‖x₀‖ +
         ‖Q₁ - Q₀‖ * ‖x₁ - x₀‖ := by
     calc
@@ -54,7 +54,7 @@ private theorem norm_sub_le_of_coercive_of_operator_perturbation
       linarith
     · have hnonneg := norm_nonneg (J (x₁ - x₀))
       linarith
-  have hmain : ‖x₁ - x₀‖ ≤ C *
+  have : ‖x₁ - x₀‖ ≤ C *
       (‖J (x₁ - x₀)‖ + ‖Q₁ x₁ - Q₀ x₀‖ + ‖Q₁ - Q₀‖ * ‖x₀‖ +
         ‖Q₁ - Q₀‖ * ‖x₁ - x₀‖) :=
     (hcoercive (x₁ - x₀)).trans

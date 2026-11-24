@@ -134,7 +134,7 @@ private lemma exists_center_step (u : ℕ → StrongDual ℂ H) (hu : DenseRange
     _ ≤ (1 / 2 : ℝ) ^ (n + 1) + (1 / 2 : ℝ) ^ n := by
       exact add_le_add hm' (by simpa [norm_sub_rev] using hdist)
     _ ≤ 3 * (1 / 2 : ℝ) ^ n := by
-      have hpos : (0 : ℝ) < (1 / 2) ^ n := by positivity
+      have : (0 : ℝ) < (1 / 2) ^ n := by positivity
       rw [pow_succ]
       nlinarith
 

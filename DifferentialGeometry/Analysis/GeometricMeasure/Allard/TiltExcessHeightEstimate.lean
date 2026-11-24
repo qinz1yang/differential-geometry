@@ -315,7 +315,7 @@ private theorem integral_cutoff_tilt_le {V : Varifold n U} {H : E → E}
     exact pow_le_pow_left₀ (norm_nonneg _) (hwB z.1 hz.1) 2
   have e1 := integral_add (hzg.const_mul (1 / 2)) hbi
   rw [integral_const_mul] at e1
-  have e2 : -∫ z in closedBall ξ ρ ×ˢ (univ : Set (Grassmannian n E)),
+  have : -∫ z in closedBall ξ ρ ×ˢ (univ : Set (Grassmannian n E)),
       2 * ζ z.1 * fderiv ℝ ζ z.1
         ((z.2.starProjection - T.starProjection) (T.toSubmoduleᗮ.starProjection (z.1 - ξ))) ∂V.toMeasure ≤
       1 / 4 * ∫ z in closedBall ξ ρ ×ˢ (univ : Set (Grassmannian n E)), ζ z.1 ^ 2 *
@@ -327,7 +327,7 @@ private theorem integral_cutoff_tilt_le {V : Varifold n U} {H : E → E}
     simp only [Pi.neg_apply, Pi.add_apply] at h
     rwa [integral_neg, integral_add (hzg.const_mul _) (hh2μ.const_mul _), integral_const_mul,
       integral_const_mul, hwμ] at h
-  have e3 : -∫ x in closedBall ξ ρ, inner ℝ (ζ x ^ 2 • T.toSubmoduleᗮ.starProjection (x - ξ)) (H x) ∂V.weight ≤
+  have : -∫ x in closedBall ξ ρ, inner ℝ (ζ x ^ 2 • T.toSubmoduleᗮ.starProjection (x - ξ)) (H x) ∂V.weight ≤
       1 / 2 / ρ ^ 2 * ∫ x in closedBall ξ ρ, ‖T.toSubmoduleᗮ.starProjection (x - ξ)‖ ^ 2 ∂V.weight +
         ρ ^ 2 / 2 * ∫ x in closedBall ξ ρ, ‖H x‖ ^ 2 ∂V.weight := by
     have h := integral_mono hXH.neg
@@ -338,14 +338,14 @@ private theorem integral_cutoff_tilt_le {V : Varifold n U} {H : E → E}
   have hid := hFV
   rw [hL, hR, e1] at hid
   have hρ2 : 0 < ρ ^ 2 := by positivity
-  have r1 : (16 * c₀ ^ 2 + 2) / ρ ^ 2 *
+  have : (16 * c₀ ^ 2 + 2) / ρ ^ 2 *
       ∫ x in closedBall ξ ρ, ‖T.toSubmoduleᗮ.starProjection (x - ξ)‖ ^ 2 ∂V.weight =
       4 * (4 * c₀ ^ 2 / ρ ^ 2 *
         ∫ x in closedBall ξ ρ, ‖T.toSubmoduleᗮ.starProjection (x - ξ)‖ ^ 2 ∂V.weight) +
       4 * (1 / 2 / ρ ^ 2 * ∫ x in closedBall ξ ρ, ‖T.toSubmoduleᗮ.starProjection (x - ξ)‖ ^ 2 ∂V.weight) := by
     field_simp
     ring
-  have r2 : 2 * ρ ^ 2 * ∫ x in closedBall ξ ρ, ‖H x‖ ^ 2 ∂V.weight =
+  have : 2 * ρ ^ 2 * ∫ x in closedBall ξ ρ, ‖H x‖ ^ 2 ∂V.weight =
       4 * (ρ ^ 2 / 2 * ∫ x in closedBall ξ ρ, ‖H x‖ ^ 2 ∂V.weight) := by ring
   linarith
 
@@ -377,7 +377,7 @@ theorem tiltExcess_le_height_add_l2_meanCurvature (n : ℕ) :
   set c₀ : ℝ := Analysis.CutoffProfile.derivBound * (8 / 3) with hc₀
   refine ⟨(16 * c₀ ^ 2 + 2) * 2 ^ (n + 1), ?_⟩
   intro E _ _ _ _ _ U V H hH ξ ρ hρ hBU T
-  have hC1 : (0 : ℝ) < (16 * c₀ ^ 2 + 2) * 2 ^ (n + 1) := by positivity
+  have : (0 : ℝ) < (16 * c₀ ^ 2 + 2) * 2 ^ (n + 1) := by positivity
   by_cases hHinf : ∫⁻ x in closedBall ξ ρ, ‖H x‖ₑ ^ 2 ∂V.weight = ∞
   · have hc : (0 : ℝ) < (16 * c₀ ^ 2 + 2) * 2 ^ (n + 1) * ρ ^ ((2 : ℝ) - n) := by positivity
     rw [hHinf, ENNReal.mul_top (ENNReal.ofReal_pos.2 hc).ne', add_top]
@@ -441,7 +441,7 @@ theorem tiltExcess_le_height_add_l2_meanCurvature (n : ℕ) :
   have htilt := tiltExcess_eq_ofReal_integral V (by positivity : (0 : ℝ) < ρ / 2) hBUh T
   have hIk0 : 0 ≤ ∫ x in closedBall ξ ρ, ‖H x‖ ^ 2 ∂V.weight :=
     integral_nonneg fun x => sq_nonneg _
-  have hIw0 : 0 ≤ ∫ x in closedBall ξ ρ, ‖T.toSubmoduleᗮ.starProjection (x - ξ)‖ ^ 2 ∂V.weight :=
+  have : 0 ≤ ∫ x in closedBall ξ ρ, ‖T.toSubmoduleᗮ.starProjection (x - ξ)‖ ^ 2 ∂V.weight :=
     integral_nonneg fun x => sq_nonneg _
   have hrpow : ρ ^ ((2 : ℝ) - n) = ρ ^ 2 / ρ ^ n := by
     rw [Real.rpow_sub hρ, Real.rpow_two, Real.rpow_natCast]
@@ -453,7 +453,7 @@ theorem tiltExcess_le_height_add_l2_meanCurvature (n : ℕ) :
           ∫ x in closedBall ξ ρ, (infDist (x - ξ) (T.toSubmodule : Set E) / ρ) ^ 2 ∂V.weight +
         (16 * c₀ ^ 2 + 2) * 2 ^ (n + 1) * ρ ^ ((2 : ℝ) - n) *
           ∫ x in closedBall ξ ρ, ‖H x‖ ^ 2 ∂V.weight := by
-    have hG := hB2.trans key
+    have := hB2.trans key
     have h2n : ((ρ / 2) ^ n)⁻¹ = 2 ^ n / ρ ^ n := by rw [div_pow, inv_div]
     rw [h2n, hId, hrpow]
     set Iw := ∫ x in closedBall ξ ρ, ‖T.toSubmoduleᗮ.starProjection (x - ξ)‖ ^ 2 ∂V.weight

@@ -20,11 +20,11 @@ def piLpMapL (p : ℝ≥0∞) [Fact (1 ≤ p)] :
   let L : (∀ i, E i →L[𝕜] F i) →ₗ[𝕜] (PiLp p E →L[𝕜] PiLp p F) :=
     { toFun := piLpMap p
       map_add' := by
-        intro f g
+        intro f _
         ext x i
         rfl
       map_smul' := by
-        intro c f
+        intro _ f
         ext x i
         rfl }
   { toLinearMap := L

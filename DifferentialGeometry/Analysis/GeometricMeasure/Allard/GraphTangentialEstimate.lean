@@ -940,8 +940,8 @@ private theorem abs_setIntegral_le_of_localized_comparison {X : Type*} [Measurab
             (Eventually.of_forall hG'B')) hM
   obtain ⟨h4l, h4r⟩ := abs_le.mp h4
   obtain ⟨h6l, h6r⟩ := abs_le.mp h6
-  have hI := le_abs_self (∫ x in B, Φ x ∂μ)
-  have hI' := neg_abs_le (∫ x in B, Φ x ∂μ)
+  have := le_abs_self (∫ x in B, Φ x ∂μ)
+  have := neg_abs_le (∫ x in B, Φ x ∂μ)
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
 end Varifold
