@@ -318,12 +318,6 @@ theorem support_set_finite_of_compactSpace
     {α : M | (Function.support (ρ α : M → ℝ)).Nonempty}.Finite :=
   ρ.locallyFinite.finite_nonempty_of_compact
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem fintsupport_finite
-    (ρ : SmoothPartitionOfUnity M I M Set.univ) (x₀ : M) :
-    {α : M | x₀ ∈ tsupport (ρ α : M → ℝ)}.Finite :=
-  ρ.finite_tsupport x₀
-
 omit [IsManifold I ∞ M] in
 omit [FiniteDimensional ℝ E] in
 theorem support_pou_mul_subset
