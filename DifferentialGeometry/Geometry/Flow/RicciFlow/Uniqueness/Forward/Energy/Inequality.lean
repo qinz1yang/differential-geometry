@@ -153,27 +153,6 @@ theorem rateIntegrand_eq (g₁ g₂ : Real → SmoothRiemannianMetric I M)
   rw [forwardUniqueDensityDot, rateRest]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem rate_eq_add (g₁ g₂ : Real → SmoothRiemannianMetric I M)
-    (Adot : Real → (x : M) → Tensor0SSpace 3 I x)
-    (Sdot : Real → (x : M) → Tensor0SSpace 4 I x) (t : Real)
-    (hrest : Integrable (fun x => rateRest (I := I) g₁ g₂ Adot t x)
-      (riemannianMeasureFamily (I := I) (M := M) g₁ t))
-    (hpair : Integrable
-      (fun x => 2 * inner0S (I := I) (g₁ t) x 4 (Sdot t x)
-        (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x))
-      (riemannianMeasureFamily (I := I) (M := M) g₁ t)) :
-    forwardUniqueRate (I := I) (M := M) g₁ g₂ Adot Sdot t =
-      (∫ x, rateRest (I := I) g₁ g₂ Adot t x
-        ∂(riemannianMeasureFamily (I := I) (M := M) g₁ t)) +
-      ∫ x, 2 * inner0S (I := I) (g₁ t) x 4 (Sdot t x)
-          (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x)
-        ∂(riemannianMeasureFamily (I := I) (M := M) g₁ t) := by
-  rw [forwardUniqueRate, ← integral_add hrest hpair]
-  refine integral_congr_ae ?_
-  filter_upwards with x
-  exact rateIntegrand_eq (I := I) g₁ g₂ Adot Sdot t x
-
 end RateSplit
 
 section IBPCurrency
@@ -546,10 +525,19 @@ theorem forwardUniqueRate_le
           forwardUniqueEnergy (I := I) (M := M) g₁ g₂ t -
         forwardUniqueDissipation (I := I) (M := M) g₁ Sfield t := by
   rw [riemannianMeasureFamily_def] at hirest hipair hilap hidiv hirem hinab hidis hidens
-  rw [rate_eq_add (I := I) g₁ g₂ Adot Sdot t
-    (by rw [riemannianMeasureFamily_def]; exact hirest)
-    (by rw [riemannianMeasureFamily_def]; exact hipair),
-    riemannianMeasureFamily_def]
+  have hrate : forwardUniqueRate (I := I) (M := M) g₁ g₂ Adot Sdot t =
+      (∫ x, rateRest (I := I) g₁ g₂ Adot t x
+        ∂(riemannianMeasureFamily (I := I) (M := M) g₁ t)) +
+      ∫ x, 2 * inner0S (I := I) (g₁ t) x 4 (Sdot t x)
+          (rmDiffLowAt (I := I) (g₁ t) (g₂ t) x)
+        ∂(riemannianMeasureFamily (I := I) (M := M) g₁ t) := by
+    rw [forwardUniqueRate, ← integral_add
+      (by rw [riemannianMeasureFamily_def]; exact hirest)
+      (by rw [riemannianMeasureFamily_def]; exact hipair)]
+    refine integral_congr_ae ?_
+    filter_upwards with x
+    exact rateIntegrand_eq (I := I) g₁ g₂ Adot Sdot t x
+  rw [hrate, riemannianMeasureFamily_def]
   have h1 := intRateRest_le (I := I) g₁ g₂ Adot Sfield hδ hreact hRic hAdot hvol
     hirest hidis hidens
   have h2 := sPart_le (I := I) g₁ g₂ Sdot Sfield U rem hε hcar hSdec hU hrem
