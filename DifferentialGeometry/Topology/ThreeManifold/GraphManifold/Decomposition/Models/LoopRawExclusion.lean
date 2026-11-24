@@ -34,14 +34,6 @@ theorem loopRawPieces_single : loopRawPieces =
     · exact Or.inl (mem_iUnion.mpr ⟨⟨0, standardLoopBallHandleCycle.len_pos⟩,hb⟩)
     · exact Or.inr (mem_iUnion.mpr ⟨⟨0, standardLoopBallHandleCycle.len_pos⟩,hh⟩)
 
-theorem loopRawPieces_closed : IsClosed loopRawPieces := by
-  rw [loopRawPieces_single]
-  apply IsClosed.union
-  · exact (standardLoopBallHandleCycle.ball
-      ⟨0, standardLoopBallHandleCycle.len_pos⟩).isClosedEmbedding_map.isClosed_range
-  · exact (isCompact_range (standardLoopBallHandleCycle.handle
-      ⟨0, standardLoopBallHandleCycle.len_pos⟩).smooth.continuous).isClosed
-
 theorem loopRawPieces_sublevel_notInterior {z : loopCircleBase}
     (hz : ∀ l : Fin 3, loopDefining l z ≤ 0) : loopCircleSection z ∉ interior loopRawPieces := by
   intro hp

@@ -68,7 +68,9 @@ theorem loopCoverLayer : CoverLayer (NoCuts.carrier standardThreeSphereLift.{0})
   edgeCircle_vertex_disjoint := fun e => e.elim0
   edgeCircle_handle_disjoint := fun e => e.elim0
   circ_vertex_disjoint := loopCertificateVertex_region_disjoint
-  circ_handle_disjoint := fun _h => loopCircleRegion_handle_disjoint loopVertexIndex
+  circ_handle_disjoint := fun _h =>
+    loopCircleRegion_raw_disjoint.mono_right
+      (interior_mono fun _ hp => Or.inr (mem_iUnion.mpr ⟨loopVertexIndex, hp⟩))
   circ_edgeCircle_disjoint := fun e => e.elim0
 
 theorem loopVerticalLayer : VerticalLayer (NoCuts.carrier standardThreeSphereLift.{0})

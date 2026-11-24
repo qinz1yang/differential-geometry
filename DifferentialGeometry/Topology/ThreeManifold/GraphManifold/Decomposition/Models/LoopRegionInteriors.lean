@@ -71,16 +71,4 @@ theorem loopCircleRegion_raw_disjoint : Disjoint (interior loopCircleRegion)
     exact standardLoopBallHandleCycle.rim_quadrant _ b q hsource hpos.1 hpos.2
       (interior_subset hp)
 
-theorem loopCircleRegion_ball_disjoint (k : Fin standardLoopBallHandleCycle.len) :
-    Disjoint (interior loopCircleRegion)
-      (interior (Set.range (standardLoopBallHandleCycle.ball k).map)) :=
-  loopCircleRegion_raw_disjoint.mono_right
-    (interior_mono fun _ hp => Or.inl (mem_iUnion.mpr ⟨k, hp⟩))
-
-theorem loopCircleRegion_handle_disjoint (k : Fin standardLoopBallHandleCycle.len) :
-    Disjoint (interior loopCircleRegion)
-      (interior (Set.range (standardLoopBallHandleCycle.handle k).map)) :=
-  loopCircleRegion_raw_disjoint.mono_right
-    (interior_mono fun _ hp => Or.inr (mem_iUnion.mpr ⟨k, hp⟩))
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

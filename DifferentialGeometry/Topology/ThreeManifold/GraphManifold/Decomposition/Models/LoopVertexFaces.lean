@@ -40,13 +40,6 @@ theorem loopCertificateFace_boundary (f : Fin 2) :
     loopCertificateFace f = (loopCertificateVertex f).boundaryImage := by
   fin_cases f <;> rfl
 
-theorem loopCertificateFace_closed (f : Fin 2) : IsClosed (loopCertificateFace f) := by
-  fin_cases f
-  · change IsClosed loopBallWholeFace
-    rw [loopBallWholeFace_frontier]
-    exact isClosed_frontier
-  · exact loopComplementFace_closed
-
 theorem loopCertificateFace_disjoint :
     Disjoint (loopCertificateFace 0) (loopCertificateFace 1) := by
   change Disjoint loopBallWholeFace loopComplementFace
@@ -76,7 +69,8 @@ theorem loopCertificateVertex_handle_disjoint (k : Fin 2) :
 theorem loopCertificateVertex_region_disjoint (k : Fin 2) :
     Disjoint (interior loopCircleRegion) (interior (loopCertificateVertex k).image) := by
   fin_cases k
-  · exact loopCircleRegion_ball_disjoint loopVertexIndex
+  · exact loopCircleRegion_raw_disjoint.mono_right
+      (interior_mono fun _ hp => Or.inl (mem_iUnion.mpr ⟨loopVertexIndex, hp⟩))
   · exact loopCircleRegion_core_disjoint
 
 theorem loopCertificateVertex_cover :
