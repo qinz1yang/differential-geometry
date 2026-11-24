@@ -17,15 +17,6 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem memLp_sq_mul_diffQuot
-    {η v : E → ℝ} (hη : Continuous η) (hηc : HasCompactSupport η)
-    (hv : MemLp v 2 volume) (k : Fin d) (h : ℝ) :
-    MemLp (fun x => η x ^ 2 * diffQuot k h v x) 2 volume := by
-  have hηsq : MemLp (fun x => η x ^ 2) ∞ volume := by
-    apply (hη.pow 2).memLp_of_hasCompactSupport
-    simpa only [pow_two] using (hηc.mul_right : HasCompactSupport (fun x => η x * η x))
-  exact hηsq.fun_mul (memLp_diffQuot_two k h hv)
-
 theorem integral_mul_nirenbergTestFunction_eq
     {w v η : E → ℝ} (hw : MemLp w 2 volume) (hv : MemLp v 2 volume)
     (hη : Continuous η) (hηc : HasCompactSupport η) (k : Fin d) (h : ℝ) :
@@ -33,8 +24,13 @@ theorem integral_mul_nirenbergTestFunction_eq
       -∫ x, diffQuot k h w x * (η x ^ 2 * diffQuot k h v x) := by
   by_cases hh : h = 0
   · simp [hh, nirenbergTestFunction_zero_h]
+  have hsq : MemLp (fun x => η x ^ 2 * diffQuot k h v x) 2 volume := by
+    have hηsq : MemLp (fun x => η x ^ 2) ∞ volume := by
+      apply (hη.pow 2).memLp_of_hasCompactSupport
+      simpa only [pow_two] using (hηc.mul_right : HasCompactSupport (fun x => η x * η x))
+    exact hηsq.fun_mul (memLp_diffQuot_two k h hv)
   have hid := integral_diffQuot_mul_eq_neg_integral_mul_diffQuot k hh hw
-    (memLp_sq_mul_diffQuot hη hηc hv k h)
+    hsq
   dsimp only [nirenbergTestFunction]
   linarith
 
@@ -128,7 +124,12 @@ theorem neg_integral_weight_mul_nirenbergTestFunction_ge
   have hR : Integrable (fun x =>
       (Sobolev.translate k h a x * diffQuot k h u x + diffQuot k h a x * u x) *
         (η x ^ 2 * diffQuot k h u x)) volume := by
-    have ht := (memLp_diffQuot_two k h hau).integrable_mul (memLp_sq_mul_diffQuot hη hηc hu k h)
+    have hsq : MemLp (fun x => η x ^ 2 * diffQuot k h u x) 2 volume := by
+      have hηsq : MemLp (fun x => η x ^ 2) ∞ volume := by
+        apply (hη.pow 2).memLp_of_hasCompactSupport
+        simpa only [pow_two] using (hηc.mul_right : HasCompactSupport (fun x => η x * η x))
+      exact hηsq.fun_mul (memLp_diffQuot_two k h hu)
+    have ht := (memLp_diffQuot_two k h hau).integrable_mul hsq
     exact ht.congr (Filter.Eventually.of_forall fun x => by simp [NirenbergEuclidean.diffQuot_mul])
   rw [integral_weight_mul_nirenbergTestFunction_eq hau hu hη hηc k h, neg_neg]
   calc
