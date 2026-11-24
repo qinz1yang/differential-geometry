@@ -3233,7 +3233,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEquationTime
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakEvolution.Defs
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakExistence
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakFormIntegration
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientSourceBound
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.WeakGradientTimeRegularity
@@ -3802,7 +3801,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.QuadraticConti
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Steklov
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.SteklovEnergy
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Energy
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1IntegrationByParts
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeH1Multiplication
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeMeasureRestrict
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.TimeOperatorH1
