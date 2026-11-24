@@ -27,7 +27,7 @@ theorem exists_holderWith_smul_cutoff_of_holderOnWith
   have hH : HolderWith (Mu * Kη + Mη * K) α (fun x => η x • u x) := by
     exact holderWith_bilinear_of_restrict_of_support
       (ContinuousLinearMap.lsmul ℝ ℝ : ℝ →L[ℝ] F →L[ℝ] F).flip
-      (fun a b => by simp only [ContinuousLinearMap.flip_apply,
+      (fun _ _ => by simp only [ContinuousLinearMap.flip_apply,
         ContinuousLinearMap.lsmul_apply, norm_smul]; rw [mul_comm])
       hu.holderWith hHη hMu hMη hzero
   refine ⟨Mη * Mu, Mu * Kη + Mη * K, ?_, hH⟩

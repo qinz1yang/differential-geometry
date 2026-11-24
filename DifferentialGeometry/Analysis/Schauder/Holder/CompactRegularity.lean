@@ -138,7 +138,7 @@ theorem exists_holderWith_restrict_parabolicCylinder_Icc_of_contDiffOn
       D ^ ((1 : Real) - (alpha : Real)), ?_⟩
   apply HolderOnWith.holderWith
   apply hcomp.holderOnWith.of_le (D := D) _ halpha
-  intro p hp q hq
+  intro p hp _ hq
   rw [ENNReal.coe_toNNReal hQ.isBounded.ediam_ne_top]
   exact edist_le_ediam_of_mem hp hq
 

@@ -18,7 +18,7 @@ private lemma sorted_shape (a b c : ℕ) (ha : 2 ≤ a) (hab : a ≤ b) (hbc : b
     by_contra hne
     have h3 : 3 ≤ a := by omega
     have h1 : a * c ≤ b * c := Nat.mul_le_mul_right c hab
-    have h2 : a * b ≤ c * b := Nat.mul_le_mul_right b (hab.trans hbc)
+    have : a * b ≤ c * b := Nat.mul_le_mul_right b (hab.trans hbc)
     have h4 : 3 * (b * c) ≤ a * (b * c) := Nat.mul_le_mul_right (b * c) h3
     nlinarith
   subst ha2
@@ -30,8 +30,8 @@ private lemma sorted_shape (a b c : ℕ) (ha : 2 ≤ a) (hab : a ≤ b) (hbc : b
 
 private lemma mul_lt_of_one_lt_sum (a b c : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b) (hc : 2 ≤ c)
     (h : (1 : ℚ) < 1 / a + 1 / b + 1 / c) : a * b * c < b * c + a * c + a * b := by
-  have ha0 : (0 : ℚ) < a := by exact_mod_cast (by omega : 0 < a)
-  have hb0 : (0 : ℚ) < b := by exact_mod_cast (by omega : 0 < b)
+  have : (0 : ℚ) < a := by exact_mod_cast (by omega : 0 < a)
+  have : (0 : ℚ) < b := by exact_mod_cast (by omega : 0 < b)
   have hc0 : (0 : ℚ) < c := by exact_mod_cast (by omega : 0 < c)
   have e : (1 : ℚ) / a + 1 / b + 1 / c = (b * c + a * c + a * b) / (a * b * c) := by
     field_simp
@@ -71,8 +71,8 @@ private lemma ne_zero_of_shape (a b c : ℕ) (x y z : ℤ) (hc : 2 ≤ c)
         field_simp at h
         linarith
       exact_mod_cast e'
-    have hx2 : ¬ ((2 : ℕ) : ℤ) ∣ x := false_of_common_dvd hx le_rfl dvd_rfl
-    have hy2 : ¬ ((2 : ℕ) : ℤ) ∣ y := false_of_common_dvd hy le_rfl dvd_rfl
+    have : ¬ ((2 : ℕ) : ℤ) ∣ x := false_of_common_dvd hx le_rfl dvd_rfl
+    have : ¬ ((2 : ℕ) : ℤ) ∣ y := false_of_common_dvd hy le_rfl dvd_rfl
     obtain ⟨k, hk⟩ : (2 : ℤ) ∣ x + y := by omega
     rw [hk] at e
     exact false_of_common_dvd hz hc dvd_rfl ⟨-k, by linarith⟩

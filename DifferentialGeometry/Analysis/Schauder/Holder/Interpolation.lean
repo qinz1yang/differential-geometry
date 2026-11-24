@@ -164,7 +164,7 @@ theorem norm_hessian_le_hessianInterpolationConst
   rw [hrewrite] at hrawNorm
   let A : Real := 16 * (‖u‖₊ : Real) / (epsilon : Real) ^ 2
   let B : Real := (K : Real) * (epsilon : Real) ^ (alpha : Real)
-  have hrawNorm' : ‖d2u‖ ≤ A + ‖d2u‖ / 2 + B := by
+  have : ‖d2u‖ ≤ A + ‖d2u‖ / 2 + B := by
     simpa only [A, B] using hrawNorm
   have habsorb : ‖d2u‖ ≤ 2 * (A + B) := by
     linarith

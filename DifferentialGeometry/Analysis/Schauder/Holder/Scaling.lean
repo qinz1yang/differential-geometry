@@ -1304,7 +1304,7 @@ theorem parabolicTimeCenteredDilationAt_mapsTo_rescaleTimeCylinder
   refine ⟨?_, Set.mem_univ _⟩
   rw [parabolicRescaleTimeInterval]
   simp only [parabolicTimeCenteredDilationAt_time]
-  have hr2 : 0 ≤ (r : Real) ^ 2 := sq_nonneg _
+  have : 0 ≤ (r : Real) ^ 2 := sq_nonneg _
   constructor <;> nlinarith [hp.1.1, hp.1.2]
 
 theorem parabolicDilationAt_mapsTo_unitBall
@@ -1937,7 +1937,7 @@ theorem eContDiffHolderGaugeOn_linearEquiv_le
   have hR : ‖(L.symm : V →L[Real] V)‖₊ ≤ R := le_max_right _ _
   have hspatial : ∀ j ≤ 2, ∀ x ∈ (Set.univ : Set V),
       ‖iteratedFDeriv Real j u x‖ ≤ Cspatial j := by
-    intro j hj x hx
+    intro j hj x _
     let q := L.symm x
     have heq : iteratedFDeriv Real j u x =
         (iteratedFDeriv Real j v q).compContinuousLinearMap

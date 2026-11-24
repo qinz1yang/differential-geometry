@@ -45,9 +45,9 @@ theorem three_reciprocals_eq_one {a b c : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b) (hc
     nlinarith [h]
   have he : b * c + a * c + a * b = a * b * c := by
     exact_mod_cast hQ
-  have ha6 : a ≤ 6 := le_six_of_pairwise_sum_eq_mul hb hc he
-  have hb6 : b ≤ 6 := le_six_of_pairwise_sum_eq_mul ha hc (by nlinarith [he])
-  have hc6 : c ≤ 6 := le_six_of_pairwise_sum_eq_mul ha hb (by nlinarith [he])
+  have : a ≤ 6 := le_six_of_pairwise_sum_eq_mul hb hc he
+  have : b ≤ 6 := le_six_of_pairwise_sum_eq_mul ha hc (by nlinarith [he])
+  have : c ≤ 6 := le_six_of_pairwise_sum_eq_mul ha hb (by nlinarith [he])
   interval_cases a <;> interval_cases b <;> interval_cases c
   all_goals
     first

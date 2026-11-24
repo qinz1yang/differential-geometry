@@ -40,7 +40,7 @@ theorem cutoffGradientPair_apply
   unfold cutoffGradientPair
   rw [BoundedContinuousFunction.sum_apply]
   apply Finset.sum_congr rfl
-  intro i hi
+  intro i _
   rfl
 
 def cutoffLaplacian

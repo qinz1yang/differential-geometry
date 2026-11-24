@@ -33,7 +33,7 @@ theorem exists_uniform_bound_of_two_index_recurrence (L : ℕ) (A : ℕ → ℝ)
     | _ k ih =>
       cases k with
       | zero =>
-        exact ⟨K, hK, fun W _ hBase _ i hi => hBase i (by omega)⟩
+        exact ⟨K, hK, fun W _ hBase _ i _ => hBase i (by omega)⟩
       | succ k' =>
         have hCj : ∀ j : ℕ, ∃ Cj : ℝ, 0 ≤ Cj ∧ (j < k' + 1 →
             ∀ W : ℕ → ℕ → ℝ, (∀ i k'', 0 ≤ W i k'') →
@@ -61,9 +61,9 @@ theorem exists_uniform_bound_of_two_index_recurrence (L : ℕ) (A : ℕ → ℝ)
         have h3 : (∑ j ∈ Finset.range (k' + 1), W i j) ≤
             ∑ j ∈ Finset.range (k' + 1), Cj j := by
           refine Finset.sum_le_sum fun j hj => ?_
-          have hj' := Finset.mem_range.mp hj
+          have := Finset.mem_range.mp hj
           exact hCjB j (by omega) W hW0 hBase hOne i (by omega)
-        have h4 : A k' * (∑ j ∈ Finset.range (k' + 1), W i j) ≤
+        have : A k' * (∑ j ∈ Finset.range (k' + 1), W i j) ≤
             A k' * ∑ j ∈ Finset.range (k' + 1), Cj j :=
           mul_le_mul_of_nonneg_left h3 (hA k')
         linarith

@@ -28,8 +28,8 @@ theorem max_sq_div_sq_sub_one_le
   rw [max_eq_right (hsmall.trans hlarge)]
   refine ⟨sub_nonneg.mpr hlarge, ?_⟩
   have hfactor : t + s ≤ 2 * max b 0 := by
-    have hs' := hs.2.trans (le_max_left b 0)
-    have ht' := ht.2.trans (le_max_left b 0)
+    have := hs.2.trans (le_max_left b 0)
+    have := ht.2.trans (le_max_left b 0)
     linarith
   have hnum : (t - s) * (t + s) ≤ (t - s) * (2 * max b 0) :=
     mul_le_mul_of_nonneg_left hfactor (sub_nonneg.mpr hst)

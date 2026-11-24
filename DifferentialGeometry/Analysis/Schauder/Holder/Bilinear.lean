@@ -317,7 +317,7 @@ theorem eHolderGauge_boundedHolderSpace_smul_le
       (boundedHolderSpaceFun f • boundedHolderSpaceFun g) ≤
       ((‖f‖₊ * ‖g‖₊ : NNReal) : ENNReal) := by
     rw [eSupNormOn_le]
-    intro x _hx
+    intro x _
     rw [ENNReal.ofReal_le_coe]
     change ‖f x • g x‖ ≤ _
     rw [norm_smul]

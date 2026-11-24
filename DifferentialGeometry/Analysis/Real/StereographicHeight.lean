@@ -81,7 +81,7 @@ theorem stereoHeight_sq_injective {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t)
   have h1 : (0 : ℝ) < t ^ 2 + 4 := by positivity
   have h2 : (0 : ℝ) < s ^ 2 + 4 := by positivity
   rw [div_eq_div_iff h2.ne' h1.ne'] at h
-  have hsq : s ^ 2 = t ^ 2 := by nlinarith
+  have : s ^ 2 = t ^ 2 := by nlinarith
   nlinarith [sq_nonneg (s - t), sq_nonneg (s + t)]
 
 theorem stereoHeight_mem_Icc {E : Type*} [NormedAddCommGroup E]

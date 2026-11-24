@@ -68,7 +68,7 @@ theorem holderOnWith_parabolicCylinder_of_continuousMap [CompactSpace X]
   intro x _
   have hx : LipschitzWith 1 (fun u : C(X, F) => u x) := by
     apply LipschitzWith.of_dist_le_mul
-    intro u v
+    intro u _
     simpa only [NNReal.coe_one, one_mul] using ContinuousMap.dist_apply_le_dist x
   have hc := hx.holderWith.comp_holderOnWith ht
   simpa only [Function.comp_apply, one_mul, NNReal.coe_one, NNReal.rpow_one] using! hc
