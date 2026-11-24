@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Set Topology
 open scoped NNReal Topology

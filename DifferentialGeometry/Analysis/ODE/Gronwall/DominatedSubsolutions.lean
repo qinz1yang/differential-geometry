@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set
 open scoped Topology

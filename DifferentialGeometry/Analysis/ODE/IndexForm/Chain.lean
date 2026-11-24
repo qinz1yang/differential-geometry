@@ -9,7 +9,7 @@ set_option autoImplicit false
 open Set
 open scoped RealInnerProductSpace
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.ODE
 

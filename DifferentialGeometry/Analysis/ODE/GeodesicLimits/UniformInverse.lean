@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.GeodesicLimits.CommonLocalFlows
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Function Filter Metric
 open scoped Topology NNReal

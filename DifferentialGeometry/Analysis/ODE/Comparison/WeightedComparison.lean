@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Order.MonotoneEndpoint
 
 @[expose] public section
 
-noncomputable section
+section
 open Set MeasureTheory Filter
 open scoped Topology
 

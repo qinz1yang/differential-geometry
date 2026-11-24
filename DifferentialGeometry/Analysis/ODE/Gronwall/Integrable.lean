@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Gronwall.Integral
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set
 open scoped Topology

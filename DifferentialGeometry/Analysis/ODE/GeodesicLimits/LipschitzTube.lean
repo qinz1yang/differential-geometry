@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Set Topology Metric
 open scoped NNReal

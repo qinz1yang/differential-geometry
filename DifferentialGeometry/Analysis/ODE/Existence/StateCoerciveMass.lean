@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExis
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Metric
 open DifferentialGeometry.Analysis.Calculus

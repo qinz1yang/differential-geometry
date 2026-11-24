@@ -9,7 +9,7 @@ public import Mathlib.Topology.UniformSpace.UniformConvergenceTopology
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Set Topology Metric
 

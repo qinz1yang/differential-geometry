@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Inv
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Set
 open scoped Topology

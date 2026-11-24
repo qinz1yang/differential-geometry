@@ -291,7 +291,7 @@ theorem integralCurve_tendstoUniformlyOn_of_limit_tube
 
 end DifferentialGeometry.Analysis.ODE
 
-noncomputable section
+section
 
 open Filter Metric Set
 open scoped NNReal

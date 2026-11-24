@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.PhaseFlow.Perturbation
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Metric
 open scoped ContDiff NNReal Topology
