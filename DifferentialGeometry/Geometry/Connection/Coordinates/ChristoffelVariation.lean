@@ -89,24 +89,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boun
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [IsManifold I 1 M] [SigmaCompactSpace M] [T2Space M]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I 1 M] in
-private theorem hasDerivWithinAt_comp_pair_tendsto
-    {Θ : ℝ × E → ℝ} {L : (ℝ × E) →L[ℝ] ℝ} {y : ℝ → E} {y' : E}
-    {J : Set ℝ} {S : Set E} {t : ℝ}
-    (hΘ : HasFDerivWithinAt Θ L (J ×ˢ S) (t, y t))
-    (hy : HasDerivWithinAt y y' J t) (hS : S ∈ 𝓝 (y t)) :
-    HasDerivWithinAt (fun r => Θ (r, y r)) (L (1, 0) + L (0, y')) J t := by
-  have htend : Filter.Tendsto (fun r : ℝ => (r, y r)) (𝓝[J] t) (𝓝[J ×ˢ S] (t, y t)) := by
-    rw [nhdsWithin_prod_eq, nhdsWithin_eq_nhds.mpr hS]
-    exact Filter.tendsto_id.prodMk hy.continuousWithinAt
-  have hφ : HasFDerivWithinAt (fun r : ℝ => (r, y r))
-      (ContinuousLinearMap.toSpanSingleton ℝ (((1 : ℝ), y') : ℝ × E)) J t :=
-    ((hasDerivWithinAt_id t J).prodMk hy).hasFDerivWithinAt
-  have hcomp := hΘ.comp_of_tendsto t hφ htend
-  refine hcomp.hasDerivWithinAt.congr_deriv ?_
-  rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply_one]
-  rw [show (((1 : ℝ), y') : ℝ × E) = ((1 : ℝ), (0 : E)) + ((0 : ℝ), y') by simp, map_add]
-
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] [IsManifold I 1 M] in
 theorem hasDerivWithinAt_chartChristoffelContraction
     (g : ℝ → SmoothRiemannianMetric I M) (β : M) (P Q y : ℝ → E) (P' Q' y' : E)
@@ -146,8 +128,20 @@ theorem hasDerivWithinAt_chartChristoffelContraction
         (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2) L
         (J ×ˢ interior (extChartAt I β).target) (t, y t) :=
       (hjoint i j k).differentiableWithinAt (by norm_num) |>.hasFDerivWithinAt
-    have hchain := hasDerivWithinAt_comp_pair_tendsto (E := E) (S := interior (extChartAt I β).target)
-      hΘ hy hS
+    have hchain : HasDerivWithinAt
+        (fun r => (fun p : ℝ × E => chartChristoffel (I := I) (g p.1) β i j k p.2) (r, y r))
+        (L (1, 0) + L (0, y')) J t := by
+      have htend : Filter.Tendsto (fun r : ℝ => (r, y r)) (𝓝[J] t)
+          (𝓝[J ×ˢ interior (extChartAt I β).target] (t, y t)) := by
+        rw [nhdsWithin_prod_eq, nhdsWithin_eq_nhds.mpr hS]
+        exact Filter.tendsto_id.prodMk hy.continuousWithinAt
+      have hφ : HasFDerivWithinAt (fun r : ℝ => (r, y r))
+          (ContinuousLinearMap.toSpanSingleton ℝ (((1 : ℝ), y') : ℝ × E)) J t :=
+        ((hasDerivWithinAt_id t J).prodMk hy).hasFDerivWithinAt
+      have hcomp := hΘ.comp_of_tendsto t hφ htend
+      refine hcomp.hasDerivWithinAt.congr_deriv ?_
+      rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.toSpanSingleton_apply_one]
+      rw [show (((1 : ℝ), y') : ℝ × E) = ((1 : ℝ), (0 : E)) + ((0 : ℝ), y') by simp, map_add]
     have hslice1 : HasDerivWithinAt
         (fun r : ℝ => chartChristoffel (I := I) (g r) β i j k (y t)) (L (1, 0)) J t := by
       have hφ : HasDerivWithinAt (fun r : ℝ => (r, y t)) (((1 : ℝ), (0 : E))) J t :=
