@@ -162,14 +162,6 @@ private noncomputable def connectedComponentsEquivOfPairwiseDisjointOpenConnecte
   rw [hcompl]
   exact isOpen_iUnion fun k => hopen k
 
-private lemma isConnected_of_image_subtype_val
-    {X : Type*} [TopologicalSpace X] {s : Set X} {U : Set s}
-    (hU : IsConnected (Subtype.val '' U)) :
-    IsConnected U := by
-  refine ⟨?_, ?_⟩
-  · exact Set.image_nonempty.mp hU.nonempty
-  · exact Topology.IsInducing.subtypeVal.isPreconnected_image.mp hU.isPreconnected
-
 private lemma sum_eq_zero_partitioned_by_equicardinal_predicates
     {X : Type*} [Fintype X] (P Q : X → Prop)
     (e : {x : X // P x} ≃ {x : X // Q x})
@@ -942,46 +934,48 @@ private theorem exists_low_regular_level_components_equiv_minima
     exact Set.mem_iUnion.mpr ⟨p, hxp⟩
   have hUconn : ∀ p : P, IsConnected (U p) := by
     intro p
-    apply isConnected_of_image_subtype_val
-    have himage : Subtype.val '' U p =
-        (e p).source ∩ (e p) ⁻¹' Metric.sphere (0 : Plane) r := by
-      ext x
-      constructor
-      · rintro ⟨y, hy, rfl⟩
-        have hlevel : f (y : M) = a := by
-          simpa only [L, Set.mem_preimage, Set.mem_singleton_iff] using y.property
-        have hnormsq : ‖e p y‖ ^ 2 = q a := by
-          calc
-            ‖e p y‖ ^ 2 = normGradSqFun (I := I) g f y := hnorm p y hy
-            _ = q (f y) := (hqgrad y).symm
-            _ = q a := by rw [hlevel]
-        have hnormeq : ‖e p y‖ = r := by
-          nlinarith [norm_nonneg (e p y), hr0]
-        exact ⟨hy, by
-          change dist (e p y) 0 = r
-          simpa only [dist_zero_right] using hnormeq⟩
-      · rintro ⟨hxsource, hxsphere⟩
-        have hnormeq : ‖e p x‖ = r := by
-          change dist (e p x) 0 = r at hxsphere
-          simpa only [dist_zero_right] using hxsphere
-        have hqeq : q (f x) = q a := by
-          calc
-            q (f x) = normGradSqFun (I := I) g f x := hqgrad x
-            _ = ‖e p x‖ ^ 2 := (hnorm p x hxsource).symm
-            _ = r ^ 2 := by rw [hnormeq]
-            _ = q a := hrsq
-        have hfx : f x = a := by
-          apply (hmono p).injOn
-          · exact le_of_lt (hfT p x hxsource)
-          · exact le_of_lt (haGood.2.1 p)
-          · exact hqeq
-        let y : L := ⟨x, by
-          change f x ∈ ({a} : Set Real)
-          simpa only [Set.mem_singleton_iff] using hfx⟩
-        exact ⟨y, hxsource, rfl⟩
-    rw [himage]
-    exact isConnected_source_inter_preimage_sphere
-      (e p) hr0 (hrR p) (hball p)
+    have hconn : IsConnected (Subtype.val '' U p) := by
+      have himage : Subtype.val '' U p =
+          (e p).source ∩ (e p) ⁻¹' Metric.sphere (0 : Plane) r := by
+        ext x
+        constructor
+        · rintro ⟨y, hy, rfl⟩
+          have hlevel : f (y : M) = a := by
+            simpa only [L, Set.mem_preimage, Set.mem_singleton_iff] using y.property
+          have hnormsq : ‖e p y‖ ^ 2 = q a := by
+            calc
+              ‖e p y‖ ^ 2 = normGradSqFun (I := I) g f y := hnorm p y hy
+              _ = q (f y) := (hqgrad y).symm
+              _ = q a := by rw [hlevel]
+          have hnormeq : ‖e p y‖ = r := by
+            nlinarith [norm_nonneg (e p y), hr0]
+          exact ⟨hy, by
+            change dist (e p y) 0 = r
+            simpa only [dist_zero_right] using hnormeq⟩
+        · rintro ⟨hxsource, hxsphere⟩
+          have hnormeq : ‖e p x‖ = r := by
+            change dist (e p x) 0 = r at hxsphere
+            simpa only [dist_zero_right] using hxsphere
+          have hqeq : q (f x) = q a := by
+            calc
+              q (f x) = normGradSqFun (I := I) g f x := hqgrad x
+              _ = ‖e p x‖ ^ 2 := (hnorm p x hxsource).symm
+              _ = r ^ 2 := by rw [hnormeq]
+              _ = q a := hrsq
+          have hfx : f x = a := by
+            apply (hmono p).injOn
+            · exact le_of_lt (hfT p x hxsource)
+            · exact le_of_lt (haGood.2.1 p)
+            · exact hqeq
+          let y : L := ⟨x, by
+            change f x ∈ ({a} : Set Real)
+            simpa only [Set.mem_singleton_iff] using hfx⟩
+          exact ⟨y, hxsource, rfl⟩
+      rw [himage]
+      exact isConnected_source_inter_preimage_sphere
+        (e p) hr0 (hrR p) (hball p)
+    exact ⟨Set.image_nonempty.mp hconn.nonempty,
+      Topology.IsInducing.subtypeVal.isPreconnected_image.mp hconn.isPreconnected⟩
   let componentEquiv : ConnectedComponents L ≃ P :=
     connectedComponentsEquivOfPairwiseDisjointOpenConnectedCover
       U hUopen hUdisj hUcover hUconn
@@ -1207,46 +1201,48 @@ private theorem exists_high_regular_level_components_equiv_maxima
     exact Set.mem_iUnion.mpr ⟨p, hxp⟩
   have hUconn : ∀ p : P, IsConnected (U p) := by
     intro p
-    apply isConnected_of_image_subtype_val
-    have himage : Subtype.val '' U p =
-        (e p).source ∩ (e p) ⁻¹' Metric.sphere (0 : Plane) r := by
-      ext x
-      constructor
-      · rintro ⟨y, hy, rfl⟩
-        have hlevel : f (y : M) = b := by
-          simpa only [L, Set.mem_preimage, Set.mem_singleton_iff] using y.property
-        have hnormsq : ‖e p y‖ ^ 2 = q b := by
-          calc
-            ‖e p y‖ ^ 2 = normGradSqFun (I := I) g f y := hnorm p y hy
-            _ = q (f y) := (hqgrad y).symm
-            _ = q b := by rw [hlevel]
-        have hnormeq : ‖e p y‖ = r := by
-          nlinarith [norm_nonneg (e p y), hr0]
-        exact ⟨hy, by
-          change dist (e p y) 0 = r
-          simpa only [dist_zero_right] using hnormeq⟩
-      · rintro ⟨hxsource, hxsphere⟩
-        have hnormeq : ‖e p x‖ = r := by
-          change dist (e p x) 0 = r at hxsphere
-          simpa only [dist_zero_right] using hxsphere
-        have hqeq : q (f x) = q b := by
-          calc
-            q (f x) = normGradSqFun (I := I) g f x := hqgrad x
-            _ = ‖e p x‖ ^ 2 := (hnorm p x hxsource).symm
-            _ = r ^ 2 := by rw [hnormeq]
-            _ = q b := hrsq
-        have hfx : f x = b := by
-          apply (hanti p).injOn
-          · exact le_of_lt (hTf p x hxsource)
-          · exact le_of_lt (hbGood.2.1 p)
-          · exact hqeq
-        let y : L := ⟨x, by
-          change f x ∈ ({b} : Set Real)
-          simpa only [Set.mem_singleton_iff] using hfx⟩
-        exact ⟨y, hxsource, rfl⟩
-    rw [himage]
-    exact isConnected_source_inter_preimage_sphere
-      (e p) hr0 (hrR p) (hball p)
+    have hconn : IsConnected (Subtype.val '' U p) := by
+      have himage : Subtype.val '' U p =
+          (e p).source ∩ (e p) ⁻¹' Metric.sphere (0 : Plane) r := by
+        ext x
+        constructor
+        · rintro ⟨y, hy, rfl⟩
+          have hlevel : f (y : M) = b := by
+            simpa only [L, Set.mem_preimage, Set.mem_singleton_iff] using y.property
+          have hnormsq : ‖e p y‖ ^ 2 = q b := by
+            calc
+              ‖e p y‖ ^ 2 = normGradSqFun (I := I) g f y := hnorm p y hy
+              _ = q (f y) := (hqgrad y).symm
+              _ = q b := by rw [hlevel]
+          have hnormeq : ‖e p y‖ = r := by
+            nlinarith [norm_nonneg (e p y), hr0]
+          exact ⟨hy, by
+            change dist (e p y) 0 = r
+            simpa only [dist_zero_right] using hnormeq⟩
+        · rintro ⟨hxsource, hxsphere⟩
+          have hnormeq : ‖e p x‖ = r := by
+            change dist (e p x) 0 = r at hxsphere
+            simpa only [dist_zero_right] using hxsphere
+          have hqeq : q (f x) = q b := by
+            calc
+              q (f x) = normGradSqFun (I := I) g f x := hqgrad x
+              _ = ‖e p x‖ ^ 2 := (hnorm p x hxsource).symm
+              _ = r ^ 2 := by rw [hnormeq]
+              _ = q b := hrsq
+          have hfx : f x = b := by
+            apply (hanti p).injOn
+            · exact le_of_lt (hTf p x hxsource)
+            · exact le_of_lt (hbGood.2.1 p)
+            · exact hqeq
+          let y : L := ⟨x, by
+            change f x ∈ ({b} : Set Real)
+            simpa only [Set.mem_singleton_iff] using hfx⟩
+          exact ⟨y, hxsource, rfl⟩
+      rw [himage]
+      exact isConnected_source_inter_preimage_sphere
+        (e p) hr0 (hrR p) (hball p)
+    exact ⟨Set.image_nonempty.mp hconn.nonempty,
+      Topology.IsInducing.subtypeVal.isPreconnected_image.mp hconn.isPreconnected⟩
   let componentEquiv : ConnectedComponents L ≃ P :=
     connectedComponentsEquivOfPairwiseDisjointOpenConnectedCover
       U hUopen hUdisj hUcover hUconn
