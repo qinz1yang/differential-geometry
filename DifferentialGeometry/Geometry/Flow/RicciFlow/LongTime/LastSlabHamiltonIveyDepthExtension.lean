@@ -52,15 +52,6 @@ theorem sideCond_no {Cext Ctime' : ℝ≥0} {Cg Q T : ℝ} (hQ : 2 ≤ Q) (hT : 
       4 * ((Cext : ℝ) * Q * T) + 2 * ((Ctime' : ℝ) * max Cg 1 * Q * T) := by ring
   linarith
 
-private theorem depthStep_mono {Cext Ctime' : ℝ≥0} {Cg M : ℝ} (hM : 0 ≤ M) :
-    1 / (32 * (((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) + 1) * (M + 1)) ≤
-      1 / (32 * ((Cext : ℝ) + 1) * (M + 1)) := by
-  have hle : (Cext : ℝ) ≤ ((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) :=
-    NNReal.coe_le_coe.2 le_self_add
-  have hM1 : 0 < M + 1 := by linarith
-  apply one_div_le_one_div_of_le (mul_pos (by positivity) hM1)
-  exact mul_le_mul_of_nonneg_right (by linarith) hM1.le
-
 theorem hextend_lower (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     {Cext Ctime' : ℝ≥0} {Cg : ℝ}
@@ -103,7 +94,12 @@ theorem hextend_lower (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : �
   have hpos : 0 < 32 * (((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) + 1) * (M + 1) :=
     mul_pos (by positivity) (by linarith)
   exact (hextend σ hσ Tstar M hT hM hext hanc).mono_depth hR
-    (add_pos hT (one_div_pos.2 hpos)) (add_le_add le_rfl (depthStep_mono hM))
+    (add_pos hT (one_div_pos.2 hpos)) (add_le_add le_rfl (by
+    have hle : (Cext : ℝ) ≤ ((Cext + Ctime' * Real.toNNReal (max Cg 1) : ℝ≥0) : ℝ) :=
+      NNReal.coe_le_coe.2 le_self_add
+    have hM1 : 0 < M + 1 := by linarith
+    apply one_div_le_one_div_of_le (mul_pos (by positivity) hM1)
+    exact mul_le_mul_of_nonneg_right (by linarith) hM1.le))
 
 theorem exists_strict_mono_forall_depth_extendable
     {Ctime : ℝ≥0} {phi : ℝ → ℝ}
