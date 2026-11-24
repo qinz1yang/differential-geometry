@@ -22,10 +22,6 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "P" => Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ) → ℝ
 
-private theorem finrank_euclidean_three_sub_one_aux :
-    Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) - Module.finrank ℝ ℝ = 2 := by
-  rw [finrank_euclideanSpace_fin, Module.finrank_self]
-
 section Kernel
 
 variable {N W : Type*} [MetricSpace N] [ChartedSpace E3 N] [IsManifold 𝓘(ℝ, E3) ∞ N]
@@ -71,7 +67,7 @@ theorem surfaceFactor_of_exactSplitting [ConnectedSpace N] [CompactSpace W]
   have hdiam : ∀ z z' : {x : N // (e x).fst = 0}, dist z z' ≤ D := by
     intro z z'
     exact (φ.symm.dist_eq z z') ▸ hD (φ.symm z) (φ.symm z')
-  exact ⟨finrank_euclidean_three_sub_one_aux, φ.toHomeomorph.compactSpace,
+  exact ⟨(by rw [finrank_euclideanSpace_fin, Module.finrank_self]), φ.toHomeomorph.compactSpace,
     hreg.2.2.2.2.2.2.2.2.1 inferInstance, hdiam, inferInstance, hreg.2.1,
     hreg.2.2.2.2.2.2.1, hreg.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 hsec,
     hreg.2.2.2.2.2.2.2.2.2.2.1, hreg.2.2.2.2.2.2.2.2.2.2.2.1,
@@ -122,7 +118,7 @@ theorem surfaceFactor_of_exactSplitting_noncompact [connectedN : ConnectedSpace 
   let factorCharts := splittingFactorChartedSpace G hr hnorm e
   let factorManifold := splittingFactor_isManifold_one G hr hnorm e
   have hs := exactSplitting_regularity G hr hnorm e
-  exact ⟨finrank_euclidean_three_sub_one_aux, hs.2.2.2.2.2.2.2.2.1 connectedN,
+  exact ⟨(by rw [finrank_euclideanSpace_fin, Module.finrank_self]), hs.2.2.2.2.2.2.2.2.1 connectedN,
     inferInstance, hs.2.1, hs.2.2.2.2.2.2.1, hs.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 hsec,
     hs.2.2.2.2.2.2.2.2.2.2.1, hs.2.2.2.2.2.2.2.2.2.2.2.1,
     hs.2.2.2.2.2.2.2.2.2.2.2.2.2.1⟩
