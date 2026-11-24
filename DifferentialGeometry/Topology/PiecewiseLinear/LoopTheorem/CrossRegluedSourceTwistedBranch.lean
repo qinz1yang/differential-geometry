@@ -31,7 +31,6 @@ theorem twistedStripCell_exists_branch_equiv
     ∃ e : Unit ≃ T.Branch,
       T.branchCarrier (e ()) = doublePointSet (⇑twistedStripCell) twistedStripCell.domain ∧
         T.IsBoundaryBranch (e ()) := by
-  classical
   let _ : Finite T.Branch := T.finite_branch
   let f : Unit → Set halfTurnQuotient := fun _ =>
     doublePointSet (⇑twistedStripCell) twistedStripCell.domain
