@@ -13,13 +13,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-private theorem fderiv_apply_eq_mul_deriv (f : ℝ → ℝ) (x h : ℝ) :
-    (fderiv ℝ f x) h = h * deriv f x := by
-  have hsmul := (fderiv ℝ f x).map_smul h (1 : ℝ)
-  simp only [smul_eq_mul, mul_one] at hsmul
-  rw [hsmul]
-  rfl
-
 theorem abs_sub_sub_mul_deriv_le {f : ℝ → ℝ} {c x ℓ : ℝ} (hℓ : 0 ≤ ℓ)
     (hf : ∀ t ∈ Icc x (x + ℓ), ContDiffAt ℝ 2 f t)
     (hM : ∀ t ∈ Icc x (x + ℓ), ‖iteratedFDeriv ℝ 2 f t‖ ≤ c) :
@@ -30,7 +23,7 @@ theorem abs_sub_sub_mul_deriv_le {f : ℝ → ℝ} {c x ℓ : ℝ} (hℓ : 0 ≤
     constructor <;> nlinarith [ht.1, ht.2]
   have h := norm_sub_sub_fderiv_le_of_iteratedFDeriv_two_le (f := f) (q := x) (y := x + ℓ)
     (fun t ht => hf _ (hseg t ht)) (fun t ht => hM _ (hseg t ht))
-  simpa only [add_sub_cancel_left, Real.norm_eq_abs, fderiv_apply_eq_mul_deriv, sq_abs] using h
+  simpa only [add_sub_cancel_left, Real.norm_eq_abs, fderiv_eq_smul_deriv, smul_eq_mul, sq_abs] using h
 
 theorem abs_deriv_sub_chord_le {f : ℝ → ℝ} {c x ℓ : ℝ} (hℓ : 0 < ℓ)
     (hf : ∀ t ∈ Icc x (x + ℓ), ContDiffAt ℝ 2 f t)
@@ -49,7 +42,7 @@ theorem sq_deriv_le_of_oscillation {f : ℝ → ℝ} {c ε : ℝ} (hc : 0 < c) (
   set b := deriv f x with hb
   have h := norm_sub_sub_fderiv_le_of_iteratedFDeriv_two_le (f := f) (q := x) (y := x + b / c)
     (fun t _ => hf.contDiffAt) (fun t _ => hM _)
-  simp only [add_sub_cancel_left, Real.norm_eq_abs, fderiv_apply_eq_mul_deriv, sq_abs] at h
+  simp only [add_sub_cancel_left, Real.norm_eq_abs, fderiv_eq_smul_deriv, smul_eq_mul, sq_abs] at h
   rw [← hb] at h
   have hlow := (abs_le.mp h).1
   have hup := hosc x (x + b / c)
