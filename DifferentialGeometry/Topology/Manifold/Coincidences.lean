@@ -22,17 +22,6 @@ namespace DifferentialGeometry.Topology
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem eventually_eq_of_hasFDerivWithinAt_injective
-    {f : E → F} {K : Set E} {x : E} {L : E →L[ℝ] F}
-    (hf : HasFDerivWithinAt f L K x) (hL : Function.Injective L) :
-    ∀ᶠ y in 𝓝[K] x, f y = f x → y = x := by
-  obtain ⟨C, _, hC⟩ := L.toLinearMap.injective_iff_antilipschitz.mp hL
-  have hne : ∀ᶠ y in 𝓝 x, y ∈ K \ {x} → f y ≠ f x :=
-    eventually_nhdsWithin_iff.mp (hf.eventually_ne (c := f x) ⟨C, hC⟩)
-  filter_upwards [hne.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with y hy hyK heq
-  by_contra hyx
-  exact hy ⟨hyK, hyx⟩ heq
-
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q]
   {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ F H'}
@@ -52,7 +41,19 @@ private theorem eventually_eq_of_hasMFDerivWithinAt_sub_injective
   have hg' : HasFDerivWithinAt (fun z => c (g (d.symm z))) R
       (d.symm ⁻¹' K ∩ range I) (d x) := by
     simpa only [writtenInExtChartAt, Function.comp_def, c, d, hfg] using! hg.2
-  have h := eventually_eq_of_hasFDerivWithinAt_injective (hf'.sub hg') hLR
+  have h : ∀ᶠ y in 𝓝[d.symm ⁻¹' K ∩ range I] (d x),
+      ((fun z => c (f (d.symm z))) - (fun z => c (g (d.symm z)))) y =
+        ((fun z => c (f (d.symm z))) - (fun z => c (g (d.symm z)))) (d x) → y = d x := by
+    obtain ⟨C, _, hC⟩ := (L - R).toLinearMap.injective_iff_antilipschitz.mp hLR
+    have hne : ∀ᶠ y in 𝓝 (d x),
+        y ∈ (d.symm ⁻¹' K ∩ range I) \ {d x} →
+        ((fun z => c (f (d.symm z))) - (fun z => c (g (d.symm z)))) y ≠
+          ((fun z => c (f (d.symm z))) - (fun z => c (g (d.symm z)))) (d x) :=
+      eventually_nhdsWithin_iff.mp ((hf'.sub hg').eventually_ne
+        (c := ((fun z => c (f (d.symm z))) - (fun z => c (g (d.symm z)))) (d x)) ⟨C, hC⟩)
+    filter_upwards [hne.filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with y hy hyK heq
+    by_contra hyx
+    exact hy ⟨hyK, hyx⟩ heq
   have ht : Tendsto d (𝓝[K] x) (𝓝[d.symm ⁻¹' K ∩ range I] d x) := by
     change map (extChartAt I x) (𝓝[K] x) ≤ _
     rw [map_extChartAt_nhdsWithin]
