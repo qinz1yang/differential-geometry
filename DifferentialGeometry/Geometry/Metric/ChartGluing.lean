@@ -129,13 +129,6 @@ private theorem metricOnImage_inner_of_eq
   cases hxy
   exact metricOnImage_inner g f hf hinj x v w
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ Q] [T2Space Q] in
-private theorem cast_bilinear_eq {x y : Q} (hxy : x = y)
-    (b : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) :
-    (hxy ▸ b : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) = b := by
-  cases hxy
-  rfl
-
 end DifferentialGeometry.Geometry.Metric
 
 namespace DifferentialGeometry.Geometry.Metric
@@ -171,8 +164,14 @@ theorem exists_unique_metric_of_localDiffeomorph_cover
       metricOnImage_inner_of_eq (g i) (f i) (hf i) (hinj i) xi y hxi v w
     have hj : (gU j).inner ⟨y, ⟨xj, hxj⟩⟩ v w = localPushInner (g j) (f j) (hf j) xj v w :=
       metricOnImage_inner_of_eq (g j) (f j) (hf j) (hinj j) xj y hxj v w
+    have hcast : ∀ {x y : Q} (hxy : x = y)
+        (b : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ),
+        (hxy ▸ b : TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ) = b := by
+      intro x y hxy b
+      cases hxy
+      rfl
     have hh : localPushInner (g i) (f i) (hf i) xi = localPushInner (g j) (f j) (hf j) xj := by
-      exact (cast_bilinear_eq (hxi.trans hxj.symm) _).symm.trans
+      exact (hcast (hxi.trans hxj.symm) _).symm.trans
         (hcompat i j xi xj (hxi.trans hxj.symm))
     exact hi.trans ((congrArg (fun b => b v w) hh).trans hj.symm)
   obtain ⟨G, hG, _⟩ := exists_unique_metric_of_open_cover U gU hcoverU heq
