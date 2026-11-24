@@ -23,13 +23,6 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] [T2Space N]
   {D : RealTimeInterval}
 
-theorem lRegularizedAccel_localPullback
-    (S : SolutionOn (I := J) (M := N) D) (f : M → N) (hf : IsLocalDiffeomorph I J ∞ f)
-    (T s : ℝ) (x : M) (A : TangentSpace I x) :
-    mfderiv I J f x (lRegularizedAccel (S.localPullback f hf) T s x A) =
-      lRegularizedAccel S T s (f x) (mfderiv I J f x A) := by
-  exact mfderiv_lRegularizedAccel_of_localPullMetric (S.localPullback f hf) S hf rfl x A
-
 theorem lRegularizedCurve_eqOn_comp_of_localPullMetric
     {D' : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (Q : SolutionOn (I := J) (M := N) D') (hQ : IsSolutionOn Q)
