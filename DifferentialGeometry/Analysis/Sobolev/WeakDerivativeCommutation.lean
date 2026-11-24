@@ -23,19 +23,6 @@ namespace DifferentialGeometry.Analysis.Sobolev
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] {μ : Measure E} {Ω : Set E}
 
-omit [MeasurableSpace E] in
-private theorem fderiv_fderiv_apply_comm
-    {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (x v w : E) :
-    fderiv ℝ (fun y => fderiv ℝ φ y v) x w =
-      fderiv ℝ (fun y => fderiv ℝ φ y w) x v := by
-  have hc : ContDiff ℝ 1 (fderiv ℝ φ) := hφ.fderiv_right (by norm_cast)
-  have hd : DifferentiableAt ℝ (fderiv ℝ φ) x := (hc.differentiable (by norm_num)) x
-  rw [fderiv_clm_apply hd (differentiableAt_const _),
-    fderiv_clm_apply hd (differentiableAt_const _)]
-  rw [fderiv_fun_const, fderiv_fun_const]
-  simp only [add_apply, ContinuousLinearMap.comp_apply, Pi.zero_apply, zero_apply, map_zero, zero_add]
-  exact hφ.contDiffAt.isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (show (2 : ℕ∞ω) ≤ (⊤ : ℕ∞) from by norm_cast)) w v
-
 theorem integral_weak_deriv_fderiv_comm
     {U V R : E → ℝ} (v w : E)
     (hv : ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
@@ -45,6 +32,16 @@ theorem integral_weak_deriv_fderiv_comm
     {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ)
     (hφs : tsupport φ ⊆ Ω) :
     (∫ x, V x * fderiv ℝ φ x w ∂μ) = ∫ x, R x * fderiv ℝ φ x v ∂μ := by
+  have hcomm (x v w : E) :
+      fderiv ℝ (fun y => fderiv ℝ φ y v) x w =
+        fderiv ℝ (fun y => fderiv ℝ φ y w) x v := by
+    have hc : ContDiff ℝ 1 (fderiv ℝ φ) := hφ.fderiv_right (by norm_cast)
+    have hd : DifferentiableAt ℝ (fderiv ℝ φ) x := (hc.differentiable (by norm_num)) x
+    rw [fderiv_clm_apply hd (differentiableAt_const _),
+      fderiv_clm_apply hd (differentiableAt_const _)]
+    rw [fderiv_fun_const, fderiv_fun_const]
+    simp only [add_apply, ContinuousLinearMap.comp_apply, Pi.zero_apply, zero_apply, map_zero, zero_add]
+    exact hφ.contDiffAt.isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (show (2 : ℕ∞ω) ≤ (⊤ : ℕ∞) from by norm_cast)) w v
   have hd (z : E) : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ φ x z) :=
     (hφ.contDiff_fderiv_apply (by simp)).comp (contDiff_id.prodMk contDiff_const)
   have h₁ := hv (fun x => fderiv ℝ φ x w) (hd w) (hφc.fderiv_apply ℝ w)
@@ -55,7 +52,7 @@ theorem integral_weak_deriv_fderiv_comm
   rw [← h₁, ← h₂]
   apply integral_congr_ae
   filter_upwards [] with x
-  rw [fderiv_fderiv_apply_comm hφ x w v]
+  rw [hcomm x w v]
 
 theorem integral_weak_deriv_divergence
     {ι : Type*} (s : Finset ι)
@@ -73,6 +70,16 @@ theorem integral_weak_deriv_divergence
     (hφs : tsupport φ ⊆ Ω) :
     (∫ x, W x * fderiv ℝ φ x w ∂μ) =
       (∑ i ∈ s, ∫ x, H i x * fderiv ℝ φ x (e i) ∂μ) - ∫ x, DR x * φ x ∂μ := by
+  have hcomm (x v w : E) :
+      fderiv ℝ (fun y => fderiv ℝ φ y v) x w =
+        fderiv ℝ (fun y => fderiv ℝ φ y w) x v := by
+    have hc : ContDiff ℝ 1 (fderiv ℝ φ) := hφ.fderiv_right (by norm_cast)
+    have hd : DifferentiableAt ℝ (fderiv ℝ φ) x := (hc.differentiable (by norm_num)) x
+    rw [fderiv_clm_apply hd (differentiableAt_const _),
+      fderiv_clm_apply hd (differentiableAt_const _)]
+    rw [fderiv_fun_const, fderiv_fun_const]
+    simp only [add_apply, ContinuousLinearMap.comp_apply, Pi.zero_apply, zero_apply, map_zero, zero_add]
+    exact hφ.contDiffAt.isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (show (2 : ℕ∞ω) ≤ (⊤ : ℕ∞) from by norm_cast)) w v
   have hd (z : E) : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ φ x z) :=
     (hφ.contDiff_fderiv_apply (by simp)).comp (contDiff_id.prodMk contDiff_const)
   have hc (z : E) : HasCompactSupport (fun x => fderiv ℝ φ x z) := hφc.fderiv_apply ℝ z
@@ -85,7 +92,7 @@ theorem integral_weak_deriv_divergence
       ∫ x, U x * fderiv ℝ (fun y => fderiv ℝ φ y v) x w ∂μ := by
     apply integral_congr_ae
     filter_upwards [] with x
-    rw [fderiv_fderiv_apply_comm hφ x w v]
+    rw [hcomm x w v]
   have hflux (i : ι) (hi : i ∈ s) :
       (∫ x, V i x * fderiv ℝ (fun y => fderiv ℝ φ y v) x (e i) ∂μ) =
         -∫ x, H i x * fderiv ℝ φ x (e i) ∂μ := by
@@ -93,7 +100,7 @@ theorem integral_weak_deriv_divergence
     convert hiw using 1
     apply integral_congr_ae
     filter_upwards [] with x
-    rw [fderiv_fderiv_apply_comm hφ x v (e i)]
+    rw [hcomm x v (e i)]
   have hsum : (∑ i ∈ s, ∫ x, V i x * fderiv ℝ (fun y => fderiv ℝ φ y v) x (e i) ∂μ) =
       -(∑ i ∈ s, ∫ x, H i x * fderiv ℝ φ x (e i) ∂μ) := by
     rw [← Finset.sum_neg_distrib]
@@ -197,6 +204,16 @@ theorem integral_weak_deriv_weighted_divergence
         fderiv ℝ φ x (e i) ∂μ) + (∫ x, L x * fderiv ℝ φ x v ∂μ) +
         ∫ x, (fderiv ℝ ρ x v * R x +
           fderiv ℝ (fun y => fderiv ℝ ρ y v) x w * U x) * φ x ∂μ := by
+  have hcomm (x v w : E) :
+      fderiv ℝ (fun y => fderiv ℝ φ y v) x w =
+        fderiv ℝ (fun y => fderiv ℝ φ y w) x v := by
+    have hc : ContDiff ℝ 1 (fderiv ℝ φ) := hφ.fderiv_right (by norm_cast)
+    have hd : DifferentiableAt ℝ (fderiv ℝ φ) x := (hc.differentiable (by norm_num)) x
+    rw [fderiv_clm_apply hd (differentiableAt_const _),
+      fderiv_clm_apply hd (differentiableAt_const _)]
+    rw [fderiv_fun_const, fderiv_fun_const]
+    simp only [add_apply, ContinuousLinearMap.comp_apply, Pi.zero_apply, zero_apply, map_zero, zero_add]
+    exact hφ.contDiffAt.isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (show (2 : ℕ∞ω) ≤ (⊤ : ℕ∞) from by norm_cast)) w v
   have hd (z : E) : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ φ x z) :=
     (hφ.contDiff_fderiv_apply (by simp)).comp (contDiff_id.prodMk contDiff_const)
   have hdc (z : E) : HasCompactSupport (fun x => fderiv ℝ φ x z) :=
@@ -215,7 +232,7 @@ theorem integral_weak_deriv_weighted_divergence
       ∫ x, ρ x * U x * fderiv ℝ (fun y => fderiv ℝ φ y v) x w ∂μ := by
     apply integral_congr_ae
     filter_upwards [] with x
-    rw [fderiv_fderiv_apply_comm hφ x w v]
+    rw [hcomm x w v]
   rw [hTcomm] at hT
   simp_rw [add_mul] at hT
   rw [integral_add hI hJ, hS] at hT
@@ -228,7 +245,7 @@ theorem integral_weak_deriv_weighted_divergence
     convert h using 1
     apply integral_congr_ae
     filter_upwards [] with x
-    rw [fderiv_fderiv_apply_comm hφ x v (e i)]
+    rw [hcomm x v (e i)]
   have hsum :
       (∑ i ∈ s, ∫ x, A i x * V i x * fderiv ℝ (fun y => fderiv ℝ φ y v) x (e i) ∂μ) =
         -(∑ i ∈ s, ∫ x, (A i x * H i x + fderiv ℝ (A i) x v * V i x) *
