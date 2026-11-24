@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.ContinuousInverse
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
-public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderDerivative
+public import DifferentialGeometry.Analysis.ODE.Flow.Defs
 
 @[expose] public section
 
