@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Coordinates.Calculus.FixedBaseDeriva
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open scoped Manifold ContDiff
 
@@ -92,7 +92,7 @@ theorem exists_const_mul_exp_of_mfderiv_eq_smul [ConnectedSpace M]
   refine ⟨c, fun x => ?_⟩
   have hcx := congrFun hc x
   change R x * Real.exp (-(f x)) = c at hcx
-  have hexp : Real.exp (f x) ≠ 0 := ne_of_gt (Real.exp_pos _)
+  have : Real.exp (f x) ≠ 0 := ne_of_gt (Real.exp_pos _)
   calc
     R x = (R x * Real.exp (-(f x))) * Real.exp (f x) := by
       rw [Real.exp_neg]

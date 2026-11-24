@@ -7,7 +7,7 @@ public import Mathlib.Topology.Semicontinuity.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology
@@ -50,7 +50,7 @@ private theorem exists_smooth_upper_test_near_differentiable_point_inner
     by_contra hnot
     have hnorm : ‖y - x‖ = δ := le_antisymm hyδ (by
       simpa only [Metric.mem_ball, dist_eq_norm, not_lt] using hnot)
-    have hrem : u y - u x - D (y - x) ≤ ε * δ :=
+    have : u y - u x - D (y - x) ≤ ε * δ :=
       (le_abs_self _).trans (by simpa only [Real.norm_eq_abs, hnorm] using (hδsub hy).2.2)
     have hquad : c * δ ^ 2 = 2 * ε * δ := by dsimp [c]; field_simp
     have heq : u y - φ y = (u y - u x - D (y - x)) - c * δ ^ 2 := by
@@ -105,7 +105,7 @@ theorem exists_contDiff_isLocalMax_fderiv_near
     exists_smooth_upper_test_near_differentiable_point_inner hΩ' hv
       (by simpa only [mem_preimage, e.symm_apply_apply] using hx)
       hdv.differentiableAt (div_pos hr hA)
-  have hy' : ‖y - e x‖ < r / A := by simpa only [Metric.mem_ball, dist_eq_norm] using hy.1
+  have : ‖y - e x‖ < r / A := by simpa only [Metric.mem_ball, dist_eq_norm] using hy.1
   have hdist : e.symm y ∈ Metric.ball x r := by
     rw [Metric.mem_ball, dist_eq_norm]
     calc

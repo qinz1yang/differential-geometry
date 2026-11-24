@@ -24,9 +24,9 @@ theorem exists_contDiff_strictMono_interpolating_finset {m : ℕ} {t s : Fin m �
     intro a b A B hab hAB
     set e : ℝ := (B - b) - (A - a) with he
     set M : ℝ := max 0 (-e) with hM
-    have hM0 : 0 ≤ M := le_max_left _ _
-    have hMe : -e ≤ M := le_max_right _ _
-    have hMlt : M < b - a := max_lt (by linarith) (by rw [he]; linarith)
+    have : 0 ≤ M := le_max_left _ _
+    have : -e ≤ M := le_max_right _ _
+    have : M < b - a := max_lt (by linarith) (by rw [he]; linarith)
     set δ : ℝ := (b - a - M) / 4 with hδ
     have hδpos : 0 < δ := by rw [hδ]; linarith
     set φ : ℝ → ℝ := fun u =>
@@ -57,7 +57,7 @@ theorem exists_contDiff_strictMono_interpolating_finset {m : ℕ} {t s : Fin m �
     have hII : ∀ x y, IntervalIntegrable φ MeasureTheory.volume x y := fun x y =>
       hφcont.intervalIntegrable x y
     set I : ℝ := ∫ u in a..b, φ u with hI
-    have hIge : b - a - 2 * δ ≤ I := by
+    have : b - a - 2 * δ ≤ I := by
       have h1 := intervalIntegral.integral_add_adjacent_intervals (hII a (a + δ)) (hII (a + δ) b)
       have h2 := intervalIntegral.integral_add_adjacent_intervals (hII (a + δ) (b - δ))
         (hII (b - δ) b)
@@ -72,9 +72,9 @@ theorem exists_contDiff_strictMono_interpolating_finset {m : ℕ} {t s : Fin m �
           rw [uIcc_of_le (by linarith)] at hu
           exact hφmid u hu.1 hu.2
       linarith
-    have hIM : M < I := by linarith
+    have : M < I := by linarith
     have hIpos : 0 < I := by linarith
-    have hc : -1 < e / I := by rw [lt_div_iff₀ hIpos]; linarith
+    have : -1 < e / I := by rw [lt_div_iff₀ hIpos]; linarith
     have hF : ContDiff ℝ ∞ (fun x => ∫ u in a..x, φ u) := by
       refine contDiff_infty_iff_deriv.2 ⟨fun x =>
         (hφcont.integral_hasStrictDerivAt a x).hasDerivAt.differentiableAt, ?_⟩
@@ -174,8 +174,8 @@ theorem exists_contDiff_strictMono_interpolating_finset {m : ℕ} {t s : Fin m �
         simp only
         rw [hGr x (by linarith), hρ'b x hx]; ring
       · intro i
-        have hm1 := min_le_left σ₁ σ'
-        have hm2 := min_le_right σ₁ σ'
+        have := min_le_left σ₁ σ'
+        have := min_le_right σ₁ σ'
         refine Fin.cases ?_ (fun j => ?_) i
         · intro x hx
           simp only

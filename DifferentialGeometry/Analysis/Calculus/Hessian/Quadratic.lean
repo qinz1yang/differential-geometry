@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter Set
 open scoped Topology ContDiff RealInnerProductSpace
@@ -350,7 +350,7 @@ theorem exists_quadratic_of_hessian_eq_smul_inner
       have hlin : fderiv ℝ
           (fun y : E => A x0 • innerSL ℝ y + innerSL ℝ b) x =
           A x0 • innerSL ℝ := by
-        have hbase : HasFDerivAt (fun y : E => innerSL ℝ y)
+        have : HasFDerivAt (fun y : E => innerSL ℝ y)
             (innerSL ℝ) x := (innerSL ℝ).hasFDerivAt
         have hsmul : HasFDerivAt
             (fun y : E => (A x0 • innerSL ℝ) y) (A x0 • innerSL ℝ) x :=

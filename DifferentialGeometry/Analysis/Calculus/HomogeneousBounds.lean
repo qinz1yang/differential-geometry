@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 
@@ -81,7 +81,7 @@ theorem exists_linear_bound_of_ball_bound
         exact h
       rw [hsm]
       have hb' := hb x v w
-      have hc : 0 ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) :=
+      have : 0 ≤ Real.sqrt (g.inner x v v) * Real.sqrt (g.inner x w w) :=
         mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
       calc
         |(n / P) * B T₀ x v w| = (n / P) * |B T₀ x v w| := by

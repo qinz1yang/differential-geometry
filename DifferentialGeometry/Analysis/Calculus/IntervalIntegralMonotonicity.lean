@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Filter MeasureTheory
 open scoped Topology
 
@@ -23,7 +23,7 @@ theorem strictAntiOn_exp_neg_intervalIntegral {f : ℝ → ℝ} {a : ℝ}
       hf.mono (fun z hz => le_trans hx hz.1)
     have hint_xy : IntervalIntegrable f volume x y :=
       hcont_xy.intervalIntegrable_of_Icc (le_of_lt hxy)
-    have hpos_int : 0 < ∫ t in x..y, f t :=
+    have : 0 < ∫ t in x..y, f t :=
       intervalIntegral.intervalIntegral_pos_of_pos_on hint_xy
         (fun z hz => hpos z (le_trans hx (le_of_lt hz.1))) hxy
     have hcont_ax : ContinuousOn f (Icc a x) := hf.mono Icc_subset_Ici_self
@@ -36,7 +36,7 @@ theorem strictAntiOn_exp_neg_intervalIntegral {f : ℝ → ℝ} {a : ℝ}
     refine Real.exp_lt_exp.mpr ?_
     linarith
   · intro x hx
-    have hnonneg : 0 ≤ ∫ t in a..x, f t := by
+    have : 0 ≤ ∫ t in a..x, f t := by
       refine intervalIntegral.integral_nonneg hx ?_
       intro t ht
       exact le_of_lt (hpos t ht.1)

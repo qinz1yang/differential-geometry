@@ -8,7 +8,7 @@ public import Mathlib.Topology.Algebra.Support
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology Manifold
@@ -58,8 +58,8 @@ theorem adjustedScale_slow_mfd (n : ∀ x : M, TangentSpace I x → ℝ) {ρ z �
         _ ≤ K₁ * Λ * ρ x := by rw [one_mul]; exact hzv
     · rw [(mvfderiv_blend_apply (hρ x) hzd hχd v).2]
       have hn1 : 0 ≤ Λ * n x v := (abs_nonneg _).trans (hρ' x v)
-      have hn2 : 0 ≤ K₂ * Λ * n x v := (abs_nonneg _).trans (hz' v)
-      have hn3 : 0 ≤ K₃ / ρ x * n x v := (abs_nonneg _).trans (hχ' v)
+      have : 0 ≤ K₂ * Λ * n x v := (abs_nonneg _).trans (hz' v)
+      have : 0 ≤ K₃ / ρ x * n x v := (abs_nonneg _).trans (hχ' v)
       have hterm3 : |z x - ρ x| * |mvfderiv I χ x v| ≤ K₁ * K₃ * Λ * n x v := by
         calc |z x - ρ x| * |mvfderiv I χ x v| ≤ (K₁ * Λ * ρ x) * (K₃ / ρ x * n x v) :=
               mul_le_mul hzv (hχ' v) (abs_nonneg _) ((abs_nonneg _).trans hzv)
@@ -82,7 +82,7 @@ theorem adjustedScale_slow_mfd (n : ∀ x : M, TangentSpace I x → ℝ) {ρ z �
       filter_upwards [hev] with y hy
       rw [hy]
       ring
-    have hρx := hρpos x
+    have := hρpos x
     refine ⟨(hρ x).congr_of_eventuallyEq hseq, ?_, fun v => ?_⟩
     · rw [hχx]
       simp only [sub_zero, one_mul, zero_mul, add_zero, sub_self, abs_zero]
@@ -92,7 +92,7 @@ theorem adjustedScale_slow_mfd (n : ∀ x : M, TangentSpace I x → ℝ) {ρ z �
         rw [hseq.mfderiv_eq]
         rfl
       rw [hd]
-      have hn1 : 0 ≤ Λ * n x v := (abs_nonneg _).trans (hρ' x v)
+      have : 0 ≤ Λ * n x v := (abs_nonneg _).trans (hρ' x v)
       calc |mvfderiv I ρ x v| ≤ Λ * n x v := hρ' x v
         _ ≤ (1 + K₂ + K₁ * K₃) * Λ * n x v := by nlinarith
 

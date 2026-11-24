@@ -34,8 +34,8 @@ theorem contDiff_cutoff (r b : ℝ) : ContDiff ℝ ∞ (cutoff r b) :=
     ((contDiff_id.sub contDiff_const).div_const _))
 
 theorem cutoff_mem_Icc (r b τ : ℝ) : cutoff r b τ ∈ Icc (0 : ℝ) 1 := by
-  have h0 := Real.smoothTransition.nonneg ((τ - r) / ((r + b) / 2 - r))
-  have h1 := Real.smoothTransition.le_one ((τ - r) / ((r + b) / 2 - r))
+  have := Real.smoothTransition.nonneg ((τ - r) / ((r + b) / 2 - r))
+  have := Real.smoothTransition.le_one ((τ - r) / ((r + b) / 2 - r))
   constructor <;> dsimp [cutoff] <;> linarith
 
 theorem cutoff_eq_one {r b τ : ℝ} (hrb : r < b) (hτ : τ ≤ r) :
@@ -47,7 +47,7 @@ theorem cutoff_eq_one {r b τ : ℝ} (hrb : r < b) (hτ : τ ≤ r) :
 theorem cutoff_lt_one {r b τ : ℝ} (hrb : r < b) (hτ : r < τ) :
     cutoff r b τ < 1 := by
   have hd : 0 < (r + b) / 2 - r := by linarith
-  have hp := Real.smoothTransition.pos_of_pos (div_pos (sub_pos.mpr hτ) hd)
+  have := Real.smoothTransition.pos_of_pos (div_pos (sub_pos.mpr hτ) hd)
   dsimp [cutoff]
   linarith
 
@@ -201,8 +201,8 @@ private theorem phaseLift_strictMono (r b τ : ℝ) {φ : ℝ → ℝ}
   by_cases h1 : cutoff r b τ = 1
   · simpa [h1] using hp
   · have hlt : cutoff r b τ < 1 := lt_of_le_of_ne hα.2 h1
-    have hpos := mul_pos (sub_pos.mpr hlt) (sub_pos.mpr hxy)
-    have hnon := mul_nonneg hα.1 (sub_nonneg.mpr hp.le)
+    have := mul_pos (sub_pos.mpr hlt) (sub_pos.mpr hxy)
+    have := mul_nonneg hα.1 (sub_nonneg.mpr hp.le)
     nlinarith
 
 private theorem phaseLift_surjective (r b τ : ℝ) (φ : ℝ ≃ₜ ℝ)
@@ -224,8 +224,8 @@ private theorem phaseLift_surjective (r b τ : ℝ) (φ : ℝ ≃ₜ ℝ)
     have h1 := le_max_left y (φ.symm y)
     have h2 : y ≤ φ (max y (φ.symm y)) := by
       simpa only [φ.apply_symm_apply] using hm.monotone (le_max_right y (φ.symm y))
-    have ha := mul_nonneg (sub_nonneg.mpr hα.2) (sub_nonneg.mpr h1)
-    have hb := mul_nonneg hα.1 (sub_nonneg.mpr h2)
+    have := mul_nonneg (sub_nonneg.mpr hα.2) (sub_nonneg.mpr h1)
+    have := mul_nonneg hα.1 (sub_nonneg.mpr h2)
     dsimp [phaseLift]
     nlinarith
 
@@ -497,8 +497,8 @@ theorem bijective_fderiv_map_of_radius_gt {r b : ℝ} (hr : 0 < r) (hrb : r < b)
   have he : polar (‖z‖, t) = z := by rw [polar_apply, ht, norm_smul_angle]
   rw [← he]
   apply bijective_fderiv_map_polar r b hφ hp (hr.trans hz)
-  have hc := cutoff_lt_one hrb hz
-  have hn := mul_nonneg (cutoff_mem_Icc r b ‖z‖).1 (hm.deriv_nonneg (x := t))
+  have := cutoff_lt_one hrb hz
+  have := mul_nonneg (cutoff_mem_Icc r b ‖z‖).1 (hm.deriv_nonneg (x := t))
   change 0 < 1 - cutoff r b ‖z‖ + cutoff r b ‖z‖ * deriv φ t
   linarith
 

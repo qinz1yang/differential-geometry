@@ -22,7 +22,7 @@ theorem one_le_landauD {C B : ℝ} (hC : 1 ≤ C) : ∀ j, 1 ≤ landauD C B j :
   induction j with
   | zero => simp [landauD]
   | succ j ih =>
-    have h1 : 0 ≤ Real.sqrt (landauD C B j * B) := Real.sqrt_nonneg _
+    have : 0 ≤ Real.sqrt (landauD C B j * B) := Real.sqrt_nonneg _
     simp only [landauD]
     nlinarith
 
@@ -53,7 +53,7 @@ theorem landau_induction_uniform (d : ℕ → ℝ → M → ℝ) (R : Set ℝ) (
     simpa [Real.rpow_one, landauD] using this
   | succ j ih =>
     intro hj ε hε hε1 h0 r hr x hx
-    have hD1 := one_le_landauD (B := B) hC j
+    have := one_le_landauD (B := B) hC j
     set D := landauD C B j with hDdef
     have hD : ∀ r ∈ R, ∀ x ∈ K j, d j r x ≤ D * ε ^ ((1 / 2 : ℝ) ^ j) * r :=
       fun r hr x hx => ih (by omega) ε hε hε1 h0 r hr x hx

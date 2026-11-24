@@ -22,14 +22,14 @@ theorem exists_contDiff_interval_compression {ε β : ℝ} (hε : 0 < ε) (hβ :
       (∀ x, f x ≤ x) ∧ f β < ε ∧
       ∃ K : Set ℝ, IsCompact K ∧ K ⊆ Ioo 0 1 ∧ EqOn f id Kᶜ := by
   let c := min ε β / 2
-  have hc : 0 < c := half_pos (lt_min hε hβ)
+  have : 0 < c := half_pos (lt_min hε hβ)
   have hcε : c < ε := (half_lt_self (lt_min hε hβ)).trans_le (min_le_left _ _)
-  have hcβ : c < β := (half_lt_self (lt_min hε hβ)).trans_le (min_le_right _ _)
+  have : c < β := (half_lt_self (lt_min hε hβ)).trans_le (min_le_right _ _)
   let z := (c + β) / 2
   let rin := (β - c) / 2
   let rout := (rin + min z (1 - z)) / 2
   have hri : 0 < rin := by dsimp [rin]; linarith
-  have hmargin : rin < min z (1 - z) := by rw [lt_min_iff]; dsimp [rin, z]; constructor <;> linarith
+  have : rin < min z (1 - z) := by rw [lt_min_iff]; dsimp [rin, z]; constructor <;> linarith
   have hrir : rin < rout := by dsimp [rout]; linarith
   have hrout : rout < min z (1 - z) := by dsimp [rout]; linarith
   let b : ContDiffBump z := ⟨rin, rout, hri, hrir⟩
@@ -48,7 +48,7 @@ theorem exists_contDiff_interval_compression {ε β : ℝ} (hε : 0 < ε) (hβ :
     (show (∞ : ℕ∞ω) ≠ 0 by simp)
   let δ : ℝ := (2 * ((L : ℝ) + 1))⁻¹
   have hδ : 0 < δ := by dsimp [δ]; positivity
-  have hδL : δ * (L : ℝ) < 1 := by
+  have : δ * (L : ℝ) < 1 := by
     dsimp [δ]
     rw [inv_mul_eq_div, div_lt_one (by positivity)]
     linarith [L.coe_nonneg]
@@ -103,7 +103,7 @@ theorem exists_contDiff_interval_compression {ε β : ℝ} (hε : 0 < ε) (hβ :
     obtain ⟨n, hn'⟩ := exists_nat_gt ((β - c) / δ)
     have hnn := hn n
     rw [he n] at hnn
-    have hmul := (div_lt_iff₀ hδ).mp hn'
+    have := (div_lt_iff₀ hδ).mp hn'
     linarith
   obtain ⟨n, hn⟩ := hex
   refine ⟨g^[n], (hiter n).1, (hiter n).2, hiterle n, hn.trans hcε,
@@ -140,7 +140,7 @@ private theorem exists_contDiff_unit_lens_compression
   let ρ₁ := (ρ₀ + 1) / 2
   let ρ₂ := (ρ₁ + 1) / 2
   have hρ₀ : 0 < ρ₀ := by dsimp [ρ₀]; linarith [abs_nonneg p₀.2]
-  have hρ₀₁ : ρ₀ < 1 := by dsimp [ρ₀]; linarith [hu hp₀]
+  have : ρ₀ < 1 := by dsimp [ρ₀]; linarith [hu hp₀]
   have hρ₀ρ₁ : ρ₀ < ρ₁ := by dsimp [ρ₁]; linarith
   have hρ₁ρ₂ : ρ₁ < ρ₂ := by dsimp [ρ₁, ρ₂]; linarith
   have hρ₂₁ : ρ₂ < 1 := by dsimp [ρ₁, ρ₂]; linarith
@@ -160,7 +160,7 @@ private theorem exists_contDiff_unit_lens_compression
       have huu' : |u| < ρ₂ := by simpa only [mem_ball, Real.dist_eq, sub_zero] using huu
       have hh := hule.trans_lt (huu'.trans hρ₂₁)
       change 0 < 1 - (η u * u) ^ 2
-      have hh' := (sq_lt_one_iff_abs_lt_one _).mpr hh
+      have := (sq_lt_one_iff_abs_lt_one _).mpr hh
       linarith
     · have hz : η u = 0 := Function.notMem_support.mp (by rwa [η.support_eq])
       simp only [w, hz, zero_mul, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow,

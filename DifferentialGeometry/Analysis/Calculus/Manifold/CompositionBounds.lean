@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Function Metric Filter
 open scoped ContDiff Manifold Topology
@@ -81,22 +81,22 @@ theorem manifold_comp_c1_var_scaled_le {G : F' → W} (hG : ContDiff ℝ 2 G) {A
     rw [he]
     have hD₁b : ‖D₁‖ ≤ A₁ * ((L + ε) * ν w) := by
       refine ((fderiv ℝ G (Vf x)).le_opNorm _).trans (mul_le_mul (h1 _) ?_ (norm_nonneg _) hA₁)
-      have h3 := norm_sub_norm_le (mvfderiv I Vf x w) (U (mvfderiv I η x w))
-      have h4 := hder w
-      have h5 := hbd w
+      have := norm_sub_norm_le (mvfderiv I Vf x w) (U (mvfderiv I η x w))
+      have := hder w
+      have := hbd w
       nlinarith
-    have hb1 : ‖mvfderiv I σ x w • G (Vf x)‖ ≤ s₁ * Gm * ν w := by
+    have : ‖mvfderiv I σ x w • G (Vf x)‖ ≤ s₁ * Gm * ν w := by
       rw [norm_smul, Real.norm_eq_abs]
-      have hGm0 : 0 ≤ Gm := (norm_nonneg _).trans hGm
+      have : 0 ≤ Gm := (norm_nonneg _).trans hGm
       calc |mvfderiv I σ x w| * ‖G (Vf x)‖ ≤ (s₁ * ν w) * Gm :=
             mul_le_mul (hσ1 w) hGm (norm_nonneg _) ((abs_nonneg _).trans (hσ1 w))
         _ = s₁ * Gm * ν w := by ring
-    have hb2 : ‖(σ x - 1) • D₁‖ ≤ s₀ * (A₁ * (L + ε)) * ν w := by
+    have : ‖(σ x - 1) • D₁‖ ≤ s₀ * (A₁ * (L + ε)) * ν w := by
       rw [norm_smul, Real.norm_eq_abs]
       calc |σ x - 1| * ‖D₁‖ ≤ s₀ * (A₁ * ((L + ε) * ν w)) :=
             mul_le_mul hσ0 hD₁b (norm_nonneg _) hs₀
         _ = s₀ * (A₁ * (L + ε)) * ν w := by ring
-    have hb3 := (hc w).2
+    have := (hc w).2
     calc ‖mvfderiv I σ x w • G (Vf x) + (σ x - 1) • D₁ + (D₁ - D₂)‖ ≤
         ‖mvfderiv I σ x w • G (Vf x)‖ + ‖(σ x - 1) • D₁‖ + ‖D₁ - D₂‖ :=
           norm_add₃_le

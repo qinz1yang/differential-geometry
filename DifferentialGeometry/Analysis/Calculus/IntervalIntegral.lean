@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.LeftRight
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Real Set
 open scoped Topology
@@ -54,7 +54,7 @@ theorem hasDerivAt_le_of_eventually_le_add_intervalIntegral
       (by simp) hL.stronglyMeasurable.stronglyMeasurableAtFilter hL.continuousAt
   have hG := hf.add hI
   have hlim := hG.tendsto_slope.mono_left (nhdsLT_le_nhdsNE b)
-  have hnonpos : d + -L b ≤ 0 := by
+  have : d + -L b ≤ 0 := by
     apply le_of_tendsto hlim
     filter_upwards [hbound, self_mem_nhdsWithin] with a ha hab
     rw [slope_def_field]

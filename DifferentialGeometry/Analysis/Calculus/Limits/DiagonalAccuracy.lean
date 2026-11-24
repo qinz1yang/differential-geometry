@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology
@@ -40,7 +40,7 @@ theorem exists_antitone_tendsto_zero_le (T : ℝ → ℝ) :
     have : |T (1 / ((n : ℝ) + 1))| ≤ ∑ k ∈ Finset.range (n + 1), |T (1 / ((k : ℝ) + 1))| :=
       Finset.single_le_sum (f := fun k : ℕ => |T (1 / ((k : ℝ) + 1))|)
         (fun _ _ => abs_nonneg _) (Finset.self_mem_range_succ n)
-    have h2 := le_abs_self (T (1 / ((n : ℝ) + 1)))
+    have := le_abs_self (T (1 / ((n : ℝ) + 1)))
     simp only [S]; linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)]
   let N : ℝ → ℕ := fun t => Nat.findGreatest (fun n => S n ≤ t) ⌊t⌋₊
   have hN_le : ∀ t, S 0 ≤ t → S (N t) ≤ t := fun t ht =>
@@ -61,7 +61,7 @@ theorem exists_antitone_tendsto_zero_le (T : ℝ → ℝ) :
     intro ε hε
     obtain ⟨m, hm⟩ := exists_nat_gt (1 / ε)
     refine ⟨S m, fun t ht => ?_⟩
-    have h1 : (m : ℝ) ≤ N t := by exact_mod_cast hN_ge t m ht
+    have : (m : ℝ) ≤ N t := by exact_mod_cast hN_ge t m ht
     have : 1 / ε < (N t : ℝ) + 1 := by linarith
     rw [div_lt_iff₀ (by positivity)]
     rw [div_lt_iff₀ hε] at this

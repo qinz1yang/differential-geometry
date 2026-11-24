@@ -21,7 +21,7 @@ theorem prop_of_step_of_le_add_nat_mul {P : ℝ → Prop} {a b delta : ℝ} (hde
   induction N with
   | zero =>
       intro t ht hta
-      have hta' : t = a := le_antisymm (by simpa using hta) ht.1
+      have : t = a := le_antisymm (by simpa using hta) ht.1
       subst t
       exact ha
   | succ n ih =>
@@ -40,7 +40,7 @@ theorem prop_of_step_of_le_add_nat_mul {P : ℝ → Prop} {a b delta : ℝ} (hde
         · norm_num [Nat.cast_succ] at htn ⊢
           linarith
       have hgap : t - s ≤ delta := by
-        have hsLower : t - delta ≤ s := le_max_right _ _
+        have : t - delta ≤ s := le_max_right _ _
         linarith
       exact hstep s ⟨hsA, hsB⟩ t ht hst hgap (ih s ⟨hsA, hsB⟩ hsn)
 

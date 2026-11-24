@@ -757,19 +757,19 @@ theorem chartDeTurckRHS_partialDeriv_uniform_bound_on_pouAtlas
   let LieD : ℝ := n * (3 * DV * Q₁ + V * Q₂ + 2 * Q₀ * D2V)
   let C : ℝ := 2 * RicD + LieD + 1
   have hD : 0 ≤ D := by dsimp [D]; positivity
-  have hP : 0 ≤ P := by dsimp [P]; positivity
-  have hR : 0 ≤ R := by dsimp [R]; positivity
-  have hS : 0 ≤ S := by dsimp [S]; positivity
+  have : 0 ≤ P := by dsimp [P]; positivity
+  have : 0 ≤ R := by dsimp [R]; positivity
+  have : 0 ≤ S := by dsimp [S]; positivity
   have hV : 0 ≤ V := by dsimp [V]; positivity
   have hDV : 0 ≤ DV := by dsimp [DV]; positivity
   have hD2V : 0 ≤ D2V := by dsimp [D2V]; positivity
-  have hRicD : 0 ≤ RicD := by dsimp [RicD]; positivity
-  have hLieD : 0 ≤ LieD := by
+  have : 0 ≤ RicD := by dsimp [RicD]; positivity
+  have : 0 ≤ LieD := by
     dsimp only [LieD]
     have hn0 : (0 : ℝ) ≤ n := by dsimp only [n]; positivity
-    have h1 : 0 ≤ 3 * DV * Q₁ := mul_nonneg (by linarith) hQ₁_nn
-    have h2 : 0 ≤ V * Q₂ := mul_nonneg hV hQ₂_nn
-    have h3 : 0 ≤ 2 * Q₀ * D2V := mul_nonneg (by linarith) hD2V
+    have : 0 ≤ 3 * DV * Q₁ := mul_nonneg (by linarith) hQ₁_nn
+    have : 0 ≤ V * Q₂ := mul_nonneg hV hQ₂_nn
+    have : 0 ≤ 2 * Q₀ * D2V := mul_nonneg (by linarith) hD2V
     exact mul_nonneg hn0 (by linarith)
   refine ⟨C, by dsimp only [C]; linarith, ?_⟩
   intro α hα k b hb d i j

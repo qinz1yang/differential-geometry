@@ -83,11 +83,11 @@ theorem neckProfile_deriv_pos (ha : 0 < a) (hm₀ : 0 < m₀) (hm₁ : 0 < m₁)
   have hb0 : 0 ≤ b := Real.smoothTransition.nonneg _
   have hb1 : b ≤ 1 := Real.smoothTransition.le_one _
   have hb' : 0 ≤ b' := Real.smoothTransition.monotone.deriv_nonneg
-  have hkey : 0 ≤ b' * (1 / (2 * a)) * ((c₀ - c₁) + (m₀ - m₁) * s) := by
+  have : 0 ≤ b' * (1 / (2 * a)) * ((c₀ - c₁) + (m₀ - m₁) * s) := by
     by_cases hs : |s| ≤ a
     · apply mul_nonneg (mul_nonneg hb' (by positivity))
       have h1 : -(|m₀ - m₁| * a) ≤ (m₀ - m₁) * s := by
-        have h2 : |(m₀ - m₁) * s| ≤ |m₀ - m₁| * a := by
+        have : |(m₀ - m₁) * s| ≤ |m₀ - m₁| * a := by
           rw [abs_mul]
           exact mul_le_mul_of_nonneg_left hs (abs_nonneg _)
         linarith [neg_abs_le ((m₀ - m₁) * s)]
@@ -106,7 +106,7 @@ theorem neckProfile_deriv_pos (ha : 0 < a) (hm₀ : 0 < m₀) (hm₁ : 0 < m₁)
             exact div_neg_of_neg_of_pos (by linarith) (by linarith)
       rw [hb'0]
       simp
-  have hconv : 0 < m₁ + b * (m₀ - m₁) := by
+  have : 0 < m₁ + b * (m₀ - m₁) := by
     have : m₁ + b * (m₀ - m₁) = (1 - b) * m₁ + b * m₀ := by ring
     rw [this]
     rcases eq_or_lt_of_le hb1 with h | h

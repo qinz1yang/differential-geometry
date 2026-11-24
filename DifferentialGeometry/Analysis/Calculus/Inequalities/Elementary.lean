@@ -18,8 +18,8 @@ theorem variation_le_of_curvatureFlux {B C D F Err S A Mv : ℝ}
 theorem two_max_le_sep {r Qb x : ℝ} (hr : 0 < r) (hQb : 0 ≤ Qb) (hx : 1 ≤ x) :
     2 * max (3 / r ^ 2) (2 * (Qb * x)) ≤ (2 * (3 / r ^ 2) + 4 * Qb) * x := by
   have ha : 0 < 3 / r ^ 2 := by positivity
-  have h1 : 0 ≤ 3 / r ^ 2 * (x - 1) := mul_nonneg ha.le (by linarith)
-  have h2 : 0 ≤ Qb * x := mul_nonneg hQb (by linarith)
+  have : 0 ≤ 3 / r ^ 2 * (x - 1) := mul_nonneg ha.le (by linarith)
+  have : 0 ≤ Qb * x := mul_nonneg hQb (by linarith)
   rcases le_total (3 / r ^ 2) (2 * (Qb * x)) with h | h
   · rw [max_eq_right h]
     nlinarith

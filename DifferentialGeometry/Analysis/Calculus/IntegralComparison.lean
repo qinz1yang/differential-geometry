@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Filter Set
 open scoped Topology
@@ -55,7 +55,7 @@ theorem sub_le_two_mul_sqrt_sub_sqrt_of_slope_bound
     have hnear : ∀ᶠ q in 𝓝[>] r, q ∈ Ioc r b := Ioc_mem_nhdsGT hr.2
     apply Filter.Eventually.frequently
     filter_upwards [hnear] with q hq
-    have hh := (hstep r ⟨hr.1, hr.2.le⟩ q ⟨hr.1.trans hq.1.le, hq.2⟩ hq.1.le).2
+    have := (hstep r ⟨hr.1, hr.2.le⟩ q ⟨hr.1.trans hq.1.le, hq.2⟩ hq.1.le).2
     have hslope : slope f r q ≤ B' r := by
       rw [slope_def_field]
       dsimp [f, B']

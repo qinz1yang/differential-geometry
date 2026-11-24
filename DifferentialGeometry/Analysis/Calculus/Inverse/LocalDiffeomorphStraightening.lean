@@ -7,7 +7,7 @@ public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinate
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Filter Topology Metric
 open scoped ContDiff Manifold
 
@@ -191,7 +191,7 @@ theorem exists_diffeomorph_eq_endpoint_germs
   obtain ⟨D₀, hm₀, hD₀, hfix₀⟩ := exists_diffeomorph_eq_germ_of_deriv_pos_at hU₀ haU hf₀ hfa hd₀ hr
   obtain ⟨D₁, hm₁, hD₁, hfix₁⟩ := exists_diffeomorph_eq_germ_of_deriv_pos_at hU₁ hbU hf₁ hfb hd₁ hr
   have hD₀a : D₀ a = a := hD₀.self_of_nhds.trans hfa
-  have hD₁b : D₁ b = b := hD₁.self_of_nhds.trans hfb
+  have : D₁ b = b := hD₁.self_of_nhds.trans hfb
   have ha : a ∉ closedBall b r := by
     rw [mem_closedBall, Real.dist_eq, abs_of_neg (sub_neg.mpr hab), not_le]
     dsimp only [r]

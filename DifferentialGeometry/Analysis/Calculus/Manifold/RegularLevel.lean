@@ -62,7 +62,7 @@ private theorem eventually_lt_regularLevelChartLine {x : M} (hx : I.IsInteriorPo
   filter_upwards [hev, self_mem_nhdsWithin] with t ht htpos
   simp only [mem_preimage, mem_Iio, zero_add, zero_smul, add_zero, smul_eq_mul] at ht
   have hw : ∀ y, writtenInExtChartAt I 𝓘(ℝ, ℝ) x f y = f ((extChartAt I x).symm y) := by
-    intro y
+    intro
     simp [writtenInExtChartAt]
   rw [hw, hw, extChartAt_to_inv] at ht
   have htpos' : (0 : ℝ) < t := htpos
@@ -86,7 +86,7 @@ private theorem exists_regularLevelDirDeriv_neg {f : M → ℝ} {x : M}
   push Not at hcon
   have hz : ∀ u : E, regularLevelDirDeriv I f x u = 0 := by
     intro u
-    have h1 := hcon u
+    have := hcon u
     have h2 := hcon (-u)
     rw [regularLevelDirDeriv_neg] at h2
     linarith
