@@ -33,7 +33,6 @@ theorem exists_common_derivedNeighborhood_with_surface_traces
       (derivedNeighborhood R L).space ∈ nhdsSetWithin J K.space ∧
       (derivedNeighborhood R L).space ∩ S₀ = (derivedNeighborhood P₀ L).space ∧
       (derivedNeighborhood R L).space ∩ S₁ = (derivedNeighborhood P₁ L).space := by
-  classical
   obtain ⟨K₀, hK₀, hK₀fin, hS₀space⟩ :=
     exists_isSubdivision_restrict_space K hS₀ hS₀K
   let _ : Finite K₀.faces := hK₀fin.to_subtype
