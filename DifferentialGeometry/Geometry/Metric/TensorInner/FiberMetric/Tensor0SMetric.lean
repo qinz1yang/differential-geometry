@@ -339,33 +339,6 @@ def coordInner0S
       tensor0SComponent (I := I) A (fun i => basis i) I0 *
         tensor0SComponent (I := I) B (fun i => basis i) J0
 
-private theorem sum_fin_succ_fun {Idx : Type*} [Fintype Idx]
-    {α : Type*} [AddCommMonoid α] (s : Nat)
-    (F : (Fin (s + 1) -> Idx) -> α) :
-    (∑ I0 : Fin (s + 1) -> Idx, F I0) =
-      ∑ i : Idx, ∑ tail : Fin s -> Idx, F (Fin.cons i tail) := by
-  classical
-  rw [Fintype.sum_equiv
-    (Fin.consEquiv (fun _ : Fin (s + 1) => Idx)).symm
-    F (fun p : Idx × (Fin s -> Idx) => F (Fin.cons p.1 p.2))]
-  · rw [Fintype.sum_prod_type]
-  · intro I0
-    congr 1
-    exact (Fin.cons_self_tail I0).symm
-
-private theorem sum_fin_one_fun {Idx : Type*} [Fintype Idx]
-    {α : Type*} [AddCommMonoid α]
-    (F : (Fin 1 -> Idx) -> α) :
-    (∑ I0 : Fin 1 -> Idx, F I0) =
-      ∑ i : Idx, F (fun _ : Fin 1 => i) := by
-  classical
-  rw [Fintype.sum_equiv (Equiv.funUnique (Fin 1) Idx)
-    F (fun i : Idx => F (fun _ : Fin 1 => i))]
-  intro I0
-  congr 1
-  funext a
-  simpa [Equiv.funUnique] using congrArg I0 (Subsingleton.elim a (0 : Fin 1))
-
 omit [FiniteDimensional ℝ E] in
 private theorem basis_repr_eq_sum_inv_inner
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -551,22 +524,6 @@ private theorem tensor0S_curry_one_apply
   funext a
   fin_cases a <;> simp [Fin.cons_zero]
 
-omit [FiniteDimensional ℝ E] in
-private theorem tensor0S_curry_apply_cons
-    {x : M} (s : Nat) (A : Tensor0SSpace (s + 1) I x)
-    (X : TangentSpace I x) (tail : Fin s -> TangentSpace I x) :
-    (tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x A X) tail =
-      A (Fin.cons X tail) := by
-  change
-    (((continuousMultilinearCurryLeftEquiv Real
-        (fun _ : Fin (s + 1) => TangentSpace I x) Real)
-        ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (s + 1) x) A)
-        X)
-        tail) =
-      ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (s + 1) x) A)
-        (Fin.cons X tail)
-  rw [continuousMultilinearCurryLeftEquiv_apply]
-
 private theorem inner0S_zero_eq
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor0SSpace 0 I x) :
@@ -612,11 +569,20 @@ private theorem coordInner0S_one_eq
         gInv i j * cotangentToDual (I := I) α (basis i) *
           cotangentToDual (I := I) β (basis j) := by
   classical
+  have hsum_fin_one : ∀ (F : (Fin 1 -> Idx) -> ℝ),
+      (∑ I0 : Fin 1 -> Idx, F I0) = ∑ i : Idx, F (fun _ : Fin 1 => i) := by
+    intro F
+    rw [Fintype.sum_equiv (Equiv.funUnique (Fin 1) Idx) F
+      (fun i : Idx => F (fun _ : Fin 1 => i))]
+    intro I0
+    congr 1
+    funext a
+    simpa [Equiv.funUnique] using congrArg I0 (Subsingleton.elim a (0 : Fin 1))
   unfold coordInner0S tensor0SComponent
-  rw [sum_fin_one_fun]
+  rw [hsum_fin_one]
   apply Finset.sum_congr rfl
   intro i _
-  rw [sum_fin_one_fun]
+  rw [hsum_fin_one]
   apply Finset.sum_congr rfl
   intro j _
   simp [cotangentToDual_apply]
@@ -713,7 +679,21 @@ private theorem coordInner0S_succ_summand_eq
         ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x B) (basis j))
           (fun a : Fin s => basis (tailJ a)) := by
   rw [Fin.prod_univ_succ]
-  rw [tensor0S_curry_apply_cons, tensor0S_curry_apply_cons]
+  have hcurry : ∀ (s : Nat) (A : Tensor0SSpace (s + 1) I x)
+      (X : TangentSpace I x) (tail : Fin s -> TangentSpace I x),
+      (tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x A X) tail =
+        A (Fin.cons X tail) := by
+    intro s A X tail
+    change
+      (((continuousMultilinearCurryLeftEquiv Real
+          (fun _ : Fin (s + 1) => TangentSpace I x) Real)
+          ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (s + 1) x) A)
+          X)
+          tail) =
+        ((tensor0SSpaceFiberContinuousLinearEquiv (I := I) (M := M) (s + 1) x) A)
+          (Fin.cons X tail)
+    rw [continuousMultilinearCurryLeftEquiv_apply]
+  rw [hcurry, hcurry]
   have hA :
       (fun a : Fin (s + 1) =>
           basis (((Fin.cons i tailI : Fin (s + 1) -> Idx) a))) =
@@ -743,8 +723,19 @@ private theorem coordInner0S_succ_eq
             ((tensor0SCurry (I := I) (𝕜 := Real) (M := M) s x B) (basis j))
             basis := by
   classical
+  have hsum_fin_succ : ∀ (F : (Fin (s + 1) -> Idx) -> ℝ),
+      (∑ I0 : Fin (s + 1) -> Idx, F I0) =
+        ∑ i : Idx, ∑ tail : Fin s -> Idx, F (Fin.cons i tail) := by
+    intro F
+    rw [Fintype.sum_equiv
+      (Fin.consEquiv (fun _ : Fin (s + 1) => Idx)).symm
+      F (fun p : Idx × (Fin s -> Idx) => F (Fin.cons p.1 p.2))]
+    · rw [Fintype.sum_prod_type]
+    · intro I0
+      congr 1
+      exact (Fin.cons_self_tail I0).symm
   unfold coordInner0S tensor0SComponent
-  rw [sum_fin_succ_fun s]
+  rw [hsum_fin_succ]
   apply Finset.sum_congr rfl
   intro i _
   calc
@@ -766,7 +757,7 @@ private theorem coordInner0S_succ_eq
               basis (((Fin.cons j tailJ : Fin (s + 1) -> Idx) a))) := by
           apply Finset.sum_congr rfl
           intro tailI _
-          rw [sum_fin_succ_fun s]
+          rw [hsum_fin_succ]
     _ =
         ∑ tailI : Fin s -> Idx, ∑ j : Idx, ∑ tailJ : Fin s -> Idx,
           (gInv i j * (∏ a : Fin s, gInv (tailI a) (tailJ a)) *
@@ -874,20 +865,6 @@ theorem normSq0S_eq_coord
       coordInner0S (I := I) (x := x) s gInv A A basis := by
   rw [normSq0S_eq_inner, inner0S_eq_coord (I := I) g x s basis gInv hinv]
 
-private theorem sum_fin_two_fun {Idx : Type*} [Fintype Idx]
-    {α : Type*} [AddCommMonoid α]
-    (F : (Fin 2 -> Idx) -> α) :
-    (∑ I0 : Fin 2 -> Idx, F I0) =
-      ∑ i : Idx, ∑ j : Idx, F (fun a : Fin 2 => if a = 0 then i else j) := by
-  classical
-  rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
-    (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
-  · rw [Fintype.sum_prod_type]
-  · intro I0
-    congr
-    funext a
-    fin_cases a <;> simp [finTwoArrowEquiv]
-
 theorem normSq0S_two_eq_coord
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (x : M)
@@ -900,9 +877,20 @@ theorem normSq0S_two_eq_coord
         gInv i k * gInv j l *
           A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
             A (fun a : Fin 2 => if a = 0 then basis k else basis l) := by
+  have hsum_fin_two : ∀ (F : (Fin 2 -> Idx) -> ℝ),
+      (∑ I0 : Fin 2 -> Idx, F I0) =
+        ∑ i : Idx, ∑ j : Idx, F (fun a : Fin 2 => if a = 0 then i else j) := by
+    intro F
+    rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
+      (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
+    · rw [Fintype.sum_prod_type]
+    · intro I0
+      congr
+      funext a
+      fin_cases a <;> simp [finTwoArrowEquiv]
   rw [normSq0S_eq_coord (I := I) g x 2 basis gInv hinv A]
   unfold coordInner0S
-  simp only [sum_fin_two_fun]
+  simp only [hsum_fin_two]
   simp [tensor0SComponent, Fin.prod_univ_two, apply_ite]
 
 theorem inner0S_two_eq_coord
@@ -917,9 +905,20 @@ theorem inner0S_two_eq_coord
         gInv i k * gInv j l *
           A (fun a : Fin 2 => if a = 0 then basis i else basis j) *
             B (fun a : Fin 2 => if a = 0 then basis k else basis l) := by
+  have hsum_fin_two : ∀ (F : (Fin 2 -> Idx) -> ℝ),
+      (∑ I0 : Fin 2 -> Idx, F I0) =
+        ∑ i : Idx, ∑ j : Idx, F (fun a : Fin 2 => if a = 0 then i else j) := by
+    intro F
+    rw [Fintype.sum_equiv (finTwoArrowEquiv Idx) F
+      (fun p : Idx × Idx => F (fun a : Fin 2 => if a = 0 then p.1 else p.2))]
+    · rw [Fintype.sum_prod_type]
+    · intro I0
+      congr
+      funext a
+      fin_cases a <;> simp [finTwoArrowEquiv]
   rw [inner0S_eq_coord (I := I) g x 2 basis gInv hinv A B]
   unfold coordInner0S
-  simp only [sum_fin_two_fun]
+  simp only [hsum_fin_two]
   simp [tensor0SComponent, Fin.prod_univ_two, apply_ite]
 
 theorem coord_normSq0S_eq_coord
