@@ -50,10 +50,6 @@ theorem dyadicTime_strictMono {T : ℝ} (hT : 0 < T) :
   rw [dyadicTime_succ]
   linarith [dyadicTime_pos hT j]
 
-theorem dyadicTime_tendsto {T : ℝ} (hT : 0 < T) :
-    Tendsto (dyadicTime T) atTop atTop :=
-  (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2)).atTop_mul_const hT
-
 def dyadicIndex (T t : ℝ) : ℕ := by
   classical
   exact if h : ∃ j, t ∈ Ico (dyadicTime T j) (dyadicTime T (j + 1))
@@ -64,7 +60,7 @@ theorem dyadicIndex_mem {T t : ℝ} (hT : 0 < T) (ht : T ≤ t) :
       (dyadicTime T (dyadicIndex T t + 1)) := by
   have hex : ∃ j, t ∈ Ico (dyadicTime T j) (dyadicTime T (j + 1)) := by
     obtain ⟨j, _, hj⟩ := DifferentialGeometry.Analysis.exists_mem_Ico_of_tendsto_atTop
-      (dyadicTime_strictMono hT).monotone (dyadicTime_tendsto hT) 0
+      (dyadicTime_strictMono hT).monotone (((tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2)).atTop_mul_const hT)) 0
       (by simpa using ht)
     exact ⟨j, hj⟩
   simpa only [dyadicIndex, dite_eq_left hex] using hex.choose_spec

@@ -105,7 +105,7 @@ theorem singleModel {P : OrientedThreeStage.{u}} {g : P.Metric} (F : Differentia
   choose τ hτ using hΩ''
   obtain ⟨startβ, β, hTsβ, hposβ, hantiβ, hdecβ, hkeyβ⟩ := exists_diagonal_alpha hT
     (fun m j => τ (2 * m) < dyadicTime T j)
-    (fun m => eventually_atTop.1 ((dyadicTime_tendsto hT).eventually_gt_atTop (τ (2 * m))))
+    (fun m => eventually_atTop.1 ((((tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2)).atTop_mul_const hT)).eventually_gt_atTop (τ (2 * m))))
   obtain ⟨J1, hJ1⟩ : ∃ J : ℕ, ∀ j, J ≤ j → η j < 1 :=
     eventually_atTop.1 (hηt.eventually (eventually_lt_nhds (by norm_num : (0 : ℝ) < 1)))
   set start := max (max start₀ startβ) (dyadicTime T J1) with hstart_def
