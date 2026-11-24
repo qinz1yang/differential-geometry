@@ -38,12 +38,6 @@ def flowOn (D : RealTimeInterval) (g : ℝ → SmoothRiemannianMetric Topology.M
     SolutionOn (I := Topology.Manifold.ThreeSpaceModel) (M := N) D :=
   { base := { metric := g } }
 
-omit [T2Space N] [SigmaCompactSpace N] in
-@[simp] theorem flowOn_metric (D : RealTimeInterval)
-    (g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel N) (t : ℝ) :
-    (flowOn (N := N) D g).base.metric t = g t :=
-  rfl
-
 end FlowOn
 
 structure TerminalBackwardSlab {X : FlowSequence.{u}} {depthBound : ℝ}
@@ -223,16 +217,6 @@ def FlowSequence.ofPointedFlowSeq (Y : PointedFlowSeq.{u, 0, 0} (I := Topology.M
     FlowSequence.{u} where
   interval _ := Y.D
   term i := Y.term i
-
-@[simp] theorem FlowSequence.ofPointedFlowSeq_interval
-    (Y : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) (i : ℕ) :
-    (FlowSequence.ofPointedFlowSeq Y).interval i = Y.D :=
-  rfl
-
-@[simp] theorem FlowSequence.ofPointedFlowSeq_atTime
-    (Y : PointedFlowSeq.{u, 0, 0} (I := Topology.Manifold.ThreeSpaceModel)) (t : ℝ) :
-    (FlowSequence.ofPointedFlowSeq Y).atTime t = Y.atTime t :=
-  rfl
 
 def TerminalSlabBounds {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {Y : NormalizedSequence.{u} eps kappa sigma Phi} (L : TerminalLimit Y)
