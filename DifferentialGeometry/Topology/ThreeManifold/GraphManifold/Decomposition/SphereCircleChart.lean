@@ -103,10 +103,6 @@ def sphereCirclePolarInv (q : E2 × ℝ) : E2 × Circle :=
 def sphereCirclePolarTarget : Set (E2 × ℝ) :=
   {q | ‖q.1‖ ∈ sphereCircleWide ∧ q.2 ∈ sphereCircleWide}
 
-theorem isOpen_sphereCirclePolarTarget : IsOpen sphereCirclePolarTarget :=
-  (isOpen_Ioo.preimage (continuous_norm.comp continuous_fst)).inter
-    (isOpen_Ioo.preimage continuous_snd)
-
 theorem sphereCirclePolarInv_ne_zero {q : E2 × ℝ} (hq : q ∈ sphereCirclePolarTarget) :
     Complex.orthonormalBasisOneI.repr.symm q.1 ≠ 0 := by
   intro hz
@@ -156,7 +152,9 @@ def sphereCirclePolar : PartialDiffeomorph ((𝓡 2).prod (𝓡 1)) ((𝓡 2).pr
     · change (sphereCircleEquiv (sphereCircleEquiv.symm (‖q.1‖, q.2))).2 = q.2
       rw [ContinuousLinearEquiv.apply_symm_apply]
   open_source := sphereCircleBaseOpens.isOpen.prod isOpen_univ
-  open_target := isOpen_sphereCirclePolarTarget
+  open_target :=
+    (isOpen_Ioo.preimage (continuous_norm.comp continuous_fst)).inter
+      (isOpen_Ioo.preimage continuous_snd)
   contMDiffOn_toFun := by
     have hψ : ContMDiff ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞
         (fun p : E2 × Circle => (sphereCircleEquiv p.1).1) :=
