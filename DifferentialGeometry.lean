@@ -305,7 +305,6 @@ public import DifferentialGeometry.Analysis.Calculus.EnergyAbsorption
 public import DifferentialGeometry.Analysis.Calculus.EscapeRadius
 public import DifferentialGeometry.Analysis.Calculus.Estimates.Barrier
 public import DifferentialGeometry.Analysis.Calculus.Estimates.IntegralBounds
-public import DifferentialGeometry.Analysis.Calculus.Estimates.SumProductPerturbation
 public import DifferentialGeometry.Analysis.Calculus.EuclideanCoordinates
 public import DifferentialGeometry.Analysis.Calculus.EventualDomination
 public import DifferentialGeometry.Analysis.Calculus.EventuallyForall
