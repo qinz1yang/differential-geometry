@@ -26811,7 +26811,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremCore
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.LoopTheoremMain
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.MarkedSeams
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.SeamExamples
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Sides
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Taming
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCollarStraightening
