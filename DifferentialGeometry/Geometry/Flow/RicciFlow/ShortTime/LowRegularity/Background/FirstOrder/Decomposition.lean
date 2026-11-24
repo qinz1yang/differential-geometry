@@ -1016,11 +1016,6 @@ private theorem c0bg_pair_factor
     rw [mul_pow]
   rw [add_mul]
 
-private theorem c0bg_pair_combine (pb qb ps qs d : ℝ) :
-    2 * (2 * (pb ^ 2 + qb ^ 2) * d ^ 2 + 2 * (ps ^ 2 + qs ^ 2) * d ^ 2) =
-      4 * (pb ^ 2 + qb ^ 2 + ps ^ 2 + qs ^ 2) * d ^ 2 := by
-  ring
-
 private theorem c0bg_pair
     (hDim : Module.finrank ℝ E = 3)
     (g gB : SmoothRiemannianMetric I M) :
@@ -1280,7 +1275,7 @@ private theorem c0bg_pair
           2 * (2 * (Pb ^ 2 + Qb ^ 2) * D ^ 2 +
             2 * (Ps ^ 2 + Qs ^ 2) * D ^ 2) :=
         mul_le_mul_of_nonneg_left hsum (by norm_num)
-      _ = Ebg * D ^ 2 := c0bg_pair_combine Pb Qb Ps Qs D
+      _ = Ebg * D ^ 2 := by ring
       _ = (Kc * D) ^ 2 := by
         rw [mul_pow, hKcsq]
   have hout := hact AT AU (Kc * D) (mul_nonneg hKc hD) hcoeff
