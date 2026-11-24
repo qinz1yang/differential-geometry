@@ -7563,7 +7563,6 @@ public import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleExtension
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
-public import DifferentialGeometry.Geometry.Comparison.PairedAnglePerturbation
 public import DifferentialGeometry.Geometry.Comparison.PairedChartQuality
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceLocalOpenness
 public import DifferentialGeometry.Geometry.Comparison.PairedDistanceOpenness
