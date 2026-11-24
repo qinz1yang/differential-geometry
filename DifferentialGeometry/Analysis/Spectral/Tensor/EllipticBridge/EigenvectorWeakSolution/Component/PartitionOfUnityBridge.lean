@@ -77,19 +77,6 @@ lemma pouSmul_toFun_apply
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma tensorTrivProj_pouSmul
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s) (x : M) :
-    tensorTrivProj (I := I) (M := M) g r s
-        (pouSmul (I := I) (M := M) g r s α S) α x =
-      ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x •
-        tensorTrivProj (I := I) (M := M) g r s S α x := by
-  unfold tensorTrivProj
-  rw [pouSmul_toSection_apply]
-  exact ContinuousLinearMap.map_smul _ _ _
-
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem tensorChartComponentRaw_smul_pou
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (S : SmoothCcTensor g r s)
@@ -100,9 +87,9 @@ theorem tensorChartComponentRaw_smul_pou
       fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x *
         tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx x := by
   funext x
-  unfold tensorChartComponentRaw
-  rw [tensorTrivProj_pouSmul (I := I) (M := M) g r s α S x, ContinuousLinearMap.map_smul,
-    smul_eq_mul]
+  unfold tensorChartComponentRaw tensorTrivProj
+  rw [pouSmul_toSection_apply, ContinuousLinearMap.map_smul,
+    ContinuousLinearMap.map_smul, smul_eq_mul]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
