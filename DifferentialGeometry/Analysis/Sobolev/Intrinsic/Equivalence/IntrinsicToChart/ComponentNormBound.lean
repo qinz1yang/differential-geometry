@@ -1052,17 +1052,6 @@ theorem eLpNorm_fderiv_chartSmoothExt_apply_le_const_mul
               (DifferentialGeometry.Integral.Measure.riemannianVolumeMeasure I M g)) := by
         rw [← mul_assoc, ← ENNReal.ofReal_mul hK_nn]
 
-private lemma sum_Fin1_eq_sum_Fin (d : ℕ)
-    (f : Fin (d) → ℝ≥0∞) :
-    ∑ β : Fin 1 → Fin d, f (β 0) = ∑ i : Fin d, f i := by
-  classical
-  let e : (Fin 1 → Fin d) ≃ Fin d :=
-    { toFun := fun β => β 0
-      invFun := fun i _ => i
-      left_inv := fun β => by funext j; have hj : j = 0 := Subsingleton.elim _ _; rw [hj]
-      right_inv := fun _ => rfl }
-  exact Fintype.sum_equiv e _ _ (fun _ => rfl)
-
 private lemma wkpNorm_chartPushed_le_const_mul_per_α
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
@@ -1143,7 +1132,7 @@ private lemma wkpNorm_chartPushed_le_const_mul_per_α
         ((volume : Measure EuclN_E).restrict
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)))
       (h_unfold β))]
-    exact sum_Fin1_eq_sum_Fin (Module.finrank ℝ E) (fun i =>
+    let f : Fin (Module.finrank ℝ E) → ℝ≥0∞ := fun i =>
       eLpNorm
         (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
           (d := Module.finrank ℝ E) p i
@@ -1153,7 +1142,12 @@ private lemma wkpNorm_chartPushed_le_const_mul_per_α
           (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
         p
         ((volume : Measure EuclN_E).restrict
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α)))
+          (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid (I := I) (M := M) α))
+    change ∑ β : (Fin 1) → Fin (Module.finrank ℝ E), f (β 0) = ∑ i : Fin (Module.finrank ℝ E), f i
+    refine Fintype.sum_equiv (Equiv.funUnique (Fin 1) (Fin (Module.finrank ℝ E)))
+      (fun β => f (β 0)) (fun i => f i) ?_
+    intro β
+    congr 1
   rw [h_j1_eq]
   have h_Lp := hC_Lp_bound (u := u) hu
   have h_Lp_step :
