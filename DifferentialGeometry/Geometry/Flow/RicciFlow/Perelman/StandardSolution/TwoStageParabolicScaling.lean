@@ -45,13 +45,6 @@ theorem parabolicInterval_initialScalar
       parabolicTime t Q u ∈ D.regular
     rw [parabolicTime_initialScalar htau0 hQ]
 
-theorem parabolicTime_image_backwardWindow {Q : ℝ} (hQ : 0 < Q) (t L : ℝ) :
-    parabolicTime t Q '' Icc (-L) 0 = Icc (t - L / Q) t := by
-  change (fun u : ℝ => t + u / Q) '' Icc (-L) 0 = Icc (t - L / Q) t
-  simpa only [div_eq_mul_inv, mul_comm, add_comm, mul_neg,
-    mul_zero, zero_add, add_zero, sub_eq_add_neg] using
-    (image_affine_Icc' (inv_pos.mpr hQ) t (-L) 0)
-
 section MetricFamily
 
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -118,8 +111,13 @@ theorem PartialStandardSolution.twoStage_parabolic_normalization
     exact inv_mul_cancel₀ hQ.ne'
   · intro u hu
     have hwindow : parabolicTime t Q u ∈ Icc (t - (Q * t) / Q) t := by
-      rw [← parabolicTime_image_backwardWindow hQ t (Q * t)]
-      exact ⟨u, hu, rfl⟩
+      unfold parabolicTime
+      have hmem : Q⁻¹ * u + t ∈
+          Icc (Q⁻¹ * (-(Q * t)) + t) (Q⁻¹ * 0 + t) := by
+        rw [← Set.image_affine_Icc' (inv_pos.mpr hQ) t (-(Q * t)) 0]
+        exact ⟨u, hu, rfl⟩
+      simpa only [div_eq_mul_inv, mul_comm, add_comm, mul_neg, mul_zero, zero_mul,
+        zero_add, add_zero, sub_eq_add_neg] using hmem
     have hleft : t - (Q * t) / Q = 0 := by
       field_simp [hQ.ne']
       ring
