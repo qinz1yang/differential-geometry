@@ -47,8 +47,9 @@ theorem one_le_dimH_of_nonconstant_segment {a b : X} (hab : a ≠ b)
       field_simp
       ring
   have hdim : (1 : ℝ≥0∞) ≤ dimH S := by
-    have h := hg.lipschitzOnWith.finrank_le_dimH_of_image_has_interior
-      (s := S) hmem
+    have h : (Module.finrank ℝ ℝ : ℝ≥0∞) ≤ dimH S := by
+      rw [← Real.dimH_of_nonempty_interior hmem]
+      exact hg.lipschitzOnWith.dimH_image_le
     simpa only [Module.finrank_self, Nat.cast_one] using h
   exact hdim.trans (dimH_mono (subset_univ S))
 
