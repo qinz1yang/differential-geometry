@@ -902,7 +902,6 @@ public import DifferentialGeometry.Analysis.Complex.AbsolutelyContinuous
 public import DifferentialGeometry.Analysis.Complex.AnalyticCoordinates
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Analysis.Complex.Basic
-public import DifferentialGeometry.Analysis.Complex.Beltrami.AnalyticCoordinates
 public import DifferentialGeometry.Analysis.Complex.Beltrami.Coefficient
 public import DifferentialGeometry.Analysis.Complex.Beltrami.Conformality
 public import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
@@ -1176,7 +1175,6 @@ public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.Weitzen
 public import DifferentialGeometry.Analysis.Elliptic.DistributionalSupersolution
 public import DifferentialGeometry.Analysis.Elliptic.EndomorphismKernel
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Barrier.Exponential
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Dirichlet.SmoothSolution
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DirichletGapAttainment
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceMaximumPrinciple
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.DivergenceOperator
