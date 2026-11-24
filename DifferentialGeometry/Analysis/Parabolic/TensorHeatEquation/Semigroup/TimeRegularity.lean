@@ -208,29 +208,6 @@ theorem hasDerivAt_tensorHeatSemigroupHsExt_eq_tensorScaleLaplacian
     heatDerivCoeff_def]
   ring
 
-omit [NeZero (Module.finrank ℝ E)] in
-theorem deriv_tensorHeatSemigroupHsExt_eq_tensorScaleLaplacian
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) {σ t : ℝ} (ht : 0 < t)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
-    deriv (fun u : ℝ =>
-      tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ u T) t =
-      tensorScaleLaplacian (I := I) (M := M) σ
-        (tensorHeatSemigroupHs (I := I) (M := M)
-          (g := g) (r := r) (s := s) ht (a := σ) (b := σ + 2) T) :=
-  (hasDerivAt_tensorHeatSemigroupHsExt_eq_tensorScaleLaplacian
-    (I := I) (M := M) g r s ht T).deriv
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorHeatSemigroupHsExt_differentiableOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ)
-    (T : TensorHs (I := I) (M := M) g r s σ) :
-    DifferentiableOn ℝ (fun t : ℝ =>
-      tensorHeatSemigroupHsExt (I := I) (M := M) g r s σ t T)
-      (Set.Ioi 0) := by
-  intro t ht
-  exact (hasDerivAt_tensorHeatSemigroupHsExt_eq_tensorScaleLaplacian
-    (I := I) (M := M) g r s ht T).differentiableAt.differentiableWithinAt
-
 def tensorHsBoundedC0Semigroup
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (σ : ℝ) :
     BoundedC0Semigroup (TensorHs (I := I) (M := M) g r s σ) where
