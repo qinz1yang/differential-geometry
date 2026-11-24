@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Clo
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal
@@ -192,7 +192,7 @@ private lemma partial_geom_sum_eq (ℓ : ℕ) :
 private lemma partial_geom_sum_lt_two (ℓ : ℕ) :
     ∑ i ∈ Finset.range ℓ, ((1 : ℝ) / 2) ^ i < 2 := by
   rw [partial_geom_sum_eq]
-  have hpow_pos : (0 : ℝ) < ((1 : ℝ) / 2) ^ ℓ := by positivity
+  have : (0 : ℝ) < ((1 : ℝ) / 2) ^ ℓ := by positivity
   linarith
 
 private lemma scaled_partial_geom_sum_lt
@@ -267,7 +267,7 @@ private theorem wkpNorm_subseq_lt
       pow_le_pow_right₀ (by norm_num : (1 : ℝ) ≤ 2) hNa
     have h2 : 0 < (2 : ℝ) ^ a := by positivity
     have h3 : 0 < (2 : ℝ) ^ N := by positivity
-    have h_div_le : (1 : ℝ) / 2 ^ a ≤ 1 / 2 ^ N := one_div_le_one_div_of_le h3 h_pow
+    have : (1 : ℝ) / 2 ^ a ≤ 1 / 2 ^ N := one_div_le_one_div_of_le h3 h_pow
     have h_pos : (0 : ℝ) < 1 / 2 ^ N := by positivity
     have h_lt : (1 : ℝ) / 2 ^ N < 2 * (1 / 2 ^ N) := by
       have : (1 : ℝ) < 2 := by norm_num

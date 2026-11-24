@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivativ
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -95,7 +95,7 @@ theorem iteratedCovGrad_toSobolev_embedding_Cm_of_rankBound
   refine ⟨C, hC_pos, ?_⟩
   intro T x
   set N : ℝ := ‖SmoothCcTensor.toHs (g := g) (r := r) (s := s) (2 * k) T‖ with hN_def
-  have hN_nn : 0 ≤ N := norm_nonneg _
+  have : 0 ≤ N := norm_nonneg _
   have h_perdeg : ∀ j ∈ Finset.range (m + 1),
       iteratedCovGradSobolevNorm g r s k j T ≤ Cred * N := by
     intro j hj

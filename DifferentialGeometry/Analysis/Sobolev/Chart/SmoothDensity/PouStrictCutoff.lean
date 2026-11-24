@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Topology Bundle Manifold Filter
 open scoped Manifold ContDiff

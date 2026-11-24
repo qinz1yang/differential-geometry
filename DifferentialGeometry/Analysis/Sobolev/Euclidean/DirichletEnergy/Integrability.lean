@@ -6,7 +6,7 @@ public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.Witnesses
 
 @[expose] public section
 
-noncomputable section
+section
 open Set MeasureTheory
 open scoped ENNReal
 

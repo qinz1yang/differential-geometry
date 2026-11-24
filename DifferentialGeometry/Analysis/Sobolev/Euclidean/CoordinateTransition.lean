@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Loc
 section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open MeasureTheory Set Filter Metric
 open scoped ContDiff

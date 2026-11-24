@@ -11,7 +11,7 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set MeasureTheory Filter
 open DifferentialGeometry.Topology

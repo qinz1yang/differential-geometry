@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tensor.PartitionOfUnity.Reve
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter Topology
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators

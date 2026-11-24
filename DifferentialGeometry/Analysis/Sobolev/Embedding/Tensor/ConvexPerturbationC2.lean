@@ -41,9 +41,8 @@ import all Mathlib.Topology.Algebra.MulAction
 @[expose] public section
 
 open DifferentialGeometry.Analysis.Sobolev DifferentialGeometry.Analysis.Spectral
-open DifferentialGeometry.Geometry.Curvature
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -111,7 +110,7 @@ theorem exists_Csob_convexPerturbation_pointwise_C2_le
   classical
   set k : ℕ := Module.finrank ℝ E / 2 + 3 with hk_def
   have hk_super : 2 * k > Module.finrank ℝ E + 4 := by rw [hk_def]; omega
-  have h4k_le : 4 * k ≤ a + 2 := by rw [hk_def]; omega
+  have : 4 * k ≤ a + 2 := by rw [hk_def]; omega
   obtain ⟨Cc, hCc_pos, hCc⟩ :=
     iteratedCovGrad_toSobolev_embedding_C2_singleNorm (I := I) (M := M) g₀ k hk_super
   obtain ⟨Ch, hCh_nn, hCh⟩ :=
@@ -127,7 +126,7 @@ theorem exists_Csob_convexPerturbation_pointwise_C2_le
       (hbudgetT j hj) (hbudgetT' j hj) s hs
   have hCol := hCc W x
   set Mn : ℝ := ‖SmoothCcTensor.toHs (g := g₀) (r := 0) (s := 2) (2 * k) W‖ with hMn_def
-  have hMn_nn : 0 ≤ Mn := norm_nonneg _
+  have : 0 ≤ Mn := norm_nonneg _
   have hHebey : Mn ≤ Ch * ∑ j ∈ Finset.range (2 * (2 * k) + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 2 j W‖ := by
     refine le_trans (hCh W) ?_

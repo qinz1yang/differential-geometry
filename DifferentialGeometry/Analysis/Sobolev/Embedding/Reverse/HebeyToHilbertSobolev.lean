@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter Topology
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -12,7 +12,6 @@ open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
 namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Analysis.Sobolev.Tensor
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]

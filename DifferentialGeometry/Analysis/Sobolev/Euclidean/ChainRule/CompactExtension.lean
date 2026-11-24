@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set Filter Topology Metric Function
 open scoped ENNReal NNReal
@@ -142,7 +142,7 @@ theorem exists_smoothDiffeoBoundedAtOrder_of_compact_localDiffeomorph
     linarith
   have hε_lt_W : ε < εW := by
     dsimp [ε]
-    have hmin_pos : 0 < min εW δ := lt_min hεW_pos hδ_pos
+    have : 0 < min εW δ := lt_min hεW_pos hδ_pos
     have hmin : min εW δ ≤ εW := min_le_left _ _
     linarith
   have hε_le_δ : ε ≤ δ := by
@@ -190,7 +190,7 @@ theorem exists_smoothDiffeoBoundedAtOrder_of_compact_localDiffeomorph
     exact (Metric.cthickening_subset_thickening' hεV_pos
       (half_lt_self hεV_pos) (T '' K)).trans hεV_sub
   have hV0_V1 : V0 ⊆ V1 := subset_closure.trans hV0_closure_V1
-  have hV0_target : V0 ⊆ e.target := by
+  have : V0 ⊆ e.target := by
     rw [htarget]
     exact hV0_V1.trans (Set.image_mono hU0_W)
   have hV0_closure_compact : IsCompact (closure V0) :=

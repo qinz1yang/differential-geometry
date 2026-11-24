@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpa
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal BigOperators

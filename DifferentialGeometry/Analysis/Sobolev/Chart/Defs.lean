@@ -402,7 +402,7 @@ theorem wkpNormChart_lt_top_of_memWkpChart
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : M → ℝ)).Nonempty}
       with hS_def
   have hS_finite : S.Finite := hSupport_finite
-  have hf_support_S : Function.support f ⊆ S := by
+  have : Function.support f ⊆ S := by
     intro α hα
     by_contra hαS
     apply hα

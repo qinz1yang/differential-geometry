@@ -10,10 +10,8 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.UniformChartBounds.F
 open DifferentialGeometry.TensorMetric
   (riemannianFiberNormSq)
 open DifferentialGeometry.Analysis.Elliptic
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter Topology Metric DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators
@@ -26,7 +24,6 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Tensor
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicSobolev
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -106,7 +103,7 @@ private theorem eLpNorm_abs_rawPullR_ball_le_tensorL2Norm
     rw [hX_def]
     exact h_key.trans (mul_le_mul_of_nonneg_left h_blk (zero_le))
   set L : ℝ := tensorL2Norm (I := I) (M := M) g r s S.toFun with hL_def
-  have hL_nn : 0 ≤ L := tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun
+  have : 0 ≤ L := tensorL2Norm_nonneg (I := I) (M := M) g r s S.toFun
   have h_hs_ne : tensorPouSobolevHsNorm (I := I) (M := M) g 0 S ≠ ⊤ :=
     (tensorPouSobolevHsNorm_lt_top (I := I) (M := M) g 0 S).ne
   have h_rhs_ne :
@@ -250,7 +247,7 @@ private theorem sharpRawPullCenter_le_jetSum
   have hmem0 : (0 : ℕ) ∈ Finset.range (m + 1) :=
     Finset.mem_range.mpr (Nat.succ_pos m)
   set Cmax : ℝ := (Finset.range (m + 1)).sup' ⟨0, hmem0⟩ Cjfun with hCmax_def
-  have hCmax_nn : 0 ≤ Cmax :=
+  have : 0 ≤ Cmax :=
     le_trans (hCjfun_nn 0) (Finset.le_sup' Cjfun hmem0)
   set Kfun : ℕ → ℝ := fun i =>
     (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
@@ -605,7 +602,7 @@ private theorem sharpFiberNormSq_le_jetSum_on_superlevel
     have hgoal : c / 2 < (chartAtlasPOU I M α : M → ℝ)
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
       rw [hpull]
-      have hx_ge : c ≤ (chartAtlasPOU I M α : M → ℝ) x := hx_K
+      have : c ≤ (chartAtlasPOU I M α : M → ℝ) x := hx_K
       linarith
     exact hgoal
   have hρ_on_O : ∀ y ∈ O,
@@ -631,7 +628,7 @@ private theorem sharpFiberNormSq_le_jetSum_on_superlevel
   have hDmax_nn : 0 ≤ Dmax := le_sup_right
   set npairs : ℝ := (Fintype.card ((Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E))) : ℝ) with hnp_def
-  have hnp_nn : 0 ≤ npairs := Nat.cast_nonneg _
+  have : 0 ≤ npairs := Nat.cast_nonneg _
   refine ⟨C₁ * npairs * Dmax ^ 2, by positivity, ?_⟩
   intro T x hx
   set jsn : ℝ := ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 2),
@@ -761,7 +758,7 @@ theorem exists_riemannianFiberNorm_le_iteratedCovGrad_l2_jetSum_supercritical
     have h := sq_sum_le_card_mul_sum_sq (s := Finset.range w)
       (f := fun i => ‖iteratedCovGrad (I := I) g r s i T‖)
     simpa using h
-  have hjs_nonneg : 0 ≤ ∑ i ∈ Finset.range w,
+  have : 0 ≤ ∑ i ∈ Finset.range w,
       ‖iteratedCovGrad (I := I) g r s i T‖ ^ 2 :=
     Finset.sum_nonneg (fun i _ => sq_nonneg _)
   calc riemannianFiberNormSq (I := I) (M := M) g r s x (T.toSection x)

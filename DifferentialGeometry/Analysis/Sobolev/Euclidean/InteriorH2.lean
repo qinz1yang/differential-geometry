@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.RestrictedDiffQuotLp
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Metric Set Filter Topology
 open scoped ENNReal

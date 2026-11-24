@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Campanat
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set Metric
 open scoped Topology ENNReal
