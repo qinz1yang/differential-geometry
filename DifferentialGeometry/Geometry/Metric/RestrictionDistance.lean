@@ -151,14 +151,6 @@ private def diskSegmentPoint (x y : closedDisk) (t : ℝ) (ht : t ∈ Icc (0 : �
       abel
     rwa [heq] at h⟩
 
-private theorem dist_diskSegmentPoint (x y : closedDisk) {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)
-    (ht : t ∈ Icc (0 : ℝ) 1) :
-    dist (diskSegmentPoint x y s hs) (diskSegmentPoint x y t ht) = |s - t| * dist x y := by
-  change dist ((x : ℂ) + s • ((y : ℂ) - x)) ((x : ℂ) + t • ((y : ℂ) - x)) = _
-  rw [dist_add_left, dist_eq_norm, ← sub_smul, norm_smul, Real.norm_eq_abs, ← dist_eq_norm,
-    dist_comm]
-  rfl
-
 private theorem exists_lipschitz_of_locally_lipschitz_closedDisk {Y : Type*} [PseudoEMetricSpace Y]
     (f : closedDisk → Y)
     (hloc : ∀ z : closedDisk, ∃ s ∈ 𝓝 z, ∃ K : ℝ≥0, ∀ x ∈ s, ∀ y ∈ s,
@@ -211,7 +203,14 @@ private theorem exists_lipschitz_of_locally_lipschitz_closedDisk {Y : Type*} [Ps
       have hd : dist (diskSegmentPoint x y ((k : ℝ) / n) (hmem k hk'))
           (diskSegmentPoint x y (((k + 1 : ℕ) : ℝ) / n) (hmem (k + 1) hk)) =
           dist x y / n := by
-        rw [dist_diskSegmentPoint]
+        rw [show dist (diskSegmentPoint x y ((k : ℝ) / n) (hmem k hk'))
+            (diskSegmentPoint x y (((k + 1 : ℕ) : ℝ) / n) (hmem (k + 1) hk)) =
+            |(k : ℝ) / n - ((k + 1 : ℕ) : ℝ) / n| * dist x y from by
+          change dist ((x : ℂ) + ((k : ℝ) / n) • ((y : ℂ) - x))
+            ((x : ℂ) + (((k + 1 : ℕ) : ℝ) / n) • ((y : ℂ) - x)) = _
+          rw [dist_add_left, dist_eq_norm, ← sub_smul, norm_smul, Real.norm_eq_abs,
+            ← dist_eq_norm, dist_comm]
+          rfl]
         have : |(k : ℝ) / n - ((k + 1 : ℕ) : ℝ) / n| = 1 / n := by
           rw [Nat.cast_succ, ← sub_div, abs_div, abs_of_pos hnpos]
           norm_num
