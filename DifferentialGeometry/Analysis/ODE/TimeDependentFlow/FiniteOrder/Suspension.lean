@@ -42,7 +42,7 @@ import all Mathlib.Topology.Neighborhoods
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Function Filter Bundle TauCeti
 open scoped Manifold Topology ContDiff

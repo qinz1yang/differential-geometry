@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.ODE
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.FiniteOrderFlow.SublevelInv
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter Function
 open scoped Topology

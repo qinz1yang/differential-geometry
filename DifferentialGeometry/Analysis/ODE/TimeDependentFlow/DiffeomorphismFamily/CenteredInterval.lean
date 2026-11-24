@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.Diffeomorph.InverseFamily
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Function Bundle
 open scoped Manifold Topology ContDiff
 

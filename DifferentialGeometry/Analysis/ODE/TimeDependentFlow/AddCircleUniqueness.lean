@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.AddCircle.VectorField
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter Manifold
 open scoped Manifold ContDiff Topology

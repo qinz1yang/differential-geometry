@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Function Filter Bundle
 open scoped Topology Manifold ContDiff
 

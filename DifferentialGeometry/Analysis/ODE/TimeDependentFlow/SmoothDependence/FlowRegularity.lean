@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Global.Interio
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Set Function Filter
 open scoped Manifold ContDiff Topology
