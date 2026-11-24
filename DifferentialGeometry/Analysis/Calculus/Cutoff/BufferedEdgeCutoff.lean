@@ -18,12 +18,6 @@ section RealProfiles
 
 variable {χ : ℝ → ℝ}
 
-theorem cfs_abs_sub_le_of_abs_deriv_le {g : ℝ → ℝ} (hg : Differentiable ℝ g) {C : ℝ}
-    (hC : ∀ s, |deriv g s| ≤ C) (a b : ℝ) : |g a - g b| ≤ C * |a - b| := by
-  have h := Convex.norm_image_sub_le_of_norm_deriv_le (s := univ) (fun x _ => hg x)
-    (fun x _ => by rw [Real.norm_eq_abs]; exact hC x) convex_univ (mem_univ b) (mem_univ a)
-  simpa [Real.norm_eq_abs] using h
-
 theorem cfsRamp_mem_Icc (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) (a b t : ℝ) :
     cfsRamp χ a b t ∈ Icc (0 : ℝ) 1 :=
   hχI _
@@ -34,9 +28,12 @@ theorem cfsRamp_monotone (hχmono : Monotone χ) {a b : ℝ} (hab : a < b) :
 
 theorem abs_cfsRamp_sub_le (hχ : ContDiff ℝ ∞ χ) {P : ℝ} (hP : ∀ t, |deriv χ t| ≤ P) {a b : ℝ}
     (hab : a < b) (s t : ℝ) :
-    |cfsRamp χ a b s - cfsRamp χ a b t| ≤ P / (b - a) * |s - t| :=
-  cfs_abs_sub_le_of_abs_deriv_le (fun x => (hasDerivAt_cfsRamp hχ a b x).differentiableAt)
-    (abs_deriv_cfsRamp_le hχ hP hab) s t
+    |cfsRamp χ a b s - cfsRamp χ a b t| ≤ P / (b - a) * |s - t| := by
+  have h := Convex.norm_image_sub_le_of_norm_deriv_le (s := univ)
+    (fun x _ => (hasDerivAt_cfsRamp hχ a b x).differentiableAt)
+    (fun x _ => by rw [Real.norm_eq_abs]; exact abs_deriv_cfsRamp_le hχ hP hab x)
+    convex_univ (mem_univ t) (mem_univ s)
+  simpa [Real.norm_eq_abs] using h
 
 theorem cfsRamp_comp_eventually_zero {H : Type*} [TopologicalSpace H] (hχ0 : ∀ t ≤ 0, χ t = 0)
     {a b : ℝ} (hab : a < b) {g : H → ℝ} {z : H} (hg : ContinuousAt g z) (h : g z < a) :
@@ -113,9 +110,12 @@ theorem abs_deriv_cfsTrunc_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, �
 theorem abs_cfsTrunc_sub_le (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ}
     (hP : ∀ t, |deriv χ t| ≤ P) (a b : ℝ) :
-    |cfsTrunc χ a - cfsTrunc χ b| ≤ (1 + 2 * P) * |a - b| :=
-  cfs_abs_sub_le_of_abs_deriv_le ((contDiff_cfsTrunc hχ).differentiable (by simp))
-    (abs_deriv_cfsTrunc_le hχ hχ0 hχ1 hχI hP) a b
+    |cfsTrunc χ a - cfsTrunc χ b| ≤ (1 + 2 * P) * |a - b| := by
+  have h := Convex.norm_image_sub_le_of_norm_deriv_le (s := univ)
+    (fun x _ => (contDiff_cfsTrunc hχ).differentiable (by simp) x)
+    (fun x _ => by rw [Real.norm_eq_abs]; exact abs_deriv_cfsTrunc_le hχ hχ0 hχ1 hχI hP x)
+    convex_univ (mem_univ b) (mem_univ a)
+  simpa [Real.norm_eq_abs] using h
 
 end RealProfiles
 
