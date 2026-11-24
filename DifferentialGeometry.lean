@@ -3703,7 +3703,6 @@ public import DifferentialGeometry.Analysis.Schauder.Holder.QuadraticSource
 public import DifferentialGeometry.Analysis.Schauder.Holder.Scaling
 public import DifferentialGeometry.Analysis.Schauder.Holder.SecondOrderComposition
 public import DifferentialGeometry.Analysis.Schauder.Holder.Space
-public import DifferentialGeometry.Analysis.Schauder.Parabolic.BallRetraction
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Basic
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Compactness
 public import DifferentialGeometry.Analysis.Schauder.Parabolic.Chart.Estimate
