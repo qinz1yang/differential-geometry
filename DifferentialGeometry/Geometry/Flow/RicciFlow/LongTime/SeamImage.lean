@@ -16,24 +16,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u v
 
-private theorem range_cast_eq_of_pointwise {X Y : Type u} {A : Type v}
-    (hXY : X = Y) (f : A → X) (g : A → Y) (e : A ≃ A)
-    (hpoint : ∀ x, cast hXY (f (e x)) = g x) :
-    range (fun x => cast hXY (f x)) = range g := by
-  ext y
-  constructor
-  · rintro ⟨x, rfl⟩
-    exact ⟨e.symm x, by simpa using (hpoint (e.symm x)).symm⟩
-  · rintro ⟨x, rfl⟩
-    exact ⟨e x, hpoint x⟩
-
-private theorem heq_range_of_cast_range_eq {X Y : Type u} {A : Type v}
-    (hXY : X = Y) (f : A → X) (g : A → Y)
-    (hrange : range (fun x => cast hXY (f x)) = range g) :
-    HEq (range f) (range g) := by
-  subst Y
-  exact heq_of_eq hrange
-
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
   {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
 
@@ -50,16 +32,26 @@ theorem sliceRange_of_pointwise (s : RegularSlice F.observation)
     (f : Torus → (postStage F.observation s.time).Carrier)
     (seam : Torus → s.stage.Carrier) (e : Torus ≃ Torus)
     (hpoint : ∀ x, sliceCast s (f (e x)) = seam x) :
-    range (fun x => sliceCast s (f x)) = range seam :=
-  range_cast_eq_of_pointwise _ f seam e hpoint
+    range (fun x => sliceCast s (f x)) = range seam := by
+  ext y
+  constructor
+  · rintro ⟨x, rfl⟩
+    exact ⟨e.symm x, by simpa using (hpoint (e.symm x)).symm⟩
+  · rintro ⟨x, rfl⟩
+    exact ⟨e x, hpoint x⟩
 
 theorem sliceRange_heq_of_pointwise (s : RegularSlice F.observation)
     (f : Torus → (postStage F.observation s.time).Carrier)
     (seam : Torus → s.stage.Carrier) (e : Torus ≃ Torus)
     (hpoint : ∀ x, sliceCast s (f (e x)) = seam x) :
-    HEq (range f) (range seam) :=
-  heq_range_of_cast_range_eq _ f seam
-    (sliceRange_of_pointwise s f seam e hpoint)
+    HEq (range f) (range seam) := by
+  have hXY : (postStage F.observation s.time).Carrier = s.stage.Carrier :=
+    congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) (postStage_eq_sliceStage s)
+  have hrange : range (fun x => cast hXY (f x)) = range seam := by
+    simpa only [sliceCast] using sliceRange_of_pointwise s f seam e hpoint
+  exact (Eq.rec (motive := fun (Z : Type u) (hZ : (postStage F.observation s.time).Carrier = Z) =>
+      HEq (range f) (range (fun x : Torus => cast hZ (f x)))) HEq.rfl hXY).trans
+    (heq_of_eq hrange)
 
 theorem seamRange_of_pointwise {K : ℕ}
     (cores : PersistentHyperbolicCores F K) (s : RegularSlice F.observation)
@@ -89,9 +81,19 @@ theorem seamImage_of_pointwise {K : ℕ}
         (D.reconstructionAtlas.torusInPrime D.reconstruction b x).val) :
     HEq (range (fun x : Torus => cores.map i s.time ht (T.cuspMap q (x, halfZero))))
       (range (fun x : Torus =>
-        (D.reconstructionAtlas.torusInPrime D.reconstruction b x).val)) :=
-  heq_range_of_cast_range_eq _ _ _
-    (seamRange_of_pointwise cores s ht i T q C D b e hpoint)
+        (D.reconstructionAtlas.torusInPrime D.reconstruction b x).val)) := by
+  have hXY : (postStage F.observation s.time).Carrier = s.stage.Carrier :=
+    congrArg (fun Q : OrientedThreeStage.{u} => Q.Carrier) (postStage_eq_sliceStage s)
+  have hrange : range (fun x : Torus => cast hXY
+      (cores.map i s.time ht (T.cuspMap q (x, halfZero)))) =
+      range (fun x : Torus =>
+        (D.reconstructionAtlas.torusInPrime D.reconstruction b x).val) := by
+    simpa only [sliceCast] using seamRange_of_pointwise cores s ht i T q C D b e hpoint
+  exact (Eq.rec (motive := fun (Z : Type u) (hZ : (postStage F.observation s.time).Carrier = Z) =>
+      HEq (range (fun x : Torus => cores.map i s.time ht (T.cuspMap q (x, halfZero))))
+        (range (fun x : Torus => cast hZ
+          (cores.map i s.time ht (T.cuspMap q (x, halfZero)))))) HEq.rfl hXY).trans
+    (heq_of_eq hrange)
 
 theorem seamImageFamily_of_pointwise {K : ℕ}
     (slices : ℕ → RegularSlice F.observation)
