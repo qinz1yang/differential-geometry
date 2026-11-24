@@ -1,9 +1,316 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Subsequence
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingOppositeArms
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Topology.Order.Basic
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteShortening
+public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
+public import DifferentialGeometry.Geometry.Exponential.ProperBalls
 
 @[expose] public section
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Filter Manifold Set
+open scoped Topology ContDiff Manifold
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+
+theorem tendsto_equal_arm_distance_of_angle_pi {ι : Type*} {l : Filter ι}
+    {d theta : ι → ℝ} {r : ℝ} (hr : 0 < r)
+    (hd : ∀ᶠ i in l, 0 ≤ d i ∧ d i ≤ 2 * r)
+    (htheta : Tendsto theta l (𝓝 Real.pi))
+    (hcompare : ∀ᶠ i in l, theta i ≤ comparisonAngle r r (d i)) :
+    Tendsto d l (𝓝 (2 * r)) := by
+  have hangle : Tendsto (fun i => comparisonAngle r r (d i)) l (𝓝 Real.pi) :=
+    tendsto_of_tendsto_of_tendsto_of_le_of_le' htheta tendsto_const_nhds hcompare
+      (Filter.Eventually.of_forall fun i => (comparisonAngle_mem_Icc r r (d i)).2)
+  have hcos : Tendsto (fun i => Real.cos (comparisonAngle r r (d i))) l (𝓝 (-1)) := by
+    simpa only [Real.cos_pi, Function.comp_def] using
+      Real.continuous_cos.continuousAt.tendsto.comp hangle
+  have hformula : ∀ᶠ i in l,
+      d i ^ 2 = 2 * r ^ 2 * (1 - Real.cos (comparisonAngle r r (d i))) := by
+    filter_upwards [hd] with i hi
+    have hlower : |r - r| ≤ d i := by simpa only [sub_self, abs_zero] using hi.1
+    have hupper : d i ≤ r + r := by linarith [hi.2]
+    have hcosine := cos_comparisonAngle hr hr hlower hupper
+    have hden : 2 * r * r ≠ 0 := by positivity
+    have hid := (div_eq_iff hden).mp hcosine.symm
+    nlinarith
+  have hprod : Tendsto
+      (fun i => 2 * r ^ 2 * (1 - Real.cos (comparisonAngle r r (d i))))
+      l (𝓝 ((2 * r) ^ 2)) := by
+    have hlimit := (tendsto_const_nhds :
+      Tendsto (fun _ : ι => 2 * r ^ 2) l (𝓝 (2 * r ^ 2))).mul
+        ((tendsto_const_nhds : Tendsto (fun _ : ι => (1 : ℝ)) l (𝓝 1)).sub hcos)
+    have heq : 2 * r ^ 2 * (1 - (-1)) = (2 * r) ^ 2 := by ring
+    simpa only [heq] using hlimit
+  have hsq : Tendsto (fun i => d i ^ 2) l (𝓝 ((2 * r) ^ 2)) :=
+    hprod.congr' (hformula.mono fun _ hi => hi.symm)
+  have hsqrt := Real.continuous_sqrt.continuousAt.tendsto.comp hsq
+  have heq : (fun i => Real.sqrt (d i ^ 2)) =ᶠ[l] d :=
+    hd.mono fun i hi => Real.sqrt_sq hi.1
+  have hrnonneg : 0 ≤ 2 * r := by positivity
+  simpa only [Real.sqrt_sq hrnonneg] using hsqrt.congr' heq
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable [RiemannianBundle (fun x : M => TangentSpace I x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] [ConnectedSpace M]
+
+theorem tendsto_rescaled_intrinsic_opposite_arms
+    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
+      tensor04SectionalNonnegativeCone (I := I) (M := M))
+    (o : ℕ → M) (u v : ∀ i, TangentSpace I (o i)) (a b lam : ℕ → ℝ)
+    (ha : ∀ i, 0 < a i) (hb : ∀ i, 0 < b i) (hlam : ∀ i, 0 < lam i)
+    (hu : ∀ i, g.inner (o i) (u i) (u i) = 1)
+    (hv : ∀ i, g.inner (o i) (v i) (v i) = 1)
+    (hminA : ∀ i, (riemannianEDist I (o i)
+      (intrinsicGeodesic (I := I) g hEnorm (o i) (u i) (a i))).toReal = a i)
+    (hminB : ∀ i, (riemannianEDist I (o i)
+      (intrinsicGeodesic (I := I) g hEnorm (o i) (v i) (b i))).toReal = b i)
+    (hfarA : Tendsto (fun i => lam i * a i) atTop atTop)
+    (hfarB : Tendsto (fun i => lam i * b i) atTop atTop)
+    (hangle : Tendsto (fun i => comparisonAngle (a i) (b i)
+      (riemannianEDist I
+        (intrinsicGeodesic (I := I) g hEnorm (o i) (u i) (a i))
+        (intrinsicGeodesic (I := I) g hEnorm (o i) (v i) (b i))).toReal)
+      atTop (𝓝 Real.pi))
+    {r : ℝ} (hr : 0 < r) :
+    Tendsto (fun i => lam i * (riemannianEDist I
+      (intrinsicGeodesic (I := I) g hEnorm (o i) (u i) (r / lam i))
+      (intrinsicGeodesic (I := I) g hEnorm (o i) (v i) (r / lam i))).toReal)
+      atTop (𝓝 (2 * r)) := by
+  let d : ℕ → ℝ := fun i => lam i * (riemannianEDist I
+    (intrinsicGeodesic (I := I) g hEnorm (o i) (u i) (r / lam i))
+    (intrinsicGeodesic (I := I) g hEnorm (o i) (v i) (r / lam i))).toReal
+  let theta : ℕ → ℝ := fun i => comparisonAngle (a i) (b i)
+    (riemannianEDist I
+      (intrinsicGeodesic (I := I) g hEnorm (o i) (u i) (a i))
+      (intrinsicGeodesic (I := I) g hEnorm (o i) (v i) (b i))).toReal
+  have hlarge : ∀ᶠ i in atTop, r / lam i ≤ a i ∧ r / lam i ≤ b i := by
+    filter_upwards [hfarA (eventually_ge_atTop r), hfarB (eventually_ge_atTop r)]
+      with i hiA hiB
+    change r ≤ lam i * a i at hiA
+    change r ≤ lam i * b i at hiB
+    constructor
+    · apply (div_le_iff₀ (hlam i)).2
+      simpa only [mul_comm] using hiA
+    · apply (div_le_iff₀ (hlam i)).2
+      simpa only [mul_comm] using hiB
+  have htri (x y z : M) : (riemannianEDist I x z).toReal ≤
+      (riemannianEDist I x y).toReal + (riemannianEDist I y z).toReal := by
+    have h := ENNReal.toReal_mono
+      (ENNReal.add_ne_top.mpr ⟨riemannianEDist_ne_top (I := I) x y,
+        riemannianEDist_ne_top (I := I) y z⟩)
+      (riemannianEDist_triangle (I := I) (x := x) (y := y) (z := z))
+    simpa only [ENNReal.toReal_add (riemannianEDist_ne_top (I := I) x y)
+      (riemannianEDist_ne_top (I := I) y z)] using h
+  have hbounds : ∀ᶠ i in atTop, 0 ≤ d i ∧ d i ≤ 2 * r := by
+    filter_upwards [hlarge] with i hi
+    have hrad : 0 < r / lam i := div_pos hr (hlam i)
+    have hradA := unit_intrinsic_subsegment_dist (I := I) g hEnorm (o i) (u i)
+      (hu i) (a i) (r / lam i) (ha i) hrad.le hi.1 (hminA i)
+    have hradB := unit_intrinsic_subsegment_dist (I := I) g hEnorm (o i) (v i)
+      (hv i) (b i) (r / lam i) (hb i) hrad.le hi.2 (hminB i)
+    constructor
+    · exact mul_nonneg (hlam i).le ENNReal.toReal_nonneg
+    · have h := htri
+        (intrinsicGeodesic (I := I) g hEnorm (o i) (u i) (r / lam i)) (o i)
+        (intrinsicGeodesic (I := I) g hEnorm (o i) (v i) (r / lam i))
+      rw [riemannianEDist_comm (I := I)
+        (x := intrinsicGeodesic (I := I) g hEnorm (o i) (u i) (r / lam i))
+        (y := o i), hradA, hradB] at h
+      change lam i * _ ≤ 2 * r
+      calc
+        _ ≤ lam i * (r / lam i + r / lam i) :=
+          mul_le_mul_of_nonneg_left h (hlam i).le
+        _ = 2 * r := by
+          field_simp [(hlam i).ne']
+          ring
+  have hcompare : ∀ᶠ i in atTop, theta i ≤ comparisonAngle r r (d i) := by
+    filter_upwards [hlarge] with i hi
+    have hrad : 0 < r / lam i := div_pos hr (hlam i)
+    have h := complete_comparisonAngle_shortening (I := I) g hEnorm hsec
+      (o i) (u i) (v i) (r / lam i) (a i) (r / lam i) (b i)
+      hrad hi.1 hrad hi.2 (hu i) (hv i) (hminA i) (hminB i)
+    have hscale := comparisonAngle_scale (r / lam i) (r / lam i)
+      (riemannianEDist I
+        (intrinsicGeodesic (I := I) g hEnorm (o i) (u i) (r / lam i))
+        (intrinsicGeodesic (I := I) g hEnorm (o i) (v i) (r / lam i))).toReal
+      (hlam i)
+    have hcancel : lam i * (r / lam i) = r := by field_simp [(hlam i).ne']
+    rw [hcancel] at hscale
+    exact h.trans_eq hscale.symm
+  exact tendsto_equal_arm_distance_of_angle_pi hr hbounds hangle hcompare
+
+end DifferentialGeometry.Geometry.Comparison.Toponogov
+end
+end
+
+section
+
+set_option autoImplicit false
+
+noncomputable section
+
+open Bundle Filter Manifold Set
+open scoped Topology ContDiff Manifold
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Riemannian
+open DifferentialGeometry.Geometry.Riemannian.Exponential
+
+namespace DifferentialGeometry.Geometry.Comparison.Toponogov
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
+
+attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  Tensor0SBundle.tangentSpaceNormedSpace
+
+variable [RiemannianBundle (fun x : M => TangentSpace I x)]
+  [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
+  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] [ConnectedSpace M]
+
+theorem exists_escaping_opposite_intrinsic_arms
+    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
+    (hsec : ∀ y : M, metricRm04At (I := I) g y ∈
+      tensor04SectionalNonnegativeCone (I := I) (M := M))
+    (p : M) (x : ℕ → M) (lam : ℕ → ℝ) (hlam : ∀ i, 0 < lam i)
+    (hescape : Tendsto (fun i => (riemannianEDist I p (x i)).toReal) atTop atTop)
+    (hscaled : Tendsto (fun i => lam i * (riemannianEDist I p (x i)).toReal)
+      atTop atTop) :
+    let D : ℕ → ℝ := fun i => (riemannianEDist I p (x i)).toReal
+    ∃ phi : ℕ → ℕ, StrictMono phi ∧
+      ∃ (wMinus wPlus : ∀ n, TangentSpace I (x (phi n))),
+        (∀ n, g.inner (x (phi n)) (wMinus n) (wMinus n) = 1 ∧
+          g.inner (x (phi n)) (wPlus n) (wPlus n) = 1) ∧
+        (∀ n, intrinsicGeodesic (I := I) g hEnorm (x (phi n)) (wMinus n)
+          (D (phi n)) = p) ∧
+        (∀ n, intrinsicGeodesic (I := I) g hEnorm (x (phi n)) (wPlus n)
+          (riemannianEDist I (x (phi n)) (x (phi (n + 1)))).toReal = x (phi (n + 1))) ∧
+        (∀ n, 1 ≤ D (phi n) ∧ D (phi n) ≤
+          (riemannianEDist I (x (phi n)) (x (phi (n + 1)))).toReal) ∧
+        Tendsto (fun n => lam (phi n) * D (phi n)) atTop atTop ∧
+        Tendsto (fun n => lam (phi n) *
+          (riemannianEDist I (x (phi n)) (x (phi (n + 1)))).toReal) atTop atTop ∧
+        ∀ r : ℝ, 0 < r → Tendsto (fun n => lam (phi n) * (riemannianEDist I
+          (intrinsicGeodesic (I := I) g hEnorm (x (phi n)) (wMinus n) (r / lam (phi n)))
+          (intrinsicGeodesic (I := I) g hEnorm (x (phi n)) (wPlus n)
+            (r / lam (phi n)))).toReal) atTop (𝓝 (2 * r)) := by
+  dsimp only
+  let D : ℕ → ℝ := fun i => (riemannianEDist I p (x i)).toReal
+  obtain ⟨phi, hphi, u, v, hu, hvunit, hvconv, hvend, hpositive, hgrowth,
+    _, hratio, hselectedScaled, _⟩ :=
+    exists_convergent_fast_radial_arms (I := I) g hEnorm p x lam hescape hscaled
+  let q : ℕ → M := fun n => x (phi n)
+  let a : ℕ → ℝ := fun n => D (phi n)
+  let c : ℕ → ℝ := fun n => (riemannianEDist I (q n) (q (n + 1))).toReal
+  let scale : ℕ → ℝ := fun n => lam (phi n)
+  have ha (n : ℕ) : 0 < a n := by
+    change 0 < (riemannianEDist I p (x (phi n))).toReal
+    linarith [hpositive n]
+  have hscale (n : ℕ) : 0 < scale n := hlam (phi n)
+  have hdouble (n : ℕ) : 2 * a n ≤ a (n + 1) := by
+    have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+    calc
+      2 * a n ≤ ((n : ℝ) + 2) * a n :=
+        mul_le_mul_of_nonneg_right (by linarith) (ha n).le
+      _ ≤ a (n + 1) := hgrowth n
+  have htri (y z w : M) : (riemannianEDist I y w).toReal ≤
+      (riemannianEDist I y z).toReal + (riemannianEDist I z w).toReal := by
+    have h := ENNReal.toReal_mono
+      (ENNReal.add_ne_top.mpr ⟨riemannianEDist_ne_top (I := I) y z,
+        riemannianEDist_ne_top (I := I) z w⟩)
+      (riemannianEDist_triangle (I := I) (x := y) (y := z) (z := w))
+    simpa only [ENNReal.toReal_add (riemannianEDist_ne_top (I := I) y z)
+      (riemannianEDist_ne_top (I := I) z w)] using h
+  have hconnector (n : ℕ) : a n ≤ c n := by
+    have h := htri p (q n) (q (n + 1))
+    change a (n + 1) ≤ a n + c n at h
+    linarith [hdouble n]
+  have hc (n : ℕ) : 0 < c n := (ha n).trans_le (hconnector n)
+  have hbackDistance (n : ℕ) : (riemannianEDist I (q n) p).toReal = a n := by
+    rw [riemannianEDist_comm]
+  have hexMinus : ∀ n, ∃ w : TangentSpace I (q n), g.inner (q n) w w = 1 ∧
+      intrinsicGeodesic (I := I) g hEnorm (q n) w (a n) = p := by
+    intro n
+    have hdistpos : 0 < (riemannianEDist I (q n) p).toReal := by
+      rw [hbackDistance]
+      exact ha n
+    obtain ⟨w, hw, hend⟩ := exists_unit_intrinsic_vector_of_pos_distance (I := I)
+      g hEnorm (q n) p hdistpos
+    refine ⟨w, hw, ?_⟩
+    simpa only [hbackDistance] using hend
+  have hexPlus : ∀ n, ∃ w : TangentSpace I (q n), g.inner (q n) w w = 1 ∧
+      intrinsicGeodesic (I := I) g hEnorm (q n) w (c n) = q (n + 1) := by
+    intro n
+    exact exists_unit_intrinsic_vector_of_pos_distance (I := I)
+      g hEnorm (q n) (q (n + 1)) (hc n)
+  choose wMinus hwMinus hwMinusEnd using hexMinus
+  choose wPlus hwPlus hwPlusEnd using hexPlus
+  have hminMinus (n : ℕ) : (riemannianEDist I (q n)
+      (intrinsicGeodesic (I := I) g hEnorm (q n) (wMinus n) (a n))).toReal = a n := by
+    rw [hwMinusEnd, hbackDistance]
+  have hminPlus (n : ℕ) : (riemannianEDist I (q n)
+      (intrinsicGeodesic (I := I) g hEnorm (q n) (wPlus n) (c n))).toReal = c n := by
+    rw [hwPlusEnd]
+  have hradialMin (n : ℕ) : (riemannianEDist I p
+      (intrinsicGeodesic (I := I) g hEnorm p (v n) (a n))).toReal = a n := by
+    rw [hvend]
+  have hvnext : Tendsto (fun n => v (n + 1)) atTop (𝓝 u) :=
+    hvconv.comp (tendsto_add_atTop_nat 1)
+  have hfar : Tendsto (fun n => comparisonAngle (a n) (c n) (a (n + 1)))
+      atTop (𝓝 Real.pi) := by
+    have h := tendsto_far_comparisonAngle_pi_of_convergent_initial_vectors (I := I)
+      g hEnorm hsec p u v (fun n => v (n + 1)) a (fun n => a (n + 1))
+      hu hvunit (fun n => hvunit (n + 1)) hvconv hvnext ha hdouble
+      hradialMin (fun n => hradialMin (n + 1)) hratio
+    have hend (n : ℕ) : intrinsicGeodesic (I := I) g hEnorm p (v n) (a n) = q n :=
+      hvend n
+    simpa only [hend, c] using h
+  have hmovingAngle : Tendsto (fun n => comparisonAngle (a n) (c n)
+      (riemannianEDist I
+        (intrinsicGeodesic (I := I) g hEnorm (q n) (wMinus n) (a n))
+        (intrinsicGeodesic (I := I) g hEnorm (q n) (wPlus n) (c n))).toReal)
+      atTop (𝓝 Real.pi) := by
+    simpa only [hwMinusEnd, hwPlusEnd] using hfar
+  have hscaledA : Tendsto (fun n => scale n * a n) atTop atTop := hselectedScaled
+  have hscaledC : Tendsto (fun n => scale n * c n) atTop atTop := by
+    apply tendsto_atTop_mono _ hscaledA
+    intro n
+    exact mul_le_mul_of_nonneg_left (hconnector n) (hscale n).le
+  refine ⟨phi, hphi, wMinus, wPlus, ?_, hwMinusEnd, hwPlusEnd, ?_, hscaledA, hscaledC, ?_⟩
+  · intro n
+    exact ⟨hwMinus n, hwPlus n⟩
+  · intro n
+    exact ⟨hpositive n, hconnector n⟩
+  · intro r hr
+    exact tendsto_rescaled_intrinsic_opposite_arms (I := I) g hEnorm hsec q wMinus wPlus
+      a c scale ha hc hscale hwMinus hwPlus hminMinus hminPlus hscaledA hscaledC hmovingAngle hr
+
+end DifferentialGeometry.Geometry.Comparison.Toponogov
+end
+end
 
 set_option autoImplicit false
 
