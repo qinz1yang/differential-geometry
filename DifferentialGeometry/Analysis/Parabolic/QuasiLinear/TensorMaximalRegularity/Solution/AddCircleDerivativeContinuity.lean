@@ -182,14 +182,6 @@ private theorem tensorHsInclusionPi_apply
     tensorHsInclusionPi g h x i = tensorHsInclusion h (x i) := by
   simp only [tensorHsInclusionPi, ContinuousLinearMap.piLpMap_apply]
 
-omit [Fintype ι] in
-private theorem continuousOn_tensorHsInclusionPi
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    {a b : ℝ} (h : a ≤ b) {X : Type*} [TopologicalSpace X] {s : Set X}
-    (u : X → PiLp 2 (fun _ : ι => TensorHs g 0 0 b)) (hu : ContinuousOn u s) :
-    ContinuousOn (fun x => tensorHsInclusionPi g h (u x)) s :=
-  (tensorHsInclusionPi g h).continuous.comp_continuousOn hu
-
 theorem exists_continuousOn_representative_of_parameterSecondDerivative_forcing_lift
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {T : ℝ} (hT : 0 < T)
@@ -255,10 +247,10 @@ theorem exists_continuousOn_representative_of_parameterSecondDerivative_forcing_
   obtain ⟨w, hw, hwlo⟩ :=
     AddCircle.exists_continuousOn_tensorHsInclusion_eq_of_parameterSecondDerivative_lift
       g 0 (σ := ((0 : ℕ) : ℝ)) (by norm_num) (fun t => K₃ (u t)) (fun t => K₂ (v t))
-        (continuousOn_tensorHsInclusionPi g
-          (by norm_num : ((0 + 1 : ℕ) : ℝ) + 2 ≤ (2 : ℝ) + 1) u hu)
-        (continuousOn_tensorHsInclusionPi g
-          (by norm_num : ((0 : ℕ) : ℝ) + 2 ≤ ((1 : ℕ) : ℝ) + 1) v hv) hcompat
+        ((tensorHsInclusionPi g
+          (by norm_num : ((0 + 1 : ℕ) : ℝ) + 2 ≤ (2 : ℝ) + 1)).continuous.comp_continuousOn hu)
+        ((tensorHsInclusionPi g
+          (by norm_num : ((0 : ℕ) : ℝ) + 2 ≤ ((1 : ℕ) : ℝ) + 1)).continuous.comp_continuousOn hv) hcompat
   refine ⟨w, hw, ?_, ?_⟩
   · intro t ht
     apply PiLp.ext
