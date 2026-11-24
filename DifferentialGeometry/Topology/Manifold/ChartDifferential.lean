@@ -21,12 +21,6 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J 1 N]
   [I.Boundaryless] [J.Boundaryless]
 
-private theorem mdifferentiableAt_inverse_chart (p : M) {y : E}
-    (hy : y ∈ (extChartAt I p).target) :
-    MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I p).symm y := by
-  simpa only [I.range_eq_univ, mdifferentiableWithinAt_univ] using
-    (mdifferentiableWithinAt_extChartAt_symm (I := I) hy)
-
 omit [J.Boundaryless] in
 private theorem fderiv_fixed_chart_of_mdifferentiableAt
     (f : M → N) (p : M) (q : N) (x : M)
@@ -37,7 +31,9 @@ private theorem fderiv_fixed_chart_of_mdifferentiableAt
         ((mfderiv I J f x).comp ((trivializationAt E (TangentSpace I) p).symmL ℝ x)) := by
   have hxs : x ∈ (chartAt H p).source := by simpa only [extChartAt_source] using hx
   have hfqs : f x ∈ (chartAt H' q).source := by simpa only [extChartAt_source] using hfx
-  have hφ := mdifferentiableAt_inverse_chart p ((extChartAt I p).map_source hx)
+  have hφ : MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I p).symm (extChartAt I p x) := by
+    simpa only [I.range_eq_univ, mdifferentiableWithinAt_univ] using
+      (mdifferentiableWithinAt_extChartAt_symm (I := I) ((extChartAt I p).map_source hx))
   have hψ := mdifferentiableAt_extChartAt (I := J) hfqs
   have hleft := (extChartAt I p).left_inv hx
   have hf' : MDifferentiableAt I J f ((extChartAt I p).symm (extChartAt I p x)) := by
@@ -70,9 +66,14 @@ theorem mdifferentiableAt_iff_differentiableAt_fixed_chart
   have hxs : x ∈ (chartAt H p).source := by simpa only [extChartAt_source] using hx
   have hfqs : f x ∈ (chartAt H' q).source := by simpa only [extChartAt_source] using hfx
   have hφ := mdifferentiableAt_extChartAt (I := I) hxs
-  have hφinv := mdifferentiableAt_inverse_chart p ((extChartAt I p).map_source hx)
+  have hφinv : MDifferentiableAt 𝓘(ℝ, E) I (extChartAt I p).symm (extChartAt I p x) := by
+    simpa only [I.range_eq_univ, mdifferentiableWithinAt_univ] using
+      (mdifferentiableWithinAt_extChartAt_symm (I := I) ((extChartAt I p).map_source hx))
   have hψ := mdifferentiableAt_extChartAt (I := J) hfqs
-  have hψinv := mdifferentiableAt_inverse_chart q ((extChartAt J q).map_source hfx)
+  have hψinv : MDifferentiableAt 𝓘(ℝ, F) J (extChartAt J q).symm
+      (extChartAt J q (f x)) := by
+    simpa only [J.range_eq_univ, mdifferentiableWithinAt_univ] using
+      (mdifferentiableWithinAt_extChartAt_symm (I := J) ((extChartAt J q).map_source hfx))
   have hleft := (extChartAt I p).left_inv hx
   constructor
   · intro hf
