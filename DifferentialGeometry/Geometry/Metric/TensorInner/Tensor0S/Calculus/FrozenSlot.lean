@@ -161,19 +161,6 @@ theorem freezeAllBut0SField_apply_vec {s : ℕ}
   rw [freezeAllBut0SField_apply]
   exact oneFormAtSlot0S_apply (I := I) (A x) (fun i : Fin s => Y i x) q W
 
-omit [FiniteDimensional ℝ E] in
-private theorem updateSlots_apply {s : ℕ}
-    (Y : Fin s → ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (q : Fin s)
-    (Z : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (p : M) :
-    (fun i : Fin s => (Function.update Y q Z) i p) =
-      Function.update (fun i : Fin s => Y i p) q (Z p) := by
-  funext i
-  by_cases hi : i = q
-  · subst hi; simp
-  · simp [Function.update_of_ne hi]
-
 theorem freezeNabla_leibniz {s : ℕ}
     [T2Space M] [IsManifold I 1 M]
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -233,7 +220,11 @@ theorem freezeNabla_leibniz {s : ℕ}
       have hV4p :
           (fun a : Fin s => V4 a p) =
             Function.update (fun i : Fin s => Y i p) q (Usec p) := by
-        rw [hV4_def]; exact updateSlots_apply (I := I) Y q Usec p
+        rw [hV4_def]
+        funext i
+        by_cases hi : i = q
+        · simp only [Function.update_apply, ite_eq_left hi]
+        · simp only [Function.update_apply, ite_eq_right hi]
       rw [hV1p, hV4p, hB_def]
       rw [show
           freezeAllBut0SField (I := I) (M := M) A q Y p (fun _ : Fin 1 => Usec p) =
@@ -277,7 +268,11 @@ theorem freezeNabla_leibniz {s : ℕ}
     have hV4x :
         (fun a : Fin s => V4 a x) =
           Function.update (fun i : Fin s => Y i x) q (Usec x) := by
-      rw [hV4_def]; exact updateSlots_apply (I := I) Y q Usec x
+      rw [hV4_def]
+      funext i
+      by_cases hi : i = q
+      · simp only [Function.update_apply, ite_eq_left hi]
+      · simp only [Function.update_apply, ite_eq_right hi]
     rw [← Finset.add_sum_erase Finset.univ _ (Finset.mem_univ q)]
     congr 1
     · have hVq : (fun p : M => V4 q p) = (fun p : M => Usec p) := by
@@ -318,7 +313,11 @@ theorem freezeNabla_leibniz {s : ℕ}
         have hV4x :
             (fun a : Fin s => V4 a x) =
               Function.update (fun i : Fin s => Y i x) q U := by
-          rw [hV4_def, updateSlots_apply (I := I) Y q Usec x, hUsec]
+          rw [hV4_def]
+          funext i
+          by_cases hi : i = q
+          · simp only [Function.update_apply, ite_eq_left hi, hUsec]
+          · simp only [Function.update_apply, ite_eq_right hi]
         have hBeval' :
             nabla0SFun (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
                 1 cov X B x (fun _ : Fin 1 => U) =
