@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTerminalSlabScalarLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthCrossingResidualWithNeckCeiling
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthCrossingResidual
 
 @[expose] public section
 

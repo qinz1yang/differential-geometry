@@ -11388,7 +11388,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeepTranslat
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DefectJetTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeltaKnob
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthCrossingResidual
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthCrossingResidualWithNeckCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthCrossingResidualWithRecentCutoffSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriver
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverLocal
