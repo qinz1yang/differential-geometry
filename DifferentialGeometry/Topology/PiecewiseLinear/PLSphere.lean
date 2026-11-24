@@ -13,7 +13,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 theorem IsPLSphere.closure_sdiff_closure_sdiff_eq_of_isPLBall {n : ℕ} (hn : 1 ≤ n)
     {S D : Set E} (hS : IsPLSphere n S) (hD : IsPLBall n D) (hDS : D ⊆ S) :
     closure (S \ closure (S \ D)) = D := by
-  classical
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
   obtain ⟨K, hKfin, hKS⟩ := hS.isPolyhedron.exists_simplicialComplex
   let _ : Finite K.faces := hKfin.to_subtype
