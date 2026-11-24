@@ -106,14 +106,6 @@ theorem paramGramMatrix_pullback_eq_mul
   exact paramGramMatrix_eq_mul (I := I) g Ψ
     (Ψ.mdifferentiableAt one_ne_zero hw) x₀ hx
 
-omit [IsManifold I ∞ M] in
-lemma paramJacobianMatrix_det
-    (x₀ : M) (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1) (w : E) :
-    (paramJacobianMatrix (I := I) x₀ Ψ w).det =
-      (fderiv ℝ (paramChartMap (I := I) x₀ Ψ) w).det := by
-  unfold paramJacobianMatrix
-  rw [LinearMap.det_toMatrix]
-
 lemma paramGramMatrix_det_pullback
     (g : SmoothRiemannianMetric I M) (x₀ : M)
     (Ψ : PartialDiffeomorph 𝓘(ℝ, E) I E M 1)
@@ -494,15 +486,6 @@ lemma aemeasurable_paramDensity_mul_pou_indicator_chartPiece
   exact (aemeasurable_indicator_iff hS_meas).mpr
     (aemeasurable_paramDensity_mul_pou_on_chartPiece (I := I) g ρ x₀ Ψ
       hs_meas hs_source)
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-lemma pou_weight_eq_zero_of_notMem_chart
-    (ρ : SmoothPartitionOfUnity M I M univ)
-    (hρ : ρ.IsSubordinate (fun α : M => (chartAt H α).source))
-    {α x : M} (hx : x ∉ (chartAt H α).source) :
-    ρ α x = 0 := by
-  by_contra hne
-  exact hx (hρ α (subset_tsupport _ hne))
 
 theorem lintegral_image_paramChartMap_chartDensity_eq
     (g : SmoothRiemannianMetric I M) (x₀ : M)
