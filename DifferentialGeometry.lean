@@ -7908,7 +7908,6 @@ public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowGluing
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFlowOpenCore
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalFrames
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalOpenDiskBundle
-public import DifferentialGeometry.Geometry.Comparison.Soul.NormalRadialProduct
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalSplitting
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTube
 public import DifferentialGeometry.Geometry.Comparison.Soul.NormalTubeInjectivity
