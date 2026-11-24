@@ -153,54 +153,47 @@ namespace IsIntegralCurve
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {v : ℝ → ℝ × E → ℝ × E} {γ : ℝ → ℝ × E}
 
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
+private theorem fst_tangent_of_kernel {v : ℝ → ℝ × E → ℝ × E}
+    (htangent : ∀ t : ℝ, ∀ y : E, (v t (0, y)).1 = 0) {t : ℝ} {x : ℝ × E}
+    (hx : x.1 = 0) : (v t x).1 = 0 := by
+  have hx' : x = (0, x.2) := Prod.ext hx rfl
+  rw [hx']
+  exact htangent t x.2
+
 theorem fst_eq_zero_iff_of_tangent (hγ : IsIntegralCurve γ v)
     (hv : ContDiff ℝ 1 (fun p : ℝ × (ℝ × E) => v p.1 p.2))
     (htangent : ∀ t : ℝ, ∀ y : E, (v t (0, y)).1 = 0) (s t : ℝ) :
     (γ s).1 = 0 ↔ (γ t).1 = 0 := by
   simpa using DifferentialGeometry.Analysis.linearFunctional_eq_zero_iff_of_tangent
-    (l := ContinuousLinearMap.fst ℝ ℝ E) hγ hv (fun t x hx => by
-      have hx' : x = (0, x.2) := Prod.ext hx rfl
-      rw [hx']
-      exact htangent t x.2) s t
+    (l := ContinuousLinearMap.fst ℝ ℝ E) hγ hv (fun t x hx => fst_tangent_of_kernel htangent hx) s t
 
 theorem fst_pos_iff_of_tangent (hγ : IsIntegralCurve γ v)
     (hv : ContDiff ℝ 1 (fun p : ℝ × (ℝ × E) => v p.1 p.2))
     (htangent : ∀ t : ℝ, ∀ y : E, (v t (0, y)).1 = 0) (s t : ℝ) :
     0 < (γ s).1 ↔ 0 < (γ t).1 := by
   simpa using DifferentialGeometry.Analysis.linearFunctional_pos_iff_of_tangent
-    (l := ContinuousLinearMap.fst ℝ ℝ E) hγ hv (fun t x hx => by
-      have hx' : x = (0, x.2) := Prod.ext hx rfl
-      rw [hx']
-      exact htangent t x.2) s t
+    (l := ContinuousLinearMap.fst ℝ ℝ E) hγ hv (fun t x hx => fst_tangent_of_kernel htangent hx) s t
 
 theorem fst_nonneg_iff_of_tangent (hγ : IsIntegralCurve γ v)
     (hv : ContDiff ℝ 1 (fun p : ℝ × (ℝ × E) => v p.1 p.2))
     (htangent : ∀ t : ℝ, ∀ y : E, (v t (0, y)).1 = 0) (s t : ℝ) :
     0 ≤ (γ s).1 ↔ 0 ≤ (γ t).1 := by
   simpa using DifferentialGeometry.Analysis.linearFunctional_nonneg_iff_of_tangent
-    (l := ContinuousLinearMap.fst ℝ ℝ E) hγ hv (fun t x hx => by
-      have hx' : x = (0, x.2) := Prod.ext hx rfl
-      rw [hx']
-      exact htangent t x.2) s t
+    (l := ContinuousLinearMap.fst ℝ ℝ E) hγ hv (fun t x hx => fst_tangent_of_kernel htangent hx) s t
 
 theorem fst_neg_iff_of_tangent (hγ : IsIntegralCurve γ v)
     (hv : ContDiff ℝ 1 (fun p : ℝ × (ℝ × E) => v p.1 p.2))
     (htangent : ∀ t : ℝ, ∀ y : E, (v t (0, y)).1 = 0) (s t : ℝ) :
     (γ s).1 < 0 ↔ (γ t).1 < 0 := by
   simpa using DifferentialGeometry.Analysis.linearFunctional_neg_iff_of_tangent
-    (l := ContinuousLinearMap.fst ℝ ℝ E) hγ hv (fun t x hx => by
-      have hx' : x = (0, x.2) := Prod.ext hx rfl
-      rw [hx']
-      exact htangent t x.2) s t
+    (l := ContinuousLinearMap.fst ℝ ℝ E) hγ hv (fun t x hx => fst_tangent_of_kernel htangent hx) s t
 
 theorem fst_nonpos_iff_of_tangent (hγ : IsIntegralCurve γ v)
     (hv : ContDiff ℝ 1 (fun p : ℝ × (ℝ × E) => v p.1 p.2))
     (htangent : ∀ t : ℝ, ∀ y : E, (v t (0, y)).1 = 0) (s t : ℝ) :
     (γ s).1 ≤ 0 ↔ (γ t).1 ≤ 0 := by
   simpa using DifferentialGeometry.Analysis.linearFunctional_nonpos_iff_of_tangent
-    (l := ContinuousLinearMap.fst ℝ ℝ E) hγ hv (fun t x hx => by
-      have hx' : x = (0, x.2) := Prod.ext hx rfl
-      rw [hx']
-      exact htangent t x.2) s t
+    (l := ContinuousLinearMap.fst ℝ ℝ E) hγ hv (fun t x hx => fst_tangent_of_kernel htangent hx) s t
 
 end IsIntegralCurve
