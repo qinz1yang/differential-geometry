@@ -79,6 +79,12 @@ theorem exists_components_generic
         rw [connectedComponentIn_eq_image
           (DifferentialGeometry.Topology.Manifold.OneManifold.componentRep (X := C) κ).2]⟩
   have hbij : Function.Bijective toAC := by
+    have mk_componentRep' : ∀ (κ : ConnectedComponents C),
+        ConnectedComponents.mk
+          (DifferentialGeometry.Topology.Manifold.OneManifold.componentRep (X := C) κ) = κ :=
+      fun κ => by
+        unfold DifferentialGeometry.Topology.Manifold.OneManifold.componentRep
+        exact Quot.out_eq _
     constructor
     · intro κ κ' h
       have h1 : Subtype.val '' connectedComponent
@@ -96,8 +102,7 @@ theorem exists_components_generic
           ConnectedComponents.mk
             (DifferentialGeometry.Topology.Manifold.OneManifold.componentRep (X := C) κ') :=
         ConnectedComponents.coe_eq_coe.mpr h2
-      rwa [DifferentialGeometry.Topology.Manifold.OneManifold.mk_componentRep,
-        DifferentialGeometry.Topology.Manifold.OneManifold.mk_componentRep] at h3
+      rwa [mk_componentRep', mk_componentRep'] at h3
     · rintro ⟨S, x, hx, hS⟩
       refine ⟨ConnectedComponents.mk ⟨x, hx⟩, ?_⟩
       apply Subtype.ext
@@ -110,7 +115,7 @@ theorem exists_components_generic
             (DifferentialGeometry.Topology.Manifold.OneManifold.componentRep (X := C)
               (ConnectedComponents.mk ⟨x, hx⟩)) =
           ConnectedComponents.mk ⟨x, hx⟩ :=
-        DifferentialGeometry.Topology.Manifold.OneManifold.mk_componentRep _
+        mk_componentRep' _
       exact ConnectedComponents.coe_eq_coe.mp h3
   let e : (Fin m ⊕ Fin l) ≃ Component C :=
     e0.trans (Equiv.ofBijective toAC hbij)

@@ -19,11 +19,6 @@ noncomputable def componentRep {X : Type*} [TopologicalSpace X]
     (κ : ConnectedComponents X) : X :=
   Quot.out (show Quotient (connectedComponentSetoid X) from κ)
 
-theorem mk_componentRep {X : Type*} [TopologicalSpace X]
-    (κ : ConnectedComponents X) : ConnectedComponents.mk (componentRep κ) = κ := by
-  unfold componentRep
-  exact Quot.out_eq (show Quotient (connectedComponentSetoid X) from κ)
-
 private theorem isSmoothEmbedding_comp_circle_diffeomorph {X : Type*}
     [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 1) X]
     [IsManifold (𝓡∂ 1) ∞ X] {U : TopologicalSpace.Opens X}
@@ -72,6 +67,10 @@ theorem exists_arcs_loops_of_compact_oneManifold {X : Type*}
       (∀ a z, ¬ (𝓡∂ 1).IsBoundaryPoint (loop a z)) ∧
       ∀ a b, (ε (a, b)).1 = arc a (if b then ⊤ else ⊥) := by
   classical
+  have mk_componentRep' : ∀ (κ : ConnectedComponents X),
+      ConnectedComponents.mk (componentRep κ) = κ := fun κ => by
+    unfold componentRep
+    exact Quot.out_eq _
   obtain ⟨hfin, hclass⟩ := finite_connectedComponents_and_Icc_or_circle (M := X)
   let _ : Finite (ConnectedComponents X) := hfin
   let U : ConnectedComponents X → TopologicalSpace.Opens X := fun κ => componentOpens (componentRep κ)
@@ -141,7 +140,7 @@ theorem exists_arcs_loops_of_compact_oneManifold {X : Type*}
     have hκ : e (Sum.inl a) = e (Sum.inl a') := by
       have hq : ConnectedComponents.mk (componentRep (e (Sum.inl a))) =
           ConnectedComponents.mk (componentRep (e (Sum.inl a'))) := Quot.sound hc
-      rwa [mk_componentRep, mk_componentRep] at hq
+      rwa [mk_componentRep', mk_componentRep'] at hq
     exact h (Sum.inl_injective (e.injective hκ))
   have hdisjL : Pairwise fun a a' => Disjoint (range (loop a)) (range (loop a')) := by
     intro a a' h
@@ -151,7 +150,7 @@ theorem exists_arcs_loops_of_compact_oneManifold {X : Type*}
     have hκ : e (Sum.inr a) = e (Sum.inr a') := by
       have hq : ConnectedComponents.mk (componentRep (e (Sum.inr a))) =
           ConnectedComponents.mk (componentRep (e (Sum.inr a'))) := Quot.sound hc
-      rwa [mk_componentRep, mk_componentRep] at hq
+      rwa [mk_componentRep', mk_componentRep'] at hq
     exact h (Sum.inr_injective (e.injective hκ))
   have hdisjAL : ∀ a a', Disjoint (range (arc a)) (range (loop a')) := by
     intro a a'
@@ -161,7 +160,7 @@ theorem exists_arcs_loops_of_compact_oneManifold {X : Type*}
     have hκ : e (Sum.inl a) = e (Sum.inr a') := by
       have hq : ConnectedComponents.mk (componentRep (e (Sum.inl a))) =
           ConnectedComponents.mk (componentRep (e (Sum.inr a'))) := Quot.sound hc
-      rwa [mk_componentRep, mk_componentRep] at hq
+      rwa [mk_componentRep', mk_componentRep'] at hq
     exact Sum.inl_ne_inr (e.injective hκ)
   have hcover : (⋃ a, range (arc a)) ∪ (⋃ a, range (loop a)) = univ := by
     ext x
