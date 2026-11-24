@@ -38,16 +38,6 @@ def solutionGramMatrix
     metricCompInFrame (I := I) S (fun a x => basisAt x a) t x i j)
 
 omit [Fintype Idx] [DecidableEq Idx] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
-theorem solutionGramMatrix_apply
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
-    (t : Real) (x : M) (i j : Idx) :
-    solutionGramMatrix (I := I) (M := M) S basisAt t x i j =
-      (S.family.metric t).inner x (basisAt x i) (basisAt x j) := by
-  rfl
-
-omit [Fintype Idx] [DecidableEq Idx] [SigmaCompactSpace M] [T2Space M] [CompleteSpace E] in
 theorem solutionGramMatrix_posDef
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
