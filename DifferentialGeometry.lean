@@ -278,7 +278,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.QuadraticDeviati
 public import DifferentialGeometry.Analysis.Calculus.Derivative.QuotientDifference
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Radial
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneContraction
-public import DifferentialGeometry.Analysis.Calculus.Derivative.RankOneDivergence
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Rational
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RealAffine
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RiccatiBarrier
@@ -2211,7 +2210,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.IsometricDeriva
 public import DifferentialGeometry.Analysis.Integration.Integral.Laplacian
 public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzGreen
 public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzIntegrationByParts
-public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzProductIntegrationByParts
 public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrabilityTests
 public import DifferentialGeometry.Analysis.Integration.Integral.LocalIntegrationByParts
 public import DifferentialGeometry.Analysis.Integration.Integral.LogRadiusSelection
@@ -3797,7 +3795,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TraceFreeEvolution
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartLocality
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ChartResidualTransport
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.CutoffLimit
-public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.DirectionalDrift
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.EventualLocalInequality
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.ExponentialTransform
 public import DifferentialGeometry.Analysis.Parabolic.WeakEquation.GaussianCoordinates
