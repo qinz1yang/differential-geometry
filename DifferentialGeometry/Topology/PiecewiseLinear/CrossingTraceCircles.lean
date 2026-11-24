@@ -30,7 +30,7 @@ theorem HasPLCrossingAt.exists_lineChart {A X : Set E3} {x : E3}
     intro N hN
     obtain ⟨c, r, g, hr, hgc, hgi, hgm, hgx⟩ :=
       exists_ball_chart_of_homeomorph_isOpen hU ψ ⟨hxW, hxA⟩ (mem_nhdsWithin_of_mem_nhds hN)
-    exact ⟨c, r, g, hr, hgc, hgi, fun o ho => ⟨(hgm ho).1.2, (hgm ho).2⟩, hgx⟩
+    exact ⟨c, r, g, hr, hgc, hgi, fun _ ho => ⟨(hgm ho).1.2, (hgm ho).2⟩, hgx⟩
   obtain ⟨U, φ, ρ, α, β, hU, hxU, hρ, hφ, hφx, hα, hβ, hloc⟩ := hcross.exists_coordinateChart
   have hα0 : α = 0 := hα.resolve_right fun hne =>
     false_of_ballChart_of_halfPlane hU hxU hφ hφx hne (fun y hy hyA => (hloc y hy).1.mp hyA)
@@ -104,7 +104,7 @@ theorem exists_iUnion_isPLSphere_one_of_forall_lineChart {A B : Set E3}
         by_cases hzv : z = v
         · exact Or.inl hzv
         · have hzs : ({v, z} : Finset E3) ∈ G.faces := by
-            refine G.down_closed hs (fun u hu => ?_) (by simp)
+            refine G.down_closed hs (fun _ hu => ?_) (by simp)
             simp only [Finset.mem_insert, Finset.mem_singleton] at hu
             rcases hu with rfl | rfl
             · exact hvs'
@@ -160,7 +160,7 @@ theorem exists_iUnion_isPLSphere_one_of_forall_lineChart {A B : Set E3}
         have htρ : |t| < ρ := abs_lt.mpr hmem.2
         exact hstar (hOstar ⟨hmem.1, hγT t htρ⟩)
       have hsmall : ∀ t : ℝ, |t| ≤ δ / 2 → |t| < δ ∧ |t| < ρ := by
-        have hδρ : δ / 2 < ρ := by
+        have : δ / 2 < ρ := by
           have h1 : (δ / 2 : ℝ) ∈ Metric.ball (0 : ℝ) δ := by
             rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (by positivity)]
             linarith

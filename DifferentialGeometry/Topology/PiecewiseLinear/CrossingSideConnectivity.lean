@@ -43,7 +43,7 @@ theorem HasPLCrossingAt.exists_connected_inside_slice {E : Type*} [NormedAddComm
   let H : Set (ℝ × ℝ × ℝ) := Metric.ball 0 ρ ∩ {z | z.2.2 = 0 ∧ 0 < z.2.1}
   have hH : IsPreconnected H := by
     refine ((convex_ball (0 : ℝ × ℝ × ℝ) ρ).inter ?_).isPreconnected
-    intro a ha b hb s t hs ht hst
+    intro a ha b hb s t hs ht _
     change (s • a + t • b).2.2 = 0 ∧ 0 < (s • a + t • b).2.1
     refine ⟨by simp [ha.1, hb.1], ?_⟩
     have heq : (s • a + t • b).2.1 = s * a.2.1 + t * b.2.1 := by simp

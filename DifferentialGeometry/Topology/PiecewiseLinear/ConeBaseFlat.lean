@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem convex_snd_eq_zero : Convex ℝ {q : E × ℝ | q.2 = 0} := by
-  intro a ha b hb s t hs ht hst
+  intro a ha b hb s t _ ht _
   have ha' : a.2 = 0 := ha
   have hb' : b.2 = 0 := hb
   change (s • a + t • b).2 = 0

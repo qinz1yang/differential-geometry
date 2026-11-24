@@ -66,7 +66,7 @@ theorem exists_isPLHomeomorphOn_extension_coneComplex_union_radial
   have hsurj : SurjOn gP ((coneComplex hp).space ∩ (coneComplex hq).space)
       ((coneComplex hp).space ∩ (coneComplex hq).space) := by
     rw [hinter]
-    intro y hy
+    intro _ hy
     obtain ⟨x, hx, hxy⟩ := hf.bijOn.surjOn hy
     exact ⟨x, hx, (hgPf hx).trans hxy⟩
   obtain ⟨g, hg, hgP', hgQ'⟩ :=
