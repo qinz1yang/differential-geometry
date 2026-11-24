@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 open scoped ContDiff

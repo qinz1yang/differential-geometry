@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.TimeJet.MixedJets
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 open scoped ContDiff Topology

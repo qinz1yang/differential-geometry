@@ -7,7 +7,7 @@ public import Mathlib.Topology.Semicontinuity.Defs
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Set
 open scoped Topology

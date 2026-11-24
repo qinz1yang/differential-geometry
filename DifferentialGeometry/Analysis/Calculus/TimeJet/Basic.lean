@@ -10,7 +10,7 @@ public import Mathlib.Data.Set.Prod
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter
 open scoped ContDiff Topology

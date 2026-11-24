@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter
 

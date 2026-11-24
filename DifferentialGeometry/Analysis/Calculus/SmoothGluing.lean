@@ -6,7 +6,7 @@ public import Mathlib.RingTheory.Finiteness.Prod
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Manifold Set
 open scoped Manifold Topology ContDiff

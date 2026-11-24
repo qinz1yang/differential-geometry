@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter
 open scoped Topology

@@ -14,7 +14,7 @@ set_option autoImplicit false
 open Set Filter
 open scoped Manifold ContDiff Topology
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

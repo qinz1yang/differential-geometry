@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.SparseOrthogonalBlockApplic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter Topology
 

@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology

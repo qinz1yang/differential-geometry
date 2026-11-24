@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped ContDiff
 

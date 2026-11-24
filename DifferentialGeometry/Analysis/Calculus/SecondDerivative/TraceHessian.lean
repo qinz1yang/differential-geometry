@@ -11,7 +11,7 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter
 open scoped InnerProductSpace Matrix Topology

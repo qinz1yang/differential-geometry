@@ -8,7 +8,7 @@ public import Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter
 open scoped Topology NNReal

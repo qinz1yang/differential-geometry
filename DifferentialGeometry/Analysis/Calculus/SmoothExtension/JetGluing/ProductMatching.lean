@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Directio
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Filter Topology
 open scoped ContDiff
 
