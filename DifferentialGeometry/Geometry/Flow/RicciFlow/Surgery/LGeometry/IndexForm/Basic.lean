@@ -557,39 +557,6 @@ theorem regularizedExtendedAction_eq_sum_range (hfloor : ∀ j, ∀ t ∈ H.stag
         (ch.c_nonneg (Nat.zero_lt_of_lt hm)) j.val) (regularizedStageEnd_le_of_le
           ((ch.c_nonneg (Nat.zero_lt_of_lt hm)).trans (ch.c_mono (Nat.zero_le _) hm)) hv j.val)
 
-private theorem regularizedExtendedAction_transport {K₁ K₂ L₁ L₂ : Fin (H.eventCount + 1)}
-    (hK : K₁ = K₂) (hL : L₁ = L₂) {u₁ u₂ w₁ w₂ : ℝ} (hu : u₁ = u₂) (hw : w₁ = w₂)
-    {β₁ : (j : H.StageInterval K₁ L₁) → ℝ → (H.stage j.val).Carrier}
-    {β₂ : (j : H.StageInterval K₂ L₂) → ℝ → (H.stage j.val).Carrier} (hβ : HEq β₁ β₂) :
-    H.regularizedExtendedAction K₁ L₁ T B u₁ w₁ β₁ =
-      H.regularizedExtendedAction K₂ L₂ T B u₂ w₂ β₂ := by
-  subst hK hL hu hw
-  obtain rfl := eq_of_heq hβ
-  rfl
-
-private theorem mem_regularizedActionValues_transport {K₁ K₂ L₁ L₂ : Fin (H.eventCount + 1)}
-    (hK : K₁ = K₂) (hL : L₁ = L₂) {h₁ : K₁ ≤ L₁} {h₂ : K₂ ≤ L₂} {u₁ u₂ w₁ w₂ : ℝ}
-    (hu : u₁ = u₂) (hw : w₁ = w₂) {p₁ : (H.stage L₁).Carrier} {p₂ : (H.stage L₂).Carrier}
-    {q₁ : (H.stage K₁).Carrier} {q₂ : (H.stage K₂).Carrier} (hp : HEq p₁ p₂) (hq : HEq q₁ q₂)
-    {A : WithTop ℝ} (hA : A ∈ H.regularizedActionValues K₁ L₁ h₁ T B u₁ w₁ p₁ q₁) :
-    A ∈ H.regularizedActionValues K₂ L₂ h₂ T B u₂ w₂ p₂ q₂ := by
-  subst hK hL hu hw
-  obtain rfl := eq_of_heq hp
-  obtain rfl := eq_of_heq hq
-  exact hA
-
-private theorem heq_restrict {K L : Fin (H.eventCount + 1)} (hK : K = first) (hL : L = last)
-    (h₁ : ∀ j : H.StageInterval K L, first ≤ j.val) (h₂ : ∀ j : H.StageInterval K L, j.val ≤ last) :
-    HEq (fun j : H.StageInterval K L => α ⟨j.val, h₁ j, h₂ j⟩) α := by
-  subst hK hL
-  rfl
-
-private theorem heq_apply {j j' : H.StageInterval first last} (h : j.val = j'.val) {s s' : ℝ}
-    (hs : s = s') : HEq (α j s) (α j' s') := by
-  obtain rfl : j = j' := Subtype.ext h
-  subst hs
-  rfl
-
 theorem stage_n_sub_one_add_one (hn : 0 < ch.n) : ch.stage (ch.n - 1 + 1) = first := by
   rw [Nat.sub_add_cancel hn]
   exact ch.stage_n
@@ -606,11 +573,40 @@ theorem regularizedExtendedAction_eq_sum (hn : 0 < ch.n)
   have hs : Finset.range (ch.n - 1 + 1) = Finset.range ch.n := by rw [Nat.sub_add_cancel hn]
   rw [hs] at h
   rw [← h]
-  exact regularizedExtendedAction_transport (ch.stage_n_sub_one_add_one hn).symm
-    ch.stage_zero.symm ch.c_zero.symm (by rw [Nat.sub_add_cancel hn, ch.c_n])
-    (heq_restrict (ch.stage_n_sub_one_add_one hn) ch.stage_zero
+  have hβ : HEq α
+      (fun j : H.StageInterval (ch.stage (ch.n - 1 + 1)) (ch.stage 0) =>
+        α ⟨j.val, (ch.first_le_stage (by omega)).trans j.property.1,
+          j.property.2.trans (ch.stage_le_last (Nat.zero_le _))⟩) := by
+    have hgen : ∀ {K L : Fin (H.eventCount + 1)} (hK : K = first) (hL : L = last)
+        (h₁ : ∀ j : H.StageInterval K L, first ≤ j.val)
+        (h₂ : ∀ j : H.StageInterval K L, j.val ≤ last),
+        HEq (fun j : H.StageInterval K L => α ⟨j.val, h₁ j, h₂ j⟩) α := by
+      intro K L hK hL h₁ h₂
+      subst hK hL
+      rfl
+    exact (hgen (ch.stage_n_sub_one_add_one hn) ch.stage_zero
       (fun j => (ch.first_le_stage (by omega)).trans j.property.1)
       (fun j => j.property.2.trans (ch.stage_le_last (Nat.zero_le _)))).symm
+  have hact : H.regularizedExtendedAction first last T B 0 v α =
+      H.regularizedExtendedAction (ch.stage (ch.n - 1 + 1)) (ch.stage 0) T B
+        (ch.c 0) (ch.c (ch.n - 1 + 1))
+        (fun j : H.StageInterval (ch.stage (ch.n - 1 + 1)) (ch.stage 0) =>
+          α ⟨j.val, (ch.first_le_stage (by omega)).trans j.property.1,
+            j.property.2.trans (ch.stage_le_last (Nat.zero_le _))⟩) := by
+    have hgen : ∀ {K₁ K₂ L₁ L₂ : Fin (H.eventCount + 1)}
+        (hK : K₁ = K₂) (hL : L₁ = L₂) {u₁ u₂ w₁ w₂ : ℝ} (hu : u₁ = u₂) (hw : w₁ = w₂)
+        {β₁ : (j : H.StageInterval K₁ L₁) → ℝ → (H.stage j.val).Carrier}
+        {β₂ : (j : H.StageInterval K₂ L₂) → ℝ → (H.stage j.val).Carrier}
+        (hβ : HEq β₁ β₂),
+        H.regularizedExtendedAction K₁ L₁ T B u₁ w₁ β₁ =
+          H.regularizedExtendedAction K₂ L₂ T B u₂ w₂ β₂ := by
+      intro K₁ K₂ L₁ L₂ hK hL u₁ u₂ w₁ w₂ hu hw β₁ β₂ hβ
+      subst hK hL hu hw
+      obtain rfl := eq_of_heq hβ
+      rfl
+    exact hgen (ch.stage_n_sub_one_add_one hn).symm ch.stage_zero.symm
+      ch.c_zero.symm (by rw [Nat.sub_add_cancel hn, ch.c_n]) hβ
+  exact hact
 
 end Action
 
@@ -634,18 +630,45 @@ theorem sum_mem_regularizedActionValues_of_endpoints (hn : 0 < ch.n) (hle : firs
   have hs : Finset.range (ch.n - 1 + 1) = Finset.range ch.n := by rw [Nat.sub_add_cancel hn]
   rw [hs] at h
   have hc : ch.c (ch.n - 1 + 1) = ch.c ch.n := by rw [Nat.sub_add_cancel hn]
-  refine mem_regularizedActionValues_transport (ch.stage_n_sub_one_add_one hn) ch.stage_zero
-    ch.c_zero (hc.trans ch.c_n) ?_ ?_ h
-  · have e := ch.eqOn 0 hn (ch.top hn) (ch.mem_piece_stage (k := 0) (m := 0) hn (Or.inl rfl))
+  have happly : ∀ {j j' : H.StageInterval first last} (h : j.val = j'.val) {s s' : ℝ}
+      (hs : s = s'), HEq (α j s) (α j' s') := by
+    intro j j' h s s' hs
+    obtain rfl : j = j' := Subtype.ext h
+    subst hs
+    rfl
+  have hp : HEq ((ch.W 0).f (ch.top hn) (δ 0 (ch.c 0)))
+      (α ⟨last, hle, le_rfl⟩ 0) := by
+    have e := ch.eqOn 0 hn (ch.top hn) (ch.mem_piece_stage (k := 0) (m := 0) hn (Or.inl rfl))
     rw [h0]
-    exact (heq_of_eq e).trans (heq_apply ch.stage_zero ch.c_zero)
-  · have h1' : δ (ch.n - 1) (ch.c (ch.n - 1 + 1)) = ch.γ (ch.n - 1) (ch.c (ch.n - 1 + 1)) := by
+    exact (heq_of_eq e).trans (happly ch.stage_zero ch.c_zero)
+  have hq : HEq ((ch.W (ch.n - 1)).f (ch.bottom (by omega))
+      (δ (ch.n - 1) (ch.c (ch.n - 1 + 1)))) (α ⟨first, le_rfl, hle⟩ v) := by
+    have h1' : δ (ch.n - 1) (ch.c (ch.n - 1 + 1)) = ch.γ (ch.n - 1) (ch.c (ch.n - 1 + 1)) := by
       rw [hc]
       exact h1
     have e := ch.eqOn (ch.n - 1) (by omega) (ch.bottom (by omega))
       (ch.mem_piece_stage (k := ch.n - 1) (m := ch.n - 1 + 1) (by omega) (Or.inr rfl))
     rw [h1']
-    exact (heq_of_eq e).trans (heq_apply (ch.stage_n_sub_one_add_one hn) (hc.trans ch.c_n))
+    exact (heq_of_eq e).trans (happly (ch.stage_n_sub_one_add_one hn) (hc.trans ch.c_n))
+  have hmem : ((∑ k ∈ Finset.range ch.n,
+      lRegularizedAction (ch.W k).S T (δ k) (ch.c k) (ch.c (k + 1)) : ℝ) : WithTop ℝ) ∈
+      H.regularizedActionValues first last hle T B 0 v
+        (α ⟨last, hle, le_rfl⟩ 0) (α ⟨first, le_rfl, hle⟩ v) := by
+    have hgen : ∀ {K₁ K₂ L₁ L₂ : Fin (H.eventCount + 1)}
+        (hK : K₁ = K₂) (hL : L₁ = L₂) {h₁ : K₁ ≤ L₁} {h₂ : K₂ ≤ L₂} {u₁ u₂ w₁ w₂ : ℝ}
+        (hu : u₁ = u₂) (hw : w₁ = w₂) {p₁ : (H.stage L₁).Carrier}
+        {p₂ : (H.stage L₂).Carrier} {q₁ : (H.stage K₁).Carrier} {q₂ : (H.stage K₂).Carrier}
+        (hp : HEq p₁ p₂) (hq : HEq q₁ q₂) {A : WithTop ℝ}
+        (hA : A ∈ H.regularizedActionValues K₁ L₁ h₁ T B u₁ w₁ p₁ q₁),
+        A ∈ H.regularizedActionValues K₂ L₂ h₂ T B u₂ w₂ p₂ q₂ := by
+      intro K₁ K₂ L₁ L₂ hK hL h₁ h₂ u₁ u₂ w₁ w₂ hu hw p₁ p₂ q₁ q₂ hp hq A hA
+      subst hK hL hu hw
+      obtain rfl := eq_of_heq hp
+      obtain rfl := eq_of_heq hq
+      exact hA
+    exact hgen (ch.stage_n_sub_one_add_one hn) ch.stage_zero ch.c_zero
+      (hc.trans ch.c_n) hp hq h
+  exact hmem
 
 private theorem differentiableAt_lRegularizedAction {X : Type u} [TopologicalSpace X]
     [ChartedSpace ThreeSpace X] [IsManifold ThreeModel ∞ X] [T2Space X] {D : RealTimeInterval}
