@@ -15,16 +15,6 @@ open scoped ENNReal Topology
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-private theorem eLpNorm_two_le_of_lintegral_le
-    {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F]
-    {μ : Measure α} {f : α → F} {A : ℝ≥0∞}
-    (hf : AEStronglyMeasurable f μ)
-    (hA : ∫⁻ x, (ENNReal.ofReal ‖f x‖) ^ (2 : ℝ) ∂μ ≤ A) :
-    eLpNorm f 2 μ ≤ A ^ (1 / 2 : ℝ) := by
-  rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
-    (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
-  simpa using ENNReal.rpow_le_rpow hA (by norm_num : (0 : ℝ) ≤ 1 / 2)
-
 theorem rellich_kondrachov_W12_seq_unitBall
     {d : ℕ} [NeZero d]
     (u : ℕ → EuclideanSpace ℝ (Fin d) → ℝ)
@@ -107,15 +97,23 @@ theorem rellich_kondrachov_W12_seq_unitBall
     norm_num only [ENNReal.ofReal_ofNat] at hn
     exact hn.le.trans (ENNReal.rpow_le_rpow (hgrad n) (by norm_num : (0 : ℝ) ≤ 2))
   have hUF (n : ℕ) : eLpNorm (U n) 2 volume ≤ F ^ (1 / 2 : ℝ) := by
-    apply eLpNorm_two_le_of_lintegral_le
-      (by simpa only [Measure.restrict_univ] using (hw n).memLp.aestronglyMeasurable)
-    simp only [Real.norm_eq_abs]
-    exact (hfb n).trans (mul_le_mul' le_rfl (hfunpow n))
+    have hf : AEStronglyMeasurable (U n) volume := by
+      simpa only [Measure.restrict_univ] using (hw n).memLp.aestronglyMeasurable
+    have hA : ∫⁻ x, ‖U n x‖ₑ ^ (2 : ℝ) ∂volume ≤ F := by
+      simpa only [← ofReal_norm, Real.norm_eq_abs] using
+        (hfb n).trans (mul_le_mul' le_rfl (hfunpow n))
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+      (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
+    simpa using ENNReal.rpow_le_rpow hA (by norm_num : (0 : ℝ) ≤ 1 / 2)
   have hWG (n : ℕ) : eLpNorm (hw n).weakGrad 2 volume ≤ G ^ (1 / 2 : ℝ) := by
-    apply eLpNorm_two_le_of_lintegral_le
-      (by simpa only [Measure.restrict_univ] using (hw n).weakGrad_memLp.aestronglyMeasurable)
-    exact (hgb n).trans (add_le_add (hgradpow n)
-      (mul_le_mul' le_rfl (add_le_add (hfunpow n) (hgradpow n))))
+    have hf : AEStronglyMeasurable (hw n).weakGrad volume := by
+      simpa only [Measure.restrict_univ] using (hw n).weakGrad_memLp.aestronglyMeasurable
+    have hA : ∫⁻ x, (ENNReal.ofReal ‖(hw n).weakGrad x‖) ^ (2 : ℝ) ∂volume ≤ G := by
+      exact (hgb n).trans (add_le_add (hgradpow n)
+        (mul_le_mul' le_rfl (add_le_add (hfunpow n) (hgradpow n))))
+    rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ℝ≥0∞) ≠ 0)
+      (by norm_num : (2 : ℝ≥0∞) ≠ ∞) hf]
+    simpa using ENNReal.rpow_le_rpow hA (by norm_num : (0 : ℝ) ≤ 1 / 2)
   have hboundfun (n : ℕ) : eLpNorm (U n) 2 (volume.restrict Ω) ≤ ENNReal.ofReal S.toReal := by
     rw [ENNReal.ofReal_toReal hS]
     exact ((eLpNorm_mono_measure _ Measure.restrict_le_self).trans (hUF n)).trans
