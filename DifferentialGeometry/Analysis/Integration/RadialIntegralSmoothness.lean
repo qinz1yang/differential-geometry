@@ -16,14 +16,6 @@ attribute [local instance] MeasureTheory.Measure.Subtype.measureSpace
 
 namespace DifferentialGeometry.Integral
 
-private theorem radialIntegral_eq_integral_subtype
-    {E F : Type*} [AddCommMonoid E] [Module ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F] (k : ℕ) (f : E → F) (x : E) :
-    radialIntegral k f x = ∫ s : Icc (0 : ℝ) 1, (s : ℝ) ^ k • f ((s : ℝ) • x) := by
-  rw [integral_subtype measurableSet_Icc (fun s : ℝ => s ^ k • f (s • x)),
-    integral_Icc_eq_integral_Ioc]
-  exact intervalIntegral.integral_of_le zero_le_one
-
 section NormedDomain
 
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -43,7 +35,12 @@ theorem continuousOn_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
     apply (by fun_prop : ContinuousOn (fun p : E × Icc (0 : ℝ) 1 => (p.2 : ℝ) ^ k)
       (U ×ˢ univ)).smul
     exact hf.comp (by fun_prop) (fun p hp => hstar.smul_mem hp.1 p.2.property.1 p.2.property.2)
-  simpa only [← radialIntegral_eq_integral_subtype] using
+  have hrad (y : E) : radialIntegral k f y =
+      ∫ s : Icc (0 : ℝ) 1, (s : ℝ) ^ k • f ((s : ℝ) • y) := by
+    rw [integral_subtype measurableSet_Icc (fun s : ℝ => s ^ k • f (s • y)),
+      integral_Icc_eq_integral_Ioc]
+    exact intervalIntegral.integral_of_le zero_le_one
+  simpa only [← hrad] using
     (continuousOn_integral_of_compact_support (μ := (volume : Measure (Icc (0 : ℝ) 1)))
       (isCompact_univ : IsCompact (univ : Set (Icc (0 : ℝ) 1)))
       (f := fun v (s : Icc (0 : ℝ) 1) => (s : ℝ) ^ k • f ((s : ℝ) • v)) hF
@@ -86,7 +83,19 @@ theorem hasFDerivAt_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
     simp only [A', smul_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearMap.id_apply, map_smul, smul_smul, pow_succ]
   have h := Measure.hasFDerivAt_integral_compactOn volume hU A A' hA hA' hdiff x hx
-  simpa only [A, A', ← radialIntegral_eq_integral_subtype] using h
+  have hrad (y : E) : radialIntegral k f y =
+      ∫ s : Icc (0 : ℝ) 1, (s : ℝ) ^ k • f ((s : ℝ) • y) := by
+    rw [integral_subtype measurableSet_Icc (fun s : ℝ => s ^ k • f (s • y)),
+      integral_Icc_eq_integral_Ioc]
+    exact intervalIntegral.integral_of_le zero_le_one
+  have hrad' : radialIntegral (k + 1) (fderiv ℝ f) x =
+      ∫ s : Icc (0 : ℝ) 1,
+        (s : ℝ) ^ (k + 1) • fderiv ℝ f ((s : ℝ) • x) := by
+    rw [integral_subtype measurableSet_Icc
+      (fun s : ℝ => s ^ (k + 1) • fderiv ℝ f (s • x)),
+      integral_Icc_eq_integral_Ioc]
+    exact intervalIntegral.integral_of_le zero_le_one
+  simpa only [A, A', ← hrad, ← hrad'] using h
 
 theorem fderiv_radialIntegral (k : ℕ) {f : E → F} {U : Set E}
     (hU : IsOpen U) (hstar : StarConvex ℝ 0 U) (hf : ContDiffOn ℝ 1 f U)
