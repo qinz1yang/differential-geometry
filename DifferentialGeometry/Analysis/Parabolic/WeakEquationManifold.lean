@@ -82,6 +82,24 @@ private theorem fderiv_tensor_mul
   · intro v
     rw [hd, map_zero, mul_zero, add_zero]
 
+private theorem tsupport_time_mul_subset_prod
+    {E : Type*} [TopologicalSpace E]
+    {ψ : ℝ → ℝ} {f : E → ℝ} :
+    tsupport (fun z : ℝ × E => ψ z.1 * f z.2) ⊆ tsupport ψ ×ˢ tsupport f := by
+  apply closure_minimal
+  · intro z hz
+    exact ⟨subset_tsupport _ (left_ne_zero_of_mul hz),
+      subset_tsupport _ (right_ne_zero_of_mul hz)⟩
+  · exact (isClosed_tsupport ψ).prod (isClosed_tsupport f)
+
+private theorem hasCompactSupport_time_mul
+    {E : Type*} [TopologicalSpace E]
+    {ψ : ℝ → ℝ} {f : E → ℝ}
+    (hψ : HasCompactSupport ψ) (hf : HasCompactSupport f) :
+    HasCompactSupport (fun z : ℝ × E => ψ z.1 * f z.2) :=
+  (hψ.prod hf).of_isClosed_subset (isClosed_tsupport _)
+    (tsupport_time_mul_subset_prod (ψ := ψ) (f := f))
+
 private theorem integrable_tensor_derivative
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E]
@@ -99,14 +117,10 @@ private theorem integrable_tensor_derivative
       =ᵐ[volume.prod ν] (fun z : ℝ × E => b z *
       (ψ z.1 * fderiv ℝ f z.2 v.2 + deriv ψ z.1 * v.1 * f z.2)) := by
   let φ := fun z : ℝ × E => ψ z.1 * f z.2
-  have hφs : tsupport φ ⊆ tsupport ψ ×ˢ tsupport f := by
-    apply closure_minimal
-    · intro z hz
-      exact ⟨subset_tsupport _ (left_ne_zero_of_mul hz),
-        subset_tsupport _ (right_ne_zero_of_mul hz)⟩
-    · exact (isClosed_tsupport ψ).prod (isClosed_tsupport f)
+  have hφs : tsupport φ ⊆ tsupport ψ ×ˢ tsupport f :=
+    tsupport_time_mul_subset_prod
   have hφc : HasCompactSupport φ :=
-    (hψc.prod hfc).of_isClosed_subset (isClosed_tsupport φ) hφs
+    hasCompactSupport_time_mul hψc hfc
   have hm : ContDiff ℝ 1 (fun z : ℝ × ℝ => z.1 * z.2) := contDiff_fst.mul contDiff_snd
   have hφ : LocallyLipschitz φ := hm.locallyLipschitz.comp
     ((hψ.comp contDiff_fst).locallyLipschitz.prodMk
@@ -393,14 +407,10 @@ private theorem tensor_weak_le_in_chart
   let φ : ℝ × E → ℝ := fun z => ψ z.1 * f z.2
   have hfc : HasCompactSupport f := hasCompactSupport_chartPullZero α hc hs
   have hfs : tsupport f ⊆ Ω := tsupport_chartPullZero_subset_target α hc hs
-  have hφs : tsupport φ ⊆ tsupport ψ ×ˢ tsupport f := by
-    apply closure_minimal
-    · intro z hz
-      exact ⟨subset_tsupport _ (left_ne_zero_of_mul hz),
-        subset_tsupport _ (right_ne_zero_of_mul hz)⟩
-    · exact (isClosed_tsupport ψ).prod (isClosed_tsupport f)
+  have hφs : tsupport φ ⊆ tsupport ψ ×ˢ tsupport f :=
+    tsupport_time_mul_subset_prod
   have hφc : HasCompactSupport φ :=
-    (hψc.prod hfc).of_isClosed_subset (isClosed_tsupport φ) hφs
+    hasCompactSupport_time_mul hψc hfc
   have hm : ContDiff ℝ 1 (fun z : ℝ × ℝ => z.1 * z.2) := contDiff_fst.mul contDiff_snd
   have hφ : LocallyLipschitz φ := hm.locallyLipschitz.comp
     ((hψ.comp contDiff_fst).locallyLipschitz.prodMk
