@@ -377,9 +377,15 @@ private theorem exists_chartUnion_piece {E : Type*} [NormedAddCommGroup E] [Norm
     apply image_eq_zero_of_notMem_tsupport
     intro hmem
     apply hyK
+    have hss : (((χ a).subtypeRestr hne).symm y : E) = (χ a).symm y := by
+      have hy' : y ∈ ((χ a).subtypeRestr hne).target := by
+        rw [OpenPartialHomeomorph.subtypeRestr_def, OpenPartialHomeomorph.trans_target,
+          TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target]
+        exact ⟨het hy, mem_chartUnionOpens.mpr ⟨a, (χ a).map_target (het hy)⟩⟩
+      exact (χ a).subtypeRestr_symm_apply hne hy'
     have hval : (((χ a).subtypeRestr hne).symm y : E) = e.symm y := by
       rw [hesymmcoe y]
-      exact chartUnion_symm_apply χ hne (het hy)
+      exact hss
     rw [← hval]
     exact mem_image_of_mem Subtype.val hmem
   have hεe : ContinuousOn ε e.source :=
@@ -397,9 +403,15 @@ private theorem exists_chartUnion_piece {E : Type*} [NormedAddCommGroup E] [Norm
   · intro z
     by_cases hz : (z : E) ∈ e.source
     · have hzs : (z : E) ∈ (χ a).source := hsrc hz
+      have hss : (((χ a).subtypeRestr hne).symm (χ a z) : E) = (χ a).symm (χ a z) := by
+        have hz' : χ a z ∈ ((χ a).subtypeRestr hne).target := by
+          rw [OpenPartialHomeomorph.subtypeRestr_def, OpenPartialHomeomorph.trans_target,
+            TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target]
+          exact ⟨(χ a).map_source hzs,
+            mem_chartUnionOpens.mpr ⟨a, (χ a).map_target ((χ a).map_source hzs)⟩⟩
+        exact (χ a).subtypeRestr_symm_apply hne hz'
       have hleft : ((χ a).subtypeRestr hne).symm (χ a z) = z :=
-        Subtype.ext ((chartUnion_symm_apply χ hne ((χ a).map_source hzs)).trans
-          ((χ a).left_inv hzs))
+        Subtype.ext (hss.trans ((χ a).left_inv hzs))
       rw [indicator_of_mem hz, hecoe, hleft]
     · have hρz : ρ z = 0 :=
         image_eq_zero_of_notMem_tsupport fun hmem => hz (hKs (mem_image_of_mem Subtype.val hmem))
@@ -510,8 +522,14 @@ theorem exists_chart_smooth_fine_approximation {E : Type*} [NormedAddCommGroup E
         have hpm' : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ (fun z : chartUnionOpens χ => p i z) := hpm
         exact contMDiff_finsum hpm' hlocP
       refine (contDiffOn_comp_chartUnion_symm χ hne htrans _ hH b).congr fun y hy => ?_
+      have hss : (((χ b).subtypeRestr hne).symm y : E) = (χ b).symm y := by
+        have hy' : y ∈ ((χ b).subtypeRestr hne).target := by
+          rw [OpenPartialHomeomorph.subtypeRestr_def, OpenPartialHomeomorph.trans_target,
+            TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target]
+          exact ⟨hy, mem_chartUnionOpens.mpr ⟨b, (χ b).map_target hy⟩⟩
+        exact (χ b).subtypeRestr_symm_apply hne hy'
       change ∑ᶠ i, p i ((χ b).symm y) = ∑ᶠ i, p i (((χ b).subtypeRestr hne).symm y : E)
-      rw [chartUnion_symm_apply χ hne hy]
+      rw [hss]
     · have hc : ContDiffOn ℝ r (fun x => ∑ᶠ i, p i x) (chartUnionOpens χ : Set E) :=
         contDiffOn_finsum_of_locallyFinite_restrict (f := p) hWo hlocP (r : ℕ∞ω)
           fun i => (hp i).contDiffOn

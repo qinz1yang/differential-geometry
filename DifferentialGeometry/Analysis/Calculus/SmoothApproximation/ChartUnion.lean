@@ -45,15 +45,6 @@ private theorem chartUnion_target {E : Type*} [TopologicalSpace E] {ι : Type*}
     TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target]
   exact ⟨hy, mem_chartUnionOpens.mpr ⟨b, (χ b).map_target hy⟩⟩
 
-theorem chartUnion_symm_apply {E : Type*} [TopologicalSpace E] {ι : Type*}
-    (χ : ι → OpenPartialHomeomorph E E) (hne : Nonempty (chartUnionOpens χ)) {b : ι} {y : E}
-    (hy : y ∈ (χ b).target) :
-    (((χ b).subtypeRestr hne).symm y : E) = (χ b).symm y := by
-  have hy' : y ∈ ((χ b).subtypeRestr hne).target := by
-    rw [chartUnion_target χ hne b]
-    exact hy
-  exact (χ b).subtypeRestr_symm_apply hne hy'
-
 @[instance_reducible]
 def chartUnionChartedSpace {E : Type*} [NormedAddCommGroup E] {ι : Type*}
     (χ : ι → OpenPartialHomeomorph E E) (hne : Nonempty (chartUnionOpens χ)) :
