@@ -1,12 +1,10 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
 public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 public import DifferentialGeometry.Topology.Diffeomorph.LinearIsometrySphere
 public import DifferentialGeometry.Topology.Manifold.AddCircle.CircleDiffeomorphism
 public import Mathlib.Topology.Algebra.ProperAction.Basic
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Action.Units

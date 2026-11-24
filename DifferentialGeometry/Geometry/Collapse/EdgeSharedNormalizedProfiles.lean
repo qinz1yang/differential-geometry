@@ -1,27 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamily
-public import DifferentialGeometry.Geometry.Metric.Scaling.Rescale
-public import Mathlib.Order.CompletePartialOrder
-public import Mathlib.Algebra.Order.Archimedean.Real.Hom
-public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-public import Mathlib.Analysis.Calculus.ImplicitContDiff
-public import Mathlib.Analysis.Calculus.Taylor
-public import Mathlib.Analysis.Convex.Integral
-public import Mathlib.Analysis.Distribution.Distribution
-public import Mathlib.Analysis.InnerProductSpace.Completion
-public import Mathlib.Analysis.InnerProductSpace.ExteriorPower
-public import Mathlib.Analysis.InnerProductSpace.LaxMilgram
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.Normed.Lp.SmoothApprox
-public import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
-public import Mathlib.Data.Finset.Interval
-public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
-public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
-public import Mathlib.Topology.Algebra.Order.LiminfLimsup
-public import Mathlib.Topology.Metrizable.ContinuousMap
-public import Mathlib.Topology.Order.IsLocallyClosed
-public import Mathlib.Topology.UniformSpace.Ascoli
 
 @[expose] public section
 
@@ -29,10 +8,9 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold Set Metric
+open Bundle Set Metric
 open scoped Topology ContDiff Manifold NNReal
 open DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.Exponential
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Geometry.Topology
 open DifferentialGeometry.MetricGeometry
