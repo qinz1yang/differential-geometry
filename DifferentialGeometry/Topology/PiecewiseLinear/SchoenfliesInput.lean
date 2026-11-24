@@ -78,15 +78,5 @@ structure SchoenfliesInput : Prop where
       IsPLDiskDecomposition K cells → 1 < cells.card →
       ∃ C ∈ cells, ∃ D ∈ cells, C ≠ D ∧ IsFreeDiskCell K C ∧ IsFreeDiskCell K D
 
-theorem SchoenfliesInput.exists_free_disk_cell_ne (I : SchoenfliesInput)
-    {K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3))}
-    {cells : Finset (Set (EuclideanSpace ℝ (Fin 3)))}
-    (h : IsPLDiskDecomposition K cells) (hmore : 1 < cells.card)
-    (C₀ : Set (EuclideanSpace ℝ (Fin 3))) :
-    ∃ C ∈ cells, C ≠ C₀ ∧ IsFreeDiskCell K C := by
-  obtain ⟨C, hC, D, hD, hne, hfreeC, hfreeD⟩ := I.exists_two_free_disk_cells K cells h hmore
-  by_cases hCC₀ : C = C₀
-  · exact ⟨D, hD, hCC₀ ▸ hne.symm, hfreeD⟩
-  · exact ⟨C, hC, hCC₀, hfreeC⟩
 
 end DifferentialGeometry.Topology.PiecewiseLinear
