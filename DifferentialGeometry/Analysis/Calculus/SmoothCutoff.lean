@@ -28,7 +28,7 @@ theorem exists_smooth_strictMono_plateau {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ �
   refine ⟨fun ρ => h (ρ - 3 / 8), fun y => h.symm y + 3 / 8,
     (contMDiff_iff_contDiff.mp h.contMDiff).comp (contDiff_id.sub contDiff_const),
     (contMDiff_iff_contDiff.mp h.symm.contMDiff).add contDiff_const,
-    fun a b hab => hmono (by linarith), ?_, ?_, hf, ?_, ?_⟩
+    fun a _ _ => hmono (by linarith), ?_, ?_, hf, ?_, ?_⟩
   · intro ρ
     change h.symm (h (ρ - 3 / 8)) + 3 / 8 = ρ
     rw [Diffeomorph.symm_apply_apply]

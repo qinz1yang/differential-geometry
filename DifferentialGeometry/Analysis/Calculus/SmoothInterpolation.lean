@@ -55,13 +55,13 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
     have h := hf_lip.dist_le_mul x a
     rw [Real.dist_eq, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (hfmono hx)),
       abs_of_nonneg (sub_nonneg.mpr hx)] at h
-    have h' : f x - f a ≤ x - a := by simpa using h
+    have : f x - f a ≤ x - a := by simpa using h
     linarith
   let C : ℝ := ∫ x in a..b, (1 - deriv f x)
   have hCeq : C = (b - a) - (f b - f a) := by
     dsimp only [C]
     exact integral_one_sub_deriv hf a b
-  have hCgt : f a < C := by
+  have : f a < C := by
     rw [hCeq]
     linarith
   let δ : ℝ := min ((C - f a) / 12) ((b - a) / 8)
@@ -86,7 +86,7 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
     Real.smoothTransition.contDiff.comp ((contDiff_const.sub contDiff_id).div_const δ)
   have hη : ContDiff ℝ ∞ η := hψ.mul hχ
   have hψmono : Monotone ψ := by
-    intro x y hxy
+    intro x y _
     exact Real.smoothTransition.monotone
       (div_le_div_of_nonneg_right (by linarith) hδpos.le)
   have hψ01 : ∀ x, 0 ≤ ψ x ∧ ψ x ≤ 1 := fun x =>
@@ -140,7 +140,7 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
     (hη.continuous.mul (continuous_const.sub hderivf_cont)).intervalIntegrable u v
   let N : ℝ := ∫ x in a..b, deriv ψ x * f x
   let D : ℝ := ∫ x in a..b, η x * (1 - deriv f x)
-  have hDge : C - 4 * δ ≤ D := by
+  have : C - 4 * δ ≤ D := by
     have hpoint : ∀ x ∈ Icc a b,
         (1 - deriv f x) - (1 - η x) ≤ η x * (1 - deriv f x) := by
       intro x _
@@ -153,8 +153,8 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
         C - ∫ x in a..b, (1 - η x) := by
       rw [intervalIntegral.integral_sub (intervalIntegrable_const.sub hderivf)
         (hIntOneSubEta a b)]
-    have hEtaBound : (∫ x in a..b, (1 - η x)) ≤ 4 * δ := by
-      have hleft : (∫ x in a..(a + 2 * δ), (1 - η x)) ≤ 2 * δ := by
+    have : (∫ x in a..b, (1 - η x)) ≤ 4 * δ := by
+      have : (∫ x in a..(a + 2 * δ), (1 - η x)) ≤ 2 * δ := by
         have hle := intervalIntegral.integral_mono_on (μ := volume)
           (show a ≤ a + 2 * δ by linarith) (hIntOneSubEta a (a + 2 * δ))
           (intervalIntegrable_const : IntervalIntegrable (fun _ : ℝ => (1 : ℝ)) volume a (a + 2 * δ))
@@ -190,11 +190,11 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
       linarith
     linarith
   have hDpos : 0 < D := by
-    have hfa : 0 ≤ f a := hpos a
+    have : 0 ≤ f a := hpos a
     have : C - 4 * δ > 0 := by linarith
     linarith
   let μ : ℝ := N / D
-  have hNle : N ≤ f a + 2 * δ := by
+  have : N ≤ f a + 2 * δ := by
     have hright : (∫ x in (a + 2 * δ)..b, deriv ψ x * f x) = 0 := by
       have hzero : (∫ x in (a + 2 * δ)..b, (0 : ℝ)) = 0 := by simp
       rw [← hzero]
@@ -233,11 +233,11 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
         (hψ'_cont.intervalIntegrable a (a + 2 * δ))
       rw [hFTC, hψone (a + 2 * δ) le_rfl, hψzero a (by linarith)]
       ring
-    have hconst : (∫ x in a..(a + 2 * δ),
+    have : (∫ x in a..(a + 2 * δ),
         deriv ψ x * (f a + 2 * δ)) = f a + 2 * δ := by
       rw [intervalIntegral.integral_mul_const, hIntψ']
       ring
-    have hle' : (∫ x in a..(a + 2 * δ), deriv ψ x * f x) ≤
+    have : (∫ x in a..(a + 2 * δ), deriv ψ x * f x) ≤
         ∫ x in a..(a + 2 * δ), deriv ψ x * (f a + 2 * δ) := by
       simpa only [Pi.mul_apply] using hle
     linarith
@@ -261,7 +261,7 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
     have hψx := hψ01 x
     have hηx := hη01 x
     have hfx := hmono x
-    have hfx1 := hlip x
+    have := hlip x
     have hμ0 := hμnonneg
     have hμ1 := hμle
     constructor
@@ -272,7 +272,7 @@ private theorem exists_smooth_velocity {f : ℝ → ℝ} (hf : ContDiff ℝ ∞ 
       have hμη : μ * η x ≤ 1 := by
         calc μ * η x ≤ 1 * 1 := mul_le_mul hμ1 hηx.2 hηx.1 (by norm_num)
           _ = 1 := by ring
-      have hcorr : μ * (η x * (1 - deriv f x)) ≤ 1 - deriv f x := by
+      have : μ * (η x * (1 - deriv f x)) ≤ 1 - deriv f x := by
         have hfac : 0 ≤ 1 - deriv f x := by linarith
         nlinarith [mul_le_mul_of_nonneg_right hμη hfac]
       nlinarith [hψx, mul_le_mul_of_nonneg_left (hψx.2) hfx]
@@ -363,10 +363,10 @@ theorem exists_contDiff_monotone_lipschitzWith_one_interpolating {f : ℝ → �
       have hsplit := intervalIntegral.integral_add_adjacent_intervals
         (μ := volume) (hg.continuous.intervalIntegrable a x)
         (hg.continuous.intervalIntegrable x b)
-      have hbint := hInt_g_x_b x hx.le hxb
+      have := hInt_g_x_b x hx.le hxb
       simp only [F, hnota, hxb, ite_false, ite_true]
       linarith
-    · have hxgt : b < x := lt_of_not_ge hxb
+    · have : b < x := lt_of_not_ge hxb
       have hnle : ¬ x ≤ a := by linarith
       simp only [F, hnle, hxb, ite_false]
   have hFint : ∀ x ∈ Ioo a b, F x = ∫ t in a..x, g t := by

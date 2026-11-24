@@ -62,10 +62,10 @@ theorem exists_contDiff_approx_eqOn_of_isClosed_of_isCompact {E F : Type*}
     have : χ z = 0 := hχ0 z (fun hz' => hz hz'.1)
     simp [this]
   · intro z
-    have h1 : ‖h z - g z‖ < η := by
+    have : ‖h z - g z‖ < η := by
       have := hh z
       rwa [Metric.mem_ball, dist_eq_norm] at this
-    have h2 : |χ z| ≤ 1 := abs_le.2 ⟨by linarith [(hχI z).1], (hχI z).2⟩
+    have : |χ z| ≤ 1 := abs_le.2 ⟨by linarith [(hχI z).1], (hχI z).2⟩
     calc ‖g z + χ z • (h z - g z) - g z‖ = |χ z| * ‖h z - g z‖ := by
           rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs]
       _ ≤ 1 * ‖h z - g z‖ := by gcongr

@@ -75,11 +75,11 @@ theorem exists_smoothFlatteningProfile :
       expNegInvGlue (x * (1 - x)) / Z
     congr 2
     ring
-  · intro x hx y hy hxy
+  · intro x hx y hy _
     apply div_le_div_of_nonneg_right _ hZ.le
     apply expNegInvGlue.monotone
-    have hx' : x ≤ 1 / 2 := hx.2
-    have hy' : y ≤ 1 / 2 := hy.2
+    have : x ≤ 1 / 2 := hx.2
+    have : y ≤ 1 / 2 := hy.2
     nlinarith
 
 

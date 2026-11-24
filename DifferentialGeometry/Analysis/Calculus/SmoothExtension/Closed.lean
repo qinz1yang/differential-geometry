@@ -38,7 +38,7 @@ theorem exists_contDiff_extension_of_local
   let C : V → Set F := fun z => {v | ∀ x ∈ K, f x = z → v = g x}
   have hC (z : V) : Convex ℝ (C z) := by
     rw [convex_iff_add_mem]
-    intro a ha b hb s t _ _ hsum x hx hfx
+    intro _ ha _ hb s _ _ _ hsum x hx hfx
     rw [ha x hx hfx, hb x hx hfx, ← add_smul, hsum, one_smul]
   have hlocal (z : V) : ∃ U ∈ 𝓝 z, ∃ G : V → F,
       ContMDiffOn 𝓘(ℝ, V) 𝓘(ℝ, F) n G U ∧ ∀ y ∈ U, G y ∈ C y := by

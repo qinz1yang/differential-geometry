@@ -44,7 +44,7 @@ theorem exists_smooth_approx_supported_in_open_of_contDiff
       (φ n).contDiff_normed hf.continuous.locallyIntegrable
   · intro n
     apply closure_minimal _ isClosed_cthickening
-    intro x hx
+    intro _ hx
     obtain ⟨y, hy, z, hz, rfl⟩ := support_convolution_subset_swap (lsmul ℝ ℝ) hx
     apply mem_cthickening_of_dist_le (y + z) y δ (tsupport f) (subset_tsupport f hy)
     have hz' : dist z 0 < (φ n).rOut := by

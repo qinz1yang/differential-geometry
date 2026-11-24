@@ -89,14 +89,14 @@ theorem abs_sub_le_max (ε x y x' y' : ℝ) :
   let d := max |x - x'| |y - y'|
   have hxx : |x - x'| ≤ d := le_max_left _ _
   have hyy : |y - y'| ≤ d := le_max_right _ _
-  have hupper : smoothMax ε x y ≤ smoothMax ε x' y' + d := by
+  have : smoothMax ε x y ≤ smoothMax ε x' y' + d := by
     calc
       smoothMax ε x y ≤ smoothMax ε (x' + d) y :=
         (monotone_left ε y) (by linarith [(abs_le.mp hxx).2])
       _ ≤ smoothMax ε (x' + d) (y' + d) :=
         (monotone_right ε (x' + d)) (by linarith [(abs_le.mp hyy).2])
       _ = smoothMax ε x' y' + d := add_right ε x' y' d
-  have hlower : smoothMax ε x' y' ≤ smoothMax ε x y + d := by
+  have : smoothMax ε x' y' ≤ smoothMax ε x y + d := by
     calc
       smoothMax ε x' y' ≤ smoothMax ε (x + d) y' :=
         (monotone_left ε y') (by linarith [(abs_le.mp hxx).1])
@@ -218,8 +218,8 @@ theorem deriv_comp_neg {f g : ℝ → ℝ} {x : ℝ}
   rw [heq]
   have h1 : 0 ≤ 1 + d := by linarith [(abs_le.mp hd).1]
   have h2 : 0 ≤ 1 - d := by linarith [(abs_le.mp hd).2]
-  have hn1 := mul_nonpos_of_nonneg_of_nonpos h1 hf'.le
-  have hn2 := mul_nonpos_of_nonneg_of_nonpos h2 hg'.le
+  have := mul_nonpos_of_nonneg_of_nonpos h1 hf'.le
+  have := mul_nonpos_of_nonneg_of_nonpos h2 hg'.le
   rcases lt_or_eq_of_le h1 with hpos | hz
   · have hh := mul_neg_of_pos_of_neg hpos hf'
     linarith
@@ -287,8 +287,8 @@ theorem affine_interpolation_fderiv_ne_zero
   · simp only [htone, sub_self, zero_mul, one_mul, zero_add] at hvalue
     exact (ne_of_gt hposB) hvalue.symm
   · have hlt : t < 1 := lt_of_le_of_ne ht.2 htone
-    have hpositive := mul_pos (sub_pos.mpr hlt) hposA
-    have hnonnegative := mul_nonneg ht.1 hposB.le
+    have := mul_pos (sub_pos.mpr hlt) hposA
+    have := mul_nonneg ht.1 hposB.le
     linarith
 
 theorem locally_proportional_of_face_coordinates

@@ -22,8 +22,8 @@ theorem seed_half_window_time_normalization {t r : ℝ}
   have ht : 0 < t := by nlinarith [sq_pos_of_pos hr]
   have heq : (t - r ^ 2 / 2) / (t / 2) = 2 - r ^ 2 / t := by
     field_simp
-  have hpos : 0 < r ^ 2 / t := div_pos (pow_pos hr 2) ht
-  have hlt : r ^ 2 / t < 1 := (div_lt_one ht).mpr (by nlinarith [sq_nonneg r])
+  have : 0 < r ^ 2 / t := div_pos (pow_pos hr 2) ht
+  have : r ^ 2 / t < 1 := (div_lt_one ht).mpr (by nlinarith [sq_nonneg r])
   rw [heq]
   refine ⟨by linarith, by linarith, ?_⟩
   field_simp

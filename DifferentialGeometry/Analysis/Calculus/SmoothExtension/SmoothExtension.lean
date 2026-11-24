@@ -28,7 +28,7 @@ theorem contDiff_update_of_eventuallyEq [DecidableEq E] {n : ℕ∞ω} (B C : E 
         (Function.update_self _ _ _))
   · have hEq : Function.update B p (C p) =ᶠ[𝓝 x] B :=
       Filter.Eventually.mono (isOpen_compl_singleton.mem_nhds hx)
-        (fun y hy => Function.update_of_ne hy _ _)
+        (fun _ hy => Function.update_of_ne hy _ _)
     exact (hB x hx).congr_of_eventuallyEq hEq
 
 end DifferentialGeometry.Analysis

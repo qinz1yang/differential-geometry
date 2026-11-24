@@ -37,7 +37,7 @@ private theorem smoothTransition_lt_half_iff {x : ℝ} :
   · intro h
     by_contra hx
     have hxle : (1 / 2 : ℝ) ≤ x := le_of_not_gt hx
-    have hge : (1 / 2 : ℝ) ≤ Real.smoothTransition x := by
+    have : (1 / 2 : ℝ) ≤ Real.smoothTransition x := by
       rcases lt_or_eq_of_le hxle with hxlt | hxeq
       · rcases le_or_gt 1 x with h1 | h1
         · rw [Real.smoothTransition.one_of_one_le h1]

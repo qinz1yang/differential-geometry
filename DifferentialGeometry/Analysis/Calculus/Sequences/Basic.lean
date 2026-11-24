@@ -21,7 +21,7 @@ theorem eventually_of_eventually_add (P : ℕ → Prop) {N : ℕ}
     (h : ∀ᶠ k : ℕ in atTop, P (N + k)) :
     ∀ᶠ k : ℕ in atTop, P k := by
   obtain ⟨k0, hk0⟩ := eventually_atTop.mp h
-  refine eventually_atTop.mpr ⟨N + k0, fun k hk => ?_⟩
+  refine eventually_atTop.mpr ⟨N + k0, fun k _ => ?_⟩
   have hNk : N ≤ k := by omega
   have : P (N + (k - N)) := hk0 (k - N) (by omega)
   rwa [Nat.add_sub_cancel' hNk] at this
@@ -31,7 +31,7 @@ theorem sum_range_one_div_sqrt_mul_lt {D Q : Real} (hD : 1 < D) (hQ : 0 < Q) (n 
       1 / Real.sqrt Q * (1 - 1 / Real.sqrt D)⁻¹ := by
   have hDpos : 0 < D := lt_trans zero_lt_one hD
   have hupos : 0 < (Real.sqrt D)⁻¹ := inv_pos.2 (Real.sqrt_pos.2 hDpos)
-  have hult : (Real.sqrt D)⁻¹ < 1 := by
+  have : (Real.sqrt D)⁻¹ < 1 := by
     rw [inv_lt_one₀ (Real.sqrt_pos.2 hDpos)]
     simpa using Real.sqrt_lt_sqrt (by norm_num) hD
   have hterm : ∀ k : ℕ, (Real.sqrt (D ^ k * Q))⁻¹ =
@@ -52,7 +52,7 @@ theorem sum_range_one_div_sqrt_mul_lt {D Q : Real} (hD : 1 < D) (hQ : 0 < Q) (n 
       rw [eq_div_iff hne]
       exact hmul
     have hlt : 1 - (Real.sqrt D)⁻¹ ^ n < 1 := by
-      have hp := pow_pos hupos n
+      have := pow_pos hupos n
       linarith
     have hpos : 0 < 1 - (Real.sqrt D)⁻¹ := by linarith
     have hconv : (1 - (Real.sqrt D)⁻¹)⁻¹ = 1 / (1 - (Real.sqrt D)⁻¹) :=

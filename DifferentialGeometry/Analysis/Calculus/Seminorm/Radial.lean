@@ -44,7 +44,7 @@ private lemma psd_cauchy_schwarz (B : F →L[ℝ] F →L[ℝ] ℝ)
     rw [hy, mul_zero]
     by_contra hcon
     rw [not_le] at hcon
-    have hxy : B x y ≠ 0 := by intro h0; rw [h0] at hcon; norm_num at hcon
+    have : B x y ≠ 0 := by intro h0; rw [h0] at hcon; norm_num at hcon
     have h2 : 2 * ((B x x + 1) / (2 * B x y)) * B x y = B x x + 1 := by field_simp
     have := key ((B x x + 1) / (2 * B x y))
     rw [h2] at this; linarith
@@ -67,7 +67,7 @@ private lemma psd_seminorm_triangle (B : F →L[ℝ] F →L[ℝ] ℝ)
   have hcs := psd_cauchy_schwarz B hsym hnn x y
   have hexp : B (x + y) (x + y) = B x x + 2 * B x y + B y y := by
     simp only [map_add, add_apply]; rw [hsym y x]; ring
-  have hbxy_le : B x y ≤ Real.sqrt (B x x) * Real.sqrt (B y y) := by
+  have : B x y ≤ Real.sqrt (B x x) * Real.sqrt (B y y) := by
     have h1 : B x y ≤ |B x y| := le_abs_self _
     have h2 : |B x y| ≤ Real.sqrt (B x x) * Real.sqrt (B y y) := by
       rw [← Real.sqrt_sq_eq_abs, ← Real.sqrt_mul hxx]
@@ -126,7 +126,7 @@ lemma angular_hasDerivAt_zero (B : F →L[ℝ] F →L[ℝ] ℝ)
     (hrad : c' = (B (c t) c' / B (c t) (c t)) • c t) :
     HasDerivAt (fun s => (ρ s)⁻¹ • c s) 0 t := by
   have hrne : ρ t ≠ 0 := ne_of_gt hρt
-  have hBne : B (c t) (c t) ≠ 0 := by rw [← hρsq]; positivity
+  have : B (c t) (c t) ≠ 0 := by rw [← hρsq]; positivity
   set k : ℝ := B (c t) c' with hk_def
   have hinv : HasDerivAt (fun s => (ρ s)⁻¹) (-(k / ρ t) / (ρ t)^2) t := by
     have h := hρ.inv hrne

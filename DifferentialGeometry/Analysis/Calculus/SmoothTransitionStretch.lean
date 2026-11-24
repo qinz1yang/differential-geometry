@@ -36,7 +36,7 @@ theorem stretchH_half : stretchH (1/2) = 1 := by
   rw [stretchH_of_ge (by norm_num)]; norm_num
 
 theorem strictMono_stretchH : StrictMono stretchH := by
-  intro s t hst
+  intro s t _
   have h := Real.smoothTransition.monotone (show 4 * (s - 1/8) ≤ 4 * (t - 1/8) by linarith)
   unfold stretchH stretchCorrection
   linarith
