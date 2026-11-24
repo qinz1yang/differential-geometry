@@ -15,17 +15,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Manifold.BoundaryCollar
 
-private theorem contMDiff_mvfderiv_apply_section
-    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
-    (I : ModelWithCorners ℝ E H) [IsManifold I ∞ M]
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    {V : (y : M) → TangentSpace I y}
-    (hV : ContMDiff I I.tangent ∞ (fun y => (⟨y, V y⟩ : TangentBundle I M))) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun y => mvfderiv I f y (V y)) := by
-  have ht := (hf.contMDiff_tangentMap (m := ∞) (by simp)).comp hV
-  exact (contMDiff_snd_tangentBundle_modelSpace ℝ 𝓘(ℝ, ℝ)).comp ht
-
 variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M] [IsManifold (𝓡∂ n) ∞ M]
   [T2Space M] [SigmaCompactSpace M]
@@ -45,7 +34,9 @@ theorem exists_smooth_unitSpeed_boundaryField (hK : IsCompact ((𝓡∂ n).bound
   obtain ⟨U, hKU, f, hf, hfn, hfzero, hdf⟩ := exists_smooth_boundary_definingFunction hK
   obtain ⟨Y, hY, _, hYpos⟩ := exists_smooth_inwardField hK
   let a : M → ℝ := fun y => mvfderiv (𝓡∂ n) f y (Y y)
-  have ha : ContMDiff (𝓡∂ n) 𝓘(ℝ, ℝ) ∞ a := contMDiff_mvfderiv_apply_section (𝓡∂ n) hf hY
+  have ha : ContMDiff (𝓡∂ n) 𝓘(ℝ, ℝ) ∞ a := by
+    have ht := (hf.contMDiff_tangentMap (m := ∞) (by simp)).comp hY
+    exact (contMDiff_snd_tangentBundle_modelSpace ℝ 𝓘(ℝ, ℝ)).comp ht
   have haK (y : BoundaryManifold (𝓡∂ n) M) : 0 < a y := by
     obtain ⟨c, hc, he⟩ := hdf y y.2
     change 0 < (show ℝ from mfderiv (𝓡∂ n) 𝓘(ℝ, ℝ) f y (Y y))
