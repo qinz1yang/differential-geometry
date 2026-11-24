@@ -21,15 +21,6 @@ open DifferentialGeometry.Analysis.InnerProductSpace
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
 
-private lemma sum_slot_insertNth {n s : ℕ} (j : Fin (s + 1))
-    (f : (Fin (s + 1) → Fin n) → ℝ) :
-    (∑ J : Fin (s + 1) → Fin n, f J) =
-      ∑ a : Fin n, ∑ tail : Fin s → Fin n, f (Fin.insertNth j a tail) := by
-  classical
-  rw [← (Fin.insertNthEquiv (fun _ : Fin (s + 1) => Fin n) j).sum_comp f]
-  rw [Fintype.sum_prod_type]
-  rfl
-
 theorem metricComparisonDifference_slot_le
     (A : V →L[ℝ] V)
     (hA : ∀ x y : V, ⟪A x, y⟫ = ⟪x, A y⟫)
@@ -59,11 +50,18 @@ theorem metricComparisonDifference_slot_le
         simp only [pow_two]
         rfl
       rw [hL, hR]
-      rw [sum_slot_insertNth j
+      have hsum_slot (f : (Fin (s + 1) → Fin n) → ℝ) :
+          (∑ J : Fin (s + 1) → Fin n, f J) =
+            ∑ a : Fin n, ∑ tail : Fin s → Fin n, f (Fin.insertNth j a tail) := by
+        classical
+        rw [← (Fin.insertNthEquiv (fun _ : Fin (s + 1) => Fin n) j).sum_comp f]
+        rw [Fintype.sum_prod_type]
+        rfl
+      rw [hsum_slot
         (fun J : Fin (s + 1) → Fin n =>
           W (Function.update (fun k => b (J k)) j (A (b (J j)))) *
             W (fun k => b (J k)))]
-      rw [sum_slot_insertNth j
+      rw [hsum_slot
         (fun J : Fin (s + 1) → Fin n => W (fun k => b (J k)) ^ 2)]
       conv_lhs => rw [Finset.sum_comm]
       conv_rhs => rw [Finset.sum_comm]
