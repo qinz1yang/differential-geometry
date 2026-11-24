@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Comparison.HingeModel
+public import DifferentialGeometry.Topology.MetricSpace.SegmentRestriction
 
 @[expose] public section
 
@@ -30,26 +31,18 @@ theorem exists_hinge_with_forward_right (H : MinimizingHinge p q) (κ : ℝ)
           (fun t => IccExtend dist_nonneg H.right (h + t))) := by
   let z := H.right ⟨h, ⟨hh.le, hhb.le⟩⟩
   have hzq : dist z q = dist H.center q - h := by
-    have he := H.right_isometry.dist_eq (⟨h, ⟨hh.le, hhb.le⟩⟩ : Icc (0 : ℝ) (dist H.center q))
-      ⟨dist H.center q, ⟨dist_nonneg, le_rfl⟩⟩
-    rw [H.right_end] at he
-    change dist z q = |h - dist H.center q| at he
-    rw [abs_of_neg (sub_neg.mpr hhb)] at he
-    linarith
+    have he := H.right_isometry.IccExtend_forward_radial (h := h) ⟨hh.le, hhb.le⟩
+      (s := dist H.center q - h) ⟨sub_nonneg.mpr hhb.le, le_rfl⟩
+    rwa [show h + (dist H.center q - h) = dist H.center q by ring,
+      IccExtend_right, H.right_end] at he
   let ρ : Icc (0 : ℝ) (dist z q) → X := fun t => IccExtend dist_nonneg H.right (h + t)
   have hρ : Isometry ρ := by
-    apply Isometry.of_dist_eq
-    intro s t
-    have hs : (s : ℝ) ∈ Icc (0 : ℝ) (dist H.center q - h) := by rw [← hzq]; exact s.property
-    have ht : (t : ℝ) ∈ Icc (0 : ℝ) (dist H.center q - h) := by rw [← hzq]; exact t.property
-    change dist (IccExtend dist_nonneg H.right (h + s))
-      (IccExtend dist_nonneg H.right (h + t)) = dist s t
-    rw [H.right_isometry.IccExtend_forward_dist ⟨hh.le, hhb.le⟩ hs ht,
-      Subtype.dist_eq, Real.dist_eq]
+    change Isometry (fun t : Icc (0 : ℝ) (dist z q) =>
+      IccExtend dist_nonneg H.right (h + t))
+    rw [hzq]
+    exact H.right_isometry.IccExtend_forward_isometry ⟨hh.le, hhb.le⟩
   have hρ0 : ρ ⟨0, ⟨le_rfl, dist_nonneg⟩⟩ = z := by
-    change IccExtend dist_nonneg H.right (h + 0) = z
-    rw [add_zero]
-    exact IccExtend_of_mem _ _ ⟨hh.le, hhb.le⟩
+    simpa [ρ, z] using IccExtend_of_mem dist_nonneg H.right ⟨hh.le, hhb.le⟩
   have hρq : ρ ⟨dist z q, ⟨dist_nonneg, le_rfl⟩⟩ = q := by
     change IccExtend dist_nonneg H.right (h + dist z q) = q
     rw [hzq, show h + (dist H.center q - h) = dist H.center q by ring,
