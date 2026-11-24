@@ -35,15 +35,6 @@ noncomputable def densityOnEuclidClosureSup
   sSup ((fun x => |densityOnEuclid (I := I) g α x|) '' closure Ω')
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma densityOnEuclidClosureSup_nonneg
-    (g : SmoothRiemannianMetric I M) (α : M) (Ω' : Set EuclN) :
-    0 ≤ densityOnEuclidClosureSup (I := I) (M := M) g α Ω' := by
-  unfold densityOnEuclidClosureSup
-  refine Real.sSup_nonneg ?_
-  rintro y ⟨x, _, rfl⟩
-  exact abs_nonneg _
-
-omit [NeZero (Module.finrank ℝ E)] in
 lemma abs_densityOnEuclid_le_closureSup
     {g : SmoothRiemannianMetric I M} {α : M} {Ω' : Set EuclN}
     (hΩ'_closure_compact : IsCompact (closure Ω'))
@@ -115,8 +106,12 @@ lemma eLpNorm_densityOnEuclid_mul_sq_le
   set μ : Measure EuclN := (volume : Measure EuclN).restrict (closure Ω')
     with hμ_def
   set Mden : ℝ := densityOnEuclidClosureSup (I := I) (M := M) g α Ω' with hMden_def
-  have hMden_nn : 0 ≤ Mden :=
-    densityOnEuclidClosureSup_nonneg (I := I) (M := M) g α Ω'
+  have hMden_nn : 0 ≤ Mden := by
+    rw [hMden_def]
+    unfold densityOnEuclidClosureSup
+    refine Real.sSup_nonneg ?_
+    rintro y ⟨x, _, rfl⟩
+    exact abs_nonneg _
   have h_pt_le : ∀ᵐ x ∂μ,
       ‖densityOnEuclid (I := I) g α x * f x‖ ≤ Mden * ‖f x‖ := by
     rw [hμ_def]
