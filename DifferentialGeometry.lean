@@ -12281,7 +12281,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoCutTubeTra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoLeftNonCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoScalarCurvatureBlowupSequence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoScalarCurvatureBlowupSequenceWithModelBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NominalCutoffSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NominalLinkedRecordSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonCapWindowPointRecords
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgeryPairFromSeparation
