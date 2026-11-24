@@ -51,10 +51,6 @@ theorem exists_pos_le_min_sqrt_inv {R q : ℝ} (hR : 0 < R) (hq : 0 < q) :
   refine ⟨ρ, hρ, min_le_left _ _, ?_, le_rfl⟩
   simpa only [inv_inv] using inv_anti₀ (sq_pos_of_pos hρ) hsq
 
-theorem sqrt_mul_sq {R0 r : ℝ} (hR0 : 0 ≤ R0) (hr : 0 < r) :
-    Real.sqrt (R0 * r ^ 2) = Real.sqrt R0 * r := by
-  rw [Real.sqrt_mul hR0, Real.sqrt_sq hr.le]
-
 theorem sqrt_mul_eq_mul_sqrt_assoc {B : ℝ} (hB : 0 ≤ B) (Q sigma : ℝ) :
     Real.sqrt B * (Real.sqrt Q * sigma) = Real.sqrt (B * Q) * sigma := by
   rw [Real.sqrt_mul hB]

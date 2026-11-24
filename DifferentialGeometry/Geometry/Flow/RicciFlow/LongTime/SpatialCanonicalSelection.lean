@@ -32,7 +32,7 @@ theorem selection_htime {R0 r : ℝ} (hR0 : 0 < R0) :
 
 theorem selection_hspace {R0 r : ℝ} (hR0 : 0 < R0) (hr : 0 < r) :
     2 * (Real.sqrt (R0 * r ^ 2) / 4) / Real.sqrt R0 ≤ r / 2 := by
-  rw [DifferentialGeometry.Analysis.Real.sqrt_mul_sq hR0.le hr]
+  rw [Real.sqrt_mul hR0.le, Real.sqrt_sq hr.le]
   have hs : 0 < Real.sqrt R0 := Real.sqrt_pos.mpr hR0
   rw [div_le_div_iff₀ hs (by norm_num)]
   nlinarith
@@ -191,7 +191,7 @@ theorem selection_of_bad_sequence {Kh : ℕ → ObservedHistory.{u}} (q : ℕ �
     have hs : Real.sqrt (R0 n) ≤ Real.sqrt
         (metricScalarAt ((Kh n).stageMetric ((Kh n).activeStage (σ n)) (σ n)) (y n)) :=
       Real.sqrt_le_sqrt (hRQ n)
-    rw [DifferentialGeometry.Analysis.Real.sqrt_mul_sq (hR n).le (hr n)]
+    rw [Real.sqrt_mul (hR n).le, Real.sqrt_sq (hr n).le]
     have := (hr n).le
     nlinarith [Real.sqrt_nonneg (R0 n)]
 
