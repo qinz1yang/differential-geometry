@@ -36,12 +36,12 @@ variable {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [PseudoEMetricSpace N] [IsRiemannianManifold J N] [CompleteSpace N]
   [IsContinuousRiemannianBundle F (fun x : N => TangentSpace J x)]
 
-local instance Intrinsic.instInnerProductSpaceRealTangentSpace_differentialGeometry : (x : M) → InnerProductSpace ℝ (TangentSpace I x) := fun x =>
+local instance Intrinsic.innerProductSpaceTangentSpace : (x : M) → InnerProductSpace ℝ (TangentSpace I x) := fun x =>
   let hRb : RiemannianBundle (fun x : M => TangentSpace I x) := inferInstance
   InnerProductSpace.ofCoreOfTopology (hRb.g.toCore x) (hRb.g.continuousAt x)
     (hRb.g.isVonNBounded x)
 
-local instance : (x : N) → InnerProductSpace ℝ (TangentSpace J x) := fun x =>
+local instance innerProductSpaceTangentSpace : (x : N) → InnerProductSpace ℝ (TangentSpace J x) := fun x =>
   let hRb : RiemannianBundle (fun x : N => TangentSpace J x) := inferInstance
   InnerProductSpace.ofCoreOfTopology (hRb.g.toCore x) (hRb.g.continuousAt x)
     (hRb.g.isVonNBounded x)

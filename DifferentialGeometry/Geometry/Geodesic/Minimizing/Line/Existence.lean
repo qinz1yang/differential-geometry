@@ -34,7 +34,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 
-local instance Existence.instInnerProductSpaceRealTangentSpace_differentialGeometry : (x : M) → InnerProductSpace ℝ (TangentSpace I x) := fun x =>
+local instance Existence.innerProductSpaceTangentSpace : (x : M) → InnerProductSpace ℝ (TangentSpace I x) := fun x =>
   let hRb : RiemannianBundle (fun x : M ↦ TangentSpace I x) := inferInstance
   InnerProductSpace.ofCoreOfTopology (hRb.g.toCore x) (hRb.g.continuousAt x)
     (hRb.g.isVonNBounded x)
