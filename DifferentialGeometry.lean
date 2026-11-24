@@ -1174,7 +1174,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComp
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNormBall
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositive
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionPositiveBall
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.GradientEstimate
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Decay
