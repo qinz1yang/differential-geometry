@@ -45,23 +45,10 @@ def timeRestrict (F : PointedFlowData.{u, uE, uH} I D)
     isSolution := isSolutionOn_timeRestrict F.isSolution hcarrier hregular }
 
 @[simp]
-theorem timeRestrict_atTime (F : PointedFlowData.{u, uE, uH} I D)
-    (hcarrier : D'.carrier ⊆ D.carrier) (hregular : D'.regular ⊆ D.regular)
-    (t : Real) :
-    (F.timeRestrict D' hcarrier hregular).atTime t = F.atTime t := rfl
-
-@[simp]
 theorem timeRestrict_self (F : PointedFlowData.{u, uE, uH} I D)
     (hcarrier : D.carrier ⊆ D.carrier) (hregular : D.regular ⊆ D.regular) :
     F.timeRestrict D hcarrier hregular = F := by
   cases F
   rfl
-
-@[simp]
-theorem timeRestrict_timeRestrict (F : PointedFlowData.{u, uE, uH} I D)
-    (hcarrier : D'.carrier ⊆ D.carrier) (hregular : D'.regular ⊆ D.regular)
-    (hcarrier' : D''.carrier ⊆ D'.carrier) (hregular' : D''.regular ⊆ D'.regular) :
-    (F.timeRestrict D' hcarrier hregular).timeRestrict D'' hcarrier' hregular' =
-      F.timeRestrict D'' (hcarrier'.trans hcarrier) (hregular'.trans hregular) := rfl
 
 end DifferentialGeometry.CheegerGromovCompactness.PointedFlowData
