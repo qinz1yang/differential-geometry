@@ -28,7 +28,7 @@ public import DifferentialGeometry.Topology.Diffeomorph.Graph
 public import DifferentialGeometry.Topology.Planar.CornerNormalization
 public import DifferentialGeometry.Topology.PlanarJordan.LocalSides
 public import DifferentialGeometry.Analysis.Calculus.AffineGraph
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.Gluing
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 public import DifferentialGeometry.Analysis.Convex.AffineHalfspace
 public import DifferentialGeometry.Analysis.Convex.TwoSegmentGraph
 public import DifferentialGeometry.Topology.PlanarJordan.Regions

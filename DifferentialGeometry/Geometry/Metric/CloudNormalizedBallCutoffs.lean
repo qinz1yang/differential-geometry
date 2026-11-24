@@ -3,7 +3,7 @@ module
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import DifferentialGeometry.Geometry.Metric.AffineScaleCover
 public import DifferentialGeometry.Geometry.Metric.LargeCloudCover
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallBounds
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Compact
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Metrizable
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Basic
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
 
 @[expose] public section
 
@@ -10,7 +11,7 @@ set_option autoImplicit false
 namespace DifferentialGeometry.Analysis
 
 open Filter Set
-open scoped ContDiff Manifold Topology
+open scoped ContDiff Manifold _root_.Topology
 
 theorem exists_bump_compact
     {E : Type*}
@@ -225,3 +226,116 @@ theorem exists_contDiffOn_cutoff_extension
   rw [hy, Pi.one_apply, one_smul]
 
 end DifferentialGeometry.Analysis
+
+section Gluing
+
+set_option autoImplicit false
+
+namespace DifferentialGeometry.Analysis
+
+open Filter Set
+open scoped ContDiff _root_.Topology
+
+theorem exists_contDiff_eqOn_of_compact_subset_open_cover
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {K U₀ U₁ V : Set E} (hK : IsCompact K)
+    (hU₀ : IsOpen U₀) (hU₁ : IsOpen U₁) (hV : IsOpen V)
+    (hdisj : Disjoint U₀ U₁) (hcover : K ⊆ U₀ ∪ U₁ ∪ V)
+    {f₀ f₁ f₂ : E → F} (hf₀ : ContDiff ℝ ∞ f₀) (hf₁ : ContDiff ℝ ∞ f₁)
+    (hf₂ : ContDiff ℝ ∞ f₂) (h₀ : Set.EqOn f₀ f₂ (U₀ ∩ V))
+    (h₁ : Set.EqOn f₁ f₂ (U₁ ∩ V)) :
+    ∃ (g : E → F) (W : Set E), ContDiff ℝ ∞ g ∧ IsOpen W ∧ K ⊆ W ∧
+      Set.EqOn g f₀ (W ∩ U₀) ∧ Set.EqOn g f₁ (W ∩ U₁) ∧
+      Set.EqOn g f₂ (W ∩ V) := by
+  classical
+  let f : E → F := fun x => if x ∈ U₀ then f₀ x else if x ∈ U₁ then f₁ x else f₂ x
+  have he₀ : Set.EqOn f f₀ U₀ := fun x hx => by simp only [f, ite_eq_left hx]
+  have he₁ : Set.EqOn f f₁ U₁ := by
+    intro x hx
+    have hx₀ : x ∉ U₀ := fun hy => Set.disjoint_left.mp hdisj hy hx
+    simp only [f, ite_eq_right hx₀, ite_eq_left hx]
+  have he₂ : Set.EqOn f f₂ V := by
+    intro x hx
+    by_cases hx₀ : x ∈ U₀
+    · exact (he₀ hx₀).trans (h₀ ⟨hx₀, hx⟩)
+    by_cases hx₁ : x ∈ U₁
+    · exact (he₁ hx₁).trans (h₁ ⟨hx₁, hx⟩)
+    simp only [f, ite_eq_right hx₀, ite_eq_right hx₁]
+  have hf : ContDiffOn ℝ ∞ f (U₀ ∪ U₁ ∪ V) :=
+    ((hf₀.contDiffOn.congr (fun _ hx => he₀ hx)).union_of_isOpen
+      (hf₁.contDiffOn.congr (fun _ hx => he₁ hx)) hU₀ hU₁).union_of_isOpen
+        (hf₂.contDiffOn.congr (fun _ hx => he₂ hx)) (hU₀.union hU₁) hV
+  obtain ⟨χ, hχ, _, hχone, hχsupport, _⟩ :=
+    exists_bump_compact hK ((hU₀.union hU₁).union hV) hcover
+  obtain ⟨W, hW, hKW, hWone⟩ := mem_nhdsSet_iff_exists.mp hχone
+  refine ⟨fun x => χ x • f x, W,
+    contDiff_cutoff_smul ((hU₀.union hU₁).union hV) hχ hχsupport hf,
+    hW, hKW, ?_, ?_, ?_⟩
+  · intro x hx
+    change χ x • f x = f₀ x
+    rw [show χ x = 1 from hWone hx.1, one_smul]
+    exact he₀ hx.2
+  · intro x hx
+    change χ x • f x = f₁ x
+    rw [show χ x = 1 from hWone hx.1, one_smul]
+    exact he₁ hx.2
+  · intro x hx
+    change χ x • f x = f₂ x
+    rw [show χ x = 1 from hWone hx.1, one_smul]
+    exact he₂ hx.2
+
+end DifferentialGeometry.Analysis
+end Gluing
+
+section NormalizedBallBounds
+
+set_option autoImplicit false
+noncomputable section
+open scoped BigOperators NNReal ContDiff _root_.Topology
+open Set Metric
+
+namespace DifferentialGeometry.Analysis
+universe u
+
+theorem exists_uniform_normalized_ball_cutoff_bounds
+    (N : ℕ) (Λ : ℝ≥0) :
+    ∃ B : ℕ → ℝ, (∀ m, 0 ≤ B m) ∧
+      ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+        (m : ℕ) (I : Set H) (hI : I.Finite) (ρ : H → ℝ) (U : Set H) (r : ℝ),
+        IsOpen U →
+        (∀ i ∈ I, 0 < ρ i) →
+        0 < r →
+        ((I ∩ {i | (closedBall i (2 * ρ i) ∩ U).Nonempty}).ncard ≤ N) →
+        (∀ i ∈ I, (closedBall i (2 * ρ i) ∩ U).Nonempty → r ≤ Λ * ρ i) →
+        (∀ y ∈ U, ∃ i ∈ I, dist y i ≤ ρ i) →
+        ∀ j ≤ m, ∀ x ∈ U,
+          (∑ i ∈ hI.toFinset, ‖iteratedFDeriv ℝ j
+            (fun y => ballCutoff i (ρ i) (2 * ρ i) y /
+              (∑ k ∈ hI.toFinset, ballCutoff k (ρ k) (2 * ρ k) y)) x‖) ≤
+            B m / r ^ j := by
+  classical
+  choose B hB hbound using fun m : ℕ =>
+    exists_bound_iteratedFDeriv_normalized_ballCutoffs_of_active_card_le.{u, u} m N Λ
+  refine ⟨B, hB, ?_⟩
+  intro H _ _ m I hI ρ U r hU hρ hr hactive hscale hcover j hjm x hx
+  have hcard : (((hI.toFinset : Set H) ∩
+      {i | (closedBall i (2 * ρ i) ∩ U).Nonempty}).ncard ≤ N) := by
+    simpa only [hI.coe_toFinset] using hactive
+  have hρ' : ∀ i ∈ hI.toFinset, 0 < ρ i := by
+    intro i hi
+    exact hρ i (hI.mem_toFinset.mp hi)
+  have hsc : ∀ i ∈ hI.toFinset,
+      (closedBall i (2 * ρ i) ∩ U).Nonempty → r ≤ Λ * ρ i := by
+    intro i hi
+    exact hscale i (hI.mem_toFinset.mp hi)
+  have hcov : ∀ y ∈ U, ∃ i ∈ hI.toFinset, dist y i ≤ ρ i := by
+    intro y hy
+    obtain ⟨i, hi, hdist⟩ := hcover y hy
+    exact ⟨i, hI.mem_toFinset.mpr hi, hdist⟩
+  have h := hbound m H H hI.toFinset (fun i => i) ρ U hU hcard hρ' r hr hsc hcov j hjm x hx
+  simpa only [hI.coe_toFinset] using h
+
+end DifferentialGeometry.Analysis
+end
+end NormalizedBallBounds

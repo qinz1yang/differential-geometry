@@ -193,7 +193,6 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.EnclosedSublevel
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Enclosure
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.ExponentialProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.FinitePartitionOfUnity
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.Gluing
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Interval
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalCutoffEstimate
@@ -201,7 +200,6 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.IntervalProfiles
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Linear
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.LocalizedNormalizedBallCutoffs
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.MarkerLocalitySourceCutoff
-public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallBounds
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedBallPartition
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.NormalizedCutoffSpectral
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
