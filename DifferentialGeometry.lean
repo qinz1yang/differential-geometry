@@ -4247,7 +4247,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothMulti
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Identification
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.WeightedLowerSemicontinuity
-public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartExtension
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.DirectionalDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Intrinsic
@@ -4520,7 +4519,6 @@ public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.EvenR
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.IteratedTower
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.MorreyManifold
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Rellich
-public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Subcritical
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.Density
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Euclidean.Morrey
 public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Intrinsic.Algebra

@@ -2,11 +2,400 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothInequality
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
-public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Embedding.Subcritical
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Derivative.SobolevNorm
-public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartExtension
+public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
+public import DifferentialGeometry.Analysis.Sobolev.Manifold.Embedding.Subcritical
+public import DifferentialGeometry.Analysis.Sobolev.WithBoundary.Chart.Defs
+public import DifferentialGeometry.Geometry.Coordinates.ChartExtension
 
 @[expose] public section
+
+section ChartExtension
+
+noncomputable section
+
+open MeasureTheory Set Filter Topology Manifold
+open scoped Manifold ContDiff ENNReal
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Sobolev
+namespace Chart
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+theorem contDiff_chartSmoothExt_of_tsupport_subset_interior
+    [CompactSpace M] (α : M) {f : M → ℝ}
+    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+    (hsrc : tsupport f ⊆ (chartAt H α).source)
+    (hint : tsupport f ⊆ I.interior M) :
+    ContDiff ℝ ∞ (Chart.smoothExtension (I := I) (M := M) α f) := by
+  classical
+  set K : Set EuclN :=
+    toEuclidean '' (extChartAt I α '' tsupport f) with hK_def
+  have hf_compact : IsCompact (tsupport f) := (isClosed_tsupport f).isCompact
+  have hsource_ext : tsupport f ⊆ (extChartAt I α).source := by
+    intro x hx
+    rw [DifferentialGeometry.Integral.Measure.extChartAt_source_eq_chartAt_source]
+    exact hsrc hx
+  have hK_compact : IsCompact K := by
+    have hcont : ContinuousOn (extChartAt I α) (tsupport f) :=
+      (continuousOn_extChartAt α).mono hsource_ext
+    exact (hf_compact.image_of_continuousOn hcont).image toEuclidean.continuous
+  have hK_closed : IsClosed K := hK_compact.isClosed
+  have hK_interior : K ⊆ interior (chartTargetEuclid (I := I) (M := M) α) := by
+    rintro y ⟨x, ⟨z, hz, rfl⟩, rfl⟩
+    have hzsrc : z ∈ (chartAt H α).source := hsrc hz
+    have hzint : I.IsInteriorPoint z := hint hz
+    have hextint : extChartAt I α z ∈ interior (extChartAt I α).target := by
+      have h := (I.isInteriorPoint_iff_of_mem_atlas (n := ∞) (e := chartAt H α)
+        (x := z) (by simp) (chart_mem_atlas H α) hzsrc).mp hzint
+      simpa only [extChartAt] using h
+    have hto : toEuclidean (E := E) (extChartAt I α z) ∈
+        interior ((toEuclidean (E := E)).toHomeomorph '' (extChartAt I α).target) := by
+      rw [← (toEuclidean (E := E)).toHomeomorph.image_interior]
+      exact ⟨extChartAt I α z, hextint, rfl⟩
+    simpa only [chartTargetEuclid, ContinuousLinearEquiv.coe_toHomeomorph] using hto
+  have hformula : ContDiffOn ℝ ∞
+      (fun y : EuclN => f ((extChartAt I α).symm (toEuclidean.symm y)))
+      (chartTargetEuclid (I := I) (M := M) α) := by
+    have hscalar : ContDiffOn ℝ ∞
+        (fun y : E => f ((extChartAt I α).symm y)) (extChartAt I α).target :=
+      DifferentialGeometry.Tensor.Coordinates.scalarOnE_contDiffOn (I := I) α hf
+    have hto : ContDiff ℝ ∞ (toEuclidean.symm : EuclN → E) :=
+      ContinuousLinearEquiv.contDiff _
+    refine hscalar.comp hto.contDiffOn ?_
+    rintro y ⟨z, hz, rfl⟩
+    simpa only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.symm_apply_apply]
+      using hz
+  rw [contDiff_iff_contDiffAt]
+  intro y
+  by_cases hyK : y ∈ K
+  · have hyint : y ∈ interior (chartTargetEuclid (I := I) (M := M) α) :=
+      hK_interior hyK
+    have hyT : y ∈ chartTargetEuclid (I := I) (M := M) α := interior_subset hyint
+    have hAt : ContDiffAt ℝ ∞
+        (fun y : EuclN => f ((extChartAt I α).symm (toEuclidean.symm y))) y :=
+      (hformula y hyT).contDiffAt
+        (mem_of_superset (isOpen_interior.mem_nhds hyint) interior_subset)
+    refine hAt.congr_of_eventuallyEq ?_
+    filter_upwards [isOpen_interior.mem_nhds hyint] with z hz
+    have hzT : toEuclidean.symm z ∈ (extChartAt I α).target := by
+      have hz' : z ∈ toEuclidean '' (extChartAt I α).target := interior_subset hz
+      rcases hz' with ⟨w, hw, hwz⟩
+      rw [← hwz]
+      simpa only [ContinuousLinearEquiv.symm_apply_apply] using hw
+    simp only [Chart.smoothExtension, ite_eq_left hzT]
+  · have hzero : (fun y : EuclN => Chart.smoothExtension (I := I) (M := M) α f y) =ᶠ[𝓝 y]
+        fun _ => (0 : ℝ) := by
+      filter_upwards [hK_closed.isOpen_compl.mem_nhds hyK] with z hz
+      by_cases hzT : toEuclidean.symm z ∈ (extChartAt I α).target
+      · rw [Chart.smoothExtension, ite_eq_left hzT]
+        by_contra hne
+        apply hz
+        let w : M := (extChartAt I α).symm (toEuclidean.symm z)
+        have hw : w ∈ tsupport f := subset_tsupport _ (Function.mem_support.mpr hne)
+        refine ⟨extChartAt I α w, ⟨w, hw, rfl⟩, ?_⟩
+        rw [(extChartAt I α).right_inv hzT, ContinuousLinearEquiv.apply_symm_apply]
+      · rw [Chart.smoothExtension, ite_eq_right hzT]
+    exact ContDiffAt.congr_of_eventuallyEq contDiffAt_const hzero
+
+end Chart
+end Sobolev
+end Analysis
+end DifferentialGeometry
+end
+
+end ChartExtension
+
+section Subcritical
+
+noncomputable section
+
+open MeasureTheory Set Filter Topology Bundle Manifold Function
+open scoped Manifold ContDiff ENNReal NNReal
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Sobolev
+namespace WithBoundary
+
+variable {n : ℕ} [NeZero n]
+
+local notation "EuN" => EuclideanSpace ℝ (Fin n)
+
+theorem eLpNorm_p_star_le_const_mul_wkpNormHalfSpace_of_memWkpHalfSpace
+    {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (n : ℝ)) {Ω : Set EuN}
+    (hΩ : DifferentialGeometry.Analysis.Sobolev.Euclidean.IsHalfSpaceRelOpen
+      (d := n) Ω)
+    {f : EuN → ℝ}
+    (hf : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
+      (d := n) 1 (ENNReal.ofReal p) f Ω)
+    (hf_compact : HasCompactSupport f)
+    (hf_support : tsupport f ⊆
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω) :
+    eLpNorm f
+        (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+        (volume.restrict
+          (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω)) ≤
+      ENNReal.ofReal (DeGiorgi.CGns n p) * (n : ℝ≥0∞) *
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
+          (d := n) 1 (ENNReal.ofReal p) f Ω := by
+  have hΩ_int_open :
+      IsOpen (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+        (d := n) Ω) :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace_isOpen hΩ
+  have h_main :=
+    Analysis.Sobolev.Chart.EuclideanSubcritical.eLpNorm_p_star_le_const_mul_wkpNorm_of_memWkp
+      (d := n) hp_one hp_dim hΩ_int_open hf hf_compact hf_support
+  exact h_main
+
+theorem eLpNorm_p_star_smooth_le_const_mul_wkpNormHalfSpace
+    {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (n : ℝ)) {Ω : Set EuN}
+    (hΩ : DifferentialGeometry.Analysis.Sobolev.Euclidean.IsHalfSpaceRelOpen
+      (d := n) Ω)
+    {f : EuN → ℝ} (hf_smooth : ContDiff ℝ (⊤ : ℕ∞) f)
+    (hf_compact : HasCompactSupport f)
+    (hf_support : tsupport f ⊆
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω) :
+    eLpNorm f
+        (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+        (volume.restrict
+          (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace Ω)) ≤
+      ENNReal.ofReal (DeGiorgi.CGns n p) * (n : ℝ≥0∞) *
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
+          (d := n) 1 (ENNReal.ofReal p) f Ω := by
+  have hΩ_int_open :
+      IsOpen (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+        (d := n) Ω) :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace_isOpen hΩ
+  have hp_pos : 0 < p := by linarith
+  have hp_enn_one : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+    rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 from by simp]
+    exact ENNReal.ofReal_le_ofReal hp_one
+  have hf_mem :
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
+        (d := n) 1 (ENNReal.ofReal p) f Ω :=
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_of_smooth_compactSupport
+      (d := n) hΩ_int_open hf_smooth hf_compact hf_support hp_enn_one 1
+  exact eLpNorm_p_star_le_const_mul_wkpNormHalfSpace_of_memWkpHalfSpace
+    (n := n) hp_one hp_dim hΩ hf_mem hf_compact hf_support
+
+variable {M : Type*} [TopologicalSpace M]
+  [ChartedSpace (EuclideanHalfSpace n) M]
+  [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
+
+omit [IsManifold (𝓡∂ n) ∞ M] in
+theorem interiorHalfSpace_chartTargetEuclid_eq (α : M) :
+    DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+        (chartTargetEuclid (n := n) (M := M) α) =
+      (extChartAt (modelWithCornersEuclideanHalfSpace n) α).target ∩
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.openHalfSpace := by
+  unfold DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+  unfold chartTargetEuclid
+  rfl
+
+omit [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M] in
+theorem interiorHalfSpace_chartTargetEuclid_isOpen (α : M) :
+    IsOpen (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+      (chartTargetEuclid (n := n) (M := M) α)) :=
+  DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace_isOpen
+    (chartTargetEuclid_isHalfSpaceRelOpen (n := n) (M := M) α)
+
+omit [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M] in
+theorem chartTargetEuclid_eLpNorm_p_star_smooth_le_const_mul_wkpNormHalfSpace
+    {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (n : ℝ)) (α : M)
+    {f : EuN → ℝ} (hf_smooth : ContDiff ℝ (⊤ : ℕ∞) f)
+    (hf_compact : HasCompactSupport f)
+    (hf_support : tsupport f ⊆
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+        (chartTargetEuclid (n := n) (M := M) α)) :
+    eLpNorm f
+        (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+        (volume.restrict
+          (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+            (chartTargetEuclid (n := n) (M := M) α))) ≤
+      ENNReal.ofReal (DeGiorgi.CGns n p) * (n : ℝ≥0∞) *
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
+          (d := n) 1 (ENNReal.ofReal p) f
+          (chartTargetEuclid (n := n) (M := M) α) :=
+  eLpNorm_p_star_smooth_le_const_mul_wkpNormHalfSpace
+    (n := n) hp_one hp_dim
+    (chartTargetEuclid_isHalfSpaceRelOpen (n := n) (M := M) α)
+    hf_smooth hf_compact hf_support
+
+omit [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M] in
+theorem chartTargetEuclid_eLpNorm_p_star_le_const_mul_wkpNormHalfSpace_of_memWkpHalfSpace
+    {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (n : ℝ)) (α : M)
+    {f : EuN → ℝ}
+    (hf : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkpHalfSpace
+      (d := n) 1 (ENNReal.ofReal p) f
+      (chartTargetEuclid (n := n) (M := M) α))
+    (hf_compact : HasCompactSupport f)
+    (hf_support : tsupport f ⊆
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+        (chartTargetEuclid (n := n) (M := M) α)) :
+    eLpNorm f
+        (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+        (volume.restrict
+          (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+            (chartTargetEuclid (n := n) (M := M) α))) ≤
+      ENNReal.ofReal (DeGiorgi.CGns n p) * (n : ℝ≥0∞) *
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
+          (d := n) 1 (ENNReal.ofReal p) f
+          (chartTargetEuclid (n := n) (M := M) α) :=
+  eLpNorm_p_star_le_const_mul_wkpNormHalfSpace_of_memWkpHalfSpace
+    (n := n) hp_one hp_dim
+    (chartTargetEuclid_isHalfSpaceRelOpen (n := n) (M := M) α)
+    hf hf_compact hf_support
+
+theorem chartPushed_eLpNorm_p_star_smooth_le_const_mul_wkpNormHalfSpace
+    [T2Space M] [SigmaCompactSpace M]
+    {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (n : ℝ)) (α : M)
+    {u : M → ℝ}
+    (hf_smooth : ContDiff ℝ (⊤ : ℕ∞)
+      (chartPushed (n := n) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (modelWithCornersEuclideanHalfSpace n) M) α u))
+    (hf_compact : HasCompactSupport
+      (chartPushed (n := n) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (modelWithCornersEuclideanHalfSpace n) M) α u))
+    (hf_support : tsupport
+      (chartPushed (n := n) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (modelWithCornersEuclideanHalfSpace n) M) α u) ⊆
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+        (chartTargetEuclid (n := n) (M := M) α)) :
+    eLpNorm
+        (chartPushed (n := n) (M := M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (modelWithCornersEuclideanHalfSpace n) M) α u)
+        (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+        (volume.restrict
+          (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+            (chartTargetEuclid (n := n) (M := M) α))) ≤
+      ENNReal.ofReal (DeGiorgi.CGns n p) * (n : ℝ≥0∞) *
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
+          (d := n) 1 (ENNReal.ofReal p)
+          (chartPushed (n := n) (M := M)
+            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (modelWithCornersEuclideanHalfSpace n) M) α u)
+          (chartTargetEuclid (n := n) (M := M) α) := by
+  exact chartTargetEuclid_eLpNorm_p_star_smooth_le_const_mul_wkpNormHalfSpace
+    (n := n) (M := M) hp_one hp_dim α hf_smooth hf_compact hf_support
+
+theorem chartPushed_eLpNorm_p_star_le_const_mul_wkpNormHalfSpace_of_memWkpChart
+    [T2Space M] [SigmaCompactSpace M]
+    {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (n : ℝ)) (α : M)
+    {u : M → ℝ}
+    (hu : MemWkpChart (n := n) (M := M) 1 (ENNReal.ofReal p) u)
+    (hf_compact : HasCompactSupport
+      (chartPushed (n := n) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (modelWithCornersEuclideanHalfSpace n) M) α u))
+    (hf_support : tsupport
+      (chartPushed (n := n) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+          (modelWithCornersEuclideanHalfSpace n) M) α u) ⊆
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+        (chartTargetEuclid (n := n) (M := M) α)) :
+    eLpNorm
+        (chartPushed (n := n) (M := M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (modelWithCornersEuclideanHalfSpace n) M) α u)
+        (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+        (volume.restrict
+          (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+            (chartTargetEuclid (n := n) (M := M) α))) ≤
+      ENNReal.ofReal (DeGiorgi.CGns n p) * (n : ℝ≥0∞) *
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
+          (d := n) 1 (ENNReal.ofReal p)
+          (chartPushed (n := n) (M := M)
+            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (modelWithCornersEuclideanHalfSpace n) M) α u)
+          (chartTargetEuclid (n := n) (M := M) α) :=
+  chartTargetEuclid_eLpNorm_p_star_le_const_mul_wkpNormHalfSpace_of_memWkpHalfSpace
+    (n := n) (M := M) hp_one hp_dim α (hu α) hf_compact hf_support
+
+theorem chartPushed_sum_eLpNorm_p_star_smooth_le_const_mul_wkpNormChart
+    [T2Space M] [SigmaCompactSpace M]
+    {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (n : ℝ))
+    {u : M → ℝ}
+    (h_smooth : ∀ α : M,
+      ContDiff ℝ (⊤ : ℕ∞)
+        (chartPushed (n := n) (M := M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (modelWithCornersEuclideanHalfSpace n) M) α u))
+    (h_compact : ∀ α : M,
+      HasCompactSupport
+        (chartPushed (n := n) (M := M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (modelWithCornersEuclideanHalfSpace n) M) α u))
+    (h_support : ∀ α : M,
+      tsupport
+        (chartPushed (n := n) (M := M)
+          (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+            (modelWithCornersEuclideanHalfSpace n) M) α u) ⊆
+      DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+        (chartTargetEuclid (n := n) (M := M) α)) :
+    ∑' α : M,
+      eLpNorm
+          (chartPushed (n := n) (M := M)
+            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (modelWithCornersEuclideanHalfSpace n) M) α u)
+          (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+          (volume.restrict
+            (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+              (chartTargetEuclid (n := n) (M := M) α))) ≤
+      ENNReal.ofReal (DeGiorgi.CGns n p) * (n : ℝ≥0∞) *
+        wkpNormChart (n := n) (M := M) 1 (ENNReal.ofReal p) u := by
+  classical
+  set C : ℝ≥0∞ := ENNReal.ofReal (DeGiorgi.CGns n p) * (n : ℝ≥0∞) with hC_def
+  have h_per : ∀ α : M,
+      eLpNorm
+          (chartPushed (n := n) (M := M)
+            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (modelWithCornersEuclideanHalfSpace n) M) α u)
+          (ENNReal.ofReal ((n : ℝ) * p / ((n : ℝ) - p)))
+          (volume.restrict
+            (DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace
+              (chartTargetEuclid (n := n) (M := M) α))) ≤
+        C *
+          DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
+            (d := n) 1 (ENNReal.ofReal p)
+            (chartPushed (n := n) (M := M)
+              (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+                (modelWithCornersEuclideanHalfSpace n) M) α u)
+            (chartTargetEuclid (n := n) (M := M) α) := fun α =>
+    chartPushed_eLpNorm_p_star_smooth_le_const_mul_wkpNormHalfSpace
+      (n := n) (M := M) hp_one hp_dim α (h_smooth α) (h_compact α) (h_support α)
+  have h_sum := ENNReal.tsum_le_tsum h_per
+  have h_factor : ∑' α : M, C *
+        DifferentialGeometry.Analysis.Sobolev.Euclidean.wkpNormHalfSpace
+          (d := n) 1 (ENNReal.ofReal p)
+          (chartPushed (n := n) (M := M)
+            (DifferentialGeometry.Integral.Measure.chartAtlasPOU
+              (modelWithCornersEuclideanHalfSpace n) M) α u)
+          (chartTargetEuclid (n := n) (M := M) α) =
+      C * wkpNormChart (n := n) (M := M) 1 (ENNReal.ofReal p) u := by
+    rw [ENNReal.tsum_mul_left]
+    rfl
+  rw [h_factor] at h_sum
+  exact h_sum
+
+end WithBoundary
+end Sobolev
+end Analysis
+end DifferentialGeometry
+end
+
+end Subcritical
 
 noncomputable section
 
