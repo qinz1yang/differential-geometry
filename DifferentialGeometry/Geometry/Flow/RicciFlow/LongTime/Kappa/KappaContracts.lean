@@ -339,13 +339,6 @@ theorem localKappaWide_of_reducedVolume {P : OrientedThreeStage.{u}} {g : P.Metr
   have hhalf : v A - v A / 2 = v A / 2 := by ring
   simpa [hhalf] using hmain
 
-theorem localKappa_of_reducedVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr v : ℝ → ℝ}
-    (hK5 : SeedReducedVolumeLower F δ α nr v)
-    (hK6 : ∀ θ : ℝ, 0 < θ → ControlledBallVolumeFromReducedVolume.{u} θ) :
-    LocalKappaSupply F δ α nr :=
-  (localKappaWide_of_reducedVolume hK5 hK6).toLocalKappaSupply
-
 theorem localKappa_of_reducedVolumeChain_of_controlledBallVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₄ v : ℝ → ℝ}
     (hK0 : SeedPatchTransport.{u})
