@@ -1,13 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.PoissonStability
-public import DifferentialGeometry.Analysis.Integration.Measure.MetricConvergence
 public import DifferentialGeometry.Analysis.Integration.Riemannian.Energy
 public import DifferentialGeometry.Geometry.Curvature.DimensionTwo.SurfaceGauge
 public import DifferentialGeometry.Geometry.Metric.Convergence.Bounds
 public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
-public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Bounds
-public import DifferentialGeometry.Geometry.Operator.Hessian
 public import DifferentialGeometry.Geometry.Operator.Laplacian
 
 public section
