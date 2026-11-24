@@ -1161,36 +1161,6 @@ theorem ricciVariationExpandedRHS_eq_evolutionRHS_of_commutators
   simp [ricciEvolutionRHSInFrame]
   ring
 
-def contractedBianchiInFrame
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (nablaRic : Real -> M -> Idx -> Idx -> Idx -> Real)
-    (gradScalar : Real -> M -> Idx -> Real) : Prop :=
-  forall t x i,
-    (∑ k : Idx, ∑ l : Idx, gInv t x k l * nablaRic t x l i k) =
-      (1 / 2 : Real) * gradScalar t x i
-
-def ricciSecondDerivativeCommute
-    (secondDerivRic commutedSecondDerivRic :
-      Real -> M -> Idx -> Idx -> Idx -> Idx -> Real) : Prop :=
-  forall t x a b i j,
-    secondDerivRic t x a b i j = commutedSecondDerivRic t x a b i j
-
-def ricciVariationGaugeTermsCancel
-    (gaugeTerms : Real -> M -> Idx -> Idx -> Real) : Prop :=
-  forall t x i j, gaugeTerms t x i j = 0
-
-def ricciCurvatureTermsEq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : SolutionOn (I := I) (M := M) D)
-    (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (frame : Idx -> (x : M) -> TangentSpace I x)
-    (curvatureTerms : Real -> M -> Idx -> Idx -> Real) : Prop :=
-  forall t x i j,
-    curvatureTerms t x i j =
-      2 * rmRicciContractionCompInFrame (I := I) S Rm04 gInv frame t x i j -
-        2 * ricciQuadraticCompInFrame (I := I) S gInv frame t x i j
-
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciEvolutionEquationInFrame_of_variation_expanded
