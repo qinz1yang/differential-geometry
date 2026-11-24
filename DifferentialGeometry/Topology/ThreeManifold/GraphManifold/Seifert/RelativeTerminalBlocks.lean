@@ -201,14 +201,9 @@ theorem nextCutMap (f : σ.Frozen) (x : σ.toTorus.components.piece f.val) :
     Γ.next.cutMap ((Γ.nextTransfer f).map x).val = σ.toTorus.cutMap x.val :=
   (Γ.keptCutMap (Γ.frozen_outside f 0) ((Γ.transfer f).map x)).trans (Γ.cutMap f x)
 
-theorem not_mem_first_of_castPred (j : Fin Γ.next.components.count)
-    (h : j ≠ Fin.last Γ.firstSetᶜ.card) :
-    T.subIndex Γ.firstSetᶜ (j.castPred h) ∉ Γ.firstSet :=
-  Finset.mem_compl.mp (T.subIndex_mem _ _)
-
 theorem keptIndex_castPred (j : Fin Γ.next.components.count)
     (h : j ≠ Fin.last Γ.firstSetᶜ.card) :
-    Γ.keptIndex (Γ.not_mem_first_of_castPred j h) = j := by
+    Γ.keptIndex (Finset.mem_compl.mp (T.subIndex_mem Γ.firstSetᶜ (j.castPred h))) = j := by
   unfold keptIndex TorusPresentation.contractAlongKeptIndex
   rw [TorusPresentation.subIndexOf_subIndex]
   exact Fin.castSucc_castPred j h
@@ -218,12 +213,12 @@ theorem rest_cond (j : Fin Γ.next.components.count)
     ∀ a, T.subIndex Γ.firstSetᶜ (j.castPred h) ∉ (Γ.group a).set := by
   intro a
   induction a using Fin.cases with
-  | zero => exact Γ.not_mem_first_of_castPred j h
+  | zero => exact Finset.mem_compl.mp (T.subIndex_mem Γ.firstSetᶜ (j.castPred h))
   | succ b =>
     intro hb
     apply hj b
     rw [← Γ.keptIndex_castPred j h]
-    exact Γ.nextGroup_index_mem (Γ.not_mem_first_of_castPred j h) b hb
+    exact Γ.nextGroup_index_mem (Finset.mem_compl.mp (T.subIndex_mem Γ.firstSetᶜ (j.castPred h))) b hb
 
 theorem rest_frozen_cond (j : Fin Γ.next.components.count)
     (h : j ≠ Fin.last Γ.firstSetᶜ.card) (hf : ∀ f, Γ.nextFrozen f ≠ j) :
@@ -233,7 +228,7 @@ theorem rest_frozen_cond (j : Fin Γ.next.components.count)
   change Γ.keptIndex (Γ.frozen_outside f 0) = j
   calc
     Γ.keptIndex (Γ.frozen_outside f 0) =
-        Γ.keptIndex (Γ.not_mem_first_of_castPred j h) := by
+        Γ.keptIndex (Finset.mem_compl.mp (T.subIndex_mem Γ.firstSetᶜ (j.castPred h))) := by
       apply congrArg Fin.castSucc
       exact (T.subIndexOf_eq_iff _ _).mpr he
     _ = j := Γ.keptIndex_castPred j h
@@ -246,8 +241,8 @@ def nextRest (j : Fin Γ.next.components.count) (hj : ∀ a, j ∉ (Γ.nextGroup
       (congrArg GoodData.{u} (PieceBlock.congrIndex_data _ _)).mpr (Γ.good 0)⟩
   else
     ⟨(((Γ.rest _ (Γ.rest_cond j h hj) (Γ.rest_frozen_cond j h hf)).val.transfer
-      (Γ.keptTransfer (Γ.not_mem_first_of_castPred j h))
-      (Γ.keptOriented (Γ.not_mem_first_of_castPred j h))).congrIndex
+      (Γ.keptTransfer (Finset.mem_compl.mp (T.subIndex_mem Γ.firstSetᶜ (j.castPred h))))
+      (Γ.keptOriented (Finset.mem_compl.mp (T.subIndex_mem Γ.firstSetᶜ (j.castPred h))))).congrIndex
       (Γ.keptIndex_castPred j h)),
       (congrArg GoodData.{u} (PieceBlock.congrIndex_data _ _)).mpr
         (Γ.rest _ (Γ.rest_cond j h hj) (Γ.rest_frozen_cond j h hf)).property⟩
