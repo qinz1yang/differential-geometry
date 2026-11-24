@@ -185,7 +185,3 @@ private theorem measure_sdiff_iUnion_compact_smul_eq_zero
   · exact ⟨by positivity, htn⟩
   · change (1 / t) • (t • x) = x
     rw [smul_smul, one_div, inv_mul_cancel₀ htpos.ne', one_smul]
-
-theorem IsCompact.measure_setOf_forall_smul_notMem {K : Set E} (hK : IsCompact K) :
-    μ {x | x ∈ K ∧ ∀ t : ℝ, 1 < t → t • x ∉ K} = 0 :=
-  hK.isSigmaCompact.measure_setOf_forall_smul_notMem μ
