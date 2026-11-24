@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.Potential
 public import DifferentialGeometry.Geometry.DifferentialForm.Exact
-public import DifferentialGeometry.Analysis.Calculus.DifferentialForm.ClosedOneForm
 
 @[expose] public section
 

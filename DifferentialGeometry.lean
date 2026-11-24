@@ -291,7 +291,6 @@ public import DifferentialGeometry.Analysis.Calculus.Determinant
 public import DifferentialGeometry.Analysis.Calculus.DiagonalSelection
 public import DifferentialGeometry.Analysis.Calculus.Diffeomorph.RelativeBox
 public import DifferentialGeometry.Analysis.Calculus.DiffeomorphismExtension
-public import DifferentialGeometry.Analysis.Calculus.DifferentialForm.ClosedOneForm
 public import DifferentialGeometry.Analysis.Calculus.DifferentialForms.PlanarPoincare
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalities
 public import DifferentialGeometry.Analysis.Calculus.DifferentialInequalityClosure
