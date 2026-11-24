@@ -54,13 +54,13 @@ theorem volume_cross_le_of_antitoneOn_density_ratio {Θ : Type*} [MeasurableSpac
       (∫⁻ s in Ioc 0 a, ENNReal.ofReal ((A θ).indicator (J θ) s)) *
         ∫⁻ s in Ioc 0 b, ENNReal.ofReal (m s) := by
     intro θ
-    refine setLIntegral_Ioc_mul_setLIntegral_Ioc_le (μ := volume) (l := 0) (s := a) (R := b)
-      (f := fun u => ENNReal.ofReal ((A θ).indicator (J θ) u))
-      (g := fun u => ENNReal.ofReal (m u))
+    refine setLIntegral_mul_setLIntegral_le_of_forall_mul_le
+      measurableSet_Ioc measurableSet_Ioc (Ioc_subset_Ioc le_rfl hab)
       (hmeas θ).ennreal_ofReal.aemeasurable hmmeas.ennreal_ofReal.aemeasurable
-      (fun a' b' ha' hab' hb' => ?_) hab
+      (fun a' ha' b' hb' => ?_)
     exact indicator_mul_le_of_antitoneOn_density_ratio (hJ θ) hm (hdown θ) (hratio θ)
-      ha' hab' (hb'.trans_lt hb)
+      ha'.1 (le_of_not_gt fun hb'a' => hb'.2 ⟨hb'.1.1, hb'a'.le.trans ha'.2⟩)
+      (hb'.1.2.trans_lt hb)
   have hfin : (∫⁻ s in Ioc 0 b, ENNReal.ofReal (m s)) ≠ ⊤ :=
     (hmint b ⟨ha.trans_le hab, hb⟩).lintegral_lt_top.ne
   rw [hpolar b ⟨ha.trans_le hab, hb⟩, hpolar a ⟨ha, hab.trans_lt hb⟩]
