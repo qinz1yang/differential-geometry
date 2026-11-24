@@ -64,7 +64,11 @@ def closedTriangleSphDecomposition : GeometricDecomposition Q where
   left_owned := fun i => i.elim0
   right_owned := fun i => i.elim0
   geometry _ :=
-    letI := compactSpace_noCuts_pieceInterior Q
+    letI : CompactSpace ((NoCuts.carrier Q).pieceInterior ⊤) := by
+      have h : (((NoCuts.carrier Q).pieceInterior ⊤ : TopologicalSpace.Opens Q.Carrier) :
+          Set Q.Carrier) = univ :=
+        eq_univ_of_forall fun _ => ⟨trivial, BoundarylessManifold.isInteriorPoint⟩
+      exact isCompact_iff_compactSpace.mp (by rw [h]; exact isCompact_univ)
     closedTriangleSphGeometry C hc h3 hχ D L
 
 theorem closedTriangleBlockGeometry_of_sph (B : SeifertBlock (NoCuts.carrier Q) d)

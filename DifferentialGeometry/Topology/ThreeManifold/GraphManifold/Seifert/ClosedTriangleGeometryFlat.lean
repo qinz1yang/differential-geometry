@@ -68,13 +68,6 @@ section Decomposition
 
 variable (Q : ConnectedClosedOrientedManifold.{u} 3)
 
-theorem compactSpace_noCuts_pieceInterior :
-    CompactSpace ((NoCuts.carrier Q).pieceInterior ⊤) := by
-  have h : (((NoCuts.carrier Q).pieceInterior ⊤ : TopologicalSpace.Opens Q.Carrier) :
-      Set Q.Carrier) = univ :=
-    eq_univ_of_forall fun _ => ⟨trivial, BoundarylessManifold.isInteriorPoint⟩
-  exact isCompact_iff_compactSpace.mp (by rw [h]; exact isCompact_univ)
-
 variable {Q} {d : SeifertData} (C : SeifertBlockCharts (NoCuts.carrier Q) d)
   (hc : d.ports = 0) (h3 : d.cones.length = 3)
   (h0 : d.orbChi = 0) (D : (C.closedEuclidShape hc h3 h0).toCompactShape.FoldData)
@@ -91,7 +84,11 @@ def closedTriangleFlatDecomposition : GeometricDecomposition Q where
   left_owned := fun i => i.elim0
   right_owned := fun i => i.elim0
   geometry _ :=
-    letI := compactSpace_noCuts_pieceInterior Q
+    letI : CompactSpace ((NoCuts.carrier Q).pieceInterior ⊤) := by
+      have h : (((NoCuts.carrier Q).pieceInterior ⊤ : TopologicalSpace.Opens Q.Carrier) :
+          Set Q.Carrier) = univ :=
+        eq_univ_of_forall fun _ => ⟨trivial, BoundarylessManifold.isInteriorPoint⟩
+      exact isCompact_iff_compactSpace.mp (by rw [h]; exact isCompact_univ)
     closedTriangleFlatGeometry C hc h3 h0 D
 
 theorem closedTriangleBlockGeometry_of_flat (B : SeifertBlock (NoCuts.carrier Q) d)
