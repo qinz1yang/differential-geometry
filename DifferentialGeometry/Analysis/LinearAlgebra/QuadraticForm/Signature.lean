@@ -10,7 +10,7 @@ public import Mathlib.Basic.Real.Basic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.QuadraticForm
 

@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Function
 

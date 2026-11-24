@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNo
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

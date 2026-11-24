@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.MetricFiberData.Defs
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 

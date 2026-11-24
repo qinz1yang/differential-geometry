@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace LinearMap
 

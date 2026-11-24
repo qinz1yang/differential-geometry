@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.OrientedUnitLine
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Spectral
 

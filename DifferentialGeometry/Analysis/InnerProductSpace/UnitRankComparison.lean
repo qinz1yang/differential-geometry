@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.StageRankCompariso
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Function
 

@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Eigenspace.FixedSubspa
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Complex MeasureTheory Metric
 open scoped Real

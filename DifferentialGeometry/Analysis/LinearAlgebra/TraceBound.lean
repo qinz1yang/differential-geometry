@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped Manifold ContDiff
 

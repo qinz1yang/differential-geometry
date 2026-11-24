@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Module.WeakDual
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Set
 open scoped InnerProductSpace RealInnerProductSpace Topology

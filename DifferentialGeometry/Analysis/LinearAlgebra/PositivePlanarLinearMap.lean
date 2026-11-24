@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

@@ -6,7 +6,7 @@ public import Mathlib.Basic.Real.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 open Module
 
 namespace LinearMap

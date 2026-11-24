@@ -6,7 +6,7 @@ public import Mathlib.LinearAlgebra.Orientation
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E]
   [AddCommGroup F] [Module ℝ F]
