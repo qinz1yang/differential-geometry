@@ -40,9 +40,6 @@ theorem tube_disjoint {V V' : Set R.Base} (h : Disjoint V V') :
 def trivInv (c : R.Base) : R.neighborhood c × Circle → W.Carrier :=
   fun p => ((R.trivialization c).symm p).1.1
 
-theorem continuous_trivInv (c : R.Base) : Continuous (R.trivInv c) :=
-  continuous_subtype_val.comp (continuous_subtype_val.comp (R.trivialization c).symm.continuous)
-
 theorem trivInv_mem_fibre (c : R.Base) (p : R.neighborhood c × Circle) :
     R.trivInv c p ∈ R.fibre (p.1 : R.Base) := by
   refine ⟨((R.trivialization c).symm p).1, ?_, rfl⟩

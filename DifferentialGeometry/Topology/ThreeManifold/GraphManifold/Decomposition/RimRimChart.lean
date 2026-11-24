@@ -43,7 +43,8 @@ theorem CircleBundle.isConnected_fibre (R : CircleBundle W) (c : R.Base) :
       rw [hx]
   rw [hpt]
   exact (isConnected_singleton.prod isConnected_univ).image _
-    (R.continuous_trivInv c).continuousOn
+    (continuous_subtype_val.comp
+      (continuous_subtype_val.comp (R.trivialization c).symm.continuous)).continuousOn
 
 theorem CircleBundle.range_eq_fibre (R : CircleBundle W) {S : Type*} [TopologicalSpace S]
     [CompactSpace S] [Nonempty S] (f : S → W.Carrier) (hf : Continuous f) {c : R.Base}
