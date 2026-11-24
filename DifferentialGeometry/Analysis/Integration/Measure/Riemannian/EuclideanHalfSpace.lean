@@ -74,29 +74,24 @@ private theorem halfSpace_chartDensity (α x : Hhs) :
     halfSpace_chartBasis, halfSpace_chartBasis]
   rfl
 
-private theorem halfSpace_chartTarget (α : Hhs) :
-    (extChartAt Ihs α).target = Set.range (Ihs : Hhs → Ehs) := by
-  rw [extChartAt_target]
-  simp only [chartAt_self_eq, OpenPartialHomeomorph.refl_target,
-    preimage_univ, univ_inter]
-
-private theorem halfSpace_chartInverse (α : Hhs) :
-    ((extChartAt Ihs α).symm : Ehs → Hhs) = (Ihs).symm := by
-  rfl
-
 private def halfSpaceReference : Measure Hhs :=
   Measure.map (Ihs).symm ((volume : Measure Ehs).restrict (Set.range (Ihs : Hhs → Ehs)))
 
 private theorem halfSpace_chartLocal (α : Hhs) :
     chartLocalMeasure (euclideanHalfSpaceMetric n) α = halfSpaceReference n := by
-  rw [chartLocalMeasure_def, halfSpace_chartTarget]
+  have htarget : (extChartAt Ihs α).target = Set.range (Ihs : Hhs → Ehs) := by
+    rw [extChartAt_target]
+    simp only [chartAt_self_eq, OpenPartialHomeomorph.refl_target,
+      preimage_univ, univ_inter]
+  rw [chartLocalMeasure_def, htarget]
   have hdens : (fun y : Ehs => ENNReal.ofReal
       (chartDensity (euclideanHalfSpaceMetric n) α ((extChartAt Ihs α).symm y))) =
       (fun _ : Ehs => ENNReal.ofReal (Real.sqrt (Matrix.det (Matrix.of fun i j =>
         inner ℝ (chartModelBasis Ehs i) (chartModelBasis Ehs j))))) := by
     funext y
     rw [halfSpace_chartDensity]
-  rw [hdens, halfSpace_chartInverse, ← restrict_withDensity (Ihs).isClosed_range.measurableSet]
+  have hinv : ((extChartAt Ihs α).symm : Ehs → Hhs) = (Ihs).symm := rfl
+  rw [hdens, hinv, ← restrict_withDensity (Ihs).isClosed_range.measurableSet]
   unfold modelHaar
   rw [addHaar_withDensity_sqrt_det_gramMatrix_eq_volume]
   rfl
