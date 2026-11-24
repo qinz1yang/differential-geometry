@@ -17,14 +17,6 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-private theorem seedWin_of_sameBlock {nr : ℝ → ℝ} {b c : ℕ → ℝ}
-    (hconst : ∀ k w, b k < w → w ≤ b (k + 1) → nr w = c k) {t r : ℝ} {k : ℕ}
-    (hleft : b k < t - r ^ 2 / 2) (hright : t ≤ b (k + 1)) (hle : nr t ≤ r) :
-    nr (t - r ^ 2 / 2) ≤ r := by
-  have hsub : t - r ^ 2 / 2 ≤ t := by nlinarith [sq_nonneg r]
-  rw [hconst k _ hleft (hsub.trans hright), ← hconst k t (hleft.trans_le hsub) hright]
-  exact hle
-
 theorem eventually_seedWin_of_eventually_sameBlock {nr : ℝ → ℝ} {b c : ℕ → ℝ}
     (hconst : ∀ k w, b k < w → w ≤ b (k + 1) → nr w = c k) {t r : ℕ → ℝ}
     (hsame : ∀ᶠ n in atTop, ∃ k, b k < t n - r n ^ 2 / 2 ∧ t n ≤ b (k + 1))
@@ -32,21 +24,9 @@ theorem eventually_seedWin_of_eventually_sameBlock {nr : ℝ → ℝ} {b c : ℕ
     ∀ᶠ n in atTop, nr (t n - r n ^ 2 / 2) ≤ r n := by
   filter_upwards [hsame, hle] with n hn hl
   obtain ⟨k, h1, h2⟩ := hn
-  exact seedWin_of_sameBlock hconst h1 h2 hl
-
-private theorem exists_band {t : ℝ} (ht : (5 / 6 : ℝ) < t) :
-    ∃ k : ℕ, (5 / 6 : ℝ) * 3 ^ k < t ∧ t ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) := by
-  obtain ⟨k, hk, _⟩ :=
-    _root_.DifferentialGeometry.Analysis.exists_geometric_band (a := 5 / 6) (b := 3)
-      (by norm_num) (by norm_num) ht
-  exact ⟨k, hk⟩
-
-private theorem window_band {t r : ℝ} {k : ℕ} (htime : 2 * r ^ 2 < t)
-    (ht : (5 / 6 : ℝ) * 3 ^ (k + 1) < t) :
-    (5 / 6 : ℝ) * 3 ^ (k + 1) < t - r ^ 2 / 2 ∨
-      ((5 / 6 : ℝ) * 3 ^ k < t - r ^ 2 / 2 ∧ t - r ^ 2 / 2 ≤ (5 / 6 : ℝ) * 3 ^ (k + 1)) := by
-  exact _root_.DifferentialGeometry.Analysis.geometric_band_shift_window_of_four_thirds_le
-    (a := 5 / 6) (b := 3) (by norm_num) (by norm_num) ht htime
+  have hsub : t n - r n ^ 2 / 2 ≤ t n := by nlinarith [sq_nonneg (r n)]
+  rw [hconst k _ h1 (hsub.trans h2), ← hconst k (t n) (h1.trans_le hsub) h2]
+  exact hl
 
 theorem window_value {nr : ℝ → ℝ} {c : ℕ → ℝ}
     (hconst : ∀ k w, (5 / 6 : ℝ) * 3 ^ k < w → w ≤ (5 / 6 : ℝ) * 3 ^ (k + 1) → nr w = c k)
@@ -54,12 +34,12 @@ theorem window_value {nr : ℝ → ℝ} {c : ℕ → ℝ}
     nr (t - r ^ 2 / 2) = nr t ∨
       ∃ k : ℕ, t - r ^ 2 / 2 ≤ (5 / 6 : ℝ) * 3 ^ k ∧ (5 / 6 : ℝ) * 3 ^ k < t ∧
         nr (t - r ^ 2 / 2) = nr ((5 / 6 : ℝ) * 3 ^ k) := by
-  obtain ⟨j, hj1, hj2⟩ := exists_band (by linarith : (5 / 6 : ℝ) < t)
+  obtain ⟨j, ⟨hj1, hj2⟩, _⟩ := _root_.DifferentialGeometry.Analysis.exists_geometric_band (a := 5 / 6) (b := 3) (t := t) (by norm_num) (by norm_num) (by linarith)
   cases j with
   | zero => norm_num at hj2; linarith
   | succ k =>
     have hsub : t - r ^ 2 / 2 ≤ t := by nlinarith [sq_nonneg r]
-    rcases window_band htime hj1 with hsame | ⟨hc1, hc2⟩
+    rcases _root_.DifferentialGeometry.Analysis.geometric_band_shift_window_of_four_thirds_le (a := 5 / 6) (b := 3) (by norm_num) (by norm_num) hj1 htime with hsame | ⟨hc1, hc2⟩
     · left
       rw [hconst (k + 1) _ hsame (hsub.trans hj2), hconst (k + 1) t hj1 hj2]
     · right
