@@ -52,21 +52,6 @@ theorem seamTorus_trichotomy (hbad : D.badVertexCount = 0) (c : Fin D.torusSeamC
     · have hc : D.IsVertexSeam c := ⟨by rw [h1]; rfl, by rw [h2]; rfl⟩
       exact Or.inl ⟨hc, D.disjoint_seamTorus_roundedLevel c hc⟩
 
-theorem disjoint_roundedUnion_positive (hbad : D.badVertexCount = 0) (P : D.CyclePartition)
-    (j : Fin P.cnt) :
-    Disjoint (range (P.roundedUnion j).map)
-      ((⋃ (k : Fin D.vertexCount) (_ : ¬ (D.vertex k).IsBall), (D.vertex k).image) ∪
-        ⋃ e, range (D.edgeCircle e).piece.map) :=
-  disjoint_union_right.mpr ⟨disjoint_iUnion₂_right.mpr fun k hk =>
-    D.disjoint_roundedUnion_vertex hbad P j k hk,
-    disjoint_iUnion_right.mpr fun e => D.disjoint_roundedUnion_edgeCircle P j e⟩
-
-theorem disjoint_nonBall_edgeCircles (hbad : D.badVertexCount = 0) :
-    Disjoint (⋃ (k : Fin D.vertexCount) (_ : ¬ (D.vertex k).IsBall), (D.vertex k).image)
-      (⋃ e, range (D.edgeCircle e).piece.map) :=
-  disjoint_iUnion₂_left.mpr fun k hk =>
-    disjoint_iUnion_right.mpr fun e => D.disjoint_vertex_edgeCircle hbad k hk e
-
 theorem vertex_inter_vertex_inter_roundedLevel (hsph : D.sphereSeamCount = 0)
     {k k' : Fin D.vertexCount} (hkk' : k ≠ k') :
     (D.vertex k).image ∩ (D.vertex k').image ∩ D.circ.roundedLevel = ∅ := by
