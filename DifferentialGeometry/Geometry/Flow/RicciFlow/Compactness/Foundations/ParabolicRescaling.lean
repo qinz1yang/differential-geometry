@@ -48,11 +48,6 @@ def terminalCurvatureRescale (X : FlowSequence.{u})
   simp only [terminalCurvatureRescale, parabolicSolution, parabolicFamily, parabolicTime, zero_add]
   rfl
 
-@[simp] theorem terminalCurvatureRescale_basepoint (X : FlowSequence.{u})
-    (x : ∀ i, (X.term i).M) (hQ : ∀ i, 0 < (X.term i).S.scalar 0 (x i))
-    (hzero : ∀ i, (0 : ℝ) ∈ (X.interval i).carrier) (i : ℕ) :
-    ((X.terminalCurvatureRescale x hQ hzero).term i).basepoint = x i := rfl
-
 end FlowSequence
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
