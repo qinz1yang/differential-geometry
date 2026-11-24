@@ -25,7 +25,6 @@ theorem IsPLTorus.exists_innermost_disk_neighborhood {L T O : Set E3} (hT : IsPL
       Δ ⊆ T ∧ r '' stdSimplexBoundary 2 = G ∧ IsOpen Ω ∧ Δ ⊆ Ω ∧ Ω ⊆ O ∧
       Δ ∩ L = G ∧ Ω ∩ L ∩ T ⊆ G ∧
       ∀ J ∈ traceCircles L T, J ≠ G → Disjoint Ω J := by
-  classical
   let _ : Finite (traceCircles L T) := hfin.to_subtype
   have hseed : ∃ (G : traceCircles L T) (Δ : Set E3) (r : (Fin 3 → ℝ) → E3),
       IsPLHomeomorphOn r (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ ∧ Δ ⊆ T ∧
