@@ -25,23 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [IsManifold I ∞ M] in
-private theorem mvfderiv_eq_fderiv_of_writtenInExtChartAt_eventuallyEq
-    [BoundarylessManifold I M]
-    {f : M → Real} {φ : E → Real} {x : M}
-    (hf : MDifferentiableAt I 𝓘(Real, Real) f x)
-    (hφ : writtenInExtChartAt I 𝓘(Real, Real) x f =ᶠ[nhds (extChartAt I x x)] φ)
-    (v : TangentSpace I x) :
-    mvfderiv (I := I) f x v = fderiv Real φ (extChartAt I x x) v := by
-  rw [mvfderiv_apply_eq_fderivWithin_writtenInExtChartAt (I := I) hf]
-  have hzint : extChartAt I x x ∈ interior (Set.range I) := by
-    exact interior_mono (extChartAt_target_subset_range x)
-      ((ModelWithCorners.isInteriorPoint_iff (I := I)).mp
-        (BoundarylessManifold.isInteriorPoint (I := I) (M := M) (x := x)))
-  rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hzint)]
-  rw [hφ.fderiv_eq]
-  rfl
-
 private def cotangentLocalRep
     (theta : ∀ x : M, TangentSpace I x →L[Real] Real)
     (htheta : ContMDiff I (I.prod 𝓘(Real, E →L[Real] Real)) ∞
@@ -171,10 +154,30 @@ private theorem exteriorDerivative_ofCotangent_apply_eq_mvfderiv_sub
       (fun y : M => theta y (FiberBundle.extend E v y)) x :=
     Geometry.Connection.mdifferentiableAt_pairing htheta'
       (mdifferentiableAt_extend I E v)
-  have hderivw := mvfderiv_eq_fderiv_of_writtenInExtChartAt_eventuallyEq
-    hpairw heventw v
-  have hderivv := mvfderiv_eq_fderiv_of_writtenInExtChartAt_eventuallyEq
-    hpairv heventv w
+  have hderivw :
+      mvfderiv (I := I) (fun y : M => theta y (FiberBundle.extend E w y)) x v =
+        fderiv Real (fun z => cotangentLocalRep theta htheta x z
+          (fun _ : Fin 1 => wE)) (extChartAt I x x) v := by
+    rw [mvfderiv_apply_eq_fderivWithin_writtenInExtChartAt (I := I) hpairw]
+    have hzint : extChartAt I x x ∈ interior (Set.range I) := by
+      exact interior_mono (extChartAt_target_subset_range x)
+        ((ModelWithCorners.isInteriorPoint_iff (I := I)).mp
+          (BoundarylessManifold.isInteriorPoint (I := I) (M := M) (x := x)))
+    rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hzint)]
+    rw [heventw.fderiv_eq]
+    rfl
+  have hderivv :
+      mvfderiv (I := I) (fun y : M => theta y (FiberBundle.extend E v y)) x w =
+        fderiv Real (fun z => cotangentLocalRep theta htheta x z
+          (fun _ : Fin 1 => vE)) (extChartAt I x x) w := by
+    rw [mvfderiv_apply_eq_fderivWithin_writtenInExtChartAt (I := I) hpairv]
+    have hzint : extChartAt I x x ∈ interior (Set.range I) := by
+      exact interior_mono (extChartAt_target_subset_range x)
+        ((ModelWithCorners.isInteriorPoint_iff (I := I)).mp
+          (BoundarylessManifold.isInteriorPoint (I := I) (M := M) (x := x)))
+    rw [fderivWithin_of_mem_nhds (mem_interior_iff_mem_nhds.mp hzint)]
+    rw [heventv.fderiv_eq]
+    rfl
   have hderivw' :
       mvfderiv (I := I) (fun y : M => theta y (FiberBundle.extend E w y)) x v =
         fderiv Real (fun z => cotangentLocalRep theta htheta x z
