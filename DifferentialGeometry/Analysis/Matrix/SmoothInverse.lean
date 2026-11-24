@@ -14,7 +14,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open scoped Manifold ContDiff Matrix.Norms.Elementwise
 

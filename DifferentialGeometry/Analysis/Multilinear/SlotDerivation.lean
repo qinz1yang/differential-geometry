@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped BigOperators
 

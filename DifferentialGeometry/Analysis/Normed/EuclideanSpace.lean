@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.EuclideanSpace
 

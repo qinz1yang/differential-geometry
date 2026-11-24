@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.Matrix.ScalarInverse
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace Matrix
 

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.MatrixSmoothness
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped ContDiff Matrix.Norms.Elementwise
 

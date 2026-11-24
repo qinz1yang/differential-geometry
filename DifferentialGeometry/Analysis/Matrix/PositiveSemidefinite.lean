@@ -7,7 +7,7 @@ public import Mathlib.Data.Matrix.Diagonal
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

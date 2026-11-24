@@ -11,7 +11,7 @@ public import Mathlib.LinearAlgebra.Multilinear.FiniteDimensional
 
 namespace DifferentialGeometry.Tensor.Multilinear
 
-noncomputable section
+section
 
 open _root_.Bundle Set
 

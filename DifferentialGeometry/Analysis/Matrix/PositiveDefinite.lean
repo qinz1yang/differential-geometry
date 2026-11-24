@@ -6,7 +6,7 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Matrix Real
 open scoped MatrixOrder RealInnerProductSpace

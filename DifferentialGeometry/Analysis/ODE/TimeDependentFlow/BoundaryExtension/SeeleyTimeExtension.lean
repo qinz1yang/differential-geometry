@@ -30,7 +30,6 @@ public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 
 open DifferentialGeometry.Geometry.Connection
 namespace DifferentialGeometry.Analysis.ODE

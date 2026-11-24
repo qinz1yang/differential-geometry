@@ -7,7 +7,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Finset
 open scoped BigOperators RealInnerProductSpace

@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 

@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.Matrix.Rank
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace Matrix
 

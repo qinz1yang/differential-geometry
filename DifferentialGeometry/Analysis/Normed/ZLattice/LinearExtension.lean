@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace Submodule
 

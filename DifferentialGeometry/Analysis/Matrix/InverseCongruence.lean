@@ -4,7 +4,7 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace Matrix
 
