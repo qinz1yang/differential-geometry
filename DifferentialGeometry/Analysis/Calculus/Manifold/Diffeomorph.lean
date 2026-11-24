@@ -17,18 +17,15 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Analysis
 
-theorem differentiableAt_of_mem_source {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (p : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) {x : E} (hx : x ∈ p.source) :
-    DifferentiableAt ℝ p x :=
-  ((contMDiffOn_iff_contDiffOn.mp p.contMDiffOn_toFun).contDiffAt
-    (p.open_source.mem_nhds hx)).differentiableAt (by simp)
-
 theorem det_fderiv_ne_zero_of_mem_source {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (p : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞) {x : E}
     (hx : x ∈ p.source) : (fderiv ℝ p x).det ≠ 0 := by
-  have hd := differentiableAt_of_mem_source p hx
+  have hd : DifferentiableAt ℝ p x :=
+    ((contMDiffOn_iff_contDiffOn.mp p.contMDiffOn_toFun).contDiffAt
+      (p.open_source.mem_nhds hx)).differentiableAt (by simp)
   have hdi : DifferentiableAt ℝ p.symm (p x) :=
-    differentiableAt_of_mem_source p.symm (p.map_source hx)
+    ((contMDiffOn_iff_contDiffOn.mp p.symm.contMDiffOn_toFun).contDiffAt
+      (p.symm.open_source.mem_nhds (p.map_source hx))).differentiableAt (by simp)
   have heq : (p.symm ∘ p) =ᶠ[𝓝 x] id := by
     filter_upwards [p.open_source.mem_nhds hx] with y hy
     exact p.left_inv hy

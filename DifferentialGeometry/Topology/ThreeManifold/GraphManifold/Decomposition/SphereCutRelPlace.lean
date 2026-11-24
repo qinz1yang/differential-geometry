@@ -86,7 +86,8 @@ theorem exists_boxSign (p₀ p₁ : PartialDiffeomorph 𝓘(ℝ, E3) 𝓘(ℝ, E
     have hR : fderiv ℝ (fun x => boxReflection (p₀ x)) 0 =
         (boxReflection : E3 →L[ℝ] E3).comp (fderiv ℝ p₀ 0) :=
       ((boxReflection : E3 →L[ℝ] E3).hasFDerivAt.comp 0
-        (DifferentialGeometry.Analysis.differentiableAt_of_mem_source p₀ h₀).hasFDerivAt).fderiv
+        (((contMDiffOn_iff_contDiffOn.mp p₀.contMDiffOn_toFun).contDiffAt
+          (p₀.open_source.mem_nhds h₀)).differentiableAt (by simp)).hasFDerivAt).fderiv
     have hdet : ((boxReflection : E3 →L[ℝ] E3).comp (fderiv ℝ p₀ 0)).det =
         -(fderiv ℝ p₀ 0).det := by
       change LinearMap.det (((boxReflection : E3 →L[ℝ] E3) : E3 →ₗ[ℝ] E3).comp
