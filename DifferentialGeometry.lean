@@ -3761,7 +3761,6 @@ public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.DomainPowers
 public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
 public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Inclusion
 public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Laplacian
-public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.SmoothEmbedding
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.ChartComponent
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.ComponentL2Bound
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.ConnectionLaplacian.OrderDropping
