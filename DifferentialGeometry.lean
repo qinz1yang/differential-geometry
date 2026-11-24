@@ -1383,8 +1383,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.SmoothCa
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.BilinearRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.MemWkpTwoTwo
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFChart.PolymorphicRegularity
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.ChartHm
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.ChartHmJump
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.CommutatorRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
@@ -1404,7 +1402,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.LeibnizSource
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.Smooth
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Regularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.Identity
