@@ -111,11 +111,6 @@ end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Analysis.Asymptotics
 
-theorem hRr_of_selection {xs R r : ℕ → ℝ} (hRQ : ∀ n, xs n ≤ R n)
-    (hdiv : Tendsto (fun n => xs n * r n ^ 2) atTop atTop) :
-    Tendsto (fun n => R n * r n ^ 2) atTop atTop :=
-  tendsto_atTop_mono (fun n => mul_le_mul_of_nonneg_right (hRQ n) (sq_nonneg _)) hdiv
-
 theorem hRr_of_hRn1 (R : ℕ → ℝ) (hR1 : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) {rX : ℝ}
     (hrX : 0 < rX) : Tendsto (fun n => R n * rX ^ 2) atTop atTop := by
   have hT : Tendsto R atTop atTop :=
