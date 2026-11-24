@@ -3040,7 +3040,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularit
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Plancherel
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionFieldLink
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.SolutionSpace
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MaximalRegularity.Synthesis
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MixedTimeSpatialRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.MovingMassTrace
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.NirenbergEstimate
@@ -3799,7 +3798,6 @@ public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Defs
 public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Domain
 public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.DomainPowers
 public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.EnergyDuality
-public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.FiniteSupport
 public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Inclusion
 public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.Laplacian
 public import DifferentialGeometry.Analysis.Sobolev.DirichletHs.SmoothEmbedding
