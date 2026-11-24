@@ -15,9 +15,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology Set Filter
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem diagonalAccuracy_eq (δ : ℝ → ℝ) (A t : ℝ) :
-    diagonalAccuracy δ A t = 2 * δ (max 0 (A / 4)) := rfl
-
 theorem largerBallAccuracy_of_chain (E : ℕ → ℝ) (hElt : ∀ n, E n < E (n + 1))
     (hEge : ∀ n : ℕ, (n : ℝ) ≤ E (n + 1)) (L : ℕ → CutoffParameters)
     (hpast : ∀ n : ℕ, ∀ t : ℝ, t ≤ E n →
@@ -172,13 +169,5 @@ theorem quadParameters_quarterLag (s : ℝ) (hs : 0 ≤ s) :
   change 1 / (2 * (3 * max 1 s + 1) ^ 2) ≤ 1 / (2 * (s + 1) ^ 2) / 4
   rw [div_div, one_div_le_one_div (by positivity) (by positivity)]
   nlinarith
-
-theorem quadParameters_eligibility (A s : ℝ) (hs : 0 ≤ s)
-    (hsmall : quadParameters.delta s <
-      diagonalAccuracy quadParameters.delta A s) :
-    A < 12 * max 1 s :=
-  DifferentialGeometry.Analysis.Calculus.lt_twelve_mul_max_one_of_quarterLag
-    quadParameters.delta_pos quadParameters_antitone
-    quadParameters_quarterLag hs (by simpa only [diagonalAccuracy] using hsmall)
 
 end DifferentialGeometry.RicciFlow.LongTime
