@@ -7,7 +7,6 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphCutFamily
 public import DifferentialGeometry.Topology.PiecewiseLinear.GraphMarkedPoints
-public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.ResidualFaceRestriction
 public import DifferentialGeometry.Topology.PiecewiseLinear.TargetRecognitionOfTiling
 
