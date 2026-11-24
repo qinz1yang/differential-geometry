@@ -889,22 +889,6 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent
     rw [hK_eq] at hmemK
     exact hmemK.2
 
-private lemma withLp_prod_zero_snd_norm {F : Type*} [NormedAddCommGroup F] (a : F) :
-    ‖WithLp.toLp 2 (a, (0 : ℝ))‖ = ‖a‖ := by
-  simp
-
-private lemma withLp_prod_fst_norm_le {F : Type*} [NormedAddCommGroup F] (a : F) (b : ℝ) :
-    ‖a‖ ≤ ‖WithLp.toLp 2 (a, b)‖ := by
-  rw [WithLp.prod_norm_eq_add (by norm_num : 0 < (2 : ENNReal).toReal)]
-  simp only [WithLp.toLp_fst, WithLp.toLp_snd, ENNReal.toReal_ofNat]
-  rw [← Real.sqrt_eq_rpow]
-  have hA : 0 ≤ ‖a‖ ^ (2 : ℝ) + ‖b‖ ^ (2 : ℝ) := by positivity
-  have hsq : (‖a‖ : ℝ) ^ 2 ≤ (√(‖a‖ ^ (2 : ℝ) + ‖b‖ ^ (2 : ℝ))) ^ 2 := by
-    rw [Real.sq_sqrt hA]
-    rw [Real.rpow_two, Real.rpow_two]
-    nlinarith [sq_nonneg ‖b‖]
-  simpa [abs_of_nonneg] using sq_le_sq.mp hsq
-
 omit completeF in
 private lemma semilinear_lift_inner (a : F) (b : ℝ) (y : WithLp 2 (F × ℝ)) :
     inner ℝ (WithLp.toLp 2 (a, b)) y =
@@ -1317,7 +1301,7 @@ theorem closed_convex_heat_reaction_mem_of_timeDep_tangent_lipschitzOnBalls
           rw [hsub]
           rw [WithLp.norm_toLp_fst]
         _ ≤ R₀ := by
-          exact le_trans (withLp_prod_fst_norm_le (u q₀.1 q₀.2) q₀.1) hu'bound
+          exact le_trans (by simpa using WithLp.norm_fst_le (p := 2) (α := F) (β := ℝ) (WithLp.toLp 2 (u q₀.1 q₀.2, q₀.1))) hu'bound
     have hp'bound : ‖p‖ ≤ 2 * R₀ := by
       calc
         ‖p‖ = ‖(p - u' q₀.1 q₀.2) + u' q₀.1 q₀.2‖ := by
