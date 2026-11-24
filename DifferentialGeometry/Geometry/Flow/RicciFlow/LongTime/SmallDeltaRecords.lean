@@ -332,11 +332,6 @@ theorem smallDeltaLateRecords_of_same_construction_retention {pB : CutoffParamet
 def epsDeltaBad (Γ : ClosedBirthConstants) : ℝ :=
   smallDeltaEps (p6BadC.{u} Γ) (p6BadC.{u} Γ)
 
-theorem epsDeltaBad_eq (Γ : ClosedBirthConstants) :
-    epsDeltaBad.{u} Γ =
-      min (1 / 12) (1 / (10 * p6BadC.{u} Γ * Real.sqrt (p6BadC.{u} Γ))) :=
-  rfl
-
 theorem smallDeltaLateRecords_bad (Γ : ClosedBirthConstants) {P : OrientedThreeStage.{u}}
     {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     (hP5L : LateLinkedRecordsSupply F q) (hδq : Tendsto q.delta atTop (𝓝 0)) :
