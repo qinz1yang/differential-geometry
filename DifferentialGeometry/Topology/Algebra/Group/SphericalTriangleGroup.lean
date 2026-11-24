@@ -144,15 +144,6 @@ private theorem triangleRule3_3 : TW3 [0, 1, 0, 1, 0] = TW3 [1, 1] := by
       sphericalTriangleWord_replace 2 3 3 [1, 1] []
           (a := [1, 0, 1, 0, 1, 0]) (b := []) triangleRule3_2
 
-private theorem triangleRule3_4 : TW3 [1, 0, 1, 0, 1] = TW3 [0] := by
-  calc
-    TW3 [1, 0, 1, 0, 1] = TW3 [1, 0, 1, 0, 1, 0, 0] :=
-      (sphericalTriangleWord_replace 2 3 3 [1, 0, 1, 0, 1] []
-          (a := [0, 0]) (b := []) triangleRule3_0).symm
-    _ = TW3 [0] :=
-      sphericalTriangleWord_replace 2 3 3 [] [0]
-          (a := [1, 0, 1, 0, 1, 0]) (b := []) triangleRule3_2
-
 private theorem triangleRule3_5 : TW3 [0, 1, 0, 1] = TW3 [1, 1, 0] := by
   calc
     TW3 [0, 1, 0, 1] = TW3 [0, 1, 0, 1, 0, 0] :=
@@ -384,15 +375,6 @@ private theorem triangleRule4_3 : TW4 [0, 1, 0, 1, 0, 1, 0] = TW4 [1, 1] := by
           (a := [1, 1, 1]) (b := []) triangleRule4_1).symm
     _ = TW4 [1, 1] :=
       sphericalTriangleWord_replace 2 3 4 [1, 1] []
-          (a := [1, 0, 1, 0, 1, 0, 1, 0]) (b := []) triangleRule4_2
-
-private theorem triangleRule4_4 : TW4 [1, 0, 1, 0, 1, 0, 1] = TW4 [0] := by
-  calc
-    TW4 [1, 0, 1, 0, 1, 0, 1] = TW4 [1, 0, 1, 0, 1, 0, 1, 0, 0] :=
-      (sphericalTriangleWord_replace 2 3 4 [1, 0, 1, 0, 1, 0, 1] []
-          (a := [0, 0]) (b := []) triangleRule4_0).symm
-    _ = TW4 [0] :=
-      sphericalTriangleWord_replace 2 3 4 [] [0]
           (a := [1, 0, 1, 0, 1, 0, 1, 0]) (b := []) triangleRule4_2
 
 private theorem triangleRule4_5 : TW4 [0, 1, 0, 1, 0, 1] = TW4 [1, 1, 0] := by
@@ -823,15 +805,6 @@ private theorem triangleRule5_3 : TW5 [0, 1, 0, 1, 0, 1, 0, 1, 0] = TW5 [1, 1] :
       sphericalTriangleWord_replace 2 3 5 [1, 1] []
           (a := [1, 0, 1, 0, 1, 0, 1, 0, 1, 0]) (b := []) triangleRule5_2
 
-private theorem triangleRule5_4 : TW5 [1, 0, 1, 0, 1, 0, 1, 0, 1] = TW5 [0] := by
-  calc
-    TW5 [1, 0, 1, 0, 1, 0, 1, 0, 1] = TW5 [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0] :=
-      (sphericalTriangleWord_replace 2 3 5 [1, 0, 1, 0, 1, 0, 1, 0, 1] []
-          (a := [0, 0]) (b := []) triangleRule5_0).symm
-    _ = TW5 [0] :=
-      sphericalTriangleWord_replace 2 3 5 [] [0]
-          (a := [1, 0, 1, 0, 1, 0, 1, 0, 1, 0]) (b := []) triangleRule5_2
-
 private theorem triangleRule5_5 : TW5 [0, 1, 0, 1, 0, 1, 0, 1] = TW5 [1, 1, 0] := by
   calc
     TW5 [0, 1, 0, 1, 0, 1, 0, 1] = TW5 [0, 1, 0, 1, 0, 1, 0, 1, 0, 0] :=
@@ -839,15 +812,6 @@ private theorem triangleRule5_5 : TW5 [0, 1, 0, 1, 0, 1, 0, 1] = TW5 [1, 1, 0] :
           (a := [0, 0]) (b := []) triangleRule5_0).symm
     _ = TW5 [1, 1, 0] :=
       sphericalTriangleWord_replace 2 3 5 [] [0]
-          (a := [0, 1, 0, 1, 0, 1, 0, 1, 0]) (b := [1, 1]) triangleRule5_3
-
-private theorem triangleRule5_6 : TW5 [1, 0, 1, 0, 1, 0, 1, 0] = TW5 [0, 1, 1] := by
-  calc
-    TW5 [1, 0, 1, 0, 1, 0, 1, 0] = TW5 [0, 0, 1, 0, 1, 0, 1, 0, 1, 0] :=
-      (sphericalTriangleWord_replace 2 3 5 [] [1, 0, 1, 0, 1, 0, 1, 0]
-          (a := [0, 0]) (b := []) triangleRule5_0).symm
-    _ = TW5 [0, 1, 1] :=
-      sphericalTriangleWord_replace 2 3 5 [0] []
           (a := [0, 1, 0, 1, 0, 1, 0, 1, 0]) (b := [1, 1]) triangleRule5_3
 
 private theorem triangleRule5_7 : TW5 [0, 1, 0, 1, 0, 1, 0] = TW5 [1, 1, 0, 1, 1] := by

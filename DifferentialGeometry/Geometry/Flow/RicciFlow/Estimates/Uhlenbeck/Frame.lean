@@ -470,14 +470,6 @@ private theorem sum4_cycle234
         sum4_swap34 (Idx := Idx) (fun i j k l => F i k j l)
 
 omit [DecidableEq Idx] in
-private theorem sum4_mul_right
-    (F : Idx -> Idx -> Idx -> Idx -> Real) (r : Real) :
-    (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, F i j k l * r) =
-      (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, F i j k l) * r := by
-  classical
-  simp [Finset.sum_mul]
-
-omit [DecidableEq Idx] in
 private theorem iotaDrift_first
     (iota : MatrixComp M Idx) (Rm04 : FourComp M Idx)
     (Rup : MatrixComp M Idx)
@@ -1297,29 +1289,6 @@ private lemma sum_comp_perm
   }
   exact Fintype.sum_equiv e (fun J => F (fun p : Fin 4 => J (σ p))) (fun J => F J)
     (by intro J; rfl)
-
-private lemma sum6_relabel
-    (F : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) :
-    (∑ j0 : Fin 3, ∑ j1 : Fin 3, ∑ j2 : Fin 3, ∑ j3 : Fin 3,
-        ∑ E : Fin 3, ∑ F0 : Fin 3, F j0 j1 j2 j3 E F0) =
-      (∑ A : Fin 3, ∑ B : Fin 3, ∑ C : Fin 3, ∑ D : Fin 3,
-        ∑ E : Fin 3, ∑ F0 : Fin 3, F A E B F0 C D) := by
-  classical
-  conv_lhs =>
-    enter [2]; intro j0
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro j1
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro E; enter [2]; intro j1
-    rw [Finset.sum_comm]
-  conv_lhs =>
-    enter [2]; intro j0; enter [2]; intro j2; enter [2]; intro E
-    rw [Finset.sum_comm]
 
 private lemma sum22_const_mul (H : Fin 3 → Fin 3 → ℝ) (c : ℝ) :
     (∑ f0 : Fin 3, ∑ r0 : Fin 3, H f0 r0 * c) =
