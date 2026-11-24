@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.Laplacian.Iterates
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.Defs
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImageHarmonic
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LaplacianConvolution
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 
 @[expose] public section
 

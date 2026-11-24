@@ -4,7 +4,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Coefficients
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalPerturbation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformEnergyExcess
-public import DifferentialGeometry.Analysis.Elliptic.Scaling
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.UniformCampanatoGradient
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Divergence.Local

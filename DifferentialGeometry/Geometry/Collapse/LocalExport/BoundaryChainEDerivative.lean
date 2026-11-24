@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Projection
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentStepBound
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorSlotsProjection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
 

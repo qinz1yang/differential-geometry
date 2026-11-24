@@ -1,9 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Operator.ChartMeasureEquiv
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.CovDeriv.ChartFormLowerOrder
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.WeakSolution.Defs
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.DirichletForm.RotatedTestSection
-public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.InteriorRegularity.PrincipalForm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Variational.Continuity
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic

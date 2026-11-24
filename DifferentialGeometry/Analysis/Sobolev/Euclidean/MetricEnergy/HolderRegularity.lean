@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Analysis.Convex.CoordinateBox
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.Comparison
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Harmonic.EnergyDecay
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.CampanatoGradient
 
 @[expose] public section

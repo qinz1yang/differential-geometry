@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalBoundaryRegularity
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
 public import DifferentialGeometry.Geometry.Coordinates.ConformalEnergy
 public import DifferentialGeometry.Geometry.Coordinates.EmbeddedCurve
 public import DifferentialGeometry.Geometry.HarmonicMap.Coordinates

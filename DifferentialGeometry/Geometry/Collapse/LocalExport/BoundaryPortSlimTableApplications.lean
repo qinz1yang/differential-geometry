@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimInteriorTable
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTable
 
 @[expose] public section
 

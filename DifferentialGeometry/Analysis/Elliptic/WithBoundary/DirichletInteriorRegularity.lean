@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.Coefficients
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
 public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDensity
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakFormChart
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Local
 

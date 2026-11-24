@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Metric.Ball
 public import DifferentialGeometry.Geometry.Comparison.Volume.CompactSmallBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.WindowVolumeComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapScalar
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalCapBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryParabolicBall
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

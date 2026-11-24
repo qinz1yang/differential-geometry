@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFun
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
-
-@[expose] public section

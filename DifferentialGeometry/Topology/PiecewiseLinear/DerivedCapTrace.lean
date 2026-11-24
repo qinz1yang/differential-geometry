@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallPairModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeSphereBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeDerivedCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkSubcomplex

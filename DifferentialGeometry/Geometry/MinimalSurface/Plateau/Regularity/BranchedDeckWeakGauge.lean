@@ -8,11 +8,10 @@ module
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.BoundedGauge
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1IsothermalPrincipal
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
+public import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
 public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientGauge
 public import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
-public import DifferentialGeometry.Analysis.Elliptic.Planar.WeakCoordinateChange
-public import DifferentialGeometry.Analysis.Elliptic.Planar.WeakFirstOrderCoefficient
+public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientLeadingConductivityBounds
 public import Mathlib.RingTheory.Coalgebra.IsFrobenius
 public import Mathlib.RingTheory.HopfAlgebra.Basic

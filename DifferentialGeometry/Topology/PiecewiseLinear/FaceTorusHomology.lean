@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.Homology.HurewiczOne
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomologyTopology
 public import DifferentialGeometry.Topology.Simplex.NormedBall
-public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodOpenRetraction
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBallNeighborhoodImage
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LogKernel
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 public import Mathlib.MeasureTheory.Measure.Haar.Unique

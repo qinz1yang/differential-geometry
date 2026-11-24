@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleFourPoints
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
-public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSurfaceTrace
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.UpperLinkBoundary
 
 @[expose] public section

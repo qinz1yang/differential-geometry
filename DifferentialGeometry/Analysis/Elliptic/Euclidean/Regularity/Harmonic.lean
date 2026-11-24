@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.SmoothRepresentative
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.HarmonicMinimizer
 
 @[expose] public section

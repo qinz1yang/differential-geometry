@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Variational
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.VariationalIdentity
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ObservedHistoryCanonicalControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelBody
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyTruncation
 
 @[expose] public section
 

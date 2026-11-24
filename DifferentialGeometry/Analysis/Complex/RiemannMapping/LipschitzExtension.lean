@@ -5,7 +5,7 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Complex.RiemannMapping.BoundaryModulus
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.BoundaryBarrier
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 public import DifferentialGeometry.Geometry.Boundary.DefiningFunction
 public import DifferentialGeometry.Geometry.Boundary.StrictExteriorBall
 public import DifferentialGeometry.Topology.MetricSpace.FrontierBall

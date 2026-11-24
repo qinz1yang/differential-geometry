@@ -6,8 +6,8 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.LaplaceCoefficient
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Supersolution
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
 public import DifferentialGeometry.External.DeGiorgi.StrongMinimum
 
 @[expose] public section

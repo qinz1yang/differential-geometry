@@ -2,7 +2,12 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCutCover
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimArcExitInterval
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimFaceEnd
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+public import DifferentialGeometry.Topology.Proper.SignedFunction
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainCuspFrontRow
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimNeighbourFaces
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSubArcs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimExitEnds

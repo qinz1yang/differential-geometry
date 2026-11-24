@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
-public import DifferentialGeometry.Topology.Proper.SignedFunction
-
-@[expose] public section

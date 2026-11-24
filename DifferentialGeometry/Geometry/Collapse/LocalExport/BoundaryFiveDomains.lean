@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 
 @[expose] public section
 

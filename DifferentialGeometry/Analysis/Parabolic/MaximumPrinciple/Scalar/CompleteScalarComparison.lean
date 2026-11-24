@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Barrier.SupportComparison
+public import DifferentialGeometry.Analysis.Elliptic.Barrier.StrongMinimum
 public import DifferentialGeometry.Analysis.Parabolic.Energy.CutoffEnergy
 
 @[expose] public section

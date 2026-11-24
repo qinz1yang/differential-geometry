@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerFiniteWindow
 public import DifferentialGeometry.Topology.PiecewiseLinear.FiniteCollaredTrace
-public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSeamDiskPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDiskPair
 
 @[expose] public section
 

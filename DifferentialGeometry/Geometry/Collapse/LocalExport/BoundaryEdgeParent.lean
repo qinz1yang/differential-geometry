@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative

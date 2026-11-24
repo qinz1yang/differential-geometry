@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCapParameters
-public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCore
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.FourSpokeSheetPermutation
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCapMatching
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs

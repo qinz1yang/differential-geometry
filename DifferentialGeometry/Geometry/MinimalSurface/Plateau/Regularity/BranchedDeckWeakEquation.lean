@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEquation
+public import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientNormalizedConductivityStructure
 public import DifferentialGeometry.Geometry.HarmonicMap.ComplexGradientRootLowerTerms
 public import DifferentialGeometry.Geometry.HarmonicMap.MinimalGraphPowerDifference

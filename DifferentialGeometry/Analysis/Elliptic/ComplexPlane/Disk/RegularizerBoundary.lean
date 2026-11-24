@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.SupportMargin
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.ImageHarmonic
 public import DifferentialGeometry.Analysis.Integration.Integral.CompactSupportDerivative
 
 @[expose] public section

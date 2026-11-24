@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Convolution
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakLaplacianRegularity
 public import DifferentialGeometry.Analysis.Schauder.Holder.CompactRegularity
 public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE

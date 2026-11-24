@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.Attachment.Union
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodMaximalCell
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCellFrontier
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodTriangle
 
 @[expose] public section

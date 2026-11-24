@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletSpectrum
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDensity
 public import DifferentialGeometry.Analysis.Spectral.CompactSelfAdjoint.Eigenbasis
 
 @[expose] public section

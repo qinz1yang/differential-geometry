@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSelectionRegion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSelection
 
 @[expose] public section
 

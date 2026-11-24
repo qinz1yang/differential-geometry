@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Distribution
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 public import Mathlib.Analysis.Normed.Module.Ball.Pointwise
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.Compact
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions

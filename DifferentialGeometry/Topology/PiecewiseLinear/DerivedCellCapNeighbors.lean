@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCapTrace
-public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCore
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellLocal
 
 @[expose] public section
 

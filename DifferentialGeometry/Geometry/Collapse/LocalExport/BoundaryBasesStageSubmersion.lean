@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpec
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds

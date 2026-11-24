@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Boundary
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization.Defs
 public import DifferentialGeometry.Geometry.Curvature.ConformalCircle
 public import DifferentialGeometry.Geometry.Conformal.ConformalPlane
 

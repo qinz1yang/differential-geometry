@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapSourceHeadline
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.CommutatorRegularity
+public import DifferentialGeometry.Analysis.Elliptic.TensorRegularity.Bootstrap.BootstrapStep
 
 @[expose] public section
 

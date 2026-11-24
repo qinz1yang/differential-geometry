@@ -1,9 +1,8 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedFlux
+public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.IntegrationByParts
 public import DifferentialGeometry.Geometry.Operator.Laplacian.TensorInner
 public import DifferentialGeometry.Geometry.TensorField.Smoothness
-public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.WeightedDivergence
 
 @[expose] public section
 section

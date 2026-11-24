@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFacePartitionOfRows
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryFaceDiskCounts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
+public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartition
 
 @[expose] public section
 

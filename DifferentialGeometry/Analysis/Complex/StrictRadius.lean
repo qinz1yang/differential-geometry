@@ -12,7 +12,6 @@ public import Mathlib.Analysis.Calculus.FDeriv.Congr
 public import Mathlib.Analysis.Calculus.FDeriv.Const
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.ConformalHarmonic
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.HarmonicConformalOrientation
 
 @[expose] public section
 

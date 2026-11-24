@@ -4,7 +4,8 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphApprox
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRowsSupply
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimZeroComparison
 public import DifferentialGeometry.Analysis.Normed.FiniteBlock
 
 @[expose] public section

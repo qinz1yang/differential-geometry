@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.FundamentalSolution
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPotential.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.MaximumPrinciple
 public import DifferentialGeometry.Analysis.Elliptic.Planar.RegularZeros
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional

@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.MetricSpace.Contracting
 public import DifferentialGeometry.Analysis.Calculus.RegularizedExp
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletVariationalLaplacian
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDensity
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.System.QuadraticRegularity
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.SemilinearRegularity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.FirstVariation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.GradientRegularity
 public import DifferentialGeometry.Geometry.HarmonicMap.ChartEquation

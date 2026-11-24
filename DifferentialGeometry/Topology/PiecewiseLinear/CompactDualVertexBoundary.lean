@@ -5,7 +5,8 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCellSeparation
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactDualCells
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexComplementLink

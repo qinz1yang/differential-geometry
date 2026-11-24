@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerInnermostSeam
-public import DifferentialGeometry.Topology.PiecewiseLinear.TorusSeamDiskPair
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDiskPair
 
 @[expose] public section
 

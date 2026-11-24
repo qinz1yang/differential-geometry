@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalTowerCollaredTrace
-public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceCircleCollar
+public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSeamDiskPair
 
 @[expose] public section
 

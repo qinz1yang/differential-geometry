@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceInhabitants
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRigidityEstimates
 public import DifferentialGeometry.Topology.Connected.Frontier
 

@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.EulerPolyhedra
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryHomology
-public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodHomology
+public import DifferentialGeometry.Topology.Homology.BettiNumber
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 
 @[expose] public section
 

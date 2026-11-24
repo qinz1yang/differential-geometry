@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Bochner.PolarisedLpSmooth
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.VariationalIdentity
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.Variational
 
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSupply
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
+public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartition
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 
 @[expose] public section
 

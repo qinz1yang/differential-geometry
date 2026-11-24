@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.AffineComposition
-public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellAffineDensity
+public import DifferentialGeometry.Analysis.Elliptic.MetricExtension.ClosedCellCoefficients
 public import DifferentialGeometry.Analysis.Integration.Measure.Affine
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Affine
 public import Mathlib.Analysis.InnerProductSpace.PiL2

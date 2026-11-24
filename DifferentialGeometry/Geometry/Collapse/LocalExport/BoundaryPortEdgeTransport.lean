@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeGraph
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeRowsSupply
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceAugmented
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeAffineComparison
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTransport
 public import DifferentialGeometry.Analysis.Normed.Homogeneous
 public import DifferentialGeometry.Analysis.Normed.FiniteBlock

@@ -16,7 +16,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.BicollarBands
 public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeArcShrinking
 public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskBoundaryCollar
-public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskTransport
+public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactMarkedCaps
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConeMarkedPrism
 public import DifferentialGeometry.Topology.PiecewiseLinear.ConvexPrismBoundaryExtension

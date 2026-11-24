@@ -9,7 +9,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Analysis.SpecificLimits.Basic
-public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.LocalGreenIdentity
+public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Disk.GreenIdentity
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.HalfSpaceContinuousBoundary
 public import DifferentialGeometry.Geometry.Comparison.Variation.EndpointGerms
 public import DifferentialGeometry.Geometry.Measure.Area.Positivity

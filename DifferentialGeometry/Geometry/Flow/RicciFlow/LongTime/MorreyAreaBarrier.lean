@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskC1Barrier
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaTwoParameterSmoothness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 public import DifferentialGeometry.Geometry.MinimalSurface.MorreyLeastAreaSmooth
 public import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransport

@@ -1,7 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesEdgeParentData
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentOfCore
-
-@[expose] public section

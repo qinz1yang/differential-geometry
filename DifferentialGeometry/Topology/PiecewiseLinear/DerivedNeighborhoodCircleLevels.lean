@@ -7,7 +7,8 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusOnPolyhedralCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleHomotopy
-public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodCoreBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodRetraction
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodPolygon
 public import DifferentialGeometry.Topology.PiecewiseLinear.EssentialPolygonProductCoordinates
 

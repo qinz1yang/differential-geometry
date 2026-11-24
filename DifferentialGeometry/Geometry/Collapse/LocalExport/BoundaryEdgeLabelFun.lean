@@ -1,7 +1,10 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCuspFaceFun
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFun
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTransverse
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBasesSplit
+public import DifferentialGeometry.Topology.Proper.SignedFunction
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeZeroFaceFun
 public import DifferentialGeometry.Topology.Sets.Basic
 

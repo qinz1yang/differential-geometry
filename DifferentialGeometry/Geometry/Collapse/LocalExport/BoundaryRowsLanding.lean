@@ -1,8 +1,0 @@
-module
-
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSupply
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
-public import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartition
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
-
-@[expose] public section
