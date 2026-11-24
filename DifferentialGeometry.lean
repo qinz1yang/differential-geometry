@@ -4012,7 +4012,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantJet
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.Hebey
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.HebeyToHilbertSobolev
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
-public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.Cm
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ContinuousRealization
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ConvexPerturbationC2
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.H1L6
