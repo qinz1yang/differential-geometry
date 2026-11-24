@@ -67,11 +67,6 @@ private theorem endpointExponentialWeight_hasDerivAt (L t : Real) :
   · simp only [Pi.mul_apply]
   · ring
 
-private theorem endpointExponentialWeight_deriv (L t : Real) :
-    deriv (endpointExponentialWeight L) t =
-      endpointExponentialWeightDeriv L t :=
-  (endpointExponentialWeight_hasDerivAt L t).deriv
-
 @[simp] private theorem endpointExponentialWeight_zero (L : Real) :
     endpointExponentialWeight L 0 = 0 := by
   simp [endpointExponentialWeight]
@@ -1017,7 +1012,7 @@ private theorem sqrt_potential_two_point
     intro t _
     change deriv phi t ^ 2 = endpointExponentialWeightDeriv L t ^ 2
     rw [show deriv phi t = endpointExponentialWeightDeriv L t by
-      simpa only [phi] using endpointExponentialWeight_deriv L t]
+      simpa only [phi] using (endpointExponentialWeight_hasDerivAt L t).deriv]
   have hRic_upper :
       (∫ t in (0 : Real)..L, phi t ^ 2 *
         ricciTensor (I := I) g (gamma t)
