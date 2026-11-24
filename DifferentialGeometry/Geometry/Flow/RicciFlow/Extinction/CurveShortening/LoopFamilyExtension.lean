@@ -137,33 +137,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem deriv_embeddedLoopFamily_eq {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (γ : ℝ → ContinuousFreeLoop M) {J : Set ℝ}
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) J) {t : ℝ} (ht : t ∈ J) (r : ℝ) :
-    deriv (fun s : ℝ => e.map (γ t (s : Surgery.Topology.Circle))) r =
-      mfderiv I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) e.map (γ t (r : Surgery.Topology.Circle))
-        ((curveOfLoopFamily γ).X (I := I) r t) := by
-  exact DifferentialGeometry.Topology.deriv_loop_family_comp e.map e.smooth
-    (fun p => γ p.1 p.2) hγ ht r
-
-theorem norm_deriv_embeddedLoopFamily_sub_le_iteratedFDerivWithin_one {N : ℕ}
-    (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
-    (γ Γ : ℝ → ContinuousFreeLoop M) {a b : ℝ} (hab : a < b)
-    (hγ : (curveOfLoopFamily γ).SmoothOn (I := I) (Icc a b))
-    (hΓ : (curveOfLoopFamily Γ).SmoothOn (I := I) (Icc a b))
-    {t : ℝ} (ht : t ∈ Icc a b) (r : ℝ) :
-    ‖deriv (fun s : ℝ => e.map (Γ t (s : Surgery.Topology.Circle))) r -
-      deriv (fun s : ℝ => e.map (γ t (s : Surgery.Topology.Circle))) r‖ ≤
-      ‖iteratedFDerivWithin ℝ 1
-          (fun q : ℝ × ℝ => e.map (Γ q.2 (q.1 : Surgery.Topology.Circle)))
-          (univ ×ˢ Icc a b) (r, t) -
-        iteratedFDerivWithin ℝ 1
-          (fun q : ℝ × ℝ => e.map (γ q.2 (q.1 : Surgery.Topology.Circle)))
-          (univ ×ˢ Icc a b) (r, t)‖ := by
-  exact DifferentialGeometry.Topology.norm_deriv_loop_family_sub_le_iteratedFDerivWithin_one
-    e.map e.smooth (fun p => γ p.1 p.2) (fun p => Γ p.1 p.2) hab hγ hΓ ht r
-
 theorem exists_loopFamily_immersion_separation_radius {N : ℕ}
     (e : Width.SmoothLoopEmbedding (I := I) (Q := M) N)
     (γ : ℝ → ContinuousFreeLoop M) {a b : ℝ} (hab : a < b)
