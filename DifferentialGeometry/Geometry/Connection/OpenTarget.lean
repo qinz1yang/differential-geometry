@@ -16,15 +16,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-private theorem tangent_symm_trivialization_open
-    (U : TopologicalSpace.Opens M) (a : U) :
-    (trivializationAt E (TangentSpace I (M := U)) a).symmL ℝ a =
-      (trivializationAt E (TangentSpace I (M := M)) (a : M)).symmL ℝ (a : M) := by
-  rw [TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H a),
-    TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H (a : M)),
-    tangentCoordChange_opens a a a (mem_chart_source H (a : M))]
-
 theorem covDerivAlong_restrictOpen
     (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M) [T2Space U]
     (γ : ℝ → U) (V : ∀ t, TangentSpace I (γ t)) (t : ℝ)
@@ -39,7 +30,9 @@ theorem covDerivAlong_restrictOpen
     filter_upwards [hn] with s hs
     exact congrArg (fun L => L (V s)) (DifferentialGeometry.Geometry.Connection.tangent_trivialization_open U (γ t) (γ s) hs)
   unfold covDerivAlong
-  erw [tangent_symm_trivialization_open]
+  erw [TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H (γ t)),
+    TangentBundle.symmL_trivializationAt_eq_core (mem_chart_source H ((γ t : U) : M)),
+    tangentCoordChange_opens (γ t) (γ t) (γ t) (mem_chart_source H ((γ t : U) : M))]
   congr 1
   unfold chartCovDerivAlong
   erw [heq.deriv_eq, heq.eq_of_nhds]
