@@ -91,11 +91,6 @@ theorem isSmoothEmbedding_edgeInterval (b : Bool) :
   isSmoothEmbedding_codRestrict_opens (isSmoothEmbedding_edgeLine b) edgeBaseOpens
     fun t => (edgeInterval b t).2
 
-theorem isPreconnected_range_edgeInterval (b : Bool) : IsPreconnected (range (edgeInterval b)) := by
-  have : PreconnectedSpace (Icc (0 : ℝ) 1) :=
-    isPreconnected_iff_preconnectedSpace.1 isPreconnected_Icc
-  exact isPreconnected_range (continuous_edgeInterval b)
-
 theorem mem_range_edgeInterval_of_lt {c : edgeBaseOpens} (hc : c ∈ edgeCbase)
     (h : edgeBaseCoord c < 2) : c ∈ range (edgeInterval false) := by
   rw [range_edgeInterval, mem_preimage]
@@ -118,9 +113,12 @@ theorem connectedComponentIn_edgeCbase {b : Bool} {c : edgeBaseOpens}
     (hc : c ∈ range (edgeInterval b)) :
     connectedComponentIn edgeCbase c = range (edgeInterval b) := by
   have hcC : c ∈ edgeCbase := range_edgeInterval_subset b hc
+  have hpre : IsPreconnected (range (edgeInterval b)) := by
+    have hpreI : PreconnectedSpace (Icc (0 : ℝ) 1) :=
+      isPreconnected_iff_preconnectedSpace.1 (isPreconnected_Icc (a := (0 : ℝ)) (b := 1))
+    exact isPreconnected_range (continuous_edgeInterval b)
   refine Subset.antisymm ?_
-    ((isPreconnected_range_edgeInterval b).subset_connectedComponentIn hc
-      (range_edgeInterval_subset b))
+    (hpre.subset_connectedComponentIn hc (range_edgeInterval_subset b))
   have hUV : Disjoint (edgeBaseCoord ⁻¹' Iio 2) (edgeBaseCoord ⁻¹' Ioi 2) :=
     Set.disjoint_left.2 fun x (h1 : edgeBaseCoord x < 2) (h2 : 2 < edgeBaseCoord x) =>
       lt_asymm h1 h2
