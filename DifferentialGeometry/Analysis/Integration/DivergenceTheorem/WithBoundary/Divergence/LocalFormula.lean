@@ -171,16 +171,6 @@ lemma localDivergenceWithin_numerator_contMDiffOn
   contMDiffOn_finsetSum
     (fun i _ => localDivergenceWithin_summand_contMDiffOn (I := I) g α X i)
 
-private lemma chartDensity_contMDiffOn_chartAt_source
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    ContMDiffOn I 𝓘(ℝ) ∞ (chartDensity (I := I) g α) (chartAt H α).source :=
-  chartDensity_contMDiffOn (I := I) g α
-
-private lemma chartDensity_ne_zero_on_chartAt_source
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    ∀ x ∈ (chartAt H α).source, chartDensity (I := I) g α x ≠ 0 :=
-  fun _ hx => ne_of_gt (chartDensity_pos (I := I) g α hx)
-
 theorem localDivergenceWithin_contMDiffOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -198,8 +188,8 @@ theorem localDivergenceWithin_contMDiffOn
     localDivergenceWithin_numerator_contMDiffOn (I := I) g α X
   have hden : ContMDiffOn I 𝓘(ℝ) ∞ (chartDensity (I := I) g α)
       (chartAt H α).source :=
-    chartDensity_contMDiffOn_chartAt_source (I := I) g α
-  exact hnum.div₀ hden (chartDensity_ne_zero_on_chartAt_source (I := I) g α)
+    chartDensity_contMDiffOn (I := I) g α
+  exact hnum.div₀ hden (fun _ hx => ne_of_gt (chartDensity_pos (I := I) g α hx))
 
 theorem localDivergenceWithin_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M)
