@@ -34,17 +34,6 @@ variable [CompactSpace M] [I.Boundaryless]
 
 open DifferentialGeometry.RicciFlow.DeTurck
 
-omit [CompactSpace M]
-  [NeZero (Module.finrank ℝ E)]
-  [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem gauge_velocity_refl
-    (g g_bg : SmoothRiemannianMetric I M) (x : M) :
-    Diffeomorph.pushforward (Diffeomorph.refl I M ∞)
-        (deTurckVF (I := I)
-          (Diffeomorph.pullbackMetric g (Diffeomorph.refl I M ∞)) g_bg) x =
-      deTurckVF (I := I) g g_bg x := by
-  rw [Diffeomorph.pullbackMetric_refl, Diffeomorph.pushforward_refl]
-
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem ricci_pullback
