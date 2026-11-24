@@ -28,16 +28,6 @@ theorem paramGramMatrix_eq_toMatrix (g : SmoothRiemannianMetric I M) (Ψ : E →
   rw [LinearMap.BilinForm.toMatrix_apply, paramGramMatrix_apply]
   rfl
 
-theorem sqrt_pow_eq_rpow {c : ℝ} (hc : 0 ≤ c) (n : ℕ) :
-    Real.sqrt (c ^ n) = c ^ ((n : ℝ) / 2) := by
-  rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hc]
-  ring_nf
-
-theorem det_toMatrix_smul (B : LinearMap.BilinForm ℝ E) (c : ℝ) :
-    (LinearMap.BilinForm.toMatrix (chartModelBasis E) (c • B)).det =
-      c ^ Module.finrank ℝ E * (LinearMap.BilinForm.toMatrix (chartModelBasis E) B).det := by
-  rw [LinearEquiv.map_smul, Matrix.det_smul, Fintype.card_fin]
-
 theorem rpow_mul_sqrt_det_le_paramDensity (g : SmoothRiemannianMetric I M) (Ψ : E → M) (w : E)
     {B : LinearMap.BilinForm ℝ E} (hsymm : ∀ x y, B x y = B y x) (hpos : ∀ x, 0 ≤ B x x)
     {c : ℝ} (hc : 0 ≤ c)
@@ -54,8 +44,16 @@ theorem rpow_mul_sqrt_det_le_paramDensity (g : SmoothRiemannianMetric I M) (Ψ :
       rw [hsymm x y])
     (fun x y => g.symm (Ψ w) _ _)
     (fun x => mul_nonneg hc (hpos x)) hle
-  rw [det_toMatrix_smul, ← paramGramMatrix_eq_toMatrix] at hdet
-  rw [paramDensity_apply, ← sqrt_pow_eq_rpow hc, ← Real.sqrt_mul (pow_nonneg hc _)]
+  have hdet_smul :
+      (LinearMap.BilinForm.toMatrix (chartModelBasis E) (c • B)).det =
+        c ^ Module.finrank ℝ E * (LinearMap.BilinForm.toMatrix (chartModelBasis E) B).det := by
+    rw [LinearEquiv.map_smul, Matrix.det_smul, Fintype.card_fin]
+  have hsqrt : Real.sqrt (c ^ Module.finrank ℝ E) =
+      c ^ ((Module.finrank ℝ E : ℝ) / 2) := by
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hc]
+    ring_nf
+  rw [hdet_smul, ← paramGramMatrix_eq_toMatrix] at hdet
+  rw [paramDensity_apply, ← hsqrt, ← Real.sqrt_mul (pow_nonneg hc _)]
   exact Real.sqrt_le_sqrt hdet
 
 theorem paramDensity_le_rpow_mul_sqrt_det (g : SmoothRiemannianMetric I M) (Ψ : E → M) (w : E)
@@ -73,8 +71,16 @@ theorem paramDensity_le_rpow_mul_sqrt_det (g : SmoothRiemannianMetric I M) (Ψ :
       simp only [LinearMap.smul_apply]
       rw [hsymm x y])
     (fun x => metric_inner_self_nonneg g (Ψ w) _) hle
-  rw [det_toMatrix_smul, ← paramGramMatrix_eq_toMatrix] at hdet
-  rw [paramDensity_apply, ← sqrt_pow_eq_rpow hc, ← Real.sqrt_mul (pow_nonneg hc _)]
+  have hdet_smul :
+      (LinearMap.BilinForm.toMatrix (chartModelBasis E) (c • B)).det =
+        c ^ Module.finrank ℝ E * (LinearMap.BilinForm.toMatrix (chartModelBasis E) B).det := by
+    rw [LinearEquiv.map_smul, Matrix.det_smul, Fintype.card_fin]
+  have hsqrt : Real.sqrt (c ^ Module.finrank ℝ E) =
+      c ^ ((Module.finrank ℝ E : ℝ) / 2) := by
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul hc]
+    ring_nf
+  rw [hdet_smul, ← paramGramMatrix_eq_toMatrix] at hdet
+  rw [paramDensity_apply, ← hsqrt, ← Real.sqrt_mul (pow_nonneg hc _)]
   exact Real.sqrt_le_sqrt hdet
 
 end DifferentialGeometry.Integral.Measure
