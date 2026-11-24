@@ -35,10 +35,7 @@ open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
-private abbrev EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    := EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
-
-private def chartPushedExt (α : M) (f : M → ℝ) : EuclN E → ℝ := by
+private def chartPushedExt (α : M) (f : M → ℝ) : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ := by
   classical
   exact fun y =>
     if (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target then
@@ -47,7 +44,7 @@ private def chartPushedExt (α : M) (f : M → ℝ) : EuclN E → ℝ := by
 
 omit [IsManifold I ∞ M] in
 private lemma chartPushedExt_apply_of_mem_target
-    (α : M) (f : M → ℝ) {y : EuclN E}
+    (α : M) (f : M → ℝ) {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target) :
     chartPushedExt (I := I) (M := M) α f y =
       f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -59,7 +56,7 @@ private lemma chartPushedExt_apply_of_mem_target
 
 omit [IsManifold I ∞ M] in
 private lemma chartPushedExt_apply_of_notMem_target
-    (α : M) (f : M → ℝ) {y : EuclN E}
+    (α : M) (f : M → ℝ) {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : (toEuclidean (E := E)).symm y ∉ (extChartAt I α).target) :
     chartPushedExt (I := I) (M := M) α f y = 0 := by
   classical
@@ -70,7 +67,7 @@ private lemma chartPushedExt_apply_of_notMem_target
 
 omit [IsManifold I ∞ M] in
 private lemma chartPushedExt_apply_of_mem_chartTargetEuclid
-    (α : M) (f : M → ℝ) {y : EuclN E}
+    (α : M) (f : M → ℝ) {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushedExt (I := I) (M := M) α f y =
       f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
@@ -81,7 +78,7 @@ private lemma chartPushedExt_apply_of_mem_chartTargetEuclid
 
 omit [IsManifold I ∞ M] in
 private lemma chartPushedExt_apply_of_notMem_chartTargetEuclid
-    (α : M) (f : M → ℝ) {y : EuclN E}
+    (α : M) (f : M → ℝ) {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∉ chartTargetEuclid (I := I) (M := M) α) :
     chartPushedExt (I := I) (M := M) α f y = 0 := by
   classical
@@ -92,7 +89,7 @@ private lemma chartPushedExt_apply_of_notMem_chartTargetEuclid
 omit [IsManifold I ∞ M] in
 private lemma chartPushedExt_eq_chartPushed_on_target
     (ρ : SmoothPartitionOfUnity M I M Set.univ)
-    (α : M) (u : M → ℝ) {y : EuclN E}
+    (α : M) (u : M → ℝ) {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     chartPushedExt (I := I) (M := M) α
         (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) y =
@@ -105,7 +102,7 @@ private lemma chartPushedExt_eq_chartPushed_on_target
 omit [IsManifold I ∞ M] in
 private lemma chartPushedExt_eq_zero_off_image_tsupport
     (α : M) {f : M → ℝ}
-    {y : EuclN E}
+    {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy_off : y ∉ (toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) :
     chartPushedExt (I := I) (M := M) α f y = 0 := by
@@ -134,7 +131,7 @@ private lemma hasCompactSupport_chartPushedExt
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
     HasCompactSupport (chartPushedExt (I := I) (M := M) α f) := by
   classical
-  set K : Set (EuclN E) :=
+  set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
     (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) with hK_def
   have hK_compact : IsCompact K :=
     image_toEuclidean_extChartAt_tsupport_compact
@@ -149,7 +146,7 @@ private lemma hasCompactSupport_chartPushedExt
 private lemma contDiffOn_chartPushedExt_formula
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
     ContDiffOn ℝ ∞
-        (fun y : EuclN E =>
+        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
           f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
         (chartTargetEuclid (I := I) (M := M) α) := by
   classical
@@ -170,7 +167,7 @@ private lemma contDiffOn_chartPushedExt_formula
 
 private lemma contDiffAt_chartPushedExt_of_mem_target
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    [I.Boundaryless] {y : EuclN E}
+    [I.Boundaryless] {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     ContDiffAt ℝ ∞ (chartPushedExt (I := I) (M := M) α f) y := by
   classical
@@ -178,9 +175,9 @@ private lemma contDiffAt_chartPushedExt_of_mem_target
     chartTargetEuclid_isOpen (I := I) (M := M) α
   have hContDiffOn := contDiffOn_chartPushedExt_formula (I := I) (M := M) α hf
   have hContDiffAt_formula : ContDiffAt ℝ ∞
-      (fun y : EuclN E => f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) y := by
+      (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) y := by
     have hwithin : ContDiffWithinAt ℝ ∞
-        (fun y : EuclN E => f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
+        (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => f ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)))
         (chartTargetEuclid (I := I) (M := M) α) y := hContDiffOn y hy
     exact hwithin.contDiffAt (hOpen.mem_nhds hy)
   apply hContDiffAt_formula.congr_of_eventuallyEq
@@ -191,12 +188,12 @@ omit [IsManifold I ∞ M] in
 private lemma contDiffAt_chartPushedExt_of_notMem_image_tsupport_compact
     (α : M) {f : M → ℝ}
     (hf_support : tsupport f ⊆ (chartAt H α).source)
-    (hf_compact : IsCompact (tsupport f)) {y : EuclN E}
+    (hf_compact : IsCompact (tsupport f)) {y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hy_off : y ∉ (toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) :
     ContDiffAt ℝ ∞ (chartPushedExt (I := I) (M := M) α f) y := by
   classical
-  set K : Set (EuclN E) :=
+  set K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :=
     (toEuclidean (E := E)) '' ((extChartAt I α) '' (tsupport f)) with hK_def
   have hK_compact : IsCompact K := by
     have hsub : tsupport f ⊆ (extChartAt I α).source := by
@@ -211,7 +208,7 @@ private lemma contDiffAt_chartPushedExt_of_notMem_image_tsupport_compact
   have hK_closed : IsClosed K := hK_compact.isClosed
   have hK_compl_open : IsOpen Kᶜ := hK_closed.isOpen_compl
   have hy_compl : y ∈ Kᶜ := hy_off
-  apply ContDiffAt.congr_of_eventuallyEq (f := fun _ : EuclN E => (0 : ℝ)) contDiffAt_const
+  apply ContDiffAt.congr_of_eventuallyEq (f := fun _ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) => (0 : ℝ)) contDiffAt_const
   filter_upwards [hK_compl_open.mem_nhds hy_compl] with z hz
   exact chartPushedExt_eq_zero_off_image_tsupport
     (I := I) (M := M) α (f := f) hz
@@ -267,7 +264,7 @@ private lemma fderiv_chartPushedExt_memLp
     (hρ : ρ.IsSubordinate (fun β : M => (chartAt H β).source))
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) (p : ℝ≥0∞)
     (i : Fin (Module.finrank ℝ E)) :
-    MemLp (fun x : EuclN E =>
+    MemLp (fun x : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         (fderiv ℝ (chartPushedExt (I := I) (M := M) α
           (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x)) x)
           (EuclideanSpace.single i 1))
@@ -319,7 +316,7 @@ private lemma memW1p_chartPushedExt
   refine ⟨?_, ?_⟩
   · exact memLp_chartPushedExt (I := I) (M := M) α ρ hρ hu p
   · intro i
-    refine ⟨fun x : EuclN E =>
+    refine ⟨fun x : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
       (fderiv ℝ (chartPushedExt (I := I) (M := M) α f) x)
         (EuclideanSpace.single i 1), ?_, ?_⟩
     · exact fderiv_chartPushedExt_memLp (I := I) (M := M) α ρ hρ hu p i
