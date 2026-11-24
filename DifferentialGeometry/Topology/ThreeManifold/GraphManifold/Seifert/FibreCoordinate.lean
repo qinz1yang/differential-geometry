@@ -1719,16 +1719,6 @@ theorem bijective_glueLift {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) :
   Analysis.bijective_of_deriv_pos_of_add_int (deriv_glueLift_pos o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb)
     (glueLift_add_int o h₁ h₂ hcov hdis hsc hb)
 
-include h₁ h₂ hcov hdis hsc hℓ0 hℓ1 in
-theorem glueLift_glueInv {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (s : ℝ) :
-    glueLift τ₁ τ₂ O ℓ (b, glueInv τ₁ τ₂ O ℓ (b, s)) = s :=
-  Function.rightInverse_invFun (bijective_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb).2 s
-
-include h₁ h₂ hcov hdis hsc hℓ0 hℓ1 in
-theorem glueInv_glueLift {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (t : ℝ) :
-    glueInv τ₁ τ₂ O ℓ (b, glueLift τ₁ τ₂ O ℓ (b, t)) = t :=
-  Function.leftInverse_invFun (bijective_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb).1 t
-
 include h₁ h₂ hcov hdis hsc hℓ hℓ0 hℓ1 in
 theorem contMDiffOn_glueInv :
     ContMDiffOn ((SurfaceModel.model F.base.kind).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
@@ -1737,16 +1727,19 @@ theorem contMDiffOn_glueInv :
   DifferentialGeometry.Analysis.contMDiffOn_right_inverse_of_injective_slice_of_modelBoundary (V₁ ⊓ V₂).isOpen (contMDiffOn_glueLift hcov hdis hsc hℓ)
     (fun b (hb : b ∈ V₁ ⊓ V₂) => (bijective_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb).1)
     (fun b (hb : b ∈ V₁ ⊓ V₂) t => (deriv_glueLift_pos o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb t).ne')
-    (fun b (hb : b ∈ V₁ ⊓ V₂) s => glueLift_glueInv o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb s)
+    (fun b (hb : b ∈ V₁ ⊓ V₂) s =>
+      Function.rightInverse_invFun (bijective_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb).2 s)
 
 include h₁ h₂ hcov hdis hsc hℓ0 hℓ1 in
 theorem glueInv_add_int {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (s : ℝ) (n : ℤ) :
     glueInv τ₁ τ₂ O ℓ (b, s + n) = glueInv τ₁ τ₂ O ℓ (b, s) + n := by
   apply (bijective_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb).1
   simp only
-  rw [glueLift_glueInv o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb,
+  rw [show glueLift τ₁ τ₂ O ℓ (b, glueInv τ₁ τ₂ O ℓ (b, s + n)) = s + n from
+      Function.rightInverse_invFun (bijective_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb).2 (s + n),
     glueLift_add_int o h₁ h₂ hcov hdis hsc hb,
-    glueLift_glueInv o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb]
+    show glueLift τ₁ τ₂ O ℓ (b, glueInv τ₁ τ₂ O ℓ (b, s)) = s from
+      Function.rightInverse_invFun (bijective_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb).2 s]
 
 include h₁ h₂ hcov hdis hsc in
 theorem glueMap_cexp {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (t : ℝ) :
@@ -1761,7 +1754,9 @@ theorem glueMapInv_glueMap {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (z : 
   obtain ⟨n, hn⟩ := exists_rep_cexp (glueLift τ₁ τ₂ O ℓ (b, rep z))
   simp only [glueMapInv, glueMap]
   rw [hn, glueInv_add_int o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb,
-    glueInv_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb, cexp_add_int, cexp_rep]
+    show glueInv τ₁ τ₂ O ℓ (b, glueLift τ₁ τ₂ O ℓ (b, rep z)) = rep z from
+      Function.leftInverse_invFun (bijective_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb).1 (rep z),
+    cexp_add_int, cexp_rep]
 
 include h₁ h₂ hcov hdis hsc hℓ0 hℓ1 in
 theorem glueMap_glueMapInv {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (w : Circle) :
@@ -1769,7 +1764,9 @@ theorem glueMap_glueMapInv {b : F.base.Carrier} (hb : b ∈ V₁ ⊓ V₂) (w : 
   obtain ⟨n, hn⟩ := exists_rep_cexp (glueInv τ₁ τ₂ O ℓ (b, rep w))
   simp only [glueMapInv, glueMap]
   rw [hn, glueLift_add_int o h₁ h₂ hcov hdis hsc hb,
-    glueLift_glueInv o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb, cexp_add_int, cexp_rep]
+    show glueLift τ₁ τ₂ O ℓ (b, glueInv τ₁ τ₂ O ℓ (b, rep w)) = rep w from
+      Function.rightInverse_invFun (bijective_glueLift o h₁ h₂ hcov hdis hsc hℓ0 hℓ1 hb).2 (rep w),
+    cexp_add_int, cexp_rep]
 
 include h₁ h₂ hcov hdis hsc hℓ in
 theorem contMDiffOn_glueMap :
