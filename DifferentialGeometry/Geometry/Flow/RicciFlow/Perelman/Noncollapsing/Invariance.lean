@@ -11,15 +11,6 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
-private theorem sub_mem_Icc {a r x τ : Real} (h : x ∈ Set.Icc (a - r ^ 2) a) :
-    x - τ ∈ Set.Icc ((a - τ) - r ^ 2) (a - τ) := by
-  constructor <;> linarith [h.1, h.2]
-
-private theorem add_mem_Icc {a r x τ : Real}
-    (h : x ∈ Set.Icc ((a - τ) - r ^ 2) (a - τ)) :
-    x + τ ∈ Set.Icc (a - r ^ 2) a := by
-  constructor <;> linarith [h.1, h.2]
-
 noncomputable section
 
 open _root_.Bundle MeasureTheory DifferentialGeometry.Tensor0SBundle
@@ -74,14 +65,14 @@ theorem isRmControlled_timeShift_iff (S : SolutionOn (I := I) (M := M) D) (τ : 
     · intro s hs
       have hs' : s - τ ∈ Set.Icc ((t' : Real) - B'.radius ^ 2) (t' : Real) := by
         rw [ht', hradius]
-        exact sub_mem_Icc hs
+        exact ⟨by linarith [hs.1, hs.2], by linarith [hs.1, hs.2]⟩
       have hcar := h.1 hs'
       rw [RealTimeInterval.timeShift_carrier, Set.mem_ofPred_eq] at hcar
       simpa only [sub_add_cancel] using hcar
     · intro s hs x hx
       have hs' : s - τ ∈ Set.Icc ((t' : Real) - B'.radius ^ 2) (t' : Real) := by
         rw [ht', hradius]
-        exact sub_mem_Icc hs
+        exact ⟨by linarith [hs.1, hs.2], by linarith [hs.1, hs.2]⟩
       have hx' : x ∈ B'.setAt (s - τ) := by
         rw [setAt_timeShift (S := S) τ B B' hcenter hradius, sub_add_cancel]
         exact hx
@@ -93,12 +84,12 @@ theorem isRmControlled_timeShift_iff (S : SolutionOn (I := I) (M := M) D) (τ : 
       rw [RealTimeInterval.timeShift_carrier, Set.mem_ofPred_eq]
       have hs' : s + τ ∈ Set.Icc ((t : Real) - B.radius ^ 2) (t : Real) := by
         rw [ht', hradius] at hs
-        exact add_mem_Icc hs
+        exact ⟨by linarith [hs.1, hs.2], by linarith [hs.1, hs.2]⟩
       exact h.1 hs'
     · intro s hs x hx
       have hs' : s + τ ∈ Set.Icc ((t : Real) - B.radius ^ 2) (t : Real) := by
         rw [ht', hradius] at hs
-        exact add_mem_Icc hs
+        exact ⟨by linarith [hs.1, hs.2], by linarith [hs.1, hs.2]⟩
       have hx' : x ∈ B.setAt (s + τ) := by
         rw [← setAt_timeShift (S := S) τ B B' hcenter hradius s]
         exact hx
@@ -138,14 +129,14 @@ theorem isParabolicallyRmControlled_timeShift_iff (S : SolutionOn (I := I) (M :=
     · intro s hs
       have hs' : s - τ ∈ Set.Icc ((t' : Real) - B'.radius ^ 2) (t' : Real) := by
         rw [ht', hradius]
-        exact sub_mem_Icc hs
+        exact ⟨by linarith [hs.1, hs.2], by linarith [hs.1, hs.2]⟩
       have hcar := h.1 hs'
       rw [RealTimeInterval.timeShift_carrier, Set.mem_ofPred_eq] at hcar
       simpa only [sub_add_cancel] using hcar
     · intro s hs x hx
       have hs' : s - τ ∈ Set.Icc ((t' : Real) - B'.radius ^ 2) (t' : Real) := by
         rw [ht', hradius]
-        exact sub_mem_Icc hs
+        exact ⟨by linarith [hs.1, hs.2], by linarith [hs.1, hs.2]⟩
       have hx' : x ∈ B'.set := by rwa [hset]
       have hk := h.2 (s - τ) hs' x hx'
       simpa only [hradius, rmNormSq_timeShift, sub_add_cancel] using hk
@@ -155,12 +146,12 @@ theorem isParabolicallyRmControlled_timeShift_iff (S : SolutionOn (I := I) (M :=
       rw [RealTimeInterval.timeShift_carrier, Set.mem_ofPred_eq]
       have hs' : s + τ ∈ Set.Icc ((t : Real) - B.radius ^ 2) (t : Real) := by
         rw [ht', hradius] at hs
-        exact add_mem_Icc hs
+        exact ⟨by linarith [hs.1, hs.2], by linarith [hs.1, hs.2]⟩
       exact h.1 hs'
     · intro s hs x hx
       have hs' : s + τ ∈ Set.Icc ((t : Real) - B.radius ^ 2) (t : Real) := by
         rw [ht', hradius] at hs
-        exact add_mem_Icc hs
+        exact ⟨by linarith [hs.1, hs.2], by linarith [hs.1, hs.2]⟩
       have hx' : x ∈ B.set := by rwa [← hset]
       have hk := h.2 (s + τ) hs' x hx'
       simpa only [hradius, rmNormSq_timeShift] using hk
