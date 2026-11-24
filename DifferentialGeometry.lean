@@ -7830,7 +7830,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.SmoothEnergy
 public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedEnergy
 public import DifferentialGeometry.Geometry.Comparison.Variation.TwistedExponential
 public import DifferentialGeometry.Geometry.Comparison.Variation.VelocityPairDerivative
-public import DifferentialGeometry.Geometry.Comparison.VaryingCurvatureCovering
 public import DifferentialGeometry.Geometry.Comparison.VaryingLocalGeometry
 public import DifferentialGeometry.Geometry.Comparison.VectorAdaptedStability
 public import DifferentialGeometry.Geometry.Comparison.Volume.AllCentreSeedVolume
