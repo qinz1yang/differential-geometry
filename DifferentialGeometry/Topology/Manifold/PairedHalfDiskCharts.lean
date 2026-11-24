@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.CoordinateDerivativeEquiv
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
-public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
+public import DifferentialGeometry.Analysis.Calculus.Inverse.OneSidedTransverseInverse
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion
 
 @[expose] public section

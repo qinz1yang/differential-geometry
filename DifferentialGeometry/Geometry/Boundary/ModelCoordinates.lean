@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Convex.Topology
-public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
+public import DifferentialGeometry.Analysis.Calculus.Inverse.OneSidedTransverseInverse
 public import DifferentialGeometry.Geometry.Boundary.Model.Basic
 
 @[expose] public section

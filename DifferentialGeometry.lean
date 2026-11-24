@@ -443,7 +443,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.SliceInjectivity
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothRightInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
-public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TransversePlanes
 public import DifferentialGeometry.Analysis.Calculus.Inverse.TwoMapCommonProjection
 public import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCovering

@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Complex.RealDeriv
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Dynamics.Flow
-public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseImmersion
+public import DifferentialGeometry.Analysis.Calculus.Inverse.OneSidedTransverseInverse
 public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
 
 @[expose] public section
