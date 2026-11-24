@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FwdPersist
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthScaleBound
 
 @[expose] public section
 

@@ -11730,7 +11730,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FrameSlotSup
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FreshSeedKappa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FrontierCollarFull
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FullLateHamiltonIveyExclusion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FwdPersist
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopAdapter
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopBudget
