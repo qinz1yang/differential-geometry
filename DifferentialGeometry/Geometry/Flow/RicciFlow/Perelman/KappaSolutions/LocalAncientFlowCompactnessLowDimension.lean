@@ -16,7 +16,6 @@ import all Mathlib.Topology.Algebra.Ring.Real
 
 set_option autoImplicit false
 
-noncomputable section
 
 universe u uE uH
 

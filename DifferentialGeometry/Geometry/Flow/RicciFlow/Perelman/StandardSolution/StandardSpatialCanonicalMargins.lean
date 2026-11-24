@@ -12,7 +12,6 @@ open DifferentialGeometry.RicciFlow (distance_lower_of_radial distance_upper_of_
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function Manifold MeasureTheory
 open scoped Manifold ContDiff Topology ENNReal InnerProductSpace

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolu
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 open Set Manifold
 open scoped Manifold ContDiff
 

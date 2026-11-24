@@ -9,7 +9,6 @@ public import DifferentialGeometry.Topology.Manifold.CurveCoordinates
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 open Set Filter Bundle Manifold MeasureTheory
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Perelman

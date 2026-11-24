@@ -6,7 +6,6 @@ public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.FamilyLift
 
 @[expose] public section
 
-noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 open Set _root_.Bundle Filter
 open DifferentialGeometry.Geometry.Curvature

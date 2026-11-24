@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Noncollapsing.Defs
 
 set_option autoImplicit false
 
-noncomputable section
 
 open scoped Manifold ContDiff ENNReal
 

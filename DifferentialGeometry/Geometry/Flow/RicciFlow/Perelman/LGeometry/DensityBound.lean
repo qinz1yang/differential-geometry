@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Calculus.ExpBounds
 
 set_option autoImplicit false
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

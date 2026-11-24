@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 open Set
 open scoped Manifold ContDiff Topology ENNReal
 
