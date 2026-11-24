@@ -19,12 +19,6 @@ namespace HypFold
 
 def klein (z : ℂ) : ℂ := (2 / (1 + normSq z) : ℝ) * z
 
-theorem klein_re (z : ℂ) : (klein z).re = 2 / (1 + normSq z) * z.re := by
-  rw [klein, Complex.re_ofReal_mul]
-
-theorem klein_im (z : ℂ) : (klein z).im = 2 / (1 + normSq z) * z.im := by
-  rw [klein, Complex.im_ofReal_mul]
-
 theorem norm_klein (z : ℂ) : ‖klein z‖ = 2 * ‖z‖ / (1 + ‖z‖ ^ 2) := by
   have h : 0 < 1 + normSq z := by linarith [Complex.normSq_nonneg z]
   rw [klein, norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (by positivity),
@@ -94,7 +88,7 @@ theorem wallSide_two_klein (z : ℂ) : σ.wallSide 2 z = (1 + normSq z) / 2 *
     (2 * CompactShape.sideTanTwo σ * Real.sin σ.θ₂ - (1 + CompactShape.sideTanTwo σ ^ 2) * Real.sin σ.θ₂ *
       (klein z).re - (1 - CompactShape.sideTanTwo σ ^ 2) * Real.cos σ.θ₂ * (klein z).im) := by
   have hp : (1 + normSq z) ≠ 0 := by linarith [Complex.normSq_nonneg z]
-  rw [wallSide_two_apply h, klein_re, klein_im]
+  rw [wallSide_two_apply h, klein, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
   field_simp
 
 theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
@@ -130,19 +124,19 @@ theorem norm_le_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     rw [normSq_apply, hv1re, hv1im]
     rw [← pow_two, ← pow_two, mul_pow, mul_pow, ← mul_add,
       add_comm (Real.cos σ.θ₃ ^ 2), hcs, mul_one]
-  rw [klein_re, klein_im, hv1re, hv1im, hnv1] at hv
+  rw [klein, Complex.re_ofReal_mul, Complex.im_ofReal_mul, hv1re, hv1im, hnv1] at hv
   have hq1 : 0 < (1 + CompactShape.sideTanOne σ ^ 2) / 2 := div_pos hd₁ zero_lt_two
   have hA1 := (mul_eq_zero.1 hv).resolve_left hq1.ne'
   have hqz : 0 < (1 + normSq z) / 2 := div_pos hdz zero_lt_two
   have hA := (mul_nonneg_iff_of_pos_left hqz).1 hw2
   have hy : 0 ≤ (klein z).im := by
-    rw [klein_im]
+    rw [klein, Complex.im_ofReal_mul]
     have hzi : 0 ≤ z.im := hz.2 0
     exact mul_nonneg hk hzi
   have hw1 : 0 ≤ Real.sin σ.θ₃ * (klein z).re - Real.cos σ.θ₃ * (klein z).im := by
     have := hz.2 1
     rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.wallSide_one_eq] at this
-    rw [klein_re, klein_im]
+    rw [klein, Complex.re_ofReal_mul, Complex.im_ofReal_mul]
     convert mul_nonneg hk this using 1
     ring
   have hm₁ : 0 < 2 / (1 + CompactShape.sideTanOne σ ^ 2) * CompactShape.sideTanOne σ :=
