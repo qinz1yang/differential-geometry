@@ -46,16 +46,11 @@ private theorem compressionPunctured_fixed (D : ℝ ≃ₘ[ℝ] ℝ) (hm : Stric
   rw [compressionPunctured_apply, hfix _ hz]
   exact smul_inv_smul₀ (norm_ne_zero_iff.mpr z.property) z.val
 
-private theorem compressionSupport_subset : {z : ℂ | 1 / 2 ≤ ‖z‖} ⊆ ({0}ᶜ : Set ℂ) := by
-  intro z hz
-  change z ≠ 0
-  intro he
-  norm_num [he] at hz
-
 private def compressionAmbient (D : ℝ ≃ₘ[ℝ] ℝ) (hm : StrictMono D)
     (h0 : D 0 = 0) (hfix : ∀ r, r ≤ 1 → D r = r) : ℂ ≃ₘ[ℝ] ℂ :=
   (compressionPunctured D hm h0).extend (C := {z : ℂ | 1 / 2 ≤ ‖z‖})
-    (isClosed_le continuous_const continuous_norm) compressionSupport_subset
+    (isClosed_le continuous_const continuous_norm)
+      (by intro z hz; change z ≠ 0; intro he; norm_num [he] at hz)
     (fun z hz => compressionPunctured_fixed D hm h0 hfix z (by
       have h : ‖z.val‖ < 1 / 2 := lt_of_not_ge hz
       linarith))
@@ -64,7 +59,8 @@ private theorem compressionAmbient_apply (D : ℝ ≃ₘ[ℝ] ℝ) (hm : StrictM
     (h0 : D 0 = 0) (hfix : ∀ r, r ≤ 1 → D r = r) {z : ℂ} (hz : z ≠ 0) :
     compressionAmbient D hm h0 hfix z = D ‖z‖ • (‖z‖⁻¹ • z) :=
   (Diffeomorph.extend_apply (compressionPunctured D hm h0)
-    (isClosed_le continuous_const continuous_norm) compressionSupport_subset
+    (isClosed_le continuous_const continuous_norm)
+      (by intro z hz; change z ≠ 0; intro he; norm_num [he] at hz)
     (fun w hw => compressionPunctured_fixed D hm h0 hfix w (by
       have h : ‖w.val‖ < 1 / 2 := lt_of_not_ge hw
       linarith)) ⟨z, hz⟩).trans (compressionPunctured_apply D hm h0 ⟨z, hz⟩)
