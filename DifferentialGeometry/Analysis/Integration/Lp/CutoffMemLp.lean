@@ -36,15 +36,6 @@ private theorem memLp_mul_cutoff_derivative
   memLp_mul_cutoff hg ((hη.continuous_fderiv one_ne_zero).clm_apply continuous_const)
     (hηc.fderiv_apply (𝕜 := ℝ) e) ((tsupport_fderiv_apply_subset ℝ e).trans hηs)
 
-private theorem memLp_mul_cutoff_second_derivative
-    {Ω : Set E} {μ : Measure E} {g η : E → ℝ} {p : ℝ≥0∞}
-    (hg : MemLp g p (μ.restrict Ω)) (hη : ContDiff ℝ 2 η)
-    (hηc : HasCompactSupport η) (hηs : tsupport η ⊆ Ω) (e₁ e₂ : E) :
-    MemLp (fun x => fderiv ℝ (fun y => fderiv ℝ η y e₁) x e₂ * g x) p μ :=
-  memLp_mul_cutoff_derivative hg
-    ((hη.fderiv_right (by norm_num)).clm_apply contDiff_const)
-    (hηc.fderiv_apply (𝕜 := ℝ) e₁) ((tsupport_fderiv_apply_subset ℝ e₁).trans hηs) e₂
-
 theorem memLp_cutoff_derivatives
     {Ω : Set E} {μ : Measure E} {u dtU du d2u η : E → ℝ} {p : ℝ≥0∞}
     (hu : MemLp u p (μ.restrict Ω))
@@ -67,7 +58,7 @@ theorem memLp_cutoff_derivatives
     (memLp_mul_cutoff hdu hη.continuous hηc hηs).add
       (memLp_mul_cutoff_derivative hu hη1 hηc hηs ex), ?_⟩
   have hcross := (memLp_mul_cutoff_derivative hdu hη1 hηc hηs ex).const_mul 2
-  have hsecond := memLp_mul_cutoff_second_derivative hu hη hηc hηs ex ex
+  have hsecond := memLp_mul_cutoff_derivative hu ((hη.fderiv_right (by norm_num)).clm_apply contDiff_const) (hηc.fderiv_apply (𝕜 := ℝ) ex) ((tsupport_fderiv_apply_subset ℝ ex).trans hηs) ex
   have hsum := ((memLp_mul_cutoff hd2u hη.continuous hηc hηs).add hcross).add hsecond
   convert hsum using 1
   ext x
