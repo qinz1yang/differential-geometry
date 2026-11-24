@@ -148,22 +148,6 @@ def HalfLineMetricConvergenceData.compSubseq
   gInf := co.gInf
   convergenceOn n := BumpMetricConvergence.comp (Φ := Phi) (co.convergenceOn n) psi hpsi
 
-@[simp]
-theorem HalfLineMetricConvergenceData.compSubseq_φ
-    (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
-    (psi : ℕ → ℕ) (hpsi : StrictMono psi) :
-    (co.compSubseq Phi psi hpsi).φ = co.φ ∘ psi := rfl
-
-@[simp]
-theorem HalfLineMetricConvergenceData.compSubseq_gInf
-    (Phi : PointedCGHMaps X P phi) {R : SmoothRiemannianMetric I P.M}
-    {bf : BumpFamily Phi} {hsrc : SourceIsSigmaCompact Phi} {htgt : TargetIsSigmaCompact Phi}
-    (co : HalfLineMetricConvergenceData Phi R bf hsrc htgt)
-    (psi : ℕ → ℕ) (hpsi : StrictMono psi) :
-    (co.compSubseq Phi psi hpsi).gInf = co.gInf := rfl
-
 end DifferentialGeometry.CheegerGromovCompactness
 
 end
