@@ -23,20 +23,6 @@ private theorem exists_extension_of_closedBall {E X : Type*} [NormedAddCommGroup
   refine ⟨fun u => if hu : u ∈ closedBall (0 : E) δ then g ⟨u, hu⟩ else x₀, fun u hu => ?_⟩
   exact dite_eq_left hu
 
-private theorem tendstoUniformlyOn_closedBall_of_tendstoUniformly
-    {E X : Type*} [NormedAddCommGroup E] [MetricSpace X]
-    {δ : ℝ} {G : ℕ → E → X} {g : closedBall (0 : E) δ → X} {L : E → X}
-    (hconv : TendstoUniformly (fun i (u : closedBall (0 : E) δ) => G i u) g atTop)
-    (hL : ∀ u (hu : u ∈ closedBall (0 : E) δ), L u = g ⟨u, hu⟩) :
-    TendstoUniformlyOn G L atTop (closedBall 0 δ) := by
-  rw [Metric.tendstoUniformlyOn_iff]
-  intro η hη
-  filter_upwards [Metric.tendstoUniformly_iff.mp hconv η hη] with i hi
-  intro u hu
-  have h := hi ⟨u, hu⟩
-  rw [hL u hu]
-  exact h
-
 private theorem tendstoUniformlyOn_of_mapCPConvergenceOn_subset
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -151,8 +137,13 @@ theorem exists_unique_metric_of_normal_chart_limits
       (closedBall (0 : E) (a j / 2 / 4)) := by
     have h8 : a j / 2 / 4 = a j / 8 := by ring
     rw [h8]
-    exact tendstoUniformlyOn_closedBall_of_tendstoUniformly
-      (G := fun i w => (F i).extendToWholeSpace (Φ j i w)) (hconv j) (hL j)
+    rw [Metric.tendstoUniformlyOn_iff]
+    intro η hη
+    filter_upwards [Metric.tendstoUniformly_iff.mp (hconv j) η hη] with i hi
+    intro u hu
+    have h := hi ⟨u, hu⟩
+    rw [hL j u hu]
+    exact h
   have hch (j : ι) : EqOn (ψ j).symm.symm (L j) (ψ j).symm.target := by
     intro u hu
     have hu' : u ∈ ball (0 : E) (a j / 16) := by
