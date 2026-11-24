@@ -86,11 +86,6 @@ theorem exists_orientation {n : ℕ} (o : ManifoldOrientation I M n) :
       (o.orientation (S.diffeo (S.diffeo.symm x)))
   rw [S.diffeo.apply_symm_apply]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-theorem function_square {Y : Type*} (f : M → Y) (x : M) :
-    (f ∘ S.diffeo) (S.diffeo.symm x) = f x := by
-  simp only [Function.comp_apply, Diffeomorph.apply_symm_apply]
-
 end SmallManifoldModel
 
 section MetricSpace
