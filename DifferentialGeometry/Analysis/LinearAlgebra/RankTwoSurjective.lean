@@ -15,11 +15,6 @@ namespace DifferentialGeometry.Analysis.LinearAlgebra
 
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
 
-theorem ne_zero_of_comp_ne_zero (A : V →ₗ[ℝ] W) (b : W →ₗ[ℝ] ℝ) (h : b ∘ₗ A ≠ 0) : b ≠ 0 := by
-  intro hb
-  apply h
-  rw [hb, LinearMap.zero_comp]
-
 theorem pair_surjective_smul_left (g T : V →ₗ[ℝ] ℝ) {c : ℝ} (hc : c ≠ 0)
     (h : Function.Surjective fun v => (g v, T v)) :
     Function.Surjective fun v => (c * g v, T v) := by
