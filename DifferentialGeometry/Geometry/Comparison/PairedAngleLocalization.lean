@@ -1,13 +1,5 @@
 module
 
-public import Mathlib.Analysis.Complex.ExponentialBounds
-public import Mathlib.Analysis.Convex.Mul
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
-public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
-public import Mathlib.Topology.EMetricSpace.BoundedVariation
-public import Mathlib.Topology.MetricSpace.HausdorffDimension
-public import Mathlib.Topology.MetricSpace.UniformConvergence
 public import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
 @[expose] public section
