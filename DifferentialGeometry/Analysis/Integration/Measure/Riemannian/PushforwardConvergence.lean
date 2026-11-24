@@ -90,7 +90,7 @@ theorem tendsto_integral_map_riemannianVolume_withDensity_of_tendstoLocallyUnifo
   let Flim : M → ℝ := fun y => f y * ρLim y
   let G : ι → M → ℝ := fun k y => f y * (ρ k ((e k) y) - ρLim y)
   have hK : IsCompact (tsupport (f : M → ℝ)) := f.hasCompactSupport
-  have hKmeas : MeasurableSet (tsupport (f : M → ℝ)) := hK.isClosed.measurableSet
+  have : MeasurableSet (tsupport (f : M → ℝ)) := hK.isClosed.measurableSet
   have hFlim_cont : Continuous Flim := f.continuous.mul hDensityLim
   have hFlim_supp : HasCompactSupport Flim := f.hasCompactSupport.mul_right
   let flim : C_c(M, ℝ) := ⟨⟨Flim, hFlim_cont⟩, hFlim_supp⟩
@@ -101,7 +101,7 @@ theorem tendsto_integral_map_riemannianVolume_withDensity_of_tendstoLocallyUnifo
     rw [Metric.tendsto_nhds]
     intro η hη
     obtain ⟨A, hA⟩ := hmass
-    have hA0 : 0 ≤ max A 0 := le_max_right _ _
+    have : 0 ≤ max A 0 := le_max_right _ _
     have hden : 0 < (max A 0 + 1) * (Cf + 1) := by positivity
     have hδ : 0 < η / ((max A 0 + 1) * (Cf + 1)) := div_pos hη hden
     have hUniform : TendstoUniformlyOn

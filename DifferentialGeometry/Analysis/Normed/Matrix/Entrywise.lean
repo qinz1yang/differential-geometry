@@ -105,19 +105,19 @@ theorem _root_.Matrix.dotProduct_mulVec_le_entrywiseL1_mul_sum_sq
     ∑ i, ∑ j, A i j * d i * d j
         ≤ ∑ i, ∑ j, |A i j| * (d i ^ 2 + d j ^ 2) / 2 := by
           refine Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => ?_))
-          have h1 : A i j * d i * d j ≤ |A i j * d i * d j| := le_abs_self _
+          have : A i j * d i * d j ≤ |A i j * d i * d j| := le_abs_self _
           have h2 : |A i j * d i * d j| = |A i j| * (|d i| * |d j|) := by
             rw [abs_mul, abs_mul, mul_assoc]
-          have h3 : 2 * (|d i| * |d j|) ≤ d i ^ 2 + d j ^ 2 := by
+          have : 2 * (|d i| * |d j|) ≤ d i ^ 2 + d j ^ 2 := by
             nlinarith [sq_abs (d i), sq_abs (d j), sq_nonneg (|d i| - |d j|)]
-          have h4 : 0 ≤ |A i j| := abs_nonneg _
+          have : 0 ≤ |A i j| := abs_nonneg _
           nlinarith
     _ ≤ ∑ i, ∑ j, |A i j| * (∑ k, d k ^ 2) := by
           refine Finset.sum_le_sum (fun i _ => Finset.sum_le_sum (fun j _ => ?_))
-          have hi : d i ^ 2 ≤ ∑ k, d k ^ 2 :=
+          have : d i ^ 2 ≤ ∑ k, d k ^ 2 :=
             Finset.single_le_sum (f := fun k => d k ^ 2)
               (fun k _ => sq_nonneg _) (Finset.mem_univ i)
-          have hj : d j ^ 2 ≤ ∑ k, d k ^ 2 :=
+          have : d j ^ 2 ≤ ∑ k, d k ^ 2 :=
             Finset.single_le_sum (f := fun k => d k ^ 2)
               (fun k _ => sq_nonneg _) (Finset.mem_univ j)
           have h2 : (d i ^ 2 + d j ^ 2) / 2 ≤ ∑ k, d k ^ 2 := by linarith

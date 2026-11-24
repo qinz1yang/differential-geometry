@@ -5,7 +5,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped BigOperators
 
@@ -64,7 +64,7 @@ theorem abs_bilinForm_le_of_unit_self_le
         _ ≤ δ * ‖u + z‖ ^ 2 + δ * ‖u - z‖ ^ 2 := hsum
         _ = δ * (‖u + z‖ ^ 2 + ‖u - z‖ ^ 2) := by ring
         _ = δ * 4 := by rw [hmetric]
-    have hbound' : 4 * |A u z| ≤ δ * 4 := by
+    have : 4 * |A u z| ≤ δ * 4 := by
       simpa [abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 4), mul_comm] using hbound
     nlinarith
   intro v w

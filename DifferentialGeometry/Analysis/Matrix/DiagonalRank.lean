@@ -57,11 +57,11 @@ theorem pointwise_rank_ne_two_not_constant :
       ¬ ∃ q : ℕ, ∀ t : ℝ, diagonalMatrixRank t = q := by
   refine ⟨diagonalMatrixRank_ne_two, ?_⟩
   rintro ⟨q, hq⟩
-  have h1 : q = 1 := by
+  have : q = 1 := by
     have h := hq 0
     rw [diagonalMatrixRank_zero] at h
     omega
-  have h3 : q = 3 := by
+  have : q = 3 := by
     have h := hq 1
     rw [diagonalMatrixRank_of_ne_zero one_ne_zero] at h
     omega

@@ -161,7 +161,7 @@ theorem derivShuffleLeftInsertRepresentative_leftRel_injective (k : Fin (m + n +
   obtain ⟨⟨s_l, s_r⟩, hs⟩ := h
   apply Equiv.Perm.mem_sumCongrHom_range_of_perm_mapsTo_inl
   intro x ⟨a, ha⟩; subst ha
-  have h_block : ∀ i : Fin (m + 1),
+  have : ∀ i : Fin (m + 1),
       ∃ j, finSuccSumEquiv.symm.permCongr
         (Equiv.Perm.decomposeFin.symm ((0 : Fin (m + n + 1)),
           permFinOfSum (σ₁⁻¹ * σ₂))) (Sum.inl i) = Sum.inl j := by

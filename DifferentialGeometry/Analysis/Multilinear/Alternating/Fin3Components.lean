@@ -4,7 +4,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 
@@ -21,7 +21,7 @@ theorem eq_zero_of_ordered_pair_components_fin3
     linarith
   by_cases hkl_eq : k = l
   · subst l
-    have h := h_anti_last i j k k
+    have := h_anti_last i j k k
     linarith
   rcases lt_or_gt_of_ne hij_eq with hij_lt | hji_lt
   · rcases lt_or_gt_of_ne hkl_eq with hkl_lt | hlk_lt
@@ -34,8 +34,8 @@ theorem eq_zero_of_ordered_pair_components_fin3
       have h0 := h_components j i k l hji_lt hkl_lt
       linarith
     · have hfirst := h_anti_first j i k l
-      have hlast := h_anti_last j i l k
-      have h0 := h_components j i l k hji_lt hlk_lt
+      have := h_anti_last j i l k
+      have := h_components j i l k hji_lt hlk_lt
       linarith
 
 end DifferentialGeometry

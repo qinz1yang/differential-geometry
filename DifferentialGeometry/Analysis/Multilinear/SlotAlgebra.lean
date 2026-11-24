@@ -166,7 +166,7 @@ lemma sum_fin3_fun_eq_triple
       ∑ p : (ι × ι) × ι,
         A p.1.1 * B p.1.2 * C p.2 * K p.1.1 p.1.2 p.2 := by
         exact Fintype.sum_equiv e _ _ (by
-          intro r
+          intro
           simp [e])
     _ = ∑ i : ι, ∑ k : ι, ∑ j : ι, A i * B k * C j * K i k j := by
       simp [Fintype.sum_prod_type]

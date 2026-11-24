@@ -28,14 +28,14 @@ theorem norm_neg_sum_add_sum_sq_le
       ‖∑ i ∈ s, x i‖ + ‖∑ j ∈ t, y j‖ := by
     simpa only [norm_neg] using
       norm_add_le (- (∑ i ∈ s, x i)) (∑ j ∈ t, y j)
-  have hsq : ‖- (∑ i ∈ s, x i) + (∑ j ∈ t, y j)‖ ^ 2 ≤
+  have : ‖- (∑ i ∈ s, x i) + (∑ j ∈ t, y j)‖ ^ 2 ≤
       (‖∑ i ∈ s, x i‖ + ‖∑ j ∈ t, y j‖) ^ 2 := by
     simpa only [sq] using mul_self_le_mul_self (norm_nonneg _) htri
-  have hsplit : ‖- (∑ i ∈ s, x i) + (∑ j ∈ t, y j)‖ ^ 2 ≤
+  have : ‖- (∑ i ∈ s, x i) + (∑ j ∈ t, y j)‖ ^ 2 ≤
       2 * (‖∑ i ∈ s, x i‖ ^ 2 + ‖∑ j ∈ t, y j‖ ^ 2) := by
     nlinarith [sq_nonneg (‖∑ i ∈ s, x i‖ - ‖∑ j ∈ t, y j‖)]
-  have hx := norm_sum_sq_le_card_mul_sum_norm_sq s x
-  have hy := norm_sum_sq_le_card_mul_sum_norm_sq t y
+  have := norm_sum_sq_le_card_mul_sum_norm_sq s x
+  have := norm_sum_sq_le_card_mul_sum_norm_sq t y
   have hs : (0 : ℝ) ≤ s.card := Nat.cast_nonneg _
   have ht : (0 : ℝ) ≤ t.card := Nat.cast_nonneg _
   have hxsum : 0 ≤ ∑ i ∈ s, ‖x i‖ ^ 2 := sum_nonneg fun _ _ => sq_nonneg _

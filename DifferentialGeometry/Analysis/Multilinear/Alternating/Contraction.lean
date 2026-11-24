@@ -200,12 +200,12 @@ theorem finrank_ker_curryLeft_eq_one [FiniteDimensional ℝ E] (hE : Module.finr
   have hg : LinearIndependent ℝ g := by
     apply LinearIndependent.of_comp (ω.curryLeft.range.subtype)
     simpa [g, Function.comp_def] using hlin
-  have hspan : Module.finrank ℝ (Submodule.span ℝ (Set.range g)) = 2 := by
+  have : Module.finrank ℝ (Submodule.span ℝ (Set.range g)) = 2 := by
     simpa using finrank_span_eq_card hg
-  have hmono : Module.finrank ℝ (Submodule.span ℝ (Set.range g)) ≤
+  have : Module.finrank ℝ (Submodule.span ℝ (Set.range g)) ≤
       Module.finrank ℝ (ω.curryLeft.range : Type _) :=
     (Submodule.span ℝ (Set.range g)).finrank_le
-  have hrange : 2 ≤ Module.finrank ℝ ω.curryLeft.range := by omega
+  have : 2 ≤ Module.finrank ℝ ω.curryLeft.range := by omega
   have hker : ω.curryLeft.ker ≠ ⊥ := by
     intro hbot
     let w := ω ![B 1, B 2] • B 0 + ω ![B 2, B 0] • B 1 + ω ![B 0, B 1] • B 2
@@ -230,7 +230,7 @@ theorem finrank_ker_curryLeft_eq_one [FiniteDimensional ℝ E] (hE : Module.finr
     fin_cases i <;> fin_cases j
     all_goals simp [diag_two, skew_two, h12, h20, h01]
   have hsum := ω.curryLeft.finrank_range_add_finrank_ker
-  have hker_pos : 1 ≤ Module.finrank ℝ (ω.curryLeft.ker : Type _) :=
+  have : 1 ≤ Module.finrank ℝ (ω.curryLeft.ker : Type _) :=
     (Submodule.one_le_finrank_iff).2 hker
   rw [hE] at hsum
   omega

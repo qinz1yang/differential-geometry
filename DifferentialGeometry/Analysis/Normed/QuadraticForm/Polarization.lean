@@ -8,7 +8,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 namespace Analysis
@@ -38,7 +38,7 @@ theorem quadraticSeminorm_polarization_le
     (hsmul : ∀ (a : ℝ) x, N (a • x) = a ^ 2 * N x)
     (hP : ∀ i, N (P i) ≤ B) :
     N ((1 / 2 : ℝ) • (P 0 + P 1 - P 2 - P 3)) ≤ 4 * B := by
-  have hnonneg : ∀ x : A, 0 ≤ N x := by
+  have : ∀ x : A, 0 ≤ N x := by
     intro x
     have h0 : N (x - x) = 0 := by
       have h := hsmul 0 (x - x)
@@ -106,7 +106,7 @@ theorem quadraticSeminorm_scaled_three_term_le
     (hsmul : ∀ (a : ℝ) u, N (a • u) = a ^ 2 * N u)
     (hx : N x ≤ B) (hy : N y ≤ B) (hz : N z ≤ B) (hs : s ^ 2 ≤ 1) :
     N (s • (x + y + z)) ≤ 10 * B := by
-  have hxy : N (x + y) ≤ 4 * B := by
+  have : N (x + y) ≤ 4 * B := by
     calc
       N (x + y) ≤ 2 * N x + 2 * N y := hadd _ _
       _ ≤ 2 * B + 2 * B := by linarith

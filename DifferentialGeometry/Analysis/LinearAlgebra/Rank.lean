@@ -10,7 +10,7 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 
@@ -51,7 +51,7 @@ theorem surjective_prod_of_finrank_range_prod_eq_two
       (LinearMap.prod L1 L2) := by
     ext v <;> simp
   rw [hcomp, LinearMap.range_comp] at h
-  have h1 := Submodule.finrank_map_le (LinearMap.prodMap M (LinearMap.id : ℝ →ₗ[ℝ] ℝ))
+  have := Submodule.finrank_map_le (LinearMap.prodMap M (LinearMap.id : ℝ →ₗ[ℝ] ℝ))
     (LinearMap.range (LinearMap.prod L1 L2))
   have h2 := Submodule.finrank_le (LinearMap.range (LinearMap.prod L1 L2))
   rw [Module.finrank_prod, hX, Module.finrank_self] at h2
@@ -71,7 +71,7 @@ theorem finrank_range_prod_eq_two_of_surjective_comp
     (h1 : Module.finrank ℝ (LinearMap.range L) = 1)
     (hs : Function.Surjective fun v => (μ' (L v), ℓ v)) :
     Module.finrank ℝ (LinearMap.range (L.prod ℓ)) = 2 := by
-  have hfin1 : Module.Finite ℝ (LinearMap.range L) := Module.finite_of_finrank_pos (by omega)
+  have : Module.Finite ℝ (LinearMap.range L) := Module.finite_of_finrank_pos (by omega)
   have hmem : ∀ x : LinearMap.range (L.prod ℓ), x.1.1 ∈ LinearMap.range L := by
     rintro ⟨_, v, rfl⟩
     exact ⟨v, rfl⟩
@@ -84,11 +84,11 @@ theorem finrank_range_prod_eq_two_of_surjective_comp
     have h1' := congrArg (fun z : (LinearMap.range L) × ℝ => z.1.1) hxy
     have h2' := congrArg (fun z : (LinearMap.range L) × ℝ => z.2) hxy
     exact Subtype.ext (Prod.ext h1' h2')
-  have hle : Module.finrank ℝ (LinearMap.range (L.prod ℓ)) ≤ 2 := by
+  have : Module.finrank ℝ (LinearMap.range (L.prod ℓ)) ≤ 2 := by
     have := LinearMap.finrank_le_finrank_of_injective hf
     rw [Module.finrank_prod, h1, Module.finrank_self] at this
     exact this
-  have hfin : Module.Finite ℝ (LinearMap.range (L.prod ℓ)) := Module.Finite.of_injective f hf
+  have : Module.Finite ℝ (LinearMap.range (L.prod ℓ)) := Module.Finite.of_injective f hf
   let Φ : H × ℝ →ₗ[ℝ] ℝ × ℝ := μ'.prodMap LinearMap.id
   let f2 : LinearMap.range (L.prod ℓ) →ₗ[ℝ] ℝ × ℝ := Φ ∘ₗ (LinearMap.range (L.prod ℓ)).subtype
   have hf2 : LinearMap.range f2 = ⊤ := by
@@ -96,7 +96,7 @@ theorem finrank_range_prod_eq_two_of_surjective_comp
     rintro y -
     obtain ⟨v, rfl⟩ := hs y
     exact ⟨⟨(L.prod ℓ) v, v, rfl⟩, rfl⟩
-  have hge : 2 ≤ Module.finrank ℝ (LinearMap.range (L.prod ℓ)) := by
+  have : 2 ≤ Module.finrank ℝ (LinearMap.range (L.prod ℓ)) := by
     have h := LinearMap.finrank_range_le f2
     rw [hf2, finrank_top, Module.finrank_prod, Module.finrank_self] at h
     omega
@@ -126,8 +126,8 @@ theorem exists_mem_ne_zero_of_finrank_range {V F : Type*} [AddCommGroup V] [Modu
   have h' : ∀ w ∈ P, b w = 0 := fun w hw => not_not.mp fun hb => h ⟨w, hw, hb⟩
   have hker : P ≤ LinearMap.ker (A.prod b) := fun w hw =>
     LinearMap.mem_ker.mpr (Prod.ext (hA w hw) (h' w hw))
-  have h1 := LinearMap.finrank_range_add_finrank_ker (A.prod b)
-  have h2 := Submodule.finrank_mono hker
+  have := LinearMap.finrank_range_add_finrank_ker (A.prod b)
+  have := Submodule.finrank_mono hker
   omega
 
 theorem finrank_range_prod_zero {V F : Type*} [TopologicalSpace V] [AddCommGroup V]

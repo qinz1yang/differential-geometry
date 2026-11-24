@@ -6,7 +6,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 
@@ -23,7 +23,7 @@ theorem norm_smul_inv_le_one_of_norm_le {E : Type*} [NormedAddCommGroup E]
 
 theorem norm_neg_div_norm_sq_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {w : E} (hw : w ≠ 0) : ‖-(4 / ‖w‖ ^ 2) • w‖ = 4 / ‖w‖ := by
-  have hn : 0 < ‖w‖ := norm_pos_iff.2 hw
+  have : 0 < ‖w‖ := norm_pos_iff.2 hw
   rw [norm_smul, norm_neg, Real.norm_of_nonneg (by positivity)]
   field_simp
 
@@ -35,7 +35,7 @@ theorem neg_div_norm_sq_smul_involutive {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {w : E} (hw : w ≠ 0) :
     -(4 / ‖-(4 / ‖w‖ ^ 2) • w‖ ^ 2) • (-(4 / ‖w‖ ^ 2) • w) = w := by
   rw [norm_neg_div_norm_sq_smul hw, smul_smul]
-  have hn : ‖w‖ ≠ 0 := norm_ne_zero_iff.2 hw
+  have : ‖w‖ ≠ 0 := norm_ne_zero_iff.2 hw
   convert one_smul ℝ w using 2
   field_simp
 

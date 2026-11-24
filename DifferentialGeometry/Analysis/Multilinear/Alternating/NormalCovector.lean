@@ -29,7 +29,7 @@ def normalCovector : F →L[ℝ] ℝ :=
 theorem normalCovector_spec (hω : ω ≠ 0) (v : F) (u : Fin m → E) :
     Ω (Matrix.vecCons v (L ∘ u)) = normalCovector hm ω Ω L v * ω u := by
   let b := Module.finBasisOfFinrankEq ℝ E hm
-  have hb : ω b ≠ 0 := ω.toAlternatingMap.map_basis_ne_zero_iff b |>.mpr
+  have : ω b ≠ 0 := ω.toAlternatingMap.map_basis_ne_zero_iff b |>.mpr
     (fun h => hω (_root_.ContinuousAlternatingMap.toAlternatingMap_injective h))
   have h₁ := congrArg (fun f : E [⋀^Fin m]→ₗ[ℝ] ℝ => f u)
     (((Ω.curryLeft v).compContinuousLinearMap L).toAlternatingMap.eq_smul_basis_det b)

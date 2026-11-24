@@ -42,7 +42,7 @@ theorem abs_bilinear_le_of_surjective_comparison_of_weight
   obtain ⟨v, rfl⟩ := hT u
   obtain ⟨v', rfl⟩ := hT w
   have hCv : 0 ≤ C * m (T v) := le_trans (hn v) (hC v)
-  have hCw : 0 ≤ C * m (T v') := le_trans (hn v') (hC v')
+  have : 0 ≤ C * m (T v') := le_trans (hn v') (hC v')
   have hnn : n v * n v' ≤ (C * m (T v)) * (C * m (T v')) :=
     mul_le_mul (hC v) (hC v') (hn v') hCv
   calc

@@ -59,7 +59,7 @@ theorem ContinuousMultilinearMap.compContinuousLinearMapL_diag_continuous :
   apply Continuous.comp
   · apply ContinuousMultilinearMap.cont
   · apply continuous_pi
-    intro _
+    intro
     exact continuous_id
 
 end Continuous

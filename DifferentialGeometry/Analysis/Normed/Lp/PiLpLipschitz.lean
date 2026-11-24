@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Lp.PiLp
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped BigOperators
 
@@ -27,16 +27,16 @@ theorem lipschitzWith_of_componentwise {C : NNReal} (Phi : PiLp 2 X → PiLp 2 Y
       (∑ i, dist (Phi x i) (Phi x' i) ^ 2) ≤
           ∑ i, ((C : ℝ) * dist (x i) (x' i)) ^ 2 :=
         Finset.sum_le_sum (fun i _ => by
-          have hi := hPhi i x x'
+          have := hPhi i x x'
           nlinarith [(show 0 ≤ dist (Phi x i) (Phi x' i) from dist_nonneg),
             (show 0 ≤ dist (x i) (x' i) from dist_nonneg)])
       _ = (C : ℝ) ^ 2 * (∑ i, dist (x i) (x' i) ^ 2) := by
         rw [Finset.mul_sum]
         simp_rw [mul_pow]
-  have hleft : 0 ≤ Real.sqrt (∑ i, dist (Phi x i) (Phi x' i) ^ 2) := Real.sqrt_nonneg _
-  have hright : 0 ≤ (C : ℝ) * Real.sqrt (∑ i, dist (x i) (x' i) ^ 2) :=
+  have : 0 ≤ Real.sqrt (∑ i, dist (Phi x i) (Phi x' i) ^ 2) := Real.sqrt_nonneg _
+  have : 0 ≤ (C : ℝ) * Real.sqrt (∑ i, dist (x i) (x' i) ^ 2) :=
     mul_nonneg C.coe_nonneg (Real.sqrt_nonneg _)
-  have hsqrt : Real.sqrt (∑ i, dist (Phi x i) (Phi x' i) ^ 2) ^ 2 ≤
+  have : Real.sqrt (∑ i, dist (Phi x i) (Phi x' i) ^ 2) ^ 2 ≤
       ((C : ℝ) * Real.sqrt (∑ i, dist (x i) (x' i) ^ 2)) ^ 2 := by
     rw [Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg _)),
       mul_pow, Real.sq_sqrt (Finset.sum_nonneg (fun i _ => sq_nonneg _))]

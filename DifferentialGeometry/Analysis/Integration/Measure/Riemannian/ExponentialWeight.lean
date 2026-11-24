@@ -43,7 +43,7 @@ theorem exists_positive_smooth_exp_distance_weight_integrable_sq
         (Geometry.Operator.differential1FormFun η x) ≤ 9 * a ^ 2 * (η x) ^ 2) ∧
       Integrable (fun x => (η x) ^ 2) (riemannianVolumeMeasure (I := I) (M := M) g) := by
   have ha : 0 ≤ a := by
-    have hnonneg : 0 ≤ q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) + Module.finrank ℝ E := by positivity
+    have : 0 ≤ q * ((Module.finrank ℝ E - 1 : ℕ) : ℝ) + Module.finrank ℝ E := by positivity
     linarith
   obtain ⟨η, hηpos, hηbounds, hηgrad⟩ := exists_positive_smooth_exp_distance_weight g p ha
   refine ⟨η, hηpos, hηbounds, hηgrad, ?_⟩

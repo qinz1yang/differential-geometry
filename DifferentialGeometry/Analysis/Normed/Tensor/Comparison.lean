@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Real.Sqrt
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Normed.Tensor
 
@@ -35,9 +35,9 @@ theorem connectionVariation_norm_le_of_metric_comparison
     obtain ⟨h1a, h1b⟩ := abs_le.mp (hR a b v)
     obtain ⟨h2a, h2b⟩ := abs_le.mp (hR b a v)
     obtain ⟨h3a, h3b⟩ := abs_le.mp (hR v a b)
-    have haa : 0 ≤ Real.sqrt (g a a) := Real.sqrt_nonneg _
-    have hbb : 0 ≤ Real.sqrt (g b b) := Real.sqrt_nonneg _
-    have hvv : 0 ≤ Real.sqrt (g v v) := Real.sqrt_nonneg _
+    have : 0 ≤ Real.sqrt (g a a) := Real.sqrt_nonneg _
+    have : 0 ≤ Real.sqrt (g b b) := Real.sqrt_nonneg _
+    have : 0 ≤ Real.sqrt (g v v) := Real.sqrt_nonneg _
     exact abs_le.mpr ⟨by nlinarith, by nlinarith⟩
   have hZg : Real.sqrt (g Z Z) ≤
       3 * r * Real.sqrt (g a a) * Real.sqrt (g b b) := by

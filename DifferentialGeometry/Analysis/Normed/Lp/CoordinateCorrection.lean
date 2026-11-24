@@ -43,7 +43,7 @@ theorem dist_le_sub_of_coordinate_correction
     (hrest : ∀ j ≠ i, dist (y j) (x j) ≤ β * dist (x i) (w i)) :
     dist y w ≤ dist x w - (α - (Fintype.card ι - 1 : ℝ) * β) * dist (x i) (w i) := by
   classical
-  have hsum : ∑ j ∈ univ.erase i, dist (y j) (w j) ≤
+  have : ∑ j ∈ univ.erase i, dist (y j) (w j) ≤
       ∑ j ∈ univ.erase i, dist (x j) (w j) +
         (Fintype.card ι - 1 : ℝ) * (β * dist (x i) (w i)) := by
     calc
@@ -56,8 +56,8 @@ theorem dist_le_sub_of_coordinate_correction
         rw [sum_add_distrib, sum_const, nsmul_eq_mul, card_erase_of_mem (mem_univ i)]
         simp only [card_univ]
         rw [Nat.cast_sub (Fintype.card_pos_iff.mpr ⟨i⟩), Nat.cast_one]
-  have hx := sum_erase_add univ (fun j => dist (x j) (w j)) (mem_univ i)
-  have hy := sum_erase_add univ (fun j => dist (y j) (w j)) (mem_univ i)
+  have := sum_erase_add univ (fun j => dist (x j) (w j)) (mem_univ i)
+  have := sum_erase_add univ (fun j => dist (y j) (w j)) (mem_univ i)
   rw [dist_eq_of_L1, dist_eq_of_L1]
   change (∑ j, dist (y j) (w j)) ≤ _
   nlinarith
@@ -75,7 +75,7 @@ theorem dist_le_mul_of_largest_coordinate_correction
     rw [dist_eq_of_L1]
     simpa using sum_le_sum (s := univ) (fun j _ => hmax j)
   have hdiv : dist x w / Fintype.card ι ≤ dist (x i) (w i) := (div_le_iff₀ hm).mpr (by simpa [mul_comm] using hsum)
-  have hmul := mul_le_mul_of_nonneg_left hdiv hμ
+  have := mul_le_mul_of_nonneg_left hdiv hμ
   have h := dist_le_sub_of_coordinate_correction i hi hrest
   calc
     dist y w ≤ dist x w - (α - (Fintype.card ι - 1 : ℝ) * β) * dist (x i) (w i) := h
