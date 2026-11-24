@@ -84,7 +84,7 @@ theorem second_deriv_integral_sqrt_eq_half_integral_second {G : ℝ × ℝ → �
     have hden : ContDiffOn ℝ 1 (fun p : ℝ × ℝ => 2 * Real.sqrt (G p)) (U ×ˢ T) :=
       contDiffOn_const.mul hsqrt_cd
     exact hAcd.contDiffOn.div hden (fun p hp => by
-      have hp' : 0 < G p := hpos p hp
+      have : 0 < G p := hpos p hp
       positivity)
   have hHcd : ContDiffOn ℝ 0 H (U ×ˢ T) := by
     have hfd : ContDiffOn ℝ 0 (fun p : ℝ × ℝ => fderiv ℝ G1 p) (U ×ˢ T) :=
@@ -155,7 +155,7 @@ theorem second_deriv_integral_sqrt_eq_half_integral_second {G : ℝ × ℝ → �
         (2 * (A (0, t) / (2 * Real.sqrt (G (0, t))))) 0 :=
       hsqrt_slice.const_mul 2
     have hden_ne : 2 * Real.sqrt (G (0, t)) ≠ 0 := by
-      have hsqrt_ne : Real.sqrt (G (0, t)) ≠ 0 :=
+      have : Real.sqrt (G (0, t)) ≠ 0 :=
         ne_of_gt (Real.sqrt_pos.mpr hpos')
       positivity
     have hquot : HasDerivAt (fun s : ℝ => A (s, t) / (2 * Real.sqrt (G (s, t))))

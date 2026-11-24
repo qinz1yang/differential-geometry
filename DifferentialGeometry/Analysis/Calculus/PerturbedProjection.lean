@@ -46,21 +46,21 @@ theorem perturbed_projection_on_original_ball {P : E → E} {x y : E}
       segment ℝ x y ⊆ ball x r ∧
       ‖P y - y‖ ≤ ((5 / 3 : ℝ) * ε * σ + (1 + ε) * e) * ρ := by
   have hr : 0 < r := lt_of_lt_of_le (by positivity) hrlo
-  have hbudget := mul_le_mul_of_nonneg_right he hρ.le
+  have := mul_le_mul_of_nonneg_right he hρ.le
   have hhalf : ‖y - x‖ ≤ r / 2 := by nlinarith
   have hx : x ∈ ball x r := mem_ball_self hr
   have hy : y ∈ ball x r := by rw [mem_ball, dist_eq_norm]; linarith
   refine ⟨hhalf, ?_, (convex_ball x r).segment_subset hx hy, ?_⟩
   · intro z hz
     have hh := dist_triangle z y x
-    have hz' : dist z y < r / 2 := hz
+    have : dist z y < r / 2 := hz
     rw [dist_eq_norm y x] at hh
     change dist z x < r
     linarith
   · have hh := norm_displacement_le_of_derivative_comparison (convex_ball x r)
       hP Q hQ hderiv hx hy
-    have h1 := mul_le_mul_of_nonneg_left hrhi hε
-    have h2 := mul_le_mul_of_nonneg_left hxy (by linarith : 0 ≤ 1 + ε)
+    have := mul_le_mul_of_nonneg_left hrhi hε
+    have := mul_le_mul_of_nonneg_left hxy (by linarith : 0 ≤ 1 + ε)
     nlinarith
 
 end DifferentialGeometry.Analysis

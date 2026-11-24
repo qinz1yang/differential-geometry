@@ -37,8 +37,8 @@ private theorem segment_inter_segment_subset_endpoints
   obtain ⟨v, hv, heq⟩ := (segment_eq_image_lineMap ℝ c d) ▸ hz.2
   have heq' := congrArg L heq
   simp only [AffineMap.lineMap_apply_module, map_add, map_smul, smul_eq_mul] at heq'
-  have hleft : (1 - u) * L a + u * L b ≤ L b := by nlinarith [hu.2]
-  have hright : L c ≤ (1 - v) * L c + v * L d := by nlinarith [hv.1]
+  have : (1 - u) * L a + u * L b ≤ L b := by nlinarith [hu.2]
+  have : L c ≤ (1 - v) * L c + v * L d := by nlinarith [hv.1]
   have hu1 : u = 1 := by nlinarith [hu.2]
   have hv0 : v = 0 := by nlinarith [hv.1]
   rw [hu1, AffineMap.lineMap_apply_one]
@@ -84,7 +84,7 @@ theorem exists_uniform_chord_separation
   have hxh : x + h ≤ 1 := hxy.trans hy.2
   have hchord : ∀ a ∈ Icc (0 : ℝ) 1, a + h ≤ 1 →
       segment ℝ (γ a) (γ (a + h)) ⊆ ball (γ a) (ε / 4) := by
-    intro a ha hah
+    intro a ha _
     apply (convex_ball (γ a) (ε / 4)).segment_subset
     · exact mem_ball_self (by positivity)
     · have haa : dist (a + h) a < d := by
@@ -121,7 +121,7 @@ theorem exists_uniform_chord_separation
       (hm hxmem hxhmem (by linarith [hh.1])) hz'
     rw [hperiod x] at hzx
     exact ⟨Or.inl hzx, Or.inr hzy⟩
-  · have hdist := hsep x hx y hy (le_of_not_gt hnear) (le_of_not_gt hwrap)
+  · have := hsep x hx y hy (le_of_not_gt hnear) (le_of_not_gt hwrap)
     have hzx := hchord x hx hxh hz.1
     have hzy := hchord y hy hyh hz.2
     have htri := dist_triangle (γ x) z (γ y)

@@ -37,7 +37,7 @@ theorem exists_uniform_pinching_test_radius {Phi : ℝ → ℝ}
   refine ⟨α, hα, hα1, hαsq.trans hαθ, ?_⟩
   intro Q hQ
   have hQpos : 0 < Q := zero_lt_one.trans_le hQ
-  have hsqrt : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQpos
+  have : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQpos
   have hradsq : (α / Real.sqrt Q) ^ 2 = α ^ 2 / Q := by
     rw [div_pow, Real.sq_sqrt hQpos.le]
   constructor
@@ -46,19 +46,19 @@ theorem exists_uniform_pinching_test_radius {Phi : ℝ → ℝ}
   have hfour := hPhi.rescale_le hQ 4
   change Q⁻¹ * Phi (Q * 4) ≤ Phi 4 at hfour
   have hfour' := (inv_mul_le_iff₀ hQpos).mp hfour
-  have hzero : Phi 0 ≤ Q * Phi 0 := by nlinarith [hPhi.pos 0]
+  have : Phi 0 ≤ Q * Phi 0 := by nlinarith [hPhi.pos 0]
   have hin : Q + Phi (4 * Q) + Phi 0 ≤ Q * (1 + Phi 4 + Phi 0) := by
     rw [mul_comm Q 4] at hfour'
     nlinarith
   have hbound : 4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) ≤ B * Q := by
-    have hh := mul_le_mul_of_nonneg_left hin (by positivity : 0 ≤ 4 * Real.sqrt 3)
+    have := mul_le_mul_of_nonneg_left hin (by positivity : 0 ≤ 4 * Real.sqrt 3)
     dsimp only [B]
     nlinarith
   have hcurv : 0 ≤ 4 * Real.sqrt 3 * (Q + Phi (4 * Q) + Phi 0) := by
     positivity [hPhi.pos (4 * Q), hPhi.pos 0]
   have hb2 := pow_le_pow_left₀ hcurv hbound 2
   have heq : (α / Real.sqrt Q) ^ 4 * (B * Q) ^ 2 = (α ^ 2 * B) ^ 2 := by
-    have hs := Real.sq_sqrt hQpos.le
+    have := Real.sq_sqrt hQpos.le
     field_simp
     nlinarith [sq_nonneg (Real.sqrt Q)]
   calc

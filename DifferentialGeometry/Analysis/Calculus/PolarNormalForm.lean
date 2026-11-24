@@ -45,7 +45,7 @@ private theorem fderiv_apply_eq_zero_of_eqOn_unitSphere {E : Type*} [NormedAddCo
   let γ : ℝ → E := fun t => Real.cos t • x + Real.sin t • w
   have hγ1 : ∀ t, ‖γ t‖ = 1 := by
     intro t
-    have hsq : ‖γ t‖ ^ 2 = 1 := by
+    have : ‖γ t‖ ^ 2 = 1 := by
       change ‖Real.cos t • x + Real.sin t • w‖ ^ 2 = 1
       rw [norm_add_sq_real, norm_smul, norm_smul, inner_smul_left, inner_smul_right, hxw, hx, hw1,
         Real.norm_eq_abs, Real.norm_eq_abs]
@@ -317,12 +317,12 @@ theorem exists_polar_normal_form {E : Type*} [NormedAddCommGroup E] [InnerProduc
     obtain ⟨hzφ, hzA, -⟩ := hFspec w hws
     intro hzb
     have hz1 : ‖F w‖ < 1 := mem_ball_zero_iff.mp hzb
-    have hw1' : 1 ≤ ‖w‖ := by
+    have : 1 ≤ ‖w‖ := by
       by_contra hcon
       exact hw1 (mem_ball_zero_iff.mpr (lt_of_not_ge hcon))
     obtain ⟨hz0, hzW, -⟩ := hAnnp _ hzA
     have hGz : G (F w) ≤ c := hle _ hzW hz1.le
-    have hnw := hnorm w hws
+    have := hnorm w hws
     have hGz' : G (F w) = c := by
       have hk : 0 < κ⁻¹ := inv_pos.mpr hκ
       have h1 : 0 ≤ κ⁻¹ * (G (F w) - c) := by linarith

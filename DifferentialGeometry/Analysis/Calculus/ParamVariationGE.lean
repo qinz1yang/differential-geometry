@@ -39,7 +39,7 @@ theorem sym_second_diff {F G1 G2 : ℝ → ℝ} {ε : ℝ} (hε : 0 < ε)
     (hG1c c hc.1 hcε.le) (fun x hx => h2 x ⟨by linarith [hx.1], by linarith [hx.2]⟩)
   refine ⟨ξ, ⟨by linarith [hξ.1], by linarith [hξ.2]⟩, ?_⟩
   rw [hg0] at hcm
-  have hc0 : 0 < c := hc.1
+  have : 0 < c := hc.1
   have h3 : G1 c - G1 (-c) = 2 * c * G2 ξ := by
     rw [hξe]
     field_simp
@@ -80,7 +80,7 @@ theorem integral_second_nonneg {F G1 G2 : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (
   have hneg := not_le.mp hneg'
   set m : ℝ := -∫ s in (0 : ℝ)..L, G2 0 s with hm
   have hmpos : 0 < m := by rw [hm]; linarith
-  have hL1 : 0 < L + 1 := by linarith
+  have : 0 < L + 1 := by linarith
   set η : ℝ := m / (2 * (L + 1)) with hη
   have hηpos : 0 < η := by positivity
   obtain ⟨δ, hδ, hu⟩ := uniform_in_second hε₀ hG2 hηpos
@@ -188,7 +188,7 @@ theorem integral_first_eq_zero {F G1 : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hL 
       rw [abs_lt] at hb
       have : F (-e) s - F 0 s = -e * G1 ξ s := by
         have hne : e ≠ 0 := hepos.ne'
-        have h' : G1 ξ s * e = F 0 s - F (-e) s := by
+        have : G1 ξ s * e = F 0 s - F (-e) s := by
           rw [hξe, zero_sub, neg_neg]
           field_simp
         linarith
@@ -208,15 +208,15 @@ theorem integral_first_eq_zero {F G1 : ℝ → ℝ → ℝ} {L ε₀ : ℝ} (hL 
     rw [intervalIntegral.integral_add (hG1int.const_mul _) intervalIntegrable_const,
       intervalIntegral.integral_const_mul] at hup2
     simp only [intervalIntegral.integral_const, smul_eq_mul, sub_zero] at hup1 hup2
-    have hm1 := hmin e hmemp
-    have hm2 := hmin (-e) hmemn
+    have := hmin e hmemp
+    have := hmin (-e) hmemn
     rw [abs_le]
     constructor
     · nlinarith [hepos]
     · nlinarith [hepos]
   by_contra hne
-  have habs : 0 < |∫ s in (0 : ℝ)..L, G1 0 s| := abs_pos.2 hne
-  have hk := key (|∫ s in (0 : ℝ)..L, G1 0 s| / (2 * (L + 1))) (by positivity)
+  have : 0 < |∫ s in (0 : ℝ)..L, G1 0 s| := abs_pos.2 hne
+  have := key (|∫ s in (0 : ℝ)..L, G1 0 s| / (2 * (L + 1))) (by positivity)
   have : |∫ s in (0 : ℝ)..L, G1 0 s| / (2 * (L + 1)) * L < |∫ s in (0 : ℝ)..L, G1 0 s| := by
     rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
     nlinarith

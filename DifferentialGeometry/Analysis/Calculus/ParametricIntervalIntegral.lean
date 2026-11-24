@@ -62,7 +62,7 @@ theorem hasDerivAt_integral_sqrt (Φ : ℝ → ℝ → ℝ) {L s₀ ε : ℝ}
   let m : ℝ := H pmin
   have hpmin_fst : pmin.1 = s₀ := hpmin_mem.1
   have hpmin_snd : pmin.2 ∈ Set.Icc 0 L := hpmin_mem.2
-  have hm_pos : 0 < m := by
+  have : 0 < m := by
     have hval : H pmin = G pmin := by
       dsimp only [H, clamp]
       rw [min_eq_left hpmin_snd.2, max_eq_right hpmin_snd.1]
@@ -77,10 +77,10 @@ theorem hasDerivAt_integral_sqrt (Φ : ℝ → ℝ → ℝ) {L s₀ ε : ℝ}
     simpa only [n] using hHcont.isOpen_inter_preimage (isOpen_Ioo.prod isOpen_univ) isOpen_Ioi
   have hbase_n : ({s₀} ×ˢ Set.Icc 0 L) ⊆ n := by
     rintro ⟨s, t⟩ ⟨hst, ht⟩
-    have hst' : s = s₀ := by simpa using hst
+    have : s = s₀ := by simpa using hst
     subst s
     refine ⟨⟨hs₀U, mem_univ _⟩, ?_⟩
-    have hle : m ≤ H (s₀, t) := hpmin_le ⟨rfl, ht⟩
+    have : m ≤ H (s₀, t) := hpmin_le ⟨rfl, ht⟩
     have hval : H (s₀, t) = G (s₀, t) := by
       dsimp only [H, clamp]
       rw [min_eq_left ht.2, max_eq_right ht.1]
@@ -123,7 +123,7 @@ theorem hasDerivAt_integral_sqrt (Φ : ℝ → ℝ → ℝ) {L s₀ ε : ℝ}
     (hΦ.continuousOn_fderivWithin hUunique le_rfl).mono hK_sub_U
   obtain ⟨C, hC⟩ := hK_compact.exists_bound_of_continuousOn hfderiv_cont
   let c : ℝ := Real.sqrt (m / 2)
-  have hc_pos : 0 < c := Real.sqrt_pos.mpr (by linarith)
+  have : 0 < c := Real.sqrt_pos.mpr (by linarith)
   have hG_lb : ∀ s ∈ Set.Icc (s₀ - δ) (s₀ + δ), ∀ t ∈ Set.Icc 0 L,
       m / 2 < G (s, t) := by
     intro s hs t ht
@@ -286,7 +286,7 @@ theorem hasDerivAt_integral_sqrt (Φ : ℝ → ℝ → ℝ) {L s₀ ε : ℝ}
             (continuous_const.prodMk continuous_id).continuousAt
         exact continuousAt_const.mul hGcont.sqrt
       have hdenpos : 0 < 2 * Real.sqrt (G (s₀, t)) := by
-        have hGp : 0 < G (s₀, t) := by
+        have : 0 < G (s₀, t) := by
           have := hG_lb s₀ hs₀K t ⟨le_of_lt ht.1, le_of_lt ht.2⟩
           linarith
         positivity

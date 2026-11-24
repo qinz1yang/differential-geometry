@@ -55,7 +55,7 @@ theorem calc_C1_small {N : Set (E × E)} {T' : Set E} (hN : IsOpen N) (hT : IsOp
       (fun x hx => hBN x (hBT hx)))
   set C : ℝ := max C0 0 with hC
   have hCle : ∀ x ∈ closedBall x0 r, ‖D2 (x, 0)‖ ≤ C := fun x hx => (hC0 x hx).trans (le_max_left _ _)
-  have hC0' : 0 ≤ C := le_max_right _ _
+  have : 0 ≤ C := le_max_right _ _
   let Gd : Set (E × E) := N ∩ (fun z => ‖D1 z - ContinuousLinearMap.id ℝ E‖) ⁻¹' Iio (1 / 4) ∩
     (fun z => ‖D2 z‖) ⁻¹' Iio (C + 1)
   have hGd : IsOpen Gd := by
@@ -132,7 +132,7 @@ theorem calc_C1_small {N : Set (E × E)} {T' : Set E} (hN : IsOpen N) (hT : IsOp
         (mul_le_mul h2.le b2a (norm_nonneg _) (by linarith))
       calc _ ≤ (C + 1) * (2 * (ε * ‖v‖)) := h6
         _ = (C + 1) * (2 * ε) * ‖v‖ := by ring
-    have hb3 : (C + 1) * (2 * ε) ≤ 1 / 4 := by
+    have : (C + 1) * (2 * ε) ≤ 1 / 4 := by
       have : (C + 1) * ε ≤ 1 / 8 := by
         calc (C + 1) * ε ≤ (C + 1) * (1 / (8 * (C + 1))) := mul_le_mul_of_nonneg_left hε2 (by linarith)
           _ = 1 / 8 := by field_simp
@@ -147,11 +147,11 @@ theorem calc_C1_small {N : Set (E × E)} {T' : Set E} (hN : IsOpen N) (hT : IsOp
   have hmv := (convex_closedBall x0 r).norm_image_sub_le_of_norm_hasFDerivWithin_le
     (f := fun z => ψ (z, μ • c z) - z) (f' := fun z => L z - ContinuousLinearMap.id ℝ E)
     (fun z hz => ((hL z hz).sub (hasFDerivAt_id z)).hasFDerivWithinAt) (fun z hz => hLb z hz) hy hx
-  have h3 : ‖(ψ (x, μ • c x) - x) - (ψ (y, μ • c y) - y)‖ ≤ 1 / 2 * ‖x - y‖ := by
+  have : ‖(ψ (x, μ • c x) - x) - (ψ (y, μ • c y) - y)‖ ≤ 1 / 2 * ‖x - y‖ := by
     have := hmv
     rw [norm_sub_rev] at this
     simpa [norm_sub_rev] using this
-  have h4 : ‖x - y‖ ≤ ‖ψ (x, μ • c x) - ψ (y, μ • c y)‖ + ‖(ψ (x, μ • c x) - x) - (ψ (y, μ • c y) - y)‖ := by
+  have : ‖x - y‖ ≤ ‖ψ (x, μ • c x) - ψ (y, μ • c y)‖ + ‖(ψ (x, μ • c x) - x) - (ψ (y, μ • c y) - y)‖ := by
     calc ‖x - y‖ = ‖(ψ (x, μ • c x) - ψ (y, μ • c y)) - ((ψ (x, μ • c x) - x) - (ψ (y, μ • c y) - y))‖ := by
           congr 1; abel
       _ ≤ _ := norm_sub_le _ _

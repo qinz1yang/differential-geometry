@@ -60,7 +60,7 @@ theorem le_of_no_crossing {a b B C : ℝ} {f : ℝ → ℝ}
       intro w h1 h2
       by_contra hw
       push Not at hw
-      have hle : w ≤ t1 :=
+      have : w ≤ t1 :=
         isMaxOn_iff.mp ht1max w ⟨⟨le_trans ht1a h1.le, h2⟩, hw⟩
       linarith
     have hBt1 : B ≤ f t1 := by

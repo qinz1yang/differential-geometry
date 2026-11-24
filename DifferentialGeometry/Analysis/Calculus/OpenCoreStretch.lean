@@ -50,9 +50,9 @@ theorem exists_negative_stretch {r : ℝ} (hr : 0 < r) :
     change A (shift x) - r < A (shift y) - r
     have hs : shift x < shift y := by
       change x.val + r < y.val + r
-      have hxy' : x.val < y.val := hxy
+      have : x.val < y.val := hxy
       linarith
-    have hA := hmono hs
+    have := hmono hs
     linarith
   have hf (x : U) (hx : x.val ≤ -(2 * r / 3)) : D x = x.val := by
     rw [hD, hfix (shift x) (by change x.val + r ≤ r / 3; linarith)]

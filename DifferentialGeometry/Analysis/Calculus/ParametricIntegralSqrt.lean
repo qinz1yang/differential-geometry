@@ -55,8 +55,8 @@ theorem hasDerivAt_integral_sqrt {Φ : ℝ × ℝ → ℝ} {a b s₀ ε : ℝ}
     intro p hp
     apply hballU
     rw [Metric.mem_ball, Real.dist_eq]
-    have h1 : s₀ - δ ≤ p.1 := hp.1.1
-    have h2 : p.1 ≤ s₀ + δ := hp.1.2
+    have : s₀ - δ ≤ p.1 := hp.1.1
+    have : p.1 ≤ s₀ + δ := hp.1.2
     rw [abs_lt]
     constructor <;> linarith
   have hKV : ∀ p ∈ K, p.2 ∈ V := fun p hp => hV hp.2
@@ -69,7 +69,7 @@ theorem hasDerivAt_integral_sqrt {Φ : ℝ × ℝ → ℝ} {a b s₀ ε : ℝ}
   have hcontΦK : ContinuousOn Φ K := hΦ.continuousOn.mono hKsubS
   obtain ⟨pmin, hpminK, hmin⟩ := hKcompact.exists_isMinOn hKne hcontΦK
   let c : ℝ := Real.sqrt (Φ pmin)
-  have hcpos : 0 < c := Real.sqrt_pos.mpr (hposK pmin hpminK)
+  have : 0 < c := Real.sqrt_pos.mpr (hposK pmin hpminK)
   have hcle : ∀ p ∈ K, c ≤ Real.sqrt (Φ p) := by
     intro p hp
     exact Real.sqrt_le_sqrt (isMinOn_iff.mp hmin p hp)
@@ -179,7 +179,7 @@ theorem hasDerivAt_integral_sqrt {Φ : ℝ × ℝ → ℝ} {a b s₀ ε : ℝ}
       refine hnum.div hden ?_
       intro t ht
       have hpK : (s₀, t) ∈ K := ⟨⟨by linarith, by linarith⟩, ht⟩
-      have hc := hcle (s₀, t) hpK
+      have := hcle (s₀, t) hpK
       exact ne_of_gt (by linarith)
     exact (hquot.mono (by
       rw [Set.uIoc_of_le hab]
