@@ -3431,7 +3431,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Me
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.MetricFamilyTimeShift
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Riccati
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Strong
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TerminalCubicBarrier
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TerminalPositivity
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.TravelingBallComparison
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
