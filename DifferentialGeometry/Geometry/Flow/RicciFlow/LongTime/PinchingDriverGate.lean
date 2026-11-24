@@ -260,7 +260,7 @@ theorem exists_anchored_scalar_bound_of_cutoff_records {P : OrientedThreeStage.{
     (q.rescale (c n) (hc n)).neckRadius_pos _ (Tn n).2.1
   have hceilK : ∀ n, ((Kh n).event (i n)).incoming.flow.scalar (t n) (pm n) ≤
       (((q.rescale (c n) (hc n)).neckRadius (Tn n) / Real.sqrt 2) ^ 2)⁻¹ := fun n => by
-    rw [DifferentialGeometry.Analysis.Real.inv_sq_div_sqrt_two]
+    rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), inv_div, div_eq_mul_inv]
     linarith only [hcmpK n, hceil n]
   have hjtK : ∀ n, (K n).time (i n).castSucc < (t n : ℝ) := fun n => (hslab n).1
   have htjK : ∀ n, (t n : ℝ) < (K n).time (i n).succ := fun n => (hslab n).2
@@ -437,7 +437,7 @@ theorem exists_anchored_scalar_bound_of_cutoff_records {P : OrientedThreeStage.{
       linarith only [h1, h2]
     have hX0 : 0 ≤ ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ :=
       inv_nonneg.mpr (sq_nonneg _)
-    rw [DifferentialGeometry.Analysis.Real.inv_sq_div_sqrt_two, max_eq_right (by linarith only [hab, hX0])]
+    rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), inv_div, div_eq_mul_inv, max_eq_right (by linarith only [hab, hX0])]
     linarith only [h]
   obtain ⟨hp1, hp2⟩ := hpre_Tn hTD hanti ind hc (j := i) (t := fun n => (t n : ℝ))
     hjtK htjK (fun n => (Tn n : ℝ)) (fun n => Subtype.coe_le_coe.mpr (htTn n))
@@ -445,7 +445,7 @@ theorem exists_anchored_scalar_bound_of_cutoff_records {P : OrientedThreeStage.{
       max ((n : ℝ) + 1) ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ ≤
       max ((n : ℝ) + 1)
         (((q.rescale (c n) (hc n)).neckRadius (Tn n) / Real.sqrt 2) ^ 2)⁻¹ := fun n => by
-    rw [DifferentialGeometry.Analysis.Real.inv_sq_div_sqrt_two]
+    rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), inv_div, div_eq_mul_inv]
     have : 0 ≤ ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹ := by positivity
     exact max_le_max le_rfl (by linarith only [this])
   exact ObservedHistory.incomingSlab_scalar_ball_bound_of_fine_cutoff_sequence (K := K) (j := i)

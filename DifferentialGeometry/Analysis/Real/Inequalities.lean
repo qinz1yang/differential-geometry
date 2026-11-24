@@ -15,9 +15,6 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Real
 
-theorem inv_sq_div_sqrt_two (a : ℝ) : ((a / Real.sqrt 2) ^ 2)⁻¹ = 2 * (a ^ 2)⁻¹ := by
-  rw [div_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), inv_div, div_eq_mul_inv]
-
 theorem le_mul_of_min_le_and_mul_sq_le {rad r c q K : ℝ} (hrad : 0 < rad) (hc : 0 < c)
     (hq : 0 < q) (hlower : min rad (c / Real.sqrt q) ≤ r)
     (hscaled : q * rad ^ 2 ≤ K) :
