@@ -74,7 +74,15 @@ lemma transportChartCenters_subset_chartAtlasPOU_finset (β : M) :
     transportChartCenters (I := I) (M := M) β ⊆
       chartAtlasPOUFinset (I := I) (M := M) := by
   intro γ hγ
-  rw [mem_transportChartCenters] at hγ
+  rw [show γ ∈ transportChartCenters (I := I) (M := M) β ↔
+      (Function.support
+          (fun x : M => ((chartAtlasPOU I M γ : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
+        tsupport
+          ((chartKernelCutoff (I := I) (M := M) β : C^∞⟮I, M; ℝ⟯) :
+            M → ℝ)).Nonempty from by
+    unfold transportChartCenters
+    rw [Set.Finite.mem_toFinset]
+    rfl] at hγ
   rw [chartAtlasPOU_finset_mem]
   exact hγ.mono (Set.inter_subset_left)
 

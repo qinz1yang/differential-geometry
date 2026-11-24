@@ -100,24 +100,20 @@ def transportChartCenters (α : M) : Finset M :=
   (transportChartCenters_finite (I := I) (M := M) α).toFinset
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma mem_transportChartCenters (α β : M) :
-    β ∈ transportChartCenters (I := I) (M := M) α ↔
-      (Function.support
-          (fun x : M => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
-        tsupport
-          ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
-            M → ℝ)).Nonempty := by
-  unfold transportChartCenters
-  rw [Set.Finite.mem_toFinset]
-  rfl
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma mem_transportChartCenters_of_pou_cutoff_ne
     (α β : M) {x : M}
     (hβ : ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x ≠ 0)
     (hα : ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x ≠ 0) :
     β ∈ transportChartCenters (I := I) (M := M) α := by
-  rw [mem_transportChartCenters]
+  rw [show β ∈ transportChartCenters (I := I) (M := M) α ↔
+      (Function.support
+          (fun x : M => ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ∩
+        tsupport
+          ((chartKernelCutoff (I := I) (M := M) α : C^∞⟮I, M; ℝ⟯) :
+            M → ℝ)).Nonempty from by
+    unfold transportChartCenters
+    rw [Set.Finite.mem_toFinset]
+    rfl]
   exact ⟨x, hβ, subset_tsupport _ hα⟩
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
