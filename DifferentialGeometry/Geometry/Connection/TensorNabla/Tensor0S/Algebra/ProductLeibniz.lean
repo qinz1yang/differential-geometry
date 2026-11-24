@@ -239,89 +239,7 @@ theorem tensor0SProductNabla_apply
       rw [hidx]
       simp [Fin.append]
 
-private theorem cons_append_comp_leibnizLeft
-    {p q : Nat} {Z : Type*} (X : Z) (vA : Fin p -> Z) (vB : Fin q -> Z) :
-    (Fin.cons X (Fin.append vA vB)) ∘ leibnizLeftEquiv p q =
-      Fin.append (Fin.cons X vA) vB := by
-  funext i
-  refine Fin.addCases ?_ ?_ i
-  · intro j
-    refine Fin.cases ?_ (fun a => ?_) j
-    · simp only [Function.comp_apply]
-      rw [show leibnizLeftEquiv p q (Fin.castAdd q (0 : Fin (p + 1))) =
-          (0 : Fin (p + q + 1)) from by
-        rw [leibnizLeftEquiv, finCongr_apply]
-        ext
-        simp]
-      simp [Fin.append]
-    · simp only [Function.comp_apply]
-      rw [show leibnizLeftEquiv p q (Fin.castAdd q a.succ) =
-          (Fin.castAdd q a).succ from by
-        rw [leibnizLeftEquiv, finCongr_apply]
-        ext
-        simp]
-      simp [Fin.append]
-  · intro j
-    simp only [Function.comp_apply]
-    rw [show leibnizLeftEquiv p q (Fin.natAdd (p + 1) j) =
-          (Fin.natAdd p j).succ from by
-      rw [leibnizLeftEquiv, finCongr_apply]
-      ext
-      simp [Fin.val_succ]
-      omega]
-    simp [Fin.append]
 
-private theorem cons_append_comp_leibnizRight
-    {p q : Nat} {Z : Type*} (X : Z) (vA : Fin p -> Z) (vB : Fin q -> Z) :
-    (Fin.cons X (Fin.append vA vB)) ∘ leibnizRightEquiv p q =
-      Fin.append vA (Fin.cons X vB) := by
-  funext i
-  refine Fin.addCases ?_ ?_ i
-  · intro j
-    simp only [Function.comp_apply]
-    have hidx : leibnizRightEquiv p q (Fin.castAdd (q + 1) j) =
-        (Fin.castAdd q j).succ := by
-      rw [leibnizRightEquiv, Equiv.trans_apply, finCongr_apply,
-        show (Fin.cast (by omega : p + (q + 1) = p + q + 1)
-            (Fin.castAdd (q + 1) j)) = (⟨j, by omega⟩ : Fin (p + q + 1)) from by
-          ext
-          simp,
-        Fin.cycleRange_of_lt (by simp only [Fin.lt_def]; omega)]
-      ext
-      rw [Fin.val_add_one_of_lt (by simp only [Fin.lt_def, Fin.val_last]; omega)]
-      simp [Fin.val_succ]
-    rw [hidx]
-    simp [Fin.append]
-  · intro j
-    refine Fin.cases ?_ (fun a => ?_) j
-    · simp only [Function.comp_apply]
-      have hidx : leibnizRightEquiv p q
-          (Fin.natAdd p (0 : Fin (q + 1))) = 0 := by
-        rw [leibnizRightEquiv, Equiv.trans_apply, finCongr_apply,
-          show (Fin.cast (by omega : p + (q + 1) = p + q + 1)
-              (Fin.natAdd p (0 : Fin (q + 1)))) =
-              (⟨p, by omega⟩ : Fin (p + q + 1)) from by
-            ext
-            simp,
-          Fin.cycleRange_self]
-      rw [hidx]
-      simp [Fin.append]
-    · simp only [Function.comp_apply]
-      have hidx : leibnizRightEquiv p q (Fin.natAdd p a.succ) =
-          (Fin.natAdd p a).succ := by
-        rw [leibnizRightEquiv, Equiv.trans_apply, finCongr_apply,
-          show (Fin.cast (by omega : p + (q + 1) = p + q + 1)
-              (Fin.natAdd p a.succ)) =
-              (⟨p + 1 + a, by omega⟩ : Fin (p + q + 1)) from by
-            ext
-            simp [Fin.val_succ]
-            omega,
-          Fin.cycleRange_of_gt (by simp only [Fin.lt_def]; omega)]
-        ext
-        simp [Fin.val_succ]
-        omega
-      rw [hidx]
-      simp [Fin.append]
 
 noncomputable def tensor0SProductNabla2
     {p q : Nat}
@@ -361,7 +279,38 @@ theorem tensor0SProductNabla2_apply
     funext i
     simp only [Function.comp_apply]
     rw [cons_apply_frontExtendEquiv]
-    rw [cons_append_comp_leibnizLeft]
+    have hconsL :
+        (Fin.cons Y (Fin.append vA vB)) ∘ leibnizLeftEquiv p q =
+          Fin.append (Fin.cons Y vA) vB
+        := by
+          funext i
+          refine Fin.addCases ?_ ?_ i
+          · intro j
+            refine Fin.cases ?_ (fun a => ?_) j
+            · simp only [Function.comp_apply]
+              rw [show leibnizLeftEquiv p q (Fin.castAdd q (0 : Fin (p + 1))) =
+                  (0 : Fin (p + q + 1)) from by
+                rw [leibnizLeftEquiv, finCongr_apply]
+                ext
+                simp]
+              simp [Fin.append]
+            · simp only [Function.comp_apply]
+              rw [show leibnizLeftEquiv p q (Fin.castAdd q a.succ) =
+                  (Fin.castAdd q a).succ from by
+                rw [leibnizLeftEquiv, finCongr_apply]
+                ext
+                simp]
+              simp [Fin.append]
+          · intro j
+            simp only [Function.comp_apply]
+            rw [show leibnizLeftEquiv p q (Fin.natAdd (p + 1) j) =
+                  (Fin.natAdd p j).succ from by
+              rw [leibnizLeftEquiv, finCongr_apply]
+              ext
+              simp [Fin.val_succ]
+              omega]
+            simp [Fin.append]
+    rw [hconsL]
   have hright :
       (Fin.cons X (Fin.cons Y (Fin.append vA vB))) ∘
           frontExtendEquiv (leibnizRightEquiv p q) =
@@ -369,7 +318,58 @@ theorem tensor0SProductNabla2_apply
     funext i
     simp only [Function.comp_apply]
     rw [cons_apply_frontExtendEquiv]
-    rw [cons_append_comp_leibnizRight]
+    have hconsR :
+        (Fin.cons Y (Fin.append vA vB)) ∘ leibnizRightEquiv p q =
+          Fin.append vA (Fin.cons Y vB)
+        := by
+          funext i
+          refine Fin.addCases ?_ ?_ i
+          · intro j
+            simp only [Function.comp_apply]
+            have hidx : leibnizRightEquiv p q (Fin.castAdd (q + 1) j) =
+                (Fin.castAdd q j).succ := by
+              rw [leibnizRightEquiv, Equiv.trans_apply, finCongr_apply,
+                show (Fin.cast (by omega : p + (q + 1) = p + q + 1)
+                    (Fin.castAdd (q + 1) j)) = (⟨j, by omega⟩ : Fin (p + q + 1)) from by
+                  ext
+                  simp,
+                Fin.cycleRange_of_lt (by simp only [Fin.lt_def]; omega)]
+              ext
+              rw [Fin.val_add_one_of_lt (by simp only [Fin.lt_def, Fin.val_last]; omega)]
+              simp [Fin.val_succ]
+            rw [hidx]
+            simp [Fin.append]
+          · intro j
+            refine Fin.cases ?_ (fun a => ?_) j
+            · simp only [Function.comp_apply]
+              have hidx : leibnizRightEquiv p q
+                  (Fin.natAdd p (0 : Fin (q + 1))) = 0 := by
+                rw [leibnizRightEquiv, Equiv.trans_apply, finCongr_apply,
+                  show (Fin.cast (by omega : p + (q + 1) = p + q + 1)
+                      (Fin.natAdd p (0 : Fin (q + 1)))) =
+                      (⟨p, by omega⟩ : Fin (p + q + 1)) from by
+                    ext
+                    simp,
+                  Fin.cycleRange_self]
+              rw [hidx]
+              simp [Fin.append]
+            · simp only [Function.comp_apply]
+              have hidx : leibnizRightEquiv p q (Fin.natAdd p a.succ) =
+                  (Fin.natAdd p a).succ := by
+                rw [leibnizRightEquiv, Equiv.trans_apply, finCongr_apply,
+                  show (Fin.cast (by omega : p + (q + 1) = p + q + 1)
+                      (Fin.natAdd p a.succ)) =
+                      (⟨p + 1 + a, by omega⟩ : Fin (p + q + 1)) from by
+                    ext
+                    simp [Fin.val_succ]
+                    omega,
+                  Fin.cycleRange_of_gt (by simp only [Fin.lt_def]; omega)]
+                ext
+                simp [Fin.val_succ]
+                omega
+              rw [hidx]
+              simp [Fin.append]
+    rw [hconsR]
   simp only [tensor0SProductNabla2, ContMDiffSection.coe_add, Pi.add_apply,
     add_apply, Tensor0SField.domDomCongr_apply,
     Tensor0SSpace.domDomCongr_apply]
