@@ -171,15 +171,4 @@ theorem lintegral_image_le_lintegral_paramDensity_mul
         ∂(modelHaar (E := E)) :=
       lintegral_mono_set (iUnion_subset hPK)
 
-theorem lintegral_image_le_lintegral_paramDensity_mul_of_le
-    (g : SmoothRiemannianMetric I M) {f : E → M} {U K : Set E}
-    (hU : IsOpen U) (hK : MeasurableSet K) (hKU : K ⊆ U)
-    (hf : ContMDiffOn 𝓘(ℝ, E) I 1 f U) (h : E → ℝ≥0∞) (φ : M → ℝ≥0∞)
-    (hφ : ∀ x ∈ K, φ (f x) ≤ h x) :
-    ∫⁻ y in f '' K, φ y ∂riemannianVolumeMeasure (I := I) (M := M) g ≤
-      ∫⁻ x in K, ENNReal.ofReal (paramDensity (I := I) g f x) * h x
-        ∂(modelHaar (E := E)) :=
-  (lintegral_image_le_lintegral_paramDensity_mul (I := I) g hU hK hKU hf φ).trans
-    (setLIntegral_mono' hK fun x hx => by gcongr; exact hφ x hx)
-
 end DifferentialGeometry.Integral.Measure
