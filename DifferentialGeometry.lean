@@ -5748,7 +5748,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.InteriorLoca
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimCorner
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.StageGeometryCorners
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModelReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModelReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
@@ -5864,7 +5863,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreBase
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreLayer1
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreLayer2
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CuspCornerSupport
-public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CuspOnlySupport
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CuspZeroLayer
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Existence
