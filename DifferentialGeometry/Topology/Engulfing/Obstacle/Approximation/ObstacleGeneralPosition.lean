@@ -1,8 +1,11 @@
 module
 
 public import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleAugmentation
-public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeBarycentricApproximation
-public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeStellarApproximation
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeApproximation
+public import DifferentialGeometry.Topology.SimplicialComplex.Barycentric.Subdivision.BarycentricSubcomplex
+public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.RelativeSimplicialApproximation
+public import DifferentialGeometry.Topology.SimplicialComplex.Refinement.RefinementRestriction
+public import DifferentialGeometry.Topology.SimplicialComplex.Stellar.GridSubdivision
 public import DifferentialGeometry.Topology.Engulfing.Obstacle.Augmentation.ObstacleExpansionCompatibility
 
 @[expose] public section
