@@ -73,14 +73,6 @@ open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private theorem norm_sq_eq_integral_scalar0_sq
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
-    (S : SmoothCcTensor g 0 0) :
-    ‖S‖ ^ 2 = ∫ z, (TensorRSField.scalar0 S.toSection z) ^ 2
-      ∂riemannianVolumeMeasure (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g := by
-  rw [← real_inner_self_eq_norm_sq, SmoothCcTensor.inner_eq_integral_scalar0_mul]
-  simp only [pow_two]
-
 private theorem exists_scalar0_sub_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (S : SmoothCcTensor g 0 0) (x y : ℝ),
@@ -107,6 +99,11 @@ private theorem exists_scalar0_sub_le
       TensorRSField.scalar0 (parameterDerivativeCcTensor g S).toSection (s : AddCircle (1 : ℝ)) := by
     funext s
     exact (scalar0_parameterDerivativeCcTensor_coe g S s).symm
+  have hsq : ‖parameterDerivativeCcTensor g S‖ ^ 2 =
+      ∫ z, (TensorRSField.scalar0 (parameterDerivativeCcTensor g S).toSection z) ^ 2
+        ∂riemannianVolumeMeasure (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) g := by
+    rw [← real_inner_self_eq_norm_sq, SmoothCcTensor.inner_eq_integral_scalar0_mul]
+    simp only [pow_two]
   have hint := hbound (fun z => (TensorRSField.scalar0
     (parameterDerivativeCcTensor g S).toSection z) ^ 2)
     ((TensorRSField.scalar0_smooth (parameterDerivativeCcTensor g S).toSection).continuous.pow 2)
@@ -117,7 +114,7 @@ private theorem exists_scalar0_sub_le
     calc
       _ ≤ Real.sqrt (K * ‖parameterDerivativeCcTensor g S‖ ^ 2) := by
         apply Real.sqrt_le_sqrt
-        simpa only [← norm_sq_eq_integral_scalar0_sq] using hint
+        simpa only [← hsq] using hint
       _ = _ := by rw [Real.sqrt_mul hK.le, Real.sqrt_sq (norm_nonneg _)]
   have h := u.toFun_sub_le hy hx
   rw [hu hx, hu hy, Real.norm_eq_abs] at h
