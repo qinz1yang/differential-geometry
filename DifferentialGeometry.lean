@@ -5805,7 +5805,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
 public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimOrZeroTags
 public import DifferentialGeometry.Geometry.Collapse.BoundarySlimPlaneModelExistence
-public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.AugmentedData
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Chain
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreBase
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.CoreLayer1

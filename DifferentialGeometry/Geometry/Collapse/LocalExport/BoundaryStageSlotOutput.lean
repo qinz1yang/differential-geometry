@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceChain
 public import DifferentialGeometry.Geometry.Fibration.SelectionMeanBounds
-public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.AugmentedData
+public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Chain
 public import DifferentialGeometry.Topology.Compactness.UniformPositivity
 import all Mathlib.Geometry.Manifold.Submersion
 
