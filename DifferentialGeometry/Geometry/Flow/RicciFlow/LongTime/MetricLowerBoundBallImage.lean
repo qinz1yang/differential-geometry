@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
-public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoverCkErr
 
 @[expose] public section

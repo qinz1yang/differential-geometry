@@ -3,10 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappaNoncollapse
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.TracedRegionSeedVolumeLowerBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionLocalLimitDepthSchedule
-public import DifferentialGeometry.Topology.SigmaCompactOpen
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
-public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
-public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimit
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedWindowJets
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 

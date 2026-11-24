@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckedRayConeEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConeFlowExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondBlowup

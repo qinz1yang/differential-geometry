@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Defs
 public import DifferentialGeometry.Geometry.Measure.LocalNoncollapsing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceCone
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

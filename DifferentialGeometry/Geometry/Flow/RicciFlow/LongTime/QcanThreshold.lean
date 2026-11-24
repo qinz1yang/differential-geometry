@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutoffRecordsOfAntitoneNeckRadius
-public import DifferentialGeometry.Analysis.Asymptotics.EventuallyBounds
 
 @[expose] public section
 

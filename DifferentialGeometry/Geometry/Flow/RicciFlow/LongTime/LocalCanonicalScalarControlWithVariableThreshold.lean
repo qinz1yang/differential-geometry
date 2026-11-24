@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.RegionalKappaPropagation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CanonicalTimeControlSlabScaled
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.TracedRegion
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RealCutDecomposition
-public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 
 @[expose] public section
 

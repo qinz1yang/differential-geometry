@@ -1,11 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetLateThreshold
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarCurvatureBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappaVolumeLowerBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarControl
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapCutoffEstimates
 
 @[expose] public section
