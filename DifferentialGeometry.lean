@@ -521,7 +521,6 @@ public import DifferentialGeometry.Analysis.Calculus.LipschitzRescaling
 public import DifferentialGeometry.Analysis.Calculus.LocalComparison
 public import DifferentialGeometry.Analysis.Calculus.LocalCurve
 public import DifferentialGeometry.Analysis.Calculus.LocalDiffeomorphReal
-public import DifferentialGeometry.Analysis.Calculus.LocalExponentialComparison
 public import DifferentialGeometry.Analysis.Calculus.LocalExtr.SmoothTest
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 public import DifferentialGeometry.Analysis.Calculus.LocallyLipschitzExponentialProduct
@@ -723,7 +722,6 @@ public import DifferentialGeometry.Analysis.Calculus.RegularRegion
 public import DifferentialGeometry.Analysis.Calculus.RegularSplice
 public import DifferentialGeometry.Analysis.Calculus.RegularValue
 public import DifferentialGeometry.Analysis.Calculus.RegularizedExp
-public import DifferentialGeometry.Analysis.Calculus.RelativeError
 public import DifferentialGeometry.Analysis.Calculus.RescaledTimeTower
 public import DifferentialGeometry.Analysis.Calculus.Rescaling
 public import DifferentialGeometry.Analysis.Calculus.Resolvent

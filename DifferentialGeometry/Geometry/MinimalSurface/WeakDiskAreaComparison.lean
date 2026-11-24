@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransport
-public import DifferentialGeometry.Analysis.Calculus.LocalExponentialComparison
+public import DifferentialGeometry.Analysis.Calculus.LocalComparison
 
 @[expose] public section
 

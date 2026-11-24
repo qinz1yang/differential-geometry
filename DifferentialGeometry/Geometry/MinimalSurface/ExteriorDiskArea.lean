@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
-public import DifferentialGeometry.Analysis.Calculus.LocalExponentialComparison
+public import DifferentialGeometry.Analysis.Calculus.LocalComparison
 
 @[expose] public section
 

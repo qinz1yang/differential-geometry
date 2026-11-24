@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Ball
 public import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistanceControl
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.AmbientQuadraticControl
-public import DifferentialGeometry.Analysis.Calculus.RelativeError
+public import DifferentialGeometry.Analysis.Calculus.LocalComparison
 
 @[expose] public section
 
