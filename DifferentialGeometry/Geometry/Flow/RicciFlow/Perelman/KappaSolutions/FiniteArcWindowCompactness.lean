@@ -156,11 +156,6 @@ theorem windowHorizon_pos (m : Nat) : 0 < windowHorizon m := by
   rw [windowHorizon]
   positivity
 
-theorem windowHorizon_mono : StrictMono windowHorizon := by
-  intro a b hab
-  rw [windowHorizon, windowHorizon]
-  exact_mod_cast Nat.add_lt_add_right hab 1
-
 namespace FiniteArcFlowSeq
 
 variable (X : FiniteArcFlowSeq.{u, uE, uH} (I := I))
