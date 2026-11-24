@@ -19,7 +19,6 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 theorem IsPLSphere.surjOn_of_continuousOn_injOn {n : ℕ} {S : Set E} {T : Set F}
     (hS : IsPLSphere (n + 1) S) (hT : IsPLSphere (n + 1) T) {f : E → F}
     (hf : ContinuousOn f S) (hinj : InjOn f S) (hmap : MapsTo f S T) : SurjOn f S T := by
-  classical
   obtain ⟨K, hKfin, hKS⟩ := hS.isPolyhedron.exists_simplicialComplex
   obtain ⟨L, hLfin, hLT⟩ := hT.isPolyhedron.exists_simplicialComplex
   let _ : Finite K.faces := hKfin.to_subtype
