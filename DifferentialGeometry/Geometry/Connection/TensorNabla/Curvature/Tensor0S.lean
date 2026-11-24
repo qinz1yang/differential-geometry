@@ -27,17 +27,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [BoundarylessManifold I M] [I.Boundaryless]
 
 
-omit [CompleteSpace E] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [BoundarylessManifold I M] in
-private lemma scalarFn_covApply_tensor0SCov_zero
-    (g : SmoothRiemannianMetric I M) (A : Π b : M, Tensor0SSpace 0 I b)
-    (W : Π b : M, TangentSpace I b) (b : M) :
-    scalarFn I M (covApply (tensor0SCovariantDerivative I M 0 (leviCivitaConnection (I := I) g)) W A) b =
-      mvfderiv (I := I) (scalarFn I M A) b (W b) := by
-  rw [scalarFn_apply, covApply_apply, tensor0SCovariantDerivative_apply_zero]
-  exact (tensor0Iso I M b).apply_symm_apply _
-
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] in
