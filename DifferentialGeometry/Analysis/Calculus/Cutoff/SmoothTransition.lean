@@ -30,12 +30,6 @@ theorem integral_comp_sub_div (a b : ℝ) :
 open Set Filter
 open scoped ContDiff Topology
 
-theorem contDiff_one_sub_mul_sub (a b c : ℝ) :
-    ContDiff ℝ ∞ (fun t => (1 - Real.smoothTransition ((t - a) / (b - a))) * (c - t)) :=
-  (contDiff_const.sub
-    (Real.smoothTransition.contDiff.comp ((contDiff_id.sub contDiff_const).div_const (b - a)))).mul
-    (contDiff_const.sub contDiff_id)
-
 theorem one_sub_mul_sub_eq_sub {a b c t : ℝ} (hab : a < b) (ht : t ≤ a) :
     (1 - Real.smoothTransition ((t - a) / (b - a))) * (c - t) = c - t := by
   rw [zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr ht)

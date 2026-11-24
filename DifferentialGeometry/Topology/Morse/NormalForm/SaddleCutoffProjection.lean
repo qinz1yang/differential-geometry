@@ -101,8 +101,14 @@ theorem exists_injOn_exp_smul_saddle_band_cutoff
   have hf : ContDiff ℝ 1 f := ((hQ.comp G.contDiff).sub contDiff_const |>.sub contDiff_const).of_le (by simp)
   have hA : ContDiff ℝ 1 A := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using (Real.smoothTransition.contDiff_one_sub_mul_sub
-      (τ / 4) (τ / 2) τ).of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
+    simpa only [heq] using
+      (show ContDiff ℝ ∞
+          (fun t => (1 - Real.smoothTransition ((t - τ / 4) / (τ / 2 - τ / 4))) *
+            (τ - t)) from
+        (contDiff_const.sub
+          (Real.smoothTransition.contDiff.comp
+            ((contDiff_id.sub contDiff_const).div_const (τ / 2 - τ / 4)))).mul
+          (contDiff_const.sub contDiff_id)).of_le (show (1 : ℕ∞ω) ≤ ∞ from by simp)
   have hAn (t : ℝ) : deriv A t ≤ 0 := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
     simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_nonpos
@@ -598,8 +604,14 @@ theorem exists_contDiffOn_exp_smul_saddle_band_cutoff_graph
   have hf : ContDiff ℝ ∞ f := (hQ.comp G.contDiff).sub contDiff_const |>.sub contDiff_const
   have hA : ContDiff ℝ ∞ A := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using (Real.smoothTransition.contDiff_one_sub_mul_sub
-      (τ / 4) (τ / 2) τ)
+    simpa only [heq] using
+      (show ContDiff ℝ ∞
+          (fun t => (1 - Real.smoothTransition ((t - τ / 4) / (τ / 2 - τ / 4))) *
+            (τ - t)) from
+        (contDiff_const.sub
+          (Real.smoothTransition.contDiff.comp
+            ((contDiff_id.sub contDiff_const).div_const (τ / 2 - τ / 4)))).mul
+          (contDiff_const.sub contDiff_id))
   have hAn (t : ℝ) : deriv A t ≤ 0 := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
     simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_nonpos
@@ -1158,8 +1170,14 @@ theorem exists_pos_on_exp_smul_saddle_cutoff_trace_of_isCompact
   have hf : ContDiff ℝ ∞ f := (hQ.comp G.contDiff).sub contDiff_const |>.sub contDiff_const
   have hA : ContDiff ℝ ∞ A := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
-    simpa only [heq] using (Real.smoothTransition.contDiff_one_sub_mul_sub
-      (τ / 4) (τ / 2) τ)
+    simpa only [heq] using
+      (show ContDiff ℝ ∞
+          (fun t => (1 - Real.smoothTransition ((t - τ / 4) / (τ / 2 - τ / 4))) *
+            (τ - t)) from
+        (contDiff_const.sub
+          (Real.smoothTransition.contDiff.comp
+            ((contDiff_id.sub contDiff_const).div_const (τ / 2 - τ / 4)))).mul
+          (contDiff_const.sub contDiff_id))
   have hAn (t : ℝ) : deriv A t ≤ 0 := by
     have heq : τ / 2 - τ / 4 = τ / 4 := by ring
     simpa only [heq] using Real.smoothTransition.deriv_one_sub_mul_sub_nonpos
