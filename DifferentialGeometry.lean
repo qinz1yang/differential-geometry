@@ -3976,7 +3976,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.Cross
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrictMemWkpHigherOrder
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartIdentity
-public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartTransfer
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CutoffPullbackLp
 public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Chart.Regularity
