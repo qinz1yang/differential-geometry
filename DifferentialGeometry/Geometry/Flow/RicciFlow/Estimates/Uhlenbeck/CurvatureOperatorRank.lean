@@ -168,15 +168,6 @@ private def connectionExtension
   classical
   exact fun t => if ht : t ∈ J then cov t ht else cov t₀ ht₀
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-    [FiniteDimensional ℝ F] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
-    [IsContMDiffRiemannianBundle I ∞ F V] in
-private theorem connectionExtension_eq
-    {J : Set ℝ} (cov : ∀ t ∈ J, CovariantDerivative I F V) {t₀ : ℝ} (ht₀ : t₀ ∈ J)
-    {t : ℝ} (ht : t ∈ J) : connectionExtension cov ht₀ t = cov t ht := by
-  classical
-  simp only [connectionExtension, dite_eq_left ht]
-
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
     [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
     [IsContMDiffRiemannianBundle I ∞ F V] in
@@ -377,7 +368,12 @@ private theorem exists_curvature_pullback_evolution
     have he := curvature_pullback_hasDerivAt S hS ι hJ ht (hJD ht) (hιslice t ht)
       (hmetric t ht) x ((VectorBundle.finrank_eq ℝ F V x).trans hdim)
       (fun v => hode x v t ht)
-    simpa only [cov, connectionExtension_eq _ hzJ ht] using he
+    have hconn :
+        connectionExtension (fun t ht => (uCov t ht).exteriorPower 2) hzJ t =
+          (uCov t ht).exteriorPower 2 := by
+      classical
+      simp only [connectionExtension, dite_eq_left ht]
+    simpa only [cov, hconn] using he
   have hevolA (t : ℝ) (ht : t ∈ Set.Ioc 0 T) (x : M) :=
     smoothSectionExtension_evolution hJ R hRslice (S.family.metric t) (cov t)
       (hTJ ⟨ht.1.le, ht.2⟩) x
@@ -389,7 +385,11 @@ private theorem exists_curvature_pullback_evolution
       S hS ι hJD hι)
   refine ⟨A, cov, inferInstance, hcov, hAeq, ?_, hAspace, hAsymm, hApos, hAcont, hevolA⟩
   intro t ht
-  exact ⟨hιslice t ht, connectionExtension_eq _ hzJ ht⟩
+  exact ⟨hιslice t ht, by
+    change connectionExtension (fun t ht => (uCov t ht).exteriorPower 2) hzJ t =
+      (uCov t ht).exteriorPower 2
+    classical
+    simp only [connectionExtension, dite_eq_left ht]⟩
 
 private theorem curvature_pullback_rank_spreading
     [ConnectedSpace M]
@@ -457,20 +457,6 @@ private theorem curvature_pullback_rank_spreading
   rw [hAeq s (hTJ ⟨hs, hst.le.trans ht⟩) x,
     hAeq t (hTJ ⟨hs.trans hst.le, ht⟩) y] at hmain
   exact hmain
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [T2Space M]
-    [FiniteDimensional ℝ F] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
-    [IsContMDiffRiemannianBundle I ∞ F V] in
-private theorem kernel_parallel_congr
-    (cov cov' : CovariantDerivative I F V) (hcov : cov = cov')
-    (A B : ∀ x, V x →L[ℝ] V x) (hAB : ∀ x, A x = B x)
-    (h : IsCovariantlyInvariantSubmoduleFamily cov (fun x => (A x).ker)) :
-    IsCovariantlyInvariantSubmoduleFamily cov' (fun x => (B x).ker) := by
-  have hfun : (fun x => (A x).ker) = (fun x => (B x).ker) := by
-    funext x
-    rw [hAB x]
-  rw [hcov, hfun] at h
-  exact h
 
 private theorem curvature_pullback_rank_and_kernel
     [ConnectedSpace M]
@@ -606,8 +592,12 @@ private theorem curvature_pullback_rank_and_kernel
   · intro t ht
     obtain ⟨hιt, hc⟩ := hcov_eq t (hTJ ⟨ht.1.le, ht.2⟩)
     refine ⟨hιt, ?_⟩
-    exact kernel_parallel_congr (cov t) _ hc (fun x => A t x) (R t)
-      (hAeq' t ht) (hparallel t ht)
+    have hfun : (fun x => (A t x).ker) = (fun x => (R t x).ker) := by
+      funext x
+      rw [hAeq' t ht x]
+    have hpar := hparallel t ht
+    rw [hc, hfun] at hpar
+    exact hpar
 
 theorem exists_uhlenbeck_isometry_with_curvatureOperator_rank_and_kernel
     [ConnectedSpace M]
