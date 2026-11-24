@@ -26,19 +26,16 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem chartGramMatrix_conformalMetric
-    (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯) (a x : M) :
-    chartGramMatrix (conformalMetric g u) a x =
-      Real.exp (2 * u x) • chartGramMatrix g a x := by
-  ext i j
-  simp [chartGramMatrix_apply, conformalMetric_inner]
-
 theorem chartDensity_conformalMetric
     (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯) (a x : M) :
     chartDensity (conformalMetric g u) a x =
       Real.exp ((Module.finrank Real E : Real) * u x) * chartDensity g a x := by
   unfold chartDensity
-  rw [chartGramMatrix_conformalMetric, Matrix.det_smul]
+  have hgram : chartGramMatrix (conformalMetric g u) a x =
+      Real.exp (2 * u x) • chartGramMatrix g a x := by
+    ext i j
+    simp [chartGramMatrix_apply, conformalMetric_inner]
+  rw [hgram, Matrix.det_smul]
   simp only [Fintype.card_fin]
   rw [Real.sqrt_mul (pow_nonneg (Real.exp_pos _).le _), ← Real.exp_nat_mul]
   congr 1
@@ -113,13 +110,6 @@ theorem riemannianMeasure_conformalMetric
     (ρ a).contMDiff.continuous.measurable.ennreal_ofReal
   rw [← withDensity_mul _ hw hρ, ← withDensity_mul _ hρ hw, mul_comm]
 
-theorem riemannianVolumeMeasure_conformalMetric [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M) (u : C^∞⟮I, M; Real⟯) :
-    riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u) =
-      (riemannianVolumeMeasure (I := I) (M := M) g).withDensity
-        (fun x => ENNReal.ofReal (Real.exp ((Module.finrank Real E : Real) * u x))) := by
-  exact riemannianMeasure_conformalMetric g u (chartAtlasPOU I M)
-
 theorem integral_conformalMetric_eq_integral_smul_exp
     [T2Space M] [SigmaCompactSpace M]
     {V : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
@@ -127,7 +117,13 @@ theorem integral_conformalMetric_eq_integral_smul_exp
     (∫ x, f x ∂riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) =
       ∫ x, Real.exp ((Module.finrank Real E : Real) * u x) • f x
         ∂riemannianVolumeMeasure (I := I) (M := M) g := by
-  rw [riemannianVolumeMeasure_conformalMetric]
+  have hvolume :
+      riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u) =
+        (riemannianVolumeMeasure (I := I) (M := M) g).withDensity
+          (fun x => ENNReal.ofReal (Real.exp ((Module.finrank Real E : Real) * u x))) := by
+    simpa only [riemannianVolumeMeasure_def] using
+      riemannianMeasure_conformalMetric g u (chartAtlasPOU I M)
+  rw [hvolume]
   let w : M → ENNReal := fun x => ENNReal.ofReal
     (Real.exp ((Module.finrank Real E : Real) * u x))
   have hw : Measurable w :=
