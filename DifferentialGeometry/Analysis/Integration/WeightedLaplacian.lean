@@ -189,25 +189,6 @@ theorem integral_mul_weightedLaplacian_eq_neg_integral_inner_grad
   rw [hsplit] at hzero'
   linarith
 
-theorem integral_mul_weightedLaplacian_comm
-    (g : SmoothRiemannianMetric I M) (f u v : C^∞⟮I, M; Real⟯)
-    (hu : HasCompactSupport u) (hv : HasCompactSupport v) :
-    ∫ x, u x * weightedLaplacian (I := I) g f v x * Real.exp (-f x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) =
-      ∫ x, v x * weightedLaplacian (I := I) g f u x * Real.exp (-f x)
-        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
-  rw [integral_mul_weightedLaplacian_eq_neg_integral_inner_grad (I := I) g f u v hv,
-    integral_mul_weightedLaplacian_eq_neg_integral_inner_grad (I := I) g f v u hu]
-  apply congrArg Neg.neg
-  apply integral_congr_ae
-  refine Filter.Eventually.of_forall ?_
-  intro x
-  change g.inner x (gradFun (I := I) g u x) (gradFun (I := I) g v x) *
-      Real.exp (-f x) =
-    g.inner x (gradFun (I := I) g v x) (gradFun (I := I) g u x) *
-      Real.exp (-f x)
-  rw [g.symm x]
-
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
