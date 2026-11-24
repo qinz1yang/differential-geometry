@@ -196,68 +196,6 @@ private lemma eigenvectorCutoffChartComponentL2_tendsto
   exact h_clm
 
 open DifferentialGeometry.Analysis.Spectral in
-private lemma eigenvectorCutoffChartComponent_eLpNorm_tendsto
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    letI : CompleteSpace E := FiniteDimensional.complete ℝ E
-    Filter.Tendsto
-      (fun n => eLpNorm
-        (((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-            ((i.fst.val)⁻¹ •
-              (((eigenvectorSmoothApprox (I := I) (M := M)
-                  g r s i n).toCcTensor) : TensorL2 r s g)) α P₀ :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) -
-          ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-            (tensorResolventEigenbasisVec (I := I) (M := M)
-              (tensorResolventL2_isCompactOperator (I := I) (M := M)
-                g r s) i)
-            α P₀ :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)) 2
-        (chartLebesgueMeasure (I := I) (M := M) α))
-      atTop (𝓝 0) := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  exact (MeasureTheory.Lp.tendsto_Lp_iff_tendsto_eLpNorm'
-    (fun n => tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-      ((i.fst.val)⁻¹ •
-        (((eigenvectorSmoothApprox (I := I) (M := M)
-            g r s i n).toCcTensor) : TensorL2 r s g)) α P₀)
-    (tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-      (tensorResolventEigenbasisVec (I := I) (M := M)
-        (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
-      α P₀)).mp
-    (eigenvectorCutoffChartComponentL2_tendsto (I := I) (M := M)
-      g r s i α P₀)
-
-private lemma eigenvectorCutoffChartPartial_eLpNorm_tendsto
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
-    (k : Fin (Module.finrank ℝ E)) :
-    Filter.Tendsto
-      (fun n => eLpNorm
-        ((((i.fst.val)⁻¹ •
-            eigenvectorCutoffChartPartialCLM (I := I) (M := M) g r s α P₀ k
-              (smoothToTensorH1Compl (I := I) (M := M) g r s
-                (eigenvectorSmoothApprox (I := I) (M := M)
-                  g r s i n)) :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) -
-          ((eigenvectorCutoffChartPartialLp (I := I) (M := M)
-            g r s i α P₀ k :
-            Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ)) 2
-        (chartLebesgueMeasure (I := I) (M := M) α))
-      atTop (𝓝 0) :=
-  (MeasureTheory.Lp.tendsto_Lp_iff_tendsto_eLpNorm'
-    (fun n => (i.fst.val)⁻¹ •
-      eigenvectorCutoffChartPartialCLM (I := I) (M := M) g r s α P₀ k
-        (smoothToTensorH1Compl (I := I) (M := M) g r s
-          (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)))
-    (eigenvectorCutoffChartPartialLp (I := I) (M := M)
-      g r s i α P₀ k)).mp
-    (eigenvectorCutoffChartPartialLp_tendsto (I := I) (M := M)
-      g r s i α P₀ k)
-
-open DifferentialGeometry.Analysis.Spectral in
 theorem eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -338,8 +276,17 @@ theorem eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
           ((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)))
         atTop (𝓝 0) := by
-    have h := eigenvectorCutoffChartComponent_eLpNorm_tendsto
-      (I := I) (M := M) g r s i α P₀
+    have h := (MeasureTheory.Lp.tendsto_Lp_iff_tendsto_eLpNorm'
+      (fun n => tensorL2ChartComponentCutoff (I := I) (M := M) g r s
+        ((i.fst.val)⁻¹ •
+          (((eigenvectorSmoothApprox (I := I) (M := M)
+              g r s i n).toCcTensor) : TensorL2 r s g)) α P₀)
+      (tensorL2ChartComponentCutoff (I := I) (M := M) g r s
+        (tensorResolventEigenbasisVec (I := I) (M := M)
+          (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
+        α P₀)).mp
+      (eigenvectorCutoffChartComponentL2_tendsto (I := I) (M := M)
+        g r s i α P₀)
     simp only [huApprox_def, huLim_def]
     exact h
   have h_g_tendsto :
@@ -348,8 +295,15 @@ theorem eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
           ((volume : Measure EuclN).restrict
             (chartTargetEuclid (I := I) (M := M) α)))
         atTop (𝓝 0) := by
-    have h := eigenvectorCutoffChartPartial_eLpNorm_tendsto
-      (I := I) (M := M) g r s i α P₀ k
+    have h := (MeasureTheory.Lp.tendsto_Lp_iff_tendsto_eLpNorm'
+      (fun n => (i.fst.val)⁻¹ •
+        eigenvectorCutoffChartPartialCLM (I := I) (M := M) g r s α P₀ k
+          (smoothToTensorH1Compl (I := I) (M := M) g r s
+            (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)))
+      (eigenvectorCutoffChartPartialLp (I := I) (M := M)
+        g r s i α P₀ k)).mp
+      (eigenvectorCutoffChartPartialLp_tendsto (I := I) (M := M)
+        g r s i α P₀ k)
     simp only [hgApprox_def, hgLim_def]
     exact h
   have h_closure :
@@ -361,29 +315,6 @@ theorem eigenvectorCutoffChartPartialLp_hasWeakPartialDeriv
       h_u_tendsto h_g_tendsto
   rw [hgLim_def, huLim_def] at h_closure
   exact h_closure
-
-theorem eigenvectorCutoffChartWeakPartial_locally_memLp
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
-    (k : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (eigenvectorCutoffChartWeakPartial (I := I) (M := M)
-        g r s i α P₀ k) 2
-      ((volume : Measure EuclN).restrict K) := by
-  classical
-  let _ := hK
-  have h_memLp : MemLp (eigenvectorCutoffChartWeakPartial
-      (I := I) (M := M) g r s i α P₀ k) 2
-      (chartLebesgueMeasure (I := I) (M := M) α) := by
-    rw [eigenvectorCutoffChartWeakPartial]
-    exact Lp.memLp _
-  have h_le : (volume : Measure EuclN).restrict K ≤
-      chartLebesgueMeasure (I := I) (M := M) α := by
-    rw [chartLebesgueMeasure]
-    exact Measure.restrict_mono hK_in (le_refl _)
-  exact h_memLp.mono_measure h_le
 
 end TensorSpectral
 end Parabolic
