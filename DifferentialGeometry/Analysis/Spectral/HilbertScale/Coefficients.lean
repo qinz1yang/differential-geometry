@@ -11,11 +11,6 @@ open Set Filter
 
 namespace DifferentialGeometry.Analysis.Spectral
 
-private lemma rpow_sq_eq {x : ℝ} (hx : 0 < x) (y : ℝ) : (x ^ y) ^ 2 = x ^ (2 * y) := by
-  rw [pow_two, ← Real.rpow_add hx]
-  congr 1
-  ring
-
 theorem summable_abs_mul_rpow_of_summable_rpow_mul_sq {ι : Type*}
     {w : ι → ℝ} (hw : ∀ i, 1 ≤ w i) {d : ι → ℝ} {p σ : ℝ}
     (htail : Summable fun i => (w i) ^ (-p))
@@ -56,12 +51,12 @@ theorem summable_abs_mul_rpow_of_summable_rpow_mul_sq {ι : Type*}
       _ = ((w i) ^ (Mc : ℕ) * (d i) ^ 2 + (w i) ^ (σ - (Mc : ℝ))) / 2 := by
             rw [mul_pow, sq_abs]
             have hsqM : ((w i) ^ ((Mc : ℝ) / 2)) ^ 2 = (w i) ^ (Mc : ℕ) := by
-              rw [rpow_sq_eq hx0]
-              rw [show 2 * ((Mc : ℝ) / 2) = (Mc : ℝ) by ring]
+              rw [pow_two, ← Real.rpow_add hx0,
+                show ((Mc : ℝ) / 2) + ((Mc : ℝ) / 2) = (Mc : ℝ) by ring]
               exact Real.rpow_natCast (w i) Mc
             have hsqS : ((w i) ^ ((σ - (Mc : ℝ)) / 2)) ^ 2 =
                 (w i) ^ (σ - (Mc : ℝ)) := by
-              rw [rpow_sq_eq hx0]
+              rw [pow_two, ← Real.rpow_add hx0]
               congr 1
               ring
             rw [hsqM, hsqS]
