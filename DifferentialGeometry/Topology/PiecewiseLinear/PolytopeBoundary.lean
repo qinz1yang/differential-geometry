@@ -18,7 +18,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem IsHPolytope.isPolyhedron_frontier {P : Set E} (hP : IsHPolytope P) :
     IsPolyhedron (frontier P) := by
-  classical
   obtain ⟨ι, hι, l, c, hrepr⟩ := hP.2
   let _ : Finite ι := hι
   have heq : frontier P = ⋃ i : {i // l i ≠ 0}, P ∩ (l i) ⁻¹' {c i} := by
