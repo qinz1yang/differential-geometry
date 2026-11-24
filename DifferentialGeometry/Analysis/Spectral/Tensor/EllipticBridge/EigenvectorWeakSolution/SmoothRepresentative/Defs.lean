@@ -86,53 +86,24 @@ def chosenComp (α : M) (P : TensorCompIdx (E := E) r s) : EuclN → ℝ :=
       (I := I) (M := M) g r s i α P)
 
 omit [CompleteSpace E] in
-lemma chosenComp_contDiffOn
-    (α : M) (P : TensorCompIdx (E := E) r s) :
-    ContDiffOn ℝ ∞ (chosenComp (I := I) (M := M) g r s i α P)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  (Classical.choose_spec
-    (exists_smooth_eigenvectorChartComponent_representative
-      (I := I) (M := M) g r s i α P)).1
-
-omit [CompleteSpace E] in
-private lemma chosenComp_hasCompactSupport
-    (α : M) (P : TensorCompIdx (E := E) r s) :
-    HasCompactSupport (chosenComp (I := I) (M := M) g r s i α P) :=
-  (Classical.choose_spec
-    (exists_smooth_eigenvectorChartComponent_representative
-      (I := I) (M := M) g r s i α P)).2.1
-
-omit [CompleteSpace E] in
-private lemma chosenComp_tsupport (α : M) (P : TensorCompIdx (E := E) r s) :
-    tsupport (chosenComp (I := I) (M := M) g r s i α P) ⊆
-      chartTargetEuclid (I := I) (M := M) α :=
-  (Classical.choose_spec
-    (exists_smooth_eigenvectorChartComponent_representative
-      (I := I) (M := M) g r s i α P)).2.2.1
-
-omit [CompleteSpace E] in
-lemma chosenComp_ae_eq (α : M) (P : TensorCompIdx (E := E) r s) :
-    chosenComp (I := I) (M := M) g r s i α P
-      =ᵐ[(volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)]
-      eigenvectorChartComponentFun (I := I) (M := M) g r s i α P :=
-  (Classical.choose_spec
-    (exists_smooth_eigenvectorChartComponent_representative
-      (I := I) (M := M) g r s i α P)).2.2.2
-
-omit [CompleteSpace E] in
 lemma chosenComp_hsupp (α : M) :
     ∀ P : TensorCompIdx (E := E) r s,
       HasCompactSupport (chosenComp (I := I) (M := M) g r s i α P) ∧
         tsupport (chosenComp (I := I) (M := M) g r s i α P) ⊆
           chartTargetEuclid (I := I) (M := M) α :=
-  fun P => ⟨chosenComp_hasCompactSupport (I := I) (M := M) g r s i α P,
-    chosenComp_tsupport (I := I) (M := M) g r s i α P⟩
+  fun P => ⟨(Classical.choose_spec
+      (exists_smooth_eigenvectorChartComponent_representative
+        (I := I) (M := M) g r s i α P)).2.1,
+    (Classical.choose_spec
+      (exists_smooth_eigenvectorChartComponent_representative
+        (I := I) (M := M) g r s i α P)).2.2.1⟩
 
 def eigenvectorSmoothChart (α : M) : SmoothCcTensor g r s :=
   tensorBundleSectionOfChartComponents (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
-    (chosenComp_contDiffOn (I := I) (M := M) g r s i α)
+    ((fun P => (Classical.choose_spec
+      (exists_smooth_eigenvectorChartComponent_representative
+        (I := I) (M := M) g r s i α P)).1))
     (chosenComp_hsupp (I := I) (M := M) g r s i α)
 
 omit [CompleteSpace E] in
@@ -146,7 +117,9 @@ lemma tensorChartComponentRaw_eigenvectorSmoothChart_self
   tensorChartComponentRaw_tensorBundleSectionOfChartComponents
     (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
-    (chosenComp_contDiffOn (I := I) (M := M) g r s i α)
+    ((fun P => (Classical.choose_spec
+      (exists_smooth_eigenvectorChartComponent_representative
+        (I := I) (M := M) g r s i α P)).1))
     (chosenComp_hsupp (I := I) (M := M) g r s i α) P hy
 
 noncomputable def eigenvectorSmooth : SmoothCcTensor g r s :=
@@ -167,7 +140,9 @@ private lemma eigenvectorSmoothChart_toSection_eq_zero_off_source
   tensorBundleSectionOfChartComponents_toSection_eq_zero_off_source
     (I := I) (M := M) g r s α
     (chosenComp (I := I) (M := M) g r s i α)
-    (chosenComp_contDiffOn (I := I) (M := M) g r s i α)
+    ((fun P => (Classical.choose_spec
+      (exists_smooth_eigenvectorChartComponent_representative
+        (I := I) (M := M) g r s i α P)).1))
     (chosenComp_hsupp (I := I) (M := M) g r s i α) hx
 
 omit [CompleteSpace E] in

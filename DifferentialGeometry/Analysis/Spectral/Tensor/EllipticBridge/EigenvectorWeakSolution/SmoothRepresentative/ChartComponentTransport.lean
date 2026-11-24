@@ -204,7 +204,9 @@ private lemma chosenComp_comp_chartTransition_ae_eq
       (fun y => eigenvectorChartComponentFun (I := I) (M := M)
         g r s i γ Q
         (chartTransitionEuclid (I := I) (M := M) β γ y)) := by
-  have h_target := chosenComp_ae_eq (I := I) (M := M) g r s i γ Q
+  have h_target := (Classical.choose_spec
+    (exists_smooth_eigenvectorChartComponent_representative
+      (I := I) (M := M) g r s i γ Q)).2.2.2
   have h_overlap :
       chosenComp (I := I) (M := M) g r s i γ Q
         =ᵐ[(volume : Measure EuclN).restrict
