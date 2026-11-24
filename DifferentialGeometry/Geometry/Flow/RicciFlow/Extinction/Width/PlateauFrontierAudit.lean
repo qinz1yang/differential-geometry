@@ -30,12 +30,6 @@ def PlateauSmoothLoopDiskDensity (g : SmoothRiemannianMetric I Q) : Prop :=
     PlateauDiskDensity (I := I) (Q := Q) g γ
 
 omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
-theorem plateauSmoothLoopDiskDensity_of_subsingleton [Subsingleton Q] [Nonempty Q]
-    (g : SmoothRiemannianMetric I Q) :
-    PlateauSmoothLoopDiskDensity (I := I) (Q := Q) g :=
-  fun γ _ => plateauDiskDensity_of_subsingleton (I := I) (Q := Q) g γ
-
-omit [FiniteDimensional ℝ E] hT2 hCompact hBoundary hSigma in
 theorem smooth_exact_disk_density_of_plateauSmoothLoopDiskDensity
     (g : SmoothRiemannianMetric I Q)
     (hd : PlateauSmoothLoopDiskDensity (I := I) (Q := Q) g)
