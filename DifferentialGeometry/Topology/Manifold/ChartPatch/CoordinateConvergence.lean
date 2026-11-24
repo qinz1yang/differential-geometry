@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.ChartTransition
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SupportedProduct
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
 public import DifferentialGeometry.Topology.Manifold.ChartPatch.ProtectedGerms
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.CompactLocalization
 

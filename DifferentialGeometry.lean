@@ -569,8 +569,6 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Algebra
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.AlmostIsometry
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.BilinearForm
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.ChartTransition
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.CompactLocalization
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Configuration
@@ -582,7 +580,6 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantS
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.EventualCongruence
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteComposition
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteInjectivity
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteInverse
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLimitIdentities
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLocality
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteOrder
@@ -601,7 +598,6 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingInputs
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.QuadraticEvaluation
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SmoothInverseOn
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.SupportedProduct
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.TransverseIntersection
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.TwoParameter
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets

@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.Compactness.EventuallyBounded
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.LocalUniformBounds
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.BallChartMetric
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.BilinearForm
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Bilinear
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.RingTheory.RegularLocalRing.Defs
