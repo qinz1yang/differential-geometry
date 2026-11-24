@@ -336,7 +336,7 @@ private lemma norm_sq_spectralProjection_compLpL
   have hcoeff : ∀ᵐ r ∂(timeMeasure t), ∀ i ∈ s,
       hilbertBasisTimeCoeff e u i r = inner ℝ (e i) (u r) :=
     (Finset.eventually_all (I := s)).2 fun i hi =>
-      hilbertBasisTimeCoeff_coeFn e u i
+      (innerSL ℝ (e i)).coeFn_compLpL u
   have hpoint : ∀ᵐ r ∂(timeMeasure t),
       ‖((spectralProjection e s).compLpL 2
         (timeMeasure t) u) r‖ ^ 2 =
