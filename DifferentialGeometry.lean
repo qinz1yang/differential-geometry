@@ -3338,7 +3338,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.Bombieri
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.ForwardIteration
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.Harnack
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.LocalBoundedness
-public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.SmallExponentLocalBoundedness
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.WeakHarnack
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Crossover
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Logarithmic.Energy
