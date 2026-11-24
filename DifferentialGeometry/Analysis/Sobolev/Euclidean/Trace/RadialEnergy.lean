@@ -131,7 +131,7 @@ private theorem integral_radial_displacement_sq_le_interior
       (2 * Real.pi) * ∫ p, W p ∂μ.prod ν := by
     rw [Measure.prod_restrict, ← Measure.volume_eq_prod]
     exact hpolar
-  have hQW : (∫ p, Q p ∂μ.prod ν) ≤ 2 * ∫ p, W p ∂μ.prod ν := by
+  have : (∫ p, Q p ∂μ.prod ν) ≤ 2 * ∫ p, W p ∂μ.prod ν := by
     rw [← integral_const_mul]
     apply integral_mono_ae hQi (hWi.const_mul 2)
     have hrad : ∀ᵐ p ∂μ.prod ν, p.1 ∈ Icc a b :=
@@ -139,7 +139,7 @@ private theorem integral_radial_displacement_sq_le_interior
     filter_upwards [hrad] with p hp
     dsimp only [W]
     nlinarith [sq_nonneg ‖fderiv ℝ f (c p)‖, hp.1]
-  have hW0 : 0 ≤ ∫ p, W p ∂μ.prod ν := by
+  have : 0 ≤ ∫ p, W p ∂μ.prod ν := by
     have hrad : ∀ᵐ p ∂μ.prod ν, p.1 ∈ Icc a b :=
       Measure.quasiMeasurePreserving_fst.ae (ae_restrict_mem measurableSet_Icc)
     apply integral_nonneg_of_ae
@@ -281,7 +281,7 @@ theorem exists_inner_circle_energy_le_collar_energy
         ‖deriv (fun t => f (circleMap 0 a (2 * Real.pi * t - Real.pi))) t‖ ^ 2) ≤
         4 * Real.pi * ∫ z in {z : ℂ | ‖z‖ ∈ Icc (1 - h) 1}, ‖fderiv ℝ f z‖ ^ 2 := by
   let R := 1 - h / 4
-  have hR0 : 0 < R := by dsimp only [R]; linarith
+  have : 0 < R := by dsimp only [R]; linarith
   have hR1 : R < 1 := by dsimp only [R]; linarith
   have hRbound : 1 - h / 2 < R := by dsimp only [R]; linarith
   have hlo : 0 < 1 - h := by linarith
@@ -455,7 +455,7 @@ theorem exists_inner_radii_tendsto_scaled_boundary_rates
         (Eventually.of_forall fun z => sq_nonneg _) (Eventually.of_forall fun z hz => ⟨
           (ha n).1.trans hz.1, hz.2⟩)
     have hmul := mul_le_mul_of_nonneg_left hbound (inv_nonneg.mpr (hw0 n).le)
-    have hwne : width n ≠ 0 := (hw0 n).ne'
+    have : width n ≠ 0 := (hw0 n).ne'
     change (width n)⁻¹ * _ ≤ _
     calc
       _ ≤ (width n)⁻¹ * (2 * width n * ∫ z in {z : ℂ | ‖z‖ ∈ Icc (a n) 1}, e z) := hmul

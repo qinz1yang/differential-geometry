@@ -5,7 +5,7 @@ public import DifferentialGeometry.External.DeGiorgi.SobolevSpace.WeakDerivative
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set
 

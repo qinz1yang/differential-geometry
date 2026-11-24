@@ -71,7 +71,7 @@ private theorem exists_pos_boundary_oscillation_lt_of_energy_bound_at
   have hρ0 : 0 < ρ := hr.1.trans hρ.1
   have hρ1 : ρ < 1 := hρ.2.trans (by norm_num)
   let a := Real.arccos (ρ / 2)
-  have ha0 : 0 ≤ a := Real.arccos_nonneg _
+  have : 0 ≤ a := Real.arccos_nonneg _
   have hapi : a ≤ Real.pi := Real.arccos_le_pi _
   have hcl := hosc (-a) ⟨by linarith, by linarith [Real.pi_pos]⟩
     a ⟨by linarith [Real.pi_pos], hapi⟩ (by linarith)

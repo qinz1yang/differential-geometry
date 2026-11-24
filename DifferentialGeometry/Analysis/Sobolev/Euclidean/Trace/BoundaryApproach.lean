@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.MetricSpace.BoundaryExtension
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter MeasureTheory
 open scoped Topology NNReal

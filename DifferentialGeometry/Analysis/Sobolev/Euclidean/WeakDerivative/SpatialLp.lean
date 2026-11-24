@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LocallyLipschitz.W
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.EuclideanDisk
 
 section
 
-noncomputable section
+section
 
 open Filter MeasureTheory
 open scoped Topology NNReal

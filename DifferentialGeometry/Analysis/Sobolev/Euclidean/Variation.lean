@@ -102,7 +102,6 @@ end
 noncomputable section
 
 open Set Filter MeasureTheory
-open DifferentialGeometry.Analysis.Sobolev
 open scoped Topology ContDiff ENNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean

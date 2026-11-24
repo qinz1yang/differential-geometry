@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Mul
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set
 open scoped ENNReal ContDiff

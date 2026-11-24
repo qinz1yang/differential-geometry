@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.Glo
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set Filter Topology
 open scoped ENNReal NNReal ContDiff

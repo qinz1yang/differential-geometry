@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.IteratedSobolevSpa
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set Filter
 
@@ -28,13 +28,13 @@ theorem HasWeakPartialDeriv.comm
     hphi.fderiv_right (by simp)
   have hphii : ContDiff ℝ (⊤ : ℕ∞) phii := hdphi.clm_apply contDiff_const
   have hphij : ContDiff ℝ (⊤ : ℕ∞) phij := hdphi.clm_apply contDiff_const
-  have h1 := hui phij hphij
+  have := hui phij hphij
     (hphi_cpt.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1))
     ((tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single j 1)).trans hphi_sub)
-  have h2 := huj phii hphii
+  have := huj phii hphii
     (hphi_cpt.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single i 1))
     ((tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single i 1)).trans hphi_sub)
-  have h3 := huij phi hphi hphi_cpt hphi_sub
+  have := huij phi hphi hphi_cpt hphi_sub
   have hcomm : ∀ x : E,
       (fderiv ℝ phij x) (EuclideanSpace.single i 1) =
         (fderiv ℝ phii x) (EuclideanSpace.single j 1) := by
@@ -54,7 +54,7 @@ theorem HasWeakPartialDeriv.comm
     exact hphi.contDiffAt.isSymmSndFDerivAt (by
       rw [minSmoothness_of_isRCLikeNormedField]
       decide) (EuclideanSpace.single i 1) (EuclideanSpace.single j 1)
-  have hint : (∫ x in Omega, u x * (fderiv ℝ phij x) (EuclideanSpace.single i 1)) =
+  have : (∫ x in Omega, u x * (fderiv ℝ phij x) (EuclideanSpace.single i 1)) =
       ∫ x in Omega, u x * (fderiv ℝ phii x) (EuclideanSpace.single j 1) := by
     apply integral_congr_ae
     filter_upwards with x

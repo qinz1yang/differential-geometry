@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Bas
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Set Filter
 open scoped ENNReal NNReal Topology

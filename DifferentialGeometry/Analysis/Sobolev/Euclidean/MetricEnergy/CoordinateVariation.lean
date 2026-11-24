@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.MetricEnergy.First
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter MeasureTheory
 open scoped Topology ContDiff ENNReal

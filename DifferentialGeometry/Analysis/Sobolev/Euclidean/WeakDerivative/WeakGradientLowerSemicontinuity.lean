@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.MetricTarget.WeakCompactness
 section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Filter Set MeasureTheory Metric
 open scoped Topology ENNReal NNReal
