@@ -284,24 +284,6 @@ theorem continuousOn_connectionVariationSpeed_pairing
   exact continuousOn_finsetSum _ fun j _ => (hinvcont i j).mul (hkoscont j)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
-theorem intervalIntegrable_sqrt_nablaRmNormSq
-    {alpha omega : Real} {halphaomega : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (RealTimeInterval.closedOpen alpha omega halphaomega)}
-    (hS : IsSolutionOn (I := I) S) {T : Real}
-    (hreg : Set.Icc (0 : Real) T ⊆
-      (RealTimeInterval.closedOpen alpha omega halphaomega).regular) :
-    ∀ t ∈ Set.Ioc (0 : Real) T, ∀ y : M,
-      IntervalIntegrable
-        (fun s : Real => Real.sqrt (nablaKRm04NormSqIntrinsic (I := I) S 1 s y))
-        MeasureTheory.volume 0 t := by
-  intro t ht y
-  refine ContinuousOn.intervalIntegrable ?_
-  rw [Set.uIcc_of_le ht.1.le]
-  exact (continuousOn_nablaKRm04NormSqIntrinsic_of_subset_regular (I := I) hS 1
-    (fun s hs => hreg ⟨hs.1, hs.2.trans ht.2⟩) y).sqrt
-
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialConnectionDifferenceBound_of_solution_regular_window
     {alpha omega : Real} {halphaomega : alpha < omega}
     (S : SolutionOn (I := I) (M := M)
@@ -325,7 +307,11 @@ theorem initialConnectionDifferenceBound_of_solution_regular_window
     (nablaRicciNormBoundOn_nablaRicci (I := I) S T)
     (connectionDifferenceTimeIntegralOn_connectionVariationSpeed (I := I) S hS hreg
       (continuousOn_connectionVariationSpeed_pairing (I := I) S hS hreg))
-    (intervalIntegrable_sqrt_nablaRmNormSq (I := I) hS hreg)
+    (fun t ht y => by
+      refine ContinuousOn.intervalIntegrable ?_
+      rw [Set.uIcc_of_le ht.1.le]
+      exact (continuousOn_nablaKRm04NormSqIntrinsic_of_subset_regular (I := I) hS 1
+        (fun s hs => hreg ⟨hs.1, hs.2.trans ht.2⟩) y).sqrt)
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 theorem initialDistanceFlowLaplacianBound_of_solution_regular_window
