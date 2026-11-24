@@ -81,21 +81,7 @@ noncomputable def H1ComplPartialCLM
     (chartPushedPartialCLM (I := I) (M := M) g α j hLip)
     (smoothToH1Compl (I := I) (M := M) g)
 
-omit [NeZero (Module.finrank ℝ E)] in
-lemma H1ComplPartialCLM_smoothToH1Compl
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (j : Fin (Module.finrank ℝ E))
-    (hLip : ChartPushedPartialLipschitz (I := I) (M := M) g α j)
-    (v : SmoothScalar g) :
-    H1ComplPartialCLM (I := I) (M := M) g α j hLip
-        (smoothToH1Compl (I := I) (M := M) g v) =
-      chartPushedPartialCLM (I := I) (M := M) g α j hLip v := by
-  unfold H1ComplPartialCLM
-  exact ContinuousLinearMap.extend_eq
-    (chartPushedPartialCLM (I := I) (M := M) g α j hLip)
-    (e := smoothToH1Compl (I := I) (M := M) g)
-    (Sobolev.H1.denseRange_smoothToH1Compl (I := I) (M := M) g)
-    (Sobolev.H1.isUniformInducing_smoothToH1Compl (I := I) (M := M) g) v
+
 
 noncomputable def chartPushedWeakPartialLp
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -117,7 +103,15 @@ theorem chartPushedWeakPartialLp_smoothToH1Compl
       chartPushedPartialLp (I := I) (M := M) g α j v
         (chartPushedPartial_memLp (I := I) (M := M) g α j v) := by
   unfold chartPushedWeakPartialLp
-  rw [H1ComplPartialCLM_smoothToH1Compl]
+  rw [show H1ComplPartialCLM (I := I) (M := M) g α j hLip
+      (smoothToH1Compl (I := I) (M := M) g v) =
+      chartPushedPartialCLM (I := I) (M := M) g α j hLip v from by
+    unfold H1ComplPartialCLM
+    exact ContinuousLinearMap.extend_eq
+      (chartPushedPartialCLM (I := I) (M := M) g α j hLip)
+      (e := smoothToH1Compl (I := I) (M := M) g)
+      (Sobolev.H1.denseRange_smoothToH1Compl (I := I) (M := M) g)
+      (Sobolev.H1.isUniformInducing_smoothToH1Compl (I := I) (M := M) g) v]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
