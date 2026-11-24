@@ -119,12 +119,6 @@ theorem lCutDom_closed
       (mem_lCutDomain S T x tau Z)]
   exact hslice.inter hinj
 
-theorem lCutDom_meas
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (T : Real) (x : M) (tau : Real) (htau : 0 < tau) :
-    MeasurableSet (lCutDomain S T x tau) :=
-  (lCutDom_closed S hS T x tau htau).measurableSet
-
 theorem lCut_split
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (x : M) (tau : Real) :
