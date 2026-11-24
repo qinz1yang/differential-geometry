@@ -12,15 +12,6 @@ namespace DifferentialGeometry.Topology.Manifold
 
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
 
-theorem boundaryFrameSign_iff_transverseCoefficient_neg (c : ℝ) :
-    (∀ s : ℝ, 0 < c * s ↔ s < 0) ↔ c < 0 := by
-  constructor
-  · intro h
-    have hneg : 0 < c * (-1) := (h (-1)).mpr (by norm_num)
-    linarith
-  · intro hc s
-    constructor <;> intro hs <;> nlinarith
-
 theorem det_normalFirst_transverse (t a b c d : ℝ) :
     Matrix.det (Matrix.of ![![t, 0, 0], ![0, a, c], ![0, b, d]]) =
       t * (a * d - b * c) := by
@@ -37,16 +28,23 @@ theorem boundaryFrameSign_matrix (t : ℝ) :
     (∀ a b c d : ℝ,
       0 < Matrix.det (Matrix.of ![![t, 0, 0], ![0, a, c], ![0, b, d]]) ↔
         Matrix.det (Matrix.of ![![1, 0, 0], ![0, a, c], ![0, b, d]]) < 0) ↔ t < 0 := by
+  have hsign : (∀ s : ℝ, 0 < t * s ↔ s < 0) ↔ t < 0 := by
+    constructor
+    · intro h
+      have hneg : 0 < t * (-1) := (h (-1)).mpr (by norm_num)
+      linarith
+    · intro ht s
+      constructor <;> intro hs <;> nlinarith
   constructor
   · intro h
-    refine (boundaryFrameSign_iff_transverseCoefficient_neg t).mp ?_
+    refine hsign.mp ?_
     intro s
     have hs := h s 0 0 1
     simpa only [det_normalFirst_transverse, det_normalFirst_reference, mul_one, mul_zero,
       sub_zero, one_mul] using hs
   · intro ht a b c d
     rw [det_normalFirst_transverse, det_normalFirst_reference]
-    exact (boundaryFrameSign_iff_transverseCoefficient_neg t).mpr ht (a * d - b * c)
+    exact hsign.mpr ht (a * d - b * c)
 
 theorem boundaryFrameSign_matrix_negative :
     ∀ a b c d : ℝ,
