@@ -65,12 +65,6 @@ structure ParabolicCutoff
     ∀ t, t ∈ Set.Icc 0 T → 0 < t → ∀ x, 0 < chi t x →
       Nonempty (ParabolicCutoffLowerSupportAt (I := I) G T ε chi t x)
 
-theorem ParabolicCutoff.isCompact_slab
-    {G : MetricConnectionFamily (I := I) (M := M) Real} {T ε : Real}
-    (cut : ParabolicCutoff (I := I) G T ε) :
-    IsCompact (Set.Icc 0 T ×ˢ cut.support) :=
-  isCompact_Icc.prod cut.support_compact
-
 theorem ParabolicCutoff.mem_support_of_pos
     {G : MetricConnectionFamily (I := I) (M := M) Real} {T ε t : Real}
     (cut : ParabolicCutoff (I := I) G T ε)
@@ -146,12 +140,6 @@ structure ParabolicBarrierCutoffSequence
           (I := I) G T (err n) (chi n) t x
 
 namespace ParabolicCutoffSequence
-
-theorem support_slab
-    {G : MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
-    (cut : ParabolicCutoffSequence (I := I) G T) (n : Nat) :
-    IsCompact (Set.Icc 0 T ×ˢ cut.support n) :=
-  isCompact_Icc.prod (cut.support_compact n)
 
 theorem space_diff
     {G : MetricConnectionFamily (I := I) (M := M) Real} {T : Real}
