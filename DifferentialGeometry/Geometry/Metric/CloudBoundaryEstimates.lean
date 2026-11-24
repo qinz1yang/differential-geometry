@@ -21,14 +21,6 @@ theorem radius_gt_two {R ρ rb : ℝ} (hrb : 0 ≤ rb) (hρ : 20 * rb < ρ)
     (hR : 108 / 625 * ρ ≤ R) : 2160 / 625 * rb < 108 / 625 * ρ ∧ 2 * rb < R :=
   ⟨by linarith, by linarith⟩
 
-theorem dist_lt_of_window {X : Type*} [PseudoMetricSpace X] {x y : X} {Ry Rx : ℝ}
-    (h : (closedBall y Ry ∩ ball x Rx).Nonempty) : dist y x < Ry + Rx := by
-  obtain ⟨w, hwy, hwx⟩ := h
-  rw [mem_closedBall] at hwy
-  rw [mem_ball] at hwx
-  calc dist y x ≤ dist y w + dist w x := dist_triangle y w x
-    _ < Ry + Rx := by rw [dist_comm y w]; linarith
-
 theorem contributor_dist_lt {d b ry rx sρ : ℝ} (hd : d < 80 * b * ry + 8 * b * rx)
     (hb : 0 ≤ b) (hrx : 0 ≤ rx) (hy : ry ≤ 5 / 3 * rx) (hx : rx ≤ 5 / 3 * sρ) :
     d < 250 * b * sρ := by
@@ -53,7 +45,8 @@ theorem contributor_near {X : Type*} [PseudoMetricSpace X] {x y : X} {ε ry rx s
     (hρ : 0 ≤ ρ) :
     dist y x < 250 * ε⁻¹ * (sj * ρ) ∧ 250 * ε⁻¹ * (sj * ρ) ≤ ρ / 40 ∧
       ∀ rb : ℝ, ρ < 40 * rb → dist y x < rb := by
-  have hd := contributor_dist_lt (dist_lt_of_window h) (inv_nonneg.mpr hε.le) hrx hy hx
+  have hd := contributor_dist_lt (Metric.dist_lt_add_of_nonempty_closedBall_inter_ball h)
+    (inv_nonneg.mpr hε.le) hrx hy hx
   have hb := buffer_le hε hsj hρ
   exact ⟨hd, hb, fun rb hrb => by linarith⟩
 
