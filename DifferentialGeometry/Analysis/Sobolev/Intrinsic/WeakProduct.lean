@@ -40,14 +40,6 @@ theorem HasWeakRiemannianGradLp.congr_fun_ae
   filter_upwards [huv] with x hx
   rw [hx]
 
-omit [T2Space M] in
-private lemma integrable_mul_continuous {μ : Measure M} {u f : M → ℝ}
-    (hu : Integrable u μ) (hf : Continuous f) :
-    Integrable (fun x => u x * f x) μ := by
-  obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn hf.continuousOn
-  exact hu.mul_bdd hf.aestronglyMeasurable
-    (Eventually.of_forall fun x => hC x (mem_univ x))
-
 theorem HasWeakRiemannianGradLp.pairing_integrable
     {g : SmoothRiemannianMetric I M} {u : M → ℝ} {G : M → E}
     (hG : HasWeakRiemannianGradLp g u G)
@@ -59,7 +51,12 @@ theorem HasWeakRiemannianGradLp.pairing_integrable
   have hX : Continuous (fun x => Real.sqrt (g.inner x (X x) (X x))) :=
     Real.continuous_sqrt.comp
       (TangentBundle.continuous_g_inner_of_smooth_sections g X X)
-  refine (integrable_mul_continuous hGn hX).mono' (hG.pairing_aestronglyMeasurable X) ?_
+  have hmul : Integrable (fun x => Real.sqrt (g.inner x (G x) (G x)) *
+      Real.sqrt (g.inner x (X x) (X x))) (riemannianVolumeMeasure I M g) := by
+    obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn hX.continuousOn
+    exact hGn.mul_bdd hX.aestronglyMeasurable
+      (Eventually.of_forall fun x => hC x (mem_univ x))
+  refine hmul.mono' (hG.pairing_aestronglyMeasurable X) ?_
   filter_upwards with x
   rw [Real.norm_eq_abs]
   exact _root_.DifferentialGeometry.SmoothRiemannianMetric.abs_metric_inner_le_sqrt_metric_quadratic g x (G x) (X x)
@@ -115,16 +112,24 @@ theorem HasWeakRiemannianGradLp.smooth_mul [I.Boundaryless]
     have hweak := hG.pairing_eq Y hY
     have hleft : Integrable (fun x => φ x * g.inner x (G x) (X x))
         (riemannianVolumeMeasure I M g) := by
+      obtain ⟨C, hC⟩ :=
+        isCompact_univ.exists_bound_of_continuousOn hφ.continuous.continuousOn
       simpa only [mul_comm] using
-        integrable_mul_continuous (hG.pairing_integrable hGn X) hφ.continuous
+        (hG.pairing_integrable hGn X).mul_bdd hφ.continuous.aestronglyMeasurable
+          (Eventually.of_forall fun x => hC x (mem_univ x))
     have hright : Integrable (fun x => u x * g.inner x (Z x) (X x))
-        (riemannianVolumeMeasure I M g) :=
-      integrable_mul_continuous hu (hZ X)
+        (riemannianVolumeMeasure I M g) := by
+      obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn (hZ X).continuousOn
+      exact hu.mul_bdd (hZ X).aestronglyMeasurable
+        (Eventually.of_forall fun x => hC x (mem_univ x))
     have hdiv : Integrable (fun x => φ x * u x * divergenceG g X x)
         (riemannianVolumeMeasure I M g) := by
+      have hf : Continuous (fun x => φ x * divergenceG g X x) :=
+        hφ.continuous.mul (divergence_g_contMDiff g X).continuous
+      obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn hf.continuousOn
       simpa only [Pi.mul_apply, mul_left_comm, mul_assoc] using
-        integrable_mul_continuous hu
-          (hφ.continuous.mul (divergence_g_contMDiff g X).continuous)
+        hu.mul_bdd hf.aestronglyMeasurable
+          (Eventually.of_forall fun x => hC x (mem_univ x))
     have hact (x : M) : tangentSectionAction X φ x = g.inner x (Z x) (X x) := by
       rw [g.symm x (Z x) (X x)]
       exact tangentSectionAction_eq_inner_grad_g g ⟨φ, hφ⟩ X x
