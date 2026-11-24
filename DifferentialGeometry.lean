@@ -3359,7 +3359,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Cu
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.DriftComparison
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.HeatPotential.Weak
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Hopf.CompactAnnulus
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Hopf.HeatPotential
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Hopf.HeatPotentialBoundary
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Hopf.ManifoldBoundary
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.IntervalReaction
