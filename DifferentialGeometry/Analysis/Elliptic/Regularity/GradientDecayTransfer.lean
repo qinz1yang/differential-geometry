@@ -51,21 +51,6 @@ theorem smoothGradField_comp_spdSqrt
       simp only [conj_trivial, one_mul]
 
 omit [NeZero d] in
-theorem measurePreserving_spdSqrt_of_det_one
-    (K : Matrix (Fin d) (Fin d) ℝ) (hK : K.PosDef) (hdet : K.det = 1) :
-    MeasurePreserving (spdSqrtEquiv K hK) volume volume := by
-  let L := spdSqrtEquiv K hK
-  have hd : LinearMap.det (L : E →ₗ[ℝ] E) = 1 := by
-    simpa only [L, hdet, Real.sqrt_one] using! spdSqrt_det K hK
-  change MeasurePreserving L volume volume
-  refine ⟨L.continuous.measurable, ?_⟩
-  have hm := Measure.map_linearMap_addHaar_eq_smul_addHaar
-    (volume : Measure E) (show LinearMap.det (L : E →ₗ[ℝ] E) ≠ 0 by
-      rw [hd]
-      exact one_ne_zero)
-  simpa only [hd, abs_one, inv_one, _root_.ENNReal.ofReal_one, one_smul] using! hm
-
-omit [NeZero d] in
 theorem transformed_gradient_sub_memLp
     (K : Matrix (Fin d) (Fin d) ℝ) (hK : K.PosDef) (hdet : K.det = 1)
     {c : E} {R : ℝ} {v : E → ℝ}
@@ -75,7 +60,16 @@ theorem transformed_gradient_sub_memLp
   let L := spdSqrtEquiv K hK
   let : IsFiniteMeasure (volume.restrict (Metric.ball c R)) :=
     isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
-  have hmp := (measurePreserving_spdSqrt_of_det_one K hK hdet).restrict_preimage_emb
+  have hmp0 : MeasurePreserving L volume volume := by
+    have hd : LinearMap.det (L : E →ₗ[ℝ] E) = 1 := by
+      simpa only [L, hdet, Real.sqrt_one] using! spdSqrt_det K hK
+    refine ⟨L.continuous.measurable, ?_⟩
+    have hm := Measure.map_linearMap_addHaar_eq_smul_addHaar
+      (volume : Measure E) (show LinearMap.det (L : E →ₗ[ℝ] E) ≠ 0 by
+        rw [hd]
+        exact one_ne_zero)
+    simpa only [hd, abs_one, inv_one, _root_.ENNReal.ofReal_one, one_smul] using! hm
+  have hmp := hmp0.restrict_preimage_emb
     L.toHomeomorph.measurableEmbedding (Metric.ball c R)
   have hh := ((hgradLp.sub (memLp_const q)).comp_measurePreserving hmp).continuousLinearMap_comp
     (L : E →L[ℝ] E)
@@ -171,10 +165,18 @@ theorem transfer_gradient_integral_bound
     exact Metric.mem_ball.mpr (by rw [dist_eq_norm]; exact hn.trans_lt (mul_lt_mul_of_pos_left hy' hN0))
   have hsmall : Metric.ball b (N * r) ⊆ L ⁻¹' Metric.ball c R :=
     (Metric.ball_subset_closedBall.trans (_root_.Metric.closedBall_subset_closedBall (by linarith))).trans hclosed
-  have hmp := measurePreserving_spdSqrt_of_det_one K hK hdet
+  have hmp0 : MeasurePreserving L volume volume := by
+    have hd : LinearMap.det (L : E →ₗ[ℝ] E) = 1 := by
+      simpa only [L, hdet, Real.sqrt_one] using! spdSqrt_det K hK
+    refine ⟨L.continuous.measurable, ?_⟩
+    have hm := Measure.map_linearMap_addHaar_eq_smul_addHaar
+      (volume : Measure E) (show LinearMap.det (L : E →ₗ[ℝ] E) ≠ 0 by
+        rw [hd]
+        exact one_ne_zero)
+    simpa only [hd, abs_one, inv_one, _root_.ENNReal.ofReal_one, one_smul] using! hm
   have hemb : MeasurableEmbedding L := L.toHomeomorph.measurableEmbedding
-  have hmpR := hmp.restrict_preimage_emb hemb (Metric.ball c R)
-  have hmpr := hmp.restrict_preimage_emb hemb (Metric.ball c r)
+  have hmpR := hmp0.restrict_preimage_emb hemb (Metric.ball c R)
+  have hmpr := hmp0.restrict_preimage_emb hemb (Metric.ball c r)
   let : IsFiniteMeasure (volume.restrict (Metric.ball c R)) :=
     isFiniteMeasure_restrict.mpr measure_ball_lt_top.ne
   have hpull (q : E) : MemLp (fun y => smoothGradField v (L y) - q) 2
