@@ -3324,8 +3324,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.PolynomialCost
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Power
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.ReverseHolder
 public import DifferentialGeometry.Analysis.Parabolic.Moser.Core.Sobolev
-public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.BombieriGiusti
-public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Crossover
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.ForwardIteration
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Harnack
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.LocalBoundedness
@@ -3334,7 +3332,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Oscil
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Reciprocal
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.ReverseHolder
-public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.SmallExponentLocalBoundedness
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Sobolev
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.WeakHarnack
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Crossover
