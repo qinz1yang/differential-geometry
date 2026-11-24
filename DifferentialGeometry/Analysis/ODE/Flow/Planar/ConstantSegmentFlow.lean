@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 
 @[expose] public section
 
-noncomputable section
+section
 open Set
 open scoped ContDiff
 

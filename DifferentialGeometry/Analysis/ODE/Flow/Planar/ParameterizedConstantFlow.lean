@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Planar.SmoothGlobalFlow
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Filter Topology Metric
 open scoped ContDiff Manifold
 

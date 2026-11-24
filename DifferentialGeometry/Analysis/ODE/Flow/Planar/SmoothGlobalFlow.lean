@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.Complete
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Filter Topology
 open scoped ContDiff Manifold
 

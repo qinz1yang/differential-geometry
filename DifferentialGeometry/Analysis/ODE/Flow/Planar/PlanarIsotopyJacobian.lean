@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.ComplexDeterminant
 
 @[expose] public section
 
-noncomputable section
+section
 open Set
 open scoped ContDiff Manifold
 
