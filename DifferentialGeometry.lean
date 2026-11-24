@@ -4299,7 +4299,6 @@ public import DifferentialGeometry.Analysis.Spectral.BlockAlgebra
 public import DifferentialGeometry.Analysis.Spectral.BlockReaction
 public import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
 public import DifferentialGeometry.Analysis.Spectral.CompactSelfAdjoint.Eigenbasis
-public import DifferentialGeometry.Analysis.Spectral.CompactSelfAdjoint.Spectrum
 public import DifferentialGeometry.Analysis.Spectral.Dirichlet.PositiveFirstEigenfunction
 public import DifferentialGeometry.Analysis.Spectral.Eigenfunction.JointSmoothness
 public import DifferentialGeometry.Analysis.Spectral.Eigenfunction.SobolevMembership
