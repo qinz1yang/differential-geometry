@@ -17,7 +17,6 @@ public import DifferentialGeometry.Analysis.Asymptotics.EventuallyDominates
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialBounds
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialDecay
 public import DifferentialGeometry.Analysis.Asymptotics.ExponentialDistortion
-public import DifferentialGeometry.Analysis.Asymptotics.GaussianLaplace
 public import DifferentialGeometry.Analysis.Asymptotics.GeometricBands
 public import DifferentialGeometry.Analysis.Asymptotics.GeometricDecay
 public import DifferentialGeometry.Analysis.Asymptotics.Landau
