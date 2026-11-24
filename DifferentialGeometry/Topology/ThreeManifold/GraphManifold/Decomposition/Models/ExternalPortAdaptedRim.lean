@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimBundleRestrict
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AdaptedEdgeRim
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExternalPortIncidence
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
 
 @[expose] public section
 

@@ -3,7 +3,9 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SafeNeighbourhoods
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
 
 @[expose] public section
 
@@ -40,7 +42,6 @@ theorem sphere_corner_labels (e : (sphereRowsW sphereJunctions).edge.EdgeEnd) :
       (sphereRowsW sphereJunctions).junctions.rimBase e.1 ∈
         (sphereRowsW sphereJunctions).baseTrace f}.ncard = 2 :=
   Rows.ncard_labels_rimBase _ e
-
 
 theorem sphere_ncard_labels_le_two (c : (sphereRowsW sphereJunctions).circle.Base) :
     {f : (sphereRowsW sphereJunctions).CircleFace |

@@ -9916,7 +9916,6 @@ public import DifferentialGeometry.Geometry.Fibration.CircleRemainderHalfSaturat
 public import DifferentialGeometry.Geometry.Fibration.CircleRemainderSaturation
 public import DifferentialGeometry.Geometry.Fibration.CircleSaturationOnDomains
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimDerivativeBounds
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimFibreProperties
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimLocalTriviality
 public import DifferentialGeometry.Geometry.Fibration.CircleSlimRatioSets

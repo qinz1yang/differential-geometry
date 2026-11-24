@@ -5,7 +5,9 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompos
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersTube
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersJunction
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointJunctions
-public import DifferentialGeometry.Geometry.Fibration.CircleSlimEdgeMarkerBounds
+public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyWithZeroSublevelTypes
+public import DifferentialGeometry.Geometry.Fibration.StageChain
+public import DifferentialGeometry.Geometry.Fibration.StageChainWitness
 
 @[expose] public section
 
@@ -64,7 +66,6 @@ private theorem circTubeBaseW_disjoint {e e' : sphereEdgeBundle.EdgeEnd} (h : e 
 
 private def circWideMap (b e : Bool) (p : Circle × (ℝ × ℝ)) : sphereW.Carrier :=
   sphereCircleChart (sphereCircleEquiv.symm (circPlaneMap b (b ^^ e) p.2), p.1)
-
 
 private theorem circClosedSquare_subset {ρ ρ' : ℝ} (h : ρ < ρ') : (Icc (-ρ) ρ ×ˢ Icc (-ρ) ρ) ⊆ rimBox ρ' :=
   fun v hv => ⟨abs_lt.2 ⟨by linarith [hv.1.1], by linarith [hv.1.2]⟩,
