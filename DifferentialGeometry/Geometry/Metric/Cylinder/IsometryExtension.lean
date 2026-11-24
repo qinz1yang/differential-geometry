@@ -17,21 +17,6 @@ section
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
   [NormedAddCommGroup W] [NormedSpace Real W]
 
-private theorem prod_linear_snd_zero
-    (L : (V × Real) ≃L[Real] (W × Real))
-    (hsnd : ∀ u v, (L u).2 * (L v).2 = u.2 * v.2) (v : V) :
-    (L (v, 0)).2 = 0 := by
-  have h := hsnd (v, 0) (v, 0)
-  nlinarith
-
-private theorem prod_linear_symm_snd_zero
-    (L : (V × Real) ≃L[Real] (W × Real))
-    (hsnd : ∀ u v, (L u).2 * (L v).2 = u.2 * v.2) (w : W) :
-    (L.symm (w, 0)).2 = 0 := by
-  have h := hsnd (L.symm (w, 0)) (L.symm (w, 0))
-  rw [L.apply_symm_apply] at h
-  nlinarith
-
 private def prodLinearHorizontal
     (L : (V × Real) ≃L[Real] (W × Real))
     (hsnd : ∀ u v, (L u).2 * (L v).2 = u.2 * v.2) : V ≃L[Real] W where
@@ -39,14 +24,19 @@ private def prodLinearHorizontal
   invFun w := (L.symm (w, 0)).1
   left_inv v := by
     have h := L.symm_apply_apply (v, 0)
-    have hz := prod_linear_snd_zero L hsnd v
+    have hz : (L (v, 0)).2 = 0 := by
+      have h := hsnd (v, 0) (v, 0)
+      nlinarith
     have hpair : ((L (v, 0)).1, 0) = L (v, 0) := Prod.ext rfl hz.symm
     dsimp only
     rw [hpair]
     exact congrArg Prod.fst h
   right_inv w := by
     have h := L.apply_symm_apply (w, 0)
-    have hz := prod_linear_symm_snd_zero L hsnd w
+    have hz : (L.symm (w, 0)).2 = 0 := by
+      have h := hsnd (L.symm (w, 0)) (L.symm (w, 0))
+      rw [L.apply_symm_apply] at h
+      nlinarith
     have hpair : ((L.symm (w, 0)).1, 0) = L.symm (w, 0) := Prod.ext rfl hz.symm
     dsimp only
     rw [hpair]
@@ -104,7 +94,10 @@ private theorem prod_linear_isometry_splitting
     · change (L (v, 0)).1 + 0 = A v
       exact add_zero _
     · change (L (v, 0)).2 + ε * s = ε * s
-      rw [prod_linear_snd_zero L hsnd, zero_add]
+      have hz : (L (v, 0)).2 = 0 := by
+        have h := hsnd (v, 0) (v, 0)
+        nlinarith
+      rw [hz, zero_add]
   · intro v w
     have h := hmetric (v, 0) (w, 0)
     rw [hsnd] at h
