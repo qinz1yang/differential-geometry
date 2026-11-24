@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 
 @[expose] public section
 
-noncomputable section
-
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set MeasureTheory
@@ -24,8 +22,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.sigmaCompact PointedFlowData.t2
-private local instance endpointDensityMeasurable : MeasurableSpace F.M := borel F.M
-private local instance endpointDensityBorel : BorelSpace F.M := ⟨rfl⟩
 
 theorem poleRescaledFlowSeq_redDensityMeasure_eq_endpoint_withDensity
     (hcar : D.carrier = Iic 0) (hreg : D.regular = Iio 0)
@@ -46,5 +42,3 @@ theorem poleRescaledFlowSeq_redDensityMeasure_eq_endpoint_withDensity
   rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-end
