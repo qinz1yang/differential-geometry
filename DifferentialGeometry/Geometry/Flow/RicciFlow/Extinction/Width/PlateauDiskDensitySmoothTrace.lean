@@ -161,11 +161,6 @@ private theorem loopLift_chordLengthLoop :
   rw [chordCurve, chordLineCurve, AddCircle.toCircle_apply_mk t, Circle.coe_exp]
   norm_num
 
-private theorem not_differentiableAt_loopLift_chordLengthLoop :
-    ¬ DifferentiableAt ℝ (loopLift chordLengthLoop) 0 := by
-  rw [loopLift_chordLengthLoop]
-  exact not_differentiableAt_chordCurveNorm
-
 theorem not_contMDiff_loopLift_chordLengthLoop :
     ¬ ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (loopLift chordLengthLoop) := by
   intro h
@@ -173,7 +168,10 @@ theorem not_contMDiff_loopLift_chordLengthLoop :
     h.contMDiffAt (x := 0)
   have h2 : ContDiffAt ℝ ∞ (loopLift chordLengthLoop) 0 :=
     contMDiffAt_iff_contDiffAt.mp h1
-  exact not_differentiableAt_loopLift_chordLengthLoop (h2.differentiableAt (by simp))
+  exact (show ¬ DifferentiableAt ℝ (loopLift chordLengthLoop) 0 from by
+      rw [loopLift_chordLengthLoop]
+      exact not_differentiableAt_chordCurveNorm)
+    (h2.differentiableAt (by simp))
 
 theorem not_hasDiskSmoothExtensionDensity_chordLengthLoop :
     ¬ HasDiskSmoothExtensionDensity (I := 𝓘(ℝ, ℝ)) (Q := ℝ)
