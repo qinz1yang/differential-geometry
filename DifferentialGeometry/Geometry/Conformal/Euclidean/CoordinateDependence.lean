@@ -4,7 +4,7 @@ Authors: Hongzhou Lin
 -/
 module
 
-public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.CoordinateFactorization
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 public import DifferentialGeometry.Geometry.Conformal.Euclidean.DifferentialIdentities
 
 @[expose] public section

@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 public import DifferentialGeometry.Geometry.Bundle.PartialMfderiv.Basic
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.ChartConstantTangent
 

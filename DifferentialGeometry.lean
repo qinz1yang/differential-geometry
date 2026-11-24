@@ -649,15 +649,12 @@ public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.Quadrati
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.Sqrt
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntegralSqrt
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntervalIntegral
-public import DifferentialGeometry.Analysis.Calculus.PartialDerivative
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Algebra
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Commute
-public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.CoordinateFactorization
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Counterexamples
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Diagonal
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.IteratedDeriv
-public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Mixed
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Parameter
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
 public import DifferentialGeometry.Analysis.Calculus.Periodic.ChordSeparation

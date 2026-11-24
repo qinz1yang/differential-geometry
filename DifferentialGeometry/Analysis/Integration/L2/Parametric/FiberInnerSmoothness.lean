@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Analysis.InnerProductSpace.Completion
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.PreHilbert
-public import DifferentialGeometry.Analysis.Calculus.PartialDerivative
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 
 @[expose] public section
 

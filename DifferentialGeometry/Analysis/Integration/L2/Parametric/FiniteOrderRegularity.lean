@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.PartialDerivative
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import DifferentialGeometry.Analysis.Parabolic.MaximalRegularity.PerMode.Basic
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Semigroup.BoundedC0Semigroup
