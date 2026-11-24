@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Bundle Manifold
 open scoped Manifold Topology ContDiff

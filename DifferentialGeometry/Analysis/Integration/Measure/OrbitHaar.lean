@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.GroupAction.OrbitSection
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory MeasureTheory.Measure
 open scoped Topology NNReal

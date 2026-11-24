@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Manifold
 open scoped Manifold ContDiff

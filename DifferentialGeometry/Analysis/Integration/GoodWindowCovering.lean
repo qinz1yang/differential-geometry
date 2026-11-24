@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set MeasureTheory
 open scoped Topology

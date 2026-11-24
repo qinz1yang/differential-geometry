@@ -15,7 +15,7 @@ public import Mathlib.Tactic.Push
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter Function MeasureTheory MeasureTheory.Measure
 open scoped Pointwise Topology ENNReal

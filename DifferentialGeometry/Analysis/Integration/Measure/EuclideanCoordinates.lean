@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory
 

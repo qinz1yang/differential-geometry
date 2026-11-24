@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.TensorField.RankZero
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped Manifold ContDiff
 

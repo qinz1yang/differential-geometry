@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.LieGroup.ProjectiveOrthogonal.Lattic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Function MeasureTheory
 open DifferentialGeometry.ProjectiveOrthogonalGroup
