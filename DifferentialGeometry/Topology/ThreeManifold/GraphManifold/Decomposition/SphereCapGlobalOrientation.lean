@@ -411,15 +411,6 @@ theorem exists_sphereCapGlobalOrientation :
 def sphereCapQuotientOrientation : ManifoldOrientation (𝓡∂ 3) B.SphereCapQuotient 3 :=
   B.exists_sphereCapGlobalOrientation.choose
 
-theorem sphereCapQuotientOrientation_transport (a : B.SphereCapPatchIndex)
-    (p : B.SphereCapPatchSpace a)
-    (hp : p ∈ (B.sphereCapCanonicalPatchDiffeomorph a).source) :
-    Orientation.map (Fin 3)
-      (carrierSurgeryPatchTangentEquiv (B.sphereCapCanonicalPatchDiffeomorph a) hp)
-      ((B.sphereCapPatchOrientation a).orientation p) =
-        B.sphereCapQuotientOrientation.orientation (B.sphereCapCanonicalPatchDiffeomorph a p) :=
-  B.exists_sphereCapGlobalOrientation.choose_spec a p hp
-
 set_option backward.isDefEq.respectTransparency false in
 theorem sphereCapCore_positive (x : B.sphereCapCoreOpen) :
     ∃ h : Bijective (mfderiv C.model (𝓡∂ 3) B.sphereCapCore x.val),
@@ -444,7 +435,7 @@ theorem sphereCapCore_positive (x : B.sphereCapCoreOpen) :
     exact congrArg (fun L : EuclideanSpace ℝ (Fin 3) →L[ℝ]
       EuclideanSpace ℝ (Fin 3) => L v) he.symm
   rw [hL]
-  exact B.sphereCapQuotientOrientation_transport (.inl x) x hp
+  exact B.exists_sphereCapGlobalOrientation.choose_spec (.inl x) x hp
 
 def sphereCapReparameterizedCap (i : Fin B.sphereCount) :
     C(ClosedCell 3, B.SphereCapQuotient) :=
@@ -511,7 +502,7 @@ private theorem sphereCapBall_positive (i : Fin B.sphereCount) (y : sphereCapBal
     exact congrArg (fun L : EuclideanSpace ℝ (Fin 3) →L[ℝ]
       EuclideanSpace ℝ (Fin 3) => L v) he
   rw [hL]
-  have ho := B.sphereCapQuotientOrientation_transport (.inr (.inl i)) (ULift.up y) hp
+  have ho := B.exists_sphereCapGlobalOrientation.choose_spec (.inr (.inl i)) (ULift.up y) hp
   rw [B.sphereCapPatchOrientation_ball_apply] at ho
   exact ho
 
