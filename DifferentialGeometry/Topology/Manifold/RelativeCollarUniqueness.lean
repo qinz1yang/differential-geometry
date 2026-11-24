@@ -23,20 +23,6 @@ namespace DifferentialGeometry.Topology.Collar
 
 universe u
 
-private theorem exists_pos_forall_mem_of_mem_nhds_zero
-    {V : Set (EuclideanHalfSpace 1)} (hV : V ∈ 𝓝 (0 : EuclideanHalfSpace 1)) :
-    ∃ ε : ℝ, 0 < ε ∧ ∀ t : EuclideanHalfSpace 1, t.1 0 < ε → t ∈ V := by
-  obtain ⟨u, hu, huV⟩ := (mem_nhds_subtype {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0}
-    (0 : EuclideanHalfSpace 1) V).mp hV
-  obtain ⟨r, hr, hrsub⟩ := Metric.mem_nhds_iff.mp hu
-  refine ⟨r, hr, fun t ht => huV ?_⟩
-  refine hrsub ?_
-  rw [Metric.mem_ball]
-  have hmem : dist t.1 (0 : EuclideanSpace ℝ (Fin 1)) < r := by
-    rw [dist_eq_norm, sub_zero, MetricGeometry.norm_euclideanSpace_fin_one, abs_of_nonneg t.2]
-    exact ht
-  exact hmem
-
 theorem exists_pos_forall_mem_of_isCompact_zeroSection
     {S : Type*} [TopologicalSpace S] {K : Set S} (hK : IsCompact K)
     {W : Set (S × EuclideanHalfSpace 1)} (hW : IsOpen W)
@@ -49,8 +35,18 @@ theorem exists_pos_forall_mem_of_isCompact_zeroSection
     fun p => isOpen_prod_iff.mp hW p.1 0 (h0 p.1 p.2)
   choose U V hUopen hVopen hUp hV0 hUV using hbox
   have hε : ∀ p : K, ∃ ε : ℝ, 0 < ε ∧
-      ∀ t : EuclideanHalfSpace 1, t.1 0 < ε → t ∈ V p :=
-    fun p => exists_pos_forall_mem_of_mem_nhds_zero ((hVopen p).mem_nhds (hV0 p))
+      ∀ t : EuclideanHalfSpace 1, t.1 0 < ε → t ∈ V p := by
+    intro p
+    obtain ⟨u, hu, huV⟩ := (mem_nhds_subtype {x : EuclideanSpace ℝ (Fin 1) | 0 ≤ x 0}
+      (0 : EuclideanHalfSpace 1) (V p)).mp ((hVopen p).mem_nhds (hV0 p))
+    obtain ⟨r, hr, hrsub⟩ := Metric.mem_nhds_iff.mp hu
+    refine ⟨r, hr, fun t ht => huV ?_⟩
+    refine hrsub ?_
+    rw [Metric.mem_ball]
+    have hmem : dist t.1 (0 : EuclideanSpace ℝ (Fin 1)) < r := by
+      rw [dist_eq_norm, sub_zero, MetricGeometry.norm_euclideanSpace_fin_one, abs_of_nonneg t.2]
+      exact ht
+    exact hmem
   choose ε hεpos hεV using hε
   obtain ⟨T, hT⟩ := hK.elim_finite_subcover U (fun p => hUopen p)
     (fun x hx => Set.mem_iUnion.mpr ⟨⟨x, hx⟩, hUp ⟨x, hx⟩⟩)
