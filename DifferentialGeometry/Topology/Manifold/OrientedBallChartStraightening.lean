@@ -402,17 +402,6 @@ theorem ballEmbeddingIsotopy_of_orientedBallChartStraighteningAwayFromCompact
   exact ballEmbeddingAmbientIsotopic_of_orientedBallChartStraighteningAwayFromCompact
     h horient o e e' he he'
 
-private theorem exists_notMem_of_isCompact_threeSpace {K : Set ThreeSpace} (hK : IsCompact K) :
-    ∃ x₀ : ThreeSpace, x₀ ∉ K := by
-  obtain ⟨r, hr⟩ := (Metric.isBounded_iff_subset_closedBall (0 : ThreeSpace)).mp hK.isBounded
-  refine ⟨EuclideanSpace.single (0 : Fin 3) (|r| + 1), fun hmem => ?_⟩
-  have hle : ‖EuclideanSpace.single (0 : Fin 3) (|r| + 1)‖ ≤ r := by
-    have h1 := hr hmem
-    rwa [Metric.mem_closedBall, dist_zero_right] at h1
-  rw [PiLp.norm_single, Real.norm_eq_abs,
-    abs_of_pos (by positivity : (0 : ℝ) < |r| + 1)] at hle
-  linarith [le_abs_self r]
-
 private def negModelDiffeomorph : Diffeomorph ThreeModel ThreeModel ThreeSpace ThreeSpace ∞ where
   toEquiv := Equiv.neg ThreeSpace
   contMDiff_toFun := by
@@ -453,7 +442,15 @@ theorem not_ballChartStraighteningAwayFromCompact :
       isCompact_empty (by simp) (by simp)
   have hmatch : ∀ x ∈ Metric.closedBall (0 : ThreeSpace) 1, J 1 x = -x :=
     fun x hx => hmatch0 x hx
-  obtain ⟨x₀, hx₀⟩ := exists_notMem_of_isCompact_threeSpace hK
+  obtain ⟨x₀, hx₀⟩ : ∃ x₀ : ThreeSpace, x₀ ∉ K := by
+    obtain ⟨r, hr⟩ := (Metric.isBounded_iff_subset_closedBall (0 : ThreeSpace)).mp hK.isBounded
+    refine ⟨EuclideanSpace.single (0 : Fin 3) (|r| + 1), fun hmem => ?_⟩
+    have hle : ‖EuclideanSpace.single (0 : Fin 3) (|r| + 1)‖ ≤ r := by
+      have h1 := hr hmem
+      rwa [Metric.mem_closedBall, dist_zero_right] at h1
+    rw [PiLp.norm_single, Real.norm_eq_abs,
+      abs_of_pos (by positivity : (0 : ℝ) < |r| + 1)] at hle
+    linarith [le_abs_self r]
   let o : ManifoldOrientation ThreeModel ThreeSpace 3 :=
     Classical.choice
       (DifferentialGeometry.Topology.Manifold.exists_manifoldOrientation_of_simply_connected
