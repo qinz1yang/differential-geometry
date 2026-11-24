@@ -24572,7 +24572,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.TraceDeletionCompone
 public import DifferentialGeometry.Topology.PiecewiseLinear.TraceNormalization
 public import DifferentialGeometry.Topology.PiecewiseLinear.TraceRimFiniteness
 public import DifferentialGeometry.Topology.PiecewiseLinear.TraceTransport
-public import DifferentialGeometry.Topology.PiecewiseLinear.TransitionSubdivisionOnOverlap
 public import DifferentialGeometry.Topology.PiecewiseLinear.Transversality
 public import DifferentialGeometry.Topology.PiecewiseLinear.Transversality.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.TransverseHeight
