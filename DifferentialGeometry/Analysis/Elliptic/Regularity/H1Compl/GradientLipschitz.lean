@@ -332,14 +332,6 @@ theorem smoothChartExt_contDiff
   rwa [← hF_eq]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem smoothChartExt_hasCompactSupport
-    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
-    HasCompactSupport (smoothChartExt (I := I) (M := M) g α v) :=
-  HasCompactSupport.of_support_subset_isCompact
-    (image_toE_chart_support_isCompact (I := I) (M := M) g α v)
-    (smoothChartExt_support_subset_image (I := I) (M := M) g α v)
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma smoothChartExt_zero_apply
     (g : SmoothRiemannianMetric I M) (α : M) (y : EuclN) :
     smoothChartExt (I := I) (M := M) g α (0 : SmoothScalar g) y = 0 := by
@@ -446,7 +438,7 @@ theorem smoothChartExtPartial_hasCompactSupport
     (v : SmoothScalar g) :
     HasCompactSupport (smoothChartExtPartial (I := I) (M := M) g α j v) := by
   unfold smoothChartExtPartial
-  exact (smoothChartExt_hasCompactSupport (I := I) (M := M) g α v).fderiv_apply (𝕜 := ℝ) _
+  exact (HasCompactSupport.of_support_subset_isCompact (image_toE_chart_support_isCompact (I := I) (M := M) g α v) (smoothChartExt_support_subset_image (I := I) (M := M) g α v)).fderiv_apply (𝕜 := ℝ) _
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem smoothChartExtPartial_continuous
