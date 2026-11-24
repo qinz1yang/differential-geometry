@@ -57,25 +57,13 @@ lemma exists_continuous_sup_of_compactSpace
     exact ⟨f x, hf_nn x, fun y => hmax (Set.mem_univ y)⟩
   · exact ⟨0, le_refl _, fun x => (hM ⟨x⟩).elim⟩
 
-private lemma chartAtlasPOU_le_one
-    [T2Space M] [SigmaCompactSpace M] (α : M) (x : M) :
-    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-      : C^∞⟮I, M; ℝ⟯) : M → ℝ) x ≤ 1 := by
-  exact (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α x
-
-private lemma chartAtlasPOU_nonneg
-    [T2Space M] [SigmaCompactSpace M] (α : M) (x : M) :
-    0 ≤ ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-      : C^∞⟮I, M; ℝ⟯) : M → ℝ) x :=
-  (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg α x
-
 lemma abs_chartAtlasPOU_le_one
     [T2Space M] [SigmaCompactSpace M] (α : M) (x : M) :
     |((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
       : C^∞⟮I, M; ℝ⟯) : M → ℝ) x| ≤ 1 :=
   abs_le.mpr ⟨(neg_nonpos.mpr zero_le_one).trans
-    (chartAtlasPOU_nonneg (I := I) (M := M) α x),
-    chartAtlasPOU_le_one (I := I) (M := M) α x⟩
+    ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).nonneg α x),
+    (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α x⟩
 
 lemma sqrt_g_inner_gradFun_pou_mul_le
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
