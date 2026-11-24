@@ -45,10 +45,6 @@ def WindowNeckScaleBudget (H : ObservedHistory.{u}) (p : CutoffParameters)
   ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → a < H.time e.succ →
     R ≤ (p.neckRadius (H.time e.succ) ^ 2)⁻¹
 
-theorem windowNeckScaleBudget_of_nonpos (H : ObservedHistory.{u}) (p : CutoffParameters)
-    (T₀ a : ℝ) {R : ℝ} (hR : R ≤ 0) : WindowNeckScaleBudget H p T₀ a R :=
-  fun _ _ _ => hR.trans (inv_nonneg.mpr (sq_nonneg _))
-
 theorem hscale_of_windowNeck {H : ObservedHistory.{u}} {p : CutoffParameters}
     {T₀ a R r Qb : ℝ}
     (records : ∀ e : Fin H.eventCount, T₀ ≤ H.time e.succ → GeometricCutoffRecord H e p)
@@ -83,16 +79,6 @@ theorem eventually_windowDelta_le_rescale (H : ℕ → ObservedHistory.{u}) {q :
   filter_upwards [hmain] with k hk e hae
   change q.delta (c k * (H k).time e.succ) ≤ ε
   exact hk _ (mul_le_mul_of_nonneg_left hae.le (hc k).le)
-
-theorem eventually_windowDelta_le (H : ℕ → ObservedHistory.{u}) {q : CutoffParameters}
-    {a : ℕ → ℝ} (hδlim : Tendsto q.delta atTop (𝓝 0)) (ha : Tendsto a atTop atTop) {ε : ℝ}
-    (hε : 0 < ε) :
-    ∀ᶠ k in atTop, ∀ e : Fin (H k).eventCount, a k < (H k).time e.succ →
-      q.delta ((H k).time e.succ) ≤ ε := by
-  have hmain := DifferentialGeometry.Analysis.eventually_forall_le_of_tendsto_zero_of_le
-    (f := q.delta) (a := a) hδlim ha ε hε
-  filter_upwards [hmain] with k hk e hae
-  exact hk _ hae.le
 
 theorem hscale_eventually_of_windowNeck (H : ℕ → ObservedHistory.{u})
     {p : ℕ → CutoffParameters} {T₀ a R r : ℕ → ℝ} {Qb Λ : ℝ} (hQb : 1 ≤ Qb)
