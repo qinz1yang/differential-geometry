@@ -179,11 +179,6 @@ section Closed
 
 variable {a d₁ d₂ T : ℝ} {h₁ : a ≤ d₁} {h₂ : a ≤ d₂}
 
-private theorem closed_regular_iff_of_le (hT₁ : T < d₁) (hT₂ : T < d₂) {t : ℝ} (ht : t ≤ T) :
-    t ∈ (RealTimeInterval.closed a d₁ h₁).regular ↔
-      t ∈ (RealTimeInterval.closed a d₂ h₂).regular :=
-  ⟨fun h => ⟨h.1, ht.trans_lt hT₂⟩, fun h => ⟨h.1, ht.trans_lt hT₁⟩⟩
-
 theorem lRegularizedDomain_eq_of_closed_metric_eq
     {S₁ : SolutionOn (I := I) (M := M) (RealTimeInterval.closed a d₁ h₁)}
     {S₂ : SolutionOn (I := I) (M := M) (RealTimeInterval.closed a d₂ h₂)}
@@ -191,7 +186,10 @@ theorem lRegularizedDomain_eq_of_closed_metric_eq
     (hmetric : ∀ t ∈ Ioc a T, S₁.base.metric t = S₂.base.metric t)
     (x : M) (Z : TangentSpace I x) :
     lRegularizedDomain S₁ T x Z = lRegularizedDomain S₂ T x Z :=
-  lRegularizedDomain_eq_of_metric_eq_of_le (fun _ ht => closed_regular_iff_of_le hT₁ hT₂ ht)
+  lRegularizedDomain_eq_of_metric_eq_of_le
+    (fun t ht => (⟨fun h => ⟨h.1, ht.trans_lt hT₂⟩, fun h => ⟨h.1, ht.trans_lt hT₁⟩⟩ :
+      t ∈ (RealTimeInterval.closed a d₁ h₁).regular ↔
+        t ∈ (RealTimeInterval.closed a d₂ h₂).regular))
     (fun t ht h => hmetric t ⟨h.1, ht⟩) x Z
 
 theorem lRegularizedCurve_eq_of_closed_metric_eq
@@ -202,7 +200,10 @@ theorem lRegularizedCurve_eq_of_closed_metric_eq
     (x : M) (Z : TangentSpace I x) :
     lRegularizedCurve S₁ T x Z = lRegularizedCurve S₂ T x Z :=
   lRegularizedCurve_eq_of_metric_eq_of_le hS₂
-    (fun _ ht => closed_regular_iff_of_le hT₁ hT₂ ht) (fun t ht h => hmetric t ⟨h.1, ht⟩) x Z
+    (fun t ht => (⟨fun h => ⟨h.1, ht.trans_lt hT₂⟩, fun h => ⟨h.1, ht.trans_lt hT₁⟩⟩ :
+      t ∈ (RealTimeInterval.closed a d₁ h₁).regular ↔
+        t ∈ (RealTimeInterval.closed a d₂ h₂).regular))
+    (fun t ht h => hmetric t ⟨h.1, ht⟩) x Z
 
 end Closed
 
