@@ -198,22 +198,6 @@ private lemma chosenInnerPartialChartPushedU_isWeakPartial
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_isWeakPartial_of_mem
     h_chartPushed_memW1p i
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma locallyIntegrable_of_memLp_two_of_subset_compact
-    (K Ω' : Set EuclN) (hΩ'_subset_K : Ω' ⊆ K)
-    (hΩ'_meas : MeasurableSet Ω')
-    {f : EuclN → ℝ}
-    (hf_memLp_K : MemLp f 2 ((volume : Measure EuclN).restrict K)) :
-    LocallyIntegrable f ((volume : Measure EuclN).restrict Ω') := by
-  have h_eq : ((volume : Measure EuclN).restrict K).restrict Ω' =
-      (volume : Measure EuclN).restrict Ω' := by
-    rw [Measure.restrict_restrict hΩ'_meas]
-    congr 1
-    exact Set.inter_eq_self_of_subset_left hΩ'_subset_K
-  have hf_memLp_Ω' : MemLp f 2 ((volume : Measure EuclN).restrict Ω') := by
-    rw [← h_eq]; exact hf_memLp_K.restrict Ω'
-  exact hf_memLp_Ω'.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-
 private lemma chartPushedWeakPartialLp_ae_eq_chosenInner_on_open
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -290,14 +274,26 @@ private lemma chartPushedWeakPartialLp_ae_eq_chosenInner_on_open
       (((chartPushedWeakPartialLp (I := I) (M := M) g α i
         (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α i) u_h
        ) : EuclN → ℝ))
-      ((volume : Measure EuclN).restrict Ω') :=
-    locallyIntegrable_of_memLp_two_of_subset_compact
-      K Ω' hΩ'_subset_K hΩ'_meas h_chartPushed_memLp_K
+      ((volume : Measure EuclN).restrict Ω') := by
+    have h_eq : ((volume : Measure EuclN).restrict K).restrict Ω' =
+        (volume : Measure EuclN).restrict Ω' := by
+      rw [Measure.restrict_restrict hΩ'_meas]
+      congr 1
+      exact Set.inter_eq_self_of_subset_left hΩ'_subset_K
+    have hmem := h_chartPushed_memLp_K.restrict Ω'
+    rw [h_eq] at hmem
+    exact hmem.locallyIntegrable (by norm_num)
   have h_chosenInner_localInt : LocallyIntegrable
       (chosenInnerPartialChartPushedU (I := I) (M := M) g α u_h i)
-      ((volume : Measure EuclN).restrict Ω') :=
-    locallyIntegrable_of_memLp_two_of_subset_compact
-      K Ω' hΩ'_subset_K hΩ'_meas h_chosenInner_memLp_K
+      ((volume : Measure EuclN).restrict Ω') := by
+    have h_eq : ((volume : Measure EuclN).restrict K).restrict Ω' =
+        (volume : Measure EuclN).restrict Ω' := by
+      rw [Measure.restrict_restrict hΩ'_meas]
+      congr 1
+      exact Set.inter_eq_self_of_subset_left hΩ'_subset_K
+    have hmem := h_chosenInner_memLp_K.restrict Ω'
+    rw [h_eq] at hmem
+    exact hmem.locallyIntegrable (by norm_num)
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ'_open
     h_chartPushed_restr h_chosenInner_restr
     h_chartPushed_localInt h_chosenInner_localInt

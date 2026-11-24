@@ -152,14 +152,26 @@ theorem chartPushedWeakPartialLp_ae_eq_chosenFirstPartial_on_precompact_open
       (((chartPushedWeakPartialLp (I := I) (M := M) g α i
         (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α i) u_h
        ) : EuclN → ℝ))
-      ((volume : Measure EuclN).restrict Ω') :=
-    locallyIntegrable_of_memLp_two_of_subset_compact
-      K Ω' hΩ'_subset_K hΩ'_meas h_chartPushed_memLp_K
+      ((volume : Measure EuclN).restrict Ω') := by
+    have h_eq : ((volume : Measure EuclN).restrict K).restrict Ω' =
+        (volume : Measure EuclN).restrict Ω' := by
+      rw [Measure.restrict_restrict hΩ'_meas]
+      congr 1
+      exact Set.inter_eq_self_of_subset_left hΩ'_subset_K
+    have hmem := h_chartPushed_memLp_K.restrict Ω'
+    rw [h_eq] at hmem
+    exact hmem.locallyIntegrable (by norm_num)
   have h_chosenFirst_localInt : LocallyIntegrable
       (chartPushedChosenFirstPartial (I := I) (M := M) g α u_h i)
-      ((volume : Measure EuclN).restrict Ω') :=
-    locallyIntegrable_of_memLp_two_of_subset_compact
-      K Ω' hΩ'_subset_K hΩ'_meas h_chosenFirst_memLp_K
+      ((volume : Measure EuclN).restrict Ω') := by
+    have h_eq : ((volume : Measure EuclN).restrict K).restrict Ω' =
+        (volume : Measure EuclN).restrict Ω' := by
+      rw [Measure.restrict_restrict hΩ'_meas]
+      congr 1
+      exact Set.inter_eq_self_of_subset_left hΩ'_subset_K
+    have hmem := h_chosenFirst_memLp_K.restrict Ω'
+    rw [h_eq] at hmem
+    exact hmem.locallyIntegrable (by norm_num)
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ'_open
     h_chartPushed_isWeakPartial_Ω' h_chosenFirst_isWeakPartial_Ω'
     h_chartPushed_localInt h_chosenFirst_localInt
