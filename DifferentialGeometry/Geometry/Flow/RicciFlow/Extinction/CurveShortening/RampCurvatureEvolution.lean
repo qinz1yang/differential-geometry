@@ -170,20 +170,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SigmaCompactSpace M] [T2Space M] [CompactSpace M] [Nonempty M] [I.Boundaryless]
     {D : RealTimeInterval} {a b : ℝ}
 
-private theorem le_of_mem_Ico_or_Icc {T t : ℝ} {J : Set ℝ}
-    (hJ : J = Ico a T ∨ J = Icc a T) (ht : t ∈ J) : a ≤ t := by
-  rcases hJ with h | h <;> rw [h] at ht
-  · exact ht.1
-  · exact ht.1
-
-private theorem Icc_subset_of_mem_Ico_or_Icc {T t : ℝ} {J : Set ℝ}
-    (hJ : J = Ico a T ∨ J = Icc a T) (ht : t ∈ J) : Icc a t ⊆ J := by
-  rcases hJ with h | h
-  · rw [h] at ht ⊢
-    exact fun s hs => ⟨hs.1, lt_of_le_of_lt hs.2 ht.2⟩
-  · rw [h] at ht ⊢
-    exact Icc_subset_Icc le_rfl ht.2
-
 theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D a b)
     (lambda : ℝ) (hlambda : 0 < lambda) (J : Set ℝ) (T : ℝ)
     (hJ : J = Ico a T ∨ J = Icc a T)
@@ -191,8 +177,16 @@ theorem RampCurvatureInput.of_evolution (B : RicciBackground (I := I) (M := M) D
     RampCurvatureInput (I := I) (M := M) (D := D) (a := a) (b := b) B lambda J := by
   refine ⟨E.continuous_angle_at_start, ?_⟩
   intro c hc hramp x t ht
-  have hle_t : a ≤ t := le_of_mem_Ico_or_Icc hJ ht
-  have hsub : Icc a t ⊆ J := Icc_subset_of_mem_Ico_or_Icc hJ ht
+  have hle_t : a ≤ t := by
+    rcases hJ with h | h <;> rw [h] at ht
+    · exact ht.1
+    · exact ht.1
+  have hsub : Icc a t ⊆ J := by
+    rcases hJ with h | h
+    · rw [h] at ht ⊢
+      exact fun s hs => ⟨hs.1, lt_of_le_of_lt hs.2 ht.2⟩
+    · rw [h] at ht ⊢
+      exact Icc_subset_Icc le_rfl ht.2
   have hu₀pos : 0 < c.initialMinAngle B.family.metric lambda a :=
     ramp_initialMinAngle_pos c B.family.metric lambda a (E.continuous_angle_at_start c hc hramp) hramp
   have hk₀ : ∀ y, c.curvature B.family.metric lambda y a ≤
