@@ -49,14 +49,6 @@ theorem riemannianVolumeMeasure_apply_eq_chart_of_subset_source
     _ = chartLocalMeasure (I := I) g a A := Measure.restrict_eq_self _ hA
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
-private theorem openRestrictionVolume_chart_source
-    (U : Opens M) (a x : U) :
-    x ∈ (chartAt H a).source ↔ (x : M) ∈ (chartAt H (a : M)).source := by
-  let _ : Nonempty U := ⟨a⟩
-  rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source]
-  rfl
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
 theorem extChartAt_subtype_symm_eq
     (U : Opens M) (a : U) {y : E} (hy : y ∈ (extChartAt I a).target) :
     (((extChartAt I a).symm y : U) : M) = (extChartAt I (a : M)).symm y := by
@@ -65,8 +57,10 @@ theorem extChartAt_subtype_symm_eq
     exact (extChartAt I a).map_target hy
   have hxM : (((extChartAt I a).symm y : U) : M) ∈
       (extChartAt I (a : M)).source := by
+    let _ : Nonempty U := ⟨a⟩
     rw [extChartAt_source]
-    exact (openRestrictionVolume_chart_source U a _).mp hxU
+    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hxU
+    exact hxU
   have hforward :
       (extChartAt I (a : M)) (((extChartAt I a).symm y : U) : M) = y :=
     (extChartAt I a).right_inv hy
@@ -88,9 +82,11 @@ private theorem openRestrictionVolume_chart_density
           (I := I) (g.restrictOpen U) a x =
         DifferentialGeometry.Tensor.Coordinates.chartGramMatrix
           (I := I) g (a : M) (x : M) := by
+    let _ : Nonempty U := ⟨a⟩
+    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hx
     ext i j
     exact DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_restrictOpen g U a x
-      ((openRestrictionVolume_chart_source U a x).mp hx) i j
+      hx i j
   unfold chartDensity
   rw [hGram]
 
@@ -188,7 +184,9 @@ theorem riemannianVolumeMeasure_restrictOpen_eq_comap
   have hsourceM : (Subtype.val : U → M) '' (A ∩ (chartAt H a).source) ⊆
       (chartAt H (a : M)).source := by
     rintro _ ⟨x, hx, rfl⟩
-    exact (openRestrictionVolume_chart_source U a x).mp hx.2
+    let _ : Nonempty U := ⟨a⟩
+    rw [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_source] at hx
+    exact hx.2
   calc
     riemannianVolumeMeasure (I := I) (M := U) (g.restrictOpen U) (A ∩ (chartAt H a).source) =
         chartLocalMeasure (I := I) (g.restrictOpen U) a (A ∩ (chartAt H a).source) :=
