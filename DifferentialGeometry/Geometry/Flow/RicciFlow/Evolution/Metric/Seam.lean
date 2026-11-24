@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.TimeJet.Seam
+public import DifferentialGeometry.Analysis.Calculus.TimeJet.JetPDE
 public import DifferentialGeometry.Geometry.Metric.Family.JointSmoothness
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
