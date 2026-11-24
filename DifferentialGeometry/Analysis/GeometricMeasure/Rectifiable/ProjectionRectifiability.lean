@@ -8,7 +8,6 @@ module
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Lipschitz
 public import DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula.RectifiableAreaFormula
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.BesicovitchFederer
-public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.SubmanifoldCover
 
 @[expose] public section
 

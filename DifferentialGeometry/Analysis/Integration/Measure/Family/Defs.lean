@@ -10,7 +10,6 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import Mathlib.Geometry.Manifold.Metrizable
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartGram
 
 @[expose] public section

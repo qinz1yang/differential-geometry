@@ -5,7 +5,6 @@ Authors: Zhengyang Zhang
 -/
 module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.BoundaryLocalization
-public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.BesicovitchFedererProjection
 public import DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable.MassMeasureRepresentation
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 
