@@ -1781,7 +1781,6 @@ public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.MildSolution
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.SpectralIdentification
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Spectral.IteratedDomain
-public import DifferentialGeometry.Analysis.HoleFilling
 public import DifferentialGeometry.Analysis.InnerProductSpace.ActiveWeightedSpectralRegularity
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
 public import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentMapBounds
