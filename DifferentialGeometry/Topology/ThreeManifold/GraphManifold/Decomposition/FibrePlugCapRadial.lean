@@ -150,9 +150,6 @@ theorem boundedPlugCapRadius_boundary :
       (fun r => (3 - 2 * r)⁻¹) :=
   exists_boundedPlugCapRadius.choose_spec.2.2.1
 
-theorem boundedPlugCapRadius_zero : boundedPlugCapRadiusDiffeomorph 0 = 0 :=
-  boundedPlugCapRadius_center.self_of_nhds
-
 theorem boundedPlugCapRadius_one : boundedPlugCapRadiusDiffeomorph 1 = 1 := by
   have h := boundedPlugCapRadius_boundary.self_of_nhds
   norm_num at h
@@ -165,7 +162,7 @@ def boundedPlugCapRadialDiffeomorph :
 
 theorem boundedPlugCapRadialDiffeomorph_norm (x : EuclideanSpace ℝ (Fin 3)) :
     ‖boundedPlugCapRadialDiffeomorph x‖ = boundedPlugCapRadiusDiffeomorph ‖x‖ :=
-  boundedPlugRadialMap_norm _ boundedPlugCapRadius_strictMono boundedPlugCapRadius_zero x
+  boundedPlugRadialMap_norm _ boundedPlugCapRadius_strictMono (show boundedPlugCapRadiusDiffeomorph 0 = 0 from boundedPlugCapRadius_center.self_of_nhds) x
 
 theorem boundedPlugCapRadialDiffeomorph_ray
     (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r : ℝ} (hr : 0 ≤ r) :
@@ -173,7 +170,7 @@ theorem boundedPlugCapRadialDiffeomorph_ray
       boundedPlugCapRadiusDiffeomorph r • z.val := by
   by_cases hr0 : r = 0
   · subst r
-    rw [zero_smul, boundedPlugCapRadius_zero, zero_smul]
+    rw [zero_smul, show boundedPlugCapRadiusDiffeomorph 0 = 0 from boundedPlugCapRadius_center.self_of_nhds, zero_smul]
     exact boundedPlugRadialMap_zero _
   · have hz : z.val ≠ 0 := ne_zero_of_mem_unit_sphere z
     have hx : r • z.val ≠ 0 := smul_ne_zero hr0 hz
