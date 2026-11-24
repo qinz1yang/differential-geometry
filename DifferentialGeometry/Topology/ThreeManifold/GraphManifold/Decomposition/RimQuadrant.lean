@@ -50,16 +50,15 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} (D : Decompos
 def rimQuadrant (h : Fin D.handleCount) (b : Bool) : Set W.Carrier :=
   D.rimChart h b '' {p | p ∈ (D.rimChart h b).source ∧ 0 < p.2.1 ∧ 0 < p.2.2}
 
-theorem isOpen_rimQuadrant (h : Fin D.handleCount) (b : Bool) : IsOpen (D.rimQuadrant h b) := by
-  apply (D.rimChart h b).toOpenPartialHomeomorph.isOpen_image_of_subset_source _
-    (fun p hp => hp.1)
-  exact (D.rimChart h b).open_source.inter
-    ((isOpen_lt continuous_const (continuous_fst.comp continuous_snd)).inter
-      (isOpen_lt continuous_const (continuous_snd.comp continuous_snd)))
-
 theorem rimQuadrant_subset_interior_region (h : Fin D.handleCount) (b : Bool) :
     D.rimQuadrant h b ⊆ interior D.circ.region := by
-  apply interior_maximal _ (D.isOpen_rimQuadrant h b)
+  have hq : IsOpen (D.rimQuadrant h b) := by
+    apply (D.rimChart h b).toOpenPartialHomeomorph.isOpen_image_of_subset_source _
+      (fun p hp => hp.1)
+    exact (D.rimChart h b).open_source.inter
+      ((isOpen_lt continuous_const (continuous_fst.comp continuous_snd)).inter
+        (isOpen_lt continuous_const (continuous_snd.comp continuous_snd)))
+  apply interior_maximal _ hq
   rintro z ⟨p, ⟨hp, hx, hy⟩, rfl⟩
   exact (D.rim_region h b hp).mpr ⟨hx.le, hy.le⟩
 
@@ -69,8 +68,14 @@ theorem rimQuadrant_disjoint_vertex (h : Fin D.handleCount) (b : Bool) (k : Fin 
   intro z hzO hzV
   rw [Vertex.image_eq_range_piece] at hzV
   obtain ⟨x, rfl⟩ := hzV
+  have hq : IsOpen (D.rimQuadrant h b) := by
+    apply (D.rimChart h b).toOpenPartialHomeomorph.isOpen_image_of_subset_source _
+      (fun p hp => hp.1)
+    exact (D.rimChart h b).open_source.inter
+      ((isOpen_lt continuous_const (continuous_fst.comp continuous_snd)).inter
+        (isOpen_lt continuous_const (continuous_snd.comp continuous_snd)))
   obtain ⟨w, hwO, hwV⟩ := exists_mem_inter_interior_range (I := 𝓡∂ 3) finrank_euclideanSpace_fin
-    (D.vertex k).piece.smooth (D.vertex k).piece.mfderiv_bijective (D.isOpen_rimQuadrant h b) hzO
+    (D.vertex k).piece.smooth (D.vertex k).piece.mfderiv_bijective hq hzO
   rw [← Vertex.image_eq_range_piece] at hwV
   exact Set.disjoint_left.mp (D.circ_vertex_disjoint k)
     (D.rimQuadrant_subset_interior_region h b hwO) hwV
@@ -81,8 +86,14 @@ theorem rimQuadrant_disjoint_handle (h : Fin D.handleCount) (b : Bool) (h' : Fin
   rintro z hzO ⟨x, rfl⟩
   have hdim : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1)) = 3 := by
     rw [Module.finrank_prod, finrank_euclideanSpace_fin, finrank_euclideanSpace_fin]
+  have hq : IsOpen (D.rimQuadrant h b) := by
+    apply (D.rimChart h b).toOpenPartialHomeomorph.isOpen_image_of_subset_source _
+      (fun p hp => hp.1)
+    exact (D.rimChart h b).open_source.inter
+      ((isOpen_lt continuous_const (continuous_fst.comp continuous_snd)).inter
+        (isOpen_lt continuous_const (continuous_snd.comp continuous_snd)))
   obtain ⟨w, hwO, hwH⟩ := exists_mem_inter_interior_range (I := (𝓡∂ 2).prod (𝓡∂ 1)) hdim
-    (D.handle h').smooth (D.handle h').mfderiv_bijective (D.isOpen_rimQuadrant h b) hzO
+    (D.handle h').smooth (D.handle h').mfderiv_bijective hq hzO
   exact Set.disjoint_left.mp (D.circ_handle_disjoint h')
     (D.rimQuadrant_subset_interior_region h b hwO) hwH
 
