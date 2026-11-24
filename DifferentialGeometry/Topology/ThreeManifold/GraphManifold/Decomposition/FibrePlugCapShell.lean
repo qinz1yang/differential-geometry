@@ -130,20 +130,17 @@ def boundedPlugCapShell (i : Fin 2) (p : ClosureSphere.{u} × ℝ) :
   (boundedPlugCutBoundary d hs hI A hA hav).sphereCapCore
     (boundedPlugCapShellLift d hs E h hlin i p)
 
-def boundedPlugCapShellSignDiffeomorph (i : Fin 2) : ℝ ≃ₘ⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ :=
-  if sphereCutBoundarySide i then (ContinuousLinearEquiv.neg ℝ).toDiffeomorph
-    else Diffeomorph.refl 𝓘(ℝ) ℝ ∞
 
 theorem boundedPlugCapShellSignDiffeomorph_apply (i : Fin 2) (r : ℝ) :
-    boundedPlugCapShellSignDiffeomorph i r = boundedPlugCapShellSign i * r := by
-  fin_cases i <;> simp [boundedPlugCapShellSignDiffeomorph, sphereCutBoundarySide,
+    (if sphereCutBoundarySide i then (ContinuousLinearEquiv.neg ℝ).toDiffeomorph else Diffeomorph.refl 𝓘(ℝ) ℝ ∞) r = boundedPlugCapShellSign i * r := by
+  fin_cases i <;> simp [sphereCutBoundarySide,
     boundedPlugCapShellSign]
 
 def boundedPlugCapShellCoordinates (i : Fin 2) :
     (ClosureSphere.{u} × ℝ) ≃ₘ⟮sphereSignedCollarModel, (𝓡 2).prod 𝓘(ℝ)⟯
       (SphereTwo × ℝ) :=
   (uliftDiffeomorph (I := 𝓡 2) (M := SphereTwo)).symm.prodCongr
-    (boundedPlugCapProfileDiffeomorph.trans (boundedPlugCapShellSignDiffeomorph i))
+    (boundedPlugCapProfileDiffeomorph.trans (if sphereCutBoundarySide i then (ContinuousLinearEquiv.neg ℝ).toDiffeomorph else Diffeomorph.refl 𝓘(ℝ) ℝ ∞))
 
 theorem boundedPlugCapShellCoordinates_apply (i : Fin 2) (p : ClosureSphere.{u} × ℝ) :
     boundedPlugCapShellCoordinates i p =
