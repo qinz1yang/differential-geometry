@@ -61,14 +61,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem lowerKyFanSum_congr
-    {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
-    [FiniteDimensional ℝ W] {A B : W →L[ℝ] W}
-    (hA : A.toLinearMap.IsSymmetric) (hB : B.toLinearMap.IsSymmetric)
-    (k : ℕ) (h : A = B) : hA.lowerKyFanSum k = hB.lowerKyFanSum k := by
-  cases h
-  rfl
-
 private theorem curvature_upperSupport_of_sections
     {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
     {V : M → Type*} [TopologicalSpace (TotalSpace F V)]
@@ -141,7 +133,7 @@ private theorem curvature_upperSupport_of_sections
       ⟨S.base.rm04 s y,
         metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.base.metric s) y⟩
       (ι s y) (hm s hs y))
-    exact lowerKyFanSum_congr (hAsym s y) _ 1 (hA s hs y)
+    simp only [hA s hs y]
   refine ⟨{ U with eq_at := U.eq_at.trans (heq t htJ x), upper_nhds := ?_ }⟩
   have hlocal : ∀ᶠ p : ℝ × M in 𝓝 (t, x), p.1 ∈ J :=
     continuousAt_fst.eventually (hJ.mem_nhds htJ)
