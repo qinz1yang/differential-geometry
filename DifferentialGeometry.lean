@@ -1574,8 +1574,6 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Comp
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothBridge
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothScalarPreH1
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorVariational
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.H1Compl
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Reilly
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.BoundaryCondition
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.H1
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.InteriorSupport
