@@ -135,7 +135,10 @@ theorem ProductCurve.totalCurvature_upper_right_slope
       c.map.length Bhat.family.metric v = c.length B.family.metric lambda v := by
     intro v hv
     rw [hm]
-    exact c.map_length_eq A B.family.metric lambda hlambda hc.smooth v hv
+    simp only [CurveMap.length, CurveMap.integral, ProductCurve.length, ProductCurve.integral,
+      one_mul]
+    exact intervalIntegral.integral_congr
+      (fun x _ => c.map_speed_eq A B.family.metric lambda hlambda hc.smooth x v hv)
   intro ε hε
   obtain ⟨δ, hδ, hb⟩ :=
     DifferentialGeometry.RicciFlow.Extinction.CurveShortening.totalCurvature_upper_right_slope
@@ -173,7 +176,10 @@ private theorem ProductCurve.continuousOn_totalCurvature_add_length
       c.map.length Bhat.family.metric v = c.length B.family.metric lambda v := by
     intro v hv
     rw [hm]
-    exact c.map_length_eq A B.family.metric lambda hlambda hc.smooth v hv
+    simp only [CurveMap.length, CurveMap.integral, ProductCurve.length, ProductCurve.integral,
+      one_mul]
+    exact intervalIntegral.integral_congr
+      (fun x _ => c.map_speed_eq A B.family.metric lambda hlambda hc.smooth x v hv)
   obtain ⟨hLcont, hΘcont, -, -, -⟩ := rfs_csf_integral_bounds Bhat B.lt Subset.rfl c.map hsol
   exact (hΘcont.add hLcont.continuousOn).congr
     (fun v hv => by

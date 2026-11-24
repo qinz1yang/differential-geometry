@@ -107,18 +107,6 @@ theorem map_ds_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
   dsimp only [CurveMap.ds, ProductCurve.ds]
   rw [c.map_speed_eq A g lambda hlambda hc x t ht]
 
-theorem map_length_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
-    (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
-    {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (t : ℝ) (ht : t ∈ J) :
-    letI := A.charts
-    letI := A.smoothManifold
-    c.map.length (fun τ => quotientProductMetric A (g τ) lambda hlambda) t =
-      c.length g lambda t := by
-  let _ := A.charts
-  let _ := A.smoothManifold
-  simp only [CurveMap.length, CurveMap.integral, ProductCurve.length, ProductCurve.integral, one_mul]
-  exact intervalIntegral.integral_congr (fun x _ => c.map_speed_eq A g lambda hlambda hc x t ht)
-
 theorem map_totalCurvature_eq (c : ProductCurve M) (A : QuotientProductAtlas I M)
     (g : ℝ → SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
     {J : Set ℝ} (hc : c.SmoothOn (I := I) J) (hi : c.ImmersedOn (I := I) J)

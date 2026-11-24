@@ -116,11 +116,25 @@ theorem totalCurvature_add_length_le_exp
   have hbound := (rfs_csf_integral_bounds Bhat hsu hwindow c.map hsol).2.2.2.2 r hr t ht
   have htt : t ∈ J := hinterval ⟨hr.1.trans ht.1, ht.2⟩
   have hrr : r ∈ J := hinterval hr
+  have hlen_t :
+      c.map.length (fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda) t =
+        c.length B.family.metric lambda t := by
+    simp only [CurveMap.length, CurveMap.integral, ProductCurve.length, ProductCurve.integral,
+      one_mul]
+    exact intervalIntegral.integral_congr
+      (fun x _ => c.map_speed_eq A B.family.metric lambda hlambda hc.smooth x t htt)
+  have hlen_r :
+      c.map.length (fun τ => quotientProductMetric A (B.family.metric τ) lambda hlambda) r =
+        c.length B.family.metric lambda r := by
+    simp only [CurveMap.length, CurveMap.integral, ProductCurve.length, ProductCurve.integral,
+      one_mul]
+    exact intervalIntegral.integral_congr
+      (fun x _ => c.map_speed_eq A B.family.metric lambda hlambda hc.smooth x r hrr)
   simpa only [hm, h0, hC,
     c.map_totalCurvature_eq A B.family.metric lambda hlambda hc.smooth hc.immersed t htt,
-    c.map_length_eq A B.family.metric lambda hlambda hc.smooth t htt,
+    hlen_t,
     c.map_totalCurvature_eq A B.family.metric lambda hlambda hc.smooth hc.immersed r hrr,
-    c.map_length_eq A B.family.metric lambda hlambda hc.smooth r hrr] using hbound.2.2.2
+    hlen_r] using hbound.2.2.2
 
 theorem length_and_totalCurvature_le_initial
     (B : RicciBackground (I := I) (M := M) D a b)

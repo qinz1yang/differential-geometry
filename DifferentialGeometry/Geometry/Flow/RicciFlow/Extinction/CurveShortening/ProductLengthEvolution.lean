@@ -66,7 +66,10 @@ theorem length_energy_bounds
   have hlength (t : ℝ) (ht : t ∈ Icc s u) :
       c.map.length Bhat.family.metric t = c.length B.family.metric lambda t := by
     rw [hm]
-    exact c.map_length_eq A B.family.metric lambda hlambda hc.smooth t (hinterval ht)
+    simp only [CurveMap.length, CurveMap.integral, ProductCurve.length, ProductCurve.integral,
+      one_mul]
+    exact intervalIntegral.integral_congr
+      (fun x _ => c.map_speed_eq A B.family.metric lambda hlambda hc.smooth x t (hinterval ht))
   have henergy (t : ℝ) (ht : t ∈ Icc s u) :
       c.map.energy Bhat.family.metric t = c.energy B.family.metric lambda t := by
     rw [hm]
