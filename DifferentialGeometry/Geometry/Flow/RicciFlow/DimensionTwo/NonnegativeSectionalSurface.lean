@@ -64,13 +64,6 @@ theorem exists_smooth_curvature_nonneg_of_finite_metric_dim_two [ConnectedSpace 
       x y)
     ε hεlim (fun k => (hF k (T / 2) hhalf).2)
 
-theorem exists_smooth_curvature_nonneg_of_metric2_dim_two [ConnectedSpace M]
-    (hdim : Module.finrank ℝ E = 2)
-    (g : Bundle.ContMDiffRiemannianMetric I (2 : ℕ∞ω) E (TangentSpace I : M → Type _))
-    (hsec : ∀ x (v w : TangentSpace I x), 0 ≤ g.sectionalCurvature x v w) :
-    ∃ h : SmoothRiemannianMetric I M, SectionalBoundedBelow h 0 :=
-  exists_smooth_curvature_nonneg_of_finite_metric_dim_two hdim le_rfl g hsec
-
 theorem exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two [ConnectedSpace M]
     (hdim : Module.finrank ℝ E = 2) {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)
     (g : Bundle.ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))
@@ -88,17 +81,5 @@ end DifferentialGeometry.Geometry.MetricSmoothing
 namespace DifferentialGeometry.RicciFlow
 
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.MetricSmoothing
-
-theorem exists_smooth_flat_or_scalar_pos_of_metric2_euclidean_two
-    {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 2)) M]
-    [IsManifold (𝓡 2) ∞ M] [CompactSpace M] [T2Space M] [ConnectedSpace M]
-    (g : Bundle.ContMDiffRiemannianMetric (𝓡 2) (2 : ℕ∞ω) (EuclideanSpace ℝ (Fin 2))
-      (TangentSpace (𝓡 2) : M → Type _))
-    (hsec : ∀ x (v w : TangentSpace (𝓡 2) x), 0 ≤ g.sectionalCurvature x v w) :
-    (∃ h : SmoothRiemannianMetric (𝓡 2) M, ∀ x (v w z u : TangentSpace (𝓡 2) x),
-        metricRm04StandardAt (I := 𝓡 2) (M := M) h x v w z u = 0) ∨
-      ∃ h : SmoothRiemannianMetric (𝓡 2) M, ∀ x, 0 < metricScalarAt (I := 𝓡 2) h x :=
-  exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two finrank_euclideanSpace_fin le_rfl g
-    hsec
 
 end DifferentialGeometry.RicciFlow
