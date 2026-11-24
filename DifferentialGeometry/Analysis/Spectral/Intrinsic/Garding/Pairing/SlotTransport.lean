@@ -601,14 +601,6 @@ private theorem slot_stage_bound (g : SmoothRiemannianMetric I M)
     (fun _ _ => by simpa only [Cm, E₁] using hcE)
   exact ⟨K, hK_nn, hK () (Set.mem_univ ())⟩
 
-private theorem sum_telescope (H : ℕ → ℝ) (n : ℕ) :
-    ∑ m ∈ Finset.range n, (H m - H (m + 1)) = H 0 - H n := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [Finset.sum_range_succ, ih]
-      ring
-
 private theorem slot_main_uniform (g : SmoothRiemannianMetric I M)
     (sigma n : ℕ) {α : Type*} (C : α → SmoothCcTensor g sigma sigma)
     (A : Set α) (cC cD cE : ℕ → ℕ → ℝ)
@@ -657,7 +649,8 @@ private theorem slot_main_uniform (g : SmoothRiemannianMetric I M)
     Finset.sum_nonneg (fun m _ => hK_nn m), fun t ht V => ?_⟩
   let F : ℕ → ℝ := fun m =>
     slotStage (I := I) (M := M) g sigma m (n - m) (C t) V
-  have htele := sum_telescope F n
+  have htele : ∑ m ∈ Finset.range n, (F m - F (m + 1)) = F 0 - F n :=
+    Finset.sum_range_sub' F n
   have hF0 : F 0 = slotStage (I := I) (M := M) g sigma 0 n (C t) V := by
     simp only [F, Nat.sub_zero]
   have hFn : F n = slotStage (I := I) (M := M) g sigma n 0 (C t) V := by
