@@ -187,10 +187,6 @@ private def coverShift (c : ℝ) :
   (Diffeomorph.refl I M ∞).prodCongr (lineTranslation c)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
-private theorem coverShift_apply (c : ℝ) (p : M × ℝ) :
-    coverShift (I := I) c p = (p.1, p.2 + c) := rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 private theorem mfderiv_coverShift (c : ℝ) (p : M × ℝ)
     (v : TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) :
     mfderiv (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, ℝ)) (coverShift (I := I) c) p v = v := by
@@ -214,7 +210,8 @@ private theorem pullbackMetric_coverShift [T2Space M] (g : SmoothRiemannianMetri
   apply SmoothRiemannianMetric.ext_inner
   intro p v w
   rw [Diffeomorph.pullbackMetric_inner, coverProductMetric_inner, coverProductMetric_inner,
-    mfderiv_coverShift, mfderiv_coverShift, coverShift_apply]
+    mfderiv_coverShift, mfderiv_coverShift,
+    show coverShift (I := I) c p = (p.1, p.2 + c) from rfl]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 private theorem coverShift_fiber (n : ℤ) (p : M × ℝ) :
