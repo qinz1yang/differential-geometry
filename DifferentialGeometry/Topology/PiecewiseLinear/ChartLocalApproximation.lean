@@ -32,7 +32,7 @@ theorem PLBallEmbeddingApproximation.exists_isPLHomeomorphInto_dist_lt_of_mapsTo
     rintro _ ⟨x, hx, rfl⟩
     exact e.map_source (hmap hx)
   obtain ⟨r, hr, hrsub⟩ := himg.exists_thickening_subset_open e.open_target hsub
-  set D := cthickening (r / 2) ((e ∘ h) '' C) with hD
+  set D := cthickening (r / 2) ((e ∘ h) '' C)
   have hDsub : D ⊆ e.target :=
     (cthickening_subset_thickening' hr (by linarith) _).trans hrsub
   have hDcompact : IsCompact D := himg.cthickening
