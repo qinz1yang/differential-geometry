@@ -5754,7 +5754,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLoca
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModelReduction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.ZeroLocalModelReduction
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCirclePlaneModelExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.AffineHeightDual
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.CollarSupportGeometry
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCloud.RegisterBinding
@@ -6358,7 +6357,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdg
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeSupportLink
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTable
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableA
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTableB
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortEdgeZeroComparison
