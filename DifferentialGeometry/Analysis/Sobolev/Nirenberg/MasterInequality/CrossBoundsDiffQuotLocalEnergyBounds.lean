@@ -315,24 +315,6 @@ noncomputable def gradientL2NormSqOn (Ω' : Set E) (u : E → ℝ) : ℝ :=
     ∂(volume : Measure E)
 
 omit [NeZero d] in
-lemma absorbingIntegral_nonneg
-    (k : Fin d) (h : ℝ) (η u : E → ℝ) :
-    0 ≤ absorbingIntegral (d := d) k h η u := by
-  unfold absorbingIntegral
-  refine integral_nonneg ?_
-  intro x
-  refine mul_nonneg (sq_nonneg _) ?_
-  exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-
-omit [NeZero d] in
-private lemma gradL2sqOn_nonneg (Ω' : Set E) (u : E → ℝ) :
-    0 ≤ gradientL2NormSqOn (d := d) Ω' u := by
-  unfold gradientL2NormSqOn
-  refine integral_nonneg ?_
-  intro x
-  exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-
-omit [NeZero d] in
 theorem integral_diffQuot_sq_on_tsupport_le_gradientL2NormSqOn
     {u : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (k : Fin d) {h : ℝ} (hh : h ≠ 0)
     (η : E → ℝ)

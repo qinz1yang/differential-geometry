@@ -384,25 +384,6 @@ private noncomputable def gradL2sqOn_nonsmooth
     (Ω' : Set E) (g : Fin d → E → ℝ) : ℝ :=
   ∫ x in Ω', ∑ i : Fin d, ((g i) x) ^ 2 ∂(volume : Measure E)
 
-omit [NeZero d] in
-private lemma absorbingIntegral_nonsmooth_nonneg
-    (k : Fin d) (h : ℝ) (η : E → ℝ) (g : Fin d → E → ℝ) :
-    0 ≤ absorbingIntegral_nonsmooth (d := d) k h η g := by
-  unfold absorbingIntegral_nonsmooth
-  refine integral_nonneg ?_
-  intro x
-  refine mul_nonneg (sq_nonneg _) ?_
-  exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-
-omit [NeZero d] in
-private lemma gradL2sqOn_nonsmooth_nonneg
-    (Ω' : Set E) (g : Fin d → E → ℝ) :
-    0 ≤ gradL2sqOn_nonsmooth (d := d) Ω' g := by
-  unfold gradL2sqOn_nonsmooth
-  refine integral_nonneg ?_
-  intro x
-  exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
-
 theorem cross_1_bound_nonsmooth_quantitative
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u : E → ℝ}

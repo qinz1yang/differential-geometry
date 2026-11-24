@@ -581,7 +581,7 @@ theorem coeff_diffQuot_cutoff_sq_gradient_cross_bound
           ((fderiv ℝ u z) (EuclideanSpace.single i 1))^2) y) volume := by
       have h_partial_sq_cont : ∀ i : Fin d,
           Continuous (fun x : E => ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) :=
-        fun i => (continuous_partial_u (d := d) hu i).pow 2
+        fun i => (((show ContDiff ℝ 1 u from hu.of_le (by norm_cast)).continuous_fderiv (by norm_num)).clm_apply continuous_const).pow 2
       have h_sum_cont : Continuous (fun x : E =>
           ∑ i : Fin d, ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) :=
         continuous_finsetSum _ (fun i _ => h_partial_sq_cont i)
@@ -727,7 +727,7 @@ theorem coeff_diffQuot_cutoff_deriv_cross_bound
     have h := integrable_const_eta_sq_indicator_partial_sq (d := d) hu hη hη_support i 1
     have h_partial_cont : Continuous
         (fun x : E => (fderiv ℝ u x) (EuclideanSpace.single i 1)) :=
-      continuous_partial_u (d := d) hu i
+      ((show ContDiff ℝ 1 u from hu.of_le (by norm_cast)).continuous_fderiv (by norm_num)).clm_apply continuous_const
     have h_partial_sq_cont : Continuous
         (fun x : E => ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) :=
       h_partial_cont.pow 2
@@ -942,7 +942,7 @@ theorem coeff_diffQuot_cutoff_deriv_cross_bound
       integral_nonneg (fun x => Finset.sum_nonneg (fun i _ => sq_nonneg _))
     have h_partial_sq_cont : ∀ i : Fin d,
         Continuous (fun x : E => ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) :=
-      fun i => (continuous_partial_u (d := d) hu i).pow 2
+      fun i => (((show ContDiff ℝ 1 u from hu.of_le (by norm_cast)).continuous_fderiv (by norm_num)).clm_apply continuous_const).pow 2
     have h_int_clΩ' : ∀ i : Fin d, IntegrableOn
         (fun x : E => ((fderiv ℝ u x) (EuclideanSpace.single i 1))^2) (closure Ω') volume :=
       fun i => ContinuousOn.integrableOn_compact hΩ'_compact (h_partial_sq_cont i).continuousOn
@@ -1231,7 +1231,7 @@ theorem c_term_bound
     nirenbergTestFunction_tsupport_subset_of_thickening hh_support_in_Ω' k hh_le
   have h_v_test_in_Ω : tsupport v_test ⊆ Ω := fun x hx =>
     hΩ'_closure (subset_closure (h_v_test_support hx))
-  have h_v_test_cont : Continuous v_test := continuous_v_test (d := d) hu hη k hh
+  have h_v_test_cont : Continuous v_test := (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.contDiff_nirenbergTestFunction hη hu k hh).continuous
   have h_v_test_support_cmp : HasCompactSupport v_test :=
     hasCompactSupport_v_test (d := d) hη_support k h
   have h_c_cont : Continuous B.c := B.continuous_c
@@ -1532,7 +1532,7 @@ theorem f_term_bound
       k h η u with hv_test_def
   have h_v_test_support : tsupport v_test ⊆ Ω' :=
     nirenbergTestFunction_tsupport_subset_of_thickening hh_support_in_Ω' k hh_le
-  have h_v_test_cont : Continuous v_test := continuous_v_test (d := d) hu hη k hh
+  have h_v_test_cont : Continuous v_test := (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.contDiff_nirenbergTestFunction hη hu k hh).continuous
   have h_v_test_support_cmp : HasCompactSupport v_test :=
     hasCompactSupport_v_test (d := d) hη_support k h
   have h_v_test_zero_outside : ∀ x ∉ Ω, v_test x = 0 := fun x hx =>
@@ -1815,7 +1815,11 @@ theorem nirenberg_master_inequality_after_young
     ∂(volume : Measure E) with hG_def
   set U : ℝ := ∫ x in Ω', (u x)^2 ∂(volume : Measure E) with hU_def
   set F : ℝ := ∫ x in Ω', (f x)^2 ∂(volume : Measure E) with hF_def
-  have hI_nn : 0 ≤ I := absorbingIntegral_nonneg (d := d) k h η u
+  have hI_nn : 0 ≤ I := by
+    rw [hI_def]
+    refine integral_nonneg ?_
+    intro x
+    exact mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun _ _ => sq_nonneg _)
   have hG_nn : 0 ≤ G := integral_nonneg
     (fun x => Finset.sum_nonneg (fun i _ => sq_nonneg _))
   have hU_nn : 0 ≤ U := integral_nonneg (fun x => sq_nonneg _)
