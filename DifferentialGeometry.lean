@@ -8012,7 +8012,6 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.ConnectorSmooth
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.Convexity
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingOppositeArms
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.EscapingRadialArms
-public import DifferentialGeometry.Geometry.Comparison.Toponogov.FarTriangleAngles
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.HingeComparison
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.HyperbolicComparisonAngle
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialAngle
