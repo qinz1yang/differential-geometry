@@ -116,7 +116,7 @@ variable {R : BoundaryStageReferences Φ st E eta row} {Γ sg eg : ℝ}
 theorem prune_eq_augmented (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) (a : W.pieceInterior ⊤) :
     R.planes.prune a = augmentedPrune
       (augIntProjCLM.comp ((R.planes.prune a).comp augIntInclCLM)) :=
-  eq_augmentedPrune_of_slots _ (R.prune_boundary a) (hR.prune_slot a)
+  BoundaryEnhancedPlaneSpec.prune_eq_augmented_of_prune_slot hR.prune_slot a
 
 theorem prune_comp_model_eq (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) {a : W.pieceInterior ⊤}
     (ha : a ∈ S.stageCentres st) :
@@ -125,11 +125,7 @@ theorem prune_comp_model_eq (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R
           augIntInclCLM))) ∘
         augmentedModel (augIntProjCLM ∘ R.planes.model a) (S.boundaryList st a)
           (bmBlocks (fun i => S.boundaryCollar.height i a) (S.rho a) (row a) (eta a a)) :=
-  (congrArg (fun f : BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →L[ℝ]
-      BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) => ⇑f ∘ R.planes.model a)
-      (hR.prune_eq_augmented a)).trans
-    (congrArg (fun m => ⇑(augmentedPrune (augIntProjCLM.comp
-      ((R.planes.prune a).comp augIntInclCLM))) ∘ m) (R.model_eq_augmented ha))
+  BoundaryEnhancedPlaneSpec.prune_comp_model_eq_of_prune_slot hR.prune_slot ha
 
 theorem plane_eq_augmented (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) {x : _}
     (hx : x ∈ Φ.stageCloud st)
@@ -145,19 +141,8 @@ theorem plane_eq_augmented (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R 
           (S.rho (R.planes.ref ⟨x, hx⟩)) (row (R.planes.ref ⟨x, hx⟩))
           (eta (R.planes.ref ⟨x, hx⟩) (R.planes.ref ⟨x, hx⟩)) i)
           (eta (R.planes.ref ⟨x, hx⟩) (R.planes.pre ⟨x, hx⟩))) :
-        E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) := by
-  have ha := R.ref_mem ⟨x, hx⟩
-  have hF := fderiv_augmented_pruned (J := S.boundaryList st (R.planes.ref ⟨x, hx⟩))
-    (Φb := bmBlocks (fun i => S.boundaryCollar.height i (R.planes.ref ⟨x, hx⟩))
-      (S.rho (R.planes.ref ⟨x, hx⟩)) (row (R.planes.ref ⟨x, hx⟩))
-      (eta (R.planes.ref ⟨x, hx⟩) (R.planes.ref ⟨x, hx⟩)))
-    _ hd fun i _ => differentiableAt_bmBlocks _ (S.rho_pos _).ne' _ _ _ i
-  have hK := hR.prune_comp_model_eq ha
-  have hc := R.coord_eq _ ha
-  rw [R.planes.plane_of_mem hx]
-  simp only [hK, hc]
-  exact congrArg (fun T : E →L[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) =>
-    LinearMap.range (T : E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))) hF
+        E →ₗ[ℝ] BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count)) :=
+  BoundaryEnhancedPlaneSpec.plane_eq_augmented_of_prune_slot hR.prune_slot hx hd
 
 theorem input (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) {εc σ : ℝ} (hε : 0 < εc)
     (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (x₀ : W.pieceInterior ⊤) (m : S.MarkerIdx)
@@ -177,13 +162,8 @@ theorem input (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) {ε
           BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)))ᗮ.starProjection
           (Φ.stageProj st (S.boundaryOriginalMap p.val)) ∧
       R.planes.plane y ≤ (LinearMap.ker ((S.markerCLM m :
-          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)))ᗮᗮ := by
-  intro y hy hmeet
-  obtain ⟨z, hz1, hz2⟩ := hmeet
-  have hF := hR.full_marker εc σ hε hσ hσε x₀ m hm p hp y hy ⟨z, hz1, hz2⟩
-  have hv2 := hF.1.trans hvx.symm
-  exact Submodule.starProjection_orthogonal_ker_eq_and_le_of_eq_of_le (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
-    _ _ hv2 hF.2
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] ℝ)))ᗮᗮ :=
+  BoundaryEnhancedPlaneSpec.input_of_full_marker hR.full_marker hε hσ hσε x₀ m hm hp hvx
 
 theorem zeroBlock_starProjection_eq_zero_and_plane_le_orthogonal_orthogonal (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) {εc σ : ℝ} (hε : 0 < εc)
     (hσε : σ ≤ εc / 10000) (x₀ : W.pieceInterior ⊤) (k : S.ZeroIdx) {p : W.pieceInterior ⊤}
@@ -198,12 +178,8 @@ theorem zeroBlock_starProjection_eq_zero_and_plane_le_orthogonal_orthogonal (hR 
       (LinearMap.ker ((S.zeroBlockCLM k :
           BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))))ᗮ.starProjection y = 0 ∧
       R.planes.plane y ≤ (LinearMap.ker ((S.zeroBlockCLM k :
-          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))))ᗮᗮ := by
-  intro y hy hmeet
-  obtain ⟨z, hz1, hz2⟩ := hmeet
-  have hZ := hR.zero_block εc σ hε hσε x₀ k p hx hρp y hy ⟨z, hz1, hz2⟩
-  exact Submodule.starProjection_orthogonal_ker_eq_zero_and_le_of_le (H := BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count))
-    _ _ hZ.1 hZ.2
+          BoundaryAmbient S.IntTag (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))))ᗮᗮ :=
+  BoundaryEnhancedPlaneSpec.zeroBlock_starProjection_eq_zero_and_plane_le_orthogonal_orthogonal_of_zero_block hR.zero_block hε hσε x₀ k hx hρp
 
 end BoundaryEnhancedPlaneSpecWithComparableRadii
 
