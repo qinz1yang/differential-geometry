@@ -61,23 +61,6 @@ lemma chartSmoothExt_eq_chartPushed_pou_on_target
       u ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))
   rw [ite_eq_left hsymm_target]
 
-lemma chartSmoothExt_eq_chartPushed_pou_ae
-    [T2Space M] [SigmaCompactSpace M] (α : M) (u : M → ℝ) :
-    Chart.smoothExtension
-        (I := I) (M := M) α
-        (fun x : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
-          : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * u x) =ᵐ[
-        (volume : Measure EuclN_E).restrict
-          (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
-            (I := I) (M := M) α)]
-      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
-        (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u := by
-  filter_upwards [self_mem_ae_restrict
-    (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
-      (I := I) (M := M) α)] with y hy
-  exact chartSmoothExt_eq_chartPushed_pou_on_target (I := I) (M := M) α u hy
-
 lemma contDiff_chartSmoothExt_pou_mul_local_reverse
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
@@ -194,6 +177,21 @@ lemma chosenWeakPartial_chartPushed_ae_eq_fderiv
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
         (I := I) (M := M) α)
       hψ_weak hclassical_weak hψ_local hclassical_local
+  have hae :
+      DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
+        (I := I) (M := M)
+        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u =ᵐ[
+        (volume : Measure EuclN_E).restrict
+          (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
+            (I := I) (M := M) α)]
+      Chart.smoothExtension
+        (I := I) (M := M) α
+        (fun x : M => ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
+          : C^∞⟮I, M; ℝ⟯) : M → ℝ) x * u x) := by
+    filter_upwards [self_mem_ae_restrict
+      (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_measurableSet
+        (I := I) (M := M) α)] with y hy
+    exact (chartSmoothExt_eq_chartPushed_pou_on_target (I := I) (M := M) α u hy).symm
   have hcongr :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
         (d := Module.finrank ℝ E) p i
@@ -212,7 +210,7 @@ lemma chosenWeakPartial_chartPushed_ae_eq_fderiv
       (d := Module.finrank ℝ E) hp_one
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
         (I := I) (M := M) α)
-      (chartSmoothExt_eq_chartPushed_pou_ae (I := I) (M := M) α u).symm i
+      hae i
   exact hcongr.trans hψ_p
 
 end EquivalenceReverse
