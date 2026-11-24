@@ -3747,7 +3747,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.Transi
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.TransitionDiffeo.Defs
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CompactSupport
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CovariantDerivativePeeling
-public import DifferentialGeometry.Analysis.Sobolev.Chart.CovariantJetComparison
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartAe
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBound
 public import DifferentialGeometry.Analysis.Sobolev.Chart.CrossChartBounds.CrossChartBoundStrict
