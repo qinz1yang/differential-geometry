@@ -23,17 +23,6 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] in
-private theorem mdifferentiableAt_tangentConstAt_of_mem
-    (x₀ : M) (v : TangentSpace I x₀) {p : M}
-    (hp : p ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
-    MDiffAt
-      (T% (DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x₀ ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) :
-        (q : M) -> TangentSpace I q)) p := by
-  exact TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
-    (𝕜 := Real) (I := I) (x₀ := x₀) (p := p)
-    ((trivializationAt E (TangentSpace I) x₀).continuousLinearMapAt Real x₀ v) hp
-
-omit [FiniteDimensional ℝ E] in
 private theorem contMDiffAt_tangentConstAt_self_minTwo
     (x₀ : M) (v : TangentSpace I x₀) :
     ContMDiffAt I (I.prod 𝓘(Real, E)) (2 : ℕ∞)
@@ -138,10 +127,14 @@ theorem tangentConst_secondCovariantDerivative_eq_add_cov_mlieBracket_of_torsion
     filter_upwards [e.open_baseSet.mem_nhds
       (mem_baseSet_trivializationAt E (TangentSpace I) x)] with p hp
     have hAp : MDiffAt (T% Ac) p := by
-      simpa [Ac] using mdifferentiableAt_tangentConstAt_of_mem (I := I) x A
+      simpa [Ac] using TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+        (𝕜 := Real) (I := I) (x₀ := x) (p := p)
+        ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x A)
         (by simpa [e] using hp)
     have hBp : MDiffAt (T% Bc) p := by
-      simpa [Bc] using mdifferentiableAt_tangentConstAt_of_mem (I := I) x B
+      simpa [Bc] using TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+        (𝕜 := Real) (I := I) (x₀ := x) (p := p)
+        ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x B)
         (by simpa [e] using hp)
     have hzero :=
       congrArg
@@ -186,7 +179,9 @@ theorem tangentConst_torsion_bracket_eq_add
   let Cc : (p : M) -> TangentSpace I p := DifferentialGeometry.TensorLieDeriv.tangentConstInChart (𝕜 := Real) (I := I) x ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x C)
   let BrAB : (p : M) -> TangentSpace I p := VectorField.mlieBracket I Ac Bc
   have hC : MDiffAt (T% Cc) x := by
-    simpa [Cc] using mdifferentiableAt_tangentConstAt_of_mem (I := I) x C
+    simpa [Cc] using TensorLieDeriv.mdifferentiableAt_tangentConstInChart_of_mem
+      (𝕜 := Real) (I := I) (x₀ := x) (p := x)
+      ((trivializationAt E (TangentSpace I) x).continuousLinearMapAt Real x C)
       (mem_baseSet_trivializationAt E (TangentSpace I) x)
   have hBr : MDiffAt (T% BrAB) x := by
     simpa [BrAB, Ac, Bc] using
