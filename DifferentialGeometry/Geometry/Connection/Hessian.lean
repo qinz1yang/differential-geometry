@@ -243,15 +243,6 @@ theorem hessian_add_apply_of_contMDiffAt
   simp only [add_apply]
   ring
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-private lemma fin_cons_vec2 {x : M} (U V : TangentSpace I x) :
-    Fin.cons U (fun _ : Fin 1 => V) = vec2 (I := I) U V := by
-  funext i
-  fin_cases i
-  · rfl
-  · change V = V
-    rfl
-
 theorem hessian_symm_of_torsionFree
     [h1 : IsManifold I 1 M] [h2 : IsManifold I 2 M]
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -295,10 +286,18 @@ theorem hessian_symm_of_torsionFree
   let covXY : TangentSpace I x := (cov (fun p : M => X p) x) (Y x)
   let bracket : TangentSpace I x :=
     VectorField.mlieBracket I (fun p : M => X p) (fun p : M => Y p) x
-  have hvecUV : Fin.cons U (fun _ : Fin 1 => V) = vec2 (I := I) U V :=
-    fin_cons_vec2 U V
-  have hvecVU : Fin.cons V (fun _ : Fin 1 => U) = vec2 (I := I) V U :=
-    fin_cons_vec2 V U
+  have hvecUV : Fin.cons U (fun _ : Fin 1 => V) = vec2 (I := I) U V := by
+    funext i
+    fin_cases i
+    · rfl
+    · change V = V
+      rfl
+  have hvecVU : Fin.cons V (fun _ : Fin 1 => U) = vec2 (I := I) V U := by
+    funext i
+    fin_cases i
+    · rfl
+    · change U = U
+      rfl
   have hleft :
       totalNabla0SFun (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M)
           1 cov du x (vec2 (I := I) U V) =
@@ -381,8 +380,19 @@ theorem hessian_symm_apply_of_torsionFree
         (fun _ : Fin 1 => X x) := by
   let du := DifferentialGeometry.Geometry.Operator.duSec (I := I) (M := M) u hu
   have h := hessian_symm_of_torsionFree cov hTF hu (X x) (Y x)
-  rw [← fin_cons_vec2 (I := I) (X x) (Y x),
-      ← fin_cons_vec2 (I := I) (Y x) (X x)] at h
+  have hvecXY : Fin.cons (X x) (fun _ : Fin 1 => Y x) = vec2 (I := I) (X x) (Y x) := by
+    funext i
+    fin_cases i
+    · rfl
+    · change Y x = Y x
+      rfl
+  have hvecYX : Fin.cons (Y x) (fun _ : Fin 1 => X x) = vec2 (I := I) (Y x) (X x) := by
+    funext i
+    fin_cases i
+    · rfl
+    · change X x = X x
+      rfl
+  rw [← hvecXY, ← hvecYX] at h
   rw [totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) 1 cov X du x (fun _ : Fin 1 => Y x),
       totalNabla0SFun_apply_section (𝕜 := ℝ) (E := E) (H := H)
