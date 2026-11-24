@@ -6,8 +6,6 @@ Authors: Zhengyang Zhang
 module
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.Deformation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.FiniteMassBoundary
-public import DifferentialGeometry.Analysis.GeometricMeasure.Currents.MassCompactness
-public import DifferentialGeometry.Analysis.GeometricMeasure.Deformation.PolyhedralSkeleton
 public import DifferentialGeometry.Analysis.GeometricMeasure.Integrality.CycleReduction
 
 @[expose] public section
