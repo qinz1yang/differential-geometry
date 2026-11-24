@@ -13,19 +13,13 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E F : Type*} [NormedAddC
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 
-private theorem writtenInExtChartAt_id_transContinuousLinearEquiv_apply
-    (e : E ≃L[𝕜] F) (x : N) (y : F) :
-    writtenInExtChartAt (I.transContinuousLinearEquiv e) I x (id : N → N) y =
-      (extChartAt I x) ((extChartAt I x).symm (e.symm y)) := by
-  simp only [writtenInExtChartAt, Function.comp_apply, id_eq,
-    ModelWithCorners.coe_extChartAt_transContinuousLinearEquiv_symm]
-
 private theorem writtenInExtChartAt_id_transContinuousLinearEquiv_eqOn
     (e : E ≃L[𝕜] F) (x : N) :
     Set.EqOn (writtenInExtChartAt (I.transContinuousLinearEquiv e) I x (id : N → N))
       (fun y : F => e.symm y) (extChartAt (I.transContinuousLinearEquiv e) x).target := by
   intro y hy
-  rw [writtenInExtChartAt_id_transContinuousLinearEquiv_apply]
+  simp only [writtenInExtChartAt, Function.comp_apply, id_eq,
+    ModelWithCorners.coe_extChartAt_transContinuousLinearEquiv_symm]
   have hy' : e.symm y ∈ (extChartAt I x).target := by
     rwa [ModelWithCorners.extChartAt_transContinuousLinearEquiv_target] at hy
   exact (extChartAt I x).right_inv hy'
