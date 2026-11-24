@@ -282,19 +282,7 @@ theorem exists_pos_lRegularizedSpeedSq_le :
       exact mul_le_mul_of_nonneg_left (add_le_add_right hratio _)
         (by norm_num)
 
-private theorem source_sq_eq {eps : Real} (heps : 0 < eps) :
-    4 * (1 / (128 * Real.sqrt eps)) ^ 2 = 1 / (4096 * eps) := by
-  rw [div_pow, mul_pow, Real.sq_sqrt heps.le]
-  field_simp [heps.ne']
-  ring
 
-private theorem source_speed_le {eps U : Real} (heps : 0 < eps)
-    (hU : U ≤ (1 / (128 * Real.sqrt eps)) ^ 2) :
-    4 * U ≤ 1 / (4096 * eps) := by
-  calc
-    4 * U ≤ 4 * (1 / (128 * Real.sqrt eps)) ^ 2 :=
-      mul_le_mul_of_nonneg_left hU (by norm_num)
-    _ = 1 / (4096 * eps) := source_sq_eq heps
 
 private theorem one_le_scaled {eps : Real} (heps : 0 < eps)
     (hsmall : eps ≤ 1 / 8192) : (1 : Real) ≤ 1 / (8192 * eps) := by
@@ -655,7 +643,14 @@ theorem exists_pos_lRegularizedCurve_mem_ball :
     exact (sq_le_sq₀ (Real.sqrt_nonneg _) hZrhs).2 hZ
   have hU0le : lRegularizedSpeedSq S (time : Real) alpha 0 ≤ 1 / (4096 * eps) := by
     rw [hU0]
-    exact source_speed_le heps hZsq
+    calc
+      4 * (S.base.metric (time : Real)).inner B.center Z Z ≤
+          4 * (1 / (128 * Real.sqrt eps)) ^ 2 :=
+        mul_le_mul_of_nonneg_left hZsq (by norm_num)
+      _ = 1 / (4096 * eps) := by
+        rw [div_pow, mul_pow, Real.sq_sqrt heps.le]
+        field_simp [heps.ne']
+        ring
   have hone : (1 : Real) ≤ 1 / (8192 * eps) :=
     one_le_scaled heps hepsTiny
   have hspeedBound : ∀ q ∈ Set.Icc (0 : Real) b,
