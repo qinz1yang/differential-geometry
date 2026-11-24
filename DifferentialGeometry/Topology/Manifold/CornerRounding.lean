@@ -113,16 +113,6 @@ theorem cornerSquaring_second_face_iff {p : ℝ × ℝ} (hp : 0 ≤ p.1 ∧ 0 �
   · intro h
     simp [cornerSquaring, h, sq_nonneg]
 
-private theorem norm_sq_pos_of_ne_zero {p : ℝ × ℝ} (hp : p ≠ 0) :
-    0 < p.1 ^ 2 + p.2 ^ 2 := by
-  by_contra hn
-  apply hp
-  apply Prod.ext
-  · change p.1 = 0
-    nlinarith [sq_nonneg p.1, sq_nonneg p.2]
-  · change p.2 = 0
-    nlinarith [sq_nonneg p.1, sq_nonneg p.2]
-
 private theorem cornerRoot_eq_first {p : ℝ × ℝ} (hp : 0 ≤ p.1)
     (ha : 0 < Real.sqrt (p.1 ^ 2 + p.2 ^ 2) + p.2) :
     cornerRoot p = ((cornerRoot p).1, p.1 / (2 * (cornerRoot p).1)) := by
@@ -145,7 +135,14 @@ private theorem cornerRoot_eq_second {p : ℝ × ℝ} (hp : 0 ≤ p.1)
 
 theorem contDiffWithinAt_cornerRoot {p : ℝ × ℝ} (hp : 0 ≤ p.1) (hne : p ≠ 0) :
     ContDiffWithinAt ℝ ∞ cornerRoot {z : ℝ × ℝ | 0 ≤ z.1} p := by
-  have hq := norm_sq_pos_of_ne_zero hne
+  have hq : 0 < p.1 ^ 2 + p.2 ^ 2 := by
+    by_contra hn
+    apply hne
+    apply Prod.ext
+    · change p.1 = 0
+      nlinarith [sq_nonneg p.1, sq_nonneg p.2]
+    · change p.2 = 0
+      nlinarith [sq_nonneg p.1, sq_nonneg p.2]
   have hr : ContDiffAt ℝ ∞ (fun z : ℝ × ℝ => Real.sqrt (z.1 ^ 2 + z.2 ^ 2)) p :=
     ((contDiff_fst.pow 2).add (contDiff_snd.pow 2)).contDiffAt.sqrt (ne_of_gt hq)
   have hrpos : 0 < Real.sqrt (p.1 ^ 2 + p.2 ^ 2) := Real.sqrt_pos.2 hq
