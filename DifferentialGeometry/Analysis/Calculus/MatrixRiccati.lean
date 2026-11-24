@@ -52,15 +52,6 @@ theorem hasDerivWithinAt_trace
     (HasDerivWithinAt.fun_sum fun i (_ : i ∈ Finset.univ) =>
       hasDerivWithinAt_pi.mp (hasDerivWithinAt_pi.mp hA i) i)
 
-omit [Fintype n] [DecidableEq n] in
-theorem hasDerivWithinAt_matrix
-    [Finite n]
-    (A : ℝ → Matrix n n ℝ) (A' : Matrix n n ℝ) (J : Set ℝ) (t : ℝ)
-    (hA : ∀ i j, HasDerivWithinAt (fun s => A s i j) (A' i j) J t) :
-    HasDerivWithinAt A A' J t := by
-  let : Fintype n := Fintype.ofFinite n
-  exact hasDerivWithinAt_pi.mpr fun i => hasDerivWithinAt_pi.mpr fun j => hA i j
-
 theorem hasDerivWithinAt_trace_mul {ι : Type*} [Fintype ι]
     (B T : ℝ → Matrix ι ι ℝ) (Bdot Tdot : Matrix ι ι ℝ)
     (J : Set ℝ) (t : ℝ)

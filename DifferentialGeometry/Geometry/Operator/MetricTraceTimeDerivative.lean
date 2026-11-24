@@ -51,12 +51,16 @@ theorem hasDerivWithinAt_metricTracePair0SAt
       (Fin (Module.finrank ℝ (TangentSpace I x))) ℝ :=
     Matrix.of fun i j => Tdot (DifferentialGeometry.Geometry.Curvature.vec2 (basis j) (basis i))
   have hG : HasDerivWithinAt G Gdot J t := by
-    apply hasDerivWithinAt_matrix
-    intro i j
+    apply hasDerivWithinAt_pi.mpr
+    intro i
+    apply hasDerivWithinAt_pi.mpr
+    intro j
     simpa [G, Gdot] using hg (basis i) (basis j)
   have hB : HasDerivWithinAt B (-(B t * Gdot * B t)) J t := by
-    apply hasDerivWithinAt_matrix
-    intro i j
+    apply hasDerivWithinAt_pi.mpr
+    intro i
+    apply hasDerivWithinAt_pi.mpr
+    intro j
     have h := Metric.basisInvMetric_hasDerivWithinAt (I := I) g x basis
       (fun a b => gdot (DifferentialGeometry.Geometry.Curvature.vec2 (basis a) (basis b)))
       J t (fun a b => hg (basis a) (basis b)) i j
@@ -69,8 +73,10 @@ theorem hasDerivWithinAt_metricTracePair0SAt
       simp only [B, Gdot, Matrix.of_apply]
     simpa [B, hderiv] using h
   have hT : HasDerivWithinAt Tmat TdotMat J t := by
-    apply hasDerivWithinAt_matrix
-    intro i j
+    apply hasDerivWithinAt_pi.mpr
+    intro i
+    apply hasDerivWithinAt_pi.mpr
+    intro j
     simpa [Tmat, TdotMat] using
       hT (DifferentialGeometry.Geometry.Curvature.vec2 (basis j) (basis i))
   have hGsym : (G t).IsSymm := by
