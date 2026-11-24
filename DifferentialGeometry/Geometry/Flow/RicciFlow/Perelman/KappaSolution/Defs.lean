@@ -71,15 +71,6 @@ theorem KappaSolution.curvatureOperator_nonnegative_at
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) :=
   hS.curvatureOperator_nonnegative t ht x
 
-theorem KappaSolution.noncollapsed_below_scale
-    {T kappa : Real}
-    {S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.ancient T)}
-    (hS : KappaSolution (I := I) (kappa := kappa) S)
-    {rho : Real} (hrho : 0 < rho) :
-    KappaNoncollapsedBelowScale S kappa rho := by
-  exact (kappa_noncollapsed_on_all_scales_iff.mp hS.noncollapsed).2 rho hrho
-
 end
 
 end DifferentialGeometry.RicciFlow.Perelman
