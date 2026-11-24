@@ -2908,7 +2908,6 @@ public import DifferentialGeometry.Analysis.ODE.Linear.Reciprocal
 public import DifferentialGeometry.Analysis.ODE.Linear.SolutionOperator
 public import DifferentialGeometry.Analysis.ODE.LinearGrowthComplete
 public import DifferentialGeometry.Analysis.ODE.LinearIntegralEquation
-public import DifferentialGeometry.Analysis.ODE.LinearOrthonormalFrame
 public import DifferentialGeometry.Analysis.ODE.LinearUniqueness
 public import DifferentialGeometry.Analysis.ODE.MatrixGram
 public import DifferentialGeometry.Analysis.ODE.MatrixJacobiComparison
@@ -3805,7 +3804,6 @@ public import DifferentialGeometry.Analysis.Parabolic.WeightedEnergy
 public import DifferentialGeometry.Analysis.ParameterSelection.Acyclic
 public import DifferentialGeometry.Analysis.ParameterSelection.AcyclicBounds
 public import DifferentialGeometry.Analysis.ParameterSelection.AdjustmentBudget
-public import DifferentialGeometry.Analysis.ParameterSelection.DependentParameterSelection
 public import DifferentialGeometry.Analysis.ParameterSelection.GreedySelection
 public import DifferentialGeometry.Analysis.ParameterSelection.MonotoneThreshold
 public import DifferentialGeometry.Analysis.ParameterSelection.ReciprocalScale
@@ -4587,7 +4585,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrec
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TameBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TraceDiagonalGrid
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TraceOperator
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Linearization
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.CurvatureContraction
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Deviation
