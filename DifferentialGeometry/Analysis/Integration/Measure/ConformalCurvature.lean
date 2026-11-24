@@ -193,19 +193,4 @@ theorem integral_inner_gradientFun_scalarCurv_conformalMetric
   simp only [mul_zero, sub_zero, add_sub_cancel_right]
   rfl
 
-theorem integral_inner_gradientFun_scalarCurv_conformalMetric_eq_zero_of_constant_scalarCurv
-    (g : SmoothRiemannianMetric I M) (hn : Module.finrank Real E = 2)
-    (u : C^∞⟮I, M; Real⟯)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    (hX : IsConformalVectorField (conformalMetric g u) X) {R : Real}
-    (hR : ∀ y, scalarCurv g y = R) :
-    (∫ x, (conformalMetric g u).inner x
-      (gradientFun (conformalMetric g u) (scalarCurv (conformalMetric g u)) x) (X x)
-      ∂riemannianVolumeMeasure (I := I) (M := M) (conformalMetric g u)) = 0 := by
-  rw [integral_inner_gradientFun_scalarCurv_conformalMetric g hn u X
-    ((isConformalVectorField_conformalMetric_iff g u X).mp hX)]
-  have hf : scalarCurv g = fun _ => R := funext hR
-  simp_rw [inner_gradientFun, hf, mvfderiv_const, zero_apply]
-  exact integral_zero _ _
-
 end DifferentialGeometry.Integral.Measure
