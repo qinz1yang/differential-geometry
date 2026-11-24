@@ -45,19 +45,6 @@ private theorem connected_of_dense_local_inter {X : Type*} [TopologicalSpace X]
   rw [← subset_antisymm hCU hUC]
   exact isPreconnected_connectedComponentIn
 
-private theorem chart_inverse_interior
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (p : M) {v : E} (hv : v ∈ interior (extChartAt I p).target) :
-    (extChartAt I p).symm v ∈ I.interior M := by
-  have hvt : v ∈ (extChartAt I p).target := interior_subset hv
-  have hy : (extChartAt I p).symm v ∈ (chartAt H p).source := by
-    simpa only [extChartAt_source] using (extChartAt I p).map_target hvt
-  apply (I.isInteriorPoint_iff_of_mem_atlas (n := ∞) (by simp) (chart_mem_atlas H p) hy).mpr
-  change (extChartAt I p) ((extChartAt I p).symm v) ∈ interior (extChartAt I p).target
-  simpa only [(extChartAt I p).right_inv hvt] using hv
-
 private theorem locally_preconnected_inter_interior
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
@@ -89,25 +76,23 @@ private theorem locally_preconnected_inter_interior
       have hvt := hsub ⟨hv.1, interior_subset hv.2⟩
       have hvi : v ∈ interior (extChartAt I p).target :=
         (extChartAt_target_eventuallyEqSet_of_mem hvt).symm.mem_interior hv.2
-      refine ⟨⟨(extChartAt I p).map_target hvt, ?_⟩, chart_inverse_interior I p hvi⟩
+      refine ⟨⟨(extChartAt I p).map_target hvt, ?_⟩, (by
+        have hy : (extChartAt I p).symm v ∈ (chartAt H p).source := by
+          simpa only [extChartAt_source] using (extChartAt I p).map_target hvt
+        apply (I.isInteriorPoint_iff_of_mem_atlas (n := ∞) (by simp) (chart_mem_atlas H p) hy).mpr
+        change (extChartAt I p) ((extChartAt I p).symm v) ∈ interior (extChartAt I p).target
+        simpa only [(extChartAt I p).right_inv hvt] using hvi)⟩
       simpa only [mem_preimage, (extChartAt I p).right_inv hvt] using hv.1
   rw [he]
   apply ((convex_ball (extChartAt I p p) r).inter I.convex_range.interior).isPreconnected.image
   exact (continuousOn_extChartAt_symm p).mono (fun _ hv => hsub ⟨hv.1, interior_subset hv.2⟩)
-
-private theorem interior_nonempty
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [ConnectedSpace M] : (I.interior M).Nonempty :=
-  (dense_interior I).nonempty
 
 theorem isConnected_interior
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [ConnectedSpace M] : IsConnected (I.interior M) :=
-  connected_of_dense_local_inter (dense_interior I) (interior_nonempty I)
+  connected_of_dense_local_inter (dense_interior I) ((dense_interior I).nonempty)
     (locally_preconnected_inter_interior I)
 
 end ModelWithCorners
