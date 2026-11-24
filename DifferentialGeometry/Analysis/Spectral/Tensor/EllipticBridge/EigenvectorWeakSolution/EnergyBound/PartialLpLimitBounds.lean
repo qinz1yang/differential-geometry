@@ -87,20 +87,6 @@ lemma eigenvalue_pos
       rw [h_zero, norm_zero] at h_norm
       exact one_ne_zero h_norm.symm)).1
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma eLpNorm_lpClass_eq_ofReal_norm
-    (α : M) (w : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
-    eLpNorm ((w : EuclN → ℝ)) 2
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α))
-      = ENNReal.ofReal ‖w‖ := by
-  have h_eq : eLpNorm ((w : EuclN → ℝ)) 2
-      ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)) =
-      eLpNorm ((w : EuclN → ℝ)) 2 (chartLebesgueMeasure (I := I) (M := M) α) := rfl
-  rw [h_eq, Lp.norm_def, ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top w)]
-
 open DifferentialGeometry.Analysis.Spectral in
 private lemma partialLpLimit_eq_clm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -148,8 +134,19 @@ theorem partialLpLimit_eLpNorm_le
   refine ⟨‖eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k‖,
     norm_nonneg (eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k),
     fun i => ?_⟩
-  rw [eLpNorm_lpClass_eq_ofReal_norm (I := I) (M := M) α
-    (partialLpLimit (I := I) (M := M) g r s i α P k)]
+  have hLpNorm : ∀ w : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α),
+      eLpNorm ((w : EuclN → ℝ)) 2
+          ((volume : Measure EuclN).restrict
+            (chartTargetEuclid (I := I) (M := M) α)) =
+        ENNReal.ofReal ‖w‖ := by
+    intro w
+    have h_eq : eLpNorm ((w : EuclN → ℝ)) 2
+        ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)) =
+        eLpNorm ((w : EuclN → ℝ)) 2
+          (chartLebesgueMeasure (I := I) (M := M) α) := rfl
+    rw [h_eq, Lp.norm_def, ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top w)]
+  rw [hLpNorm]
   have h_bound :
       ‖partialLpLimit (I := I) (M := M) g r s i α P k‖ ≤
         ‖eigenvectorChartPartialCLM (I := I) (M := M) g r s α P k‖ *
@@ -235,8 +232,19 @@ theorem cutoffPartialLpLimit_eLpNorm_le
     norm_nonneg (eigenvectorCutoffChartPartialCLM (I := I) (M := M)
       g r s α P k),
     fun i => ?_⟩
-  rw [eLpNorm_lpClass_eq_ofReal_norm (I := I) (M := M) α
-    (cutoffPartialLpLimit (I := I) (M := M) g r s i α P k)]
+  have hLpNorm : ∀ w : Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α),
+      eLpNorm ((w : EuclN → ℝ)) 2
+          ((volume : Measure EuclN).restrict
+            (chartTargetEuclid (I := I) (M := M) α)) =
+        ENNReal.ofReal ‖w‖ := by
+    intro w
+    have h_eq : eLpNorm ((w : EuclN → ℝ)) 2
+        ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)) =
+        eLpNorm ((w : EuclN → ℝ)) 2
+          (chartLebesgueMeasure (I := I) (M := M) α) := rfl
+    rw [h_eq, Lp.norm_def, ENNReal.ofReal_toReal (Lp.eLpNorm_ne_top w)]
+  rw [hLpNorm]
   have h_bound :
       ‖cutoffPartialLpLimit (I := I) (M := M) g r s i α P k‖ ≤
         ‖eigenvectorCutoffChartPartialCLM (I := I) (M := M) g r s α P k‖ *
