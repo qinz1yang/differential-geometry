@@ -24,11 +24,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev EuclideanHalfSpaceInteriorSmooth.E2 := EuclideanSpace ℝ (Fin 2)
-abbrev EuclideanHalfSpaceInteriorSmooth.E3 := EuclideanSpace ℝ (Fin 3)
-
 def halfSpaceThreeSplitDiffeomorph :
-    Diffeomorph (𝓡 3) (𝓘(ℝ).prod (𝓡 2)) EuclideanHalfSpaceInteriorSmooth.E3 (ℝ × EuclideanHalfSpaceInteriorSmooth.E2) ∞ where
+    Diffeomorph (𝓡 3) (𝓘(ℝ).prod (𝓡 2)) (EuclideanSpace ℝ (Fin 3)) (ℝ × (EuclideanSpace ℝ (Fin 2))) ∞ where
   toEquiv := halfSpaceThreeSplit.toEquiv
   contMDiff_toFun := by
     rw [← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
@@ -45,7 +42,7 @@ def halfSpaceInteriorPartialDiffeomorph (a : ℝ) :
 
 def halfSpaceThreeModelDiffeomorph :
     Diffeomorph ((𝓡∂ 1).prod (𝓡 2)) (𝓡∂ 3)
-      (ModelProd (EuclideanHalfSpace 1) EuclideanHalfSpaceInteriorSmooth.E2) (EuclideanHalfSpace 3) ∞ :=
+      (ModelProd (EuclideanHalfSpace 1) (EuclideanSpace ℝ (Fin 2))) (EuclideanHalfSpace 3) ∞ :=
   modelLinearHomeomorphDiffeomorph ((𝓡∂ 1).prod (𝓡 2)) (𝓡∂ 3)
     (euclideanHalfSpaceProdLeftHomeomorph 0 2)
     (euclideanHalfSpaceProdLeftCoordinates 0 2)
@@ -53,7 +50,7 @@ def halfSpaceThreeModelDiffeomorph :
 
 def halfSpaceThreeProductDiffeomorph :
     Diffeomorph ((𝓡∂ 1).prod (𝓡 2)) (𝓡∂ 3)
-      (EuclideanHalfSpace 1 × EuclideanHalfSpaceInteriorSmooth.E2) (EuclideanHalfSpace 3) ∞ where
+      (EuclideanHalfSpace 1 × (EuclideanSpace ℝ (Fin 2))) (EuclideanHalfSpace 3) ∞ where
   toEquiv := halfSpaceThreeModelDiffeomorph.toEquiv
   contMDiff_toFun := by
     rw [chartedSpaceSelf_prod]
@@ -63,11 +60,11 @@ def halfSpaceThreeProductDiffeomorph :
     exact halfSpaceThreeModelDiffeomorph.symm.contMDiff
 
 def halfSpaceThreeInteriorPartialDiffeomorph (a : ℝ) :
-    _root_.PartialDiffeomorph (𝓡 3) (𝓡∂ 3) EuclideanHalfSpaceInteriorSmooth.E3 (EuclideanHalfSpace 3) ∞ :=
+    _root_.PartialDiffeomorph (𝓡 3) (𝓡∂ 3) (EuclideanSpace ℝ (Fin 3)) (EuclideanHalfSpace 3) ∞ :=
   (halfSpaceThreeSplitDiffeomorph.toPartialDiffeomorph.trans
     (DifferentialGeometry.Topology.PartialDiffeomorph.prod
       (halfSpaceInteriorPartialDiffeomorph a)
-      (Diffeomorph.refl (𝓡 2) EuclideanHalfSpaceInteriorSmooth.E2 ∞).toPartialDiffeomorph)).trans
+      (Diffeomorph.refl (𝓡 2) (EuclideanSpace ℝ (Fin 2)) ∞).toPartialDiffeomorph)).trans
         halfSpaceThreeProductDiffeomorph.toPartialDiffeomorph
 
 theorem halfSpaceThreeInteriorPartialDiffeomorph_toOpen (a : ℝ) :

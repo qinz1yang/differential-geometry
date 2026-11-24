@@ -14,14 +14,11 @@ open DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev NativeRetainedBoundary.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev NativeRetainedBoundary.E2 := EuclideanSpace ℝ (Fin 2)
-abbrev NativeRetainedBoundary.S2 := Metric.sphere (0 : NativeRetainedBoundary.E3) 1
-abbrev Collar (B : ℝ) := NativeRetainedBoundary.S2 × Ico (0 : ℝ) B
+abbrev Collar (B : ℝ) := (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) × Ico (0 : ℝ) B
 local instance NativeRetainedBoundary.instHasSmoothBoundaryERIHIR : HasSmoothBoundary ProductHalfSpaceBoundary.ProductEuclideanSpace ProductHalfSpaceBoundary.HalfSpaceProduct ProductHalfSpaceBoundary.SphereHalfSpaceModel := productHalfSpaceBoundaryModel
-private local instance : Nonempty (HasSmoothBoundary.boundaryH ProductHalfSpaceBoundary.SphereHalfSpaceModel) := show Nonempty NativeRetainedBoundary.E2 from inferInstance
+private local instance : Nonempty (HasSmoothBoundary.boundaryH ProductHalfSpaceBoundary.SphereHalfSpaceModel) := show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 local instance NativeRetainedBoundary.instChartedSpaceE2BoundaryManifoldProdEuclideanSpaceRealFinOfNatNatModelProdEuclideanHalfSpaceIROfIsManifoldSomeENatTop {M : Type*} [TopologicalSpace M] [ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct M]
-    [IsManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ M] : ChartedSpace NativeRetainedBoundary.E2 (BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) := BoundaryManifold.chartedSpace (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel)
+    [IsManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ M] : ChartedSpace (EuclideanSpace ℝ (Fin 2)) (BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) := BoundaryManifold.chartedSpace (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel)
 private local instance {M : Type*} [TopologicalSpace M] [ChartedSpace ProductHalfSpaceBoundary.HalfSpaceProduct M]
     [IsManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ M] : IsManifold (𝓡 2) ∞ (BoundaryManifold ProductHalfSpaceBoundary.SphereHalfSpaceModel M) := BoundaryManifold.isManifold (I := ProductHalfSpaceBoundary.SphereHalfSpaceModel)
 def nativeFaceForward {B : ℝ} (hB : 0 < B) :

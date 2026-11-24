@@ -26,8 +26,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.OrientedBallChart
 
-abbrev OrientedBallChartOpenImage.E3 := EuclideanSpace ℝ (Fin 3)
-
 universe u v
 
 variable {M : ClosedOrientedManifold.{u} 3} {N : ClosedOrientedManifold.{v} 3}
@@ -38,8 +36,8 @@ theorem exists_orientedBallChart_of_open_embedding
     (hfo : ∀ x, Orientation.map (Fin 3)
       (hf.mfderivToContinuousLinearEquiv (by simp) x).toLinearEquiv
       (M.orientation.orientation x.val) = N.orientation.orientation (f x))
-    (hU : ∀ x ∈ Metric.closedBall (0 : OrientedBallChartOpenImage.E3) 2, c.chart x ∈ U) :
-    ∃ d : OrientedBallChart N, ∀ x (hx : x ∈ Metric.closedBall (0 : OrientedBallChartOpenImage.E3) 2),
+    (hU : ∀ x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2, c.chart x ∈ U) :
+    ∃ d : OrientedBallChart N, ∀ x (hx : x ∈ Metric.closedBall (0 : (EuclideanSpace ℝ (Fin 3))) 2),
       d.chart x = f ⟨c.chart x, hU x hx⟩ := by
   classical
   obtain ⟨d, hsub, hd, hb⟩ := c.toBallChart.exists_ballChart_of_open_embedding U f hf hinj hU
@@ -47,8 +45,8 @@ theorem exists_orientedBallChart_of_open_embedding
   intro x hx
   have hxsrc := hsub hx
   obtain ⟨hxU, hxval⟩ := hd x hx
-  have h0U : c.chart (0 : OrientedBallChartOpenImage.E3) ∈ U := hU 0 (Metric.mem_closedBall_self (by norm_num))
-  let g : OrientedBallChartOpenImage.E3 → U := fun y =>
+  have h0U : c.chart (0 : (EuclideanSpace ℝ (Fin 3))) ∈ U := hU 0 (Metric.mem_closedBall_self (by norm_num))
+  let g : (EuclideanSpace ℝ (Fin 3)) → U := fun y =>
     if hy : c.chart y ∈ U then ⟨c.chart y, hy⟩ else ⟨c.chart 0, h0U⟩
   have hgx : g x = ⟨c.chart x, hxU⟩ := dite_eq_left hxU
   have hgc : (fun y => (g y).val) =ᶠ[𝓝 x] c.chart := by
@@ -58,7 +56,7 @@ theorem exists_orientedBallChart_of_open_embedding
   have hcg := IsLocalDiffeomorphAt.of_eventuallyEq hgc (c.chart.isLocalDiffeomorphAt _ _ _ hxsrc)
   have hgloc : IsLocalDiffeomorphAt (𝓡 3) (𝓡 3) ∞ g x :=
     DifferentialGeometry.isLocalDiffeomorphAt_subtypeCodRestrict (fun y => (g y).property) hcg
-  have hdg : (d.chart : OrientedBallChartOpenImage.E3 → N.Carrier) =ᶠ[𝓝 x] f ∘ g := by
+  have hdg : (d.chart : (EuclideanSpace ℝ (Fin 3)) → N.Carrier) =ᶠ[𝓝 x] f ∘ g := by
     filter_upwards [d.chart.open_source.mem_nhds hx] with y hy
     obtain ⟨hyU, hyval⟩ := hd y hy
     rw [hyval]

@@ -19,8 +19,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-abbrev SphereAnnulusBoundaryMatching.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev SphereAnnulusBoundaryMatching.S2 := Metric.sphere (0 : SphereAnnulusBoundaryMatching.E3) 1
+abbrev SphereAnnulusBoundaryMatching.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 
 private local instance : DifferentialGeometry.Integral.DivergenceTheorem.WithBoundary.HasSmoothBoundary
     (EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 1))
@@ -28,7 +27,7 @@ private local instance : DifferentialGeometry.Integral.DivergenceTheorem.WithBou
   productHalfSpaceBoundaryModel
 
 private theorem injective_mfderiv_of_smooth_partial_equiv
-    (e : PartialEquiv (SphereAnnulusBoundaryMatching.S2 × unitInterval) SphereAnnulusBoundaryMatching.E3) (hes : e.source = univ)
+    (e : PartialEquiv (SphereAnnulusBoundaryMatching.S2 × unitInterval) (EuclideanSpace ℝ (Fin 3))) (hes : e.source = univ)
     (he : ContMDiff ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) ∞ e) (hei : ContMDiffOn (𝓡 3) ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ e.symm e.target)
     (q : SphereAnnulusBoundaryMatching.S2 × unitInterval) : Injective (mfderiv ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) e q) := by
   have hcomp : e.symm ∘ e = id := funext (fun p => e.left_inv (hes ▸ mem_univ p))
@@ -43,9 +42,9 @@ private theorem injective_mfderiv_of_smooth_partial_equiv
   exact h
 
 theorem exists_parametrized_sphere_annulus_of_smooth_partial_equiv
-    (e : PartialEquiv (SphereAnnulusBoundaryMatching.S2 × unitInterval) SphereAnnulusBoundaryMatching.E3) (hes : e.source = univ)
+    (e : PartialEquiv (SphereAnnulusBoundaryMatching.S2 × unitInterval) (EuclideanSpace ℝ (Fin 3))) (hes : e.source = univ)
     (he : ContMDiff ProductHalfSpaceBoundary.SphereHalfSpaceModel (𝓡 3) ∞ e) (hei : ContMDiffOn (𝓡 3) ProductHalfSpaceBoundary.SphereHalfSpaceModel ∞ e.symm e.target)
-    (e₀ e₁ : SphereAnnulusBoundaryMatching.S2 → SphereAnnulusBoundaryMatching.E3)
+    (e₀ e₁ : SphereAnnulusBoundaryMatching.S2 → (EuclideanSpace ℝ (Fin 3)))
     (he₀ : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₀)
     (he₁ : IsSmoothEmbedding (𝓡 2) (𝓡 3) ∞ e₁)
     (hfront : frontier e.target = range e₀ ∪ range e₁) :
@@ -55,7 +54,7 @@ theorem exists_parametrized_sphere_annulus_of_smooth_partial_equiv
         ∀ p : SphereAnnulusBoundaryMatching.S2, e (Ψ (η p,1)) = e₁ p := by
   let : ConnectedSpace SphereAnnulusBoundaryMatching.S2 := isConnected_iff_connectedSpace.mp
     (isConnected_sphere (by rw [← Module.finrank_eq_rank]; norm_num)
-      (0 : SphereAnnulusBoundaryMatching.E3) (by norm_num : (0 : ℝ) ≤ 1))
+      (0 : (EuclideanSpace ℝ (Fin 3))) (by norm_num : (0 : ℝ) ≤ 1))
   have hinj := e.injective_of_source_eq_univ hes
   have hclosed := he.continuous.isClosedEmbedding hinj
   have hder := injective_mfderiv_of_smooth_partial_equiv e hes he hei
