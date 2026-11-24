@@ -5032,7 +5032,6 @@ public import DifferentialGeometry.Analysis.TensorProduct.Fiber
 public import DifferentialGeometry.Analysis.TensorProduct.HomEquiv
 public import DifferentialGeometry.Analysis.TimeInterval
 public import DifferentialGeometry.Analysis.TimeInterval.Basic
-public import DifferentialGeometry.Analysis.TimeInterval.Defs
 public import DifferentialGeometry.Analysis.Viscosity.ColeHopf
 public import DifferentialGeometry.Analysis.Viscosity.Comparison
 public import DifferentialGeometry.Analysis.Viscosity.Distribution

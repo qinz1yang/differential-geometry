@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.TimeInterval.Defs
+public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 @[expose] public section
