@@ -80,9 +80,11 @@ theorem has_uniform_zero_order_nonlinearity_bound
     HasUniformZeroOrderNonlinearityBound (I := I) (M := M) gBase Λ
       (zeroOrderNonlinearityParameters (I := I) (M := M) gBase Λ Ksup) := by
   refine ⟨?_, ?_⟩
-  · exact nZeroC_nonneg hKsup Λ
+  · change 0 ≤ zeroStateRemainderBound Ksup Λ
       ((riemannianVolumeMeasure (I := I) (M := M) gBase).real Set.univ)
       (Module.finrank ℝ E)
+    unfold zeroStateRemainderBound
+    positivity
   · intro g hEq hjet R δ hR hδ hreal hcore
     have hcomp : ∀ (x : M) (v : TangentSpace I x),
         Λ⁻¹ * gBase.inner x v v ≤ g.inner x v v ∧

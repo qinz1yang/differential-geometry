@@ -205,11 +205,6 @@ private theorem hsOne_sq (g₀ : SmoothRiemannianMetric I M)
 def zeroStateRemainderBound (Ksup Λ volBase : ℝ) (n : ℕ) : ℝ :=
   Real.sqrt 2 * (2 * (Ksup * Real.sqrt (Real.sqrt (Λ ^ n) * volBase)))
 
-theorem nZeroC_nonneg {Ksup : ℝ} (hKsup : 0 ≤ Ksup) (Λ volBase : ℝ) (n : ℕ) :
-    0 ≤ zeroStateRemainderBound Ksup Λ volBase n := by
-  unfold zeroStateRemainderBound
-  positivity
-
 omit [BoundarylessManifold I M] in
 theorem staticN_h1_le (gBase g₀ : SmoothRiemannianMetric I M)
     {Λ Ksup : ℝ} (hKsup : 0 ≤ Ksup)
