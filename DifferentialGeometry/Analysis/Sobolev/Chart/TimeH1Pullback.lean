@@ -92,19 +92,6 @@ private theorem smoothToH1ComplDirichlet_time_regular
     apply h.congr_of_eventuallyEq
     exact Filter.Eventually.of_forall fun s => (hLeq s).symm
 
-theorem contDiffOn_one_smoothToH1ComplDirichlet
-    (q : SmoothRiemannianMetric I_hs M) (v v' : ℝ → SmoothScalarDirichlet q)
-    {J : Set ℝ} (hJ : IsOpen J)
-    (hv : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (v p.1).toFun p.2) (J ×ˢ univ))
-    (hv' : ContMDiffOn (𝓘(ℝ, ℝ).prod I_hs) 𝓘(ℝ, ℝ) ∞
-      (fun p : ℝ × M => (v' p.1).toFun p.2) (J ×ˢ univ))
-    (hd : ∀ t ∈ J, ∀ x, HasDerivAt (fun s => (v s).toFun x) ((v' t).toFun x) t)
-    {K : Set M} (hK : IsClosed K) (hKi : K ⊆ (I_hs).interior M)
-    (hv'K : ∀ t ∈ J, tsupport (v' t).toFun ⊆ K) :
-    ContDiffOn ℝ 1 (fun t => smoothToH1ComplDirichlet q (v t)) J :=
-  (smoothToH1ComplDirichlet_time_regular q v v' hJ hv hv' hd hK hKi hv'K).1
-
 theorem hasDerivAt_smoothToH1ComplDirichlet
     (q : SmoothRiemannianMetric I_hs M) (v v' : ℝ → SmoothScalarDirichlet q)
     {J : Set ℝ} (hJ : IsOpen J)
