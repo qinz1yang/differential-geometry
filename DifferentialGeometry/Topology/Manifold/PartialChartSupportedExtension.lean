@@ -58,10 +58,16 @@ theorem exists_diffeomorph_extension_of_partial_chart_family [T2Space M]
         (J p).symm x = extendChartById e (D p).symm x) ∧
       IsCompact (e.symm '' K) ∧ e.symm '' K ⊆ e.source ∧
       ∀ p x, x ∉ e.symm '' K → J p x = x ∧ (J p).symm x = x := by
-  have hmap (p : P) : MapsTo (D p) e.target e.target :=
-    mapsTo_of_injective_of_eqOn_compl (D p).injective hKt (fun z hz ↦ (hfix p z hz).1)
-  have hmapi (p : P) : MapsTo (D p).symm e.target e.target :=
-    mapsTo_of_injective_of_eqOn_compl (D p).symm.injective hKt (fun z hz ↦ (hfix p z hz).2)
+  have hmap (p : P) : MapsTo (D p) e.target e.target := by
+    intro x hx
+    by_contra hfx
+    have he : (D p) ((D p) x) = (D p) x := (hfix p _ (fun h => hfx (hKt h))).1
+    exact hfx (((D p).injective he).symm ▸ hx)
+  have hmapi (p : P) : MapsTo (D p).symm e.target e.target := by
+    intro x hx
+    by_contra hfx
+    have he : (D p).symm ((D p).symm x) = (D p).symm x := (hfix p _ (fun h => hfx (hKt h))).2
+    exact hfx (((D p).symm.injective he).symm ▸ hx)
   have hF := contMDiff_extendChartById_of_mapsTo e he hei hD hmap hK hKt
     (fun p z hz ↦ (hfix p z hz).1)
   have hG := contMDiff_extendChartById_of_mapsTo e he hei hDi hmapi hK hKt
@@ -107,8 +113,11 @@ theorem exists_diffeomorph_family_image_of_partial_chart [T2Space M]
     exists_diffeomorph_extension_of_partial_chart_family e he hei D hD hDi hK hKt hfix
   refine ⟨J, hJ, hJi, ?_, hJe, hJK, hJKs, hJfix⟩
   intro p
-  have hmap : MapsTo (D p) e.target e.target :=
-    mapsTo_of_injective_of_eqOn_compl (D p).injective hKt (fun z hz => (hfix p z hz).1)
+  have hmap : MapsTo (D p) e.target e.target := by
+    intro x hx
+    by_contra hfx
+    have he : (D p) ((D p) x) = (D p) x := (hfix p _ (fun h => hfx (hKt h))).1
+    exact hfx (((D p).injective he).symm ▸ hx)
   have hm (x : M) : J p x ∈ B p ↔ x ∈ A := by
     rw [(hJe p x).1]
     apply OpenPartialHomeomorph.extendById_mem_iff e (D p) hmap hA (hB p) (houtside p) _ x

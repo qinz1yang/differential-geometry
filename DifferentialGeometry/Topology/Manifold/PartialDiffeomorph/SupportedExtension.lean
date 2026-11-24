@@ -18,14 +18,6 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold
 
-theorem mapsTo_of_injective_of_eqOn_compl {X : Type*} {f : X → X}
-    (hf : Function.Injective f) {K U : Set X} (hKU : K ⊆ U)
-    (hfix : ∀ x, x ∉ K → f x = x) : MapsTo f U U := by
-  intro x hx
-  by_contra hfx
-  have he : f (f x) = f x := hfix _ (fun h ↦ hfx (hKU h))
-  exact hfx ((hf he).symm ▸ hx)
-
 section Smooth
 
 variable {E F EP H G HP M N P : Type*}
@@ -122,10 +114,16 @@ theorem exists_diffeomorph_family_extension [T2Space M]
   let c := e.symm.toOpenPartialHomeomorph
   have hfixi (p : P) (z : N) (hz : z ∉ K) : (D p).symm z = z := by
     simpa only [hfix p z hz] using (D p).symm_apply_apply z
-  have hmap (p : P) : MapsTo (D p) c.target c.target :=
-    mapsTo_of_injective_of_eqOn_compl (D p).injective hKs (fun z hz ↦ hfix p z hz)
-  have hmapi (p : P) : MapsTo (D p).symm c.target c.target :=
-    mapsTo_of_injective_of_eqOn_compl (D p).symm.injective hKs (fun z hz ↦ hfixi p z hz)
+  have hmap (p : P) : MapsTo (D p) c.target c.target := by
+    intro x hx
+    by_contra hfx
+    have he : (D p) ((D p) x) = (D p) x := hfix p _ (fun h => hfx (hKs h))
+    exact hfx (((D p).injective he).symm ▸ hx)
+  have hmapi (p : P) : MapsTo (D p).symm c.target c.target := by
+    intro x hx
+    by_contra hfx
+    have he : (D p).symm ((D p).symm x) = (D p).symm x := hfixi p _ (fun h => hfx (hKs h))
+    exact hfx (((D p).symm.injective he).symm ▸ hx)
   have hF := contMDiff_extendById_of_contMDiff_of_mapsTo c e.contMDiffOn_invFun
     e.contMDiffOn_toFun hD hmap hK hKs (fun p z hz ↦ hfix p z hz)
   have hG := contMDiff_extendById_of_contMDiff_of_mapsTo c e.contMDiffOn_invFun
