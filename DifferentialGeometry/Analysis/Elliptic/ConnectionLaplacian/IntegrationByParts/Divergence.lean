@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Elliptic.ConnectionLaplacian.IntegrationByParts.CovariantTensor.Mixed
 public import DifferentialGeometry.Geometry.Operator.TensorSlotCurryLeibniz
 public import DifferentialGeometry.Geometry.Curvature.SecondOrderDefect.MetricTraceFrame

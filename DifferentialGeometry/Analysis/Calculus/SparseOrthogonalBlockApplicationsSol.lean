@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.Calculus.MeanValue
 public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockDerivatives
-public import DifferentialGeometry.Analysis.InnerProductSpace.BlockNormBounds
 
 @[expose] public section
 
