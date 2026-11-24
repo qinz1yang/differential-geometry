@@ -152,19 +152,6 @@ private theorem second_fderiv_firstCoord_eq_zero
   rw [hnear.fderiv_eq]
   simp
 
-private theorem fderiv_apply_const
-    {d : ℕ} {v : EuclideanSpace ℝ (Fin d) → ℝ} {y : EuclideanSpace ℝ (Fin d)}
-    (hddv : DifferentiableAt ℝ (fderiv ℝ v) y)
-    (c h : EuclideanSpace ℝ (Fin d)) :
-    fderiv ℝ (fun z => fderiv ℝ v z c) y h =
-      fderiv ℝ (fderiv ℝ v) y h c := by
-  have h1 := hddv.hasFDerivAt.clm_apply (hasFDerivAt_const c y)
-  have h3 : fderiv ℝ (fun z => fderiv ℝ v z c) y =
-      (fderiv ℝ (fderiv ℝ v) y).flip c := by
-    simpa using h1.fderiv
-  rw [h3]
-  rfl
-
 private theorem laplacian_firstCoord_comp
     {d : ℕ} {v : EuclideanSpace ℝ (Fin d) → ℝ}
     {y : EuclideanSpace ℝ (Fin (d + 2))}
@@ -189,7 +176,16 @@ private theorem laplacian_firstCoord_comp
     (hv.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
   apply Finset.sum_congr rfl
   intro i _
-  rw [fderiv_apply_const hddv]
+  have hfac (c h : EuclideanSpace ℝ (Fin d)) :
+      fderiv ℝ (fun z => fderiv ℝ v z c) (firstCoord d y) h =
+        fderiv ℝ (fderiv ℝ v) (firstCoord d y) h c := by
+    have h1 := hddv.hasFDerivAt.clm_apply (hasFDerivAt_const c (firstCoord d y))
+    have h3 : fderiv ℝ (fun z => fderiv ℝ v z c) (firstCoord d y) =
+        (fderiv ℝ (fderiv ℝ v) (firstCoord d y)).flip c := by
+      simpa using h1.fderiv
+    rw [h3]
+    rfl
+  rw [hfac]
   exact second_fderiv_firstCoord_coord hv i
 
 
