@@ -56,15 +56,6 @@ theorem frontier_range_doublePositive_subset
       (interior_mono hsub) (by rw [hopen.interior_eq]; exact hgt)
     exact (Set.disjoint_left.mp disjoint_interior_frontier hzmem) hfront
 
-private theorem image_eq_self_of_mem_iff {α : Type*} {f g : α → α}
-    (hgf : Function.LeftInverse f g) {S : Set α} (h : ∀ x, f x ∈ S ↔ x ∈ S) :
-    f '' S = S := by
-  refine Set.Subset.antisymm ?_ ?_
-  · rintro y ⟨x, hx, rfl⟩
-    exact (h x).mpr hx
-  · intro y hy
-    exact ⟨g y, (h (g y)).mp (by rw [hgf y]; exact hy), hgf y⟩
-
 theorem exists_doublePositive_frontier_chart
     {M E F G : Type} [TopologicalSpace M] [CompactSpace M] [T2Space M]
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -328,9 +319,15 @@ theorem compactSupportFlow_doublePositive_image_eq
   have hmem := compactSupportFlow_doublePositive_mem_iff (M := M) (E := E) (F := F) (G := G)
     B J r hr hz hn c hheight hsmall hc ha hseam b₀ X hX hsupp htan
   have h' := hmem t
-  exact ⟨image_eq_self_of_mem_iff (f := (Φ t).toEquiv) (g := (Φ t).symm.toEquiv)
-      (fun y => (Φ t).toEquiv.apply_symm_apply y) (fun z => (h' z).1),
-    image_eq_self_of_mem_iff (f := (Φ t).symm.toEquiv) (g := (Φ t).toEquiv)
-      (fun y => (Φ t).toEquiv.symm_apply_apply y) (fun z => (h' z).2)⟩
+  have himage : ∀ (e : Double B ≃ Double B) {S : Set (Double B)},
+      (∀ z, e z ∈ S ↔ z ∈ S) → e '' S = S := by
+    intro e S hS
+    refine Set.Subset.antisymm ?_ ?_
+    · rintro y ⟨x, hx, rfl⟩
+      exact (hS x).mpr hx
+    · intro y hy
+      exact ⟨e.symm y, (hS (e.symm y)).mp (by simpa using hy), e.apply_symm_apply y⟩
+  exact ⟨himage (Φ t).toEquiv (fun z => (h' z).1),
+    himage (Φ t).symm.toEquiv (fun z => (h' z).2)⟩
 
 end DifferentialGeometry.Topology
