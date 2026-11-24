@@ -1,13 +1,17 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualChain
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.LpDecomposition
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Leibniz
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothFChartResidual.Linearity
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
+import all DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.H1Completion
+public import DifferentialGeometry.Analysis.Sobolev.Chart.SmoothDensity.SmoothMul
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.DensityExtension
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakGradientUnique
+public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.WeakProduct
 
 @[expose] public section
-
-open DifferentialGeometry.Geometry.Curvature
 
 noncomputable section
 
@@ -18,13 +22,360 @@ open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 namespace DifferentialGeometry
 namespace Analysis
 namespace Laplacian
-namespace FChartResidualRegularity
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+section
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
+open DifferentialGeometry.Analysis.Laplacian.ChartPushedWeakPartialOnVolume
+open DifferentialGeometry.Analysis.Laplacian.H1ComplGradientH1LipschitzBound
+open DifferentialGeometry.Analysis.Laplacian.H1ComplWeakPartialLimit
+open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
+open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainVariationalIdentityIntegralForm
+open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
+open DifferentialGeometry.Analysis.Sobolev.NirenbergEuclidean
+
+local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+namespace DiffChartBilinearH1Compl
+
+theorem memWkpChart_two_two_smooth_mul_laplacianDomain
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
+      (I := I) (M := M) 2 2
+      (fun x : M => (φ : M → ℝ) x *
+        ((H1ComplToLp (I := I) (M := M) g u_h :
+          Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x) := by
+  have h_uh := (laplacianDomain_memWkpChart_two
+    (I := I) (M := M) g hu_h).1
+  exact DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart_smooth_mul
+    (I := I) (M := M) (by norm_num : (1 : ℝ≥0∞) ≤ 2) φ h_uh
+
+theorem memWkpChart_two_two_smoothMulLp_laplacianDomain_coeFn
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
+      (I := I) (M := M) 2 2
+      ((smoothMulLp (I := I) (M := M) g φ
+        (H1ComplToLp (I := I) (M := M) g u_h) :
+        Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) := by
+  classical
+  have h_phase3 := smoothMulH1Compl_mem_laplacianDomain
+    (I := I) (M := M) g φ hu_h
+  have h_cstep := (laplacianDomain_memWkpChart_two
+    (I := I) (M := M) g h_phase3).1
+  have h_phase2 := H1ComplToLp_smoothMulH1Compl (I := I) (M := M) g φ u_h
+  rw [h_phase2] at h_cstep
+  exact h_cstep
+
+theorem memWkpChart_two_two_smoothMulLp_preimage_coeFn
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
+      (I := I) (M := M) 2 2
+      ((smoothMulLp (I := I) (M := M) g φ
+        (laplacianDomain.preimage (I := I) (M := M) g
+          ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+            (I := I) (M := M) g 1 hu_h⟩) :
+        Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) := by
+  classical
+  obtain ⟨w_h, hw_h_dom, hw_h_eq⟩ :=
+    laplacianDomainPow_two_preimage_eq (I := I) (M := M) g hu_h
+  have h_phase3 := smoothMulH1Compl_mem_laplacianDomain
+    (I := I) (M := M) g φ hw_h_dom
+  have h_cstep := (laplacianDomain_memWkpChart_two
+    (I := I) (M := M) g h_phase3).1
+  have h_phase2 := H1ComplToLp_smoothMulH1Compl (I := I) (M := M) g φ w_h
+  rw [h_phase2, hw_h_eq] at h_cstep
+  exact h_cstep
+
+end DiffChartBilinearH1Compl
+end
+
+section
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
+
+local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+namespace ResidualLpDecomposition
+
+omit [NeZero (Module.finrank ℝ E)] in
+lemma leibnizCompensatedSourceResidualCLMOfSmoothFactor_eq_fHLeibnizResidualLp
+    (g : SmoothRiemannianMetric I M) (α : M)
+    (u_h : H1Compl (I := I) (M := M) g) :
+    leibnizCompensatedSourceResidualCLMOfSmoothFactor (I := I) (M := M) g
+        (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h =
+      -((2 : ℝ) • gradInnerCLM (I := I) (M := M) g
+          (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h) -
+        smoothMulLp (I := I) (M := M) g
+          (laplacianOfChartPOU (I := I) (M := M) g α)
+          (H1ComplToLp (I := I) (M := M) g u_h) := by
+  classical
+  rw [leibnizCompensatedSourceResidualCLMOfSmoothFactor_apply]
+  rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem preimage_smoothMulH1Compl_eq_smoothMulLp_preimage_add_residual
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_dom : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    laplacianDomain.preimage (I := I) (M := M) g
+        ⟨smoothMulH1Compl (I := I) (M := M) g
+            (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h,
+          smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g
+            (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) hu_dom⟩ =
+      smoothMulLp (I := I) (M := M) g
+          (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+          (laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_dom⟩) +
+        leibnizCompensatedSourceResidualCLMOfSmoothFactor (I := I) (M := M) g
+          (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h := by
+  classical
+  have h_preimage_smoothMulH1Compl :=
+    laplacianDomain_preimage_smoothMulH1Compl (I := I) (M := M) g
+      (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) hu_dom
+  unfold leibnizCompensatedSourceOfSmoothFactor at h_preimage_smoothMulH1Compl
+  have h_diff_eq :
+      H1ComplToLp (I := I) (M := M) g u_h -
+        laplacianOp (I := I) (M := M) g ⟨u_h, hu_dom⟩ =
+      laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_dom⟩ := by
+    rw [laplacianOp_apply]
+    abel
+  rw [h_diff_eq] at h_preimage_smoothMulH1Compl
+  exact h_preimage_smoothMulH1Compl
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem leibnizCompensatedSourceResidualCLMOfSmoothFactor_eq_preimageDiff
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_dom : u_h ∈ laplacianDomain (I := I) (M := M) g) :
+    leibnizCompensatedSourceResidualCLMOfSmoothFactor (I := I) (M := M) g
+        (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h =
+      laplacianDomain.preimage (I := I) (M := M) g
+          ⟨smoothMulH1Compl (I := I) (M := M) g
+              (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h,
+            smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g
+              (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) hu_dom⟩ -
+        smoothMulLp (I := I) (M := M) g
+          (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+          (laplacianDomain.preimage (I := I) (M := M) g ⟨u_h, hu_dom⟩) := by
+  classical
+  have h := preimage_smoothMulH1Compl_eq_smoothMulLp_preimage_add_residual
+    (I := I) (M := M) g α hu_dom
+  rw [h]
+  abel
+
+end ResidualLpDecomposition
+end
+
+section
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+  hiding chartTargetEuclid chartTargetEuclid_isOpen
+open DifferentialGeometry.Analysis.Laplacian.ChartBilinearH1Compl
+open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainChartData
+open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
+open DifferentialGeometry.Analysis.Laplacian.GradInnerLpIdentity
+open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianVariational
+open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianDensityExtension
+open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
+open DifferentialGeometry.Analysis.Sobolev.Chart
+
+local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
+
+variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+namespace DiffChartBilinearH1ComplResidual
+
+private lemma rhoAlpha_mul_preimage_coeFn_memWkpChart_two_two
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
+      (I := I) (M := M) 2 2
+      (fun x : M => (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
+        ((laplacianDomain.preimage (I := I) (M := M) g
+            ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+              (I := I) (M := M) g 1 hu_h⟩ :
+          Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x) := by
+  classical
+  have h_preimage_h2 := (laplacianDomainPow_two_h2_plus_rhs_h2
+    (I := I) (M := M) g hu_h).2.1
+  exact DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart_smooth_mul
+    (I := I) (M := M) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) h_preimage_h2
+
+theorem fHLeibnizResidualLp_coeFn_memWkpChart_two_two_of_mem
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (h_mem : smoothMulH1Compl (I := I) (M := M) g
+        (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h ∈
+      laplacianDomainPow (I := I) (M := M) g 2) :
+    DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
+      (I := I) (M := M) 2 2
+      (fun x : M =>
+        ((laplacianDomain.preimage (I := I) (M := M) g
+            ⟨smoothMulH1Compl (I := I) (M := M) g
+                (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h,
+              smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g
+                (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+                (laplacianDomainPow_succ_subset_laplacianDomain
+                  (I := I) (M := M) g 1 hu_h)⟩ :
+          Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x -
+        (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
+          ((laplacianDomain.preimage (I := I) (M := M) g
+              ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+                (I := I) (M := M) g 1 hu_h⟩ :
+            Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x) := by
+  classical
+  have h_smHC_h2 := (laplacianDomainPow_two_h2_plus_rhs_h2
+    (I := I) (M := M) g h_mem).2.1
+  have h_smoothMul_h2 := rhoAlpha_mul_preimage_coeFn_memWkpChart_two_two
+    (I := I) (M := M) g α hu_h
+  have h_preimage_eq :
+      laplacianDomain.preimage (I := I) (M := M) g
+          ⟨smoothMulH1Compl (I := I) (M := M) g
+              (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h,
+            smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g
+              (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+              (laplacianDomainPow_succ_subset_laplacianDomain
+                (I := I) (M := M) g 1 hu_h)⟩ =
+      laplacianDomain.preimage (I := I) (M := M) g
+        ⟨smoothMulH1Compl (I := I) (M := M) g
+            (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h,
+          laplacianDomainPow_succ_subset_laplacianDomain
+            (I := I) (M := M) g 1 h_mem⟩ := rfl
+  rw [h_preimage_eq]
+  exact DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart_sub
+    (I := I) (M := M) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
+    h_smHC_h2 h_smoothMul_h2
+
+theorem fHLeibnizResidualLp_coeFn_memWkpChart_two_two_density
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (h_smooth_seq : ℕ → SmoothScalar g)
+    (h_convergence_H1Compl : Tendsto
+      (fun n => smoothToH1Compl (I := I) (M := M) g (h_smooth_seq n))
+      atTop (𝓝 u_h))
+    (h_convergence_candidate : Tendsto
+      (fun n => gradInnerLaplacianRhs (I := I) (M := M) g
+        (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+        (smoothToH1Compl_mem_laplacianDomainPow_two
+          (I := I) (M := M) g (h_smooth_seq n)))
+      atTop (𝓝 (gradInnerLaplacianRhs
+        (I := I) (M := M) g
+        (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) hu_h)))
+    (h_smooth_identity : ∀ n,
+      gradInnerLaplacianRhs (I := I) (M := M) g
+          (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+          (smoothToH1Compl_mem_laplacianDomainPow_two
+            (I := I) (M := M) g (h_smooth_seq n)) =
+        smoothToLp (I := I) (M := M) g
+          (gradInnerSmoothBundle (I := I) (M := M) g
+            (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+            (h_smooth_seq n)).oneSubLapClassical) :
+    DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart
+      (I := I) (M := M) 2 2
+      (fun x : M =>
+        ((laplacianDomain.preimage (I := I) (M := M) g
+            ⟨smoothMulH1Compl (I := I) (M := M) g
+                (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) u_h,
+              smoothMulH1Compl_mem_laplacianDomain (I := I) (M := M) g
+                (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
+                (laplacianDomainPow_succ_subset_laplacianDomain
+                  (I := I) (M := M) g 1 hu_h)⟩ :
+          Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x -
+        (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) x *
+          ((laplacianDomain.preimage (I := I) (M := M) g
+              ⟨u_h, laplacianDomainPow_succ_subset_laplacianDomain
+                (I := I) (M := M) g 1 hu_h⟩ :
+            Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ) x) := by
+  classical
+  have h_mem := smoothMulH1Compl_mem_pow_two_of_smooth_approximation
+    (I := I) (M := M) g (chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) hu_h
+    h_smooth_seq h_convergence_H1Compl h_convergence_candidate h_smooth_identity
+  exact fHLeibnizResidualLp_coeFn_memWkpChart_two_two_of_mem
+    (I := I) (M := M) g α hu_h h_mem
+
+private noncomputable def diffChartBilinearH1ComplDataOfResidualRegularity
+    (g : SmoothRiemannianMetric I M) (α : M)
+    {u_h : H1Compl g} (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (direction : Fin (Module.finrank ℝ E))
+    (h_residual_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
+      (fChartResidual (I := I) (M := M) g α u_h)
+      (chartTargetEuclid (I := I) (M := M) α))
+    (h_identity :
+      ∀ ψ : EuclN → ℝ, ContDiff ℝ (⊤ : ℕ∞) ψ → HasCompactSupport ψ →
+        tsupport ψ ⊆ chartTargetEuclid (I := I) (M := M) α →
+        (∫ y in chartTargetEuclid (I := I) (M := M) α,
+          (∑ i : Fin (Module.finrank ℝ E),
+            ∑ j : Fin (Module.finrank ℝ E),
+              weightedInvGramOnEuclid (I := I) g α i j y *
+                (chosenSecondPartialChartPushedU
+                  (I := I) (M := M) g α u_h i direction) y *
+                (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
+          ∂(volume : Measure EuclN)) +
+        (∫ y in chartTargetEuclid (I := I) (M := M) α,
+          densityOnEuclid (I := I) g α y *
+            (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
+              (laplacianDomainPow_succ_subset_laplacianDomain
+                (I := I) (M := M) g 1 hu_h)).weakPartial direction y * ψ y
+          ∂(volume : Measure EuclN)) =
+        (∫ y in chartTargetEuclid (I := I) (M := M) α,
+          densityOnEuclid (I := I) g α y *
+            chosenFChartDeriv (I := I) (M := M) g α hu_h direction y * ψ y
+          ∂(volume : Measure EuclN)) -
+        (∫ y in chartTargetEuclid (I := I) (M := M) α,
+          (∑ i : Fin (Module.finrank ℝ E),
+            ∑ j : Fin (Module.finrank ℝ E),
+              weightedInvGramDerivOnEuclid (I := I) g α i j direction y *
+                (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
+                  (laplacianDomainPow_succ_subset_laplacianDomain
+                    (I := I) (M := M) g 1 hu_h)).weakPartial i y *
+                (fderiv ℝ ψ y) (EuclideanSpace.single j 1))
+          ∂(volume : Measure EuclN)) -
+        (∫ y in chartTargetEuclid (I := I) (M := M) α,
+          densityDerivOnEuclid (I := I) g α direction y *
+            (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
+              (laplacianDomainPow_succ_subset_laplacianDomain
+                (I := I) (M := M) g 1 hu_h)).uChart y * ψ y
+          ∂(volume : Measure EuclN)) +
+        (∫ y in chartTargetEuclid (I := I) (M := M) α,
+          densityDerivOnEuclid (I := I) g α direction y *
+            (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
+              (laplacianDomainPow_succ_subset_laplacianDomain
+                (I := I) (M := M) g 1 hu_h)).fChart y * ψ y
+          ∂(volume : Measure EuclN))) :
+    DiffChartBilinearH1ComplData (I := I) (M := M) g α :=
+  diffChartBilinearH1ComplDataOfLaplacianDomainPowTwoOfResidualMemW1p
+    (I := I) (M := M) g α hu_h direction h_residual_memW1p h_identity
+
+end DiffChartBilinearH1ComplResidual
+end
+
+section
+open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian.MetricExtension
@@ -38,14 +389,11 @@ open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
 open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidual
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
-private local instance : MeasurableSpace E := borel E
-private local instance : BorelSpace E := ⟨rfl⟩
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
-
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+namespace FChartResidualRegularity
 
 noncomputable def preimageFun
     (g : SmoothRiemannianMetric I M)
@@ -361,6 +709,8 @@ theorem fChartResidual_memW1p_of_iteratedClosure
     (d := Module.finrank ℝ E) (p := 2) hΩ h_residual_rewritten_vol.symm).mp h_diff
 
 end FChartResidualRegularity
+end
+
 end Laplacian
 end Analysis
 end DifferentialGeometry

@@ -1342,9 +1342,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differ
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.EffectiveSource
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.Differentiated.VariationalIdentity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplFromDomainPow2
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidual
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualChain
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.BilinearH1ComplResidualMemW1p
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.ChosenFChartDerivMemW1p
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.ResidualRegularity.ChosenFirstPartialChartH2
@@ -1361,13 +1359,11 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceD
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.DiffChart.TwiceDifferentiated.VariationalIdentity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.EllipticRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.DensityIdentification
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.LpDecomposition
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.MemW1pResidual
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.FChartResidual.Residual
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.ChartFormula.Defs
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Leibniz
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.ChristoffelDischarge
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.DensityExtension
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.IntegralForm
