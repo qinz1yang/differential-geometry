@@ -3032,7 +3032,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Comparison
 public import DifferentialGeometry.Analysis.Parabolic.ConditionStability
 public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Conservation
 public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.HamiltonJacobi
-public import DifferentialGeometry.Analysis.Parabolic.ConjugateHeat.Mass
 public import DifferentialGeometry.Analysis.Parabolic.ContinuousDependence
 public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorConjugate
 public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorEvolution
