@@ -134,16 +134,15 @@ theorem tubeMap_ne_seam {q : S2 × ℝ} (hq : |q.2| < 3) {c : Fin σ.toTorus.pai
       (SplitTube.abs_heightOf_lt_of_seamHeight_pos h1) h1 hq).1
     exact (σ.toTorus.cutMap_ne_pieceChart _ _ _ _ hy (isLocalDiffeomorphAt_clampPants hmem)).symm
 
-theorem abs_lt_three_of_tube (q : S2 × Icc (-2 : ℝ) 2) : |(q.1, q.2.val).2| < 3 :=
-  abs_lt.mpr ⟨by linarith [q.2.2.1], by linarith [q.2.2.2]⟩
-
 theorem disjoint_seamTorus_surgeryRegion {k : Fin σ.toTorus.pairing.count} (hk : k ≠ j) :
     Disjoint (range (σ.toTorus.seamTorus k)) (σ.splitSeamTube S hlin).surgeryRegion := by
   rw [Set.disjoint_left]
   rintro _ ⟨τ, rfl⟩ hmem
   simp only [SphericalTubeSystem.surgeryRegion, mem_iUnion, mem_image] at hmem
   obtain ⟨a, z, -, hz⟩ := hmem
-  exact σ.tubeMap_ne_seam S hlin (abs_lt_three_of_tube z) hk τ hz
+  have hz3 : |(z.1, z.2.val).2| < 3 :=
+    abs_lt.mpr ⟨by linarith [z.2.2.1], by linarith [z.2.2.2]⟩
+  exact σ.tubeMap_ne_seam S hlin hz3 hk τ hz
 
 variable {T : SphericalTubeSystem Q.toClosedOrientedManifold} (a : T.Index) {δ₂ : ℝ}
 
@@ -160,9 +159,11 @@ structure CappedConditions (δ₂ : ℝ) : Prop where
 theorem exists_cappedConditions (hT : T = σ.splitSeamTube S hlin) :
     ∃ δ₁ > 0, ∀ δ₂, 0 < δ₂ → δ₂ ≤ δ₁ → σ.CappedConditions S a δ₂ := by
   subst hT
+  have hq3 : ∀ q : S2 × Icc (-2 : ℝ) 2, |(q.1, q.2.val).2| < 3 :=
+    fun q => abs_lt.mpr ⟨by linarith [q.2.2.1], by linarith [q.2.2.2]⟩
   have hdisj : ∀ c, c ≠ j → ∀ a' q τ,
       (σ.splitSeamTube S hlin).tube a' q ≠ σ.toTorus.seam c (τ, 0) :=
-    fun c hc a' q τ => σ.tubeMap_ne_seam S hlin (abs_lt_three_of_tube q) hc τ
+    fun c hc a' q τ => σ.tubeMap_ne_seam S hlin (hq3 q) hc τ
   have hex : ∀ c : Fin σ.toTorus.pairing.count, ∃ ε > (0 : ℝ), c ≠ j → ∀ τ s, |s| < ε →
       ∀ a' q, (σ.splitSeamTube S hlin).tube a' q ≠ σ.toTorus.seam c (τ, s) := by
     intro c
@@ -182,7 +183,7 @@ theorem exists_cappedConditions (hT : T = σ.splitSeamTube S hlin) :
   refine ⟨hδ, h1, by linarith, fun a' => Subsingleton.elim (α := Unit) a' a, ?_, ?_⟩
   · intro k hkV hkH y hy
     exact _root_.DifferentialGeometry.Topology.SphericalTubeSystem.mem_core_of_forall_tube_ne fun a' q =>
-      σ.tubeMap_ne_cutMap S hlin (abs_lt_three_of_tube q) hkV hkH hy
+      σ.tubeMap_ne_cutMap S hlin (hq3 q) hkV hkH hy
   · intro c hc τ s hs
     exact _root_.DifferentialGeometry.Topology.SphericalTubeSystem.mem_core_of_forall_tube_ne (hav c hc τ s (lt_of_lt_of_le hs (h3.trans (hc₀ c))))
 
