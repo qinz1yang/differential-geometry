@@ -1757,7 +1757,6 @@ public import DifferentialGeometry.Analysis.HamiltonJacobi.Differentiability
 public import DifferentialGeometry.Analysis.HamiltonJacobi.QuadraticHamiltonian
 public import DifferentialGeometry.Analysis.HamiltonJacobi.Stability
 public import DifferentialGeometry.Analysis.Heat.Kernel.Basic
-public import DifferentialGeometry.Analysis.Heat.Kernel.Conformal
 public import DifferentialGeometry.Analysis.Heat.Kernel.GaussianApproximation
 public import DifferentialGeometry.Analysis.Heat.Kernel.Representation
 public import DifferentialGeometry.Analysis.Heat.Kernel.Semigroup
