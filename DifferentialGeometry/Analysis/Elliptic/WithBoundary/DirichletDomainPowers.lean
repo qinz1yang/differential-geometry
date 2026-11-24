@@ -23,14 +23,10 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev DirichletDomainPowers.I_half (n : ℕ) [NeZero n] :
-    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
-  modelWithCornersEuclideanHalfSpace n
-
 open DifferentialGeometry.Integral.Measure
 
 theorem resolventDirichletL2_pow_apply_dirichletLaplacianHilbertBasis
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ)
     (i : DirichletLaplacianEigenIndex g) :
     ((resolventDirichletL2 g) ^ k) (dirichletLaplacianHilbertBasis g i) =
       (i.1.1 ^ k) • dirichletLaplacianHilbertBasis g i := by
@@ -43,8 +39,8 @@ theorem resolventDirichletL2_pow_apply_dirichletLaplacianHilbertBasis
       smul_smul, pow_succ]
 
 theorem inner_dirichletLaplacianHilbertBasis_resolventDirichletL2_pow
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) (k : ℕ)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletDomainPowers.I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g))
     (i : DirichletLaplacianEigenIndex g) :
     ⟪dirichletLaplacianHilbertBasis g i,
         ((resolventDirichletL2 g) ^ k) f⟫_ℝ =
@@ -58,13 +54,13 @@ theorem inner_dirichletLaplacianHilbertBasis_resolventDirichletL2_pow
     ring
 
 theorem exists_resolventDirichletL2_pow_preimage_of_weighted_coeff_summable
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M)
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletDomainPowers.I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g))
     (k : ℕ)
     (hsum : Summable (fun i : DirichletLaplacianEigenIndex g =>
       (1 + dirichletLaplacianEigenvalue i) ^ (2 * k) *
         ⟪dirichletLaplacianHilbertBasis g i, u⟫_ℝ ^ 2)) :
-    ∃ v : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletDomainPowers.I_half n) (M := M) g),
+    ∃ v : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g),
       ((resolventDirichletL2 g) ^ k) v = u := by
   classical
   set b := dirichletLaplacianHilbertBasis g
@@ -91,7 +87,7 @@ theorem exists_resolventDirichletL2_pow_preimage_of_weighted_coeff_summable
       norm_num
     rw [heq]
     exact hc_sq
-  let v : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletDomainPowers.I_half n) (M := M) g) :=
+  let v : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) :=
     b.repr.symm ⟨c, hc_mem⟩
   have hv_coeff : ∀ i, (b.repr v) i = c i := by
     intro i
@@ -111,7 +107,7 @@ theorem exists_resolventDirichletL2_pow_preimage_of_weighted_coeff_summable
           mul_inv_cancel₀ (ne_of_gt (resolvent_eigenvalue_pos g i.1.property))])
 
 def dirichletLaplacianDomainPow
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ) :
     Submodule ℝ (H1ComplDirichlet g) :=
   Nat.recAux (motive := fun _ => Submodule ℝ (H1ComplDirichlet g))
     ⊤
@@ -120,12 +116,12 @@ def dirichletLaplacianDomainPow
         (((resolventDirichletL2 g) ^ k)).toLinearMap)) k
 
 @[simp] theorem dirichletLaplacianDomainPow_zero
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) :
     dirichletLaplacianDomainPow g 0 = ⊤ :=
   rfl
 
 theorem dirichletLaplacianDomainPow_succ
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ) :
     dirichletLaplacianDomainPow g (k + 1) =
       LinearMap.range
         ((resolventDirichlet g).toLinearMap.comp
@@ -133,17 +129,17 @@ theorem dirichletLaplacianDomainPow_succ
   rfl
 
 theorem dirichletLaplacianDomainPow_one
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) :
     dirichletLaplacianDomainPow g 1 = dirichletLaplacianDomain g := by
   rw [dirichletLaplacianDomainPow_succ,
     pow_zero]
   rfl
 
 theorem dirichletLaplacianDomainPow_succ_mem_iff
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ)
     {u : H1ComplDirichlet g} :
     u ∈ dirichletLaplacianDomainPow g (k + 1) ↔
-      ∃ f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletDomainPowers.I_half n) (M := M) g),
+      ∃ f : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g),
         u = resolventDirichlet g (((resolventDirichletL2 g) ^ k) f) := by
   rw [dirichletLaplacianDomainPow_succ, LinearMap.mem_range]
   constructor
@@ -153,7 +149,7 @@ theorem dirichletLaplacianDomainPow_succ_mem_iff
     exact ⟨f, hf.symm⟩
 
 theorem dirichletLaplacianDomainPow_succ_subset_dirichletLaplacianDomain
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ) :
     (dirichletLaplacianDomainPow g (k + 1) : Set (H1ComplDirichlet g)) ⊆
       (dirichletLaplacianDomain g : Set (H1ComplDirichlet g)) := by
   intro u hu
@@ -163,7 +159,7 @@ theorem dirichletLaplacianDomainPow_succ_subset_dirichletLaplacianDomain
   exact ⟨((resolventDirichletL2 g) ^ k) f, hf⟩
 
 theorem dirichletLaplacianDomainPow_succ_le
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) (k : ℕ) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ) :
     dirichletLaplacianDomainPow g (k + 1) ≤
       dirichletLaplacianDomainPow g k := by
   cases k with
@@ -183,7 +179,7 @@ theorem dirichletLaplacianDomainPow_succ_le
       exact hf.trans (congrArg (resolventDirichlet g) hiter)
 
 theorem dirichletLaplacianDomainPow_antitone
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) :
     Antitone (dirichletLaplacianDomainPow g) := by
   intro j k hjk
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hjk
@@ -195,13 +191,13 @@ theorem dirichletLaplacianDomainPow_antitone
       exact (dirichletLaplacianDomainPow_succ_le g (j + d)).trans ih
 
 theorem dirichletLaplacianDomainPow_le_of_le
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) {j k : ℕ} (hjk : j ≤ k) :
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) {j k : ℕ} (hjk : j ≤ k) :
     dirichletLaplacianDomainPow g k ≤
       dirichletLaplacianDomainPow g j :=
   dirichletLaplacianDomainPow_antitone g hjk
 
 theorem dirichletLaplacianDomainPow_succ_preimage_mem_range
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M) (k : ℕ)
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) (k : ℕ)
     {u : H1ComplDirichlet g}
     (hu : u ∈ dirichletLaplacianDomainPow g (k + 1)) :
     (dirichletResolventEquiv g).symm
@@ -217,8 +213,8 @@ theorem dirichletLaplacianDomainPow_succ_preimage_mem_range
   exact hf.symm
 
 theorem exists_dirichletLaplacianDomainPow_succ_lift_of_weighted_coeff_summable
-    (g : SmoothRiemannianMetric (DirichletDomainPowers.I_half n) M)
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletDomainPowers.I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g))
     (k : ℕ)
     (hsum : Summable (fun i : DirichletLaplacianEigenIndex g =>
       (1 + dirichletLaplacianEigenvalue i) ^ (2 * (k + 1)) *
