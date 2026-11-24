@@ -6,10 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 @[expose] public section
 
-noncomputable section
-
-section AncientFractionalDensityBound
-
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set MeasureTheory CanonicalNeighborhood
@@ -22,18 +18,16 @@ open scoped _root_.Manifold ContDiff ENNReal
 
 universe u uE uH
 
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
+
+section AncientFractionalDensityBound
+
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance AncientFractionalDensityBound.tailTopology : TopologicalSpace F.M := F.topology
-local instance AncientFractionalDensityBound.tailCharted : ChartedSpace H F.M := F.charted
-local instance AncientFractionalDensityBound.tailSmooth : IsManifold I ∞ F.M := F.smooth
-local instance AncientFractionalDensityBound.tailT2 : T2Space F.M := F.t2
-local instance AncientFractionalDensityBound.tailSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance tailMeasurable : MeasurableSpace F.M := borel F.M
-private local instance tailBorel : BorelSpace F.M := ⟨rfl⟩
 
 theorem ancient_lintegral_exp_neg_mul_redLength_le
     {kappa η B : ℝ} (hF : IsAncientKappaSolution kappa F)
@@ -127,35 +121,15 @@ theorem exists_uniform_ancient_lintegral_exp_neg_mul_redLength_bound
   let _ : BorelSpace F.M := ⟨rfl⟩
   exact ancient_lintegral_exp_neg_mul_redLength_le F hF hη p q hq
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
 end AncientFractionalDensityBound
 
 section PoleEndpointFractionalDensityBound
-
-namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
-open Set MeasureTheory CanonicalNeighborhood
-open DifferentialGeometry.CheegerGromovCompactness
-open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Integral.Measure
-open scoped _root_.Manifold ContDiff ENNReal
-
-universe u uE uH
 
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {D : RealTimeInterval}
   (F : PointedFlowData.{u, uE, uH} (I := I) D)
-
-local instance PoleEndpointFractionalDensityBound.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
-local instance PoleEndpointFractionalDensityBound.instChartedSpaceM : ChartedSpace H F.M := F.charted
-local instance PoleEndpointFractionalDensityBound.instIsManifoldRealSomeENatTopM : IsManifold I ∞ F.M := F.smooth
-local instance PoleEndpointFractionalDensityBound.instT2SpaceM : T2Space F.M := F.t2
-local instance PoleEndpointFractionalDensityBound.instSigmaCompactSpaceM : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance : MeasurableSpace F.M := borel F.M
-private local instance : BorelSpace F.M := ⟨rfl⟩
 
 variable [I.Boundaryless]
 
@@ -201,6 +175,6 @@ theorem poleEndpointRescaledFlowSeq_volume_zero
   rw [poleEndpointRescaledFlowSeq_metric_zero]
   exact volume_scaleMetric (tau i + b)⁻¹ (inv_pos.mpr (hsigma i)) (F.S.base.metric (-tau i))
 
-end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
-
 end PoleEndpointFractionalDensityBound
+
+end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
