@@ -184,14 +184,6 @@ def PointedCGHMaps.chartParametrization (k : ℕ) (alpha : P.M) :
   exact (PartialDiffeomorph.extChartAt I 1 alpha).symm.trans
     (PartialDiffeomorph.ofLE (Φ.partialDiffeomorph k) (by norm_num))
 
-theorem PointedCGHMaps.chartParametrization_toPartialEquiv (k : ℕ) (alpha : P.M) :
-    let : TopologicalSpace P.M := P.topology
-    let : ChartedSpace H P.M := P.charted
-    let : TopologicalSpace (X.term (subseq k)).M := (X.term (subseq k)).topology
-    let : ChartedSpace H (X.term (subseq k)).M := (X.term (subseq k)).charted
-    (Φ.chartParametrization k alpha).toPartialEquiv =
-      (extChartAt I alpha).symm.trans (Φ.partialDiffeomorph k).toPartialEquiv := rfl
-
 theorem paramDensity_chartParametrization
     (R : let : TopologicalSpace P.M := P.topology
       let : ChartedSpace H P.M := P.charted
