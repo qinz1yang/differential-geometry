@@ -35,13 +35,6 @@ private theorem polynomial_nets_closedBall (h : PointedGHConverges p q)
     obtain ⟨z, hz, hyz⟩ := hTnet y hy
     exact ⟨z, hz, hyz.le⟩⟩
 
-private theorem iUnion_closedBall_nat_add_one (q : Y) :
-    (⋃ i : ℕ, Metric.closedBall q ((i : ℝ) + 1)) = univ := by
-  apply eq_univ_of_forall
-  intro y
-  obtain ⟨i, hi⟩ := exists_nat_gt (dist y q)
-  exact mem_iUnion.mpr ⟨i, by change dist y q ≤ (i : ℝ) + 1; linarith⟩
-
 theorem PointedGHConverges.hausdorffMeasure_univ_zero_of_polynomial_covering
     [MeasurableSpace Y] [BorelSpace Y] (h : PointedGHConverges p q) (hd : 0 ≤ d)
     (hcover : ∀ R : ℝ, 0 < R → ∃ C : ℝ, 0 < C ∧
@@ -51,7 +44,12 @@ theorem PointedGHConverges.hausdorffMeasure_univ_zero_of_polynomial_covering
           ∀ x : X i, dist x (p i) ≤ R → ∃ y ∈ F, dist x y ≤ η)
     {s : ℝ} (hs : d < s) :
     MeasureTheory.Measure.hausdorffMeasure s (univ : Set Y) = 0 := by
-  rw [← iUnion_closedBall_nat_add_one q]
+  have hcover_balls : (⋃ i : ℕ, Metric.closedBall q ((i : ℝ) + 1)) = univ := by
+    apply eq_univ_of_forall
+    intro y
+    obtain ⟨i, hi⟩ := exists_nat_gt (dist y q)
+    exact mem_iUnion.mpr ⟨i, by change dist y q ≤ (i : ℝ) + 1; linarith⟩
+  rw [← hcover_balls]
   exact MeasureTheory.Measure.hausdorffMeasure_iUnion_zero_of_polynomial_nets
     (fun i : ℕ => Metric.closedBall q ((i : ℝ) + 1)) hd
     (fun i => polynomial_nets_closedBall h hcover (by positivity)) hs
@@ -64,7 +62,12 @@ theorem PointedGHConverges.dimH_le_of_polynomial_covering
           (∀ x ∈ F, dist x (p i) ≤ R) ∧
           ∀ x : X i, dist x (p i) ≤ R → ∃ y ∈ F, dist x y ≤ η) :
     dimH (univ : Set Y) ≤ ENNReal.ofReal d := by
-  rw [← iUnion_closedBall_nat_add_one q]
+  have hcover_balls : (⋃ i : ℕ, Metric.closedBall q ((i : ℝ) + 1)) = univ := by
+    apply eq_univ_of_forall
+    intro y
+    obtain ⟨i, hi⟩ := exists_nat_gt (dist y q)
+    exact mem_iUnion.mpr ⟨i, by change dist y q ≤ (i : ℝ) + 1; linarith⟩
+  rw [← hcover_balls]
   exact dimH_iUnion_le_of_polynomial_nets
     (fun i : ℕ => Metric.closedBall q ((i : ℝ) + 1)) hd
     (fun i => polynomial_nets_closedBall h hcover (by positivity))
