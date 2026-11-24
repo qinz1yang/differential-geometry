@@ -11211,7 +11211,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchorWindowSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchoredScalarEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnchoredScalarEscapeWithModelBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientPointedLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AncientTimeControlFromTracedSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDepthAdvance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardDistanceBoundOfTracedCover
