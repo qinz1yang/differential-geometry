@@ -28,24 +28,6 @@ variable {E H M F K N : Type*}
   [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
   [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N] [T2Space N]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-    [FiniteDimensional ℝ F] [IsManifold J ∞ N] [T2Space N] in
-private theorem mvfderiv_sum_factors {f : M → ℝ} {h : N → ℝ} (x : M × N)
-    (hf : MDifferentiableAt I 𝓘(ℝ) f x.1)
-    (hh : MDifferentiableAt J 𝓘(ℝ) h x.2)
-    (v : TangentSpace (I.prod J) x) :
-    mvfderiv (I.prod J) (fun y : M × N ↦ f y.1 + h y.2) x v =
-      mvfderiv I f x.1 v.1 + mvfderiv J h x.2 v.2 := by
-  have hadd := congrArg (fun L : TangentSpace (I.prod J) x →L[ℝ] ℝ ↦ L v)
-    (mvfderiv_add (hf.comp x mdifferentiableAt_fst) (hh.comp x mdifferentiableAt_snd))
-  have hfst := mvfderiv_comp x hf (mdifferentiableAt_fst (I := I) (I' := J))
-  have hsnd := mvfderiv_comp x hh (mdifferentiableAt_snd (I := I) (I' := J))
-  rw [mfderiv_fst] at hfst
-  rw [mfderiv_snd] at hsnd
-  exact hadd.trans (congrArg₂ (fun a b : ℝ ↦ a + b)
-    (congrArg (fun L : TangentSpace (I.prod J) x →L[ℝ] ℝ ↦ L v) hfst)
-    (congrArg (fun L : TangentSpace (I.prod J) x →L[ℝ] ℝ ↦ L v) hsnd))
-
 private theorem koszulScalar_product
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (X Y Z : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
@@ -59,13 +41,28 @@ private theorem koszulScalar_product
     (contMDiff_metric_inner g A B).mdifferentiable (by simp) x.1
   have hn (A B : ContMDiffSection J F ∞ (TangentSpace J : N → Type _)) :=
     (contMDiff_metric_inner h A B).mdifferentiable (by simp) x.2
+  have hmvf : ∀ {f : M → ℝ} {gfun : N → ℝ} (x : M × N),
+      MDifferentiableAt I 𝓘(ℝ) f x.1 → MDifferentiableAt J 𝓘(ℝ) gfun x.2 →
+        ∀ v : TangentSpace (I.prod J) x,
+          mvfderiv (I.prod J) (fun y : M × N ↦ f y.1 + gfun y.2) x v =
+            mvfderiv I f x.1 v.1 + mvfderiv J gfun x.2 v.2 := by
+    intro f gfun x hf hh v
+    have hadd := congrArg (fun L : TangentSpace (I.prod J) x →L[ℝ] ℝ ↦ L v)
+      (mvfderiv_add (hf.comp x mdifferentiableAt_fst) (hh.comp x mdifferentiableAt_snd))
+    have hfst := mvfderiv_comp x hf (mdifferentiableAt_fst (I := I) (I' := J))
+    have hsnd := mvfderiv_comp x hh (mdifferentiableAt_snd (I := I) (I' := J))
+    rw [mfderiv_fst] at hfst
+    rw [mfderiv_snd] at hsnd
+    exact hadd.trans (congrArg₂ (fun a b : ℝ ↦ a + b)
+      (congrArg (fun L : TangentSpace (I.prod J) x →L[ℝ] ℝ ↦ L v) hfst)
+      (congrArg (fun L : TangentSpace (I.prod J) x →L[ℝ] ℝ ↦ L v) hsnd))
   simp only [koszulScalar]
   simp only [SmoothRiemannianMetric.prod_inner]
   simp only [mlieBracket_productVectorField, productVectorField_apply]
   linear_combination (norm := ring!)
-    (mvfderiv_sum_factors x (hm Y Z) (hn Y' Z') (X x.1, X' x.2)) +
-    (mvfderiv_sum_factors x (hm Z X) (hn Z' X') (Y x.1, Y' x.2)) -
-    (mvfderiv_sum_factors x (hm X Y) (hn X' Y') (Z x.1, Z' x.2))
+    (hmvf x (hm Y Z) (hn Y' Z') (X x.1, X' x.2)) +
+    (hmvf x (hm Z X) (hn Z' X') (Y x.1, Y' x.2)) -
+    (hmvf x (hm X Y) (hn X' Y') (Z x.1, Z' x.2))
 
 theorem leviCivita_productVectorField_apply
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
