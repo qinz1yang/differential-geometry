@@ -21,20 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-private theorem exists_radius_slack {B r rho a : ℝ} (hB : 0 ≤ B)
-    (hrho : r < rho) (ha : B * r < a) :
-    ∃ s : ℝ, r < s ∧ s < rho ∧ B * s ≤ a := by
-  have hB1 : 0 < B + 1 := by linarith
-  have hgap : 0 < (a - B * r) / (B + 1) := div_pos (by linarith) hB1
-  obtain ⟨s, hrs, hs⟩ := exists_between
-    (lt_min hrho (lt_add_of_pos_right r hgap))
-  refine ⟨s, hrs, hs.trans_le (min_le_left _ _), ?_⟩
-  have hdist : s - r < (a - B * r) / (B + 1) := by
-    have hh := hs.trans_le (min_le_right _ _)
-    linarith
-  have hmul := (lt_div_iff₀ hB1).mp hdist
-  nlinarith
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 set_option backward.isDefEq.respectTransparency false in
@@ -196,7 +182,17 @@ theorem norm_sub_le_mul_of_mfderiv_bound_on_ball
       ((add_le_add_right hw.le _).trans_lt hzδ)
   apply le_of_forall_gt_imp_ge_of_dense
   intro a ha
-  obtain ⟨s, hrs, hsρ, hBsa⟩ := exists_radius_slack hB hrρ ha
+  obtain ⟨s, hrs, hsρ, hBsa⟩ : ∃ s : ℝ, r < s ∧ s < ρ ∧ B * s ≤ a := by
+    have hB1 : 0 < B + 1 := by linarith
+    have hgap : 0 < (a - B * r) / (B + 1) := div_pos (by linarith) hB1
+    obtain ⟨s, hrs, hs⟩ := exists_between
+      (lt_min hrρ (lt_add_of_pos_right r hgap))
+    refine ⟨s, hrs, hs.trans_le (min_le_left _ _), ?_⟩
+    have hdist : s - r < (a - B * r) / (B + 1) := by
+      have hh := hs.trans_le (min_le_right _ _)
+      linarith
+    have hmul := (lt_div_iff₀ hB1).mp hdist
+    nlinarith
   have hs : 0 < s := hr.trans_lt hrs
   have hsmall : riemannianEDist I x y < ENNReal.ofReal s :=
     hy.trans_lt ((ENNReal.ofReal_lt_ofReal_iff hs).mpr hrs)
