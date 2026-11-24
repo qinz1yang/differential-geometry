@@ -26,7 +26,6 @@ private theorem exists_isPLHomeomorphOn_square_map_boundary_arc
     ∃ f : ℝ × ℝ → E,
       IsPLHomeomorphOn f (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) 1) B ∧
       f '' (Icc (0 : ℝ) 1 ×ˢ {(0 : ℝ)}) = β := by
-  classical
   let _ : DecidableEq (ℝ × ℝ) := Classical.decEq _
   let _ : DecidableEq E := Classical.decEq _
   have hI : IsPLBall 1 (Icc (0 : ℝ) 1) := isPLBall_Icc zero_lt_one
