@@ -25,29 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [FiberBundle F V] [VectorBundle ℝ F V] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I 1 F V]
 
-private theorem metricCompatible_hom_inner_of_parallel
-    {cov : CovariantDerivative I F V} (hcov : cov.IsMetricCompatible)
-    {R : ∀ y, V y →L[ℝ] V y} {L N : ∀ y, V y} {x : M}
-    {Z : ∀ y, TangentSpace I y}
-    (hR : MDifferentiableAt I (I.prod 𝓘(ℝ, F →L[ℝ] F))
-      (fun y => TotalSpace.mk' (F →L[ℝ] F) y (R y)) x)
-    (hZ : MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-      (fun y => TotalSpace.mk' E y (Z y)) x)
-    (hL : MDifferentiableAt I (I.prod 𝓘(ℝ, F))
-      (fun y => TotalSpace.mk' F y (L y)) x)
-    (hN : MDifferentiableAt I (I.prod 𝓘(ℝ, F))
-      (fun y => TotalSpace.mk' F y (N y)) x)
-    (hDL : cov L x (Z x) = 0) (hDN : cov N x (Z x) = 0) :
-    mvfderiv I (fun y => ⟪R y (L y), N y⟫) x (Z x) =
-      ⟪homBundleCovariantDerivativeGen I M F V F V cov cov R x (Z x) (L x), N x⟫ := by
-  have hD := homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M F V F V
-    cov cov R hR hZ hL
-  rw [hDL, map_zero, sub_zero] at hD
-  have hInner : mvfderiv I (fun y => ⟪R y (L y), N y⟫) x (Z x) =
-      ⟪cov (fun y => R y (L y)) x (Z x), N x⟫ + ⟪R x (L x), cov N x (Z x)⟫ :=
-    hcov.mvfderiv_inner_eq Z (hR.clm_bundle_apply hL) hN
-  rw [hDN, inner_zero_right, add_zero, ← hD] at hInner
-  exact hInner
 
 theorem IsMetricCompatible.multilinear_endomorphismTensor
     {cov : CovariantDerivative I F V} (hcov : cov.IsMetricCompatible) (k : ℕ) :
@@ -101,11 +78,20 @@ theorem IsMetricCompatible.multilinear_endomorphismTensor
   have hDN : c N x X = 0 := by
     rw [exteriorPower_ιMulti cov k _ (fun i => hWmd (Fin.natAdd k i))]
     simp only [hzero, AlternatingMap.map_update_zero, Finset.sum_const_zero]
-  have hInner : mvfderiv I (fun y => ⟪R y (L y), N y⟫) x (Z x) =
-      ⟪D R x (Z x) (L x), N x⟫ :=
-    metricCompatible_hom_inner_of_parallel (hcov.exteriorPower k)
-      hRx Z.mdifferentiableAt hL hN
-      (by simpa only [hZ] using hDL) (by simpa only [hZ] using hDN)
+  have hInner :
+      mvfderiv I (fun y => ⟪R y (L y), N y⟫) x (Z x) =
+        ⟪homBundleCovariantDerivativeGen I M (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) c c R x (Z x) (L x), N x⟫
+      := by
+        have hD := homBundleCovariantDerivativeGen_apply_of_mdifferentiableAt I M (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x)) (⋀[ℝ]^k F) (fun x => ⋀[ℝ]^k (V x))
+          c c R hRx Z.mdifferentiableAt hL
+        have hDLz : c L x (Z x) = 0 := by simpa only [hZ] using hDL
+        rw [hDLz, map_zero, sub_zero] at hD
+        have hInner : mvfderiv I (fun y => ⟪R y (L y), N y⟫) x (Z x) =
+            ⟪c (fun y => R y (L y)) x (Z x), N x⟫ + ⟪R x (L x), c N x (Z x)⟫ :=
+          (hcov.exteriorPower k).mvfderiv_inner_eq Z (hRx.clm_bundle_apply hL) hN
+        have hDNz : c N x (Z x) = 0 := by simpa only [hZ] using hDN
+        rw [hDNz, inner_zero_right, add_zero, ← hD] at hInner
+        exact hInner
   rw [hZ] at hInner
   have hslots : (fun i => W i x) = v := funext hW
   rw [← hslots, multilinear_apply cov (k + k) (fun i y => W i y)
