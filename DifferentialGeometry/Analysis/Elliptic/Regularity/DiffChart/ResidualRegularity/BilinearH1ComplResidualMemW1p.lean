@@ -203,26 +203,6 @@ private lemma chartPushedRaw_smooth_continuous
     · filter_upwards [hKc_nhds] with z hz using (h_eq_zero_on_Kc z hz).symm
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
-private lemma chartPushedRaw_smooth_memLp
-    {α : M} {f : M → ℝ}
-    (hf_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
-    (hf_support : tsupport f ⊆ (chartAt H α).source)
-    (p : ℝ≥0∞) :
-    MemLp (chartPushedRaw (I := I) (M := M) α f) p
-      ((volume : Measure EuclN).restrict (chartTargetEuclid (I := I) (M := M) α)) := by
-  classical
-  have hcont : Continuous (chartPushedRaw (I := I) (M := M) α f) :=
-    chartPushedRaw_smooth_continuous (I := I) (M := M)
-      (f := f) (α := α) hf_smooth hf_support
-  have hcompact : HasCompactSupport (chartPushedRaw (I := I) (M := M) α f) :=
-    hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
-      (I := I) (M := M) (f := f) (α := α) hf_support
-  have hmemLp_full : MemLp (chartPushedRaw (I := I) (M := M) α f) p
-      (volume : Measure EuclN) :=
-    hcont.memLp_of_hasCompactSupport (μ := volume) hcompact
-  exact hmemLp_full.restrict _
-
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 theorem memW1p_chartPushedRaw_of_contMDiff_tsupport
     {α : M} {f : M → ℝ}
     (hf_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
@@ -233,8 +213,16 @@ theorem memW1p_chartPushedRaw_of_contMDiff_tsupport
       (chartTargetEuclid (I := I) (M := M) α) := by
   classical
   refine ⟨?_, ?_⟩
-  · exact chartPushedRaw_smooth_memLp (I := I) (M := M)
-      (f := f) (α := α) hf_smooth hf_support p
+  · have hcont : Continuous (chartPushedRaw (I := I) (M := M) α f) :=
+      chartPushedRaw_smooth_continuous (I := I) (M := M)
+        (f := f) (α := α) hf_smooth hf_support
+    have hcompact : HasCompactSupport (chartPushedRaw (I := I) (M := M) α f) :=
+      hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
+        (I := I) (M := M) (f := f) (α := α) hf_support
+    have hmemLp_full : MemLp (chartPushedRaw (I := I) (M := M) α f) p
+        (volume : Measure EuclN) :=
+      hcont.memLp_of_hasCompactSupport (μ := volume) hcompact
+    exact hmemLp_full.restrict _
   · intro i
     set Λ : EuclN → ℝ := chartPushedRaw (I := I) (M := M) α f with hΛ_def
     set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
