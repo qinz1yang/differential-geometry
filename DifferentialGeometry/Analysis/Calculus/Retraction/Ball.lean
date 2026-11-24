@@ -16,11 +16,6 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 noncomputable def ballRetraction (R : ℝ) (x : X) : X := (min 1 (R / ‖x‖)) • x
 
 omit [NormedSpace ℝ X] in
-private theorem ballRetraction_factor_nonneg {R : ℝ} (hR : 0 ≤ R) (x : X) :
-    0 ≤ min 1 (R / ‖x‖) :=
-  le_min zero_le_one (div_nonneg hR (norm_nonneg x))
-
-omit [NormedSpace ℝ X] in
 private theorem ballRetraction_factor_mul_norm {R : ℝ} (hR : 0 ≤ R) (x : X) :
     (min 1 (R / ‖x‖)) * ‖x‖ = min ‖x‖ R := by
   rcases eq_or_lt_of_le (norm_nonneg x) with hx | hx
@@ -31,7 +26,8 @@ private theorem ballRetraction_factor_mul_norm {R : ℝ} (hR : 0 ≤ R) (x : X) 
 theorem ballRetraction_mem_closedBall {R : ℝ} (hR : 0 ≤ R) (x : X) :
     ‖ballRetraction R x‖ ≤ R := by
   rw [ballRetraction, norm_smul, Real.norm_eq_abs,
-    abs_of_nonneg (ballRetraction_factor_nonneg hR x), ballRetraction_factor_mul_norm hR]
+    abs_of_nonneg (le_min zero_le_one (div_nonneg hR (norm_nonneg x))),
+    ballRetraction_factor_mul_norm hR]
   exact min_le_right _ _
 
 theorem ballRetraction_eq_self_of_mem {R : ℝ} {x : X} (hx : ‖x‖ ≤ R) :
@@ -152,8 +148,12 @@ theorem lipschitzWith_one_ballRetraction {R : ℝ} (hR : 0 ≤ R) :
   refine Real.sqrt_le_sqrt ?_
   set a : ℝ := min 1 (R / ‖x‖) with ha
   set b : ℝ := min 1 (R / ‖y‖) with hb
-  have ha0 : 0 ≤ a := ballRetraction_factor_nonneg hR x
-  have hb0 : 0 ≤ b := ballRetraction_factor_nonneg hR y
+  have ha0 : 0 ≤ a := by
+    rw [ha]
+    exact le_min zero_le_one (div_nonneg hR (norm_nonneg x))
+  have hb0 : 0 ≤ b := by
+    rw [hb]
+    exact le_min zero_le_one (div_nonneg hR (norm_nonneg y))
   have ha1 : a ≤ 1 := min_le_left _ _
   have hb1 : b ≤ 1 := min_le_left _ _
   have hax : a * ‖x‖ = min ‖x‖ R := ballRetraction_factor_mul_norm hR x
