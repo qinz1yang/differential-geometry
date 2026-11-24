@@ -2941,7 +2941,6 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RicciTimeCont
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.ShortTimeExistence
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.JointSmoothness
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
-public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.MetricContinuity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricDifference
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricDifferenceFamily
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.CometricEvolution
