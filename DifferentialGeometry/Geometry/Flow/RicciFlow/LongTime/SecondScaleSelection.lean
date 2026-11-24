@@ -93,12 +93,6 @@ theorem secondScale_margin {R q L K : ℝ} (hR : 0 < R) (hRq : R ≤ q)
         refine div_le_div_of_nonneg_right ?_ hsR.le
         linarith
 
-theorem secondScale_threshold {R q η S : ℝ} (hη : 0 < η) (hR : 0 ≤ R)
-    (hq : max 1 (4 / η) * R ≤ q) (hS : η * q ≤ S) : 4 * R ≤ S := by
-  have h1 : 4 / η * R ≤ q := (mul_le_mul_of_nonneg_right (le_max_right _ _) hR).trans hq
-  have h2 : η * (4 / η * R) ≤ η * q := mul_le_mul_of_nonneg_left h1 hη.le
-  have h3 : η * (4 / η * R) = 4 * R := by field_simp
-  linarith
 
 theorem hgood_secondScale (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
@@ -157,7 +151,12 @@ theorem hgood_secondScale (Kh : ℕ → ObservedHistory.{u})
   have hKL : 2 * max K 0 ≤ L n := le_trans (le_max_right _ _) hLn
   have htime : (σ n : ℝ) - L n ^ 2 / R n ≤ (v : ℝ) :=
     secondScale_time hRn hRq hTK hsT' hvK
-  refine hgood n v hav (hvs.trans hsσ) htime z ?_ (secondScale_threshold hη hRn.le hq hRz)
+  refine hgood n v hav (hvs.trans hsσ) htime z ?_ (by
+    have h1 : 4 / η * R n ≤ q :=
+      (mul_le_mul_of_nonneg_right (le_max_right _ _) hRn.le).trans hq
+    have h2 : η * (4 / η * R n) ≤ η * q := mul_le_mul_of_nonneg_left h1 hη.le
+    have h3 : η * (4 / η * R n) = 4 * R n := by field_simp
+    linarith)
   calc riemannianEDistOf ((Kh n).stageMetric ((Kh n).activeStage v) v)
         ((seedTrace n).point ((Kh n).activeStage v) ((Kh n).activeStage_mono hav)
           ((Kh n).activeStage_mono ((hvs.trans hsσ).trans (hsT n)))) z
