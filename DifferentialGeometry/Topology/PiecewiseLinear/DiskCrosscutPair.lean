@@ -61,7 +61,6 @@ theorem exists_disk_pair_with_boundary_arcs_of_proper_arc {D A : Set E}
       v '' stdSimplexBoundary 2 = A ∪ S ∧ U ∩ (r '' stdSimplexBoundary 2) = R ∧
       V ∩ (r '' stdSimplexBoundary 2) = S ∧ R ∪ S = r '' stdSimplexBoundary 2 ∧
       R ∩ S = {η 0, η 1} := by
-  classical
   obtain ⟨P, ρ, hP, hρ, hρbd⟩ := hr.exists_planarModel
   let σ := Function.invFunOn ρ P
   have hA : IsPLBall 1 A := (isPLBall_Icc (by norm_num : (0 : ℝ) < 1)).of_isPLHomeomorphOn hη
