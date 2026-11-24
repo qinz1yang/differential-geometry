@@ -24,22 +24,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 variable [SigmaCompactSpace M] [T2Space M]
 
-omit [SigmaCompactSpace M] in
-private theorem covDiff_self
-    (cov : CovariantDerivative I E (TangentSpace I : M -> Type _)) (x : M) :
-    CovariantDerivative.difference cov cov x = 0 := by
-  classical
-  refine ContinuousLinearMap.ext fun w => ?_
-  obtain ⟨σ, hσx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := E) (V := (TangentSpace I : M -> Type _)) x w
-  have hσ : MDiffAt (T% fun y => σ y) x := σ.mdifferentiableAt
-  have h := IsCovariantDerivativeOn.difference_apply
-    cov.isCovariantDerivativeOnUniv cov.isCovariantDerivativeOnUniv
-    (x := x) (Set.mem_univ x) (σ := fun y => σ y) hσ
-  rw [sub_self] at h
-  rw [← hσx]
-  simpa [CovariantDerivative.difference] using h
-
 def connectionDifferenceOutAt (g : SmoothRiemannianMetric I M)
     (cov cov' : CovariantDerivative I E (TangentSpace I : M -> Type _)) (x : M) :
     Tensor0SSpace 3 I x :=
@@ -113,7 +97,20 @@ theorem connectionDifferenceLowAt_self (g : SmoothRiemannianMetric I M) (x : M) 
   refine ContinuousMultilinearMap.ext fun v => ?_
   change Tensor0SSpace.eval (connectionDifferenceLowAt (I := I) g g x) v =
     Tensor0SSpace.eval 0 v
-  rw [connectionDifferenceLowAt_apply, covDiff_self]
+  have hself : CovariantDerivative.difference (metricCov (I := I) g) (metricCov (I := I) g) x = 0 := by
+    classical
+    refine ContinuousLinearMap.ext fun w => ?_
+    obtain ⟨σ, hσx⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+      (F := E) (V := (TangentSpace I : M -> Type _)) x w
+    have hσ : MDiffAt (T% fun y => σ y) x := σ.mdifferentiableAt
+    have h := IsCovariantDerivativeOn.difference_apply
+      (metricCov (I := I) g).isCovariantDerivativeOnUniv
+      (metricCov (I := I) g).isCovariantDerivativeOnUniv
+      (x := x) (Set.mem_univ x) (σ := fun y => σ y) hσ
+    rw [sub_self] at h
+    rw [← hσx]
+    simpa [CovariantDerivative.difference] using h
+  rw [connectionDifferenceLowAt_apply, hself]
   change g.inner x 0 (v 2) = 0
   rw [map_zero (g.inner x), zero_apply]
 
