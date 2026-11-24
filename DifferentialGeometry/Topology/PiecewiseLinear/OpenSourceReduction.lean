@@ -31,8 +31,8 @@ theorem isPLWithinAt_invFunOn_image_of_isCompact {f : M₁ → M₂} {K : Set M�
   have hleft : LeftInvOn (Function.invFunOn f K) f K := hinj.leftInvOn_invFunOn
   have hgcont : ContinuousOn (Function.invFunOn f K) (f '' K) :=
     continuousOn_invFunOn_image_of_isCompact hK hcont hinj
-  set e := chartAt (EuclideanSpace ℝ (Fin n)) x with he_def
-  set e' := chartAt (EuclideanSpace ℝ (Fin n)) (f x) with he'_def
+  set e := chartAt (EuclideanSpace ℝ (Fin n)) x
+  set e' := chartAt (EuclideanSpace ℝ (Fin n)) (f x)
   have hex : x ∈ e.source := mem_chart_source _ x
   have hey : f x ∈ e'.source := mem_chart_source _ (f x)
   have hmaxe : e ∈ (plGroupoid n).maximalAtlas M₁ :=
