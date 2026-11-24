@@ -116,15 +116,6 @@ private theorem scalar_partial_smooth (p : M) (i : Fin (Module.finrank ℝ E)) :
     (fun t y => scalarOnE (I := I) p (metricScalarAt (g t)) y) i isOpen_interior hz.1 hz.2
     (scalarOnE_contDiffOn_of_chartGramFamilySmoothWithinOn g p (gram_smooth g hg p) z hz)
 
-private theorem scalar_second_partial_smooth (p : M) (i j : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ ∞ (fun z : ℝ × E => partialDeriv (E := E) i
-      (partialDeriv (E := E) j (scalarOnE (I := I) p (metricScalarAt (g z.1)))) z.2)
-      (J ×ˢ interior (extChartAt I p).target) := by
-  intro z hz
-  exact partialDeriv_joint_contDiffWithinAt
-    (fun t y => partialDeriv (E := E) j (scalarOnE (I := I) p (metricScalarAt (g t))) y) i
-    isOpen_interior hz.1 hz.2 (scalar_partial_smooth g hg p j z hz)
-
 private theorem scalar_gradient_chart_continuous (p : M) :
     ContinuousOn (fun z : ℝ × E =>
       ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E),

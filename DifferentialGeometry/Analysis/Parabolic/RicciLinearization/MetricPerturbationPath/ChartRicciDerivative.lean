@@ -118,32 +118,6 @@ private lemma realizedGramDeriv_eq_deriv (g₀ : SmoothRiemannianMetric I M)
   exact (hasDerivAt_metricPerturbationPath_chartGramOnE (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' α i j y hs₀).deriv
 
 omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
-private lemma s_differentiableAt_metricPerturbationPath_chartInvGramOnE (g₀ : SmoothRiemannianMetric I M)
-    (T T' : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ}
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    {δ' : ℝ}
-    (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
-    (x : M) (k l : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I x).target) {s₀ : ℝ}
-    (hs₀ : s₀ ∈ metricPerturbationPathDomain (δ := δ) (δ' := δ')) :
-    DifferentiableAt ℝ
-      (fun s : ℝ => chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k l y)
-        s₀ := by
-  have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' x
-  have hjoint := chartInvGramOnE_joint_contDiffAt (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ') x
-    hG k l hs₀ hy
-  have hcomp : (fun s : ℝ => chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x k l
-    y)
-      = (fun p : ℝ × E => chartInvGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.1) x k l
-        p.2)
-        ∘ (fun s : ℝ => (s, y)) := by funext s; rfl
-  rw [hcomp]
-  exact (hjoint.comp s₀ ((contDiffAt_id).prodMk contDiffAt_const)).differentiableAt (by simp)
-
-omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem hasDerivAt_metricPerturbationPath_chartInvGramOnE (g₀ : SmoothRiemannianMetric I M)
     (T T' : SmoothCcTensor g₀ 0 2)

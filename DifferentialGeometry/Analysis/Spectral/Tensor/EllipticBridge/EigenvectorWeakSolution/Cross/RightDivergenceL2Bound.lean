@@ -226,25 +226,6 @@ private lemma eLpNorm_indicatorPou_mul_le_uniform
 
 end PerSummandBound
 
-section UniformConstant
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-private lemma exists_uniform_eLpNorm_bound
-    {ι : Type*} [Finite ι]
-    {μ : Measure EuclN} {f : ι → EuclN → ℝ} {a : ι → ℝ≥0∞}
-    (h : ∀ j : ι, ∃ C : ℝ, 0 ≤ C ∧ eLpNorm (f j) 2 μ ≤ ENNReal.ofReal C * a j) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ j : ι, eLpNorm (f j) 2 μ ≤ ENNReal.ofReal C * a j := by
-  classical
-  let : Fintype ι := Fintype.ofFinite ι
-  choose Cf hCf_nn hCf using h
-  refine ⟨∑ j : ι, Cf j, Finset.sum_nonneg (fun j _ => hCf_nn j), fun j => ?_⟩
-  refine (hCf j).trans (mul_le_mul_left ?_ (a j))
-  exact ENNReal.ofReal_le_ofReal
-    (Finset.single_le_sum (fun k _ => hCf_nn k) (Finset.mem_univ j))
-
-end UniformConstant
-
 section MainBound
 
 omit [CompleteSpace E] in
