@@ -260,7 +260,6 @@ end
 
 end
 
-section
 
 namespace DifferentialGeometry.Analysis.Measure
 
@@ -278,7 +277,6 @@ theorem antitone_gaussianTail_decay (d N : ℕ) :
 
 end DifferentialGeometry.Analysis.Measure
 
-end
 
 section
 

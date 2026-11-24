@@ -6,7 +6,6 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 
 @[expose] public section
 
-section
 
 open Filter MeasureTheory Set
 open scoped Topology ENNReal
@@ -60,7 +59,6 @@ theorem exists_pos_abs_integral_ball_lt
 
 end DifferentialGeometry.Analysis
 
-end
 
 section
 

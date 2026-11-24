@@ -6,7 +6,6 @@ public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 
 @[expose] public section
 
-section
 
 open MeasureTheory
 open scoped BigOperators ENNReal
@@ -57,4 +56,3 @@ theorem integrable_sum_quadratic_bound
 
 end MeasureTheory
 
-end

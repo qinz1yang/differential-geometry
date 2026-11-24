@@ -188,7 +188,6 @@ theorem exists_collapsedVolumeTail_small (a : ℝ) :
   obtain ⟨theta, htheta, htheta1, htail⟩ := (hpos.and (hlt.and hsmall)).exists
   exact ⟨theta, htheta, htheta1.le, htail⟩
 
-section GaussianDensity
 
 theorem euclidean_gaussian_density_integral
     (n : ℕ) (tau : ℝ) (htau : 0 < tau) :
@@ -224,6 +223,5 @@ theorem euclidean_gaussian_reducedDensity_integral_eq_one
   rw [show -(n : ℝ) / 2 + (n : ℝ) / 2 = 0 by ring]
   exact Real.rpow_zero _
 
-end GaussianDensity
 
 end DifferentialGeometry.Analysis.Integration
