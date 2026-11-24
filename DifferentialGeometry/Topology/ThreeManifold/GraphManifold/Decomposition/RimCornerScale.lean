@@ -68,9 +68,4 @@ theorem chart_scaledChart (κ : PartialDiffeomorph I 𝓘(ℝ, ℝ × ℝ) M (�
     κ (scaledChart κ l r hl hbox v) = l • v :=
   κ.toPartialEquiv.right_inv (hbox v hv)
 
-theorem scaledChart_mem_source (κ : PartialDiffeomorph I 𝓘(ℝ, ℝ × ℝ) M (ℝ × ℝ) ∞)
-    (l r : ℝ) (hl : 0 < l) (hbox : ∀ v ∈ rimBox r, l • v ∈ κ.target) {v : ℝ × ℝ}
-    (hv : v ∈ rimBox r) : scaledChart κ l r hl hbox v ∈ κ.source :=
-  κ.toPartialEquiv.map_target (hbox v hv)
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
