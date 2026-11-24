@@ -86,20 +86,6 @@ private theorem sumFin4Slot {Idx α : Type*} [Fintype Idx] [AddCommMonoid α]
     congr 1
     exact ((fin4ikjl (Idx := Idx)).left_inv u).symm
 
-theorem sum_mul_sum_eq_sum {Idx : Type*} [Fintype Idx]
-    (A B : Idx -> Idx -> Real) :
-    (∑ a : Idx, ∑ c : Idx, A a c) *
-        (∑ b : Idx, ∑ d : Idx, B b d) =
-      ∑ a : Idx, ∑ c : Idx, ∑ b : Idx, ∑ d : Idx, A a c * B b d := by
-  classical
-  rw [Finset.sum_mul]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Finset.sum_mul]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [Finset.mul_sum]
-
 omit [FiniteDimensional Real E] in
 theorem sum_tensor02Product_weight
     {Idx : Type*} [Fintype Idx] {x : M}
@@ -130,13 +116,26 @@ theorem sum_tensor02Product_weight
     refine Finset.sum_congr rfl fun d _ => ?_
     simp [slot4ikjl, tensor02Product_apply, Fin.prod_univ_four]
     ring_nf
-  · exact (sum_mul_sum_eq_sum
-      (fun a c : Idx =>
-        gInv i a * gInv j c *
-          A (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis c)))
-      (fun b d : Idx =>
-        gInv k b * gInv l d *
-          B (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b) (basis d)))).symm
+  · have hsum :
+        (∑ a : Idx, ∑ c : Idx,
+          gInv i a * gInv j c *
+            A (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis c))) *
+        (∑ b : Idx, ∑ d : Idx,
+          gInv k b * gInv l d *
+            B (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b) (basis d))) =
+        ∑ a : Idx, ∑ c : Idx, ∑ b : Idx, ∑ d : Idx,
+          (gInv i a * gInv j c *
+            A (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis c))) *
+          (gInv k b * gInv l d *
+            B (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b) (basis d))) := by
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [Finset.sum_mul]
+      refine Finset.sum_congr rfl fun c _ => ?_
+      rw [Finset.mul_sum]
+      refine Finset.sum_congr rfl fun b _ => ?_
+      rw [Finset.mul_sum]
+    exact hsum.symm
 
 omit [FiniteDimensional Real E] in
 theorem coordInner0S_tensor02Product_eq_sum
