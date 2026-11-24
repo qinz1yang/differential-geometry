@@ -25,12 +25,6 @@ def symmBilin (Γ : E →L[ℝ] E →L[ℝ] E) : E →L[ℝ] E →L[ℝ] E :=
     symmBilin Γ v w = (1 / 2 : ℝ) • (Γ v w + Γ w v) := by
   simp [symmBilin]
 
-theorem contDiffOn_symmBilin {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    {n : WithTop ℕ∞} {s : Set X} {Γ : X → E →L[ℝ] E →L[ℝ] E} (hΓ : ContDiffOn ℝ n Γ s) :
-    ContDiffOn ℝ n (fun z => symmBilin (Γ z)) s := by
-  unfold symmBilin
-  exact (hΓ.add ((ContinuousLinearMap.flipₗᵢ ℝ E E E).contDiff.comp_contDiffOn hΓ)).const_smul _
-
 theorem fderiv_fderiv_eq_of_apply_self {f : E → ℝ} {z : E} (hf : ContDiffAt ℝ 2 f z)
     (Γ : E →L[ℝ] E →L[ℝ] E)
     (h : ∀ v : E, fderiv ℝ (fderiv ℝ f) z v v = fderiv ℝ f z (Γ v v)) (v w : E) :

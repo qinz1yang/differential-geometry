@@ -317,7 +317,11 @@ theorem contDiffOn_inner_fst_chart
       (fun y => MetricKoszul.raisedKoszulOp (G y) (fderiv ℝ G y)) κ.target :=
     MetricKoszul.raisedOp_contDiffOn_succ hU hGC
       (fun y hy => g.isCoercive_chartInner x₀ hy)
-  have hA := DifferentialGeometry.Analysis.contDiffOn_symmBilin hΓ
+  have hA : ContDiffOn ℝ (r : ℕ∞ω)
+      (fun y => DifferentialGeometry.Analysis.symmBilin
+        (MetricKoszul.raisedKoszulOp (G y) (fderiv ℝ G y))) κ.target := by
+    unfold DifferentialGeometry.Analysis.symmBilin
+    exact (hΓ.add (((ContinuousLinearMap.flipₗᵢ ℝ E E E).contDiff).comp_contDiffOn hΓ)).const_smul _
   have hB : ContDiffOn ℝ (r : ℕ∞ω) (fun _ : ℝ => (0 : ℝ →L[ℝ] ℝ →L[ℝ] ℝ)) univ :=
     contDiffOn_const
   refine DifferentialGeometry.Analysis.contDiffOn_of_fderiv_fderiv_eq_enat hU hfC2
