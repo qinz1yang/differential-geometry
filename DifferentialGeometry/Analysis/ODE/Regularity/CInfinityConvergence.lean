@@ -265,6 +265,32 @@ private theorem ode_c0_on_compact
           (fun q : P × ℝ => γInf q.1 q.2) atTop ∅)
     · simp
 
+private theorem dist_iteratedFDeriv_right_lt_of_dist_prod_lt
+    {P : Type uP} {Y Z : Type*}
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    (m : ℕ) {g gInf : P → Y} {D DInf : P → Z} {q : P} {ε : ℝ}
+    (h : dist ((iteratedFDeriv ℝ m gInf q).prod (iteratedFDeriv ℝ m DInf q))
+      ((iteratedFDeriv ℝ m g q).prod (iteratedFDeriv ℝ m D q)) < ε) :
+    dist (iteratedFDeriv ℝ m DInf q) (iteratedFDeriv ℝ m D q) < ε := by
+  have hsub :
+      (iteratedFDeriv ℝ m gInf q).prod (iteratedFDeriv ℝ m DInf q) -
+        (iteratedFDeriv ℝ m g q).prod (iteratedFDeriv ℝ m D q) =
+      ((iteratedFDeriv ℝ m gInf q) - iteratedFDeriv ℝ m g q).prod
+        ((iteratedFDeriv ℝ m DInf q) - iteratedFDeriv ℝ m D q) := by
+    apply ContinuousMultilinearMap.ext
+    intro z
+    rfl
+  have hpair' :
+      max ‖iteratedFDeriv ℝ m gInf q - iteratedFDeriv ℝ m g q‖
+        ‖iteratedFDeriv ℝ m DInf q - iteratedFDeriv ℝ m D q‖ < ε := by
+    simpa only [dist_eq_norm, hsub, ContinuousMultilinearMap.opNorm_prod] using h
+  refine lt_of_le_of_lt (le_max_right
+    (dist (iteratedFDeriv ℝ m gInf q) (iteratedFDeriv ℝ m g q))
+    (dist (iteratedFDeriv ℝ m DInf q) (iteratedFDeriv ℝ m D q))) ?_
+  simpa only [dist_eq_norm] using hpair'
+
 private theorem ode_iterated_compact
     {P : Type uP}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -420,47 +446,19 @@ private theorem ode_iterated_compact
               (by exact_mod_cast le_top))
             (((hDγInfSlice q.2 hq.2).contDiffAt (hA.mem_nhds (hKA hq.1))).of_le
               (by exact_mod_cast le_top)) le_rfl
+      rw [hlimitEq, hstageEq] at hpair
       have hsecond :
           dist
               (iteratedFDeriv ℝ m
                 (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1)
               (iteratedFDeriv ℝ m
-                (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) < ε := by
-        rw [hlimitEq, hstageEq] at hpair
-        have hsub :
-            (iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1).prod
-                  (iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1) -
-                (iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1).prod
-                  (iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) =
-              ((iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1) -
-                  iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1).prod
-                ((iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1) -
-                  iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) := by
-          apply ContinuousMultilinearMap.ext
-          intro z
-          rfl
-        have hpair' :
-            max
-                ‖iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1 -
-                  iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1‖
-                ‖iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1 -
-                  iteratedFDeriv ℝ m
-                    (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1‖ < ε := by
-          simpa only [dist_eq_norm, hsub, ContinuousMultilinearMap.opNorm_prod] using hpair
-        refine lt_of_le_of_lt (le_max_right
-          (dist (iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1)
-            (iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1))
-          (dist
-            (iteratedFDeriv ℝ m
-              (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1)
-            (iteratedFDeriv ℝ m
-              (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1))) ?_
-        simpa only [dist_eq_norm] using hpair'
+                (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) < ε :=
+        dist_iteratedFDeriv_right_lt_of_dist_prod_lt (m := m)
+          (g := fun p => γ n p q.2)
+          (gInf := fun p => γInf p q.2)
+          (D := fun p => fderiv ℝ (fun z => γ n z q.2) p)
+          (DInf := fun p => fderiv ℝ (fun z => γInf z q.2) p)
+          (q := q.1) hpair
       simpa only [iteratedFDeriv_succ_eq_comp_right, Function.comp_apply,
         LinearIsometryEquiv.dist_map] using hsecond
 
@@ -597,46 +595,18 @@ private theorem ode_iterated_any
             (((hDγInfSlice q.2 hq.2).contDiffAt (hA.mem_nhds (hKA hq.1))).of_le
               (by exact_mod_cast le_top)) le_rfl
       rw [hlimitEq, hstageEq] at hpair
-      have hsub :
-          (iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1).prod
-                (iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1) -
-              (iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1).prod
-                (iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) =
-            ((iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1) -
-                iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1).prod
-              ((iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1) -
-                iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) := by
-        apply ContinuousMultilinearMap.ext
-        intro z
-        rfl
-      have hpair' :
-          max
-              ‖iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1 -
-                iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1‖
-              ‖iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1 -
-                iteratedFDeriv ℝ m
-                  (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1‖ < ε := by
-        simpa only [dist_eq_norm, hsub, ContinuousMultilinearMap.opNorm_prod] using hpair
       have hsecond :
           dist
               (iteratedFDeriv ℝ m
                 (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1)
               (iteratedFDeriv ℝ m
-                (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) < ε := by
-        refine lt_of_le_of_lt (le_max_right
-          (dist (iteratedFDeriv ℝ m (fun p => γInf p q.2) q.1)
-            (iteratedFDeriv ℝ m (fun p => γ n p q.2) q.1))
-          (dist
-            (iteratedFDeriv ℝ m
-              (fun p => fderiv ℝ (fun z => γInf z q.2) p) q.1)
-            (iteratedFDeriv ℝ m
-              (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1))) ?_
-        simpa only [dist_eq_norm] using hpair'
+                (fun p => fderiv ℝ (fun z => γ n z q.2) p) q.1) < ε :=
+        dist_iteratedFDeriv_right_lt_of_dist_prod_lt (m := m)
+          (g := fun p => γ n p q.2)
+          (gInf := fun p => γInf p q.2)
+          (D := fun p => fderiv ℝ (fun z => γ n z q.2) p)
+          (DInf := fun p => fderiv ℝ (fun z => γInf z q.2) p)
+          (q := q.1) hpair
       simpa only [iteratedFDeriv_succ_eq_comp_right, Function.comp_apply,
         LinearIsometryEquiv.dist_map] using hsecond
 
