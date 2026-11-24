@@ -100,9 +100,25 @@ theorem exists_isOpen_slice_isolated
   have hne : fderiv ℝ (fun t : EuclideanSpace ℝ (Fin 1) => Fd (φ (t, z₀))) 0 e₁ ≠ 0 := by
     intro h0
     apply hreg
-    have hsurj :=
-      DifferentialGeometry.Topology.Manifold.mfderiv_surjective_of_isSmoothEmbedding
-        hφ hdim (0, z₀)
+    have hsurj : Function.Surjective
+        (mfderiv ((𝓡 1).prod IF) IM φ ((0 : EuclideanSpace ℝ (Fin 1)), z₀)) := by
+      have hinj : Function.Injective
+          (mfderiv ((𝓡 1).prod IF) IM φ ((0 : EuclideanSpace ℝ (Fin 1)), z₀)) :=
+        hφ.isImmersion.mfderiv_injective (by simp) ((0 : EuclideanSpace ℝ (Fin 1)), z₀)
+      have : FiniteDimensional ℝ
+          (TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀)) := by
+        infer_instance
+      have : FiniteDimensional ℝ
+          (TangentSpace IM (φ ((0 : EuclideanSpace ℝ (Fin 1)), z₀))) := by
+        infer_instance
+      have hfin : Module.finrank ℝ
+          (TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀)) =
+          Module.finrank ℝ (TangentSpace IM (φ ((0 : EuclideanSpace ℝ (Fin 1)), z₀))) := by
+        change Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EF) = Module.finrank ℝ EM
+        rw [Module.finrank_prod, finrank_euclideanSpace_fin, hdim]
+      exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin
+        (f := (mfderiv ((𝓡 1).prod IF) IM φ
+          ((0 : EuclideanSpace ℝ (Fin 1)), z₀)).toLinearMap)).mp hinj
     have hhor : ∀ a : EuclideanSpace ℝ (Fin 1),
         mfderiv ((𝓡 1).prod IF) 𝓘(ℝ, ℝ) (Fd ∘ φ) (0, z₀)
           (show TangentSpace ((𝓡 1).prod IF) ((0 : EuclideanSpace ℝ (Fin 1)), z₀) from (a, 0)) =

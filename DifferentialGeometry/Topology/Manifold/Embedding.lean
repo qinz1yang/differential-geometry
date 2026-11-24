@@ -93,28 +93,6 @@ theorem isSmoothEmbedding_of_fderiv_inj {E F : Type*} [NormedAddCommGroup E]
       exact (NormedSpace.fromTangentSpace (σ x)).symm.injective.comp
         ((hi x).comp (NormedSpace.fromTangentSpace x).injective)), he⟩
 
-theorem mfderiv_surjective_of_isSmoothEmbedding
-    {EM HM M EF HF F : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
-    [FiniteDimensional ℝ EM] [TopologicalSpace HM] {IM : ModelWithCorners ℝ EM HM}
-    [TopologicalSpace M] [ChartedSpace HM M]
-    [NormedAddCommGroup EF] [NormedSpace ℝ EF] [FiniteDimensional ℝ EF]
-    [TopologicalSpace HF] {IF : ModelWithCorners ℝ EF HF} [TopologicalSpace F] [ChartedSpace HF F]
-    {φ : EuclideanSpace ℝ (Fin 1) × F → M}
-    (hφ : IsSmoothEmbedding ((𝓡 1).prod IF) IM ∞ φ)
-    (hdim : Module.finrank ℝ EM = 1 + Module.finrank ℝ EF) (q : EuclideanSpace ℝ (Fin 1) × F) :
-    Surjective (mfderiv ((𝓡 1).prod IF) IM φ q) := by
-  have hinj : Injective (mfderiv ((𝓡 1).prod IF) IM φ q) :=
-    hφ.isImmersion.mfderiv_injective (by simp) q
-  have : FiniteDimensional ℝ (TangentSpace ((𝓡 1).prod IF) q) :=
-    inferInstanceAs (FiniteDimensional ℝ (EuclideanSpace ℝ (Fin 1) × EF))
-  have : FiniteDimensional ℝ (TangentSpace IM (φ q)) := inferInstanceAs (FiniteDimensional ℝ EM)
-  have hfin : Module.finrank ℝ (TangentSpace ((𝓡 1).prod IF) q) =
-      Module.finrank ℝ (TangentSpace IM (φ q)) := by
-    change Module.finrank ℝ (EuclideanSpace ℝ (Fin 1) × EF) = Module.finrank ℝ EM
-    rw [Module.finrank_prod, finrank_euclideanSpace_fin, hdim]
-  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin
-    (f := (mfderiv ((𝓡 1).prod IF) IM φ q).toLinearMap)).mp hinj
-
 theorem isSmoothEmbedding_codRestrict_opens {E F H G M N : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
     [TopologicalSpace G] [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace N]
