@@ -1,13 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopFwd
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.BlockStepDefs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RecordsCoarsen
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformSupplies
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgerySupplies
 
 public section
 

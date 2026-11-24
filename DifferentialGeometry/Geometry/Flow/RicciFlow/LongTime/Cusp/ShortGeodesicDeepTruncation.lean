@@ -1,8 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepCarrier
-public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepCollar
-public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepShift
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepTruncation
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.ShortGeodesicDeepIso
 public import DifferentialGeometry.Topology.Manifold.Boundary.Collar

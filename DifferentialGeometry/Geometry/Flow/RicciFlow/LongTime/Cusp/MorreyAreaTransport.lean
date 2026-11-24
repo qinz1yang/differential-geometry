@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaComparison
-public import DifferentialGeometry.Geometry.Metric.Pullback.Cross
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
 public import DifferentialGeometry.Topology.Order.FiniteIntervalCountable
 

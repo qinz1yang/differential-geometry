@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Analysis.Real.Inequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 
 @[expose] public section

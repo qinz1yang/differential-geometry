@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SurgeryCollar
 public import DifferentialGeometry.Topology.Separation.Basic
-public import DifferentialGeometry.Geometry.Neck.StaticCap
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Analysis.ODE.Gronwall.Backward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileHypotheses
 
 @[expose] public section

@@ -1,8 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ObservationTower
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryRestriction
-public import DifferentialGeometry.Geometry.Metric.Scaling
 
 public section
 
