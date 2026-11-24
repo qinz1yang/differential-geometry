@@ -3187,7 +3187,6 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.CompactSe
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Dual
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.DualStrong
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.InnerDual
-public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.InnerDualStrong
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.Basic
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.DualStrong
 public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Cone.Parallel.InnerDualStrong
