@@ -62,7 +62,7 @@ theorem injective_convex_of_triangular {L : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)}
   have h1 := congrArg Prod.fst hv
   simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul, Prod.snd_zero, mul_zero, zero_add] at h2
   simp only [Prod.fst_add, Prod.smul_fst, smul_eq_mul, Prod.fst_zero, mul_one] at h1
-  have hc : 0 < (1 - t) + t * (L (0, 1)).2 := by
+  have : 0 < (1 - t) + t * (L (0, 1)).2 := by
     rcases eq_or_lt_of_le ht.1 with h | h
     · rw [← h]
       norm_num

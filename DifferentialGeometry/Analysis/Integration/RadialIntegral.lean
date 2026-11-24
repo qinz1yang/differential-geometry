@@ -112,7 +112,7 @@ private theorem integral_norm_rpow_ball_aux
           R ^ ((Module.finrank ℝ E : ℝ) + α) / ((Module.finrank ℝ E : ℝ) + α) := by
   let d : ℕ := Module.finrank ℝ E
   have hd_one : 1 ≤ d := hd
-  have hd_pos : (0 : ℝ) < d := Nat.cast_pos.mpr hd
+  have : (0 : ℝ) < d := Nat.cast_pos.mpr hd
   have hα' : -(d : ℝ) < α := hα
   have hα_finite : -1 < (d : ℝ) - 1 + α := by linarith
   have hα_plus : (0 : ℝ) < (d : ℝ) + α := by linarith

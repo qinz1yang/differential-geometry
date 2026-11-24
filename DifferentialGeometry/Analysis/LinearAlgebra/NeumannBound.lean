@@ -32,7 +32,7 @@ theorem abs_le_two_mul_sum_of_row_sum_le_half {ι : Type*} [Fintype ι]
       rw [hn]
       exact Finset.single_le_sum (f := fun m => α m * α m)
         (fun m _ => mul_self_nonneg _) (Finset.mem_univ l)
-    have h2 : |α l| * |α l| ≤ n := by
+    have : |α l| * |α l| ≤ n := by
       rw [abs_mul_abs_self]
       exact hle
     nlinarith [abs_nonneg (α l), hq0, hqq]
@@ -80,7 +80,7 @@ theorem abs_le_two_mul_sum_of_row_sum_le_half {ι : Type*} [Fintype ι]
     refine hstep.trans ?_
     rw [hsum]
     exact mul_le_mul_of_nonneg_left hD hn0
-  have hfinal : n ≤ q * Phi + n * (1 / 2) := by
+  have : n ≤ q * Phi + n * (1 / 2) := by
     have h := abs_le.mp hb1
     have h' := abs_le.mp hb2
     rw [hkey]

@@ -28,7 +28,7 @@ theorem det_prod_smul (A : EuclideanSpace ℝ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSp
           (EuclideanSpace ℝ (Fin 2) × ℝ) →ₗ[ℝ] (EuclideanSpace ℝ (Fin 2) × ℝ)) =
       LinearMap.prodMap (a • A.toLinearMap) (c • LinearMap.id) := by
     apply LinearMap.ext
-    intro v
+    intro _
     rfl
   rw [h, LinearMap.det_prodMap, LinearMap.det_smul, LinearMap.det_smul, LinearMap.det_id,
     finrank_euclideanSpace_fin, Module.finrank_self]

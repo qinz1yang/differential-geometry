@@ -141,9 +141,9 @@ theorem sum_sq_le_card_sq_of_quadratic_bound
     (b : OrthonormalBasis (Fin (Module.finrank ℝ E)) ℝ E) :
     (∑ i, ∑ j, (B (b i) (b j)) ^ 2) ≤
       ((Module.finrank ℝ E : ℝ) * c) ^ 2 := by
-  have hc0 : 0 ≤ c := hc
+  have : 0 ≤ c := hc
   have hInner : LinearMap.BilinForm.IsSymm (innerₗ E) :=
-    ⟨fun x y => by simp [real_inner_comm]⟩
+    ⟨fun _ _ => by simp [real_inner_comm]⟩
   have hpair : ∀ i j, |B (b i) (b j)| ≤ c := by
     intro i j
     by_cases hij : i = j

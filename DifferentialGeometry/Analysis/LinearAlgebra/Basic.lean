@@ -27,11 +27,11 @@ theorem adjoint_single {m : ℕ}
     have := congrArg (fun B : EuclideanSpace ℝ (Fin 1) →L[ℝ] EuclideanSpace ℝ (Fin 1) => B e) hA
     simpa using this
   refine ⟨h1, ?_⟩
-  have hn : ‖ContinuousLinearMap.adjoint A e‖ ^ 2 = 1 := by
+  have : ‖ContinuousLinearMap.adjoint A e‖ ^ 2 = 1 := by
     have he1 : ‖e‖ = 1 := by simp [he]
     rw [← real_inner_self_eq_norm_sq, ContinuousLinearMap.adjoint_inner_left, h1,
       real_inner_self_eq_norm_sq, he1, one_pow]
-  have h0 := norm_nonneg (ContinuousLinearMap.adjoint A e)
+  have := norm_nonneg (ContinuousLinearMap.adjoint A e)
   nlinarith
 
 theorem mem_range_coe_of_bijective {L : (EuclideanSpace ℝ (Fin 2) × ℝ) →L[ℝ]

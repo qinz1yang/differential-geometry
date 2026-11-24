@@ -16,11 +16,11 @@ theorem BilinForm.IsPosSemidef.apply_eq_zero_of_apply_self_eq_zero
   classical
   set c : ℝ := B v w with hcdef
   set q : ℝ := B w w with hqdef
-  have hq : 0 ≤ q := hB.isNonneg.nonneg w
+  have : 0 ≤ q := hB.isNonneg.nonneg w
   by_contra hc
   have hcne : c ≠ 0 := hc
   set a : ℝ := -c / (q + 1) with hadef
-  have hden : q + 1 ≠ 0 := by linarith
+  have : q + 1 ≠ 0 := by linarith
   have hquad : B (v + a • w) (v + a • w) = 2 * a * c + a * a * q := by
     have hexp : B (v + a • w) (v + a • w) =
         B v v + a * B v w + a * B w v + a * a * B w w := by

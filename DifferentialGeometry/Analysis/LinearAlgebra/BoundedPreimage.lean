@@ -23,7 +23,7 @@ theorem exists_bounded_preimage_of_pairing_bound {V F : Type*} [AddCommGroup V] 
   let Φ : V →ₗ[ℝ] Module.Dual ℝ (LinearMap.ker P) :=
     { toFun := fun v => (B v).domRestrict (LinearMap.ker P)
       map_add' := fun v w => by ext k; simp
-      map_smul' := fun c v => by ext k; simp }
+      map_smul' := fun _ v => by ext k; simp }
   set W : Submodule ℝ V := LinearMap.ker Φ with hW
   have hWmem : ∀ v ∈ W, ∀ k, P k = 0 → B v k = 0 := by
     intro v hv k hk
@@ -37,12 +37,12 @@ theorem exists_bounded_preimage_of_pairing_bound {V F : Type*} [AddCommGroup V] 
     by_contra hne
     have hne' : (v : V) ≠ 0 := fun h => hne (Subtype.ext h)
     exact absurd hB0 (hBpos v hne').ne'
-  have h1 := Φ.finrank_range_add_finrank_ker
-  have h2 := P.finrank_range_add_finrank_ker
-  have h3 : Module.finrank ℝ (LinearMap.range Φ) ≤ Module.finrank ℝ (LinearMap.ker P) :=
+  have := Φ.finrank_range_add_finrank_ker
+  have := P.finrank_range_add_finrank_ker
+  have : Module.finrank ℝ (LinearMap.range Φ) ≤ Module.finrank ℝ (LinearMap.ker P) :=
     (Submodule.finrank_le _).trans (Subspace.dual_finrank_eq).le
   have hrange : LinearMap.range P = ⊤ := LinearMap.range_eq_top.mpr hP
-  have h4 : Module.finrank ℝ (LinearMap.range P) = Module.finrank ℝ F := by
+  have : Module.finrank ℝ (LinearMap.range P) = Module.finrank ℝ F := by
     rw [hrange, finrank_top]
   have hWdim : Module.finrank ℝ F ≤ Module.finrank ℝ W := by
     change Module.finrank ℝ F ≤ Module.finrank ℝ (LinearMap.ker Φ)

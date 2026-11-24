@@ -127,7 +127,7 @@ theorem mapDomain_eq_zero_iff_of_card_fiber_eq_two (p : α → β)
     have hsum : v a₁ + v a₂ = 0 := by
       rw [← mapDomain_apply_of_fiber_eq_pair p (p a) a₁ a₂ hne hfiber v, hv]
       rfl
-    have heq : v a₁ = v a₂ := by
+    have : v a₁ = v a₂ := by
       calc
         v a₁ = v a₁ + (v a₂ + v a₂) := by rw [module_add_self, add_zero]
         _ = (v a₁ + v a₂) + v a₂ := (add_assoc _ _ _).symm

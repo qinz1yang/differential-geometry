@@ -169,9 +169,9 @@ theorem exists_poincare_constant [ConnectedSpace M] (g : SmoothRiemannianMetric 
       rw [← hU] at h0
       have h0' : ⟪U, b i⟫_ℝ = 0 := by rw [real_inner_comm]; exact h0
       simp [h0']
-    · have hge := hgap _ (mem_nonzeroLaplacianEigenvalueSet_of_laplacianEigenvalueOf_ne_zero
+    · have := hgap _ (mem_nonzeroLaplacianEigenvalueSet_of_laplacianEigenvalueOf_ne_zero
         (I := I) (M := M) i.1 hi)
-      have hsq := sq_nonneg ⟪b i, U⟫_ℝ
+      have := sq_nonneg ⟪b i, U⟫_ℝ
       nlinarith
   have hle := hasSum_le hterm (hP1.mul_left c₀) hP2.neg
   have hUU : ⟪U, U⟫_ℝ = ∫ x, u x ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
@@ -265,7 +265,7 @@ theorem exists_poincare_const_of_uniformly_equivalent [ConnectedSpace M]
   have hfmc : ∀ q : SmoothRiemannianMetric I M,
       IsFiniteMeasureOnCompacts (riemannianVolumeMeasure (I := I) (M := M) q) :=
     fun q => riemannianVolumeMeasure_isFiniteMeasureOnCompacts (I := I) (M := M) q
-  have hfin : ∀ q : SmoothRiemannianMetric I M,
+  have : ∀ q : SmoothRiemannianMetric I M,
       IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) q) :=
     fun q => riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) q
   have hint : ∀ (q : SmoothRiemannianMetric I M) {F : M → ℝ}, Continuous F →
@@ -284,7 +284,7 @@ theorem exists_poincare_const_of_uniformly_equivalent [ConnectedSpace M]
     · have h0 : riemannianVolumeMeasure (I := I) (M := M) g₀ = 0 :=
         Measure.eq_zero_of_isEmpty _
       simp [h0]
-    · have hvolpos : (riemannianVolumeMeasure (I := I) (M := M) g₀).IsOpenPosMeasure :=
+    · have : (riemannianVolumeMeasure (I := I) (M := M) g₀).IsOpenPosMeasure :=
         riemannianVolumeMeasure_isOpenPosMeasure (I := I) (M := M) g₀
       have hpos : 0 < μ₀.real Set.univ := by
         rw [measureReal_def]
@@ -347,7 +347,7 @@ theorem exists_poincare_const_of_uniformly_equivalent [ConnectedSpace M]
     integral_le_of_volumeDensity (I := I) g g₀ hΛ'0 hdown hcont' (hgnn g)
   have hJ0 : 0 ≤ ∫ x, energy g x ∂μ :=
     integral_nonneg (hgnn g)
-  have hDP : 0 ≤ D * P := mul_nonneg hD0 hP.le
+  have : 0 ≤ D * P := mul_nonneg hD0 hP.le
   calc (∫ x, u x ^ 2 ∂μ) ≤ D * (P * (Λ' * (D * ∫ x, energy g x ∂μ))) := by
         refine hstep1.trans (hstep2.trans (mul_le_mul_of_nonneg_left
           (hstep3.trans (mul_le_mul_of_nonneg_left (hstep4.trans

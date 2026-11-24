@@ -51,7 +51,7 @@ theorem IsPosSemidef.abs_apply_sub_apply_le_energy
     rw [show B x₂ x₁ = B x₁ x₂ from hB.eq x₂ x₁,
       show B x₂ y₁ = B y₁ x₂ from hB.eq x₂ y₁]
     ring
-  have htriangle : |B x₁ x₂ - B y₁ y₂| ≤
+  have : |B x₁ x₂ - B y₁ y₂| ≤
       |B x₁ (x₂ - y₂)| + |B x₂ (x₁ - y₁)| + |B (x₁ - y₁) (x₂ - y₂)| := by
     rw [hid]
     exact (abs_sub _ _).trans (add_le_add_left (abs_add_le _ _) _)
@@ -60,7 +60,7 @@ theorem IsPosSemidef.abs_apply_sub_apply_le_energy
   have hx₂ := hB.nonneg x₂
   have hd₁ := hB.nonneg (x₁ - y₁)
   have hd₂ := hB.nonneg (x₂ - y₂)
-  have hlarge : 0 ≤ η * (B x₁ x₁ + B x₂ x₂) +
+  have : 0 ≤ η * (B x₁ x₁ + B x₂ x₂) +
       (η⁻¹ + 1) * (B (x₁ - y₁) (x₁ - y₁) + B (x₂ - y₂) (x₂ - y₂)) := by
     positivity
   linarith
@@ -72,12 +72,12 @@ theorem BilinForm.apply_eq_zero_of_nonneg_of_self_eq_zero
     B v w = 0 := by
   let c : ℝ := B v w
   let q : ℝ := B w w
-  have hq : 0 ≤ q := hpos w
+  have : 0 ≤ q := hpos w
   by_contra hc
   let a : ℝ := -c / (q + 1)
   have hden_pos : 0 < q + 1 := by linarith
   have hden_ne : q + 1 ≠ 0 := ne_of_gt hden_pos
-  have hpos' := hpos (v + a • w)
+  have := hpos (v + a • w)
   have hnonneg : 0 ≤ 2 * a * c + a * a * q := by
     have hp := hpos (v + a • w)
     simp only [map_add, map_smul, smul_eq_mul] at hp

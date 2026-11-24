@@ -165,7 +165,7 @@ theorem trace_inv_gram_mul_boundary_le_sum_index
       simp only [hQJ _ _ hX hXa, hXb, map_zero, mul_zero, Finset.sum_const_zero]
     have hexp := index_add_self Q A hadd hsymm (hJt k) hX
     rw [add_sub_cancel, hcross] at hexp
-    have hnn := hnonneg _ hX hXa hXb
+    have := hnonneg _ hX hXa hXb
     linarith
   rw [hinv, Matrix.mul_assoc, Matrix.trace_mul_comm, Matrix.trace, Finset.mul_sum]
   refine Finset.sum_le_sum fun k _ => ?_

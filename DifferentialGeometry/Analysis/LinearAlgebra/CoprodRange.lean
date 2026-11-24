@@ -44,7 +44,7 @@ theorem comp_eq_of_not_surjective_coprod_of_projection_eq
     (hproj : (P.comp D₁).comp R₁ = (P.comp D₂).comp R₂) :
     D₁.comp R₁ = D₂.comp R₂ := by
   have hD₁ : Function.Injective D₁ := by
-    intro x y hxy
+    intro x _ hxy
     exact hP (congrArg P hxy)
   have hrange := range_le_of_not_surjective_coprod hdim hD₁ hnot
   ext v

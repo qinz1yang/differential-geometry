@@ -26,9 +26,9 @@ theorem intervalIntegral_le_period {f : ℝ → ℝ} {T a p q : ℝ}
     rw [intervalIntegral.integral_symm]
     exact neg_nonpos.mpr (intervalIntegral.integral_nonneg hqp (fun x _ => hnn x))
   · have hall := hper.intervalIntegrable hT hint
-    have hsplit := intervalIntegral.integral_add_adjacent_intervals (hall p q) (hall q (p + T))
-    have hshift := hper.intervalIntegral_add_eq p a
-    have hnonneg : 0 ≤ ∫ x in q..(p + T), f x :=
+    have := intervalIntegral.integral_add_adjacent_intervals (hall p q) (hall q (p + T))
+    have := hper.intervalIntegral_add_eq p a
+    have : 0 ≤ ∫ x in q..(p + T), f x :=
       intervalIntegral.integral_nonneg hqp (fun x _ => hnn x)
     linarith
 
@@ -95,7 +95,7 @@ theorem intervalIntegral_ds_ds_mul_speed_eq_zero {F σ : ℝ → ℝ}
     exact (hσ.inv hσne).mul (hF.iterate_deriv 1)
   have hcongr : ∀ x ∈ uIcc (0 : ℝ) 1,
       (σ x)⁻¹ * deriv (fun y => (σ y)⁻¹ * deriv F y) x * σ x = deriv ψ x := by
-    intro x hx
+    intro x _
     simp only [hψ]
     field_simp [hσne x]
   have hderiveq : (∫ x in (0 : ℝ)..1, deriv ψ x) = ψ 1 - ψ 0 :=

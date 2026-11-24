@@ -29,9 +29,9 @@ theorem trace_sq_le_card_mul_sum_sq_two
       (∑ i : Idx, A i i ^ 2) <=
         (∑ i : Idx, ∑ j : Idx, A i j ^ 2) := by
     refine Finset.sum_le_sum ?_
-    intro i _hi
+    intro i _
     exact Finset.single_le_sum
-      (fun j _hj => sq_nonneg (A i j)) (Finset.mem_univ i)
+      (fun j _ => sq_nonneg (A i j)) (Finset.mem_univ i)
   exact hcs.trans (mul_le_mul_of_nonneg_left hdiag (Nat.cast_nonneg _))
 
 theorem trace_sq_div_rank_le_sum_sq_two
