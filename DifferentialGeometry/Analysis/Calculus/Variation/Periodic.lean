@@ -16,21 +16,19 @@ namespace DifferentialGeometry.Analysis
 
 variable {X : Type*} [PseudoEMetricSpace X]
 
-theorem eVariationOn_comp_add (f : ℝ → X) {a b : ℝ} (hab : a ≤ b) (c : ℝ) :
-    eVariationOn (fun x => f (x + c)) (Icc a b) = eVariationOn f (Icc (a + c) (b + c)) := by
-  have hm : Monotone (fun x : ℝ => x + c) := monotone_id.add_const c
-  have h := eVariationOn.comp_eq_of_monotoneOn f (fun x : ℝ => x + c) (hm.monotoneOn (Icc a b))
-  have hi : (fun x : ℝ => x + c) '' Icc a b = Icc (a + c) (b + c) := by
-    simpa only [id_eq] using (continuous_id.add_const c).continuousOn.image_Icc_of_monotoneOn hab (hm.monotoneOn _)
-  rw [hi] at h
-  exact h
-
 theorem eVariationOn_add_period {f : ℝ → X} {c : ℝ} (hf : Periodic f c)
     {a b : ℝ} (hab : a ≤ b) :
     eVariationOn f (Icc (a + c) (b + c)) = eVariationOn f (Icc a b) := by
-  rw [← eVariationOn_comp_add f hab c]
-  congr 1
-  exact funext hf
+  have hm : Monotone (fun x : ℝ => x + c) := monotone_id.add_const c
+  have hcomp := eVariationOn.comp_eq_of_monotoneOn f (fun x : ℝ => x + c) (hm.monotoneOn (Icc a b))
+  have hi : (fun x : ℝ => x + c) '' Icc a b = Icc (a + c) (b + c) := by
+    simpa only [id_eq] using
+      (continuous_id.add_const c).continuousOn.image_Icc_of_monotoneOn hab (hm.monotoneOn _)
+  rw [hi] at hcomp
+  have hcomp' : eVariationOn (fun x : ℝ => f (x + c)) (Icc a b) =
+      eVariationOn f (Icc (a + c) (b + c)) := by
+    simpa only [Function.comp_def] using hcomp
+  exact hcomp'.symm.trans (by congr 1; exact funext hf)
 
 theorem eVariationOn_unit_period {f : ℝ → X} (hf : Periodic f 1) (a : ℝ) :
     eVariationOn f (Icc a (a + 1)) = eVariationOn f (Icc 0 1) := by
