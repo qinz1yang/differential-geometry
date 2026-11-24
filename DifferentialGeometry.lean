@@ -6073,7 +6073,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferTable
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedWeakEdge
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedWholeCount
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesChartRecord
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreData
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesCoreExistence
