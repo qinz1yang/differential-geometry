@@ -225,7 +225,7 @@ end ScalarHs
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma finiteSupportSubmodule_dense_of_generic
+theorem ScalarHs.finiteSupportSubmodule_dense
     {g : SmoothRiemannianMetric I M} {σ : ℝ} :
     Dense (ScalarHs.finiteSupportSubmodule (I := I) (M := M) g σ :
       Set (ScalarHs (I := I) (M := M) g σ)) := by
@@ -259,16 +259,7 @@ theorem ScalarHs.finiteSupportSubmodule_topologicalClosure_eq_top
     (ScalarHs.finiteSupportSubmodule (I := I) (M := M)
         g σ).topologicalClosure = ⊤ :=
   (Submodule.dense_iff_topologicalClosure_eq_top).mp
-    (finiteSupportSubmodule_dense_of_generic (I := I) (M := M) (g := g) (σ := σ))
-
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem ScalarHs.finiteSupportSubmodule_dense
-    {g : SmoothRiemannianMetric I M} {σ : ℝ} :
-    Dense (ScalarHs.finiteSupportSubmodule (I := I) (M := M) g σ :
-      Set (ScalarHs (I := I) (M := M) g σ)) :=
-  finiteSupportSubmodule_dense_of_generic
-    (I := I) (M := M) (g := g) (σ := σ)
+    (ScalarHs.finiteSupportSubmodule_dense (I := I) (M := M) (g := g) (σ := σ))
 
 end Hs
 end Sobolev
