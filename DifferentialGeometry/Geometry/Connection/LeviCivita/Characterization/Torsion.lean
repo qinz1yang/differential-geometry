@@ -143,26 +143,6 @@ theorem koszulScalar_coordinateFrame_eq_metric_derivs_of_mem
     coordinateFrameAt_bracket_zero_of_mem (I := I) hx l i]
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem koszulScalar_coordinateFrame_eq_metric_derivs
-    (g : SmoothRiemannianMetric I M)
-    (x0 : M) (i j l : CoordinateIdx (𝕜 := Real) E) :
-    koszulScalar (I := I) g
-        (coordinateFrameAt (I := I) x0 i)
-        (coordinateFrameAt (I := I) x0 j)
-        (coordinateFrameAt (I := I) x0 l) x0 =
-      mvfderiv (I := I) ((fun y : M =>
-          g.inner y (coordinateFrameAt (I := I) x0 j y)
-            (coordinateFrameAt (I := I) x0 l y))) (x0) (((coordinateFrameAt (I := I) x0 i)) (x0)) +
-      mvfderiv (I := I) ((fun y : M =>
-          g.inner y (coordinateFrameAt (I := I) x0 i y)
-            (coordinateFrameAt (I := I) x0 l y))) (x0) (((coordinateFrameAt (I := I) x0 j)) (x0)) -
-      mvfderiv (I := I) ((fun y : M =>
-          g.inner y (coordinateFrameAt (I := I) x0 i y)
-            (coordinateFrameAt (I := I) x0 j y))) (x0) (((coordinateFrameAt (I := I) x0 l)) (x0)) :=
-  koszulScalar_coordinateFrame_eq_metric_derivs_of_mem
-    (I := I) g x0 (coordinateFrameAt_mem (I := I) x0) i j l
-
-omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 theorem koszulScalar_coordinateFrame_symm
     (g : SmoothRiemannianMetric I M)
     (x0 : M) (i j : CoordinateIdx (𝕜 := Real) E)
@@ -342,7 +322,7 @@ theorem leviCivitaConnection_coordinate_christoffel_formula
                     (coordinateFrameAt (I := I) x0 j y))) (x0) (((coordinateFrameAt (I := I) x0 l)) (x0))) := by
           congr 1
           refine Finset.sum_congr rfl fun l _ => ?_
-          rw [koszulScalar_coordinateFrame_eq_metric_derivs (I := I) g x0 i j l]
+          rw [koszulScalar_coordinateFrame_eq_metric_derivs_of_mem (I := I) g x0 (coordinateFrameAt_mem (I := I) x0) i j l]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem leviCivitaConnection_coordinate_torsion_basis_zero
