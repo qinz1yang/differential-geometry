@@ -61,18 +61,6 @@ lemma chartChristoffelBilin_apply
   simp only [chartChristoffelBilin, sum_apply, ContinuousLinearMap.smulRight_apply,
     smul_apply, smul_smul, mul_assoc]; rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma chartChristoffelBilin_add_first
-    (g : SmoothRiemannianMetric I M) (α : M) (b : M) (v₁ v₂ w : E) :
-    chartChristoffelBilin (I := I) (M := M) g α b (v₁ + v₂) w =
-      chartChristoffelBilin (I := I) (M := M) g α b v₁ w +
-        chartChristoffelBilin (I := I) (M := M) g α b v₂ w := by
-  rw [show chartChristoffelBilin (I := I) (M := M) g α b (v₁ + v₂) =
-        chartChristoffelBilin (I := I) (M := M) g α b v₁ +
-          chartChristoffelBilin (I := I) (M := M) g α b v₂ from map_add _ _ _,
-      add_apply]
-
 end TensorSpectral
 end Parabolic
 end Analysis
