@@ -23,9 +23,6 @@ universe u
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem preparedSpatialHorizon_mono : Monotone preparedSpatialHorizon :=
-  monotone_nat_of_le_succ fun n => (preparedSpatialHorizon_lt_succ n).le
-
 theorem le_preparedSpatialHorizon_ceil (t : ℝ) :
     t ≤ preparedSpatialHorizon (Nat.ceil t + 1) := by
   by_cases ht : 0 < t
@@ -125,7 +122,7 @@ theorem chainState_compat (S : PreparedSpatialChain pBase C P g) {M : ℕ} {t : 
   | zero => exact ⟨rfl, rfl⟩
   | succ k ih =>
     have hle : t ≤ preparedSpatialHorizon (M + k) :=
-      ht.trans (preparedSpatialHorizon_mono (Nat.le_add_right M k))
+      ht.trans ((monotone_nat_of_le_succ fun n => (preparedSpatialHorizon_lt_succ n).le) (Nat.le_add_right M k))
     have hp := (S.successor (M + k)).parameters_past t hle
     exact ⟨hp.1.trans ih.1, hp.2.1.trans ih.2⟩
 
