@@ -24,13 +24,6 @@ private theorem continuous_iccExtend {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
     (u : C(↑(Set.Icc (0 : ℝ) T), X)) : Continuous (Set.IccExtend hT0 u) :=
   Continuous.Icc_extend' u.continuous
 
-omit [NormedSpace ℝ X] [CompleteSpace X] in
-private theorem iccExtend_apply_mem {T : ℝ} (hT0 : (0 : ℝ) ≤ T)
-    (u : C(↑(Set.Icc (0 : ℝ) T), X)) {τ : ℝ}
-    (hτ : τ ∈ Set.Icc (0 : ℝ) T) :
-    Set.IccExtend hT0 u τ = u ⟨τ, hτ⟩ :=
-  Set.IccExtend_of_mem hT0 u hτ
-
 def duhamelContraction (S : BoundedC0Semigroup X) (u₀ : X) {N : X → X} {L : ℝ≥0}
     (hN : LipschitzWith L N) {T : ℝ} (hT0 : (0 : ℝ) ≤ T) :
     C(↑(Set.Icc (0 : ℝ) T), X) → C(↑(Set.Icc (0 : ℝ) T), X) :=
@@ -67,7 +60,7 @@ private theorem duhamelCM_dist_apply_le (S : BoundedC0Semigroup X)
     intro τ hτ
     have hτT : τ ∈ Set.Icc (0 : ℝ) T :=
       ⟨hτ.1, le_trans hτ.2 htT⟩
-    rw [iccExtend_apply_mem hT0 u hτT, iccExtend_apply_mem hT0 v hτT,
+    rw [Set.IccExtend_of_mem hT0 u hτT, Set.IccExtend_of_mem hT0 v hτT,
       ← dist_eq_norm]
     exact ContinuousMap.dist_apply_le_dist _
   have h_t_le :
@@ -150,7 +143,7 @@ theorem semilinear_mild_solution_existence (S : BoundedC0Semigroup X)
   · exact (continuous_iccExtend hT0 uStar).continuousOn
   · have h0_mem : (0 : ℝ) ∈ Set.Icc (0 : ℝ) T :=
       Set.left_mem_Icc.mpr hT0
-    rw [iccExtend_apply_mem hT0 uStar h0_mem]
+    rw [Set.IccExtend_of_mem hT0 uStar h0_mem]
     have h_fix0 :
         (duhamelContraction S u₀ hN hT0 uStar) ⟨0, h0_mem⟩ =
           uStar ⟨0, h0_mem⟩ := by
@@ -158,7 +151,7 @@ theorem semilinear_mild_solution_existence (S : BoundedC0Semigroup X)
     rw [← h_fix0, duhamelContraction_apply]
     exact nlDuhamel_zero S u₀ N (Set.IccExtend hT0 uStar)
   · intro t ht
-    rw [iccExtend_apply_mem hT0 uStar ht]
+    rw [Set.IccExtend_of_mem hT0 uStar ht]
     have h_fixt :
         (duhamelContraction S u₀ hN hT0 uStar) ⟨t, ht⟩ = uStar ⟨t, ht⟩ := by
       rw [huStar_fix]
@@ -206,7 +199,7 @@ private theorem isFixedPt_of_duhamel_solution (S : BoundedC0Semigroup X)
     intro τ hτ
     have hτT : τ ∈ Set.Icc (0 : ℝ) T :=
       ⟨hτ.1, le_trans hτ.2 ht.2⟩
-    rw [iccExtend_apply_mem hT0 _ hτT]
+    rw [Set.IccExtend_of_mem hT0 _ hτT]
     rfl
   rw [duhamelContraction_apply]
   have h_congr :
