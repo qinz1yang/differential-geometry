@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 

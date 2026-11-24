@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter Topology
 open scoped ContDiff Topology

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.CoprodRange
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

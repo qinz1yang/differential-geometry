@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Manifold.InverseFunction.ContDiffOn
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Function Manifold
 open scoped Manifold ContDiff Topology

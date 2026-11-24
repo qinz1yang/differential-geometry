@@ -58,7 +58,7 @@ theorem eventually_lipschitzWith_sub_slice
 end ContDiff
 
 set_option autoImplicit false
-noncomputable section
+section
 open Filter
 
 theorem exists_tendstoUniformly_nhdsLT_of_hasDerivAt_nnnorm_le

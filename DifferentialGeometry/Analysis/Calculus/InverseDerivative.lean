@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 theorem HasDerivWithinAt.ringInverse {R : Type*} [NormedRing R] [NormedAlgebra ℝ R]
     [CompleteSpace R] (A : ℝ → Rˣ) (A' : R) (J : Set ℝ) (t : ℝ)

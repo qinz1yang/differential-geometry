@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.LipschitzPerturbati
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.LocalHomeomorph.Univalent
 
 section
 
-noncomputable section
+section
 open Set Topology
 open scoped ContDiff
 

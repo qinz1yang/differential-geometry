@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.FunctionalAnalysis.ContinuousLinearM
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 open scoped NNReal

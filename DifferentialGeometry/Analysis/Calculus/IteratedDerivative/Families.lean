@@ -11,7 +11,7 @@ public import Mathlib.Topology.UniformSpace.HeineCantor
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Function
 open scoped ContDiff
@@ -196,7 +196,7 @@ theorem continuousOn_iteratedFDerivWithin_comp_graph
 end DifferentialGeometry.Analysis
 end
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology ContDiff Pointwise
@@ -287,7 +287,7 @@ theorem eventually_uniform_iteratedFDerivWithin_prod_slice
 end DifferentialGeometry.Analysis
 end
 
-noncomputable section
+section
 open Set Filter
 open scoped ContDiff Topology Pointwise
 namespace DifferentialGeometry.Analysis

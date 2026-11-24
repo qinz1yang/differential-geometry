@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter Set
 open scoped Topology ContDiff

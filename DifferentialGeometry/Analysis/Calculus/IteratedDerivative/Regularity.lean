@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
 @[expose] public section
 
-noncomputable section
+section
 open Set
 open scoped ContDiff
 
@@ -109,7 +109,7 @@ end DifferentialGeometry.Analysis
 
 end
 
-noncomputable section
+section
 open Set
 open scoped ContDiff NNReal
 

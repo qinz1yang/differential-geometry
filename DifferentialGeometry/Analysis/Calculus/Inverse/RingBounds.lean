@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 namespace Analysis
