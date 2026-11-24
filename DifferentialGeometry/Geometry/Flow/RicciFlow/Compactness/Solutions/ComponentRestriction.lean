@@ -51,17 +51,6 @@ noncomputable def compRestrict
   letI : CompactSpace (connectedComponentOpen (I := I) p) := connectedComponentOpen_compactSpace (I := I) p
   exact fun t => (g t).restrictOpen (I := I) (connectedComponentOpen (I := I) p)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-  [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem compBase_mem
-    (p : M) (x₀ y : connectedComponentOpen (I := I) p)
-    (hy : y ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) :
-    (y : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
-  rw [trivializationAt_baseSet_eq_chartAt_source] at hy ⊢
-  rw [TopologicalSpace.Opens.chartAt_eq,
-    OpenPartialHomeomorph.subtypeRestr_source] at hy
-  exact hy
-
 omit [NeZero (Module.finrank ℝ E)]
   [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
@@ -101,12 +90,23 @@ theorem compRestrict_smooth
       (Set.Ioo a b ×ˢ
         (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet) := by
     intro q hq
-    exact ⟨hq.1, compBase_mem (I := I) p x₀ q.2 hq.2⟩
+    rcases hq with ⟨hq1, hq2⟩
+    have hbase : (q.2 : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
+      rw [trivializationAt_baseSet_eq_chartAt_source] at hq2 ⊢
+      rw [TopologicalSpace.Opens.chartAt_eq,
+        OpenPartialHomeomorph.subtypeRestr_source] at hq2
+      exact hq2
+    exact ⟨hq1, hbase⟩
   have hcomp := (hsmooth (x₀ : M) i j).comp hρ.contMDiffOn hmaps
   refine hcomp.congr (fun q hq => ?_)
+  rcases hq with ⟨hq1, hq2⟩
+  have hbase : (q.2 : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
+    rw [trivializationAt_baseSet_eq_chartAt_source] at hq2 ⊢
+    rw [TopologicalSpace.Opens.chartAt_eq,
+      OpenPartialHomeomorph.subtypeRestr_source] at hq2
+    exact hq2
   have hsource : (q.2 : M) ∈ (chartAt H (x₀ : M)).source := by
-    simpa only [trivializationAt_baseSet_eq_chartAt_source] using
-      compBase_mem (I := I) p x₀ q.2 hq.2
+    simpa only [trivializationAt_baseSet_eq_chartAt_source] using hbase
   simpa only [Function.comp_apply, ρ, compRestrict] using
     (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_restrictOpen (I := I) (g q.1)
       (connectedComponentOpen (I := I) p) x₀ q.2 hsource i j)
@@ -136,12 +136,23 @@ theorem compRestrict_cont
       (Set.Ico a b ×ˢ
         (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet) := by
     intro q hq
-    exact ⟨hq.1, compBase_mem (I := I) p x₀ q.2 hq.2⟩
+    rcases hq with ⟨hq1, hq2⟩
+    have hbase : (q.2 : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
+      rw [trivializationAt_baseSet_eq_chartAt_source] at hq2 ⊢
+      rw [TopologicalSpace.Opens.chartAt_eq,
+        OpenPartialHomeomorph.subtypeRestr_source] at hq2
+      exact hq2
+    exact ⟨hq1, hbase⟩
   have hcomp := (hcont (x₀ : M) i j).comp hρ.continuousOn hmaps
   refine hcomp.congr (fun q hq => ?_)
+  rcases hq with ⟨hq1, hq2⟩
+  have hbase : (q.2 : M) ∈ (trivializationAt E (TangentSpace I) (x₀ : M)).baseSet := by
+    rw [trivializationAt_baseSet_eq_chartAt_source] at hq2 ⊢
+    rw [TopologicalSpace.Opens.chartAt_eq,
+      OpenPartialHomeomorph.subtypeRestr_source] at hq2
+    exact hq2
   have hsource : (q.2 : M) ∈ (chartAt H (x₀ : M)).source := by
-    simpa only [trivializationAt_baseSet_eq_chartAt_source] using
-      compBase_mem (I := I) p x₀ q.2 hq.2
+    simpa only [trivializationAt_baseSet_eq_chartAt_source] using hbase
   simpa only [Function.comp_apply, ρ, compRestrict] using
     (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_restrictOpen (I := I) (g q.1)
       (connectedComponentOpen (I := I) p) x₀ q.2 hsource i j)
