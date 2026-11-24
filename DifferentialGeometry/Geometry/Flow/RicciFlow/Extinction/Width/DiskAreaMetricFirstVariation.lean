@@ -45,17 +45,6 @@ private theorem SmoothDisk.differential_eq_mfderiv_extension
       (Metric.closedBall (0 : ℂ) 1) (z : ℂ) v = mfderiv 𝓘(ℝ, ℂ) I U (z : ℂ) v
   exact congrArg (fun (L : ℂ →L[ℝ] E) => L v) (h1.trans h2)
 
-omit [FiniteDimensional ℝ E] [T2Space Q] hBoundary in
-private theorem diskArea_eq_integral_riemannianAreaDensity_extension
-    (g : SmoothRiemannianMetric I Q) (u : Disk → Q) :
-    diskArea g u = ∫ z in Metric.closedBall (0 : ℂ) 1,
-      DifferentialGeometry.Geometry.riemannianAreaDensity g (DifferentialGeometry.Geometry.Measure.diskExtension u) z := by
-  simp only [diskArea, diskJacobian]
-  refine integral_congr_ae ?_
-  filter_upwards [DifferentialGeometry.Geometry.ae_disk_interior] with z hz
-  exact parametricJacobian_eq_riemannianAreaDensity_of_mem_nhds g (DifferentialGeometry.Geometry.Measure.diskExtension u)
-    (Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall)
-
 theorem SmoothDisk.hasDerivAt_diskArea_metricFamily
     [CompactSpace Q]
     (c : DifferentialGeometry.Geometry.Topology.StandardModelCopy I Q E) [CompactSpace c.Q]
@@ -154,9 +143,12 @@ theorem SmoothDisk.hasDerivAt_diskArea_metricFamily
   have hArea : ∀ t : ℝ, diskArea (g t) u.map = ∫ z in Metric.closedBall (0 : ℂ) 1,
       DifferentialGeometry.Geometry.riemannianAreaDensity (g t) U z := by
     intro t
-    rw [diskArea_eq_integral_riemannianAreaDensity_extension (g t) u.map]
+    simp only [diskArea, diskJacobian]
     refine integral_congr_ae ?_
     filter_upwards [DifferentialGeometry.Geometry.ae_disk_interior] with z hz
+    rw [parametricJacobian_eq_riemannianAreaDensity_of_mem_nhds (g t)
+      (DifferentialGeometry.Geometry.Measure.diskExtension u.map)
+      (Filter.mem_of_superset (Metric.isOpen_ball.mem_nhds hz) Metric.ball_subset_closedBall)]
     refine DifferentialGeometry.Geometry.riemannianAreaDensity_congr (g t) ?_
     filter_upwards [Metric.isOpen_ball.mem_nhds hz] with w hw
     rw [DifferentialGeometry.Geometry.Measure.diskExtension_coe u.map ⟨w, Metric.ball_subset_closedBall hw⟩]
