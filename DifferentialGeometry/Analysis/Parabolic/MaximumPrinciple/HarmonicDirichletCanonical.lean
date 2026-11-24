@@ -42,25 +42,6 @@ noncomputable def harmonicDirichletSolution
     (I := I) (c := c) G X hs hst ht Kset f₀ hf₀ hf₀_boundary hf₀_pos
       hf₀_harmonic)
 
-theorem harmonic_dirichlet_solution_spec
-    [VectorBundle Real E (TangentSpace I : M → Type _)]
-    (G : MetricConnectionFamily (I := I) (M := M) Real)
-    {T s t c : Real}
-    (X : Real → (x : M) → TangentSpace I x)
-    (hs : 0 ≤ s) (hst : s < t) (ht : t ≤ T)
-    (Kset : Set M) (f₀ : M → Real)
-    (hf₀ : ContMDiff I 𝓘(Real, Real) ∞ f₀)
-    (hf₀_boundary : ∀ z ∈ frontier Kset, f₀ z = 0)
-    (hf₀_pos : ∀ z ∈ interior Kset, 0 < f₀ z)
-    (hf₀_harmonic : ∀ q ∈ Set.Ioc s t, ∀ z ∈ interior Kset,
-      heatOperatorWithDrift (I := I) G q (X q) f₀ z = 0) :
-    IsLocalScalarDirichletSolution (I := I) G T X s t c Kset f₀
-      (harmonicDirichletSolution (c := c) G X hs hst ht Kset f₀ hf₀
-        hf₀_boundary hf₀_pos hf₀_harmonic) := by
-  exact Classical.choose_spec (exists_local_scalar_dirichlet_solution_of_harmonic_data
-    (I := I) (c := c) G X hs hst ht Kset f₀ hf₀ hf₀_boundary hf₀_pos
-      hf₀_harmonic)
-
 theorem exists_local_scalar_dirichlet_solution_of_eigenfunction_data
     [VectorBundle Real E (TangentSpace I : M → Type _)]
     (G : MetricConnectionFamily (I := I) (M := M) Real)
