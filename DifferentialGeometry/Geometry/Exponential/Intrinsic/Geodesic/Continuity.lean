@@ -414,39 +414,6 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)] in
-private theorem flowOrbit_speed_confined_uniform
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {N : Type*}
-    {Φ : (E × E) × ℝ → E × E} {z₀ : E × E} {z : N → E × E} {S : Set N}
-    {R ρ Mb T_f : ℝ}
-    (hMpos : 0 < Mb) (hRρ : ρ < R) (hT_f : 0 < T_f)
-    (hRMT : R - ρ < Mb * T_f)
-    (hz_ball : ∀ v ∈ S, dist (z v) z₀ ≤ ρ)
-    (hΦinitial : ∀ v ∈ S, Φ (z v, 0) = z v)
-    (hΦ_phase : ∀ v ∈ S, ∀ s ∈ Set.Ioo (-T_f) T_f,
-      HasDerivAt (fun τ => Φ (z v, τ)) (chartPhaseVF (I := I) g α (Φ (z v, s))) s)
-    (hM : ∀ x ∈ Metric.closedBall z₀ R, ‖chartPhaseVF (I := I) g α x‖ ≤ Mb) :
-    ∀ v ∈ S, ∀ s ∈ Set.Icc (0:ℝ) ((R - ρ) / Mb),
-      Φ (z v, s) ∈ Metric.closedBall z₀ R := by
-  intro v hv s hs
-  have hdivlt : (R - ρ) / Mb < T_f := by rw [div_lt_iff₀ hMpos]; linarith [hRMT]
-  have hmin : min T_f ((R - ρ) / Mb) = (R - ρ) / Mb := min_eq_right (le_of_lt hdivlt)
-  have hconf := orbit_speed_confined g α (c := fun τ => Φ (z v, τ)) (z₀ := z₀)
-    (R := R) (ρ := ρ) (T_f := T_f) hMpos hRρ hT_f
-    (by rw [hΦinitial v hv]; exact hz_ball v hv)
-    (fun s' hs' => by
-      rw [hmin] at hs'
-      have hs'_Ioo : s' ∈ Set.Ioo (-T_f) T_f :=
-        ⟨by linarith [hs'.1], lt_of_le_of_lt hs'.2 hdivlt⟩
-      exact (hΦ_phase v hv s' hs'_Ioo).hasDerivWithinAt)
-    hM
-  rw [hmin] at hconf
-  exact hconf s hs
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)] in
 private theorem flowOrbit_cutoff_confined_explicit
     (g : SmoothRiemannianMetric I M) (α : M)
     {orbit : ℝ → E × E} {z₀ z_c : E × E} (b : ContDiffBump z₀) {ρ Mb εPL : ℝ}
