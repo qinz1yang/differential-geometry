@@ -6472,7 +6472,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLev
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimLevelStandard
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimNeighbourFaces
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSourceBufferedChoice
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimStandardFibre
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSubArcs
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimSurfaceSubmersion
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
