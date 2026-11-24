@@ -10,6 +10,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.Minimum
+public import DifferentialGeometry.Analysis.ODE.HyperbolicMidpoint
 
 @[expose] public section
 
@@ -129,11 +130,6 @@ theorem hyperbolic_quotient_mono_of_second_deriv_upper_support
     (Real.cosh (k * a) * f 0 - f a) / Real.sinh (k * a) ≤
       (Real.cosh (k * A) * f 0 - f A) / Real.sinh (k * A) := by
   have h := hyperbolic_chord_le_of_second_deriv_upper_support hk hA hf hsupport ⟨ha.le, haA⟩
-  have hsa : 0 < Real.sinh (k * a) := Real.sinh_pos_iff.mpr (mul_pos hk ha)
-  have hsA : 0 < Real.sinh (k * A) := Real.sinh_pos_iff.mpr (mul_pos hk hA)
-  rw [div_le_div_iff₀ hsa hsA]
-  have hmul := mul_le_mul_of_nonneg_right h hsA.le
-  field_simp at hmul
-  nlinarith
+  exact hyperbolic_quotient_le_of_chord hk hA ha h
 
 end DifferentialGeometry.Analysis.ODE
