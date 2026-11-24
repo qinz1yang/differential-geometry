@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ja
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Bundle Set
 open DifferentialGeometry

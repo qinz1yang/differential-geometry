@@ -10,7 +10,6 @@ public import DifferentialGeometry.Geometry.Neck.ExpressionBounds
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 open Set Bundle Manifold DifferentialGeometry DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.RicciFlow

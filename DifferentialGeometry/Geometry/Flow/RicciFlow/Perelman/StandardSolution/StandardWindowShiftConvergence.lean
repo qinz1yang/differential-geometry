@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.Curvature.ScalarS
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology

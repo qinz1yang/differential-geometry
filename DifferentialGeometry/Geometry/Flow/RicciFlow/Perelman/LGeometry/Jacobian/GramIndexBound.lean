@@ -7,7 +7,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.BilinearForm.Trace
 
 set_option autoImplicit false
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

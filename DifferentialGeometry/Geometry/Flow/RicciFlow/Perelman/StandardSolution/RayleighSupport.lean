@@ -15,7 +15,6 @@ public import DifferentialGeometry.Geometry.Metric.SolutionBasic
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 
 open Set Filter Bundle Manifold DifferentialGeometry
 open DifferentialGeometry.Tensor0SBundle

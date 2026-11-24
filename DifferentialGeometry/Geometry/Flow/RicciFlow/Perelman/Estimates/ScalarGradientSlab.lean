@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Estimates.Sh
 
 @[expose] public section
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow
 
