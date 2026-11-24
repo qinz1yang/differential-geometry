@@ -24,7 +24,6 @@ theorem IsPLHomeomorphInto.exists_PL_meridian_inclusions_of_marked_boundary_prod
         (⟨inclusion hKC, continuous_inclusion hKC⟩ : C(r '' Q, C)).Nullhomotopic ∧
         ¬ (⟨inclusion hKF, continuous_inclusion hKF⟩ : C(r '' Q, frontier C)).Nullhomotopic ∧
         ∀ q ∈ Q, ∃ p ∈ J, (r '' Q) ∩ (f '' (J ×ˢ {q})) = {f (p, q)} := by
-  classical
   obtain ⟨r, B, H, hr, hK, hKF, hB, hH, hnon, hnull, hmark⟩ :=
     hu.exists_PL_meridian_of_marked_boundary_product hC hCP hJ hQ hf x y hS hCS hgen
   have hKC : r '' Q ⊆ C := hKF.trans hC.isPolyhedron.isClosed.frontier_subset
