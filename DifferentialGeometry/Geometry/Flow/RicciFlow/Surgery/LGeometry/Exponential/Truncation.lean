@@ -125,7 +125,7 @@ theorem HasHistoryLInitialVector.truncate (hv₁ : 0 < v₁) (hfk : first ≤ k)
       (fun j : H.StageInterval k last => α ⟨j.val, hfk.trans j.property.1, j.property.2⟩) p Z := by
   obtain ⟨lo, hlo, W, x, Zx, ha, hx, hZ, hb, heq⟩ := h
   have hT : T ∈ H.stageDomain last := by simpa [ha] using W.upper
-  set b' := min W.b v₁ with hb'
+  set b' := min W.b v₁
   have hab : W.a < b' := lt_min W.lt (ha ▸ hv₁)
   have hb'0 : 0 ≤ b' := W.nonneg.trans hab.le
   have hb'b : b' ≤ W.b := min_le_left _ _
@@ -399,8 +399,8 @@ private theorem backward_step (hv : 0 < v) {s : ℝ} (hs : s ∈ Ioo 0 v)
     · filter_upwards [isClosed_Icc.isOpen_compl.mem_nhds hj] with r hr hr'
       exact absurd hr' hr
   obtain ⟨ε, hε, hεs⟩ := Metric.eventually_nhds_iff.1 (hnear.and (Ioo_mem_nhds hsW.1 hsW.2))
-  set a' := max W.a (s - ε / 2) with ha'
-  set b' := min W.b (s + ε / 2) with hb'
+  set a' := max W.a (s - ε / 2)
+  set b' := min W.b (s + ε / 2)
   have has : a' < s := max_lt hsW.1 (by linarith)
   have hsb : s < b' := lt_min hsW.2 (by linarith)
   have haa : W.a ≤ a' := le_max_left _ _
@@ -489,7 +489,7 @@ theorem IsHistoryLGeodesicOn.eqOn_of_eqOn_Ioi (hv : 0 < v) {s₀ : ℝ} (hs₀ :
       s < r → α j r = β j r
   have hmono : ∀ {s s' : ℝ}, s ≤ s' → A s → A s' := fun hss h j r hr hrs =>
     h j r hr (hss.trans_lt hrs)
-  set S : Set ℝ := {s | 0 ≤ s ∧ A s} with hSdef
+  set S : Set ℝ := {s | 0 ≤ s ∧ A s}
   have hS : max s₀ 0 ∈ S := ⟨le_max_right _ _, hmono (le_max_left _ _) hA⟩
   have hbdd : BddBelow S := ⟨0, fun s hs => hs.1⟩
   have hc0 : 0 ≤ sInf S := le_csInf ⟨_, hS⟩ fun s hs => hs.1
