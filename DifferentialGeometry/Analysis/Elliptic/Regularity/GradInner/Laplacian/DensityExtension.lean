@@ -181,35 +181,6 @@ theorem smoothMulH1Compl_mem_pow_two_of_smooth_approximation
     (I := I) (M := M) g φ hu_h h_smooth_seq h_convergence_H1Compl
     h_convergence_candidate h_smooth_identity
 
-omit [SigmaCompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem gradInnerCLM_smoothSeq_convergence
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (h_smooth_seq : ℕ → SmoothScalar g)
-    (h_convergence_H1Compl : Tendsto
-      (fun n => smoothToH1Compl (I := I) (M := M) g (h_smooth_seq n))
-      atTop (𝓝 u_h)) :
-    Tendsto
-      (fun n => gradInnerCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g (h_smooth_seq n)))
-      atTop (𝓝 (gradInnerCLM (I := I) (M := M) g φ u_h)) :=
-  ((gradInnerCLM (I := I) (M := M) g φ).continuous.tendsto _).comp h_convergence_H1Compl
-
-omit [NeZero (Module.finrank ℝ E)] in
-theorem ricciPairingCLM_smoothSeq_convergence
-    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (h_smooth_seq : ℕ → SmoothScalar g)
-    (h_convergence_H1Compl : Tendsto
-      (fun n => smoothToH1Compl (I := I) (M := M) g (h_smooth_seq n))
-      atTop (𝓝 u_h)) :
-    Tendsto
-      (fun n => ricciPairingCLM (I := I) (M := M) g φ
-        (smoothToH1Compl (I := I) (M := M) g (h_smooth_seq n)))
-      atTop (𝓝 (ricciPairingCLM (I := I) (M := M) g φ u_h)) :=
-  ((ricciPairingCLM (I := I) (M := M) g φ).continuous.tendsto _).comp h_convergence_H1Compl
-
 end GradInnerLaplacianDensityExtension
 end Laplacian
 end Analysis
