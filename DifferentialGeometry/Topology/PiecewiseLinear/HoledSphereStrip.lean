@@ -396,7 +396,7 @@ theorem IsPLSphere.exists_holed_strip {ι : Type*} [Finite ι] {S : Set E} (hS :
       ((∀ t ∈ Icc (0 : ℝ) 1, σ (t, 1) = β t) ∨ ∀ t ∈ Icc (0 : ℝ) 1, σ (t, 1) = β (1 - t)) := by
   classical
   obtain ⟨χ, Δ, hΔ, hχ, hχ0, hχi⟩ := hS.exists_holed_chart hq hDS hdis i₀
-  set C := S \ (D i₀ \ q i₀ '' stdSimplexBoundary 2) with hCdef
+  set C := S \ (D i₀ \ q i₀ '' stdSimplexBoundary 2)
   have hcD : ∀ i, q i '' stdSimplexBoundary 2 ⊆ D i := fun i => by
     rintro _ ⟨y, hy, rfl⟩
     exact (hq i).bijOn.mapsTo hy.1
