@@ -77,15 +77,12 @@ theorem ratio_definer_v_two_R :
     intro h
     linarith only [h, hε]
 
-theorem contMDiff_one_add_sq : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun x : ℝ => 1 + x ^ 2) :=
-  contMDiff_const.add (contMDiff_id.pow 2)
-
 theorem ratio_definer_variable_factor :
     ∃ (F : ℝ → ℝ) (N : Set ℝ), IsOpen N ∧ (4 / 5 : ℝ) ∈ N ∧
       ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ F ∧ (∀ x ∈ N, F x = x - 4 / 5) ∧
       {x | F x ≤ 0} = Iic (4 / 5) ∧ ∃ x ∈ N, F x ≠ (x - 4 / 5) * (1 + x ^ 2) := by
   have hG : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun x : ℝ => (x - 4 / 5) * (1 + x ^ 2)) :=
-    contMDiff_sub.mul contMDiff_one_add_sq
+    contMDiff_sub.mul (contMDiff_const.add (contMDiff_id.pow 2))
   have hreg : ∀ x : ℝ, (x - 4 / 5) * (1 + x ^ 2) = 0 →
       mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun x : ℝ => (x - 4 / 5) * (1 + x ^ 2)) x ≠ 0 := by
     intro x hx
@@ -95,14 +92,15 @@ theorem ratio_definer_variable_factor :
       · linarith [sq_nonneg x]
     rw [mfderiv_mul_of_eq_zero (I := 𝓘(ℝ, ℝ)) (M := ℝ)
       (contMDiff_sub.mdifferentiableAt (by simp))
-      (contMDiff_one_add_sq.mdifferentiableAt (by simp)) hx45]
+      ((show ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ (fun x : ℝ => 1 + x ^ 2) from
+        contMDiff_const.add (contMDiff_id.pow 2)).mdifferentiableAt (by simp)) hx45]
     have hpos : (0 : ℝ) < 1 + x ^ 2 := by linarith [sq_nonneg x]
     exact smul_ne_zero hpos.ne' (mfderiv_sub_ne_zero x)
   obtain ⟨F, N, hNo, hZN, -, hF, hFN, hle, -, -⟩ :=
     exists_ratioCompatible_global_definer (I := 𝓘(ℝ, ℝ)) (M := ℝ)
       (G := fun x : ℝ => (x - 4 / 5) * (1 + x ^ 2)) hG hreg (O := univ) isOpen_univ
       (subset_univ _) (r := fun x : ℝ => x - 4 / 5) (a := fun x : ℝ => 1 + x ^ 2)
-      contMDiff_one_add_sq.contMDiffOn (fun x _ => by positivity) (fun x _ => by ring)
+      (contMDiff_const.add (contMDiff_id.pow 2)).contMDiffOn (fun x _ => by positivity) (fun x _ => by ring)
   have h45 : (4 / 5 : ℝ) ∈ N := hZN (by simp)
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hNo _ h45
   have hx : 4 / 5 + ε / 2 ∈ N := hball (by
