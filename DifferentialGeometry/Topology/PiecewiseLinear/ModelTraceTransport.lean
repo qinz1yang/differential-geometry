@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Join
 public import Mathlib.Analysis.Convex.Visible
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
