@@ -240,12 +240,6 @@ theorem mvfderiv_pair {E H' M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
   have h2 := mvfderiv_clm_comp (Iint := I) (ContinuousLinearMap.snd ℝ F ℝ) hP v
   exact Prod.ext h1.symm h2.symm
 
-theorem mvfderiv_real_sub_const (c x v : ℝ) :
-    mvfderiv (I := 𝓘(ℝ, ℝ)) (fun y : ℝ => y - c) x v = v := by
-  simp only [mvfderiv, mfderiv_eq_fderiv, ContinuousLinearMap.coe_comp,
-    ContinuousLinearEquiv.coe_coe, fderiv_sub_const, fderiv_fun_id]
-  rfl
-
 end DifferentialGeometry.Analysis
 
 
@@ -260,7 +254,7 @@ theorem abs_mvfderiv_comp_div_le {E : Type*} [NormedAddCommGroup E] [NormedSpace
     MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => f (u y / c)) x ∧
       |mvfderiv I (fun y => f (u y / c)) x v| ≤ P / c * |mvfderiv I u x v| := by
   have hd : HasDerivAt (fun s => f (s / c)) (deriv f (u x / c) * (1 / c)) (u x) :=
-    hasDerivAt_comp_div hf c (u x)
+    (hf (u x / c)).hasDerivAt.comp (u x) ((hasDerivAt_id' (u x)).div_const c)
   refine ⟨hd.differentiableAt.comp_mdifferentiableAt hu, ?_⟩
   have hchain : mvfderiv I (fun y => f (u y / c)) x v =
       (deriv f (u x / c) * (1 / c)) * mvfderiv I u x v := by

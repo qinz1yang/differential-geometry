@@ -21,10 +21,6 @@ open scoped Topology Manifold
 
 namespace DifferentialGeometry.Analysis
 
-theorem hasDerivAt_comp_div {f : ℝ → ℝ} (hf : Differentiable ℝ f) (c t : ℝ) :
-    HasDerivAt (fun s => f (s / c)) (deriv f (t / c) * (1 / c)) t :=
-  (hf (t / c)).hasDerivAt.comp t ((hasDerivAt_id' t).div_const c)
-
 theorem fderiv_left_inverse {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] (Φ : E → F) (Pc : F →L[ℝ] E)
     (hgraph : ∀ u, Pc (Φ u) = u) {a : E} (hΦ : DifferentiableAt ℝ Φ a) (z : E) :
