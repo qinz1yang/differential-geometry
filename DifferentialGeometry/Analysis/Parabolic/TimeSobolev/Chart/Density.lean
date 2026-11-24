@@ -29,7 +29,7 @@ def flatExtend {X : Type*} (f : ℝ → X) (a b : ℝ) : ℝ → X :=
 theorem flatExtend_of_mem {X : Type*} (f : ℝ → X) {a b s : ℝ}
     (hs : s ∈ Icc a b) : flatExtend f a b s = f s := by
   by_cases hsa : s ≤ a
-  · have hsa' : s = a := le_antisymm hsa hs.1
+  · have : s = a := le_antisymm hsa hs.1
     subst s
     simp only [flatExtend, Set.piecewise_eq_of_mem, mem_Iic, le_rfl]
   · rw [flatExtend, (Iic a).piecewise_eq_of_notMem _ _ hsa,
@@ -47,7 +47,7 @@ theorem flatExtend_self {X : Type*} (f : ℝ → X) (a : ℝ) :
 theorem flatExtend_mapsTo {X : Type*} (f : ℝ → X) {a b : ℝ}
     (hab : a ≤ b) {U : Set X} (hf : MapsTo f (Icc a b) U) :
     MapsTo (flatExtend f a b) univ U := by
-  intro s _hs
+  intro s _
   by_cases hsa : s ≤ a
   · rw [flatExtend, (Iic a).piecewise_eq_of_mem _ _ hsa]
     exact hf ⟨le_rfl, hab⟩

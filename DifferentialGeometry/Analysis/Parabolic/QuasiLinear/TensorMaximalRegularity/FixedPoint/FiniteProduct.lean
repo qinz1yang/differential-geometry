@@ -154,7 +154,7 @@ theorem time_partial_tame_vector
           ‖gforce‖ ≤ R / 4 := by
   set T₀ : ℝ := min τ (min 1 (min (1 / (64 * ((B : ℝ) + 1) ^ 2))
     (((R / 4) / (2 * (D + 1))) ^ 2))) with hT₀def
-  have hD1 : 0 < D + 1 := add_pos_of_nonneg_of_pos hD zero_lt_one
+  have : 0 < D + 1 := add_pos_of_nonneg_of_pos hD zero_lt_one
   have hT₀ : 0 < T₀ := by
     rw [hT₀def]
     refine lt_min hτ (lt_min one_pos (lt_min (by positivity) ?_))

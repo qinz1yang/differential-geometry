@@ -101,8 +101,8 @@ private theorem exists_holderOnWith_of_agmon
         mul_le_mul_of_nonneg_left (u.toFun_sub_le hz ht) (norm_nonneg _)
       _ = _ := by ring
   have hhigh : ‖v t - v z‖ ≤ 2 * max M 0 := by
-    have ht' := (hM t ht).trans (le_max_left M 0)
-    have hz' := (hM z hz).trans (le_max_left M 0)
+    have := (hM t ht).trans (le_max_left M 0)
+    have := (hM z hz).trans (le_max_left M 0)
     exact (norm_sub_le _ _).trans (by linarith)
   calc
     _ ≤ C * ‖j (v t - v z)‖ * ‖v t - v z‖ := hbound _

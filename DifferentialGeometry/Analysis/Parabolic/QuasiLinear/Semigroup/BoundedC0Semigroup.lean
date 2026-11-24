@@ -58,7 +58,7 @@ theorem continuousOn_uncurry (S : BoundedC0Semigroup X) :
         S σ (v - v₀) + (S σ v₀ - S σ₀ v₀) := by
       rw [(S σ).map_sub]
       abel
-    have h_first : ‖S σ (v - v₀)‖ ≤ ‖v - v₀‖ :=
+    have : ‖S σ (v - v₀)‖ ≤ ‖v - v₀‖ :=
       S.norm_apply_le hσ_nn (v - v₀)
     calc ‖(fun q : ℝ × X => S q.1 q.2) (σ, v) -
             (fun q : ℝ × X => S q.1 q.2) p₀‖

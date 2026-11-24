@@ -123,9 +123,9 @@ theorem maximalRegularityDuhamelMap_deriv_coeff_ae (hT : 0 < T)
     hT u₀ gforce
   have hcoe := timeModeCoeff_coeFn (I := I) (M := M)
     (maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce).deriv i
-  have hhom := timeModeCoeff_coeFn (I := I) (M := M)
+  have := timeModeCoeff_coeFn (I := I) (M := M)
     (maximalRegularityHomogeneousDerivField (I := I) (M := M) a T u₀) i
-  have hduh := timeModeCoeff_coeFn (I := I) (M := M)
+  have := timeModeCoeff_coeFn (I := I) (M := M)
     (maximalRegularityDerivField (I := I) (M := M) a hT.le gforce) i
   have hsum : timeModeCoeff (I := I) (M := M)
       (maximalRegularityDuhamelMap (I := I) (M := M) a hT u₀ gforce).deriv i =

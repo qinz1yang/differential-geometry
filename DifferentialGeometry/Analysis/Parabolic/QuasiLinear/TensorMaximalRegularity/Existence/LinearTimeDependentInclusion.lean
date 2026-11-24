@@ -115,7 +115,7 @@ theorem exists_unique_heat_vector_forcing_lift_of_l2_coefficients
       exact hf0.symm ▸ J0.coeFn_compLpL (p := 2) (μ := timeMeasure T) f0h
     have hJK (x : LinearTimeDependentInclusion.HsPi (b + 2)) : J1 (K1h x) = K1l (J2 x) := by
       apply PiLp.ext
-      intro i
+      intro _
       apply TensorHs.ext
       rfl
     have hprojected : ∀ᵐ t ∂timeMeasure T,

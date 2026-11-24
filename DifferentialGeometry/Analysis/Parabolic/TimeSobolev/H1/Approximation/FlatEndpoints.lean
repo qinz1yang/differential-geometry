@@ -30,7 +30,7 @@ theorem exists_contDiff_one_approximation_flat_at_endpoints
     refine ⟨fun _ ↦ u, fun _ _ ↦ u.toFun 0, fun _ ↦ contDiff_const, ?_,
       fun _ ↦ rfl, fun _ ↦ rfl, ?_, ?_, tendsto_const_nhds⟩
     · intro n r hr
-      have hr0 : r = 0 := le_antisymm hr.2 hr.1
+      have : r = 0 := le_antisymm hr.2 hr.1
       subst r
       rfl
     · exact fun _ ↦ Eventually.of_forall fun _ ↦ rfl

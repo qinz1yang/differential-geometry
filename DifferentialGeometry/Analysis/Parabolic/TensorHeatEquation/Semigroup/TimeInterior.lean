@@ -129,9 +129,9 @@ theorem strongPair_norm_toFun_le_timeL2
     {t : ℝ} (ht : 0 < t) (htT : t ≤ T) :
     ‖u.toFun t‖ ≤ ‖u.toFunL2‖ / Real.sqrt t := by
   have h := strongPair_norm_toFun_sq_le_timeL2 u U hU heq ht htT
-  have hsq : (‖u.toFunL2‖ / Real.sqrt t) ^ 2 = ‖u.toFunL2‖ ^ 2 / t := by
+  have : (‖u.toFunL2‖ / Real.sqrt t) ^ 2 = ‖u.toFunL2‖ ^ 2 / t := by
     rw [div_pow, Real.sq_sqrt ht.le]
-  have hnon := div_nonneg (norm_nonneg u.toFunL2) (Real.sqrt_nonneg t)
+  have := div_nonneg (norm_nonneg u.toFunL2) (Real.sqrt_nonneg t)
   nlinarith [sq_nonneg (‖u.toFun t‖ + ‖u.toFunL2‖ / Real.sqrt t)]
 
 theorem tensorHeatSemigroupHs_apply_norm_le_timeL2

@@ -51,7 +51,7 @@ theorem tensorHs_smallTime_norm_le_of_perModeConvolution
   set Mass : ℝ := ∑' i, B i with hMass_def
   have hMass_nonneg : 0 ≤ Mass := tsum_nonneg hB_nonneg
   set d₂ : ℝ := min T (R₀ ^ 2 / (T * Mass + 1)) with hd₂_def
-  have hden_pos : 0 < T * Mass + 1 := by positivity
+  have : 0 < T * Mass + 1 := by positivity
   have hd₂_pos : 0 < d₂ := by
     refine lt_min hT ?_
     positivity
@@ -60,7 +60,7 @@ theorem tensorHs_smallTime_norm_le_of_perModeConvolution
   intro t ht W hWcoeff
   obtain ⟨ht0, htd₂⟩ := ht
   have htT : t ≤ T := le_trans htd₂ hd₂_le
-  have ht_icc : t ∈ Set.Icc (0 : ℝ) T := ⟨ht0, htT⟩
+  have : t ∈ Set.Icc (0 : ℝ) T := ⟨ht0, htT⟩
   have hper_mode : ∀ i,
       tensorSobolevWeight (I := I) (M := M) i (a + 2) * (W.coeff i) ^ 2 ≤ t * (T * B i) := by
     intro i

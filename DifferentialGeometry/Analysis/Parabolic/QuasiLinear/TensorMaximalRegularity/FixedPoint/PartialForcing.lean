@@ -71,7 +71,7 @@ theorem field_mem_lower
   have hpoint := maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le
     (I := I) (M := M) (g₀ := g₀) hT F
   have hsqrt : Real.sqrt (1 + T) ≤ 2 := by
-    have hsq : Real.sqrt (1 + T) ≤ 1 + T := by
+    have : Real.sqrt (1 + T) ≤ 1 + T := by
       calc
         Real.sqrt (1 + T) ≤ Real.sqrt ((1 + T) ^ 2) :=
           Real.sqrt_le_sqrt (by nlinarith [sq_nonneg (1 + T)])
@@ -314,7 +314,7 @@ theorem partial_solution_const
   have h2ρR : 2 * ρ ≤ R := by rw [hρdef]; linarith only [hR]
   set T₀ : ℝ := min 1 (min (1 / (64 * ((C₂ : ℝ) + 1) ^ 2))
     ((ρ / (2 * (D + 1))) ^ 2)) with hT₀def
-  have hD1 : 0 < D + 1 := by linarith only [hD]
+  have : 0 < D + 1 := by linarith only [hD]
   have hT₀ : 0 < T₀ := by
     refine lt_min one_pos (lt_min (by positivity) ?_)
     positivity

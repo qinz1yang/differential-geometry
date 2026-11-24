@@ -110,7 +110,7 @@ def ricciContractionSummandFib (g₀ : SmoothRiemannianMetric I M) (S : SmoothCc
         (Tensor0SSpace.toModel D ![(p : E), (q : E)]) •
           Tensor0SSpace.ofModel (I := I) (x := x)
             (DifferentialGeometry.Tensor.Multilinear.biForm₂ToModel E (ricciContractionKernelBilin (I := I) g₀ S x p q))
-      map_add' := fun D D' => by
+      map_add' := fun D _ => by
         rw [Tensor0SSpace.toModel_add, add_apply, add_smul]
       map_smul' := fun c D => by
         rw [Tensor0SSpace.toModel_smul, smul_apply, smul_eq_mul,

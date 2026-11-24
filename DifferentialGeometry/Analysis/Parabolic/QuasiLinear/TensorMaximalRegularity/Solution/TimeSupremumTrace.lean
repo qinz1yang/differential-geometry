@@ -264,7 +264,7 @@ theorem maximalRegularityDuhamelSolutionField_inclusion_Ha1_ae_pointwise_le
       (fun i => weighted_perModeConvolution_forcing_sq_le (I := I) (M := M) F i htmem')
       hsummable_lhs hsummable_rhs
   have hF_nn : (0 : ℝ) ≤ ‖F‖ := norm_nonneg _
-  have hrhs_nn : 0 ≤ Real.sqrt (1 + T) * ‖F‖ :=
+  have : 0 ≤ Real.sqrt (1 + T) * ‖F‖ :=
     mul_nonneg (Real.sqrt_nonneg _) hF_nn
   have hsqrt : Real.sqrt (‖inclField t‖ ^ 2) ≤ Real.sqrt ((1 + T) * ‖F‖ ^ 2) :=
     Real.sqrt_le_sqrt hsq_le
