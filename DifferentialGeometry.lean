@@ -2594,7 +2594,6 @@ public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierC1
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierMajorant
 public import DifferentialGeometry.Analysis.ODE.AreaUpperBarrierOffCountable
-public import DifferentialGeometry.Analysis.ODE.AssociatedBundle
 public import DifferentialGeometry.Analysis.ODE.BackwardBarrier
 public import DifferentialGeometry.Analysis.ODE.Compactness.ArzelaAscoli
 public import DifferentialGeometry.Analysis.ODE.Comparison
