@@ -77,30 +77,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
 omit [FiniteDimensional ℝ V] in
-private theorem injective_mfderiv_extChartAt {p y : M}
-    (hy : y ∈ (extChartAt I p).source) :
-    Function.Injective (mfderiv I 𝓘(ℝ, E) (extChartAt I p) y) := by
-  obtain ⟨e, he⟩ := isInvertible_mfderiv_extChartAt (I := I) hy
-  rw [← he]
-  exact e.injective
-
-omit [FiniteDimensional ℝ V] in
-private theorem mdifferentiableAt_extChartAt {p y : M}
-    (hy : y ∈ (extChartAt I p).source) :
-    MDifferentiableAt I 𝓘(ℝ, E) (extChartAt I p) y :=
-  ((contMDiffOn_extChartAt (I := I) (x := p) (n := 1)).mdifferentiableOn
-    (by simp)).mdifferentiableAt (by
-      rw [← extChartAt_source I p]
-      exact (isOpen_extChartAt_source p).mem_nhds hy)
-
-omit [FiniteDimensional ℝ V] in
 private theorem fderiv_chart_comp {p : M} {f : V → M} {z : V}
     (hf : MDifferentiableAt 𝓘(ℝ, V) I f z)
     (hz : f z ∈ (extChartAt I p).source) :
     fderiv ℝ (fun w => extChartAt I p (f w)) z =
       (show E →L[ℝ] E from mfderiv I 𝓘(ℝ, E) (extChartAt I p) (f z)).comp
         (show V →L[ℝ] E from mfderiv 𝓘(ℝ, V) I f z) := by
-  have h := mfderiv_comp z (mdifferentiableAt_extChartAt hz) hf
+  have h := mfderiv_comp z (mdifferentiableAt_extChartAt (I := I) (by simpa only [extChartAt_source] using hz)) hf
   have h2 : mfderiv 𝓘(ℝ, V) 𝓘(ℝ, E) (extChartAt I p ∘ f) z =
       fderiv ℝ (fun w => extChartAt I p (f w)) z := mfderiv_eq_fderiv
   exact h2.symm.trans h
@@ -136,7 +119,7 @@ theorem exists_eventually_injOn_and_injective_mfderiv_of_tendsto_fderiv
   set L : V →L[ℝ] E := fderiv ℝ (fun w => φ (f0 w)) x0 with hL
   have hLinj : Function.Injective L := by
     rw [hL, fderiv_chart_comp (hf0x.mdifferentiableAt (by norm_num)) hx0src]
-    exact (injective_mfderiv_extChartAt hx0src).comp (hrank x0 hx0)
+    exact (isInvertible_mfderiv_extChartAt (I := I) hx0src).injective.comp (hrank x0 hx0)
   obtain ⟨c, hc, hcL⟩ := exists_pos_norm_le_of_injective L hLinj
   obtain ⟨δ₁, hδ₁, hsrcball⟩ : ∃ δ₁ > 0, ∀ x ∈ Metric.ball x0 δ₁, f0 x ∈ φ.source :=
     Metric.eventually_nhds_iff_ball.mp
@@ -170,7 +153,7 @@ theorem exists_eventually_injOn_and_injective_mfderiv_of_tendsto_fderiv
   filter_upwards [hmaps, hclose] with n hn1 hn2
   have hdiff : ∀ x ∈ K, DifferentiableAt ℝ (fun w => φ (f n w)) x := by
     intro x hx
-    have := (mdifferentiableAt_extChartAt (hn1 hx)).comp x (hfn n x (hKb x hx).1)
+    have := (mdifferentiableAt_extChartAt (I := I) (by simpa only [extChartAt_source] using hn1 hx)).comp x (hfn n x (hKb x hx).1)
     exact mdifferentiableAt_iff_differentiableAt.mp this
   have hcl : ∀ x ∈ K, ‖fderiv ℝ (fun w => φ (f n w)) x - L‖ ≤ c / 2 := by
     intro x hx
