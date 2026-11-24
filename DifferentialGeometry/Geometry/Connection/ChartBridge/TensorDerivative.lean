@@ -60,23 +60,6 @@ private theorem totalNabla0S_apply_localFrameAt
     Fin.tail_cons, Fin.cons_zero]
   rfl
 
-omit [SigmaCompactSpace M] [T2Space M] in
-private theorem tensor0SField_localFrame_mdiffAt
-    {q : Nat}
-    (A : Tensor0SField (𝕜 := Real) (E := E) (H := H) (I := I) (M := M)
-      (n := (∞ : WithTop ℕ∞)) q)
-    {u : Set M}
-    (frame : CoordinateIdx (𝕜 := Real) E → (x : M) → TangentSpace I x)
-    (hframe : IsLocalFrameOn I E (∞ : WithTop ℕ∞) frame u)
-    (hu : IsOpen u) (x : M) (hx : x ∈ u)
-    (slots : Fin q -> CoordinateIdx (𝕜 := Real) E) :
-    MDifferentiableAt I (modelWithCornersSelf Real Real)
-      (fun y : M => A y
-        (fun r => frame (slots r) y)) x := by
-  apply tensor0SField_eval_C1_slots_mdiffAt
-  intro r
-  exact (hframe.contMDiffAt hu hx (slots r)).of_le (by simp)
-
 omit [SigmaCompactSpace M] in
 private theorem christoffelSymbolInFrame_eq_chartChristoffel [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (alpha : M)
@@ -193,8 +176,10 @@ theorem totalNabla0S_chartComponent [I.Boundaryless]
   have hxchart : x ∈ (chartAt H p).source := chartLeviCivitaGoodSet_mem_chartAt_source (I := I) hx
   have hxint : y₀ ∈ interior ((extChartAt I p).target : Set E) :=
     chartLeviCivitaGoodSet_extChartAt_mem_interior (I := I) hx
-  have hmdiff : MDifferentiableAt I 𝓘(ℝ) f x :=
-    tensor0SField_localFrame_mdiffAt (I := I) A frame hframe e.open_baseSet x hxframe slots
+  have hmdiff : MDifferentiableAt I 𝓘(ℝ) f x := by
+    apply tensor0SField_eval_C1_slots_mdiffAt
+    intro r
+    exact (hframe.contMDiffAt e.open_baseSet hxframe (slots r)).of_le (by simp)
   have htarget : ∀ᶠ y in 𝓝 y₀, y ∈ (extChartAt I p).target :=
     mem_of_superset (isOpen_interior.mem_nhds hxint) interior_subset
   have hscalar : scalarOnE (I := I) p f =ᶠ[𝓝 y₀] fE := by
