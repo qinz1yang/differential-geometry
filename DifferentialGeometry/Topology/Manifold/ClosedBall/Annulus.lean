@@ -16,11 +16,8 @@ open scoped Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private abbrev AnnulusSphere (n : ℕ) :=
-  Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1
-
 private abbrev Annulus (n : ℕ) :=
-  AnnulusSphere n × Icc (1 / 4 : ℝ) 1
+  (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1) × Icc (1 / 4 : ℝ) 1
 
 private abbrev NormAnnulus (n : ℕ) :=
   {x : EuclideanSpace ℝ (Fin n) | ‖x‖ ∈ Icc (1 / 4 : ℝ) 1}
@@ -125,7 +122,7 @@ private theorem annulusHomeomorphOfClosedBall_commute {n : ℕ}
 private theorem annulusHomeomorphOfClosedBall_inner {n : ℕ}
     (B : ClosedCell n ≃ₜ ClosedCell n)
     (hsmall : ∀ x : ClosedCell n, ‖x.val‖ ≤ 1 / 4 → B x = x)
-    (z : AnnulusSphere n) :
+    (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1)) :
     annulusHomeomorphOfClosedBall B hsmall (z, ⟨1 / 4, by norm_num⟩) =
       (z, ⟨1 / 4, by norm_num⟩) := by
   apply (annulusHomeomorph (n := n)).injective
@@ -143,10 +140,10 @@ private theorem annulusHomeomorphOfClosedBall_inner {n : ℕ}
 private theorem annulusHomeomorphOfClosedBall_outer {n : ℕ}
     (B : ClosedCell n ≃ₜ ClosedCell n)
     (hsmall : ∀ x : ClosedCell n, ‖x.val‖ ≤ 1 / 4 → B x = x)
-    (hboundary : ∀ z : AnnulusSphere n,
+    (hboundary : ∀ z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1),
       B ⟨z.val, by rw [norm_eq_of_mem_sphere]⟩ =
         ⟨z.val, by rw [norm_eq_of_mem_sphere]⟩)
-    (z : AnnulusSphere n) :
+    (z : (Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1)) :
     annulusHomeomorphOfClosedBall B hsmall (z, ⟨1, by norm_num⟩) =
       (z, ⟨1, by norm_num⟩) := by
   apply (annulusHomeomorph (n := n)).injective

@@ -77,17 +77,13 @@ theorem circlePositiveOrientation_coordinates :
       circleSmoothOrientation)]
     rfl
 
-def diskEuclideanOrientation :
-    Orientation ℝ (EuclideanSpace ℝ (Fin 2))
-      (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)))) :=
-  Orientation.reindex ℝ _ (finCongr (by simp))
-    (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation
-
 def closedDiskPositiveOrientation : ManifoldOrientation (𝓡∂ 2) (ClosedCell 2) 2 :=
   ThreeManifold.ConnectedSum.SeamOrientation.reindexManifoldOrientation (𝓡∂ 2)
     (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2))
     (Classical.choose (exists_manifoldOrientation_eq_of_smoothOrientation (𝓡∂ 2)
-      (closedCellSmoothOrientation 1 diskEuclideanOrientation)))
+      (closedCellSmoothOrientation 1
+        (Orientation.reindex ℝ _ (finCongr (by simp))
+          (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation))))
 
 theorem closedDiskPositiveOrientation_inclusion (x : ClosedCell 2) :
     Orientation.map (Fin 2)
@@ -98,16 +94,22 @@ theorem closedDiskPositiveOrientation_inclusion (x : ClosedCell 2) :
         (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation := by
   change Orientation.map (Fin 2) _ (Orientation.reindex ℝ _ _
     ((Classical.choose (exists_manifoldOrientation_eq_of_smoothOrientation (𝓡∂ 2)
-      (closedCellSmoothOrientation 1 diskEuclideanOrientation))).orientation x)) = _
+      (closedCellSmoothOrientation 1
+        (Orientation.reindex ℝ _ (finCongr (by simp))
+          (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation)))).orientation x)) = _
   rw [Classical.choose_spec (exists_manifoldOrientation_eq_of_smoothOrientation (𝓡∂ 2)
-    (closedCellSmoothOrientation 1 diskEuclideanOrientation))]
+    (closedCellSmoothOrientation 1
+      (Orientation.reindex ℝ _ (finCongr (by simp))
+        (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation)))]
   have h := orientation_map_reindex_of_tangentOrientationEquiv
     (differentialEquivOfBijective (𝓡∂ 2) (𝓡 2)
       (Subtype.val : ClosedCell 2 → EuclideanSpace ℝ (Fin 2))
       (closedCell_inclusion_mfderiv_bijective 1) x).toLinearEquiv
     (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)
     (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)
-    _ _ (closedCellSmoothOrientation_pushforward 1 diskEuclideanOrientation x)
+    _ _ (closedCellSmoothOrientation_pushforward 1
+      (Orientation.reindex ℝ _ (finCongr (by simp))
+        (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation) x)
   refine h.trans ?_
   change (Orientation.reindex ℝ _ (finCongr (by simp :
     Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)))
