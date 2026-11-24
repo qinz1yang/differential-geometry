@@ -30,10 +30,6 @@ theorem region_eq_compl_cuspPart (E : PersistentCuspExterior cores) {t : ℝ} (h
   simp only [PersistentCuspExterior.region, dite_eq_left ht]
   rfl
 
-theorem region_eq_univ_of_lt (E : PersistentCuspExterior cores) {t : ℝ} (ht : ¬ E.start ≤ t) :
-    E.region t = univ := by
-  simp only [PersistentCuspExterior.region, ht, dite_false]
-
 theorem PersistentCuspExterior.truncation_range_subset_domain (E : PersistentCuspExterior cores)
     (i : Fin cores.count) {t : ℝ} (ht : E.start ≤ t) :
     range (E.truncation i).inclusion ⊆ (cores.domain i t : Set (cores.model i).Carrier) :=
@@ -72,7 +68,7 @@ theorem PersistentCuspExterior.isClosed_region (E : PersistentCuspExterior cores
   by_cases ht : E.start ≤ t
   · rw [region_eq_compl_cuspPart E ht]
     exact (isOpen_iUnion fun i => isOpen_cuspPart E i ht).isClosed_compl
-  · rw [region_eq_univ_of_lt E ht]
+  · rw [show E.region t = univ by simp only [PersistentCuspExterior.region, ht, dite_false]]
     exact isClosed_univ
 
 theorem isCompact_map_range_inclusion (E : PersistentCuspExterior cores) (i : Fin cores.count)
