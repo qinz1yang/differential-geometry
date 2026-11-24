@@ -24,11 +24,6 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 abbrev IncreasingMultiIndex (n p : ℕ) := Fin n ↪o Fin p
 
-theorem card_increasingMultiIndex (n p : ℕ) :
-    Nat.card (IncreasingMultiIndex n p) = Nat.choose p n := by
-  rw [Nat.card_congr Set.powersetCard.ofFinEmbEquiv,
-    Set.powersetCard.card, Nat.card_fin]
-
 abbrev NVector (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] (n : ℕ) :=
   Covector E n →L[ℝ] ℝ
