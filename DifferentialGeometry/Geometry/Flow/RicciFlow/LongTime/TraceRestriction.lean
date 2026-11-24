@@ -108,14 +108,6 @@ def traceAtOfRestriction
   traceReindex H (restrict_active H cut a) (restrict_active H cut t)
     (restrictPoint_heq H cut t x).symm (traceOfRestriction H cut A)
 
-theorem tracePoint_heq {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
-    {x : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle x)
-    {j k : Fin (H.eventCount + 1)} (hjk : j = k)
-    (hj : first ≤ j) (hjl : j ≤ last) (hk : first ≤ k) (hkl : k ≤ last) :
-    HEq (A.point j hj hjl) (A.point k hk hkl) := by
-  subst k
-  rfl
-
 theorem traceAtOfRestriction_point_heq
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} {hat : a ≤ t}
     {x : ((H.restrict cut).stageAt t).Carrier}
@@ -137,7 +129,14 @@ theorem traceAtOfRestriction_point_heq
       H.activeStage (restrictTime H cut t) := by
     rw [restrict_active]
     exact H.activeStage_mono hvt
-  apply (tracePoint_heq H B (restrict_active H cut v).symm _ _ hf hl).trans
+  have hstep : HEq (B.point (H.activeStage (restrictTime H cut v))
+      (H.activeStage_mono (show restrictTime H cut a ≤ restrictTime H cut v from hav))
+      (H.activeStage_mono (show restrictTime H cut v ≤ restrictTime H cut t from hvt)))
+      (B.point (restrictIndex H cut ((H.restrict cut).activeStage v)) hf hl) := by
+    refine Eq.recOn (restrict_active H cut v).symm ?_ hf hl
+    intro hk hkl
+    exact HEq.rfl
+  apply hstep.trans
   apply heq_of_eq
   exact traceReindex_point H
       (hle' := H.activeStage_mono (show restrictTime H cut a ≤ restrictTime H cut t from hat))
