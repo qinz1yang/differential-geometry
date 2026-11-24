@@ -55,7 +55,7 @@ private theorem subsingleton_split_inter_distinct_tetrahedra
     intro h
     have hst' : s.1 ⊆ t.1 := h ▸ (Finset.inter_subset_right : s.1 ∩ t.1 ⊆ t.1)
     exact hst (Subtype.ext (Finset.eq_of_subset_of_card_le hst' (by rw [s.2.2, t.2.2])))
-  have hcard : (s.1 ∩ t.1).card ≤ 3 := by
+  have : (s.1 ∩ t.1).card ≤ 3 := by
     have := Finset.card_lt_card
       (Finset.ssubset_iff_subset_ne.mpr ⟨Finset.inter_subset_left, hne⟩)
     have := s.2.2

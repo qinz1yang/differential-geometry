@@ -35,7 +35,7 @@ theorem isLocallyFiniteRegularNeighborhoodOf_graphVertexCells
     exact restrict_faces_subset _ _
   have hcore := isSubdivision_restrict_preimage_graphSkeletonSpace hsub hmap
   have hcard : ∀ s ∈ L.faces, s.card ≤ 2 := fun s hs => hcore.card_le
-    (fun t ht => ((mem_restrict_preimage_graphSkeletonSpace_iff 𝒦).mp ht).2) hs
+    (fun _ ht => ((mem_restrict_preimage_graphSkeletonSpace_iff 𝒦).mp ht).2) hs
   have himage : 𝒦'.map '' L.space = graphSkeletonSpace 𝒦 := by
     rw [show L.space = (restrict 𝒦.complex (𝒦.map ⁻¹' graphSkeletonSpace 𝒦)).space
       from hcore.space_eq, hmap, image_restrict_preimage_graphSkeletonSpace]

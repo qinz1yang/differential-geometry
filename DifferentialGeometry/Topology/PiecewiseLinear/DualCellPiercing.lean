@@ -37,7 +37,7 @@ theorem standardTriangleShrink_mem_openSimplex {x : Fin 3 → ℝ}
   rw [mem_openSimplex_stdVertices_iff]
   refine ⟨fun i => ?_, ?_⟩
   · rw [standardTriangleShrink_apply]
-    have hxi := hx.1 i
+    have := hx.1 i
     positivity
   · simp_rw [standardTriangleShrink_apply]
     rw [Finset.sum_add_distrib, ← Finset.mul_sum, hx.2]

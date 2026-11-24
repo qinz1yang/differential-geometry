@@ -298,8 +298,8 @@ theorem IsCombinatorialManifold.isPLBall_graphDualCell
       have hvs : ({v} : Finset E) ⊆ s :=
         subset_of_mem_dualCell_of_mem_convexHull K (hL hv) (hL hs) hcentA
           (s.centroid_mem_convexHull (L.nonempty_of_mem_faces hs))
-      have hpos : 0 < s.card := Finset.card_pos.mpr (L.nonempty_of_mem_faces hs)
-      have hle : s.card ≤ 2 := hcard s hs
+      have : 0 < s.card := Finset.card_pos.mpr (L.nonempty_of_mem_faces hs)
+      have : s.card ≤ 2 := hcard s hs
       have hcases : s.card = 1 ∨ s.card = 2 := by omega
       rcases hcases with hsingle | hedge
       · obtain ⟨w, rfl⟩ := Finset.card_eq_one.mp hsingle

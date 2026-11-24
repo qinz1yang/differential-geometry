@@ -38,15 +38,15 @@ theorem IsCylindricalDiagram.exists_strip_containing_of_disjoint_bottom
     exact ⟨lt_of_le_of_ne hp.1.2.1 (Ne.symm hzero), lt_of_le_of_ne hp.1.2.2 hone⟩
   obtain ⟨p, hp, hmin⟩ := hL.exists_isMinOn hLne continuous_snd.continuousOn
   obtain ⟨q, hq, hmax⟩ := hL.exists_isMaxOn hLne continuous_snd.continuousOn
-  have hp0 := (hstrict p hp).1
-  have hq1 := (hstrict q hq).2
-  have hpq : p.2 ≤ q.2 := hmin hq
+  have := (hstrict p hp).1
+  have := (hstrict q hq).2
+  have : p.2 ≤ q.2 := hmin hq
   refine ⟨p.2 / 2, (q.2 + 1) / 2, by linarith, by linarith, by linarith, ?_⟩
   intro x hx
   obtain ⟨r, hr, hrx⟩ := hf.image_eq.symm ▸ hKS hx
   have hrL : r ∈ L := ⟨hr, by change f r ∈ K; exact hrx.symm ▸ hx⟩
-  have hpr : p.2 ≤ r.2 := hmin hrL
-  have hrq : r.2 ≤ q.2 := hmax hrL
+  have : p.2 ≤ r.2 := hmin hrL
+  have : r.2 ≤ q.2 := hmax hrL
   exact ⟨r, ⟨hr.1, by constructor <;> linarith⟩, hrx⟩
 
 theorem IsPLHomeomorphInto.inter_nonempty_cylindrical_meridian_of_carrier

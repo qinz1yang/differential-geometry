@@ -32,8 +32,8 @@ theorem exists_isPLBall_eraseTriangleComplex_of_isGlueIso_planar
       (∀ u ∈ K.faces, u.card = 3 → ¬s ⊆ u →
         (u ∩ t).card ≤ 1 ∧ (s.card = 2 → u ∩ t ⊆ s)) ∧
       IsPLBall 2 (eraseTriangleComplex K t).space := by
-  have hdE : dE = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
-  have hdP : dP = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
+  have : dE = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
+  have : dP = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
   subst dE
   subst dP
   let _ : DecidableEq Plane := Classical.decEq _

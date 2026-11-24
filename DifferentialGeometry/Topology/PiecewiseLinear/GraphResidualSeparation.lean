@@ -43,7 +43,7 @@ theorem graphResidualCell_subset_iff
     have hqIt : (q ∩ t).card ≤ 2 := by
       have hne : q ∩ t ≠ q := fun heq =>
         hvt ((Finset.mem_inter.mp (heq.symm ▸ hvq (Finset.mem_singleton_self v))).2)
-      have hlt := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr
+      have := Finset.card_lt_card (Finset.ssubset_iff_subset_ne.mpr
         ⟨Finset.inter_subset_left, hne⟩)
       omega
     have hem : graphResidualCell 𝒦 𝒦' (q ∩ t) = ∅ := by
