@@ -17,45 +17,6 @@ open scoped ContinuousMap
 
 namespace DifferentialGeometry.Topology
 
-private theorem frontier_eq_inter_closure_diff_of_subset_interior
-    {Y : Type*} [TopologicalSpace Y] {A B : Set Y}
-    (hA : IsClosed A) (hAB : A ⊆ interior B) :
-    frontier A = A ∩ closure (B \ A) := by
-  apply Set.Subset.antisymm
-  · intro x hx
-    rw [frontier_eq_closure_inter_closure] at hx
-    have hxA : x ∈ A := hA.closure_eq ▸ hx.1
-    refine ⟨hxA, ?_⟩
-    rw [mem_closure_iff]
-    intro U hU hxU
-    have hxint : x ∈ interior B := hAB hxA
-    have hU' : IsOpen (U ∩ interior B) := hU.inter isOpen_interior
-    have hxU' : x ∈ U ∩ interior B := ⟨hxU, hxint⟩
-    obtain ⟨y, hyU, hyc⟩ := mem_closure_iff.mp hx.2 (U ∩ interior B) hU' hxU'
-    exact ⟨y, hyU.1, ⟨interior_subset hyU.2, hyc⟩⟩
-  · intro x hx
-    have hxA : x ∈ A := hx.1
-    have hxX : x ∈ closure (B \ A) := hx.2
-    rw [frontier_eq_closure_inter_closure]
-    refine ⟨subset_closure hxA, ?_⟩
-    exact closure_mono (by
-      intro y hy
-      exact hy.2) hxX
-
-private theorem eq_union_closure_diff_of_isClosed
-    {Y : Type*} [TopologicalSpace Y] {A B : Set Y}
-    (hB : IsClosed B) (hAB : A ⊆ interior B) :
-    B = A ∪ closure (B \ A) := by
-  apply Set.Subset.antisymm
-  · intro x hx
-    by_cases hA : x ∈ A
-    · exact Or.inl hA
-    · exact Or.inr (subset_closure ⟨hx, hA⟩)
-  · intro x hx
-    obtain hx | hx := hx
-    · exact interior_subset (hAB hx)
-    · exact closure_minimal (fun y hy => hy.1) hB hx
-
 open Classical in
 private theorem shell_projection_eq_self_on_frontier
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
@@ -124,9 +85,33 @@ theorem homotopyEquiv_inclusion_of_isShell
   let Shell : Set Y := closure (B \ A)
   let U : Set Y := A ∪ Shell
   let hfrontier : frontier A = A ∩ Shell := by
-    exact frontier_eq_inter_closure_diff_of_subset_interior hA hAB
+    apply Set.Subset.antisymm
+    · intro x hx
+      rw [frontier_eq_closure_inter_closure] at hx
+      have hxA : x ∈ A := hA.closure_eq ▸ hx.1
+      refine ⟨hxA, ?_⟩
+      rw [mem_closure_iff]
+      intro V hV hxV
+      have hxint : x ∈ interior B := hAB hxA
+      have hV' : IsOpen (V ∩ interior B) := hV.inter isOpen_interior
+      have hxV' : x ∈ V ∩ interior B := ⟨hxV, hxint⟩
+      obtain ⟨y, hyV, hyc⟩ := mem_closure_iff.mp hx.2 (V ∩ interior B) hV' hxV'
+      exact ⟨y, hyV.1, ⟨interior_subset hyV.2, hyc⟩⟩
+    · intro x hx
+      have hxA : x ∈ A := hx.1
+      have hxX : x ∈ closure (B \ A) := hx.2
+      rw [frontier_eq_closure_inter_closure]
+      exact ⟨subset_closure hxA, closure_mono (by intro y hy; exact hy.2) hxX⟩
   let hunion : B = U := by
-    exact eq_union_closure_diff_of_isClosed hB hAB
+    apply Set.Subset.antisymm
+    · intro x hx
+      by_cases hA : x ∈ A
+      · exact Or.inl hA
+      · exact Or.inr (subset_closure ⟨hx, hA⟩)
+    · intro x hx
+      obtain hx | hx := hx
+      · exact interior_subset (hAB hx)
+      · exact closure_minimal (fun y hy => hy.1) hB hx
   let z : Set.Icc (0 : ℝ) 1 := ⟨0, by constructor <;> norm_num⟩
   let g₀ : C(Shell, Y) :=
     { toFun := fun x => (φ ((φ.symm x).1, z) : Y)
