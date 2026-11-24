@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.UniformSpace.CompleteSeparated
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.PartialForcing
+public import DifferentialGeometry.Analysis.Parabolic.Nemytskii
 
 @[expose] public section
 
@@ -308,133 +309,6 @@ theorem nemytskiiTame_coeFn (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : �
         (zero_mem_lowerState (I := I) (M := M) g₀ a hR) f t) :=
   nemytskiiTameOn_coeFn _ hR _ _ hcont hsingle f hf
 
-private theorem l2_four
-    {T : ℝ} {X Y Z W V : Type*}
-    [NormedAddCommGroup X] [NormedAddCommGroup Y] [NormedAddCommGroup Z]
-    [NormedAddCommGroup W] [NormedAddCommGroup V]
-    (h : timeL2 X T) (p : timeL2 Y T) (q : timeL2 Z T)
-    (r : timeL2 W T) (s : timeL2 V T) {A B C D : ℝ}
-    (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : 0 ≤ C) (hD : 0 ≤ D)
-    (hbound : ∀ᵐ t ∂(timeMeasure T),
-      ‖h t‖ ≤ A * ‖p t‖ + B * ‖q t‖ + C * ‖r t‖ + D * ‖s t‖) :
-    ‖h‖ ≤ A * ‖p‖ + B * ‖q‖ + C * ‖r‖ + D * ‖s‖ := by
-  let Pf : ℝ → ℝ := fun t => ‖(p : ℝ → Y) t‖
-  let Qf : ℝ → ℝ := fun t => ‖(q : ℝ → Z) t‖
-  let Rf : ℝ → ℝ := fun t => ‖(r : ℝ → W) t‖
-  let Sf : ℝ → ℝ := fun t => ‖(s : ℝ → V) t‖
-  have hPm : AEStronglyMeasurable Pf (timeMeasure T) := (Lp.aestronglyMeasurable p).norm
-  have hQm : AEStronglyMeasurable Qf (timeMeasure T) := (Lp.aestronglyMeasurable q).norm
-  have hRm : AEStronglyMeasurable Rf (timeMeasure T) := (Lp.aestronglyMeasurable r).norm
-  have hSm : AEStronglyMeasurable Sf (timeMeasure T) := (Lp.aestronglyMeasurable s).norm
-  have hAPm : AEStronglyMeasurable (A • Pf) (timeMeasure T) := hPm.const_smul A
-  have hBQm : AEStronglyMeasurable (B • Qf) (timeMeasure T) := hQm.const_smul B
-  have hCRm : AEStronglyMeasurable (C • Rf) (timeMeasure T) := hRm.const_smul C
-  have hDSm : AEStronglyMeasurable (D • Sf) (timeMeasure T) := hSm.const_smul D
-  let major : ℝ → ℝ := A • Pf + B • Qf + C • Rf + D • Sf
-  have hmono : eLpNorm (h : ℝ → X) 2 (timeMeasure T) ≤
-      eLpNorm major 2 (timeMeasure T) := by
-    refine eLpNorm_mono_ae (Lp.aestronglyMeasurable h) ?_
-    filter_upwards [hbound] with t ht
-    have happ : major t =
-        A * ‖p t‖ + B * ‖q t‖ + C * ‖r t‖ + D * ‖s t‖ := by
-      simp only [major, Pf, Qf, Rf, Sf, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    have hnonneg : 0 ≤ major t := by
-      rw [happ]
-      positivity
-    rw [Real.norm_eq_abs, abs_of_nonneg hnonneg, happ]
-    exact ht
-  have htri₁ : eLpNorm major 2 (timeMeasure T) ≤
-      eLpNorm (A • Pf + B • Qf + C • Rf) 2 (timeMeasure T) +
-        eLpNorm (D • Sf) 2 (timeMeasure T) := by
-    exact eLpNorm_add_le (by norm_num : (1 : ENNReal) ≤ 2)
-  have htri₂ : eLpNorm (A • Pf + B • Qf + C • Rf) 2 (timeMeasure T) ≤
-      eLpNorm (A • Pf + B • Qf) 2 (timeMeasure T) +
-        eLpNorm (C • Rf) 2 (timeMeasure T) := by
-    exact eLpNorm_add_le (by norm_num : (1 : ENNReal) ≤ 2)
-  have htri₃ : eLpNorm (A • Pf + B • Qf) 2 (timeMeasure T) ≤
-      eLpNorm (A • Pf) 2 (timeMeasure T) +
-        eLpNorm (B • Qf) 2 (timeMeasure T) :=
-    eLpNorm_add_le (by norm_num : (1 : ENNReal) ≤ 2)
-  have hscaleP : eLpNorm (A • Pf) 2 (timeMeasure T) =
-      ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) := by
-    rw [eLpNorm_const_smul]
-    change ‖A‖ₑ * eLpNorm (fun t => ‖(p : ℝ → Y) t‖) 2 (timeMeasure T) = _
-    rw [eLpNorm_norm (p := (2 : ENNReal)) (μ := timeMeasure T)
-      (p : ℝ → Y) (Lp.aestronglyMeasurable p), Real.enorm_eq_ofReal hA]
-  have hscaleQ : eLpNorm (B • Qf) 2 (timeMeasure T) =
-      ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) := by
-    rw [eLpNorm_const_smul]
-    change ‖B‖ₑ * eLpNorm (fun t => ‖(q : ℝ → Z) t‖) 2 (timeMeasure T) = _
-    rw [eLpNorm_norm (p := (2 : ENNReal)) (μ := timeMeasure T)
-      (q : ℝ → Z) (Lp.aestronglyMeasurable q), Real.enorm_eq_ofReal hB]
-  have hscaleR : eLpNorm (C • Rf) 2 (timeMeasure T) =
-      ENNReal.ofReal C * eLpNorm (r : ℝ → W) 2 (timeMeasure T) := by
-    rw [eLpNorm_const_smul]
-    change ‖C‖ₑ * eLpNorm (fun t => ‖(r : ℝ → W) t‖) 2 (timeMeasure T) = _
-    rw [eLpNorm_norm (p := (2 : ENNReal)) (μ := timeMeasure T)
-      (r : ℝ → W) (Lp.aestronglyMeasurable r), Real.enorm_eq_ofReal hC]
-  have hscaleS : eLpNorm (D • Sf) 2 (timeMeasure T) =
-      ENNReal.ofReal D * eLpNorm (s : ℝ → V) 2 (timeMeasure T) := by
-    rw [eLpNorm_const_smul]
-    change ‖D‖ₑ * eLpNorm (fun t => ‖(s : ℝ → V) t‖) 2 (timeMeasure T) = _
-    rw [eLpNorm_norm (p := (2 : ENNReal)) (μ := timeMeasure T)
-      (s : ℝ → V) (Lp.aestronglyMeasurable s), Real.enorm_eq_ofReal hD]
-  have hfinal : eLpNorm (h : ℝ → X) 2 (timeMeasure T) ≤
-      ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) +
-        ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) +
-        ENNReal.ofReal C * eLpNorm (r : ℝ → W) 2 (timeMeasure T) +
-        ENNReal.ofReal D * eLpNorm (s : ℝ → V) 2 (timeMeasure T) := by
-    calc
-      eLpNorm (h : ℝ → X) 2 (timeMeasure T) ≤ eLpNorm major 2 (timeMeasure T) := hmono
-      _ ≤ eLpNorm (A • Pf + B • Qf + C • Rf) 2 (timeMeasure T) +
-          eLpNorm (D • Sf) 2 (timeMeasure T) := htri₁
-      _ ≤ (eLpNorm (A • Pf + B • Qf) 2 (timeMeasure T) +
-            eLpNorm (C • Rf) 2 (timeMeasure T)) +
-          eLpNorm (D • Sf) 2 (timeMeasure T) :=
-        add_le_add htri₂ le_rfl
-      _ ≤ ((eLpNorm (A • Pf) 2 (timeMeasure T) +
-              eLpNorm (B • Qf) 2 (timeMeasure T)) +
-            eLpNorm (C • Rf) 2 (timeMeasure T)) +
-          eLpNorm (D • Sf) 2 (timeMeasure T) :=
-        add_le_add (add_le_add htri₃ le_rfl) le_rfl
-      _ = _ := by rw [hscaleP, hscaleQ, hscaleR, hscaleS]
-  have hp_top : eLpNorm (p : ℝ → Y) 2 (timeMeasure T) ≠ ⊤ :=
-    ne_top_of_lt (Lp.memLp p)
-  have hq_top : eLpNorm (q : ℝ → Z) 2 (timeMeasure T) ≠ ⊤ :=
-    ne_top_of_lt (Lp.memLp q)
-  have hr_top : eLpNorm (r : ℝ → W) 2 (timeMeasure T) ≠ ⊤ :=
-    ne_top_of_lt (Lp.memLp r)
-  have hs_top : eLpNorm (s : ℝ → V) 2 (timeMeasure T) ≠ ⊤ :=
-    ne_top_of_lt (Lp.memLp s)
-  have hp_mul : ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hp_top
-  have hq_mul : ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hq_top
-  have hr_mul : ENNReal.ofReal C * eLpNorm (r : ℝ → W) 2 (timeMeasure T) ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hr_top
-  have hs_mul : ENNReal.ofReal D * eLpNorm (s : ℝ → V) 2 (timeMeasure T) ≠ ⊤ :=
-    ENNReal.mul_ne_top ENNReal.ofReal_ne_top hs_top
-  have hrhs_ne :
-      ENNReal.ofReal A * eLpNorm (p : ℝ → Y) 2 (timeMeasure T) +
-        ENNReal.ofReal B * eLpNorm (q : ℝ → Z) 2 (timeMeasure T) +
-        ENNReal.ofReal C * eLpNorm (r : ℝ → W) 2 (timeMeasure T) +
-        ENNReal.ofReal D * eLpNorm (s : ℝ → V) 2 (timeMeasure T) ≠ ⊤ := by
-    exact ENNReal.add_ne_top.mpr
-      ⟨ENNReal.add_ne_top.mpr ⟨ENNReal.add_ne_top.mpr ⟨hp_mul, hq_mul⟩, hr_mul⟩, hs_mul⟩
-  change (eLpNorm (h : ℝ → X) 2 (timeMeasure T)).toReal ≤
-    A * (eLpNorm (p : ℝ → Y) 2 (timeMeasure T)).toReal +
-      B * (eLpNorm (q : ℝ → Z) 2 (timeMeasure T)).toReal +
-      C * (eLpNorm (r : ℝ → W) 2 (timeMeasure T)).toReal +
-      D * (eLpNorm (s : ℝ → V) 2 (timeMeasure T)).toReal
-  refine le_trans (ENNReal.toReal_mono hrhs_ne hfinal) ?_
-  rw [ENNReal.toReal_add (ENNReal.add_ne_top.mpr
-        ⟨ENNReal.add_ne_top.mpr ⟨hp_mul, hq_mul⟩, hr_mul⟩) hs_mul,
-    ENNReal.toReal_add (ENNReal.add_ne_top.mpr ⟨hp_mul, hq_mul⟩) hr_mul,
-    ENNReal.toReal_add hp_mul hq_mul,
-    ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_mul,
-    ENNReal.toReal_ofReal hA, ENNReal.toReal_ofReal hB,
-    ENNReal.toReal_ofReal hC, ENNReal.toReal_ofReal hD]
-
 private theorem memLp_tame
     {T R : ℝ} {X Y Z : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -642,7 +516,7 @@ private theorem partial_solution_tame_l2_difference
           (((C : ℝ) * S) * ‖f t‖ + ((C : ℝ) * S) * ‖f' t‖) :=
         add_le_add le_rfl hthird
       _ = _ := by ac_rfl
-  exact l2_four (F - F') (f - f') q f f'
+  exact timeL2_norm_le_of_ae_four_bound (F - F') (f - f') q f f'
     (mul_nonneg A.coe_nonneg hR) B.coe_nonneg
     (mul_nonneg C.coe_nonneg hS) (mul_nonneg C.coe_nonneg hS) hbound
 
