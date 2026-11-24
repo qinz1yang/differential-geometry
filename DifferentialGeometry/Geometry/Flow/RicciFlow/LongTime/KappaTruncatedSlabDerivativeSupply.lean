@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDer
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
