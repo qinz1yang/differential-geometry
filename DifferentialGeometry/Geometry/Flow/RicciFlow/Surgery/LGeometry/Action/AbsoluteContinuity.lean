@@ -109,9 +109,11 @@ theorem stageRegularizedExtendedAction_eq_action
     (hscalar : ∀ᵐ t ∂volume.restrict (Ioo a b),
       -B ≤ metricScalarAt (H.stageMetric j (T - t ^ 2)) (α t)) :
     H.stageRegularizedExtendedAction j T B α a b = (H.stageRegularizedAction j T α a b : WithTop ℝ) := by
+  have hquadB : Integrable (fun t : ℝ ↦ -2 * B * t ^ 2) (volume.restrict (Ioo a b)) :=
+    (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
   rw [stageRegularizedExtendedAction, lowerBoundedIntegral_eq_integral
     ((intervalIntegrable_iff_integrableOn_Ioo_of_le hab).mp hint)
-    (integrable_const_mul_sq_on_Ioo B a b) (H.scalar_floor_le_stageRegularizedLagrangian j T B a b α hscalar)]
+    hquadB (H.scalar_floor_le_stageRegularizedLagrangian j T B a b α hscalar)]
   rw [stageRegularizedAction, intervalIntegral.integral_of_le hab, integral_Ioc_eq_integral_Ioo]
 
 theorem stageRegularizedExtendedAction_eq_top_iff
@@ -122,8 +124,10 @@ theorem stageRegularizedExtendedAction_eq_top_iff
       -B ≤ metricScalarAt (H.stageMetric j (T - t ^ 2)) (α t)) :
     H.stageRegularizedExtendedAction j T B α a b = ⊤ ↔
       ¬ IntervalIntegrable (H.stageRegularizedLagrangian j T α) volume a b := by
+  have hquadB : Integrable (fun t : ℝ ↦ -2 * B * t ^ 2) (volume.restrict (Ioo a b)) :=
+    (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
   rw [stageRegularizedExtendedAction, lowerBoundedIntegral_eq_top_iff hmeas
-    (integrable_const_mul_sq_on_Ioo B a b) (H.scalar_floor_le_stageRegularizedLagrangian j T B a b α hscalar)]
+    hquadB (H.scalar_floor_le_stageRegularizedLagrangian j T B a b α hscalar)]
   rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hab]
   rfl
 
@@ -134,9 +138,13 @@ theorem stageRegularizedExtendedAction_congr_scalar_lower_bound
       -B ≤ metricScalarAt (H.stageMetric j (T - t ^ 2)) (α t))
     (hC : ∀ᵐ t ∂volume.restrict (Ioo a b),
       -C ≤ metricScalarAt (H.stageMetric j (T - t ^ 2)) (α t)) :
-    H.stageRegularizedExtendedAction j T B α a b = H.stageRegularizedExtendedAction j T C α a b :=
-  lowerBoundedIntegral_congr_lower_bound hmeas
-    (integrable_const_mul_sq_on_Ioo B a b) (integrable_const_mul_sq_on_Ioo C a b)
+    H.stageRegularizedExtendedAction j T B α a b = H.stageRegularizedExtendedAction j T C α a b := by
+  have hquadB : Integrable (fun t : ℝ ↦ -2 * B * t ^ 2) (volume.restrict (Ioo a b)) :=
+    (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
+  have hquadC : Integrable (fun t : ℝ ↦ -2 * C * t ^ 2) (volume.restrict (Ioo a b)) :=
+    (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
+  exact lowerBoundedIntegral_congr_lower_bound hmeas
+    hquadB hquadC
     (H.scalar_floor_le_stageRegularizedLagrangian j T B a b α hB)
     (H.scalar_floor_le_stageRegularizedLagrangian j T C a b α hC)
 

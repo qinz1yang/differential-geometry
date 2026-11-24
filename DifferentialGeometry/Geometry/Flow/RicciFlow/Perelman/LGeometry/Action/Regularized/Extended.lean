@@ -41,9 +41,11 @@ theorem lRegularizedExtendedAction_eq_action
     (hab : a ≤ b) (hα : IntervalIntegrable (lRegularizedLagrangian S T α) volume a b)
     (hscalar : ∀ᵐ s ∂volume.restrict (Ioo a b), -B ≤ S.scalar (T - s ^ 2) (α s)) :
     lRegularizedExtendedAction S T B α a b = (lRegularizedAction S T α a b : WithTop ℝ) := by
+  have hquadB : Integrable (fun s : ℝ ↦ -2 * B * s ^ 2) (volume.restrict (Ioo a b)) :=
+    (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
   rw [lRegularizedExtendedAction, lowerBoundedIntegral_eq_integral
     ((intervalIntegrable_iff_integrableOn_Ioo_of_le hab).1 hα)
-    (integrable_const_mul_sq_on_Ioo B a b) (scalar_floor_le_lRegularizedLagrangian S T B a b α hscalar)]
+    hquadB (scalar_floor_le_lRegularizedLagrangian S T B a b α hscalar)]
   rw [lRegularizedAction, intervalIntegral.integral_of_le hab, integral_Ioc_eq_integral_Ioo]
 
 theorem lRegularizedExtendedAction_eq_top_iff
@@ -53,8 +55,10 @@ theorem lRegularizedExtendedAction_eq_top_iff
     (hscalar : ∀ᵐ s ∂volume.restrict (Ioo a b), -B ≤ S.scalar (T - s ^ 2) (α s)) :
     lRegularizedExtendedAction S T B α a b = ⊤ ↔
       ¬ IntervalIntegrable (lRegularizedLagrangian S T α) volume a b := by
+  have hquadB : Integrable (fun s : ℝ ↦ -2 * B * s ^ 2) (volume.restrict (Ioo a b)) :=
+    (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
   rw [lRegularizedExtendedAction, lowerBoundedIntegral_eq_top_iff hα
-    (integrable_const_mul_sq_on_Ioo B a b) (scalar_floor_le_lRegularizedLagrangian S T B a b α hscalar)]
+    hquadB (scalar_floor_le_lRegularizedLagrangian S T B a b α hscalar)]
   rw [intervalIntegrable_iff_integrableOn_Ioo_of_le hab]
   rfl
 
@@ -64,8 +68,12 @@ theorem lRegularizedExtendedAction_congr_scalar_lower_bound
     (hB : ∀ᵐ s ∂volume.restrict (Ioo a b), -B ≤ S.scalar (T - s ^ 2) (α s))
     (hC : ∀ᵐ s ∂volume.restrict (Ioo a b), -C ≤ S.scalar (T - s ^ 2) (α s)) :
     lRegularizedExtendedAction S T B α a b = lRegularizedExtendedAction S T C α a b := by
+  have hquadB : Integrable (fun s : ℝ ↦ -2 * B * s ^ 2) (volume.restrict (Ioo a b)) :=
+    (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
+  have hquadC : Integrable (fun s : ℝ ↦ -2 * C * s ^ 2) (volume.restrict (Ioo a b)) :=
+    (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
   exact lowerBoundedIntegral_congr_lower_bound hα
-    (integrable_const_mul_sq_on_Ioo B a b) (integrable_const_mul_sq_on_Ioo C a b)
+    hquadB hquadC
     (scalar_floor_le_lRegularizedLagrangian S T B a b α hB)
     (scalar_floor_le_lRegularizedLagrangian S T C a b α hC)
 
@@ -91,8 +99,10 @@ theorem lRegularizedExtendedAction_add
     (hscalar : ∀ᵐ s ∂volume.restrict (Ioo a b), -B ≤ S.scalar (T - s ^ 2) (α s)) :
     lRegularizedExtendedAction S T B α a b =
       lRegularizedExtendedAction S T B α a c + lRegularizedExtendedAction S T B α c b := by
+  have hquadB : Integrable (fun s : ℝ ↦ -2 * B * s ^ 2) (volume.restrict (Ioo a b)) :=
+    (continuous_const.mul (continuous_id.pow 2)).integrableOn_Icc.mono_set Ioo_subset_Icc_self
   unfold lRegularizedExtendedAction
-  exact lowerBoundedIntegral_Ioo_add hac hcb hα (integrable_const_mul_sq_on_Ioo B a b)
+  exact lowerBoundedIntegral_Ioo_add hac hcb hα hquadB
     (scalar_floor_le_lRegularizedLagrangian S T B a b α hscalar)
 
 end DifferentialGeometry.RicciFlow.Perelman
