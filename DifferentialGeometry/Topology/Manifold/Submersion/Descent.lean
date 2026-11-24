@@ -124,22 +124,6 @@ theorem contMDiffAt_comp_of_contDiffOn
     ContMDiffAt IX 𝓘(ℝ, ℝ) ∞ (fun y => hh (q y)) x :=
   ((hhN.contDiffAt (hN.mem_nhds hxN)).contMDiffAt).comp x hq
 
-omit [FiniteDimensional ℝ EX] [IX.Boundaryless] [IsManifold IX ∞ X] [T2Space X]
-  [SigmaCompactSpace X] in
-theorem mfderiv_comp_of_contDiffOn
-    {q : X → EC} {hh : EC → ℝ} {N : Set EC} {F : X → ℝ} {x : X}
-    (hq : ContMDiffAt IX 𝓘(ℝ, EC) ∞ q x)
-    (hhN : ContDiffOn ℝ ∞ hh N) (hN : IsOpen N) (hxN : q x ∈ N)
-    (hF : ∀ y, F y = hh (q y)) :
-    mfderiv IX 𝓘(ℝ, ℝ) F x =
-      (mfderiv 𝓘(ℝ, EC) 𝓘(ℝ, ℝ) hh (q x)).comp
-        (mfderiv IX 𝓘(ℝ, EC) q x) := by
-  have hh_at : ContMDiffAt 𝓘(ℝ, EC) 𝓘(ℝ, ℝ) ∞ hh (q x) :=
-    (hhN.contDiffAt (hN.mem_nhds hxN)).contMDiffAt
-  rw [show F = fun y => hh (q y) from funext hF]
-  exact mfderiv_comp x (hh_at.mdifferentiableAt (by simp))
-    (hq.mdifferentiableAt (by simp))
-
 omit [FiniteDimensional ℝ EX] [FiniteDimensional ℝ EB] [IX.Boundaryless]
   [IsManifold IX ∞ X] [T2Space X] [SigmaCompactSpace X] [IB.Boundaryless]
   [IsManifold IB ∞ B] [T2Space B] in
@@ -155,8 +139,15 @@ theorem mfderiv_comp_eq_comp_of_comp
   have hh_at : ContMDiffAt 𝓘(ℝ, EC) 𝓘(ℝ, ℝ) ∞ hh (e (q x)) :=
     (hhN.contDiffAt (hN.mem_nhds hxN)).contMDiffAt
   have hq' : ContMDiffAt IX 𝓘(ℝ, EC) ∞ (e ∘ q) x := he.comp x hq
-  have h1 := mfderiv_comp_of_contDiffOn (q := e ∘ q) (x := x) hq' hhN hN hxN
-    (F := F) (by simpa [Function.comp_def] using hF)
+  have h1 : mfderiv IX 𝓘(ℝ, ℝ) F x =
+      (mfderiv 𝓘(ℝ, EC) 𝓘(ℝ, ℝ) hh (e (q x))).comp
+        (mfderiv IX 𝓘(ℝ, EC) (e ∘ q) x) := by
+    have hh_at : ContMDiffAt 𝓘(ℝ, EC) 𝓘(ℝ, ℝ) ∞ hh (e (q x)) :=
+      (hhN.contDiffAt (hN.mem_nhds hxN)).contMDiffAt
+    rw [show F = fun y => hh ((e ∘ q) y) from
+      funext (fun y => by simpa [Function.comp_def] using hF y)]
+    exact mfderiv_comp x (hh_at.mdifferentiableAt (by simp))
+      (hq'.mdifferentiableAt (by simp))
   rw [h1]
   change (mfderiv 𝓘(ℝ, EC) 𝓘(ℝ, ℝ) hh (e (q x))).comp
       (mfderiv IX 𝓘(ℝ, EC) (e ∘ q) x) =
