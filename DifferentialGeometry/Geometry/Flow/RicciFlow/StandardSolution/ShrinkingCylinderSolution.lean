@@ -59,10 +59,6 @@ def shrinkingCylinderSolutionOn :
       (RealTimeInterval.closedOpen 0 1 (by norm_num)) where
   base := { metric := shrinkingCylinderMetric (E := E) }
 
-theorem shrinkingCylinderSolutionOn_isSolutionOn :
-    IsSolutionOn (shrinkingCylinderSolutionOn (E := E)) :=
-  shrinkingCylinderMetric_isSolutionOn_interval (by norm_num) le_rfl
-
 theorem shrinkingCylinderMetric_complete (t : ℝ) :
     RiemannianMetricComplete (shrinkingCylinderMetric (E := E) t) := by
   let : CompactSpace (Metric.sphere (0 : E) 1) := inferInstance
