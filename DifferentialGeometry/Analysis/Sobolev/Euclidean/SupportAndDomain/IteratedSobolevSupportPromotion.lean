@@ -71,20 +71,6 @@ theorem MemWkp.extend_of_ae_zero_off_compact
     rwa [← h_split] at h_union
   exact (MemWkp_congr_ae (d := d) hp hΩ_open hv_ae_eq_u).mp hv_memWkp_Ω
 
-
-omit [NeZero d] in
-theorem MemWkp_of_memWkp_precompact_of_ae_zero_off_compact
-    {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {Ω Ω' K : Set E} {u : E → ℝ}
-    (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
-    (hK_compact : IsCompact K) (hKΩ' : K ⊆ Ω')
-    (hΩ'_cl : closure Ω' ⊆ Ω)
-    (hu_ae_zero : u =ᵐ[(volume : Measure E).restrict (Ω \ K)] 0)
-    (hu_precompact : MemWkp (d := d) k p u Ω') :
-    MemWkp (d := d) k p u Ω :=
-  MemWkp.extend_of_ae_zero_off_compact (d := d) hp hΩ_open hΩ'_open hK_compact hKΩ'
-    (subset_closure.trans hΩ'_cl) hu_ae_zero hu_precompact
-
 end Euclidean
 end Sobolev
 end Analysis

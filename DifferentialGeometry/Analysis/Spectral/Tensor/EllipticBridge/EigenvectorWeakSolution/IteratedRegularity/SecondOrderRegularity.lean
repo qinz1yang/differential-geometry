@@ -353,9 +353,10 @@ theorem eigenvectorChartIteratedPartial_memWkp_two_two
         (eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ m D_m.directions)
         (chartTargetEuclid (I := I) (M := M) α) :=
-    MemWkp_of_memWkp_precompact_of_ae_zero_off_compact
+    MemWkp.extend_of_ae_zero_off_compact
       (d := Module.finrank ℝ E) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
-      h_chart_open hΩ''_open hK_compact hK_in_Ω'' h_closureΩ''_in_chart
+      h_chart_open hΩ''_open hK_compact hK_in_Ω''
+      (subset_closure.trans h_closureΩ''_in_chart)
       h_ae_zero h_uChart_memWkp_two_Ω''
   rw [h_dir] at h_global
   exact h_global
