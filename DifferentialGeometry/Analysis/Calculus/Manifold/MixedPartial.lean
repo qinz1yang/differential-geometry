@@ -193,17 +193,6 @@ theorem hasDerivAt_fderiv_of_contDiffAt
   have hmodel := hpost.congr_of_eventuallyEq hleft
   exact hmodel.congr_deriv hderiv
 
-theorem writtenInExtChartAt_apply
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    (f : M → G) (x : M) (y : E) :
-    writtenInExtChartAt I 𝓘(ℝ, G) x f y =
-      f ((extChartAt I x).symm y) := by
-  rw [writtenInExtChartAt, extChartAt_model_space_eq_id]
-  rfl
-
 theorem mfderiv_eq_fderiv_of_writtenInExtChartAt_eventuallyEq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -237,11 +226,13 @@ private theorem contMDiffAt_of_eventuallyEq_chart
   have hcomp : (f ∘ (extChartAt I x).symm)
       =ᶠ[nhds (extChartAt I x x)] φ := by
     filter_upwards [h] with y hy
-    rw [Function.comp_apply, ← writtenInExtChartAt_apply f x y]
+    rw [Function.comp_apply]
+    change writtenInExtChartAt I 𝓘(ℝ, G) x f y = φ y
     exact hy
   have hz : (f ∘ (extChartAt I x).symm) (extChartAt I x x) = φ (extChartAt I x x) := by
     have hy := h.self_of_nhds
-    rw [Function.comp_apply, ← writtenInExtChartAt_apply f x]
+    rw [Function.comp_apply]
+    change writtenInExtChartAt I 𝓘(ℝ, G) x f (extChartAt I x x) = φ (extChartAt I x x)
     exact hy
   have hc := (hφ.contDiffWithinAt (s := Set.univ)).congr_of_eventuallyEq
     (by simpa only [nhdsWithin_univ] using hcomp) hz
@@ -299,7 +290,7 @@ theorem hasDerivAt_mfderiv_of_contMDiffAt
     have hchart : writtenInExtChartAt I 𝓘(ℝ, G) x (F s)
         =ᶠ[nhds (extChartAt I x x)] Φ s := by
       filter_upwards [extChartAt_target_mem_nhds (I := I) x] with y hy
-      exact writtenInExtChartAt_apply (F s) x y
+      exact rfl
     have hdiff : MDifferentiableAt I 𝓘(ℝ, G) (F s) x :=
       (contMDiffAt_of_eventuallyEq_chart hΦs hchart).mdifferentiableAt (by norm_num)
     exact mfderiv_eq_fderiv_of_writtenInExtChartAt_eventuallyEq hdiff hchart
@@ -324,7 +315,7 @@ theorem hasDerivAt_mfderiv_of_contMDiffAt
         (fun y : M => deriv (fun s : ℝ => F s y) t)
         =ᶠ[nhds (extChartAt I x x)] φ := by
       filter_upwards [extChartAt_target_mem_nhds (I := I) x, htime] with y hy hty
-      rw [writtenInExtChartAt_apply]
+      change (fun y : M => deriv (fun s : ℝ => F s y) t) ((extChartAt I x).symm y) = φ y
       exact hty.symm
     have hdiff : MDifferentiableAt I 𝓘(ℝ, G)
         (fun y : M => deriv (fun s : ℝ => F s y) t) x :=
