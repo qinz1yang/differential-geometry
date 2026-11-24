@@ -7,7 +7,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

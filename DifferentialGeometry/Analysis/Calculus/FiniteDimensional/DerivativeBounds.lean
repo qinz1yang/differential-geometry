@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

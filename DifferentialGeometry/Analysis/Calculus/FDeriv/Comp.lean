@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter
 open scoped Topology Manifold

@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Extend
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter Set
 open scoped Topology

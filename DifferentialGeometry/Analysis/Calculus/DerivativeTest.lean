@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter Set
 open scoped Topology

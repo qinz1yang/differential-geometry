@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter Function
 

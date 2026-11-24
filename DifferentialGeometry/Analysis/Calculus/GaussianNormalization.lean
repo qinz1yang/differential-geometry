@@ -7,7 +7,7 @@ public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 open scoped Topology

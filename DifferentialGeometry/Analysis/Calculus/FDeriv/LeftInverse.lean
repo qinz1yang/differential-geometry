@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.Comp
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace ContinuousLinearMap
 

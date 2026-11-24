@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzIntegr
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace LocallyLipschitzOn
 

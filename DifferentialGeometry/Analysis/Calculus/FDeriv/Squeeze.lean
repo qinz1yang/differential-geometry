@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter
 open scoped Topology

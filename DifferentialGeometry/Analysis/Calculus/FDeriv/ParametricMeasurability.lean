@@ -6,7 +6,7 @@ public import Mathlib.Topology.Compactness.Lindelof
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Calculus
 

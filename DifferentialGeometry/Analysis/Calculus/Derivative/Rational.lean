@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

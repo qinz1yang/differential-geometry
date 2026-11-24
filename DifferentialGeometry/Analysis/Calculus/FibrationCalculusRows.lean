@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Calculus.JointCutoffCalculus
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Metric
 open scoped ContDiff Topology

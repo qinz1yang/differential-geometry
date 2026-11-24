@@ -10,7 +10,7 @@ public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Filter Asymptotics
 open scoped Topology
 namespace DifferentialGeometry.Analysis
