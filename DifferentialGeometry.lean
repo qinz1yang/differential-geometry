@@ -6139,7 +6139,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainBa
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoiceValidity
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainCollarBlockExistence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEExits
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkers
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersChain
