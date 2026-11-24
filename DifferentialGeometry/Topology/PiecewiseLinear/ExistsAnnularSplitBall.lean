@@ -232,7 +232,7 @@ theorem exists_annular_split_ball
   have hG'inj := hG'.bijOn.injOn
   have hJI : J ×ˢ Icc (0 : ℝ) 1 ⊆ Δ ×ˢ Icc (0 : ℝ) 1 := prod_mono hJΔ Subset.rfl
   have hone : ({(1 : ℝ)} : Set ℝ) ⊆ Icc (0 : ℝ) 1 := singleton_subset_iff.mpr ⟨zero_le_one, le_rfl⟩
-  set A₁ := G' '' (J ×ˢ Icc (0 : ℝ) 1) with hA₁def
+  set A₁ := G' '' (J ×ˢ Icc (0 : ℝ) 1)
   have hJ₁eq : G' '' (J ×ˢ {(1 : ℝ)}) = q₁ '' stdSimplexBoundary 2 := by
     have hf := (hΔpoly.isPLHomeomorphOn_prod_const 1).trans
       (hG'.restrict (isPolyhedron_prod_singleton hΔpoly 1) (prod_mono Subset.rfl hone))
