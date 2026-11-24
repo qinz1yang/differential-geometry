@@ -36,8 +36,7 @@ open DifferentialGeometry.Tensor0SNabla DifferentialGeometry.TensorRSNabla
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
   [NeZero (Module.finrank ℝ E)]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
@@ -89,10 +88,7 @@ def covDerivAlongVFrawCovariantTensor
   covApply (tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g))
     (fun y : M => B y) (fun y : M => T y)
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 @[simp] lemma covDerivAlongVFrawCovariantTensor_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun x : M => TensorRSSpace 0 s I x)⟯)
@@ -101,10 +97,7 @@ omit [BoundarylessManifold I M] in
       (tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)).toFun
         (fun y : M => T y) y (B y) := rfl
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma covDerivAlongVFrawCovariantTensor_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun x : M => TensorRSSpace 0 s I x)⟯)
@@ -141,9 +134,7 @@ def covDerivAlongVFSectionCovariantTensor
     (fun y : M => covDerivAlongVFrawCovariantTensor (I := I) (M := M) g s T B y)
     (covDerivAlongVFrawCovariantTensor_contMDiff (I := I) (M := M) g s T B)
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 @[simp] lemma covDerivAlongVFSectionCovariantTensor_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun x : M => TensorRSSpace 0 s I x)⟯)
@@ -152,9 +143,7 @@ omit [BoundarylessManifold I M] in
       (tensorRSCovariantDerivative I M 0 s (leviCivitaConnection (I := I) g)).toFun
         (fun y : M => T y) y (B y) := rfl
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma covDerivAlongVFSectionCovariantTensor_lowered_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (hint : LoweringIntertwiner (I := I) (M := M) g s)
@@ -166,9 +155,7 @@ lemma covDerivAlongVFSectionCovariantTensor_lowered_eq
   rw [hint T y (B y)]
   rfl
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma toModel_liftedTensorSection_covDerivAlongVFSectionCovariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (hint : LoweringIntertwiner (I := I) (M := M) g s)
@@ -181,9 +168,7 @@ lemma toModel_liftedTensorSection_covDerivAlongVFSectionCovariantTensor
   rw [toModel_liftedTensorSection]
   exact covDerivAlongVFSectionCovariantTensor_lowered_eq (I := I) (M := M) g s hint T B y
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [I.Boundaryless] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma covDerivAlong_covDerivAlongVFSectionCovariantTensor_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (T : Cₛ^∞⟮I; TensorRSModel 0 s ℝ E, (fun x : M => TensorRSSpace 0 s I x)⟯)
@@ -232,10 +217,7 @@ def dirichletFormCovariantTensor
     rw [hcov, TensorRSSpace.toModel_smul, tensorInnerPointwise_smul_left]
     rfl
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-omit [I.Boundaryless] [BoundarylessManifold I M] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 @[simp] lemma dirichletFormCovariantTensor_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T v : SmoothCcTensor g 0 s) (b : M)
     (X : TangentSpace I b) :
@@ -249,10 +231,7 @@ def dirichletVFCovariantTensor
     TangentSpace I b :=
   metricSharp (I := I) g b (dirichletFormCovariantTensor (I := I) (M := M) g s T v b)
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-omit [I.Boundaryless] [BoundarylessManifold I M] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma inner_dirichletVFCovariantTensor
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T v : SmoothCcTensor g 0 s) (b : M)
     (X : TangentSpace I b) :
@@ -261,9 +240,7 @@ lemma inner_dirichletVFCovariantTensor
   rw [dirichletVFCovariantTensor]
   exact inner_metricSharp (I := I) g b (dirichletFormCovariantTensor (I := I) (M := M) g s T v b) X
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [I.Boundaryless] [BoundarylessManifold I M] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 private lemma dirichletFormCovariantTensor_chartBasis_component_contMDiffOn
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T v : SmoothCcTensor g 0 s) (α : M)
     (j : Fin (Module.finrank ℝ E)) :
@@ -315,9 +292,7 @@ private lemma dirichletFormCovariantTensor_chartBasis_component_contMDiffOn
   intro b _
   rw [dirichletFormCovariantTensor_apply]
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [I.Boundaryless] [BoundarylessManifold I M] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 lemma dirichletVFCovariantTensor_contMDiff
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T v : SmoothCcTensor g 0 s) :
     ContMDiff I (I.prod 𝓘(ℝ, E)) ∞
@@ -334,9 +309,7 @@ def dirichletVFSectionCovariantTensor
     (fun b : M => dirichletVFCovariantTensor (I := I) (M := M) g s T v b)
     (dirichletVFCovariantTensor_contMDiff (I := I) (M := M) g s T v)
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-omit [I.Boundaryless] [BoundarylessManifold I M] in
+omit [CompactSpace M] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
 @[simp] lemma dirichletVFSectionCovariantTensor_apply
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T v : SmoothCcTensor g 0 s) (b : M) :
     dirichletVFSectionCovariantTensor (I := I) (M := M) g s T v b =
@@ -464,9 +437,7 @@ private lemma divergence_dirichletVFCovariantTensor_summand_eq
         (fun y : M => smoothOrthoFrame (I := I) g b i y) from rfl]
   rw [add_right_comm, add_sub_cancel_right]
 
-omit [BoundarylessManifold I M] in
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
+omit [BoundarylessManifold I M] [CompactSpace M] [SigmaCompactSpace M] [I.Boundaryless] in
 private lemma tensorCovDerivPointwiseInnerCovariantTensor_eq_smoothOrthoFrame_diag
     (g : SmoothRiemannianMetric I M) (s : ℕ) (T v : SmoothCcTensor g 0 s) (b : M) :
     tensorCovDerivPointwiseInner (I := I) (M := M) g 0 s T v b =
@@ -543,8 +514,7 @@ private lemma tensorCovDerivPointwiseInnerCovariantTensor_eq_smoothOrthoFrame_di
   refine Finset.sum_congr rfl (fun i _ => ?_)
   rw [hframe_eq i, tangentSpaceModelContinuousLinearEquiv_apply]
 
-omit [CompactSpace M] [SigmaCompactSpace M] in
-omit [BoundarylessManifold I M] in
+omit [CompactSpace M] [SigmaCompactSpace M] [BoundarylessManifold I M] in
 lemma divergence_dirichletVFCovariantTensor_eq
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (hint : LoweringIntertwiner (I := I) (M := M) g s)

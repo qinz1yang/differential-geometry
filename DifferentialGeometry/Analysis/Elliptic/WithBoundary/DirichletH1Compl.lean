@@ -16,8 +16,7 @@ namespace Laplacian
 namespace WithBoundary
 namespace Dirichlet
 
-variable {n : ℕ} [NeZero n]
-variable {M : Type*} [TopologicalSpace M]
+variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 

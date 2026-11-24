@@ -106,7 +106,7 @@ def CurrentOn.support {U : Set E} {n : ℕ}
 theorem CurrentOn.isOpen_zeroRegion {U : Set E} {n : ℕ}
     (T : CurrentOn (E := E) U n) : IsOpen T.zeroRegion := by
   apply isOpen_sUnion
-  intro W hW
+  intro _ hW
   exact hW.1.1
 
 theorem CurrentOn.support_subset_domain {U : Set E} {n : ℕ}

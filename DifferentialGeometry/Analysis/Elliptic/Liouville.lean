@@ -19,8 +19,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem tangentSectionAction_eq_zero_of_nonneg_of_conformal_of_liouville
     (hn : Module.finrank Real E = 2) (g : SmoothRiemannianMetric I M)

@@ -83,7 +83,7 @@ private theorem exists_diagonalizing_basis
         ext z
         simp [map_add]
       map_smul' := by
-        intro r x
+        intro _ x
         ext z
         simp [map_smul] }
   let hW : W →L[ℝ] W →L[ℝ] ℝ := LinearMap.toContinuousLinearMap hWlin
@@ -241,11 +241,11 @@ private noncomputable def pushforwardBilinear
   LinearMap.toContinuousLinearMap
     { toFun := fun x => (D (e.symm x)).comp e.symm.toContinuousLinearMap
       map_add' := by
-        intro x y
+        intro x _
         ext z
         simp [map_add]
       map_smul' := by
-        intro r x
+        intro _ x
         ext z
         simp [map_smul] }
 

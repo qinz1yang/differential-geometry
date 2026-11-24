@@ -69,7 +69,7 @@ theorem tendstoLocallyUniformlyOn_linear_heat_operator (hU : ∀ z ∈ U, z.1 �
       l (U ×ˢ univ) := hBB.comp Prod.fst (fun _ hz => hz.1) continuous_fst.continuousOn
   have hId : TendstoLocallyUniformlyOn (fun _ : ι => (id : Z → Z)) id l (U ×ˢ univ) := by
     apply TendstoUniformlyOn.tendstoLocallyUniformlyOn
-    intro V hV
+    intro _ hV
     exact Eventually.of_forall fun _ _ _ => refl_mem_uniformity hV
   let H : ((κ → κ → ℝ) × (κ → κ → κ → ℝ)) × Z → ℝ := fun w =>
     (d / 2 - w.2.2.1) / w.2.1.1 - w.2.2.2.1 (1, 0) -

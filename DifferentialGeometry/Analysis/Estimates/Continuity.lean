@@ -15,7 +15,7 @@ theorem exists_eta_le_of_pow_sub_lt (p : ℕ) {ε δ : ℝ} (hε : 0 < ε) (hδ 
     continuousAt_const.mul ((continuousAt_id.pow p).sub continuousAt_const)
   obtain ⟨ρ, hρ, hclose⟩ := Metric.continuousAt_iff.mp hf δ hδ
   refine ⟨min ε ρ, lt_min hε hρ, min_le_left _ _, ?_⟩
-  intro r hr hsmall
+  intro r _ _
   have hd : dist r 1 < ρ := by
     rw [Real.dist_eq, abs_of_pos (by linarith : 0 < r - 1)]
     exact lt_of_lt_of_le (by linarith) (min_le_right ε ρ)

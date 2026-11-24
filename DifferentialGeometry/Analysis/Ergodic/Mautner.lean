@@ -14,8 +14,7 @@ open scoped Pointwise symmDiff Topology
 
 namespace DifferentialGeometry.Mautner
 
-variable {G X : Type*} [Group G] [MulAction G X]
-variable [MeasurableSpace X] (μ : Measure X) [SMulInvariantMeasure G X μ]
+variable {G X : Type*} [Group G] [MulAction G X] [MeasurableSpace X] (μ : Measure X) [SMulInvariantMeasure G X μ]
 
 theorem measure_symmDiff_conjugate (s : Set X) (a g : G)
     (ha : a ∈ MulAction.aestabilizer G μ s) :
@@ -26,9 +25,7 @@ theorem measure_symmDiff_conjugate (s : Set X) (a g : G)
   have ha' : s =ᵐ[μ] a • s := (MulAction.mem_aestabilizer.mp ha).symm
   rw [measure_congr (he.symmDiff ha'), ← smul_set_symmDiff, measure_smul]
 
-variable [TopologicalSpace G] [IsTopologicalGroup G]
-variable [TopologicalSpace X] [BorelSpace X] [R1Space X] [ContinuousSMul G X]
-variable [IsFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
+variable [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace X] [BorelSpace X] [R1Space X] [ContinuousSMul G X] [IsFiniteMeasure μ] [μ.InnerRegularCompactLTTop]
 
 theorem mem_aestabilizer_of_tendsto_conjugate
     {ι : Type*} {l : Filter ι} [l.NeBot] {a : ι → G} {g : G} {s : Set X}

@@ -213,7 +213,7 @@ theorem contDiffAt_and_dbar_ambientCauchyIntegral_of_holderOn
     ball_subset_closedBall.trans (closedBall_subset_closedBall (by linarith))
   obtain ⟨hT, he⟩ := contDiffOn_and_dbar_ambientCauchyIntegral_of_locally_holder
     f hU (hUK.trans hinside) (by
-      intro y hy
+      intro _ hy
       obtain ⟨δ, hδ, hδU⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (hU.mem_nhds hy)
       refine ⟨δ, hδ, α, H, hδU, hα, hα1, hf.mono ?_⟩
       intro w hw
