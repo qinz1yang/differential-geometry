@@ -102,11 +102,6 @@ theorem towerExtinct_iff_exists_eventually_extinct_level (T : ObservationTower P
       ⟨n, hn, (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation (observe_eq_history T n)).mpr
         (h n le_rfl)⟩
 
-theorem towerExtinct_of_history_extinct (T : ObservationTower P g) {n : ℕ} (hn : 0 < n)
-    (h : (T.history n).IsExtinctAtHorizon) : towerExtinct T :=
-  (towerExtinct_iff_exists_extinct_level T).mpr
-    ⟨n, hn, (ObservedHistory.isExtinctAtHorizon_iff_of_samePresentation (observe_eq_history T n)).mpr h⟩
-
 theorem towerExtinct_of_records_above_threshold (T : ObservationTower P g) {c A : ℝ}
     (h : ∀ (b : ℝ) (hb : 0 < b), extinctionThreshold c A < b →
       ∀ _terminal : ConnectedComponents ((T.observe b hb.le).stage
@@ -119,10 +114,6 @@ theorem towerExtinct_of_records_above_threshold (T : ObservationTower P g) {c A 
   have hlt : extinctionThreshold c A < max 1 (extinctionThreshold c A + 1) :=
     lt_of_lt_of_le (lt_add_one _) (le_max_right _ _)
   exact (T.records_iff_empty_of_threshold_lt _ hpos.le hlt).mp (h _ hpos hlt)
-
-theorem not_forall_isExtinctAtHorizon (T : ObservationTower P g) [Nonempty P.Carrier] :
-    ¬ ∀ (b : ℝ) (hb : 0 ≤ b), (T.observe b hb).IsExtinctAtHorizon :=
-  fun h => not_isEmpty_terminal_at_zero T (h 0 le_rfl)
 
 theorem isExtinctAtHorizon_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
     (g : P.Metric) (n : ℕ) :
