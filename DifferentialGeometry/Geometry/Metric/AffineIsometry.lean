@@ -10,24 +10,12 @@ noncomputable section
 
 namespace AffineIsometryEquiv
 
-private theorem linear_eq_zero_of_uniform_bound
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (L : E →ₗ[ℝ] F) (B : ℝ) (hB : ∀ x : E, ‖L x‖ ≤ B) : L = 0 := by
-  ext x
-  by_contra hx
-  have hp : 0 < ‖L x‖ := norm_pos_iff.mpr hx
-  obtain ⟨k, hk⟩ := exists_nat_gt (B / ‖L x‖)
-  have h := hB ((k : ℝ) • x)
-  rw [map_smul, norm_smul, Real.norm_natCast] at h
-  exact (not_lt_of_ge h) ((div_lt_iff₀ hp).mp hk)
-
 theorem eq_add_of_bounded_displacement {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (u : E ≃ᵃⁱ[ℝ] E) (B : ℝ)
     (hB : ∀ x : E, dist (u x) x ≤ B) : ∀ x : E, u x = x + u 0 := by
   let L : E →ₗ[ℝ] E :=
     u.linearIsometryEquiv.toLinearEquiv.toLinearMap - LinearMap.id
-  have hL : L = 0 := linear_eq_zero_of_uniform_bound L (B + ‖u 0‖) (fun x => by
+  have hbound : ∀ x : E, ‖L x‖ ≤ B + ‖u 0‖ := fun x => by
     have he : L x = (u x - x) - u 0 := by
       change u.linearIsometryEquiv x - x = _
       rw [show u x = u.linearIsometryEquiv x + u 0 from by
@@ -35,7 +23,15 @@ theorem eq_add_of_bounded_displacement {E : Type*} [NormedAddCommGroup E]
       abel
     rw [he]
     exact (norm_sub_le _ _).trans
-      (add_le_add (by simpa only [dist_eq_norm] using hB x) le_rfl))
+      (add_le_add (by simpa only [dist_eq_norm] using hB x) le_rfl)
+  have hL : L = 0 := by
+    ext x
+    by_contra hx
+    have hp : 0 < ‖L x‖ := norm_pos_iff.mpr hx
+    obtain ⟨k, hk⟩ := exists_nat_gt ((B + ‖u 0‖) / ‖L x‖)
+    have h := hbound ((k : ℝ) • x)
+    rw [map_smul, norm_smul, Real.norm_natCast] at h
+    exact (not_lt_of_ge h) ((div_lt_iff₀ hp).mp hk)
   intro x
   have he : u.linearIsometryEquiv x = x := sub_eq_zero.mp (LinearMap.congr_fun hL x)
   rw [show u x = u.linearIsometryEquiv x + u 0 from by
