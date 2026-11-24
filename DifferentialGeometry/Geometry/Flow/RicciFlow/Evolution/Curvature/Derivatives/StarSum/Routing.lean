@@ -31,11 +31,6 @@ variable [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 
-private theorem fin_bijective_of_leftInverse {m n : ℕ} (f : Fin m → Fin n) (g : Fin n → Fin m)
-    (h : Function.LeftInverse g f) (hcard : m = n) : Function.Bijective f := by
-  rw [Fintype.bijective_iff_injective_and_card]
-  exact ⟨h.injective, by simpa only [Fintype.card_fin] using hcard⟩
-
 def tfPos (k : ℕ) (q : Fin (4 + (k + 1))) :
     Fin (((4 + (k + 1)) + (4 + 0)) + 2 * 0) → Fin ((4 + (k + 1)) + 2 * (2 + 0)) := fun a =>
   if a.val = 0 then ⟨0, by omega⟩
@@ -58,37 +53,43 @@ def sigmaCurvPos (k : ℕ) (q : Fin (4 + (k + 1))) (hq : q.val ≠ 0) :
       else if a.val = 4 then ⟨k + 6, by omega⟩
       else if a.val = 4 + q.val then ⟨k + 7, by omega⟩
       else ⟨a.val - 4, by have := a.isLt; omega⟩
-    apply fin_bijective_of_leftInverse (tfPos k q) inv
-    · intro a
-      have hqlt := q.isLt
-      have hq1 : 4 + q.val ≠ 1 := by omega
-      have hq2 : 4 + q.val ≠ 2 := by omega
-      have hq3 : 4 + q.val ≠ 3 := by omega
-      have hq4 : 4 + q.val ≠ 4 := by omega
-      have hq5 : k + 5 ≠ q.val := by omega
-      have hq6 : k + 6 ≠ q.val := by omega
-      have hq7 : k + 7 ≠ q.val := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfPos, inv, *]
-      rcases eq_or_ne a.val q.val with haq | haq
-      · simp [tfPos, inv, *]
-      by_cases hle : a.val ≤ k + 4
-      · have h40 : 4 + a.val ≠ 0 := by omega
-        have h41 : 4 + a.val ≠ 1 := by omega
-        have h42 : 4 + a.val ≠ 2 := by omega
-        have h43 : 4 + a.val ≠ 3 := by omega
-        have h44 : 4 + a.val ≠ 4 := by omega
-        have h4q : 4 + a.val ≠ 4 + q.val := by omega
-        simp [tfPos, inv, *]
-      rcases eq_or_ne a.val (k + 5) with h5 | h5
-      · simp [tfPos, inv, *]
-      rcases eq_or_ne a.val (k + 6) with h6 | h6
-      · simp [tfPos, inv, *]
-      rcases eq_or_ne a.val (k + 7) with h7 | h7
-      · simp [tfPos, inv, *]
-      · simp [tfPos, inv, *]; omega
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfPos k q) := by
+        intro x
+        have hqlt := q.isLt
+        have hq1 : 4 + q.val ≠ 1 := by omega
+        have hq2 : 4 + q.val ≠ 2 := by omega
+        have hq3 : 4 + q.val ≠ 3 := by omega
+        have hq4 : 4 + q.val ≠ 4 := by omega
+        have hq5 : k + 5 ≠ q.val := by omega
+        have hq6 : k + 6 ≠ q.val := by omega
+        have hq7 : k + 7 ≠ q.val := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfPos, inv, *]
+        rcases eq_or_ne x.val q.val with haq | haq
+        · simp [tfPos, inv, *]
+        by_cases hle : x.val ≤ k + 4
+        · have h40 : 4 + x.val ≠ 0 := by omega
+          have h41 : 4 + x.val ≠ 1 := by omega
+          have h42 : 4 + x.val ≠ 2 := by omega
+          have h43 : 4 + x.val ≠ 3 := by omega
+          have h44 : 4 + x.val ≠ 4 := by omega
+          have h4q : 4 + x.val ≠ 4 + q.val := by omega
+          simp [tfPos, inv, *]
+        rcases eq_or_ne x.val (k + 5) with h5 | h5
+        · simp [tfPos, inv, *]
+        rcases eq_or_ne x.val (k + 6) with h6 | h6
+        · simp [tfPos, inv, *]
+        rcases eq_or_ne x.val (k + 7) with h7 | h7
+        · simp [tfPos, inv, *]
+        · simp [tfPos, inv, *]; omega
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + (k + 1)) + (4 + 0)) + 2 * 0)) = ((4 + (k + 1)) + (4 + 0)) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaCurvPos_cast_val (k : ℕ) (q : Fin (4 + (k + 1))) (hq : q.val ≠ 0)
     (p : Fin (4 + (k + 1))) :
@@ -372,28 +373,34 @@ def sigmaDiffA (k : ℕ) (q : Fin (4 + k)) :
       else if a.val = 4 then ⟨2, by omega⟩
       else if a.val = 5 + q.val then ⟨3, by omega⟩
       else ⟨a.val, by omega⟩
-    apply fin_bijective_of_leftInverse (tfDiffA k q) inv
-    · intro a
-      have hq0 : 5 + q.val ≠ 0 := by omega
-      have hq1 : 5 + q.val ≠ 1 := by omega
-      have hq2 : 5 + q.val ≠ 2 := by omega
-      have hq3 : 5 + q.val ≠ 3 := by omega
-      have hq4 : 5 + q.val ≠ 4 := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfDiffA, inv, *]
-      rcases eq_or_ne a.val 1 with h1 | h1
-      · simp [tfDiffA, inv, *]
-      rcases eq_or_ne a.val 2 with h2 | h2
-      · simp [tfDiffA, inv, *]
-      rcases eq_or_ne a.val 3 with h3 | h3
-      · simp [tfDiffA, inv, *]
-      rcases eq_or_ne a.val 4 with h4 | h4
-      · simp [tfDiffA, inv, *]
-      rcases eq_or_ne a.val (5 + q.val) with hq | hq
-      · simp [tfDiffA, inv, *]
-      · simp [tfDiffA, inv, *]
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfDiffA k q) := by
+        intro x
+        have hq0 : 5 + q.val ≠ 0 := by omega
+        have hq1 : 5 + q.val ≠ 1 := by omega
+        have hq2 : 5 + q.val ≠ 2 := by omega
+        have hq3 : 5 + q.val ≠ 3 := by omega
+        have hq4 : 5 + q.val ≠ 4 := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfDiffA, inv, *]
+        rcases eq_or_ne x.val 1 with h1 | h1
+        · simp [tfDiffA, inv, *]
+        rcases eq_or_ne x.val 2 with h2 | h2
+        · simp [tfDiffA, inv, *]
+        rcases eq_or_ne x.val 3 with h3 | h3
+        · simp [tfDiffA, inv, *]
+        rcases eq_or_ne x.val 4 with h4 | h4
+        · simp [tfDiffA, inv, *]
+        rcases eq_or_ne x.val (5 + q.val) with hq | hq
+        · simp [tfDiffA, inv, *]
+        · simp [tfDiffA, inv, *]
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + 1) + (4 + k)) + 2 * 0)) = ((4 + 1) + (4 + k)) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaDiffA_cast_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + 1)) :
     ((sigmaDiffA k q) (Fin.castAdd (4 + k) p)).val =
@@ -543,28 +550,34 @@ def sigmaDiffB (k : ℕ) (q : Fin (4 + k)) :
       else if a.val = 4 then ⟨1, by omega⟩
       else if a.val = 5 + q.val then ⟨2, by omega⟩
       else ⟨a.val, by omega⟩
-    apply fin_bijective_of_leftInverse (tfDiffB k q) inv
-    · intro a
-      have hq0 : 5 + q.val ≠ 0 := by omega
-      have hq1 : 5 + q.val ≠ 1 := by omega
-      have hq2 : 5 + q.val ≠ 2 := by omega
-      have hq3 : 5 + q.val ≠ 3 := by omega
-      have hq4 : 5 + q.val ≠ 4 := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfDiffB, inv, *]
-      rcases eq_or_ne a.val 1 with h1 | h1
-      · simp [tfDiffB, inv, *]
-      rcases eq_or_ne a.val 2 with h2 | h2
-      · simp [tfDiffB, inv, *]
-      rcases eq_or_ne a.val 3 with h3 | h3
-      · simp [tfDiffB, inv, *]
-      rcases eq_or_ne a.val 4 with h4 | h4
-      · simp [tfDiffB, inv, *]
-      rcases eq_or_ne a.val (5 + q.val) with hq | hq
-      · simp [tfDiffB, inv, *]
-      · simp [tfDiffB, inv, *]
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfDiffB k q) := by
+        intro x
+        have hq0 : 5 + q.val ≠ 0 := by omega
+        have hq1 : 5 + q.val ≠ 1 := by omega
+        have hq2 : 5 + q.val ≠ 2 := by omega
+        have hq3 : 5 + q.val ≠ 3 := by omega
+        have hq4 : 5 + q.val ≠ 4 := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfDiffB, inv, *]
+        rcases eq_or_ne x.val 1 with h1 | h1
+        · simp [tfDiffB, inv, *]
+        rcases eq_or_ne x.val 2 with h2 | h2
+        · simp [tfDiffB, inv, *]
+        rcases eq_or_ne x.val 3 with h3 | h3
+        · simp [tfDiffB, inv, *]
+        rcases eq_or_ne x.val 4 with h4 | h4
+        · simp [tfDiffB, inv, *]
+        rcases eq_or_ne x.val (5 + q.val) with hq | hq
+        · simp [tfDiffB, inv, *]
+        · simp [tfDiffB, inv, *]
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + 0) + (4 + (k + 1))) + 2 * 0)) = ((4 + 0) + (4 + (k + 1))) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaDiffB_cast_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + 0)) :
     ((sigmaDiffB k q) (Fin.castAdd (4 + (k + 1)) p)).val =
@@ -725,28 +738,34 @@ def sigmaRic1 (k : ℕ) (q : Fin (4 + k)) :
       else if a.val = 4 then ⟨0, by omega⟩
       else if a.val = 5 + q.val then ⟨2, by omega⟩
       else ⟨a.val, by omega⟩
-    apply fin_bijective_of_leftInverse (tfRic1 k q) inv
-    · intro a
-      have hq0 : 5 + q.val ≠ 0 := by omega
-      have hq1 : 5 + q.val ≠ 1 := by omega
-      have hq2 : 5 + q.val ≠ 2 := by omega
-      have hq3 : 5 + q.val ≠ 3 := by omega
-      have hq4 : 5 + q.val ≠ 4 := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfRic1, inv, *]
-      rcases eq_or_ne a.val 1 with h1 | h1
-      · simp [tfRic1, inv, *]
-      rcases eq_or_ne a.val 2 with h2 | h2
-      · simp [tfRic1, inv, *]
-      rcases eq_or_ne a.val 3 with h3 | h3
-      · simp [tfRic1, inv, *]
-      rcases eq_or_ne a.val 4 with h4 | h4
-      · simp [tfRic1, inv, *]
-      rcases eq_or_ne a.val (5 + q.val) with hq | hq
-      · simp [tfRic1, inv, *]
-      · simp [tfRic1, inv, *]
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfRic1 k q) := by
+        intro x
+        have hq0 : 5 + q.val ≠ 0 := by omega
+        have hq1 : 5 + q.val ≠ 1 := by omega
+        have hq2 : 5 + q.val ≠ 2 := by omega
+        have hq3 : 5 + q.val ≠ 3 := by omega
+        have hq4 : 5 + q.val ≠ 4 := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfRic1, inv, *]
+        rcases eq_or_ne x.val 1 with h1 | h1
+        · simp [tfRic1, inv, *]
+        rcases eq_or_ne x.val 2 with h2 | h2
+        · simp [tfRic1, inv, *]
+        rcases eq_or_ne x.val 3 with h3 | h3
+        · simp [tfRic1, inv, *]
+        rcases eq_or_ne x.val 4 with h4 | h4
+        · simp [tfRic1, inv, *]
+        rcases eq_or_ne x.val (5 + q.val) with hq | hq
+        · simp [tfRic1, inv, *]
+        · simp [tfRic1, inv, *]
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + 1) + (4 + k)) + 2 * 0)) = ((4 + 1) + (4 + k)) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaRic1_cast_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + 1)) :
     ((sigmaRic1 k q) (Fin.castAdd (4 + k) p)).val =
@@ -885,28 +904,34 @@ def sigmaRic2 (k : ℕ) (q : Fin (4 + k)) :
       else if a.val = 4 then ⟨2, by omega⟩
       else if a.val = 5 + q.val then ⟨0, by omega⟩
       else ⟨a.val, by omega⟩
-    apply fin_bijective_of_leftInverse (tfRic2 k q) inv
-    · intro a
-      have hq0 : 5 + q.val ≠ 0 := by omega
-      have hq1 : 5 + q.val ≠ 1 := by omega
-      have hq2 : 5 + q.val ≠ 2 := by omega
-      have hq3 : 5 + q.val ≠ 3 := by omega
-      have hq4 : 5 + q.val ≠ 4 := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfRic2, inv, *]
-      rcases eq_or_ne a.val 1 with h1 | h1
-      · simp [tfRic2, inv, *]
-      rcases eq_or_ne a.val 2 with h2 | h2
-      · simp [tfRic2, inv, *]
-      rcases eq_or_ne a.val 3 with h3 | h3
-      · simp [tfRic2, inv, *]
-      rcases eq_or_ne a.val 4 with h4 | h4
-      · simp [tfRic2, inv, *]
-      rcases eq_or_ne a.val (5 + q.val) with hq | hq
-      · simp [tfRic2, inv, *]
-      · simp [tfRic2, inv, *]
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfRic2 k q) := by
+        intro x
+        have hq0 : 5 + q.val ≠ 0 := by omega
+        have hq1 : 5 + q.val ≠ 1 := by omega
+        have hq2 : 5 + q.val ≠ 2 := by omega
+        have hq3 : 5 + q.val ≠ 3 := by omega
+        have hq4 : 5 + q.val ≠ 4 := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfRic2, inv, *]
+        rcases eq_or_ne x.val 1 with h1 | h1
+        · simp [tfRic2, inv, *]
+        rcases eq_or_ne x.val 2 with h2 | h2
+        · simp [tfRic2, inv, *]
+        rcases eq_or_ne x.val 3 with h3 | h3
+        · simp [tfRic2, inv, *]
+        rcases eq_or_ne x.val 4 with h4 | h4
+        · simp [tfRic2, inv, *]
+        rcases eq_or_ne x.val (5 + q.val) with hq | hq
+        · simp [tfRic2, inv, *]
+        · simp [tfRic2, inv, *]
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + 1) + (4 + k)) + 2 * 0)) = ((4 + 1) + (4 + k)) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaRic2_cast_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + 1)) :
     ((sigmaRic2 k q) (Fin.castAdd (4 + k) p)).val =
@@ -1045,28 +1070,34 @@ def sigmaRic3 (k : ℕ) (q : Fin (4 + k)) :
       else if a.val = 4 then ⟨2, by omega⟩
       else if a.val = 5 + q.val then ⟨3, by omega⟩
       else ⟨a.val, by omega⟩
-    apply fin_bijective_of_leftInverse (tfRic3 k q) inv
-    · intro a
-      have hq0 : 5 + q.val ≠ 0 := by omega
-      have hq1 : 5 + q.val ≠ 1 := by omega
-      have hq2 : 5 + q.val ≠ 2 := by omega
-      have hq3 : 5 + q.val ≠ 3 := by omega
-      have hq4 : 5 + q.val ≠ 4 := by omega
-      apply Fin.ext
-      rcases eq_or_ne a.val 0 with h0 | h0
-      · simp [tfRic3, inv, *]
-      rcases eq_or_ne a.val 1 with h1 | h1
-      · simp [tfRic3, inv, *]
-      rcases eq_or_ne a.val 2 with h2 | h2
-      · simp [tfRic3, inv, *]
-      rcases eq_or_ne a.val 3 with h3 | h3
-      · simp [tfRic3, inv, *]
-      rcases eq_or_ne a.val 4 with h4 | h4
-      · simp [tfRic3, inv, *]
-      rcases eq_or_ne a.val (5 + q.val) with hq | hq
-      · simp [tfRic3, inv, *]
-      · simp [tfRic3, inv, *]
-    · omega)
+    rw [Fintype.bijective_iff_injective_and_card]
+    constructor
+    · intro a b hab
+      have hleft : Function.LeftInverse inv (tfRic3 k q) := by
+        intro x
+        have hq0 : 5 + q.val ≠ 0 := by omega
+        have hq1 : 5 + q.val ≠ 1 := by omega
+        have hq2 : 5 + q.val ≠ 2 := by omega
+        have hq3 : 5 + q.val ≠ 3 := by omega
+        have hq4 : 5 + q.val ≠ 4 := by omega
+        apply Fin.ext
+        rcases eq_or_ne x.val 0 with h0 | h0
+        · simp [tfRic3, inv, *]
+        rcases eq_or_ne x.val 1 with h1 | h1
+        · simp [tfRic3, inv, *]
+        rcases eq_or_ne x.val 2 with h2 | h2
+        · simp [tfRic3, inv, *]
+        rcases eq_or_ne x.val 3 with h3 | h3
+        · simp [tfRic3, inv, *]
+        rcases eq_or_ne x.val 4 with h4 | h4
+        · simp [tfRic3, inv, *]
+        rcases eq_or_ne x.val (5 + q.val) with hq | hq
+        · simp [tfRic3, inv, *]
+        · simp [tfRic3, inv, *]
+      exact hleft.injective hab
+    · have hA : Fintype.card (Fin (((4 + 1) + (4 + k)) + 2 * 0)) = ((4 + 1) + (4 + k)) + 2 * 0 := Fintype.card_fin _
+      have hB : Fintype.card (Fin ((4 + (k + 1)) + 2 * (2 + 0))) = (4 + (k + 1)) + 2 * (2 + 0) := Fintype.card_fin _
+      omega)
 
 theorem sigmaRic3_cast_val (k : ℕ) (q : Fin (4 + k)) (p : Fin (4 + 1)) :
     ((sigmaRic3 k q) (Fin.castAdd (4 + k) p)).val =
