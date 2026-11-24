@@ -22,13 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval}
 
-theorem lRegularizedDomain_eq_empty_of_not_mem_regular (S : SolutionOn (I := I) (M := M) D)
-    {T : ℝ} (hT : T ∉ D.regular) (x : M) (Z : TangentSpace I x) :
-    lRegularizedDomain S T x Z = ∅ := by
-  refine eq_empty_of_forall_notMem fun s hs => hT ?_
-  obtain ⟨_, J, -, -, h0J, -, halpha⟩ := hs
-  simpa using (halpha.2.2 0 h0J).1
-
 theorem lPhaseField_contDiffAt_of_closed_end (S : SolutionOn (I := I) (M := M) D) {a b : ℝ}
     (hmetric : ContMDiffOn (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun q : ℝ × M => (⟨q.2, (S.base.metric q.1).inner q.2⟩ :
