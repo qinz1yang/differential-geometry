@@ -1345,26 +1345,6 @@ private lemma density_crossRightValueSum_test_integrable
   simp only [Finset.mul_sum, Finset.sum_mul]
 
 omit [CompleteSpace E] in
-private lemma tensorL2ChartComponentCutoff_smoothApprox_ae_all
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (n : ℕ) :
-    ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α),
-      ∀ P : TensorCompIdx (E := E) r s,
-        ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
-          (((eigenvectorSmoothApprox (I := I) (M := M)
-              g r s i n).toCcTensor) : TensorL2 r s g)
-          α P :
-          Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y =
-        cutoffComponentEuclid (I := I) (M := M) g r s
-          (eigenvectorSmoothApprox (I := I) (M := M)
-            g r s i n).toCcTensor α P.1 P.2 y :=
-  MeasureTheory.ae_all_iff.mpr (fun P =>
-    tensorL2ChartComponentCutoff_smoothToTensorL2_coeFn (I := I) (M := M)
-      g r s (eigenvectorSmoothApprox (I := I) (M := M)
-        g r s i n).toCcTensor α P)
-
-omit [CompleteSpace E] in
 lemma eigenvectorCrossRight_integral_eq_value_plus_grad
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -1448,8 +1428,10 @@ lemma eigenvectorCrossRight_integral_eq_value_plus_grad
     filter_upwards
       [MeasureTheory.ae_restrict_mem
         (chartTargetEuclid_measurableSet (I := I) (M := M) α),
-      (tensorL2ChartComponentCutoff_smoothApprox_ae_all
-        (I := I) (M := M) g r s i α n :
+      (MeasureTheory.ae_all_iff.mpr (fun P =>
+        tensorL2ChartComponentCutoff_smoothToTensorL2_coeFn (I := I) (M := M)
+          g r s (eigenvectorSmoothApprox (I := I) (M := M)
+            g r s i n).toCcTensor α P) :
         ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) α), _)]
       with y hy hcut
     have hdec : ∀ Q : CompIdx E r s,
