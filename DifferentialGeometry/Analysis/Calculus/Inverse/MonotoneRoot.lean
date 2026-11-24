@@ -84,7 +84,7 @@ theorem exists_continuousOn_unique_root {Z : Type*} [TopologicalSpace Z] {f : �
       have := (hmono z).monotoneOn hTp hlo_mem (not_lt.mp hle)
       simp only at this h₁
       linarith
-    have hlt : T (s, z) < t₀ + η := by
+    have : T (s, z) < t₀ + η := by
       by_contra hle
       have := (hmono z).monotoneOn hhi_mem hTp (not_lt.mp hle)
       simp only at this h₂
@@ -121,7 +121,7 @@ theorem exists_continuous_inverse_of_strictMonoOn {g : ℝ → ℝ} {L c : ℝ} 
   have hLL : -L ≤ L := by linarith
   let s : Set ℝ := {t | t ∈ Icc (-L) L ∧ g t ∈ Ioo (-c) c}
   have hs : s.OrdConnected := by
-    refine ⟨fun x hx y hy t ht => ⟨⟨hx.1.1.trans ht.1, ht.2.trans hy.1.2⟩, ?_, ?_⟩⟩
+    refine ⟨fun _ hx _ hy t ht => ⟨⟨hx.1.1.trans ht.1, ht.2.trans hy.1.2⟩, ?_, ?_⟩⟩
     · exact lt_of_lt_of_le hx.2.1
         (hmono.monotoneOn hx.1 ⟨hx.1.1.trans ht.1, ht.2.trans hy.1.2⟩ ht.1)
     · exact lt_of_le_of_lt

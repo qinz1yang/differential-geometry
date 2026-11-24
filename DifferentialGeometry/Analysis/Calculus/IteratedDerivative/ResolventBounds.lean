@@ -89,7 +89,7 @@ theorem norm_iteratedFDeriv_resolvent_le_of_small_derivatives
         simpa only [norm_iteratedFDeriv_zero, resolventDerivativeBound, pow_zero, mul_one] using hR
       | succ n =>
         let C : ℝ := resolventDerivativeBound K B n
-        have hC : 0 ≤ C := NNReal.coe_nonneg _
+        have : 0 ≤ C := NNReal.coe_nonneg _
         have hlow (j : ℕ) (hj : j ≤ n) :
             ‖iteratedFDeriv 𝕜 j (fun y => resolvent (f y) μ) x‖ ≤ C * σ ^ j := by
           apply ((ih j (by omega) (by omega)).1).trans

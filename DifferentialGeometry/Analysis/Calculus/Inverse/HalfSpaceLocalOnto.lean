@@ -41,7 +41,7 @@ theorem halfSpace_normal_derivative_pos {ℓ : E →L[ℝ] ℝ} {μ : F →L[ℝ
       (mem_posTangentConeAt_of_segment_subset (hSc.segment_subset hx₀S hvS))
   have hker : ∀ v, ℓ v = 0 → μ (A v) = 0 := by
     intro v hv
-    have h1 := hcone v hv.ge
+    have := hcone v hv.ge
     have h2 := hcone (-v) (by simp [hv])
     rw [map_neg, map_neg] at h2
     linarith
@@ -77,7 +77,7 @@ theorem image_mem_nhdsWithin_halfSpace {ℓ : E →L[ℝ] ℝ} {μ : F →L[ℝ]
     have := congrArg (fun L : F →L[ℝ] E => L (A n)) h
     simpa using this
   set L : ℝ := 1 + ‖ℓ‖ * ‖n‖ with hL
-  have hL1 : 1 ≤ L := by have := mul_nonneg (norm_nonneg ℓ) (norm_nonneg n); linarith
+  have : 1 ≤ L := by have := mul_nonneg (norm_nonneg ℓ) (norm_nonneg n); linarith
   have hLpos : 0 < L := by linarith
   set c : ℝ := N⁻¹ / 2 with hc
   have hcpos : 0 < c := by positivity
@@ -86,7 +86,7 @@ theorem image_mem_nhdsWithin_halfSpace {ℓ : E →L[ℝ] ℝ} {μ : F →L[ℝ]
   obtain ⟨r₀, hr₀, hr₀O⟩ := Metric.isOpen_iff.mp hO x₀ hx₀O
   obtain ⟨r₁, hr₁, hr₁d⟩ := Metric.continuousWithinAt_iff.mp hf' ε hεpos
   set r' : ℝ := min r₀ r₁ with hr'
-  have hr'pos : 0 < r' := lt_min hr₀ hr₁
+  have : 0 < r' := lt_min hr₀ hr₁
   have hballO : ball x₀ r' ⊆ O := (ball_subset_ball (min_le_left _ _)).trans hr₀O
   have hmv : ∀ x ∈ S ∩ ball x₀ r', ∀ y ∈ S ∩ ball x₀ r',
       ‖f y - f x - (A : E →L[ℝ] F) (y - x)‖ ≤ ε * ‖y - x‖ := by
@@ -125,7 +125,7 @@ theorem image_mem_nhdsWithin_halfSpace {ℓ : E →L[ℝ] ℝ} {μ : F →L[ℝ]
       _ = L * ‖x - y‖ := by rw [hL]; ring
   have hπx₀ : π x₀ = x₀ := by simp [π, hx₀]
   set r : ℝ := r' / L with hr
-  have hrpos : 0 < r := by positivity
+  have : 0 < r := by positivity
   have hπball : ∀ x ∈ ball x₀ r, π x ∈ ball x₀ r' := by
     intro x hx
     rw [mem_ball, dist_eq_norm, ← hπx₀]

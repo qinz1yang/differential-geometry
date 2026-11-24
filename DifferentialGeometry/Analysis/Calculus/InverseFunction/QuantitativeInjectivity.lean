@@ -21,7 +21,7 @@ theorem injOn_and_injective_fderiv_of_norm_fderiv_sub_le {V F : Type*}
     have hG : ∀ ξ ∈ K, HasFDerivWithinAt (fun z => f z - L z) (fderiv ℝ f ξ - L) K ξ :=
       fun ξ hξ => ((hd ξ hξ).hasFDerivAt.sub L.hasFDerivAt).hasFDerivWithinAt
     have hmv := hK.norm_image_sub_le_of_norm_hasFDerivWithin_le hG hclose hx hy
-    have hLxy : ‖L (y - x)‖ ≤ c / 2 * ‖y - x‖ := by
+    have : ‖L (y - x)‖ ≤ c / 2 * ‖y - x‖ := by
       have h2 : (f y - L y) - (f x - L x) = -(L (y - x)) := by
         rw [map_sub, ← hxy]
         abel
@@ -33,7 +33,7 @@ theorem injOn_and_injective_fderiv_of_norm_fderiv_sub_le {V F : Type*}
     exact (sub_eq_zero.mp h4).symm
   · intro x hx a b hab
     have hD : fderiv ℝ f x (a - b) = 0 := by rw [map_sub, hab, sub_self]
-    have h1 : ‖L (a - b)‖ ≤ c / 2 * ‖a - b‖ := by
+    have : ‖L (a - b)‖ ≤ c / 2 * ‖a - b‖ := by
       have h2 : L (a - b) = (L - fderiv ℝ f x) (a - b) := by
         rw [sub_apply, hD, sub_zero]
       rw [h2]

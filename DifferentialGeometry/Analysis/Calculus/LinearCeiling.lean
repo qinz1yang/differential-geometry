@@ -15,7 +15,7 @@ theorem two_mul_max_lt_of_linear_ceiling {K : Type*} [Field K] [LinearOrder K]
     2 * max A (C * R) < S := by
   have h1 : A ≤ (A + C) * rho := by nlinarith
   have h2 : C * R ≤ (A + C) * rho := by nlinarith
-  have hmax : max A (C * R) ≤ (A + C) * rho := max_le h1 h2
+  have : max A (C * R) ≤ (A + C) * rho := max_le h1 h2
   nlinarith
 
 end DifferentialGeometry

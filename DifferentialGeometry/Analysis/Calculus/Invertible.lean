@@ -63,7 +63,7 @@ theorem isInvertible_fderiv_of_eventually_close_to_smul_id
     constructor
     · simpa only [norm_smul, norm_pow, mul_assoc] using hlower ((z - a) ^ m • v)
     · simpa only [norm_smul, norm_pow, mul_assoc] using hupper ((z - a) ^ m • v)
-  have hkpos : 0 < (1 / 2 : ℝ) * ‖z - a‖ ^ m :=
+  have : 0 < (1 / 2 : ℝ) * ‖z - a‖ ^ m :=
     mul_pos (by norm_num) (pow_pos hz0 _)
   have hinj : Function.Injective (fderiv ℝ F z) := by
     intro v w hvw

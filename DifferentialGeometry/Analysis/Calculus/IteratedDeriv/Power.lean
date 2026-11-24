@@ -19,7 +19,7 @@ theorem iteratedDeriv_pow_smul_zero {n : ℕ} {f : 𝕜 → F}
   refine h.trans ?_
   rw [Finset.sum_eq_single m]
   · simp [← Nat.cast_smul_eq_nsmul 𝕜, smul_smul]
-  · intro i hi him
+  · intro _ _ him
     simp [ite_eq_right him]
   · intro hm
     have hnm : n < m := by simpa using hm

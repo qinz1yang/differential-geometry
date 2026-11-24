@@ -254,7 +254,7 @@ private theorem bijective_slice_of_sign {h h' : E × ℝ → ℝ} {ε : ℤ}
       rw [hper, mul_add, ← mul_assoc, hε2, one_mul]
     exact bijective_of_deriv_pos_of_add_int hpos' hper'
   have hmul : Function.Bijective (fun y : ℝ => (ε : ℝ) * y) := by
-    refine ⟨fun y y' h => ?_, fun y => ⟨ε * y, by simp only [← mul_assoc, hε2, one_mul]⟩⟩
+    refine ⟨fun y _ h => ?_, fun y => ⟨ε * y, by simp only [← mul_assoc, hε2, one_mul]⟩⟩
     have := congrArg (fun z => (ε : ℝ) * z) h
     simpa only [← mul_assoc, hε2, one_mul] using this
   have hcomp : (fun x => h (p, x)) = (fun y : ℝ => (ε : ℝ) * y) ∘

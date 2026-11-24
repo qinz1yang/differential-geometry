@@ -29,11 +29,11 @@ theorem norm_inv_smul_sub_le_of_linear_perturbation
   have h : R⁻¹ • u E - η = R⁻¹ • (u E - R • η) := by
     rw [smul_sub, smul_smul, inv_mul_cancel₀ hR.ne', one_smul]
   rw [h, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hR)]
-  have h1 : R⁻¹ * ‖u E - R • η‖ ≤ R⁻¹ * ‖E - F‖ :=
+  have : R⁻¹ * ‖u E - R • η‖ ≤ R⁻¹ * ‖E - F‖ :=
     mul_le_mul_of_nonneg_left huE (inv_pos.mpr hR).le
-  have h2 : R⁻¹ * ‖E - F‖ < R⁻¹ * (R / 800) :=
+  have : R⁻¹ * ‖E - F‖ < R⁻¹ * (R / 800) :=
     mul_lt_mul_of_pos_left hd (inv_pos.mpr hR)
-  have h3 : R⁻¹ * (R / 800) = 1 / 800 := by field_simp
+  have : R⁻¹ * (R / 800) = 1 / 800 := by field_simp
   linarith
 
 end DifferentialGeometry.Analysis

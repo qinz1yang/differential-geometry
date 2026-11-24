@@ -59,7 +59,7 @@ theorem norm_sub_le_of_uniform_fderiv (hφ : ∀ z, HasFDerivAt φ (φ' z : E �
     have := norm_sub_norm_le ((φ' z₀ : E →L[ℝ] F) (x - y)) (φ x - φ y)
     rw [norm_sub_rev ((φ' z₀ : E →L[ℝ] F) (x - y))] at this
     linarith
-  have h3 : K * ((2 * K)⁻¹ * ‖x - y‖) = ‖x - y‖ / 2 := by field_simp
+  have : K * ((2 * K)⁻¹ * ‖x - y‖) = ‖x - y‖ / 2 := by field_simp
   nlinarith
 
 theorem injOn_ball_of_uniform_fderiv (hφ : ∀ z, HasFDerivAt φ (φ' z : E →L[ℝ] F) z)
@@ -128,7 +128,7 @@ theorem isCoveringMap_of_uniform_fderiv [CompleteSpace E]
       (show x ∈ closedBall (φ w) ρ from by
         rw [mem_closedBall, dist_comm]; exact (mem_ball.mp hw).le)
     exact ⟨y, hy⟩
-  have hdisc : ∀ x : F, DiscreteTopology (φ ⁻¹' {x}) := by
+  have : ∀ x : F, DiscreteTopology (φ ⁻¹' {x}) := by
     intro x
     refine discreteTopology_iff_isOpen_singleton.mpr fun y => ?_
     refine isOpen_induced_iff.mpr ⟨ball y.1 δ, isOpen_ball, ?_⟩
@@ -145,8 +145,8 @@ theorem isCoveringMap_of_uniform_fderiv [CompleteSpace E]
   refine IsCoveringMap.mk' φ (fun x => ↥(φ ⁻¹' {x})) (fun x hx => ?_) hclosed
   let y₀ : E := hx.choose
   have hy₀ : φ y₀ = x := hx.choose_spec
-  have hne : Nonempty (φ ⁻¹' {x}) := ⟨⟨y₀, hy₀⟩⟩
-  have hne' : Nonempty (F → E) := ⟨fun _ => y₀⟩
+  have : Nonempty (φ ⁻¹' {x}) := ⟨⟨y₀, hy₀⟩⟩
+  have : Nonempty (F → E) := ⟨fun _ => y₀⟩
   let U : φ ⁻¹' {x} → Set E := fun y => ball y.1 (2 * r) ∩ φ ⁻¹' ball x ρ
   have hUopen : ∀ y, IsOpen (U y) := fun y => isOpen_ball.inter (isOpen_ball.preimage hcont)
   have hUsurj : ∀ y, SurjOn φ (U y) (ball x ρ) := by

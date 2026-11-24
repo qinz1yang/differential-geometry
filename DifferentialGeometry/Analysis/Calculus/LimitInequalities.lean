@@ -27,7 +27,7 @@ theorem one_le_mul_sq_of_tendsto_inv_sqrt_lt
     exact tendsto_const_nhds.div hsq hsqpos
   have hle : 1 / Real.sqrt Q ≤ R :=
     le_of_tendsto_of_tendsto hinv hr (hlower.mono fun _ h => h.le)
-  have hmul : 1 ≤ Real.sqrt Q * R := by
+  have : 1 ≤ Real.sqrt Q * R := by
     simpa only [mul_comm] using (div_le_iff₀ (Real.sqrt_pos.mpr hQ)).mp hle
   calc
     1 ≤ (Real.sqrt Q * R) ^ 2 := by

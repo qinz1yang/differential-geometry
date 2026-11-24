@@ -26,7 +26,7 @@ theorem range_fderiv_le_of_coincident_germ_limit
     exists_smooth_local_leftInverse hs hX hb hDb
   have hra : r (X a) = b := by rw [hvalue]; exact hrb
   have hXa : ContDiffAt ℝ ∞ X a := hX.contDiffAt (hs.mem_nhds ha)
-  have hXb : ContDiffAt ℝ ∞ X b := hX.contDiffAt (hs.mem_nhds hb)
+  have : ContDiffAt ℝ ∞ X b := hX.contDiffAt (hs.mem_nhds hb)
   have hraSmooth : ContDiffAt ℝ ∞ r (X a) := by
     rw [hvalue]
     exact hr.contDiffAt (hU.mem_nhds hUb)

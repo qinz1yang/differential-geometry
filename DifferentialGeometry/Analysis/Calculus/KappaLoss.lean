@@ -17,8 +17,8 @@ noncomputable def roundReserveBallConstant (κ A B : ℝ) : ℝ :=
 theorem roundReserveBallConstant_lt {κ A B : ℝ}
     (hκ : 0 < κ) (hA : 1 ≤ A) :
     roundReserveBallConstant κ A B < κ := by
-  have hApos : 0 < A := zero_lt_one.trans_le hA
-  have hpow : 1 ≤ A^3 := one_le_pow₀ hA
+  have : 0 < A := zero_lt_one.trans_le hA
+  have : 1 ≤ A^3 := one_le_pow₀ hA
   have hd : 1 < 6912*A^3 := by nlinarith
   have he : Real.exp (-(18*A*Real.sqrt B)) ≤ 1 :=
     Real.exp_le_one_iff.mpr (neg_nonpos.mpr (by positivity))

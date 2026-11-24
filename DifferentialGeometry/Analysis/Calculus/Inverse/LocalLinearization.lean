@@ -96,7 +96,7 @@ theorem exists_endProfile {q : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     have := F.left_inv hF0src
     rwa [hFapp, hq0] at this
   · intro y hy
-    have hya : |y| ≤ a := abs_le.mpr hy
+    have : |y| ≤ a := abs_le.mpr hy
     have hev : (fun y => φ y * g y) =ᶠ[𝓝 y] g := by
       have hb : Metric.ball (0 : ℝ) (3 * a / 2) ∈ 𝓝 y :=
         Metric.isOpen_ball.mem_nhds (by

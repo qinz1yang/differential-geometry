@@ -101,7 +101,7 @@ theorem exists_localInverse_of_hasFDerivWithinAt_equiv_of_ne_zero {f : E → F} 
   · have hxnotint : x ∉ interior (range I) := fun hc =>
       hnhds (mem_of_superset (inter_mem (hU.mem_nhds hx.1) (isOpen_interior.mem_nhds hc))
         (fun y hy => ⟨hy.1, interior_subset hy.2⟩))
-    have hxfront : x ∈ frontier (range I) := by
+    have : x ∈ frontier (range I) := by
       rw [I.isClosed_range.frontier_eq]
       exact ⟨hx.2, hxnotint⟩
     have hUD : UniqueDiffWithinAt ℝ (U ∩ range I) x :=
