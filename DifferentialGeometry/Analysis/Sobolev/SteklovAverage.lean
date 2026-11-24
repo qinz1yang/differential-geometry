@@ -26,17 +26,6 @@ private lemma abs_le_abs_of_mem_uIoc {r h : ℝ} (hr : r ∈ uIoc (0 : ℝ) h) :
   · rw [abs_of_nonpos hr0, abs_of_neg (hhr.trans_le hr0)]
     linarith
 
-private lemma measurePreserving_shear (v : E) (a b : ℝ) :
-    MeasurePreserving (fun p : ℝ × E => (p.1, p.2 + p.1 • v))
-      ((volume.restrict (uIoc a b)).prod volume)
-      ((volume.restrict (uIoc a b)).prod volume) := by
-  have h := (MeasurePreserving.id (volume.restrict (uIoc a b))).skew_product
-    (g := fun r (x : E) => x + r • v)
-    (μc := (volume : Measure E)) (μd := (volume : Measure E))
-    (measurable_snd.add (measurable_fst.smul_const v))
-    (Eventually.of_forall fun r => (measurePreserving_add_right volume (r • v)).map_eq)
-  simpa only [id_eq] using h
-
 private lemma integrable_translate_mul_of_locallyIntegrable
     {u ψ : E → ℝ} (hu : LocallyIntegrable u volume)
     (hψ : Continuous ψ) (hψc : HasCompactSupport ψ) (v : E) (r : ℝ) :
@@ -65,7 +54,13 @@ private lemma integrable_translate_mul_prod_of_locallyIntegrable
   let μ : Measure ℝ := volume.restrict (uIoc 0 h)
   let _ : IsFiniteMeasure μ := ⟨by simp [μ, Real.volume_uIoc]⟩
   have hmp : MeasurePreserving (fun p : ℝ × E => (p.1, p.2 + p.1 • v))
-      (μ.prod volume) (μ.prod volume) := measurePreserving_shear v 0 h
+      (μ.prod volume) (μ.prod volume) := by
+    have h' := (MeasurePreserving.id (volume.restrict (uIoc 0 h))).skew_product
+      (g := fun r (x : E) => x + r • v)
+      (μc := (volume : Measure E)) (μd := (volume : Measure E))
+      (measurable_snd.add (measurable_fst.smul_const v))
+      (Eventually.of_forall fun r => (measurePreserving_add_right volume (r • v)).map_eq)
+    simpa only [id_eq] using h'
   have hmeas : AEStronglyMeasurable
       (fun p : ℝ × E => u (p.2 + p.1 • v) * ψ p.2) (μ.prod volume) := by
     have hu2 : AEStronglyMeasurable (fun p : ℝ × E => u p.2) (μ.prod volume) :=
@@ -225,7 +220,13 @@ theorem hasWeakPartialDeriv_steklovAverage
         ((volume.restrict (uIoc 0 h)).prod volume) := by
       let μ : Measure ℝ := volume.restrict (uIoc 0 h)
       have hmp : MeasurePreserving (fun p : ℝ × E => (p.1, p.2 + p.1 • v))
-          (μ.prod volume) (μ.prod volume) := measurePreserving_shear v 0 h
+          (μ.prod volume) (μ.prod volume) := by
+        have h' := (MeasurePreserving.id (volume.restrict (uIoc 0 h))).skew_product
+          (g := fun r (x : E) => x + r • v)
+          (μc := (volume : Measure E)) (μd := (volume : Measure E))
+          (measurable_snd.add (measurable_fst.smul_const v))
+          (Eventually.of_forall fun r => (measurePreserving_add_right volume (r • v)).map_eq)
+        simpa only [id_eq] using h'
       have hmeas : AEStronglyMeasurable
           (fun p : ℝ × E => u p.2 * Dφ (p.2 - p.1 • v)) (μ.prod volume) := by
         have hu2 : AEStronglyMeasurable (fun p : ℝ × E => u p.2) (μ.prod volume) :=
