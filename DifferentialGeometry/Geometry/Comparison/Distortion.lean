@@ -36,7 +36,7 @@ theorem not_exists_small_distortion_of_equilateral {X : Type*} [PseudoMetricSpac
     ¬ ∃ (q : X → ℝ) (δ : ℝ), δ < 1 / 6 ∧ |dist (q y₁) (q y₂) - dist y₁ y₂| ≤ δ ∧
       |dist (q y₁) (q y₃) - dist y₁ y₃| ≤ δ ∧ |dist (q y₂) (q y₃) - dist y₂ y₃| ≤ δ := by
   rintro ⟨q, δ, hδ, d₁₂, d₁₃, d₂₃⟩
-  have hside : (1 / 2 : ℝ) ≤ 3 * δ := by
+  have : (1 / 2 : ℝ) ≤ 3 * δ := by
     apply DifferentialGeometry.Geometry.half_le_three_mul_of_equilateral
       (s := 1 / 2) h₁₂ h₁₃ h₂₃
     · simpa only [h₁₂] using d₁₂
@@ -60,7 +60,7 @@ theorem dist_le_three_mul_of_level {z₀ x y : Z} {q : Z → ℝ} {δ ρ : ℝ} 
   rw [hq0, Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg (hqnn x hxB)] at hqx
   rw [hq0, Real.dist_eq, zero_sub, abs_neg, abs_of_nonneg (hqnn y hyB)] at hqy
   rw [Real.dist_eq] at hqxy
-  have habs : |q x - q y| ≤ 2 * δ := by rw [abs_le]; constructor <;> linarith
+  have : |q x - q y| ≤ 2 * δ := by rw [abs_le]; constructor <;> linarith
   linarith [hqxy.1]
 
 end DifferentialGeometry.Geometry

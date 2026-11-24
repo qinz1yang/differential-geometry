@@ -45,8 +45,8 @@ theorem exists_antipodal_segment_through_of_cone_comparison
   have hB : 0 < dist c b := dist_pos.mpr hcb
   have hApi : dist a c < Real.pi := by linarith
   have hBpi : dist c b < Real.pi := by linarith
-  obtain ⟨g, _, hg0, hg1, hgd⟩ := hstrict a c hApi
-  obtain ⟨h, _, hh0, hh1, hhd⟩ := hstrict c b hBpi
+  obtain ⟨_, _, hg0, hg1, hgd⟩ := hstrict a c hApi
+  obtain ⟨_, _, hh0, hh1, hhd⟩ := hstrict c b hBpi
   obtain ⟨α, hα, hα0, hα1⟩ := exists_isometric_segment_of_dist_eq_mul hg0 hg1 hgd
   obtain ⟨β, hβ, hβ0, hβ1⟩ := exists_isometric_segment_of_dist_eq_mul hh0 hh1 hhd
   obtain ⟨σ, hσ, hl, hr⟩ := exists_isometric_segment_concat hA.le hB.le hα hβ
