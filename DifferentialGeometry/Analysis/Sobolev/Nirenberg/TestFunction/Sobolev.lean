@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Density
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Multiplication.MultiplyQuantK
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.CrossTermBoundsNonSmooth.CrossBoundsNonSmooth
+public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Operator
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.WeakRegularity
 
 @[expose] public section
@@ -83,13 +84,6 @@ private theorem memLp_cutoff_partial
     (hηc.mul_left).mul_right
   exact hcCont.memLp_of_hasCompactSupport hcCs
 
-private theorem memLp_nirenbergTestFunction
-    {u η : E → ℝ} (hu : MemLp u 2 volume)
-    (hη : Continuous η) (hηc : HasCompactSupport η)
-    (k : Fin d) (h : ℝ) :
-    MemLp (nirenbergTestFunction k h η u) 2 volume := by
-  exact memLp_diffQuot_two k (-h) ((memLp_sq_cutoff hη hηc).fun_mul (memLp_diffQuot_two k h hu))
-
 private theorem memLp_nirenbergTestFunction_partial
     {u g η : E → ℝ} (hu : MemLp u 2 volume) (hg : MemLp g 2 volume)
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
@@ -109,7 +103,7 @@ theorem memWkp_nirenbergTestFunction
   have huLp : MemLp u 2 volume := by simpa only [Measure.restrict_univ] using hu.memLp
   apply MemWkp.one_iff_memW1p.mpr
   refine ⟨?_, fun j => ?_⟩
-  · simpa only [Measure.restrict_univ] using memLp_nirenbergTestFunction huLp hη.continuous hηc k h
+  · simpa only [Measure.restrict_univ] using DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.memLp_nirenbergTestFunction hη.continuous hηc huLp k h
   let g := chosenWeakPartialOrZero 2 j u univ
   have hgLp : MemLp g 2 volume := by
     simpa only [Measure.restrict_univ] using chosenWeakPartialOrZero_memLp_of_mem hu.memW1p j
