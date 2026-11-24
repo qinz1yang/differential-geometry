@@ -20,17 +20,16 @@ open DifferentialGeometry.Integral.Measure
 variable {G V : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-theorem intervalIntegral_zero_one_eq_integral_unitInterval (g : ℝ → V) :
-    (∫ t in (0 : ℝ)..1, g t) = ∫ t : unitInterval, g t := by
-  rw [intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc,
-    unitInterval.volume_def]
-  exact (integral_subtype_comap measurableSet_Icc g).symm
-
 theorem intervalIntegral_eq_smul_integral_unitInterval (g : ℝ → V) (c u : ℝ) :
     (∫ s in c..u, g s) = (u - c) • ∫ t : unitInterval, g ((u - c) * t + c) := by
   have hsub := intervalIntegral.smul_integral_comp_mul_add (a := 0) (b := 1) g (u - c) c
   simp only [mul_zero, zero_add, mul_one, sub_add_cancel] at hsub
-  rw [← hsub, intervalIntegral_zero_one_eq_integral_unitInterval]
+  have h01 : (∫ t in (0 : ℝ)..1, g ((u - c) * t + c)) =
+      ∫ t : unitInterval, g ((u - c) * t + c) := by
+    rw [intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc,
+      unitInterval.volume_def]
+    exact (integral_subtype_comap measurableSet_Icc (fun t => g ((u - c) * t + c))).symm
+  rw [← hsub, h01]
 
 theorem mul_add_mem_uIcc {c u t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : (u - c) * t + c ∈ uIcc c u := by
   rcases le_total c u with h | h
@@ -54,7 +53,10 @@ theorem contDiffOn_intervalIntegral_unit {n : ℕ∞} {Ω : Set (G × ℝ)} (hΩ
   have hint := contDiffOn_integral_subtype_of_isCompact n isCompact_Icc
     (volume : Measure unitInterval) hU hΩ hUΩ hw
   have hcongr : ContDiffOn ℝ n (fun y : G => ∫ t in (0 : ℝ)..1, w (y, t)) U :=
-    hint.congr fun y _ => intervalIntegral_zero_one_eq_integral_unitInterval (fun t => w (y, t))
+    hint.congr fun y _ => by
+      rw [intervalIntegral.integral_of_le zero_le_one, ← integral_Icc_eq_integral_Ioc,
+        unitInterval.volume_def]
+      exact (integral_subtype_comap measurableSet_Icc (fun t => w (y, t))).symm
   exact (hcongr.contDiffAt (hU.mem_nhds (hyU (mem_singleton y₀)))).contDiffWithinAt
 
 theorem contDiffOn_intervalIntegral_of_segment_subset {n : ℕ∞} {Ω : Set (G × ℝ)}
