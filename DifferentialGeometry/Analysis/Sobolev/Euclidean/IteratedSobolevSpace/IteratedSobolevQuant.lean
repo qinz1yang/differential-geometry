@@ -31,15 +31,6 @@ theorem wkpNorm_succ_le
   le_of_eq (wkpNorm_succ_eq_eLpNorm_add_sum_partial (d := d) k p Ω u)
 
 omit [NeZero d] in
-theorem wkpNorm_le_wkpNorm_succ_sum
-    (k : ℕ) (p : ℝ≥0∞) (Ω : Set E) (u : E → ℝ) :
-    eLpNorm u p (volume.restrict Ω) +
-      ∑ i : Fin d,
-        iteratedWeakSobolevNorm (d := d) k p (chosenWeakPartialOrZero (d := d) p i u Ω) Ω ≤
-      iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω :=
-  le_of_eq (wkpNorm_succ_eq_eLpNorm_add_sum_partial (d := d) k p Ω u).symm
-
-omit [NeZero d] in
 theorem wkpNorm_succ_le_wkpNorm_add_sum_partial
     (k : ℕ) (p : ℝ≥0∞) (Ω : Set E) (u : E → ℝ) :
     iteratedWeakSobolevNorm (d := d) (k + 1) p u Ω ≤
