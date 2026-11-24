@@ -22,20 +22,18 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 attribute [local instance] Handle.closedCellChartedSpaceSucc Handle.closedCellIsManifold
 
-private def sphereCutMarkingNormalReflection :
-    (ClosureSphere.{u} × ℝ) ≃ₘ⟮sphereSignedCollarModel, sphereSignedCollarModel⟯
-      (ClosureSphere.{u} × ℝ) :=
-  (Diffeomorph.refl (𝓡 2) ClosureSphere.{u} ∞).prodCongr
-    (ContinuousLinearEquiv.neg ℝ).toDiffeomorph
-
 set_option backward.isDefEq.respectTransparency false in
 private theorem sphereCutMarkingNormalReflection_negative
     (O : ManifoldOrientation sphereSignedCollarModel (ClosureSphere.{u} × ℝ) 3) :
-    sphereCutMarkingNormalReflection.preservesOrientation O O.opposite := by
+    ((Diffeomorph.refl (𝓡 2) ClosureSphere.{u} ∞).prodCongr
+      (ContinuousLinearEquiv.neg ℝ).toDiffeomorph).preservesOrientation O O.opposite := by
   let z : ClosureSphere.{u} := Classical.choice inferInstance
   let p : ClosureSphere.{u} × ℝ := (z, 0)
-  apply Diffeomorph.preservesOrientation_of_eq_at sphereCutMarkingNormalReflection O O.opposite p
-  let L := (sphereCutMarkingNormalReflection.mfderivToContinuousLinearEquiv
+  apply Diffeomorph.preservesOrientation_of_eq_at
+    ((Diffeomorph.refl (𝓡 2) ClosureSphere.{u} ∞).prodCongr
+      (ContinuousLinearEquiv.neg ℝ).toDiffeomorph) O O.opposite p
+  let L := (((Diffeomorph.refl (𝓡 2) ClosureSphere.{u} ∞).prodCongr
+    (ContinuousLinearEquiv.neg ℝ).toDiffeomorph).mfderivToContinuousLinearEquiv
     (by simp) p).toLinearEquiv
   have he : L.toLinearMap =
       (LinearMap.id : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] _).prodMap
@@ -54,7 +52,8 @@ private theorem sphereCutMarkingNormalReflection_negative
       show (-LinearMap.id : ℝ →ₗ[ℝ] ℝ) = (-1 : ℝ) • LinearMap.id by ext; simp,
       LinearMap.det_smul]
     simp
-  have hfix : sphereCutMarkingNormalReflection p = p := by
+  have hfix : ((Diffeomorph.refl (𝓡 2) ClosureSphere.{u} ∞).prodCongr
+      (ContinuousLinearEquiv.neg ℝ).toDiffeomorph) p = p := by
     change (z, -(0 : ℝ)) = (z, 0)
     simp
   rw [hfix]
@@ -78,7 +77,9 @@ private def sphereCutMarkingAction (i : Fin 2) :
     (ClosureSphere.{u} × ℝ) ≃ₘ⟮sphereSignedCollarModel, sphereSignedCollarModel⟯
       (ClosureSphere.{u} × ℝ) :=
   if i = 0 then Diffeomorph.refl sphereSignedCollarModel (ClosureSphere.{u} × ℝ) ∞
-  else sphereCutMarkingNormalReflection
+  else
+    (Diffeomorph.refl (𝓡 2) ClosureSphere.{u} ∞).prodCongr
+      (ContinuousLinearEquiv.neg ℝ).toDiffeomorph
 
 private theorem sphereCutMarkingCore_fold (i : Fin 2) (p : ClosureSphere.{u} × ℝ)
     (hp : p ∈ univ ×ˢ Ioo (0 : ℝ) 1) :
@@ -247,10 +248,15 @@ private theorem sphereCutCapMarking_signed_opposite :
       ((sphereCutMarkingAction 1).mfderivToContinuousLinearEquiv (by simp) p).toLinearEquiv
       (S.opposite.orientation p) = S.orientation (sphereCutMarkingAction 1 p) := by
     change Orientation.map (Fin 3)
-      (sphereCutMarkingNormalReflection.mfderivToContinuousLinearEquiv (by simp) p).toLinearEquiv
-      (-S.orientation p) = S.orientation (sphereCutMarkingNormalReflection p)
+      (((Diffeomorph.refl (𝓡 2) ClosureSphere.{u} ∞).prodCongr
+        (ContinuousLinearEquiv.neg ℝ).toDiffeomorph).mfderivToContinuousLinearEquiv
+        (by simp) p).toLinearEquiv
+      (-S.orientation p) = S.orientation
+        (((Diffeomorph.refl (𝓡 2) ClosureSphere.{u} ∞).prodCongr
+          (ContinuousLinearEquiv.neg ℝ).toDiffeomorph) p)
     rw [Orientation.map_neg, hreflect]
-    exact neg_neg (S.orientation (sphereCutMarkingNormalReflection p))
+    exact neg_neg (S.orientation (((Diffeomorph.refl (𝓡 2) ClosureSphere.{u} ∞).prodCongr
+      (ContinuousLinearEquiv.neg ℝ).toDiffeomorph) p))
   exact (Orientation.map (Fin 3)
     ((sphereCutMarkingAction 1).mfderivToContinuousLinearEquiv (by simp) p).toLinearEquiv).injective
       (hsign.trans hneg.symm)
