@@ -2309,7 +2309,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivat
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.ImageIntegralBound
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.LipschitzImageIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.UniformConvergence
-public import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.OuterUniqueness
 public import DifferentialGeometry.Analysis.Integration.Measure.Lebesgue.RatioMonotonicity
 public import DifferentialGeometry.Analysis.Integration.Measure.LevelSetContinuity
 public import DifferentialGeometry.Analysis.Integration.Measure.LiminfIntegral
