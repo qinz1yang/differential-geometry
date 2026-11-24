@@ -18,13 +18,6 @@ open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow
 
-private theorem upperRightDiniLE_of_hasDerivAt {f : ℝ → ℝ} {x d : ℝ} (h : HasDerivAt f d x) :
-    UpperRightDiniLE f x d := by
-  intro ε hε
-  have ht : Tendsto (slope f x) (𝓝[≠] x) (𝓝 d) := hasDerivAt_iff_tendsto_slope.mp h
-  have ht' : Tendsto (slope f x) (𝓝[>] x) (𝓝 d) :=
-    ht.mono_left (nhdsWithin_mono _ fun y hy => ne_of_gt hy)
-  exact ht'.eventually (Iic_mem_nhds (by linarith : d < d + ε))
 
 private theorem upperRightDiniLE_comp_add {g : ℝ → ℝ} {x c d : ℝ}
     (h : UpperRightDiniLE g (x + c) d) : UpperRightDiniLE (fun y => g (y + c)) x d := by
@@ -139,7 +132,12 @@ theorem dist_le_add_sqrt_of_ricci_le_inv_time [PreconnectedSpace M]
     have hin : HasDerivAt (fun s'' : ℝ => T - s'' - a) (-1) s := by
       simpa using ((hasDerivAt_id s).const_sub T).sub_const a
     have hsq := (hin.sqrt hva.ne').const_mul (16 * c)
-    have hcorr := upperRightDiniLE_of_hasDerivAt hsq
+    have hcorr : UpperRightDiniLE (fun s'' : ℝ => 16 * c * Real.sqrt (T - s'' - a)) s
+        (16 * c * (-1 / (2 * Real.sqrt (T - s - a)))) := by
+      intro ε hε
+      have ht := hasDerivAt_iff_tendsto_slope.mp hsq
+      have ht' := ht.mono_left (nhdsWithin_mono _ fun y hy => ne_of_gt hy)
+      exact ht'.eventually (Iic_mem_nhds (by linarith))
     have hsum := upperRightDiniLE_add hshift hcorr
     have hzero : 8 * c / Real.sqrt t' + 0 + 0 + 16 * c * (-1 / (2 * Real.sqrt (T - s - a))) = 0 := by
       rw [← ht']
