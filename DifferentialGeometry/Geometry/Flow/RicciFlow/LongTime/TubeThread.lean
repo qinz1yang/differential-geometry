@@ -36,17 +36,4 @@ def towerTrace (s : RegularSlice F.observation)
       ((Fin.castLE_le_castLE_iff _).mpr (Fin.le_last _)) x :=
   (F.tower.history (sliceIndex F s)).backwardPointTraceOfPrefix (sliceStage F s) B
 
-theorem towerTrace_point_prefixTrace (s : RegularSlice F.observation)
-    {first : Fin ((sliceTowerHistory s).eventCount + 1)}
-    {x : ((sliceTowerHistory s).stage (towerIdx s (Fin.last (sliceHistory F s).eventCount))).Carrier}
-    {hle : first ≤ towerIdx s (Fin.last (sliceHistory F s).eventCount)}
-    (Y : BackwardPointTrace (sliceTowerHistory s) first
-      (towerIdx s (Fin.last (sliceHistory F s).eventCount)) hle x)
-    (j : Fin (sliceHistory F s).eventCount)
-    (hfj : first ≤ towerIdx s j.succ)
-    (m : Fin ((sliceTowerHistory s).eventCount + 1))
-    (h1 : towerIdx s j.succ ≤ m) (h2 : m ≤ towerIdx s (Fin.last (sliceHistory F s).eventCount)) :
-    (towerTrace s (prefixTrace (F.tower.history (sliceIndex F s)) (sliceStage F s)
-      Y j hfj)).point m h1 h2 = Y.point m (hfj.trans h1) h2 := rfl
-
 end DifferentialGeometry.RicciFlow.LongTime
