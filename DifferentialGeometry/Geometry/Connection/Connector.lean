@@ -36,20 +36,6 @@ def connector (cov : CovariantDerivative I F V) (z : TotalSpace F V) :
         (cov.connectionForm e z.proj)).comp
         (mfderiv (I.prod 𝓘(ℝ, F)) I TotalSpace.proj z))
 
-omit [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
-  [FiniteDimensional ℝ F] in
-private theorem mdifferentiableAt_fiber_coord
-    (e : Trivialization F (π F V)) [MemTrivializationAtlas e]
-    {z : TotalSpace F V} (hz : z.proj ∈ e.baseSet) :
-    MDifferentiableAt (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F)
-      (fun y : TotalSpace F V => e.continuousLinearMapAt ℝ y.proj y.snd) z := by
-  have h := ((e.mdifferentiableAt_totalSpace_iff I id
-    (e.mem_source.mpr hz)).mp mdifferentiableAt_id).2
-  apply h.congr_of_eventuallyEq
-  filter_upwards [(FiberBundle.continuous_proj F V).continuousAt.preimage_mem_nhds
-    (e.open_baseSet.mem_nhds hz)] with y hy
-  exact e.continuousLinearMapAt_apply_of_mem ℝ hy y.snd
-
 theorem connector_mfderiv_section (cov : CovariantDerivative I F V)
     {σ : ∀ x, V x} {x : M}
     (hσ : MDifferentiableAt I (I.prod 𝓘(ℝ, F)) (T% σ) x) (X : TangentSpace I x) :
@@ -57,7 +43,14 @@ theorem connector_mfderiv_section (cov : CovariantDerivative I F V)
       (mfderiv I (I.prod 𝓘(ℝ, F)) (T% σ) x X) = cov σ x X := by
   let e := trivializationAt F V x
   have he : x ∈ e.baseSet := FiberBundle.mem_baseSet_trivializationAt F V x
-  have hcoord := mdifferentiableAt_fiber_coord (I := I) e (z := ⟨x, σ x⟩) he
+  have hcoord : MDifferentiableAt (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F)
+      (fun y : TotalSpace F V => e.continuousLinearMapAt ℝ y.proj y.snd) ⟨x, σ x⟩ := by
+    have h := ((e.mdifferentiableAt_totalSpace_iff I id
+      (e.mem_source.mpr (show (⟨x, σ x⟩ : TotalSpace F V).proj ∈ e.baseSet from he))).mp mdifferentiableAt_id).2
+    apply h.congr_of_eventuallyEq
+    filter_upwards [(FiberBundle.continuous_proj F V).continuousAt.preimage_mem_nhds
+      (e.open_baseSet.mem_nhds he)] with y hy
+    exact e.continuousLinearMapAt_apply_of_mem ℝ hy y.snd
   have hderiv := _root_.mvfderiv_comp_apply x hcoord hσ X
   have hproj : mfderiv (I.prod 𝓘(ℝ, F)) I TotalSpace.proj (⟨x, σ x⟩ : TotalSpace F V)
       (mfderiv I (I.prod 𝓘(ℝ, F)) (T% σ) x X) = X := by
@@ -102,8 +95,14 @@ private theorem connector_coordChange (cov : CovariantDerivative I F V)
     (contMDiffAt_coordChangeL (IB := I) (n := 1) he' he).mdifferentiableAt (by simp)
   have hRπ : MDifferentiableAt (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F →L[ℝ] F)
       (fun y : TotalSpace F V => R y.proj) z := hR.comp z hπ
-  have hw' : MDifferentiableAt (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F) w' z :=
-    mdifferentiableAt_fiber_coord e' he'
+  have hw' : MDifferentiableAt (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F)
+      (fun y : TotalSpace F V => e'.continuousLinearMapAt ℝ y.proj y.snd) z := by
+    have h := ((e'.mdifferentiableAt_totalSpace_iff I id
+      (e'.mem_source.mpr he')).mp mdifferentiableAt_id).2
+    apply h.congr_of_eventuallyEq
+    filter_upwards [(FiberBundle.continuous_proj F V).continuousAt.preimage_mem_nhds
+      (e'.open_baseSet.mem_nhds he')] with y hy
+    exact e'.continuousLinearMapAt_apply_of_mem ℝ hy y.snd
   have hcoord (y : TotalSpace F V) (hy : y.proj ∈ e.baseSet)
       (hy' : y.proj ∈ e'.baseSet) : w y = R y.proj (w' y) := by
     dsimp only [w, w', R]
@@ -186,7 +185,14 @@ theorem connector_mfderivWithin_curve (cov : CovariantDerivative I F V)
   by_cases hJ : UniqueDiffWithinAt ℝ J t
   · let e := trivializationAt F V (γ t)
     have he : γ t ∈ e.baseSet := mem_baseSet_trivializationAt F V (γ t)
-    have hcoord := mdifferentiableAt_fiber_coord (I := I) e (z := ⟨γ t, Z t⟩) he
+    have hcoord : MDifferentiableAt (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F)
+        (fun y : TotalSpace F V => e.continuousLinearMapAt ℝ y.proj y.snd) ⟨γ t, Z t⟩ := by
+      have h := ((e.mdifferentiableAt_totalSpace_iff I id
+        (e.mem_source.mpr (show (⟨γ t, Z t⟩ : TotalSpace F V).proj ∈ e.baseSet from he))).mp mdifferentiableAt_id).2
+      apply h.congr_of_eventuallyEq
+      filter_upwards [(FiberBundle.continuous_proj F V).continuousAt.preimage_mem_nhds
+        (e.open_baseSet.mem_nhds he)] with y hy
+      exact e.continuousLinearMapAt_apply_of_mem ℝ hy y.snd
     have hD := hcoord.mvfderiv_comp_mfderivWithin_apply
       (f := fun s => (⟨γ s, Z s⟩ : TotalSpace F V)) hZ hJ.uniqueMDiffWithinAt
         ((NormedSpace.fromTangentSpace t).symm 1)
@@ -233,7 +239,14 @@ theorem connector_mfderivWithin_eq (cov : CovariantDerivative I F V)
         (mvfderivWithin IP (fun q => e.continuousLinearMapAt ℝ (b q) (Z q)) s p U +
           cov.connectionForm e (b p) (mfderivWithin IP I b s p U)
             (e.continuousLinearMapAt ℝ (b p) (Z p))) := by
-  have hcoord := mdifferentiableAt_fiber_coord (I := I) e (z := ⟨b p, Z p⟩) he
+  have hcoord : MDifferentiableAt (I.prod 𝓘(ℝ, F)) 𝓘(ℝ, F)
+      (fun y : TotalSpace F V => e.continuousLinearMapAt ℝ y.proj y.snd) ⟨b p, Z p⟩ := by
+    have h := ((e.mdifferentiableAt_totalSpace_iff I id
+      (e.mem_source.mpr (show (⟨b p, Z p⟩ : TotalSpace F V).proj ∈ e.baseSet from he))).mp mdifferentiableAt_id).2
+    apply h.congr_of_eventuallyEq
+    filter_upwards [(FiberBundle.continuous_proj F V).continuousAt.preimage_mem_nhds
+      (e.open_baseSet.mem_nhds he)] with y hy
+    exact e.continuousLinearMapAt_apply_of_mem ℝ hy y.snd
   have hD := hcoord.mvfderiv_comp_mfderivWithin_apply
     (f := fun q => (⟨b q, Z q⟩ : TotalSpace F V)) hZ hs U
   have hπ := congrArg (fun L => L U)
