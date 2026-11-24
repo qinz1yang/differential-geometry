@@ -2169,7 +2169,6 @@ public import DifferentialGeometry.Analysis.Integration.L2.Tensor.FiniteProductH
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InnerSectionSmoothness
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.InverseMetricSlotCoefficient
 public import DifferentialGeometry.Analysis.Integration.L2.Tensor.SlotPermutation
-public import DifferentialGeometry.Analysis.Integration.L2.WeightedConvergence
 public import DifferentialGeometry.Analysis.Integration.L2Convergence
 public import DifferentialGeometry.Analysis.Integration.LipschitzIntegralBound
 public import DifferentialGeometry.Analysis.Integration.LocallyIntegrable.QuadraticForm
