@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.InnerSections
-public import DifferentialGeometry.Geometry.Fibration.InnerSectionsApplications
+public import DifferentialGeometry.Analysis.Calculus.Inequalities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.EdgeSection
 
 @[expose] public section
@@ -109,7 +109,7 @@ theorem exists_local_chart_sections
   obtain ⟨a₀, b₁, ha₀, hb₁, h⟩ := h σc ε μ τ hσc hσcσ₀ hσc1 hε hε1 hμ hμ1 hτ hττ₀ hθ hε8 hμ8 s b'
     s' hs hssmall hsb' hss' hb'd hs'd hb'e hs'e
   refine ⟨a₀, b₁, ha₀, hb₁, fun σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8 => ?_⟩
-  obtain ⟨hb102, hbslim, hbedge⟩ := budgets hΔ1 hΛ hΛΔ
+  obtain ⟨hb102, hbslim, hbedge⟩ := quarter_bounds_of_two_million_mul_le hΔ1 hΛ hΛΔ
   obtain ⟨w₀, hw₀, h⟩ := h σ hσ hσa hση hσa₀ Λ hΛ hΛΔ hΛ44 hlam hbudget hend hΛ8
   refine ⟨w₀, hw₀, fun w hw hww hwc => ?_⟩
   obtain ⟨bd₀, hbd₀, h⟩ := h w hw hww hwc

@@ -87,6 +87,11 @@ theorem mul_four_le_mul_four {a b c d A B C D : ℝ}
     (mul_le_mul (mul_le_mul ha hb hb0 hA0) hc hc0 (mul_nonneg hA0 hB0))
     hd hd0 (mul_nonneg (mul_nonneg hA0 hB0) hC0)
 
+theorem quarter_bounds_of_two_million_mul_le {Δ Λ : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 < Λ) (h : Δ * Λ * 2000000 ≤ 1 / 100) :
+    Λ * 102 ≤ 1 / 4 ∧ Λ * (10 ^ 6 * Δ) ≤ 1 / 4 ∧ Λ * (10 * Δ) ≤ 1 / 4 := by
+  have h1 : Λ ≤ Δ * Λ := by nlinarith
+  refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
+
 end DifferentialGeometry.Analysis.Calculus
 
 end
