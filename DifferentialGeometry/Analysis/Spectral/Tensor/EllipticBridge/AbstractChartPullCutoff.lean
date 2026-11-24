@@ -383,15 +383,6 @@ private lemma cutoffComponentEuclid_contDiffOn
   rw [cutoffComponentEuclid_apply_of_mem (I := I) (M := M) g r s S α Idx Jdx hy]
   rfl
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffComponentEuclid_continuousOn
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    ContinuousOn (cutoffComponentEuclid (I := I) (M := M) g r s S α Idx Jdx)
-      (chartTargetEuclid (I := I) (M := M) α) :=
-  (cutoffComponentEuclid_contDiffOn (I := I) (M := M) g r s S α Idx Jdx).continuousOn
 
 private noncomputable def chartTensorInnerPointwiseRsModelCLM
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M) :

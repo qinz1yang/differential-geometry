@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.De
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators Matrix

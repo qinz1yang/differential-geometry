@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.WeakDerivative
 
 @[expose] public section

@@ -14,7 +14,7 @@ open DifferentialGeometry.TensorMetric (riemannianFiberNormSq
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Geometry.Curvature
 
-noncomputable section
+section
 set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold Set Filter MeasureTheory

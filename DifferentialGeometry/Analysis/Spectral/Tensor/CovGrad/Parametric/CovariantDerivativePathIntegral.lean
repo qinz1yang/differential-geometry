@@ -144,24 +144,6 @@ private theorem chartRepr_pathIntegralCoeffField_eq
     ContinuousLinearMap.comp_apply]
   congr 1
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-private theorem chartRepr_comp_symm_jointContDiffOn
-    (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
-    (F : ℝ → SmoothCcTensor g₀ r s)
-    (S : Set ℝ) (α : M)
-    (hF : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
-      (fun p : M × ℝ => TotalSpace.mk' (TensorRSModel r s ℝ E)
-        (E := fun z : M => TensorRSSpace r s I z) p.1
-        ((F p.2).toSection p.1))
-      ((Set.univ : Set M) ×ˢ S)) :
-    ContDiffOn ℝ ∞
-      (fun q : ℝ × E => DifferentialGeometry.Geometry.Connection.tensorRSChartESectionRepr
-        (I := I) r s α (fun z : M => (F q.1).toSection z) ((extChartAt I α).symm q.2))
-      (S ×ˢ (extChartAt I α).target) := by
-  intro q hq
-  obtain ⟨hqS, hqtgt⟩ := hq
-  exact chartRepr_euclid_jointContDiffWithinAt (I := I) g₀ r s F S α hF hqS hqtgt
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
