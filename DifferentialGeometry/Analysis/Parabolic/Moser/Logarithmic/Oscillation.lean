@@ -34,12 +34,6 @@ theorem cutoff_mass_nonneg {g : SmoothRiemannianMetric I M}
     0 ≤ cutoffMass (I := I) (M := M) cutoff := by
   exact integral_nonneg fun x => sq_nonneg (cutoff.toFun x)
 
-omit [I.Boundaryless] [CompactSpace M] in
-theorem localized_l2_oscillation_nonneg {g : SmoothRiemannianMetric I M}
-    (cutoff u : SmoothScalar g) :
-    0 ≤ localizedL2Oscillation (I := I) (M := M) cutoff u := by
-  exact integral_nonneg fun x => mul_nonneg (sq_nonneg _) (sq_nonneg _)
-
 private theorem weighted_deviation_identity (Q L m center : ℝ) (hm : m ≠ 0) :
     (Q - 2 * center * L) + center ^ 2 * m =
       (Q - L ^ 2 / m) + m * (center - L / m) ^ 2 := by
