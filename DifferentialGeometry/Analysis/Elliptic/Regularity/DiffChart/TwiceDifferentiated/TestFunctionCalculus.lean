@@ -55,17 +55,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma fderiv_zero_outside_tsupport
-    (ψ : EuclN → ℝ) (x : EuclN) (hx : x ∉ tsupport ψ) :
-    fderiv ℝ ψ x = 0 := by
-  have h_compl_open : IsOpen ((tsupport ψ)ᶜ) := (isClosed_tsupport _).isOpen_compl
-  have h_fderiv_eq : fderiv ℝ ψ x = fderiv ℝ (fun _ : EuclN => (0 : ℝ)) x := by
-    apply Filter.EventuallyEq.fderiv_eq
-    filter_upwards [h_compl_open.mem_nhds hx] with y hy
-    exact image_eq_zero_of_notMem_tsupport hy
-  rw [h_fderiv_eq]; simp
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 lemma fderiv_partial_zero_outside_tsupport
     {ψ : EuclN → ℝ} (x : EuclN) (hx : x ∉ tsupport ψ)
     (l : Fin (Module.finrank ℝ E)) :
@@ -76,7 +65,7 @@ lemma fderiv_partial_zero_outside_tsupport
         fderiv ℝ (fun _ : EuclN => (0 : ℝ)) x := by
     apply Filter.EventuallyEq.fderiv_eq
     filter_upwards [h_compl_open.mem_nhds hx] with y hy
-    rw [fderiv_zero_outside_tsupport ψ y hy]; simp
+    rw [fderiv_of_notMem_tsupport (𝕜 := ℝ) (f := ψ) hy]; simp
   rw [h_fderiv_eq]; simp
 
 end TwiceDifferentiatedVariationalIdentity

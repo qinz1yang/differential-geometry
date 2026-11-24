@@ -134,7 +134,7 @@ lemma per_pair_ibp_base_weak_partial
     by_cases hy_K : y ∈ K
     · rw [hφExt_eq y (hK_in_thickening hy_K)]
     · have : (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1) = 0 := by
-        rw [fderiv_zero_outside_tsupport ψ y hy_K]; simp
+        rw [fderiv_of_notMem_tsupport (𝕜 := ℝ) (f := ψ) hy_K]; simp
       rw [this]; simp
   have h_fderiv_φExt_eq_φ_on_K : ∀ y ∈ K,
       (fderiv ℝ φExt y) (EuclideanSpace.single l₂ 1) =
@@ -249,7 +249,7 @@ lemma per_pair_ibp_base_u_chart
     by_cases hy_K : y ∈ K
     · rw [hφExt_eq y (hK_in_thickening hy_K)]
     · have : (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1) = 0 := by
-        rw [fderiv_zero_outside_tsupport ψ y hy_K]; simp
+        rw [fderiv_of_notMem_tsupport (𝕜 := ℝ) (f := ψ) hy_K]; simp
       rw [this]; simp
   have h_fderiv_φExt_eq_φ_on_K : ∀ y ∈ K,
       (fderiv ℝ φExt y) (EuclideanSpace.single l₂ 1) =
@@ -377,7 +377,7 @@ lemma per_pair_ibp_base_f_chart
     by_cases hy_K : y ∈ K
     · rw [hφExt_eq y (hK_in_thickening hy_K)]
     · have : (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1) = 0 := by
-        rw [fderiv_zero_outside_tsupport ψ y hy_K]; simp
+        rw [fderiv_of_notMem_tsupport (𝕜 := ℝ) (f := ψ) hy_K]; simp
       rw [this]; simp
   have h_fderiv_φExt_eq_φ_on_K : ∀ y ∈ K,
       (fderiv ℝ φExt y) (EuclideanSpace.single l₂ 1) =
@@ -513,7 +513,7 @@ lemma per_pair_ibp_chosenFChartDeriv
     by_cases hy_K : y ∈ K
     · rw [hφExt_eq y (hK_in_thickening hy_K)]
     · have : (fderiv ℝ ψ y) (EuclideanSpace.single l₂ 1) = 0 := by
-        rw [fderiv_zero_outside_tsupport ψ y hy_K]; simp
+        rw [fderiv_of_notMem_tsupport (𝕜 := ℝ) (f := ψ) hy_K]; simp
       rw [this]; simp
   have h_fderiv_φExt_eq_φ_on_K : ∀ y ∈ K,
       (fderiv ℝ φExt y) (EuclideanSpace.single l₂ 1) =
