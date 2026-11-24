@@ -43,23 +43,11 @@ abbrev metricForMeasure (g : SmoothRiemannianMetric I M) :
     SmoothRiemannianMetric I M :=
   g
 
-omit [FiniteDimensional ℝ E] in
-@[simp]
-theorem metricForMeasure_inner (g : SmoothRiemannianMetric I M) (x : M) :
-    (metricForMeasure (I := I) (M := M) g).inner x = g.inner x := rfl
-
 abbrev volumeMeasureAt [T2Space M] [SigmaCompactSpace M]
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Time)
       (t : Time) :
     MeasureTheory.Measure M :=
   riemannianVolumeMeasure (I := I) (M := M) (G.metric t)
-
-@[simp]
-theorem volumeMeasureAt_eq [T2Space M] [SigmaCompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Time)
-      (t : Time) :
-    volumeMeasureAt (I := I) (M := M) G t =
-      riemannianVolumeMeasure (I := I) (M := M) (G.metric t) := rfl
 
 abbrev volumeMeasureOn [T2Space M] [SigmaCompactSpace M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -67,14 +55,6 @@ abbrev volumeMeasureOn [T2Space M] [SigmaCompactSpace M]
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D) :
   MeasureTheory.Measure M :=
   riemannianVolumeMeasure (I := I) (M := M) (G.metricAt t)
-
-@[simp]
-theorem volumeMeasureOn_eq [T2Space M] [SigmaCompactSpace M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D) :
-    volumeMeasureOn (I := I) (M := M) G t =
-      riemannianVolumeMeasure (I := I) (M := M) (G.metricAt t) := rfl
 
 @[simp]
 theorem volumeMeasureOn_eq_metric [T2Space M] [SigmaCompactSpace M]
