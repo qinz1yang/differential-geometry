@@ -30,12 +30,6 @@ attribute [local instance] interiorCharted interiorManifold
 
 attribute [local instance] BoundaryStandingSequence.conn
 
-private theorem disjoint_image_eq_BBS {α β : Type*} (f : α → β)
-    (hf : Function.Injective f) {s t : Set α} {s' t' : Set β}
-    (hs : f '' s = s') (ht : f '' t = t') (h : Disjoint s t) : Disjoint s' t' := by
-  rw [← hs, ← ht]
-  exact Set.disjoint_image_of_injective hf h
-
 theorem exists_boundary_collar_with_product_or_separation {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
     (E : BoundaryEarlyChoices K hK A hA)
@@ -121,7 +115,8 @@ theorem exists_boundary_collar_with_product_or_separation {K : ℕ} {hK : 10 ≤
     let instN := F.instMetricN
     let instCh := F.instChartedN
     let instC := F.instMetricC
-    exact disjoint_image_eq_BBS Subtype.val Subtype.val_injective
-      (hzb z hz) (hzb z' hz') (F.zero.disjoint z hz z' hz' hne)
+    rw [← hzb z hz, ← hzb z' hz']
+    exact Set.disjoint_image_of_injective Subtype.val_injective
+      (F.zero.disjoint z hz z' hz' hne)
 
 end DifferentialGeometry.Geometry.Collapse
