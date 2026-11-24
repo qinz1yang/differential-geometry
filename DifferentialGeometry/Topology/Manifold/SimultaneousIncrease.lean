@@ -20,17 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem eventually_lt_of_hasDerivAt_pos {f : ℝ → ℝ} {d : ℝ} (hf : HasDerivAt f d 0)
-    (hd : 0 < d) : ∀ᶠ t in 𝓝[>] (0 : ℝ), f 0 < f t := by
-  have hs := (hasDerivAt_iff_tendsto_slope.mp hf).eventually_const_lt hd
-  have hs' : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < slope f 0 t :=
-    hs.filter_mono (nhdsWithin_mono _ fun t ht => ne_of_gt ht)
-  filter_upwards [hs', self_mem_nhdsWithin] with t ht htpos
-  rw [slope_def_field, sub_zero] at ht
-  have htp : (0 : ℝ) < t := htpos
-  have := (div_pos_iff_of_pos_right htp).mp ht
-  linarith
-
 theorem exists_escape_of_surjective {g T : M → ℝ} {p : M} (hp : I.IsInteriorPoint p)
     (hg : MDifferentiableAt I 𝓘(ℝ, ℝ) g p) (hT : MDifferentiableAt I 𝓘(ℝ, ℝ) T p)
     (hsurj : Surjective fun v : TangentSpace I p => (mvfderiv I g p v, mvfderiv I T p v))
@@ -64,8 +53,19 @@ theorem exists_escape_of_surjective {g T : M → ℝ} {p : M} (hp : I.IsInterior
       exact h5.symm.trans h4.symm
     rw [← hval]
     exact hdiff.hasDerivAt
-  have hg' := eventually_lt_of_hasDerivAt_pos (hder g hg) (by rw [hv1]; norm_num)
-  have hT' := eventually_lt_of_hasDerivAt_pos (hder T hT) (by rw [hv2]; norm_num)
+  have hEventually : ∀ {G : ℝ → ℝ} {d : ℝ}, HasDerivAt G d 0 → 0 < d →
+      ∀ᶠ t in 𝓝[>] (0 : ℝ), G 0 < G t := by
+    intro G d hG hd
+    have hs := (hasDerivAt_iff_tendsto_slope.mp hG).eventually_const_lt hd
+    have hs' : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < slope G 0 t :=
+      hs.filter_mono (nhdsWithin_mono _ fun t ht => ne_of_gt ht)
+    filter_upwards [hs', self_mem_nhdsWithin] with t ht htpos
+    rw [slope_def_field, sub_zero] at ht
+    have htp : (0 : ℝ) < t := htpos
+    have := (div_pos_iff_of_pos_right htp).mp ht
+    linarith
+  have hg' := hEventually (hder g hg) (by rw [hv1]; norm_num)
+  have hT' := hEventually (hder T hT) (by rw [hv2]; norm_num)
   have hsmall : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ∈ Icc (-ε) ε :=
     mem_nhdsWithin_of_mem_nhds (Icc_mem_nhds (by linarith) hε)
   obtain ⟨t, ht1, ht2, ht3⟩ := (hg'.and (hT'.and hsmall)).exists
