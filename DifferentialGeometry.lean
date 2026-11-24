@@ -3864,7 +3864,6 @@ public import DifferentialGeometry.Analysis.Real.TrigBounds
 public import DifferentialGeometry.Analysis.Real.UnitInterval
 public import DifferentialGeometry.Analysis.Recurrence.TwoIndex
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Bounds.SecondJet
-public import DifferentialGeometry.Analysis.Schauder.Cutoff.Bounds.Value
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Ball
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.BallHessian
 public import DifferentialGeometry.Analysis.Schauder.Cutoff.Elliptic.Existence
@@ -3882,7 +3881,6 @@ public import DifferentialGeometry.Analysis.Schauder.Elliptic.LegendreSystemUnit
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.BallInterior
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Basic
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Cutoff
-public import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.Interior
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.VariableCoefficient.LowerOrder
 public import DifferentialGeometry.Analysis.Schauder.Holder.Basic
 public import DifferentialGeometry.Analysis.Schauder.Holder.Bilinear
