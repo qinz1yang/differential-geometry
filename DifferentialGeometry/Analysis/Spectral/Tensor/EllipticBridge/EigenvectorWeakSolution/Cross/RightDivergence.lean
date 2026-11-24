@@ -377,7 +377,7 @@ private lemma integrable_euclidPartial_crossRightTestGradTerm_mul_test
           (fun z => densityOnEuclid (I := I) g α z *
             crossRightTestGradTerm (I := I) (M := M) g r s S α P₀ l z) y *
         φ y) :=
-    hasCompactSupport_partial_coeff_mul_test (E := E) l hφ_cs
+    hφ_cs.mul_left
   exact hcontDiff.continuous.integrable_of_hasCompactSupport hsupp
 
 omit [CompleteSpace E] in

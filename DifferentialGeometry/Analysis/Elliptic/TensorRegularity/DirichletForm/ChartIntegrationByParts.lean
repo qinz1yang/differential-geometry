@@ -188,14 +188,6 @@ private lemma hasCompactSupport_coeff_mul_partial_test
     exact hy (euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hy')
   exact hpartial_support.mul_left
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma hasCompactSupport_partial_coeff_mul_test
-    (l : Fin (Module.finrank ℝ E))
-    {f g : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
-    (hg_support : HasCompactSupport g) :
-    HasCompactSupport (fun y => euclidPartial (E := E) l f y * g y) :=
-  hg_support.mul_left
-
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 theorem chartTarget_integral_byParts
     (α : M) (l : Fin (Module.finrank ℝ E))
