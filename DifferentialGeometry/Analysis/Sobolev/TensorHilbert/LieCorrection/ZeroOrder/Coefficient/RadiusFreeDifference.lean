@@ -559,16 +559,6 @@ private noncomputable def b4Jet2
   ∑ q ∈ Finset.range 3,
     ‖iteratedCovGrad (I := I) g r s q S‖ ^ 2
 
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [CompactSpace M] in
-omit [I.Boundaryless] in
-private theorem b4_jet2_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) :
-    0 ≤ b4Jet2 (I := I) (M := M) g r s S :=
-  Finset.sum_nonneg fun _ _ => sq_nonneg _
-
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
 private theorem b4_jet2_add
@@ -669,9 +659,9 @@ private theorem b4_app_h2_mul
   refine ⟨C₀ ^ 2, sq_nonneg _, ?_⟩
   intro Φ W
   have hΦ0 : 0 ≤ b4Jet2 (I := I) (M := M) g r c Φ :=
-    b4_jet2_nonneg (I := I) (M := M) g r c Φ
+    by unfold b4Jet2; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hW0 : 0 ≤ b4Jet2 (I := I) (M := M) g p r W :=
-    b4_jet2_nonneg (I := I) (M := M) g p r W
+    by unfold b4Jet2; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hsΦ :
       Real.sqrt (b4Jet2 (I := I) (M := M) g r c Φ) ^ 2 =
         b4Jet2 (I := I) (M := M) g r c Φ :=
@@ -747,8 +737,11 @@ private theorem b4_phi_h2
   let Jtr : ℝ := b4Jet2 (I := I) (M := M) g 5 3
     (cometricDoubleTraceField (I := I) g 3)
   have hJtr0 : 0 ≤ Jtr :=
-    b4_jet2_nonneg (I := I) (M := M) g 5 3
-      (cometricDoubleTraceField (I := I) g 3)
+    by
+      change 0 ≤ b4Jet2 (I := I) (M := M) g 5 3
+        (cometricDoubleTraceField (I := I) g 3)
+      unfold b4Jet2
+      exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hfr : (0 : ℝ) ≤ Module.finrank ℝ E := Nat.cast_nonneg _
   refine ⟨Ca * Jtr * (Module.finrank ℝ E : ℝ) ^ 3,
     mul_nonneg (mul_nonneg hCa0 hJtr0) (pow_nonneg hfr 3), ?_⟩
@@ -1316,13 +1309,13 @@ private theorem metricLoweredConnectionDifferenceCorrection_sobolev_two_action_b
     operatorFieldApply (I := I) (M := M) g₀ 3 3
       (b4Phi (I := I) (M := M) g₀ P b4PermB) W
   have hP0 : 0 ≤ b4Jet2 (I := I) (M := M) g₀ 0 2 P :=
-    b4_jet2_nonneg (I := I) (M := M) g₀ 0 2 P
+    by unfold b4Jet2; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hW0 : 0 ≤ b4Jet2 (I := I) (M := M) g₀ 0 3 W :=
-    b4_jet2_nonneg (I := I) (M := M) g₀ 0 3 W
+    by unfold b4Jet2; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hA0 : 0 ≤ b4Jet2 (I := I) (M := M) g₀ 0 3 UA :=
-    b4_jet2_nonneg (I := I) (M := M) g₀ 0 3 UA
+    by unfold b4Jet2; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hB0 : 0 ≤ b4Jet2 (I := I) (M := M) g₀ 0 3 UB :=
-    b4_jet2_nonneg (I := I) (M := M) g₀ 0 3 UB
+    by unfold b4Jet2; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hA :
       b4Jet2 (I := I) (M := M) g₀ 0 3 UA ≤
         Ca * Cφ * b4Jet2 (I := I) (M := M) g₀ 0 2 P *
@@ -1419,13 +1412,13 @@ theorem metricLoweredConnectionDifferenceCorrection_sobolev_two_mul_bound
     operatorFieldApply (I := I) (M := M) g₀ 3 3
       (b4Phi (I := I) (M := M) g₀ P b4PermB) W
   have hP0 : 0 ≤ b4Jet2 (I := I) (M := M) g₀ 0 2 P :=
-    b4_jet2_nonneg (I := I) (M := M) g₀ 0 2 P
+    by unfold b4Jet2; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hW0 : 0 ≤ b4Jet2 (I := I) (M := M) g₀ 0 3 W :=
-    b4_jet2_nonneg (I := I) (M := M) g₀ 0 3 W
+    by unfold b4Jet2; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hA0 : 0 ≤ b4Jet2 (I := I) (M := M) g₀ 0 3 UA :=
-    b4_jet2_nonneg (I := I) (M := M) g₀ 0 3 UA
+    by unfold b4Jet2; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hB0 : 0 ≤ b4Jet2 (I := I) (M := M) g₀ 0 3 UB :=
-    b4_jet2_nonneg (I := I) (M := M) g₀ 0 3 UB
+    by unfold b4Jet2; exact Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have hA :
       b4Jet2 (I := I) (M := M) g₀ 0 3 UA ≤
         Ca * Cφ *
