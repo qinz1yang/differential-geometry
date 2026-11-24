@@ -1030,20 +1030,6 @@ private lemma wkpComp_const_card_sum_pos (k : ℕ) :
   rw [h_at_zero] at h_le
   linarith
 
-private lemma wkpComp_const_card_sum_ge_one (k : ℕ) :
-    1 ≤ (Finset.range (k + 1)).sum
-      (fun j => (Fintype.card (Fin j → Fin d) : ℝ)) := by
-  have h_zero_in : (0 : ℕ) ∈ Finset.range (k + 1) :=
-    Finset.mem_range.mpr (Nat.zero_lt_succ _)
-  have h_at_zero : (Fintype.card (Fin 0 → Fin d) : ℝ) = 1 := by
-    have h_card : Fintype.card (Fin 0 → Fin d) = 1 := by
-      rw [Fintype.card_fun]; simp
-    exact_mod_cast h_card
-  have h_le := Finset.single_le_sum (s := Finset.range (k + 1))
-    (f := fun j => (Fintype.card (Fin j → Fin d) : ℝ))
-    (fun j _ => by positivity) h_zero_in
-  rw [h_at_zero] at h_le
-  exact h_le
 
 private lemma wkpComp_const_pos
     {Ω Ω' : Set E}
