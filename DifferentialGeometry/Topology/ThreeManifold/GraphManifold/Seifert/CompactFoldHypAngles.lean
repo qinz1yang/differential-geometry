@@ -10,6 +10,7 @@ public import DifferentialGeometry.Analysis.Calculus.Deriv.Mobius
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Complex.NormSq
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -252,7 +253,7 @@ theorem exists_hasDerivAt_angleOneAtThree {z : ℂ} (hz : z ∈ domOneThree σ)
   refine ⟨_, ?_, h'⟩
   split_ifs with hw
   · have hr : 0 < (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
-      apply re_pos_of_im_eq_zero_sph hz.2.1
+      apply Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hz.2.1
       have := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.wallSide_one_eq_neg_im (σ := σ) z
       rw [hw] at this
       linarith
@@ -264,7 +265,7 @@ theorem exists_hasDerivAt_angleOneAtThree {z : ℂ} (hz : z ∈ domOneThree σ)
         Real.sqrt (cofBridgeOne σ z) / (2 * |3 / 2 - 0| * modThree σ z)) := by ring
     rw [e]
     linarith
-  · apply twoCircle_div_sqrt_neg_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_neg (by norm_num) hB0 hP0
     have : 0 < compactProfileSlope * c := by unfold compactProfileSlope; positivity
     rw [show (3 / 2 - 0 : ℝ) = 3 / 2 by norm_num, neg_div]
     have := div_pos this (by norm_num : (0 : ℝ) < 3 / 2)
@@ -316,12 +317,12 @@ theorem exists_hasDerivAt_angleZeroAtThree {z : ℂ} (hz : z ∈ domZeroThree σ
   rw [e]
   refine ⟨_, ?_, h'⟩
   split_ifs with hw
-  · have hr : 0 < z.re := re_pos_of_im_eq_zero_sph hz.2.1 hw
+  · have hr : 0 < z.re := Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hz.2.1 hw
     have := Real.sqrt_pos.2 hP0
     have : 0 < z.re * Real.sqrt (cofBridgeZero σ z) /
         (2 * |-(3 / 2) - 0| * modThree σ z) := by positivity
     linarith
-  · apply twoCircle_div_sqrt_neg_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_neg (by norm_num) hB0 hP0
     have : 0 < compactProfileSlope * c := by unfold compactProfileSlope; positivity
     rw [show (-(3 / 2) - 0 : ℝ) = -(3 / 2) by norm_num, div_neg]
     have := div_pos this (by norm_num : (0 : ℝ) < 3 / 2)
@@ -387,10 +388,10 @@ theorem exists_hasDerivAt_angleTwoAtTwo {z : ℂ} (hz : z ∈ domOneTwo σ)
   rw [e]
   refine ⟨_, ?_, h'⟩
   split_ifs with hw
-  · have hr : 0 < (σ.rotTwo z).re := re_pos_of_im_eq_zero_sph hz.2.2.1 hw
+  · have hr : 0 < (σ.rotTwo z).re := Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hz.2.2.1 hw
     have := Real.sqrt_pos.2 hP0
     positivity
-  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_pos (by norm_num) hB0 hP0
     have : 0 < compactProfileSlope * c := by unfold compactProfileSlope; positivity
     rw [show (3 / 2 - -(3 / 2) : ℝ) = 3 by norm_num]
     positivity
@@ -550,10 +551,10 @@ theorem exists_hasDerivAt_angleOneAtOne {z : ℂ} (hz : z ∈ domOneThree σ)
   rw [e]
   refine ⟨_, ?_, h'⟩
   split_ifs with hw
-  · have hr : 0 < (σ.rotOne z).re := re_pos_of_im_eq_zero_sph hψ hw
+  · have hr : 0 < (σ.rotOne z).re := Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hψ hw
     have := Real.sqrt_pos.2 hP0
     positivity
-  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_pos (by norm_num) hB0 hP0
     have : 0 < compactProfileSlope * c := by unfold compactProfileSlope; positivity
     rw [show (0 - 3 / 2 : ℝ) = -(3 / 2) by norm_num, div_neg, neg_div, neg_neg]
     positivity
@@ -627,7 +628,7 @@ theorem exists_hasDerivAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ domZeroThree σ)
   refine ⟨_, ?_, h'⟩
   split_ifs with hw
   · have hr : 0 < (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).re :=
-      re_pos_of_im_eq_zero_sph hψ (by linarith)
+      Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hψ (by linarith)
     have := Real.sqrt_pos.2 hP0
     have : 0 < (exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).re * Real.sqrt
         (cofBridgeZero σ z * gZero σ z ^ 2) / (2 * |0 - -(3 / 2)| * modTwo σ z) := by
@@ -638,7 +639,7 @@ theorem exists_hasDerivAt_angleZeroAtTwo {z : ℂ} (hz : z ∈ domZeroThree σ)
         (cofBridgeZero σ z * gZero σ z ^ 2) / (2 * |0 - -(3 / 2)| * modTwo σ z) := by ring
     rw [e2]
     exact this
-  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_pos (by norm_num) hB0 hP0
     have : 0 < compactProfileSlope * c := by unfold compactProfileSlope; positivity
     rw [show (0 - -(3 / 2) : ℝ) = 3 / 2 by norm_num]
     positivity
@@ -711,7 +712,7 @@ theorem exists_hasDerivAt_angleTwoAtOne {z : ℂ} (hz : z ∈ domOneTwo σ)
   refine ⟨_, ?_, h'⟩
   split_ifs with hw
   · have hr : 0 < (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re :=
-      re_pos_of_im_eq_zero_sph hψ (by linarith)
+      Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hψ (by linarith)
     have := Real.sqrt_pos.2 hP0
     have : 0 < (exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).re * Real.sqrt
         (cofBridgeTwo σ z * gTwo σ z ^ 2) / (2 * |-(3 / 2) - 3 / 2| * modOne σ z) := by
@@ -722,7 +723,7 @@ theorem exists_hasDerivAt_angleTwoAtOne {z : ℂ} (hz : z ∈ domOneTwo σ)
         (cofBridgeTwo σ z * gTwo σ z ^ 2) / (2 * |-(3 / 2) - 3 / 2| * modOne σ z) := by ring
     rw [e2]
     exact this
-  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_pos (by norm_num) hB0 hP0
     have : 0 < compactProfileSlope * c := by unfold compactProfileSlope; positivity
     rw [show (-(3 / 2) - 3 / 2 : ℝ) = -3 by norm_num, div_neg, neg_div, neg_neg]
     positivity

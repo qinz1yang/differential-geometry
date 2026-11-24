@@ -51,11 +51,11 @@ theorem norm_rotOne_refl_one_sph (z : ℂ) : ‖σ.rotOne (σ.refl 1 z)‖ = ‖
 
 theorem norm_rotOne_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2)
     (hv1 : 1 + conj σ.vertexOne * z ≠ 0) : ‖σ.rotOne (σ.refl 2 z)‖ = ‖σ.rotOne z‖ := by
-  rw [rotOne_refl_two_sph hs hz hv1, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
+  rw [rotOne_refl_two_sph hs hz hv1, norm_mul, Complex.norm_conj, Complex.exp_two_mul_ofReal_mul_I, norm_mul,
     _root_.Complex.norm_exp_ofReal_mul_I, one_mul, one_mul]
 
 theorem norm_rotTwo_refl_zero_sph (z : ℂ) : ‖σ.rotTwo (σ.refl 0 z)‖ = ‖σ.rotTwo z‖ := by
-  rw [rotTwo_refl_zero_sph hs, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
+  rw [rotTwo_refl_zero_sph hs, norm_mul, Complex.norm_conj, Complex.exp_two_mul_ofReal_mul_I, norm_mul,
     _root_.Complex.norm_exp_ofReal_mul_I, one_mul, one_mul]
 
 theorem norm_rotTwo_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2) :

@@ -181,4 +181,23 @@ theorem re_nonneg_of_im_exp_mul_conj_nonneg {θ : ℝ} (h0 : 0 < θ) (hθ : θ �
   have := mul_nonneg hc h1
   nlinarith
 
+theorem exp_neg_ofReal_mul_I (θ : ℝ) : exp (-((θ : ℂ) * I)) = exp (((-θ : ℝ) : ℂ) * I) := by
+  push_cast
+  ring_nf
+
+theorem conj_exp_neg_ofReal_mul_I (θ : ℝ) : conj (exp (-((θ : ℂ) * I))) = exp ((θ : ℂ) * I) := by
+  rw [← Complex.exp_conj]
+  congr 1
+  simp
+
+theorem exp_neg_two_mul_ofReal_mul_I (θ : ℝ) :
+    exp (-(2 * (θ : ℂ) * I)) = exp (-((θ : ℂ) * I)) * exp (-((θ : ℂ) * I)) := by
+  rw [← Complex.exp_add]
+  ring_nf
+
+theorem exp_two_mul_ofReal_mul_I (θ : ℝ) :
+    exp (2 * (θ : ℂ) * I) = exp ((θ : ℂ) * I) * exp ((θ : ℂ) * I) := by
+  rw [← Complex.exp_add]
+  ring_nf
+
 end Complex

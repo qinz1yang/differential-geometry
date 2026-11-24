@@ -147,6 +147,28 @@ theorem negHalfArg_mem_Ioc {S R J : ℝ} (hJ : 0 ≤ J) (hSR : 0 < S - R) :
   have h3 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 h1
   constructor <;> linarith
 
+theorem halfArg_mem_Icc {S R J : ℝ} (hSR : 0 ≤ S + R) (hJ : 0 ≤ J) :
+    0 ≤ halfArg S R J ∧ halfArg S R J ≤ Real.pi := by
+  unfold halfArg
+  have h1 := Real.arctan_lt_pi_div_two (J / (S + R))
+  have h2 : 0 ≤ Real.arctan (J / (S + R)) := Real.arctan_nonneg.2 (div_nonneg hJ hSR)
+  constructor <;> linarith
+
+theorem negHalfArg_mem_Icc {S R J : ℝ} (hSR : 0 ≤ S - R) (hJ : 0 ≤ J) :
+    0 ≤ negHalfArg S R J ∧ negHalfArg S R J ≤ Real.pi := by
+  unfold negHalfArg
+  have h1 := Real.arctan_lt_pi_div_two (J / (S - R))
+  have h2 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 (div_nonneg hJ hSR)
+  constructor <;> linarith
+
+theorem halfArg_mem_Ioo {S R J : ℝ} (hSR : 0 < S + R) (hJ : 0 < J) :
+    0 < halfArg S R J ∧ halfArg S R J < Real.pi :=
+  ⟨halfArg_pos hSR hJ, (halfArg_mem S R J).2⟩
+
+theorem negHalfArg_mem_Ioo {S R J : ℝ} (hSR : 0 < S - R) (hJ : 0 < J) :
+    0 < negHalfArg S R J ∧ negHalfArg S R J < Real.pi :=
+  ⟨(negHalfArg_mem (S := S) (R := R) (J := J)).1, negHalfArg_lt_pi hSR hJ⟩
+
 end DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Euclidean

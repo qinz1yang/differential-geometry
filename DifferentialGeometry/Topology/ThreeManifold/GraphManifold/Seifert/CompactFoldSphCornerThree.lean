@@ -7,6 +7,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Calculus.Derivative
+public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 
 @[expose] public section
 
@@ -89,7 +90,7 @@ theorem exists_hasDerivAt_sphNuThree {w δ : ℝ} (hw : 0 < w) (hδ : 0 < δ) {z
       rw [sphCanon_one_eq_F hs, sphCanon_zero_eq_F hs]
     rw [e]
     refine (hd₂.sub hd₁).congr_deriv ?_
-    rw [sphMoeb_zero, sphMoeb_zero, sphMoeb_zero, im_conj_vertexTwo_mul, im_conj_vertexOne_mul]
+    rw [Complex.sphMoeb_zero, Complex.sphMoeb_zero, Complex.sphMoeb_zero, im_conj_vertexTwo_mul, im_conj_vertexOne_mul]
     ring
   have hB : HasDerivAt (fun t => σ.sphBlendThree w δ (sphCirc 0 z t))
       (w * (2 * 1 / σ.θ₃) + w / δ * (σ.sideTanTwo * σ.wallSide 0 z * K₂ +
@@ -228,7 +229,7 @@ theorem sphCornerThree_eq_bridgeZero {a b w δ : ℝ} (hab : a < b) (hw : 0 < w)
     (hd : b ≤ ‖z‖) (hν : σ.sphBlendThree w δ z ≤ -w) :
     σ.sphCornerThree a b w δ z = σ.sphBridgeZero z := by
   have hm : σ.sphModThree z = 3 - compactProfileSlope * sphCanonF (σ.sphTau 2) ‖z‖ := by
-    rw [sphModThree, sphCanon_two_eq_F, sphMoeb_zero]
+    rw [sphModThree, sphCanon_two_eq_F, Complex.sphMoeb_zero]
   rw [sphBridgeZero_eq_polar_three hs hz0 hpos0, sphCornerThree, sphAngleCornerThree,
     sphOuterRadial, coneStep_eq_one hab hd, sphNuThree, coneStep_eq_zero (by linarith) hν, hm]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, sub_zero]
@@ -238,7 +239,7 @@ theorem sphCornerThree_eq_bridgeOne {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) 
     (hd : b ≤ ‖z‖) (hν : w ≤ σ.sphBlendThree w δ z) :
     σ.sphCornerThree a b w δ z = σ.sphBridgeOne z := by
   have hm : σ.sphModThree z = 3 - compactProfileSlope * sphCanonF (σ.sphTau 2) ‖z‖ := by
-    rw [sphModThree, sphCanon_two_eq_F, sphMoeb_zero]
+    rw [sphModThree, sphCanon_two_eq_F, Complex.sphMoeb_zero]
   rw [sphBridgeOne_eq_polar_three hs hz1 hpos1, sphCornerThree, sphAngleCornerThree,
     sphOuterRadial, coneStep_eq_one hab hd, sphNuThree, coneStep_eq_one (by linarith) hν, hm]
   simp only [sub_self, zero_mul, one_mul, zero_add]

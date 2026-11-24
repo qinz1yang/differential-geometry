@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Angle
 public import DifferentialGeometry.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
 @[expose] public section
 
@@ -130,7 +131,7 @@ theorem sphDist_nonneg (j : Fin 3) (z : ℂ) : 0 ≤ σ.sphDist j z := by
   fin_cases j <;> exact norm_nonneg _
 
 theorem norm_exp_neg_mul_sph (z : ℂ) : ‖exp (-((σ.θ₃ : ℂ) * I)) * z‖ = ‖z‖ := by
-  rw [norm_mul, exp_neg_ofReal_mul_I_sph, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
+  rw [norm_mul, Complex.exp_neg_ofReal_mul_I, _root_.Complex.norm_exp_ofReal_mul_I, one_mul]
 
 theorem sphCanon_congr {j : Fin 3} {z w : ℂ} (h : σ.sphDist j w = σ.sphDist j z) :
     σ.sphCanon j w = σ.sphCanon j z := by
@@ -169,16 +170,16 @@ theorem tOneThree_eq_norm_sph : σ.sideTanOne = ‖sphMoeb (σ.rotTwo 0) (σ.rot
     exact one_add_vertexTwo_mul_vertexOne_ne_sph hs
   rw [rotTwo_eq_mul_sph hs, rotTwo_eq_mul_sph hs, Complex.norm_sphMoeb_unit_mul hu,
     Complex.norm_sphMoeb_comp (a := σ.vertexTwo) (b := 0) (z := σ.vertexOne) h1 (by simp) (by simp),
-    sphMoeb_zero, norm_vertexOne_sph hs]
+    Complex.sphMoeb_zero, norm_vertexOne_sph hs]
 
 theorem tTwoThree_eq_norm_sph : σ.sideTanTwo = ‖sphMoeb (σ.rotOne 0) (σ.rotOne σ.vertexTwo)‖ := by
   have hu : conj (-exp (((-σ.θ₃ : ℝ) : ℂ) * I)) * -exp (((-σ.θ₃ : ℝ) : ℂ) * I) = 1 :=
     Complex.conj_neg_exp_ofReal_mul_I_mul_neg_exp (-σ.θ₃)
   have h1 := one_add_conj_vertexOne_mul_vertexTwo_ne_sph hs
-  rw [rotOne_eq_mul_sph hs, rotOne_eq_mul_sph hs, exp_neg_ofReal_mul_I_sph, Complex.norm_sphMoeb_unit_mul
+  rw [rotOne_eq_mul_sph hs, rotOne_eq_mul_sph hs, Complex.exp_neg_ofReal_mul_I, Complex.norm_sphMoeb_unit_mul
       hu,
     Complex.norm_sphMoeb_comp (a := σ.vertexOne) (b := 0) (z := σ.vertexTwo) h1 (by simp) (by simp),
-    sphMoeb_zero, norm_vertexTwo_sph hs]
+    Complex.sphMoeb_zero, norm_vertexTwo_sph hs]
 
 theorem tri_three_sph :
     Real.arctan σ.sphTOneTwo < Real.arctan σ.sideTanTwo + Real.arctan σ.sideTanOne := by
@@ -214,7 +215,7 @@ theorem tri_two_sph :
   have hre : (conj (σ.rotTwo 0) * σ.rotTwo σ.vertexOne).re =
       σ.sideTanTwo * σ.sphTOneTwo * Real.cos σ.θ₂ := by
     rw [rotTwo_zero_sph hs, rotTwo_vertexOne_sph hs, map_mul, Complex.conj_ofReal,
-      Geometry.Euclidean.EuclidShape.conj_exp_mul_I, exp_neg_ofReal_mul_I_sph]
+      Geometry.Euclidean.EuclidShape.conj_exp_mul_I, Complex.exp_neg_ofReal_mul_I]
     simp only [mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
       Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero, mul_im, add_zero, Real.cos_neg]
     ring
@@ -412,7 +413,7 @@ theorem conditions_zero_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h
 
 theorem re_exp_neg_mul_nonneg_sph {z : ℂ} (hz : z ∈ σ.triangle) :
     0 ≤ (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
-  rw [exp_neg_ofReal_mul_I_sph]
+  rw [Complex.exp_neg_ofReal_mul_I]
   simp only [mul_re, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,
     Real.sin_neg]
   have := re_nonneg_of_mem_sph hs hz

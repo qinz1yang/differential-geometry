@@ -7,6 +7,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Analysis.Complex.Trigonometric
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ theorem discAngle_sector {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ ≤ Rea
       (0 < -(exp (-((θ : ℂ) * I)) * w).im → discAngle w < θ) ∧
       (w.im = 0 → discAngle w = 0) ∧
       (-(exp (-((θ : ℂ) * I)) * w).im = 0 → discAngle w = θ) := by
-  have hw0 := Seifert.ne_zero_of_pos_norm_add_re_sph hpos
+  have hw0 := Complex.ne_zero_of_pos_norm_add_re hpos
   have hS : 0 < ‖w‖ := norm_pos_iff.2 hw0
   have hm : discAngle w ∈ Set.Ioo (-Real.pi) Real.pi := halfArg_mem _ _ _
   have hp := halfArg_polar_self hw0 hpos

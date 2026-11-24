@@ -216,6 +216,12 @@ theorem sqrt_le_inv_sq_of_pow_four_mul_le {r X : ℝ}
   apply (le_div_iff₀ (sq_pos_of_pos hr)).mpr
   simpa only [mul_comm] using hp
 
+theorem convex_combo_nonneg {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    0 ≤ (1 - s) * x + s * y := by
+  have ha := mul_nonneg (sub_nonneg.2 h1) hx
+  have hb := mul_nonneg h0 hy
+  exact add_nonneg ha hb
+
 end DifferentialGeometry.Analysis.Calculus
 
 namespace Real

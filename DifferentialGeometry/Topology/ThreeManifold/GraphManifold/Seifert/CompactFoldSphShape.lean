@@ -20,9 +20,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 def sphMoebInv (a w : ℂ) : ℂ := (w + a) / (1 - conj a * w)
 
-theorem sphMoeb_zero (w : ℂ) : sphMoeb 0 w = w := by
-  simp [sphMoeb]
-
 theorem sphMoeb_sphMoebInv {a w : ℂ} (h : 1 - conj a * w ≠ 0) : sphMoeb a (sphMoebInv a w) = w := by
   have ha := one_add_conj_mul_self_ne_sph a
   unfold sphMoeb sphMoebInv
@@ -411,10 +408,6 @@ theorem wallTwo_y_sph (ha : ca ^ 2 + sa ^ 2 = 1) (hb : cb ^ 2 + sb ^ 2 = 1) (hc 
 
 end VertexAlgebra
 
-theorem exp_neg_ofReal_mul_I_sph (θ : ℝ) : exp (-((θ : ℂ) * I)) = exp (((-θ : ℝ) : ℂ) * I) := by
-  push_cast
-  ring_nf
-
 theorem conj_vertexOne_sph : conj σ.vertexOne = (σ.sideTanOne : ℂ) * exp (-((σ.θ₃ : ℂ) * I)) := by
   rw [σ.vertexOne_eq_ray, map_mul, Complex.conj_ofReal, Geometry.Euclidean.EuclidShape.conj_exp_mul_I]
 
@@ -583,7 +576,7 @@ theorem vertexOne_sub_vertexTwo_sph : σ.vertexOne - σ.vertexTwo =
   have h3 := σ.sphE₃_pos.ne'
   rw [σ.vertexOne_eq_ray, σ.vertexTwo_eq_real, tOneThree_eq_sph hs, tTwoThree_eq_sph hs, tOneTwo_eq_sph
       hs,
-    exp_neg_ofReal_mul_I_sph]
+    Complex.exp_neg_ofReal_mul_I]
   unfold sphE₁ sphE₂ sphE₃ at *
   apply Complex.ext
   · simp only [sub_re, neg_re, mul_re, add_re, mul_im, add_im, ofReal_re, ofReal_im,
@@ -654,7 +647,7 @@ theorem one_add_vertexTwo_mul_vertexOne_ne_sph : 1 + σ.vertexTwo * σ.vertexOne
 theorem one_add_conj_vertexOne_mul_vertexTwo_ne_sph : 1 + conj σ.vertexOne * σ.vertexTwo ≠ 0 := by
   intro h
   have h' := congrArg Complex.re h
-  rw [conj_vertexOne_sph, σ.vertexTwo_eq_real, exp_neg_ofReal_mul_I_sph] at h'
+  rw [conj_vertexOne_sph, σ.vertexTwo_eq_real, Complex.exp_neg_ofReal_mul_I] at h'
   simp only [add_re, one_re, mul_re, ofReal_re, ofReal_im, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, zero_re, zero_mul, sub_zero, mul_zero, Real.cos_neg] at h'
   have := mul_nonneg (mul_nonneg (tOneThree_pos_sph hs).le σ.cos_θ₃_nonneg) (tTwoThree_pos_sph
@@ -690,7 +683,7 @@ theorem excess_identity_sph : 1 + σ.vertexTwo * σ.vertexOne =
   have h2 := σ.sphE₂_pos.ne'
   rw [conj_vertexOne_sph, σ.vertexOne_eq_ray, σ.vertexTwo_eq_real, tOneThree_eq_sph hs, tTwoThree_eq_sph
       hs,
-    exp_neg_ofReal_mul_I_sph]
+    Complex.exp_neg_ofReal_mul_I]
   unfold sphE₁ sphE₂ at *
   apply Complex.ext
   · simp only [add_re, neg_re, mul_re, add_im, mul_im, ofReal_re, ofReal_im, one_re, one_im,

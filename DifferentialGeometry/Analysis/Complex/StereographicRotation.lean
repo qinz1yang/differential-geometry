@@ -391,6 +391,9 @@ theorem norm_sphMoeb_le_one {a z : ℂ} (ha : ‖a‖ ≤ 1) (hz : ‖z‖ ≤ 1
     nlinarith [mul_nonneg (sub_nonneg.2 ha') (sub_nonneg.2 hz')]
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 key
 
+theorem sphMoeb_zero (w : ℂ) : sphMoeb 0 w = w := by
+  simp [sphMoeb]
+
 theorem re_sphMoeb_ofReal_mul (s : ℝ) {w : ℂ} (h0 : 1 + (s : ℂ) * w ≠ 0) :
     (sphMoeb s w).re * Complex.normSq (1 + s * w) = w.re + s * ‖w‖ ^ 2 - s - s ^ 2 * w.re := by
   rw [sphMoeb, Complex.conj_ofReal]
@@ -427,4 +430,24 @@ theorem im_neg_exp_mul_sphMoeb_ofReal (θ t : ℝ) {ζ : ℂ} (h : 1 + (t : ℂ)
   rw [neg_im, mul_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
   linear_combination (-Real.cos θ) * e1 - Real.sin θ * e2
 
+
+theorem im_sphMoeb_ofReal_mul (s : ℝ) (w : ℂ) : (sphMoeb s w).im * Complex.normSq (1 + s * w) =
+    (1 + s ^ 2) * w.im := by
+  rw [sphMoeb, Complex.conj_ofReal]
+  by_cases h0 : 1 + (s : ℂ) * w = 0
+  · rw [h0]
+    have hw : w.im = 0 := by
+      have := congrArg Complex.im h0
+      simp only [add_im, one_im, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero,
+        zero_im, zero_add] at this
+      rcases mul_eq_zero.1 this with h | h
+      · rw [h] at h0
+        simp at h0
+      · exact h
+    simp [hw]
+  · have hN : Complex.normSq (1 + (s : ℂ) * w) ≠ 0 := (Complex.normSq_pos.2 h0).ne'
+    rw [Complex.div_im, sub_mul, div_mul_cancel₀ _ hN, div_mul_cancel₀ _ hN]
+    simp only [sub_re, sub_im, add_re, add_im, mul_re, mul_im, ofReal_re, ofReal_im, one_re,
+      one_im]
+    ring
 end Complex

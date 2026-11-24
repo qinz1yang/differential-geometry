@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphWalls
 public import DifferentialGeometry.Analysis.SpecialFunctions.TanHalfAngle
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
 @[expose] public section
 
@@ -38,7 +39,7 @@ theorem re_sphMoeb_nonpos_of_mem {z : ℂ} (hz : z ∈ σ.triangle) :
     rw [e]
     have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₁
     linear_combination (-q) * this
-  rw [hq, neg_re, exp_neg_ofReal_mul_I_sph]
+  rw [hq, neg_re, Complex.exp_neg_ofReal_mul_I]
   simp only [mul_re, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg,
     Real.sin_neg]
   rw [Complex.im_exp_ofReal_mul_I_mul_conj] at b

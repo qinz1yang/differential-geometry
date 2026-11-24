@@ -296,7 +296,7 @@ theorem exists_hasDerivAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z �
       rw [hc, Complex.norm_exp]
       simp
     have hre : 0 < (c * ω₀).re := by
-      apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
+      apply Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero
       · rw [norm_mul, hnc, one_mul]
         exact hz.2.1
       · have := hwc 0

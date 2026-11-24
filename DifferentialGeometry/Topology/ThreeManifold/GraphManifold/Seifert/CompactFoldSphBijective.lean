@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCore
 
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -50,11 +51,11 @@ theorem segment_mem_triangle_sph {a b : ℂ} (ha : a ∈ σ.triangle) (hb : b �
   obtain ⟨b0, b1, b2⟩ := (mem_triangle_iff_sph hs).1 hb
   refine (mem_triangle_iff_sph hs).2 ⟨?_, ?_, ?_⟩
   · rw [wallSide_zero_segment_sph]
-    exact segment_nonneg_sph h0 h1 a0 b0
+    exact DifferentialGeometry.Analysis.Calculus.convex_combo_nonneg h0 h1 a0 b0
   · rw [wallSide_one_segment_sph]
-    exact segment_nonneg_sph h0 h1 a1 b1
+    exact DifferentialGeometry.Analysis.Calculus.convex_combo_nonneg h0 h1 a1 b1
   · rw [wallSide_two_segment_sph hs]
-    have := segment_nonneg_sph h0 h1 a2 b2
+    have := DifferentialGeometry.Analysis.Calculus.convex_combo_nonneg h0 h1 a2 b2
     have hk : 0 ≤ Real.sin σ.θ₂ * σ.sideTanTwo * (s * (1 - s)) * ‖b - a‖ ^ 2 :=
       mul_nonneg (mul_nonneg (mul_nonneg σ.sin_θ₂_pos.le (tTwoThree_pos_sph hs).le)
         (mul_nonneg h0 (sub_nonneg.2 h1))) (sq_nonneg _)

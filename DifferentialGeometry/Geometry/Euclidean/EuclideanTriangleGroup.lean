@@ -1791,4 +1791,16 @@ theorem natCast_mul_mem_Ioo_pi {p : ℕ} (hp : 1 ≤ p) {θ ψ : ℝ} (hθ : θ 
   rw [← hθ, mul_comm θ]
   exact mul_lt_mul_of_pos_left h1 hp'
 
+theorem natCast_mul_mem_Icc_pi {p : ℕ} {θ ψ : ℝ} (hθ : θ * p = Real.pi) (h0 : 0 ≤ ψ)
+    (h1 : ψ ≤ θ) : 0 ≤ (p : ℝ) * ψ ∧ (p : ℝ) * ψ ≤ Real.pi := by
+  have hp : (0 : ℝ) ≤ p := Nat.cast_nonneg _
+  refine ⟨mul_nonneg hp h0, ?_⟩
+  rw [← hθ, mul_comm θ]
+  exact mul_le_mul_of_nonneg_left h1 hp
+
+theorem pi_sub_natCast_mul_mem_Icc {p : ℕ} {θ ψ : ℝ} (hθ : θ * p = Real.pi) (h0 : 0 ≤ ψ)
+    (h1 : ψ ≤ θ) : 0 ≤ Real.pi - (p : ℝ) * ψ ∧ Real.pi - (p : ℝ) * ψ ≤ Real.pi := by
+  obtain ⟨a, b⟩ := natCast_mul_mem_Icc_pi hθ h0 h1
+  constructor <;> linarith
+
 end DifferentialGeometry.Geometry.Euclidean

@@ -12,6 +12,7 @@ public import DifferentialGeometry.Analysis.Calculus.RadialProfile
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -550,7 +551,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.norm_arcTwo {
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.eq_arcOne {z : ℂ} (h : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     z = σ.arcOne ‖z - σ.vertexOne‖ (σ.psiOne z) := by
-  have hp := halfArg_polar_self (ne_zero_of_pos_norm_add_re_sph h) h
+  have hp := halfArg_polar_self (Complex.ne_zero_of_pos_norm_add_re h) h
   rw [Geometry.Euclidean.EuclidShape.norm_rotOne] at hp
   have e := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   rw [Geometry.Euclidean.EuclidShape.arcOne, Geometry.Euclidean.EuclidShape.psiOne]
@@ -563,7 +564,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.eq_arcOne {z 
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.eq_arcTwo {z : ℂ} (h : 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     z = σ.arcTwo ‖z - σ.vertexTwo‖ (σ.psiTwo z) := by
-  have hp := halfArg_polar_self (ne_zero_of_pos_norm_add_re_sph h) h
+  have hp := halfArg_polar_self (Complex.ne_zero_of_pos_norm_add_re h) h
   rw [Geometry.Euclidean.EuclidShape.norm_rotTwo] at hp
   have e := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
   rw [Geometry.Euclidean.EuclidShape.arcTwo, Geometry.Euclidean.EuclidShape.psiTwo]
@@ -801,7 +802,7 @@ def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.arcThree (r φ : 
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.eq_arcThree {z : ℂ} (h : 0 < ‖z‖ + z.re) : z = Geometry.Euclidean.EuclidShape.arcThree ‖z‖ (discAngle z) := by
   rw [Geometry.Euclidean.EuclidShape.arcThree, zero_add]
-  exact halfArg_polar_self (ne_zero_of_pos_norm_add_re_sph h) h
+  exact halfArg_polar_self (Complex.ne_zero_of_pos_norm_add_re h) h
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.re_bridgeOne_pos_of {z : ℂ} (hz : z ∈ σ.domOne) (h : σ.modOne z ≤ σ.modThree z) :
     0 < (σ.bridgeOne z).re := by

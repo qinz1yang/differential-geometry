@@ -319,4 +319,20 @@ theorem contDiffAt_negHalfArg_comp {S R J : ℂ → ℝ} {z : ℂ} (hS : ContDif
   exact contDiffAt_const.sub (contDiffAt_const.mul (Real.contDiff_arctan.contDiffAt.comp z
     (hJ.div (hS.sub hR) hSR.ne')))
 
+theorem twoCircle_deriv_pos {d B κ P : ℝ} (hd : d ≠ 0) (hB : 0 < B) (hP : 0 < P)
+    (hκ : 0 < κ / d) : 0 < 2 * |d| * B * κ / (d * Real.sqrt P) := by
+  have hs := Real.sqrt_pos.2 hP
+  have e : 2 * |d| * B * κ / (d * Real.sqrt P) = 2 * |d| * B * (κ / d) / Real.sqrt P := by
+    field_simp
+  rw [e]
+  have := abs_pos.2 hd
+  positivity
+
+theorem twoCircle_deriv_neg {d B κ P : ℝ} (hd : d ≠ 0) (hB : 0 < B) (hP : 0 < P)
+    (hκ : κ / d < 0) : 2 * |d| * B * κ / (d * Real.sqrt P) < 0 := by
+  have h := twoCircle_deriv_pos hd hB hP (κ := -κ) (by rw [neg_div]; linarith)
+  have e : 2 * |d| * B * -κ / (d * Real.sqrt P) = -(2 * |d| * B * κ / (d * Real.sqrt P)) := by
+    ring
+  linarith
+
 end DifferentialGeometry.Analysis

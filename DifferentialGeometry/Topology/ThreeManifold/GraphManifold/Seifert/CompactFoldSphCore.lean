@@ -12,6 +12,9 @@ public import DifferentialGeometry.Topology.PlanarJordan.CoreReplacement
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+public import DifferentialGeometry.Analysis.Complex.PolarJacobian
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
 @[expose] public section
 
@@ -23,39 +26,6 @@ open Complex Filter Set Metric
 open scoped ComplexConjugate ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-theorem halfArg_mem_Icc_sph {S R J : ℝ} (hSR : 0 ≤ S + R) (hJ : 0 ≤ J) :
-    0 ≤ halfArg S R J ∧ halfArg S R J ≤ Real.pi := by
-  unfold halfArg
-  have h1 := Real.arctan_lt_pi_div_two (J / (S + R))
-  have h2 : 0 ≤ Real.arctan (J / (S + R)) := Real.arctan_nonneg.2 (div_nonneg hJ hSR)
-  constructor <;> linarith
-
-theorem negHalfArg_mem_Icc_sph {S R J : ℝ} (hSR : 0 ≤ S - R) (hJ : 0 ≤ J) :
-    0 ≤ negHalfArg S R J ∧ negHalfArg S R J ≤ Real.pi := by
-  unfold negHalfArg
-  have h1 := Real.arctan_lt_pi_div_two (J / (S - R))
-  have h2 : 0 ≤ Real.arctan (J / (S - R)) := Real.arctan_nonneg.2 (div_nonneg hJ hSR)
-  constructor <;> linarith
-
-theorem halfArg_mem_Ioo_sph {S R J : ℝ} (hSR : 0 < S + R) (hJ : 0 < J) :
-    0 < halfArg S R J ∧ halfArg S R J < Real.pi :=
-  ⟨halfArg_pos hSR hJ, (halfArg_mem S R J).2⟩
-
-theorem negHalfArg_mem_Ioo_sph {S R J : ℝ} (hSR : 0 < S - R) (hJ : 0 < J) :
-    0 < negHalfArg S R J ∧ negHalfArg S R J < Real.pi :=
-  ⟨(negHalfArg_mem (S := S) (R := R) (J := J)).1, negHalfArg_lt_pi hSR hJ⟩
-
-theorem re_add_nonneg_sph {w : ℂ} {S : ℝ} (h : ‖w‖ = S) : 0 ≤ S + w.re ∧ 0 ≤ S - w.re := by
-  have habs := Complex.abs_re_le_norm w
-  rw [h] at habs
-  constructor <;> linarith only [habs, le_abs_self w.re, neg_abs_le w.re]
-
-theorem re_add_pos_sph {w : ℂ} {S : ℝ} (h : ‖w‖ = S) (hJ : w.im ≠ 0) :
-    0 < S + w.re ∧ 0 < S - w.re := by
-  have habs := Complex.abs_re_lt_norm.2 hJ
-  rw [h] at habs
-  constructor <;> linarith only [habs, le_abs_self w.re, neg_abs_le w.re]
 
 theorem sphCanonF_lt_one {τ x : ℝ} (hτ0 : 0 < τ) (hx0 : 0 ≤ x) (hx : x ≤ 1) :
     sphCanonF τ x < 1 := by
@@ -131,28 +101,16 @@ theorem sphChartSideOne_segment (a b : ℂ) (s : ℝ) :
     ofReal_im, sub_re, sub_im, zero_mul, sub_zero, add_zero]
   ring
 
-theorem im_segment_sph (a b : ℂ) (s : ℝ) :
-    (a + (s : ℂ) * (b - a)).im = (1 - s) * a.im + s * b.im := by
-  simp only [add_im, mul_im, ofReal_re, ofReal_im, sub_im, sub_re, zero_mul, add_zero]
-  ring
-
-omit σ in
-theorem segment_nonneg_sph {s x y : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    0 ≤ (1 - s) * x + s * y := by
-  have ha := mul_nonneg (sub_nonneg.2 h1) hx
-  have hb := mul_nonneg h0 hy
-  exact add_nonneg ha hb
-
 theorem segment_mem_sphChartRegion (ht : 0 ≤ σ.sphTOneTwo) {a b : ℂ}
     (ha : a ∈ σ.sphChartRegion) (hb : b ∈ σ.sphChartRegion) {s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 1) :
     a + (s : ℂ) * (b - a) ∈ σ.sphChartRegion := by
   refine ⟨?_, ?_, ?_⟩
-  · rw [im_segment_sph]
-    exact segment_nonneg_sph h0 h1 ha.1 hb.1
+  · rw [Complex.im_add_ofReal_mul_sub]
+    exact DifferentialGeometry.Analysis.Calculus.convex_combo_nonneg h0 h1 ha.1 hb.1
   · rw [sphChartSideZero_segment]
-    exact segment_nonneg_sph h0 h1 ha.2.1 hb.2.1
+    exact DifferentialGeometry.Analysis.Calculus.convex_combo_nonneg h0 h1 ha.2.1 hb.2.1
   · rw [sphChartSideOne_segment]
-    have hseg := segment_nonneg_sph h0 h1 ha.2.2 hb.2.2
+    have hseg := DifferentialGeometry.Analysis.Calculus.convex_combo_nonneg h0 h1 ha.2.2 hb.2.2
     have hk : 0 ≤ Real.sin σ.θ₁ * σ.sphTOneTwo * (s * (1 - s)) * ‖b - a‖ ^ 2 :=
       mul_nonneg (mul_nonneg (mul_nonneg σ.sin_θ₁_pos.le ht)
         (mul_nonneg h0 (sub_nonneg.2 h1))) (sq_nonneg _)
@@ -304,7 +262,7 @@ theorem sphApexOne_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
     (sector_rotOne_sph hs hz)
   rw [sphApexOne, show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
-  have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₁_mul_sph d0 d1
+  have hb := DifferentialGeometry.Geometry.Euclidean.natCast_mul_mem_Icc_pi σ.θ₁_mul_sph d0 d1
   exact mul_nonneg (div_nonneg (pow_nonneg (norm_nonneg _) _) two_pos.le)
     (Real.sin_nonneg_of_nonneg_of_le_pi hb.1 hb.2)
 
@@ -312,7 +270,7 @@ theorem im_sphApexOne_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < 
     0 < (σ.sphApexOne z).im := by
   obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₁_pos σ.θ₁_le
     (sector_rotOne_pos_sph hs hz hpos)
-  have hne : σ.rotOne z ≠ 0 := Seifert.ne_zero_of_pos_norm_add_re_sph hψ
+  have hne : σ.rotOne z ≠ 0 := Complex.ne_zero_of_pos_norm_add_re hψ
   rw [sphApexOne, show (3 / 2 : ℂ) = ((3 / 2 : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
   have hb := Geometry.Euclidean.natCast_mul_mem_Ioo_pi (by have := σ.two_le_p₁; omega) σ.θ₁_mul_sph d0 d1
@@ -331,7 +289,7 @@ theorem sphApexTwo_bounds {z : ℂ} (hz : z ∈ σ.triangle) :
     (sector_rotTwo_sph hs hz)
   rw [sphApexTwo, show (-(3 / 2) : ℂ) = ((-(3 / 2) : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
-  have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₂_mul_sph d0 d1
+  have hb := DifferentialGeometry.Geometry.Euclidean.natCast_mul_mem_Icc_pi σ.θ₂_mul_sph d0 d1
   exact mul_nonneg (div_nonneg (pow_nonneg (norm_nonneg _) _) two_pos.le)
     (Real.sin_nonneg_of_nonneg_of_le_pi hb.1 hb.2)
 
@@ -339,7 +297,7 @@ theorem im_sphApexTwo_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < 
     0 < (σ.sphApexTwo z).im := by
   obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Ioo_sph σ.θ₂_pos σ.θ₂_le
     (sector_rotTwo_pos_sph hs hz hpos)
-  have hne : σ.rotTwo z ≠ 0 := Seifert.ne_zero_of_pos_norm_add_re_sph hψ
+  have hne : σ.rotTwo z ≠ 0 := Complex.ne_zero_of_pos_norm_add_re hψ
   rw [sphApexTwo, show (-(3 / 2) : ℂ) = ((-(3 / 2) : ℝ) : ℂ) by push_cast; ring,
     im_apex_eq_sph _ hψ]
   have hb := Geometry.Euclidean.natCast_mul_mem_Ioo_pi (by have := σ.two_le_p₂; omega) σ.θ₂_mul_sph d0 d1
@@ -354,7 +312,7 @@ theorem outerGerm_bounds_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
   have hp0 : 0 < ‖z‖ ^ σ.p₃ := pow_pos (norm_pos_iff.2 h0) _
   obtain ⟨hψ, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₃_pos σ.θ₃_le h0
     (sector_three_sph hs hz)
-  have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₃_mul d0 d1
+  have hb := DifferentialGeometry.Geometry.Euclidean.natCast_mul_mem_Icc_pi σ.θ₃_mul d0 d1
   refine ⟨?_, ?_⟩
   · rw [im_outerGerm_eq_sph hψ]
     exact mul_nonneg (by linarith only [hp1]) (Real.sin_nonneg_of_nonneg_of_le_pi hb.1 hb.2)
@@ -377,12 +335,12 @@ theorem sphAngleCornerOne_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hv1 := one_add_conj_vertexOne_ne_sph hs hz
   obtain ⟨-, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₁_pos σ.θ₁_le
     (rotOne_ne_zero_sph hs hv1 h1) (sector_rotOne_sph hs hz)
-  have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₁_mul_sph d0 d1
-  have r1 := re_add_nonneg_sph (norm_sphBridgeOne hs (mem_sphDomOne hs hz h0 h1)).2
-  have r2 := re_add_nonneg_sph (norm_sphBridgeTwo hs (mem_sphDomTwo hs hz h1 h2)).1
+  have hb := DifferentialGeometry.Geometry.Euclidean.natCast_mul_mem_Icc_pi σ.θ₁_mul_sph d0 d1
+  have r1 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeOne hs (mem_sphDomOne hs hz h0 h1)).2
+  have r2 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeTwo hs (mem_sphDomTwo hs hz h1 h2)).1
   simp only [sub_re, div_ofNat_re, Complex.re_ofNat] at r1 r2
-  have a1 := halfArg_mem_Icc_sph r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
-  have a2 := negHalfArg_mem_Icc_sph r2.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
+  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Icc r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
+  have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r2.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
   unfold sphAngleCornerOne sphLensSwitch sphPsiOne sphAngleOneAtOne sphAngleTwoAtOne
   exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
     (Analysis.Real.convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
@@ -398,13 +356,13 @@ theorem sphAngleCornerOne_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hd2 := mem_sphDomTwo hs hz h1 h2
   have j1 := im_sphBridgeOne_pos hs hd1 (hpos 1)
   have j2 := im_sphBridgeTwo_pos hs hd2 (sector_rotTwo_pos_sph hs hz hpos).1
-  have r1 := re_add_pos_sph (norm_sphBridgeOne hs hd1).2
+  have r1 := Complex.add_re_pos_and_sub_re_pos (norm_sphBridgeOne hs hd1).2
     (by simp only [sub_im, div_ofNat_im, Complex.im_ofNat, zero_div, sub_zero]; exact j1.ne')
-  have r2 := re_add_pos_sph (norm_sphBridgeTwo hs hd2).1
+  have r2 := Complex.add_re_pos_and_sub_re_pos (norm_sphBridgeTwo hs hd2).1
     (by simp only [sub_im, div_ofNat_im, Complex.im_ofNat, zero_div, sub_zero]; exact j2.ne')
   simp only [sub_re, div_ofNat_re, Complex.re_ofNat] at r1 r2
-  have a1 := halfArg_mem_Ioo_sph r1.1 j1
-  have a2 := negHalfArg_mem_Ioo_sph r2.2 j2
+  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ioo r1.1 j1
+  have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioo r2.2 j2
   unfold sphAngleCornerOne sphLensSwitch sphPsiOne sphAngleOneAtOne sphAngleTwoAtOne
   exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
     (DifferentialGeometry.Analysis.Real.angle_open_combo_swap (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
@@ -415,12 +373,12 @@ theorem sphAngleCornerTwo_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hv2 := one_add_vertexTwo_ne_sph hs hz
   obtain ⟨-, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₂_pos σ.θ₂_le
     (rotTwo_ne_zero_sph hs hv2 h2) (sector_rotTwo_sph hs hz)
-  have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₂_mul_sph d0 d1
-  have r2 := re_add_nonneg_sph (norm_sphBridgeTwo hs (mem_sphDomTwo hs hz h1 h2)).2
-  have r0 := re_add_nonneg_sph (norm_sphBridgeZero hs (mem_sphDomZero hs hz h0 h2)).2
+  have hb := DifferentialGeometry.Geometry.Euclidean.natCast_mul_mem_Icc_pi σ.θ₂_mul_sph d0 d1
+  have r2 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeTwo hs (mem_sphDomTwo hs hz h1 h2)).2
+  have r0 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeZero hs (mem_sphDomZero hs hz h0 h2)).2
   simp only [add_re, div_ofNat_re, Complex.re_ofNat] at r2 r0
-  have a2 := halfArg_mem_Icc_sph r2.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
-  have a0 := negHalfArg_mem_Icc_sph r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
+  have a2 := DifferentialGeometry.Analysis.halfArg_mem_Icc r2.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
+  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
   unfold sphAngleCornerTwo sphLensSwitch sphPsiTwo sphAngleTwoAtTwo sphAngleZeroAtTwo
   exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
     (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a2 a0)
@@ -436,13 +394,13 @@ theorem sphAngleCornerTwo_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hd0 := mem_sphDomZero hs hz h0 h2
   have j2 := im_sphBridgeTwo_pos hs hd2 (sector_rotTwo_pos_sph hs hz hpos).1
   have j0 := im_sphBridgeZero_pos hs hd0 (hpos 0)
-  have r2 := re_add_pos_sph (norm_sphBridgeTwo hs hd2).2
+  have r2 := Complex.add_re_pos_and_sub_re_pos (norm_sphBridgeTwo hs hd2).2
     (by simp only [add_im, div_ofNat_im, Complex.im_ofNat, zero_div, add_zero]; exact j2.ne')
-  have r0 := re_add_pos_sph (norm_sphBridgeZero hs hd0).2
+  have r0 := Complex.add_re_pos_and_sub_re_pos (norm_sphBridgeZero hs hd0).2
     (by simp only [add_im, div_ofNat_im, Complex.im_ofNat, zero_div, add_zero]; exact j0.ne')
   simp only [add_re, div_ofNat_re, Complex.re_ofNat] at r2 r0
-  have a2 := halfArg_mem_Ioo_sph r2.1 j2
-  have a0 := negHalfArg_mem_Ioo_sph r0.2 j0
+  have a2 := DifferentialGeometry.Analysis.halfArg_mem_Ioo r2.1 j2
+  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioo r0.2 j0
   unfold sphAngleCornerTwo sphLensSwitch sphPsiTwo sphAngleTwoAtTwo sphAngleZeroAtTwo
   exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
     (Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a2 a0)
@@ -452,13 +410,13 @@ theorem sphAngleCornerThree_mem_Icc (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
     0 ≤ σ.sphAngleCornerThree a b w δ z ∧ σ.sphAngleCornerThree a b w δ z ≤ Real.pi := by
   obtain ⟨-, d0, d1⟩ := discAngle_mem_Icc_sph σ.θ₃_pos σ.θ₃_le h0
     (sector_three_sph hs hz)
-  have hb := DifferentialGeometry.Topology.ThreeManifold.Seifert.mul_mem_angle_sphInj σ.θ₃_mul d0 d1
+  have hb := DifferentialGeometry.Geometry.Euclidean.natCast_mul_mem_Icc_pi σ.θ₃_mul d0 d1
   have hb' : 0 ≤ Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z ≤ Real.pi :=
     ⟨by linarith only [hb.2], by linarith only [hb.1]⟩
-  have r0 := re_add_nonneg_sph (norm_sphBridgeZero hs (mem_sphDomZero hs hz h0 h2)).1
-  have r1 := re_add_nonneg_sph (norm_sphBridgeOne hs (mem_sphDomOne hs hz h0 h1)).1
-  have a0 := negHalfArg_mem_Icc_sph r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
-  have a1 := halfArg_mem_Icc_sph r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
+  have r0 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeZero hs (mem_sphDomZero hs hz h0 h2)).1
+  have r1 := Complex.add_re_nonneg_and_sub_re_nonneg (norm_sphBridgeOne hs (mem_sphDomOne hs hz h0 h1)).1
+  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
+  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Icc r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
   unfold sphAngleCornerThree sphNuThree sphAngleZeroAtThree sphAngleOneAtThree
   exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb'
     (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a0 a1)
@@ -476,10 +434,10 @@ theorem sphAngleCornerThree_mem_Ioo (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hd1 := mem_sphDomOne hs hz h0 h1
   have j0 := im_sphBridgeZero_pos hs hd0 (hpos 0)
   have j1 := im_sphBridgeOne_pos hs hd1 (hpos 1)
-  have r0 := re_add_pos_sph (norm_sphBridgeZero hs hd0).1 j0.ne'
-  have r1 := re_add_pos_sph (norm_sphBridgeOne hs hd1).1 j1.ne'
-  have a0 := negHalfArg_mem_Ioo_sph r0.2 j0
-  have a1 := halfArg_mem_Ioo_sph r1.1 j1
+  have r0 := Complex.add_re_pos_and_sub_re_pos (norm_sphBridgeZero hs hd0).1 j0.ne'
+  have r1 := Complex.add_re_pos_and_sub_re_pos (norm_sphBridgeOne hs hd1).1 j1.ne'
+  have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioo r0.2 j0
+  have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ioo r1.1 j1
   unfold sphAngleCornerThree sphNuThree sphAngleZeroAtThree sphAngleOneAtThree
   exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb'
     (Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a0 a1)
@@ -683,10 +641,10 @@ theorem sphChartTwo_dom_of_re {ζ : ℂ} (h1 : 0 ≤ ζ.re) (h2 : 0 ≤ ζ.im) :
     1 - conj σ.vertexTwo * (-exp (-((σ.θ₂ : ℂ) * I)) * ζ) ≠ 0 := by
   have e : 1 - conj σ.vertexTwo * (-exp (-((σ.θ₂ : ℂ) * I)) * ζ) =
       1 + (σ.sideTanTwo : ℂ) * (exp (((-σ.θ₂ : ℝ) : ℂ) * I) * ζ) := by
-    rw [conj_vertexTwo_sph, σ.vertexTwo_eq_real, exp_neg_ofReal_mul_I_sph]
+    rw [conj_vertexTwo_sph, σ.vertexTwo_eq_real, Complex.exp_neg_ofReal_mul_I]
     ring
   rw [e]
-  apply one_add_ne_of_re_nonneg_sph
+  apply Complex.one_add_ne_zero_of_re_nonneg
   rw [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero, mul_re, Complex.exp_ofReal_mul_I_re,
     Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg]
   have hcos : 0 ≤ Real.cos σ.θ₂ := σ.cos_θ₂_nonneg
@@ -742,7 +700,7 @@ theorem one_add_tOneTwo_rotTwo_eq_sph {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 
     exact one_add_vertexTwo_mul_vertexOne_ne_sph hs
   have hz2 : 1 + conj σ.vertexTwo * z ≠ 0 := by rwa [conj_vertexTwo_sph]
   rw [← one_add_conj_sphMoeb_mul hz2 hv, sphMoeb_vertexTwo_vertexOne hs, rotTwo_eq_mul_sph hs,
-    map_neg, map_mul, conj_exp_neg_sph, Complex.conj_ofReal]
+    map_neg, map_mul, Complex.conj_exp_neg_ofReal_mul_I, Complex.conj_ofReal]
   ring
 
 theorem one_add_conj_vertexOne_ne_of_chart_sph {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0)
@@ -752,7 +710,7 @@ theorem one_add_conj_vertexOne_ne_of_chart_sph {z : ℂ} (hv2 : 1 + σ.vertexTwo
   exact ht rfl
 
 theorem one_add_tOneTwo_ne_of_re_sph {ζ : ℂ} (h : 0 ≤ ζ.re) : 1 + (σ.sphTOneTwo : ℂ) * ζ ≠ 0 := by
-  apply one_add_ne_of_re_nonneg_sph
+  apply Complex.one_add_ne_zero_of_re_nonneg
   rw [mul_re, ofReal_re, ofReal_im, zero_mul, sub_zero]
   exact mul_nonneg (tOneTwo_pos_sph hs).le h
 

@@ -250,4 +250,45 @@ theorem norm_mul_ofReal_mul_exp_lt_one {u : ℂ} {ϖ : ℝ} (hu : ‖u‖ = 1) (
     Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg hϖ0]
   exact hϖ1
 
+theorem ne_zero_of_pos_norm_add_re {ζ : ℂ} (h : 0 < ‖ζ‖ + ζ.re) : ζ ≠ 0 := by
+  rintro rfl
+  simp at h
+
+theorem re_pos_of_norm_add_re_pos_of_im_eq_zero {w : ℂ} (h : 0 < ‖w‖ + w.re) (hi : w.im = 0) :
+    0 < w.re := by
+  have hn : ‖w‖ = |w.re| := by
+    rw [← Complex.re_add_im w, hi]
+    simp
+  rw [hn] at h
+  rcases le_or_gt 0 w.re with h' | h'
+  · rcases h'.lt_or_eq with h'' | h''
+    · exact h''
+    · rw [← h''] at h
+      simp at h
+  · rw [abs_of_neg h'] at h
+    linarith
+
+theorem add_re_nonneg_and_sub_re_nonneg {w : ℂ} {S : ℝ} (h : ‖w‖ = S) :
+    0 ≤ S + w.re ∧ 0 ≤ S - w.re := by
+  have habs := Complex.abs_re_le_norm w
+  rw [h] at habs
+  constructor <;> linarith only [habs, le_abs_self w.re, neg_abs_le w.re]
+
+theorem add_re_pos_and_sub_re_pos {w : ℂ} {S : ℝ} (h : ‖w‖ = S) (hJ : w.im ≠ 0) :
+    0 < S + w.re ∧ 0 < S - w.re := by
+  have habs := Complex.abs_re_lt_norm.2 hJ
+  rw [h] at habs
+  constructor <;> linarith only [habs, le_abs_self w.re, neg_abs_le w.re]
+
+theorem im_add_ofReal_mul_sub (a b : ℂ) (s : ℝ) :
+    (a + (s : ℂ) * (b - a)).im = (1 - s) * a.im + s * b.im := by
+  simp only [add_im, mul_im, ofReal_re, ofReal_im, sub_im, sub_re, zero_mul, add_zero]
+  ring
+
+theorem one_add_ne_zero_of_re_nonneg {w : ℂ} (h : 0 ≤ w.re) : 1 + w ≠ 0 := by
+  intro h'
+  have := congrArg Complex.re h'
+  simp only [add_re, one_re, zero_re] at this
+  linarith
+
 end Complex

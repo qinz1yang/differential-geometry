@@ -264,7 +264,7 @@ theorem exists_hasDerivAt_angleOneCone {z : ℂ} (hz : z ∈ σ.domOne) :
   have hsq := Real.sqrt_pos.2 (hP0.self_of_nhds)
   split_ifs with hw0
   · rw [h0] at hw0
-    have hre : 0 < ω₀.re := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.2 (by simpa [wallOne, discOne] using hw0)
+    have hre : 0 < ω₀.re := Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hz.2 (by simpa [wallOne, discOne] using hw0)
     have h3 : (0 : ℝ) < 2 * |0 - -(3 / 2)| * A₀ := by positivity
     have : 0 < ω₀.re * Real.sqrt (outerCofactor K (-(3 / 2)) (y 0) η₁ (σ.cofOne (γ 0))) /
         (2 * |0 - -(3 / 2)| * A₀) := by positivity
@@ -449,7 +449,7 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
       rw [hc, Complex.norm_exp]
       simp
     have hre : 0 < (c * ω₀).re := by
-      apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
+      apply Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero
       · rw [norm_mul, hnc, one_mul]
         exact hz.2
       · have := hwc 0

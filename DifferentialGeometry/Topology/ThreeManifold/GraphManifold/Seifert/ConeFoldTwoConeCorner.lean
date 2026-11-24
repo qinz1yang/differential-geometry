@@ -10,6 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 
 @[expose] public section
 
@@ -26,11 +27,6 @@ namespace ConeShape
 
 variable (σ : ConeShape)
 
-theorem conj_exp_mul_I (θ : ℝ) : conj (exp ((θ : ℂ) * I)) = (exp ((θ : ℂ) * I))⁻¹ := by
-  rw [← Complex.exp_conj, ← Complex.exp_neg]
-  congr 1
-  simp
-
 theorem vertex_ratio :
     conj σ.vertexTwo - σ.vertexOne =
       exp ((σ.θ₁ : ℂ) * I) * exp ((σ.θ₂ : ℂ) * I) * (σ.vertexTwo - conj σ.vertexOne) := by
@@ -42,8 +38,12 @@ theorem vertex_ratio :
     rw [hF, ← Complex.exp_neg, show ((Real.pi - σ.θ₂ : ℝ) : ℂ) * I =
       Real.pi * I + -((σ.θ₂ : ℂ) * I) by push_cast; ring, Complex.exp_add, Complex.exp_pi_mul_I]
     ring
+  have hconjOne : conj (exp ((σ.θ₁ : ℂ) * I)) = (exp ((σ.θ₁ : ℂ) * I))⁻¹ := by
+    rw [Geometry.Euclidean.EuclidShape.conj_exp_mul_I, Complex.exp_neg]
+  have hconjTwo : conj (exp ((σ.θ₂ : ℂ) * I)) = (exp ((σ.θ₂ : ℂ) * I))⁻¹ := by
+    rw [Geometry.Euclidean.EuclidShape.conj_exp_mul_I, Complex.exp_neg]
   rw [vertexTwo_eq, vertexOne_eq, h2, map_add, map_add, Complex.conj_ofReal, map_div₀, map_div₀,
-    map_neg, map_inv₀, map_ofNat, conj_exp_mul_I, conj_exp_mul_I, ← hE, ← hF, inv_inv]
+    map_neg, map_inv₀, map_ofNat, hconjOne, hconjTwo, ← hE, ← hF, inv_inv]
   field_simp
   ring
 
@@ -58,14 +58,16 @@ theorem discTwo_moebius (hθ : 0 < σ.θ₂) {z : ℂ} (hz : 0 < z.im) :
   have hd : σ.vertexTwo - conj σ.vertexOne ≠ 0 := Geometry.Hyperbolic.sub_conj_ne_zero hv1 hv2
   have hu : (conj σ.vertexTwo - σ.vertexOne) / (σ.vertexTwo - conj σ.vertexOne) = E * F := by
     rw [div_eq_iff hd, σ.vertex_ratio]
+  have hconjOne : conj (exp ((σ.θ₁ : ℂ) * I)) = (exp ((σ.θ₁ : ℂ) * I))⁻¹ := by
+    rw [Geometry.Euclidean.EuclidShape.conj_exp_mul_I, Complex.exp_neg]
   have hω : Geometry.Hyperbolic.coneDisc σ.vertexOne z = E * σ.rotOne z := by
     rw [rotOne, discOne, show -((σ.θ₁ : ℂ) * I) = ((-σ.θ₁ : ℝ) : ℂ) * I by push_cast; ring,
-      exp_neg_ofReal_mul_I_eq_conj, ← hE, conj_exp_mul_I, ← hE]
+      exp_neg_ofReal_mul_I_eq_conj, ← hE, hconjOne, ← hE]
     field_simp
   have hv : Geometry.Hyperbolic.coneDisc σ.vertexOne σ.vertexTwo = (σ.tCone : ℂ) * E :=
     σ.coneDisc_vertexOne_vertexTwo hθ
   have hcv : conj (Geometry.Hyperbolic.coneDisc σ.vertexOne σ.vertexTwo) = (σ.tCone : ℂ) * E⁻¹ := by
-    rw [hv, map_mul, Complex.conj_ofReal, hE, conj_exp_mul_I]
+    rw [hv, map_mul, Complex.conj_ofReal, hE, hconjOne]
   rw [hu, hω, hcv, hv] at h
   have key : E * (σ.rotOne z - σ.tCone) =
       E * (-(σ.discTwo z * F * (1 - σ.tCone * σ.rotOne z))) := by

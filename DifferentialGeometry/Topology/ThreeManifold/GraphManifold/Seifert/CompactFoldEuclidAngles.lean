@@ -12,6 +12,8 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.NormDerivative
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 
 @[expose] public section
 
@@ -245,10 +247,10 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hr : 0 < (σ.rotOne z).re :=
-      DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hψ (by rw [← Geometry.Euclidean.EuclidShape.wallSide_one_eq_im_rotOne]; exact hw)
+      Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hψ (by rw [← Geometry.Euclidean.EuclidShape.wallSide_one_eq_im_rotOne]; exact hw)
     have := Real.sqrt_pos.2 hP0
     positivity
-  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_pos (by norm_num) hB0 hP0
     have hn : 0 < ‖z‖ := norm_pos_iff.2 h0
     have : 0 < Geometry.Euclidean.EuclidShape.profileSlope * Real.sin σ.θ₂ / ‖z‖ := by
       have := σ.sin_θ₂_pos
@@ -283,7 +285,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hr : 0 < ((Real.sin σ.θ₃ : ℂ) - σ.rotTwo z).re := by
-      apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
+      apply Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero
       · rw [← σ.norm_sub_vertexOne_eq_rotTwo, sub_re, ofReal_re]
         exact hz.2.1
       · rw [sub_im, ofReal_im, zero_sub, neg_eq_zero]
@@ -296,7 +298,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
         Real.sqrt (σ.cofBridgeTwo z) / (2 * |-(3 / 2) - 3 / 2| * σ.modOne z) := by ring
     rw [e]
     positivity
-  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_pos (by norm_num) hB0 hP0
     have hn : 0 < ‖z - σ.vertexTwo‖ := norm_pos_iff.2 (sub_ne_zero.2 h2)
     have : 0 < Geometry.Euclidean.EuclidShape.profileSlope * Real.sin σ.θ₃ / ‖z - σ.vertexTwo‖ := by
       have := σ.sin_θ₃_pos
@@ -340,10 +342,10 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
   rw [e]
   refine ⟨_, ?_, h⟩
   split_ifs with hw
-  · have hr : 0 < (σ.rotTwo z).re := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hψ hw
+  · have hr : 0 < (σ.rotTwo z).re := Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hψ hw
     have := Real.sqrt_pos.2 hP0
     positivity
-  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_pos (by norm_num) hB0 hP0
     have hn : 0 < ‖z - σ.vertexOne‖ := norm_pos_iff.2 (sub_ne_zero.2 h1)
     have : 0 < Geometry.Euclidean.EuclidShape.profileSlope * Real.sin σ.θ₃ / ‖z - σ.vertexOne‖ := by
       have := σ.sin_θ₃_pos
@@ -386,7 +388,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hr : 0 < (σ.vertexTwo - z).re := by
-      apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
+      apply Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero
       · rw [← norm_neg, neg_sub, sub_re, show σ.vertexTwo.re = Real.sin σ.θ₁ from Complex.ofReal_re _]
         exact hz.2.1
       · rw [sub_im, σ.vertexTwo_im, zero_sub, neg_eq_zero]
@@ -403,7 +405,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
     rw [e]
     have : 0 < -((z - σ.vertexTwo) * I).im := by linarith
     positivity
-  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_pos_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_pos (by norm_num) hB0 hP0
     have hn : 0 < ‖z‖ := norm_pos_iff.2 h0
     have : 0 < Geometry.Euclidean.EuclidShape.profileSlope * Real.sin σ.θ₁ / ‖z‖ := by
       have := σ.sin_θ₁_pos
@@ -444,7 +446,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
   rw [e]
   refine ⟨_, ?_, h⟩
   split_ifs with hw
-  · have hr : 0 < z.re := DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph hz.1 hw
+  · have hr : 0 < z.re := Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero hz.1 hw
     have hr' : 0 < (z * I).im := by
       simp only [mul_im, I_re, I_im, mul_zero, mul_one, add_zero]
       exact hr
@@ -452,7 +454,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
     have : 0 < (z * I).im * Real.sqrt (σ.cofBridgeZero z) /
         (2 * |-(3 / 2) - 0| * σ.modThree z) := by positivity
     linarith
-  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_neg_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_neg (by norm_num) hB0 hP0
     have hn : 0 < ‖z - σ.vertexTwo‖ := norm_pos_iff.2 (sub_ne_zero.2 h2)
     have : 0 < Geometry.Euclidean.EuclidShape.profileSlope * Real.sin σ.θ₁ / ‖z - σ.vertexTwo‖ := by
       have := σ.sin_θ₁_pos
@@ -495,7 +497,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
   refine ⟨_, ?_, h⟩
   split_ifs with hw
   · have hr : 0 < (exp (-((σ.θ₃ : ℂ) * I)) * z).re := by
-      apply DifferentialGeometry.Topology.ThreeManifold.Seifert.re_pos_of_im_eq_zero_sph
+      apply Complex.re_pos_of_norm_add_re_pos_of_im_eq_zero
       · rw [norm_mul, show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by push_cast; ring,
           norm_exp_ofReal_mul_I, one_mul, ← show -((σ.θ₃ : ℂ) * I) = ((-σ.θ₃ : ℝ) : ℂ) * I by
             push_cast; ring]
@@ -511,7 +513,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
         Real.sqrt (σ.cofBridgeOne z) / (2 * |3 / 2 - 0| * σ.modThree z)) := by ring
     rw [e]
     linarith
-  · apply DifferentialGeometry.Topology.ThreeManifold.Seifert.twoCircle_div_sqrt_neg_sph (by norm_num) hB0 hP0
+  · apply DifferentialGeometry.Analysis.twoCircle_deriv_neg (by norm_num) hB0 hP0
     have hn : 0 < ‖z - σ.vertexOne‖ := norm_pos_iff.2 (sub_ne_zero.2 h1)
     have : 0 < Geometry.Euclidean.EuclidShape.profileSlope * Real.sin σ.θ₂ / ‖z - σ.vertexOne‖ := by
       have := σ.sin_θ₂_pos
@@ -707,7 +709,7 @@ def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.psiTwo (z : ℂ) 
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_discAngle_comp {f : ℂ → ℂ} {z : ℂ} (hf : ContDiffAt ℝ ∞ f z)
     (h : 0 < ‖f z‖ + (f z).re) : ContDiffAt ℝ ∞ (fun u => discAngle (f u)) z :=
-  ConeShape.contDiffAt_halfArg_comp (hf.norm ℝ (ne_zero_of_pos_norm_add_re_sph h))
+  ConeShape.contDiffAt_halfArg_comp (hf.norm ℝ (Complex.ne_zero_of_pos_norm_add_re h))
     (Complex.contDiffAt_re_comp hf) (Complex.contDiffAt_im_comp hf) h
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.contDiffAt_psiOne {z : ℂ} (h : 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
@@ -733,7 +735,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.hasDerivAt_di
     hc.eventually (gt_mem_nhds (by simpa using hm.2))
   have hev : ∀ᶠ t : ℝ in 𝓝 0, discAngle w + t = discAngle (w * exp ((t : ℂ) * I)) := by
     filter_upwards [h1, h2] with t ht1 ht2
-    exact (discAngle_mul_exp (ne_zero_of_pos_norm_add_re_sph h) h ht1 ht2).symm
+    exact (discAngle_mul_exp (Complex.ne_zero_of_pos_norm_add_re h) h ht1 ht2).symm
   have hlin : HasDerivAt (fun t : ℝ => discAngle w + t) 1 0 := by
     simpa using (hasDerivAt_id' (0 : ℝ)).const_add (discAngle w)
   exact hlin.congr_of_eventuallyEq (hev.mono fun t ht => ht.symm)
@@ -785,7 +787,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_exp
     (h1 : -Real.pi < θ - discAngle w) (h2 : θ - discAngle w < Real.pi) :
     discAngle (exp ((θ : ℂ) * I) * conj w) = θ - discAngle w := by
   have hc : 0 < ‖conj w‖ + (conj w).re := by rwa [Complex.norm_conj, conj_re]
-  rw [mul_comm, discAngle_mul_exp (ne_zero_of_pos_norm_add_re_sph hc) hc
+  rw [mul_comm, discAngle_mul_exp (Complex.ne_zero_of_pos_norm_add_re hc) hc
     (by rw [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_conj]; linarith) (by rw [_root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_conj]; linarith), _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.discAngle_conj]
   ring
 

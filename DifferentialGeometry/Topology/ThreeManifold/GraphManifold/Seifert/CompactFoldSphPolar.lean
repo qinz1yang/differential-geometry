@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
 @[expose] public section
 
@@ -68,7 +70,7 @@ theorem ne_zero_of_domOne {z : ℂ} (hz : z ∈ σ.sphDomOne) : z ≠ 0 := by
 
 omit hs in
 theorem ne_zero_of_domZero {z : ℂ} (hz : z ∈ σ.sphDomZero) : z ≠ 0 :=
-  ne_zero_of_pos_norm_add_re_sph hz.1
+  Complex.ne_zero_of_pos_norm_add_re hz.1
 
 theorem contDiffAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
     (hpos : 0 < σ.sphModOne z + ((σ.sphBridgeOne z).re - 3 / 2)) :
@@ -299,14 +301,14 @@ theorem hasDerivAt_sphPsiThree_sphCirc {z : ℂ} (hψ : 0 < ‖z‖ + z.re) :
 
 theorem rotOne_refl_one_sph (z : ℂ) : σ.rotOne (σ.refl 1 z) = conj (σ.rotOne z) := by
   rw [rotOne_eq_mul_sph hs, rotOne_eq_mul_sph hs, sphMoeb_vertexOne_refl_one, map_mul,
-    map_neg, conj_exp_neg_sph, exp_two_mul_eq_sph]
+    map_neg, Complex.conj_exp_neg_ofReal_mul_I, Complex.exp_two_mul_ofReal_mul_I]
   have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₃
   linear_combination (-(exp ((σ.θ₃ : ℂ) * I) * conj (sphMoeb σ.vertexOne z))) * this
 
 theorem rotTwo_refl_zero_sph (z : ℂ) :
     σ.rotTwo (σ.refl 0 z) = exp (2 * (σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z) := by
   rw [rotTwo_eq_mul_sph hs, rotTwo_eq_mul_sph hs, sphMoeb_vertexTwo_refl_zero, map_mul,
-    map_neg, Geometry.Euclidean.EuclidShape.conj_exp_mul_I, exp_two_mul_eq_sph]
+    map_neg, Geometry.Euclidean.EuclidShape.conj_exp_mul_I, Complex.exp_two_mul_ofReal_mul_I]
   have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
   linear_combination (exp ((σ.θ₂ : ℂ) * I) * conj (sphMoeb σ.vertexTwo z)) * this
 

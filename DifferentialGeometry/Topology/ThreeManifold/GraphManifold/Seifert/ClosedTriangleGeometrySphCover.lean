@@ -296,7 +296,7 @@ theorem rotTwo_vertexOne_real : exp (-(2 * (K.σ.θ₂ : ℂ) * I)) *
   have e : discV K.σ.vertexTwo K.σ.vertexOne =
       -(exp (-((K.σ.θ₂ : ℂ) * I)) * K.σ.sphTOneTwo) :=
     CompactShape.sphMoeb_vertexTwo_vertexOne K.hσ
-  rw [e, map_neg, map_mul, CompactShape.conj_exp_neg_sph, conj_ofReal]
+  rw [e, map_neg, map_mul, Complex.conj_exp_neg_ofReal_mul_I, conj_ofReal]
   have h : exp (-(2 * (K.σ.θ₂ : ℂ) * I)) * exp ((K.σ.θ₂ : ℂ) * I) =
       exp (-((K.σ.θ₂ : ℂ) * I)) := by
     rw [← Complex.exp_add]

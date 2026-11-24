@@ -6,6 +6,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Calculus.Derivative
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
 @[expose] public section
 
@@ -120,7 +121,7 @@ theorem one_add_conj_vertexOne_refl_two_ne_sph {z : ℂ} (hz : z ∈ σ.reflChar
     exact one_add_vertexTwo_mul_refl_two_sph hs hz
   have ha : a = u * conj a := by
     rw [ha_def, sphMoeb_vertexTwo_vertexOne hs, hu_def, map_neg, map_mul,
-      Complex.conj_ofReal, conj_exp_neg_sph, exp_neg_two_mul_eq_sph]
+      Complex.conj_ofReal, Complex.conj_exp_neg_ofReal_mul_I, Complex.exp_neg_two_mul_ofReal_mul_I]
     have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₂
     linear_combination (exp (-((σ.θ₂ : ℂ) * I)) * σ.sphTOneTwo) * this
   have hω : sphMoeb σ.vertexTwo (σ.refl 2 z) = u * conj (sphMoeb σ.vertexTwo z) := by
@@ -164,7 +165,7 @@ theorem rotOne_refl_two_sph {z : ℂ} (hz : z ∈ σ.reflChart 2)
     exact one_add_vertexTwo_mul_refl_two_sph hs hz
   rw [rotOne_eq_rotTwo_sph hs h1' h2', rotOne_eq_rotTwo_sph hs h1 h2, rotTwo_refl_two_sph hs hz,
     ← Complex.conj_ofReal σ.sphTOneTwo, sphMoeb_conj, Complex.conj_ofReal, map_neg, map_mul,
-    Geometry.Euclidean.EuclidShape.conj_exp_mul_I, exp_two_mul_eq_sph]
+    Geometry.Euclidean.EuclidShape.conj_exp_mul_I, Complex.exp_two_mul_ofReal_mul_I]
   have := Geometry.Euclidean.EuclidShape.exp_mul_I_mul_exp_neg σ.θ₁
   linear_combination (exp ((σ.θ₁ : ℂ) * I) * conj (sphMoeb σ.sphTOneTwo (σ.rotTwo z))) * this
 
@@ -424,7 +425,7 @@ theorem sphCornerOne_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflCh
       (σ.sphLensSwitch β β' z = 0 ∧ σ.sphLensSwitch β β' (σ.refl 2 z) = 0)) :
     σ.sphCornerOne a b β β' (σ.refl 2 z) = conj (σ.sphCornerOne a b β β' z) := by
   have hn : ‖σ.rotOne (σ.refl 2 z)‖ = ‖σ.rotOne z‖ := by
-    rw [rotOne_refl_two_sph hs hz hv1, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
+    rw [rotOne_refl_two_sph hs hz hv1, norm_mul, Complex.norm_conj, Complex.exp_two_mul_ofReal_mul_I, norm_mul,
       _root_.Complex.norm_exp_ofReal_mul_I, one_mul, one_mul]
   have hp : (σ.p₁ : ℝ) * σ.θ₁ = Real.pi := by rw [mul_comm]; exact σ.θ₁_mul_sph
   have hΘ : σ.sphAngleCornerOne a b β β' (σ.refl 2 z) =

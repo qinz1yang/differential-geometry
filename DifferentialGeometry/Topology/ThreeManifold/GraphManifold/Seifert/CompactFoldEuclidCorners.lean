@@ -11,6 +11,7 @@ public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -278,7 +279,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_co
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.polar_pow {w : ℂ} (h : 0 < ‖w‖ + w.re) (p : ℕ) :
     w ^ p = ((‖w‖ ^ p : ℝ) : ℂ) * exp ((((p : ℝ) * discAngle w : ℝ) : ℂ) * I) := by
-  conv_lhs => rw [halfArg_polar_self (ne_zero_of_pos_norm_add_re_sph h) h]
+  conv_lhs => rw [halfArg_polar_self (Complex.ne_zero_of_pos_norm_add_re h) h]
   rw [mul_pow, ← Complex.exp_nat_mul]
   push_cast
   ring_nf
@@ -756,7 +757,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_co
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp {z : ℂ} (h : 0 < ‖z‖ + z.re) :
     conj z / ‖z‖ = exp (((-discAngle z : ℝ) : ℂ) * I) := by
-  have hz := ne_zero_of_pos_norm_add_re_sph h
+  have hz := Complex.ne_zero_of_pos_norm_add_re h
   have hn : (‖z‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (norm_ne_zero_iff.2 hz)
   have hc : conj z = (‖z‖ : ℂ) * exp (((-discAngle z : ℝ) : ℂ) * I) := by
     conv_lhs => rw [halfArg_polar_self hz h]

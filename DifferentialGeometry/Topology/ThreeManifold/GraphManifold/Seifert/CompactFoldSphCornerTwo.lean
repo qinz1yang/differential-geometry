@@ -4,6 +4,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Calculus.Derivative
+public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
 @[expose] public section
 
@@ -52,7 +54,7 @@ include hs
 
 omit hs in
 theorem rotTwo_ne_zero_of_domTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo) : σ.rotTwo z ≠ 0 :=
-  ne_zero_of_pos_norm_add_re_sph hz.2.2.1
+  Complex.ne_zero_of_pos_norm_add_re hz.2.2.1
 
 theorem contDiffAt_norm_rotTwo {z : ℂ} (hv2 : 1 + σ.vertexTwo * z ≠ 0)
     (hne : σ.rotTwo z ≠ 0) : ContDiffAt ℝ ∞ (fun u => ‖σ.rotTwo u‖) z :=
@@ -243,7 +245,7 @@ theorem sphCornerTwo_refl_zero (a b β β' : ℝ) {z : ℂ}
       (σ.sphLensSwitch β β' z = 1 ∧ σ.sphLensSwitch β β' (σ.refl 0 z) = 1)) :
     σ.sphCornerTwo a b β β' (σ.refl 0 z) = conj (σ.sphCornerTwo a b β β' z) := by
   have hn : ‖σ.rotTwo (σ.refl 0 z)‖ = ‖σ.rotTwo z‖ := by
-    rw [rotTwo_refl_zero_sph hs, norm_mul, Complex.norm_conj, exp_two_mul_eq_sph, norm_mul,
+    rw [rotTwo_refl_zero_sph hs, norm_mul, Complex.norm_conj, Complex.exp_two_mul_ofReal_mul_I, norm_mul,
       _root_.Complex.norm_exp_ofReal_mul_I, one_mul, one_mul]
   have hp : (σ.p₂ : ℝ) * σ.θ₂ = Real.pi := by rw [mul_comm]; exact σ.θ₂_mul_sph
   have hΘ : σ.sphAngleCornerTwo a b β β' (σ.refl 0 z) =
