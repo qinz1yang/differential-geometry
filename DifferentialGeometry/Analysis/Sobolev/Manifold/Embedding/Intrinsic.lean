@@ -13,11 +13,10 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-noncomputable section
+section
 
 open MeasureTheory
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open scoped _root_.Manifold ContDiff
 
 theorem sobolev_intrinsic
@@ -220,13 +219,13 @@ theorem sq_sobolev_two_lpNorm
         (gradFun (I := I) g u x)
         (gradFun (I := I) g u x)))
     2 (riemannianVolumeMeasure I M g)
-  have hA : 0 ≤ A := lpNorm_nonneg
-  have hB : 0 ≤ B := lpNorm_nonneg
-  have hD : 0 ≤ D := lpNorm_nonneg
+  have : 0 ≤ A := lpNorm_nonneg
+  have : 0 ≤ B := lpNorm_nonneg
+  have : 0 ≤ D := lpNorm_nonneg
   have hmain : A ≤ C * (B + D) := hSob hu
   have hsquare : A ^ 2 ≤ (C * (B + D)) ^ 2 := by
     nlinarith
-  have hadd : (B + D) ^ 2 ≤ 2 * (B ^ 2 + D ^ 2) := by
+  have : (B + D) ^ 2 ≤ 2 * (B ^ 2 + D ^ 2) := by
     nlinarith [sq_nonneg (B - D)]
   dsimp only [A, B, D] at hsquare ⊢
   calc

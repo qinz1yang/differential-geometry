@@ -58,7 +58,7 @@ theorem sum_range_le_mul_sum_range_add_of_pointwise_le
         intro j hj
         rw [Finset.mem_range] at hj ⊢
         omega
-      have hle := Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hw j)
+      have := Finset.sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => hw j)
       linarith
     calc
       ∑ i ∈ Finset.range (a + 1),

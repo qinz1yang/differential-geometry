@@ -201,7 +201,7 @@ theorem exists_weakly_convergent_gradients_of_tendsto_eLpNorm
     (Eventually.of_forall fun n => ⟨(U (σ n), V (σ n)),
       mem_smoothTestGraph_closure hΩ (hf (σ n)), rfl⟩)
   obtain ⟨w, hw, heq⟩ := hmem
-  have heqw : w = (hv.toLp v, G) := (toWeakSpace ℝ (X × Y)).injective heq
+  have : w = (hv.toLp v, G) := (toWeakSpace ℝ (X × Y)).injective heq
   subst w
   obtain ⟨hv0, hvG⟩ := memW01p_of_mem_smoothTestGraph_closure hΩ hv hw
   have hGC : ‖G‖ ≤ C := by

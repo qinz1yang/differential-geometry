@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.PositiveApproximation
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open MeasureTheory Filter
 open scoped Manifold ContDiff Topology

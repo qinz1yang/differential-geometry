@@ -11,7 +11,7 @@ public import Mathlib.Algebra.Order.Star.Real
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory MeasureTheory.Measure Metric Filter Topology Set Function
 open scoped ENNReal NNReal Convolution Pointwise BigOperators
@@ -45,7 +45,7 @@ theorem eLpNorm_convolution_le_of_integral_eq_one
   have : SigmaFinite μ := SigmaFinite.of_isFiniteMeasureOnCompacts μ
   have hη_integrable : Integrable η μ := hη_cont.integrable_of_hasCompactSupport hη_cs
   classical
-  have hu_aestrong : AEStronglyMeasurable u μ := hu.aestronglyMeasurable
+  have : AEStronglyMeasurable u μ := hu.aestronglyMeasurable
   have h_pt_jensen : ∀ x : E,
       ‖(η ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] u) x‖ ^ (2 : ℝ) ≤
       ((fun y => ‖u y‖ ^ (2 : ℝ))

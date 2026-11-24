@@ -8,7 +8,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set MeasureTheory
 open scoped NNReal
@@ -115,7 +115,7 @@ theorem integral_deriv_comp_piecewise_affine_sq_le
   have hpart (i : ℕ) (hi : i < N) :
       (∫ t in a i..a (i + 1), ‖deriv b t‖ ^ 2) ≤ (KΓ : ℝ) ^ 2 * N * (Δ i) ^ 2 := by
     let L : ℝ≥0 := ⟨(KΓ : ℝ) * (N : ℝ) * Δ i, by
-      have hd : 0 ≤ Δ i := hinc i
+      have : 0 ≤ Δ i := hinc i
       positivity⟩
     have hlocal : LipschitzOnWith L b (Icc (a i) (a (i + 1))) := by
       apply LipschitzOnWith.of_dist_le_mul

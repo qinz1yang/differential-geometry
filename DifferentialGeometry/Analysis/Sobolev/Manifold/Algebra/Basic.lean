@@ -338,11 +338,11 @@ private lemma eLpNorm_Eu_dR_Ev_bound
         (fderiv ℝ (liftedPou (I := I) (M := M) α) y) (EuclideanSpace.single i (1 : ℝ)) *
         leftSmoothFactor (I := I) (M := M) α b v y‖ ≤ uMax * vMax * C_R := by
     intro y
-    have hEu_bd := leftSmoothFactor_norm_le_of_bound (I := I) (M := M) α
+    have := leftSmoothFactor_norm_le_of_bound (I := I) (M := M) α
       hb_le_one hu_bound huMax_nn y
-    have hEv_bd := leftSmoothFactor_norm_le_of_bound (I := I) (M := M) α
+    have := leftSmoothFactor_norm_le_of_bound (I := I) (M := M) α
       hb_le_one hv_bound hvMax_nn y
-    have h_dR_bd : ‖(fderiv ℝ (liftedPou (I := I) (M := M) α) y)
+    have : ‖(fderiv ℝ (liftedPou (I := I) (M := M) α) y)
         (EuclideanSpace.single i (1 : ℝ))‖ ≤ C_R := by
       have h := ContinuousLinearMap.le_opNorm
         (fderiv ℝ (liftedPou (I := I) (M := M) α) y)
@@ -495,9 +495,9 @@ private lemma per_chart_bilinear_bound
       (d := d) p i Pv Ω) p (volume.restrict Ω) with hgPv_def
   set vMax_e : ℝ≥0∞ := ENNReal.ofReal vMax with hvMax_e_def
   set uMax_e : ℝ≥0∞ := ENNReal.ofReal uMax with huMax_e_def
-  have h_Pu_bound : ∀ y, ‖Pu y‖ ≤ uMax := smoothPushed_norm_le_of_bound
+  have : ∀ y, ‖Pu y‖ ≤ uMax := smoothPushed_norm_le_of_bound
     (I := I) (M := M) α hu_bound huMax_nn
-  have h_Pv_bound : ∀ y, ‖Pv y‖ ≤ vMax := smoothPushed_norm_le_of_bound
+  have : ∀ y, ‖Pv y‖ ≤ vMax := smoothPushed_norm_le_of_bound
     (I := I) (M := M) α hv_bound hvMax_nn
   have h_Eu_bound : ∀ y, ‖Eu y‖ ≤ uMax :=
     leftSmoothFactor_norm_le_of_bound (I := I) (M := M) α hb_le_one hu_bound huMax_nn
@@ -528,7 +528,7 @@ private lemma per_chart_bilinear_bound
     obtain ⟨Cu1, hCu1_nn, hCu1_bd⟩ := iteratedFDeriv_bound_of_compactSupport
       hPu_smooth (smoothPushed_hasCompactSupport (I := I) (M := M) α u) 1
     set Cu := max Cu0 Cu1
-    have hCu_nn : 0 ≤ Cu := le_max_of_le_left hCu0_nn
+    have : 0 ≤ Cu := le_max_of_le_left hCu0_nn
     have hPu_bd_C : ∀ y ∈ Ω, ‖Pu y‖ ≤ Cu := fun y _ => by
       have h := hCu0_bd y; rw [norm_iteratedFDeriv_zero] at h
       exact h.trans (le_max_left _ _)
@@ -623,7 +623,7 @@ private lemma per_chart_bilinear_bound
       h_Eu_cont.aestronglyMeasurable.mul h_chosen_cont_AESM
     have h_AESM_f2 : AEStronglyMeasurable f2 (volume.restrict Ω) :=
       (h_Eu_cont.mul h_dR_cont).aestronglyMeasurable.mul h_Ev_cont.aestronglyMeasurable
-    have h_AESM_f3 : AEStronglyMeasurable f3 (volume.restrict Ω) :=
+    have : AEStronglyMeasurable f3 (volume.restrict Ω) :=
       h_dPu_cont.aestronglyMeasurable.mul h_Ev_cont.aestronglyMeasurable
     have h_eq_pointwise :
         (fun y => Eu y * DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
@@ -635,10 +635,10 @@ private lemma per_chart_bilinear_bound
       show _ = _
       ring
     rw [h_eq_pointwise]
-    have h_AESM_neg_f2 : AEStronglyMeasurable (fun y => -f2 y) (volume.restrict Ω) := by
+    have : AEStronglyMeasurable (fun y => -f2 y) (volume.restrict Ω) := by
       have : AEStronglyMeasurable (-f2) (volume.restrict Ω) := h_AESM_f2.neg
       exact this
-    have h_AESM_f1_neg_f2 : AEStronglyMeasurable (fun y => f1 y + -f2 y) (volume.restrict Ω) := by
+    have : AEStronglyMeasurable (fun y => f1 y + -f2 y) (volume.restrict Ω) := by
       have : AEStronglyMeasurable (f1 + -f2) (volume.restrict Ω) := h_AESM_f1.add h_AESM_f2.neg
       exact this
     have h_addLR : (fun y => f1 y + -f2 y + f3 y) = (fun y => f1 y + -f2 y) + f3 := by
@@ -763,7 +763,7 @@ private lemma per_chart_bilinear_bound
         ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg h_inv
       rw [h_eq1, h_rpow, hvolK_pow_def]
     have h_uvCR_nn : 0 ≤ uMax * vMax * C_R := by positivity
-    have h_uvCR_volK_nn : 0 ≤ (uMax * vMax * C_R) * vol_K_pow :=
+    have : 0 ≤ (uMax * vMax * C_R) * vol_K_pow :=
       mul_nonneg h_uvCR_nn hvolK_pow_nn
     have hBα_eq : Bα * uMax * vMax = (d : ℝ) * ((uMax * vMax * C_R) * vol_K_pow) := by
       rw [hBα_def]; ring

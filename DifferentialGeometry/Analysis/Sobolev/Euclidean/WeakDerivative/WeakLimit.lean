@@ -8,7 +8,7 @@ public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology
@@ -123,7 +123,7 @@ theorem exists_subseq_weak_gradient_of_tendsto_eLpNorm_two
       (real_inner_le_norm (V (σ n)) G).trans
         (mul_le_mul_of_nonneg_right (hbound (σ n)) (norm_nonneg G)))
     rw [real_inner_self_eq_norm_sq] at hvv
-    have hC : 0 ≤ C := (norm_nonneg (V 0)).trans (hbound 0)
+    have : 0 ≤ C := (norm_nonneg (V 0)).trans (hbound 0)
     nlinarith [norm_nonneg G]
   exact ⟨σ, G, hσ, hGC, hG, hasWeakPartialDeriv_of_tendsto_L2_weak_gradient
     (fun n => hf (σ n)) hv (hlim.comp hσ.tendsto_atTop) hG⟩

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.QuadraticLowerSemicon
 
 section
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set
 open scoped ENNReal NNReal Topology

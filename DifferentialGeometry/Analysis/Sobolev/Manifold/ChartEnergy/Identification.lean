@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Manifold.ChartEnergy.Density
 
 section
 
-noncomputable section
+section
 
 open Set Filter MeasureTheory Manifold
 open scoped Topology ContDiff Manifold

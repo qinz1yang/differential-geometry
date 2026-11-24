@@ -88,7 +88,7 @@ theorem exists_eLpNorm_gt_two_bound_smooth
             eLpNorm (fun x => Real.sqrt (g.inner x (gradFun g u x) (gradFun g u x))) 2
               (riemannianVolumeMeasure I M g)) := by
   let n : ℝ := Module.finrank ℝ E
-  have hn : 2 ≤ n := by
+  have : 2 ≤ n := by
     change (2 : ℝ) ≤ (Module.finrank ℝ E : ℝ)
     exact_mod_cast hdim
   let p : ℝ := 2 * n / (n + 1)

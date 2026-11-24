@@ -66,11 +66,11 @@ theorem HasWeakRiemannianGradLp.ae_eq [CompactSpace M] [T2Space M]
     intro i
     simpa only [ContinuousLinearMap.coe_coe, chartBasisFamily_apply] using hcoeff i
   have heval := congrArg (fun L : TangentSpace I x →ₗ[ℝ] ℝ => L (G x - G' x)) hlin
-  have hzero : g.inner x (G x - G' x) (G x - G' x) = 0 := by
+  have : g.inner x (G x - G' x) (G x - G' x) = 0 := by
     rw [map_sub (g.inner x), sub_apply]
     exact sub_eq_zero.mpr heval
   by_contra hne
-  have hpos := g.pos x (G x - G' x) (sub_ne_zero.mpr hne)
+  have := g.pos x (G x - G' x) (sub_ne_zero.mpr hne)
   linarith
 
 end DifferentialGeometry.Analysis.Sobolev.IntrinsicLp

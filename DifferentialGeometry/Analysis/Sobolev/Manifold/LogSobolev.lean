@@ -11,11 +11,10 @@ set_option autoImplicit false
 
 namespace DifferentialGeometry.Analysis.Sobolev
 
-noncomputable section
+section
 
 open MeasureTheory Set
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Integration
 open scoped _root_.Manifold ContDiff ENNReal
 
@@ -43,9 +42,9 @@ theorem logSobolev_closed_of_three_le_finrank
   set n : ℕ := Module.finrank Real E with hn_def
   set q : Real := (n : Real) * 2 / ((n : Real) - 2) with hq_def
   have hn3 : 3 ≤ n := hn
-  have hnR : 3 ≤ (n : Real) := by exact_mod_cast hn3
+  have : 3 ≤ (n : Real) := by exact_mod_cast hn3
   have hn2 : 0 < (n : Real) - 2 := by linarith
-  have hnpos : 0 < n := by omega
+  have : 0 < n := by omega
   let _ : NeZero (Module.finrank Real E) := ⟨by omega⟩
   let _ : MeasurableSpace M := borel M
   let _ : BorelSpace M := ⟨rfl⟩
@@ -62,7 +61,7 @@ theorem logSobolev_closed_of_three_le_finrank
     linarith
   have hqpos : 0 < q := by linarith
   have hqne : q ≠ 0 := hqpos.ne'
-  have hqsub : 0 < q - 2 := by linarith
+  have : 0 < q - 2 := by linarith
   obtain ⟨C, hC, hSob⟩ :=
     sobolev_lpNorm (I := I) (M := M) g (p := (2 : Real)) (by norm_num) hpdim
   let C0 := max 1 C
@@ -104,13 +103,13 @@ theorem logSobolev_closed_of_three_le_finrank
         g.inner x (gradFun (I := I) g v x) (gradFun (I := I) g v x)) :=
       hinner.congr (fun _ ↦ rfl)
     exact Real.continuous_sqrt.comp hinner'
-  have hv_mem2 : MemLp v (2 : ENNReal) μ := by
+  have : MemLp v (2 : ENNReal) μ := by
     exact hv.continuous.memLp_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hv_memq : MemLp v (ENNReal.ofReal q) μ := by
     exact hv.continuous.memLp_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
-  have hgrad_mem2 : MemLp gradNorm (2 : ENNReal) μ := by
+  have : MemLp gradNorm (2 : ENNReal) μ := by
     exact hgrad_cont.memLp_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hv2 : Integrable (fun x => v x ^ 2) μ := by

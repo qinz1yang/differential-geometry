@@ -196,7 +196,7 @@ theorem joinedLoop_affine_arc_energy_and_norm_bound
     simp only [mul_pow, hsqrt]
     ring
   let C : ℝ := 1 + 2 * (KΓ : ℝ) * (J : ℝ)
-  have hC : 1 ≤ C := le_add_of_nonneg_right (by positivity)
+  have : 1 ≤ C := le_add_of_nonneg_right (by positivity)
   have haBall : MapsTo a (Icc (0 : ℝ) 1) (Metric.closedBall (a 0) (C * Real.sqrt E)) := by
     intro t ht
     rw [Metric.mem_closedBall, dist_eq_norm]

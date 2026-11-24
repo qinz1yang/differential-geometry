@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Interpolation.AnnulusCompari
 section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set MeasureTheory Filter Metric
 open DifferentialGeometry.Topology
