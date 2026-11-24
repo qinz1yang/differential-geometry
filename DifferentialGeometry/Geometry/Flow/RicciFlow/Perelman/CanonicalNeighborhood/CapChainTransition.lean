@@ -96,14 +96,6 @@ theorem StrongNeck.not_transition_axial_fderiv_pos_of_axialReflection
   norm_num
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem StrongNeck.transition_axial_fderiv_eq_one_of_map_eq_shift {nk₀ nk₁ : StrongNeck S eps x t}
-    (c : ℝ) (h : nk₁.map = (cylinderAxialShift c).trans nk₀.map) {z : Geometry.Neck.Cylinder}
-    (hz : z ∈ nk₀.map.source) :
-    fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 = 1 := by
-  rw [StrongNeck.transition_axial_fderiv_eq_of_map_eq_trans h hz]
-  exact cylinderAxialShift_symm_axial_fderiv c z
-
-omit [T2Space M] [SigmaCompactSpace M] in
 theorem StrongNeck.transition_axial_fderiv_pos_of_map_eq {nk₀ nk₁ : StrongNeck S eps x t}
     (h : nk₁.map = nk₀.map) {z : Geometry.Neck.Cylinder} (hz : z ∈ nk₀.map.source) :
     0 < fderiv ℝ (fun a : ℝ => (nk₁.map.symm (nk₀.map (z.1, a))).2) z.2 1 := by
