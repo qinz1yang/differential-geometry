@@ -385,26 +385,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-private theorem space_lift_smooth {J : Set ℝ} {x t : ℝ} (ht : t ∈ J)
-    {l : ℝ × ℝ → ℝ} (hl : ContDiffWithinAt ℝ ∞ l (univ ×ˢ J) (x, t)) :
-    ContDiffAt ℝ ∞ (fun y => l (y, t)) x := by
-  have hi : ContDiff ℝ ∞ (fun y : ℝ => (y, t)) :=
-    contDiff_id.prodMk contDiff_const
-  have hmaps : MapsTo (fun y : ℝ => (y, t)) univ (univ ×ˢ J) :=
-    fun _ _ => ⟨mem_univ _, ht⟩
-  exact contDiffWithinAt_univ.mp (hl.comp x hi.contDiffAt.contDiffWithinAt hmaps)
-
-private theorem space_lift_eq {J : Set ℝ} {x t : ℝ} (ht : t ∈ J)
-    {l : ℝ × ℝ → ℝ} {φ : CircleReparametrization J}
-    (heq : ∀ᶠ p in 𝓝[univ ×ˢ J] (x, t),
-      (l p : AddCircle (1 : ℝ)) = φ.map p.2 (p.1 : AddCircle (1 : ℝ))) :
-    ∀ᶠ y in 𝓝 x, (l (y, t) : AddCircle (1 : ℝ)) = φ.map t (y : AddCircle (1 : ℝ)) := by
-  have hi : Continuous (fun y : ℝ => (y, t)) := continuous_id.prodMk continuous_const
-  have hmaps : MapsTo (fun y : ℝ => (y, t)) univ (univ ×ˢ J) :=
-    fun _ _ => ⟨mem_univ _, ht⟩
-  exact (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
-    hi.continuousAt (Filter.Eventually.of_forall (fun _ => hmaps trivial))).eventually heq
-
 theorem CurveMap.ImmersedOn.reparam {c : CurveMap M} {J : Set ℝ}
     (hi : c.ImmersedOn (I := I) J) (hc : c.SmoothOn (I := I) J)
     (φ : CircleReparametrization J) :
@@ -413,8 +393,19 @@ theorem CurveMap.ImmersedOn.reparam {c : CurveMap M} {J : Set ℝ}
   intro x t ht
   obtain ⟨l, hl, hleq⟩ := φ.smooth x t ht
   have hsp := φ.deriv_localLift_ne_zero ht hl hleq
-  have hls := space_lift_smooth ht hl
-  have hspace := space_lift_eq ht hleq
+  have hls : ContDiffAt ℝ ∞ (fun y => l (y, t)) x := by
+    have hi : ContDiff ℝ ∞ (fun y : ℝ => (y, t)) :=
+      contDiff_id.prodMk contDiff_const
+    have hmaps : MapsTo (fun y : ℝ => (y, t)) univ (univ ×ˢ J) :=
+      fun _ _ => ⟨mem_univ _, ht⟩
+    exact contDiffWithinAt_univ.mp (hl.comp x hi.contDiffAt.contDiffWithinAt hmaps)
+  have hspace : ∀ᶠ y in 𝓝 x,
+      (l (y, t) : AddCircle (1 : ℝ)) = φ.map t (y : AddCircle (1 : ℝ)) := by
+    have hi : Continuous (fun y : ℝ => (y, t)) := continuous_id.prodMk continuous_const
+    have hmaps : MapsTo (fun y : ℝ => (y, t)) univ (univ ×ˢ J) :=
+      fun _ _ => ⟨mem_univ _, ht⟩
+    exact (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+      hi.continuousAt (Filter.Eventually.of_forall (fun _ => hmaps trivial))).eventually hleq
   have heq : (fun y : ℝ => d.lift y t) =ᶠ[𝓝 x]
       (fun y => c.lift (l (y, t)) t) := by
     filter_upwards [hspace] with y hy
@@ -443,8 +434,19 @@ theorem CurveMap.IsGeometricSolutionOn.isSolutionOn_reparam_of_local_lifts
   intro x t ht
   obtain ⟨l, hl, hleq, hderiv⟩ := hdata x t ht
   have hsp := φ.deriv_localLift_ne_zero ht hl hleq
-  have hls := space_lift_smooth ht hl
-  have hspace := space_lift_eq ht hleq
+  have hls : ContDiffAt ℝ ∞ (fun y => l (y, t)) x := by
+    have hi : ContDiff ℝ ∞ (fun y : ℝ => (y, t)) :=
+      contDiff_id.prodMk contDiff_const
+    have hmaps : MapsTo (fun y : ℝ => (y, t)) univ (univ ×ˢ J) :=
+      fun _ _ => ⟨mem_univ _, ht⟩
+    exact contDiffWithinAt_univ.mp (hl.comp x hi.contDiffAt.contDiffWithinAt hmaps)
+  have hspace : ∀ᶠ y in 𝓝 x,
+      (l (y, t) : AddCircle (1 : ℝ)) = φ.map t (y : AddCircle (1 : ℝ)) := by
+    have hi : Continuous (fun y : ℝ => (y, t)) := continuous_id.prodMk continuous_const
+    have hmaps : MapsTo (fun y : ℝ => (y, t)) univ (univ ×ˢ J) :=
+      fun _ _ => ⟨mem_univ _, ht⟩
+    exact (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _
+      hi.continuousAt (Filter.Eventually.of_forall (fun _ => hmaps trivial))).eventually hleq
   have htime : ∀ᶠ s in 𝓝[J] t,
       (l (x, s) : AddCircle (1 : ℝ)) = φ.map s (x : AddCircle (1 : ℝ)) := by
     have hi : Continuous (fun s : ℝ => (x, s)) := continuous_const.prodMk continuous_id
