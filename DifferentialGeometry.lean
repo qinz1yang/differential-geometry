@@ -3567,7 +3567,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximati
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Slice
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Tent
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.TentDensity
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Approximation.Trapezoid
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Classical
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.CoerciveEnergy
