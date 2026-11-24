@@ -26,16 +26,6 @@ namespace DifferentialGeometry.Topology.Manifold.AddCircle
 
 def periodize (v : ℝ) (φ : ℝ → ℝ) (s : ℝ) : ℝ := φ (v + Int.fract (s - v))
 
-theorem periodize_periodic (v : ℝ) (φ : ℝ → ℝ) : Function.Periodic (periodize v φ) 1 := by
-  intro s
-  simp only [periodize, add_sub_right_comm, Int.fract_add_one]
-
-theorem periodize_eq_of_mem {v : ℝ} (φ : ℝ → ℝ) {s : ℝ} (hs : s ∈ Ico v (v + 1)) :
-    periodize v φ s = φ s := by
-  unfold periodize
-  rw [Int.fract_eq_self.mpr ⟨by linarith [hs.1], by linarith [hs.2]⟩]
-  ring_nf
-
 theorem contDiff_periodize {φ : ℝ → ℝ} {v : ℝ} (hφ : ContDiff ℝ ∞ φ)
     (hsupp : tsupport φ ⊆ Ioo v (v + 1)) : ContDiff ℝ ∞ (periodize v φ) := by
   rw [contDiff_iff_contDiffAt]
@@ -166,7 +156,9 @@ theorem exists_bump {u₀ u₁ ρ : ℝ} (hu : u₀ ≤ u₁) (hρ : 0 < ρ) :
 theorem periodize_eq_of_mem_Icc {v : ℝ} {φ : ℝ → ℝ} (hsupp : tsupport φ ⊆ Ioo v (v + 1)) {s : ℝ}
     (hs : s ∈ Icc v (v + 1)) : periodize v φ s = φ s := by
   rcases hs.2.lt_or_eq with h | h
-  · exact periodize_eq_of_mem φ ⟨hs.1, h⟩
+  · unfold periodize
+    rw [Int.fract_eq_self.mpr ⟨by linarith [hs.1], by linarith [h]⟩]
+    ring_nf
   · have h1 : periodize v φ s = φ v := by
       unfold periodize
       rw [h, add_sub_cancel_left, Int.fract_one, add_zero]
@@ -253,7 +245,7 @@ theorem exists_periodic_lift_eq {g : ℝ → ℝ} {u₀ u₁ : ℝ} {J : Set ℝ
   set d : ℝ → ℝ := fun s => μ + periodize v₀ φ s with hddef
   have hd : ContDiff ℝ ∞ d := contDiff_const.add (contDiff_periodize hφ hφsupp)
   have hdper : Function.Periodic d 1 := fun s => by
-    simp only [hddef, periodize_periodic v₀ φ s]
+    simp only [hddef, periodize, add_sub_right_comm, Int.fract_add_one]
   have hdpos : ∀ s, 0 < d s := by
     intro s
     set s' := v₀ + Int.fract (s - v₀)
@@ -309,7 +301,10 @@ theorem exists_periodic_lift_eq {g : ℝ → ℝ} {u₀ u₁ : ℝ} {J : Set ℝ
       intervalIntegral.integral_congr fun s hs => by
         have hs' := hsub hs
         have hmem : s ∈ Ico v₀ (v₀ + 1) := ⟨by linarith [hs'.1], by linarith [hs'.2]⟩
-        have h1 : periodize v₀ φ s = φ s := periodize_eq_of_mem φ hmem
+        have h1 : periodize v₀ φ s = φ s := by
+          unfold periodize
+          rw [Int.fract_eq_self.mpr ⟨by linarith [hmem.1], by linarith [hmem.2]⟩]
+          ring_nf
         change μ + periodize v₀ φ s = deriv g s
         rw [h1]
         simp only [hφdef, hφ₁def, hl1 s hs']
