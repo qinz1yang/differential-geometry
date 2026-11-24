@@ -15,25 +15,24 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
 def coreBaseRadius : ℝ := Real.sqrt (1 / 8)
 
-private theorem coreBaseRadius_pos : 0 < coreBaseRadius := Real.sqrt_pos.mpr (by norm_num)
-
-private theorem coreBaseRadius_sq : coreBaseRadius ^ 2 = 1 / 8 :=
-  Real.sq_sqrt (by norm_num)
-
 def loopCoreBaseCircle (θ : Circle) : loopCircleBase :=
   ⟨coreBaseRadius • planeOfCircle θ, by
+    have hr : (0 : ℝ) < coreBaseRadius := Real.sqrt_pos.mpr (by norm_num)
+    have hs : coreBaseRadius ^ 2 = 1 / 8 := Real.sq_sqrt (by norm_num)
     change ‖coreBaseRadius • planeOfCircle θ‖ < 1
-    rw [norm_smul, Real.norm_of_nonneg coreBaseRadius_pos.le, planeOfCircle,
+    rw [norm_smul, Real.norm_of_nonneg hr.le, planeOfCircle,
       LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one]
-    nlinarith [coreBaseRadius_sq]⟩
+    nlinarith [hs]⟩
 
 private def coreBaseInverse (z : loopCircleBase) : Circle :=
   unitOf (modelPlaneComplex z.val)
 
 theorem loopCoreBaseCircle_norm (θ : Circle) : ‖(loopCoreBaseCircle θ).val‖ ^ 2 = 1 / 8 := by
+  have hr : (0 : ℝ) < coreBaseRadius := Real.sqrt_pos.mpr (by norm_num)
+  have hs : coreBaseRadius ^ 2 = 1 / 8 := Real.sq_sqrt (by norm_num)
   change ‖coreBaseRadius • planeOfCircle θ‖ ^ 2 = 1 / 8
-  rw [norm_smul, Real.norm_of_nonneg coreBaseRadius_pos.le, planeOfCircle,
-    LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one, coreBaseRadius_sq]
+  rw [norm_smul, Real.norm_of_nonneg hr.le, planeOfCircle,
+    LinearIsometryEquiv.norm_map, Circle.norm_coe, mul_one, hs]
 
 theorem loopCoreBaseCircle_smooth : ContMDiff (𝓡 1) (𝓡 2) ∞ loopCoreBaseCircle := by
   apply (ContMDiff.subtypeVal_comp_iff loopCircleBase _).mp
@@ -46,9 +45,10 @@ theorem loopCoreBaseCircle_smooth : ContMDiff (𝓡 1) (𝓡 2) ∞ loopCoreBase
 
 theorem loopCoreBaseCircle_embedding : IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ loopCoreBaseCircle := by
   have hi (θ : Circle) : coreBaseInverse (loopCoreBaseCircle θ) = θ := by
+    have hr : (0 : ℝ) < coreBaseRadius := Real.sqrt_pos.mpr (by norm_num)
     change unitOf (modelPlaneComplex (coreBaseRadius • planeOfCircle θ)) = θ
     rw [map_smul, modelPlaneComplex, planeOfCircle, LinearIsometryEquiv.symm_apply_apply]
-    exact unitOf_smul coreBaseRadius_pos θ
+    exact unitOf_smul hr θ
   have hc : coreBaseInverse ∘ loopCoreBaseCircle = id := funext hi
   have hinj : Injective loopCoreBaseCircle := by
     intro θ θ' h
@@ -84,8 +84,8 @@ theorem loopCoreBaseCircle_image : Subtype.val '' Set.range loopCoreBaseCircle =
     exact loopCoreBaseCircle_norm θ
   · intro hz
     have hn : ‖z‖ = coreBaseRadius := by
-      have hr := coreBaseRadius_pos
-      have hs := coreBaseRadius_sq
+      have hr : (0 : ℝ) < coreBaseRadius := Real.sqrt_pos.mpr (by norm_num)
+      have hs : coreBaseRadius ^ 2 = 1 / 8 := Real.sq_sqrt (by norm_num)
       change ‖z‖ ^ 2 = 1 / 8 at hz
       nlinarith [norm_nonneg z]
     refine ⟨loopCoreBaseCircle (unitOf (modelPlaneComplex z)), mem_range_self _, ?_⟩
