@@ -254,7 +254,7 @@ theorem IsPLBall.exists_isPLBall_subset_interior_of_isOpen {B U : Set E3}
       huniq _ hΔc hΔc.isClosed.frontier_subset
         (by rw [self_sdiff_frontier]; exact isOpen_interior)
         (by rw [self_sdiff_frontier]; exact hΔ.interior_nonempty)]
-  set c := T.centroid ℝ id with hcdef
+  set c := T.centroid ℝ id
   have hc : c ∈ interior Δ := by
     rw [hΔdef, interior_convexHull_eq_openSimplex hT hTcard']
     exact centroid_mem_openSimplex (Finset.card_pos.mp (by omega))
@@ -354,7 +354,7 @@ theorem exists_isPLBall_superset_of_exterior_compression
   have hSig := hK.isPLSphere_closure_sdiff_union_of_bettiOne_le_two K hKc (by simp) hβ
     hr.isPLSphere_image_stdSimplexBoundary hJK hρ hρzero hnon hN hwall hr₀ hr₁ hdis hfront
     hmeet₀ hmeet₁ hbd₀ hbd₁
-  set P := closure (K.space \ W) ∪ D₀ ∪ D₁ with hPdef
+  set P := closure (K.space \ W) ∪ D₀ ∪ D₁
   have hRclosed : IsClosed R.space := (isPolyhedron_space R).isClosed
   have hNclosed : IsClosed N := hN.isPolyhedron.isClosed
   have hKclosed : IsClosed K.space := (isPolyhedron_space K).isClosed
