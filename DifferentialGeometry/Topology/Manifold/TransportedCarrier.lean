@@ -126,8 +126,6 @@ variable {X : Type uX} {N : Type uN} [TopologicalSpace X] [MetricSpace N] (F : X
 instance instMetricSpace : MetricSpace (TransportedCarrier F) :=
   (MetricSpace.induced point (equivPoint F).injective ‹MetricSpace N›).replaceTopology rfl
 
-@[simp] theorem dist_eq (y z : TransportedCarrier F) : dist y z = dist y.point z.point := rfl
-
 def isometryEquivPoint : TransportedCarrier F ≃ᵢ N where
   toEquiv := equivPoint F
   isometry_toFun := Isometry.of_dist_eq fun _ _ => rfl
