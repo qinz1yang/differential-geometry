@@ -141,32 +141,6 @@ private lemma fderiv_triple_mul_apply
   fderiv_triple_mul_apply_diff (ha.differentiable (by simp) x)
     (hb.differentiable (by simp) x) (hc.differentiable (by simp) x) l
 
-omit [NeZero d] in
-private lemma fderiv_binary_mul_apply_diff
-    {a b : E → ℝ} {x : E}
-    (ha : DifferentiableAt ℝ a x) (hb : DifferentiableAt ℝ b x) (l : Fin d) :
-    (fderiv ℝ (fun y => a y * b y) x) (EuclideanSpace.single l 1) =
-      (fderiv ℝ a x) (EuclideanSpace.single l 1) * b x +
-        a x * (fderiv ℝ b x) (EuclideanSpace.single l 1) := by
-  have h_prod_rule : fderiv ℝ (fun y => a y * b y) x =
-      a x • fderiv ℝ b x + b x • fderiv ℝ a x :=
-    fderiv_fun_mul ha hb
-  rw [h_prod_rule]
-  simp only [add_apply, smul_apply,
-    smul_eq_mul]
-  ring
-
-omit [NeZero d] in
-private lemma fderiv_binary_mul_apply
-    {a b : E → ℝ}
-    (ha : ContDiff ℝ (⊤ : ℕ∞) a) (hb : ContDiff ℝ (⊤ : ℕ∞) b)
-    (x : E) (l : Fin d) :
-    (fderiv ℝ (fun y => a y * b y) x) (EuclideanSpace.single l 1) =
-      (fderiv ℝ a x) (EuclideanSpace.single l 1) * b x +
-        a x * (fderiv ℝ b x) (EuclideanSpace.single l 1) :=
-  fderiv_binary_mul_apply_diff (ha.differentiable (by simp) x)
-    (hb.differentiable (by simp) x) l
-
 private lemma contDiff_principal_summand
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {u ψ : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -602,63 +576,6 @@ private lemma ibp_principal_correction
       (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
         (fderiv ℝ u y) (EuclideanSpace.single i 1)) := h_deTurckLieConnectionDifferenceDerivative.mul h_diu
   exact SmoothEllipticBilinearForm.integral_mul_fderiv_eq_neg_integral_fderiv_mul (i := j) hg_smooth hΩ hψ hψ_support hψ_tsub
-
-private lemma bilin_integrand_pieces_integrable
-    {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
-    {u v : E → ℝ} (hu : ContDiff ℝ (⊤ : ℕ∞) u) (hv : ContDiff ℝ (⊤ : ℕ∞) v)
-    (hv_support : HasCompactSupport v) :
-    (Integrable (fun x => B.principalIntegrand u v x) (volume.restrict Ω)) ∧
-    (Integrable (fun x => B.c x * u x * v x) (volume.restrict Ω)) ∧
-    (∀ i j : Fin d, Integrable (fun x => B.a x i j *
-        (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-        (fderiv ℝ v x) (EuclideanSpace.single j 1)) (volume.restrict Ω)) := by
-  refine ⟨?_, ?_, ?_⟩
-  · have h_cont : Continuous (B.principalIntegrand u v) :=
-      B.continuous_principalIntegrand (hu.of_le (by norm_cast)) (hv.of_le (by norm_cast))
-    have h_support : HasCompactSupport (B.principalIntegrand u v) := by
-      unfold SmoothEllipticBilinearForm.principalIntegrand
-      have h_dv_support : ∀ j : Fin d, HasCompactSupport (fun x : E =>
-          (fderiv ℝ v x) (EuclideanSpace.single j 1)) :=
-        fun j => hv_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
-      apply HasCompactSupport.intro' hv_support (isClosed_tsupport _)
-      intro x hx
-      have hx_eq : v =ᶠ[𝓝 x] 0 :=
-        (isClosed_tsupport (f := v)).isOpen_compl.eventually_mem hx |>.mono
-          (fun y hy => image_eq_zero_of_notMem_tsupport hy)
-      have h_dv_zero : ∀ j : Fin d,
-          (fderiv ℝ v x) (EuclideanSpace.single j 1) = 0 := by
-        intro j
-        rw [Filter.EventuallyEq.fderiv_eq hx_eq]
-        simp
-      rw [Finset.sum_eq_zero]
-      intro i _
-      rw [Finset.sum_eq_zero]
-      intro j _
-      rw [h_dv_zero j]
-      ring
-    exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
-  · have h_cont : Continuous (fun x => B.c x * u x * v x) :=
-      (B.continuous_c.mul hu.continuous).mul hv.continuous
-    have h_support : HasCompactSupport (fun x => B.c x * u x * v x) :=
-      hv_support.mul_left
-    exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
-  · intro i j
-    have h_cont : Continuous (fun x : E =>
-        B.a x i j *
-            (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-            (fderiv ℝ v x) (EuclideanSpace.single j 1)) := by
-      refine ((B.continuous_a i j).mul ?_).mul ?_
-      · exact (hu.continuous_fderiv (by simp)).clm_apply continuous_const
-      · exact (hv.continuous_fderiv (by simp)).clm_apply continuous_const
-    have h_support : HasCompactSupport (fun x : E =>
-        B.a x i j *
-            (fderiv ℝ u x) (EuclideanSpace.single i 1) *
-            (fderiv ℝ v x) (EuclideanSpace.single j 1)) := by
-      have h_dv_support : HasCompactSupport (fun x : E =>
-          (fderiv ℝ v x) (EuclideanSpace.single j 1)) :=
-        hv_support.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
-      exact h_dv_support.mul_left
-    exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
 
 omit [NeZero d] in
 private lemma mixed_partial_symm

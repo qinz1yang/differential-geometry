@@ -384,18 +384,6 @@ private lemma finset_sum_le_finset_sum_mul_of_forall
           exact h2.symm.trans h1.symm
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma mul_le_mul_sum_trans
-    {a b c : ℝ≥0∞} {T S1 S2 : ℝ≥0∞}
-    (hab : a * b = c) (hT : T ≤ b * S1) (hS : S1 ≤ S2) :
-    a * T ≤ c * S2 := by
-  calc
-    a * T ≤ a * (b * S1) := mul_le_mul_of_nonneg_left hT (zero_le)
-    _ = (a * b) * S1 := by rw [← mul_assoc]
-    _ = c * S1 := by rw [hab]
-    _ ≤ c * S2 := mul_le_mul_of_nonneg_left hS (zero_le)
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [T2Space M]
     [SigmaCompactSpace M] in
 private lemma lintegral_le_const_mul_lintegral_of_ae_le

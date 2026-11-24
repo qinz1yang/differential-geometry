@@ -151,45 +151,6 @@ theorem aestronglyMeasurable_translatedCutoffSqDiffQuot
   exact hg.comp_measurePreserving hMP
 
 omit [NeZero d] in
-private lemma lintegral_translate_diffQuot_sq
-    (k : Fin d) (h : ℝ) (u : EuclN → ℝ) :
-    ∫⁻ x : EuclN,
-        (‖diffQuot k h u (x + (-h) • EuclideanSpace.single k 1)‖ₑ
-          : ℝ≥0∞) ^ (2 : ℕ) ∂(volume : Measure EuclN) =
-      ∫⁻ y : EuclN,
-        (‖diffQuot k h u y‖ₑ : ℝ≥0∞) ^ (2 : ℕ)
-        ∂(volume : Measure EuclN) := by
-  have hMP : MeasurePreserving
-      (fun x : EuclN => x + (-h) • EuclideanSpace.single k 1) volume volume :=
-    measurePreserving_add_right volume _
-  set htrans_homeo : EuclN ≃ₜ EuclN :=
-    Homeomorph.addRight ((-h) • EuclideanSpace.single k 1) with htrans_def
-  have h_emb : MeasurableEmbedding htrans_homeo :=
-    htrans_homeo.measurableEmbedding
-  have h_fun_eq : (fun x : EuclN => x + (-h) • EuclideanSpace.single k 1) =
-      htrans_homeo := by
-    funext x
-    simp [htrans_homeo]
-  have hMP' : MeasurePreserving htrans_homeo volume volume := by
-    rw [← h_fun_eq]; exact hMP
-  have h_step : ∫⁻ x : EuclN,
-        (‖diffQuot k h u (htrans_homeo x)‖ₑ : ℝ≥0∞) ^ (2 : ℕ) =
-      ∫⁻ y : EuclN, (‖diffQuot k h u y‖ₑ : ℝ≥0∞) ^ (2 : ℕ) :=
-    hMP'.lintegral_comp_emb h_emb
-      (fun y : EuclN => (‖diffQuot k h u y‖ₑ : ℝ≥0∞) ^ (2 : ℕ))
-  have h_congr : (fun x : EuclN =>
-        (‖diffQuot k h u (x + (-h) • EuclideanSpace.single k 1)‖ₑ : ℝ≥0∞)
-          ^ (2 : ℕ)) =
-      (fun x : EuclN =>
-        (‖diffQuot k h u (htrans_homeo x)‖ₑ : ℝ≥0∞) ^ (2 : ℕ)) := by
-    funext x
-    have : x + (-h) • EuclideanSpace.single k 1 = htrans_homeo x := by
-      simp [htrans_homeo]
-    rw [this]
-  rw [h_congr]
-  exact h_step
-
-omit [NeZero d] in
 theorem eLpNorm_translatedCutoffSqDiffQuot_le
     (k : Fin d) (h : ℝ) {η u : EuclN → ℝ}
     {M_η : ℝ} (hM_η : ∀ x, |η x| ≤ M_η)

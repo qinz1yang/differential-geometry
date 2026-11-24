@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.MetricPerturbationPath.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.DeTurckLieBicontraction
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.JetTower
-public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.CovariantOrderCoefficient.EndomorphismFields
 public import DifferentialGeometry.Geometry.Operator.Tensor.SlotPassZero
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup
@@ -368,11 +367,6 @@ def deTurckLieConnectionDifferenceDerivativeConnTermPt (g₀ gc : SmoothRiemanni
       (fun x : M => RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x)
       (fun V0 W => RicciFlow.DeTurck.connectionDifference_contMDiff (I := I) gc g₀ V0.contMDiff W.contMDiff)⟩
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma deTurckLieConnectionDifferenceDerivativeConnTermPt_apply (g₀ gc : SmoothRiemannianMetric I M) (x : M) :
-    deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g₀ gc x = RicciFlow.DeTurck.connectionDifference (I := I) gc g₀ x := rfl
 
 def deTurckLieConnectionDifferenceDerivativeQuadCc (g₀ g_arm g_out : SmoothRiemannianMetric I M) :
     SmoothCcTensor g₀ 1 3 :=
