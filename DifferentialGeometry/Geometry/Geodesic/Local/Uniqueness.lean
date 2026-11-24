@@ -335,12 +335,6 @@ private lemma uniqChartPhaseVF_apply (g : SmoothRiemannianMetric I M) (α : M)
     uniqChartPhaseVF (I := I) g α z =
       (z.2, - chartChristoffelContraction (I := I) g α z.2 z.2 z.1) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] in
-private lemma uniqChartPhaseVF_mk (g : SmoothRiemannianMetric I M) (α : M)
-    (x v : E) :
-    uniqChartPhaseVF (I := I) g α (x, v) =
-      (v, - chartChristoffelContraction (I := I) g α v v x) := rfl
 
 variable [I.Boundaryless]
 

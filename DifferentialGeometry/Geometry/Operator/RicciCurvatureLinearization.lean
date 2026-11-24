@@ -129,13 +129,6 @@ private lemma unitEvalSection_eval_eq_unitTensorEval (g : SmoothRiemannianMetric
         (unitEvalSection (I := I) (M := M) g n W x) v =
       unitTensorEval (I := I) (M := M) g n W x v := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma unitModel_smul_two (g₀ : SmoothRiemannianMetric I M)
-    (c : ℝ) (T : SmoothCcTensor g₀ 0 2) (x : M) :
-    unitModel (I := I) (M := M) g₀ 2 (c • T) x =
-      c • unitModel (I := I) (M := M) g₀ 2 T x := by
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
@@ -239,15 +232,6 @@ private lemma unitTensorEval_eq_unitModel (g : SmoothRiemannianMetric I M) {n : 
       unitModel (I := I) (M := M) g n W x
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (v i)) := rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
-private lemma unitModel_eq_unitTensorEval_symm (g : SmoothRiemannianMetric I M) {n : ℕ}
-    (W : SmoothCcTensor g 0 n) (x : M) (v : Fin n → E) :
-    unitModel (I := I) (M := M) g n W x v =
-      unitTensorEval (I := I) (M := M) g n W x
-        (fun i => (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (v i)) := by
-  rw [unitTensorEval_eq_unitModel]
-  congr 1
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in

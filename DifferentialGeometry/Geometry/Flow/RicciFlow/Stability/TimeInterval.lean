@@ -634,12 +634,6 @@ theorem isLocalStabilityCauchyInput_of_limitFlowInput
     localStabilityCauchyConclusion_of_limitFlowConclusion
       (h _θ _hθ _hθ1 _K _hK _L _hLpos _hLtop _v _hv _hvθ _γ _ℓ _h1 _h2 _h3)
 
-private theorem flatBallScaledMetric_restrictOpen_eq (L r c : ℝ) (hc : 0 < c) (hr : r ≤ L) :
-    (flatBallScaledMetric L c hc).restrictOpenOfSubset (modelBall_mono hr) =
-      flatBallScaledMetric r c hc := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro x v w
-  rfl
 
 private theorem shortScaledBall_cauchyConclusion :
     localStabilityCauchyConclusion flatBallRadius shortEuclideanBallTime

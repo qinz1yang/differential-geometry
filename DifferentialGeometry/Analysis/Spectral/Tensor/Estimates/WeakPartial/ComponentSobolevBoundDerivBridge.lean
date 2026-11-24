@@ -38,17 +38,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 abbrev ComponentSobolevBoundDerivBridge.EuclN (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma chartPushed_eq_mul
-    (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M) (u : M → ℝ) :
-    chartPushed (I := I) (M := M) ρ α u =
-      fun y : ComponentSobolevBoundDerivBridge.EuclN E =>
-        (ρ α : C^∞⟮I, M; ℝ⟯)
-            ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-          u ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) := by
-  funext y
-  rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem chartPushed_memW1p_two_of_contMDiff

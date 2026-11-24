@@ -135,12 +135,6 @@ theorem constOfIsEmpty_compContinuousLinearMap {E' : Type*} [NormedAddCommGroup 
   ext v
   rfl
 
-private theorem ofSubsingleton_compContinuousLinearMap {E' : Type*} [NormedAddCommGroup E']
-    [NormedSpace ℝ E'] (g : E →L[ℝ] F) (A : E' →L[ℝ] E) :
-    (ofSubsingleton ℝ E F (0 : Fin 1) g).compContinuousLinearMap A =
-      ofSubsingleton ℝ E' F (0 : Fin 1) (g.comp A) := by
-  ext v
-  rfl
 
 end DifferentialForm
 end DifferentialGeometry

@@ -677,14 +677,6 @@ noncomputable def smallChainsCokernelSubdivisionPrismHomOfRel
   subst j
   exact smallChainsCokernelSubdivisionPrismComponent X V W i
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem smallChainsCokernelSubdivisionPrismHomOfRel_succ
-    (X : TopCat) (V W : Set X) (i : ℕ)
-    (h : (ComplexShape.down ℕ).Rel (i + 1) i) :
-    smallChainsCokernelSubdivisionPrismHomOfRel X V W i (i + 1) h =
-      smallChainsCokernelSubdivisionPrismComponent X V W i := by
-  unfold smallChainsCokernelSubdivisionPrismHomOfRel
-  rfl
 
 noncomputable def smallChainsCokernelSubdivisionPrismNullMap
     (X : TopCat) (V W : Set X) :

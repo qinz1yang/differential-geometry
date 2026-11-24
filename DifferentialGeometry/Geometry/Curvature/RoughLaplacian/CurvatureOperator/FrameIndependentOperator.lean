@@ -62,28 +62,7 @@ noncomputable def pureRSlot0BilinAt
         simp only [ContinuousLinearMap.comp_apply, smul_apply,
           RingHom.id_apply, (riemannOp (tensorCov (I := I) g 0 m) y).map_smul c X] }
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma pureRSlot0BilinAt_apply
-    (g : SmoothRiemannianMetric I M) (m : ℕ)
-    (W : Π b : M, TensorRSSpace 0 (m + 1) I b) (y : M) (v X Y : TangentSpace I y) :
-    pureRSlot0BilinAt (I := I) (M := M) g m W y v X Y =
-      riemannOp (tensorCov (I := I) g 0 m) y X v
-        ((covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W y) Y) := rfl
 
-omit [CompactSpace M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma pureRSlot0BilinAt_frame_summand
-    (g : SmoothRiemannianMetric I M) (m : ℕ)
-    (W : SmoothCcTensor g 0 (m + 1))
-    (B : Fin (Module.finrank ℝ E) → Π b : M, TangentSpace I b)
-    (i : Fin (Module.finrank ℝ E)) (y : M) (v : TangentSpace I y) :
-    riemannOp (tensorCov (I := I) g 0 m) y (B i y) v
-        ((covGradBundleEquiv (I := I) (M := M) 0 m y).symm (W.toSection y) (B i y)) =
-      pureRSlot0BilinAt (I := I) (M := M) g m (fun b : M => W.toSection b) y v (B i y) (B i y) :=
-        rfl
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
