@@ -86,30 +86,6 @@ theorem chart_pou_lip
   have hρE_local : LocallyLipschitz ρE :=
     (hρE_smooth.of_le
       (WithTop.coe_le_coe.mpr (le_top : (1 : ℕ∞) ≤ ⊤))).locallyLipschitz
-  have hv_amp : ∀ y, edist (v y) 0 ≤ B := by
-    intro y
-    by_cases hy : y ∈ Ω
-    · change edist
-        (chartPushedRaw (I := I) (M := M) α (fun x => ρ x * u x) y) 0 ≤ B
-      rw [chartPushedRaw_apply_of_mem (I := I) (M := M) α _ hy,
-        edist_zero_right, enorm_eq_nnnorm, ENNReal.coe_le_coe]
-      calc
-        ‖ρ ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) *
-            u ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖₊
-            = ‖ρ ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖₊ *
-                ‖u ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))‖₊ :=
-              nnnorm_mul _ _
-        _ ≤ 1 * B := by
-          apply mul_le_mul'
-          · rw [Real.nnnorm_of_nonneg (hρ_nonneg _)]
-            exact_mod_cast hρ_le_one _
-          · exact hB _
-        _ = B := one_mul B
-    · change edist
-        (chartPushedRaw (I := I) (M := M) α (fun x => ρ x * u x) y) 0 ≤ B
-      rw [chartPushedRaw_apply_of_notMem (I := I) (M := M) α _
-        hy, edist_self]
-      exact bot_le
   have hv_local : LocallyLipschitz v := by
     intro y
     by_cases hy : y ∈ tsupport v
@@ -220,8 +196,8 @@ theorem chart_pou_lip
       · intro a ha b hb
         rw [ha, hb, edist_self]
         exact bot_le
-  exact DifferentialGeometry.Analysis.Sobolev.Euclidean.lip_of_local_comp
-    hv_local hv_compact hv_amp
+  exact DifferentialGeometry.exists_lipschitzWith_of_locallyLipschitz_of_hasCompactSupport
+    hv_local hv_compact
 
 private lemma chart_raw_smooth
     [I.Boundaryless]
@@ -410,15 +386,9 @@ theorem exists_lipschitzWith_chartPullZero_mul
   have hraw_cs : HasCompactSupport raw := by
     rw [hraw_eq]
     exact hrawA_cs.mul_right
-  obtain ⟨B₀, hB₀⟩ := hraw_cs.exists_bound_of_continuous hraw_local.continuous
-  let B : ℝ≥0 := ⟨max B₀ 0, le_max_right _ _⟩
-  have hraw_amp : ∀ y, edist (raw y) 0 ≤ B := by
-    intro y
-    rw [edist_zero_right, enorm_eq_nnnorm, ENNReal.coe_le_coe]
-    exact_mod_cast (hB₀ y).trans (le_max_left _ _)
   obtain ⟨C, hC⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.lip_of_local_comp
-      hraw_local hraw_cs hraw_amp
+    DifferentialGeometry.exists_lipschitzWith_of_locallyLipschitz_of_hasCompactSupport
+      hraw_local hraw_cs
   have heq : chartPullZero (I := I) α (fun x => a x * u x) =
       raw ∘ toEuclidean (E := E) := by
     funext y

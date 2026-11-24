@@ -19,14 +19,6 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-theorem lip_of_local_comp
-    {f : E → ℝ} {B : ℝ≥0}
-    (hf : LocallyLipschitz f) (hf_support : HasCompactSupport f)
-    (hB : ∀ x, edist (f x) 0 ≤ B) :
-    ∃ C : ℝ≥0, LipschitzWith C f :=
-  (fun _ : ∀ x, edist (f x) 0 ≤ B =>
-    DifferentialGeometry.exists_lipschitzWith_of_locallyLipschitz_of_hasCompactSupport hf hf_support) hB
-
 theorem hasWeakPartialDeriv_of_locallyLipschitzOn
     {f : E → ℝ} {Ω : Set E} (hf : LocallyLipschitzOn Ω f) (i : Fin d) :
     DeGiorgi.HasWeakPartialDeriv i
