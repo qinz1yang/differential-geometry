@@ -10,8 +10,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
-
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
@@ -26,13 +24,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance AncientCostBaseTime.terminalCostTopology : TopologicalSpace F.M := F.topology
-local instance AncientCostBaseTime.terminalCostCharted : ChartedSpace H F.M := F.charted
-local instance AncientCostBaseTime.terminalCostSmooth : IsManifold I ∞ F.M := F.smooth
-local instance AncientCostBaseTime.terminalCostC1 : IsManifold I 1 F.M :=
-  IsManifold.of_le (n := ∞) (by decide)
-private local instance terminalCostT2 : T2Space F.M := F.t2
-private local instance terminalCostSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem exists_lCost_base_time_bound_of_ancient
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) :

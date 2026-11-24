@@ -5,8 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 @[expose] public section
 
-noncomputable section
-
 open Set MeasureTheory
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
@@ -26,13 +24,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance terminalFiniteTopology : TopologicalSpace F.M := F.topology
-local instance terminalFiniteCharted : ChartedSpace H F.M := F.charted
-local instance terminalFiniteSmooth : IsManifold I ∞ F.M := F.smooth
-local instance terminalFiniteT2 : T2Space F.M := F.t2
-local instance terminalFiniteSigma : SigmaCompactSpace F.M := F.sigmaCompact
-private local instance : MeasurableSpace F.M := borel F.M
-private local instance : BorelSpace F.M := ⟨rfl⟩
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem ancient_lintegral_terminal_gaussian_ne_top
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M)
