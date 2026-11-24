@@ -27,28 +27,6 @@ variable [SigmaCompactSpace M] [T2Space M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
     [T2Space M] in
-private theorem mfderiv_const_smul_ne
-    {f : M -> Real} {x : M} {c : Real} (hc : c ≠ 0) :
-    mfderiv I 𝓘(Real, Real) (c • f) x =
-      c • mfderiv I 𝓘(Real, Real) f x := by
-  by_cases hf : MDifferentiableAt I 𝓘(Real, Real) f x
-  · simpa using
-      (const_smul_mfderiv (I := I) (f := f) (z := x) hf c)
-  · have hcf : ¬ MDifferentiableAt I 𝓘(Real, Real) (c • f) x := by
-      intro h
-      have hinv : MDifferentiableAt I 𝓘(Real, Real) (c⁻¹ • (c • f)) x :=
-        h.const_smul c⁻¹
-      have heq : (c⁻¹ • (c • f) : M -> Real) = f := by
-        funext y
-        simp [Pi.smul_apply, smul_eq_mul, hc]
-      exact hf (by simpa [heq] using hinv)
-    rw [mfderiv_zero_of_not_mdifferentiableAt hf,
-      mfderiv_zero_of_not_mdifferentiableAt hcf]
-    rw [smul_zero]
-    rfl
-
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] [SigmaCompactSpace M]
-    [T2Space M] in
 private theorem directionalDeriv_const_mul_ne
     (X : (p : M) -> TangentSpace I p) (f : M -> Real) (x : M)
     {c : Real} (hc : c ≠ 0) :
@@ -58,7 +36,23 @@ private theorem directionalDeriv_const_mul_ne
     c * mvfderiv (I := I) (f) (x) ((X) (x))
   rw [DifferentialGeometry.mvfderiv_real_eq_mfderiv I (c • f) x (X x),
     DifferentialGeometry.mvfderiv_real_eq_mfderiv I f x (X x)]
-  rw [mfderiv_const_smul_ne (I := I) (f := f) (x := x) hc]
+  have hcsm : mfderiv I 𝓘(ℝ, ℝ) (c • f) x = c • mfderiv I 𝓘(ℝ, ℝ) f x := by
+    by_cases hf : MDifferentiableAt I 𝓘(Real, Real) f x
+    · simpa using
+        (const_smul_mfderiv (I := I) (f := f) (z := x) hf c)
+    · have hcf : ¬ MDifferentiableAt I 𝓘(Real, Real) (c • f) x := by
+        intro h
+        have hinv : MDifferentiableAt I 𝓘(Real, Real) (c⁻¹ • (c • f)) x :=
+          h.const_smul c⁻¹
+        have heq : (c⁻¹ • (c • f) : M -> Real) = f := by
+          funext y
+          simp [Pi.smul_apply, smul_eq_mul, hc]
+        exact hf (by simpa [heq] using hinv)
+      rw [mfderiv_zero_of_not_mdifferentiableAt hf,
+        mfderiv_zero_of_not_mdifferentiableAt hcf]
+      rw [smul_zero]
+      rfl
+  rw [hcsm]
   rfl
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
