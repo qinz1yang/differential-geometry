@@ -93,16 +93,6 @@ theorem GeometricCutoffRecord.abs_static_scale_mul_sub_le {H : ObservedHistory.{
   rw [hq]
   exact h
 
-private theorem s16h_err_le {η δ : ℝ} (hη8 : η ≤ 1 / 8) (hδ : 0 < δ) (hδη : δ ≤ η / 5000) :
-    3 * ((240 * 3 * δ + δ * (2 * (1 - 0))⁻¹) / (1 - δ)) ≤ η := by
-  have h1 : (0 : ℝ) < 1 - δ := by linarith
-  have h2 : (240 * 3 * δ + δ * (2 * (1 - 0))⁻¹) / (1 - δ) ≤ η / 3 := by
-    rw [div_le_iff₀ h1]
-    have h3 : η * δ ≤ η * (1 / 2) := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
-    norm_num
-    nlinarith
-  linarith
-
 private theorem s16h_window {θ η ϑ θ₀ ti tf t r q R : ℝ} (hθ : 1 < θ)
     (hϑθ : (θ + 1) / 2 ≤ θ * (1 - ϑ) ^ 2) (hϑ1 : ϑ ≤ 1) (hηϑ : η ≤ ϑ) (hη8 : η ≤ 1 / 8)
     (hq : 0 < q) (hθ₀ : θ₀ < 1) (hτ : q * (t - ti) ∈ Icc 0 θ₀) (htf : tf ≤ ti - θ * r ^ 2)
@@ -200,10 +190,23 @@ theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 
     exact (Nat.add_le_add_right h2 6).trans ((Nat.le_max_left _ _).trans h1)
   have horder : max p₂ 2 ≤ (records d.j).order d.b.1.1 :=
     (Nat.le_add_right _ _).trans hk2
+  have herr : 3 * ((240 * 3 * (records d.j).delta d.b.1.1 +
+      (records d.j).delta d.b.1.1 * (2 * (1 - 0))⁻¹) /
+        (1 - (records d.j).delta d.b.1.1)) ≤ η := by
+    have h1 : (0 : ℝ) < 1 - (records d.j).delta d.b.1.1 := by linarith
+    have h2 : (240 * 3 * (records d.j).delta d.b.1.1 +
+        (records d.j).delta d.b.1.1 * (2 * (1 - 0))⁻¹) /
+          (1 - (records d.j).delta d.b.1.1) ≤ η / 3 := by
+      rw [div_le_iff₀ h1]
+      have h3 : η * (records d.j).delta d.b.1.1 ≤ η * (1 / 2) :=
+        mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+      norm_num
+      nlinarith
+    linarith
   have hqr : |d.scale * ((records d.j).nominalRadius ⟨d.b.1.1⟩) ^ 2 - 1| ≤ η :=
     ((records d.j).abs_static_scale_mul_sub_le d.b D
       ((Nat.le_max_right p₂ 2).trans horder) (by linarith only [hδαη, hη8])).trans
-      (s16h_err_le hη8 hδα0 hδαη)
+      herr
   have hq0 : 0 < d.scale := d.scale_pos
   have hτt : d.scale * (t - H.time d.j.succ) ∈ Icc 0 θ₀ := by
     have hjk : H.time d.j.succ ≤ H.time k := H.time_strictMono.monotone d.hl
