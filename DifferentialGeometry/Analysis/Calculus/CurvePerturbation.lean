@@ -53,15 +53,6 @@ theorem hasCompactSupport_curve_perturbation_sub
   simp only [Pi.neg_apply]
   abel
 
-theorem contDiffOn_curve_spacetime_perturbation
-    {c : ℝ × ℝ → F} {ρ : ℝ × ℝ → ℝ} {O : Set (ℝ × ℝ)}
-    (hc : ContDiffOn ℝ ∞ c O) (hρ : ContDiffOn ℝ ∞ ρ O) :
-    ContDiffOn ℝ ∞ (fun q : F × (ℝ × ℝ) =>
-      (q.2.1, c q.2 - ρ q.2 • q.1)) (univ ×ˢ O) :=
-  (contDiff_fst.comp contDiff_snd).contDiffOn.prodMk
-    ((hc.comp contDiffOn_snd (fun _ h => h.2)).sub
-      ((hρ.comp contDiffOn_snd (fun _ h => h.2)).smul contDiffOn_fst))
-
 theorem exists_pos_curve_perturbation_mem_open
     {c : ℝ × ℝ → F} {p₀ : ℝ × ℝ}
     (φ : ContDiffBump p₀) (hc : ContinuousOn c (closedBall p₀ φ.rOut)) {U : Set F} (hU : IsOpen U)
