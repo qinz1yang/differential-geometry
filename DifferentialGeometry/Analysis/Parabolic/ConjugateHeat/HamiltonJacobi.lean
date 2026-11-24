@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.Family.Basic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Parabolic
 

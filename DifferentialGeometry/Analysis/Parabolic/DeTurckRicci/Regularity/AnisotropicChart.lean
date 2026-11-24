@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficien
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 open scoped BigOperators ContDiff Matrix Topology

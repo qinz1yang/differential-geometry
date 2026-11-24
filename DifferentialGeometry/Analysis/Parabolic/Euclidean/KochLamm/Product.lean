@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Spaces
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory
 open scoped ENNReal NNReal RealInnerProductSpace

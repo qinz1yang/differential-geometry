@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.We
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set Filter Bundle
 open DifferentialGeometry.Geometry.Curvature

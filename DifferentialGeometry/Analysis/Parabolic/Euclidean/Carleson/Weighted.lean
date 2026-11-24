@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Rough
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open MeasureTheory
 open scoped ENNReal

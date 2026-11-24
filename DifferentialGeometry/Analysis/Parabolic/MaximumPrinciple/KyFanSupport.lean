@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Connection.NormalSection
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle CovariantDerivative Filter Set
 open scoped Manifold ContDiff Topology InnerProductSpace BigOperators

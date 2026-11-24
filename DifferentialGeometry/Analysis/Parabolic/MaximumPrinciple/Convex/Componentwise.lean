@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Operator.LaplacianLinearity
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Parabolic
 

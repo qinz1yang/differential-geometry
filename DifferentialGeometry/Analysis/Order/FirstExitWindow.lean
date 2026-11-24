@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Order.FirstExit
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 open scoped ENNReal

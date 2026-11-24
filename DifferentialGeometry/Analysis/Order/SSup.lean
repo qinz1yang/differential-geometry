@@ -4,7 +4,7 @@ public import Mathlib.Basic.Real.Pointwise
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped Pointwise
 

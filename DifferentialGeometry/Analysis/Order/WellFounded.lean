@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Order.MinimalBad
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

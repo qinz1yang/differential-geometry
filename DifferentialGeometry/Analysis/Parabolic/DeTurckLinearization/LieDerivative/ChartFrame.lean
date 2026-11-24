@@ -4,11 +4,10 @@ public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Operator
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 namespace RicciFlow.DeTurck
