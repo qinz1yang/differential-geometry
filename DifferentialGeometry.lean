@@ -470,7 +470,6 @@ public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Directio
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Families
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.FiniteTaylorPolynomial
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.GramBounds
-public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LeibnizLp
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LinearSystemBounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.LocalizedWeightedDisplacement
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Multiplication
