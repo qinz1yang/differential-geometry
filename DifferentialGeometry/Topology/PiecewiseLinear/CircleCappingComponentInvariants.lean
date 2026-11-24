@@ -58,7 +58,6 @@ theorem mem_traceCircles_iff_subset {L P T G : Set E3}
     · rw [hEq]
       exact connectedComponentIn_mono x (fun y hy => ⟨hPL hy.1, hy.2⟩)
 
-open Classical in
 theorem IsCircleCapping.exists_component_capping
     (K Q : Geometry.SimplicialComplex ℝ E3) [Finite K.faces] [Finite Q.faces] {T B : Set E3}
     (hcap : IsCircleCapping K.space Q.space T B) :
