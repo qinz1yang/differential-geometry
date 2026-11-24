@@ -285,7 +285,7 @@ theorem hamilton_trace_ricci_kernel_annihilation
     have hs := htrace (fun a => s * z a)
     rw [ricciCovectorPairing_smul, ricci_quadratic_smul, hqzero] at hs
     simpa [pow_two, mul_assoc] using hs
-  have hc : 0 ≤ c := by
+  have : 0 ≤ c := by
     have h0 := hbound 0
     simpa using h0
   by_contra hne

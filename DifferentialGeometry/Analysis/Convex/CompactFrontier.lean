@@ -43,7 +43,7 @@ theorem IsCompact.subset_of_frontier_subset_convex_open {C W : Set E}
     have hcalc : f (y + (δ / 2) • (x - z)) = f y + (δ / 2) * (f x - f z) := by
       simp only [map_add, map_smul, map_sub, smul_eq_mul]
     rw [hcalc] at hle
-    have hmul := mul_pos (half_pos hδ) hpos
+    have := mul_pos (half_pos hδ) hpos
     linarith
   exact (not_lt_of_ge (hmax hx)) (hf y (hCW hybd))
 

@@ -28,7 +28,7 @@ theorem path_homotopic {E : Type*} [TopologicalSpace E] [AddCommGroup E] [Module
     map_one_left := fun t => by
       apply Subtype.ext
       simp
-    prop' := fun s x hx => by
+    prop' := fun _ _ hx => by
       apply Subtype.ext
       rcases hx with rfl | hx
       · simp only [ContinuousMap.coe_mk, Path.coe_toContinuousMap, Path.source]

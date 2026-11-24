@@ -150,10 +150,10 @@ private theorem analyticOnNhd_of_continuous_of_weak_dbar_zero
       (weakHolomorphicBump n).contDiff_normed (weakHolomorphicBump n).hasCompactSupport_normed z
     intro y hy
     apply hrΩ
-    have hyz : dist y z ≤ (weakHolomorphicBump n).rOut := by
+    have : dist y z ≤ (weakHolomorphicBump n).rOut := by
       rw [(weakHolomorphicBump n).tsupport_normed_eq] at hy
       simpa only [mem_closedBall, dist_zero_right, dist_eq_norm, sub_zero, norm_sub_rev] using hy
-    have hzp : dist z p < r / 2 := hz
+    have : dist z p < r / 2 := hz
     exact (dist_triangle y z p).trans (by linarith)
   have hFdiff : DifferentiableOn ℂ F (ball p (r / 2)) :=
     ((tendstoLocallyUniformlyOn_univ.mpr hconv).mono (subset_univ _)).differentiableOn

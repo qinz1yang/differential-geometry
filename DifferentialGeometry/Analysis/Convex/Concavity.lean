@@ -35,7 +35,7 @@ theorem eq_of_concaveOn_univ_of_bddBelow
     have hmul : a * c = f u - f v := by
       dsimp [a]
       exact div_mul_cancel₀ _ (ne_of_gt hc)
-    have hlow := mul_le_mul_of_nonneg_left (hlower z) ha.le
+    have := mul_le_mul_of_nonneg_left (hlower z) ha.le
     dsimp [c] at hmul
     nlinarith
   exact le_antisymm (hle x y) (hle y x)

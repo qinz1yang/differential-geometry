@@ -36,7 +36,7 @@ theorem isCompact_convex_lens {f : ℝ → ℝ} (hf : ConcaveOn ℝ Set.univ f)
     intro p hp q hq s t hs ht hst
     change a ≤ s * p.1 + t * q.1 ∧ s * p.1 + t * q.1 ≤ f (s * p.2 + t * q.2)
     constructor
-    · have haeq : s * a + t * a = a := by rw [← add_mul, hst, one_mul]
+    · have : s * a + t * a = a := by rw [← add_mul, hst, one_mul]
       nlinarith [mul_nonneg hs (sub_nonneg.mpr hp.1), mul_nonneg ht (sub_nonneg.mpr hq.1)]
     · have hle : s * p.1 + t * q.1 ≤ s * f p.2 + t * f q.2 := by
         nlinarith [mul_nonneg hs (sub_nonneg.mpr hp.2), mul_nonneg ht (sub_nonneg.mpr hq.2)]
@@ -57,7 +57,7 @@ theorem isCompact_convex_lens {f : ℝ → ℝ} (hf : ConcaveOn ℝ Set.univ f)
   obtain ⟨hi, hhi⟩ := eventually_atTop.mp htop
   let L : ℝ := max (max (-lo) hi) 0
   have hL0 : 0 ≤ L := le_max_right _ _
-  have hLlo : -lo ≤ L := (le_max_left _ _).trans (le_max_left _ _)
+  have : -lo ≤ L := (le_max_left _ _).trans (le_max_left _ _)
   have hLhi : hi ≤ L := (le_max_right _ _).trans (le_max_left _ _)
   have hout : ∀ y : ℝ, y < -L ∨ L < y → f y < a := by
     intro y hy

@@ -109,10 +109,10 @@ theorem normed_bump_convolution_dbar_eq_on_ball
   apply (Complex.convolution_dbar_of_weak_dbar_equation hF hG hweak
     ρ.contDiff_normed ρ.hasCompactSupport_normed z ?_).2
   intro y hy
-  have hyz : dist y z ≤ ρ.rOut := by
+  have : dist y z ≤ ρ.rOut := by
     rw [ρ.tsupport_normed_eq] at hy
     simpa only [mem_closedBall, dist_zero_right, dist_eq_norm, sub_zero, norm_sub_rev] using hy
-  have hzc : dist z c < r := hz
+  have : dist z c < r := hz
   exact (dist_triangle y z c).trans_lt (by linarith)
 
 end DifferentialGeometry.Analysis

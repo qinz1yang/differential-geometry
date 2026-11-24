@@ -82,7 +82,7 @@ theorem dist_centroids_le_mesh_factor {ι E : Type*}
   have ht : t.Nonempty := hs.mono hst
   have hs1 : (1 : ℝ) ≤ s.card := by exact_mod_cast Finset.card_pos.mpr hs
   have htpos : (0 : ℝ) < t.card := Nat.cast_pos.mpr (Finset.card_pos.mpr ht)
-  have htd : (t.card : ℝ) ≤ d + 1 := by exact_mod_cast hd
+  have : (t.card : ℝ) ≤ d + 1 := by exact_mod_cast hd
   have hdpos : (0 : ℝ) < d + 1 := by positivity
   have hfactor : ((t.card : ℝ) - (s.card : ℝ)) / (t.card : ℝ) ≤ (d : ℝ) / (d + 1) := by
     apply (div_le_div_iff₀ htpos hdpos).mpr

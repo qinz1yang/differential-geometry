@@ -26,7 +26,7 @@ theorem card_add_finrank_sup_le_of_subset_convexHull_inter {E : Type*} [AddCommG
   have hspan : vectorSpan ℝ (u : Set E) ≤
       vectorSpan ℝ (s : Set E) ⊓ vectorSpan ℝ (t : Set E) := by
     rw [vectorSpan_def, Submodule.span_le]
-    intro z hz
+    intro _ hz
     obtain ⟨x, hx, y, hy, rfl⟩ := Set.mem_vsub.mp hz
     obtain ⟨⟨x', hx', hxx'⟩, hxt⟩ := hsub hx
     obtain ⟨⟨y', hy', hyy'⟩, hyt⟩ := hsub hy
@@ -40,9 +40,9 @@ theorem card_add_finrank_sup_le_of_subset_convexHull_inter {E : Type*} [AddCommG
     · change x -ᵥ y ∈ vectorSpan ℝ (t : Set E)
       simpa only [direction_affineSpan] using AffineSubspace.vsub_mem_direction
         (convexHull_subset_affineSpan _ hxt) (convexHull_subset_affineSpan _ hyt)
-  have hdim := Submodule.finrank_sup_add_finrank_inf_eq
+  have := Submodule.finrank_sup_add_finrank_inf_eq
     (vectorSpan ℝ (s : Set E)) (vectorSpan ℝ (t : Set E))
-  have hmono := Submodule.finrank_mono hspan
+  have := Submodule.finrank_mono hspan
   obtain ⟨u0, hu0⟩ := hune
   have hsne : s.Nonempty := by
     obtain ⟨x, hx, -⟩ := (hsub hu0).1
@@ -57,17 +57,17 @@ theorem card_add_finrank_sup_le_of_subset_convexHull_inter {E : Type*} [AddCommG
     intro v
     ext x
     simp
-  have hscard : Module.finrank ℝ (vectorSpan ℝ (s : Set E)) + 1 = s.card := by
+  have : Module.finrank ℝ (vectorSpan ℝ (s : Set E)) + 1 = s.card := by
     have h := hs.finrank_vectorSpan_add_one
     change Module.finrank ℝ (vectorSpan ℝ (Set.range ((↑) : s → E))) + 1 = Fintype.card s at h
     rw [hrange s] at h
     simpa only [Fintype.card_coe] using h
-  have htcard : Module.finrank ℝ (vectorSpan ℝ (t : Set E)) + 1 = t.card := by
+  have : Module.finrank ℝ (vectorSpan ℝ (t : Set E)) + 1 = t.card := by
     have h := ht.finrank_vectorSpan_add_one
     change Module.finrank ℝ (vectorSpan ℝ (Set.range ((↑) : t → E))) + 1 = Fintype.card t at h
     rw [hrange t] at h
     simpa only [Fintype.card_coe] using h
-  have hucard : Module.finrank ℝ (vectorSpan ℝ (u : Set E)) + 1 = u.card := by
+  have : Module.finrank ℝ (vectorSpan ℝ (u : Set E)) + 1 = u.card := by
     have h := hu.finrank_vectorSpan_add_one
     change Module.finrank ℝ (vectorSpan ℝ (Set.range ((↑) : u → E))) + 1 = Fintype.card u at h
     rw [hrange u] at h

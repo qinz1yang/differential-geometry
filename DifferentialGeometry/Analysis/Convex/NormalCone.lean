@@ -38,7 +38,7 @@ theorem add_mem_normalCone {C : Set E} {p ν μ : E}
   exact add_nonpos (hν.2 q hq) (hμ.2 q hq)
 
 theorem convex_normalCone (C : Set E) (p : E) : Convex ℝ (normalCone C p) := by
-  intro ν hν μ hμ a b ha hb _
+  intro ν hν μ hμ a _ ha hb _
   exact add_mem_normalCone (smul_mem_normalCone ha hν) (smul_mem_normalCone hb hμ)
 
 theorem isClosed_normalCone (C : Set E) (p : E) : IsClosed (normalCone C p) := by

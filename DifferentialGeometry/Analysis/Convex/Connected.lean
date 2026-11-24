@@ -21,7 +21,7 @@ theorem isConnected_sdiff_ball {E : Type*} [NormedAddCommGroup E] [NormedSpace �
     intro z hz
     refine ⟨hs hz, ?_⟩
     rw [Metric.mem_ball]
-    have hzr : dist z c = r := by simpa only [Metric.mem_sphere] using hz
+    have : dist z c = r := by simpa only [Metric.mem_sphere] using hz
     linarith
   have hpre : IsPreconnected (Metric.sphere c r) := hsphere.isConnected.isPreconnected
   obtain ⟨p, hp⟩ := hsphere.nonempty

@@ -37,7 +37,7 @@ theorem exists_openSimplex_of_mem_convexHull {s : Finset E} {x : E}
     fun v hv => (Finset.mem_filter.mp hv).2, ?_, ?_⟩
   · by_contra hne
     rw [Finset.not_nonempty_iff_eq_empty, Finset.filter_eq_empty_iff] at hne
-    have h0 : ∑ v ∈ s, w v = 0 :=
+    have : ∑ v ∈ s, w v = 0 :=
       Finset.sum_eq_zero fun v hv => le_antisymm (not_lt.mp (hne hv)) (hw₀ v hv)
     linarith
   · rw [← hw₁]

@@ -46,9 +46,9 @@ theorem isCompact_convexHull_of_isCompact {K : Set E} (hK : IsCompact K) :
     · intro x hx
       obtain ⟨ι, _, z, w, hzK, hind, hw, hw1, hx⟩ := eq_pos_convex_span_of_mem_convexHull hx
       set m := Fintype.card ι with hm
-      have hmN : m ≤ N := by
+      have : m ≤ N := by
         have h1 := AffineIndependent.card_le_finrank_succ hind
-        have h2 : Module.finrank ℝ (vectorSpan ℝ (Set.range z)) ≤ Module.finrank ℝ E :=
+        have : Module.finrank ℝ (vectorSpan ℝ (Set.range z)) ≤ Module.finrank ℝ E :=
           Submodule.finrank_le _
         omega
       let e := Fintype.equivFin ι
