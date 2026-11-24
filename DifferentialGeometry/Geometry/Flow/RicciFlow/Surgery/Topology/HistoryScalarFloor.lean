@@ -176,11 +176,6 @@ theorem exists_reducedVolume_eq_lintegral :
   exact ⟨b, fun _ hB₀ k p T v hle =>
     reducedVolume_eq_lintegral_of_scalar_lower_bound_le H hfloor k p T v hB₀ hle⟩
 
-theorem reducedVolume_lt_top (k : Fin (H.eventCount + 1)) (p : (H.stage k).Carrier) (T : ℝ)
-    {v : ℝ} (hv : 0 < v) : H.reducedVolume k p T v < ⊤ := by
-  obtain ⟨b, -, hfloor⟩ := H.exists_stageMetric_scalar_lower_bound
-  exact reducedVolume_lt_top_of_scalar_lower_bound hfloor k p T hv
-
 end RetainedCoreHistory
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology
