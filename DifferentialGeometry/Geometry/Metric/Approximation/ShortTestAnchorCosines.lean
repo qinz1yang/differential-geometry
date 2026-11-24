@@ -12,14 +12,6 @@ open DifferentialGeometry.Geometry.Comparison.Toponogov
 
 namespace DifferentialGeometry.MetricGeometry
 
-private theorem square_error {a b η S : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
-    (hbS : b ≤ S) (he : |a - b| ≤ η) : |a ^ 2 - b ^ 2| ≤ η * (2 * S + η) := by
-  have hη : 0 ≤ η := (abs_nonneg _).trans he
-  have haS : a ≤ S + η := by linarith [(abs_le.mp he).2]
-  rw [show a ^ 2 - b ^ 2 = (a - b) * (a + b) by ring, abs_mul,
-    abs_of_nonneg (add_nonneg ha hb)]
-  exact mul_le_mul he (by linarith) (by positivity) hη
-
 private theorem short_cosine_bound {D E A C s B η l t u r v : ℝ}
     (hB : 1 ≤ B) (hη : 0 ≤ η) (hη1 : η ≤ 1) (hs : 2 * (B + 1) < s)
     (hD : 0 ≤ D) (hE : 0 ≤ E) (hA : 0 ≤ A) (hC : 0 ≤ C)
@@ -37,10 +29,18 @@ private theorem short_cosine_bound {D E A C s B η l t u r v : ℝ}
   have hl0 : 0 < l := by linarith
   have hden : 0 < 2 * D * l := by positivity
   have hdenlo : s / 2 ≤ 2 * D * l := by nlinarith
-  have hd := square_error hD hA
-    (by linarith [(abs_le.mp hAs).2] : A ≤ s + B) hDA
-  have he := square_error hE hC
-    (by linarith [(abs_le.mp hCs).2] : C ≤ s + B) hEC
+  have hd : |D ^ 2 - A ^ 2| ≤ η * (2 * (s + B) + η) := by
+    have hA' : A ≤ s + B := by linarith [(abs_le.mp hAs).2]
+    have hD' : D ≤ s + B + η := by linarith [(abs_le.mp hDA).2]
+    rw [show D ^ 2 - A ^ 2 = (D - A) * (D + A) by ring, abs_mul,
+      abs_of_nonneg (add_nonneg hD hA)]
+    exact mul_le_mul hDA (by linarith) (by positivity) hη
+  have he : |E ^ 2 - C ^ 2| ≤ η * (2 * (s + B) + η) := by
+    have hC' : C ≤ s + B := by linarith [(abs_le.mp hCs).2]
+    have hE' : E ≤ s + B + η := by linarith [(abs_le.mp hEC).2]
+    rw [show E ^ 2 - C ^ 2 = (E - C) * (E + C) by ring, abs_mul,
+      abs_of_nonneg (add_nonneg hE hC)]
+    exact mul_le_mul hEC (by linarith) (by positivity) hη
   have hsq (z : ℝ) (hz : |z| ≤ B) : z ^ 2 ≤ B ^ 2 := by
     nlinarith [sq_abs z, (sq_le_sq₀ (abs_nonneg z) (by linarith : 0 ≤ B)).mpr hz]
   have hds : |s - D| ≤ B + η := by
