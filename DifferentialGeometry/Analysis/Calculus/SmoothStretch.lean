@@ -31,8 +31,6 @@ theorem smoothStep_of_ge {t : ℝ} (ht : 1 / 2 ≤ t) : smoothStep t = 1 :=
 
 theorem smoothStep_nonneg (t : ℝ) : 0 ≤ smoothStep t := Real.smoothTransition.nonneg _
 
-theorem monotone_smoothStep : Monotone smoothStep := fun s t hst =>
-  Real.smoothTransition.monotone (by linarith)
 
 theorem contDiff_smoothStep : ContDiff ℝ ∞ smoothStep :=
   (Real.smoothTransition.contDiff (n := ⊤)).comp
@@ -95,7 +93,8 @@ include ha haμ hs₀
 theorem deriv_smoothStretch_pos {t : ℝ} (ht : 0 ≤ t) :
     0 < deriv (smoothStretch a s₀ μ) t := by
   rw [(hasDerivAt_smoothStretch a s₀ μ t).deriv]
-  have h1 : 0 ≤ deriv smoothStep t := monotone_smoothStep.deriv_nonneg
+  have h1 : 0 ≤ deriv smoothStep t :=
+    (show Monotone smoothStep from fun s t hst => Real.smoothTransition.monotone (by linarith)).deriv_nonneg
   have h2 : 0 < s₀ + (μ - a) * t := by nlinarith
   have h3 := smoothStep_nonneg t
   have h4 : 0 ≤ μ - a := by linarith
