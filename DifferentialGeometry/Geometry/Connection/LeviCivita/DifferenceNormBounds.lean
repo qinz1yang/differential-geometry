@@ -80,24 +80,6 @@ theorem connectionDifferenceSq_le_of_bilinear_bound
 
 variable [T2Space M]
 
-private theorem connection_difference_sub
-    (cov₀ cov₁ cov₂ : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (x : M) (v w : TangentSpace I x) :
-    CovariantDerivative.difference cov₁ cov₂ x v w =
-      CovariantDerivative.difference cov₁ cov₀ x v w -
-        CovariantDerivative.difference cov₂ cov₀ x v w := by
-  obtain ⟨σ, hσ⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
-    (F := E) (V := (TangentSpace I : M → Type _)) x v
-  rw [← hσ]
-  change (cov₁.isCovariantDerivativeOnUniv.difference cov₂.isCovariantDerivativeOnUniv x (σ x)) w =
-    (cov₁.isCovariantDerivativeOnUniv.difference cov₀.isCovariantDerivativeOnUniv x (σ x)) w -
-    (cov₂.isCovariantDerivativeOnUniv.difference cov₀.isCovariantDerivativeOnUniv x (σ x)) w
-  rw [IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt,
-    IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt,
-    IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt]
-  simp only [sub_apply]
-  abel
-
 theorem connectionDifferenceSq_le_of_common_connection_bounds
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M)
     (cov₀ : CovariantDerivative I E (TangentSpace I : M → Type _)) (x : M)
@@ -120,7 +102,24 @@ theorem connectionDifferenceSq_le_of_common_connection_bounds
   intro v w
   let V₁ := CovariantDerivative.difference (metricCov (I := I) g₁) cov₀ x v w
   let V₂ := CovariantDerivative.difference (metricCov (I := I) g₂) cov₀ x v w
-  rw [connection_difference_sub cov₀]
+  have hsub : CovariantDerivative.difference (metricCov (I := I) g₁) (metricCov (I := I) g₂) x v w =
+      CovariantDerivative.difference (metricCov (I := I) g₁) cov₀ x v w -
+        CovariantDerivative.difference (metricCov (I := I) g₂) cov₀ x v w := by
+    obtain ⟨σ, hσ⟩ := ContMDiffSection.exists_eq_at (I := I) (n := (⊤ : ℕ∞))
+      (F := E) (V := (TangentSpace I : M → Type _)) x v
+    rw [← hσ]
+    change ((metricCov (I := I) g₁).isCovariantDerivativeOnUniv.difference
+        (metricCov (I := I) g₂).isCovariantDerivativeOnUniv x (σ x)) w =
+      ((metricCov (I := I) g₁).isCovariantDerivativeOnUniv.difference
+        cov₀.isCovariantDerivativeOnUniv x (σ x)) w -
+      ((metricCov (I := I) g₂).isCovariantDerivativeOnUniv.difference
+        cov₀.isCovariantDerivativeOnUniv x (σ x)) w
+    rw [IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt,
+      IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt,
+      IsCovariantDerivativeOn.difference_apply _ _ (mem_univ x) σ.mdifferentiableAt]
+    simp only [sub_apply]
+    abel
+  rw [hsub]
   have h := SmoothRiemannianMetric.gNorm_add_le (I := I) g₀ x V₁ (-V₂)
   simp only [map_neg, neg_apply, neg_neg] at h
   rw [sub_eq_add_neg]
