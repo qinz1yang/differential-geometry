@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
 
 @[expose] public section
