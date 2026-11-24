@@ -28,10 +28,6 @@ private theorem cycleHandleBlend_deriv_nonneg (t : ℝ) : 0 ≤ deriv cycleHandl
   intro x y hxy
   exact Real.smoothTransition.monotone (by linarith)
 
-private theorem cycleHandleBlend_bounds (t : ℝ) :
-    0 ≤ cycleHandleBlend t ∧ cycleHandleBlend t ≤ 1 :=
-  ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
-
 theorem cycleHandleRadius_smooth : ContDiffOn ℝ ∞ cycleHandleRadius (Iio 2) := by
   unfold cycleHandleRadius
   refine ((contDiffOn_const.sub cycleHandleBlend_smooth.contDiffOn).mul
@@ -65,7 +61,8 @@ theorem cycleHandleRadius_deriv_pos {t : ℝ} (ht : t < 2) :
     rw [sub_pos, lt_div_iff₀ hd]
     nlinarith [sq_nonneg (t - 1 / 2)]
   have hlast := mul_nonneg (cycleHandleBlend_deriv_nonneg t) hg.le
-  have hb := cycleHandleBlend_bounds t
+  have hb : 0 ≤ cycleHandleBlend t ∧ cycleHandleBlend t ≤ 1 :=
+    ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩
   have hv : 0 < 4 / (2 - t) ^ 2 := div_pos (by norm_num) (sq_pos_of_pos hd)
   have hfirst : 0 < (1 - cycleHandleBlend t) + cycleHandleBlend t * (4 / (2 - t) ^ 2) := by
     by_cases hlt : cycleHandleBlend t < 1
