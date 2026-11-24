@@ -3696,7 +3696,6 @@ public import DifferentialGeometry.Analysis.Schauder.Cutoff.Product
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.CompactEllipticity
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Estimate
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Interior
-public import DifferentialGeometry.Analysis.Schauder.Elliptic.ConstantCoefficient.Operator
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.EulerLagrangeC2Alpha
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.LegendreSystemHigherRegularity
 public import DifferentialGeometry.Analysis.Schauder.Elliptic.LegendreSystemUnitBall
