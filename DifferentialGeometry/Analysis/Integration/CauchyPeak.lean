@@ -182,17 +182,6 @@ theorem cauchyPeak_decay :
   exact Filter.Eventually.of_forall fun z => by
     simp only [Function.comp_apply, cauchyPeak]
 
-theorem tendsto_integral_cauchyPeak_smul_of_integrable
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace Real V] [CompleteSpace V]
-    {g : Complex → V} (hg : Integrable g) (hcont : ContinuousAt g 0) :
-    Tendsto
-      (fun c : Real => ∫ z : Complex,
-        (c ^ 2 * cauchyPeak (c • z)) • g z)
-      atTop (𝓝 (g 0)) := by
-  simpa only [Complex.finrank_real_complex] using
-    tendsto_integral_comp_smul_smul_of_integrable
-      cauchyPeak_nonneg integral_cauchyPeak cauchyPeak_decay hg hcont
-
 theorem tendsto_integral_regularized_quadratic_kernel_mul_of_integrable
     {a : Real} (ha : a ≠ 0) {g : Complex → Real}
     (hg : Integrable g) (hcont : ContinuousAt g 0) :
@@ -201,7 +190,11 @@ theorem tendsto_integral_regularized_quadratic_kernel_mul_of_integrable
         (a ^ 2 / c ^ 2) * g z *
           (a ^ 2 * ‖z‖ ^ 2 + a ^ 2 / c ^ 2)⁻¹ ^ 2)
       atTop (𝓝 (Real.pi / a ^ 2 * g 0)) := by
-  have hbase := tendsto_integral_cauchyPeak_smul_of_integrable hg hcont
+  have hbase :=
+    (by
+      simpa only [Complex.finrank_real_complex] using
+        tendsto_integral_comp_smul_smul_of_integrable
+          cauchyPeak_nonneg integral_cauchyPeak cauchyPeak_decay hg hcont)
   have hscaled := hbase.const_mul (Real.pi / a ^ 2)
   apply hscaled.congr'
   filter_upwards [eventually_gt_atTop (0 : Real)] with c hc
