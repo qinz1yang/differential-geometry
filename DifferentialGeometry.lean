@@ -3517,9 +3517,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Lifting
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.LineScale
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.C1Representative
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.Holder
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.PointwiseDerivative
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.HilbertBasis
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.LionsMagenes
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.C1Velocity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.Velocity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MixedWeakDerivative

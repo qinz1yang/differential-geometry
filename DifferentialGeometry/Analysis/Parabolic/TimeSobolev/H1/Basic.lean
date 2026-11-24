@@ -8,6 +8,12 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferenti
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Covering.OneDim
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Bochner.L2
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+public import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.Derivative
+public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section
 
@@ -685,3 +691,68 @@ end TimeSobolev
 end Parabolic
 end Analysis
 end DifferentialGeometry
+end
+
+section
+
+namespace DifferentialGeometry.Analysis.Parabolic
+
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+open Set MeasureTheory
+
+theorem lions_magenes_intermediate_trace
+    {X Y : Type*}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X] [CompleteSpace X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    (ι : X →L[ℝ] Y) {T : ℝ} (u : timeH1 X T) :
+    ContinuousOn (fun t => ι (u.toFun t)) (Set.Icc (0 : ℝ) T) ∧
+    ∀ t ∈ Set.Icc (0 : ℝ) T,
+      ‖ι (u.toFun t)‖ ≤ ‖ι‖ * ((1 + Real.sqrt T) * ‖u‖) := by
+  let _ := (inferInstance : (CompleteSpace X))
+  refine ⟨?_, ?_⟩
+  · exact ι.continuous.comp_continuousOn u.continuousOn_toFun
+  · intro t ht
+    have h1 : ‖ι (u.toFun t)‖ ≤ ‖ι‖ * ‖u.toFun t‖ := ι.le_opNorm _
+    have h2 : ‖u.toFun t‖ ≤ (1 + Real.sqrt T) * ‖u‖ := u.norm_toFun_le_norm ht
+    have hι : 0 ≤ ‖ι‖ := norm_nonneg _
+    exact h1.trans (mul_le_mul_of_nonneg_left h2 hι)
+
+end DifferentialGeometry.Analysis.Parabolic
+end
+
+section
+
+namespace DifferentialGeometry.Analysis.Parabolic
+
+open Bundle
+open scoped _root_.Manifold ContDiff
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+theorem maxreg_l2deriv_to_pointwise_hasderivwithinat
+    {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [CompleteSpace X] {T : ℝ} (u : timeH1 X T) {g : ℝ → X}
+    (hg : ContinuousOn g (Set.Icc (0 : ℝ) T))
+    (hrep : u.deriv =ᵐ[timeMeasure T] g) :
+    ∀ t ∈ Set.Ico (0 : ℝ) T,
+      HasDerivWithinAt u.toFun (g t) (Set.Ici (0 : ℝ)) t := by
+  intro t ht
+  have ht_icc : t ∈ Set.Icc (0 : ℝ) T :=
+    ⟨ht.1, le_of_lt ht.2⟩
+  have hderivIcc : HasDerivWithinAt u.toFun (g t) (Set.Icc (0 : ℝ) T) t :=
+    u.hasDerivWithinAt_toFun_of_continuousOn hg hrep ht_icc
+  have hIic : Set.Iic T ∈ nhds t := Iic_mem_nhds ht.2
+  have hmem : Set.Icc (0 : ℝ) T ∈ nhdsWithin t (Set.Ici (0 : ℝ)) := by
+    have : Set.Ici (0 : ℝ) ∩ Set.Iic T ∈ nhdsWithin t (Set.Ici (0 : ℝ)) :=
+      inter_mem_nhdsWithin _ hIic
+    simpa [Set.Ici_inter_Iic] using this
+  exact hderivIcc.mono_of_mem_nhdsWithin hmem
+
+end DifferentialGeometry.Analysis.Parabolic
+end
