@@ -9,7 +9,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlo
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -559,8 +558,8 @@ theorem event_scalar_comparison_of_separatedNeckScales
     have hS := hlow ((K n).toHistory.event i) ha (le_trans (by omega) (hord n))
       ((recordsK n i hi).static b) (hcanK n i hi b) x hx
     rw [← h1] at hS
-    have hC := hc i hi hl A b h3
-    have hP := hsep4 n i hi b hl h3
+    have := hc i hi hl A b h3
+    have := hsep4 n i hi b hl h3
     linarith
   exact ObservedHistory.event_scalar_comparison_of_thetaSeparatedNeckScales (hεcone := hεcone) (hC20 := hC20)
     (hphi := hphi) (hθ₀ := hθ₀) (hjt := hjt) (htj := htj) (hcanK := hcanK) (hacc := hacc)

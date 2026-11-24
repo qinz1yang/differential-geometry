@@ -71,7 +71,7 @@ theorem ObservedHistory.windowSeed_pointAnchor {eps C1' C2' : ℝ} {Ctime' : ℝ
   have hq : 0 < q := hR.trans_le hRq
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hLc0 : 0 ≤ Lc := by
-    have h0 : 0 ≤ 16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) *
+    have : 0 ≤ 16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) *
         max β 0 := mul_nonneg (by positivity) (le_max_right _ _)
     linarith
   have hLcL : Lc / Real.sqrt R ≤ L / Real.sqrt R := by
@@ -100,10 +100,10 @@ theorem ObservedHistory.windowSeed_pointAnchor {eps C1' C2' : ℝ} {Ctime' : ℝ
     intro s hs
     have hpos : 0 < v - β / q := by
       by_contra hneg
-      have hle := not_lt.mp hneg
+      have := not_lt.mp hneg
       nlinarith
-    have hRs : R * (v - β / q) ≤ R * s := mul_le_mul_of_nonneg_left hs hR.le
-    have hqs : R * s ≤ q * s := mul_le_mul_of_nonneg_right hRq (hpos.le.trans hs)
+    have : R * (v - β / q) ≤ R * s := mul_le_mul_of_nonneg_left hs hR.le
+    have : R * s ≤ q * s := mul_le_mul_of_nonneg_right hRq (hpos.le.trans hs)
     linarith
   have hcl := H.seed_closure_firstExit_stopped haT hsmall hclock seedTrace ha₀
     hpin j h1 h2 x x hdσ ENNReal.toReal_nonneg hR hRq hC1 hRr hL' hxG hxx hwin hv'v hv'1 hv2
@@ -269,14 +269,14 @@ theorem pickedCenterWindowSeed_twoScale {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {
           ENNReal.ofReal (L / Real.sqrt Rn) := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' hv' hwin
   have hsR : 0 < Real.sqrt Rn := Real.sqrt_pos.2 hR
-  have hρ0 := localPropagationRadius_pos hC2
+  have := localPropagationRadius_pos hC2
   have hL0 : 0 ≤ L := by
-    have h0 : 0 ≤ 16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) *
+    have : 0 ≤ 16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) *
         θ := by positivity
     have h1 : 0 ≤ 2 * (localPropagationRadius C2' / Real.sqrt (2 * Λ)) := by positivity
     linarith
-  have hTθ : (Tc + θ) / Rn = Tc / Rn + θ / Rn := add_div _ _ _
-  have hLR : (Tc + θ) / Rn ≤ L ^ 2 / Rn := div_le_div_of_nonneg_right hTL hR.le
+  have : (Tc + θ) / Rn = Tc / Rn + θ / Rn := add_div _ _ _
+  have : (Tc + θ) / Rn ≤ L ^ 2 / Rn := div_le_div_of_nonneg_right hTL hR.le
   have haS' : (aSeed : ℝ) ≤ (σ : ℝ) - Tc / Rn := by
     have : 0 ≤ θ / Rn := div_nonneg hθ hR.le
     linarith
@@ -303,14 +303,14 @@ theorem pickedCenterWindowSeed_twoScale {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {
       (div_le_div_of_nonneg_right hDcL hsR.le)))
   set q := max Rn ((K.toHistory.event j').incoming.flow.scalar v x / Λ) with hqdef
   have hRq : Rn ≤ q := le_max_left _ _
-  have hq0 : 0 < q := hR.trans_le hRq
+  have : 0 < q := hR.trans_le hRq
   have hCgq : Cg * Rn ≤ Λ * q :=
     (mul_le_mul_of_nonneg_right hCgΛ hR.le).trans (mul_le_mul_of_nonneg_left hRq hΛ.le)
   have hxv : (K.toHistory.event j').incoming.flow.scalar v x ≤ Λ * q := by
     have hle : (K.toHistory.event j').incoming.flow.scalar v x / Λ ≤ q := le_max_right _ _
     rw [div_le_iff₀ hΛ] at hle
     linarith
-  have hθq : θ / q ≤ θ / Rn := div_le_div_of_nonneg_left hθ hR hRq
+  have : θ / q ≤ θ / Rn := div_le_div_of_nonneg_left hθ hR hRq
   have hav : (aSeed : ℝ) ≤ v - θ / q := by linarith
   have hσL : (σ : ℝ) - L ^ 2 / Rn ≤ v - θ / q := by linarith
   have hlate' : 1 ≤ Rn * (v - θ / q) := by
@@ -399,7 +399,7 @@ theorem pickedCenterWindowSeed_ceilCyl {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
   refine pickedCenterWindowSeed_twoScale hC2 K haT hsT has hsmall hclock seedTrace ha₀ hpin
     y hR hgood hDc hθ hDcL hTL haS hlate hΛ hCgΛ hbud hC1 hΛC hρC hRr hL hρL hdl O hO j' v hv1 hv2
     hvT hvσ x₁ hx₁ hjσ tr x hx v' hv' (le_trans ?_ hwin)
-  have hM : 0 < M := (mul_pos hΛ hR).trans_le hΛM
+  have : 0 < M := (mul_pos hΛ hR).trans_le hΛM
   have hqM : max Rn ((K.toHistory.event j').incoming.flow.scalar v x / Λ) ≤ M / Λ := by
     refine max_le ?_ ?_
     · rw [le_div_iff₀ hΛ]
@@ -586,9 +586,9 @@ theorem windowSeedBase_of_firstFailure {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
             (K.toHistory.activeStage_mono hsT)) y + ENNReal.ofReal (L / Real.sqrt Rn)) := by
   intro j' v hv1 hv2 hvT hvσ x₁ hx₁ hjσ tr x hx v' hv' hwin hlt _hq
   have hsR : 0 < Real.sqrt Rn := Real.sqrt_pos.2 hR
-  have hρ0 := localPropagationRadius_pos hC2
+  have := localPropagationRadius_pos hC2
   have hLc0 : 0 ≤ Lc := by
-    have h0 : 0 ≤ 16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) *
+    have : 0 ≤ 16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) *
         θ := by positivity
     linarith
   have hL0 : 0 ≤ L := by
@@ -608,8 +608,8 @@ theorem windowSeedBase_of_firstFailure {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
     · exact absurd h (lt_irrefl _)
     · rw [lt_div_iff₀ hΛ] at h
       linarith
-  have hTθ : (Tc + θ) / Rn = Tc / Rn + θ / Rn := add_div _ _ _
-  have hLR : (Tc + θ) / Rn ≤ L ^ 2 / Rn := div_le_div_of_nonneg_right hTL hR.le
+  have : (Tc + θ) / Rn = Tc / Rn + θ / Rn := add_div _ _ _
+  have : (Tc + θ) / Rn ≤ L ^ 2 / Rn := div_le_div_of_nonneg_right hTL hR.le
   have haS' : (aSeed : ℝ) ≤ (σ : ℝ) - Tc / Rn := by
     have : 0 ≤ θ / Rn := div_nonneg hθ hR.le
     linarith
@@ -835,18 +835,18 @@ theorem pickedCenterWindowSeed_of_scalar_ceiling {eps C1' C2' : ℝ} {Ctime' : �
   refine pickedCenterWindowSeed_ceilCyl hC2 K haT hsT has hsmall hclock seedTrace ha₀ hpin
     y hR hgood hDc hθ hDcL hTL haS hlate hΛ hCgΛ hbud hC1 hΛC hρC hRr hL hρL hdl O hO j' v hv1 hv2
     hvT hvσ x₁ hx₁ hjσ tr x hx M (hq.trans hqM) (le_max_left _ _) v' hv' ?_
-  have hCt : 0 < (Ctime' : ℝ) := by
+  have : 0 < (Ctime' : ℝ) := by
     rcases (Ctime'.coe_nonneg).lt_or_eq with h | h
     · exact h
     · rw [← h] at hθ2
       norm_num at hθ2
-  have hvv : 0 ≤ v - v' := by linarith [hv'.2]
-  have hkey : M * (v - v') ≤ θ * Λ := by
+  have : 0 ≤ v - v' := by linarith [hv'.2]
+  have : M * (v - v') ≤ θ * Λ := by
     have h2 : 2 * (Ctime' : ℝ) * (M * (v - v')) ≤ 2 * (Ctime' : ℝ) * (θ * Λ) := by
       have := hg.trans hθ2
       linarith
     exact le_of_mul_le_mul_left h2 (by positivity)
-  have hdiv : v - v' ≤ θ * Λ / M := by
+  have : v - v' ≤ θ * Λ / M := by
     rw [le_div_iff₀ hM]
     linarith
   linarith
@@ -934,8 +934,8 @@ theorem pickedCenterFootprint_twoScale {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
   have hs : 0 < Real.sqrt Rn := Real.sqrt_pos.2 hR
   refine lt_of_le_of_lt h (lt_of_lt_of_le ?_ hdσ)
   refine ENNReal.add_lt_add_left hfin ((ENNReal.ofReal_lt_ofReal_iff (div_pos ?_ hs)).2 ?_)
-  · have hρ0 := localPropagationRadius_pos hC2
-    have h0 : 0 ≤ 16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) *
+  · have := localPropagationRadius_pos hC2
+    have : 0 ≤ 16 * Real.sqrt (max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)))) *
         θ := by positivity
     have h1 : 0 ≤ 2 * (localPropagationRadius C2' / Real.sqrt (2 * Λ)) := by positivity
     linarith

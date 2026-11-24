@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelCons
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Curvature
@@ -335,7 +334,7 @@ theorem exists_baseParameters_of_accuracy (P : OrientedThreeStage.{u}) (g : P.Me
         collarAdmitsAllOrders.{u} pB.fixed.collarLength pB.fixed.collar_pos ∧
         ∀ j : ℕ, BlockStep pB Γ P g Cdist 1 (capWindowRadius + 1) εReserve j := by
   have hD : 0 < capWindowRadius + 1 := by
-    have hte := StandardCap.transitionEnd_pos
+    have := StandardCap.transitionEnd_pos
     unfold capWindowRadius
     positivity
   obtain ⟨Cdist, -, C, hεs, hεc, hmake⟩ :=

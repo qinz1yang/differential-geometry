@@ -11,7 +11,6 @@ open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
-noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
@@ -63,7 +62,7 @@ theorem thick_transfer {P : OrientedThreeStage.{u}} {g : P.Metric}
   set Kc : ℝ := 2 * C₁ + 2 with hKc
   have hKc0 : 0 < Kc := by positivity
   set C' : ℝ := C₀ + C₁ * |Real.log (2 / c₀ ^ 3)| + C₁ * |Real.log Kc| with hC'
-  have hC'0 : 0 ≤ C' := by positivity
+  have : 0 ≤ C' := by positivity
   refine ⟨min (2 / c₀ ^ 3) (1 / (2 * C' + 1)), lt_min (by positivity) (by positivity), T₁,
     fun t ht hTt w' hw' hw'le y hy r hr hcr hth => ?_⟩
   obtain ⟨hlow, hup, hvol⟩ := hT t ht hTt y hy

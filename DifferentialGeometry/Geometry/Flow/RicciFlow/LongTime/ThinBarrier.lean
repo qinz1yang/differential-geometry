@@ -13,7 +13,6 @@ open DifferentialGeometry.Analysis.Calculus
 
 set_option autoImplicit false
 
-noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
@@ -66,31 +65,31 @@ theorem thin_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
   choose D hD0 hDd using fun q : Fin Tr.count => exists_edist_cusp_le Tr H.basepoint q
   set As : ℝ := 1 + ∑ q, A q with hAs
   set Ds : ℝ := ∑ q, D q with hDs
-  have hAs0 : 0 ≤ ∑ q, A q := Finset.sum_nonneg fun q _ => hA0 q
-  have hDs0 : 0 ≤ Ds := Finset.sum_nonneg fun q _ => hD0 q
-  have hAsp : 0 < As := by linarith
+  have : 0 ≤ ∑ q, A q := Finset.sum_nonneg fun q _ => hA0 q
+  have : 0 ≤ Ds := Finset.sum_nonneg fun q _ => hD0 q
+  have : 0 < As := by linarith
   intro w hw
   have hε : 0 < w * c₀ ^ 3 / (16 * As) := by positivity
   obtain ⟨N, hN⟩ := (Real.tendsto_exp_neg_atTop_nhds_zero.eventually
     (gt_mem_nhds hε)).exists_forall_of_atTop
   refine ⟨max 5 (N + 4), fun L hL => ?_⟩
   set s0 := max 5 (N + 4) with hs0def
-  have hs05 : (5 : ℝ) ≤ s0 := le_max_left _ _
-  have hs0N : N + 4 ≤ s0 := le_max_right _ _
+  have : (5 : ℝ) ≤ s0 := le_max_left _ _
+  have : N + 4 ≤ s0 := le_max_right _ _
   set R : ℝ := Ds + s0 + L with hR
-  have hR0 : 0 ≤ R := by positivity
+  have : 0 ≤ R := by positivity
   obtain ⟨T₂, hT₂⟩ := hdecay (1 / (R + 1)) (by positivity)
   refine ⟨max T₁ T₂, fun t ht hTt q p hsl hsu r hr hcr => ?_⟩
   have hαt := hpos t ht
-  have hRlt : R < (α t)⁻¹ := by
+  have : R < (α t)⁻¹ := by
     have h1 : α t < 1 / (R + 1) := hT₂ t ((le_max_right _ _).trans hTt)
-    have h2 : R + 1 < (α t)⁻¹ := by
+    have : R + 1 < (α t)⁻¹ := by
       rw [lt_inv_comm₀ (by positivity) hαt]
       simpa [one_div] using h1
     linarith
-  have hDq : D q ≤ Ds :=
+  have : D q ≤ Ds :=
     Finset.single_le_sum (f := D) (fun j _ => hD0 j) (Finset.mem_univ q)
-  have hAq : A q ≤ ∑ j, A j :=
+  have : A q ≤ ∑ j, A j :=
     Finset.single_le_sum (f := A) (fun j _ => hA0 j) (Finset.mem_univ q)
   have hy : Tr.cuspMap q p ∈ riemannianBallOf H.metric H.basepoint (α t)⁻¹ := by
     change riemannianEDistOf H.metric H.basepoint (Tr.cuspMap q p) < ENNReal.ofReal (α t)⁻¹
@@ -100,7 +99,7 @@ theorem thin_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨hr1, hr8⟩ := curvatureRadius_bounds _ _ hc₀ hlow hup hr hcr
   have hv := hvol r hr hr8
   have hs4 : (4 : ℝ) < p.2.val 0 := by linarith
-  have hmodel : ballVolume H.metric (Tr.cuspMap q p) 4 ≤
+  have : ballVolume H.metric (Tr.cuspMap q p) 4 ≤
       ENNReal.ofReal (A q * Real.exp (-(p.2.val 0 - 4)) * (p.2.val 0 + 4 - (p.2.val 0 - 4))) := by
     unfold ballVolume
     refine (MeasureTheory.measure_mono ((riemannianBallOf_subset_cuspMap_height_window Tr q p (by norm_num) hs4).trans ?_)).trans
@@ -112,10 +111,10 @@ theorem thin_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hexp0 : 0 < Real.exp (-(p.2.val 0 - 4)) := Real.exp_pos _
   have hnum : 2 * (A q * Real.exp (-(p.2.val 0 - 4)) * (p.2.val 0 + 4 - (p.2.val 0 - 4))) <
       w * r ^ 3 := by
-    have hc3 : c₀ ^ 3 ≤ r ^ 3 := pow_le_pow_left₀ hc₀.le hr1 3
-    have h16 : 16 * As * Real.exp (-(p.2.val 0 - 4)) < w * c₀ ^ 3 := by
+    have : c₀ ^ 3 ≤ r ^ 3 := pow_le_pow_left₀ hc₀.le hr1 3
+    have : 16 * As * Real.exp (-(p.2.val 0 - 4)) < w * c₀ ^ 3 := by
       rw [lt_div_iff₀ (by positivity)] at hexp; linarith
-    have hAqs : A q * Real.exp (-(p.2.val 0 - 4)) ≤ As * Real.exp (-(p.2.val 0 - 4)) :=
+    have : A q * Real.exp (-(p.2.val 0 - 4)) ≤ As * Real.exp (-(p.2.val 0 - 4)) :=
       mul_le_mul_of_nonneg_right (by linarith) hexp0.le
     nlinarith
   calc ballVolume _ (map t ht (Tr.cuspMap q p)) r

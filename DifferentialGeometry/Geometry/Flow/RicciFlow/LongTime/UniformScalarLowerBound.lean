@@ -8,7 +8,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
@@ -77,7 +76,7 @@ theorem uniformCapWindowScalarLowerBound_of_diagonalDerivativeBounds :
     hbirth hbirthA n i hi hl z A b x hx hxn hage
   set q := ((recordsK n i hi).static b).neck.scale with hqdef
   have hq : 0 < q := ((recordsK n i hi).static b).neck.scale_pos
-  have hjc : (K n).time i.succ ≤ (K n).time (j n).castSucc := (K n).time_strictMono.monotone hl
+  have : (K n).time i.succ ≤ (K n).time (j n).castSucc := (K n).time_strictMono.monotone hl
   have hage0 : 0 ≤ t n - (K n).time i.succ := by linarith [hjt n]
   have hqage : q * (t n - (K n).time i.succ) ≤ 1 - 1 / ((n : ℝ) + 2) := by
     have h1 := mul_le_mul_of_nonneg_left hage hq.le

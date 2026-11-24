@@ -10,7 +10,6 @@ open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
 set_option autoImplicit false
 
-noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Collapse DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow.LongTime Set Filter
@@ -51,7 +50,7 @@ theorem traced_window_of_seed {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hb1b : b1 ≤ b := min_le_right _ _
   have hΛ0 : 0 < Λ := by linarith
   let N0 := Hp.parameters.neckRadius 0
-  have hN0 : 0 < N0 := Hp.parameters.neckRadius_pos 0 le_rfl
+  have : 0 < N0 := Hp.parameters.neckRadius_pos 0 le_rfl
   let ε := b1 / (Λ * N0)
   have hε : 0 < ε := by positivity
   obtain ⟨T2, hT2, hrecent⟩ := Hp.recent_cutoff_smallness ε hε

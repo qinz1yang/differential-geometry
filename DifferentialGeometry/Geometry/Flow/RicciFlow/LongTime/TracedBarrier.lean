@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConsta
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -62,7 +61,7 @@ theorem barrier_of_no_frontier
     ⟨y, hy, crossing_mem_interior_oldOutput (H.event i) hcross⟩
   intro q hq
   have hclosed := (H.event i).oldOutput_isClosedEmbedding.isClosed_range
-  have hqr : q ∈ range (H.event i).oldOutput := (closure_minimal interior_subset hclosed) hq.1
+  have : q ∈ range (H.event i).oldOutput := (closure_minimal interior_subset hclosed) hq.1
   by_contra hqi
   exact Set.disjoint_left.mp hfree hq.2 ⟨by rwa [hclosed.closure_eq], hqi⟩
 

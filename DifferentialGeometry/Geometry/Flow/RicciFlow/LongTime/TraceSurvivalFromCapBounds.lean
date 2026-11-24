@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protect
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff
@@ -40,7 +39,7 @@ theorem exists_trace_of_cap_scale_and_birth_bounds :
     H.exists_cap_capture records hcan hle x hempty
   have hR := hbound j hf hl B
   rw [H.stageMetric_succ_time, hpoint] at hR
-  have hRlow := hlow (H.event j) hacc hord ((records j).static b) (hcan j b) z
+  have := hlow (H.event j) hacc hord ((records j).static b) (hcan j b) z
     (hnorm.trans_lt hrad)
   linarith [hscale j hf hl b]
 

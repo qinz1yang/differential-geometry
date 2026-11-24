@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConsta
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 set_option autoImplicit false
-noncomputable section
 open DifferentialGeometry DifferentialGeometry.Topology
 open DifferentialGeometry.RicciFlow.Surgery.Topology
 open DifferentialGeometry.RicciFlow
@@ -231,8 +230,8 @@ theorem exists_isTracedRegion_of_pinching (Hp : DifferentialGeometry.RicciFlow.L
   refine Exists.elim hTs5 ?_
   intro θ₂ hTs6
   have hbS := hTs6.1
-  have hTS' := hTs6.2.1
-  have hT₀' := hTs6.2.2.1
+  have := hTs6.2.1
+  have := hTs6.2.2.1
   have hρ₀ := hTs6.2.2.2.1
   have hK₀ := hTs6.2.2.2.2.1
   have hθ₂ := hTs6.2.2.2.2.2.1
@@ -261,7 +260,7 @@ theorem exists_isTracedRegion_of_pinching (Hp : DifferentialGeometry.RicciFlow.L
   intro s hs T₀ hT₀a hT₀b pp records h1 h2 h3 h4 hmr hlink p ρ hρ hρb hev hnn hsec hvol hR q hq hnc q' hq'
   have hsF : TF ≤ s.time := (le_max_left _ _).trans hs
   have hsS : TS ≤ s.time := ((le_max_left _ _).trans (le_max_right _ _)).trans hs
-  have hs2 : 2 * T₀' ≤ s.time := ((le_max_right _ _).trans (le_max_right _ _)).trans hs
+  have : 2 * T₀' ≤ s.time := ((le_max_right _ _).trans (le_max_right _ _)).trans hs
   have hTF₀ : TF ≤ T₀ := (le_max_left _ _).trans hT₀a
   have hTS₀ : TS ≤ T₀ := ((le_max_left _ _).trans (le_max_right _ _)).trans hT₀a
   have hρbF : ρ ≤ bF * Real.sqrt s.time :=
@@ -287,7 +286,7 @@ theorem exists_isTracedRegion_of_pinching (Hp : DifferentialGeometry.RicciFlow.L
   · intro v hv
     have hvt : v ≤ sliceTop s := v.property.2
     have hv' : s.time - c * (a * ρ) ^ 2 ≤ v.val := by
-      have hm := mul_le_mul_of_nonneg_right hτc (sq_nonneg (a * ρ))
+      have := mul_le_mul_of_nonneg_right hτc (sq_nonneg (a * ρ))
       linarith
     refine Exists.elim
       (hcore s.history (sliceTop s) (hpin s) q' (a * ρ) har a' hat X haeq hTFam hvolq v hvt hv') ?_
