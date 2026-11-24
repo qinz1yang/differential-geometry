@@ -349,26 +349,6 @@ lemma tendsto_partialSummand
   exact h_engine
 
 omit [CompleteSpace E] in
-lemma euclidPartial_tensorChartComponent_approx_memLp
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P : TensorCompIdx (E := E) r s)
-    (k : Fin (Module.finrank ℝ E)) (n : ℕ) :
-    MemLp
-      (euclidPartial (E := E) k
-        (tensorChartComponent (I := I) (M := M) g r s
-          (eigenvectorSmoothApprox (I := I) (M := M)
-            g r s i n).toCcTensor α P.1 P.2)) 2
-      (chartLebesgueMeasure (I := I) (M := M) α) :=
-  MemLp.ae_eq
-    (chosenWeakPartialOrZero_tensorChartComponent_ae_eq (I := I) (M := M) g r s
-      (eigenvectorSmoothApprox (I := I) (M := M)
-        g r s i n).toCcTensor α P.1 P.2 k)
-    (chosenWeakPartialOrZero_tensorChartComponent_memLp (I := I) (M := M) g r s
-      (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)
-      α P.1 P.2 k)
-
-omit [CompleteSpace E] in
 lemma memLp_factor_mul_componentAtom
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
@@ -444,8 +424,13 @@ lemma memLp_factor_mul_partialAtom
         euclidPartial_tensorChartComponent_eq_zero_off_chartPouKernel
           (I := I) (M := M) g r s _ α P.1 P.2 k hker, mul_zero]
   rw [h_eq]
-  have hf := euclidPartial_tensorChartComponent_approx_memLp (I := I) (M := M)
-    g r s i α P k n
+  have hf := MemLp.ae_eq
+    (chosenWeakPartialOrZero_tensorChartComponent_ae_eq (I := I) (M := M) g r s
+      (eigenvectorSmoothApprox (I := I) (M := M)
+        g r s i n).toCcTensor α P.1 P.2 k)
+    (chosenWeakPartialOrZero_tensorChartComponent_memLp (I := I) (M := M) g r s
+      (eigenvectorSmoothApprox (I := I) (M := M) g r s i n)
+      α P.1 P.2 k)
   refine MemLp.of_le_mul (c := C) hf (hci_meas.mul hf.aestronglyMeasurable) ?_
   exact Filter.Eventually.of_forall fun y => by
     rw [norm_mul]
