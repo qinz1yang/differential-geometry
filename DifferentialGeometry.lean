@@ -2608,7 +2608,6 @@ public import DifferentialGeometry.Analysis.ODE.CrossingComparison
 public import DifferentialGeometry.Analysis.ODE.CurvatureReaction
 public import DifferentialGeometry.Analysis.ODE.DerivWithinScaling
 public import DifferentialGeometry.Analysis.ODE.DiniComparison
-public import DifferentialGeometry.Analysis.ODE.Duhamel
 public import DifferentialGeometry.Analysis.ODE.EnergyUniqueness
 public import DifferentialGeometry.Analysis.ODE.Existence.ForwardVariationalFromZero
 public import DifferentialGeometry.Analysis.ODE.Existence.GlobalLipschitzAffine
