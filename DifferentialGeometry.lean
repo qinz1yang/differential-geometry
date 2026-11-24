@@ -692,7 +692,6 @@ public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.Quadrati
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntegral.Sqrt
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntegralSqrt
 public import DifferentialGeometry.Analysis.Calculus.ParametricIntervalIntegral
-public import DifferentialGeometry.Analysis.Calculus.ParametricLipschitz
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Algebra
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Commute
@@ -2480,7 +2479,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.First
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.InjectiveAreaInequality
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Integration
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.IteratedDeriv
-public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.LipschitzIntegral
 public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Multiplicity
 public import DifferentialGeometry.Analysis.Integration.Measure.ParametricAverage
 public import DifferentialGeometry.Analysis.Integration.Measure.PartitionDensity
@@ -3328,7 +3326,6 @@ public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Coeffi
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Energy
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Galerkin
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MassFamily
-public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MassRegularity
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.StateMass
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.WeakForm
 public import DifferentialGeometry.Analysis.Parabolic.Harnack.HamiltonDifferentialHarnack
