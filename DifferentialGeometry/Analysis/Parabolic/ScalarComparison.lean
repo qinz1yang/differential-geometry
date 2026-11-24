@@ -59,15 +59,6 @@ private theorem barrier_hasDerivWithinAt
   rw [← hderiv]
   exact hwithin
 
-private theorem barrier_derivWithin
-    {T n c0 t : ℝ}
-    (huniq : UniqueDiffWithinAt ℝ (Set.Icc 0 T) t)
-    (hn : n ≠ 0)
-    (hden : 1 - (2 / n) * c0 * t ≠ 0) :
-    derivWithin (fun y : ℝ => c0 / (1 - (2 / n) * c0 * y)) (Set.Icc 0 T) t =
-      (2 / n) * (c0 / (1 - (2 / n) * c0 * t)) ^ 2 :=
-  (barrier_hasDerivWithinAt (s := Set.Icc 0 T) n c0 t hn hden).derivWithin huniq
-
 theorem scalarLowerBarrier_le_of_parabolic_supersolution
     [I.Boundaryless] [CompactSpace M]
     [VectorBundle ℝ E (TangentSpace I : M → Type _)]
@@ -131,8 +122,8 @@ theorem scalarLowerBarrier_le_of_parabolic_supersolution
       (fun t ht htpos x => hv_grad t ht x)
       hsup
       (fun t ht htpos =>
-        barrier_derivWithin (T := T) (n := n) (c0 := c0) (t := t)
-          (uniqueDiffOn_Icc hT t ht) hn (ne_of_gt (hden t ht)))
+        (barrier_hasDerivWithinAt (s := Set.Icc 0 T) n c0 t hn
+          (ne_of_gt (hden t ht))).derivWithin (uniqueDiffOn_Icc hT t ht))
       (fun x => by simpa using hinit x) hF_lip
 
 end DifferentialGeometry.Analysis.Parabolic
