@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantDerivativeBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorFirstSecondOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS

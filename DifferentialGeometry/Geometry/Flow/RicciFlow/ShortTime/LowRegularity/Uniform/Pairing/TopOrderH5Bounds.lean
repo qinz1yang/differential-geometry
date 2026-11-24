@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.LowOrderJetBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.CenteredTopOrderH5Bounds
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 public import DifferentialGeometry.Analysis.Estimates.EnergyPairing
@@ -152,7 +153,8 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
                   ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ *
                   ‖ccTensorToHs (I := I) (M := M) g 2 (4 : ℝ) T‖) := by
   obtain ⟨Ca, hCa, happ⟩ :=
-    operatorFieldComposition_h3_sup_uniform_bound (I := I) (M := M) gBase Lambda 0 2 2
+    DifferentialGeometry.Analysis.Sobolev.operatorFieldComposition_h3_sup_uniform_bound
+      (I := I) (M := M) gBase Lambda 0 2 2
   obtain ⟨Cm0, hCm0, hmor0⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 0 2
   obtain ⟨Cm2, hCm2, hmor2⟩ :=

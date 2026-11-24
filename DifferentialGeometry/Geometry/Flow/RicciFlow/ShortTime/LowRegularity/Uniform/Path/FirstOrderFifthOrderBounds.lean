@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.Third
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Pairing.TopOrderH5Bounds
 public import DifferentialGeometry.Analysis.Calculus.PolynomialInequalities
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
@@ -128,7 +129,8 @@ theorem low1_path_h3
                     ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ ^ 2) := by
   classical
   obtain ⟨Ca, hCa, happ⟩ :=
-    operatorFieldComposition_h3_sup_uniform_bound (I := I) (M := M) gBase Lambda 0 3 2
+    DifferentialGeometry.Analysis.Sobolev.operatorFieldComposition_h3_sup_uniform_bound
+      (I := I) (M := M) gBase Lambda 0 3 2
   obtain ⟨Cm0, hCm0, hmor0⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 0 3
   obtain ⟨Cm3, hCm3, hmor3⟩ :=

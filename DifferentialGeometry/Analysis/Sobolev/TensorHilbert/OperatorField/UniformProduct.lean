@@ -1,6 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
+public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
+public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.GridProductBound
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Principal.OperatorFieldApplicationSobolevEstimates
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.Remainder.Coefficient.PerOrderEnvelopes
 import all Mathlib.Algebra.GroupWithZero.Defs
 import all Mathlib.Algebra.GroupWithZero.Nat
 import all Mathlib.Algebra.Order.GroupWithZero.Basic
@@ -31,6 +35,7 @@ namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.TensorMetric
 open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Integral.Measure
@@ -89,6 +94,280 @@ theorem operatorFieldApply_tame
       rw [hsum, hsqrt]
       dsimp only [C]
       ring
+
+
+private lemma grid_two_mul_le
+    {Cg C CS CT A B JS JT : ℝ}
+    (hC : 0 ≤ C) (hcap : Cg ≤ C)
+    (hJS0 : 0 ≤ JS) (hJT0 : 0 ≤ JT)
+    (hJS : JS ≤ A ^ 2) (hJT : JT ≤ B ^ 2) :
+    Cg * ((CT * B) ^ 2 * JS + (CS * A) ^ 2 * JT) ≤
+      C * (CT ^ 2 + CS ^ 2) * A ^ 2 * B ^ 2 := by
+  have hinner0 : 0 ≤ (CT * B) ^ 2 * JS + (CS * A) ^ 2 * JT :=
+    add_nonneg (mul_nonneg (sq_nonneg _) hJS0) (mul_nonneg (sq_nonneg _) hJT0)
+  calc
+    Cg * ((CT * B) ^ 2 * JS + (CS * A) ^ 2 * JT)
+        ≤ C * ((CT * B) ^ 2 * JS + (CS * A) ^ 2 * JT) :=
+      mul_le_mul_of_nonneg_right hcap hinner0
+    _ ≤ C * ((CT * B) ^ 2 * A ^ 2 + (CS * A) ^ 2 * B ^ 2) :=
+      mul_le_mul_of_nonneg_left
+        (add_le_add
+          (mul_le_mul_of_nonneg_left hJS (sq_nonneg _))
+          (mul_le_mul_of_nonneg_left hJT (sq_nonneg _))) hC
+    _ = C * (CT ^ 2 + CS ^ 2) * A ^ 2 * B ^ 2 := by ring
+
+theorem operatorFieldApplication_grad_uniform
+    (hDim : Module.finrank ℝ E = 3)
+    (gBase : SmoothRiemannianMetric I M)
+    {Λ : ℝ} (hΛ : 1 ≤ Λ) (s c : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ g : SmoothRiemannianMetric I M,
+        MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
+        MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g gBase Λ →
+        MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g gBase Λ →
+        ∀ (Φ : SmoothCcTensor g (s + 2) c)
+          (V : SmoothCcTensor g 0 (s + 1)) (A B : ℝ),
+          0 ≤ A → 0 ≤ B →
+          (∑ j ∈ Finset.range 3,
+            ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2) ≤ A ^ 2 →
+          (∑ j ∈ Finset.range 3,
+            ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2) ≤ B ^ 2 →
+          ‖operatorFieldApply (I := I) (M := M) g (s + 2) (c + 1)
+              (covGrad (I := I) (M := M) g (s + 2) c Φ)
+              (covGrad (I := I) (M := M) g 0 (s + 1) V)‖ ≤
+            C * A * B := by
+  obtain ⟨CS, hCS, hMorS⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform
+      (I := I) (M := M) hDim gBase hΛ (s + 2) c
+  obtain ⟨CT, hCT, hMorT⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform
+      (I := I) (M := M) hDim gBase hΛ 0 (s + 1)
+  let Cg : ℝ := gridRSClassC (E := E) (I := I) (M := M) gBase Λ 2 *
+    (CT ^ 2 + CS ^ 2)
+  have hCg : 0 ≤ Cg :=
+    mul_nonneg (gridRSClassC_nonneg (E := E) (I := I) (M := M) gBase Λ 2)
+      (add_nonneg (sq_nonneg _) (sq_nonneg _))
+  have hgrid : ∀ g : SmoothRiemannianMetric I M,
+      MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
+      MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g gBase Λ →
+      MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g gBase Λ →
+      ∀ (Φ : SmoothCcTensor g (s + 2) c)
+        (V : SmoothCcTensor g 0 (s + 1)) (A B : ℝ),
+        0 ≤ A → 0 ≤ B →
+        (∑ j ∈ Finset.range 3,
+          ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2) ≤ A ^ 2 →
+        (∑ j ∈ Finset.range 3,
+          ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2) ≤ B ^ 2 →
+        MeasureTheory.Integrable
+            (fun x => ∑ i ∈ Finset.range 3,
+              riemannianFiberNormSq (I := I) (M := M) g (s + 2) (c + i) x
+                  ((iteratedCovGrad (I := I) g (s + 2) c i Φ).toSection x) *
+                ∑ l ∈ Finset.range (3 - i),
+                  riemannianFiberNormSq (I := I) (M := M) g 0 ((s + 1) + l) x
+                    ((iteratedCovGrad (I := I) g 0 (s + 1) l V).toSection x))
+            (riemannianVolumeMeasure (I := I) (M := M) g) ∧
+          (∫ x, (∑ i ∈ Finset.range 3,
+              riemannianFiberNormSq (I := I) (M := M) g (s + 2) (c + i) x
+                  ((iteratedCovGrad (I := I) g (s + 2) c i Φ).toSection x) *
+                ∑ l ∈ Finset.range (3 - i),
+                  riemannianFiberNormSq (I := I) (M := M) g 0 ((s + 1) + l) x
+                    ((iteratedCovGrad (I := I) g 0 (s + 1) l V).toSection x))
+              ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
+            Cg * A ^ 2 * B ^ 2 := by
+    intro g hEq hjet1 hjet2 Φ V A B hA hB hΦjet hVjet
+    have hSpoint : ∀ x : M,
+        riemannianFiberNormSq (I := I) (M := M) g (s + 2) c x (Φ.toSection x) ≤
+          (CS * A) ^ 2 := by
+      intro x
+      calc
+        riemannianFiberNormSq (I := I) (M := M) g (s + 2) c x (Φ.toSection x)
+            ≤ CS ^ 2 * ∑ j ∈ Finset.range 3,
+                ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖ ^ 2 :=
+          hMorS g hEq hjet1 hjet2 Φ x
+        _ ≤ CS ^ 2 * A ^ 2 := mul_le_mul_of_nonneg_left hΦjet (sq_nonneg _)
+        _ = (CS * A) ^ 2 := by ring
+    have hVpoint : ∀ x : M,
+        riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x (V.toSection x) ≤
+          (CT * B) ^ 2 := by
+      intro x
+      calc
+        riemannianFiberNormSq (I := I) (M := M) g 0 (s + 1) x (V.toSection x)
+            ≤ CT ^ 2 * ∑ j ∈ Finset.range 3,
+                ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖ ^ 2 :=
+          hMorT g hEq hjet1 hjet2 V x
+        _ ≤ CT ^ 2 * B ^ 2 := mul_le_mul_of_nonneg_left hVjet (sq_nonneg _)
+        _ = (CT * B) ^ 2 := by ring
+    obtain ⟨hgridInt, hgridBd⟩ :=
+      (grid_rs_bound (I := I) (M := M) g (s + 2) 0 c (s + 1) 2).2
+        Φ V (CS * A) (CT * B) (mul_nonneg hCS hA) (mul_nonneg hCT hB)
+          hSpoint hVpoint
+    refine ⟨hgridInt, le_trans hgridBd ?_⟩
+    apply grid_two_mul_le
+    · exact gridRSClassC_nonneg (E := E) (I := I) (M := M) gBase Λ 2
+    · exact grid_rs_const_le (I := I) (M := M) gBase g hEq 2
+    · exact Finset.sum_nonneg (fun j _ => sq_nonneg
+        ‖iteratedCovGrad (I := I) g (s + 2) c j Φ‖)
+    · exact Finset.sum_nonneg (fun j _ => sq_nonneg
+        ‖iteratedCovGrad (I := I) g 0 (s + 1) j V‖)
+    · exact hΦjet
+    · exact hVjet
+  refine ⟨Real.sqrt Cg, Real.sqrt_nonneg _, ?_⟩
+  intro g hEq hjet1 hjet2 Φ V A B hA hB hΦjet hVjet
+  obtain ⟨hgridInt, hgridBd⟩ :=
+    hgrid g hEq hjet1 hjet2 Φ V A B hA hB hΦjet hVjet
+  exact operatorFieldApplication_grad_of_grid (I := I) (M := M) g s c Cg hCg
+    Φ V A B hA hB hgridInt hgridBd
+
+private lemma triGrid4_le
+    (a b : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n) (hb : ∀ n, 0 ≤ b n)
+    {i : ℕ} (hi : i < 4) :
+    (∑ n ∈ Finset.range (i + 1), a n *
+        ∑ l ∈ Finset.range (i + 1 - n), b l) ≤
+      ∑ n ∈ Finset.range 4, a n *
+        ∑ l ∈ Finset.range (4 - n), b l := by
+  have hi4 : i + 1 ≤ 4 := by omega
+  calc
+    (∑ n ∈ Finset.range (i + 1), a n *
+        ∑ l ∈ Finset.range (i + 1 - n), b l) ≤
+        ∑ n ∈ Finset.range (i + 1), a n *
+          ∑ l ∈ Finset.range (4 - n), b l := by
+      apply Finset.sum_le_sum
+      intro n hn
+      apply mul_le_mul_of_nonneg_left _ (ha n)
+      apply Finset.sum_le_sum_of_subset_of_nonneg
+        (Finset.range_mono (by omega))
+      intro l _ _
+      exact hb l
+    _ ≤ ∑ n ∈ Finset.range 4, a n *
+          ∑ l ∈ Finset.range (4 - n), b l := by
+      apply Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono hi4)
+      intro n _ _
+      exact mul_nonneg (ha n) (Finset.sum_nonneg fun l _ => hb l)
+
+theorem operatorFieldComposition_h3_sup_uniform_bound
+    (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (p r c : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ g : SmoothRiemannianMetric I M,
+        MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
+        ∀ (Φ : SmoothCcTensor g r c) (W : SmoothCcTensor g p r)
+          (A B : ℝ), 0 ≤ A → 0 ≤ B →
+          (∀ x : M,
+            riemannianFiberNormSq (I := I) (M := M) g r c x
+              (Φ.toSection x) ≤ A ^ 2) →
+          (∀ x : M,
+            riemannianFiberNormSq (I := I) (M := M) g p r x
+              (W.toSection x) ≤ B ^ 2) →
+          (∑ j ∈ Finset.range 4,
+            ‖iteratedCovGrad (I := I) g p c j
+              (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
+            C * (B ^ 2 * ∑ j ∈ Finset.range 4,
+                ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 +
+              A ^ 2 * ∑ j ∈ Finset.range 4,
+                ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) := by
+  classical
+  let D : ℝ := ∑ i ∈ Finset.range 4, operatorFieldApplicationGdiag (E := E) i
+  let Cg : ℝ := gridRSClassC (E := E) (I := I) (M := M) gBase Λ 3
+  let C : ℝ := D * Cg
+  have hD : 0 ≤ D := by
+    dsimp only [D]
+    exact Finset.sum_nonneg (fun i _ => operatorFieldApplicationGdiag_nonneg (E := E) i)
+  have hCg : 0 ≤ Cg := by
+    simpa only [Cg] using
+      gridRSClassC_nonneg (E := E) (I := I) (M := M) gBase Λ 3
+  have hC : 0 ≤ C := mul_nonneg hD hCg
+  refine ⟨C, hC, ?_⟩
+  intro g hEq Φ W A B hA hB hΦpt hWpt
+  let grid : M → ℝ := fun x =>
+    ∑ n ∈ Finset.range 4,
+      riemannianFiberNormSq (I := I) (M := M) g r (c + n) x
+          ((iteratedCovGrad (I := I) g r c n Φ).toSection x) *
+        ∑ l ∈ Finset.range (4 - n),
+          riemannianFiberNormSq (I := I) (M := M) g p (r + l) x
+            ((iteratedCovGrad (I := I) g p r l W).toSection x)
+  obtain ⟨hgridInt, hgridBd⟩ :=
+    (grid_rs_bound (I := I) (M := M) g r p c r 3).2
+      Φ W A B hA hB hΦpt hWpt
+  have hgridInt' : Integrable grid
+      (riemannianVolumeMeasure (I := I) (M := M) g) := by
+    simpa only [grid] using hgridInt
+  let SΦ : ℝ := ∑ j ∈ Finset.range 4,
+    ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2
+  let SW : ℝ := ∑ j ∈ Finset.range 4,
+    ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2
+  have hinner : 0 ≤ B ^ 2 * SΦ + A ^ 2 * SW := by
+    exact add_nonneg
+      (mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun j _ => sq_nonneg _))
+      (mul_nonneg (sq_nonneg _) (Finset.sum_nonneg fun j _ => sq_nonneg _))
+  have hgridBd' :
+      (∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
+        Cg * (B ^ 2 * SΦ + A ^ 2 * SW) := by
+    calc
+      _ ≤ gridRsConst (I := I) (M := M) g 3 *
+          (B ^ 2 * SΦ + A ^ 2 * SW) := by
+        simpa only [grid, SΦ, SW] using hgridBd
+      _ ≤ Cg * (B ^ 2 * SΦ + A ^ 2 * SW) :=
+        mul_le_mul_of_nonneg_right
+          (by simpa only [Cg] using
+            grid_rs_const_le (I := I) (M := M) gBase g hEq 3)
+          hinner
+  have hterm : ∀ i ∈ Finset.range 4,
+      ‖iteratedCovGrad (I := I) g p c i
+          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2 ≤
+        operatorFieldApplicationGdiag (E := E) i *
+          ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+    intro i hi
+    have hpoint : ∀ x : M,
+        riemannianFiberNormSq (I := I) (M := M) g p (c + i) x
+            ((iteratedCovGrad (I := I) g p c i
+              (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)).toSection x) ≤
+          operatorFieldApplicationGdiag (E := E) i * grid x := by
+      intro x
+      refine (riemannianFiberNormSq_iteratedCovGrad_operatorFieldComposition_diagonalProductGrid_rankLeft_le
+        (I := I) (M := M) g i p r c Φ W x).trans ?_
+      apply mul_le_mul_of_nonneg_left _ (operatorFieldApplicationGdiag_nonneg (E := E) i)
+      simpa only [grid] using
+        (triGrid4_le
+          (fun n => riemannianFiberNormSq (I := I) (M := M) g r (c + n) x
+            ((iteratedCovGrad (I := I) g r c n Φ).toSection x))
+          (fun l => riemannianFiberNormSq (I := I) (M := M) g p (r + l) x
+            ((iteratedCovGrad (I := I) g p r l W).toSection x))
+          (fun n => riemannianFiberNormSq_nonneg
+            (I := I) (M := M) g r (c + n) x _)
+          (fun l => riemannianFiberNormSq_nonneg
+            (I := I) (M := M) g p (r + l) x _)
+          (Finset.mem_range.mp hi))
+    have hkey := normSq_le_integral_of_pointwise_fiberNormSq_le_rs
+      (I := I) (M := M) g p (c + i)
+      (iteratedCovGrad (I := I) g p c i
+        (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W))
+      (fun x => operatorFieldApplicationGdiag (E := E) i * grid x)
+      (hgridInt'.const_mul (operatorFieldApplicationGdiag (E := E) i)) hpoint
+    calc
+      _ ≤ ∫ x, operatorFieldApplicationGdiag (E := E) i * grid x
+          ∂(riemannianVolumeMeasure (I := I) (M := M) g) := hkey
+      _ = operatorFieldApplicationGdiag (E := E) i *
+          ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+        rw [MeasureTheory.integral_const_mul]
+  calc
+    (∑ i ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g p c i
+          (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W)‖ ^ 2) ≤
+        ∑ i ∈ Finset.range 4, operatorFieldApplicationGdiag (E := E) i *
+          ∫ x, grid x ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
+      Finset.sum_le_sum hterm
+    _ = D * ∫ x, grid x
+        ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
+      dsimp only [D]
+      rw [Finset.sum_mul]
+    _ ≤ D * (Cg * (B ^ 2 * SΦ + A ^ 2 * SW)) :=
+      mul_le_mul_of_nonneg_left hgridBd' hD
+    _ = C * (B ^ 2 * SΦ + A ^ 2 * SW) := by
+      dsimp only [C]
+      ring
+    _ = C * (B ^ 2 * ∑ j ∈ Finset.range 4,
+          ‖iteratedCovGrad (I := I) g r c j Φ‖ ^ 2 +
+        A ^ 2 * ∑ j ∈ Finset.range 4,
+          ‖iteratedCovGrad (I := I) g p r j W‖ ^ 2) := rfl
 
 end DifferentialGeometry.Analysis.Sobolev
 
