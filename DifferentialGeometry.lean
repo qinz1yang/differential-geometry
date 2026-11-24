@@ -165,7 +165,6 @@ public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.HomFiel
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication
 public import DifferentialGeometry.Analysis.Calculus.CovariantDerivative.OperatorApplication.Defs
 public import DifferentialGeometry.Analysis.Calculus.CriticalImageDimension
-public import DifferentialGeometry.Analysis.Calculus.CriticalPointPerturbation
 public import DifferentialGeometry.Analysis.Calculus.Crossing.CurveCrossing
 public import DifferentialGeometry.Analysis.Calculus.Crossing.IntegerLevel
 public import DifferentialGeometry.Analysis.Calculus.Crossing.UpperArc

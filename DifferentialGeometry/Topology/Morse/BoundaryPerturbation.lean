@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Topology.Algebra.Support
-public import DifferentialGeometry.Analysis.Calculus.CriticalPointPerturbation
+public import DifferentialGeometry.Analysis.Calculus.SmoothTransition
 public import DifferentialGeometry.Topology.Morse.Hessian
 public import DifferentialGeometry.Topology.Morse.Separable
 
