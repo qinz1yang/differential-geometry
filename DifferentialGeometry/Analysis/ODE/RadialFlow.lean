@@ -8,14 +8,14 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 namespace DifferentialGeometry.Analysis
 
-noncomputable section
+section
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-def radialFlow (t : ℝ) (x : E) : E :=
+noncomputable def radialFlow (t : ℝ) (x : E) : E :=
   Real.sqrt (1 - 2 * t / ‖x‖ ^ 2) • x
 
-def radialFlowField (y : E) : E :=
+noncomputable def radialFlowField (y : E) : E :=
   -(‖y‖ ^ 2)⁻¹ • y
 
 @[simp]

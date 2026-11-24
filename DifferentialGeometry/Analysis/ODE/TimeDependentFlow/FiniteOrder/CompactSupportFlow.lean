@@ -43,7 +43,7 @@ import all Mathlib.Topology.Order.OrderClosed
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Function Filter Bundle TauCeti
 open scoped Manifold Topology ContDiff
@@ -54,7 +54,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-def finiteOrderFlow (V : ℝ → (x : M) → TangentSpace I x) (s t : ℝ) (x : M) : M :=
+noncomputable def finiteOrderFlow (V : ℝ → (x : M) → TangentSpace I x) (s t : ℝ) (x : M) : M :=
   (maximalIntegralCurve (autonomizedFlowVF V) ((s, x) : ℝ × M) (t - s)).2
 
 theorem finiteOrderFlow_def (V : ℝ → (x : M) → TangentSpace I x) (s t : ℝ) (x : M) :

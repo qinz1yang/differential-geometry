@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cart
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 namespace Analysis
