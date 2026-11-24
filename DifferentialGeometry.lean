@@ -775,7 +775,6 @@ public import DifferentialGeometry.Analysis.Calculus.Rescaling
 public import DifferentialGeometry.Analysis.Calculus.Resolvent
 public import DifferentialGeometry.Analysis.Calculus.Retraction.Approximation
 public import DifferentialGeometry.Analysis.Calculus.Retraction.Ball
-public import DifferentialGeometry.Analysis.Calculus.Retraction.Compact
 public import DifferentialGeometry.Analysis.Calculus.Retraction.DenseLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Retraction.FiniteCover
 public import DifferentialGeometry.Analysis.Calculus.Retraction.LowScaleCutoff

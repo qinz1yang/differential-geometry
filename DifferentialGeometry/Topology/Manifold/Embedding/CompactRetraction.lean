@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Retraction.Compact
+public import DifferentialGeometry.Analysis.Calculus.Retraction.FiniteCover
 public import DifferentialGeometry.Geometry.Metric.LocalCollapse
 public import DifferentialGeometry.Topology.Manifold.Embedding.CompactNeighborhood
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
