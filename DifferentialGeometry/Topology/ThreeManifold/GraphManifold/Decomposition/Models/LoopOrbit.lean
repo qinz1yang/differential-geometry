@@ -63,9 +63,6 @@ private theorem orbitRadius_inverse (p : SphereCarrier.{0}) :
   have he : 1 - ‖sphereSecond p‖ ^ 2 = ‖sphereFirst p‖ ^ 2 := by linarith
   rw [he, Real.sqrt_sq (norm_nonneg _)]
 
-private theorem orbitTarget_open : IsOpen {p : SphereCarrier.{0} | sphereFirst p ≠ 0} :=
-  isOpen_ne.preimage contMDiff_sphereFirst.continuous
-
 private theorem orbitMap_smooth : ContMDiffOn ((𝓡 2).prod (𝓡 1)) (𝓡 3) ∞ orbitMap
     {p : EuclideanSpace ℝ (Fin 2) × Circle | ‖p.1‖ < 1} := by
   have hr : ContMDiffOn ((𝓡 2).prod (𝓡 1)) 𝓘(ℝ, ℝ) ∞
@@ -123,7 +120,7 @@ def loopCircleCoordinates : PartialDiffeomorph ((𝓡 2).prod (𝓡 1)) (𝓡 3)
     · rw [orbitMap_second (orbitInverse_source hp)]
       exact modelPlaneComplex.apply_symm_apply (sphereSecond p)
   open_source := DifferentialGeometry.Topology.isOpen_setOf_norm_lt
-  open_target := by exact orbitTarget_open
+  open_target := isOpen_ne.preimage contMDiff_sphereFirst.continuous
   contMDiffOn_toFun := by exact orbitMap_smooth
   contMDiffOn_invFun := by exact orbitInverse_smooth
 
