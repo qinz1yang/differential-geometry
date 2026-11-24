@@ -238,10 +238,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
 public import DifferentialGeometry.Analysis.Calculus.Derivative.CompactOperatorBounds
 public import DifferentialGeometry.Analysis.Calculus.Derivative.CompactSpatialBound
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.BoundaryNormalDerivative
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianCoordinates
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianWithinSign
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.LinearSquare
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DerivativeNorm
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DeterminantSign

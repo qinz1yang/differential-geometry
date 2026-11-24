@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.BoundaryNormalDerivative
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.LinearSquare
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 public import DifferentialGeometry.Topology.Manifold.SphereCylinderAnnulus
 public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
 public import Mathlib.Analysis.CStarAlgebra.Classes

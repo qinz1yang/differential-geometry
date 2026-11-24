@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import Mathlib.Geometry.Manifold.Instances.Icc
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianWithinSign
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.JacobianSign
 public import DifferentialGeometry.Topology.ClosedBall.ClosedAnnulus
 public import DifferentialGeometry.Topology.Manifold.SphereDirection
 
