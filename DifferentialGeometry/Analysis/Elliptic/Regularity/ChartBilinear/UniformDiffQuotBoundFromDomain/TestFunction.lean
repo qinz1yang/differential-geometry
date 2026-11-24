@@ -224,19 +224,6 @@ private lemma nirenberg_memLp_diffQuot
   rw [h_eq]
   exact (h_translate.const_mul h⁻¹).add (hu.const_mul (-h⁻¹))
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma nirenberg_memLp_mul_bounded
-    {a u : EuclN → ℝ} {C : ℝ} (hC : 0 ≤ C)
-    (ha : Continuous a) (ha_bound : ∀ x, |a x| ≤ C)
-    (hu : MemLp u 2 (volume : Measure EuclN)) :
-    MemLp (fun x => a x * u x) 2 (volume : Measure EuclN) := by
-  refine MemLp.mono (hu.const_mul C)
-    (ha.aestronglyMeasurable.mul hu.aestronglyMeasurable) ?_
-  refine Filter.Eventually.of_forall ?_
-  intro x
-  rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul, abs_mul, abs_of_nonneg hC]
-  exact mul_le_mul_of_nonneg_right (ha_bound x) (abs_nonneg _)
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem integral_sq_nirenbergTestFunction_le
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
