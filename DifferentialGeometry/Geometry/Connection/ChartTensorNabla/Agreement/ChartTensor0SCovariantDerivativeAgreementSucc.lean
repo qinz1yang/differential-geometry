@@ -57,29 +57,6 @@ private lemma tensor0S_curry_symm_apply_cons (s : ℕ) {b : M}
   exact (Tensor0SSpace.eval_eq _ _).trans
     (hraw.trans (Tensor0SSpace.eval_eq _ _).symm)
 
-omit [BoundarylessManifold I M] in
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [SigmaCompactSpace M] in
-private lemma leviCivitaConnection_chartParallelExtend_eq_parallelCLM
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {b : M} (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
-    (v : TangentSpace I b)
-    (X : Π b' : M, TangentSpace I b') :
-    (leviCivitaConnection (I := I) g).toFun
-      (chartParallelExtend (I := I) α b v) b (X b) =
-      chartLeviCivitaParallelCLM (I := I) g α b X v := by
-  classical
-  have hY_at :
-      MDifferentiableAt I (I.prod 𝓘(ℝ, E))
-        (fun b' : M => TotalSpace.mk' E
-          (E := fun x : M => TangentSpace I x) b'
-          (chartParallelExtend (I := I) α b v b')) b :=
-    chartParallelExtend_mdifferentiableAt (I := I) α hb v
-  have hLC_chart := leviCivitaConnection_chart_apply (I := I) g α hb hY_at (X b)
-  rw [hLC_chart]
-  rw [chartLeviCivita_chartParallelExtend_symm (I := I) g α hb v X]
-  rw [chartLeviCivitaParallelCLM_apply (I := I) g α b X v]
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -210,10 +187,26 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
       refine Fin.cases ?_ ?_ i
       · simp [Fin.cons_zero, Connection.slotCLM]
       · intro k; exact k.elim0
+    have hparallel0 :
+        (leviCivitaConnection (I := I) g).toFun
+          (chartParallelExtend (I := I) α b v) b (X b) =
+          chartLeviCivitaParallelCLM (I := I) g α b X v
+        := by
+          classical
+          have hY_at :
+              MDifferentiableAt I (I.prod 𝓘(ℝ, E))
+                (fun b' : M => TotalSpace.mk' E
+                  (E := fun x : M => TangentSpace I x) b'
+                  (chartParallelExtend (I := I) α b v b')) b :=
+            chartParallelExtend_mdifferentiableAt (I := I) α hb v
+          have hLC_chart := leviCivitaConnection_chart_apply (I := I) g α hb hY_at (X b)
+          rw [hLC_chart]
+          rw [chartLeviCivita_chartParallelExtend_symm (I := I) g α hb v X]
+          rw [chartLeviCivitaParallelCLM_apply (I := I) g α b X v]
     have h_cov_TM_eq : (leviCivitaConnection (I := I) g).toFun
         (chartParallelExtend (I := I) α b v) b (X b) =
         chartLeviCivitaParallelCLM (I := I) g α b X v :=
-      leviCivitaConnection_chartParallelExtend_eq_parallelCLM (I := I) g α hb v X
+      hparallel0
     have h_curry_eval_slot0 :
         Tensor0SSpace.eval (T b)
           (Fin.cons (chartLeviCivitaParallelCLM (I := I) g α b X v) m₀) =
@@ -401,10 +394,26 @@ theorem chartTensor0SCovariantDerivative_eq_abstract_succ_of_mdifferentiableAt
     rw [chartTensor0SCovariantDerivative_succ_apply (I := I) s g α
         (tensor0SPartialEval I M T (chartParallelExtend (I := I) α b v))
         X b mt]
+    have hparallel1 :
+        (leviCivitaConnection (I := I) g).toFun
+          (chartParallelExtend (I := I) α b v) b (X b) =
+          chartLeviCivitaParallelCLM (I := I) g α b X v
+        := by
+          classical
+          have hY_at :
+              MDifferentiableAt I (I.prod 𝓘(ℝ, E))
+                (fun b' : M => TotalSpace.mk' E
+                  (E := fun x : M => TangentSpace I x) b'
+                  (chartParallelExtend (I := I) α b v b')) b :=
+            chartParallelExtend_mdifferentiableAt (I := I) α hb v
+          have hLC_chart := leviCivitaConnection_chart_apply (I := I) g α hb hY_at (X b)
+          rw [hLC_chart]
+          rw [chartLeviCivita_chartParallelExtend_symm (I := I) g α hb v X]
+          rw [chartLeviCivitaParallelCLM_apply (I := I) g α b X v]
     have h_cov_TM_eq :
         (leviCivitaConnection (I := I) g) (chartParallelExtend (I := I) α b v) b (X b) =
           chartLeviCivitaParallelCLM (I := I) g α b X v :=
-      leviCivitaConnection_chartParallelExtend_eq_parallelCLM (I := I) g α hb v X
+      hparallel1
     have hT_pull :
         DifferentiableAt ℝ
           (tensor0SChartESectionRepr (I := I) (s + 1 + 1) α T ∘
