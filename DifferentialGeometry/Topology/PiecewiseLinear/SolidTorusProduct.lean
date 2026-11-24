@@ -6,7 +6,6 @@ Authors: Yuan Liao
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalClassification
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
 public import DifferentialGeometry.Topology.Simplex.NormedBall
 
