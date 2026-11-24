@@ -498,19 +498,6 @@ theorem exists_uniform_chart_partition
   rw [hbp]
   exact (Classical.choose_spec (hchoose k hk)) t ht
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-theorem chartCurve_continuousOn_of_mapsTo
-    (α : M) (γ : ℝ → M) (hγ : Continuous γ) {a b : ℝ}
-    (hsrc : ∀ t ∈ Set.Icc a b, γ t ∈ (chartAt H α).source) :
-    ContinuousOn (chartCurve (I := I) α γ) (Set.Icc a b) := by
-  have hφ : ContinuousOn (extChartAt I α) (extChartAt I α).source :=
-    continuousOn_extChartAt (I := I) α
-  have hmaps : Set.MapsTo γ (Set.Icc a b) (extChartAt I α).source := by
-    intro t ht
-    rw [extChartAt_source (I := I) α]
-    exact hsrc t ht
-  exact hφ.comp hγ.continuousOn hmaps
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem exists_piece_parallel_section [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) (α : M) (γ : ℝ → M)
@@ -525,8 +512,14 @@ theorem exists_piece_parallel_section [I.Boundaryless]
       (∀ t ∈ Set.Ioo a b, covDerivAlong (I := I) g γ V t = 0) := by
   classical
   set uPrime : ℝ → E := fun t => deriv (AlongCurve.chartCurve (I := I) α γ) t with huPrime_def
-  have hcurveCont : ContinuousOn (AlongCurve.chartCurve (I := I) α γ) (Set.Icc a b) :=
-    chartCurve_continuousOn_of_mapsTo (I := I) α γ hγ.continuous hsrc
+  have hcurveCont : ContinuousOn (AlongCurve.chartCurve (I := I) α γ) (Set.Icc a b) := by
+    have hφ : ContinuousOn (extChartAt I α) (extChartAt I α).source :=
+      continuousOn_extChartAt (I := I) α
+    have hmaps : Set.MapsTo γ (Set.Icc a b) (extChartAt I α).source := by
+      intro t ht
+      rw [extChartAt_source (I := I) α]
+      exact hsrc t ht
+    exact hφ.comp hγ.continuous.continuousOn hmaps
   set U : Set ℝ := γ ⁻¹' (chartAt H α).source with hU_def
   have hU_open : IsOpen U := (chartAt H α).open_source.preimage hγ.continuous
   have hUcd : ContDiffOn ℝ (N : ℕ∞) (AlongCurve.chartCurve (I := I) α γ) U := by
