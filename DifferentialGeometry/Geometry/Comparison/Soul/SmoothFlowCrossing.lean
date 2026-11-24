@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Dynamics.Flow
-public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.LocalDiffeomorph
 
 @[expose] public section

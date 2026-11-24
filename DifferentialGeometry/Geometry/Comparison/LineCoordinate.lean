@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Geometry.Comparison.LineDistance
 
 @[expose] public section

@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.ComparisonAngle
 
