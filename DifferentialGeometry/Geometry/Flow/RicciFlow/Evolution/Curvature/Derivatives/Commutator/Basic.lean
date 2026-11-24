@@ -42,14 +42,6 @@ def nabla3FrameTuple
   metricTraceInput (I := I) (frame d₀ x) (frame d₁ x)
     (nabla3InnerSlots (I := I) frame x d₂ m)
 
-omit [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E]
-    [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem nabla3FrameTuple_eq_metricTraceInput
-    (frame : CoordinateIdx (𝕜 := Real) E → (x : M) → TangentSpace I x) (x : M)
-    (d₀ d₁ d₂ : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
-    nabla3FrameTuple (I := I) frame x d₀ d₁ d₂ m =
-      metricTraceInput (I := I) (frame d₀ x) (frame d₁ x)
-        (nabla3InnerSlots (I := I) frame x d₂ m) := rfl
 
 def nablaLapCommReactionTerm
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
