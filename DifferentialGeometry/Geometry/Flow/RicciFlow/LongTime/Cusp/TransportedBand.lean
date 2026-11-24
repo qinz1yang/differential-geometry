@@ -54,23 +54,4 @@ theorem transported_mem_collar (M : PrescribedCuspMeridianTop cores) {s : ℝ}
   exact ⟨(M.exterior.truncation M.model).boundary.torusMap M.port (M.loop θ),
     ((M.exterior.truncation M.model).cusp_zero M.port (M.loop θ)).symm⟩
 
-theorem transported_not_mem_band (M : PrescribedCuspMeridianTop cores) {s : ℝ}
-    (hs : M.exterior.start ≤ s)
-    (hneg : ∀ p ∈ cores.map M.model s (M.exterior.after_cores.trans hs) ''
-      riemannianBallOf (cores.model M.model).metric (cores.model M.model).basepoint
-        (cores.accuracy s)⁻¹, metricScalarAt (postMetric F.observation s) p < 0)
-    {ι : Type*} (N : ι → Set (postStage F.observation s).Carrier)
-    (Z : ι → (postStage F.observation s).Carrier → ℝ)
-    (hR : ∀ b, ∀ p ∈ N b, |Z b p| < 20 → 1 / 2 ≤ metricScalarAt (postMetric F.observation s) p)
-    (b : ι) (θ : loopCircle) :
-    M.transported s hs θ ∉ closure {p | p ∈ N b ∧ |Z b p| < 20} :=
-  Set.not_mem_closure_of_isOpen_of_lt_of_le
-    (S := metricScalarAt (postMetric F.observation s))
-    (O := cores.map M.model s (M.exterior.after_cores.trans hs) ''
-      riemannianBallOf (cores.model M.model).metric (cores.model M.model).basepoint
-        (cores.accuracy s)⁻¹)
-    (B := {p | p ∈ N b ∧ |Z b p| < 20}) (a := 0) (b := 1 / 2)
-    (isOpen_collar M.model (M.exterior.after_cores.trans hs)) (by norm_num)
-    hneg (fun p hp => hR b p hp.1 hp.2) (transported_mem_collar M hs θ)
-
 end DifferentialGeometry.RicciFlow.LongTime
