@@ -222,15 +222,6 @@ private noncomputable def globalIntegralCurveDiffeomorph
       contMDiff_toFun := hforward
       contMDiff_invFun := hreverse }
 
-private theorem globalIntegralCurveDiffeomorph_apply
-    [CompleteSpace E]
-    (X : Cₛ^∞⟮I; E, TangentSpace I⟯)
-    (hcomplete : ∀ x : M, ∃ gamma : ℝ → M,
-      And (gamma 0 = x) (IsMIntegralCurve gamma X))
-    (t : ℝ) (x : M) :
-    globalIntegralCurveDiffeomorph X hcomplete t x =
-      DifferentialGeometry.Analysis.ODE.curveAt X hcomplete x t := rfl
-
 private theorem globalIntegralCurve_pairing_hasDerivAt
     [CompleteSpace E]
     (g : SmoothRiemannianMetric I M)
@@ -340,14 +331,16 @@ private theorem globalIntegralCurve_pairing_hasDerivAt
     rw [Function.comp_apply, hfamBack r]
     rfl
   rw [hfun] at hcomp
-  rw [globalIntegralCurveDiffeomorph_apply] at hcomp
+  have happly : ∀ y : M, globalIntegralCurveDiffeomorph X hcomplete t y =
+      DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y t := fun y => rfl
+  rw [happly] at hcomp
   have hderivOne :
       mfderiv I I (globalIntegralCurveDiffeomorph X hcomplete t : M → M) x =
         mfderiv I I
           (fun y : M => DifferentialGeometry.Analysis.ODE.curveAt X hcomplete y t) x := by
     apply Filter.EventuallyEq.mfderiv_eq
     filter_upwards with y
-    rw [globalIntegralCurveDiffeomorph_apply]
+    rw [happly]
   rw [hderivOne] at hcomp
   simpa only [mul_one] using hcomp
 
