@@ -1236,7 +1236,7 @@ theorem deTurckSobolevNHa2Symm_lipschitzWith (g₀ g_bg : SmoothRiemannianMetric
   set hdense := smoothCcToTensorHs_denseRange (I := I) (M := M) g₀ ((a : ℝ) + 2)
     with hdense_def
   have hext_lip : LipschitzWith K (Dense.extend hdense F) :=
-    lipschitzWith_dense_extend hdense hlipF
+    Dense.lipschitzWith_extend hdense hlipF
   refine ⟨K, ?_⟩
   have heq_fun : deTurckSobolevNonlinearitySymm (I := I) (M := M) g₀ g_bg a =
       Dense.extend hdense F := by
