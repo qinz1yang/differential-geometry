@@ -58,19 +58,17 @@ lemma pdIter_contDiffOn {V : Set X} (hV : IsOpen V) {u : X → ℝ}
   | nil => exact hu
   | cons v L ih => exact ih (pdDir_contDiffOn hV hu v)
 
-lemma differentiableAt_of_contDiffOn_isOpen {V : Set X} (hV : IsOpen V) {u : X → ℝ}
-    (hu : ContDiffOn ℝ ∞ u V) {y : X} (hy : y ∈ V) : DifferentiableAt ℝ u y := by
-  have hdo : DifferentiableOn ℝ u V := hu.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)
-  exact (hdo y hy).differentiableAt (hV.mem_nhds hy)
-
 lemma pdDir_add_eqOn {V : Set X} (hV : IsOpen V) {u₁ u₂ : X → ℝ}
     (hu₁ : ContDiffOn ℝ ∞ u₁ V) (hu₂ : ContDiffOn ℝ ∞ u₂ V) (v : X) :
     Set.EqOn (dirDeriv v (fun y => u₁ y + u₂ y))
       (fun y => dirDeriv v u₁ y + dirDeriv v u₂ y) V := by
   intro y hy
   unfold dirDeriv
-  rw [fderiv_fun_add (differentiableAt_of_contDiffOn_isOpen hV hu₁ hy)
-    (differentiableAt_of_contDiffOn_isOpen hV hu₂ hy)]
+  rw [fderiv_fun_add
+    (((hu₁.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)) y hy).differentiableAt
+      (hV.mem_nhds hy))
+    (((hu₂.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)) y hy).differentiableAt
+      (hV.mem_nhds hy))]
   rfl
 
 lemma pdIter_add_eqOn {V : Set X} (hV : IsOpen V) {u₁ u₂ : X → ℝ}
@@ -113,7 +111,9 @@ lemma pdDir_smul_eqOn {V : Set X} (hV : IsOpen V) {u : X → ℝ}
     Set.EqOn (dirDeriv v (fun y => c * u y)) (fun y => c * dirDeriv v u y) V := by
   intro y hy
   unfold dirDeriv
-  rw [fderiv_const_mul (differentiableAt_of_contDiffOn_isOpen hV hu hy) c]
+  rw [fderiv_const_mul
+    (((hu.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)) y hy).differentiableAt
+      (hV.mem_nhds hy)) c]
   rfl
 
 lemma pdIter_smul_eqOn {V : Set X} (hV : IsOpen V) {u : X → ℝ}
@@ -133,8 +133,11 @@ lemma pdDir_mul_eqOn {V : Set X} (hV : IsOpen V) {u₁ u₂ : X → ℝ}
       (fun y => dirDeriv v u₁ y * u₂ y + u₁ y * dirDeriv v u₂ y) V := by
   intro y hy
   unfold dirDeriv
-  rw [fderiv_fun_mul (differentiableAt_of_contDiffOn_isOpen hV hu₁ hy)
-    (differentiableAt_of_contDiffOn_isOpen hV hu₂ hy)]
+  rw [fderiv_fun_mul
+    (((hu₁.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)) y hy).differentiableAt
+      (hV.mem_nhds hy))
+    (((hu₂.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)) y hy).differentiableAt
+      (hV.mem_nhds hy))]
   simp only [add_apply, smul_apply, smul_eq_mul]
   ring
 
@@ -144,7 +147,8 @@ lemma pdDir_inv_eqOn {V : Set X} (hV : IsOpen V) {u : X → ℝ}
       (fun y => -(u y ^ 2)⁻¹ * dirDeriv v u y) V := by
   intro y hy
   have hdu : HasFDerivAt u (fderiv ℝ u y) y :=
-    (differentiableAt_of_contDiffOn_isOpen hV hu hy).hasFDerivAt
+    (((hu.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)) y hy).differentiableAt
+      (hV.mem_nhds hy)).hasFDerivAt
   have hinv : HasDerivAt (fun x : ℝ => x⁻¹) (-(u y ^ 2)⁻¹) (u y) :=
     hasDerivAt_inv (hne y hy)
   have hcomp : HasFDerivAt (fun z => (u z)⁻¹) ((-(u y ^ 2)⁻¹) • fderiv ℝ u y) y :=
@@ -544,7 +548,8 @@ lemma AnisotropicJointContDiffOn.comp_clequiv {k : ℕ} {T : ℝ} {V : Set X}
           intro w hw
           unfold dirDeriv
           have hdu : DifferentiableAt ℝ u (A w) :=
-            differentiableAt_of_contDiffOn_isOpen hV hu hw
+            (((hu.differentiableOn (WithTop.coe_ne_zero.mpr ENat.top_ne_zero)) (A w)
+              hw).differentiableAt (hV.mem_nhds hw))
           have hcomp : fderiv ℝ (fun x => u (A x)) w =
               (fderiv ℝ u (A w)).comp (A : Y →L[ℝ] X) := by
             rw [show (fun x => u (A x)) = u ∘ (A : Y → X) from rfl]
