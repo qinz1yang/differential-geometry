@@ -2549,29 +2549,6 @@ private theorem exists_pos_parameterDerivative_contraction_margin {n : ℕ}
     (1 / 4) hpl hsmalll
   exact ⟨1 / 4, 1 / 4, hph, hpl', hmargin, hsmalll'⟩
 
-private theorem exists_pos_parameterDerivative_contraction_threshold {n : ℕ}
-    (g₀ : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    let H := tensorHsInclusion (g := g₀) (r := 0) (s := 0)
-      (by norm_num : ((1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1)
-    let q := ccTensorToHs g₀ 0 ((1 : ℕ) : ℝ)
-      (scalarCc g₀ (AddCircle.laplacianPrincipalCoefficient g₀))
-    ∃ ε : ℝ, 0 < ε ∧ ∀ A : ℝ≥0, ∀ R : ℝ, 0 < R →
-      ∃ δ : ℝ, 0 < δ ∧ δ ≤ R ∧ δ ≤ 1 ∧ ∀ {ρ T : ℝ},
-        0 < T → T ≤ ρ → ρ ≤ δ →
-        ∀ a₂ : timeL2 (TensorHs g₀ 0 0 (((1 : ℕ) : ℝ) + 1)) T,
-        (∀ᵐ t ∂timeMeasure T, ‖H (a₂ t) - q‖ ≤ ε) →
-        ‖a₂‖ ≤ A * (Real.sqrt T + (1 + T) * ρ / 4) →
-        parameterDerivativeOperatorBounds (n := n) g₀ a₂ := by
-  intro H q
-  obtain ⟨ε, hε, hcontract⟩ := exists_pos_parameterDerivative_contraction_margin (n := n) g₀
-  refine ⟨ε, hε, ?_⟩
-  intro A R hR
-  obtain ⟨δ, hδ, hδR, hδ1, hmargin⟩ := hcontract A R hR
-  refine ⟨δ, hδ, hδR, hδ1, ?_⟩
-  intro ρ T hT hTρ hρδ a₂ hclose hnorm
-  exact parameterDerivativeOperatorBounds_of_margin g₀ a₂ (by norm_num : (3 / 4 : ℝ) < 1)
-    (hmargin hT hTρ hρδ a₂ hclose hnorm)
-
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening.SmoothImmersion
 end
 
