@@ -90,24 +90,9 @@ def collarLedger (k : Fin D.T.pairing.count) :
   tracked p _hp := by
     rfl
 
-def frozenDiffeomorph (i : Fin D.T.components.count) :
-    (componentCarrier D.T.cutCarrier D.T.components i).Carrier
-      ≃ₘ⟮(componentCarrier D.T.cutCarrier D.T.components i).model,
-        (componentCarrier A.stage.toTorus.cutCarrier A.stage.toTorus.components i).model⟯
-        (componentCarrier A.stage.toTorus.cutCarrier A.stage.toTorus.components i).Carrier :=
-  Diffeomorph.refl (componentCarrier D.T.cutCarrier D.T.components i).model
-    (componentCarrier D.T.cutCarrier D.T.components i).Carrier ∞
-
-theorem frozen_oriented (i : Fin D.T.components.count) :
-    (A.frozenDiffeomorph i).preservesOrientation
-      (componentCarrier D.T.cutCarrier D.T.components i).orientation
-      (componentCarrier A.stage.toTorus.cutCarrier A.stage.toTorus.components i).orientation :=
-  Diffeomorph.preservesOrientation_refl
-    (componentCarrier D.T.cutCarrier D.T.components i).orientation
-
 theorem frozen_map (i : Fin D.T.components.count)
     (x : (componentCarrier D.T.cutCarrier D.T.components i).Carrier) :
-    D.T.cutMap x.val = A.stage.toTorus.cutMap (A.frozenDiffeomorph i x).val := rfl
+    D.T.cutMap x.val = A.stage.toTorus.cutMap x.val := rfl
 
 end MixedProduct
 

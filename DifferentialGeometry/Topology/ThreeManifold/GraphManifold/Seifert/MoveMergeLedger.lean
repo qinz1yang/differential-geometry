@@ -58,13 +58,16 @@ theorem exists_selectedProductLedger (j : Fin σ.toTorus.pairing.count) (b : Boo
     let F := σ.selectedKeptDiffeomorph j hi
     refine ⟨?_⟩
     change FrozenLedger Eq σ i.val A.stage (σ.selectedKeptIndex j hi)
-    let G := A.frozenDiffeomorph (σ.selectedKeptIndex j hi)
+    let G := Diffeomorph.refl
+      (componentCarrier D.T.cutCarrier D.T.components (σ.selectedKeptIndex j hi)).model
+      (componentCarrier D.T.cutCarrier D.T.components (σ.selectedKeptIndex j hi)).Carrier ∞
     refine { diffeo := F.trans G, oriented := ?_, map := ?_ }
     · exact Diffeomorph.preservesOrientation_trans
         (σ.toTorus.contractAlongKeptDiffeomorph_oriented (σ.toTorus.seamPair j) {j}
           (σ.selectedInternal j) (TorusPresentation.externalPiece_not_mem_of_closed _ _)
           (σ.toTorus.cutCarrier_kind_of_pos j.pos) (σ.selectedCarrier_interior_connected j) hi)
-        (A.frozen_oriented (σ.selectedKeptIndex j hi))
+        (Diffeomorph.preservesOrientation_refl
+          (componentCarrier D.T.cutCarrier D.T.components (σ.selectedKeptIndex j hi)).orientation)
     · intro x
       have hF := σ.toTorus.contractAlongKeptDiffeomorph_cutMap
         (σ.toTorus.seamPair j) {j} (σ.selectedInternal j)
