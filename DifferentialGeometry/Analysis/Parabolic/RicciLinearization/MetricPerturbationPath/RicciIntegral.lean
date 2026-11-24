@@ -34,10 +34,6 @@ noncomputable def convexCombPathMetric (g₀ g₁ : SmoothRiemannianMetric I M) 
     change 0 ≤ 1 - max 0 (min s 1) ∧ 1 - max 0 (min s 1) ≤ 1
     constructor <;> linarith)
 
-private lemma convexCombPathMetric_clamp {s : ℝ} (hs : s ∈ Set.Ioo (0 : ℝ) 1) :
-    max 0 (min s 1) = s := by
-  rw [min_eq_left hs.2.le, max_eq_right hs.1.le]
-
 omit [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] in
 private lemma convexCombPathMetric_chartGramFamilyJointSmoothOn
     (g₀ g₁ : SmoothRiemannianMetric I M) (α : M) :
@@ -51,7 +47,8 @@ private lemma convexCombPathMetric_chartGramFamilyJointSmoothOn
         (1 - p.1) * chartGramOnE (I := I) g₀ α i j p.2 +
           p.1 * chartGramOnE (I := I) g₁ α i j p.2) := by
     filter_upwards [hmem] with p hp
-    have hclamp : max 0 (min p.1 1) = p.1 := convexCombPathMetric_clamp hp.1
+    have hclamp : max 0 (min p.1 1) = p.1 := by
+      rw [min_eq_left hp.1.2.le, max_eq_right hp.1.1.le]
     rw [chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
       chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
       chartGramOnE_def, DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply,
