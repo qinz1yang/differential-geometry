@@ -6,10 +6,8 @@ public import DifferentialGeometry.Analysis.Integration.Integral.ParametricInter
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 
 set_option autoImplicit false
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Co
 
 @[expose] public section
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

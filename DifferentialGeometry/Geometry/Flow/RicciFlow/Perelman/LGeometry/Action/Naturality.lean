@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Metric.WeightedLength
 
 set_option autoImplicit false
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
@@ -165,7 +164,6 @@ end CrossModel
 
 end DifferentialGeometry.RicciFlow.Perelman
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

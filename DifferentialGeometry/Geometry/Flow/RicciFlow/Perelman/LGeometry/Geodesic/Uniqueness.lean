@@ -8,7 +8,6 @@ public import Mathlib.RingTheory.SimpleRing.Principal
 
 set_option autoImplicit false
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.Family.Measurable
 
 @[expose] public section
 
-noncomputable section
 
 open MeasureTheory Set
 open DifferentialGeometry.Geometry.Curvature
