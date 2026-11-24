@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Estimate.QuadraticForm
+public import DifferentialGeometry.Geometry.Metric.Family.CurvatureBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Geometry.Metric.Family.Comparison
 public import DifferentialGeometry.Geometry.Metric.Variation.TimeDerivativeBounds
 
