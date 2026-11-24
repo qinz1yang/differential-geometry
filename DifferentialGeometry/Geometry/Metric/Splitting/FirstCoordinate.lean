@@ -32,19 +32,6 @@ namespace DifferentialGeometry.Geometry.ExactSplitting
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem contDiffOn_id_of_connection_bootstrap {V : Type*} [NormedAddCommGroup V]
-    [NormedSpace ℝ V] (m : ℕ) :
-    ContDiffOn ℝ ((m + 2 : ℕ) : WithTop ℕ∞) (fun z : V => z) univ := by
-  refine DifferentialGeometry.Analysis.contDiffOn_of_fderiv_fderiv_eq isOpen_univ
-    contDiff_id.contDiffOn (mapsTo_univ _ _) (A := fun _ => 0) (B := fun _ => 0)
-    contDiffOn_const contDiffOn_const ?_
-  intro z _ v w
-  have h : fderiv ℝ (fun z : V => z) = fun _ => ContinuousLinearMap.id ℝ V := by
-    funext y
-    exact fderiv_fun_id (𝕜 := ℝ)
-  rw [h, fderiv_fun_const]
-  simp
-
 theorem fst_eq_affine_of_line {F Y : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     [MetricSpace Y] (a u : F) (hu : ‖u‖ = 1) (y : Y) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     (toLp 2 (a + s • u, y) : WithLp 2 (F × Y)).fst =
