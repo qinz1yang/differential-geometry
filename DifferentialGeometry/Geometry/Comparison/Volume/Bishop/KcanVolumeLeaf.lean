@@ -13,8 +13,6 @@ open scoped ContDiff ENNReal Manifold
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open DifferentialGeometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

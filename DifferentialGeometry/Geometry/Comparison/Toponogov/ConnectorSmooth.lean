@@ -13,7 +13,6 @@ open scoped ENNReal Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Toponogov
 
-open DifferentialGeometry
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.Geometry.Riemannian.HopfRinow

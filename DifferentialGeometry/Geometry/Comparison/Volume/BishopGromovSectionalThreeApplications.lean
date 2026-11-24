@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 public import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
@@ -16,8 +15,6 @@ open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.Geometry.Riemannian.VolumeComparison
 
-open DifferentialGeometry
-open DifferentialGeometry.Geometry
 open DifferentialGeometry.Geometry.Curvature
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
