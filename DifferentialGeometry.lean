@@ -1833,7 +1833,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.ContinuousForms
 public import DifferentialGeometry.Analysis.InnerProductSpace.ConvexProjectionBall
 public import DifferentialGeometry.Analysis.InnerProductSpace.Convexity
 public import DifferentialGeometry.Analysis.InnerProductSpace.CrossProduct
-public import DifferentialGeometry.Analysis.InnerProductSpace.CrossTerm
 public import DifferentialGeometry.Analysis.InnerProductSpace.CylinderDeckAlgebra
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturation
