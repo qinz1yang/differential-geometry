@@ -546,9 +546,6 @@ private def fin4ikjl :
     rcases p with ⟨⟨⟨i, j⟩, k⟩, l⟩
     simp [DifferentialGeometry.Geometry.Curvature.slots4]
 
-private theorem fin4ikjl_eq_general :
-    fin4ikjl = generalFin4ikjl := rfl
-
 private theorem sum4ikjl {α : Type*} [AddCommMonoid α]
     (F : (Fin 4 -> Fin 3) -> α) :
     (∑ I0 : Fin 4 -> Fin 3, F I0) =
