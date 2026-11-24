@@ -147,7 +147,6 @@ public import DifferentialGeometry.Analysis.Calculus.ContDiff.LocallyFiniteJetSu
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.OrthonormalBasis
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.PartialDerivative
 public import DifferentialGeometry.Analysis.Calculus.ContDiff.Support
-public import DifferentialGeometry.Analysis.Calculus.ContDiff.TransferIsotopyJets
 public import DifferentialGeometry.Analysis.Calculus.Continuity.Constancy
 public import DifferentialGeometry.Analysis.Calculus.Continuity.Extremum
 public import DifferentialGeometry.Analysis.Calculus.Continuity.Sandwich

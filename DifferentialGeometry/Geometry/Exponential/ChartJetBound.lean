@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Exponential.ChartAtlas
-public import DifferentialGeometry.Analysis.Calculus.ContDiff.TransferIsotopyJets
+public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
 
 @[expose] public section
 
