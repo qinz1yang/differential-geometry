@@ -160,23 +160,6 @@ theorem w1pNormIntrinsicLp_lt_top_of_MemWkpChart_smooth
   refine lt_of_le_of_lt (iInf_le_of_le G (iInf_le _ hG_weak)) ?_
   exact hG_p
 
-theorem MemW1pIntrinsicLp_of_MemWkpChart
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ⊤)
-    {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
-    (hu_meas : Measurable u)
-    :
-    DifferentialGeometry.Analysis.Sobolev.IntrinsicLp.MemW1pIntrinsicLp
-      (I := I) (M := M) g p u := by
-  let _ := hp_one
-  let _ := hp_top
-  let _ := hu_meas
-  exact MemW1pIntrinsicLp_of_MemWkpChart_smooth (I := I) (M := M) g p hu_smooth
-
 theorem w1pNormIntrinsicLp_le_const_mul_wkpNormChart_smooth
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
