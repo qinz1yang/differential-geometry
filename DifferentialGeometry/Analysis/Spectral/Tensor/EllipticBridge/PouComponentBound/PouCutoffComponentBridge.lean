@@ -98,12 +98,6 @@ lemma chartPushedPouWeight_measurable (α : M) :
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯).contMDiff.continuous).measurable
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma chartPushedPouWeight_aestronglyMeasurable (α : M) :
-    AEStronglyMeasurable (chartPushedPouWeight (I := I) (M := M) α)
-      (chartLebesgueMeasure (I := I) (M := M) α) :=
-  (chartPushedPouWeight_measurable (I := I) (M := M) α).aestronglyMeasurable
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma chartPushedPouWeight_mul_memLp
     (α : M) {f : EuclN → ℝ}
     (hf : MemLp f 2 (chartLebesgueMeasure (I := I) (M := M) α)) :
@@ -113,8 +107,8 @@ lemma chartPushedPouWeight_mul_memLp
   have hmeas : AEStronglyMeasurable
       (fun y => chartPushedPouWeight (I := I) (M := M) α y * f y)
       (chartLebesgueMeasure (I := I) (M := M) α) :=
-    (chartPushedPouWeight_aestronglyMeasurable
-      (I := I) (M := M) α).mul hf.aestronglyMeasurable
+    ((chartPushedPouWeight_measurable (I := I) (M := M) α).aestronglyMeasurable).mul
+      hf.aestronglyMeasurable
   have hpt : ∀ y : EuclN,
       ‖chartPushedPouWeight (I := I) (M := M) α y * f y‖ ≤ ‖f y‖ := by
     intro y
@@ -147,8 +141,7 @@ private lemma eLpNorm_chartPushedPouWeight_mul_le
   by_cases hf : AEStronglyMeasurable f
     (chartLebesgueMeasure (I := I) (M := M) α)
   · exact eLpNorm_mono
-      ((chartPushedPouWeight_aestronglyMeasurable
-        (I := I) (M := M) α).mul hf) hpt
+      (((chartPushedPouWeight_measurable (I := I) (M := M) α).aestronglyMeasurable).mul hf) hpt
   · rw [eLpNorm_of_not_aestronglyMeasurable hf]
     exact le_top
 
