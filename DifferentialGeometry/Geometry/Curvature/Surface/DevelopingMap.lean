@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import DifferentialGeometry.Analysis.Calculus.Inverse.UniformCovering
 public import DifferentialGeometry.Analysis.Calculus.Potential
 public import DifferentialGeometry.Geometry.Curvature.Surface.DevelopingCoframe
-public import DifferentialGeometry.Analysis.Calculus.Periodic.UniformEllipticity
+public import DifferentialGeometry.Analysis.Calculus.UniformEllipticity
 public import DifferentialGeometry.Topology.Uniform.Periodic
 public import Mathlib.Analysis.CStarAlgebra.Classes
 

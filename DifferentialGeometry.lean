@@ -663,7 +663,6 @@ public import DifferentialGeometry.Analysis.Calculus.Periodic.MonotoneLiftApprox
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothing
 public import DifferentialGeometry.Analysis.Calculus.Periodic.SmoothingFamilies
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Smoothness
-public import DifferentialGeometry.Analysis.Calculus.Periodic.UniformEllipticity
 public import DifferentialGeometry.Analysis.Calculus.PeriodicDistance
 public import DifferentialGeometry.Analysis.Calculus.PeriodicLevelArc
 public import DifferentialGeometry.Analysis.Calculus.PerturbedIdentity
