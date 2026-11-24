@@ -52,7 +52,15 @@ private theorem exponential_density_pow [SigmaCompactSpace M]
       (g.exponentialWarpedEnd κ).inner p v w =
         (g.exponentialWarpedEnd 0).inner p (L v) (L w) :=
     exponential_metric_congruence g κ p v w
-  rw [riemannianVolumeDensity_eq_abs_det_of_inner_eq _ _ p L hL]
+  rw [riemannianVolumeDensity_apply_of_mem_chart_source
+      (g.exponentialWarpedEnd 0) (g.exponentialWarpedEnd κ) p
+      (mem_chart_source _ p),
+    chartDensity_eq_abs_det_mul_of_inner_eq
+      (g.exponentialWarpedEnd 0) (g.exponentialWarpedEnd κ) p p
+      (mem_chart_source _ p) L hL]
+  rw [mul_div_cancel_right₀ _
+    (ne_of_gt (chartDensity_pos (g.exponentialWarpedEnd 0) p
+      (mem_chart_source _ p)))]
   have hd : LinearMap.det L = Real.exp (-κ * p.2.val 0) ^ Module.finrank ℝ E := by
     dsimp [L]
     erw [LinearMap.det_prodMap, LinearMap.det_smul, LinearMap.det_id, LinearMap.det_id]

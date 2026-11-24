@@ -49,14 +49,4 @@ theorem chartDensity_eq_abs_det_mul_of_inner_eq
     (Q := chartGramMatrix q α x) (H := chartGramMatrix h α x) (L := M) hh
   simpa only [chartDensity, M, LinearMap.det_toMatrix] using hdet
 
-theorem riemannianVolumeDensity_eq_abs_det_of_inner_eq
-    [T2Space M] [SigmaCompactSpace M]
-    (q h : SmoothRiemannianMetric I M) (x : M)
-    (L : TangentSpace I x →ₗ[ℝ] TangentSpace I x)
-    (hL : ∀ v w, h.inner x v w = q.inner x (L v) (L w)) :
-    riemannianVolumeDensity q h x = |LinearMap.det L| := by
-  rw [riemannianVolumeDensity_apply_of_mem_chart_source q h x (mem_chart_source H x),
-    chartDensity_eq_abs_det_mul_of_inner_eq q h x x (mem_chart_source H x) L hL]
-  exact mul_div_cancel_right₀ _ (ne_of_gt (chartDensity_pos q x (mem_chart_source H x)))
-
 end DifferentialGeometry.Integral.Measure
