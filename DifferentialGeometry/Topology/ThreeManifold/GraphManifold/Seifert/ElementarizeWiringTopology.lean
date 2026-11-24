@@ -26,12 +26,6 @@ theorem locallyConnectedSpace_model (k : CarrierModel) : LocallyConnectedSpace k
   · exact inferInstanceAs (LocallyConnectedSpace (EuclideanSpace ℝ (Fin 3)))
   · exact inferInstanceAs (LocallyConnectedSpace (EuclideanHalfSpace 3))
 
-theorem locallyConnectedSpace_opens {C : CompactCarrier.{u}}
-    (U : TopologicalSpace.Opens C.Carrier) :
-    LocallyConnectedSpace U := by
-  have := locallyConnectedSpace_model C.kind
-  exact ChartedSpace.locallyConnectedSpace C.kind.Space U
-
 variable {C : CompactCarrier.{u}} {U : TopologicalSpace.Opens C.Carrier}
 
 def lowSet (F : CircleFibration C U) (D : BaseMorseData F.base) : Set C.Carrier :=
@@ -157,7 +151,8 @@ theorem exists_open_component_nhds {x₀ : C.Carrier} {y : U}
     (hy : y.val ∈ connectedComponentIn (lowSet F D) x₀) (hlt : portHeight F D y < D.level 0) :
     ∃ V : Set U, IsOpen V ∧ y ∈ V ∧ Subtype.val '' V ⊆ connectedComponentIn (lowSet F D) x₀ ∧
       ∀ z ∈ V, portHeight F D z < D.level 0 := by
-  have := locallyConnectedSpace_opens U
+  have := locallyConnectedSpace_model C.kind
+  have := ChartedSpace.locallyConnectedSpace C.kind.Space U
   have hO : IsOpen {z : U | portHeight F D z < D.level 0} :=
     isOpen_lt (contMDiff_portHeight F D).continuous continuous_const
   have hsub : ∀ z ∈ connectedComponentIn {z : U | portHeight F D z < D.level 0} y,
@@ -243,7 +238,9 @@ theorem portHeight_top [Fact (0 < D.level 0)] (hKc : Continuous K) (hKi : Inject
 theorem exists_level_mem_component (hUc : IsClosed (U : Set C.Carrier)) [ConnectedSpace U]
     {x₀ : C.Carrier} (hx₀ : x₀ ∈ lowSet F D) :
     ∃ x : U, x.val ∈ connectedComponentIn (lowSet F D) x₀ ∧ portHeight F D x = D.level 0 := by
-  have hlc : LocallyConnectedSpace U := locallyConnectedSpace_opens U
+  have hlc : LocallyConnectedSpace U := by
+    have := locallyConnectedSpace_model C.kind
+    exact ChartedSpace.locallyConnectedSpace C.kind.Space U
   have hUcpt : CompactSpace U := isCompact_iff_compactSpace.mp hUc.isCompact
   have hxU : portHeight F D ⟨x₀, hx₀.1⟩ ≤ D.level 0 := hx₀.2
   obtain ⟨b, hb⟩ := D.exists_level_zero_lt
