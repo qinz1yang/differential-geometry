@@ -13,9 +13,11 @@ open Set
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-section Segment
+local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+
+section Segment
 
 theorem isPLHomeomorphOn_lineMap_Icc_segment {p a : F} (hpa : p ≠ a) :
     IsPLHomeomorphOn (AffineMap.lineMap (k := ℝ) p a) (Icc 0 1) (segment ℝ p a) := by
@@ -30,8 +32,6 @@ end Segment
 
 section Model
 
-local notation "Plane" => EuclideanSpace ℝ (Fin 2)
-
 theorem boundaryComplex_space_eq_frontier_of_isPLBall_two [DecidableEq Plane]
     (K : Geometry.SimplicialComplex ℝ Plane) [Finite K.faces] (hK : IsPLBall 2 K.space) :
     (boundaryComplex 2 K).space = frontier K.space := by
@@ -42,10 +42,6 @@ theorem boundaryComplex_space_eq_frontier_of_isPLBall_two [DecidableEq Plane]
 end Model
 
 section Gluing
-
-local notation "Plane" => EuclideanSpace ℝ (Fin 2)
-
-variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
 theorem exists_isPLHomeomorphOn_union_of_inter_eq_arc {Δ Z α : Set F}
     {q r : (Fin 3 → ℝ) → F} (hq : IsPLHomeomorphOn q (Convexity.StdSimplex.coordinateSet ℝ (Fin 3)) Δ)
@@ -89,7 +85,7 @@ theorem exists_isPLHomeomorphOn_union_of_inter_eq_arc {Δ Z α : Set F}
   have hmeet : G₁ '' (Δ ∩ Z) = K.space ∩ L.space := by
     rw [hΔZ, hG₁g.image_eq, hg.image_eq, hinter]
   have hG := hG₁.piecewise hG₂ hΔ.isPolyhedron hZ.isPolyhedron hfg hmeet
-  set G := Δ.piecewise G₁ G₂ with hGdef
+  set G := Δ.piecewise G₁ G₂
   have hGΔ : EqOn G G₁ Δ := Δ.piecewise_eqOn G₁ G₂
   have hGZ : EqOn G G₂ Z := by
     intro x hx
@@ -98,7 +94,7 @@ theorem exists_isPLHomeomorphOn_union_of_inter_eq_arc {Δ Z α : Set F}
       exact hfg ⟨hxΔ, hx⟩
     · exact Δ.piecewise_eqOn_compl G₁ G₂ hxΔ
   obtain ⟨t, ht⟩ := hKL
-  set H := Function.invFunOn G (Δ ∪ Z) with hHdef
+  set H := Function.invFunOn G (Δ ∪ Z)
   have hH : IsPLHomeomorphOn H (K.space ∪ L.space) (Δ ∪ Z) := hG.symm
   have hHG : ∀ X ⊆ Δ ∪ Z, H '' (G '' X) = X := by
     intro X hX
@@ -153,8 +149,8 @@ theorem exists_isPLHomeomorphOn_union_of_inter_eq_arc {Δ Z α : Set F}
     rw [hσ0] at hδK0 hδL0
     rw [hσ1] at hδK1 hδL1
     rw [hσ0, hσ1] at hmK hmL
-    set AK := closure (frontier Ks \ segment ℝ p a) with hAK
-    set AL := closure (frontier Ls \ segment ℝ p a) with hAL
+    set AK := closure (frontier Ks \ segment ℝ p a)
+    set AL := closure (frontier Ls \ segment ℝ p a)
     have hKc : IsClosed Ks := hK.isPolyhedron.isClosed
     have hLc : IsClosed Ls := hL.isPolyhedron.isClosed
     have hAKK : AK ⊆ Ks := closure_minimal (sdiff_subset.trans hKc.frontier_subset) hKc
@@ -227,8 +223,6 @@ theorem exists_isPLHomeomorphOn_union_of_inter_eq_arc {Δ Z α : Set F}
 end Gluing
 
 section Model
-
-local notation "Plane" => EuclideanSpace ℝ (Fin 2)
 
 theorem frontier_union_eq_of_inter_eq_segment {K L : Set Plane} (hK : IsPLBall 2 K)
     (hL : IsPLBall 2 L) (hKL : IsPLBall 2 (K ∪ L)) {p a : Plane} (hpa : p ≠ a)
