@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundCompone
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter
 open scoped Manifold ContDiff Topology
@@ -46,7 +45,6 @@ end DifferentialGeometry.Geometry.Neck
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
-open DifferentialGeometry.Geometry.Curvature
 open Perelman.CanonicalNeighborhood
 open DifferentialGeometry.Geometry.Neck
 
@@ -69,7 +67,7 @@ theorem htrans_event (hcross : E.RegularCrossing p q)
     (hnot : ¬ ∃ W : SpatialCanonicalWitness E.outputMetric ε C1 C2 q, W.capTubeHasNeckChart ε) :
     ∃ᶠ n in atTop, ¬ ∃ W : SpatialCanonicalWitness (E.incoming.flow.base.metric (D.v n))
       η₁ C1₁ C2₁ p, W.capTubeHasNeckChart η₁ := by
-  have hlt : neckModelTolerance (ε / 2) < 1 / 11 := by
+  have : neckModelTolerance (ε / 2) < 1 / 11 := by
     have := neckModelTolerance_le (ε / 2)
     linarith [D.ηout_lt]
   have hA := frequently_not_fineMargin D (le_refl (neckModelTolerance (ε / 2))) h1 h2 hnot

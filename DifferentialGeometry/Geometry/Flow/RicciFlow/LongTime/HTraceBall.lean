@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBa
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -37,11 +36,11 @@ private lemma hTrace_S150_window_bounds
     (hL : L = (τ₁ + τ₂) * (θ' * ρ) ^ 2) :
     0 ≤ L ∧ L ≤ θ ∧ 2 * Cb * L ≤ ρ ^ 2 / (4 * C0) ∧
       L * (4 * C0 / ρ ^ 2) ≤ c₀ * θ := by
-  have hτ12 : 0 < τ₁ + τ₂ := add_pos hτ₁ hτ₂
+  have : 0 < τ₁ + τ₂ := add_pos hτ₁ hτ₂
   have hL0 : 0 ≤ L := by rw [hL]; positivity
   have hθ'sq : θ' ^ 2 ≤ θ' := by nlinarith only [hθ', hθ'1]
-  have hρ2 : ρ ^ 2 ≤ R ^ 2 := by gcongr
-  have hLle : L ≤ 2 * τG * ρ ^ 2 := by
+  have : ρ ^ 2 ≤ R ^ 2 := by gcongr
+  have : L ≤ 2 * τG * ρ ^ 2 := by
     have h1' : (θ' * ρ) ^ 2 ≤ ρ ^ 2 := by
       calc (θ' * ρ) ^ 2 = θ' ^ 2 * ρ ^ 2 := by ring
         _ ≤ 1 * ρ ^ 2 := by gcongr; nlinarith only [hθ'sq, hθ'1]
@@ -204,7 +203,7 @@ theorem exists_centre_trace_of_cap_window
   set C0' : ℝ := max C0 1 with hC0'
   have hC0'1 : 1 ≤ C0' := le_max_right _ _
   have hC0'p : 0 < C0' := lt_of_lt_of_le one_pos hC0'1
-  have hC0C0' : C0 ≤ C0' := le_max_left _ _
+  have : C0 ≤ C0' := le_max_left _ _
   set Cb : ℝ := (Ctime : ℝ) + 1 with hCb
   have hCbp : 0 < Cb := add_pos_of_nonneg_of_pos Ctime.property one_pos
   set τG : ℝ := min (1 / (16 * Cb * C0')) (c₀ * θ / (8 * C0')) with hτG

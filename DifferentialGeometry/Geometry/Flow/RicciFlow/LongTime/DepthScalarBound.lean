@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarC
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -47,10 +46,10 @@ theorem scalar_le_of_isRmBounded {K₁ Qb : ℝ} (H : ObservedHistory.{u})
     (Real.sqrt_le_sqrt hnorm).trans (Real.sqrt_sq (by positivity)).le
   rw [hfin] at hsc
   refine (le_of_eq (congrArg _ hpt)).trans ((le_abs_self _).trans (hsc.trans ?_))
-  have h3 := mul_le_mul_of_nonneg_right hK₁ hR.le
-  have e1 : 9 * K₁ * R = (3 : ℝ) ^ 2 * (K₁ * R) := by ring
-  have e2 : 2 * Qb * R = 2 * (Qb * R) := by ring
-  have e3 := mul_le_mul_of_nonneg_left hsq (by norm_num : (0 : ℝ) ≤ 3 ^ 2)
+  have := mul_le_mul_of_nonneg_right hK₁ hR.le
+  have : 9 * K₁ * R = (3 : ℝ) ^ 2 * (K₁ * R) := by ring
+  have : 2 * Qb * R = 2 * (Qb * R) := by ring
+  have := mul_le_mul_of_nonneg_left hsq (by norm_num : (0 : ℝ) ≤ 3 ^ 2)
   linarith
 
 theorem hscalC_of_traced_anchor {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M K₁ Qb Tx : ℝ}
@@ -99,7 +98,7 @@ theorem hscalC_of_traced_anchor {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg M K�
         (A.point (H.activeStage v) (H.activeStage_mono hav)
           (H.activeStage_mono hvσ)) ≤ 2 * (Qb * R) := by
   intro v hav hvσ hgoodV
-  have hQ1 : 1 ≤ max (max M Cg) 1 := le_max_right _ _
+  have : 1 ≤ max (max M Cg) 1 := le_max_right _ _
   by_cases hva : a₁ ≤ v
   · exact scalar_le_of_isRmBounded H (haa₁.trans ha₁σ) ha₁σ hR hK₁ hK₁0 A A₁ hA₁ v hav hva hvσ
   · have hva' : v ≤ a₁ := (lt_of_not_ge hva).le

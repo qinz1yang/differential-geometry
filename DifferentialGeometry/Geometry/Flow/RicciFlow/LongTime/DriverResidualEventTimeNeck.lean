@@ -150,7 +150,7 @@ theorem timeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_eventTime
     Filter.Eventually.of_forall fun n i hi b => hbirthAK n i hi b
   have hJ2 : capWindowAvoidanceResidual K σ y qK T₀K recK (fun n => a₀ / c n) := by
     refine ⟨ha₀K, fun n => ?_, hT0X, ?_⟩
-    · have h11 := (hspec.2.2.2.2.1 n).trans (hradK n)
+    · have := (hspec.2.2.2.2.1 n).trans (hradK n)
       change StandardCap.transitionEnd + 10 < (p n).modelRadius
       linarith
     · intro j hjt htj yG hyG

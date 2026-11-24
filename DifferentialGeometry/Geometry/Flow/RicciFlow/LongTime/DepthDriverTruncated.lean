@@ -10,7 +10,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlo
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -271,13 +270,13 @@ theorem exists_subseq_forall_depthExtendable_of_truncatedGuardedWindowWithCurvat
     obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε₀
     filter_upwards [eventually_ge_atTop N] with n hn
     have hNn : (N : ℝ) + 1 ≤ (n : ℝ) + 1 := by exact_mod_cast Nat.add_le_add_right hn 1
-    have h1 : 1 / ((n : ℝ) + 1) ≤ 1 / ((N : ℝ) + 1) :=
+    have : 1 / ((n : ℝ) + 1) ≤ 1 / ((N : ℝ) + 1) :=
       one_div_le_one_div_of_le (by positivity) hNn
     linarith [hacc n]
   have hT₀' : ∀ B : ℝ, ∀ᶠ n in atTop, T₀ n ≤ (ts n : ℝ) - B / R n := by
     intro B
     filter_upwards [hT₀ (max B 1) (lt_of_lt_of_le one_pos (le_max_right B 1))] with n hn
-    have hBR : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left B 1) (hR n).le
+    have : B / R n ≤ max B 1 / R n := div_le_div_of_nonneg_right (le_max_left B 1) (hR n).le
     linarith
   obtain ⟨ε₁, hε₁, hQC⟩ := distance_control_eventually_any_position.{u}
   have hdistQC := hQC (fun n => (F.tower.history (ind n)).rescale (c n) (hc n)) ts ys R r

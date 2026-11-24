@@ -10,7 +10,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlo
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -61,7 +60,7 @@ theorem freshK_prep {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici
     have : (A + 3)⁻¹ ≤ A⁻¹ := inv_anti₀ hA (by linarith)
     nlinarith
   · have hρT : q.neckRadius Tno ≤ Real.sqrt (r ^ 2) := by
-      have hρ0 : 0 < q.neckRadius Tno := q.neckRadius_pos _ hTno0
+      have : 0 < q.neckRadius Tno := q.neckRadius_pos _ hTno0
       have hR := hRρ
       rw [RetainedCoreHistory.neckRadius_rescale_inv_sq hc q, hTnv, hcT] at hR
       have hq2 : 0 < q.neckRadius Tno ^ 2 := by positivity
@@ -72,7 +71,7 @@ theorem freshK_prep {q : CutoffParameters} (hanti : AntitoneOn q.neckRadius (Ici
       exact Real.le_sqrt_of_sq_le hsq
     intro w hw1 _
     change q.neckRadius (4 * (r ^ 2 * w) / 3) / Real.sqrt (r ^ 2) ≤ 1
-    have hcw : (Tno : ℝ) - r ^ 2 / 2 ≤ r ^ 2 * w := by
+    have : (Tno : ℝ) - r ^ 2 / 2 ≤ r ^ 2 * w := by
       rw [hTnv] at hw1
       have := mul_le_mul_of_nonneg_left hw1 hc.le
       rw [mul_sub, hcT] at this
@@ -347,7 +346,7 @@ theorem local_spatial_canonical_time_control_of_depth_extension :
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hkN
-    have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
+    have : (N : ℝ) ≤ k := by exact_mod_cast hkN
     exact (freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
   exact exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos

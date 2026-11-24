@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowConsta
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -25,9 +24,9 @@ theorem activeStage_le_event (H : ObservedHistory.{u}) {a t : Icc (0 : ℝ) H.ho
     H.activeStage a ≤ i.castSucc := by
   by_contra hn
   have hs : i.succ ≤ H.activeStage a := Fin.castSucc_lt_iff_succ_le.mp (lt_of_not_ge hn)
-  have h1 := H.time_strictMono.monotone hs
-  have h2 := H.activeStage_time_le a
-  have h3 : a.val < t.val := hat
+  have := H.time_strictMono.monotone hs
+  have := H.activeStage_time_le a
+  have : a.val < t.val := hat
   linarith
 
 theorem event_path_transport (H : ObservedHistory.{u}) (i : Fin H.eventCount) (t : ℝ)
@@ -164,7 +163,7 @@ theorem pathState_initial_event (H : ObservedHistory.{u})
     rw [hγ1] at hc
     exact (Real.sqrt_le_iff.mp hc).2
   · intro k' hf hl
-    have hki : k' = i := le_antisymm (Fin.succ_le_succ_iff.mp (hl.trans hk.le))
+    have : k' = i := le_antisymm (Fin.succ_le_succ_iff.mp (hl.trans hk.le))
       (Fin.castSucc_le_castSucc_iff.mp hf)
     subst k'
     have hp := A0.prepend_point_first (η 1).val hcross1
@@ -226,7 +225,7 @@ theorem bounded_trace_of_seed_path_event (H : ObservedHistory.{u})
       · have hai : H.activeStage a ≤ i.castSucc := by
           apply Fin.le_iff_val_le_val.mpr
           change (H.activeStage a).val ≤ i.val
-          have hlo : (H.activeStage a).val ≤ i.val + 1 := S.lower
+          have : (H.activeStage a).val ≤ i.val + 1 := S.lower
           have hne : i.val + 1 ≠ (H.activeStage a).val := fun h => hj (Fin.ext h)
           omega
         obtain ⟨S'⟩ := pathState_prepend hr hB hroom hbound i hai S (hprotect i hai S.upper)

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabClos
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Function Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -90,16 +89,16 @@ theorem ObservedHistory.seed_trace_distance_on_first_exit_window (H : ObservedHi
   set K := max 1 (2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4))) with hKdef
   have hK1 : 1 ≤ K := le_max_left _ _
   have hC : 0 ≤ C := by linarith
-  have h3 : 1 ≤ Real.sqrt 3 := by
+  have : 1 ≤ Real.sqrt 3 := by
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]
     exact Real.sqrt_le_sqrt (by norm_num)
   have hCK : C ≤ K := by
     refine le_trans ?_ (le_max_right _ _)
-    have hm : C ≤ max C (2 * Real.exp 4) := le_max_left _ _
+    have : C ≤ max C (2 * Real.exp 4) := le_max_left _ _
     nlinarith
   have hr : 0 < r := hsmall.1
   obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds hK1 hR hr hRr
-  have hsK : 0 < Real.sqrt K := Real.sqrt_pos.2 (by linarith)
+  have : 0 < Real.sqrt K := Real.sqrt_pos.2 (by linarith)
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hℓ : 0 < 1 / Real.sqrt K / Real.sqrt R := by positivity
   have hℓCR : 1 / Real.sqrt K / Real.sqrt R ≤ 1 / Real.sqrt (C * R) := by
@@ -110,12 +109,12 @@ theorem ObservedHistory.seed_trace_distance_on_first_exit_window (H : ObservedHi
     exact one_div_le_one_div_of_le (Real.sqrt_pos.2 (by positivity)) hCR
   have hKC : 2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)) * R ≤ K * R :=
     mul_le_mul_of_nonneg_right (le_max_right _ _) hR.le
-  have hD0 : 0 ≤ max D 0 := le_max_right _ _
-  have hT0 : 0 ≤ max T 0 := le_max_right _ _
-  have hL0 : 0 ≤ L := by
+  have : 0 ≤ max D 0 := le_max_right _ _
+  have : 0 ≤ max T 0 := le_max_right _ _
+  have : 0 ≤ L := by
     have : 0 ≤ 8 * Real.sqrt K * max T 0 := by positivity
     linarith
-  have hdrift := drift_le (by linarith : (0 : ℝ) < K) hR le_rfl hτT
+  have := drift_le (by linarith : (0 : ℝ) < K) hR le_rfl hτT
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt R) * (σ - τ) :=
     mul_nonneg (by positivity) (by linarith)
   have hyx : riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) σ) y x <
@@ -135,9 +134,9 @@ theorem ObservedHistory.seed_trace_distance_on_first_exit_window (H : ObservedHi
     rw [← ENNReal.ofReal_add hA (by positivity), ← ENNReal.ofReal_add (by positivity) hdr0, hdσ,
       ← ENNReal.ofReal_add hA (by positivity)]
     apply ENNReal.ofReal_le_ofReal
-    have hsum : max D 0 / Real.sqrt R + 8 * Real.sqrt K * max T 0 / Real.sqrt R =
+    have : max D 0 / Real.sqrt R + 8 * Real.sqrt K * max T 0 / Real.sqrt R =
         (max D 0 + 8 * Real.sqrt K * max T 0) / Real.sqrt R := by ring
-    have hle : (max D 0 + 8 * Real.sqrt K * max T 0) / Real.sqrt R ≤ L / Real.sqrt R :=
+    have : (max D 0 + 8 * Real.sqrt K * max T 0) / Real.sqrt R ≤ L / Real.sqrt R :=
       div_le_div_of_nonneg_right hL hsR.le
     linarith
   have hmargin : riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) σ)
@@ -261,7 +260,7 @@ theorem ObservedHistory.uniform_seed_trace_distance_of_first_exit_on_stage (Kh :
   have hvσ' : (v : ℝ) ≤ σ n := hvs
   have hav' : (aSeed n : ℝ) ≤ v := hav
   have hRv : 1 ≤ R n * v := by
-    have h0 : (0 : ℝ) ≤ aSeed n := (aSeed n).2.1
+    have : (0 : ℝ) ≤ aSeed n := (aSeed n).2.1
     have e1 : R n * ((T + 1) / R n) = T + 1 := by field_simp
     have e2 : R n * (T / R n) = T := by field_simp
     have h3 : 0 ≤ R n * σ n - R n * ((T + 1) / R n) := by

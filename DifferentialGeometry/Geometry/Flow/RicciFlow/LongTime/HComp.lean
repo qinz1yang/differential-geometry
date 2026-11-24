@@ -11,7 +11,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
-noncomputable section
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Hyperbolic DifferentialGeometry.Geometry.Collapse
 open DifferentialGeometry.Geometry.Connection DifferentialGeometry.Tensor0SBundle
@@ -50,7 +49,7 @@ theorem hComp {P : OrientedThreeStage.{u}} {g : P.Metric}
           ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
             Geometry.Hyperbolic.ckErr H H'.metric 1 f k p < ξ / 3 := by
   intro ξ n' hξ
-  have hξi : 0 < ξ⁻¹ := inv_pos.mpr hξ
+  have : 0 < ξ⁻¹ := inv_pos.mpr hξ
   have hR₁ : (0 : ℝ) < ξ⁻¹ + 1 := by linarith
   have hε₁ : (0 : ℝ) < min (ξ / 3) 1 := lt_min (by positivity) one_pos
   obtain ⟨δ, hδ, m, hS⟩ :=

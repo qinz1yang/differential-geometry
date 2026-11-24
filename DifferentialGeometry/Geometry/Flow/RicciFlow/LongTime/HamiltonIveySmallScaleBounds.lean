@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueSli
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology DifferentialGeometry.Geometry.Curvature
@@ -32,7 +31,7 @@ theorem fixedHamiltonIvey_negative_bound {a R ν K D : ℝ} (hD : 0 < D) (hK : 0
     calc Real.exp (K + 4) ≤ a / D := he
       _ = a * D⁻¹ := div_eq_mul_inv _ _
       _ ≤ a * (-ν) := mul_le_mul_of_nonneg_left hn.le ha.le
-  have hlog : K + 4 ≤ Real.log (a * (-ν)) :=
+  have : K + 4 ≤ Real.log (a * (-ν)) :=
     (Real.le_log_iff_exp_le (mul_pos ha hν)).mpr harg
   have hb : (-ν) * (Real.log (a * (-ν)) - 3) ≤ R := by
     rcases hreg with h | h
@@ -58,11 +57,11 @@ theorem sectional_of_fixedHamiltonIvey_small_scale
     change Module.finrank ℝ ThreeSpace = 3
     simp [ThreeSpace]
   obtain ⟨basis, horth⟩ := exists_orthonormalBasisAt gm x hdim
-  have hneg := fixedHamiltonIvey_negative_bound (by positivity : 0 < r ^ 2) hK hlarge
+  have := fixedHamiltonIvey_negative_bound (by positivity : 0 < r ^ 2) hK hlarge
     ((inFixedHamiltonIveyRegion_iff_mem_fixedHamiltonIveyRegion gm a x).mp hreg) hR
   rw [sectionalBoundedBelowAt_iff_curvatureOperatorLowerBoundAt hdim,
     curvatureOperatorLowerBoundAt_iff_neg_leastCurvatureOperatorEigenvalueAt_le basis horth]
-  have hinv : 0 ≤ (r ^ 2)⁻¹ := by positivity
+  have : 0 ≤ (r ^ 2)⁻¹ := by positivity
   linarith
 
 theorem exists_fixedHamiltonIvey_scale (K : ℝ) :
