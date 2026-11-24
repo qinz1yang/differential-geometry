@@ -45,14 +45,6 @@ private lemma euclidNeighbourhood_mem_iff (α : M) (U : Set M)
       y ∈ chartTargetEuclid (I := I) (M := M) α ∧
       (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈ U := Iff.rfl
 
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private lemma euclidNeighbourhood_subset_chartTargetEuclid
-    (α : M) (U : Set M) :
-    euclidNeighbourhood (I := I) (M := M) α U ⊆
-      chartTargetEuclid (I := I) (M := M) α := by
-  intro y hy; exact hy.1
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
 private lemma euclidNeighbourhood_isOpen
