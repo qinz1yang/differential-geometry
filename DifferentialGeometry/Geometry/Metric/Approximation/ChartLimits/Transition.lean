@@ -118,15 +118,6 @@ theorem exists_chart_transition_limit_on_compact
   rw [β.right_inv (hKt u hu)] at hanti
   exact hanti.trans_lt ((mul_le_mul_of_nonneg_left hsum.le C.property).trans_lt hprod)
 
-private theorem compact_overlap_neighborhood [LocallyCompactSpace E]
-    {K W : Set E} (hK : IsCompact K) (hW : IsOpen W) (hKW : K ⊆ W) :
-    ∃ U : Set E, IsOpen U ∧ K ⊆ U ∧ IsCompact (closure U) ∧ closure U ⊆ W := by
-  obtain ⟨V, hV, hKV, hVc⟩ := exists_isOpen_superset_and_isCompact_closure hK
-  obtain ⟨U, hU, hKU, hUV⟩ := hK.exists_isOpen_closure_subset
-    ((hW.inter hV).mem_nhdsSet.mpr (subset_inter hKW hKV))
-  exact ⟨U, hU, hKU, hVc.of_isClosed_subset isClosed_closure
-    (fun x hx => subset_closure (hUV hx).2), fun x hx => (hUV hx).1⟩
-
 theorem exists_buffered_chart_transition_limit [ProperSpace E]
     (p : X) (o : ∀ i, Y i) {R ε : ι → ℝ}
     (F : ∀ i, PointedBallApprox (o i) p (R i) (ε i))
@@ -151,8 +142,15 @@ theorem exists_buffered_chart_transition_limit [ProperSpace E]
         MapsTo (fun u => (b i).symm (a i u)) (closure U) (closedBall 0 s)) ∧
       TendstoUniformlyOn (fun i u => (b i).symm (a i u))
         (fun u => β.symm (α u)) l (closure U) := by
-  obtain ⟨U, hU, hKU, hUc, hUW⟩ := compact_overlap_neighborhood hK
-    (α.trans β.symm).open_source hKsub
+  obtain ⟨U, hU, hKU, hUc, hUW⟩ :
+      ∃ U : Set E, IsOpen U ∧ K ⊆ U ∧ IsCompact (closure U) ∧
+        closure U ⊆ (α.trans β.symm).source := by
+    obtain ⟨V, hV, hKV, hVc⟩ := exists_isOpen_superset_and_isCompact_closure hK
+    obtain ⟨U, hU, hKU, hUV⟩ := hK.exists_isOpen_closure_subset
+      (((α.trans β.symm).open_source.inter hV).mem_nhdsSet.mpr
+        (subset_inter hKsub hKV))
+    exact ⟨U, hU, hKU, hVc.of_isClosed_subset isClosed_closure
+      (fun x hx => subset_closure (hUV hx).2), fun x hx => (hUV hx).1⟩
   obtain ⟨s, hs, hsρ, hbuf, hlim⟩ := exists_chart_transition_limit_on_compact p o F hε a b α β q hρ
     hβs hβt hβ0 has hbrad hbcover hdom ha hb hβanti (closure U) hUc hUW
   refine ⟨U, s, hU, hKU, hUc, hUW, hs, hsρ, isCompact_closedBall 0 s, ?_, hbuf, hlim⟩
