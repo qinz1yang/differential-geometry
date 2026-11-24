@@ -29,17 +29,6 @@ section Alignment
 variable {M : Type u} [TopologicalSpace M] [T2Space M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] (T : TubeSystem M)
 
-private theorem eq_of_continuous_bool_of_preconnectedSpace {X : Type*} [TopologicalSpace X]
-    [PreconnectedSpace X] {f : X → Bool} (hf : Continuous f) (x y : X) : f x = f y := by
-  have hcl : IsClopen (f ⁻¹' ({true} : Set Bool)) := (isClopen_discrete _).preimage hf
-  rcases disjoint_or_subset_of_isClopen (isPreconnected_univ (α := X)) hcl with h | h
-  · have hx : f x ≠ true := fun hx => Set.disjoint_left.mp h (mem_univ x) hx
-    have hy : f y ≠ true := fun hy => Set.disjoint_left.mp h (mem_univ y) hy
-    rw [Bool.eq_false_of_not_eq_true hx, Bool.eq_false_of_not_eq_true hy]
-  · have hx : f x = true := h (mem_univ x)
-    have hy : f y = true := h (mem_univ y)
-    rw [hx, hy]
-
 omit [IsManifold ThreeModel ∞ M] in
 theorem puncturedCoreComponent_eq_connectedComponent
     (hsm : ∀ a : T.Index, IsSmoothEmbedding ((𝓡 2).prod (𝓡∂ 1)) ThreeModel ∞ (T.tube a))
@@ -70,7 +59,26 @@ theorem puncturedCoreComponent_eq_connectedComponent
           f (((T.coreComponentHomotopy hsm c) (t, z)).1 : ↥T.puncturedCore) :=
         hfr.comp (((T.coreComponentHomotopy hsm c).continuous_toFun).comp
           (continuous_id.prodMk continuous_const))
-      have h01 := eq_of_continuous_bool_of_preconnectedSpace hcont (0 : I) 1
+      have hconst : ∀ s t : I,
+          f (((T.coreComponentHomotopy hsm c) (s, z)).1 : ↥T.puncturedCore) =
+            f (((T.coreComponentHomotopy hsm c) (t, z)).1 : ↥T.puncturedCore) := by
+        intro s t
+        have hcl : IsClopen ((fun u : I =>
+            f (((T.coreComponentHomotopy hsm c) (u, z)).1 : ↥T.puncturedCore)) ⁻¹'
+              ({true} : Set Bool)) :=
+          (isClopen_discrete _).preimage hcont
+        rcases disjoint_or_subset_of_isClopen (isPreconnected_univ (α := I)) hcl with h | h
+        · have hs : f (((T.coreComponentHomotopy hsm c) (s, z)).1 : ↥T.puncturedCore) ≠ true :=
+            fun hns => Set.disjoint_left.mp h (mem_univ s) hns
+          have ht : f (((T.coreComponentHomotopy hsm c) (t, z)).1 : ↥T.puncturedCore) ≠ true :=
+            fun hnt => Set.disjoint_left.mp h (mem_univ t) hnt
+          rw [Bool.eq_false_of_not_eq_true hs, Bool.eq_false_of_not_eq_true ht]
+        · have hs : f (((T.coreComponentHomotopy hsm c) (s, z)).1 : ↥T.puncturedCore) = true :=
+            h (mem_univ s)
+          have ht : f (((T.coreComponentHomotopy hsm c) (t, z)).1 : ↥T.puncturedCore) = true :=
+            h (mem_univ t)
+          rw [hs, ht]
+      have h01 := hconst 0 1
       have h0 : (((T.coreComponentHomotopy hsm c) ((0 : I), z)).1 : ↥T.puncturedCore) =
           (z.1 : ↥T.puncturedCore) :=
         congrArg Subtype.val ((T.coreComponentHomotopy hsm c).map_zero_left z)
@@ -94,8 +102,23 @@ theorem puncturedCoreComponent_eq_connectedComponent
       have hcomp : Continuous fun v : ComponentCarrier c =>
           f ((T.coreComponentInclusion c v).1 : ↥T.puncturedCore) :=
         hfr.comp (T.coreComponentInclusion c).continuous
-      exact fun v w =>
-        @eq_of_continuous_bool_of_preconnectedSpace (ComponentCarrier c) _ hpc _ hcomp v w
+      intro v w
+      have hcl : IsClopen ((fun u : ComponentCarrier c =>
+          f ((T.coreComponentInclusion c u).1 : ↥T.puncturedCore)) ⁻¹'
+            ({true} : Set Bool)) :=
+        (isClopen_discrete _).preimage hcomp
+      rcases disjoint_or_subset_of_isClopen (@isPreconnected_univ (ComponentCarrier c) _ hpc) hcl
+        with h | h
+      · have hv : f ((T.coreComponentInclusion c v).1 : ↥T.puncturedCore) ≠ true :=
+          fun hnv => Set.disjoint_left.mp h (mem_univ v) hnv
+        have hw : f ((T.coreComponentInclusion c w).1 : ↥T.puncturedCore) ≠ true :=
+          fun hnw => Set.disjoint_left.mp h (mem_univ w) hnw
+        rw [Bool.eq_false_of_not_eq_true hv, Bool.eq_false_of_not_eq_true hw]
+      · have hv : f ((T.coreComponentInclusion c v).1 : ↥T.puncturedCore) = true :=
+          h (mem_univ v)
+        have hw : f ((T.coreComponentInclusion c w).1 : ↥T.puncturedCore) = true :=
+          h (mem_univ w)
+        rw [hv, hw]
     calc f x = f ((T.coreComponentInclusion c
             (T.coreComponentRetraction hsm c ⟨x, hx⟩)).1 : ↥T.puncturedCore) := hstep ⟨x, hx⟩
       _ = f ((T.coreComponentInclusion c
