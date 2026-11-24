@@ -86,11 +86,6 @@ private theorem sphereEdge_rim_eq (b e : Bool) :
   · rintro ⟨θ, rfl⟩
     exact ⟨(θ, (0, 0)), rfl, hc θ⟩
 
-private theorem sphereCircleBundle_fibre_nonempty (c : sphereCircleBaseOpens) :
-    (sphereCircleBundle.fibre c).Nonempty := by
-  rw [sphereCircleBundle_fibre]
-  exact range_nonempty _
-
 variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
@@ -101,7 +96,7 @@ theorem rimBase_eq_circCorner (e : sphereEdgeBundle.EdgeEnd) :
       sphereCircleBundle.fibre (circCornerChart (circEndSide e) (circEndEnd e) (0, 0)) :=
     (congrArg sphereEdgeBundle.rim (circEnd_val e)).trans (sphereEdge_rim_eq _ _)
   rw [hc] at hr
-  exact (CircleBundle.eq_of_fibre_eq hr (sphereCircleBundle_fibre_nonempty _)).symm
+  exact (CircleBundle.eq_of_fibre_eq hr (by rw [sphereCircleBundle_fibre]; exact range_nonempty _)).symm
 
 theorem sphereResidualHeight_injective : Injective sphereResidualHeight := by
   intro b b' h
