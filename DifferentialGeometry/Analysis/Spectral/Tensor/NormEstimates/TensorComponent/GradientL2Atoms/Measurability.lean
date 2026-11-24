@@ -37,12 +37,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 local instance Measurability.instMeasurableSpace_differentialGeometry_1 : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-private lemma pouTsupport_measurableSet_meas (α : M) :
-    MeasurableSet (tsupport (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) :=
-  (isClosed_tsupport _).measurableSet
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [CompactSpace M] in
 private lemma scalarOnE_raw_eq_raw_on_pouTsupport_meas
@@ -147,7 +141,7 @@ private lemma abs_scalarOnE_raw_aestronglyMeasurable_restrict_pouTsupport
     (abs_scalarOnE_raw_continuousOn_pouTsupport
       (I := I) (M := M) g r s α S Idx Jdx)
     (pouTsupport_isCompact (I := I) (M := M) α)
-    (pouTsupport_measurableSet_meas (I := I) (M := M) α)
+    ((isClosed_tsupport _).measurableSet)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem aestronglyMeasurable_tsupport_indicator_abs_scalarOnE_raw
@@ -168,7 +162,7 @@ theorem aestronglyMeasurable_tsupport_indicator_abs_scalarOnE_raw
   set ρSet : Set M := tsupport (fun x : M =>
     ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) with hρSet_def
   have hρSet_meas : MeasurableSet ρSet :=
-    pouTsupport_measurableSet_meas (I := I) (M := M) α
+    (by rw [hρSet_def]; exact (isClosed_tsupport _).measurableSet)
   rw [aestronglyMeasurable_indicator_iff hρSet_meas]
   exact abs_scalarOnE_raw_aestronglyMeasurable_restrict_pouTsupport
     (I := I) (M := M) g r s α S.toCcTensor Idx Jdx
@@ -342,7 +336,7 @@ private lemma christoffelAtomIntegrand_aestronglyMeasurable_restrict_pouTsupport
   exact ContinuousOn.aestronglyMeasurable_of_isCompact
     (christoffelAtomIntegrand_continuousOn_pouTsupport (I := I) S)
     (pouTsupport_isCompact (I := I) (M := M) α)
-    (pouTsupport_measurableSet_meas (I := I) (M := M) α)
+    ((isClosed_tsupport _).measurableSet)
 
 end ChristoffelAtomMeasurability
 
@@ -377,7 +371,7 @@ theorem aestronglyMeasurable_pou_mul_sqrt_sum_christoffel_correction
   rw [christoffelAtomIntegrand_eq_indicator (I := I)
     (T := fun b' : M => S.toCcTensor.toSection b')]
   rw [aestronglyMeasurable_indicator_iff
-    (pouTsupport_measurableSet_meas (I := I) (M := M) α)]
+    ((isClosed_tsupport _).measurableSet)]
   exact christoffelAtomIntegrand_aestronglyMeasurable_restrict_pouTsupport
     (I := I) S.toCcTensor
 
