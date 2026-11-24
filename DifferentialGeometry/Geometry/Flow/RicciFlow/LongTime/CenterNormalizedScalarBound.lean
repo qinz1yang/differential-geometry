@@ -42,13 +42,6 @@ private theorem ofReal_div_sqrt_Rc_le {R Rc x : ℝ} (hR : 0 < R) (h : R / 2 < R
   rw [div_le_div_iff₀ (Real.sqrt_pos.2 hRc) (Real.sqrt_pos.2 hR)]
   nlinarith [Real.sqrt_nonneg R]
 
-private theorem ne_top_of_comp_gate {dt ds : ℝ≥0∞} {u v w : ℝ} (hcomp : dt ≤ ds + ENNReal.ofReal u)
-    (hgate : ds + ENNReal.ofReal v ≤ ENNReal.ofReal w) : dt ≠ ⊤ := by
-  have hds : ds ≠ ⊤ := fun h => by
-    rw [h, top_add] at hgate
-    exact ENNReal.ofReal_ne_top (top_le_iff.mp hgate)
-  exact ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hds, ENNReal.ofReal_ne_top⟩) hcomp
-
 theorem backward_scalar_bound_on_traced_ball_of_center_normalization {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hεle : ε ≤ coneAccuracy) (hC2 : 0 ≤ C2)

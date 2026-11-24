@@ -140,8 +140,6 @@ universe u
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 abbrev ModelWithCorners := torusModel.prod 𝓘(ℝ, ℝ)
 
-private abbrev TorusE := EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)
-
 section FiniteCollars
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace CuspExteriorCollars.E3 M]
   [IsManifold (𝓡 3) ∞ M] [T2Space M]
