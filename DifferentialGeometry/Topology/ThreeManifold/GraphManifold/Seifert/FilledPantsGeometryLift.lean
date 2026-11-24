@@ -90,11 +90,6 @@ theorem eC_int (n : ℤ) : eC n = 1 := by
   rw [eC, show 2 * Real.pi * (n : ℝ) = (n : ℝ) * (2 * Real.pi) by ring,
     Circle.exp_int_mul_two_pi]
 
-theorem eC_zpow (t : ℝ) (n : ℤ) : eC t ^ n = eC (n * t) := by
-  rw [eC, eC, ← Circle.exp_intCast_mul]
-  congr 1
-  ring
-
 theorem conjPair_conjPair (y : ℂ × Circle) : conjPair (conjPair y) = y := by
   simp [conjPair]
 
