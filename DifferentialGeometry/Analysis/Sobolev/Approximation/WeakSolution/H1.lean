@@ -36,12 +36,6 @@ private lemma is_smooth_weak_solution_mollifyEps
     (d := d) hΩ B (hu.locallyIntegrable (by norm_num : (1 : ℝ≥0∞) ≤ 2)) hε
 
 omit [NeZero d] in
-private lemma memLp_two_restrict_of_memLp_two
-    {f : E → ℝ} (hf : MemLp f 2 (volume : Measure E)) (S : Set E) :
-    MemLp f 2 (volume.restrict S) :=
-  hf.restrict S
-
-omit [NeZero d] in
 private lemma integral_sq_le_eLpNorm_sq
     {f : E → ℝ} (hf : MemLp f 2 (volume : Measure E))
     {S : Set E} :
@@ -151,15 +145,15 @@ theorem exists_mollification
     exact Finset.sum_nonneg (fun j _ => sq_nonneg _)
   have hf_seq_l2_local : ∀ n, ∀ {S : Set E}, IsCompact (closure S) →
       MemLp (fSeq n) 2 (volume.restrict S) := fun n {S} _ =>
-    memLp_two_restrict_of_memLp_two (hfSeq_l2 n) S
+    (hfSeq_l2 n).restrict S
   have hu_seq_l2_local : ∀ n, ∀ {S : Set E}, IsCompact (closure S) →
       MemLp (uSeq n) 2 (volume.restrict S) := fun n {S} _ =>
-    memLp_two_restrict_of_memLp_two (huSeq_l2 n) S
+    (huSeq_l2 n).restrict S
   have hgrad_seq_l2_local : ∀ n, ∀ {S : Set E}, IsCompact (closure S) →
       ∀ j : Fin d, MemLp
         (fun y : E => (fderiv ℝ (uSeq n) y) (EuclideanSpace.single j 1))
         2 (volume.restrict S) := fun n {S} _ j =>
-    memLp_two_restrict_of_memLp_two (hgrad_l2 n j) S
+    (hgrad_l2 n j).restrict S
   refine ⟨{
     uSeq := uSeq
     fSeq := fSeq
