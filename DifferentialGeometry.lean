@@ -6259,7 +6259,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFam
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreDisk
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFibreSat
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelFun
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeLabelJoint
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParent
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentBases
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeParentExistence
@@ -6270,7 +6269,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRan
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRestriction
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimBlocks
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeRimSurjective
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimCover
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimFun
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeSlimPoint
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeTrace
