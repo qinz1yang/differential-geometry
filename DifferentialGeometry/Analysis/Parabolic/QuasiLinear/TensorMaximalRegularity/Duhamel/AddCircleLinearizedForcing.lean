@@ -521,28 +521,6 @@ open DifferentialGeometry.Analysis.Spectral
 open AddCircle (iteratedParameterDerivativeHs parameterSecondDerivativeHs parameterDerivativeHs
   iteratedParameterDerivativeMulRemainderHs laplacianPrincipalCoefficient laplacianDriftCoefficient)
 
-private theorem compLpL_add_ae_eq
-    {α X Y Z : Type*} [MeasurableSpace α]
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-    (μ : Measure α) (D : X →L[ℝ] Z) (K : Y →L[ℝ] Z)
-    (F : Lp X 2 μ) (U : Lp Y 2 μ) :
-    ∀ᵐ t ∂μ, (D.compLpL 2 μ F + K.compLpL 2 μ U) t = D (F t) + K (U t) := by
-  filter_upwards [Lp.coeFn_add (D.compLpL 2 μ F) (K.compLpL 2 μ U),
-    D.coeFn_compLpL F, K.coeFn_compLpL U] with t hadd hD hK
-  exact hadd.trans (congrArg₂ (· + ·) hD hK)
-
-private theorem compLpL_ae_eq_of_eq
-    {α X Y : Type*} [MeasurableSpace α]
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    (μ : Measure α) (D : X →L[ℝ] Y) (U : Lp X 2 μ) (V : Lp Y 2 μ)
-    (h : D.compLpL 2 μ U = V) :
-    ∀ᵐ t ∂μ, D (U t) = V t := by
-  filter_upwards [D.coeFn_compLpL U] with t ht
-  exact ht.symm.trans (congrArg (fun z : Lp Y 2 μ => z t) h)
-
 private theorem compLpL_add_ae_eq_of_eq
     {α X Y Z : Type*} [MeasurableSpace α]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -552,7 +530,10 @@ private theorem compLpL_add_ae_eq_of_eq
     (F : Lp X 2 μ) (U : Lp Y 2 μ) (V : Lp Z 2 μ)
     (h : V = D.compLpL 2 μ F + K.compLpL 2 μ U) :
     ∀ᵐ t ∂μ, V t = D (F t) + K (U t) := by
-  refine (compLpL_add_ae_eq μ D K F U).mono ?_
+  refine (show ∀ᵐ t ∂μ, (D.compLpL 2 μ F + K.compLpL 2 μ U) t = D (F t) + K (U t) from by
+    filter_upwards [Lp.coeFn_add (D.compLpL 2 μ F) (K.compLpL 2 μ U),
+      D.coeFn_compLpL F, K.coeFn_compLpL U] with t hadd hD hK
+    exact hadd.trans (congrArg₂ (· + ·) hD hK)).mono ?_
   intro t ht
   exact (congrArg (fun z : Lp Z 2 μ => z t) h).trans ht
 
@@ -589,8 +570,9 @@ private theorem piLp_forcing_transport_ae_eq
   let K := Dv.comp Lhv - Llv.comp Dhv
   have hGa : ∀ᵐ t ∂μ, G t = Dv (F t) + K (U t) :=
     compLpL_add_ae_eq_of_eq μ Dv K F U G hG
-  have hVa : ∀ᵐ t ∂μ, Dhv (U t) = V t :=
-    compLpL_ae_eq_of_eq μ Dhv U V hV
+  have hVa : ∀ᵐ t ∂μ, Dhv (U t) = V t := by
+    filter_upwards [Dhv.coeFn_compLpL U] with t ht
+    exact ht.symm.trans (congrArg (fun z : Lp (PiLp 2 (fun _ : ι => L)) 2 μ => z t) hV)
   filter_upwards [hscalar, hGa, hVa] with t ht hgt hvt
   intro i
   have hvi : N (Dh (U t i)) = V t i := congrArg (fun z => z i) hvt
