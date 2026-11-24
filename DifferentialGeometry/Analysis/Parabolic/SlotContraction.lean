@@ -168,18 +168,6 @@ theorem components_eq_sum_recursiveCurvatureContraction [Fintype Idx]
       recursiveCurvatureContraction Q i (k - i) (A i) (A (k - i)) (componentSlotSeq m) := by
   rw [← slotArrayOfComponents_componentSlotSeq L m, hL]
 
-theorem compPairMulti_sum [Fintype Idx] {r n : ℕ}
-    (F : ℕ → (Fin r → Idx) → Real) (B : (Fin r → Idx) → Real) :
-    compPairMulti (fun m => ∑ i ∈ Finset.range n, F i m) B =
-      ∑ i ∈ Finset.range n, compPairMulti (F i) B := by
-  unfold compPairMulti
-  have hstep : ∀ m : Fin r → Idx,
-      (∑ i ∈ Finset.range n, F i m) * B m = ∑ i ∈ Finset.range n, F i m * B m := by
-    intro m
-    exact Finset.sum_mul _ _ _
-  simp_rw [hstep]
-  exact Finset.sum_comm
-
 theorem abs_compPairMulti_le [Fintype Idx] {r : ℕ}
     (F G : (Fin r → Idx) → Real) (u v : Real)
     (hF : ∀ m : Fin r → Idx, |F m| ≤ u) (hG : ∀ m : Fin r → Idx, |G m| ≤ v) :
@@ -211,10 +199,33 @@ theorem multiReactionDown_eq_contraction_pair_sum
           (fun m : Fin (4 + k) → Idx =>
             recursiveCurvatureContraction Q i (k - i) (A i) (A (k - i)) (componentSlotSeq m))
           (level t x) := by
+  have hsum :
+      compPairMulti
+        (fun m : Fin (4 + k) → Idx =>
+          ∑ i ∈ Finset.range (k + 1),
+            recursiveCurvatureContraction Q i (k - i) (A i) (A (k - i)) (componentSlotSeq m))
+        (level t x) =
+        ∑ i ∈ Finset.range (k + 1),
+          compPairMulti
+            (fun m : Fin (4 + k) → Idx =>
+              recursiveCurvatureContraction Q i (k - i) (A i) (A (k - i)) (componentSlotSeq m))
+            (level t x) := by
+    unfold compPairMulti
+    have hstep : ∀ m : Fin (4 + k) → Idx,
+        (∑ i ∈ Finset.range (k + 1),
+            recursiveCurvatureContraction Q i (k - i) (A i) (A (k - i)) (componentSlotSeq m)) *
+          level t x m =
+          ∑ i ∈ Finset.range (k + 1),
+            recursiveCurvatureContraction Q i (k - i) (A i) (A (k - i)) (componentSlotSeq m) *
+              level t x m := by
+      intro m
+      exact Finset.sum_mul _ _ _
+    simp_rw [hstep]
+    exact Finset.sum_comm
   rw [multiReactionDown_eq_of_residual level levelDt levelLap
     (fun _ _ m => ∑ i ∈ Finset.range (k + 1),
       recursiveCurvatureContraction Q i (k - i) (A i) (A (k - i)) (componentSlotSeq m)) t x hres,
-    compPairMulti_sum]
+    hsum]
 
 theorem abs_multiReactionDown_le_contractionBoundConstant
     [Fintype Idx] {M : Type*} {k : ℕ}
