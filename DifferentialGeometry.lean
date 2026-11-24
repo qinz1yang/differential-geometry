@@ -5884,7 +5884,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Maps
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.OfSupply
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.OfSupplyAgreement
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.References
-public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Slots
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.SmoothLayer1
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.SmoothLayer2
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Stratification
