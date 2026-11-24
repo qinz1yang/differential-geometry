@@ -55,9 +55,9 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
         2 * C * (G.flow.scalar t w * Real.sqrt (G.flow.scalar t w)) *
           Real.sqrt ((G.flow.base.metric t).inner w v v) := by
     have hhigh : q < G.flow.scalar t w := by linarith
-    have hpos : 0 ≤ G.flow.scalar t w := by linarith
-    have hbound := hgradient w hwU t ht hct.1.le hhigh v
-    have hterm : 0 ≤ (C : ℝ) * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
+    have : 0 ≤ G.flow.scalar t w := by linarith
+    have := hgradient w hwU t ht hct.1.le hhigh v
+    have : 0 ≤ (C : ℝ) * G.flow.scalar t w * Real.sqrt (G.flow.scalar t w) *
         Real.sqrt ((G.flow.base.metric t).inner w v v) := by positivity
     nlinarith
   have hQsqrt : 0 < Real.sqrt (2 * Q) := Real.sqrt_pos.2 htwoQ

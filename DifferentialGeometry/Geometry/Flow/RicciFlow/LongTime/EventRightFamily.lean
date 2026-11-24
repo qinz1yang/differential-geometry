@@ -45,8 +45,8 @@ theorem observe_last_eq (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b
           ((O.observe b hb).stageMetric (Fin.last (O.observe b hb).eventCount) τ) := by
   have R := O.observe_restrict a b ha hb hab
   set HB := O.observe b hb with hHB
-  set HA := O.observe a ha with hHA
-  set HR := HB.restrict ⟨a, ha, hab⟩ with hHR
+  set HA := O.observe a ha
+  set HR := HB.restrict ⟨a, ha, hab⟩
   have hfin1 : Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last HR.eventCount) =
       Fin.last HA.eventCount := Fin.ext R.count_eq
   have hfin2 : (Fin.castLE (Nat.add_le_add_right
@@ -83,7 +83,7 @@ theorem observe_last_eq (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b
         have h0 : HR.time (Fin.last HR.eventCount) = HB.time (Fin.last HB.eventCount) :=
           congrArg HB.time hfin2
         have h3 : a ≤ HR.time (Fin.last HR.eventCount) := not_lt.mp hlt'
-        have h4 : τ ≤ a := hτ2
+        have : τ ≤ a := hτ2
         linarith
       have e2 : HEq (HR.stageMetric (Fin.last HR.eventCount) τ)
           (HB.initialMetric (Fin.last HB.eventCount)) := by
@@ -98,7 +98,7 @@ theorem observe_last_eq (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a ≤ b
 theorem exists_eventFree_gap {te : ℝ} :
     ∃ ε0 : ℝ, 0 < ε0 ∧ ε0 ≤ 1 ∧ ∀ s ∈ O.eventTimes, te < s → s ≤ te + ε0 → False := by
   have hfin := O.eventTimes_finite_Icc te (te + 1)
-  set S : Set ℝ := {s | s ∈ O.eventTimes ∧ te < s ∧ s ≤ te + 1} with hS
+  set S : Set ℝ := {s | s ∈ O.eventTimes ∧ te < s ∧ s ≤ te + 1}
   have hSfin : S.Finite := hfin.subset (fun s hs => ⟨hs.1, hs.2.1.le, hs.2.2⟩)
   by_cases hne : S.Nonempty
   · obtain ⟨m, hm, hmin⟩ := Set.exists_min_image S id hSfin hne

@@ -109,8 +109,8 @@ theorem hstay_interior_body :
     have h1 : 9 * K ≤ Qb := (le_max_left _ _).trans ((le_max_left _ _).trans hQb)
     have h2 : 0 ≤ Qb := le_trans (by norm_num) ((le_max_right _ _).trans hQb)
     nlinarith
-  have hvT' : (σ : ℝ) - T / R ≤ v := hvT
-  have hTR' : T / R ≤ L ^ 2 / R := div_le_div_of_nonneg_right hTL hR.le
+  have : (σ : ℝ) - T / R ≤ v := hvT
+  have : T / R ≤ L ^ 2 / R := div_le_div_of_nonneg_right hTL hR.le
   have haL : (σ : ℝ) - L ^ 2 / R ≤ v := by linarith
   have hdepth : (σ : ℝ) - v ≤ T / R := by linarith
   have hav' : (aSeed : ℝ) ≤ v := hav
@@ -258,7 +258,7 @@ theorem hstay_interior_tower :
   obtain ⟨a₀, T₀, records, ha₀, hpin, hT₀, hOld, hcan, hfin, hW⟩ := hfamT ind c hc Tn pT hTc
     aSeed haT hclock hone hsm seedTrace σ y R hsT has L hRdef hRpos hRr hL hsel hgood haS hTnS
     hroom hradii
-  set Qb : ℝ := max (max (9 * K) 4) 1 with hQbdef
+  set Qb : ℝ := max (max (9 * K) 4) 1
   have hQ1 : (1 : ℝ) ≤ Qb := le_max_right _ _
   have hRlim : Tendsto R atTop atTop :=
     tendsto_atTop_mono hRr (tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop)
@@ -268,11 +268,11 @@ theorem hstay_interior_tower :
         (two_pos : (0 : ℝ) < 2))
     have h1 := hTc k
     have h2 := hclock k
-    have h3 := hone k
+    have := hone k
     have h4 := hc k
     norm_num at h2
     have h5 : (Tn k : ℝ) ≤ 2 * (aSeed k : ℝ) := by linarith
-    have h6 := mul_le_mul_of_nonneg_left h5 h4.le
+    have := mul_le_mul_of_nonneg_left h5 h4.le
     rw [div_le_iff₀ two_pos]
     nlinarith
   have hsc := hscale_eventually_rescale Kh hc (a := fun k => (aSeed k : ℝ))
@@ -285,7 +285,7 @@ theorem hstay_interior_tower :
   have hRk := hRpos k
   have hR1 : (1 : ℝ) ≤ R k := by
     have h := hRr k
-    have h0 : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+    have : (0 : ℝ) ≤ k := Nat.cast_nonneg k
     linarith
   obtain ⟨ℓ, Kℓ, hℓ, hKℓ, hℓr, hKr, hKC, hℓρ, hρL, hnum⟩ :=
     hnumF (R := R k) (L := L k) (D := r) (T := T) hR1 (by linarith) (by linarith)

@@ -49,7 +49,7 @@ theorem earlier_seed_on_half_depth
         ballVolume (H.stageMetric (H.activeStage v) v) O R ∧ 2 * R ^ 2 < (v : ℝ) :=
     hasSmallParabolicCurvature_at_half_depth haT p r A htime hclock hseed hvolume seedTrace v hav hvT hv
   obtain ⟨hsmall, hvol, hR2⟩ := h
-  have hr : 0 < r := hseed.1
+  have : 0 < r := hseed.1
   have hRsq : R ^ 2 = r ^ 2 / 10000 := by
     dsimp only [R]
     ring

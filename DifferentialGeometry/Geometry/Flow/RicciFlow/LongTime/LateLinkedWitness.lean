@@ -49,10 +49,10 @@ theorem late_linked_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
           (R.static b).neck.scale * (H.initialMetric i.succ).inner (Jbig x)
             (mfderiv ThreeModel ThreeModel Jbig x v) (mfderiv ThreeModel ThreeModel Jbig x z) := by
   obtain ⟨δ₀, hδ₀, hwit⟩ := hP3.1 Dbig hDbig m ζ hζ
-  set c := Hp.parameters.recenterConstant with hcdef
-  have hc4 : 4 ≤ c := Hp.parameters.recenterConstant_ge_four
+  set c := Hp.parameters.recenterConstant
+  have : 4 ≤ c := Hp.parameters.recenterConstant_ge_four
   have hcpos : 0 < c := by linarith
-  set η : ℝ := min δ₀ (1 / ((m : ℝ) + 4)) with hη
+  set η : ℝ := min δ₀ (1 / ((m : ℝ) + 4))
   have hηpos : 0 < η := lt_min hδ₀ (by positivity)
   obtain ⟨B, hB⟩ := hdec (η / c) (div_pos hηpos hcpos)
   refine ⟨B, fun H i p R b hδ hcp hf hD hlink ht => ?_⟩
@@ -73,7 +73,7 @@ theorem late_linked_witness (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
     have h1 : (m : ℝ) + 4 = (1 / ((m : ℝ) + 4))⁻¹ := by field_simp
     rw [h1]
     exact (inv_lt_inv₀ (by positivity) hpos).mpr hlt'
-  have hfloor : m + 4 ≤ ⌊δ'⁻¹⌋₊ := by
+  have : m + 4 ≤ ⌊δ'⁻¹⌋₊ := by
     apply Nat.le_floor
     push_cast
     exact hinv.le

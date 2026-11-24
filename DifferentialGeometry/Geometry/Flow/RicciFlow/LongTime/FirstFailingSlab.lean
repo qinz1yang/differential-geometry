@@ -96,7 +96,7 @@ theorem slab_le_of_time_le {js jT : Fin H.eventCount} {s T : ℝ}
   by_contra h
   have hlt : jT < js := lt_of_not_ge h
   have hsc : jT.succ ≤ js.castSucc := Fin.succ_le_castSucc_iff.mpr hlt
-  have htime : H.time jT.succ ≤ H.time js.castSucc := H.time_strictMono.monotone hsc
+  have : H.time jT.succ ≤ H.time js.castSucc := H.time_strictMono.monotone hsc
   linarith
 
 theorem eventSlabsDerivative_inherit {Ctime : ℝ≥0} {q Q : ℝ} {js jT : Fin H.eventCount}

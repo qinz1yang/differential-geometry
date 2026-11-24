@@ -21,7 +21,7 @@ theorem exists_cutoff_multiplier (K Λ₀ : ℝ) :
   let Λ := max 1 (max Λ₀ (2 * K + 1))
   have h₁ : 1 ≤ Λ := le_max_left _ _
   have h₂ : Λ₀ ≤ Λ := (le_max_left _ _).trans (le_max_right _ _)
-  have h₃ : 2 * K + 1 ≤ Λ := (le_max_right _ _).trans (le_max_right _ _)
+  have : 2 * K + 1 ≤ Λ := (le_max_right _ _).trans (le_max_right _ _)
   refine ⟨Λ, h₁, h₂, ?_⟩
   nlinarith
 
@@ -37,7 +37,7 @@ theorem cutoff_threshold_of_nominal {H : ObservedHistory.{u}} {i : Fin H.eventCo
   have hn2 : 0 < (R.nominalRadius ⟨j⟩) ^ 2 := sq_pos_of_pos hn
   have hsquare := pow_le_pow_left₀ (mul_nonneg (by linarith : 0 ≤ Λ) hn.le) (hnom ⟨j⟩) 2
   rw [mul_pow] at hsquare
-  have hprod : 2 * K * (R.nominalRadius ⟨j⟩) ^ 2 < r ^ 2 :=
+  have : 2 * K * (R.nominalRadius ⟨j⟩) ^ 2 < r ^ 2 :=
     (mul_lt_mul_of_pos_right hKΛ hn2).trans_le hsquare
   rw [R.scale_eq]
   calc
@@ -85,7 +85,7 @@ theorem eventually_recent_cutoff_accuracy
   refine ⟨max 1 (2 * (B + 1)), lt_of_lt_of_le zero_lt_one (le_max_left _ _), ?_⟩
   intro t ht n i hi j
   have htime : B < (F.tower.history n).time i.succ := by
-    have hT := le_max_right 1 (2 * (B + 1))
+    have := le_max_right 1 (2 * (B + 1))
     linarith [hi.1]
   have hd := (Hp.records n i).delta_le j
   rw [Hp.accuracy_eq] at hd

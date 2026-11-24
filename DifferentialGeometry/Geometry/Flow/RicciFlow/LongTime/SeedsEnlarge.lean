@@ -42,13 +42,13 @@ theorem enlarged_rm_bound_of_seed (Hp : DifferentialGeometry.RicciFlow.LongTime.
     rw [this]; have : 0 < a / c₁ := by positivity
     linarith
   have hAc : A⁻¹ ≤ c₁ := by
-    have h20 : 0 < 20 / a := by positivity
+    have : 0 < 20 / a := by positivity
     have h1 : 1 / c₁ ≤ A := by rw [hAdef]; linarith
     have := inv_anti₀ (by positivity : 0 < 1 / c₁) h1
     simpa [one_div, inv_inv] using this
   obtain ⟨rbar, K, hrbar, hK, hctrl⟩ := Hp.larger_ball_scalar_control A hA
   obtain ⟨a₀, ha₀, hHI⟩ := exists_pos_fixedHamiltonIveyRegion_for_identified_histories P g
-  set ρ₀ : ℝ := min (rbar / a) (1 / (2 * a)) with hρ₀
+  set ρ₀ : ℝ := min (rbar / a) (1 / (2 * a))
   have hρ₀pos : 0 < ρ₀ := lt_min (by positivity) (by positivity)
   set K₀ : ℝ := 2 * Real.sqrt 3 * (3 * K / (2 * a ^ 2) + Real.exp 4 * ρ₀ ^ 2) with hK₀
   have hK₀pos : 0 < K₀ := by positivity
@@ -95,20 +95,20 @@ theorem enlarged_rm_bound_of_seed (Hp : DifferentialGeometry.RicciFlow.LongTime.
   set B : ℝ := K * ((a * r) ^ 2)⁻¹ with hB
   have hB0 : 0 ≤ B := by positivity
   have hr2pos : 0 < r ^ 2 := by positivity
-  have hexp : Real.exp 4 / u ≤ Real.exp 4 * ρ₀ ^ 2 / r ^ 2 := by
-    have hrs : r ^ 2 ≤ ρ₀ ^ 2 * u := by
+  have : Real.exp 4 / u ≤ Real.exp 4 * ρ₀ ^ 2 / r ^ 2 := by
+    have : r ^ 2 ≤ ρ₀ ^ 2 * u := by
       have := pow_le_pow_left₀ hr.le hru 2
       rwa [mul_pow, hsq] at this
     rw [div_le_div_iff₀ hupos hr2pos]
-    have he : 0 < Real.exp 4 := Real.exp_pos 4
+    have : 0 < Real.exp 4 := Real.exp_pos 4
     nlinarith
   have hmax0 : max B 0 = B := max_eq_left hB0
-  have hE0 : 0 ≤ Real.exp 4 * ρ₀ ^ 2 / r ^ 2 := by positivity
-  have hmax : max B (Real.exp 4 / u) ≤ B + Real.exp 4 * ρ₀ ^ 2 / r ^ 2 :=
+  have : 0 ≤ Real.exp 4 * ρ₀ ^ 2 / r ^ 2 := by positivity
+  have : max B (Real.exp 4 / u) ≤ B + Real.exp 4 * ρ₀ ^ 2 / r ^ 2 :=
     max_le (by linarith) (by linarith)
   have hBeq : B = K / a ^ 2 / r ^ 2 := by rw [hB]; field_simp
   rw [hmax0]
-  have h23 : 0 ≤ 2 * Real.sqrt 3 := by positivity
+  have : 0 ≤ 2 * Real.sqrt 3 := by positivity
   calc 2 * Real.sqrt 3 * (B / 2 + max B (Real.exp 4 / u))
       ≤ 2 * Real.sqrt 3 * (B / 2 + (B + Real.exp 4 * ρ₀ ^ 2 / r ^ 2)) := by gcongr
     _ = K₀ / r ^ 2 := by rw [hBeq, hK₀]; field_simp; ring
