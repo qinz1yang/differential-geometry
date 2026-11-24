@@ -126,15 +126,6 @@ theorem integral_translate_mul_diffQuot_self_ge
       ring
   simpa only [heq1, heq2] using integral_sum_quadratic_ge volume C v hv hC hpoint
 
-private theorem norm_sq_toLp_eq_sum {d : ℕ} (V : Fin d → ℝ) :
-    ‖(WithLp.toLp 2 V : EuclideanSpace ℝ (Fin d))‖ ^ 2 = ∑ i, (V i) ^ 2 := by
-  rw [EuclideanSpace.norm_sq_eq]
-  refine Finset.sum_congr rfl ?_
-  intro i _
-  change ‖(WithLp.toLp 2 V : EuclideanSpace ℝ (Fin d)) i‖ ^ 2 = _
-  rw [show (WithLp.toLp 2 V : EuclideanSpace ℝ (Fin d)) i = V i from rfl,
-    Real.norm_eq_abs, sq_abs]
-
 private theorem inner_matMulE_toLp_eq_sum {d : ℕ}
     (M : Matrix (Fin d) (Fin d) ℝ) (V : Fin d → ℝ) :
     ⟪(WithLp.toLp 2 V : EuclideanSpace ℝ (Fin d)),
@@ -186,7 +177,11 @@ theorem integral_sq_mul_le_integral_matrix_quadratic_of_coercive
       · have hxΩ : x ∈ Ω := hη_supp (subset_tsupport η hx)
         let V : Fin d → ℝ := fun i => η x * g i x
         have hcoer := hA x hxΩ (WithLp.toLp 2 V)
-        rw [norm_sq_toLp_eq_sum V, inner_matMulE_toLp_eq_sum (A x) V] at hcoer
+        rw [show ‖(WithLp.toLp 2 V : EuclideanSpace ℝ (Fin d))‖ ^ 2 = ∑ i, (V i) ^ 2 from by
+          simpa only [Real.norm_eq_abs, sq_abs] using
+            (PiLp.norm_sq_eq_of_L2 (β := fun _ : Fin d => ℝ)
+              (WithLp.toLp 2 V : EuclideanSpace ℝ (Fin d))),
+          inner_matMulE_toLp_eq_sum (A x) V] at hcoer
         have hVlhs : (∑ i, (V i) ^ 2) = η x ^ 2 * ∑ i, (g i x) ^ 2 := by
           dsimp only [V]
           rw [Finset.mul_sum]
