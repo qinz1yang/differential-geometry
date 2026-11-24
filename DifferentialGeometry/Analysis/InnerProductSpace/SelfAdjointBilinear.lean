@@ -53,7 +53,7 @@ theorem exists_unique_isSelfAdjoint_of_symmetric_bilin_metricData
         ext w
         simp
       map_smul' := by
-        intro c u
+        intro _ u
         ext w
         simp }
   let Tlin : V →ₗ[ℝ] V := D.flat.symm.toLinearMap.comp Blin

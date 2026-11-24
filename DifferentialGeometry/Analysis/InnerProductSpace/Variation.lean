@@ -31,7 +31,7 @@ theorem inner_eq_zero_of_forall_norm_sq_le_norm_add_smul {H : Type*}
       (((hasDerivAt_id (0 : ℝ)).const_mul 2).mul_const (inner ℝ U V))).add
       (((hasDerivAt_id (0 : ℝ)).pow 2).mul_const (‖V‖ ^ 2)) using 1 <;> norm_num [q]
     rfl
-  have hz := hloc.hasDerivAt_eq_zero hderiv
+  have := hloc.hasDerivAt_eq_zero hderiv
   linarith
 
 end DifferentialGeometry.Analysis.InnerProductSpace

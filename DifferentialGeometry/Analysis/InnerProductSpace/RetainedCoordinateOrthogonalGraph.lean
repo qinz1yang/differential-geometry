@@ -97,7 +97,7 @@ theorem coframe_range_fderiv_orthogonalGraph (L : Submodule ℝ H) (π : H →L[
   set A : L →L[ℝ] H := Lᗮ.subtypeL.comp (fderiv ℝ g t) with hA
   have hAn : ‖A‖ ≤ a := (ContinuousLinearMap.opNorm_comp_le _ _).trans
     ((mul_le_of_le_one_left (norm_nonneg _) (Submodule.norm_subtypeL_le _)).trans hDg)
-  have ha0 : 0 ≤ a := (norm_nonneg _).trans hAn
+  have : 0 ≤ a := (norm_nonneg _).trans hAn
   have hw : ((L.subtypeL + A : L →L[ℝ] H) : L →ₗ[ℝ] H) v = (v : H) + A v := rfl
   rw [hw]
   have hlow := retained_coordinate_fderiv_lower_bound L π hπ hm A hAn v

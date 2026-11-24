@@ -89,7 +89,7 @@ theorem regularSimplex_angle_margin {m n : ℕ} (hm : 0 < m) (hmn : m ≤ n)
   have hnonneg : 0 ≤ (m : ℝ)⁻¹ := le_of_lt (inv_pos.mpr hm')
   have hsin := Real.sin_le (Real.arcsin_nonneg.mpr hnonneg)
   rw [Real.sin_arcsin (by linarith) hminv] at hsin
-  have hinv : (n : ℝ)⁻¹ ≤ (m : ℝ)⁻¹ := (inv_le_inv₀ hn' hm').mpr hmn'
+  have : (n : ℝ)⁻¹ ≤ (m : ℝ)⁻¹ := (inv_le_inv₀ hn' hm').mpr hmn'
   have hscale : 8 * (8 * (n : ℝ))⁻¹ = (n : ℝ)⁻¹ := by ring
   rw [hscale, angle_regularSimplexVector hm hij]
   linarith
@@ -127,7 +127,7 @@ theorem regularSimplex_perturbed_angle_margin {m n : ℕ} (hm : 0 < m) (hmn : m 
     (ha : InnerProductGeometry.angle (regularSimplexVector m i) a < (8 * (n : ℝ))⁻¹)
     (hb : InnerProductGeometry.angle (regularSimplexVector m j) b < (8 * (n : ℝ))⁻¹) :
     Real.pi / 2 + 6 * (8 * (n : ℝ))⁻¹ < InnerProductGeometry.angle a b := by
-  have hsep := regularSimplex_angle_margin hm hmn hij
+  have := regularSimplex_angle_margin hm hmn hij
   have h₁ := InnerProductGeometry.angle_le_angle_add_angle (regularSimplexVector m i) a
     (regularSimplexVector m j)
   have h₂ := InnerProductGeometry.angle_le_angle_add_angle a b (regularSimplexVector m j)

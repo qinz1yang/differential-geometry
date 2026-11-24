@@ -119,7 +119,7 @@ theorem integral_fderivWithin_normal_half_space_of_hasCompactSupport
       filter_upwards with x
       have hiso : Isometry (fun t : Real => (x, t)) := by
         apply Isometry.of_dist_eq
-        intro t r
+        intro t _
         simp
       have hslice := hcs.comp_isClosedEmbedding hiso.isClosedEmbedding
       rw [hasCompactSupport_iff_eventuallyEq, Filter.coclosedCompact_eq_cocompact] at hslice

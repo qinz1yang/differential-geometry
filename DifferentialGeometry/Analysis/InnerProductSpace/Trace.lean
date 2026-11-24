@@ -112,7 +112,7 @@ theorem abs_trace_le_of_sqrt_apply_le_mul_sqrt_apply
     intro v
     rw [norm_eq_sqrt_real_inner (A v), norm_eq_sqrt_real_inner v, hinner, hinner]
     exact hA v
-  have hc_nonneg : 0 ≤ c := hc
+  have : 0 ≤ c := hc
   exact abs_trace_le_of_norm_le_mul_norm A hA'
 
 end LinearMap
@@ -282,7 +282,7 @@ theorem sum_apply_self_eq_line_add_orthogonalBasis
   let u : OrthonormalBasis (Fin (Module.finrank ℝ W)) ℝ W := stdOrthonormalBasis ℝ W
   let e0 : V := (Real.sqrt (b z z))⁻¹ • z
   have hbzz_pos : 0 < b z z := hb_pos z hz
-  have hsqrt_pos : 0 < Real.sqrt (b z z) := Real.sqrt_pos.mpr hbzz_pos
+  have : 0 < Real.sqrt (b z z) := Real.sqrt_pos.mpr hbzz_pos
   have he0 : b e0 e0 = 1 := by
     have hc : ((Real.sqrt (b z z))⁻¹) ^ 2 * b z z = 1 := by
       rw [inv_pow, Real.sq_sqrt hbzz_pos.le]
@@ -326,7 +326,7 @@ theorem sum_apply_self_eq_line_add_orthogonalBasis
       (Submodule.span ℝ {z})
     rw [finrank_span_singleton hz] at hrank
     change Module.finrank ℝ W = Module.finrank ℝ V - 1 at hrank
-    have hVpos : 0 < Module.finrank ℝ V :=
+    have : 0 < Module.finrank ℝ V :=
       Module.finrank_pos_iff.mpr ⟨z, ⟨0, hz⟩⟩
     omega
   have hcard' : Fintype.card (Option (Fin (Module.finrank ℝ W))) = Module.finrank ℝ V := by

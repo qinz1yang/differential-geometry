@@ -24,7 +24,7 @@ theorem projected_rank_of_reference_graph (T : F →L[ℝ] H) (L : E →L[ℝ] F
     (b := C) (l := 2) (by norm_num) (by linarith) hl hTlower hT hL herror
   refine ⟨hs, hn, fun v hv => ?_⟩
   obtain ⟨h1, h2⟩ := hb v hv
-  have hv0 := norm_nonneg v
+  have := norm_nonneg v
   constructor
   · nlinarith
   · nlinarith

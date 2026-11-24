@@ -158,13 +158,13 @@ theorem integral_laplacian_nonneg_on_lt_sublevel_of_compact
         (tangentSectionAction (I := I) (gradG (I := I) g f) (chi n)) mu :=
       DifferentialGeometry.Integral.DivergenceTheorem.Continuous.integrable_of_hasCompactSupport_riemannianVolumeMeasure
         (I := I) g hact_cont hact_cs
-    have hsum :
+    have :
         (∫ x, chi n x * ΔG (I := I) g f x ∂mu) +
           ∫ x, tangentSectionAction (I := I) (gradG (I := I) g f) (chi n) x ∂mu = 0 := by
       rw [← integral_add hmul_int hact_int]
       rw [← integral_congr_ae (Filter.Eventually.of_forall hpoint)]
       exact hdiv
-    have hact_le :
+    have :
         ∫ x, tangentSectionAction (I := I) (gradG (I := I) g f) (chi n) x ∂mu ≤ 0 :=
       integral_nonpos (haction_nonpos n)
     linarith

@@ -41,7 +41,7 @@ theorem projected_rank_of_one_dimensional_reference (T : ℝ →L[ℝ] H)
     (by norm_num : (0 : ℝ) < 9 / 10) (by linarith) hadj hT hTC hup hD
   refine ⟨hsurj, hnormal, fun v hv => ?_⟩
   obtain ⟨h1, h2⟩ := hsv v hv
-  have hv0 := norm_nonneg v
+  have := norm_nonneg v
   constructor
   · nlinarith
   · nlinarith

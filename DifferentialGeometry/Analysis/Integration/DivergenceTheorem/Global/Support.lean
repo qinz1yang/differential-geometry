@@ -293,7 +293,7 @@ lemma riemannianVolumeMeasure_restrict_eq_finset_sum
     ?_ ?_ S
   · simp only [Finset.sum_empty, hf_def]
     exact (Measure.restrict_zero (s := K)).symm
-  · intro α t hα ih
+  · intro α _ hα ih
     simp only [Finset.sum_insert hα]
     rw [show f α = ((chartLocalMeasure (I := I) g α).withDensity
         (fun x : M => ENNReal.ofReal (ρ α x))).restrict K from rfl]

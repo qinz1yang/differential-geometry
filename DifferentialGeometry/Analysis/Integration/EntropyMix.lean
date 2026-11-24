@@ -18,9 +18,9 @@ theorem negMulLog_add_le {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     Real.log_le_log ha (le_add_of_nonneg_right hb.le)
   have hlb : Real.log b ≤ Real.log (a + b) :=
     Real.log_le_log hb (le_add_of_nonneg_left ha.le)
-  have hama : a * Real.log a ≤ a * Real.log (a + b) :=
+  have : a * Real.log a ≤ a * Real.log (a + b) :=
     mul_le_mul_of_nonneg_left hla ha.le
-  have hbmb : b * Real.log b ≤ b * Real.log (a + b) :=
+  have : b * Real.log b ≤ b * Real.log (a + b) :=
     mul_le_mul_of_nonneg_left hlb hb.le
   rw [Real.negMulLog, Real.negMulLog, Real.negMulLog]
   nlinarith

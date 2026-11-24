@@ -50,7 +50,7 @@ theorem exists_separated_grid (k : ℕ) {δ : ℝ} (hδ : 0 < δ) :
       change 0 ≤ δ * ((v i).val : ℝ) ∧ δ * ((v i).val : ℝ) ≤ 1
       refine ⟨by positivity, ?_⟩
       simpa only [mul_inv_cancel₀ hδ.ne'] using hm
-    have hsq : ‖g v‖ ^ 2 ≤ (k : ℝ) := by
+    have : ‖g v‖ ^ 2 ≤ (k : ℝ) := by
       rw [real_norm_sq_eq]
       calc
         ∑ i, (g v i) ^ 2 ≤ ∑ _i : Fin k, (1 : ℝ) := by
@@ -60,13 +60,13 @@ theorem exists_separated_grid (k : ℕ) {δ : ℝ} (hδ : 0 < δ) :
         _ = k := by simp
     nlinarith [Real.sq_sqrt (show 0 ≤ (k : ℝ) by positivity),
       Real.sqrt_nonneg (k : ℝ), norm_nonneg (g v)]
-  · intro x hx y hy hxy
+  · intro x hx _ hy hxy
     obtain ⟨v, _, rfl⟩ := Finset.mem_image.mp hx
     obtain ⟨w, _, rfl⟩ := Finset.mem_image.mp hy
     have hvw : v ≠ w := fun h => hxy (congrArg g h)
     obtain ⟨i, hi⟩ := Function.ne_iff.mp hvw
     have hval : (v i).val ≠ (w i).val := fun he => hi (Fin.ext he)
-    have hgap : 1 ≤ |((v i).val : ℝ) - (w i).val| := by
+    have : 1 ≤ |((v i).val : ℝ) - (w i).val| := by
       rcases lt_or_gt_of_ne hval with hlt | hgt
       · have hn : (v i).val + 1 ≤ (w i).val := hlt
         have hr : ((v i).val : ℝ) + 1 ≤ (w i).val := by exact_mod_cast hn

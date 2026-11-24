@@ -39,7 +39,7 @@ theorem eq_smul_of_transport_relation {E F : Type*} [NormedAddCommGroup E]
       rw [hβ, real_inner_smul_right]
       field_simp [hup.ne']
       nlinarith
-    have hsum : α + β = -κ := by
+    have : α + β = -κ := by
       have h := hprod (innerSL ℝ u) (innerSL ℝ v)
       simp only [innerSL_apply_apply] at h
       rw [hu', hv', real_inner_smul_right, real_inner_smul_right,
@@ -47,9 +47,9 @@ theorem eq_smul_of_transport_relation {E F : Type*} [NormedAddCommGroup E]
       have hfac : (α + β + κ) * (‖u‖ ^ 2 * ‖v‖ ^ 2) = 0 := by
         nlinarith
       have hne : ‖u‖ ^ 2 * ‖v‖ ^ 2 ≠ 0 := mul_ne_zero hup.ne' hvp.ne'
-      have hzero : α + β + κ = 0 := (mul_eq_zero.mp hfac).resolve_right hne
+      have : α + β + κ = 0 := (mul_eq_zero.mp hfac).resolve_right hne
       linarith
-    have hlev' : β * ‖v‖ ^ 2 = α * ‖u‖ ^ 2 := by
+    have : β * ‖v‖ ^ 2 = α * ‖u‖ ^ 2 := by
       rw [hu', hv'] at hlev
       rw [real_inner_smul_right, real_inner_smul_right, real_inner_self_eq_norm_sq,
         real_inner_self_eq_norm_sq] at hlev
