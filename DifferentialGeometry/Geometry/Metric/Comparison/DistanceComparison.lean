@@ -47,16 +47,6 @@ private theorem regularizedRadius_smooth {ε : ℝ} (hε : 0 < ε) :
   intro x
   exact ne_of_gt (by nlinarith [sq_nonneg ‖x‖])
 
-private theorem regularizedRadius_hasFDerivAt {ε : ℝ} (hε : 0 < ε) (x : E) :
-    HasFDerivAt (regularizedRadius ε)
-      ((regularizedRadius ε x)⁻¹ • innerSL ℝ x) x := by
-  have h := ((hasStrictFDerivAt_norm_sq x).hasFDerivAt.add_const (ε ^ 2)).sqrt
-    (ne_of_gt (show 0 < ‖x‖ ^ 2 + ε ^ 2 by nlinarith [sq_nonneg ‖x‖]))
-  convert h using 1 <;> try rfl
-  ext v
-  simp [regularizedRadius, smul_eq_mul]
-  ring
-
 private theorem radial_inner_sq_le
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) E)
     (hrad : ∀ x : E, g.inner x x x = ‖x‖ ^ 2)
@@ -74,7 +64,15 @@ private theorem regularizedRadius_deriv_le
     (hcs : ∀ (x v : E), g.inner x x v ^ 2 ≤ g.inner x x x * g.inner x v v)
     {ε : ℝ} (hε : 0 < ε) (x v : E) :
     ‖fderiv ℝ (regularizedRadius ε) x v‖ ≤ Real.sqrt (g.inner x v v) := by
-  rw [(regularizedRadius_hasFDerivAt hε x).fderiv]
+  have hderiv : HasFDerivAt (regularizedRadius ε)
+      ((regularizedRadius ε x)⁻¹ • innerSL ℝ x) x := by
+    have h := ((hasStrictFDerivAt_norm_sq x).hasFDerivAt.add_const (ε ^ 2)).sqrt
+      (ne_of_gt (show 0 < ‖x‖ ^ 2 + ε ^ 2 by nlinarith [sq_nonneg ‖x‖]))
+    convert h using 1 <;> try rfl
+    ext v
+    simp [regularizedRadius, smul_eq_mul]
+    ring
+  rw [hderiv.fderiv]
   simp only [smul_apply, innerSL_apply_apply, smul_eq_mul, Real.norm_eq_abs]
   have hden : 0 < regularizedRadius ε x := by
     apply Real.sqrt_pos.mpr
