@@ -6,8 +6,6 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
-public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldWithBoundary
-public import DifferentialGeometry.Topology.PiecewiseLinear.Polyhedron
 public import DifferentialGeometry.Topology.PiecewiseLinear.SolidTorus
 
 @[expose] public section
