@@ -568,7 +568,6 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.CompositionBounds
 public import DifferentialGeometry.Analysis.Calculus.Manifold.CurveGluing
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.AbsoluteBound
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.FirstDerivativeUniform
-public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.UniformFamily
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Derivative.Measurable
 public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DiffeomorphPullback

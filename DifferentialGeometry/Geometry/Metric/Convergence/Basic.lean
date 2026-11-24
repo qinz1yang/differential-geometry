@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.FirstDerivativeUniform
-public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.UniformFamily
+public import DifferentialGeometry.Analysis.Calculus.Manifold.DeTurckRHS.AbsoluteBound
 public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Precompactness
 
 @[expose] public section
