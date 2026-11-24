@@ -479,14 +479,6 @@ private def rhsHsContent (g : SmoothRiemannianMetric I M) (r s σ : ℕ)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-private lemma rhsHsContent_nonneg (g : SmoothRiemannianMetric I M) (r s σ : ℕ)
-    (T : SmoothCcTensor g r s) (α : M) (y : EuclN) :
-    0 ≤ rhsHsContent (I := I) (M := M) g r s σ T α y :=
-  Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
-    (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 private lemma rawPull_iteratedFDeriv_norm_sq_le_rhsHsContent
     (g : SmoothRiemannianMetric I M) (r s σ : ℕ) (T : SmoothCcTensor g r s)
     (α : M) (q : (Fin r → Fin (Module.finrank ℝ E)) ×
@@ -554,7 +546,8 @@ private lemma covGradComp_basisSum_le_rhsHsContent
   let n : ℕ := Module.finrank ℝ E
   let Np : ℕ := Fintype.card ((Fin r → Fin n) × (Fin s → Fin n))
   let R : ℝ := rhsHsContent (I := I) (M := M) g r s σ T α y
-  have hR_nn : 0 ≤ R := rhsHsContent_nonneg (I := I) (M := M) g r s σ T α y
+  have hR_nn : 0 ≤ R := Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
+    (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
   have hsqrtR_nn : 0 ≤ Real.sqrt R := Real.sqrt_nonneg _
   let F : EuclN → ℝ := rawPull (I := I) (M := M) g r (s + 1)
     (covGrad (I := I) (M := M) g r s T) α Idx Jdx
@@ -732,7 +725,8 @@ private lemma covGrad_pointwise_integrand_le
       ((extChartAt I α).symm ((toEuclidean (E := E)).symm y)) with hρ_def
   have hρ_nn : 0 ≤ ρ := (chartAtlasPOU I M).nonneg α _
   set R : ℝ := rhsHsContent (I := I) (M := M) g r s σ T α y with hR_def
-  have hR_nn : 0 ≤ R := rhsHsContent_nonneg (I := I) (M := M) g r s σ T α y
+  have hR_nn : 0 ≤ R := Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
+    (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _)))
   set LHSsum : ℝ := ∑ IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
         (Fin (s + 1) → Fin (Module.finrank ℝ E)),
       ∑ j ∈ Finset.range (2 * σ + 1),
@@ -1031,7 +1025,8 @@ private lemma covGrad_per_alpha_inner_bound
         ((extChartAt I α).symm ((toEuclidean (E := E)).symm y))) *
           rhsHsContent (I := I) (M := M) g r s σ T α y :=
       mul_nonneg ((chartAtlasPOU I M).nonneg α _)
-        (rhsHsContent_nonneg (I := I) (M := M) g r s σ T α y)
+        (Finset.sum_nonneg (fun _ _ => Finset.sum_nonneg
+          (fun _ _ => Finset.sum_nonneg (fun _ _ => sq_nonneg _))))
     rw [← ENNReal.ofReal_mul hCmax_nn_aux]
     exact ENNReal.ofReal_le_ofReal hpt
   · have hρ0 : ∀ x : M, ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0 :=
