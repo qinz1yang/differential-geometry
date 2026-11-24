@@ -60,14 +60,6 @@ variable {EB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ EB]
   {HB : Type*} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB}
   [ChartedSpace HB B]
 
-omit [FiniteDimensional ℝ F] in
-private theorem mdifferentiableAt_pi_coord (k : ℕ) (f : B → Fin k → F) {x : B}
-    (hf : ∀ i, MDifferentiableAt IB 𝓘(ℝ, F) (fun y => f y i) x) :
-    MDifferentiableAt IB 𝓘(ℝ, Fin k → F) f x := by
-  simpa only [← mdifferentiableWithinAt_univ, mdifferentiableWithinAt_iff,
-    continuousWithinAt_pi, differentiableWithinAt_pi, forall_and,
-    extChartAt_model_space_eq_id, Function.comp_def, PartialEquiv.refl_coe, id] using hf
-
 theorem mdifferentiableAt_ιMulti (k : ℕ) (Y : Fin k → ∀ x, V x) {x : B}
     (hY : ∀ i, MDifferentiableAt IB (IB.prod 𝓘(ℝ, F))
       (fun y => (⟨y, Y i y⟩ : TotalSpace F V)) x) :
@@ -87,8 +79,10 @@ theorem mdifferentiableAt_ιMulti (k : ℕ) (Y : Fin k → ∀ x, V x) {x : B}
       (fun y => (trivializationAt F V x ⟨y, Y i y⟩).2) x :=
     fun i => (mdifferentiableAt_section _ _).mp (hY i)
   have hpi : MDifferentiableAt IB 𝓘(ℝ, Fin k → F)
-      (fun y i => (trivializationAt F V x ⟨y, Y i y⟩).2) x :=
-    mdifferentiableAt_pi_coord (IB := IB) F k _ hYc
+      (fun y i => (trivializationAt F V x ⟨y, Y i y⟩).2) x := by
+    simpa only [← mdifferentiableWithinAt_univ, mdifferentiableWithinAt_iff,
+      continuousWithinAt_pi, differentiableWithinAt_pi, forall_and,
+      extChartAt_model_space_eq_id, Function.comp_def, PartialEquiv.refl_coe, id] using hYc
   have h := Differentiable.comp_mdifferentiableAt
     ((exteriorPower.contDiff_ιMulti (E := F) k 1).differentiable one_ne_zero) hpi
   apply h.congr_of_eventuallyEq
