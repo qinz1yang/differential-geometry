@@ -380,20 +380,11 @@ end Merge
 
 namespace Merge
 
-def twistCollar (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
-      (Torus × EuclideanHalfSpace 1) :=
-  σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞)
-
-def twistSigned (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
-    (Torus × ℝ) ≃ₘ⟮signedCollarModel, signedCollarModel⟯ (Torus × ℝ) :=
-  σ.prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞)
-
 def twistPD {C : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) :
     PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞ :=
-  (twistCollar σ).toPartialDiffeomorph.trans c
+  ((σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))).toPartialDiffeomorph.trans c
 
 theorem twistPD_apply {C : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
@@ -406,7 +397,7 @@ theorem twistPD_source {C : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel C.model (Torus × EuclideanHalfSpace 1) C.Carrier ∞)
     (σ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (hc : c.source = halfCollarSource) :
     (twistPD c σ).source = halfCollarSource := by
-  change Set.univ ∩ (twistCollar σ) ⁻¹' c.source = _
+  change Set.univ ∩ ((σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))) ⁻¹' c.source = _
   rw [hc, Set.univ_inter]
   rfl
 
@@ -418,14 +409,14 @@ theorem reverses_twist {C : CompactCarrier.{u}} {l r : Torus × EuclideanHalfSpa
     ReversesBoundaryOrientation C (fun p => l (σ p.1, p.2)) (fun p => r (σ p.1, p.2)) := by
   intro t
   obtain ⟨L, R, hL, hR, ho⟩ := h (σ t)
-  let D := ((twistCollar σ).mfderivToContinuousLinearEquiv (by simp) (t, halfZero)).toLinearEquiv
-  have hG : MDifferentiableAt halfCollarModel halfCollarModel (twistCollar σ) (t, halfZero) :=
-    (twistCollar σ).contMDiff.mdifferentiableAt (by simp)
+  let D := (((σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))).mfderivToContinuousLinearEquiv (by simp) (t, halfZero)).toLinearEquiv
+  have hG : MDifferentiableAt halfCollarModel halfCollarModel ((σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))) (t, halfZero) :=
+    ((σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))).contMDiff.mdifferentiableAt (by simp)
   refine ⟨D.trans L, D.trans R, fun v => ?_, fun v => ?_, ?_⟩
-  · change L (D v) = mfderiv halfCollarModel C.model (l ∘ twistCollar σ) (t, halfZero) v
+  · change L (D v) = mfderiv halfCollarModel C.model (l ∘ (σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))) (t, halfZero) v
     rw [mfderiv_comp (t, halfZero) (hl (σ t)) hG]
     exact hL (D v)
-  · change R (D v) = mfderiv halfCollarModel C.model (r ∘ twistCollar σ) (t, halfZero) v
+  · change R (D v) = mfderiv halfCollarModel C.model (r ∘ (σ.prodCongr (Diffeomorph.refl (𝓡∂ 1) (EuclideanHalfSpace 1) ∞))) (t, halfZero) v
     rw [mfderiv_comp (t, halfZero) (hr (σ t)) hG]
     exact hR (D v)
   · refine (DifferentialGeometry.Topology.Manifold.orientation_map_trans_symm D L _).trans ?_
@@ -511,10 +502,10 @@ def retwist : TorusPresentation W where
   interiorImage := T.interiorImage
   interiorDiffeomorph := T.interiorDiffeomorph
   interior_map := T.interior_map
-  seam k := (Merge.twistSigned (σL k)).toPartialDiffeomorph.trans (T.seam k)
+  seam k := (((σL k).prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞))).toPartialDiffeomorph.trans (T.seam k)
   seam_source k := by
     ext p
-    change p ∈ Set.univ ∩ (Merge.twistSigned (σL k)) ⁻¹' (T.seam k).source ↔
+    change p ∈ Set.univ ∩ (((σL k).prodCongr (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞))) ⁻¹' (T.seam k).source ↔
       p ∈ signedCollarSource
     rw [T.seam_source k]
     exact ⟨fun h => h.2, fun h => ⟨trivial, h⟩⟩
