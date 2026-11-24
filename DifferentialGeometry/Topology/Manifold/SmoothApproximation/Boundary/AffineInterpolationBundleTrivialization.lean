@@ -123,8 +123,14 @@ theorem affineInterp_source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeom
     norm_num at hX
   have hs := DifferentialGeometry.Geometry.Manifold.surjective_mfderiv_fst_of_apply
     hw.hasMFDerivAt X hX'
-  have h := surjective_mfderiv_of_surjective_mfderiv_comp hr j hx
-    (contDiff_fst.contMDiff.comp hu) hs
+  have h : Surjective (mfderiv I 𝓘(ℝ, ℝ) (fun y => (u y).1) (j x)) := by
+    have hgd : MDifferentiableAt I 𝓘(ℝ, ℝ) (fun y => (u y).1) (j x) :=
+      (contDiff_fst.contMDiff.comp hu).mdifferentiableAt (by simp)
+    have hc : mfderiv I 𝓘(ℝ, ℝ) (fun z => (fun y => (u y).1) (j z)) x =
+        (mfderiv I 𝓘(ℝ, ℝ) (fun y => (u y).1) (j x)).comp (mfderiv I I j x) :=
+      mfderiv_comp x hgd hjd
+    rw [hc, ContinuousLinearMap.coe_comp] at hs
+    exact hs.of_comp
   rwa [hjy] at h
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
@@ -165,7 +171,15 @@ theorem affineInterp_source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : Parti
   have hg : ContMDiff I 𝓘(ℝ, ℝ × ℝ) ∞ (fun y => ((u y).1, e - (u y).2)) :=
     (contDiff_fst.contMDiff.comp hu).prodMk_space
       ((contDiff_const.sub contDiff_snd).contMDiff.comp hu)
-  have h := surjective_mfderiv_of_surjective_mfderiv_comp hr j hx hg hs
+  have h : Surjective (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun y => ((u y).1, e - (u y).2)) (j x)) := by
+    have hgd : MDifferentiableAt I 𝓘(ℝ, ℝ × ℝ) (fun y => ((u y).1, e - (u y).2)) (j x) :=
+      hg.mdifferentiableAt (by simp)
+    have hc : mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun z => (fun y => ((u y).1, e - (u y).2)) (j z)) x =
+        (mfderiv I 𝓘(ℝ, ℝ × ℝ) (fun y => ((u y).1, e - (u y).2)) (j x)).comp
+          (mfderiv I I j x) :=
+      mfderiv_comp x hgd hjd
+    rw [hc, ContinuousLinearMap.coe_comp] at hs
+    exact hs.of_comp
   rwa [hjy] at h
 
 end Bundle

@@ -24,24 +24,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [FiniteDimensional ℝ G] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
-theorem surjective_mfderiv_of_surjective_mfderiv_comp {G₁ : Type*} [NormedAddCommGroup G₁]
-    [NormedSpace ℝ G₁] {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r) {x : M}
-    (hx : x ∈ j.source) {g : Y → G₁} (hg : ContMDiff I 𝓘(ℝ, G₁) ∞ g)
-    (hs : Surjective (mfderiv I 𝓘(ℝ, G₁) (fun y => g (j y)) x)) :
-    Surjective (mfderiv I 𝓘(ℝ, G₁) g (j x)) := by
-  have hr0 : (r : WithTop ℕ∞) ≠ 0 := by
-    have : r ≠ 0 := by omega
-    exact_mod_cast this
-  have hjd : MDifferentiableAt I I j x := j.mdifferentiableAt hr0 hx
-  have hgd : MDifferentiableAt I 𝓘(ℝ, G₁) g (j x) := hg.mdifferentiableAt (by simp)
-  have hc : mfderiv I 𝓘(ℝ, G₁) (fun y => g (j y)) x =
-      (mfderiv I 𝓘(ℝ, G₁) g (j x)).comp (mfderiv I I j x) :=
-    mfderiv_comp x hgd hjd
-  rw [hc, ContinuousLinearMap.coe_comp] at hs
-  exact hs.of_comp
-
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-  [FiniteDimensional ℝ G] [IsManifold I ∞ M] [IsManifold I ∞ Y] in
 theorem source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y r)
     (hj : j.source = univ) {f : Y → E'} (hf : ContMDiff I 𝓘(ℝ, E') ∞ f) {F : ℝ × M → E'}
     {φ : E' → G} (hφ : ContDiff ℝ ∞ φ) {β : E' → ℝ} (hF1 : ∀ x, F (1, x) = f (j x))
@@ -55,8 +37,20 @@ theorem source_regular {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph I I M Y 
   have hx : j.symm y ∈ j.source := by rw [hj]; exact mem_univ _
   have hfun : (fun z => φ (F (1, z))) = fun z => φ (f (j z)) := funext fun z => by rw [hF1]
   have hs := htrans1 (j.symm y) (by rw [hF1, hjy]; exact h0) (by rw [hF1, hjy]; exact h1)
-  rw [hfun] at hs
-  have h := surjective_mfderiv_of_surjective_mfderiv_comp hr j hx (hφ.contMDiff.comp hf) hs
+  rw [hfun, hF1] at hs
+  have h : Surjective (mfderiv I 𝓘(ℝ, G) (fun y => φ (f y)) (j (j.symm y))) := by
+    have hr0 : (r : WithTop ℕ∞) ≠ 0 := by
+      have : r ≠ 0 := by omega
+      exact_mod_cast this
+    have hjd : MDifferentiableAt I I j (j.symm y) := j.mdifferentiableAt hr0 hx
+    have hgd : MDifferentiableAt I 𝓘(ℝ, G) (fun y => φ (f y)) (j (j.symm y)) :=
+      (hφ.contMDiff.comp hf).mdifferentiableAt (by simp)
+    have hc : mfderiv I 𝓘(ℝ, G) (fun y => (fun z => φ (f z)) (j y)) (j.symm y) =
+        (mfderiv I 𝓘(ℝ, G) (fun y => φ (f y)) (j (j.symm y))).comp
+          (mfderiv I I j (j.symm y)) :=
+      mfderiv_comp (j.symm y) hgd hjd
+    rw [hc, ContinuousLinearMap.coe_comp] at hs
+    exact hs.of_comp
   rwa [hjy] at h
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
@@ -77,10 +71,22 @@ theorem source_regular_boundary {r : ℕ} (hr : 1 ≤ r) (j : PartialDiffeomorph
   have hfun : (fun z => (φ (F (1, z)), β (F (1, z)))) = fun z => (φ (f (j z)), β (f (j z))) :=
     funext fun z => by rw [hF1]
   have hs := htransb1 (j.symm y) (by rw [hF1, hjy]; exact h0) (by rw [hF1, hjy]; exact h1)
-  rw [hfun] at hs
+  rw [hfun, hF1] at hs
   have hg : ContMDiff I 𝓘(ℝ, G × ℝ) ∞ (fun y => (φ (f y), β (f y))) :=
     (hφ.contMDiff.comp hf).prodMk_space (hβ.contMDiff.comp hf)
-  have h := surjective_mfderiv_of_surjective_mfderiv_comp hr j hx hg hs
+  have h : Surjective (mfderiv I 𝓘(ℝ, G × ℝ) (fun y => (φ (f y), β (f y))) (j (j.symm y))) := by
+    have hr0 : (r : WithTop ℕ∞) ≠ 0 := by
+      have : r ≠ 0 := by omega
+      exact_mod_cast this
+    have hjd : MDifferentiableAt I I j (j.symm y) := j.mdifferentiableAt hr0 hx
+    have hgd : MDifferentiableAt I 𝓘(ℝ, G × ℝ) (fun y => (φ (f y), β (f y))) (j (j.symm y)) :=
+      hg.mdifferentiableAt (by simp)
+    have hc : mfderiv I 𝓘(ℝ, G × ℝ) (fun y => (fun z => (φ (f z), β (f z))) (j y)) (j.symm y) =
+        (mfderiv I 𝓘(ℝ, G × ℝ) (fun y => (φ (f y), β (f y))) (j (j.symm y))).comp
+          (mfderiv I I j (j.symm y)) :=
+      mfderiv_comp (j.symm y) hgd hjd
+    rw [hc, ContinuousLinearMap.coe_comp] at hs
+    exact hs.of_comp
   rwa [hjy] at h
 
 end DifferentialGeometry.Topology.Manifold.SmoothApproximation
