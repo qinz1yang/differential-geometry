@@ -21,12 +21,6 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem exists_eventSlab_pos_of_lt_last (K : RetainedCoreHistory.{u}) {σ : ℝ}
-    (h0 : 0 ≤ σ) (hσ : σ < K.time (Fin.last K.eventCount)) :
-    ∃ (j : Fin K.eventCount) (t : ℝ), K.time j.castSucc < t ∧ t < K.time j.succ ∧ σ ≤ t := by
-  exact DifferentialGeometry.Analysis.Calculus.exists_slab_between_of_strictMono
-    K.time_strictMono K.time_zero h0 hσ
-
 theorem hdistC_anyPos :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧
     ∀ (K : ℕ → RetainedCoreHistory.{u}),
