@@ -37,15 +37,13 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
-abbrev CompactDoubleCoreCharts.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CompactDoubleCoreCharts.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev CompactDoubleCoreCharts.S3 := Metric.sphere (0 : CompactDoubleCoreCharts.E4) 1
+abbrev CompactDoubleCoreCharts.S3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
 def compactDoubleCorePartialDiffeomorph (north : CompactDoubleCoreCharts.S3) (R : ℝ) :
-    PartialDiffeomorph (𝓡 3) (𝓡 3) CompactDoubleCoreCharts.E3 CompactDoubleCoreCharts.S3 ∞ := by
+    PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) CompactDoubleCoreCharts.S3 ∞ := by
   let Φ := compactDoubleCapPartialDiffeomorph north R
-  have hsrc : Metric.ball (0 : CompactDoubleCoreCharts.E3) (R - 2) ⊆ Φ.source := by
-    change Metric.ball (0 : CompactDoubleCoreCharts.E3) (R - 2) ⊆ Metric.ball 0 (R + 1)
+  have hsrc : Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (R - 2) ⊆ Φ.source := by
+    change Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (R - 2) ⊆ Metric.ball 0 (R + 1)
     exact _root_.Metric.ball_subset_ball (by linarith)
   exact PartialDiffeomorph.ofOpenPartialHomeomorphRestr
     Φ.toOpenPartialHomeomorph
@@ -56,7 +54,7 @@ def compactDoubleCorePartialDiffeomorph (north : CompactDoubleCoreCharts.S3) (R 
       exact Φ.map_source' (hsrc hx)))
 
 theorem compactDoubleCorePartialDiffeomorph_apply
-    (north : CompactDoubleCoreCharts.S3) (R : ℝ) (x : CompactDoubleCoreCharts.E3) :
+    (north : CompactDoubleCoreCharts.S3) (R : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     compactDoubleCorePartialDiffeomorph north R x =
       compactDoubleCapMap north R x := by
   rw [← PartialDiffeomorph.toFun'_toOpenPartialHomeomorph]
@@ -84,10 +82,10 @@ theorem compactDoubleCorePartialDiffeomorph_target
   exact compactDoubleCapPartialDiffeomorph_apply north R x
 
 theorem compactDoubleCorePartialDiffeomorph_mfderiv
-    (north : CompactDoubleCoreCharts.S3) (R : ℝ) (x : CompactDoubleCoreCharts.E3) :
+    (north : CompactDoubleCoreCharts.S3) (R : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     mfderiv (𝓡 3) (𝓡 3) (compactDoubleCorePartialDiffeomorph north R) x =
       mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapMap north R) x := by
-  have h : (compactDoubleCorePartialDiffeomorph north R : CompactDoubleCoreCharts.E3 →
+  have h : (compactDoubleCorePartialDiffeomorph north R : EuclideanSpace ℝ (Fin 3) →
       CompactDoubleCoreCharts.S3) = compactDoubleCapMap north R := by
     funext y
     exact compactDoubleCorePartialDiffeomorph_apply north R y
@@ -96,10 +94,10 @@ theorem compactDoubleCorePartialDiffeomorph_mfderiv
 theorem compactDoubleCorePartialDiffeomorph_truncation_pullback
     (north : CompactDoubleCoreCharts.S3) (R : ℝ)
     (hR : max transitionEnd 2 + 2 ≤ R)
-    (g : SmoothRiemannianMetric (𝓡 3) CompactDoubleCoreCharts.E3)
-    (x : CompactDoubleCoreCharts.E3)
+    (g : SmoothRiemannianMetric (𝓡 3) (EuclideanSpace ℝ (Fin 3)))
+    (x : EuclideanSpace ℝ (Fin 3))
     (hx : x ∈ (compactDoubleCorePartialDiffeomorph north R).source)
-    (v w : CompactDoubleCoreCharts.E3) :
+    (v w : EuclideanSpace ℝ (Fin 3)) :
     (compactDoubleTruncationMetric north R hR g).inner
       (compactDoubleCorePartialDiffeomorph north R x)
       (mfderiv (𝓡 3) (𝓡 3)

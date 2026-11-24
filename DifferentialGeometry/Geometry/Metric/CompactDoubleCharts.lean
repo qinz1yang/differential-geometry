@@ -44,20 +44,18 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 open DifferentialGeometry.RicciFlow.StandardCap
-abbrev CompactDoubleCharts.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CompactDoubleCharts.E4 := EuclideanSpace ℝ (Fin 4)
-abbrev CompactDoubleCharts.S3 := Metric.sphere (0 : CompactDoubleCharts.E4) 1
+abbrev CompactDoubleCharts.S3 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1
 
-def capCoordinateDiffeomorph (R : ℝ) : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3 ≃ₘ[ℝ] DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3 :=
+def capCoordinateDiffeomorph (R : ℝ) : EuclideanSpace ℝ (Fin 3) ≃ₘ[ℝ] EuclideanSpace ℝ (Fin 3) :=
   radialExponentialDiffeomorph.trans
-    (LinearEquiv.smulOfNeZero ℝ DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3 (2 * Real.exp (-R))
+    (LinearEquiv.smulOfNeZero ℝ (EuclideanSpace ℝ (Fin 3)) (2 * Real.exp (-R))
       (mul_ne_zero (by norm_num) (Real.exp_ne_zero _))).toContinuousLinearEquiv.toDiffeomorph
 
-private theorem native_chart_eq (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) : chartAt DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3 (-north) = stereographic' 3 north := by
+private theorem native_chart_eq (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) : chartAt (EuclideanSpace ℝ (Fin 3)) (-north) = stereographic' 3 north := by
   change stereographic' 3 (-(-north)) = stereographic' 3 north
   rw [neg_neg]
 
-def nativeStereoPartial (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) : PartialDiffeomorph (𝓡 3) (𝓡 3) DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3 DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3 ∞ where
+def nativeStereoPartial (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) : PartialDiffeomorph (𝓡 3) (𝓡 3) DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3 (EuclideanSpace ℝ (Fin 3)) ∞ where
   toPartialEquiv := (stereographic' 3 north).toPartialEquiv
   open_source := (stereographic' 3 north).open_source
   open_target := (stereographic' 3 north).open_target
@@ -70,7 +68,7 @@ def nativeStereoPartial (north : DifferentialGeometry.Geometry.Neck.StandardCap.
     rw [← native_chart_eq]
     exact contMDiffOn_chart_symm
 
-def fullCapPartial (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) (R : ℝ) : PartialDiffeomorph (𝓡 3) (𝓡 3) DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3 DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3 ∞ :=
+def fullCapPartial (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) (R : ℝ) : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3 ∞ :=
   (capCoordinateDiffeomorph R).toPartialDiffeomorph.trans (nativeStereoPartial north).symm
 
 theorem fullCapPartial_source (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) (R : ℝ) :
@@ -79,9 +77,9 @@ theorem fullCapPartial_source (north : DifferentialGeometry.Geometry.Neck.Standa
   simp only [stereographic'_target, preimage_univ, inter_self]
 
 def compactDoubleCapPartialDiffeomorph (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) (R : ℝ) :
-    PartialDiffeomorph (𝓡 3) (𝓡 3) DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3 DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3 ∞ := by
+    PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3 ∞ := by
   let Φ := fullCapPartial north R
-  have hsrc : Metric.ball (0 : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3) (R + 1) ⊆ Φ.source := by
+  have hsrc : Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) (R + 1) ⊆ Φ.source := by
     rw [fullCapPartial_source]
     exact subset_univ _
   exact PartialDiffeomorph.ofOpenPartialHomeomorphRestr Φ.toOpenPartialHomeomorph
@@ -89,7 +87,7 @@ def compactDoubleCapPartialDiffeomorph (north : DifferentialGeometry.Geometry.Ne
     (Φ.contMDiffOn_toFun.mono hsrc)
     (Φ.contMDiffOn_invFun.mono (by rintro _ ⟨x, hx, rfl⟩; exact Φ.map_source' (hsrc hx)))
 
-theorem compactDoubleCapPartialDiffeomorph_apply (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) (R : ℝ) (x : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3) :
+theorem compactDoubleCapPartialDiffeomorph_apply (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) (R : ℝ) (x : EuclideanSpace ℝ (Fin 3)) :
     compactDoubleCapPartialDiffeomorph north R x = compactDoubleCapMap north R x := by
   rw [← PartialDiffeomorph.toFun'_toOpenPartialHomeomorph]
   change (fullCapPartial north R).toOpenPartialHomeomorph x = compactDoubleCapMap north R x
@@ -119,12 +117,12 @@ theorem compactDoubleCapMap_zero (north : DifferentialGeometry.Geometry.Neck.Sta
   unfold compactDoubleCapMap
   rw [radialExponentialDiffeomorph_of_norm_le_one 0 (by simp), smul_zero]
   apply Subtype.ext
-  change ((stereographic' 3 north).symm 0 : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E4) = -(north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E4)
+  change ((stereographic' 3 north).symm 0 : EuclideanSpace ℝ (Fin 4)) = -(north : EuclideanSpace ℝ (Fin 4))
   norm_num [stereographic'_symm_apply, smul_smul]
 
 theorem compactDoubleCapPartialDiffeomorph_pullback (north : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.S3) (R : ℝ)
-    (hR : max transitionEnd 2 + 2 ≤ R) (x : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3)
-    (hx : x ∈ (compactDoubleCapPartialDiffeomorph north R).source) (v w : DifferentialGeometry.Geometry.Neck.StandardCap.CompactDoubleCharts.E3) :
+    (hR : max transitionEnd 2 + 2 ≤ R) (x : EuclideanSpace ℝ (Fin 3))
+    (hx : x ∈ (compactDoubleCapPartialDiffeomorph north R).source) (v w : EuclideanSpace ℝ (Fin 3)) :
     (compactDoubleMetric north R hR).inner (compactDoubleCapPartialDiffeomorph north R x)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapPartialDiffeomorph north R) x v)
       (mfderiv (𝓡 3) (𝓡 3) (compactDoubleCapPartialDiffeomorph north R) x w) = metric.inner x v w :=
