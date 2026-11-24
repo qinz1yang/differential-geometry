@@ -831,7 +831,6 @@ public import DifferentialGeometry.Analysis.Calculus.Smoothness.Tsum
 public import DifferentialGeometry.Analysis.Calculus.SparseGraphModulusRow
 public import DifferentialGeometry.Analysis.Calculus.SparseOrthogonalBlockApplicationsSol
 public import DifferentialGeometry.Analysis.Calculus.Sqrt
-public import DifferentialGeometry.Analysis.Calculus.SqrtApproximation
 public import DifferentialGeometry.Analysis.Calculus.SqrtBounds
 public import DifferentialGeometry.Analysis.Calculus.SqrtComparison
 public import DifferentialGeometry.Analysis.Calculus.SqrtGramDerivative
