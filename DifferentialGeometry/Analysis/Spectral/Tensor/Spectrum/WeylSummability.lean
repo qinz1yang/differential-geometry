@@ -85,17 +85,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private lemma summable_nat_add_one_rpow_neg (p : ℝ) (hp : 1 < p) :
-    Summable (fun k : ℕ => ((k : ℝ) + 1) ^ (-p)) := by
-  have hbase : Summable (fun n : ℕ => ((n : ℝ) ^ p)⁻¹) :=
-    Real.summable_nat_rpow_inv.mpr hp
-  have hshift : Summable (fun k : ℕ => (((k + 1 : ℕ) : ℝ) ^ p)⁻¹) :=
-    hbase.comp_injective (add_left_injective 1)
-  refine hshift.congr (fun k => ?_)
-  rw [Real.rpow_neg (by positivity : (0 : ℝ) ≤ (k : ℝ) + 1)]
-  push_cast
-  ring_nf
-
 private theorem exists_growth_of_counting_bound
     {ι : Type*} (w : ι → ℝ) (hw1 : ∀ i, 1 ≤ w i)
     (hfin : ∀ Λ : ℝ, {i | w i < Λ}.Finite)
@@ -317,7 +306,11 @@ theorem tensorEigen_summable_negpow (g : SmoothRiemannianMetric I M) (s : ℝ)
     rw [hrw]
     apply Summable.mul_left
     have hexp : 1 < s / p := by rw [lt_div_iff₀ hp]; linarith
-    exact summable_nat_add_one_rpow_neg (s / p) hexp
+    refine ((summable_nat_add_iff (f := fun n : ℕ => ((n : ℝ) ^ (s / p))⁻¹) 1).mpr
+      (Real.summable_nat_rpow_inv.mpr hexp)).congr (fun k => ?_)
+    rw [Real.rpow_neg (by positivity : (0 : ℝ) ≤ (k : ℝ) + 1)]
+    push_cast
+    ring_nf
   have hfsummable : Summable f := by
     rw [hfcomp]; exact hgnat_summable.comp_injective hφ
   refine Summable.of_nonneg_of_le ?_ ?_ hfsummable
