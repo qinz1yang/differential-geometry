@@ -286,30 +286,19 @@ lemma tensorChartComponentRaw_sq_le_const_mul_tensorInner
             (S.toFun b) (S.toFun b) := by ring
   linarith [h_chain_sq, h_rhs_rearr.le, h_rhs_rearr.symm.le]
 
-private lemma le_sqrt_of_sq_le {x y : ℝ≥0∞} (h : x ^ 2 ≤ y) :
-    x ≤ y ^ ((1 : ℝ) / 2) := by
-  have h_xpow : x = (x ^ 2) ^ ((1 : ℝ) / 2) := by
-    rw [← ENNReal.rpow_natCast x 2, ← ENNReal.rpow_mul]
-    norm_num
-  conv_lhs => rw [h_xpow]
-  exact ENNReal.rpow_le_rpow h (by norm_num)
-
-private lemma sqrt_ofReal_eq_ofReal_sqrt {S : ℝ} (hS : 0 ≤ S) :
-    (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) = ENNReal.ofReal (Real.sqrt S) := by
-  rw [show S = Real.sqrt S * Real.sqrt S from (Real.mul_self_sqrt hS).symm,
-    ENNReal.ofReal_mul (Real.sqrt_nonneg _),
-    show (ENNReal.ofReal (Real.sqrt S)) * (ENNReal.ofReal (Real.sqrt S)) =
-      (ENNReal.ofReal (Real.sqrt S)) ^ 2 from by ring,
-    ← ENNReal.rpow_natCast _ 2, ← ENNReal.rpow_mul]
-  norm_num
-
 private lemma eLpNorm_two_le_ofReal_sqrt
     {α : Type*} [MeasurableSpace α] {μ : Measure α} {f : α → ℝ}
     {S : ℝ} (hS : 0 ≤ S)
     (h_sq : (eLpNorm f 2 μ) ^ 2 ≤ ENNReal.ofReal S) :
     eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt S) := by
-  have h_pow := le_sqrt_of_sq_le h_sq
-  rw [sqrt_ofReal_eq_ofReal_sqrt hS] at h_pow
+  have h_pow : eLpNorm f 2 μ ≤ (ENNReal.ofReal S) ^ ((1 : ℝ) / 2) := by
+    have h_xpow : eLpNorm f 2 μ = (eLpNorm f 2 μ ^ 2) ^ ((1 : ℝ) / 2) := by
+      rw [← ENNReal.rpow_natCast (eLpNorm f 2 μ) 2, ← ENNReal.rpow_mul]
+      norm_num
+    conv_lhs => rw [h_xpow]
+    exact ENNReal.rpow_le_rpow h_sq (by norm_num)
+  rw [Real.sqrt_eq_rpow]
+  rw [ENNReal.ofReal_rpow_of_nonneg hS (by norm_num)] at h_pow
   exact h_pow
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
