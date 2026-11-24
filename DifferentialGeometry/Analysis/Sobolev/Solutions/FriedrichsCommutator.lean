@@ -315,12 +315,6 @@ private lemma lintegral_ofReal_phi_lt_top
   exact ENNReal.ofReal_le_ofReal (le_abs_self _)
 
 omit [NeZero d] in
-private lemma aemeasurable_enorm_sq
-    {u : E → ℝ} (hu : MemLp u 2 (volume : Measure E)) :
-    AEMeasurable (fun t : E => ‖u t‖ₑ ^ (2 : ℝ)) (volume : Measure E) :=
-  ((hu.aestronglyMeasurable.aemeasurable.enorm).pow_const _)
-
-omit [NeZero d] in
 private lemma eLpNorm_commutatorPointwise_sq_le
     {a u φ : E → ℝ} {Λ ε : ℝ}
     (hΛ_nn : 0 ≤ Λ) (hε_nn : 0 ≤ ε)
