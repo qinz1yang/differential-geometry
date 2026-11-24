@@ -245,23 +245,6 @@ theorem false_of_selection_eventSlab_late_closed_residual_cond_ev :
         hDd))
     (fun m => hsel (m + N))
 
-theorem hsepK_forall_of_eventually {K : ℕ → RetainedCoreHistory.{u}}
-    {j : ∀ n, Fin (K n).eventCount} {t R T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters}
-    {recordsK : ∀ n (i : Fin (K n).eventCount), T₀ n ≤ (K n).time i.succ →
-      GeometricCutoffRecord (K n).toHistory i (p n)} {η : ℝ}
-    (hev : ∀ᶠ n in atTop, ∀ (i : Fin (K n).eventCount) (hi : T₀ n ≤ (K n).time i.succ)
-      (b : ((K n).toHistory.event i).RetainedBoundaryIndex),
-      i.succ ≤ (j n).castSucc →
-      t n - (K n).time i.succ ≤ (((recordsK n i hi).static b).neck.scale)⁻¹ →
-      R n < η * ((recordsK n i hi).static b).neck.scale) :
-    ∃ N : ℕ, ∀ (m : ℕ) (i : Fin (K (m + N)).eventCount) (hi : T₀ (m + N) ≤ (K (m + N)).time i.succ)
-      (b : ((K (m + N)).toHistory.event i).RetainedBoundaryIndex),
-      i.succ ≤ (j (m + N)).castSucc →
-      t (m + N) - (K (m + N)).time i.succ ≤ (((recordsK (m + N) i hi).static b).neck.scale)⁻¹ →
-      R (m + N) < η * ((recordsK (m + N) i hi).static b).neck.scale := by
-  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 hev
-  exact ⟨N, fun m => hN (m + N) (Nat.le_add_left N m)⟩
-
 theorem false_of_selection_eventSlab_late_closed_residual_cond_native :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
