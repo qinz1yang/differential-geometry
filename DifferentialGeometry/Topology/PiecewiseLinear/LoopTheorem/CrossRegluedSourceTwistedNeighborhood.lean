@@ -11,7 +11,8 @@ public import Mathlib.RingTheory.Finiteness.Prod
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSimplicialApproximationTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.LocallyPolyhedral
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.CrossRegluedSourceTwistedCell
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import Mathlib.Algebra.Category.ModuleCat.Products

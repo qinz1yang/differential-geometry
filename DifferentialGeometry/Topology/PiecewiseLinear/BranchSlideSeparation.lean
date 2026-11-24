@@ -6,7 +6,9 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrossingChartTopology
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlideLong
 
 @[expose] public section

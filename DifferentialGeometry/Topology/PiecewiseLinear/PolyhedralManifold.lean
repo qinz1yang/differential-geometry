@@ -6,7 +6,8 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInvariance
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
 
 @[expose] public section
 

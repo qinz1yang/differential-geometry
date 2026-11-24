@@ -17,7 +17,8 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Combinatorics.Enumerative.DoubleCounting
 public import Mathlib.Geometry.Manifold.LocalInvariantProperties
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitPrismChart
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskBoundaryCollar
 public import DifferentialGeometry.Topology.Compactness.UniformTube

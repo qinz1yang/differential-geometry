@@ -9,7 +9,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOnClosure
 public import DifferentialGeometry.Topology.PiecewiseLinear.ControlledInwardPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellTopology

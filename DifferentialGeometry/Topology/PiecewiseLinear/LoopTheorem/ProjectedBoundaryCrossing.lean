@@ -7,7 +7,9 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryMonotonicity
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.HalfSpaceGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularPasting

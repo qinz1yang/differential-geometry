@@ -9,7 +9,9 @@ public import Mathlib.Data.Set.Card
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import DifferentialGeometry.Topology.PiecewiseLinear.BigonDrag
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.ModelSlide
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLModelCharts
 public import DifferentialGeometry.Topology.Homology.HurewiczOne

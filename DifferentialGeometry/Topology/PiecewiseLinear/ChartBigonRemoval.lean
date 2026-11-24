@@ -52,7 +52,9 @@ public import Mathlib.Topology.UnitInterval
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingDoubleCrossing
 public import DifferentialGeometry.Topology.Homeomorph.ConjugateFamily
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import Mathlib.Topology.Homeomorph.Defs
 public import Mathlib.Data.Set.Card
 

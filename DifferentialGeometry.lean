@@ -23262,7 +23262,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ChartBallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartBallGeneralPosition
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartBigonRemoval
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartCellConjugation
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartCrossingConjugation
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartGlue
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartGluing
@@ -24357,8 +24356,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHe
 public import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightSides
 public import DifferentialGeometry.Topology.PiecewiseLinear.Pasting
 public import DifferentialGeometry.Topology.PiecewiseLinear.PatchEnumeration
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffine
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiecewiseAffineSimplicial
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercedBallFrontiers

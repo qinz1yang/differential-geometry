@@ -6,7 +6,8 @@ Authors: Bennett Chow
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartRelativeGeneralPosition
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingIntersectionConfinement
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingSurfacePatches
 

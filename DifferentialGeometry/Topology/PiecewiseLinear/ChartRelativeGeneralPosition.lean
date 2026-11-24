@@ -5,7 +5,9 @@ Authors: Bennett Chow
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartConjugate
+public import DifferentialGeometry.Topology.Homeomorph.Conjugate
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLHomeomorphOpen
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
 

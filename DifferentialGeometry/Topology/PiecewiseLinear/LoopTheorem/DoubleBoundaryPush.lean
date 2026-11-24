@@ -9,7 +9,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryDiskPush
 public import DifferentialGeometry.Topology.PiecewiseLinear.CombinatorialPiece
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceMap
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PLPiece
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Analysis.Convex.Join
 public import Mathlib.Analysis.Convex.Visible

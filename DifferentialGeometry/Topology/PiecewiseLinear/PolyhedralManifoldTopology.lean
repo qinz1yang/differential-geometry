@@ -22,7 +22,8 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallInterior
 public import DifferentialGeometry.Topology.PiecewiseLinear.LabelledCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellOn
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
-public import DifferentialGeometry.Topology.PiecewiseLinear.PieceTransition
+public import DifferentialGeometry.Topology.PiecewiseLinear.Manifold
+public import DifferentialGeometry.Topology.PiecewiseLinear.PolyhedronIn
 public import DifferentialGeometry.Topology.PiecewiseLinear.Subcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLPieceInTopology
 public import Mathlib.Algebra.Category.ModuleCat.Products
