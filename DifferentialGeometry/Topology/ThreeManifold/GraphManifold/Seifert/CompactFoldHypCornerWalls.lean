@@ -20,13 +20,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
-theorem im_twoCircle_nonneg {a b A B w P : ℝ} (hw : 0 ≤ w) :
-    0 ≤ (DifferentialGeometry.Geometry.Euclidean.twoCircle a b A B w P).im := by
-  rw [DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
-  have := Real.sqrt_nonneg P
-  have := abs_nonneg (b - a)
-  positivity
-
 variable {σ : CompactShape}
 
 section Hyp
@@ -290,8 +283,8 @@ theorem angleOneAtOne_le_angleTwoAtOne {z : ℂ} (hz1 : z ∈ domOneThree σ)
   have hr1 := three_halves_lt_re_bridgeOne h hz
   have hr2 := abs_lt.1 (abs_re_bridgeTwo_lt h hz2)
   exact Geometry.Euclidean.halfArg_le_negHalfArg (by linarith [(modOne_mem h hz).1]) hpos1 hpos2
-    (Complex.sq_of_norm_sub hn1) (Complex.sq_of_norm_sub hn2) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw1)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw2) (by linarith)
+    (Complex.sq_of_norm_sub hn1) (Complex.sq_of_norm_sub hn2) (by rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity)
+    (by rw [bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity) (by linarith)
 
 theorem angleTwoAtTwo_le_angleZeroAtTwo {z : ℂ} (hz2 : z ∈ domOneTwo σ)
     (hz0 : z ∈ domZeroThree σ) (hpos2 : 0 < modTwo σ z + ((bridgeTwo σ z).re + 3 / 2))
@@ -309,8 +302,8 @@ theorem angleTwoAtTwo_le_angleZeroAtTwo {z : ℂ} (hz2 : z ∈ domOneTwo σ)
   have hr2 := abs_lt.1 (abs_re_bridgeTwo_lt h hz2)
   have := Geometry.Euclidean.halfArg_le_negHalfArg (by linarith [(modTwo_mem h hz).1])
     (by rw [sub_neg_eq_add]; exact hpos2) (by rw [sub_neg_eq_add]; exact hpos0)
-    (Complex.sq_of_norm_sub hn2) (Complex.sq_of_norm_sub hn0) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw2)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw0) (by linarith)
+    (Complex.sq_of_norm_sub hn2) (Complex.sq_of_norm_sub hn0) (by rw [bridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity)
+    (by rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity) (by linarith)
   rw [sub_neg_eq_add, sub_neg_eq_add] at this
   exact this
 
@@ -328,8 +321,8 @@ theorem angleOneAtThree_le_angleZeroAtThree {z : ℂ} (hz1 : z ∈ domOneThree �
   have hr0 := re_bridgeZero_neg h hz
   have := Geometry.Euclidean.halfArg_le_negHalfArg (by linarith [(modThree_mem h hz).1])
     (by rw [sub_zero]; exact hpos1) (by rw [sub_zero]; exact hpos0)
-    (Complex.sq_of_norm_sub hn1) (Complex.sq_of_norm_sub hn0) (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw1)
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw0) (by linarith)
+    (Complex.sq_of_norm_sub hn1) (Complex.sq_of_norm_sub hn0) (by rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity)
+    (by rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity) (by linarith)
   rw [sub_zero, sub_zero] at this
   exact this
 

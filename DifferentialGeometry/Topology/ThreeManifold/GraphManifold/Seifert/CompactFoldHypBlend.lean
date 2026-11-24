@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypValid
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
@@ -96,7 +97,7 @@ theorem canon_two_vertexTwo : canon σ 2 σ.vertexTwo = tauTwo σ := by
 omit h in
 theorem canon_one_vertexTwo : canon σ 1 σ.vertexTwo = -tauTwo σ := by
   change Geometry.Hyperbolic.canonForm (tauTwo σ) ‖Complex.diskMoebius σ.vertexTwo σ.vertexTwo‖ = _
-  rw [mob_self, norm_zero, Geometry.Hyperbolic.canonForm]
+  rw [Complex.diskMoebius_self, norm_zero, Geometry.Hyperbolic.canonForm]
   simp
 
 theorem canon_two_vertexOne : canon σ 2 σ.vertexOne = tauOne σ := by
@@ -108,7 +109,7 @@ theorem canon_two_vertexOne : canon σ 2 σ.vertexOne = tauOne σ := by
 omit h in
 theorem canon_zero_vertexOne : canon σ 0 σ.vertexOne = -tauOne σ := by
   change Geometry.Hyperbolic.canonForm (tauOne σ) ‖Complex.diskMoebius σ.vertexOne σ.vertexOne‖ = _
-  rw [mob_self, norm_zero, Geometry.Hyperbolic.canonForm]
+  rw [Complex.diskMoebius_self, norm_zero, Geometry.Hyperbolic.canonForm]
   simp
 
 theorem canon_one_vertexOne : canon σ 1 σ.vertexOne = tauOne σ := by

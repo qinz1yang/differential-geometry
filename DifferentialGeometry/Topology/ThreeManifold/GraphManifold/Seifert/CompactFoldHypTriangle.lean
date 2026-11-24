@@ -210,7 +210,7 @@ theorem wallSide_two_vertexOne : σ.wallSide 2 σ.vertexOne = 0 := by
   rw [wallSide_two_eq_rotTwo h, rotTwo_vertexOne h, ofReal_im, zero_mul]
 
 theorem wallSide_two_vertexTwo : σ.wallSide 2 σ.vertexTwo = 0 := by
-  rw [wallSide_two_eq_rotTwo h, rotTwo_eq_mul_mob h, mob_self, mul_zero, zero_im, zero_mul]
+  rw [wallSide_two_eq_rotTwo h, rotTwo_eq_mul_mob h, Complex.diskMoebius_self, mul_zero, zero_im, zero_mul]
 
 theorem wallSide_two_zero : σ.wallSide 2 0 = CompactShape.sideTanTwo σ * Real.sin σ.θ₂ := by
   rw [wallSide_two_apply h]

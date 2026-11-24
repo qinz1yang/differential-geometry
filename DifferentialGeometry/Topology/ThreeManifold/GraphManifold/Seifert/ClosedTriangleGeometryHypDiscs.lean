@@ -120,6 +120,7 @@ public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Estimates
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 
 @[expose] public section
 
@@ -319,7 +320,7 @@ theorem continuousOn_rotOne : ContinuousOn σ.rotOne (Metric.ball 0 1) := by
   intro z hz
   rw [mem_ball_zero_iff] at hz
   have hm :=
-    (HypFold.contDiffAt_mob (HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz)).continuousAt
+    (Complex.contDiffAt_diskMoebius (HypFold.one_sub_conj_vertexOne_mul_ne_zero hσ hz)).continuousAt
   have e : σ.rotOne = fun z => -exp (-((σ.θ₃ : ℂ) * I)) * Complex.diskMoebius σ.vertexOne z :=
     funext (HypFold.rotOne_eq_mul_mob hσ)
   rw [e]
@@ -330,7 +331,7 @@ theorem continuousOn_rotTwo : ContinuousOn σ.rotTwo (Metric.ball 0 1) := by
   rw [mem_ball_zero_iff] at hz
   have hne : 1 - conj σ.vertexTwo * z ≠ 0 := by
     rw [(show conj σ.vertexTwo = σ.vertexTwo from Complex.conj_ofReal _)]; exact HypFold.one_sub_vertexTwo_mul_ne_zero hσ hz
-  have hm := (HypFold.contDiffAt_mob hne).continuousAt
+  have hm := (Complex.contDiffAt_diskMoebius hne).continuousAt
   have e : σ.rotTwo = fun z => -exp ((σ.θ₂ : ℂ) * I) * Complex.diskMoebius σ.vertexTwo z :=
     funext (HypFold.rotTwo_eq_mul_mob hσ)
   rw [e]

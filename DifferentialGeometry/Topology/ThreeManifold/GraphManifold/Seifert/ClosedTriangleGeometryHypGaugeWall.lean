@@ -6,6 +6,8 @@ public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Analysis.Complex.UnitDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometryHypGaugeArg
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 
 @[expose] public section
 
@@ -183,7 +185,7 @@ theorem continuousAt_refl_two {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (σ.re
     rw [HypFold.refl_two_eq h, HypFold.mobInv_eq_mob_neg]
   rw [e]
   have h1 : ContinuousAt (Complex.diskMoebius σ.vertexTwo) z :=
-    (HypFold.contDiffAt_mob (HypFold.one_sub_conj_mul_ne_zero hξ hz)).continuousAt
+    (Complex.contDiffAt_diskMoebius (HypFold.one_sub_conj_mul_ne_zero hξ hz)).continuousAt
   have h2 : ContinuousAt (fun w => exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo w))
       z := continuousAt_const.mul (Complex.continuous_conj.continuousAt.comp h1)
   have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)‖ < 1 := by
@@ -192,7 +194,7 @@ theorem continuousAt_refl_two {z : ℂ} (hz : ‖z‖ < 1) : ContinuousAt (σ.re
     exact Complex.norm_diskMoebius_lt_one hξ hz
   have h3 : ContinuousAt (Complex.diskMoebius (-σ.vertexTwo))
       (exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)) :=
-    (HypFold.contDiffAt_mob (HypFold.one_sub_conj_mul_ne_zero (by rwa [norm_neg]) hw)).continuousAt
+    (Complex.contDiffAt_diskMoebius (HypFold.one_sub_conj_mul_ne_zero (by rwa [norm_neg]) hw)).continuousAt
   exact ContinuousAt.comp (f := fun w => exp (-(2 * (σ.θ₂ : ℂ) * I)) *
     conj (Complex.diskMoebius σ.vertexTwo w)) h3 h2
 
@@ -203,7 +205,7 @@ def wallSum (σ : CompactShape) (z : ℂ) : ℝ :=
 theorem refl_two_vertexTwo : σ.refl 2 σ.vertexTwo = σ.vertexTwo := by
   have hξ := HypFold.norm_vertexTwo_lt_one h
   have hm := HypFold.mob_vertexTwo_refl_two h hξ
-  rw [HypFold.mob_self, map_zero, mul_zero] at hm
+  rw [Complex.diskMoebius_self, map_zero, mul_zero] at hm
   have hR := HypFold.norm_refl_lt_one h 2 hξ
   have hne := HypFold.one_sub_conj_mul_ne_zero hξ hR
   rw [Complex.diskMoebius, div_eq_zero_iff] at hm

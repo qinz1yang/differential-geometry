@@ -23,6 +23,13 @@ local instance : ContMDiffMul 𝓘(ℝ, ℂ) ∞ ℂ where
 local instance : ContMDiffInv₀ 𝓘(ℝ, ℂ) ∞ ℂ where
   contMDiffAt_inv₀ _x hx := (contDiffAt_inv ℝ hx).contMDiffAt
 
+theorem contDiffAt_diskMoebius {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
+    ContDiffAt ℝ ∞ (diskMoebius a) z := by
+  have h1 : ContDiffAt ℂ ∞ (fun w : ℂ => w - a) z := contDiffAt_id.sub contDiffAt_const
+  have h2 : ContDiffAt ℂ ∞ (fun w : ℂ => 1 - conj a * w) z :=
+    contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)
+  exact (h1.div h2 h).restrict_scalars ℝ
+
 theorem det_fderiv_diskMoebius_pos {a z : ℂ} (ha : normSq a ≠ 1) (h : 1 - conj a * z ≠ 0) :
     0 < (fderiv ℝ (diskMoebius a) z).det := by
   rw [det_fderiv_of_hasDerivAt (hasDerivAt_diskMoebius h)]

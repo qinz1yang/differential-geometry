@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Geometry.Euclidean.PolarDistance
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -24,13 +25,13 @@ namespace ConeShape
 variable (σ : ConeShape)
 
 theorem bridgeZero_im_nonneg {z : ℂ} (hx : 0 ≤ z.re) : 0 ≤ (σ.bridgeZero z).im :=
-  HypFold.im_twoCircle_nonneg hx
+  by rw [bridgeZero, outerBridge, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity
 
 theorem bridgeOne_im_nonneg {z : ℂ} (hw : 0 ≤ σ.wallOne z) : 0 ≤ (σ.bridgeOne z).im :=
-  HypFold.im_twoCircle_nonneg hw
+  by rw [bridgeOne, outerBridge, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity
 
 theorem bridgeTwo_im_nonneg {z : ℂ} (hw : 0 ≤ σ.wallTwo z) : 0 ≤ (σ.bridgeTwo z).im :=
-  HypFold.im_twoCircle_nonneg hw
+  by rw [bridgeTwo, innerBridge, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity
 
 theorem angleZeroHole_mem {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
     0 ≤ σ.angleZeroHole z ∧ σ.angleZeroHole z < Real.pi :=

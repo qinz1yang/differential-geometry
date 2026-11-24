@@ -13,6 +13,7 @@ public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.TotallySplit
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -239,15 +240,15 @@ theorem mem_hypRegions {L : HypLayout} {z : ℂ} (hz : z ∈ σ.triangle) (h0 : 
 
 theorem hyp_im_bridgeOne_nonneg {z : ℂ} (hz : 0 ≤ σ.wallSide 1 z) :
     0 ≤ (bridgeOne σ z).im :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hz
+  by rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity
 
 theorem hyp_im_bridgeZero_nonneg {z : ℂ} (hz : 0 ≤ σ.wallSide 0 z) :
     0 ≤ (bridgeZero σ z).im :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hz
+  by rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity
 
 theorem hyp_im_bridgeTwo_nonneg {z : ℂ} (hz : 0 ≤ (σ.rotTwo z).im) :
     0 ≤ (bridgeTwo σ z).im :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hz
+  by rw [bridgeTwo, sideTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; positivity
 
 section Hyp
 
@@ -460,12 +461,12 @@ theorem angleCornerThree_mem_of_mem (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
 omit h in
 theorem hd_zero_vertexOne' : hd σ 0 σ.vertexOne = 0 := by
   change ‖Complex.diskMoebius σ.vertexOne σ.vertexOne‖ = 0
-  rw [mob_self, norm_zero]
+  rw [Complex.diskMoebius_self, norm_zero]
 
 omit h in
 theorem hd_one_vertexTwo' : hd σ 1 σ.vertexTwo = 0 := by
   change ‖Complex.diskMoebius σ.vertexTwo σ.vertexTwo‖ = 0
-  rw [mob_self, norm_zero]
+  rw [Complex.diskMoebius_self, norm_zero]
 
 theorem eq_vertexOne_of_hd {z : ℂ} (hz : ‖z‖ < 1) (h0 : hd σ 0 z = 0) : z = σ.vertexOne := by
   by_contra hne
@@ -966,7 +967,7 @@ theorem injOn_hypRegionLens
   have qz := Complex.norm_diskMoebius_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero t0 t1 hWz)
   have qw := Complex.norm_diskMoebius_ofReal_sq (Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero t0 t1 hWw)
   rw [n0] at qw
-  have hm := norm_mob_ofReal_lt_one t0 t1 hWz
+  have hm := DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one t0 t1 hWz
   have hm0 := norm_nonneg (Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z))
   have sz := DifferentialGeometry.Geometry.sq_norm_complex (σ.rotTwo z)
   have sw := DifferentialGeometry.Geometry.sq_norm_complex (σ.rotTwo w)

@@ -30,6 +30,9 @@ theorem diskMoebius_eq_zero_iff {a z : ℂ} (h : 1 - conj a * z ≠ 0) :
 theorem diskMoebius_zero_apply (a : ℂ) : diskMoebius a 0 = -a := by
   simp [diskMoebius]
 
+theorem diskMoebius_self (a : ℂ) : diskMoebius a a = 0 := by
+  simp [diskMoebius]
+
 theorem diskMoebius_denominator_ne_zero {a z : ℂ} (ha : ‖a‖ < 1) (hz : ‖z‖ ≤ 1) :
     1 - conj a * z ≠ 0 := by
   apply sub_ne_zero.mpr

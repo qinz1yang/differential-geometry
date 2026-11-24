@@ -15,6 +15,8 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 public import DifferentialGeometry.Analysis.Real.TrigBounds
 
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -130,7 +132,7 @@ theorem continuousAt_mobInv {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) :
     ContinuousAt (mobInv p) Z := by
   have e : mobInv p = Complex.diskMoebius (-p) := funext (mobInv_eq_mob_neg p)
   rw [e]
-  apply (contDiffAt_mob _).continuousAt
+  apply (Complex.contDiffAt_diskMoebius _).continuousAt
   rw [map_neg, neg_mul, sub_neg_eq_add]
   exact one_add_conj_mul_ne_zero hp hZ
 
@@ -157,7 +159,7 @@ theorem isPreconnected_hypCoreOut {p : ℂ} {t m : ℝ} (hp : ‖p‖ < 1) (hm :
     (hcore : ∀ z, ‖z‖ < 1 → ‖Complex.diskMoebius p z‖ < t + m → z ∈ σ.triangle ∧ ∀ i, 0 < σ.wallSide i z) :
     IsPreconnected (hypCoreOut σ p t) := by
   have hpi : ∀ i, 0 < σ.wallSide i p :=
-    (hcore p hp (by rw [mob_self, norm_zero]; linarith only [ht, hm])).2
+    (hcore p hp (by rw [Complex.diskMoebius_self, norm_zero]; linarith only [ht, hm])).2
   set ρ₂ := t + m / 2 with hρ₂
   have hρ₂t : t < ρ₂ := by linarith only [hρ₂, hm]
   have hρ₂m : ρ₂ < t + m := by linarith only [hρ₂, hm]
@@ -374,9 +376,9 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   have hpθ : (σ.p₁ : ℝ) * σ.θ₁ = Real.pi := by rw [mul_comm]; exact _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ
   have hA0 : 0 ≤ (σ.p₁ : ℝ) * psiOne σ z ∧ (σ.p₁ : ℝ) * psiOne σ z ≤ Real.pi :=
     ⟨mul_nonneg hp.le hψ.1, by rw [← hpθ]; exact mul_le_mul_of_nonneg_left hψ.2 hp.le⟩
-  have hA1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 1) : 0 ≤ (bridgeOne σ z).im)
+  have hA1 := DifferentialGeometry.Analysis.halfArg_mem_Ico ((by rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; exact div_nonneg (mul_nonneg (hz.2 1) (Real.sqrt_nonneg _)) (by positivity)) : 0 ≤ (bridgeOne σ z).im)
     (hpos_one_at_one h hz1)
-  have hA2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (sector_two h hz).1 : 0 ≤ (bridgeTwo σ z).im)
+  have hA2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc ((by rw [bridgeTwo, sideTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; exact div_nonneg (mul_nonneg (sector_two h hz).1 (Real.sqrt_nonneg _)) (by positivity)) : 0 ≤ (bridgeTwo σ z).im)
     (hpos_two_at_one h hd12)
   have hin := Analysis.Real.convex_angle (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
     ⟨hA1.1, hA1.2.le⟩ ⟨hA2.1.le, hA2.2⟩
@@ -427,9 +429,9 @@ theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
   have hpθ : (σ.p₂ : ℝ) * σ.θ₂ = Real.pi := by rw [mul_comm]; exact DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph σ
   have hA0 : 0 ≤ (σ.p₂ : ℝ) * psiTwo σ z ∧ (σ.p₂ : ℝ) * psiTwo σ z ≤ Real.pi :=
     ⟨mul_nonneg hp.le hψ.1, by rw [← hpθ]; exact mul_le_mul_of_nonneg_left hψ.2 hp.le⟩
-  have hA2 := DifferentialGeometry.Analysis.halfArg_mem_Ico (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hs.1 : 0 ≤ (bridgeTwo σ z).im)
+  have hA2 := DifferentialGeometry.Analysis.halfArg_mem_Ico ((by rw [bridgeTwo, sideTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; exact div_nonneg (mul_nonneg (sector_two h hz).1 (Real.sqrt_nonneg _)) (by positivity)) : 0 ≤ (bridgeTwo σ z).im)
     (hpos_two_at_two h hd12)
-  have hA0' := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 0) : 0 ≤ (bridgeZero σ z).im)
+  have hA0' := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc ((by rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; exact div_nonneg (mul_nonneg (hz.2 0) (Real.sqrt_nonneg _)) (by positivity)) : 0 ≤ (bridgeZero σ z).im)
     (hpos_zero_at_two h hz1)
   have hin := Analysis.Real.convex_mem_angle (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
     ⟨hA2.1, hA2.2.le⟩ ⟨hA0'.1.le, hA0'.2⟩
@@ -477,9 +479,9 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     exact mul_le_mul_of_nonneg_left hψ.2 hp.le
   have hA0 : 0 ≤ Real.pi - σ.p₃ * discAngle z ∧ Real.pi - σ.p₃ * discAngle z ≤ Real.pi :=
     ⟨sub_nonneg.2 hle, sub_le_self _ (mul_nonneg hp.le hψ.1)⟩
-  have hZ := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 0) : 0 ≤ (bridgeZero σ z).im)
+  have hZ := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc ((by rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; exact div_nonneg (mul_nonneg (hz.2 0) (Real.sqrt_nonneg _)) (by positivity)) : 0 ≤ (bridgeZero σ z).im)
     (hpos_zero_at_three h hz1)
-  have hO := DifferentialGeometry.Analysis.halfArg_mem_Ico (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (hz.2 1) : 0 ≤ (bridgeOne σ z).im)
+  have hO := DifferentialGeometry.Analysis.halfArg_mem_Ico ((by rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; exact div_nonneg (mul_nonneg (hz.2 1) (Real.sqrt_nonneg _)) (by positivity)) : 0 ≤ (bridgeOne σ z).im)
     (hpos_one_at_three h hz1)
   have hin := Analysis.Real.convex_mem_angle (coneStep_nonneg (-w) w (blendThree σ w δ z)) (coneStep_le_one _ _ _)
     ⟨hZ.1.le, hZ.2⟩ ⟨hO.1, hO.2.le⟩
@@ -517,12 +519,12 @@ theorem hypPreFold_image {L : HypLayout} (hg : 0 < L.g) {z : ℂ} (hz : z ∈ σ
   have hv1 : ¬ hd σ 0 z < L.g → z ≠ σ.vertexOne := fun hc e => hc (by
     rw [e]
     change ‖Complex.diskMoebius σ.vertexOne σ.vertexOne‖ < L.g
-    rw [mob_self, norm_zero]
+    rw [Complex.diskMoebius_self, norm_zero]
     exact hg)
   have hv2 : ¬ hd σ 1 z < L.g → z ≠ σ.vertexTwo := fun hc e => hc (by
     rw [e]
     change ‖Complex.diskMoebius σ.vertexTwo σ.vertexTwo‖ < L.g
-    rw [mob_self, norm_zero]
+    rw [Complex.diskMoebius_self, norm_zero]
     exact hg)
   unfold hypPreFold
   split_ifs with c1 c2 c3 c4 c5 c6
@@ -535,7 +537,7 @@ theorem hypPreFold_image {L : HypLayout} (hg : 0 < L.g) {z : ℂ} (hz : z ∈ σ
   · exact cornerTwo_image h _ _ _ _ hz h0 (hv1 c1) (hv2 c2)
   · have hd12 := mem_domOneTwo h hz (hv1 c1) (hv2 c2)
     exact ⟨(norm_bridgeTwo_lt h hd12).trans (by norm_num),
-      (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg (sector_two h hz).1 : 0 ≤ (bridgeTwo σ z).im),
+      ((by rw [bridgeTwo, sideTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; exact div_nonneg (mul_nonneg (sector_two h hz).1 (Real.sqrt_nonneg _)) (by positivity)) : 0 ≤ (bridgeTwo σ z).im),
       fun hpos => im_bridgeTwo_pos h hd12 (im_rotTwo_pos h (hpos 2))⟩
   · exact cornerThree_image h _ _ _ _ hz h0 (hv1 c1) (hv2 c2)
 
@@ -545,7 +547,7 @@ theorem contDiffAt_mobInv {p Z : ℂ} (hp : ‖p‖ < 1) (hZ : ‖Z‖ < 1) :
     ContDiffAt ℝ ∞ (mobInv p) Z := by
   have e : mobInv p = Complex.diskMoebius (-p) := funext (mobInv_eq_mob_neg p)
   rw [e]
-  apply contDiffAt_mob
+  apply Complex.contDiffAt_diskMoebius
   rw [map_neg, neg_mul, sub_neg_eq_add]
   exact one_add_conj_mul_ne_zero hp hZ
 
@@ -718,7 +720,7 @@ theorem exists_hypFoldCore {E : ℂ → ℂ} {G : Set ℂ} {p : ℂ} {t m : ℝ}
       exact (hsph q hq).2.2.2.2
     exact disjoint_left.1 (hQc S₀ hS₀ hS₀b hΓ) huS ⟨w, hw, rfl⟩
   have hφc : ∀ z : ℂ, ‖z‖ < 1 → ContDiffAt ℝ ∞ (Complex.diskMoebius p) z := fun z hz =>
-    contDiffAt_mob (one_sub_conj_mul_ne_zero hp hz)
+    Complex.contDiffAt_diskMoebius (one_sub_conj_mul_ne_zero hp hz)
   classical
   set F : ℂ → ℂ := fun z => if ‖z‖ < 1 ∧ ‖Complex.diskMoebius p z‖ < t then Q (Complex.diskMoebius p z) else E z with hFdef
   have hF1 : ∀ z, ¬ (‖z‖ < 1 ∧ ‖Complex.diskMoebius p z‖ < t) → F z = E z := fun z hz => ite_eq_right hz

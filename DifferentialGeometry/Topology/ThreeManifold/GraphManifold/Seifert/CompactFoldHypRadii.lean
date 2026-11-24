@@ -25,19 +25,6 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
 
-theorem bracket_identity_real {t X Y r m : ℝ} (hr : r ^ 2 = X ^ 2 + Y ^ 2)
-    (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2)
-    (hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) (h1 : 0 < r + X)
-    (h2 : 0 < m * (1 - t * X) + t - X) :
-    r + m - t * (1 + r * m) = Y ^ 2 * bracketCof t X Y r m := by
-  exact DifferentialGeometry.Geometry.Hyperbolic.bracket_identity_real hr hm hN h1 h2
-
-theorem canon_add_aux {a b x y t : ℝ} (ht : Geometry.Hyperbolic.oplus x y = t) (hxy : 0 < 1 + x * y)
-    (ha : 1 - a * x ≠ 0) (hb : 1 - b * y ≠ 0) :
-    (a - x) / (1 - a * x) + (b - y) / (1 - b * y) =
-      (1 + x * y) / ((1 - a * x) * (1 - b * y)) * (a + b - t * (1 + a * b)) := by
-  exact DifferentialGeometry.Geometry.Hyperbolic.canon_add_aux ht hxy ha hb
-
 def pairCof (t a b : ℝ) (W : ℂ) : ℝ :=
   (1 + a * b) / ((1 - ‖W‖ * a) * (1 - ‖Complex.diskMoebius (t : ℂ) W‖ * b)) *
     bracketCof t W.re W.im ‖W‖ ‖Complex.diskMoebius (t : ℂ) W‖
@@ -49,10 +36,6 @@ def pairDom (t : ℝ) : Set ℂ :=
   {W | ‖W‖ < 1 ∧ 0 < ‖W‖ + W.re ∧ 0 < ‖Complex.diskMoebius (t : ℂ) W‖ * (1 - t * W.re) + t - W.re}
 
 theorem pairDom_eq (t : ℝ) : pairDom t = _root_.DifferentialGeometry.Geometry.Hyperbolic.pairDom t := rfl
-
-theorem norm_mob_ofReal_lt_one {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ} (hW : ‖W‖ < 1) :
-    ‖Complex.diskMoebius (t : ℂ) W‖ < 1 := by
-  exact DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one ht0 ht1 hW
 
 theorem pair_bracket {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < a) (ha1 : a < 1)
     (hb0 : 0 < b) (hb1 : b < 1) (hab : Geometry.Hyperbolic.oplus a b = t) {W : ℂ} (hW : W ∈ pairDom t) :
@@ -358,7 +341,7 @@ theorem rotTwo_injOn {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (e : σ.r
       (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hw)]
 
 theorem rotTwo_vertexTwo : σ.rotTwo σ.vertexTwo = 0 := by
-  rw [rotTwo_eq_mul_mob h, mob_self, mul_zero]
+  rw [rotTwo_eq_mul_mob h, Complex.diskMoebius_self, mul_zero]
 
 theorem mem_domOneTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne)
     (h2 : z ≠ σ.vertexTwo) : z ∈ domOneTwo σ := by

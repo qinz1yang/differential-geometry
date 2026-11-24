@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.HalfPlane
 
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
@@ -229,7 +230,7 @@ theorem hypBijOn_of_local {U : Set ℂ} {F : ℂ → ℂ} (hU : IsOpen U) (hTU :
       linarith only [hzi, hvim]
   have hsub : openHalfSeven ⊆ F '' σ.openTriangle := by
     have hc := mem_openTriangle_of_core h (norm_hypCoreCenter_lt_one h)
-      (by rw [mob_self, norm_zero]; linarith only [hypCore_params h (σ := σ)])
+      (by rw [Complex.diskMoebius_self, norm_zero]; linarith only [hypCore_params h (σ := σ)])
     have hcI : hypCoreCenter σ ∈ σ.openTriangle := ⟨hc.1.1, hc.2⟩
     exact isPreconnected_openHalfSeven.subset_of_closure_inter_subset hopen
       ⟨_, hint _ hcI, _, hcI, rfl⟩ hclosed
@@ -376,9 +377,9 @@ theorem hypPreFold_vertexOne : hypPreFold σ (hypLayout σ) σ.vertexOne = 3 / 2
   have hg := (hypLayout_params h (σ := σ)).1
   have h0 : hd σ 0 σ.vertexOne < (hypLayout σ).g := by
     change ‖Complex.diskMoebius σ.vertexOne σ.vertexOne‖ < _
-    rw [mob_self, norm_zero]
+    rw [Complex.diskMoebius_self, norm_zero]
     exact hg
-  have hr : σ.rotOne σ.vertexOne = 0 := by rw [rotOne_eq_mul_mob h, mob_self, mul_zero]
+  have hr : σ.rotOne σ.vertexOne = 0 := by rw [rotOne_eq_mul_mob h, Complex.diskMoebius_self, mul_zero]
   unfold hypPreFold
   rw [ite_eq_left h0, hr, zero_pow (by have := σ.two_le_p₁; omega)]
   ring
@@ -389,7 +390,7 @@ theorem hypPreFold_vertexTwo : hypPreFold σ (hypLayout σ) σ.vertexTwo = -(3 /
     (by rw [canon_zero_vertexTwo h]; exact (tauTwo_pos h).le) (hga.trans hab) hb1 he hc1).le
   have h1 : hd σ 1 σ.vertexTwo < (hypLayout σ).g := by
     change ‖Complex.diskMoebius σ.vertexTwo σ.vertexTwo‖ < _
-    rw [mob_self, norm_zero]
+    rw [Complex.diskMoebius_self, norm_zero]
     exact hg
   unfold hypPreFold
   rw [ite_eq_right h0, ite_eq_left h1, rotTwo_vertexTwo h,

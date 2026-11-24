@@ -179,7 +179,7 @@ theorem xbound_of_mob {τ e : ℝ} {Z : ℂ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (he
     Z.re ≤ e + 4 * Z.im ^ 2 / (τ * (1 - τ ^ 2)) := by
   have hne := Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero hτ0 hτ1 hZ
   have hN : 0 < normSq (1 - (τ : ℂ) * Z) := normSq_pos.2 hne
-  have hm := norm_mob_ofReal_lt_one hτ0 hτ1 hZ
+  have hm := DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one hτ0 hτ1 hZ
   have ho := Geometry.Hyperbolic.outside_of_canonForm hτ0 hτ1 (by linarith only [he, he0]) hm hc
   have hsq := Complex.norm_diskMoebius_ofReal_sq hne
   have hX1 : Z.re < 1 := lt_of_le_of_lt (Complex.re_le_norm Z) hZ
@@ -508,7 +508,7 @@ theorem normSq_tauTwo_ne_one : normSq (tauTwo σ : ℂ) ≠ 1 := by
   nlinarith only [tauTwo_pos h, tauTwo_lt_one (σ := σ)]
 
 theorem norm_pChart_lt_one {z : ℂ} (hz : ‖z‖ < 1) : ‖pChart σ z‖ < 1 :=
-  norm_mob_ofReal_lt_one (tauTwo_pos h) tauTwo_lt_one (norm_rotTwo_lt_one h hz)
+  DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one (tauTwo_pos h) tauTwo_lt_one (norm_rotTwo_lt_one h hz)
 
 theorem rotTwo_eq_mob_pChart {z : ℂ} (hz : ‖z‖ < 1) :
     σ.rotTwo z = Complex.diskMoebius (-(tauTwo σ : ℂ)) (pChart σ z) := by
@@ -694,7 +694,7 @@ theorem canon_zero_le_norm_pChart {z : ℂ} (hz : ‖z‖ < 1) : canon σ 0 z �
   have hZ := norm_pChart_lt_one h hz
   rw [canon_zero_eq, hd_zero_eq_pChart h hz]
   exact Geometry.Hyperbolic.canonForm_le_of_triangle (tauOne_pos h).le tauOne_lt_one
-    (norm_mob_ofReal_lt_one (tauOne_pos h) tauOne_lt_one hZ)
+    (DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one (tauOne_pos h) tauOne_lt_one hZ)
     (Complex.norm_diskMoebius_mul_one_add_norm_le (tauOne_pos h).le tauOne_lt_one hZ)
 
 theorem canon_one_le_norm_pChart {z : ℂ} (hz : ‖z‖ < 1) : canon σ 1 z ≤ ‖pChart σ z‖ := by
@@ -703,7 +703,7 @@ theorem canon_one_le_norm_pChart {z : ℂ} (hz : ‖z‖ < 1) : canon σ 1 z ≤
   have hn : ‖-conj (pChart σ z)‖ = ‖pChart σ z‖ := by rw [norm_neg, Complex.norm_conj]
   rw [canon_one_eq, hd_one_eq_pChart h hz, ← Complex.norm_diskMoebius_ofReal_neg_conj, ← hn]
   exact Geometry.Hyperbolic.canonForm_le_of_triangle (tauTwo_pos h).le tauTwo_lt_one
-    (norm_mob_ofReal_lt_one (tauTwo_pos h) tauTwo_lt_one hZ')
+    (DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one (tauTwo_pos h) tauTwo_lt_one hZ')
     (Complex.norm_diskMoebius_mul_one_add_norm_le (tauTwo_pos h).le tauTwo_lt_one hZ')
 
 theorem norm_ge_of_pChart {z : ℂ} (hz : z ∈ σ.triangle) :

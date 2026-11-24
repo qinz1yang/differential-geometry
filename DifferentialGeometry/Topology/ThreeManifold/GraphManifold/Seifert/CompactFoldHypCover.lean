@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPieces
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
@@ -109,11 +110,11 @@ theorem mem_hypGoodSet {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
   push Not at hA hB hC
   have h1 : z ≠ σ.vertexOne := by
     intro e1; subst e1
-    have : hd σ 0 σ.vertexOne = 0 := by simp [hd, mob_self]
+    have : hd σ 0 σ.vertexOne = 0 := by simp [hd, Complex.diskMoebius_self]
     linarith
   have h2 : z ≠ σ.vertexTwo := by
     intro e2; subst e2
-    have : hd σ 1 σ.vertexTwo = 0 := by simp [hd, mob_self]
+    have : hd σ 1 σ.vertexTwo = 0 := by simp [hd, Complex.diskMoebius_self]
     linarith
   have s01 := canon_zero_add_one_nonneg h hz
   have s02 := canon_zero_add_two_nonneg h hz

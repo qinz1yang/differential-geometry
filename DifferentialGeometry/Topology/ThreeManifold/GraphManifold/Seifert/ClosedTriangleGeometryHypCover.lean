@@ -184,12 +184,12 @@ theorem rotTwo_real {x : ℝ} (hx : x < 1) :
 
 theorem mem_discOne_vertexOne : σ.vertexOne ∈ discOne D := by
   refine ⟨HypFold.norm_vertexOne_lt_one hσ, ?_⟩
-  rw [HypFold.norm_rotOne hσ, HypFold.mob_self, norm_zero]
+  rw [HypFold.norm_rotOne hσ, Complex.diskMoebius_self, norm_zero]
   exact radOne_pos D
 
 theorem mem_discTwo_vertexTwo : σ.vertexTwo ∈ discTwo D := by
   refine ⟨HypFold.norm_vertexTwo_lt_one hσ, ?_⟩
-  rw [HypFold.norm_rotTwo hσ, HypFold.mob_self, norm_zero]
+  rw [HypFold.norm_rotTwo hσ, Complex.diskMoebius_self, norm_zero]
   exact radTwo_pos D
 
 omit hσ in

@@ -117,6 +117,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 
 @[expose] public section
 
@@ -270,7 +271,7 @@ theorem continuousOn_refl (i : Fin 3) : ContinuousOn (σ.refl i) (Metric.ball 0 
     rw [e]
     have hne : 1 - conj σ.vertexTwo * z ≠ 0 :=
       HypFold.one_sub_conj_mul_ne_zero (HypFold.norm_vertexTwo_lt_one hσ) hz
-    have hm := (HypFold.contDiffAt_mob hne).continuousAt
+    have hm := (Complex.contDiffAt_diskMoebius hne).continuousAt
     have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)‖ < 1 := by
       rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
       exact Complex.norm_diskMoebius_lt_one (HypFold.norm_vertexTwo_lt_one hσ) hz

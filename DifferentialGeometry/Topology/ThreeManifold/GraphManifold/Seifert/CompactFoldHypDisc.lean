@@ -30,9 +30,6 @@ export Complex (one_sub_conj_mul_ne_zero one_add_conj_mul_ne_zero)
 
 def mobInv (a w : ℂ) : ℂ := (w + a) / (1 + conj a * w)
 
-theorem mob_self (a : ℂ) : diskMoebius a a = 0 := by
-  simp [diskMoebius]
-
 theorem mob_mobInv {a w : ℂ} (ha : normSq a ≠ 1) (hw : 1 + conj a * w ≠ 0) :
     diskMoebius a (mobInv a w) = w := by
   have ha' := Complex.one_sub_conj_mul_self_ne_zero ha
@@ -62,12 +59,6 @@ theorem one_sub_conj_mul_mobInv {a w : ℂ} (h : 1 + conj a * w ≠ 0) :
   rw [mobInv, Complex.normSq_eq_conj_mul_self]
   field_simp
   ring
-
-theorem contDiffAt_mob {a z : ℂ} (h : 1 - conj a * z ≠ 0) : ContDiffAt ℝ ∞ (diskMoebius a) z := by
-  have h1 : ContDiffAt ℂ ∞ (fun w : ℂ => w - a) z := contDiffAt_id.sub contDiffAt_const
-  have h2 : ContDiffAt ℂ ∞ (fun w : ℂ => 1 - conj a * w) z :=
-    contDiffAt_const.sub (contDiffAt_const.mul contDiffAt_id)
-  exact (h1.div h2 h).restrict_scalars ℝ
 
 end HypFold
 

@@ -68,6 +68,7 @@ import all Mathlib.Topology.MetricSpace.Basic
 import all Mathlib.Topology.Metrizable.Basic
 import all Mathlib.Topology.Neighborhoods
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphGerms
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 
 @[expose] public section
 
@@ -720,7 +721,7 @@ theorem hasDerivAt_rotTwo {z : ℂ} (hz : ‖z‖ < 1) :
 theorem contDiffOn_rotOne : ContDiffOn ℝ ∞ K.σ.rotOne (Metric.ball 0 1) := by
   intro z hz
   rw [mem_ball_zero_iff] at hz
-  have hm := HypFold.contDiffAt_mob (HypFold.one_sub_conj_vertexOne_mul_ne_zero K.hσ hz)
+  have hm := Complex.contDiffAt_diskMoebius (HypFold.one_sub_conj_vertexOne_mul_ne_zero K.hσ hz)
   have e : K.σ.rotOne = fun w => -exp (-((K.σ.θ₃ : ℂ) * I)) * Complex.diskMoebius K.σ.vertexOne w :=
     funext (HypFold.rotOne_eq_mul_mob K.hσ)
   rw [e]
@@ -732,7 +733,7 @@ theorem contDiffOn_rotTwo : ContDiffOn ℝ ∞ K.σ.rotTwo (Metric.ball 0 1) := 
   have hd : 1 - conj K.σ.vertexTwo * z ≠ 0 := by
     rw [(show conj K.σ.vertexTwo = K.σ.vertexTwo from Complex.conj_ofReal _)]
     exact HypFold.one_sub_vertexTwo_mul_ne_zero K.hσ hz
-  have hm := HypFold.contDiffAt_mob hd
+  have hm := Complex.contDiffAt_diskMoebius hd
   have e : K.σ.rotTwo = fun w => -exp ((K.σ.θ₂ : ℂ) * I) * Complex.diskMoebius K.σ.vertexTwo w :=
     funext (HypFold.rotTwo_eq_mul_mob K.hσ)
   rw [e]

@@ -6,6 +6,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypPreFold
 public import DifferentialGeometry.Topology.GroupAction.Involution
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 
 @[expose] public section
 
@@ -363,8 +365,8 @@ theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ContinuousA
       rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
       exact Complex.norm_diskMoebius_lt_one hv hz
     have hm : ContinuousAt (Complex.diskMoebius σ.vertexTwo) z :=
-      (contDiffAt_mob (one_sub_conj_mul_ne_zero hv hz)).continuousAt
-    exact ContinuousAt.comp (g := Complex.diskMoebius (-σ.vertexTwo)) (contDiffAt_mob h1).continuousAt
+      (Complex.contDiffAt_diskMoebius (one_sub_conj_mul_ne_zero hv hz)).continuousAt
+    exact ContinuousAt.comp (g := Complex.diskMoebius (-σ.vertexTwo)) (Complex.contDiffAt_diskMoebius h1).continuousAt
       (continuousAt_const.mul (Complex.continuous_conj.continuousAt.comp hm))
 
 variable (σ) in
@@ -478,9 +480,9 @@ theorem continuousAt_hd_of_disc (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) :
     ContinuousAt (hd σ j) z := by
   fin_cases j
   · change ContinuousAt (fun u => ‖Complex.diskMoebius σ.vertexOne u‖) z
-    exact (contDiffAt_mob (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz)).continuousAt.norm
+    exact (Complex.contDiffAt_diskMoebius (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz)).continuousAt.norm
   · change ContinuousAt (fun u => ‖Complex.diskMoebius σ.vertexTwo u‖) z
-    exact (contDiffAt_mob (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)).continuousAt.norm
+    exact (Complex.contDiffAt_diskMoebius (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)).continuousAt.norm
   · exact continuous_norm.continuousAt
 
 theorem continuousAt_canon_of_disc (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) :
@@ -623,7 +625,7 @@ theorem wall_mem_hypWallSetZero {L : HypLayout} (hg0 : 0 < L.g) (hgb : L.g < L.b
     · left
       rw [h2]
       change ‖Complex.diskMoebius σ.vertexTwo σ.vertexTwo‖ < L.g
-      rw [mob_self, norm_zero]
+      rw [Complex.diskMoebius_self, norm_zero]
       exact hg0
     · right
       rw [psiTwo_of_wallZero h hz h2 hw0]
@@ -662,7 +664,7 @@ theorem wall_mem_hypWallSetTwo {L : HypLayout} (hg0 : 0 < L.g) (hβ0 : 0 < L.β)
   · left
     rw [h1]
     change ‖Complex.diskMoebius σ.vertexOne σ.vertexOne‖ < L.g
-    rw [mob_self, norm_zero]
+    rw [Complex.diskMoebius_self, norm_zero]
     exact hg0
   · right
     rw [psiOne_of_wallTwo h hz h1 hw2]

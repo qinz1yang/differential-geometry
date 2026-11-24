@@ -6,6 +6,7 @@ public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeVertexTwo
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 @[expose] public section
 
@@ -113,8 +114,8 @@ theorem angleZeroInfC_nonneg {z : ℂ} (hz : 0 < z.im) (hx : 0 ≤ z.re) :
     linarith [σ.outerModulus_pos z]
   have hw := σ.wallZeroC_nonneg hθ hz hx
   have hI : 0 ≤ (σ.bridgeZeroC z).im := by
-    rw [bridgeZeroC, outerBridge]
-    exact DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.im_twoCircle_nonneg hw
+    rw [bridgeZeroC, outerBridge, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]
+    positivity
   unfold angleZeroInfC halfArg
   have := Real.arctan_nonneg.2 (div_nonneg hI hS.le)
   linarith

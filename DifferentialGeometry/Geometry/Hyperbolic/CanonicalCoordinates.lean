@@ -85,7 +85,7 @@ theorem normSq_one_sub_ofReal_mul (t : ℝ) (W : ℂ) :
     sub_zero, zero_sub]
   ring
 
-private theorem norm_mob_ofReal_lt_one {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ}
+theorem norm_mob_ofReal_lt_one {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) {W : ℂ}
     (hW : ‖W‖ < 1) : ‖diskMoebius (t : ℂ) W‖ < 1 := by
   apply norm_mob_lt_one _ hW
   rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos ht0]
@@ -109,7 +109,7 @@ def pairCof (t a b : ℝ) (W : ℂ) : ℝ :=
 def pairDom (t : ℝ) : Set ℂ :=
   {W | ‖W‖ < 1 ∧ 0 < ‖W‖ + W.re ∧ 0 < ‖diskMoebius (t : ℂ) W‖ * (1 - t * W.re) + t - W.re}
 
-private theorem canon_add_aux {a b x y t : ℝ} (ht : oplus x y = t) (hxy : 0 < 1 + x * y)
+theorem canon_add_aux {a b x y t : ℝ} (ht : oplus x y = t) (hxy : 0 < 1 + x * y)
     (ha : 1 - a * x ≠ 0) (hb : 1 - b * y ≠ 0) :
     (a - x) / (1 - a * x) + (b - y) / (1 - b * y) =
       (1 + x * y) / ((1 - a * x) * (1 - b * y)) * (a + b - t * (1 + a * b)) := by
@@ -117,7 +117,7 @@ private theorem canon_add_aux {a b x y t : ℝ} (ht : oplus x y = t) (hxy : 0 < 
   field_simp
   ring
 
-private theorem bracket_identity_real {t X Y r m : ℝ} (hr : r ^ 2 = X ^ 2 + Y ^ 2)
+theorem bracket_identity_real {t X Y r m : ℝ} (hr : r ^ 2 = X ^ 2 + Y ^ 2)
     (hm : m ^ 2 * ((1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) = (X - t) ^ 2 + Y ^ 2)
     (hN : 0 < (1 - t * X) ^ 2 + t ^ 2 * Y ^ 2) (h1 : 0 < r + X)
     (h2 : 0 < m * (1 - t * X) + t - X) :

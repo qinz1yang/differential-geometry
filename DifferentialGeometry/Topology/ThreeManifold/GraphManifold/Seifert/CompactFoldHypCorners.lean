@@ -12,6 +12,7 @@ public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypAngles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCorners
 public import DifferentialGeometry.Analysis.Calculus.Derivative
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 
 @[expose] public section
 
@@ -218,7 +219,7 @@ theorem contDiffAt_rotOne {z : ℂ} (hz : ‖z‖ < 1) : ContDiffAt ℝ ∞ σ.r
   have e : σ.rotOne = fun u => -exp (-((σ.θ₃ : ℂ) * I)) * diskMoebius σ.vertexOne u :=
     funext (rotOne_eq_mul_mob h)
   rw [e]
-  exact contDiffAt_const.mul (contDiffAt_mob (one_sub_conj_mul_ne_zero
+  exact contDiffAt_const.mul (Complex.contDiffAt_diskMoebius (one_sub_conj_mul_ne_zero
     (norm_vertexOne_lt_one h) hz))
 
 theorem normSq_rotTwo_lt_one {z : ℂ} (hz : ‖z‖ < 1) : normSq (σ.rotTwo z) < 1 :=
@@ -554,8 +555,8 @@ theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
     have hp := one_le_p₁ (σ := σ)
     have h0 : HypFold.hd σ 0 σ.vertexOne = 0 := by
       change ‖diskMoebius σ.vertexOne σ.vertexOne‖ = 0
-      rw [mob_self, norm_zero]
-    have hr : σ.rotOne σ.vertexOne = 0 := by rw [rotOne_eq_mul_mob h, mob_self, mul_zero]
+      rw [Complex.diskMoebius_self, norm_zero]
+    have hr : σ.rotOne σ.vertexOne = 0 := by rw [rotOne_eq_mul_mob h, Complex.diskMoebius_self, mul_zero]
     rw [cornerOne, hypInnerRadial, h0, coneStep_eq_zero hab ha, hr]
     simp [zero_pow (by omega : σ.p₁ ≠ 0)]
   · rw [cornerOne, angleCornerOne, hypInnerRadial, hτ, Geometry.Euclidean.EuclidShape.polar_pow hz, norm_rotOne_eq_hd h, psiOne]
@@ -758,7 +759,7 @@ theorem cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
     have hp := one_le_p₂ (σ := σ)
     have h0 : HypFold.hd σ 1 σ.vertexTwo = 0 := by
       change ‖diskMoebius σ.vertexTwo σ.vertexTwo‖ = 0
-      rw [mob_self, norm_zero]
+      rw [Complex.diskMoebius_self, norm_zero]
     have hr : σ.rotTwo σ.vertexTwo = 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h
     rw [cornerTwo, hypInnerRadial, h0, coneStep_eq_zero hab ha, hr]
     simp [zero_pow (by omega : σ.p₂ ≠ 0)]

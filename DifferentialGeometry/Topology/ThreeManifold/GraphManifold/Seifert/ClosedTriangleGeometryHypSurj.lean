@@ -29,6 +29,7 @@ import all Mathlib.Tactic.NormNum.Inv
 import all Mathlib.Tactic.NormNum.Result
 import all Mathlib.Tactic.Ring.Basic
 import all Mathlib.Tactic.Ring.Common
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
@@ -55,7 +56,7 @@ variable {σ : CompactShape} (hσ : σ.curv = .hyperbolic)
 include hσ
 
 theorem rotOne_vertexOne : σ.rotOne σ.vertexOne = 0 := by
-  rw [HypFold.rotOne_eq_mul_mob hσ, HypFold.mob_self, mul_zero]
+  rw [HypFold.rotOne_eq_mul_mob hσ, Complex.diskMoebius_self, mul_zero]
 
 theorem triangle_sector_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne) :
     σ.rotOne z ≠ 0 ∧ -(σ.θ₁ / 2) < arg (σ.rotOne z) ∧ arg (σ.rotOne z) < 3 * σ.θ₁ / 2 := by

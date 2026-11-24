@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
+public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 
 @[expose] public section
 
@@ -27,7 +28,7 @@ theorem isOpen_pairDom {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) : IsOpen (pairDom t
     rw [Complex.conj_ofReal]
     exact Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW1
   have cm : ContinuousAt (fun u : ℂ => ‖Complex.diskMoebius (t : ℂ) u‖) W :=
-    (contDiffAt_mob hne).continuousAt.norm
+    (Complex.contDiffAt_diskMoebius hne).continuousAt.norm
   have c1 : ContinuousAt (fun u : ℂ => ‖u‖) W := continuous_norm.continuousAt
   have c2 : ContinuousAt (fun u : ℂ => ‖u‖ + u.re) W :=
     (continuous_norm.add Complex.continuous_re).continuousAt
@@ -67,12 +68,12 @@ theorem contDiffAt_pairCof {t a b : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (ha0 : 0 < 
   have hne : 1 - conj (t : ℂ) * W ≠ 0 := by
     rw [Complex.conj_ofReal]
     exact Geometry.Hyperbolic.one_sub_ofReal_mul_ne_zero ht0 ht1 hW1
-  have hm1 := norm_mob_ofReal_lt_one ht0 ht1 hW1
+  have hm1 := DifferentialGeometry.Geometry.Hyperbolic.norm_mob_ofReal_lt_one ht0 ht1 hW1
   have hX1 : W.re < 1 := lt_of_le_of_lt (Complex.re_le_norm W) hW1
   have hD : 0 < 1 - t * W.re := by nlinarith
   have hN : 0 < (1 - t * W.re) ^ 2 + t ^ 2 * W.im ^ 2 := by positivity
   have hr : ContDiffAt ℝ ∞ (fun u : ℂ => ‖u‖) W := contDiffAt_norm ℝ hW0
-  have hm : ContDiffAt ℝ ∞ (fun u : ℂ => ‖Complex.diskMoebius (t : ℂ) u‖) W := (contDiffAt_mob hne).norm ℝ hm0
+  have hm : ContDiffAt ℝ ∞ (fun u : ℂ => ‖Complex.diskMoebius (t : ℂ) u‖) W := (Complex.contDiffAt_diskMoebius hne).norm ℝ hm0
   have hX : ContDiffAt ℝ ∞ (fun u : ℂ => u.re) W := reCLM.contDiff.contDiffAt
   have hY : ContDiffAt ℝ ∞ (fun u : ℂ => u.im) W := imCLM.contDiff.contDiffAt
   have hB : ContDiffAt ℝ ∞ (fun u : ℂ => Geometry.Hyperbolic.bracketCof t u.re u.im ‖u‖ ‖Complex.diskMoebius (t : ℂ) u‖) W := by
@@ -433,9 +434,9 @@ theorem bridgeTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
 theorem contDiffAt_hd (j : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) (hne : hd σ j z ≠ 0) :
     ContDiffAt ℝ ∞ (hd σ j) z := by
   fin_cases j
-  · exact (contDiffAt_mob (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz)).norm ℝ
+  · exact (Complex.contDiffAt_diskMoebius (one_sub_conj_mul_ne_zero (norm_vertexOne_lt_one h) hz)).norm ℝ
       (norm_ne_zero_iff.1 hne)
-  · exact (contDiffAt_mob (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)).norm ℝ
+  · exact (Complex.contDiffAt_diskMoebius (one_sub_conj_mul_ne_zero (norm_vertexTwo_lt_one h) hz)).norm ℝ
       (norm_ne_zero_iff.1 hne)
   · exact contDiffAt_norm ℝ (norm_ne_zero_iff.1 hne)
 
@@ -452,7 +453,7 @@ theorem contDiffAt_rotTwo {z : ℂ} (hz : ‖z‖ < 1) : ContDiffAt ℝ ∞ σ.r
   have e : σ.rotTwo = fun u => -exp ((σ.θ₂ : ℂ) * I) * Complex.diskMoebius σ.vertexTwo u :=
     funext (rotTwo_eq_mul_mob h)
   rw [e]
-  exact contDiffAt_const.mul (contDiffAt_mob (one_sub_conj_mul_ne_zero
+  exact contDiffAt_const.mul (Complex.contDiffAt_diskMoebius (one_sub_conj_mul_ne_zero
     (norm_vertexTwo_lt_one h) hz))
 
 omit h in
