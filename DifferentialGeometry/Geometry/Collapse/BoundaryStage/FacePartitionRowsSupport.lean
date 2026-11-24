@@ -4,11 +4,10 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.FacePartition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
 public import DifferentialGeometry.Geometry.Collapse.BoundaryFacePartition
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExports
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDecompositionSourceBufferedFive
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPiecesCorners
 
 @[expose] public section
-
 
 noncomputable section
 
@@ -115,7 +114,6 @@ theorem face_partition_of_rows
         hσL hbη h3b hbH hLΛ hμΔ)
       (BoundaryFacePartitionApplications.hdisk_of_partition C hmap h0 hcusp hcircle hedge hslim hrow0 hrow1 hrow2 hcore hzt h1 h2 htr hztm WF Z hrd hrd4 hrdc hprem hθ Kc er h3βc hβ2 hγ hγ34 hC hG6
         hG6c)⟩
-
 
 end FacePartitionOfRows
 
