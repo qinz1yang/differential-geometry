@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.Nirenberg.TestFunction.Defs
-public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Support
+public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivative
 
 @[expose] public section
 
@@ -70,18 +70,6 @@ theorem nirenbergTestFunction_support_subset
       exact subset_tsupport η hηy_ne
     · left
       exact subset_tsupport η hηx
-
-omit [NeZero d] in
-private lemma support_eta_sq_subset
-    (η : E → ℝ) :
-    Function.support (fun y : E => η y ^ 2) ⊆ Function.support η := by
-  intro y hy
-  by_contra hyη
-  rw [Function.notMem_support] at hyη
-  apply hy
-  change η y ^ 2 = 0
-  rw [hyη]
-  simp
 
 omit [NeZero d] in
 private lemma support_eta_sq_diffQuot_subset
