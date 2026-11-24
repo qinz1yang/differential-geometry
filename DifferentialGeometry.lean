@@ -65,7 +65,6 @@ public import DifferentialGeometry.Analysis.Calculus.Arctan
 public import DifferentialGeometry.Analysis.Calculus.AreaVariationGluing
 public import DifferentialGeometry.Analysis.Calculus.Arithmetic
 public import DifferentialGeometry.Analysis.Calculus.Asymptotics
-public import DifferentialGeometry.Analysis.Calculus.Asymptotics.FlatExponentialIntegral
 public import DifferentialGeometry.Analysis.Calculus.Asymptotics.FlatTransition
 public import DifferentialGeometry.Analysis.Calculus.BallBoundary
 public import DifferentialGeometry.Analysis.Calculus.Barrier
