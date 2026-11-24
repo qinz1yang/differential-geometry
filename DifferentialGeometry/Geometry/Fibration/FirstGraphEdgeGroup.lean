@@ -1,11 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphModel
-public import DifferentialGeometry.Analysis.Calculus.OrthogonalBlockBounds
 public import DifferentialGeometry.Geometry.Fibration.FirstGraphTags
-public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct
-public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
-public import DifferentialGeometry.Analysis.Calculus.Manifold.CompositionBounds
 
 @[expose] public section
 

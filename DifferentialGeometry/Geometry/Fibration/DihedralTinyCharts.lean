@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Fibration.StageChainRowsInhabitant
-public import DifferentialGeometry.Geometry.Collapse.DihedralLocalChartFamily
 
 @[expose] public section
 

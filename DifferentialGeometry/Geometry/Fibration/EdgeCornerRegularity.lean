@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
 public import DifferentialGeometry.Topology.Attachment.ClosedCellConnected
-public import DifferentialGeometry.Topology.Ehresmann.ArcEndDescent
 
 @[expose] public section
 

@@ -1,9 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
-public import DifferentialGeometry.Geometry.Metric.Basic
 public import DifferentialGeometry.Geometry.Metric.Distance.Defs
 
 public section
