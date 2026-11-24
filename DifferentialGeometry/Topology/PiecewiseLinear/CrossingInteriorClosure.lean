@@ -16,7 +16,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-open Classical in
 theorem HasPLCrossingAt.mem_closure_inter_interior {A X : Set E} {x : E}
     (hcross : HasPLCrossingAt A (frontier X) x) (hXc : IsClosed X)
     (hX : x ∈ closure (interior X)) : x ∈ closure (A ∩ interior X) := by
