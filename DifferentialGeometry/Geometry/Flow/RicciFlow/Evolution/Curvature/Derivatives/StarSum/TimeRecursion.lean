@@ -449,17 +449,6 @@ private theorem gammaStarU
     simp only [show Fin.tail I0 s = I0 s.succ from rfl]
     ring
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
-    [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
-private theorem frameExtGerm {Idx : Type*} {r : ℕ}
-    (frame : Idx → (x : M) → TangentSpace I x)
-    {A1 A2 : M → (Fin r → Idx) → Real} {y : M}
-    (hfield : A1 =ᶠ[nhds y] A2) :
-    frameDirectionalDerivatives (I := I) frame A1 y = frameDirectionalDerivatives (I := I) frame A2 y := by
-  funext m d
-  simp only [frameDirectionalDerivatives]
-  exact deriv_congr_nhds (I := I) (frame d y) (hfield.mono fun z hz => congrFun hz m)
-
 def resStarNext
     (S : SolutionOn (I := I) (M := M) D)
     (t : RealTimeInterval.RegularTime D) (k : ℕ)
@@ -678,7 +667,17 @@ theorem resStarNext_spec
                 (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
                     (nablaKRm04Field (I := I) S (t : Real) (k + 2)) + Tk) y)
               (fun i => frame i y) I0 := by
-        rw [frameExtGerm (I := I) frame hExtEq,
+        have hframeEq : frameDirectionalDerivatives (I := I) frame
+              (fun z : M => iteratedRmCompDt (I := I) frame (lfChr (I := I) S frame hframe) chrDt
+                (lfBase (I := I) S frame) baseDt k (t : Real) z) y
+            = frameDirectionalDerivatives (I := I) frame
+                (frameComp0S (I := I)
+                  (metricTraceFirstTwoField (I := I) (S.base.metric (t : Real))
+                      (nablaKRm04Field (I := I) S (t : Real) (k + 2)) + Tk) frame) y := by
+          funext m d
+          simp only [frameDirectionalDerivatives]
+          exact deriv_congr_nhds (I := I) (frame d y) (hExtEq.mono fun z hz => congrFun hz m)
+        rw [hframeEq,
           show (iteratedRmCompDt (I := I) frame (lfChr (I := I) S frame hframe) chrDt
                 (lfBase (I := I) S frame) baseDt k (t : Real) y)
               = frameComp0S (I := I)
