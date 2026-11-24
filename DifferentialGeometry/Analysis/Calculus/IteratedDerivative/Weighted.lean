@@ -44,11 +44,6 @@ private theorem exists_iteratedDeriv_mul_bound {α : Type*} (n : ℕ)
       (Nat.cast_nonneg _)) (hBq (n - i) (Nat.sub_le _ _) a)
       (norm_nonneg _) (mul_nonneg (Nat.cast_nonneg _) (hA i))
 
-theorem contDiffAt_weightedDeriv {w f : ℝ → ℝ} {x : ℝ} {n : ℕ∞ω}
-    (hw : ContDiffAt ℝ n w x) (hf : ContDiffAt ℝ (n + 1) f x) :
-    ContDiffAt ℝ n (weightedDeriv w f) x :=
-  hw.mul (hf.derivWithin le_rfl)
-
 theorem exists_iteratedDeriv_bound_of_weightedDeriv {α : Type*} (n : ℕ)
     (x : α → ℝ) (v q : α → ℝ → ℝ)
     (hv : ∀ a, ContDiffAt ℝ ((n - 1 : ℕ) : ℕ∞ω) (v a) (x a))
@@ -66,7 +61,7 @@ theorem exists_iteratedDeriv_bound_of_weightedDeriv {α : Type*} (n : ℕ)
       let r : α → ℝ → ℝ := fun a => weightedDeriv (fun y => (v a y)⁻¹) (q a)
       have hvr (a : α) : ContDiffAt ℝ n (v a) (x a) := by simpa using hv a
       have hr (a : α) : ContDiffAt ℝ n (r a) (x a) :=
-        contDiffAt_weightedDeriv ((hvr a).inv (hvn a)) (by simpa using hq a)
+        ((hvr a).inv (hvn a)).mul (by simpa using (hq a).derivWithin le_rfl)
       have hrb (j : ℕ) (hj : j ≤ n) :
           ∃ C : ℝ, 0 ≤ C ∧ ∀ a, ‖iteratedDeriv j (r a) (x a)‖ ≤ C := by
         apply ih j (by omega) r
