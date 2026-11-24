@@ -81,20 +81,4 @@ theorem integrable_integral_riemannianVolumeMeasure_of_integral_norm_le
   exact ⟨hB.mono' (aestronglyMeasurable_integral_riemannianVolumeMeasure q g μ hf) hnorm,
     norm_integral_le_of_norm_le hB hnorm⟩
 
-theorem integrable_integral_riemannianVolumeMeasure_of_uniform_integral_norm_bound
-    (q : SmoothRiemannianMetric I M) (g : T → SmoothRiemannianMetric I M)
-    (μ : Measure T) [IsFiniteMeasure μ] {f : T × M → V}
-    (hf : AEStronglyMeasurable
-      (fun z : T × M => riemannianVolumeDensity q (g z.1) z.2 • f z)
-      (μ.prod (riemannianVolumeMeasure (I := I) (M := M) q)))
-    {C : ℝ} (hbound : ∀ᵐ t ∂μ,
-      (∫ x, ‖f (t, x)‖ ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) ≤ C) :
-    Integrable
-      (fun t => ∫ x, f (t, x) ∂riemannianVolumeMeasure (I := I) (M := M) (g t)) μ ∧
-      ‖∫ t, ∫ x, f (t, x) ∂riemannianVolumeMeasure (I := I) (M := M) (g t) ∂μ‖ ≤
-        C * μ.real univ := by
-  obtain ⟨hi, hb⟩ := integrable_integral_riemannianVolumeMeasure_of_integral_norm_le
-    q g μ hf (integrable_const C) hbound
-  exact ⟨hi, by simpa only [integral_const, smul_eq_mul, mul_comm] using hb⟩
-
 end DifferentialGeometry.Integral.Measure
