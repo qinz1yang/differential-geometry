@@ -32,15 +32,12 @@ def innerCofactor (K η₂ η₁ q : ℝ) : ℝ :=
 def innerBridge (K η₂ η₁ w q : ℝ) : ℂ :=
   twoCircle (3 / 2) (-(3 / 2)) (coneProfile K η₂) (coneProfile K η₁) w (innerCofactor K η₂ η₁ q)
 
-theorem abs_three_halves {b : ℝ} (hb : b = 3 / 2 ∨ b = -(3 / 2)) : |b| = 3 / 2 := by
-  rcases hb with rfl | rfl <;> norm_num
-
 theorem outerBridge_heron (hK : 0 < K) {b y η w q : ℝ} (hb : b = 3 / 2 ∨ b = -(3 / 2))
     (hd : η - y = w ^ 2 * q) :
     ((3 / 2 + coneProfile K y + coneProfile K η) ^ 2 - (b - 0) ^ 2) *
         ((b - 0) ^ 2 - (3 / 2 + coneProfile K y - coneProfile K η) ^ 2) =
       w ^ 2 * outerCofactor K b y η q := by
-  have hab := abs_three_halves hb
+  have hab : |b| = 3 / 2 := by rcases hb with rfl | rfl <;> norm_num
   have hb2 : b ^ 2 = 9 / 4 := by rcases hb with rfl | rfl <;> norm_num
   have hG := coneProfile_sub hK η y
   have e : (b - 0) ^ 2 - (3 / 2 + coneProfile K y - coneProfile K η) ^ 2 =
@@ -52,7 +49,7 @@ theorem outerBridge_heron (hK : 0 < K) {b y η w q : ℝ} (hb : b = 3 / 2 ∨ b 
 
 theorem outerCofactor_pos (hK : 0 < K) {b y η q : ℝ} (hb : b = 3 / 2 ∨ b = -(3 / 2))
     (hy : 0 < y) (hη : 0 < η) (hq : 0 < q) : 0 < outerCofactor K b y η q := by
-  have hab := abs_three_halves hb
+  have hab : |b| = 3 / 2 := by rcases hb with rfl | rfl <;> norm_num
   have hb2 : b ^ 2 = 9 / 4 := by rcases hb with rfl | rfl <;> norm_num
   have h1 := half_le_coneProfile hK y
   have h2 := half_le_coneProfile hK η
