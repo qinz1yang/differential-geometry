@@ -213,36 +213,8 @@ theorem disjoint_sphereSupport_externalCollarSet :
 theorem disjoint_sphereSupport_torusCollarSet : Disjoint D.sphereSupport D.torusCollarSet :=
   disjoint_iUnion_left.2 fun c => disjoint_iUnion_right.2 fun d => D.sphere_torus_seam_disjoint c d
 
-theorem disjoint_externalCollarSet_torusCollarSet :
-    Disjoint (externalCollarSet E) D.torusCollarSet :=
-  disjoint_iUnion_left.2 fun i => disjoint_iUnion_right.2 fun c => D.external_torusSeam_disjoint i c
-
-theorem disjoint_operationSupport_protected :
-    Disjoint (D.rimSupport ∪ D.sphereSupport) (externalCollarSet E ∪ D.torusCollarSet) :=
-  disjoint_union_left.2
-    ⟨disjoint_union_right.2 ⟨D.disjoint_rimSupport_externalCollarSet,
-        D.disjoint_rimSupport_torusCollarSet⟩,
-      disjoint_union_right.2 ⟨D.disjoint_sphereSupport_externalCollarSet,
-        D.disjoint_sphereSupport_torusCollarSet⟩⟩
-
-theorem disjoint_externalCollarSet_region : Disjoint (externalCollarSet E) D.circ.region :=
-  disjoint_iUnion_left.2 fun i => D.external_region_disjoint i
-
-theorem disjoint_externalCollarSet_handles :
-    Disjoint (externalCollarSet E) (⋃ h, range (D.handle h).map) :=
-  disjoint_iUnion_left.2 fun i => disjoint_iUnion_right.2 fun h => D.external_handle_disjoint i h
-
-theorem disjoint_externalCollarSet_edgeCircles :
-    Disjoint (externalCollarSet E) (⋃ e, range (D.edgeCircle e).piece.map) :=
-  disjoint_iUnion_left.2 fun i => disjoint_iUnion_right.2 fun e =>
-    D.external_edgeCircle_disjoint i e
-
 theorem disjoint_sphereSupport_region : Disjoint D.sphereSupport D.circ.region :=
   disjoint_iUnion_left.2 fun c => D.sphereSeam_region_disjoint c
-
-theorem disjoint_sphereSupport_handles :
-    Disjoint D.sphereSupport (⋃ h, range (D.handle h).map) :=
-  disjoint_iUnion_left.2 fun c => disjoint_iUnion_right.2 fun h => D.sphereSeam_handle_disjoint c h
 
 theorem rimChart_target_subset_roundingSupport (h : Fin D.handleCount) (b : Bool) :
     (D.rimChart h b).target ⊆ D.circ.roundingSupport (D.handleCorner h b) := by
@@ -290,10 +262,6 @@ theorem disjoint_roundingSupport_externalCollarSet (k : Fin D.circ.cornerCount) 
 theorem disjoint_roundingSupport_torusCollarSet (k : Fin D.circ.cornerCount) :
     Disjoint (D.circ.roundingSupport k) D.torusCollarSet :=
   D.disjoint_rimSupport_torusCollarSet.mono_left (D.roundingSupport_subset_rimSupport k)
-
-theorem disjoint_roundingSupport_sphereSupport (k : Fin D.circ.cornerCount) :
-    Disjoint (D.circ.roundingSupport k) D.sphereSupport :=
-  D.disjoint_rimSupport_sphereSupport.mono_left (D.roundingSupport_subset_rimSupport k)
 
 end DecompositionCertificate
 
