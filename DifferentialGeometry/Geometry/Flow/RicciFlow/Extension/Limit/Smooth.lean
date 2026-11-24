@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Extend
-public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointLimit
+public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointIntegrableLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Gluing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.Existence
 

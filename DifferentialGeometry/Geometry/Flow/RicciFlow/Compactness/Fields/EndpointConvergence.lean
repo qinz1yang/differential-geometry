@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointUniformLimit
+public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointIntegrableLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.ClosedIntervalBounds
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartFrameBounds
 

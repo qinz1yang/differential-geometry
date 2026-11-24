@@ -247,9 +247,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComp
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DirectionalContraction
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointIntegrableLimit
-public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointSpatialDerivative
-public import DifferentialGeometry.Analysis.Calculus.Derivative.EndpointUniformLimit
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ForwardTimeDifference
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Gluing
 public import DifferentialGeometry.Analysis.Calculus.Derivative.HilbertBasis
