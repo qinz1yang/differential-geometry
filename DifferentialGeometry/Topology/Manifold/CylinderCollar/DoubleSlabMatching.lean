@@ -61,9 +61,6 @@ private theorem reverseCylinder_band :
     rw [reverseCylinder_apply]
     simp only [sub_sub_cancel,Prod.mk.eta]
 
-private theorem reverseCylinder_involutive (q : SphereCylinder) : reverseCylinder (reverseCylinder q) = q := by
-  simp only [reverseCylinder_apply,sub_sub_cancel,Prod.mk.eta]
-
 theorem exists_two_ended_slab_collar_matching
     (P₀ P₁ Q : PartialDiffeomorph SphereCylinderModel I SphereCylinder M ∞)
     (hP₀ : univ ×ˢ Icc (0 : ℝ) 1 ⊆ P₀.source)
@@ -118,7 +115,9 @@ theorem exists_two_ended_slab_collar_matching
       _ = _ := by rw [hUb,hF₀band]
   have hUfix (q : SphereCylinder) (hq : q.2 ≤ 1/2) : U q = q := by
     change R (F₁ (R q)) = q
-    rw [hF₁fix _ (by rw [reverseCylinder_apply]; change (1/2:ℝ) ≤ 1-q.2; linarith),reverseCylinder_involutive]
+    rw [hF₁fix _ (by rw [reverseCylinder_apply]; change (1/2:ℝ) ≤ 1-q.2; linarith)]
+    change reverseCylinder (reverseCylinder q) = q
+    simp only [reverseCylinder_apply, sub_sub_cancel, Prod.mk.eta]
   refine ⟨G,hGb,?_,?_,?_,?_⟩
   · intro z
     change F₀ (U (z,0)) = _
@@ -190,8 +189,8 @@ theorem exists_double_slab_collar_matching
         exact ⟨R q,⟨mem_univ _,by rw [reverseCylinder_apply]; change 1-q.2 = 1-t; rw [hq.2]⟩,rfl⟩
       · rintro ⟨q,hq,rfl⟩
         refine ⟨R q,⟨mem_univ _,by rw [reverseCylinder_apply]; change 1-q.2 = t; rw [hq.2]; ring⟩,?_⟩
-        change c (R (R q)) = c q
-        rw [reverseCylinder_involutive]
+        change c (reverseCylinder (reverseCylinder q)) = c q
+        simp only [reverseCylinder_apply, sub_sub_cancel, Prod.mk.eta]
     rw [he,he]
     norm_num [union_comm]
   have hPzero (z:S2) : a (z,0) = P (z,1) := by
