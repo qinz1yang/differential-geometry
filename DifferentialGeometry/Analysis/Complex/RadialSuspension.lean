@@ -11,7 +11,7 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Metric Filter
 open scoped Topology ContDiff NNReal

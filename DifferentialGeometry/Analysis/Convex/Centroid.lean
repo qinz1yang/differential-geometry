@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Notation
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace Finset
 

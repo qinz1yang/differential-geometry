@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Integration.Convolution.Approximatio
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter Metric MeasureTheory
 open scoped Topology Convolution

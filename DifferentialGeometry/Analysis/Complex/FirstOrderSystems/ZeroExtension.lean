@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeC
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set Filter Asymptotics
 open scoped Topology ContDiff

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.FiniteOrde
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Filter Metric
 open scoped ContDiff Topology

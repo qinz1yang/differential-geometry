@@ -7,7 +7,7 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open scoped ComplexConjugate ContDiff
 

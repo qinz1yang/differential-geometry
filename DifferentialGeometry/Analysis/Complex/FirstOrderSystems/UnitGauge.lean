@@ -11,7 +11,7 @@ public import Mathlib.Tactic.NormNum
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology ContDiff

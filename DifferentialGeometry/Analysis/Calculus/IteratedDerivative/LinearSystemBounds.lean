@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped ContDiff
 

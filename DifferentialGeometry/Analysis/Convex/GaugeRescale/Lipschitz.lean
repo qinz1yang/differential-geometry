@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Module
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Metric Set
 open scoped NNReal

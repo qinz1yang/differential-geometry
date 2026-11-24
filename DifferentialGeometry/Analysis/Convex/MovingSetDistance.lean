@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.MetricSpace.SetDistanceContinuity
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Convex
 

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Filter Metric
 open scoped Topology ContDiff
 

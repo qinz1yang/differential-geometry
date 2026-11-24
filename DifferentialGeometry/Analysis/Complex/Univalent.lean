@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Complex.LocalPower
 
 section
 
-noncomputable section
+section
 
 open Set Filter Metric
 open scoped Topology

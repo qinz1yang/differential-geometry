@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Defs
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Complex Set Function Filter Manifold
 open scoped Manifold ContDiff Topology

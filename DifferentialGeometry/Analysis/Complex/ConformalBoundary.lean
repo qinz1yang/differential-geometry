@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalPair
 
 @[expose] public section
 
-noncomputable section
+section
 open Set Filter
 open scoped Topology ContDiff
 
