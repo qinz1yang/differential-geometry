@@ -17,7 +17,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-open Classical in
 theorem exists_uniformInjectivityScale_and_fiber_encard_le_two_of_close {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [MetricSpace F]
     (K : Geometry.SimplicialComplex ℝ E) [Finite K.faces] (f : E → F)
