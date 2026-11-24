@@ -1406,7 +1406,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Multiplication.Smooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Basic
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Powers.Regularity
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Square
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.ArbitraryTest
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.Identity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.IntegralIdentity
