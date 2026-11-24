@@ -64,18 +64,11 @@ theorem divergence_g_with_boundary_contMDiff [T2Space M]
   filter_upwards [hx] with y hy
   exact voss_weyl_divergence_with_boundary_formula g x X hy
 
-theorem divergence_g_with_boundary_contMDiffOn_interior [T2Space M]
-    (g : SmoothRiemannianMetric I M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    ContMDiffOn I 𝓘(ℝ) ∞ (divergenceGWithBoundary (I := I) g X)
-      (I.interior M) :=
-  (divergence_g_with_boundary_contMDiff g X).contMDiffOn
-
 theorem divergence_g_with_boundary_continuousOn_interior [T2Space M]
     (g : SmoothRiemannianMetric I M)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
-  (divergence_g_with_boundary_contMDiffOn_interior (I := I) g X).continuousOn
+  (divergence_g_with_boundary_contMDiff g X).contMDiffOn.continuousOn
 
 end WithBoundary
 end DivergenceTheorem

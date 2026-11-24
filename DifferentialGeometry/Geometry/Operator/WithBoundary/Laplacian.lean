@@ -169,8 +169,8 @@ theorem Δ_g_with_boundary_contMDiffOn_interior [T2Space M]
     (hf_int : tsupport f ⊆ I.interior M) :
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (ΔGWithBoundary (I := I) g hf hf_int)
       (I.interior M) :=
-  divergence_g_with_boundary_contMDiffOn_interior (I := I) g
-    (gradGWithBoundarySection (I := I) g hf hf_int)
+  (divergence_g_with_boundary_contMDiff g
+    (gradGWithBoundarySection (I := I) g hf hf_int)).contMDiffOn
 
 lemma tsupport_Δ_g_with_boundary_subset (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
