@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeApplications
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyBindings
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge
 public import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 
 @[expose] public section
