@@ -111,19 +111,6 @@ theorem IsLGeodesic.mono
   ⟨fun tau htau => hgamma.1 tau (hsub htau),
     fun tau htau => hgamma.2 tau (hsub htau)⟩
 
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [SigmaCompactSpace M] in
-theorem IsLCritical.isLGeo
-    {S : SolutionOn (I := I) (M := M) D}
-    {T : Real} {gamma : Real → M} {a b : Real}
-    (hcrit : IsLCritical S T gamma a b)
-    (hS : IsSolutionOn (I := I) S)
-    (ha : 0 < a) (hab : a < b)
-    (ht : ∀ tau ∈ Set.Icc a b, T - tau ∈ D.regular) :
-    IsLGeodesic S T gamma (Set.Ioo a b) := by
-  exact (isLCritical_iff_isLGeodesic (S := S) (T := T) (gamma := gamma) (a := a) (b := b)
-    hcrit.1 hS ha hab ht).mp hcrit
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 noncomputable def lRegularizedAccel
@@ -595,24 +582,6 @@ theorem lPhaseSolution_unique_at
       (I := (modelWithCornersSelf Real (Real × (E × E)))) hsection_c hc hc' hc0
   filter_upwards [heq] with s hs
   exact congrArg Prod.snd hs
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [SigmaCompactSpace M] in
-theorem lPhaseSolution_unique
-    (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S)
-    (T : Real) (x0 : M) (z0 : E × E)
-    (hT : T ∈ D.regular)
-    (hz : z0.1 ∈ interior (extChartAt I x0).target)
-    {z z' : Real → E × E}
-    (hz0 : z 0 = z0) (hz0' : z' 0 = z0)
-    (hzsol : ∀ᶠ s in 𝓝 (0 : Real),
-      HasDerivAt z (lPhaseField S T x0 s (z s)) s)
-    (hzsol' : ∀ᶠ s in 𝓝 (0 : Real),
-      HasDerivAt z' (lPhaseField S T x0 s (z' s)) s) :
-    z =ᶠ[𝓝 (0 : Real)] z' := by
-  exact lPhaseSolution_unique_at S hS T x0 0 z0 (by simpa using hT) hz
-    hz0 hz0' hzsol hzsol'
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [FiniteDimensional Real E] [T2Space M] [SigmaCompactSpace M] in
