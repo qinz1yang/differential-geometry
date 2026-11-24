@@ -27,12 +27,6 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-private theorem inv_sqrt_two_div_four_lt_one_div_four : (Real.sqrt 2)⁻¹ / 4 < 1 / 4 := by
-  have h1 : 1 < Real.sqrt 2 := by
-    rw [show (1 : ℝ) = Real.sqrt 1 by simp]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  have h2 : (Real.sqrt 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1
-  linarith
 
 theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hShi : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
@@ -106,7 +100,11 @@ theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.Ri
     lt_of_lt_of_le (inv_pos.mpr (pow_pos
       (Hp.parameters.neckRadius_pos _ (s n).positive.le) 2)) (h2 n)
   have hRb : 0 < ρ - (Real.sqrt 2)⁻¹ / 4 := by
-    linarith only [h11, inv_sqrt_two_div_four_lt_one_div_four]
+    have h1 : 1 < Real.sqrt 2 := by
+      rw [show (1 : ℝ) = Real.sqrt 1 by simp]
+      exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+    have h2 : (Real.sqrt 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1
+    linarith only [h11, h2]
   have hs2 : 0 < (Real.sqrt 2)⁻¹ / 4 := by positivity
   have hcompact : ∀ R : ℝ, 0 < R → R < ρ - (Real.sqrt 2)⁻¹ / 4 → ∀ᶠ n in atTop,
       IsCompact (riemannianClosedBallOf
