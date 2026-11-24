@@ -15,14 +15,6 @@ namespace DifferentialGeometry.MetricGeometry
 variable {M H V : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-private theorem norm_apply_sub_le {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
-    (A : H →L[ℝ] W) (hA : ‖A‖ ≤ 1) (a b : H) : ‖A a - A b‖ ≤ ‖a - b‖ := by
-  have h := (ContinuousMultilinearMap.ofSubsingleton ℝ H W () A).norm_apply_sub_le
-    (fun _ => a) (fun _ => b)
-  have h' : ‖A a - A b‖ ≤ ‖A‖ * ‖a - b‖ := by
-    simpa using h
-  exact h'.trans (mul_le_of_le_one_left (norm_nonneg _) hA)
-
 theorem norm_segment_sub_le (x y : H) {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) :
     ‖((1 - τ) • x + τ • y) - x‖ ≤ ‖y - x‖ := by
   have h : ((1 - τ) • x + τ • y) - x = τ • (y - x) := by
@@ -63,10 +55,14 @@ theorem norm_coordinate_lt_of_ratio_on_segment
     nlinarith
   obtain ⟨hbu, hbv⟩ := hblock p
   have hvdiff : |v X - R * ζ p| ≤ ‖X - F p‖ := by
-    have := norm_apply_sub_le v hv X (F p)
+    have := (ContinuousLinearMap.dist_le_opNorm v X (F p)).trans
+      (mul_le_of_le_one_left dist_nonneg hv)
+    rw [dist_eq_norm, dist_eq_norm] at this
     rwa [hbv, Real.norm_eq_abs] at this
   have hudiff : ‖u X - (R * ζ p) • η p‖ ≤ ‖X - F p‖ := by
-    have := norm_apply_sub_le u hu X (F p)
+    have := (ContinuousLinearMap.dist_le_opNorm u X (F p)).trans
+      (mul_le_of_le_one_left dist_nonneg hu)
+    rw [dist_eq_norm, dist_eq_norm] at this
     rwa [hbu] at this
   set e := ‖X - F p‖
   have hA : 719 / 800 * R < R * ζ p := by
@@ -115,7 +111,9 @@ theorem marker_lt_and_norm_lt_of_marker_gt
     have h3 : c₃ * ρ p ≤ c₃ * (5 * R / 4) := mul_le_mul_of_nonneg_left hρ2 hc₃pos.le
     nlinarith [herr p]
   have hvdiff : |v (E p) - R * ζ p| ≤ ‖E p - F p‖ := by
-    have := norm_apply_sub_le v hv (E p) (F p)
+    have := (ContinuousLinearMap.dist_le_opNorm v (E p) (F p)).trans
+      (mul_le_of_le_one_left dist_nonneg hv)
+    rw [dist_eq_norm, dist_eq_norm] at this
     rwa [(hblock p).2, Real.norm_eq_abs] at this
   have hRζ : R * ζ p ≤ R := by nlinarith [hζ1 p]
   have hvlt : v (E p) < (1 + 1 / 800) * R := by linarith [(abs_le.mp hvdiff).2]
@@ -141,7 +139,10 @@ theorem norm_lt_four_mul_of_full_marker
   have he : ‖E p - F p‖ < R / 800 := by
     have h3 : c₃ * ρ p ≤ c₃ * (5 * R / 4) := mul_le_mul_of_nonneg_left hρ2 hc₃pos.le
     nlinarith [herr p]
-  have hudiff : ‖u (E p) - u (F p)‖ ≤ ‖E p - F p‖ := norm_apply_sub_le u hu (E p) (F p)
+  have hudiff : ‖u (E p) - u (F p)‖ ≤ ‖E p - F p‖ := by
+    simpa only [dist_eq_norm] using
+      (ContinuousLinearMap.dist_le_opNorm u (E p) (F p)).trans
+        (mul_le_of_le_one_left dist_nonneg hu)
   have huF : ‖u (F p)‖ ≤ 7 / 2 * ℓ * R := by
     rw [hblock p, hζ1, mul_one, norm_smul, Real.norm_eq_abs, abs_of_pos hR]
     nlinarith
