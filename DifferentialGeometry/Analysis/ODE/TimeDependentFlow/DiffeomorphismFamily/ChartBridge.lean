@@ -79,31 +79,6 @@ theorem time_dependent_vf_hflow_transported_of_chartLocal
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-theorem time_dependent_vf_diffeomorph_family_of_smooth_bijective
-    (Φ Ψ : ℝ → M → M) (T : ℝ)
-    (hΦ_smooth : ∀ t, 0 < t → t < T → ContMDiff I I ∞ (Φ t))
-    (hΨ_smooth : ∀ t, 0 < t → t < T → ContMDiff I I ∞ (Ψ t))
-    (hΨΦ : ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ x : M, Ψ s (Φ s x) = x)
-    (hΦΨ : ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ x : M, Φ s (Ψ s x) = x) :
-    ∃ (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)),
-      Φ_fam 0 = Diffeomorph.refl I M ∞ ∧
-      (∀ t : ℝ, 0 < t → t < T → ∀ x : M, Φ_fam t x = Φ t x) := by
-  classical
-  have hdiffeo : ∀ t, 0 < t → t < T → ∃ d : M ≃ₘ⟮I, I⟯ M, ∀ x : M, d x = Φ t x :=
-    time_dependent_vf_hdiffeo_of_smooth_bijective Φ Ψ T hΦ_smooth hΨ_smooth hΨΦ hΦΨ
-  refine ⟨fun t =>
-    if h : 0 < t ∧ t < T then (hdiffeo t h.1 h.2).choose else Diffeomorph.refl I M ∞,
-    ?_, ?_⟩
-  · have h0 : ¬ (0 < (0 : ℝ) ∧ (0 : ℝ) < T) := by
-      rintro ⟨h, _⟩; exact (lt_irrefl 0) h
-    simp only [h0, dite_eq_right, not_false_iff]
-  · intro t ht htT x
-    have hguard : 0 < t ∧ t < T := ⟨ht, htT⟩
-    simp only [hguard, dite_eq_left, and_self]
-    exact (hdiffeo t ht htT).choose_spec x
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
 theorem time_dependent_vf_diffeomorph_family_of_hdiffeo
     (Φ : ℝ → M → M) (T : ℝ)
     (hdiffeo : ∀ t, 0 < t → t < T → ∃ d : M ≃ₘ⟮I, I⟯ M, ∀ x : M, d x = Φ t x) :
@@ -121,5 +96,19 @@ theorem time_dependent_vf_diffeomorph_family_of_hdiffeo
     have hguard : 0 < t ∧ t < T := ⟨ht, htT⟩
     simp only [hguard, dite_eq_left, and_self]
     exact (hdiffeo t ht htT).choose_spec x
+
+omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
+    [SigmaCompactSpace M] in
+theorem time_dependent_vf_diffeomorph_family_of_smooth_bijective
+    (Φ Ψ : ℝ → M → M) (T : ℝ)
+    (hΦ_smooth : ∀ t, 0 < t → t < T → ContMDiff I I ∞ (Φ t))
+    (hΨ_smooth : ∀ t, 0 < t → t < T → ContMDiff I I ∞ (Ψ t))
+    (hΨΦ : ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ x : M, Ψ s (Φ s x) = x)
+    (hΦΨ : ∀ s ∈ Set.Ico (0 : ℝ) T, ∀ x : M, Φ s (Ψ s x) = x) :
+    ∃ (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M)),
+      Φ_fam 0 = Diffeomorph.refl I M ∞ ∧
+      (∀ t : ℝ, 0 < t → t < T → ∀ x : M, Φ_fam t x = Φ t x) := by
+  exact time_dependent_vf_diffeomorph_family_of_hdiffeo Φ T
+    (time_dependent_vf_hdiffeo_of_smooth_bijective Φ Ψ T hΦ_smooth hΨ_smooth hΨΦ hΦΨ)
 
 end DifferentialGeometry.Analysis.ODE
