@@ -6411,7 +6411,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegiona
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlim
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalSlimValue
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderInSource
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRemainderSaturated
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementCentre
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementChain
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPieces
@@ -6423,10 +6422,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryResidua
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainAdjustment
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRim
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimCornerSection
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimFacePartition
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimInterior
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimVertical
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsCertificate
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsLanding
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRowsOfChain
