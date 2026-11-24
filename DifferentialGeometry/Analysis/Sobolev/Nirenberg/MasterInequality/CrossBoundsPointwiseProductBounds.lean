@@ -122,16 +122,6 @@ theorem abs_diffQuot_a_le_of_bound_on_set
   exact hM y (hx hy)
 
 omit [NeZero d] in
-private theorem abs_translate_le_of_bound_on_set
-    {a : E → ℝ} (k : Fin d) (h : ℝ)
-    {K : Set E} {M : ℝ}
-    (hM : ∀ y ∈ K, |a y| ≤ M)
-    {x : E} (hx : x + h • EuclideanSpace.single k 1 ∈ K) :
-    |Sobolev.translate k h a x| ≤ M := by
-  unfold Sobolev.translate
-  exact hM _ hx
-
-omit [NeZero d] in
 private theorem shift_in_omega'
     (η : E → ℝ) (k : Fin d) {h h₀ : ℝ}
     {Ω' : Set E}
