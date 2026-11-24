@@ -4420,7 +4420,6 @@ public import DifferentialGeometry.Analysis.Spectral.HilbertScale.SpectralCompar
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.ConnectionLaplacianMaximalRegularity
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.FirstOrderExtensions
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.LowerScalePathDecomposition
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.SecondOrderExtensions
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Action.SelfBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.DeTurckPrincipalCoefficientIdentity
