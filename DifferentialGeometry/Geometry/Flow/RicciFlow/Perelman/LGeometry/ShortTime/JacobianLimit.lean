@@ -14,11 +14,9 @@ open _root_.Bundle Filter Set
 open scoped ContDiff _root_.Manifold _root_.Topology
 
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Riemannian.AlongCurve
 open DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong
-open DifferentialGeometry.Integral.Measure
 
 universe u uE uH
 

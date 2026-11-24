@@ -13,7 +13,6 @@ namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Tensor.Multilinear
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
