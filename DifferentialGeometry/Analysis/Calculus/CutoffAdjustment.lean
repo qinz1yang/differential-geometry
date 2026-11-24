@@ -30,7 +30,7 @@ theorem cutoff_adjustment_value_derivative_le {f : E → H} {ψ : H → ℝ} {v 
   dsimp
   constructor
   · rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg hcutoff.1]
-    have hh := mul_le_mul_of_nonneg_right hcutoff.2 (norm_nonneg (v (f x)))
+    have := mul_le_mul_of_nonneg_right hcutoff.2 (norm_nonneg (v (f x)))
     nlinarith
   · change ‖fderiv ℝ (f + (ψ ∘ f) • (v ∘ f)) x - fderiv ℝ f x‖ ≤ _
     rw [hg.fderiv, add_sub_cancel_left]

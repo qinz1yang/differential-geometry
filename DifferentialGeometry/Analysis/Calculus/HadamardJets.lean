@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter
 open scoped ContDiff Topology
@@ -177,7 +177,7 @@ theorem hadamard_jets (Ks : Set E) (M : ℝ) (hM0 : 0 ≤ M) (l : ℕ) :
         (fderiv ℝ ζ y)) from rfl, iteratedFDeriv_add_apply hT₁ hT₂]
     refine (norm_add_le _ _).trans ?_
     set S : ℝ := ∑ j ∈ Finset.range (l + 1 + 1), ‖iteratedFDeriv ℝ j ζ x‖ with hS
-    have hS0 : 0 ≤ S := Finset.sum_nonneg fun _ _ => norm_nonneg _
+    have : 0 ≤ S := Finset.sum_nonneg fun _ _ => norm_nonneg _
     have hsub : ∑ i ∈ Finset.range (l + 1), ‖iteratedFDeriv ℝ i ζ x‖ ≤ S :=
       Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (by omega))
         (fun _ _ _ => norm_nonneg _)
@@ -191,7 +191,7 @@ theorem hadamard_jets (Ks : Set E) (M : ℝ) (hM0 : 0 ≤ M) (l : ℕ) :
           ‖iteratedFDerivWithin ℝ (l - i) (fderiv ℝ ζ) V x‖ ≤
         (l.choose i : ℝ) * ((i.factorial : ℝ) * M * 2 ^ i) * S := by
       intro i hi
-      have hil : i ≤ l := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
+      have : i ≤ l := Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)
       have hC : ∀ j ≤ i, ‖iteratedFDerivWithin ℝ j Θ₂ univ ((fun y => (y, ζ y)) x)‖ ≤ M := by
         intro j hjl
         rw [iteratedFDerivWithin_univ]

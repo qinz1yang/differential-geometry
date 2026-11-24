@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set
 open scoped Topology
@@ -108,10 +108,10 @@ theorem uniform_right_derivative_convergence_of_uniform_convergence
   let h : ℝ := min ((τ - θ) / 2) (ε / (8 * (M + 1)))
   have hden : 0 < 8 * (M + 1) := by positivity
   have hh : 0 < h := lt_min (by positivity) (div_pos hε hden)
-  have hmargin : h ≤ (τ - θ) / 2 := min_le_left _ _
+  have : h ≤ (τ - θ) / 2 := min_le_left _ _
   have hsmall : h ≤ ε / (8 * (M + 1)) := min_le_right _ _
-  have hMh : 2 * M * h ≤ ε / 4 := by
-    have hm := (le_div_iff₀ hden).mp hsmall
+  have : 2 * M * h ≤ ε / 4 := by
+    have := (le_div_iff₀ hden).mp hsmall
     nlinarith
   let η : ℝ := ε * h / 8
   have hη : 0 < η := by positivity

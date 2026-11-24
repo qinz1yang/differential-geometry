@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Comp
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 
@@ -29,8 +29,8 @@ theorem exists_norm_fderiv_apply_sub_le_of_isCompact {V W : Type*}
   obtain ⟨A, hA⟩ := hK.exists_bound_of_continuousOn (hDF.continuousOn.mono hKU)
   refine ⟨max A 0, B, le_max_right _ _, B.coe_nonneg, ?_⟩
   intro x hx y hy p q
-  have hAx : ‖fderiv ℝ F x‖ ≤ max A 0 := (hA x hx).trans (le_max_left _ _)
-  have hBxy : ‖fderiv ℝ F x - fderiv ℝ F y‖ ≤ B * ‖x - y‖ :=
+  have : ‖fderiv ℝ F x‖ ≤ max A 0 := (hA x hx).trans (le_max_left _ _)
+  have : ‖fderiv ℝ F x - fderiv ℝ F y‖ ≤ B * ‖x - y‖ :=
     hB.norm_sub_le hx hy
   calc
     ‖fderiv ℝ F x p - fderiv ℝ F y q‖ =

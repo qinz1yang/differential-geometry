@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Calculus
 
@@ -28,7 +28,7 @@ theorem exists_maximal_bad_point_good_above_double
     refine ⟨K, ?_⟩
     rintro r ⟨x, t, hTt, htt0, -, -, rfl⟩
     exact hK t ⟨hTt, htt0.trans hη0.le⟩ x
-  have hle : u x0 t0 ≤ sSup B := le_csSup hbdd hmem
+  have : u x0 t0 ≤ sSup B := le_csSup hbdd hmem
   have hhalf : sSup B / 2 < sSup B := by linarith
   obtain ⟨r, hrB, hr⟩ := exists_lt_of_lt_csSup ⟨_, hmem⟩ hhalf
   obtain ⟨x1, t1, hTt1, ht1t0, hq1, hbad1, rfl⟩ := hrB
@@ -37,7 +37,7 @@ theorem exists_maximal_bad_point_good_above_double
   by_contra hgood
   have hqy : q < u y t := by linarith
   have hyB : u y t ∈ B := ⟨y, t, hTt, htt1.trans ht1t0, hqy, hgood, rfl⟩
-  have hyle := le_csSup hbdd hyB
+  have := le_csSup hbdd hyB
   linarith
 
 end DifferentialGeometry.Analysis.Calculus

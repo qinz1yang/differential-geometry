@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology
@@ -92,7 +92,7 @@ theorem affine_of_rate_in_band_of_le {h h' : ℝ → ℝ} (hd : ∀ t, HasDerivA
       have hym : y ∈ Ioo (x - ε) (x + ε) := ⟨by linarith [hy.1], hy.2⟩
       have hn := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hD (C := 0)
         (fun y hy => by simp) (convex_Ioo _ _) hxm hym
-      have h3 : (h y - c * y) - (h x - c * x) = 0 :=
+      have : (h y - c * y) - (h x - c * x) = 0 :=
         norm_le_zero_iff.mp (by simpa only [zero_mul] using hn)
       change h y = h t₀ + c * (y - t₀)
       linarith

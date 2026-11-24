@@ -43,13 +43,13 @@ theorem exists_slab_between_of_strictMono
     linarith
   obtain ⟨j, hj⟩ : ∃ j : Fin m, S.min' hS = j.succ :=
     ⟨(S.min' hS).pred hk0, (Fin.succ_pred _ hk0).symm⟩
-  have hjle : time j.castSucc ≤ σ := by
+  have : time j.castSucc ≤ σ := by
     by_contra hlt
     have hmem : j.castSucc ∈ S := Finset.mem_filter.mpr ⟨Finset.mem_univ _, not_le.mp hlt⟩
     have hle := S.min'_le _ hmem
     rw [hj] at hle
     exact absurd hle (not_le.mpr (Fin.castSucc_lt_succ (i := j)))
-  have hlt := hmono (Fin.castSucc_lt_succ (i := j))
+  have := hmono (Fin.castSucc_lt_succ (i := j))
   rw [hj] at hk
   refine ⟨j, (σ + time j.succ) / 2, ?_, ?_, ?_⟩ <;> linarith
 

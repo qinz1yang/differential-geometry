@@ -5,7 +5,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Function Manifold
 open scoped Manifold ContDiff
@@ -31,7 +31,7 @@ theorem mul_pos_preserves_zero_sublevel_regular {E H M : Type*}
       by_contra hf
       change ¬ f x ≤ 0 at hf
       have hfpos : 0 < f x := lt_of_not_ge hf
-      have hprod : 0 < g x * f x := mul_pos (hpos x) hfpos
+      have : 0 < g x * f x := mul_pos (hpos x) hfpos
       linarith
     · intro hf
       exact mul_nonpos_of_nonneg_of_nonpos (hpos x).le hf

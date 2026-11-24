@@ -157,7 +157,7 @@ theorem right_slope_le_of_upper_contact
     rw [slope_def_field, add_sub_cancel_left]
   have hlt := hdelta' hdist hmem
   rw [hsl] at hlt
-  have hreal : (L (t₀ + h) - L t₀) / h < variation + epsilon / 2 :=
+  have : (L (t₀ + h) - L t₀) / h < variation + epsilon / 2 :=
     EReal.coe_lt_coe_iff.mp hlt
   linarith
 
@@ -172,8 +172,8 @@ theorem slope_le_add_of_upper_bound
     DifferentialGeometry.Analysis.right_slope_le_of_upper_contact ht₀ hderiv hle heq
       (epsilon / 2) (by linarith)
   refine ⟨delta, hdelta, fun h hh hb => ?_⟩
-  have h := hdelta' h hh hb
-  have hhalf : variation + epsilon / 2 ≤ upper + epsilon := by linarith
+  have := hdelta' h hh hb
+  have : variation + epsilon / 2 ≤ upper + epsilon := by linarith
   linarith
 
 theorem upper_right_slope_le_of_comparison {W f : ℝ → ℝ} {a b t L : ℝ}
@@ -212,7 +212,7 @@ end
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter
 open scoped BigOperators Topology
@@ -245,7 +245,7 @@ theorem directional_second_difference_limit_le_of_upper_contact
   apply le_of_tendsto_of_tendsto hlim hpsilim
   filter_upwards [hh.eventually (hline_lim.eventually hle),
     hm.eventually (hline_lim.eventually hle)] with i hip him
-  have him' : f (x - h i • v) ≤ psi (x - h i • v) := by
+  have : f (x - h i • v) ≤ psi (x - h i • v) := by
     simpa only [neg_smul, ← sub_eq_add_neg] using him
   apply div_le_div_of_nonneg_right _ (sq_nonneg (h i))
   rw [heq]

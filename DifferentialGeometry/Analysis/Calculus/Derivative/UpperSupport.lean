@@ -11,7 +11,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Comp
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology
@@ -27,7 +27,7 @@ private theorem le_of_forall_upper_support_deriv_neg {f : ℝ → ℝ} {a b c : 
   refine le_of_forall_pos_le_add fun δ hδ => ?_
   set δ' := min δ (1 / 2) with hδ'
   have hδ'pos : 0 < δ' := lt_min hδ (by norm_num)
-  have hδ'1 : δ' < 1 := (min_le_right δ (1 / 2)).trans_lt (by norm_num)
+  have : δ' < 1 := (min_le_right δ (1 / 2)).trans_lt (by norm_num)
   suffices h : f b ≤ c + δ' from h.trans (by linarith [min_le_left δ (1 / 2)])
   let S : Set ℝ := {r | f r ≤ c + δ'}
   have hs_closed : IsClosed (S ∩ Icc a b) := by

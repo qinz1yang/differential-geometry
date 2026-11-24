@@ -27,14 +27,14 @@ theorem descendingIntervalProfile_mem_Icc (a b x : ℝ) :
 theorem descendingIntervalProfile_one {a b x : ℝ} (hab : a < b) (hx : x ≤ a) :
     descendingIntervalProfile a b x = 1 := by
   apply CutoffProfile.one_of_le_one
-  have hq : (x - a) / (b - a) ≤ 0 :=
+  have : (x - a) / (b - a) ≤ 0 :=
     div_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hx) (sub_pos.mpr hab).le
   linarith
 
 theorem descendingIntervalProfile_zero {a b x : ℝ} (hab : a < b) (hx : b ≤ x) :
     descendingIntervalProfile a b x = 0 := by
   apply CutoffProfile.zero_of_two_le
-  have hq : 1 ≤ (x - a) / (b - a) := (le_div_iff₀ (sub_pos.mpr hab)).mpr (by linarith)
+  have : 1 ≤ (x - a) / (b - a) := (le_div_iff₀ (sub_pos.mpr hab)).mpr (by linarith)
   linarith
 
 theorem antitone_descendingIntervalProfile {a b : ℝ} (hab : a < b) :

@@ -67,7 +67,7 @@ theorem lipschitzOnWith_inv_max_of_quadratic_deriv_bound
       exact hm.elim
     obtain ⟨c, hcA, hcmin⟩ := hcompact.exists_isMinOn hn continuousOn_id
     obtain ⟨d, hdA, hdmax⟩ := hcompact.exists_isMaxOn hn continuousOn_id
-    have hcd : c ≤ d := isMaxOn_iff.mp hdmax c hcA
+    have : c ≤ d := isMaxOn_iff.mp hdmax c hcA
     have hfc : f c = q⁻¹ := by simp only [f, max_eq_left (show r c ≤ q from hcA.2)]
     have hfd : f d = q⁻¹ := by simp only [f, max_eq_left (show r d ≤ q from hdA.2)]
     have hleft : |f c - f u| ≤ C * (c - u) := by
@@ -138,20 +138,20 @@ theorem lt_of_two_mul_lt_of_abs_inv_max_sub_le
   rw [hmax] at hrec
   have h1 : M⁻¹ - Rt⁻¹ ≤ C * Δ := (abs_le.mp hrec).2
   have hpos : 0 < M⁻¹ - Rt⁻¹ := by
-    have hMR : M < Rt := by linarith
+    have : M < Rt := by linarith
     have hsplit : M⁻¹ - Rt⁻¹ = (Rt - M) / (M * Rt) := by
       field_simp
     rw [hsplit]
     exact div_pos (by linarith) (mul_pos hM hRt0)
   have hCΔ : 0 < C * Δ := lt_of_lt_of_le hpos h1
-  have hΔ : 0 < Δ := pos_of_mul_pos_right hCΔ C.coe_nonneg
-  have hkey : 1 < C * Rt * Δ := by
-    have h2 : Rt * (M⁻¹ - Rt⁻¹) = Rt / M - 1 := by
+  have : 0 < Δ := pos_of_mul_pos_right hCΔ C.coe_nonneg
+  have : 1 < C * Rt * Δ := by
+    have : Rt * (M⁻¹ - Rt⁻¹) = Rt / M - 1 := by
       field_simp
-    have h3 : (1 : ℝ) < Rt / M - 1 := by
-      have h4 : (2 : ℝ) < Rt / M := (lt_div_iff₀ hM).mpr (by linarith)
+    have : (1 : ℝ) < Rt / M - 1 := by
+      have : (2 : ℝ) < Rt / M := (lt_div_iff₀ hM).mpr (by linarith)
       linarith
-    have h5 : Rt * (M⁻¹ - Rt⁻¹) ≤ Rt * (C * Δ) :=
+    have : Rt * (M⁻¹ - Rt⁻¹) ≤ Rt * (C * Δ) :=
       mul_le_mul_of_nonneg_left h1 hRt0.le
     nlinarith
   nlinarith

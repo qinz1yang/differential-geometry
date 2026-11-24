@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Analysis
 
 theorem smoothTransition_one_sub (x : ℝ) :
     Real.smoothTransition (1 - x) = 1 - Real.smoothTransition x := by
-  have hden := (Real.smoothTransition.pos_denom x).ne'
+  have := (Real.smoothTransition.pos_denom x).ne'
   simp only [Real.smoothTransition, sub_sub_cancel]
   rw [add_comm (expNegInvGlue (1 - x)) (expNegInvGlue x)]
   field_simp

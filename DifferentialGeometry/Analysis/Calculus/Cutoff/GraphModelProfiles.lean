@@ -116,7 +116,7 @@ theorem scaledEdgeCoordinateProfile_bounds {ℓ : ℝ} (hℓ : 0 < ℓ) :
     (∀ x, ‖fderiv ℝ (scaledEdgeCoordinateProfile ℓ) x‖ ≤ edgeProfileDerivativeBound * ℓ⁻¹) ∧
     ∀ x, ‖fderiv ℝ (fderiv ℝ (scaledEdgeCoordinateProfile ℓ)) x‖ ≤
       edgeProfileDerivativeBound * ℓ⁻¹ ^ 2 := by
-  have hP := edgeProfileDerivativeBound_ge_one
+  have := edgeProfileDerivativeBound_ge_one
   have hf := edgeProfiles_derivative_le (f := edgeCoordinateProfile) (by simp)
   have hL : ‖(ℓ⁻¹ • ContinuousLinearMap.id ℝ ℝ : ℝ →L[ℝ] ℝ)‖ ≤ ℓ⁻¹ := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hℓ)]
@@ -154,7 +154,7 @@ theorem scaledModelBlock_derivative_bounds {ℓ s : ℝ} (hℓ : 1 ≤ ℓ) (hs 
         50 * (edgeProfileDerivativeBound + 1) := by
   have hℓ0 : 0 < ℓ := by linarith
   have hs0 : 0 < s := by linarith
-  have hP := edgeProfileDerivativeBound_ge_one
+  have := edgeProfileDerivativeBound_ge_one
   set P := edgeProfileDerivativeBound
   obtain ⟨hval, hsupp, hfirst, hsecond⟩ := scaledEdgeCoordinateProfile_bounds hℓ0
   have hinv : ℓ⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hℓ
@@ -177,8 +177,8 @@ theorem scaledModelBlock_derivative_bounds {ℓ s : ℝ} (hℓ : 1 ≤ ℓ) (hs 
           = 2 * (P * ℓ⁻¹) + 9 * P * (ℓ * ℓ⁻¹ ^ 2) + P * ℓ⁻¹ ^ 2 := by ring
         _ = 11 * P * ℓ⁻¹ + P * ℓ⁻¹ ^ 2 := by rw [this]; ring
     rw [this]
-    have h1 : P * ℓ⁻¹ ≤ P := by nlinarith
-    have h2 : P * ℓ⁻¹ ^ 2 ≤ P := by nlinarith [mul_le_mul hinv hinv hinv0 (by norm_num : (0:ℝ) ≤ 1)]
+    have : P * ℓ⁻¹ ≤ P := by nlinarith
+    have : P * ℓ⁻¹ ^ 2 ≤ P := by nlinarith [mul_le_mul hinv hinv hinv0 (by norm_num : (0:ℝ) ≤ 1)]
     nlinarith
 
 theorem scaledModelBlock_c1_comp_sub_le {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -189,7 +189,7 @@ theorem scaledModelBlock_c1_comp_sub_le {X : Type*} [NormedAddCommGroup X] [Norm
     max ‖scaledModelBlock ℓ s (U x) - scaledModelBlock ℓ s (V x)‖
       ‖fderiv ℝ (scaledModelBlock ℓ s ∘ U) x - fderiv ℝ (scaledModelBlock ℓ s ∘ V) x‖ ≤
       200 * (edgeProfileDerivativeBound + 1) * θ := by
-  have hP := edgeProfileDerivativeBound_ge_one
+  have := edgeProfileDerivativeBound_ge_one
   have hW := contDiff_scaledModelBlock ℓ s
   have hDW : Differentiable ℝ (fderiv ℝ (scaledModelBlock ℓ s)) :=
     ((contDiff_succ_iff_fderiv (n := 1)).mp (hW.of_le (by simp))).2.2.differentiable
