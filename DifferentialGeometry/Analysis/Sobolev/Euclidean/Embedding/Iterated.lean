@@ -69,25 +69,6 @@ private theorem exists_cutoff_ball
   · intro x hx
     exact (hχ_one_iff x).1 hx
 
-omit [NeZero d] in
-private lemma cutoff_memWkp_two
-    {x₀ : EuN} {R : ℝ} (hR : 0 < R)
-    {χ : EuN → ℝ} (hχ : ContDiff ℝ (⊤ : ℕ∞) χ) (hχ_compact : HasCompactSupport χ)
-    {u : EuN → ℝ} {Ω : Set EuN}
-    (hball : Metric.ball x₀ (2 * R) ⊆ Ω)
-    (hu : ∀ k : ℕ, MemWkp (d := d) k 2 u Ω) (k : ℕ) :
-    MemWkp (d := d) k 2 (fun x => χ x * u x) (Metric.ball x₀ (2 * R)) := by
-  have h2R_pos : (0 : ℝ) < 2 * R := by linarith
-  have hball_open : IsOpen (Metric.ball x₀ (2 * R)) := Metric.isOpen_ball
-  have hp_one : (1 : ℝ≥0∞) ≤ 2 := by norm_num
-  have hu_ball : MemWkp (d := d) k 2 u (Metric.ball x₀ (2 * R)) :=
-    MemWkp.mono_set (d := d) hp_one hball_open hball (hu k)
-  obtain ⟨C, _hC_nn, hC_bound⟩ :=
-    exists_iter_deriv_bound_of_smooth_compactSupport (d := d) hχ hχ_compact k
-  have hχ_bound : ∀ j ≤ k, ∀ x ∈ Metric.ball x₀ (2 * R),
-      ‖iteratedFDeriv ℝ j χ x‖ ≤ C := fun j hj x _ => hC_bound j hj x
-  exact MemWkp.smul_smooth_bounded (d := d) k hp_one hball_open hχ hχ_bound hu_ball
-
 private theorem tower_to_supercritical
     {Ω : Set EuN} (hΩ_open : IsOpen Ω) (m : ℕ) :
     ∀ (s : ℕ) {p : ℝ}, 1 ≤ p →
@@ -160,8 +141,15 @@ private theorem exists_contDiff_m_rep_ball
     exists_cutoff_ball (d := d) hR
   set v : EuN → ℝ := fun x => χ x * u x with hv_def
   have hv_memWkp : ∀ k : ℕ,
-      MemWkp (d := d) k 2 v (Metric.ball x₀ (2 * R)) := fun k =>
-    cutoff_memWkp_two (d := d) hR hχ_smooth hχ_compact hball hu k
+      MemWkp (d := d) k 2 v (Metric.ball x₀ (2 * R)) := fun k => by
+    have hp_one : (1 : ℝ≥0∞) ≤ 2 := by norm_num
+    have hu_ball : MemWkp (d := d) k 2 u (Metric.ball x₀ (2 * R)) :=
+      MemWkp.mono_set (d := d) hp_one hball_open hball (hu k)
+    obtain ⟨C, _hC_nn, hC_bound⟩ :=
+      exists_iter_deriv_bound_of_smooth_compactSupport (d := d) hχ_smooth hχ_compact k
+    have hχ_bound : ∀ j ≤ k, ∀ x ∈ Metric.ball x₀ (2 * R),
+        ‖iteratedFDeriv ℝ j χ x‖ ≤ C := fun j hj x _ => hC_bound j hj x
+    exact MemWkp.smul_smooth_bounded (d := d) k hp_one hball_open hχ_smooth hχ_bound hu_ball
   have h_support_subset : Function.support v ⊆ Function.support χ := by
     intro x hx
     have hvx : v x ≠ 0 := hx
