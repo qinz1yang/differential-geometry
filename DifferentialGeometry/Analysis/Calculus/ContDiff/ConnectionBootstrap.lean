@@ -28,17 +28,6 @@ def connectionRHS (L : E →L[ℝ] F) (A : E →L[ℝ] E →L[ℝ] E) (B : F →
     connectionRHS L A B v w = L (A v w) - B (L v) (L w) := by
   simp [connectionRHS]
 
-theorem contDiffOn_connectionRHS {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    {n : WithTop ℕ∞} {s : Set X} {L : X → E →L[ℝ] F} {A : X → E →L[ℝ] E →L[ℝ] E}
-    {B : X → F →L[ℝ] F →L[ℝ] F} (hL : ContDiffOn ℝ n L s) (hA : ContDiffOn ℝ n A s)
-    (hB : ContDiffOn ℝ n B s) :
-    ContDiffOn ℝ n (fun z => connectionRHS (L z) (A z) (B z)) s := by
-  unfold connectionRHS
-  refine ContDiffOn.sub ?_ ?_
-  · exact ((ContinuousLinearMap.compL ℝ E E F).contDiff.comp_contDiffOn hL).clm_comp hA
-  · exact (((ContinuousLinearMap.compL ℝ E F F).flip).contDiff.comp_contDiffOn hL).clm_comp
-      (hB.clm_comp hL)
-
 theorem contDiffOn_of_fderiv_fderiv_eq {U : Set E} (hU : IsOpen U) {V : Set F} {f : E → F}
     {m : ℕ} {A : E → E →L[ℝ] E →L[ℝ] E} {B : F → F →L[ℝ] F →L[ℝ] F}
     (hf : ContDiffOn ℝ 2 f U) (hfV : MapsTo f U V) (hA : ContDiffOn ℝ m A U)
@@ -68,7 +57,13 @@ theorem contDiffOn_of_fderiv_fderiv_eq {U : Set E} (hU : IsOpen U) {V : Set F} {
         (hB.of_le hk1).comp (hfk.of_le hk2) hfV
       have hRHS : ContDiffOn ℝ ((k + 1 : ℕ) : WithTop ℕ∞)
           (fun z => connectionRHS (fderiv ℝ f z) (A z) (B (f z))) U :=
-        contDiffOn_connectionRHS hDf (hA.of_le hk1) hBf
+        by
+          unfold connectionRHS
+          refine ContDiffOn.sub ?_ ?_
+          · exact ((ContinuousLinearMap.compL ℝ E E F).contDiff.comp_contDiffOn
+              hDf).clm_comp (hA.of_le hk1)
+          · exact (((ContinuousLinearMap.compL ℝ E F F).flip).contDiff.comp_contDiffOn
+              hDf).clm_comp (hBf.clm_comp hDf)
       have hD2f : ContDiffOn ℝ ((k + 1 : ℕ) : WithTop ℕ∞) (fderiv ℝ (fderiv ℝ f)) U :=
         hRHS.congr (fun z hz => hD2 z hz)
       have hDf' : ContDiffOn ℝ ((k + 2 : ℕ) : WithTop ℕ∞) (fderiv ℝ f) U := by
