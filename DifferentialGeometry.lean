@@ -5736,7 +5736,6 @@ public import DifferentialGeometry.Geometry.Collapse.Boundary.Scale
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainConditions
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistence
 public import DifferentialGeometry.Geometry.Collapse.BoundaryChainThresholdExistenceFromCirclePlane
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseCornerCharts
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.BaseFaces
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerCusp
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.CornerDiskPlane
