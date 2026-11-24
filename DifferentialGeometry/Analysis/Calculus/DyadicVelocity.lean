@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingGlue
+public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Geometry.Metric.Scaling
 
 @[expose] public section
