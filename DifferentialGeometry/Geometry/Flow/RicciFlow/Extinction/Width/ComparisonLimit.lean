@@ -18,11 +18,6 @@ namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 open Surgery.Topology
 
-private theorem le_liminf_of_eventually_le_mul {α : Type*} {l : Filter α} [l.NeBot]
-    {a : ℝ≥0∞} {v m : α → ℝ≥0∞} (hm : Tendsto m l (𝓝 1))
-    (h : ∀ᶠ s in l, a ≤ m s * v s) : a ≤ liminf v l :=
-  ENNReal.le_liminf_of_eventually_le_mul hm h
-
 variable {M N : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [CompactSpace M] [ConnectedSpace M]
   [TopologicalSpace N] [ChartedSpace ThreeSpace N] [IsManifold ThreeModel ∞ N]
@@ -60,6 +55,6 @@ theorem classWidth_le_liminf_of_lipschitzComparison
     rw [hL] at hw
     rw [← ENNReal.ofReal_mul (sq_nonneg (ell s))]
     exact ENNReal.ofReal_le_ofReal hw
-  exact le_liminf_of_eventually_le_mul hm hbase
+  exact ENNReal.le_liminf_of_eventually_le_mul hm hbase
 
 end DifferentialGeometry.RicciFlow.Extinction.Width
