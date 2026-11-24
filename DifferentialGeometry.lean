@@ -2522,7 +2522,6 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.SelfAdjointEigenvector
 public import DifferentialGeometry.Analysis.LinearAlgebra.Splitting
 public import DifferentialGeometry.Analysis.LinearAlgebra.TraceBound
 public import DifferentialGeometry.Analysis.Logic.Dite
-public import DifferentialGeometry.Analysis.Matrix.AdjugateRank
 public import DifferentialGeometry.Analysis.Matrix.BlockDeterminant
 public import DifferentialGeometry.Analysis.Matrix.BoundedTorsion
 public import DifferentialGeometry.Analysis.Matrix.ContDiff
