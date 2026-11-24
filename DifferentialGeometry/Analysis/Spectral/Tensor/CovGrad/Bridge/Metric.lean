@@ -151,60 +151,6 @@ private lemma lower_covGrad_insertNth_basis
         (fun j : Fin (s + 1) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (I' (Fin.natAdd r j)))]
   rw [hdir, hupper, hcov]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-private lemma gramInv_prod_insertNth_split
-    (g : SmoothRiemannianMetric I M) (x : M) (r s : ℕ)
-    (k l : Fin (Module.finrank ℝ E))
-    (i j : Fin (r + s) → Fin (Module.finrank ℝ E)) :
-    (∏ a : Fin (r + (s + 1)),
-        (gramMatrixAt (I := I) (M := M) g x)⁻¹
-          ((Fin.insertNth (diffSlot r s) k i : Fin (r + (s + 1)) →
-            Fin (Module.finrank ℝ E)) a)
-          ((Fin.insertNth (diffSlot r s) l j : Fin (r + (s + 1)) →
-            Fin (Module.finrank ℝ E)) a)) =
-      (gramMatrixAt (I := I) (M := M) g x)⁻¹ k l *
-        ∏ a : Fin (r + s),
-          (gramMatrixAt (I := I) (M := M) g x)⁻¹ (i a) (j a) := by
-  rw [show (∏ a : Fin (r + (s + 1)),
-        (gramMatrixAt (I := I) (M := M) g x)⁻¹
-          ((Fin.insertNth (diffSlot r s) k i : Fin (r + (s + 1)) →
-            Fin (Module.finrank ℝ E)) a)
-          ((Fin.insertNth (diffSlot r s) l j : Fin (r + (s + 1)) →
-            Fin (Module.finrank ℝ E)) a)) =
-      (gramMatrixAt (I := I) (M := M) g x)⁻¹
-          ((Fin.insertNth (diffSlot r s) k i : Fin (r + (s + 1)) →
-            Fin (Module.finrank ℝ E)) (diffSlot r s))
-          ((Fin.insertNth (diffSlot r s) l j : Fin (r + (s + 1)) →
-            Fin (Module.finrank ℝ E)) (diffSlot r s)) *
-        ∏ a : Fin (r + s),
-          (gramMatrixAt (I := I) (M := M) g x)⁻¹
-            ((Fin.insertNth (diffSlot r s) k i : Fin (r + (s + 1)) →
-              Fin (Module.finrank ℝ E)) ((diffSlot r s).succAbove a))
-            ((Fin.insertNth (diffSlot r s) l j : Fin (r + (s + 1)) →
-              Fin (Module.finrank ℝ E)) ((diffSlot r s).succAbove a))
-      from Fin.prod_univ_succAbove _ (diffSlot r s)]
-  rw [Fin.insertNth_apply_same, Fin.insertNth_apply_same]
-  congr 1
-  refine Finset.prod_congr rfl (fun a _ => ?_)
-  rw [Fin.insertNth_apply_succAbove, Fin.insertNth_apply_succAbove]
-
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma sum_reindex_diffSlot (r s : ℕ)
-    (F : (Fin (r + (s + 1)) → Fin (Module.finrank ℝ E)) → ℝ) :
-    ∑ I' : Fin (r + (s + 1)) → Fin (Module.finrank ℝ E), F I' =
-      ∑ k : Fin (Module.finrank ℝ E),
-        ∑ i : Fin (r + s) → Fin (Module.finrank ℝ E),
-          F (Fin.insertNth (diffSlot r s) k i) := by
-  have h1 : ∑ I' : Fin (r + (s + 1)) → Fin (Module.finrank ℝ E), F I' =
-      ∑ ki : Fin (Module.finrank ℝ E) ×
-          (Fin (r + s) → Fin (Module.finrank ℝ E)),
-        F (Fin.insertNth (diffSlot r s) ki.1 ki.2) :=
-    (Equiv.sum_comp
-      (Fin.insertNthEquiv (fun _ : Fin (r + (s + 1)) => Fin (Module.finrank ℝ E))
-        (diffSlot r s)) F).symm
-  rw [h1, Fintype.sum_prod_type]
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
@@ -294,14 +240,59 @@ theorem tensorCovDerivPointwiseInner_eq_tensorInnerPointwise_grad
                 ((covGrad (I := I) (M := M) g r s T).toSection x)))
         from rfl]
     rw [tensorInnerPointwise_0s_eq_sum]
-    rw [sum_reindex_diffSlot]
+    have hreindex :
+        ∀ (F : (Fin (r + (s + 1)) → Fin (Module.finrank ℝ E)) → ℝ),
+          (∑ I' : Fin (r + (s + 1)) → Fin (Module.finrank ℝ E), F I') =
+            ∑ k : Fin (Module.finrank ℝ E),
+              ∑ i : Fin (r + s) → Fin (Module.finrank ℝ E),
+                F (Fin.insertNth (diffSlot r s) k i) := by
+      intro F
+      rw [show (∑ I' : Fin (r + (s + 1)) → Fin (Module.finrank ℝ E), F I') =
+          ∑ ki : Fin (Module.finrank ℝ E) ×
+              (Fin (r + s) → Fin (Module.finrank ℝ E)),
+            F (Fin.insertNth (diffSlot r s) ki.1 ki.2) from
+        (Equiv.sum_comp
+          (Fin.insertNthEquiv (fun _ : Fin (r + (s + 1)) => Fin (Module.finrank ℝ E))
+            (diffSlot r s)) F).symm]
+      rw [Fintype.sum_prod_type]
+    rw [hreindex]
     rw [hcommon_def]
     refine Finset.sum_congr rfl (fun k _ => ?_)
     refine Finset.sum_congr rfl (fun i _ => ?_)
-    rw [sum_reindex_diffSlot]
+    rw [hreindex]
     refine Finset.sum_congr rfl (fun l _ => ?_)
     refine Finset.sum_congr rfl (fun j _ => ?_)
-    rw [gramInv_prod_insertNth_split (I := I) (M := M) g x r s k l i j]
+    rw [show (∏ a : Fin (r + (s + 1)),
+        (gramMatrixAt (I := I) (M := M) g x)⁻¹
+          ((Fin.insertNth (diffSlot r s) k i : Fin (r + (s + 1)) →
+            Fin (Module.finrank ℝ E)) a)
+          ((Fin.insertNth (diffSlot r s) l j : Fin (r + (s + 1)) →
+            Fin (Module.finrank ℝ E)) a)) =
+      (gramMatrixAt (I := I) (M := M) g x)⁻¹ k l *
+        ∏ a : Fin (r + s),
+          (gramMatrixAt (I := I) (M := M) g x)⁻¹ (i a) (j a) from by
+      rw [show (∏ a : Fin (r + (s + 1)),
+          (gramMatrixAt (I := I) (M := M) g x)⁻¹
+            ((Fin.insertNth (diffSlot r s) k i : Fin (r + (s + 1)) →
+              Fin (Module.finrank ℝ E)) a)
+            ((Fin.insertNth (diffSlot r s) l j : Fin (r + (s + 1)) →
+              Fin (Module.finrank ℝ E)) a)) =
+        (gramMatrixAt (I := I) (M := M) g x)⁻¹
+          ((Fin.insertNth (diffSlot r s) k i : Fin (r + (s + 1)) →
+            Fin (Module.finrank ℝ E)) (diffSlot r s))
+          ((Fin.insertNth (diffSlot r s) l j : Fin (r + (s + 1)) →
+            Fin (Module.finrank ℝ E)) (diffSlot r s)) *
+          ∏ a : Fin (r + s),
+            (gramMatrixAt (I := I) (M := M) g x)⁻¹
+              ((Fin.insertNth (diffSlot r s) k i : Fin (r + (s + 1)) →
+                Fin (Module.finrank ℝ E)) ((diffSlot r s).succAbove a))
+              ((Fin.insertNth (diffSlot r s) l j : Fin (r + (s + 1)) →
+                Fin (Module.finrank ℝ E)) ((diffSlot r s).succAbove a))
+        from Fin.prod_univ_succAbove _ (diffSlot r s)]
+      rw [Fin.insertNth_apply_same, Fin.insertNth_apply_same]
+      congr 1
+      refine Finset.prod_congr rfl (fun a _ => ?_)
+      rw [Fin.insertNth_apply_succAbove, Fin.insertNth_apply_succAbove]]
     rw [lower_covGrad_insertNth_basis (I := I) (M := M) g r s S x k i]
     rw [lower_covGrad_insertNth_basis (I := I) (M := M) g r s T x l j]
     rw [hlowS_def, hlowT_def]
