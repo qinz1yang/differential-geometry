@@ -77,8 +77,8 @@ noncomputable section
 
 namespace DifferentialGeometry.Analysis.Integration
 
-open Filter MeasureTheory Manifold Set Topology
-open scoped Manifold Topology ContDiff ENNReal
+open Filter MeasureTheory Manifold Set _root_.Topology
+open scoped Manifold _root_.Topology ContDiff ENNReal
 
 open DifferentialGeometry.Analysis
 

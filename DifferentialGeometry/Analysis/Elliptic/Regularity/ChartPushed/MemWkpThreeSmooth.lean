@@ -56,7 +56,7 @@ theorem derivedChartBilinear_memWkp_two_two_interior
     ∃ Ω'' : Set EuclN,
       IsOpen Ω'' ∧
       IsCompact (closure Ω'') ∧
-      closure Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α ∧
+      closure Ω'' ⊆ Chart.chartTargetEuclid (I := I) (M := M) α ∧
       chartImagePOUTsupport (I := I) (M := M) α ⊆ Ω'' ∧
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) 2 2
@@ -69,9 +69,9 @@ theorem derivedChartBilinear_memWkp_two_two_interior
   set K_α : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hK_α_def
   have hK_α_compact : IsCompact K_α :=
     chartImagePOUTsupport_isCompact (I := I) (M := M) α
-  have hK_α_in_chart : K_α ⊆ chartTargetEuclid (I := I) (M := M) α :=
+  have hK_α_in_chart : K_α ⊆ Chart.chartTargetEuclid (I := I) (M := M) α :=
     chartImagePOUTsupport_subset_target (I := I) (M := M) α
-  have h_chart_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
+  have h_chart_open : IsOpen (Chart.chartTargetEuclid (I := I) (M := M) α) :=
     DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid_isOpen
       (I := I) (M := M) α
   obtain ⟨R_α, hR_α_pos, hR_α_subset⟩ :=
@@ -89,17 +89,17 @@ theorem derivedChartBilinear_memWkp_two_two_interior
     refine closure_minimal (Metric.thickening_subset_cthickening _ _)
       Metric.isClosed_cthickening
   have h_cthick_two_ε_in_chart : Metric.cthickening (2 * ε) K_α ⊆
-      chartTargetEuclid (I := I) (M := M) α := by
+      Chart.chartTargetEuclid (I := I) (M := M) α := by
     have hle : (2 * ε) ≤ R_α := by change 2 * (R_α / 16) ≤ R_α; linarith
     have h := Metric.cthickening_mono hle K_α
     exact h.trans hR_α_subset
   have h_closureΩ''_in_chart :
-      closure Ω'' ⊆ chartTargetEuclid (I := I) (M := M) α :=
+      closure Ω'' ⊆ Chart.chartTargetEuclid (I := I) (M := M) α :=
     h_closureΩ''_sub.trans h_cthick_two_ε_in_chart
   have hΩ''_compact_closure : IsCompact (closure Ω'') :=
     hK_α_compact.cthickening.of_isClosed_subset isClosed_closure h_closureΩ''_sub
   have h_room : Metric.cthickening R₀ (closure Ω'') ⊆
-      chartTargetEuclid (I := I) (M := M) α := by
+      Chart.chartTargetEuclid (I := I) (M := M) α := by
     have h1 : Metric.cthickening R₀ (closure Ω'') ⊆
         Metric.cthickening R₀ (Metric.cthickening (2 * ε) K_α) :=
       Metric.cthickening_subset_of_subset _ h_closureΩ''_sub
@@ -121,12 +121,12 @@ theorem derivedChartBilinear_memWkp_two_two_interior
     refine closure_minimal (Metric.thickening_subset_cthickening _ _)
       Metric.isClosed_cthickening
   have h_cthick_eight_ε_in_chart : Metric.cthickening (8 * ε) K_α ⊆
-      chartTargetEuclid (I := I) (M := M) α := by
+      Chart.chartTargetEuclid (I := I) (M := M) α := by
     have hle : (8 * ε) ≤ R_α := by change 8 * (R_α / 16) ≤ R_α; linarith
     have h := Metric.cthickening_mono hle K_α
     exact h.trans hR_α_subset
   have h_closureΩ'_in_chart :
-      closure Ω' ⊆ chartTargetEuclid (I := I) (M := M) α :=
+      closure Ω' ⊆ Chart.chartTargetEuclid (I := I) (M := M) α :=
     h_closureΩ'_sub.trans h_cthick_eight_ε_in_chart
   have hΩ'_compact_closure : IsCompact (closure Ω') :=
     hK_α_compact.cthickening.of_isClosed_subset isClosed_closure h_closureΩ'_sub

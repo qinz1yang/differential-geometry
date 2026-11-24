@@ -189,17 +189,17 @@ private theorem chosenMthMixed_memWkp_of_chartH_at_all_multi_indices
       (∀ (idx_all : Fin m → Fin (Module.finrank ℝ E)),
         DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
           (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m idx_all)
-          (chartTargetEuclid (I := I) (M := M) α)) →
+          (Chart.chartTargetEuclid (I := I) (M := M) α)) →
       (∀ (idx_next : Fin (m + 1) → Fin (Module.finrank ℝ E)),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) (n_succ + 1) 2
           (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h
             (m + 1) idx_next)
-          (chartTargetEuclid (I := I) (M := M) α)) →
+          (Chart.chartTargetEuclid (I := I) (M := M) α)) →
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (n_succ + 2) 2
         (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m dirs)
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   intro n_succ m dirs h_w1p_m h_memWkp_succ
   refine ⟨h_w1p_m dirs, ?_⟩
   intro i
@@ -214,7 +214,7 @@ private theorem chosenMthMixed_memWkp_of_chartH_at_all_multi_indices
       DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
         (d := Module.finrank ℝ E) 2 i
         (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m dirs)
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α) := by
     rw [chosenMthMixedPartialChartPushedU_succ, h_snoc_last, h_initial_snoc]
   have h_next := h_memWkp_succ (Fin.snoc dirs i)
   rw [h_succ_eq] at h_next
@@ -228,13 +228,13 @@ theorem chartPushed_memWkp_m_plus_two_of_mthMixed_chart_H_two
       ∀ (j : ℕ), j ≤ m → ∀ (idx : Fin j → Fin (Module.finrank ℝ E)),
         DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
           (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h j idx)
-          (chartTargetEuclid (I := I) (M := M) α))
+          (Chart.chartTargetEuclid (I := I) (M := M) α))
     (h_top_memWkp_two :
       ∀ (idx : Fin m → Fin (Module.finrank ℝ E)),
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) 2 2
           (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m idx)
-          (chartTargetEuclid (I := I) (M := M) α)) :
+          (Chart.chartTargetEuclid (I := I) (M := M) α)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) (m + 2) 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
@@ -247,7 +247,7 @@ theorem chartPushed_memWkp_m_plus_two_of_mthMixed_chart_H_two
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (s + 2) 2
         (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h j dirs)
-        (chartTargetEuclid (I := I) (M := M) α) by
+        (Chart.chartTargetEuclid (I := I) (M := M) α) by
     have h_apply := h m 0 (by omega) (Fin.elim0)
     simpa [chosenMthMixedPartialChartPushedU_zero] using h_apply
   intro s
@@ -263,20 +263,20 @@ theorem chartPushed_memWkp_m_plus_two_of_mthMixed_chart_H_two
       have hj_succ_in_m : s + (j + 1) = m := by omega
       have h_w1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
           (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h j dirs)
-          (chartTargetEuclid (I := I) (M := M) α) :=
+          (Chart.chartTargetEuclid (I := I) (M := M) α) :=
         h_intermediate_w1p j hj_le_m dirs
       have h_next : ∀ (idx : Fin (j + 1) → Fin (Module.finrank ℝ E)),
           DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
             (d := Module.finrank ℝ E) (s + 2) 2
             (chosenMthMixedPartialChartPushedU
               (I := I) (M := M) g α u_h (j + 1) idx)
-            (chartTargetEuclid (I := I) (M := M) α) :=
+            (Chart.chartTargetEuclid (I := I) (M := M) α) :=
         fun idx => ih (j + 1) hj_succ_in_m idx
       have h_w1p_at_all : ∀ idx_all : Fin j → Fin (Module.finrank ℝ E),
           DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
             (chosenMthMixedPartialChartPushedU
               (I := I) (M := M) g α u_h j idx_all)
-            (chartTargetEuclid (I := I) (M := M) α) :=
+            (Chart.chartTargetEuclid (I := I) (M := M) α) :=
         h_intermediate_w1p j hj_le_m
       have h_aux := chosenMthMixed_memWkp_of_chartH_at_all_multi_indices
         (I := I) (M := M) g α u_h (s + 1) j dirs h_w1p_at_all h_next
@@ -316,7 +316,7 @@ theorem chartPushed_memWkp_m_plus_two_step
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
           (d := Module.finrank ℝ E) 2 2
           (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m idx)
-          (chartTargetEuclid (I := I) (M := M) α)) :
+          (Chart.chartTargetEuclid (I := I) (M := M) α)) :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) (m + 2) 2
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed
@@ -329,7 +329,7 @@ theorem chartPushed_memWkp_m_plus_two_step
       ∀ (idx : Fin j → Fin (Module.finrank ℝ E)),
         DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
           (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h j idx)
-          (chartTargetEuclid (I := I) (M := M) α) := by
+          (Chart.chartTargetEuclid (I := I) (M := M) α) := by
     intro j hj idx
     have h_parent_j_plus_1 :
         DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
@@ -468,10 +468,10 @@ private structure LevelBundle
   fChartEffective_memWkp :
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) (m - j) 2 data.diffChartForcing
-      (chartTargetEuclid (I := I) (M := M) α)
+      (Chart.chartTargetEuclid (I := I) (M := M) α)
   fChartEffective_ae_zero_off_K :
     data.diffChartForcing =ᵐ[(volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α \
+      (Chart.chartTargetEuclid (I := I) (M := M) α \
         chartImagePOUTsupport (I := I) (M := M) α)]
       (fun _ : EuclN => (0 : ℝ))
 
@@ -504,7 +504,7 @@ private def buildLevelZero
         (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
           (laplacianDomainPow_succ_subset_laplacianDomain
             (I := I) (M := M) g 1 hu_h)).fChart
-        (chartTargetEuclid (I := I) (M := M) α)
+        (Chart.chartTargetEuclid (I := I) (M := M) α)
       rw [Nat.sub_zero]
       exact base_f_chart_memWkp_m
         (I := I) (M := M) g α m
@@ -516,7 +516,7 @@ private def buildLevelZero
         g α (laplacianDomainPow_succ_subset_laplacianDomain
           (I := I) (M := M) g 1 hu_h)).fChart =ᵐ[
         (volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α \
+          (Chart.chartTargetEuclid (I := I) (M := M) α \
             chartImagePOUTsupport (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ))
       have h_ae := base_f_chart_ae_zero_off_chart_image_pou_tsupport (I := I) (M := M) g α
@@ -537,7 +537,7 @@ private def buildLevelStep
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
           ((H1ComplToLp (I := I) (M := M) g u_h :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
-        (chartTargetEuclid (I := I) (M := M) α)) :
+        (Chart.chartTargetEuclid (I := I) (M := M) α)) :
     LevelBundle (I := I) (M := M) g α dirs hu_h m (j + 1) := by
   classical
   have h_chart_H_j_plus_1 :
@@ -546,7 +546,7 @@ private def buildLevelStep
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
           ((H1ComplToLp (I := I) (M := M) g u_h :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Chart.chartTargetEuclid (I := I) (M := M) α) :=
     h_chart_H_m_plus_1_u.le_of_le (by omega : j + 1 ≤ m + 1)
   have h_chart_H_j_plus_2 :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
@@ -554,14 +554,14 @@ private def buildLevelStep
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
           ((H1ComplToLp (I := I) (M := M) g u_h :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Chart.chartTargetEuclid (I := I) (M := M) α) :=
     h_chart_H_m_plus_1_u.le_of_le (by omega : j + 2 ≤ m + 1)
   have h_D_j_W1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 B_j.data.diffChartForcing
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
     have h_le_1 : (1 : ℕ) ≤ m - j := by omega
     have h_w1p_eq : DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) 1 2 B_j.data.diffChartForcing
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Chart.chartTargetEuclid (I := I) (M := M) α) :=
       B_j.fChartEffective_memWkp.le_of_le h_le_1
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p]
       at h_w1p_eq
@@ -580,7 +580,7 @@ private def buildLevelStep
   have h_prev_memWkp_succ :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (K_next + 1) 2 B_j.data.diffChartForcing
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α) := by
     rw [hK_succ_eq]; exact B_j.fChartEffective_memWkp
   have h_chart_H_propagator :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
@@ -588,14 +588,14 @@ private def buildLevelStep
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
           ((H1ComplToLp (I := I) (M := M) g u_h :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α) := by
     rw [hK_next_chart_eq]; exact h_chart_H_m_plus_1_u
   have h_next_memWkp_K :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) K_next 2
         (fChartEffectiveStep (I := I) (M := M) g α u_h j B_j.data.directions
           B_j.data.diffChartForcing (padDirs dirs j))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Chart.chartTargetEuclid (I := I) (M := M) α) :=
     fChartEffectiveStep_memWkp_K_two (I := I) (M := M) g α u_h j K_next
       B_j.data.directions B_j.data.diffChartForcing (padDirs dirs j)
       h_prev_memWkp_succ B_j.fChartEffective_ae_zero_off_K h_chart_H_propagator
@@ -605,21 +605,21 @@ private def buildLevelStep
   have h_D_next_memWkp :
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) (m - (j + 1)) 2 D_next.diffChartForcing
-        (chartTargetEuclid (I := I) (M := M) α) := by
+        (Chart.chartTargetEuclid (I := I) (M := M) α) := by
     rw [h_next_fChartEffective_eq]
     have h_eq : K_next = m - (j + 1) := by omega
     rw [← h_eq]
     exact h_next_memWkp_K
   have h_D_next_ae_zero :
       D_next.diffChartForcing =ᵐ[(volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α \
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
           chartImagePOUTsupport (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) := by
     rw [h_next_fChartEffective_eq]
     have h_diff_open : IsOpen
-        (chartTargetEuclid (I := I) (M := M) α \
+        (Chart.chartTargetEuclid (I := I) (M := M) α \
           chartImagePOUTsupport (I := I) (M := M) α) :=
-      (chartTargetEuclid_isOpen (I := I) (M := M) α).sdiff
+      (Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).sdiff
         (chartImagePOUTsupport_isCompact (I := I) (M := M) α).isClosed
     refine (ae_restrict_iff' h_diff_open.measurableSet).mpr ?_
     refine Filter.Eventually.of_forall ?_
@@ -684,7 +684,7 @@ private theorem chosenMthMixed_memWkp_two_two
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
       (d := Module.finrank ℝ E) 2 2
       (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m dirs)
-      (chartTargetEuclid (I := I) (M := M) α) := by
+      (Chart.chartTargetEuclid (I := I) (M := M) α) := by
   classical
   let B_m : LevelBundle (I := I) (M := M) g α dirs hu_h m m :=
     buildLevel (I := I) (M := M) g α hu_h m dirs
@@ -698,9 +698,9 @@ private theorem chosenMthMixed_memWkp_two_two
     DifferentialGeometry.Analysis.Laplacian.IteratedNirenbergInterior.iteratedDerivedChartBilinear_memWkp_two_two_interior
       (I := I) (M := M) g α m B_m.data h_chart_H_m_plus_1_at_α
   rw [h_directions] at h_memWkp_22_Ω''
-  set Ω : Set EuclN := chartTargetEuclid (I := I) (M := M) α with hΩ_def
+  set Ω : Set EuclN := Chart.chartTargetEuclid (I := I) (M := M) α with hΩ_def
   set Kα : Set EuclN := chartImagePOUTsupport (I := I) (M := M) α with hKα_def
-  have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) α
+  have hΩ_open : IsOpen Ω := Chart.chartTargetEuclid_isOpen (I := I) (M := M) α
   have hKα_compact : IsCompact Kα :=
     chartImagePOUTsupport_isCompact (I := I) (M := M) α
   have hKα_in_Ω : Kα ⊆ Ω :=
@@ -753,7 +753,7 @@ theorem chartPushed_memWkp_succ_jump
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) 2 2
         (chosenMthMixedPartialChartPushedU (I := I) (M := M) g α u_h m idx)
-        (chartTargetEuclid (I := I) (M := M) α) := fun idx =>
+        (Chart.chartTargetEuclid (I := I) (M := M) α) := fun idx =>
     chosenMthMixed_memWkp_two_two (I := I) (M := M) g α hu_h m
       h_chart_H_m_plus_1_u h_chart_H_m_RHS idx
   have h_chart_H_m_plus_1_at_α :
@@ -762,7 +762,7 @@ theorem chartPushed_memWkp_succ_jump
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α
           ((H1ComplToLp (I := I) (M := M) g u_h :
             Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) : M → ℝ))
-        (chartTargetEuclid (I := I) (M := M) α) :=
+        (Chart.chartTargetEuclid (I := I) (M := M) α) :=
     h_chart_H_m_plus_1_u α
   exact chartPushed_memWkp_m_plus_two_step (I := I) (M := M) g α u_h m
     h_chart_H_m_plus_1_at_α h_top_memWkp_two
