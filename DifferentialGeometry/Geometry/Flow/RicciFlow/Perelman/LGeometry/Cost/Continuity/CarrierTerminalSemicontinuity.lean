@@ -31,22 +31,6 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 variable {D : RealTimeInterval}
 
-omit [NeZero (Module.finrank Real E)] in
-private theorem rampUp_add {L : Real} (hL : 0 < L) (z w : E) :
-    timeH1.rampUp L (z + w) = timeH1.rampUp L z + timeH1.rampUp L w :=
-  timeH1.rampUp_add hL z w
-
-private def rampUpLM (L : Real) (hL : 0 < L) :
-    E →ₗ[Real] timeH1 E L :=
-  timeH1.rampUpLinearMap L hL
-
-omit [NeZero (Module.finrank Real E)] in
-private theorem rampUp_tendsto {L : Real} (hL : 0 < L)
-    {z : Nat → E} {z₀ : E} (hz : Tendsto z atTop (nhds z₀)) :
-    Tendsto (fun n ↦ timeH1.rampUp L (z n)) atTop
-      (nhds (timeH1.rampUp L z₀)) :=
-  timeH1.rampUp_tendsto hL hz
-
 omit [NeZero (Module.finrank Real E)] [T2Space M] in
 omit [CompactSpace M] in
 omit [I.Boundaryless] in
@@ -78,7 +62,7 @@ private theorem chart_tail_lim
   let beta0 : Real → M := fun s ↦ (extChartAt I p).symm (u0.toFun (s - c))
   have hL : 0 < b - c := sub_pos.mpr hcb
   have hv : Tendsto v atTop (nhds u0) := by
-    have hr := rampUp_tendsto (E := E) hL hz
+    have hr := timeH1.rampUp_tendsto hL hz
     have hr0 : timeH1.rampUp (b - c) (0 : E) = 0 := by
       simpa only [zero_smul] using
         timeH1.rampUp_smul hL (0 : Real) (0 : E)
@@ -407,7 +391,7 @@ theorem lCost_lt_event_of_carrier
   let v : Nat → timeH1 E (b - c) := fun n ↦
     u0 + timeH1.rampUp (b - c) (z n)
   have hv : Tendsto v atTop (nhds u0) := by
-    have hr := rampUp_tendsto (E := E) (sub_pos.mpr hcb) hz
+    have hr := timeH1.rampUp_tendsto (sub_pos.mpr hcb) hz
     have hr0 : timeH1.rampUp (b - c) (0 : E) = 0 := by
       simpa only [zero_smul] using
         timeH1.rampUp_smul (sub_pos.mpr hcb) (0 : Real) (0 : E)
