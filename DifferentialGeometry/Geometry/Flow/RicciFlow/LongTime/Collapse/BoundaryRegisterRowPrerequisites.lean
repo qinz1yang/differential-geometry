@@ -93,11 +93,6 @@ theorem exists_register_ready {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     linarith
   exact ⟨hc.trans hm'⟩
 
-private theorem exists_ready_package_of_early_RNUM {α : Type _}
-    {P Q R S T U : α → Prop} (h : ∃ x, P x ∧ Q x ∧ R x ∧ S x ∧ T x)
-    (hu : ∀ x, U x) : ∃ x, P x ∧ Q x ∧ R x ∧ S x ∧ T x ∧ U x :=
-  h.elim fun x hx => ⟨x, hx.1, hx.2.1, hx.2.2.1, hx.2.2.2.1, hx.2.2.2.2, hu x⟩
-
 theorem exists_ready_package (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {Ch : Type}
     (egOf : Ch → Fin 3 → ℝ) (c : Ch) (χ : BoundaryChainThresholds) (heg : χ.eg = egOf c)
@@ -112,11 +107,11 @@ theorem exists_ready_package (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           RegisterRowReady R.toBoundaryRegisterOver c2 ∧
           ∃ n₀ : ℕ, ∀ m, n₀ ≤ m → BoundaryMemberOutputWithChainScale Sq m R ∧
             MemberRowReady EW.early.toBoundaryEarlyOver m := by
-  exact exists_ready_package_of_early_RNUM
-    (exists_boundaryEarlyWithChoice_ready K hK A hA egOf c χ heg hθ hθ1 hθχ hν
-      hν1 hν3 Cρ)
-    (fun EW Sq => exists_register_ready (K := K) (hK := hK) (A := A) (hA := hA)
-      (Ch := Ch) (egOf := egOf) EW Sq c2)
+  exact (exists_boundaryEarlyWithChoice_ready K hK A hA egOf c χ heg hθ hθ1 hθχ hν
+      hν1 hν3 Cρ).elim fun EW hEW =>
+    ⟨EW, hEW.1, hEW.2.1, hEW.2.2.1, hEW.2.2.2.1, hEW.2.2.2.2,
+      fun Sq => exists_register_ready (K := K) (hK := hK) (A := A) (hA := hA)
+        (Ch := Ch) (egOf := egOf) EW Sq c2⟩
 
 variable {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
   {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
