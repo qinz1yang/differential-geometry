@@ -28,14 +28,6 @@ theorem contMDiff_timeDependentField_of_contDiff {n : WithTop ℕ∞} {V : ℝ �
   convert! (hV' q₀) with q
   simp
 
-theorem contDiff_of_contMDiff_prod_prod {n : WithTop ℕ∞} {Φ : (ℝ × ℝ) × E → E}
-    (h : ContMDiff ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E)) 𝓘(ℝ, E) n Φ) : ContDiff ℝ n Φ := by
-  have hid : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × E) ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E)) n
-      (fun q : (ℝ × ℝ) × E => ((q.1.1, q.1.2), q.2)) :=
-    ((contDiff_fst.fst.contMDiff).prodMk (contDiff_fst.snd.contMDiff)).prodMk
-      contDiff_snd.contMDiff
-  exact (h.comp hid).contDiff
-
 section Bindings
 
 variable [FiniteDimensional ℝ E]
@@ -52,7 +44,13 @@ theorem exists_compactSupport_flow_Ck_euclidean {r : ℕ} (hr : 1 ≤ r) {V : �
   obtain ⟨Φ, hΦ, hself, htrans, hderiv, hid, -⟩ :=
     exists_compactSupport_flow_Ck (I := 𝓘(ℝ, E)) hr V
       (contMDiff_timeDependentField_of_contDiff hV) hK hsupp
-  exact ⟨Φ, contDiff_of_contMDiff_prod_prod hΦ, hself, htrans,
+  have hΦcd : ContDiff ℝ r (fun q : (ℝ × ℝ) × E => Φ q.1.1 q.1.2 q.2) := by
+    have hid' : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × E) ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E)) r
+        (fun q : (ℝ × ℝ) × E => ((q.1.1, q.1.2), q.2)) :=
+      ((contDiff_fst.fst.contMDiff).prodMk (contDiff_fst.snd.contMDiff)).prodMk
+        contDiff_snd.contMDiff
+    exact (hΦ.comp hid').contDiff
+  exact ⟨Φ, hΦcd, hself, htrans,
     fun s t x => hasDerivAt_iff_hasFDerivAt.2 (hderiv s t x).hasFDerivAt, hid⟩
 
 theorem exists_compactSupport_isotopy_fibre_Ck_euclidean {r : ℕ} (hr : 1 ≤ r)
@@ -80,7 +78,13 @@ theorem exists_compactSupport_isotopy_fibre_Ck_euclidean {r : ℕ} (hr : 1 ≤ r
     exists_compactSupport_isotopy_fibre_Ck (I := 𝓘(ℝ, E)) hr V
       (contMDiff_timeDependentField_of_contDiff hV) hK hsupp hFc hO hXO hFm
       (fun p hp => by rw [hmf p]; exact htransport p hp)
-  exact ⟨Φ, contDiff_of_contMDiff_prod_prod hΦ, hself, hid, hval, himage⟩
+  have hΦcd : ContDiff ℝ r (fun q : (ℝ × ℝ) × E => Φ q.1.1 q.1.2 q.2) := by
+    have hid' : ContMDiff 𝓘(ℝ, (ℝ × ℝ) × E) ((𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)).prod 𝓘(ℝ, E)) r
+        (fun q : (ℝ × ℝ) × E => ((q.1.1, q.1.2), q.2)) :=
+      ((contDiff_fst.fst.contMDiff).prodMk (contDiff_fst.snd.contMDiff)).prodMk
+        contDiff_snd.contMDiff
+    exact (hΦ.comp hid').contDiff
+  exact ⟨Φ, hΦcd, hself, hid, hval, himage⟩
 
 end Bindings
 
