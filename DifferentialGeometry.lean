@@ -432,7 +432,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.PartialDerivative
 public import DifferentialGeometry.Analysis.Calculus.Inverse.PerturbationDeterminant
 public import DifferentialGeometry.Analysis.Calculus.Inverse.PuncturedHessian
 public import DifferentialGeometry.Analysis.Calculus.Inverse.RadialProjection
-public import DifferentialGeometry.Analysis.Calculus.Inverse.RectangleInjectivity
 public import DifferentialGeometry.Analysis.Calculus.Inverse.RingBounds
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGraphJets
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SliceInjectivity
