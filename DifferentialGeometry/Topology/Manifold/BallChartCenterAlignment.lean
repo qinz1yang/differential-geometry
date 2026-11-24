@@ -119,32 +119,6 @@ private lemma contMDiff_orientedBallChartIsotopyConcat_symm {U : Type u} [Topolo
     hJ.comp (hσ.prodMk h₁)
   exact h₂
 
-private lemma orientedBallChartIsotopyConcat_apply_eq_of_notMem {U : Type u}
-    [TopologicalSpace U] [ChartedSpace ThreeSpace U]
-    (J J' : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞) {K K' : Set U}
-    (hJ : ∀ t, Set.EqOn (J t) (id : U → U) Kᶜ)
-    (hJ' : ∀ t, Set.EqOn (J' t) (id : U → U) K'ᶜ) {t : ℝ} {x : U} (hx : x ∉ K ∪ K') :
-    orientedBallChartIsotopyConcat J J' t x = x := by
-  have hxK : x ∉ K := fun h => hx (Or.inl h)
-  have hxK' : x ∉ K' := fun h => hx (Or.inr h)
-  have h1 : J (Real.smoothTransition t) x = x := hJ _ hxK
-  have h2 : J' (Real.smoothTransition t) x = x := hJ' _ hxK'
-  change J' (Real.smoothTransition t) (J (Real.smoothTransition t) x) = x
-  rw [h1, h2]
-
-private lemma orientedBallChartIsotopyConcat_symm_apply_eq_of_notMem {U : Type u}
-    [TopologicalSpace U] [ChartedSpace ThreeSpace U]
-    (J J' : ℝ → Diffeomorph ThreeModel ThreeModel U U ∞) {K K' : Set U}
-    (hJ : ∀ t, Set.EqOn (J t).symm (id : U → U) Kᶜ)
-    (hJ' : ∀ t, Set.EqOn (J' t).symm (id : U → U) K'ᶜ) {t : ℝ} {x : U}
-    (hx : x ∉ K ∪ K') : (orientedBallChartIsotopyConcat J J' t).symm x = x := by
-  have hxK : x ∉ K := fun h => hx (Or.inl h)
-  have hxK' : x ∉ K' := fun h => hx (Or.inr h)
-  have h1 : (J' (Real.smoothTransition t)).symm x = x := hJ' _ hxK'
-  have h2 : (J (Real.smoothTransition t)).symm x = x := hJ _ hxK
-  change (J (Real.smoothTransition t)).symm ((J' (Real.smoothTransition t)).symm x) = x
-  rw [h1, h2]
-
 protected theorem orientedBallChartIsotopicAwayFromCompact.trans {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     {o : ManifoldOrientation ThreeModel U 3} {b b₀ b' : OrientedBallEmbedding U o} {C : Set U}
@@ -162,9 +136,19 @@ protected theorem orientedBallChartIsotopicAwayFromCompact.trans {U : Type u} [T
     contMDiff_orientedBallChartIsotopyConcat J J' hJc hJ'c,
     contMDiff_orientedBallChartIsotopyConcat_symm J J' hJi hJ'i, ?_, ?_, ?_⟩
   · intro t x hx
-    exact orientedBallChartIsotopyConcat_apply_eq_of_notMem J J' hJfix hK'fix hx
+    have hxK : x ∉ K := fun h => hx (Or.inl h)
+    have hxK' : x ∉ K' := fun h => hx (Or.inr h)
+    have h1 : J (Real.smoothTransition t) x = x := hJfix _ hxK
+    have h2 : J' (Real.smoothTransition t) x = x := hK'fix _ hxK'
+    change J' (Real.smoothTransition t) (J (Real.smoothTransition t) x) = x
+    rw [h1, h2]
   · intro t x hx
-    exact orientedBallChartIsotopyConcat_symm_apply_eq_of_notMem J J' hJfixi hK'fixi hx
+    have hxK : x ∉ K := fun h => hx (Or.inl h)
+    have hxK' : x ∉ K' := fun h => hx (Or.inr h)
+    have h1 : (J' (Real.smoothTransition t)).symm x = x := hK'fixi _ hxK'
+    have h2 : (J (Real.smoothTransition t)).symm x = x := hJfixi _ hxK
+    change (J (Real.smoothTransition t)).symm ((J' (Real.smoothTransition t)).symm x) = x
+    rw [h1, h2]
   · intro x hx
     change J' (Real.smoothTransition 1) (J (Real.smoothTransition 1) (b.chart x)) = b'.chart x
     rw [Real.smoothTransition.one, hJact x hx, hK'act x hx]
