@@ -19,15 +19,6 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
   {I : ModelWithCorners ℝ E H}
 
-private theorem logarithm_eq_zero_on_preconnected {g : M → ℂ} {U : Set M}
-    (hU : IsPreconnected U) (hg : ContinuousOn g U)
-    (hexp : ∀ x ∈ U, Complex.exp (g x) = 1)
-    {x₀ : M} (hx₀ : x₀ ∈ U) (hg₀ : g x₀ = 0) : EqOn g (fun _ ↦ 0) U := by
-  apply Complex.isCoveringMap_exp.eqOn_of_comp_eqOn hU hg continuousOn_const ?_ hx₀ hg₀
-  intro x hx
-  apply Subtype.ext
-  exact (hexp x hx).trans Complex.exp_zero.symm
-
 theorem exists_smooth_nonvanishing_homotopy_relative
     [SimplyConnectedSpace M] [LocallyPathConnectedSpace M]
     {f : M → ℂ} (hf : ContMDiff I 𝓘(ℝ, ℂ) ∞ f) (hne : ∀ x, f x ≠ 0)
@@ -41,8 +32,12 @@ theorem exists_smooth_nonvanishing_homotopy_relative
   obtain ⟨x₀, hx₀⟩ := hU.nonempty
   obtain ⟨g, hg, hg₀, hexp⟩ := exists_contMDiff_logarithm hf hne x₀ 0
     ((Complex.exp_zero).trans (hfixed x₀ hx₀).symm)
-  have hgz : EqOn g (fun _ ↦ 0) U := logarithm_eq_zero_on_preconnected hU.isPreconnected
-    hg.continuous.continuousOn (fun x hx ↦ (hexp x).trans (hfixed x hx)) hx₀ hg₀
+  have hgz : EqOn g (fun _ ↦ 0) U := by
+    apply Complex.isCoveringMap_exp.eqOn_of_comp_eqOn hU.isPreconnected
+      hg.continuous.continuousOn continuousOn_const ?_ hx₀ hg₀
+    intro x hx
+    apply Subtype.ext
+    exact ((hexp x).trans (hfixed x hx)).trans Complex.exp_zero.symm
   let Φ : ℝ × M → ℂ := fun p ↦ Complex.exp ((1 - p.1) • g p.2)
   have he : ContDiff ℝ ∞ Complex.exp :=
     (show ContDiff ℂ ∞ Complex.exp from Complex.contDiff_exp).restrict_scalars ℝ
