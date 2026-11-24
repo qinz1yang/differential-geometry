@@ -52,10 +52,4 @@ theorem terminalUnion_prime {Q : ConnectedClosedOrientedManifold.{u} 3}
   B.isPrime_of_vertex hB fun i x =>
     (B.block i).indecomposableNoncyclic (hB i) (B.ports_ne_zero_of_pairing_pos hn i) x
 
-theorem isPrime_of_goodBlockUnion_of_pairing_pos {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (h : ∃ B : BlockedPresentation (NoCuts.carrier Q), B.IsGood ∧ 0 < B.base.pairing.count) :
-    IsPrime Q := by
-  obtain ⟨B, hB, hn⟩ := h
-  exact terminalUnion_prime B hB hn
-
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
