@@ -37,12 +37,6 @@ theorem proj_zero_mfderiv_extChartAt_eq_zero_iff (p : M) {y : M}
   rw [h]
   exact mul_eq_zero.trans (or_iff_right hc.ne')
 
-theorem mfderiv_chartHeight_self (y : M) :
-    mfderiv (𝓡∂ (n + 1)) 𝓘(ℝ, ℝ) (chartHeight (n := n + 1) y) y =
-      EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin (n + 1)) := by
-  rw [mfderiv_chartHeight (n := n + 1) y (mem_chart_source _ y), mfderiv_extChartAt_self]
-  exact ContinuousLinearMap.comp_id _
-
 theorem proj_zero_mfderiv_eq_zero_of_boundary_curve {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ (n + 1)) ∞ γ)
     (hγb : ∀ t, (𝓡∂ (n + 1)).IsBoundaryPoint (γ t)) :
@@ -60,7 +54,11 @@ theorem proj_zero_mfderiv_eq_zero_of_boundary_curve {γ : ℝ → M}
       ((chartAt (EuclideanHalfSpace (n + 1)) y).open_source.mem_nhds
         (mem_chart_source _ y))).mdifferentiableAt (by simp))
     ((hγ 0).mdifferentiableAt (by simp))
-  erw [heq.mfderiv_eq, mfderiv_const, mfderiv_chartHeight_self] at hh
+  have hmf : mfderiv (𝓡∂ (n + 1)) 𝓘(ℝ, ℝ) (chartHeight (n := n + 1) y) y =
+      EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin (n + 1)) := by
+    rw [mfderiv_chartHeight (n := n + 1) y (mem_chart_source _ y), mfderiv_extChartAt_self]
+    exact ContinuousLinearMap.comp_id _
+  erw [heq.mfderiv_eq, mfderiv_const, hmf] at hh
   have h1 := congrArg (fun L : ℝ →L[ℝ] ℝ => L 1) hh
   exact h1.symm
 
