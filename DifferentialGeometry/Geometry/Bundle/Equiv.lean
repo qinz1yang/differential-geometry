@@ -563,13 +563,6 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [TopologicalSpace (TotalSpace F₂ E₂)] [∀ x, TopologicalSpace (E₂ x)]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
 
-private lemma continuous_symm_of_fiberBijective
-    {Φ : TotalSpace F₁ E₁ → TotalSpace F₂ E₂} (hΦ_cont : Continuous Φ)
-    {φ : ∀ x, E₁ x →ₗ[𝕜] E₂ x}
-    (hcompat : ∀ x v, Φ ⟨x, v⟩ = ⟨x, φ x v⟩)
-    (hbij : Function.Bijective Φ) (hφ_bij : ∀ x, Function.Bijective (φ x)) :
-    Continuous (Equiv.ofBijective Φ hbij).symm :=
-  continuous_symm_of_fiberBijective' hΦ_cont (Homeomorph.refl B) hcompat hbij hφ_bij
 
 noncomputable def VectorBundleHom.toVectorBundleEquivId
     (f : VectorBundleHom 𝕜 F₁ E₁ F₂ E₂)
@@ -1041,16 +1034,6 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂]
   [ContMDiffVectorBundle n F₂ E₂ IB]
 
-omit [FiniteDimensional 𝕜 F₂] in
-private lemma contMDiff_symm_of_fiberBijective
-    {Φ : TotalSpace F₁ E₁ → TotalSpace F₂ E₂}
-    (hΦ_smooth : ContMDiff (IB.prod 𝓘(𝕜, F₁)) (IB.prod 𝓘(𝕜, F₂)) n Φ)
-    {φ : ∀ x, E₁ x →ₗ[𝕜] E₂ x}
-    (hcompat : ∀ x v, Φ ⟨x, v⟩ = ⟨x, φ x v⟩)
-    (hbij : Function.Bijective Φ) (hφ_bij : ∀ x, Function.Bijective (φ x)) :
-    ContMDiff (IB.prod 𝓘(𝕜, F₂)) (IB.prod 𝓘(𝕜, F₁)) n
-      (Equiv.ofBijective Φ hbij).symm :=
-  contMDiff_symm_of_fiberBijective' hΦ_smooth (Diffeomorph.refl IB B n) hcompat hbij hφ_bij
 
 noncomputable def ContMDiffVectorBundleHom.toContMDiffVectorBundleEquivId
     (f : ContMDiffVectorBundleHom 𝕜 IB n F₁ E₁ F₂ E₂)
