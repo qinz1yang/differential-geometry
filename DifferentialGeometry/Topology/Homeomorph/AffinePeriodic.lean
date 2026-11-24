@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Analysis.Calculus.Periodic.Affine
-public import DifferentialGeometry.Analysis.Calculus.Homeomorphism.Quantitative
+public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalBiLipschitz
 public import DifferentialGeometry.Topology.LoopSpace.PeriodicExtension
 
 public section
