@@ -230,20 +230,6 @@ theorem WindowedModelWitness.toRestrictOpen_embedding
     (W.toRestrictOpen hU).embedding = W.embedding.trans
       (DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := Topology.Manifold.ThreeSpaceModel) U ⟨x⟩).symm := rfl
 
-theorem WindowedModelWitness.toRestrictOpen_source
-    (W : WindowedModelWitness eps kappa S x.val t)
-    (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M)) :
-    (W.toRestrictOpen hU).embedding.source = W.embedding.source ∩ W.embedding ⁻¹' (U : Set M) :=
-  trans_subtypeVal_symm_source U x W.embedding
-
-theorem WindowedModelWitness.toRestrictOpen_embedding_coe
-    (W : WindowedModelWitness eps kappa S x.val t)
-    (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
-      (modelRadius eps + 1) ⊆ (U : Set M)) {y : W.model.M} (hy : W.embedding y ∈ (U : Set M)) :
-    ((W.toRestrictOpen hU).embedding y : M) = W.embedding y :=
-  trans_subtypeVal_symm_coe U x W.embedding hy
-
 theorem WindowedModelWitness.toRestrictOpen_strict
     (W : WindowedModelWitness eps kappa S x.val t)
     (hU : W.embedding '' riemannianClosedBallOf (W.model.S.base.metric 0) W.model.basepoint
