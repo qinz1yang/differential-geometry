@@ -38,8 +38,10 @@ theorem exists_buffered_normal_zero_set_manifold
     obtain ⟨i, hi, hxi⟩ := mem_iUnion₂.mp x.property.1
     have hri := hr i hi
     have hsum : 6 * ℓ * r i = 5 * ℓ * r i+ℓ * r i := by ring
-    rw [hsum, ← Metric.biUnion_ball_of_mem_ball_eq_ball_add i
-      (by positivity : 0 < 5 * ℓ * r i) (mul_pos hℓ (hr i hi))] at hxi
+    rw [hsum, add_comm (5 * ℓ * r i) (ℓ * r i),
+      ← _root_.thickening_ball (mul_pos hℓ (hr i hi))
+        (by positivity : 0 < 5 * ℓ * r i),
+      thickening_eq_biUnion_ball] at hxi
     obtain ⟨v, hv, hxv⟩ := mem_iUnion₂.mp hxi
     exact ⟨i, hi, v, hv, hxv⟩
   choose i hi v hv hx using hcover
