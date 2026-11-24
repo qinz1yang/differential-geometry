@@ -6699,11 +6699,11 @@ public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusClosedRegis
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusConeThreshold
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusConeWitness
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusEmptyFamilies
+public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusLineGeometry
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegisterChain
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegisterRows
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusRegularChartFamily
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusStageRecords
-public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusTestWitness
 public import DifferentialGeometry.Geometry.Collapse.UniformDerivativeBounds
 public import DifferentialGeometry.Geometry.Collapse.VolumeCollapse
 public import DifferentialGeometry.Geometry.Collapse.ZeroLinkOneCore
