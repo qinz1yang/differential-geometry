@@ -83,30 +83,6 @@ theorem IsParallelSet.exists_parallel_support_on_Icc
     fun t ht w => inner_sub_le_infDist_of_mem_normalCone (hnormal t ht)
       ((hnorm t ht).le.trans hνnorm) w⟩
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-  [ContMDiffVectorBundle ∞ F V I] in
-private theorem derivWithin_inner_sub_inner_of_parallel
-    [ContMDiffVectorBundle 1 F V I]
-    {cov : CovariantDerivative I F V} (hmetric : cov.IsMetricCompatible)
-    {γ : ℝ → M} {P N Z : ∀ t : ℝ, V (γ t)} {s : Set ℝ} {t : ℝ}
-    (hP : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
-      (fun t => (⟨γ t, P t⟩ : TotalSpace F V)) s t)
-    (hN : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
-      (fun t => (⟨γ t, N t⟩ : TotalSpace F V)) s t)
-    (hZ : MDifferentiableWithinAt 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
-      (fun t => (⟨γ t, Z t⟩ : TotalSpace F V)) s t)
-    (hPpar : cov.derivAlongWithin γ P s t = 0)
-    (hNpar : cov.derivAlongWithin γ N s t = 0) :
-    derivWithin (fun t => inner ℝ (N t) (Z t) - inner ℝ (N t) (P t)) s t =
-      inner ℝ (N t) (cov.derivAlongWithin γ Z s t) := by
-  have hNZ : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (Z t)) s t :=
-    mdifferentiableWithinAt_iff_differentiableWithinAt.mp (hN.inner_bundle hZ)
-  have hNP : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (P t)) s t :=
-    mdifferentiableWithinAt_iff_differentiableWithinAt.mp (hN.inner_bundle hP)
-  rw [derivWithin_fun_sub hNZ hNP, hmetric.derivAlongWithin_inner hN hZ,
-    hmetric.derivAlongWithin_inner hN hP, hNpar, hPpar]
-  simp only [inner_zero_left, inner_zero_right, zero_add, add_zero, sub_zero]
-
 theorem IsParallelSet.inner_derivAlongWithin_eq_zero_of_fiberInfDist_max
     {cov : CovariantDerivative I F V} {K : Set (TotalSpace F V)}
     (hK : cov.IsParallelSet K) (hcov : ContMDiffCovariantDerivative cov ∞)
@@ -140,8 +116,15 @@ theorem IsParallelSet.inner_derivAlongWithin_eq_zero_of_fiberInfDist_max
   have hNd := (hN.mdifferentiableOn (by simp)) t₀ ht₀'
   have hd : derivWithin ψ (Icc a b) t₀ =
       inner ℝ ν (cov.derivAlongWithin γ Z (Icc a b) t₀) := by
-    have h := derivWithin_inner_sub_inner_of_parallel hmetric hPd hNd hZ
-      (hPpar t₀ ht₀') (hNpar t₀ ht₀')
+    have h : derivWithin (fun t => inner ℝ (N t) (Z t) - inner ℝ (N t) (P t)) (Icc a b) t₀ =
+        inner ℝ (N t₀) (cov.derivAlongWithin γ Z (Icc a b) t₀) := by
+      have hNZ : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (Z t)) (Icc a b) t₀ :=
+        mdifferentiableWithinAt_iff_differentiableWithinAt.mp (hNd.inner_bundle hZ)
+      have hNP : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (P t)) (Icc a b) t₀ :=
+        mdifferentiableWithinAt_iff_differentiableWithinAt.mp (hNd.inner_bundle hPd)
+      rw [derivWithin_fun_sub hNZ hNP, hmetric.derivAlongWithin_inner hNd hZ,
+        hmetric.derivAlongWithin_inner hNd hPd, hNpar t₀ ht₀', hPpar t₀ ht₀']
+      simp only [inner_zero_left, inner_zero_right, zero_add, add_zero, sub_zero]
     simpa only [hN₀] using h
   rw [← hd, derivWithin_of_mem_nhds hnhds]
   exact hψmax.deriv_eq_zero
@@ -192,8 +175,14 @@ theorem IsParallelSet.inner_second_derivAlongWithin_nonpos_of_fiberInfDist_max
     filter_upwards [Ioo_mem_nhds ht₀.1 ht₀.2] with t ht
     have ht' : t ∈ Icc a b := ⟨ht.1.le, ht.2.le⟩
     rw [← derivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)]
-    exact derivWithin_inner_sub_inner_of_parallel hmetric (hPd t ht') (hNd t ht')
-      (hZd t ht') (hPpar t ht') (hNpar t ht')
+    exact (by
+      have hNZ : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (Z t)) (Icc a b) t :=
+        mdifferentiableWithinAt_iff_differentiableWithinAt.mp ((hNd t ht').inner_bundle (hZd t ht'))
+      have hNP : DifferentiableWithinAt ℝ (fun t => inner ℝ (N t) (P t)) (Icc a b) t :=
+        mdifferentiableWithinAt_iff_differentiableWithinAt.mp ((hNd t ht').inner_bundle (hPd t ht'))
+      rw [derivWithin_fun_sub hNZ hNP, hmetric.derivAlongWithin_inner (hNd t ht') (hZd t ht'),
+        hmetric.derivAlongWithin_inner (hNd t ht') (hPd t ht'), hNpar t ht', hPpar t ht']
+      simp only [inner_zero_left, inner_zero_right, zero_add, add_zero, sub_zero])
   have hsecond : deriv (deriv ψ) t₀ =
       inner ℝ ν (cov.derivAlongWithin γ
         (fun t => cov.derivAlongWithin γ Z (Icc a b) t) (Icc a b) t₀) := by
