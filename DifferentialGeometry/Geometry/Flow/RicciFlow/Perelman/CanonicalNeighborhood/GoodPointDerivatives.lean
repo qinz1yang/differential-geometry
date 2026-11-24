@@ -475,12 +475,6 @@ def goodPointConst (n : ℕ) (clap C1 C2 K : ℝ) : ℝ :=
     (clap * (C2 * sourceCurvatureBound n K) +
       2 * (n : ℝ) ^ 4 * sourceCurvatureBound n K ^ 2)
 
-theorem goodPointConst_nonneg {n : ℕ} {clap C1 C2 K : ℝ} (hC1 : 0 ≤ C1)
-    (hK : 0 ≤ K) : 0 ≤ goodPointConst n clap C1 C2 K := by
-  have hK0 : 0 ≤ sourceCurvatureBound n K := (sourceCurvatureBound_pos n hK).le
-  have h1 : (0 : ℝ) ≤ (n : ℝ) ^ 2 * (C1 * sourceCurvatureBound n K) := by positivity
-  exact le_trans h1 (le_max_left _ _)
-
 theorem goodPointBoundsOn_of_modelCurvatureBound
     (I : ModelWithCorners ℝ E H) [I.Boundaryless] {kappa clap : ℝ} (hclap : 0 ≤ clap)
     (hmod : ModelCurvatureBoundNearBase.{u, uE, uH} I kappa)
@@ -508,8 +502,10 @@ theorem goodPointBoundsOn_of_modelCurvatureBound
   obtain ⟨C1, hC10, hC1⟩ := hshi 1 2 K0 (Real.sqrt K0) (by norm_num) hK0pos hsqrtK0
   obtain ⟨C2, hC20, hC2⟩ := hshi 2 2 K0 (Real.sqrt K0) (by norm_num) hK0pos hsqrtK0
   set CStar := goodPointConst (Module.finrank ℝ E) clap C1 C2 K with hCStardef
-  have hCStar_nonneg : 0 ≤ CStar :=
-    goodPointConst_nonneg hC10 hK0
+  have hCStar_nonneg : 0 ≤ CStar := by
+    have hK0 : 0 ≤ sourceCurvatureBound (Module.finrank ℝ E) K := (sourceCurvatureBound_pos _ hK0).le
+    have h1 : (0 : ℝ) ≤ (Module.finrank ℝ E : ℝ) ^ 2 * (C1 * sourceCurvatureBound (Module.finrank ℝ E) K) := by positivity
+    exact le_trans h1 (le_max_left _ _)
   refine ⟨CStar, hCStar_nonneg, ?_⟩
   intro M _ _ _ _ _ _ _ _ T hT S hS x t eps heps0 heps4 hgood
   obtain ⟨W⟩ := isGoodPoint_mono (I := I) heps4 (by norm_num) hgood
