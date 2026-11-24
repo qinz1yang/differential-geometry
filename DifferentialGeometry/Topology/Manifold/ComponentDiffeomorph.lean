@@ -14,14 +14,6 @@ namespace DifferentialGeometry.Topology.ClosedOrientedManifold
 universe u v
 variable {n : ℕ} {M : ClosedOrientedManifold.{u} n} {N : ClosedOrientedManifold.{v} n}
 
-private theorem componentMap_cancel
-    (e : M.Carrier ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin n)), 𝓘(ℝ, EuclideanSpace ℝ (Fin n))⟯ N.Carrier)
-    (C : ConnectedComponents M.Carrier) :
-    e.symm.continuous.connectedComponentsMap (e.continuous.connectedComponentsMap C) = C := by
-  obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe C
-  rw [Continuous.connectedComponentsMap_mk e.continuous x,
-    Continuous.connectedComponentsMap_mk e.symm.continuous (e x), e.symm_apply_apply]
-
 theorem componentMap_mem
     (e : M.Carrier ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin n)), 𝓘(ℝ, EuclideanSpace ℝ (Fin n))⟯ N.Carrier)
     (C : ConnectedComponents M.Carrier) (x : M.componentOpen C) :
@@ -33,7 +25,10 @@ theorem componentMap_inv_mem
     (C : ConnectedComponents M.Carrier)
     (y : N.componentOpen (e.continuous.connectedComponentsMap C)) :
     ConnectedComponents.mk (e.symm y.val) = C :=
-  (congrArg e.symm.continuous.connectedComponentsMap y.property).trans (componentMap_cancel e C)
+  (congrArg e.symm.continuous.connectedComponentsMap y.property).trans (by
+    obtain ⟨x, rfl⟩ := ConnectedComponents.surjective_coe C
+    rw [Continuous.connectedComponentsMap_mk e.continuous x,
+      Continuous.connectedComponentsMap_mk e.symm.continuous (e x), e.symm_apply_apply])
 
 def diffeomorphComponent
     (e : M.Carrier ≃ₘ⟮𝓘(ℝ, EuclideanSpace ℝ (Fin n)), 𝓘(ℝ, EuclideanSpace ℝ (Fin n))⟯ N.Carrier)
