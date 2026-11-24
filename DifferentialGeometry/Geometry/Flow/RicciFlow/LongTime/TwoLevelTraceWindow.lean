@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTime
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Collapse

@@ -10,7 +10,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlo
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
