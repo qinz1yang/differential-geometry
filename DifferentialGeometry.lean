@@ -3321,7 +3321,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Oscil
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Power
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Reciprocal
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.ReverseHolder
-public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.Sobolev
 public import DifferentialGeometry.Analysis.Parabolic.Moser.EvolvingMetric.WeakHarnack
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Crossover
 public import DifferentialGeometry.Analysis.Parabolic.Moser.FixedMetric.BombieriGiusti.Cylinder
