@@ -5,7 +5,6 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 public import DifferentialGeometry.Topology.Connected.BallComplement
 public import DifferentialGeometry.Topology.PiecewiseLinear.HandleDecompositionOfEdgeCollars
