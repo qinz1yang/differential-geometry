@@ -3286,7 +3286,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurve
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Lift
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.LocalUniqueness
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.MetricExistence
-public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.Nemytskii.QuasilinearSecondOrder
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.QuasilinearMetricShortTimeExistence
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.EnergyEstimates
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.ScalarHeat.MildSolution
