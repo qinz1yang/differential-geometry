@@ -61,17 +61,4 @@ theorem exists_invariant_representative (μ : Measure X)
       rw [piecewise_eq_of_notMem S F (fun _ => y₀) (hs.not.mpr hx),
         piecewise_eq_of_notMem S F (fun _ => y₀) hx]
 
-theorem exists_measurable_descent (μ : Measure X)
-    (hm : ∀ γ : Γ, Measurable (fun x : X => γ • x))
-    (F : X → Y) (hF : Measurable F)
-    (hInv : ∀ γ : Γ, (fun x => F (γ • x)) =ᵐ[μ] F) (y₀ : Y) :
-    ∃ Fq : MulAction.orbitRel.Quotient Γ X → Y, Measurable Fq ∧
-      (fun x => Fq (Quotient.mk'' x)) =ᵐ[μ] F := by
-  obtain ⟨F', hF', he, hI⟩ := exists_invariant_representative μ hm F hF hInv y₀
-  let Fq : MulAction.orbitRel.Quotient Γ X → Y :=
-    Quotient.lift F' (fun x y h => by
-      obtain ⟨γ, rfl⟩ := h
-      exact hI γ y)
-  exact ⟨Fq, measurable_from_quotient.mpr hF', he⟩
-
 end DifferentialGeometry.MeasurableOrbitDescent

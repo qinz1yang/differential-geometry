@@ -233,9 +233,16 @@ theorem exists_quotient_tensor (Γ : Subgroup (IsometryGroup m)) [Countable Γ]
       =ᵐ[volume] frameTensor F) :
     ∃ Tq : DifferentialGeometry.HomogeneousSpaceMeasure.FrameQuotient Γ → (Horizontal m →L[ℝ] Horizontal m),
       Measurable Tq ∧
-      (fun g => Tq (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ g)) =ᵐ[volume] frameTensor F :=
-  MeasurableOrbitDescent.exists_measurable_descent volume
-    (fun γ : Γ => (continuous_const_mul (γ : IsometryGroup m)).measurable)
-    (frameTensor F) (measurable_frameTensor F) hInv 0
+      (fun g => Tq (DifferentialGeometry.HomogeneousSpaceMeasure.projection Γ g)) =ᵐ[volume] frameTensor F := by
+  obtain ⟨F', hF', he, hI⟩ :=
+    MeasurableOrbitDescent.exists_invariant_representative volume
+      (fun γ : Γ => (continuous_const_mul (γ : IsometryGroup m)).measurable)
+      (frameTensor F) (measurable_frameTensor F) hInv 0
+  let Fq : DifferentialGeometry.HomogeneousSpaceMeasure.FrameQuotient Γ →
+      (Horizontal m →L[ℝ] Horizontal m) :=
+    Quotient.lift F' (fun x y h => by
+      obtain ⟨γ, rfl⟩ := h
+      exact hI γ y)
+  exact ⟨Fq, measurable_from_quotient.mpr hF', he⟩
 
 end DifferentialGeometry.MovingFrameTensor
