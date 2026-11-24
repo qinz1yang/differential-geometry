@@ -1,7 +1,14 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFibreCollarCertificate
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainFrontier
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspFrontSlimFibre
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryWholeFiberCharts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimDomainFrontier
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroCoreSaturation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
+public import DifferentialGeometry.Topology.PiecewiseLinear.ExistsIsPLBallSupersetOfExteriorCompression
+public import DifferentialGeometry.Topology.Connected.Frontier
+public import DifferentialGeometry.Topology.Fibration.LocalProductChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFaceConnectedness
 
 @[expose] public section

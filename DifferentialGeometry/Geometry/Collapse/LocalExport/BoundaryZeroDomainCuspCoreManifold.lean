@@ -1,7 +1,12 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainExistence
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySublevelSetManifold
+public import DifferentialGeometry.Geometry.Collapse.BoundaryRemovedRegionBuffer
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainDefiningFunctionExistence
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SublevelPieces
+public import DifferentialGeometry.Topology.Manifold.MFDeriv.Surjectivity
+public import DifferentialGeometry.Topology.Manifold.RegularSublevel
+public import DifferentialGeometry.Topology.Connected.InteriorUnion
 
 @[expose] public section
 
