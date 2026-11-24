@@ -212,7 +212,7 @@ private lemma exists_densityMul_covPrincipalRotationCoeff_wkpNorm_le
   have hvT_cd : ∀ a ∈ (Finset.univ : Finset Idx), ContDiff ℝ ∞ (vT a) :=
     fun a _ => euclidPartial_contDiff (E := E) (hT_comp_cd a.1) a.2.2.1
   have hvT_compact : ∀ a ∈ (Finset.univ : Finset Idx), HasCompactSupport (vT a) :=
-    fun a _ => euclidPartial_hasCompactSupport (E := E) hK (hT_K a.1) a.2.2.1
+    fun a _ => HasCompactSupport.of_support_subset_isCompact hK ((subset_tsupport _).trans ((euclidPartial_tsupport_subset (E := E) a.2.2.1).trans (hT_K a.1)))
   have hvT_K : ∀ a ∈ (Finset.univ : Finset Idx), tsupport (vT a) ⊆ K :=
     fun a _ => (euclidPartial_tsupport_subset (E := E) a.2.2.1).trans (hT_K a.1)
   have hvT_bd : ∀ a ∈ (Finset.univ : Finset Idx),
@@ -353,7 +353,7 @@ private lemma exists_densityMul_covLowerOrderRotationValueCoeff_wkpNorm_le
   have hvA_cd : ∀ a ∈ (Finset.univ : Finset IdxA), ContDiff ℝ ∞ (vA a) :=
     fun a _ => euclidPartial_contDiff (E := E) (hT_comp_cd a.1) a.2.2.1
   have hvA_compact : ∀ a ∈ (Finset.univ : Finset IdxA), HasCompactSupport (vA a) :=
-    fun a _ => euclidPartial_hasCompactSupport (E := E) hK (hT_K a.1) a.2.2.1
+    fun a _ => HasCompactSupport.of_support_subset_isCompact hK ((subset_tsupport _).trans ((euclidPartial_tsupport_subset (E := E) a.2.2.1).trans (hT_K a.1)))
   have hvA_K : ∀ a ∈ (Finset.univ : Finset IdxA), tsupport (vA a) ⊆ K :=
     fun a _ => (euclidPartial_tsupport_subset (E := E) a.2.2.1).trans (hT_K a.1)
   have hvA_bd : ∀ a ∈ (Finset.univ : Finset IdxA),

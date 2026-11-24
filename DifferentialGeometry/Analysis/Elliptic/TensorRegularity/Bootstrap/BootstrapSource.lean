@@ -219,14 +219,6 @@ lemma euclidPartial_tsupport_subset {v : EuclN → ℝ}
   exact hy (euclidPartial_eq_zero_of_notMem_tsupport (E := E) l hyv)
 
 omit [FiniteDimensional ℝ E] [NeZero dimE] in
-lemma euclidPartial_hasCompactSupport {K : Set EuclN} (hK : IsCompact K)
-    {v : EuclN → ℝ} (hv_K : tsupport v ⊆ K) (l : Fin dimE) :
-    HasCompactSupport (euclidPartial (E := E) l v) :=
-  HasCompactSupport.of_support_subset_isCompact hK
-    ((subset_tsupport _).trans
-      ((euclidPartial_tsupport_subset (E := E) l).trans hv_K))
-
-omit [FiniteDimensional ℝ E] [NeZero dimE] in
 lemma wkpNorm_euclidPartial_le {m : ℕ} {Ω'' : Set EuclN}
     (hΩ'' : IsOpen Ω'') {v : EuclN → ℝ} (hv_smooth : ContDiff ℝ ∞ v)
     (hv : MemWkp (d := dimE) (m + 1) 2 v Ω'') (l : Fin dimE) :
