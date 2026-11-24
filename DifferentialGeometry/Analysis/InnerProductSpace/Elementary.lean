@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open DifferentialGeometry DifferentialGeometry.Geometry
 open scoped Manifold ContDiff

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.LocalizedNormalSpe
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open scoped BigOperators
 open Metric
 

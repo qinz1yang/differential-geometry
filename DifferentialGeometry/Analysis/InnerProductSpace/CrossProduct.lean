@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 open scoped Matrix
 
-noncomputable section
+section
 
 theorem crossProduct_ker_eq_span {a : Fin 3 → ℝ} (ha : a ≠ 0) :
     (crossProduct a).ker = Submodule.span ℝ {a} := by

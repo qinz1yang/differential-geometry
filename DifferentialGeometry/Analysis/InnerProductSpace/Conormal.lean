@@ -8,7 +8,7 @@ public import Mathlib.Tactic.FieldSimp
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open scoped RealInnerProductSpace
 

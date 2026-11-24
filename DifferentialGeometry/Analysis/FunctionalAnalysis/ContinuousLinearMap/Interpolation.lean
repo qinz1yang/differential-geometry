@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Basis.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 

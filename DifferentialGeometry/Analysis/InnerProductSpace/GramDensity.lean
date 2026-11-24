@@ -7,7 +7,7 @@ public import Mathlib.Algebra.Order.Star.Real
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

@@ -15,7 +15,7 @@ open scoped ENNReal NNReal
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure
 
-noncomputable section
+section
 
 private theorem realUnitBallVolume_div_eq_addHaarScalarFactor (d : ℕ) :
     realUnitBallVolume (d : ℝ) (Nat.cast_nonneg d) / (2 : ℝ≥0∞) ^ (d : ℝ) =

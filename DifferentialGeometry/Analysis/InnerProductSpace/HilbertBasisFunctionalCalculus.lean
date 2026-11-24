@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped InnerProductSpace
 

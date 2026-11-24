@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure
 open DifferentialGeometry.Analysis.GeometricMeasure.Varifold
 
 namespace Varifold
-noncomputable section
+section
 variable {N n : ℕ} {U : Set (EuclideanSpace ℝ (Fin N))}
 
 theorem hasDerivAt_mass_pushforward_eq_firstVariation (V : Varifold n U)

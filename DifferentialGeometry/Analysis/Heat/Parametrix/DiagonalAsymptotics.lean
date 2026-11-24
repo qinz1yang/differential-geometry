@@ -33,7 +33,7 @@ import all Mathlib.Topology.Order.OrderClosed
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Set Filter
 open scoped Manifold ContDiff Topology BigOperators

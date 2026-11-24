@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.AlmostOrthonormal
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open scoped InnerProductSpace
 

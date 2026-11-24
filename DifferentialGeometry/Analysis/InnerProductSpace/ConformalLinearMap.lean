@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 
