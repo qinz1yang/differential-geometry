@@ -2,9 +2,7 @@ module
 
 public import Mathlib.GroupTheory.HNNExtension
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
-public import DifferentialGeometry.Topology.VanKampen.FullGroupoid
 public import DifferentialGeometry.Analysis.Convex.Combination
-public import DifferentialGeometry.Topology.FundamentalGroup.Retraction
 public import DifferentialGeometry.Topology.FundamentalGroup.BasedMapComposition
 public import DifferentialGeometry.Topology.Sets.Basic
 public import Mathlib.Combinatorics.Quiver.ReflQuiver
