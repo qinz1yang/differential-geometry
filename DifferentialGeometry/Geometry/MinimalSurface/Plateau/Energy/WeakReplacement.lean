@@ -441,8 +441,12 @@ theorem weak_replacement_energy_le_on_interior_ball_of_disk_energy_minimizing_se
       (Metric.closedBall (0 : V) a₀ \ Metric.closedBall b a)] ev :=
     (ae_restrict_of_ae_restrict_of_subset (sdiff_subset_sdiff_left houter) hcoll).mono
       fun x hx => Finset.sum_congr rfl fun j _ => hx j
-  have hsmall := setIntegral_le_of_ae_eq_on_sdiff Metric.isClosed_closedBall.measurableSet
-    hinner hiw₀ hiv₀ hsum hcomp'
+  have hsmall : (∫ x in Metric.closedBall b a, ew x) ≤
+      ∫ x in Metric.closedBall b a, ev x := by
+    have hdiff' := integral_congr_ae hsum
+    rw [setIntegral_sdiff Metric.isClosed_closedBall.measurableSet hiw₀ hinner,
+      setIntegral_sdiff Metric.isClosed_closedBall.measurableSet hiv₀ hinner] at hdiff'
+    linarith
   let hvB (i : ι) := DeGiorgi.MemW1pWitness.restrict Metric.isOpen_ball hball (hv i)
   have heq := quadratic_weakGrad_columns_ae_eq_of_ae_eq
     (by norm_num : (1 : ℝ≥0∞) ≤ 2) Metric.isOpen_ball (Subset.rfl)

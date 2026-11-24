@@ -110,7 +110,12 @@ theorem sum_integral_quadratic_weakGrad_closedBall_le_of_ae_eq_on_collar
       ∫ x in Metric.closedBall c R, ∑ j, Eg j x := by
     rw [integral_finsetSum _ (fun j _ => hfi j), integral_finsetSum _ (fun j _ => hgi j)]
     exact hle
-  have h := setIntegral_le_of_ae_eq_on_sdiff measurableSet_closedBall hsub hEfR hEgR hsum hleR
+  have h : (∫ x in Metric.closedBall c r, ∑ j, Ef j x) ≤
+      ∫ x in Metric.closedBall c r, ∑ j, Eg j x := by
+    have hdiff' := integral_congr_ae hsum
+    rw [setIntegral_sdiff measurableSet_closedBall hEfR hsub,
+      setIntegral_sdiff measurableSet_closedBall hEgR hsub] at hdiff'
+    linarith
   rw [integral_finsetSum _ (fun j _ => (hfi j).mono_set hsub),
     integral_finsetSum _ (fun j _ => (hgi j).mono_set hsub)] at h
   exact h
@@ -228,7 +233,11 @@ theorem quadratic_weakGrad_energy_le_on_ball_of_ae_eq_on_annulus
     rw [integral_finsetSum _ (fun j _ => hfi j), integral_finsetSum _ (fun j _ => hgi j)]
     linarith [hle]
   have hsub : ball c r ⊆ ball c R := ball_subset_ball hrR
-  have h := setIntegral_le_of_ae_eq_on_sdiff measurableSet_ball hsub hEf hEg hdiff hleR
+  have h : (∫ x in ball c r, ∑ j, Ef j x) ≤ ∫ x in ball c r, ∑ j, Eg j x := by
+    have hdiff' := integral_congr_ae hdiff
+    rw [setIntegral_sdiff measurableSet_ball hEf hsub,
+      setIntegral_sdiff measurableSet_ball hEg hsub] at hdiff'
+    linarith
   rw [integral_finsetSum _ (fun j _ => (hfi j).mono_set hsub),
     integral_finsetSum _ (fun j _ => (hgi j).mono_set hsub)] at h
   exact mul_le_mul_of_nonneg_left h (by norm_num : (0 : ℝ) ≤ 1 / 2)
@@ -313,7 +322,11 @@ theorem quadratic_weakGrad_energy_le_on_ball_of_ae_eq_on_complement
   have hleR : (∫ x in ball b R, ∑ j, Ef j x) ≤ ∫ x in ball b R, ∑ j, Eg j x := by
     rw [integral_finsetSum _ (fun j _ => hfi j), integral_finsetSum _ (fun j _ => hgi j)]
     linarith [hle]
-  have h := setIntegral_le_of_ae_eq_on_sdiff measurableSet_ball hsub hEf hEg hdiff hleR
+  have h : (∫ x in ball c s, ∑ j, Ef j x) ≤ ∫ x in ball c s, ∑ j, Eg j x := by
+    have hdiff' := integral_congr_ae hdiff
+    rw [setIntegral_sdiff measurableSet_ball hEf hsub,
+      setIntegral_sdiff measurableSet_ball hEg hsub] at hdiff'
+    linarith
   rw [integral_finsetSum _ (fun j _ => (hfi j).mono_set hsub),
     integral_finsetSum _ (fun j _ => (hgi j).mono_set hsub)] at h
   exact mul_le_mul_of_nonneg_left h (by norm_num : (0 : ℝ) ≤ 1 / 2)
