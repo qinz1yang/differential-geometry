@@ -630,7 +630,6 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalInverti
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalPullback
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalSmoothConvergence
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Locality
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.ManifoldTransverseIntersection
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingCoordinates
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.MovingInputs
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
