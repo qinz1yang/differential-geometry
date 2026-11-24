@@ -1460,7 +1460,6 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChart
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceDual
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletChartSourceIdentification
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCompactness
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletCoordinateEnergy
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDensity
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletDomainPowers
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletEigenBasis
@@ -1500,7 +1499,6 @@ public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakF
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.DirichletWeakPartialDual
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Compl
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothBridge
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothScalarPreH1
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorVariational
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.BoundaryCondition
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.H1
