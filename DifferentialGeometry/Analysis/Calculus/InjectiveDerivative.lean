@@ -32,13 +32,3 @@ theorem ContinuousLinearMap.hasDerivWithinAt_of_injective
     {f : 𝕜 → E} {f' : E} {s : Set 𝕜} {x : 𝕜}
     (hf : HasDerivWithinAt (fun t => A (f t)) (A f') s x) : HasDerivWithinAt f f' s x :=
   (A.hasDerivWithinAt_comp_iff_of_injective hA).mp hf
-
-theorem ContinuousLinearMap.hasDerivAt_comp_iff_of_injective
-    {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
-    (A : E →L[𝕜] F) (hA : Function.Injective A)
-    {f : 𝕜 → E} {f' : E} {x : 𝕜} :
-    HasDerivAt (fun t => A (f t)) (A f') x ↔ HasDerivAt f f' x := by
-  rw [← hasDerivWithinAt_univ, ← hasDerivWithinAt_univ]
-  exact A.hasDerivWithinAt_comp_iff_of_injective hA
