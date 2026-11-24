@@ -52,14 +52,6 @@ theorem MeasureTheory.laplacian_convolution_right
   filter_upwards with w
   exact (map_sum (L (k w)) _ _).symm
 
-theorem MeasureTheory.laplacian_convolution_left [μ.IsNegInvariant]
-    (L : A →L[ℝ] B →L[ℝ] F) {k : E → A} {f : E → B}
-    (hc : HasCompactSupport k) (hk : ContDiff ℝ 2 k) (hf : LocallyIntegrable f μ) (z : E) :
-    Laplacian.laplacian (k ⋆[L, μ] f) z =
-      (Laplacian.laplacian k ⋆[L, μ] f) z := by
-  simp +singlePass only [← convolution_flip]
-  exact MeasureTheory.laplacian_convolution_right L.flip hf hc hk z
-
 theorem DifferentialGeometry.Analysis.laplacian_convolution_of_weak_laplacian [μ.IsNegInvariant]
     {u g : E → F} (hu : LocallyIntegrable u μ)
     (hw : ∀ φ : E → ℝ, ContDiff ℝ 2 φ → HasCompactSupport φ →
@@ -67,7 +59,12 @@ theorem DifferentialGeometry.Analysis.laplacian_convolution_of_weak_laplacian [�
     {κ : E → ℝ} (hκ : ContDiff ℝ 2 κ) (hc : HasCompactSupport κ) (x : E) :
     Laplacian.laplacian (κ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] u) x =
       (κ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] g) x := by
-  rw [laplacian_convolution_left _ hc hκ hu, ← convolution_flip, ← convolution_flip
+  have hleft : Laplacian.laplacian (κ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] u) x =
+      (Laplacian.laplacian κ ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] u) x := by
+    simp +singlePass only [← convolution_flip]
+    exact MeasureTheory.laplacian_convolution_right
+      (ContinuousLinearMap.lsmul ℝ ℝ).flip hu hc hκ x
+  rw [hleft, ← convolution_flip, ← convolution_flip
     (L := ContinuousLinearMap.lsmul ℝ ℝ) (f := κ) (g := g)]
   have ht : ContDiff ℝ 2 (fun y : E => κ (x - y)) := hκ.comp (contDiff_const.sub contDiff_id)
   have hct : HasCompactSupport (fun y : E => κ (x - y)) :=
