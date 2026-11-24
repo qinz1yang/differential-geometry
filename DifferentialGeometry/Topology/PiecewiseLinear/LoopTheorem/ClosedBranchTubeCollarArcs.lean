@@ -6,7 +6,6 @@ Authors: DifferentialGeometry contributors
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCrossingArcs
-public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchCaseOneCollar.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.BranchCollarSourceCharts
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchTubeSurfaceSubdivision
 
