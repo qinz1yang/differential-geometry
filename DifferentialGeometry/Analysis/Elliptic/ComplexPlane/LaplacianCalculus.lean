@@ -14,12 +14,6 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-private theorem scalar_comp_partial {f : ℂ → ℝ} {φ : ℝ → ℝ} {z : ℂ}
-    (hf : DifferentiableAt ℝ f z) (hφ : DifferentiableAt ℝ φ (f z)) (v : ℂ) :
-    fderiv ℝ (φ ∘ f) z v = deriv φ (f z) * fderiv ℝ f z v := by
-  rw [(hφ.hasDerivAt.comp_hasFDerivAt z hf.hasFDerivAt).fderiv]
-  rfl
-
 private theorem scalar_comp_second_partial {f : ℂ → ℝ} {φ : ℝ → ℝ} {z : ℂ}
     (hf : ContDiffAt ℝ 2 f z) (hφ : ContDiffAt ℝ 2 φ (f z)) (v w : ℂ) :
     fderiv ℝ (fun q => fderiv ℝ (φ ∘ f) q v) z w =
@@ -31,8 +25,9 @@ private theorem scalar_comp_second_partial {f : ℂ → ℝ} {φ : ℝ → ℝ} 
     filter_upwards [hf.eventually (by norm_num),
       hfd.continuousAt (hφ.eventually (by norm_num))] with q hq hφq
     change ContDiffAt ℝ 2 φ (f q) at hφq
-    exact scalar_comp_partial (hq.differentiableAt (by norm_num))
-      (hφq.differentiableAt (by norm_num)) v
+    rw [((hφq.differentiableAt (by norm_num)).hasDerivAt.comp_hasFDerivAt q
+      (hq.differentiableAt (by norm_num)).hasFDerivAt).fderiv]
+    rfl
   have hφd : DifferentiableAt ℝ (deriv φ) (f z) :=
     (hφ.derivWithin (m := 1) (by norm_num)).differentiableAt (by norm_num)
   have hpart : DifferentiableAt ℝ (fun q => fderiv ℝ f q v) z :=
@@ -41,7 +36,10 @@ private theorem scalar_comp_second_partial {f : ℂ → ℝ} {φ : ℝ → ℝ} 
   rw [hnear.fderiv_eq]
   erw [fderiv_fun_mul (hφd.comp z hfd) hpart]
   simp only [_root_.add_apply, _root_.smul_apply, smul_eq_mul]
-  rw [scalar_comp_partial hfd hφd w]
+  rw [show fderiv ℝ (deriv φ ∘ f) z w =
+      deriv (deriv φ) (f z) * fderiv ℝ f z w from by
+    rw [(hφd.hasDerivAt.comp_hasFDerivAt z hfd.hasFDerivAt).fderiv]
+    rfl]
   dsimp only [Function.comp_apply]
   ring
 
