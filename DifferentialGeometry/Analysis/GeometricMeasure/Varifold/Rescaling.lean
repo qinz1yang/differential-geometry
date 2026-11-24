@@ -31,25 +31,21 @@ def rescalePointMap (x : E) (t : ℝ) : E × Grassmannian n E → E × Grassmann
 def translatePointMap (x : E) : E × Grassmannian n E → E × Grassmannian n E :=
   fun z ↦ (z.1 + x, z.2)
 
-private theorem measurable_rescalePointMap (x : E) (t : ℝ) :
-    Measurable (rescalePointMap (n := n) x t) :=
-  ((measurable_fst.sub measurable_const).const_smul t⁻¹).prodMk measurable_snd
-
-private theorem measurable_translatePointMap (x : E) :
-    Measurable (translatePointMap (n := n) x) :=
-  (measurable_fst.add measurable_const).prodMk measurable_snd
-
 private theorem map_rescalePointMap_apply (V : Varifold n U) (x : E) (t : ℝ)
     {A : Set (E × Grassmannian n E)} (hA : MeasurableSet A) :
     (V.toMeasure.map (rescalePointMap (n := n) x t)) A =
       V.toMeasure (rescalePointMap (n := n) x t ⁻¹' A) :=
-  Measure.map_apply (measurable_rescalePointMap x t) hA
+  Measure.map_apply
+    (show Measurable (rescalePointMap (n := n) x t) from
+      ((measurable_fst.sub measurable_const).const_smul t⁻¹).prodMk measurable_snd) hA
 
 private theorem map_translatePointMap_apply (V : Varifold n U) (x : E)
     {A : Set (E × Grassmannian n E)} (hA : MeasurableSet A) :
     (V.toMeasure.map (translatePointMap (n := n) x)) A =
       V.toMeasure (translatePointMap (n := n) x ⁻¹' A) :=
-  Measure.map_apply (measurable_translatePointMap x) hA
+  Measure.map_apply
+    (show Measurable (translatePointMap (n := n) x) from
+      (measurable_fst.add measurable_const).prodMk measurable_snd) hA
 
 def rescaledMeasure (V : Varifold n U) (x : E) (t : ℝ) :
     Measure (E × Grassmannian n E) :=
