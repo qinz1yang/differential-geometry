@@ -63,7 +63,7 @@ private theorem pair_regular (G : MetricConnectionFamily (I := I) (M := M) ℝ)
       (T% (gradientFun (I := I) (G.metric t) (fun z => F.phi t z ^ 2 * u t z + 18 * (F.phi t z * v t z)))) x := by
   let φ := F.phi
   let q := fun s y => φ s y * φ s y
-  let U := fun s y => q s y * u s y
+  let _ := fun s y => q s y * u s y
   let V := fun s y => φ s y * v s y
   have hqtime := F.time_diff.mul F.time_diff
   have hqspace := F.space_diff_nhds.mono fun y hy => hy.mul hy

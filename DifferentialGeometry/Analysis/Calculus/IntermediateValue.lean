@@ -65,7 +65,7 @@ theorem existsUnique_nonneg_eq_zero_of_continuousOn_strictMono {f : ℝ → ℝ}
   obtain ⟨u, hu, hfu⟩ := intermediate_value_Icc hUpos.le
     (hf.mono (Icc_subset_Ici_self)) (show 0 ∈ Icc (f 0) (f U) from ⟨h0, hUf.le⟩)
   refine ⟨u, ⟨hu.1, hfu⟩, ?_⟩
-  intro v hv
+  intro _ hv
   exact hmono.injOn hv.1 hu.1 (hv.2.trans hfu.symm)
 
 end DifferentialGeometry.Analysis

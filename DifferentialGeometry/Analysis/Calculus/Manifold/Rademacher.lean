@@ -19,8 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private local instance : MeasurableSpace M := borel M
-private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem locallyLipschitzOn_slice
     {P X F : Type*} [PseudoEMetricSpace P] [PseudoEMetricSpace X] [PseudoEMetricSpace F]
@@ -33,7 +31,7 @@ theorem locallyLipschitzOn_slice
     apply (continuous_const.prodMk continuous_id).continuousWithinAt.tendsto_nhdsWithin
     exact fun _ hy => ⟨ht, hy⟩
   refine ⟨K, (fun y : X => (t, y)) ⁻¹' V, hpair hV, ?_⟩
-  intro y hy z hz
+  intro y hy _ hz
   simpa only [Prod.edist_eq, edist_self, zero_max] using hK hy hz
 
 theorem ae_mdifferentiableAt_slice_of_chart_locallyLipschitzOn

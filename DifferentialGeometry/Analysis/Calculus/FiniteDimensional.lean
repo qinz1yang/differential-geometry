@@ -12,9 +12,7 @@ namespace Analysis
 
 open scoped BigOperators
 
-variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
-variable [FiniteDimensional 𝕜 E]
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E]
 
 theorem fderivWithin_eq_sum_basis_coord
     {F : E -> E} {u : Set E} {y Xy : E}

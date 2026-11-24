@@ -23,10 +23,10 @@ theorem mapCInfConvergence_zero_of_uniform_sampled_jets
       ∃ N : ℕ, ∀ n ≥ N, ∀ t ∈ J, ∀ y ∈ K, ‖iteratedFDeriv ℝ r (f n t) y‖ ≤ ε)
     (θ : ℕ → ℕ) (hθ : Tendsto θ atTop atTop) (τ : ℕ → ℝ) (hτ : ∀ n, τ n ∈ J) :
     MapCInfConvergenceOnCompacts U (fun n => f (θ n) (τ n)) (fun _ => 0) := by
-  intro K hK hKU m
+  intro K hK hKU _
   apply mapCPConvergenceOn_of_tendstoUniformlyOn hU hKU
     (fun n => (hf (θ n) (τ n) (hτ n)).of_le (by exact_mod_cast le_top)) contDiffOn_const
-  intro r _hr
+  intro r _
   rw [Metric.tendstoUniformlyOn_iff]
   intro ε hε
   obtain ⟨N, hN⟩ := hunif K hK hKU r (ε / 2) (by positivity)

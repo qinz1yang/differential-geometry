@@ -24,7 +24,7 @@ theorem manifold {gamma : ℝ → M} {a b : ℝ}
     (uniformContinuousOn_of_absolutelyContinuousOnInterval h).continuousOn
   constructor
   · exact hcont
-  intro p c d hsub hmaps
+  intro p _ _ hsub hmaps
   obtain ⟨C, hchart⟩ :=
     DifferentialGeometry.Geometry.Riemannian.exists_lipschitzOnWith_extChartAt_of_isCompact
       (I := I) p (isCompact_uIcc.image_of_continuousOn (hcont.mono hsub))

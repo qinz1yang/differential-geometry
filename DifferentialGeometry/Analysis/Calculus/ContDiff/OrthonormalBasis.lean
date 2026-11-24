@@ -40,7 +40,7 @@ private theorem exists_gramSchmidt_basis
       (∀ i, b i = (Real.sqrt (B (v i) (v i)))⁻¹ • v i) ∧
       ∀ i j, B (b i) (b j) = if i = j then 1 else 0 := by
   let : Module ℝ E := inferInstance
-  let core := bilinearInnerProductCore B hsym hpos
+  let _ := bilinearInnerProductCore B hsym hpos
   let := InnerProductSpace.Core.toNormedAddCommGroup (𝕜 := ℝ) (F := E)
   let : InnerProductSpace ℝ E := InnerProductSpace.ofCore inferInstance
   let v : Fin d → E := InnerProductSpace.gramSchmidt ℝ e
