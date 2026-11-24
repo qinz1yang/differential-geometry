@@ -121,12 +121,6 @@ def reverseHeat (T : Real) (u : Real → M → Real) : Real → M → Real :=
   fun s x => u (T - s) x
 
 omit [TopologicalSpace M] in
-@[simp] theorem reverse_heat_apply
-    (T : Real) (u : Real → M → Real) (s : Real) (x : M) :
-    reverseHeat T u s x = u (T - s) x := by
-  rfl
-
-omit [TopologicalSpace M] in
 theorem reverse_deriv
     (T : Real) (u : Real → M → Real) (s : Real) (x : M)
     (hu : DifferentiableAt Real (fun t : Real => u t x) (T - s)) :
