@@ -155,27 +155,6 @@ theorem normalizedShrinkerMass_roundThreeCylinderShrinker :
 
 end NormalizedShrinkerMass
 
-private theorem tangent_cast_equiv_inner
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (g : SmoothRiemannianMetric I M)
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
-    {z z' : M} (h : z = z') (D : V ≃L[Real] TangentSpace I z) (v w : V) :
-    g.inner z (D v) (D w) = g.inner z' ((h ▸ D) v) ((h ▸ D) w) := by
-  cases h
-  rfl
-
-private theorem tangent_cast_equiv_apply
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace Real V]
-    {z z' : M} (h : z = z') (D : V ≃L[Real] TangentSpace I z) (v : V) :
-    D v = (h ▸ D) v := by
-  cases h
-  rfl
-
 private theorem roundThreeCylinderShrinkerMetric_eq_product :
     roundThreeCylinderShrinkerMetric =
       (scaleMetric 2 (by norm_num)
@@ -232,18 +211,31 @@ theorem exists_coveringDeckGroup_apply_eq_of_solitonModelCovering_roundThreeCyli
   let Dy : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) y ≃L[Real] TangentSpace I (p x) :=
     hxy.symm ▸ D y
   let L := (D x).trans Dy.symm
+  have hcast_apply : ∀ {z z' : M} (h : z = z')
+      (D' : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) y ≃L[Real] TangentSpace I z)
+      (v : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) y), D' v = (h ▸ D') v := by
+    intro z z' h D' v
+    cases h
+    rfl
   have hD (v) : D y (L v) = D x v :=
-    (tangent_cast_equiv_apply hxy.symm (D y) (L v)).trans (Dy.apply_symm_apply _)
+    (hcast_apply hxy.symm (D y) (L v)).trans (Dy.apply_symm_apply _)
   have hL : ∀ u v,
       roundThreeCylinderShrinkerMetric.inner y (L u) (L v) =
         roundThreeCylinderShrinkerMetric.inner x u v := by
     intro u v
+    have hcast_inner : ∀ {z z' : M} (h : z = z')
+        (D' : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) y ≃L[Real] TangentSpace I z)
+        (v w : TangentSpace ((𝓡 2).prod 𝓘(Real, Real)) y),
+        g.inner z (D' v) (D' w) = g.inner z' ((h ▸ D') v) ((h ▸ D') w) := by
+      intro z z' h D' v w
+      cases h
+      rfl
     calc
       roundThreeCylinderShrinkerMetric.inner y (L u) (L v) =
           g.inner (p y) (D y (L u)) (D y (L v)) :=
         solitonModelCovering_metric hcover y (L u) (L v)
       _ = g.inner (p x) (Dy (L u)) (Dy (L v)) :=
-        tangent_cast_equiv_inner g hxy.symm (D y) (L u) (L v)
+        hcast_inner hxy.symm (D y) (L u) (L v)
       _ = g.inner (p x) (D x u) (D x v) :=
         congrArg₂ (fun a b : TangentSpace I (p x) => g.inner (p x) a b)
           (Dy.apply_symm_apply (D x u)) (Dy.apply_symm_apply (D x v))

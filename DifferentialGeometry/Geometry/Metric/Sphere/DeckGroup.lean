@@ -36,27 +36,6 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-private theorem tangent_cast_equiv_inner
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
-    (g : SmoothRiemannianMetric I M)
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {z z' : M} (h : z = z') (D : V ≃L[ℝ] TangentSpace I z) (v w : V) :
-    g.inner z (D v) (D w) = g.inner z' ((h ▸ D) v) ((h ▸ D) w) := by
-  cases h
-  rfl
-
-private theorem tangent_cast_equiv_apply
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
-    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {z z' : M} (h : z = z') (D : V ≃L[ℝ] TangentSpace I z) (v : V) :
-    D v = (h ▸ D) v := by
-  cases h
-  rfl
-
 variable {A : Type*} [NormedAddCommGroup A] [InnerProductSpace ℝ A]
   [FiniteDimensional ℝ A] {n : ℕ} [Fact (finrank ℝ A = n + 1)]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -94,9 +73,17 @@ theorem exists_coveringDeckGroup_apply_eq_of_roundMetric
     rw [hmetric y, hmetric x]
     have hv : Dy (L v) = D x v := Dy.apply_symm_apply _
     have hw : Dy (L w) = D x w := Dy.apply_symm_apply _
+    have hcast_inner : ∀ {z z' : M} (h : z = z')
+        (D' : TangentSpace (𝓡 n) y ≃L[ℝ] TangentSpace I z)
+        (v w : TangentSpace (𝓡 n) y),
+        g.inner z (D' v) (D' w) =
+          g.inner z' ((h ▸ D') v) ((h ▸ D') w) := by
+      intro z z' h D' v w
+      cases h
+      rfl
     have heval : g.inner (p y) (D y (L v)) (D y (L w)) =
-        g.inner (p x) (Dy (L v)) (Dy (L w)) := by
-      exact tangent_cast_equiv_inner g hxy.symm (D y) (L v) (L w)
+        g.inner (p x) (Dy (L v)) (Dy (L w)) :=
+      hcast_inner hxy.symm (D y) (L v) (L w)
     change g.inner (p y) (D y (L v)) (D y (L w)) = _
     rw [heval, hv, hw]
     rfl
@@ -127,8 +114,14 @@ theorem exists_coveringDeckGroup_apply_eq_of_roundMetric
           mfderiv (𝓡 n) I p x v
       rw [hde]
       have hd : Dy (L v) = D x v := Dy.apply_symm_apply _
-      have hraw : D y (L v) = Dy (L v) := by
-        exact tangent_cast_equiv_apply hxy.symm (D y) (L v)
+      have hcast_apply : ∀ {z z' : M} (h : z = z')
+          (D' : TangentSpace (𝓡 n) y ≃L[ℝ] TangentSpace I z)
+          (v : TangentSpace (𝓡 n) y), D' v = (h ▸ D') v := by
+        intro z z' h D' v
+        cases h
+        rfl
+      have hraw : D y (L v) = Dy (L v) :=
+        hcast_apply hxy.symm (D y) (L v)
       exact hraw.trans hd
   exact ⟨⟨phi.toEquiv, phi.contMDiff.continuous,
     phi.symm.contMDiff.continuous, congrFun hcomp⟩, hphi⟩
