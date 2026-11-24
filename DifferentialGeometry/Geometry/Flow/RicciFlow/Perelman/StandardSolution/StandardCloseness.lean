@@ -281,14 +281,6 @@ section StrictWitness
 attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
 
-private theorem isPreconnected_standardCapWindow (D : ℝ) :
-    IsPreconnected (standardCapWindow D : Set ThreeSpace) := by
-  have h : (standardCapWindow D : Set ThreeSpace) = Metric.ball 0 (D + 1) := by
-    ext x
-    simp [standardCapWindow]
-  rw [h]
-  exact (convex_ball 0 (D + 1)).isPreconnected
-
 theorem StandardSolution.exists_strict_oriented_witness
     {δ T₀ Λ r D : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) {Q : StandardSolution}
     (hT₀mem : T₀ ∈ Q.val.domain) {x : standardCapWindow D}
@@ -371,7 +363,12 @@ theorem StandardSolution.exists_strict_oriented_witness
     image_subset_standardCapWindow hT₀mem hδ hδ1 W₄ hΛ1 hΛ hR1 hx hD
   refine ⟨W, W₄.mono_of_regular_strict_of_lt hP hlt hδ1 hreg4, hU, ?_, ?_⟩
   · let : PreconnectedSpace (standardCapWindow D) :=
-      Subtype.preconnectedSpace (isPreconnected_standardCapWindow D)
+      Subtype.preconnectedSpace (by
+        have h : (standardCapWindow D : Set ThreeSpace) = Metric.ball 0 (D + 1) := by
+          ext x
+          simp [standardCapWindow]
+        rw [h]
+        exact (convex_ball 0 (D + 1)).isPreconnected)
     intro o
     exact W.exists_toRestrictOpen_orientation (x := x) hU oE oN hO o
   · rw [hPs]
