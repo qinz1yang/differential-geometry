@@ -150,20 +150,6 @@ noncomputable def TensorPouSobolevHilbert.toTensorL2ContinuousLinearEquiv
       rw [hT_norm]
       exact h_norm_ge T⟩
 
-noncomputable def TensorPouSobolevHilbert.toTensorL2ContinuousLinearEquivOfForward
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (C₁ : ℝ)
-    (h_norm_le : ∀ T : SmoothCcTensor g r s,
-      ‖T‖ ≤ C₁ * (tensorPouSobolevHsNorm (I := I) (M := M) g 0 T).toReal) :
-    TensorPouSobolevHilbert g r s 0 ≃L[ℝ] TensorL2 r s g :=
-  TensorPouSobolevHilbert.toTensorL2ContinuousLinearEquiv
-    (I := I) (M := M) g r s C₁
-    (tensorPouSobolevHsNorm_zero_toReal_le_norm
-      (I := I) (M := M) g r s).choose
-    h_norm_le
-    (tensorPouSobolevHsNorm_zero_toReal_le_norm
-      (I := I) (M := M) g r s).choose_spec.2
-
 end IntrinsicSobolev
 end Sobolev
 end Analysis
