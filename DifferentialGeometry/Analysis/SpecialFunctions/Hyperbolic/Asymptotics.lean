@@ -130,15 +130,13 @@ theorem tendsto_exp_sub_of_cosh {d : ℝ → ℝ} (A B : ℝ) (hAB : 0 < A + B)
     (tendsto_sub_log_of_cosh A B hAB hd hcosh)
   simpa only [Function.comp_def, Real.exp_log hAB] using h
 
-theorem sinh_add_sinh_gen (A B : ℝ) :
-    Real.sinh (A + B) + Real.sinh (A - B) = 2 * Real.sinh A * Real.cosh B := by
-  rw [Real.sinh_add, Real.sinh_sub]; ring
-
 theorem sinh_sub_add_sinh_le {T t : ℝ} (hT : 0 ≤ T) (ht0 : 0 ≤ t) (htT : t ≤ T) :
     Real.sinh (T - t) + Real.sinh t ≤ Real.sinh T := by
   have hsum : Real.sinh (T - t) + Real.sinh t
       = 2 * Real.sinh (T / 2) * Real.cosh (T / 2 - t) := by
-    have h := sinh_add_sinh_gen (T / 2) (T / 2 - t)
+    have h : Real.sinh (T / 2 + (T / 2 - t)) + Real.sinh (T / 2 - (T / 2 - t))
+        = 2 * Real.sinh (T / 2) * Real.cosh (T / 2 - t) := by
+      rw [Real.sinh_sub, Real.sinh_add]; ring
     have e1 : T / 2 + (T / 2 - t) = T - t := by ring
     have e2 : T / 2 - (T / 2 - t) = t := by ring
     rw [e1, e2] at h
