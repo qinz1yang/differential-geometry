@@ -43,12 +43,6 @@ theorem sectionalBoundedBelowAt_iff_ricciUpperBoundSec_add_nonneg
       metricRicciAt (S.base.metric t) x (vec2 (I := I) v v) + K * (S.base.metric t).inner x v v
   constructor <;> intro h <;> linarith
 
-private theorem hasDerivAt_exp_profile (ε c t : Real) :
-    HasDerivAt (fun s : Real => ε * Real.exp (c * s)) (c * (ε * Real.exp (c * t))) t := by
-  have h := (((hasDerivAt_id t).const_mul c).exp).const_mul ε
-  simp only [id_eq, mul_one] at h
-  convert h using 1
-  ring
 
 theorem sectionalBoundedBelow_exp_preserved
     [I.Boundaryless] [T2Space M]
@@ -69,7 +63,12 @@ theorem sectionalBoundedBelow_exp_preserved
     ∀ t ∈ Set.Icc 0 T,
       SectionalBoundedBelow (S.base.metric t) (-ε * Real.exp (6 * B * t)) := by
   let f : Real → Real := fun s => ε * Real.exp (6 * B * s)
-  have hfd (s : Real) : HasDerivAt f (6 * B * f s) s := hasDerivAt_exp_profile ε (6 * B) s
+  have hfd (s : Real) : HasDerivAt f (6 * B * f s) s := by
+    dsimp only [f]
+    have h := (((hasDerivAt_id s).const_mul (6 * B)).exp).const_mul ε
+    simp only [id_eq, mul_one] at h
+    convert h using 1
+    ring
   have hf : Differentiable Real f := fun s => (hfd s).differentiableAt
   have hf0 : f 0 = ε := by simp [f]
   have hfpos (s : Real) : 0 ≤ f s := mul_nonneg hε (Real.exp_pos _).le
