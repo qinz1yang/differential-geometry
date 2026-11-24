@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Geometry.Manifold.Notation
-public import DifferentialGeometry.Analysis.Calculus.Transversality
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
 
 @[expose] public section
 

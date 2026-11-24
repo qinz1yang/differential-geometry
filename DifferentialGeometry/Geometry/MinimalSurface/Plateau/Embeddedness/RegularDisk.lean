@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
 public import DifferentialGeometry.Analysis.Elliptic.Planar.RegularZeros
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.BoundaryTraceInjectivity
 public import DifferentialGeometry.Topology.Manifold.ImmersionCriterion

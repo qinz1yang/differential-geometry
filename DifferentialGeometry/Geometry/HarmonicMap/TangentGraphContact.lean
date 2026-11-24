@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Tactic.Linarith
-public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
+public import DifferentialGeometry.Analysis.Calculus.Inverse.TransverseFiberProduct
 
 @[expose] public section
 

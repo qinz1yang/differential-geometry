@@ -417,7 +417,6 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.DerivativePerturbat
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Analysis.Calculus.Inverse.FiniteFamilyBounds
 public import DifferentialGeometry.Analysis.Calculus.Inverse.GermClosure
-public import DifferentialGeometry.Analysis.Calculus.Inverse.GraphTransversality
 public import DifferentialGeometry.Analysis.Calculus.Inverse.HalfSpaceLocalOnto
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ImageGermRange
 public import DifferentialGeometry.Analysis.Calculus.Inverse.ImplicitDerivativeBounds
@@ -848,7 +847,6 @@ public import DifferentialGeometry.Analysis.Calculus.TimeShift
 public import DifferentialGeometry.Analysis.Calculus.TimeSmoothingTheta
 public import DifferentialGeometry.Analysis.Calculus.Trace
 public import DifferentialGeometry.Analysis.Calculus.TransitionDeficit
-public import DifferentialGeometry.Analysis.Calculus.Transversality
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Analysis.Calculus.UniformCauchy
 public import DifferentialGeometry.Analysis.Calculus.UniformConvergence
