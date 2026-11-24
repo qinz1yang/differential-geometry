@@ -52,14 +52,11 @@ def earlyHeatC (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     : ℝ≥0∞ :=
   nearHeatC V * shellSeries (Module.finrank ℝ V)
 
-theorem shellSeries_ne_top (d : ℕ) : shellSeries d ≠ ∞ :=
-  (shellWeight_sum d).tsum_ofReal_ne_top
-
 theorem earlyHeatC_ne_top (V : Type*) [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] :
     earlyHeatC V ≠ ∞ := by
   exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top
-    (shellSeries_ne_top (Module.finrank ℝ V))
+    ((shellWeight_sum (Module.finrank ℝ V)).tsum_ofReal_ne_top)
 variable {V F : Type*}
 
 variable {V F : Type*}
@@ -82,11 +79,6 @@ private theorem heatShell_meas (t : ℝ) (x : V) (k : ℕ) :
 
 def shellCylinder (t : ℝ) (x : V) (k : ℕ) : Set (ℝ × V) :=
   Set.Ioc 0 (t / 2) ×ˢ heatShell t x k
-
-omit [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [Nontrivial V] in
-theorem shellCylinder_measurable (t : ℝ) (x : V) (k : ℕ) :
-    MeasurableSet (shellCylinder t x k) :=
-  measurableSet_Ioc.prod (heatShell_meas t x k)
 
 omit [InnerProductSpace ℝ V]
   [FiniteDimensional ℝ V]
@@ -242,7 +234,9 @@ theorem shellMass_le {T t : ℝ} {C : ℝ≥0∞}
             ENNReal.ofReal K * ENNReal.ofReal ‖f z‖
               ∂(Euclidean.kochLammVolume : Measure (ℝ × V)) := by
         apply lintegral_mono_ae
-        filter_upwards [ae_restrict_mem (shellCylinder_measurable t x k)] with z hz
+        filter_upwards [ae_restrict_mem (by
+          unfold shellCylinder
+          exact measurableSet_Ioc.prod (heatShell_meas t x k))] with z hz
         exact hpoint z hz
       _ = ENNReal.ofReal K *
           (∫⁻ z in shellCylinder t x k, ENNReal.ofReal ‖f z‖
