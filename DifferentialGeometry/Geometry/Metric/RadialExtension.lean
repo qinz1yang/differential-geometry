@@ -68,13 +68,6 @@ theorem radialExtensionOnSphere_norm
     rw [radialExtensionOnSphere_smul β (norm_nonneg z) hξ, norm_smul, h1, mul_one,
       norm_norm]
 
-private theorem radial_norm_sub_sq (r s : ℝ) {a b : E} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) :
-    ‖r • a - s • b‖ ^ 2 = (r - s) ^ 2 + r * s * ‖a - b‖ ^ 2 := by
-  rw [norm_sub_sq_real, norm_sub_sq_real, norm_smul, norm_smul, real_inner_smul_left,
-    real_inner_smul_right, ha, hb, Real.norm_eq_abs, Real.norm_eq_abs, mul_pow, mul_pow,
-    sq_abs, sq_abs]
-  ring
-
 private theorem radial_norm_sub_le {r s K : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s) (hK : 1 ≤ K)
     {a b ξ η : E} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) (hξ : ‖ξ‖ = 1) (hη : ‖η‖ = 1)
     (h : ‖a - b‖ ≤ K * ‖ξ - η‖) : ‖r • a - s • b‖ ≤ K * ‖r • ξ - s • η‖ := by
@@ -83,7 +76,17 @@ private theorem radial_norm_sub_le {r s K : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s) (
   have hrs : 0 ≤ r * s := mul_nonneg hr hs
   have hK2 : 1 ≤ K ^ 2 := one_le_pow₀ hK
   have hmain : ‖r • a - s • b‖ ^ 2 ≤ (K * ‖r • ξ - s • η‖) ^ 2 := by
-    rw [radial_norm_sub_sq r s ha hb, mul_pow, radial_norm_sub_sq r s hξ hη]
+    have hsq₁ : ‖r • a - s • b‖ ^ 2 = (r - s) ^ 2 + r * s * ‖a - b‖ ^ 2 := by
+      rw [norm_sub_sq_real, norm_sub_sq_real, norm_smul, norm_smul, real_inner_smul_left,
+        real_inner_smul_right, ha, hb, Real.norm_eq_abs, Real.norm_eq_abs, mul_pow, mul_pow,
+        sq_abs, sq_abs]
+      ring
+    have hsq₂ : ‖r • ξ - s • η‖ ^ 2 = (r - s) ^ 2 + r * s * ‖ξ - η‖ ^ 2 := by
+      rw [norm_sub_sq_real, norm_sub_sq_real, norm_smul, norm_smul, real_inner_smul_left,
+        real_inner_smul_right, hξ, hη, Real.norm_eq_abs, Real.norm_eq_abs, mul_pow, mul_pow,
+        sq_abs, sq_abs]
+      ring
+    rw [hsq₁, mul_pow, hsq₂]
     have h1 : (r - s) ^ 2 ≤ K ^ 2 * (r - s) ^ 2 :=
       le_mul_of_one_le_left (sq_nonneg _) hK2
     have h2 : r * s * ‖a - b‖ ^ 2 ≤ r * s * (K ^ 2 * ‖ξ - η‖ ^ 2) := by
