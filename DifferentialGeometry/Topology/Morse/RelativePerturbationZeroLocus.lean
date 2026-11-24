@@ -18,9 +18,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 omit [FiniteDimensional ℝ E] in
 theorem regularPerturbationDomain_regular {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
-    ∀ q ∈ regularPerturbationDomain φ, perturbationDifferential f φ q = 0 →
+    ∀ q ∈ regularPerturbationDomain φ,
       Surjective (fderiv ℝ (perturbationDifferential f φ) q) :=
-  fun q hq _ => surjective_fderiv_perturbationDifferential hf hφ q hq.2
+  fun q hq => surjective_fderiv_perturbationDifferential hf hφ q hq.2
 
 @[reducible]
 def reindexZeroAtlas {Z : Type*} [TopologicalSpace Z] {k l : ℕ} (h : k = l)
@@ -34,7 +34,7 @@ def perturbationZeroChartedSpace {f : E → ℝ} {φ : Fin n → E → ℝ}
   reindexZeroAtlas (perturbationZero_finrank (E := E) (n := n)) (
     regularZeroChartedSpace (isOpen_regularPerturbationDomain hφ)
       ((contDiff_perturbationDifferential hf hφ).of_le (by simp)).contDiffOn
-      (regularPerturbationDomain_regular hf hφ))
+      (fun q hq _ => regularPerturbationDomain_regular hf hφ q hq))
 
 theorem perturbationZeroIsManifold {f : E → ℝ} {φ : Fin n → E → ℝ}
     (hf : ContDiff ℝ ∞ f) (hφ : ∀ i, ContDiff ℝ ∞ (φ i)) :
@@ -43,7 +43,7 @@ theorem perturbationZeroIsManifold {f : E → ℝ} {φ : Fin n → E → ℝ}
       {q : (Fin n → ℝ) × E // q ∈ regularPerturbationDomain φ ∧ perturbationDifferential f φ q = 0} := by
   let C := regularZeroChartedSpace (isOpen_regularPerturbationDomain hφ)
     ((contDiff_perturbationDifferential hf hφ).of_le (by simp)).contDiffOn
-    (regularPerturbationDomain_regular hf hφ)
+    (fun q hq _ => regularPerturbationDomain_regular hf hφ q hq)
   have hh : ∀ (d : ℕ) (hd : Module.finrank ℝ ((Fin n → ℝ) × E) -
       Module.finrank ℝ (E →L[ℝ] ℝ) = d),
       let _ : ChartedSpace (Fin d → ℝ)
@@ -63,7 +63,7 @@ theorem contMDiff_perturbationZero_inclusion {f : E → ℝ} {φ : Fin n → E �
         perturbationDifferential f φ q = 0} → (Fin n → ℝ) × E) := by
   let C := regularZeroChartedSpace (isOpen_regularPerturbationDomain hφ)
     ((contDiff_perturbationDifferential hf hφ).of_le (by simp)).contDiffOn
-    (regularPerturbationDomain_regular hf hφ)
+    (fun q hq _ => regularPerturbationDomain_regular hf hφ q hq)
   have hh : ∀ (d : ℕ) (hd : Module.finrank ℝ ((Fin n → ℝ) × E) -
       Module.finrank ℝ (E →L[ℝ] ℝ) = d),
       let _ : ChartedSpace (Fin d → ℝ)
