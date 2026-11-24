@@ -7,7 +7,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function Manifold Bundle
 open scoped ContDiff Manifold Topology ENNReal NNReal
@@ -15,7 +14,6 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold Differenti
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 universe u
 
@@ -30,11 +28,6 @@ attribute [local instance] interiorCharted interiorManifold
 
 variable (g : SmoothRiemannianMetric W.model W.Carrier)
 
-section Inclusion
-
-variable [Nonempty (W.pieceInterior ⊤)]
-
-end Inclusion
 
 theorem upperSemicontinuous_distanceToBoundary :
     UpperSemicontinuous (distanceToBoundary W g) :=
