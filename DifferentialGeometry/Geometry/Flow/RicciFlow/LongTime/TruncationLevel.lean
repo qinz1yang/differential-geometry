@@ -21,9 +21,6 @@ def truncationAtLevel (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
     HyperbolicTruncation H :=
   deepenTruncationOf T hS
 
-theorem truncationAtLevel_count (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
-    (truncationAtLevel T hS).count = T.count := rfl
-
 theorem truncationAtLevel_cuspMap (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S)
     (i : Fin T.count) (q : CuspHalfSpace) :
     (truncationAtLevel T hS).cuspMap i q = T.cuspMap i (q.1, halfSpaceOneLift (q.2.val 0 + S)) :=
