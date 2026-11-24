@@ -39,15 +39,6 @@ theorem abs_diffQuot_le_of_norm_fderiv_le
   rw [diffQuot_apply_of_ne k hs, abs_div]
   exact (div_le_iff₀ (abs_pos.mpr hs)).mpr hb
 
-theorem abs_diffQuot_le_of_differentiableOn
-    {c : E → ℝ} {Ω : Set E} {L : ℝ} (hΩ : IsOpen Ω)
-    (hc : DifferentiableOn ℝ c Ω) (hL : ∀ y ∈ Ω, ‖fderiv ℝ c y‖ ≤ L)
-    (k : Fin d) (s : ℝ) {x : E}
-    (hx : cthickening |s| ({x} : Set E) ⊆ Ω) :
-    |diffQuot k s c x| ≤ L :=
-  abs_diffQuot_le_of_norm_fderiv_le
-    (fun y hy => (hc y hy).differentiableAt (hΩ.mem_nhds hy)) hL k s hx
-
 theorem exists_uniform_diffQuot_bound_on_compact
     {c : E → ℝ} {Ω K : Set E} (hΩ : IsOpen Ω)
     (hc : ContDiffOn ℝ 1 c Ω) (hK : IsCompact K) (hKs : K ⊆ Ω) :
