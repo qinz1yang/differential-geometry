@@ -9765,7 +9765,6 @@ public import DifferentialGeometry.Geometry.Fibration.EdgeDiskThroughPoint
 public import DifferentialGeometry.Geometry.Fibration.EdgeFaceStructure
 public import DifferentialGeometry.Geometry.Fibration.EdgeFibreDisk
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraph
-public import DifferentialGeometry.Geometry.Fibration.EdgeGraphApplications
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphModel
 public import DifferentialGeometry.Geometry.Fibration.EdgeGraphPoint
