@@ -45,11 +45,6 @@ private local instance : BorelSpace F := ⟨rfl⟩
 def chartModelEquiv (h : Module.finrank ℝ E = Module.finrank ℝ F) : E ≃L[ℝ] F :=
   ((chartModelBasis E).equiv (chartModelBasis F) (finCongr h)).toContinuousLinearEquiv
 
-theorem chartModelEquiv_basis (h : Module.finrank ℝ E = Module.finrank ℝ F)
-    (i : Fin (Module.finrank ℝ E)) :
-    chartModelEquiv h (chartModelBasis E i) = chartModelBasis F (finCongr h i) := by
-  exact (chartModelBasis E).equiv_apply i (chartModelBasis F) (finCongr h)
-
 theorem chartModelEquiv_measurePreserving (h : Module.finrank ℝ E = Module.finrank ℝ F) :
     MeasurePreserving (chartModelEquiv h) (modelHaar (E := E)) (modelHaar (E := F)) := by
   refine ⟨(chartModelEquiv h).continuous.measurable, ?_⟩
@@ -122,10 +117,10 @@ private theorem paramDensity_partialIsometry
     simp only [Matrix.reindex_apply, Equiv.symm_symm, paramGramMatrix_apply]
     rw [hmetric _ hΦw]
     have hei : e.symm (chartModelBasis F (finCongr h i)) = chartModelBasis E i := by
-      rw [← chartModelEquiv_basis h i]
+      rw [← (chartModelBasis E).equiv_apply i (chartModelBasis F) (finCongr h)]
       exact e.symm_apply_apply _
     have hej : e.symm (chartModelBasis F (finCongr h j)) = chartModelBasis E j := by
-      rw [← chartModelEquiv_basis h j]
+      rw [← (chartModelBasis E).equiv_apply j (chartModelBasis F) (finCongr h)]
       exact e.symm_apply_apply _
     change g'.inner (Φ (Ψ w)) _ _ = g'.inner (Φ (Ψ (e.symm (e w))))
       (mfderiv 𝓘(ℝ, F) J (((linearEquivPartialOne e.symm).trans Ψ).trans Φ) (e w)
