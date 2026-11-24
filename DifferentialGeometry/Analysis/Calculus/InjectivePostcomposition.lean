@@ -23,26 +23,14 @@ theorem injOn_iUnion_of_retained_blocks {ι α γ β : Type*} (W : Set α) (V : 
   have hi₂ : w₂ ∈ V i := (hpatch i w₂).mpr ⟨hW₂, hblock ▸ ((hpatch i w₁).mp hi).2⟩
   exact hinj i hi hi₂ hblock.symm
 
-theorem fiber_eq_of_injOn_comp {α β γ : Type*} {f : α → β} {Ψ : β → γ} {D : Set α}
-    (hΨ : Set.InjOn Ψ (f '' D)) {x y : α} (hx : x ∈ D) (hy : y ∈ D) :
-    Ψ (f x) = Ψ (f y) ↔ f x = f y :=
-  ⟨fun h => hΨ ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩ h, fun h => by rw [h]⟩
-
-theorem ker_comp_eq_of_injective {R E F G : Type*} [Semiring R] [AddCommMonoid E]
-    [AddCommMonoid F] [AddCommMonoid G] [Module R E] [Module R F] [Module R G]
-    (A : F →ₗ[R] G) (B : E →ₗ[R] F) (hA : Function.Injective A) :
-    LinearMap.ker (A.comp B) = LinearMap.ker B := by
-  ext v
-  simp only [LinearMap.mem_ker, LinearMap.comp_apply]
-  exact ⟨fun h => hA (h.trans (map_zero A).symm), fun h => by rw [h, map_zero]⟩
-
 theorem ker_fderiv_comp_eq_of_injective {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
     {f : E → F} {Ψ : F → G} {x : E} (hf : DifferentiableAt ℝ f x)
     (hΨ : DifferentiableAt ℝ Ψ (f x)) (hinj : Function.Injective (fderiv ℝ Ψ (f x))) :
     LinearMap.ker (fderiv ℝ (Ψ ∘ f) x : E →ₗ[ℝ] G) = LinearMap.ker (fderiv ℝ f x : E →ₗ[ℝ] F) := by
   rw [fderiv_comp x hΨ hf]
-  exact ker_comp_eq_of_injective (fderiv ℝ Ψ (f x) : F →ₗ[ℝ] G) _ hinj
+  exact LinearMap.ker_comp_of_ker_eq_bot (fderiv ℝ f x : E →ₗ[ℝ] F)
+    ((LinearMap.ker_eq_bot (f := (fderiv ℝ Ψ (f x) : F →ₗ[ℝ] G))).mpr hinj)
 
 open scoped Manifold in
 theorem ker_mfderiv_comp_eq_of_injective {E F G HE HF HG M N P : Type*}
@@ -56,7 +44,8 @@ theorem ker_mfderiv_comp_eq_of_injective {E F G HE HF HG M N P : Type*}
     LinearMap.ker (mfderiv I K (Ψ ∘ f) x : TangentSpace I x →ₗ[ℝ] TangentSpace K ((Ψ ∘ f) x)) =
       LinearMap.ker (mfderiv I J f x : TangentSpace I x →ₗ[ℝ] TangentSpace J (f x)) := by
   rw [mfderiv_comp x hΨ hf]
-  exact ker_comp_eq_of_injective
-    (mfderiv J K Ψ (f x) : TangentSpace J (f x) →ₗ[ℝ] TangentSpace K (Ψ (f x))) _ hinj
+  exact LinearMap.ker_comp_of_ker_eq_bot
+    (mfderiv I J f x : TangentSpace I x →ₗ[ℝ] TangentSpace J (f x))
+    ((LinearMap.ker_eq_bot (f := (mfderiv J K Ψ (f x) : TangentSpace J (f x) →ₗ[ℝ] TangentSpace K (Ψ (f x))))).mpr hinj)
 
 end DifferentialGeometry.Analysis
