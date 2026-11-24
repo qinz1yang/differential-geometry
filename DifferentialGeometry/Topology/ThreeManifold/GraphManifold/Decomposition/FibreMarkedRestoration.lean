@@ -65,13 +65,10 @@ abbrev markedModelPairing :=
 
 private abbrev markedSidePairing := boundaryPortPairing K S hK hS Γ E ψ hr1
 
-private def markedSwap : solidSet.{u} ⊕ K.Carrier ≃ₜ K.Carrier ⊕ S.Carrier :=
-  (g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _)
-
 omit [Nonempty K.Carrier] [Nonempty S.Carrier] in
 include hz in
 private theorem markedSwap_zero (t : Torus) :
-    markedSwap K S g (Sum.inl (solidCollar 1 (t, halfZero))) =
+    ((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _)) (Sum.inl (solidCollar 1 (t, halfZero))) =
       Sum.inr (E.torusMap 0 (ψ t)) := congrArg Sum.inr (hz t)
 
 variable {K S hK hS Γ E g ψ hz O hr0 hr1}
@@ -81,7 +78,7 @@ include hz in
 private theorem markedSwap_relation {x y : solidSet.{u} ⊕ K.Carrier} :
     (markedModelPairing K hK Γ O hr0).gluing.rel x y ↔
       (markedSidePairing K S hK hS Γ E ψ hr1).gluing.rel
-        (markedSwap K S g x) (markedSwap K S g y) := by
+        (((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _)) x) (((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _)) y) := by
   rw [markedPort_relation, markedPort_relation]
   constructor
   · rintro (rfl | ⟨t, he | he⟩)
@@ -91,15 +88,15 @@ private theorem markedSwap_relation {x y : solidSet.{u} ⊕ K.Carrier} :
     · obtain ⟨rfl, rfl⟩ := he
       exact Or.inr ⟨t, Or.inl ⟨rfl, markedSwap_zero K S E g ψ hz t⟩⟩
   · rintro (he | ⟨t, he | he⟩)
-    · exact Or.inl ((markedSwap K S g).injective he)
+    · exact Or.inl ((((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _))).injective he)
     · refine Or.inr ⟨t, Or.inr ⟨?_, ?_⟩⟩
-      · apply (markedSwap K S g).injective
+      · apply (((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _))).injective
         exact he.2.trans (markedSwap_zero K S E g ψ hz t).symm
-      · exact (markedSwap K S g).injective he.1
+      · exact (((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _))).injective he.1
     · refine Or.inr ⟨t, Or.inl ⟨?_, ?_⟩⟩
-      · apply (markedSwap K S g).injective
+      · apply (((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _))).injective
         exact he.2.trans (markedSwap_zero K S E g ψ hz t).symm
-      · exact (markedSwap K S g).injective he.1
+      · exact (((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _))).injective he.1
 
 variable (K S hK hS Γ E g ψ hz O hr0 hr1)
 
@@ -109,13 +106,13 @@ private def markedSwapQuotient :
       (markedSidePairing K S hK hS Γ E ψ hr1).QuotientSpace := by
   let e : (markedModelPairing K hK Γ O hr0).QuotientSpace ≃
       (markedSidePairing K S hK hS Γ E ψ hr1).QuotientSpace :=
-    Quotient.congr (markedSwap K S g).toEquiv
+    Quotient.congr (((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _))).toEquiv
       (fun x y => markedSwap_relation (K := K) (S := S) (hK := hK) (hS := hS)
         (Γ := Γ) (E := E) (g := g) (ψ := ψ) (hz := hz) (O := O)
         (hr0 := hr0) (hr1 := hr1) (x := x) (y := y))
   apply Continuous.homeoOfEquivCompactToT2 (f := e)
   exact (((markedSidePairing K S hK hS Γ E ψ hr1).quotientMap.continuous.comp
-    (markedSwap K S g).continuous)).quotient_lift
+    (((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _))).continuous)).quotient_lift
       (fun x y hxy => Quotient.sound
         ((markedSwap_relation (K := K) (S := S) (hK := hK) (hS := hS)
           (Γ := Γ) (E := E) (g := g) (ψ := ψ) (hz := hz) (O := O)
@@ -125,7 +122,7 @@ include hz in
 private theorem markedSwapQuotient_apply (x : solidSet.{u} ⊕ K.Carrier) :
     markedSwapQuotient K S hK hS Γ E g ψ hz O hr0 hr1
       ((markedModelPairing K hK Γ O hr0).quotientMap x) =
-        (markedSidePairing K S hK hS Γ E ψ hr1).quotientMap (markedSwap K S g x) := rfl
+        (markedSidePairing K S hK hS Γ E ψ hr1).quotientMap (((g.toHomeomorph.sumCongr (Homeomorph.refl K.Carrier)).trans (Homeomorph.sumComm _ _)) x) := rfl
 
 def markedRestorationMatching (ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus) (ε : Bool) :
     Torus ≃ₘ⟮torusModel, torusModel⟯ Torus :=
