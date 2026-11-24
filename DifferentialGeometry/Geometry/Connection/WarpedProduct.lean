@@ -29,34 +29,6 @@ variable {E H M F K N : Type*}
   [TopologicalSpace K] {J : ModelWithCorners ℝ F K}
   [TopologicalSpace N] [ChartedSpace K N] [IsManifold J ∞ N] [T2Space N]
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M]
-    [FiniteDimensional ℝ F] [IsManifold J ∞ N] [T2Space N] in
-private theorem warped_scalar_deriv
-    {a f : M → ℝ} {b : N → ℝ} (p : M × N)
-    (ha : MDifferentiableAt I 𝓘(ℝ) a p.1)
-    (hf : MDifferentiableAt I 𝓘(ℝ) f p.1)
-    (hb : MDifferentiableAt J 𝓘(ℝ) b p.2)
-    (v : TangentSpace (I.prod J) p) :
-    mvfderiv (I.prod J) (fun z : M × N => a z.1 + f z.1 ^ 2 * b z.2) p v =
-      mvfderiv I a p.1 v.1 + f p.1 ^ 2 * mvfderiv J b p.2 v.2 +
-        2 * f p.1 * mvfderiv I f p.1 v.1 * b p.2 := by
-  have hA := ha.comp p (mdifferentiableAt_fst (I := I) (I' := J))
-  have hF := hf.comp p (mdifferentiableAt_fst (I := I) (I' := J))
-  have hB := hb.comp p (mdifferentiableAt_snd (I := I) (I' := J))
-  have hda := mvfderiv_comp p ha (mdifferentiableAt_fst (I := I) (I' := J))
-  have hdf := mvfderiv_comp p hf (mdifferentiableAt_fst (I := I) (I' := J))
-  have hdb := mvfderiv_comp p hb (mdifferentiableAt_snd (I := I) (I' := J))
-  rw [mfderiv_fst] at hda hdf
-  rw [mfderiv_snd] at hdb
-  simp only [pow_two]
-  erw [mvfderiv_add hA ((hF.mul hF).mul hB),
-    _root_.mvfderiv_fun_mul (hF.mul hF) hB, _root_.mvfderiv_fun_mul hF hF,
-    hda, hdf, hdb]
-  change mvfderiv I a p.1 v.1 +
-    ((f p.1 * f p.1) * mvfderiv J b p.2 v.2 +
-    b p.2 * (f p.1 * mvfderiv I f p.1 v.1 + f p.1 * mvfderiv I f p.1 v.1)) = _
-  ring
-
 private theorem koszulScalar_warpedProduct
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hpos : ∀ x, 0 < f x)
@@ -74,15 +46,39 @@ private theorem koszulScalar_warpedProduct
     (contMDiff_metric_inner g A B).mdifferentiable (by simp) p.1
   have hn (A B : Cₛ^∞⟮J; F, (TangentSpace J : N → Type _)⟯) :=
     (contMDiff_metric_inner h A B).mdifferentiable (by simp) p.2
+  have hwsd {a ffun : M → ℝ} {bfun : N → ℝ} (p : M × N)
+      (ha : MDifferentiableAt I 𝓘(ℝ) a p.1)
+      (hf : MDifferentiableAt I 𝓘(ℝ) ffun p.1)
+      (hb : MDifferentiableAt J 𝓘(ℝ) bfun p.2)
+      (v : TangentSpace (I.prod J) p) :
+      mvfderiv (I.prod J) (fun z : M × N => a z.1 + ffun z.1 ^ 2 * bfun z.2) p v =
+        mvfderiv I a p.1 v.1 + ffun p.1 ^ 2 * mvfderiv J bfun p.2 v.2 +
+          2 * ffun p.1 * mvfderiv I ffun p.1 v.1 * bfun p.2 := by
+    have hA := ha.comp p (mdifferentiableAt_fst (I := I) (I' := J))
+    have hF := hf.comp p (mdifferentiableAt_fst (I := I) (I' := J))
+    have hB := hb.comp p (mdifferentiableAt_snd (I := I) (I' := J))
+    have hda := mvfderiv_comp p ha (mdifferentiableAt_fst (I := I) (I' := J))
+    have hdf := mvfderiv_comp p hf (mdifferentiableAt_fst (I := I) (I' := J))
+    have hdb := mvfderiv_comp p hb (mdifferentiableAt_snd (I := I) (I' := J))
+    rw [mfderiv_fst] at hda hdf
+    rw [mfderiv_snd] at hdb
+    simp only [pow_two]
+    erw [mvfderiv_add hA ((hF.mul hF).mul hB),
+      _root_.mvfderiv_fun_mul (hF.mul hF) hB, _root_.mvfderiv_fun_mul hF hF,
+      hda, hdf, hdb]
+    change mvfderiv I a p.1 v.1 +
+      ((ffun p.1 * ffun p.1) * mvfderiv J bfun p.2 v.2 +
+      bfun p.2 * (ffun p.1 * mvfderiv I ffun p.1 v.1 + ffun p.1 * mvfderiv I ffun p.1 v.1)) = _
+    ring
   simp only [koszulScalar]
   simp only [SmoothRiemannianMetric.warpedProduct_inner]
   simp only [mlieBracket_productVectorField, productVectorField_apply]
   linear_combination (norm := ring!)
-    warped_scalar_deriv p (hm Y Z) (hf.mdifferentiable (by simp) p.1) (hn V W)
+    hwsd p (hm Y Z) (hf.mdifferentiable (by simp) p.1) (hn V W)
       (X p.1, U p.2) +
-    warped_scalar_deriv p (hm Z X) (hf.mdifferentiable (by simp) p.1) (hn W U)
+    hwsd p (hm Z X) (hf.mdifferentiable (by simp) p.1) (hn W U)
       (Y p.1, V p.2) -
-    warped_scalar_deriv p (hm X Y) (hf.mdifferentiable (by simp) p.1) (hn U V)
+    hwsd p (hm X Y) (hf.mdifferentiable (by simp) p.1) (hn U V)
       (Z p.1, W p.2)
 
 theorem leviCivita_warpedProduct_productVectorField
