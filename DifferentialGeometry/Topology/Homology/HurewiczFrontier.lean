@@ -138,8 +138,7 @@ theorem sphereHurewicz_three_isomorphism_of_canonical_generator
   IsSphereHurewiczIsomorphism.of_isSphereHomologyGenerator 2 x hc (h x hπ₂)
 
 theorem hurewicz_one_isomorphism [SimplyConnectedSpace X] (x : X)
-    (c : integralSingularHomology 1 (liftedHomotopySphere.{u} 0))
-    (_ : IsSphereHomologyGenerator 0 c) :
+    (c : integralSingularHomology 1 (liftedHomotopySphere.{u} 0)) :
     Function.Bijective (sphereHurewicz 0 x c) ∧
       ∀ a b : HomotopyGroup (Fin 1) X x,
         sphereHurewicz 0 x c (a * b) = sphereHurewicz 0 x c a + sphereHurewicz 0 x c b := by
