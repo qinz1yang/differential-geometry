@@ -260,7 +260,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.MaximumPrinciple
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Measurable
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Monotonicity
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Normalize
-public import DifferentialGeometry.Analysis.Calculus.Derivative.OneSided
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ParametricIntervalIntegral
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Product
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
@@ -273,7 +272,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Rational
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RealAffine
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RiccatiBarrier
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
-public import DifferentialGeometry.Analysis.Calculus.Derivative.RightDerivative
 public import DifferentialGeometry.Analysis.Calculus.Derivative.RightSlope
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Scaling
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Sign

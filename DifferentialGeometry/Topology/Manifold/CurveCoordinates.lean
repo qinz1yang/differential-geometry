@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalLinearization
-public import DifferentialGeometry.Analysis.Calculus.Derivative.RightDerivative
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
 
 @[expose] public section
 

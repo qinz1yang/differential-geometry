@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.BoundaryBlockDetermina
 public import DifferentialGeometry.Topology.Handle.SphereCapComplementIsotopy
 public import DifferentialGeometry.Topology.Manifold.SphereLocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SphereRadialChart
-public import DifferentialGeometry.Analysis.Calculus.Derivative.OneSided
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Right
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi
 import all Mathlib.Algebra.Group.Basic
