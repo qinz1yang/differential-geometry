@@ -5,7 +5,10 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.HighCurvatureSequenceEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.TerminalBackwardExtension
 public import DifferentialGeometry.Analysis.Pinching.Admissible
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ExpandingIntervals
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.Inner
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.HalfLineWindowConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.Open.TerminalWindowConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.MetricComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.PointedGeometry
 public import DifferentialGeometry.Geometry.Neck.ModelWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.BlowupConvergence
@@ -14,6 +17,376 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Metric.Convergence.Noncollapsing
 
 @[expose] public section
+
+section
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+set_option autoImplicit false
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open Set Filter
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
+  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+  PointedRiemannianManifold.t2TangentBundle
+
+theorem StaticTerminalLimit.terminal_metric_eq_of_bumpMetricConvergence
+    {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
+    {width : ℝ} (hw : 0 < width) (hwd : width < depthBound)
+    (bf : BumpFamily (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
+    (hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
+    (htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
+    {rho : ℕ → ℕ} (hrho : StrictMono rho) {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    (hconv : BumpMetricConvergence (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps)
+      L.space.metric bf hsrc htgt rho g (-width) 0) :
+    g 0 = L.space.metric := by
+  let Y := L.windowSequence (hw.le.trans hwd.le)
+  let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
+  let co : FlowMetricConvergenceData Phi L.space.metric bf hsrc htgt (-width) 0 := {
+    φ := rho
+    strictMono := hrho
+    gInf := g
+    convergence := hconv.convergence
+    convergencePt := hconv.convergencePt }
+  apply gInf_zero_eq Phi L.space.metric bf hsrc htgt (-width) 0 co
+    ⟨by linarith, le_rfl⟩ L.space.metric
+  intro x v w epsilon hepsilon
+  have hconv0 : ∀ K : Set L.space.M, IsCompact K →
+      metricSourceConvergesOn (I := Topology.Manifold.ThreeSpaceModel) L.maps
+        (CanonicalMetricCompactness.canonicalSourceData L.maps) K 0 := by
+    intro K hK
+    have h := L.converges.converges K hK 0
+    rwa [show L.converges.domain = CanonicalMetricCompactness.canonicalSourceData L.maps
+      from funext L.canonical_domains] at h
+  have hh := pointed_metric_inner_tendsto hconv0 x v w
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hh epsilon hepsilon
+  refine ⟨N, ?_⟩
+  intro i hi hx
+  rw [KappaSolutions.pointed_srcMetric_inner_eq_pullback]
+  exact (Real.dist_eq _ _ ▸ hN i hi)
+
+theorem StaticTerminalLimit.isSolutionOn_of_bumpMetricConvergence
+    {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
+    {width : ℝ} (hw : 0 < width) (hwd : width < depthBound)
+    (bf : BumpFamily (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
+    (hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
+    (htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
+    {rho : ℕ → ℕ} (hrho : StrictMono rho) {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    (hconv : BumpMetricConvergence (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps)
+      L.space.metric bf hsrc htgt rho g (-width) 0) :
+    IsSolutionOn (flowOn (N := L.space.M)
+      (RealTimeInterval.closed (-width) 0 (by linarith)) g) := by
+  let Y := L.windowSequence (hw.le.trans hwd.le)
+  let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
+  let co : FlowMetricConvergenceData Phi L.space.metric bf hsrc htgt (-width) 0 := {
+    φ := rho
+    strictMono := hrho
+    gInf := g
+    convergence := hconv.convergence
+    convergencePt := hconv.convergencePt }
+  apply FlowMetricConvergenceData.isSolutionOn_closed_interval (X := Y) (Φ := Phi)
+    (co := co) (by linarith)
+    (show Set.Icc (-width) 0 ⊆ Y.D.carrier from by
+      intro t ht
+      exact ⟨by linarith [ht.1], ht.2⟩)
+    (show Set.Ioo (-width) 0 ⊆ Y.D.regular from by
+      intro t ht
+      exact ⟨by linarith [ht.1], ht.2⟩)
+  intro K hK p
+  apply Filter.Eventually.of_forall
+  intro i
+  obtain ⟨C, _hC, hbound⟩ := exists_metric_extension_time_lipschitz_constant_on_closed_interval
+    Phi L.space.metric bf hsrc htgt (a := -width) (b := 0) (by linarith)
+    (fun t ht => ⟨by linarith [ht.1], ht.2⟩)
+    (fun t ht => ⟨by linarith [ht.1], ht.2⟩) i K hK p
+  exact ⟨C, hbound⟩
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+end
+
+end
+
+section
+
+set_option autoImplicit false
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+open Set Filter
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
+  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+  PointedRiemannianManifold.t2TangentBundle
+
+theorem StaticTerminalLimit.slabComparison_of_bumpMetricConvergence
+    {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
+    {width : ℝ} (hw : 0 < width) (hwd : width < depthBound)
+    (bf : BumpFamily (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
+    (hsrc : SourceIsSigmaCompact (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
+    (htgt : TargetIsSigmaCompact (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps))
+    {rho : ℕ → ℕ} (hrho : StrictMono rho) {g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M}
+    (hconv : BumpMetricConvergence (pointedCGHMapsOfManifold
+      (L.windowSequence (hw.le.trans hwd.le)) L.space L.subseq L.maps)
+      L.space.metric bf hsrc htgt rho g (-width) 0)
+    {delta : ℝ} (hd : 0 < delta) (hdw : delta < width) :
+    SlabComparison L delta rho g := by
+  let Y := L.windowSequence (hw.le.trans hwd.le)
+  let Phi := pointedCGHMapsOfManifold Y L.space L.subseq L.maps
+  let S := flowOn (N := L.space.M) (RealTimeInterval.closed (-width) 0 (by linarith)) g
+  have hS : IsSolutionOn S := L.isSolutionOn_of_bumpMetricConvergence hw hwd
+    bf hsrc htgt hrho hconv
+  intro K hK a b hab hsub order epsilon hepsilon
+  exact BumpMetricConvergence.eventually_metric_comparison Phi L.space.metric bf hsrc htgt
+    hrho S hS hconv
+    (a := -width) (c := -delta) (b := 0) (by linarith) (by linarith)
+    (show Icc (-width) 0 ⊆ Y.D.carrier from by
+      intro t ht
+      exact ⟨by linarith [ht.1], ht.2⟩)
+    (show Ioo (-width) 0 ⊆ Y.D.regular from by
+      intro t ht
+      exact ⟨by linarith [ht.1], ht.2⟩)
+    Subset.rfl Subset.rfl (fun _ ht => ⟨by linarith [ht.1], ht.2⟩)
+    hab hsub K hK order epsilon hepsilon
+
+theorem StaticTerminalLimit.exists_slab_solution
+    {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
+    {delta : ℝ} (hd : 0 < delta) (hdd : delta < depthBound) :
+    ∃ g : ℝ → SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel L.space.M,
+      IsSlabLimit L delta hd g ∧ IsSolutionOn (flowOn (N := L.space.M)
+        (RealTimeInterval.closed (-delta) 0 (by linarith)) g) := by
+  let width := (delta + depthBound) / 2
+  have hdw : delta < width := by dsimp only [width]; linarith
+  have hw : 0 < width := hd.trans hdw
+  have hwd : width < depthBound := by dsimp only [width]; linarith
+  obtain ⟨bf, hsrc, htgt, rho, hrho, g, hconv⟩ := L.exists_bumpMetricConvergence_on_window hw hwd
+  have hzero := L.terminal_metric_eq_of_bumpMetricConvergence hw hwd bf hsrc htgt hrho hconv
+  have hflow := L.isSolutionOn_of_bumpMetricConvergence hw hwd bf hsrc htgt hrho hconv
+  have hcomp := L.slabComparison_of_bumpMetricConvergence hw hwd bf hsrc htgt hrho hconv hd hdw
+  refine ⟨g, isSlabLimit_of_slabComparison L hd hdd.le hrho hzero hcomp, ?_⟩
+  apply isSolutionOn_timeRestrict hflow
+  · intro t ht
+    exact ⟨by linarith [ht.1], ht.2⟩
+  · intro t ht
+    exact ⟨by linarith [ht.1], ht.2⟩
+
+theorem StaticTerminalLimit.slab_limit_exists
+    {X : FlowSequence.{u}} {depthBound : ℝ} (L : StaticTerminalLimit X depthBound)
+    {delta : ℝ} (hd : 0 < delta) (hdd : delta < depthBound) :
+    SlabLimitExists L delta := by
+  obtain ⟨g, ⟨hg0, rho, hrho, hconv⟩, _hflow⟩ := L.exists_slab_solution hd hdd
+  refine ⟨g, hg0, rho, hrho, ?_⟩
+  intro K hK a b hab hsub order epsilon hepsilon
+  exact (hconv K hK a b hab hsub order epsilon hepsilon).mono fun _ hi => hi.2.2
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+end
+
+end
+
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+
+open Set Filter
+open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.CheegerGromovCompactness
+open scoped _root_.DifferentialGeometry.Manifold ContDiff _root_.Topology
+
+universe u
+
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted
+  PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
+  PointedFlowData.t2TangentBundle PointedRiemannianManifold.topology
+  PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
+  PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
+  PointedRiemannianManifold.t2TangentBundle
+
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.convergesOn_of_halfLineMetricConvergenceData
+    {X : FlowSequence.{u}} (P : MetricCompactLimit (X.atTime 0))
+    (hcanonical : ∀ k, P.convergence.metrics.domain k =
+      CanonicalMetricCompactness.canonicalSourceData P.maps k)
+    (hconnected : ConnectedSpace P.limit.M)
+    (hprecompact : ∀ i, IsCompact (closure (P.maps.source i)))
+    (hsourceconn : ∀ i, IsConnected (P.maps.source i))
+    (hnested : ∀ i, closure (P.maps.source i) ⊆ P.maps.source (i + 1))
+    (hcapture : MetricSourceCapture P.maps)
+    (hnonnegative : SecLower P.limit.metric 0 Set.univ)
+    (hzero : ∀ i, 0 ∈ (X.interval i).carrier)
+    (hwindow : ∀ A : ℝ, ∀ᶠ i in atTop,
+      Icc (-A) 0 ⊆ (X.interval i).carrier ∧ Ioo (-A) 0 ⊆ (X.interval i).regular)
+    {C : ℝ} (hcurv : ∀ᶠ i in atTop, ∀ t ∈ (X.interval i).carrier,
+      ∀ y, PointedFlowData.rmNormSq (X.term i) t y ≤ C)
+    {bf : BumpFamily (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
+    {hsrc : SourceIsSigmaCompact (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
+    {htgt : TargetIsSigmaCompact (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
+    (co : HalfLineMetricConvergenceData (FlowSequence.singletonTimeMaps P.maps 0 hzero)
+      P.limit.metric bf hsrc htgt) :
+    ConvergesOn (subsequenceMaps P.maps co.φ co.strictMono)
+      (flowOn (N := P.limit.M) ancientTimeInterval co.gInf) := by
+  apply convergesOn_of_eventually_metricComparisonOn
+    (subsequenceMaps P.maps co.φ co.strictMono)
+    (flowOn (N := P.limit.M) ancientTimeInterval co.gInf)
+  · intro a b hab hsub
+    have hb : b ≤ 0 := by
+      simpa only [ancientTimeInterval_carrier, mem_Iic] using hsub (right_mem_Icc.mpr hab)
+    filter_upwards [(P.strictMono.comp co.strictMono).tendsto_atTop.eventually
+      (hwindow (|a| + 1))] with i hi
+    intro t ht
+    exact hi.1 ⟨by linarith [neg_le_abs a, ht.1], ht.2.trans hb⟩
+  · intro K hK a b hab hsub order epsilon hepsilon
+    have hb : b ≤ 0 := by
+      simpa only [ancientTimeInterval_carrier, mem_Iic] using hsub (right_mem_Icc.mpr hab)
+    let delta : ℝ := |a| + 1
+    have hd : 0 < delta := by dsimp only [delta]; positivity
+    have hw : 0 < delta + 1 := by linarith
+    have hwd : delta + 1 < delta + 2 := by linarith
+    obtain ⟨N, hN⟩ := eventually_atTop.mp
+      ((P.strictMono.comp co.strictMono).tendsto_atTop.eventually (hwindow (delta + 2)))
+    let k : ℕ → ℕ := fun i => co.φ (i + N)
+    have hk : StrictMono k := co.strictMono.comp (fun _ _ h => Nat.add_lt_add_right h N)
+    have hcarrier : ∀ i, Icc (-(delta + 2)) 0 ⊆
+        (X.interval (P.subseq (k i))).carrier := fun i => (hN (i + N) (by omega)).1
+    have hregular : ∀ i, Ioo (-(delta + 2)) 0 ⊆
+        (X.interval (P.subseq (k i))).regular := fun i => (hN (i + N) (by omega)).2
+    let L := MetricCompactLimit.staticTerminalLimitOfWindow P hcanonical hconnected
+      hprecompact hsourceconn hnested hcapture hnonnegative k hk hcarrier hregular hcurv
+    obtain ⟨cg, ksrc, ktgt, hconv⟩ :=
+      MetricCompactLimit.window_bumpMetricConvergence_of_halfLine P hcanonical hconnected
+        hprecompact hsourceconn hnested hcapture hnonnegative hzero co hw hwd N
+        hcarrier hregular hcurv
+    have hslab := L.slabComparison_of_bumpMetricConvergence hw hwd
+      cg ksrc ktgt strictMono_id hconv hd (by linarith : delta < delta + 1)
+    have hsub' : Icc a b ⊆ Icc (-delta) 0 := by
+      intro t ht
+      exact ⟨by dsimp only [delta]; linarith [neg_le_abs a, ht.1], ht.2.trans hb⟩
+    have htail := hslab K hK a b hab hsub' order epsilon hepsilon
+    obtain ⟨J, hJ⟩ := eventually_atTop.mp htail
+    refine eventually_atTop.mpr ⟨J + N, fun i hi => ?_⟩
+    have hNi : N ≤ i := by omega
+    obtain ⟨j, rfl⟩ : ∃ j, i = j + N := ⟨i - N, (Nat.sub_add_cancel hNi).symm⟩
+    exact hJ j (by omega)
+
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.isSolutionOn_of_halfLineMetricConvergenceData
+    {X : FlowSequence.{u}} (P : MetricCompactLimit (X.atTime 0))
+    (hcanonical : ∀ k, P.convergence.metrics.domain k =
+      CanonicalMetricCompactness.canonicalSourceData P.maps k)
+    (hconnected : ConnectedSpace P.limit.M)
+    (hprecompact : ∀ i, IsCompact (closure (P.maps.source i)))
+    (hsourceconn : ∀ i, IsConnected (P.maps.source i))
+    (hnested : ∀ i, closure (P.maps.source i) ⊆ P.maps.source (i + 1))
+    (hcapture : MetricSourceCapture P.maps)
+    (hnonnegative : SecLower P.limit.metric 0 Set.univ)
+    (hzero : ∀ i, 0 ∈ (X.interval i).carrier)
+    (hwindow : ∀ A : ℝ, ∀ᶠ i in atTop,
+      Icc (-A) 0 ⊆ (X.interval i).carrier ∧ Ioo (-A) 0 ⊆ (X.interval i).regular)
+    {C : ℝ} (hcurv : ∀ᶠ i in atTop, ∀ t ∈ (X.interval i).carrier,
+      ∀ y, PointedFlowData.rmNormSq (X.term i) t y ≤ C)
+    {bf : BumpFamily (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
+    {hsrc : SourceIsSigmaCompact (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
+    {htgt : TargetIsSigmaCompact (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
+    (co : HalfLineMetricConvergenceData (FlowSequence.singletonTimeMaps P.maps 0 hzero)
+      P.limit.metric bf hsrc htgt) :
+    IsSolutionOn (flowOn (N := P.limit.M) ancientTimeInterval co.gInf) := by
+  apply isSolutionOn_of_closed_backward_windows
+    (flowOn (N := P.limit.M) ancientTimeInterval co.gInf)
+    (T := 0) (by intro t ht; exact ht)
+  intro n
+  let width : ℝ := ((n + 1 : ℕ) : ℝ)
+  have hw : 0 < width := by dsimp only [width]; positivity
+  have hwd : width < width + 1 := by linarith
+  obtain ⟨N, hN⟩ := eventually_atTop.mp
+    ((P.strictMono.comp co.strictMono).tendsto_atTop.eventually (hwindow (width + 1)))
+  let k : ℕ → ℕ := fun i => co.φ (i + N)
+  have hk : StrictMono k := co.strictMono.comp (fun _ _ h => Nat.add_lt_add_right h N)
+  have hcarrier : ∀ i, Icc (-(width + 1)) 0 ⊆
+      (X.interval (P.subseq (k i))).carrier := fun i => (hN (i + N) (by omega)).1
+  have hregular : ∀ i, Ioo (-(width + 1)) 0 ⊆
+      (X.interval (P.subseq (k i))).regular := fun i => (hN (i + N) (by omega)).2
+  let L := MetricCompactLimit.staticTerminalLimitOfWindow P hcanonical hconnected
+    hprecompact hsourceconn hnested hcapture hnonnegative k hk hcarrier hregular hcurv
+  obtain ⟨cg, ksrc, ktgt, hconv⟩ :=
+    MetricCompactLimit.window_bumpMetricConvergence_of_halfLine P hcanonical hconnected
+      hprecompact hsourceconn hnested hcapture hnonnegative hzero co hw hwd N
+      hcarrier hregular hcurv
+  have hflow := L.isSolutionOn_of_bumpMetricConvergence hw hwd
+    cg ksrc ktgt strictMono_id hconv
+  apply isSolutionOn_timeRestrict hflow
+  · intro t ht
+    exact ⟨by linarith [ht.1], ht.2⟩
+  · intro t ht
+    exact ⟨by linarith [ht.1], ht.2⟩
+
+theorem _root_.DifferentialGeometry.CheegerGromovCompactness.MetricCompactLimit.terminal_metric_eq_of_halfLineMetricConvergenceData
+    {X : FlowSequence.{u}} (P : MetricCompactLimit (X.atTime 0))
+    (hcanonical : ∀ k, P.convergence.metrics.domain k =
+      CanonicalMetricCompactness.canonicalSourceData P.maps k)
+    (hzero : ∀ i, 0 ∈ (X.interval i).carrier)
+    {bf : BumpFamily (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
+    {hsrc : SourceIsSigmaCompact (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
+    {htgt : TargetIsSigmaCompact (FlowSequence.singletonTimeMaps P.maps 0 hzero)}
+    (co : HalfLineMetricConvergenceData (FlowSequence.singletonTimeMaps P.maps 0 hzero)
+      P.limit.metric bf hsrc htgt) :
+    co.gInf 0 = P.limit.metric := by
+  let Φ := FlowSequence.singletonTimeMaps P.maps 0 hzero
+  let coZero : FlowMetricConvergenceData Φ P.limit.metric bf hsrc htgt 0 0 := {
+    φ := co.φ
+    strictMono := co.strictMono
+    gInf := co.gInf
+    convergence := by simpa only [Nat.cast_zero, neg_zero] using (co.convergenceOn 0).convergence
+    convergencePt := by simpa only [Nat.cast_zero, neg_zero] using (co.convergenceOn 0).convergencePt }
+  apply gInf_zero_eq Φ P.limit.metric bf hsrc htgt 0 0 coZero
+    ⟨le_rfl, le_rfl⟩ P.limit.metric
+  intro x v w epsilon hepsilon
+  have hconv0 : ∀ K : Set P.limit.M, IsCompact K →
+      metricSourceConvergesOn P.maps
+        (CanonicalMetricCompactness.canonicalSourceData P.maps) K 0 := by
+    intro K hK
+    have h := P.convergence.metrics.converges K hK 0
+    rwa [show P.convergence.metrics.domain = CanonicalMetricCompactness.canonicalSourceData P.maps
+      from funext hcanonical] at h
+  have hh := pointed_metric_inner_tendsto hconv0 x v w
+  obtain ⟨N, hN⟩ := Metric.tendsto_atTop.mp hh epsilon hepsilon
+  refine ⟨N, fun i hi hx => ?_⟩
+  rw [KappaSolutions.pointed_srcMetric_inner_eq_pullback]
+  exact (Real.dist_eq _ _ ▸ hN i hi)
+
+end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
+end
 
 section MaximalPointMetricLimit
 
