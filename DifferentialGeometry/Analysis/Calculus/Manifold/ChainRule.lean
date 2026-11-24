@@ -142,16 +142,6 @@ theorem surjective_mfderiv_congr_eventually {F : Type*} [NormedAddCommGroup F]
   rw [h.mfderiv_eq]
   exact hs
 
-theorem mvfderiv_comp_real {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {U : M → ℝ} {x : M} (hU : MDifferentiableAt I 𝓘(ℝ, ℝ) U x) {G : ℝ → V}
-    (hG : DifferentiableAt ℝ G (U x)) (w : TangentSpace I x) :
-    mvfderiv I (fun y => G (U y)) x w = fderiv ℝ G (U x) (mvfderiv I U x w) := by
-  have h := hG.hasFDerivAt.hasMFDerivAt.comp x hU.hasMFDerivAt
-  change mfderiv I 𝓘(ℝ, V) (G ∘ U) x w =
-    fderiv ℝ G (U x) (mfderiv I 𝓘(ℝ, ℝ) U x w)
-  rw [h.mfderiv]
-  rfl
-
 end General
 
 theorem injective_mfderiv_of_injective_mfderiv_comp {E F G H H' H'' M N P : Type*}
