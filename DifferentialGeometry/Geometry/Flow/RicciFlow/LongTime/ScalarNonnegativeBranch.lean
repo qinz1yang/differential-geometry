@@ -47,12 +47,6 @@ theorem exists_nonnegative_slice_after
   obtain ⟨s, hs, hne, hR⟩ := hn B
   exact ⟨s, hs, hne, hR⟩
 
-theorem eventuallyNonnegativeScalar_of_not_eventuallyNegative
-    (H : AnalyticSurgeryProfile F δ) (hn : ¬ EventuallyNegativeScalar F) :
-    EventuallyNonnegativeScalar F := by
-  obtain ⟨s₀, _, _, h₀⟩ := exists_nonnegative_slice_after hn 0
-  exact ⟨s₀.time, fun s hs => (regularSlice_nonnegative_volume H s₀ s hs h₀).1⟩
-
 theorem normalizedVolumeVanishes_of_physical_bound
     (s₀ : RegularSlice F.observation)
     (hbound : ∀ s : RegularSlice F.observation, s₀.time ≤ s.time →
