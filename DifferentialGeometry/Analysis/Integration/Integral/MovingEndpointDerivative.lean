@@ -60,31 +60,4 @@ theorem hasDerivAt_parametric_integral_right
   filter_upwards [hfixed_int, hmoving_int] with x hxi hxm
   exact (intervalIntegral.integral_add_adjacent_intervals hxi hxm).symm
 
-private theorem hasDerivAt_integral_from_base
-    {F : ℝ → ℝ → E} {g : ℝ → ℝ} {x₀ g' : ℝ}
-    (hF : ContinuousAt (fun p : ℝ × ℝ => F p.1 p.2) (x₀, g x₀))
-    (hg : HasDerivAt g g' x₀)
-    (hint : ∀ᶠ x in 𝓝 x₀, IntervalIntegrable (F x) volume (g x₀) (g x)) :
-    HasDerivAt (fun x => ∫ t in g x₀..g x, F x t) (g' • F x₀ (g x₀)) x₀ := by
-  simpa only [intervalIntegral.integral_same, zero_add] using
-    (hasDerivAt_parametric_integral_right (a := g x₀) (d := 0) hF
-      (by simpa only [intervalIntegral.integral_same] using
-        hasDerivAt_const (x := x₀) (c := (0 : E)))
-      hg (Eventually.of_forall fun _ => IntervalIntegrable.refl) hint)
-
-theorem hasDerivAt_parametric_integral_add_right
-    {F : ℝ → ℝ → E} {a b : ℝ} {d : E}
-    (hF : ContinuousAt (fun p : ℝ × ℝ => F p.1 p.2) (0, b))
-    (hfixed : HasDerivAt (fun x => ∫ t in a..b, F x t) d 0)
-    (hfixed_int : ∀ᶠ x in 𝓝 0, IntervalIntegrable (F x) volume a b)
-    (hmoving_int : ∀ᶠ x in 𝓝 0, IntervalIntegrable (F x) volume b (b + x)) :
-    HasDerivAt (fun x => ∫ t in a..(b + x), F x t) (d + F 0 b) 0 := by
-  simpa only [add_zero, one_smul] using
-    hasDerivAt_parametric_integral_right (g := fun x : ℝ => b + x)
-      (by simpa only [add_zero] using hF)
-      (by simpa only [add_zero] using hfixed)
-      ((hasDerivAt_id (0 : ℝ)).const_add b)
-      (by simpa only [add_zero] using hfixed_int)
-      (by simpa only [add_zero] using hmoving_int)
-
 end DifferentialGeometry.Analysis.Calculus
