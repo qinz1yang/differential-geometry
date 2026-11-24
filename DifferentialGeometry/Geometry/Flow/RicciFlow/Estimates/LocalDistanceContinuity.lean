@@ -42,15 +42,6 @@ private theorem min_restrictOpen_edist_eq
     rw [min_eq_right (hlow.trans (riemannianEDistOf_le_restrictOpen g V p x)),
       min_eq_right hlow]
 
-private theorem min_le_mul_min {d e R A : ℝ≥0∞} (hde : d ≤ A * e) (hA : 1 ≤ A) :
-    min d R ≤ A * min e R := by
-  by_cases he : e ≤ R
-  · rw [min_eq_left he]
-    exact (min_le_left _ _).trans hde
-  · rw [min_eq_right (le_of_not_ge he)]
-    exact (min_le_right _ _).trans (by
-      simpa only [one_mul] using mul_le_mul' hA (le_refl R))
-
 theorem continuousOn_min_edist_of_compact_protected_domain
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {a b : ℝ} (hcarrier : Icc a b ⊆ D.carrier)
@@ -89,11 +80,24 @@ theorem continuousOn_min_edist_of_compact_protected_domain
     · let z : V := ⟨x, hx⟩
       have hs' := min_restrictOpen_edist_eq (S.base.metric s) V p z R (hball s hs)
       have ht' := min_restrictOpen_edist_eq (S.base.metric t) V p z R (hball t ht)
+      have hmin :
+          min (riemannianEDistOf ((S.base.metric s).restrictOpen V) p z)
+              (ENNReal.ofReal R) ≤
+            ENNReal.ofReal (Real.exp (c*|s-t|)) *
+              min (riemannianEDistOf ((S.base.metric t).restrictOpen V) p z)
+                (ENNReal.ofReal R) := by
+        by_cases he : riemannianEDistOf ((S.base.metric t).restrictOpen V) p z ≤
+            ENNReal.ofReal R
+        · rw [min_eq_left he]
+          exact (min_le_left _ _).trans (hlocal s t hs ht z)
+        · rw [min_eq_right (le_of_not_ge he)]
+          exact (min_le_right _ _).trans (by
+            simpa only [one_mul] using mul_le_mul' hA (le_refl (ENNReal.ofReal R)))
       change min (riemannianEDistOf (S.base.metric s) p.val z.val) (ENNReal.ofReal R) ≤
         ENNReal.ofReal (Real.exp (c*|s-t|)) *
           min (riemannianEDistOf (S.base.metric t) p.val z.val) (ENNReal.ofReal R)
       rw [← hs', ← ht']
-      exact min_le_mul_min (hlocal s t hs ht z) hA
+      exact hmin
     · have hlarge (v : ℝ) (hv : v ∈ Icc a b) :
           ENNReal.ofReal R ≤ riemannianEDistOf (S.base.metric v) p.val x := by
         apply le_of_not_gt
