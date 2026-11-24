@@ -14678,7 +14678,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.Comp
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComparisonSupportRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComponentModelTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ComponentTimeShift
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ConeEndRayScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionFromObservedHistory
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinctionTimeBound
@@ -18288,6 +18287,7 @@ public import DifferentialGeometry.Geometry.Neck.CompactDomainTransport
 public import DifferentialGeometry.Geometry.Neck.CompactDomainVolume
 public import DifferentialGeometry.Geometry.Neck.CompactSide
 public import DifferentialGeometry.Geometry.Neck.ComparisonVolume
+public import DifferentialGeometry.Geometry.Neck.ConeEnd
 public import DifferentialGeometry.Geometry.Neck.ControlledCollarPatch
 public import DifferentialGeometry.Geometry.Neck.CrossSectionGraph
 public import DifferentialGeometry.Geometry.Neck.CrossSectionStrip

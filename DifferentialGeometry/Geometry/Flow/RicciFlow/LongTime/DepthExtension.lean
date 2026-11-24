@@ -303,7 +303,7 @@ theorem eventually_backward_trace_distance_le_of_depthExtendable (Kh : ℕ → O
               ENNReal.ofReal (L n / Real.sqrt (R n)) := by
   intro Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   obtain ⟨Phi, hPhi, hbound⟩ :=
-    Perelman.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
+    DifferentialGeometry.Geometry.Curvature.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
       (a₀ := 1) one_pos
   have hM : 0 ≤ max Rad 0 := le_max_right _ _
   have hθ : 0 < max B 0 - σ₁ + 1 := by linarith [le_max_right B 0]

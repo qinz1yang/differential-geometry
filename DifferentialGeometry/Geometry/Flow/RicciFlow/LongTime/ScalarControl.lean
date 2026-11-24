@@ -194,7 +194,7 @@ theorem ObservedHistory.j16_of_depthExt (Kh : ℕ → ObservedHistory.{u})
                   C * ((Kh n).event j').incoming.flow.scalar v w := by
   intro Rad B σ₁ σ₂ h12 hσ₂ Dw Dd hDw hDd
   obtain ⟨Phi, hPhi, hbound⟩ :=
-    Perelman.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
+    DifferentialGeometry.Geometry.Curvature.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
       (a₀ := 1) one_pos
   have hθ : 0 < max B 0 - σ₁ + 1 := by linarith [le_max_right B 0]
   have hρ : 0 < Dw + 2 * (Dd + max Rad 0) + 2 * 1 := by

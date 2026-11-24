@@ -50,7 +50,7 @@ theorem exists_tracedPinching_of_late {H : ℕ → ObservedHistory.{u}}
             (Phi (metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)))) := by
   obtain ⟨Phi, hPhi, hbound⟩ :=
-    Perelman.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion haP
+    DifferentialGeometry.Geometry.Curvature.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion haP
   refine ⟨Phi, hPhi, fun D T _ hT => (hpinL T hT).mono fun n hn x _ v hvt hv tr => ?_⟩
   obtain ⟨a, hage, hfixed⟩ := hn v hvt hv
     (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt))

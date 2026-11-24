@@ -36,7 +36,7 @@ theorem tower_pinching {P : OrientedThreeStage.{u}} {g : P.Metric}
             ((F.tower.history m).toHistory.stageMetric
               ((F.tower.history m).toHistory.activeStage v) v) x)) := by
   obtain ⟨Phi, hPhi, hbound⟩ :=
-    Perelman.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
+    DifferentialGeometry.Geometry.Curvature.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
       Hp.pinchingShift_pos
   refine ⟨Phi, hPhi, fun m v x => ?_⟩
   let gm := (F.tower.history m).toHistory.stageMetric

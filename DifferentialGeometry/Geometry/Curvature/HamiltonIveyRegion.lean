@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.HamiltonIvey.Region
+public import DifferentialGeometry.Analysis.Calculus.PinchingEnvelope
 
 @[expose] public section
 
@@ -166,5 +167,152 @@ theorem fixedHamiltonIveyRegion_antitoneOn :
   apply sub_le_sub_right
   exact Real.log_le_log (mul_pos ha (neg_pos.mpr hν))
     (mul_le_mul_of_nonneg_right hab (neg_pos.mpr hν).le)
+
+noncomputable def hamiltonIveyPinchingBound (K s : Real) : Real :=
+  sInf {y : Real | ∃ d : Real, 0 < d ∧ y = d * max s 0 + 2 * d * K * Real.exp (2 + (2 * d)⁻¹)}
+
+private theorem bddBelow_hamiltonIveyPinchingSet {K : Real} (hK : 0 ≤ K) (s : Real) :
+    BddBelow {y : Real |
+      ∃ d : Real, 0 < d ∧ y = d * max s 0 + 2 * d * K * Real.exp (2 + (2 * d)⁻¹)} := by
+  refine ⟨0, ?_⟩
+  rintro y ⟨d, hd, rfl⟩
+  have h1 : 0 ≤ d * max s 0 := mul_nonneg (le_of_lt hd) (le_max_right s 0)
+  have h2 : 0 ≤ 2 * d * K * Real.exp (2 + (2 * d)⁻¹) :=
+    mul_nonneg (mul_nonneg (by linarith) hK) (le_of_lt (Real.exp_pos _))
+  linarith
+
+private theorem nonempty_hamiltonIveyPinchingSet (K s : Real) :
+    {y : Real |
+      ∃ d : Real, 0 < d ∧ y = d * max s 0 + 2 * d * K * Real.exp (2 + (2 * d)⁻¹)}.Nonempty :=
+  ⟨1 * max s 0 + 2 * 1 * K * Real.exp (2 + (2 * 1)⁻¹), 1, one_pos, rfl⟩
+
+theorem hamiltonIveyPinchingBound_nonneg {K : Real} (hK : 0 ≤ K) (s : Real) :
+    0 ≤ hamiltonIveyPinchingBound K s := by
+  refine le_csInf (nonempty_hamiltonIveyPinchingSet K s) ?_
+  rintro y ⟨d, hd, rfl⟩
+  have h1 : 0 ≤ d * max s 0 := mul_nonneg (le_of_lt hd) (le_max_right s 0)
+  have h2 : 0 ≤ 2 * d * K * Real.exp (2 + (2 * d)⁻¹) :=
+    mul_nonneg (mul_nonneg (by linarith) hK) (le_of_lt (Real.exp_pos _))
+  linarith
+
+theorem hamiltonIveyPinchingBound_monotone {K : Real} (hK : 0 ≤ K) :
+    Monotone (hamiltonIveyPinchingBound K) := by
+  intro s1 s2 h12
+  refine le_csInf (nonempty_hamiltonIveyPinchingSet K s2) ?_
+  rintro y ⟨d, hd, rfl⟩
+  have hle : hamiltonIveyPinchingBound K s1 ≤
+      d * max s1 0 + 2 * d * K * Real.exp (2 + (2 * d)⁻¹) :=
+    csInf_le (bddBelow_hamiltonIveyPinchingSet hK s1) ⟨d, hd, rfl⟩
+  have hmax : max s1 0 ≤ max s2 0 := max_le_max h12 (le_refl 0)
+  nlinarith [hle, hmax, hd]
+
+theorem hamiltonIveyPinchingBound_le_affine {K : Real} (hK : 0 ≤ K) {d : Real} (hd : 0 < d)
+    {s : Real} (hs : 0 ≤ s) :
+    hamiltonIveyPinchingBound K s ≤ d * s + 2 * d * K * Real.exp (2 + (2 * d)⁻¹) := by
+  have h : hamiltonIveyPinchingBound K s ≤
+      d * max s 0 + 2 * d * K * Real.exp (2 + (2 * d)⁻¹) :=
+    csInf_le (bddBelow_hamiltonIveyPinchingSet hK s) ⟨d, hd, rfl⟩
+  rwa [max_eq_left hs] at h
+
+theorem hamiltonIveyPinchingBound_le_of_nonpos {K : Real} (hK : 0 ≤ K) {s : Real} (hs : s ≤ 0) :
+    hamiltonIveyPinchingBound K s ≤ K * Real.exp 3 := by
+  have h : hamiltonIveyPinchingBound K s ≤
+      1 / 2 * max s 0 + 2 * (1 / 2) * K * Real.exp (2 + (2 * (1 / 2 : Real))⁻¹) :=
+    csInf_le (bddBelow_hamiltonIveyPinchingSet hK s) ⟨1 / 2, by norm_num, rfl⟩
+  have heq : 2 * (1 / 2 : Real) * K * Real.exp (2 + (2 * (1 / 2 : Real))⁻¹) = K * Real.exp 3 := by
+    norm_num
+  rw [max_eq_right hs, heq] at h
+  linarith
+
+theorem hamiltonIveyPinchingBound_quotient_tendsto {K : Real} (hK : 0 ≤ K) :
+    Tendsto (fun s : Real => hamiltonIveyPinchingBound K s / s) atTop (nhds 0) := by
+  rw [Metric.tendsto_atTop]
+  intro eps heps
+  have hd : (0 : Real) < eps / 4 := by linarith
+  obtain ⟨C, hC, hCle⟩ : ∃ C : Real, 0 ≤ C ∧ ∀ s : Real, 0 ≤ s →
+      hamiltonIveyPinchingBound K s ≤ eps / 4 * s + C :=
+    ⟨2 * (eps / 4) * K * Real.exp (2 + (2 * (eps / 4))⁻¹),
+      mul_nonneg (mul_nonneg (by linarith) hK) (le_of_lt (Real.exp_pos _)),
+      fun s hs => hamiltonIveyPinchingBound_le_affine hK hd hs⟩
+  refine ⟨max 1 (4 * C / eps), ?_⟩
+  intro s hs
+  have hs1 : (1 : Real) ≤ s := le_trans (le_max_left _ _) hs
+  have hspos : (0 : Real) < s := lt_of_lt_of_le zero_lt_one hs1
+  have hsC : 4 * C / eps ≤ s := le_trans (le_max_right _ _) hs
+  rw [div_le_iff₀ heps] at hsC
+  have hCs : C / s ≤ eps / 4 := by
+    rw [div_le_div_iff₀ hspos (by norm_num : (0 : Real) < 4)]
+    linarith
+  have hnn := hamiltonIveyPinchingBound_nonneg hK s
+  have hdiv : hamiltonIveyPinchingBound K s / s ≤ eps / 4 + C / s := by
+    rw [div_le_iff₀ hspos]
+    have hexp : (eps / 4 + C / s) * s = eps / 4 * s + C := by
+      field_simp
+    rw [hexp]
+    exact hCle s (le_of_lt hspos)
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg (div_nonneg hnn (le_of_lt hspos))]
+  linarith
+
+private theorem half_neg_le_hamiltonIveyPinchingBound_of_fixedHamiltonIveyRegion
+    {a₀ a R ν : ℝ} (ha₀ : 0 < a₀) (ha : a₀ ≤ a)
+    (h : (R, ν) ∈ fixedHamiltonIveyRegion a) :
+    -ν / 2 ≤ hamiltonIveyPinchingBound ((2 * a₀)⁻¹) R := by
+  by_cases hν : 0 ≤ ν
+  · exact (by linarith : -ν / 2 ≤ 0).trans
+      (hamiltonIveyPinchingBound_nonneg (by positivity) R)
+  have hX : 0 < -ν := by linarith
+  have hbar : fixedHamiltonIveyBarrier a (-ν) ≤ R := h.resolve_left hν
+  have hbar₀ : fixedHamiltonIveyBarrier a₀ (-ν) ≤ R := by
+    apply le_trans ?_ hbar
+    unfold fixedHamiltonIveyBarrier
+    apply mul_le_mul_of_nonneg_left _ hX.le
+    exact sub_le_sub_right (Real.log_le_log (mul_pos ha₀ hX)
+      (mul_le_mul_of_nonneg_right ha hX.le)) 3
+  unfold hamiltonIveyPinchingBound
+  refine le_csInf ⟨1 * max R 0 + 2 * 1 * (2 * a₀)⁻¹ * Real.exp (2 + (2 * 1 : ℝ)⁻¹),
+    1, one_pos, rfl⟩ ?_
+  rintro y ⟨d, hd, rfl⟩
+  have hK : 0 < (2 * a₀)⁻¹ := by positivity
+  have hbarhalf : hamiltonIveyBarrier ((2 * a₀)⁻¹) 0 (-ν / 2) ≤ R / 2 := by
+    have heq := two_mul_hamiltonIveyBarrier_eq_fixedHamiltonIveyBarrier
+      (K := (2 * a₀)⁻¹) (t := 0) hK le_rfl hX
+    have hparam : (2 * (2 * a₀)⁻¹)⁻¹ + 0 = a₀ := by field_simp; ring
+    rw [hparam] at heq
+    linarith
+  have hlin := pinchHeight_le_linear_sectionalSum_of_barrier hK hd le_rfl
+    (by positivity : 0 ≤ -ν / 2) hbarhalf
+  have hmax : d * R ≤ d * max R 0 := mul_le_mul_of_nonneg_left (le_max_left _ _) hd.le
+  simp only [mul_zero, add_zero, div_one] at hlin
+  nlinarith
+
+theorem exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
+    {a₀ : ℝ} (ha₀ : 0 < a₀) :
+    ∃ Phi : ℝ → ℝ, DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi ∧
+      ∀ a : ℝ, a₀ ≤ a → ∀ R ν : ℝ,
+        (R, ν) ∈ fixedHamiltonIveyRegion a → -ν ≤ Phi R := by
+  let K := (2 * a₀)⁻¹
+  have hK : 0 < K := by dsimp [K]; positivity
+  obtain ⟨Phi₀, hPhi₀, hge⟩ := DifferentialGeometry.Analysis.exists_admissiblePinchingFunction_ge
+    (psi := fun R => 2 * hamiltonIveyPinchingBound K R)
+    (fun x _ y _ hxy => mul_le_mul_of_nonneg_left
+      (hamiltonIveyPinchingBound_monotone hK.le hxy) (by norm_num))
+    (fun R _ => mul_nonneg (by norm_num) (hamiltonIveyPinchingBound_nonneg hK.le R))
+    (by
+      have hlim := (hamiltonIveyPinchingBound_quotient_tendsto hK.le).const_mul 2
+      simpa only [mul_zero, mul_div_assoc] using hlim)
+  let C := 2 * K * Real.exp 3
+  have hC : 0 ≤ C := by dsimp [C]; positivity
+  refine ⟨fun R => Phi₀ R + C, hPhi₀.add_const hC, ?_⟩
+  intro a ha R ν h
+  have hb := half_neg_le_hamiltonIveyPinchingBound_of_fixedHamiltonIveyRegion ha₀ ha h
+  change -ν / 2 ≤ hamiltonIveyPinchingBound K R at hb
+  by_cases hR : 0 ≤ R
+  · have hm := hge R hR
+    dsimp only
+    linarith
+  · have hm := hamiltonIveyPinchingBound_le_of_nonpos hK.le (le_of_not_ge hR)
+    have hp := hPhi₀.pos R
+    dsimp [C]
+    nlinarith
 
 end DifferentialGeometry.Geometry.Curvature

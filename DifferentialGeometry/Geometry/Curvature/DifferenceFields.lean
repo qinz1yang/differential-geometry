@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
+public import DifferentialGeometry.Geometry.Curvature.RicciAction
+public import DifferentialGeometry.Analysis.Multilinear.Basic
 public import DifferentialGeometry.Geometry.Curvature.Metric.Relowering
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberMetric.Tensor0SMetricIneq
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Tensor0S.Algebra.MetricDifference
@@ -248,6 +250,91 @@ theorem ricciDiffSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M)
   rw [htr]
   refine (traceNormSq_le (I := I) (s := 2) g₁ x V).trans ?_
   exact mul_le_mul_of_nonneg_left hV (by positivity)
+
+omit [SigmaCompactSpace M] in
+theorem ricciDriftSq_le (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
+    normSq0S (I := I) g₁ x 4
+        (ricciDrift (I := I) g₁ x - ricciDrift (I := I) g₂ x) ≤
+      32 * (Module.finrank Real E : Real) ^ 6 *
+        (normSq0S (I := I) g₁ x 2
+            (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) *
+          normSq0S (I := I) g₁ x 4 (metricRm04At (I := I) g₁ x) +
+        normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) *
+          rmDiffSq (I := I) g₁ g₂ x) := by
+  let U : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+    lowerTri (I := I)
+      (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x)
+      (riemannOp (metricCov (I := I) g₁) x)
+  let V : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x :=
+    lowerTri (I := I) (metricRicciAt (I := I) g₂ x)
+      (riemannOp (metricCov (I := I) g₁) x - riemannOp (metricCov (I := I) g₂) x)
+  have hU0 := normSq0S_lowerTri_le (I := I) g₁
+    (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x)
+    (riemannOp (metricCov (I := I) g₁) x)
+  have hzero : ∀ (A : TangentSpace I x →L[Real] TangentSpace I x →L[Real]
+      TangentSpace I x →L[Real] TangentSpace I x),
+      lowerTri (I := I) (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) A = 0 := by
+    intro A
+    refine tensor0SSpace_ext (𝕜 := Real) 4 x fun v => ?_
+    change Tensor0SSpace.eval
+      (lowerTri (I := I) (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2 x) A) v =
+        Tensor0SSpace.eval
+          (0 : Tensor0SSpace (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 4 x) v
+    rw [lowerTri_apply]
+    simp
+  have hVeq : rmDiffLowAt (I := I) g₁ g₂ x =
+      lowerTri (I := I) (metricTensorField (I := I) g₁ x)
+        (riemannOp (metricCov (I := I) g₁) x - riemannOp (metricCov (I := I) g₂) x) := by
+    rw [rmDiffLowAt, ← lowerTri_riemannOp_eq_riemannCurvature04At (I := I) g₁ g₁ x,
+      ← lowerTri_riemannOp_eq_riemannCurvature04At (I := I) g₁ g₂ x,
+      DifferentialGeometry.Analysis.lowerTri_sub, sub_self, hzero, zero_add]
+  have hV0 := normSq0S_lowerTri_le (I := I) g₁
+    (metricRicciAt (I := I) g₂ x)
+    (riemannOp (metricCov (I := I) g₁) x - riemannOp (metricCov (I := I) g₂) x)
+  rw [← hVeq, ← rmDiffSq_def] at hV0
+  have hU : normSq0S (I := I) g₁ x 4 (driftSlots (I := I) U) ≤
+      16 * (Module.finrank Real E : Real) ^ 6 *
+        (normSq0S (I := I) g₁ x 2
+            (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) *
+          normSq0S (I := I) g₁ x 4 (metricRm04At (I := I) g₁ x)) := by
+    refine (driftSlotsSq_le (I := I) g₁ U).trans ?_
+    rw [lowerTri_riemannOp_self_eq_metricRm04At] at hU0
+    simpa only [mul_assoc] using
+      mul_le_mul_of_nonneg_left hU0 (by norm_num : (0 : Real) ≤ 16)
+  have hV : normSq0S (I := I) g₁ x 4 (driftSlots (I := I) V) ≤
+      16 * (Module.finrank Real E : Real) ^ 6 *
+        (normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) *
+          rmDiffSq (I := I) g₁ g₂ x) := by
+    refine (driftSlotsSq_le (I := I) g₁ V).trans ?_
+    simpa only [mul_assoc] using
+      mul_le_mul_of_nonneg_left hV0 (by norm_num : (0 : Real) ≤ 16)
+  have hdrift : ricciDrift (I := I) g₁ x - ricciDrift (I := I) g₂ x =
+      driftSlots (I := I) U + driftSlots (I := I) V := by
+    rw [ricciDrift, ricciDrift, driftSlots_sub,
+      DifferentialGeometry.Analysis.lowerTri_sub, driftSlots_add]
+  have houter := normSq0S_add_le (I := I) g₁ x 4
+    (driftSlots (I := I) U) (driftSlots (I := I) V)
+  rw [hdrift]
+  change normSq0S (I := I) g₁ x 4
+      (driftSlots (I := I) U + driftSlots (I := I) V) ≤ _
+  calc
+    normSq0S (I := I) g₁ x 4
+        (driftSlots (I := I) U + driftSlots (I := I) V) ≤
+      2 * normSq0S (I := I) g₁ x 4 (driftSlots (I := I) U) +
+        2 * normSq0S (I := I) g₁ x 4 (driftSlots (I := I) V) := houter
+    _ ≤
+      2 * (16 * (Module.finrank Real E : Real) ^ 6 *
+        (normSq0S (I := I) g₁ x 2
+            (metricRicciAt (I := I) g₁ x - metricRicciAt (I := I) g₂ x) *
+          normSq0S (I := I) g₁ x 4 (metricRm04At (I := I) g₁ x))) +
+      2 * (16 * (Module.finrank Real E : Real) ^ 6 *
+        (normSq0S (I := I) g₁ x 2 (metricRicciAt (I := I) g₂ x) *
+          rmDiffSq (I := I) g₁ g₂ x)) := by
+        exact add_le_add
+          (mul_le_mul_of_nonneg_left hU (by norm_num))
+          (mul_le_mul_of_nonneg_left hV (by norm_num))
+    _ = _ := by ring
+
 
 end CurvatureDifferenceBound
 

@@ -32,7 +32,7 @@ theorem hpinchS {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ 
           (metricAlgebraicCurvatureTensorAt (s.history.stageMetric (s.history.activeStage v) v) x)
           (Phi (metricScalarAt (s.history.stageMetric (s.history.activeStage v) v) x)) := by
   obtain ⟨Phi, hPhi, hbound⟩ :=
-    Perelman.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
+    DifferentialGeometry.Geometry.Curvature.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
       Hp.pinchingShift_pos
   refine ⟨Phi, hPhi, fun s v _ x => ?_⟩
   have ha : Hp.pinchingShift ≤ Hp.pinchingShift + v := le_add_of_nonneg_right v.2.1

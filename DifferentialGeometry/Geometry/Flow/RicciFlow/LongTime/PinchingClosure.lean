@@ -40,7 +40,7 @@ theorem exists_tracedPinching_of_noncollapsedCanonicalHypotheses {H : ℕ → Ob
             (Phi (metricScalarAt ((H n).stageMetric ((H n).activeStage v) v)
               (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)))) := by
   obtain ⟨Phi, hPhi, hbound⟩ :=
-    Perelman.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
+    DifferentialGeometry.Geometry.Curvature.exists_admissiblePinchingFunction_neg_le_of_fixedHamiltonIveyRegion
       d.native.pinchingShift_pos
   refine ⟨Phi, hPhi, fun D T _ _ => Eventually.of_forall fun n x _ v hvt _ tr => ?_⟩
   have hfixed := d.native.pinching n v
