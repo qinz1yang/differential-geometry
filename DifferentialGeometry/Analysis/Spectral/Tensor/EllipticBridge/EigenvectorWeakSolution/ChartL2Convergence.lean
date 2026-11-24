@@ -100,19 +100,6 @@ lemma memLp_bdd_mul
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma eLpNorm_bdd_mul_le
-    (α : M) {c : EuclN → ℝ} {C : ℝ} (hC : 0 ≤ C) (hc_bd : ∀ y, ‖c y‖ ≤ C)
-    (f : EuclN → ℝ)
-    (hcf : AEStronglyMeasurable (fun y => c y * f y)
-      (chartLebesgueMeasure (I := I) (M := M) α)) :
-    eLpNorm (fun y => c y * f y) 2 (chartLebesgueMeasure (I := I) (M := M) α) ≤
-      ENNReal.ofReal C *
-        eLpNorm f 2 (chartLebesgueMeasure (I := I) (M := M) α) := by
-  exact eLpNorm_le_mul_eLpNorm_of_ae_le_mul hcf
-    (Filter.Eventually.of_forall (norm_mul_le_mul_norm hC hc_bd f)) 2
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma tendsto_bdd_mul
     (α : M) {c : EuclN → ℝ} {C : ℝ} (hC : 0 ≤ C) (hc_bd : ∀ y, ‖c y‖ ≤ C)
     (hc_meas : AEStronglyMeasurable c (chartLebesgueMeasure (I := I) (M := M) α))
@@ -153,10 +140,7 @@ lemma tendsto_bdd_mul
         (fun y => c y * ((F n : EuclN → ℝ) y - (Flim : EuclN → ℝ) y)) := by
     funext y; ring
   rw [hsub_eq]
-  have hle := eLpNorm_bdd_mul_le (I := I) (M := M) α hC hc_bd
-    (fun y => (F n : EuclN → ℝ) y - (Flim : EuclN → ℝ) y)
-    (hc_meas.mul ((Lp.memLp (F n)).aestronglyMeasurable.sub
-      (Lp.memLp Flim).aestronglyMeasurable))
+  have hle := eLpNorm_le_mul_eLpNorm_of_ae_le_mul (hc_meas.mul ((Lp.memLp (F n)).aestronglyMeasurable.sub (Lp.memLp Flim).aestronglyMeasurable)) (Filter.Eventually.of_forall (norm_mul_le_mul_norm hC hc_bd (fun y => (F n : EuclN → ℝ) y - (Flim : EuclN → ℝ) y))) 2
   have hsub_ae :
       (fun y => (F n : EuclN → ℝ) y - (Flim : EuclN → ℝ) y)
         =ᵐ[chartLebesgueMeasure (I := I) (M := M) α]
