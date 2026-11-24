@@ -271,32 +271,6 @@ private lemma integrable_cLM_of_cs_chartSource
           rw [setLIntegral_const, one_mul]
     _ < ⊤ := ENNReal.mul_lt_top ENNReal.ofReal_lt_top hμ_support
 
-private lemma withDensity_pou_restrict_zero_of_disjoint
-    [T2Space M] [SigmaCompactSpace M]
-    (g : SmoothRiemannianMetric I M)
-    {α : M} {K : Set M} (hK_meas : MeasurableSet K)
-    (hα_disj : tsupport ((chartAtlasPOU I M) α : M → ℝ) ∩ K = ∅) :
-    ((chartLocalMeasure (I := I) g α).withDensity
-        (fun x : M => ENNReal.ofReal ((chartAtlasPOU I M) α x))).restrict K = 0 := by
-  classical
-  ext A hA
-  rw [Measure.restrict_apply hA, Measure.coe_zero, Pi.zero_apply]
-  rw [MeasureTheory.withDensity_apply _ (hA.inter hK_meas)]
-  refine setLIntegral_eq_zero (hA.inter hK_meas) ?_
-  intro x hx
-  obtain ⟨_, hxK⟩ := hx
-  have hx_notin : x ∉ tsupport ((chartAtlasPOU I M) α : M → ℝ) := by
-    intro hx_in
-    have : x ∈ tsupport ((chartAtlasPOU I M) α : M → ℝ) ∩ K := ⟨hx_in, hxK⟩
-    rw [hα_disj] at this
-    exact (Set.notMem_empty _) this
-  have hρα_zero : ((chartAtlasPOU I M) α : M → ℝ) x = 0 := by
-    by_contra hne
-    exact hx_notin (subset_tsupport _ hne)
-  change ENNReal.ofReal (((chartAtlasPOU I M) α : M → ℝ) x) = 0
-  rw [hρα_zero]
-  simp
-
 theorem integral_divergence_with_boundary_eq_zero_of_compact_of_interior_support
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : SmoothRiemannianMetric I M)
