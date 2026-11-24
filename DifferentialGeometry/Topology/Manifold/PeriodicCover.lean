@@ -15,16 +15,6 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private theorem addCircle_coe_eq_coe_iff {a b : ℝ} :
-    (a : AddCircle (1 : ℝ)) = (b : AddCircle (1 : ℝ)) ↔ ∃ m : ℤ, b - a = (m : ℝ) := by
-  rw [QuotientAddGroup.eq, AddSubgroup.mem_zmultiples_iff]
-  constructor
-  · rintro ⟨m, hm⟩
-    rw [zsmul_eq_mul, mul_one] at hm
-    exact ⟨m, by linarith⟩
-  · rintro ⟨m, hm⟩
-    exact ⟨m, by rw [zsmul_eq_mul, mul_one]; linarith⟩
-
 theorem exists_diffeomorph_finAddCircle_of_lattice_cover
     {E M H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
@@ -80,7 +70,13 @@ theorem exists_diffeomorph_finAddCircle_of_lattice_cover
     apply forall_congr'
     intro i
     rw [hL_repr t i, hL_repr s i]
-    exact addCircle_coe_eq_coe_iff
+    rw [QuotientAddGroup.eq, AddSubgroup.mem_zmultiples_iff]
+    constructor
+    · rintro ⟨m, hm⟩
+      rw [zsmul_eq_mul, mul_one] at hm
+      exact ⟨m, by linarith⟩
+    · rintro ⟨m, hm⟩
+      exact ⟨m, by rw [zsmul_eq_mul, mul_one]; linarith⟩
   obtain ⟨D, hD, -⟩ := AddCircle.exists_pi_diffeomorph_of_integer_fibers
     (ι := Fin n) (E := E) (H := H) (J := I) (S := M)
     (fun s => c (q + Ld s)) hq' hq'surj hfib'
