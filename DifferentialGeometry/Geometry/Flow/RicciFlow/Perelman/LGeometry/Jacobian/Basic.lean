@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.ExponentialMap
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.HamiltonBound
 
