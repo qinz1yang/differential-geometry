@@ -522,15 +522,6 @@ lemma eLpNorm_diffQuot_two_le
   exact DifferentialGeometry.Analysis.Sobolev.eLpNorm_diffQuot_le
     (d := Module.finrank ℝ E) (p := 2) (by norm_num) k hh F
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma nirenbergTestFunction_sub
-    (k : Fin (Module.finrank ℝ E)) (h : ℝ) (η u₁ u₂ : EuclN → ℝ) :
-    (nirenbergTestFunction (d := Module.finrank ℝ E) k h η u₁) -
-        (nirenbergTestFunction (d := Module.finrank ℝ E) k h η u₂) =
-      nirenbergTestFunction (d := Module.finrank ℝ E) k h η (u₁ - u₂) := by
-  exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction_sub
-    (d := Module.finrank ℝ E) k h η u₁ u₂
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem nirenbergTestFunction_seq_tendsto_eLpNorm
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -638,7 +629,8 @@ theorem nirenbergTestFunction_seq_tendsto_eLpNorm
         (uSeq n - fun x => χ x * D.uChart x) := by
     intro n
     rw [← h_test_eq]
-    exact nirenbergTestFunction_sub k h η (uSeq n)
+    exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction_sub
+      (d := Module.finrank ℝ E) k h η (uSeq n)
       (fun x => χ x * D.uChart x)
   have hη_cont : Continuous η := hη_smooth.continuous
   have hη_abs_cont : Continuous (fun x => |η x|) := hη_cont.abs
@@ -695,7 +687,7 @@ theorem nirenbergTestFunction_seq_tendsto_eLpNorm
         DifferentialGeometry.Analysis.Sobolev.eLpNorm_diffQuot_le
           (d := Module.finrank ℝ E) (p := 2) (by norm_num) k hh
           (uSeq n - fun x => χ x * D.uChart x)
-      rw [← nirenbergTestFunction_sub]
+      rw [← DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction_sub (d := Module.finrank ℝ E)]
       exact h_test_bound.trans (mul_le_mul' le_rfl h_dq_bound)
     have h_diff_eLp_eq : ∀ n,
         eLpNorm (fun x => uSeq n x - χ x * D.uChart x) 2

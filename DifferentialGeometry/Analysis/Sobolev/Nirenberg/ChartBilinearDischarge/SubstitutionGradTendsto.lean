@@ -36,27 +36,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma fderiv_nirenbergTestFunction_apply
-    {η u : EuclN → ℝ}
-    (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hu : ContDiff ℝ (⊤ : ℕ∞) u)
-    (k j : Fin (Module.finrank ℝ E)) {h : ℝ} (hh : h ≠ 0) (x : EuclN) :
-    (fderiv ℝ (nirenbergTestFunction (d := Module.finrank ℝ E) k h η u) x)
-        (EuclideanSpace.single j 1) =
-      DifferentialGeometry.Analysis.Sobolev.diffQuot
-        (d := Module.finrank ℝ E) k (-h)
-        (fun y : EuclN =>
-          2 * η y * ((fderiv ℝ η y) (EuclideanSpace.single j 1)) *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot
-              (d := Module.finrank ℝ E) k h u y +
-          (η y)^2 *
-            DifferentialGeometry.Analysis.Sobolev.diffQuot
-              (d := Module.finrank ℝ E) k h
-              (fun z : EuclN =>
-                (fderiv ℝ u z) (EuclideanSpace.single j 1)) y) x := by
-  exact NirenbergTestFunction.fderiv_nirenbergTestFunction_apply
-    (d := Module.finrank ℝ E) hη hu k j hh x
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma diffQuot_chi_sub_one_uChart_vanishes
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -263,7 +242,8 @@ theorem nirenbergTestFunction_seq_grad_tendsto_eLpNorm
       DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k (-h) (F_n n) y := by
     intro n y
-    exact fderiv_nirenbergTestFunction_apply (j := j) hη (hu_seq_smooth n)
+    exact DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.fderiv_nirenbergTestFunction_apply
+      (d := Module.finrank ℝ E) (j := j) hη (hu_seq_smooth n)
       k hh y
   set B : EuclN → ℝ := fun z =>
     (η z)^2 *
