@@ -15,36 +15,35 @@ open DifferentialGeometry.Integral.Measure DifferentialGeometry.Geometry.Operato
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardBoundedTerminal.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem standard_smooth_terminal_families_of_curvature_bound
     (T K : ℝ) (hT : 0 < T) (hK : 0 ≤ K) :
     ∃ Λ : ℝ, 1 ≤ Λ ∧ ∃ C L : ℕ → ℝ,
       (∀ N, 0 ≤ C N) ∧ (∀ N, 0 ≤ L N) ∧
       ∀ S : PartialStandardSolution, ENNReal.ofReal T ≤ S.lifetime →
-        (∀ t ∈ Ico 0 T, ∀ x : StandardBoundedTerminal.E3,
+        (∀ t ∈ Ico 0 T, ∀ x : (EuclideanSpace ℝ (Fin 3)),
           Real.sqrt (normSq0S (S.metric t) x 4 (metricRm04 (S.metric t) x)) ≤ K) →
-        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) StandardBoundedTerminal.E3,
+        ∃ G : ℝ → SmoothRiemannianMetric (𝓡 3) (EuclideanSpace ℝ (Fin 3)),
           (∀ t ∈ Ico 0 T, G t = S.metric t) ∧
           G 0 = Geometry.Neck.StandardCap.metric ∧
           (∀ t ∈ Icc 0 T, RiemannianMetricComplete (G t)) ∧
           (∀ t ∈ Icc 0 T, MetricUniformEquivalentOn univ Geometry.Neck.StandardCap.metric (G t) Λ) ∧
-          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : StandardBoundedTerminal.E3,
+          (∀ N : ℕ, ∀ t ∈ Icc 0 T, ∀ x : (EuclideanSpace ℝ (Fin 3)),
             metricCovDerivNorm N (G t) Geometry.Neck.StandardCap.metric x ≤ C N) ∧
-          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : StandardBoundedTerminal.E3,
+          (∀ N : ℕ, ∀ s ∈ Icc 0 T, ∀ t ∈ Icc 0 T, ∀ x : (EuclideanSpace ℝ (Fin 3)),
             metricDerivNorm N (G s) (G t) Geometry.Neck.StandardCap.metric x ≤ L N * |s - t|) ∧
-          (∀ (r : ℕ) (x₀ : StandardBoundedTerminal.E3) (i j : Fin (Module.finrank ℝ StandardBoundedTerminal.E3)),
+          (∀ (r : ℕ) (x₀ : (EuclideanSpace ℝ (Fin 3))) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContinuousOn
-              (fun p : ℝ × StandardBoundedTerminal.E3 => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
+              (fun p : ℝ × (EuclideanSpace ℝ (Fin 3)) => iteratedFDeriv ℝ r (chartGramOnE (G p.1) x₀ i j) p.2)
               (Icc 0 T ×ˢ interior (extChartAt (𝓡 3) x₀).target)) ∧
-          (∀ t ∈ Ico 0 T, ∀ (x : StandardBoundedTerminal.E3) (v w : TangentSpace (𝓡 3) x),
+          (∀ t ∈ Ico 0 T, ∀ (x : (EuclideanSpace ℝ (Fin 3))) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Ici 0) t) ∧
-          (∀ (x₀ : StandardBoundedTerminal.E3) (i j : Fin (Module.finrank ℝ StandardBoundedTerminal.E3)),
+          (∀ (x₀ : (EuclideanSpace ℝ (Fin 3))) (i j : Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)))),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ, ℝ) ∞
-              (fun p : ℝ × StandardBoundedTerminal.E3 => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
-              (Icc 0 T ×ˢ (trivializationAt StandardBoundedTerminal.E3 (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
-          ∀ t ∈ Icc 0 T, ∀ (x : StandardBoundedTerminal.E3) (v w : TangentSpace (𝓡 3) x),
+              (fun p : ℝ × (EuclideanSpace ℝ (Fin 3)) => DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (G p.1) x₀ p.2 i j)
+              (Icc 0 T ×ˢ (trivializationAt (EuclideanSpace ℝ (Fin 3)) (TangentSpace (𝓡 3)) x₀).baseSet)) ∧
+          ∀ t ∈ Icc 0 T, ∀ (x : (EuclideanSpace ℝ (Fin 3))) (v w : TangentSpace (𝓡 3) x),
             HasDerivWithinAt (fun s => (G s).inner x v w)
               (-2 * ricciTensor (G t) x v w) (Icc 0 T) t := by
   obtain ⟨Λ, hΛ, C, L, hC, hL, hb⟩ :=
@@ -53,10 +52,10 @@ theorem standard_smooth_terminal_families_of_curvature_bound
   intro S hTS hRm
   obtain ⟨he, hc, hl⟩ := hb S hTS hRm
   obtain ⟨G, hEq, hComp, hEquiv, hCov, hLip, hJets⟩ :=
-    exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := StandardBoundedTerminal.E3)
+    exists_closed_terminal_family_of_reference_bounds (I := 𝓡 3) (M := (EuclideanSpace ℝ (Fin 3)))
       inferInstance Geometry.Neck.StandardCap.metric Geometry.Neck.StandardCap.metric_complete
       S.metric T Λ hT hΛ C L hL he hc hl
-  have hpde : ∀ t ∈ Ico 0 T, ∀ (x : StandardBoundedTerminal.E3) (v w : TangentSpace (𝓡 3) x),
+  have hpde : ∀ t ∈ Ico 0 T, ∀ (x : (EuclideanSpace ℝ (Fin 3))) (v w : TangentSpace (𝓡 3) x),
       HasDerivWithinAt (fun s => (G s).inner x v w)
         (-2 * ricciTensor (G t) x v w) (Ici 0) t := by
     intro t ht x v w

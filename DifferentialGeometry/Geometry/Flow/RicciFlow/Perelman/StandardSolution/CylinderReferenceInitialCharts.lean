@@ -45,8 +45,7 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev CylinderReferenceInitialCharts.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev CylinderReferenceInitialCharts.C := Metric.sphere (0 : CylinderReferenceInitialCharts.E3) 1 × ℝ
+abbrev CylinderReferenceInitialCharts.C := Metric.sphere (0 : (EuclideanSpace ℝ (Fin 3))) 1 × ℝ
 abbrev CylinderReferenceInitialCharts.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 abbrev CylinderReferenceInitialCharts.Q := cylinderReferenceCopy.Q
 
@@ -101,7 +100,7 @@ theorem cylinderReferenceOpenCylinder_basepoint_mem {L : ℝ} (hL : 0 < L) :
   rw [cylinderReferenceCopy.equiv.symm_apply_apply]
   exact ⟨neg_neg_of_pos hL, hL⟩
 
-theorem finiteCylinder_subset_polar_source (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3)
+theorem finiteCylinder_subset_polar_source (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3)))
     {a L : ℝ} (hfit : transitionEnd + L ≤ a) :
     (openCylinder L : Set CylinderReferenceInitialCharts.C) ⊆ (StandardCap.initialPolarDiffeomorph O a).source := by
   intro p hp
@@ -109,8 +108,8 @@ theorem finiteCylinder_subset_polar_source (O : CylinderReferenceInitialCharts.E
   change 0 < a + p.2
   linarith [hp.1, transitionEnd_pos]
 
-def finiteInitialPolar (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
-    (hfit : transitionEnd + L ≤ a) : PartialDiffeomorph CylinderReferenceInitialCharts.CylinderModel (𝓡 3) CylinderReferenceInitialCharts.C CylinderReferenceInitialCharts.E3 ∞ :=
+def finiteInitialPolar (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
+    (hfit : transitionEnd + L ≤ a) : PartialDiffeomorph CylinderReferenceInitialCharts.CylinderModel (𝓡 3) CylinderReferenceInitialCharts.C (EuclideanSpace ℝ (Fin 3)) ∞ :=
   PartialDiffeomorph.ofOpenPartialHomeomorphRestr
     (StandardCap.initialPolarDiffeomorph O a).toOpenPartialHomeomorph
     (openCylinder L : Set CylinderReferenceInitialCharts.C) (openCylinder L).isOpen
@@ -122,12 +121,12 @@ def finiteInitialPolar (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] Cyl
       exact (StandardCap.initialPolarDiffeomorph O a).map_source'
         (finiteCylinder_subset_polar_source O hfit hp)))
 
-def cylinderReferenceInitialMap (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
-    (hfit : transitionEnd + L ≤ a) : PartialDiffeomorph (𝓡 3) (𝓡 3) CylinderReferenceInitialCharts.Q CylinderReferenceInitialCharts.E3 ∞ :=
+def cylinderReferenceInitialMap (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
+    (hfit : transitionEnd + L ≤ a) : PartialDiffeomorph (𝓡 3) (𝓡 3) CylinderReferenceInitialCharts.Q (EuclideanSpace ℝ (Fin 3)) ∞ :=
   cylinderReferenceCopy.equiv.symm.toPartialDiffeomorph.trans
     (finiteInitialPolar O a L hfit)
 
-theorem cylinderReferenceInitialMap_apply (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
+theorem cylinderReferenceInitialMap_apply (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) (q : CylinderReferenceInitialCharts.Q) :
     cylinderReferenceInitialMap O a L hfit q =
       StandardCap.initialPolarDiffeomorph O a (cylinderReferenceCopy.equiv.symm q) := by
@@ -135,19 +134,19 @@ theorem cylinderReferenceInitialMap_apply (O : CylinderReferenceInitialCharts.E3
     OpenPartialHomeomorph.trans_toPartialEquiv, PartialEquiv.trans_apply]
   rfl
 
-theorem cylinderReferenceInitialMap_symm_apply (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
-    (hfit : transitionEnd + L ≤ a) (x : CylinderReferenceInitialCharts.E3) :
+theorem cylinderReferenceInitialMap_symm_apply (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
+    (hfit : transitionEnd + L ≤ a) (x : (EuclideanSpace ℝ (Fin 3))) :
     (cylinderReferenceInitialMap O a L hfit).symm x =
       cylinderReferenceCopy.equiv ((StandardCap.initialPolarDiffeomorph O a).symm x) := by
   rw [cylinderReferenceInitialMap, PartialDiffeomorph.symm_toPartialEquiv,
     PartialDiffeomorph.trans_toPartialEquiv]
   change ((cylinderReferenceCopy.equiv.symm.toPartialDiffeomorph.toOpenPartialHomeomorph.trans
     (finiteInitialPolar O a L hfit).toOpenPartialHomeomorph).symm :
-      CylinderReferenceInitialCharts.E3 → cylinderReferenceCopy.Q) x = _
+      (EuclideanSpace ℝ (Fin 3)) → cylinderReferenceCopy.Q) x = _
   rw [OpenPartialHomeomorph.coe_trans_symm]
   rfl
 
-theorem cylinderReferenceInitialMap_source (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
+theorem cylinderReferenceInitialMap_source (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
     (cylinderReferenceInitialMap O a L hfit).source =
       (cylinderReferenceOpenCylinder L : Set CylinderReferenceInitialCharts.Q) := by
@@ -156,23 +155,23 @@ theorem cylinderReferenceInitialMap_source (O : CylinderReferenceInitialCharts.E
     cylinderReferenceCopy.equiv.symm q ∈ openCylinder L
   simp only [mem_univ, true_and]
 
-theorem cylinderReferenceInitialMap_target (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
+theorem cylinderReferenceInitialMap_target (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
     (cylinderReferenceInitialMap O a L hfit).target =
-      (StandardCap.initialCylinderImage O a L hfit : Set CylinderReferenceInitialCharts.E3) := by
+      (StandardCap.initialCylinderImage O a L hfit : Set (EuclideanSpace ℝ (Fin 3))) := by
   ext x
-  change (x ∈ (StandardCap.initialCylinderImage O a L hfit : Set CylinderReferenceInitialCharts.E3) ∧
+  change (x ∈ (StandardCap.initialCylinderImage O a L hfit : Set (EuclideanSpace ℝ (Fin 3))) ∧
     (StandardCap.initialPolarDiffeomorph O a).symm x ∈ (univ : Set CylinderReferenceInitialCharts.C)) ↔
-      x ∈ (StandardCap.initialCylinderImage O a L hfit : Set CylinderReferenceInitialCharts.E3)
+      x ∈ (StandardCap.initialCylinderImage O a L hfit : Set (EuclideanSpace ℝ (Fin 3)))
   simp only [mem_univ, and_true]
 
-theorem cylinderReferenceInitialMap_target_shell (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
+theorem cylinderReferenceInitialMap_target_shell (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
     (cylinderReferenceInitialMap O a L hfit).target =
-      {x : CylinderReferenceInitialCharts.E3 | a - L < ‖x‖ ∧ ‖x‖ < a + L} := by
+      {x : (EuclideanSpace ℝ (Fin 3)) | a - L < ‖x‖ ∧ ‖x‖ < a + L} := by
   rw [cylinderReferenceInitialMap_target, StandardCap.initialCylinderImage_eq_shell]
 
-private theorem cylinderReferenceInitialMap_mfderiv (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
+private theorem cylinderReferenceInitialMap_mfderiv (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) (q : CylinderReferenceInitialCharts.Q)
     (hq : q ∈ cylinderReferenceOpenCylinder L) (v : TangentSpace (𝓡 3) q) :
     mfderiv (𝓡 3) (𝓡 3) (cylinderReferenceInitialMap O a L hfit) q v =
@@ -186,7 +185,7 @@ private theorem cylinderReferenceInitialMap_mfderiv (O : CylinderReferenceInitia
     (cylinderReferenceCopy.equiv.symm.contMDiff.mdifferentiableAt (by decide)),
     ContinuousLinearMap.comp_apply]
 
-theorem cylinderReferenceInitialMap_metric_inner (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
+theorem cylinderReferenceInitialMap_metric_inner (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) (q : CylinderReferenceInitialCharts.Q)
     (hq : q ∈ cylinderReferenceOpenCylinder L) (v w : TangentSpace (𝓡 3) q) :
     StandardCap.metric.inner (cylinderReferenceInitialMap O a L hfit q)
@@ -200,44 +199,44 @@ theorem cylinderReferenceInitialMap_metric_inner (O : CylinderReferenceInitialCh
   have hv := cylinderReferenceInitialMap_mfderiv O a L hfit q hq v
   have hw := cylinderReferenceInitialMap_mfderiv O a L hfit q hq w
   have htup :
-      ((Ψ q : CylinderReferenceInitialCharts.E3), (mfderiv (𝓡 3) (𝓡 3) Ψ q v : CylinderReferenceInitialCharts.E3),
-        (mfderiv (𝓡 3) (𝓡 3) Ψ q w : CylinderReferenceInitialCharts.E3)) =
-      ((StandardCap.initialPolarDiffeomorph O a p : CylinderReferenceInitialCharts.E3),
-        (mfderiv CylinderReferenceInitialCharts.CylinderModel (𝓡 3) (StandardCap.initialPolarDiffeomorph O a) p dv : CylinderReferenceInitialCharts.E3),
-        (mfderiv CylinderReferenceInitialCharts.CylinderModel (𝓡 3) (StandardCap.initialPolarDiffeomorph O a) p dw : CylinderReferenceInitialCharts.E3)) :=
+      ((Ψ q : (EuclideanSpace ℝ (Fin 3))), (mfderiv (𝓡 3) (𝓡 3) Ψ q v : (EuclideanSpace ℝ (Fin 3))),
+        (mfderiv (𝓡 3) (𝓡 3) Ψ q w : (EuclideanSpace ℝ (Fin 3)))) =
+      ((StandardCap.initialPolarDiffeomorph O a p : (EuclideanSpace ℝ (Fin 3))),
+        (mfderiv CylinderReferenceInitialCharts.CylinderModel (𝓡 3) (StandardCap.initialPolarDiffeomorph O a) p dv : (EuclideanSpace ℝ (Fin 3))),
+        (mfderiv CylinderReferenceInitialCharts.CylinderModel (𝓡 3) (StandardCap.initialPolarDiffeomorph O a) p dw : (EuclideanSpace ℝ (Fin 3)))) :=
     Prod.ext (cylinderReferenceInitialMap_apply O a L hfit q) (Prod.ext hv hw)
-  have hs := congrArg (fun z : CylinderReferenceInitialCharts.E3 × CylinderReferenceInitialCharts.E3 × CylinderReferenceInitialCharts.E3 =>
+  have hs := congrArg (fun z : (EuclideanSpace ℝ (Fin 3)) × (EuclideanSpace ℝ (Fin 3)) × (EuclideanSpace ℝ (Fin 3)) =>
     StandardCap.metric.inner z.1 z.2.1 z.2.2) htup
   have hi := StandardCap.initialPolarDiffeomorph_metric_inner O a p
     (by dsimp only [p]; linarith [hq.1]) dv dw
   exact hs.trans (hi.trans (cylinderReferenceMetric_inner q v w).symm)
 
-theorem cylinderReferenceInitialMap_pullback (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
+theorem cylinderReferenceInitialMap_pullback (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
     let Ψ := cylinderReferenceInitialMap O a L hfit
     let U := cylinderReferenceOpenCylinder L
     let hU : (U : Set CylinderReferenceInitialCharts.Q) ⊆ Ψ.source :=
       (cylinderReferenceInitialMap_source O a L hfit).symm.subset
-    let V : Opens CylinderReferenceInitialCharts.E3 := ⟨Ψ '' (U : Set CylinderReferenceInitialCharts.Q), image_opens_isOpen Ψ hU⟩
+    let V : Opens (EuclideanSpace ℝ (Fin 3)) := ⟨Ψ '' (U : Set CylinderReferenceInitialCharts.Q), image_opens_isOpen Ψ hU⟩
     Diffeomorph.pullbackMetric (StandardCap.metric.restrictOpen V)
       (PartialDiffeomorph.toOpensDiffeo Ψ hU) = cylinderReferenceMetric.restrictOpen U := by
   let Ψ := cylinderReferenceInitialMap O a L hfit
   let U : Opens CylinderReferenceInitialCharts.Q := cylinderReferenceOpenCylinder L
   have hU : (U : Set CylinderReferenceInitialCharts.Q) ⊆ Ψ.source :=
     (cylinderReferenceInitialMap_source O a L hfit).symm.subset
-  let V : Opens CylinderReferenceInitialCharts.E3 := ⟨Ψ '' (U : Set CylinderReferenceInitialCharts.Q), image_opens_isOpen Ψ hU⟩
+  let V : Opens (EuclideanSpace ℝ (Fin 3)) := ⟨Ψ '' (U : Set CylinderReferenceInitialCharts.Q), image_opens_isOpen Ψ hU⟩
   let e : U ≃ₘ⟮𝓡 3, 𝓡 3⟯ V := PartialDiffeomorph.toOpensDiffeo Ψ hU
   have h : Diffeomorph.pullbackMetric (StandardCap.metric.restrictOpen V)
       e = cylinderReferenceMetric.restrictOpen U := by
     apply SmoothRiemannianMetric.ext_inner
     intro q v w
-    have hv : (mfderiv (𝓡 3) (𝓡 3) e q v : CylinderReferenceInitialCharts.E3) =
+    have hv : (mfderiv (𝓡 3) (𝓡 3) e q v : (EuclideanSpace ℝ (Fin 3))) =
         mfderiv (𝓡 3) (𝓡 3) Ψ q.val v :=
       PartialDiffeomorph.mfderiv_toOpensDiffeo Ψ hU q v
-    have hw : (mfderiv (𝓡 3) (𝓡 3) e q w : CylinderReferenceInitialCharts.E3) =
+    have hw : (mfderiv (𝓡 3) (𝓡 3) e q w : (EuclideanSpace ℝ (Fin 3))) =
         mfderiv (𝓡 3) (𝓡 3) Ψ q.val w :=
       PartialDiffeomorph.mfderiv_toOpensDiffeo Ψ hU q w
-    have hs := congrArg₂ (fun u z : CylinderReferenceInitialCharts.E3 =>
+    have hs := congrArg₂ (fun u z : (EuclideanSpace ℝ (Fin 3)) =>
       StandardCap.metric.inner (Ψ q.val) u z) hv hw
     have hi := cylinderReferenceInitialMap_metric_inner O a L hfit q.val q.property v w
     have hp := Diffeomorph.pullbackMetric_inner
@@ -245,15 +244,15 @@ theorem cylinderReferenceInitialMap_pullback (O : CylinderReferenceInitialCharts
     exact hp.trans (hs.trans hi)
   exact h
 
-theorem cylinderReferenceInitialMap_image (O : CylinderReferenceInitialCharts.E3 ≃ₗᵢ[ℝ] CylinderReferenceInitialCharts.E3) (a L : ℝ)
+theorem cylinderReferenceInitialMap_image (O : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
     cylinderReferenceInitialMap O a L hfit '' (cylinderReferenceOpenCylinder L : Set CylinderReferenceInitialCharts.Q) =
-      (StandardCap.initialCylinderImage O a L hfit : Set CylinderReferenceInitialCharts.E3) := by
+      (StandardCap.initialCylinderImage O a L hfit : Set (EuclideanSpace ℝ (Fin 3))) := by
   rw [← cylinderReferenceInitialMap_source O a L hfit]
   exact (cylinderReferenceInitialMap O a L hfit).toPartialEquiv.image_source_eq_target.trans
     (cylinderReferenceInitialMap_target O a L hfit)
 
-theorem cylinderReferenceInitialMap_pointed_of_distance (x : CylinderReferenceInitialCharts.E3) (L : ℝ) (hL : 0 < L)
+theorem cylinderReferenceInitialMap_pointed_of_distance (x : (EuclideanSpace ℝ (Fin 3))) (L : ℝ) (hL : 0 < L)
     (hx : transitionEnd + L ≤
       (riemannianEDistOf StandardCap.metric 0 x).toReal) :
     ∃ hfit : transitionEnd + L ≤ ‖x‖,
