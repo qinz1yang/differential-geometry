@@ -495,25 +495,6 @@ theorem metricCovOrderWindow_of_evolution
     exact hfinal_sq
   exact hnorm_le
 
-omit [SigmaCompactSpace M] in
-theorem metricMixedOneWindow_of_evolution
-    {K : Set M} {β ψ t0 : Real}
-    {gSeq : Nat -> Real -> SmoothRiemannianMetric I M}
-    {gRef : SmoothRiemannianMetric I M} {p : Nat} {Csp0 : Real}
-    (Hin :
-      MetricCovOrderEvolutionBounds (I := I) K β ψ t0 gSeq gRef p)
-    (hmixed :
-      MetricMixedDerivOneEvolutionOn (I := I) K β ψ gSeq gRef p Hin.nablaRic)
-    (hspatial :
-      MetricCovDerivOrderBoundOnWindow (I := I) K β ψ gSeq gRef p Csp0) :
-    MetricMixedDerivBoundOnWindow (I := I) K β ψ gSeq gRef p 1
-      (metricMixedOneConstant Hin.Cpp Csp0 Hin.Cppp) := by
-  exact
-    metricMixedOneWindow_of_ric_bound (I := I)
-      (K := K) (β := β) (ψ := ψ) (gSeq := gSeq) (gRef := gRef)
-      (p := p) (Csp0 := Csp0) (nablaRic := Hin.nablaRic)
-      Hin.Cpp Hin.Cppp Hin.Cpp_nonneg Hin.ric_bound hmixed hspatial
-
 def MetricMixedDerivLayerEvolutionOn
     (K : Set M) (β ψ : Real)
     (gSeq : Nat -> Real -> SmoothRiemannianMetric I M)
