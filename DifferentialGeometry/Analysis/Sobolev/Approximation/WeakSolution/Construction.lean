@@ -18,15 +18,6 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private lemma memLp_two_restrict_of_continuous_compactSupport
-    {h : E → ℝ} (h_cont : Continuous h) (h_cs : HasCompactSupport h)
-    (S : Set E) :
-    MemLp h 2 (volume.restrict S) := by
-  have hMemLp_volume : MemLp h 2 (volume : Measure E) :=
-    h_cont.memLp_of_hasCompactSupport (μ := (volume : Measure E)) h_cs
-  exact hMemLp_volume.restrict S
-
-omit [NeZero d] in
 private lemma exists_grad_component_bound
     {u : E → ℝ}
     (hu_smooth : ContDiff ℝ (⊤ : ℕ∞) u) (hu_cs : HasCompactSupport u) :
@@ -99,12 +90,12 @@ protected theorem exists_const
     u_seq_smooth := fun _ => hu_smooth
     is_smooth_weak_solution := fun _ => h_sws
     f_seq_l2_local := fun _ {S} _hS_cc =>
-      memLp_two_restrict_of_continuous_compactSupport hf_cont hf_cs S
+      (hf_cont.memLp_of_hasCompactSupport (μ := (volume : Measure E)) hf_cs).restrict S
     u_seq_l2_local := fun _ {S} _hS_cc =>
-      memLp_two_restrict_of_continuous_compactSupport hu_cont hu_cs S
+      (hu_cont.memLp_of_hasCompactSupport (μ := (volume : Measure E)) hu_cs).restrict S
     grad_seq_l2_local := fun _ {S} _hS_cc j =>
-      memLp_two_restrict_of_continuous_compactSupport
-        (h_grad_cont j) (hu_grad_cs j) S
+      ((h_grad_cont j).memLp_of_hasCompactSupport (μ := (volume : Measure E))
+        (hu_grad_cs j)).restrict S
     dataBound := D
     data_bound_nn := hD_nn
     data_integrated_bound := ?_

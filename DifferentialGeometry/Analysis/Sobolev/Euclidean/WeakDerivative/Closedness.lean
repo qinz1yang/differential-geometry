@@ -35,13 +35,6 @@ private theorem holderConjugate_conj (p : ℝ≥0∞) (hp : 1 ≤ p) :
     exact conj_inv_add_inv_eq_one hp
 
 omit [NeZero d] in
-private lemma memLp_of_contDiff_hasCompactSupport
-    {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφ_support : HasCompactSupport φ)
-    (Ω : Set E) (q : ℝ≥0∞) :
-    MemLp φ q (volume.restrict Ω) :=
-  (hφ.continuous.memLp_of_hasCompactSupport hφ_support).restrict _
-
-omit [NeZero d] in
 private lemma fderiv_apply_memLp
     {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφ_support : HasCompactSupport φ)
     (v : E) (Ω : Set E) (q : ℝ≥0∞) :
@@ -165,7 +158,7 @@ theorem hasWeakPartialDeriv_of_tendsto_eLpNorm
   have hdφ_memLp : MemLp dφ q μ :=
     fderiv_apply_memLp hφ hφ_support (EuclideanSpace.single i 1) Ω q
   have hφ_memLp : MemLp φ q μ :=
-    memLp_of_contDiff_hasCompactSupport hφ hφ_support Ω q
+    (hφ.continuous.memLp_of_hasCompactSupport hφ_support).restrict _
   have h_u_diff_memLp : ∀ n, MemLp (fun x => u_n n x - u x) p μ := fun n =>
     (hu_n_lp n).sub hu_lp
   have h_g_diff_memLp : ∀ n, MemLp (fun x => g_n n x - g x) p μ := fun n =>
