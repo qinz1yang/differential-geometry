@@ -116,17 +116,6 @@ private lemma integrable_principalIntegrand_smooth_test
   exact integrable_finsetSum _ (fun i _ => integrable_finsetSum _
     (fun j _ => h_summand_int i j))
 
-private lemma integrable_zeroth_smooth_test
-    {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
-    {v ψ : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
-    (hψ_support : HasCompactSupport ψ) :
-    Integrable (fun x => B.c x * v x * ψ x) (volume.restrict Ω) := by
-  have h_cont : Continuous (fun x : E => B.c x * v x * ψ x) :=
-    (B.continuous_c.mul hv.continuous).mul hψ.continuous
-  have h_support : HasCompactSupport (fun x : E => B.c x * v x * ψ x) :=
-    hψ_support.mul_left
-  exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
-
 private lemma integrable_principalIntegrand_term_smooth_test
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {v ψ : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -161,8 +150,13 @@ lemma bilin_eq_sum_integrals_add_integral_of_contDiff
   classical
   have h_princ_int := integrable_principalIntegrand_smooth_test (d := d)
     B hv hψ hψ_support
-  have h_zero_int := integrable_zeroth_smooth_test (d := d)
-    B hv hψ hψ_support
+  have h_zero_int : Integrable (fun x : E => B.c x * v x * ψ x)
+      (volume.restrict Ω) := by
+    have h_cont : Continuous (fun x : E => B.c x * v x * ψ x) :=
+      (B.continuous_c.mul hv.continuous).mul hψ.continuous
+    have h_support : HasCompactSupport (fun x : E => B.c x * v x * ψ x) :=
+      hψ_support.mul_left
+    exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
   have h_summand_int := integrable_principalIntegrand_term_smooth_test
     (d := d) B hv hψ hψ_support
   unfold SmoothEllipticBilinearForm.bilin
@@ -329,8 +323,12 @@ theorem isSmoothWeakSolution_classicalApply
     integrable_classicalApply_term_against_psi (d := d) B hv hψ_smooth
       hψ_support i
   have h_zero_int : Integrable (fun x : E => B.c x * v x * ψ x)
-      (volume.restrict Ω) :=
-    integrable_zeroth_smooth_test (d := d) B hv hψ_smooth hψ_support
+      (volume.restrict Ω) := by
+    have h_cont : Continuous (fun x : E => B.c x * v x * ψ x) :=
+      (B.continuous_c.mul hv.continuous).mul hψ_smooth.continuous
+    have h_support : HasCompactSupport (fun x : E => B.c x * v x * ψ x) :=
+      hψ_support.mul_left
+    exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
   have h_rhs_eq :
       ∫ x in Ω, ((-∑ i : Fin d, (fderiv ℝ (fun y : E =>
             ∑ j : Fin d, B.a y i j *
