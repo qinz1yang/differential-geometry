@@ -24,14 +24,6 @@ private local instance : BorelSpace M := ⟨rfl⟩
 private local instance : MeasurableSpace (EuclideanHalfSpace 1) := borel (EuclideanHalfSpace 1)
 private local instance : BorelSpace (EuclideanHalfSpace 1) := ⟨rfl⟩
 
-private theorem cast_withDensity_apply {A : Type*} {m₁ m₂ : MeasurableSpace A}
-    (hm : m₁ = m₂) (μ : @Measure A m₁) (f : A → ℝ≥0∞) (s : Set A) :
-    (@Measure.withDensity A m₂
-      (cast (congrArg (fun m : MeasurableSpace A => @Measure A m) hm) μ) f) s =
-      (@Measure.withDensity A m₁ μ f) s := by
-  cases hm
-  rfl
-
 private theorem lintegral_exp_neg_mul_halfLine_tail {c : ℝ} (hc : 0 < c) {a : ℝ}
     (ha : 0 ≤ a) :
     (∫⁻ r : ℝ in Ioi a, ENNReal.ofReal (Real.exp (-c * r))
@@ -86,7 +78,17 @@ theorem volume_tail [CompactSpace M] (g : SmoothRiemannianMetric I M) (κ : ℝ)
       Set.univ ×ˢ {r : EuclideanHalfSpace 1 | a < r.val 0} := by
     ext q
     simp only [Set.mem_ofPred_eq, Set.mem_prod, Set.mem_univ, true_and]
-  rw [hmetric, hp, cast_withDensity_apply hm, htail,
+  have hcast : ∀ {m₁ m₂ : MeasurableSpace (M × EuclideanHalfSpace 1)} (hm : m₁ = m₂)
+      (μ : @Measure (M × EuclideanHalfSpace 1) m₁)
+      (f : M × EuclideanHalfSpace 1 → ℝ≥0∞) (s : Set (M × EuclideanHalfSpace 1)),
+      (@Measure.withDensity (M × EuclideanHalfSpace 1) m₂
+        (cast (congrArg (fun m : MeasurableSpace (M × EuclideanHalfSpace 1) =>
+          @Measure (M × EuclideanHalfSpace 1) m) hm) μ) f) s =
+        (@Measure.withDensity (M × EuclideanHalfSpace 1) m₁ μ f) s := by
+    intro m₁ m₂ hm μ f s
+    cases hm
+    rfl
+  rw [hmetric, hp, hcast (μ := μ.prod ν) (f := fun p => f p.2) hm, htail,
     withDensity_prod_snd_apply_prod μ ν f hf Set.univ
       {r : EuclideanHalfSpace 1 | a < r.val 0} (hd measurableSet_Ioi)]
   have hInt : (∫⁻ r : EuclideanHalfSpace 1 in {r | a < r.val 0}, f r ∂ν) =
