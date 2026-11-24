@@ -532,7 +532,6 @@ public import DifferentialGeometry.Analysis.Calculus.LocalDiffeomorphReal
 public import DifferentialGeometry.Analysis.Calculus.LocalExponentialComparison
 public import DifferentialGeometry.Analysis.Calculus.LocalExtr.SmoothTest
 public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
-public import DifferentialGeometry.Analysis.Calculus.LocalExtremum
 public import DifferentialGeometry.Analysis.Calculus.LocallyLipschitzExponentialProduct
 public import DifferentialGeometry.Analysis.Calculus.LogGrowth
 public import DifferentialGeometry.Analysis.Calculus.LogLift
@@ -784,7 +783,6 @@ public import DifferentialGeometry.Analysis.Calculus.Sequences.SplitLimit
 public import DifferentialGeometry.Analysis.Calculus.Sign
 public import DifferentialGeometry.Analysis.Calculus.SliceSmoothness
 public import DifferentialGeometry.Analysis.Calculus.SlopeLimits
-public import DifferentialGeometry.Analysis.Calculus.SlopeObstruction
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Bilinear
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartUnion
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.FineChart

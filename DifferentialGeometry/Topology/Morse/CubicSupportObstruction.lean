@@ -10,7 +10,7 @@ public import Mathlib.Topology.MetricSpace.ProperSpace.Lemmas
 public import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Morse.NormalForm.Local
-public import DifferentialGeometry.Analysis.Calculus.LocalExtremum
+public import DifferentialGeometry.Analysis.Calculus.LocalExtrema
 
 @[expose] public section
 
