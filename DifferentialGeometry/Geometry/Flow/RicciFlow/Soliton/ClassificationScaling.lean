@@ -107,16 +107,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [ConnectedSpace M]
 
-private theorem classificationExclusiveTrichotomy_of_iff
-    {a b c a' b' c' : Prop} (ha : a ↔ a') (hb : b ↔ b') (hc : c ↔ c')
-    (h : (a ∧ ¬ b ∧ ¬ c) ∨ (b ∧ ¬ a ∧ ¬ c) ∨ (c ∧ ¬ a ∧ ¬ b)) :
-    (a' ∧ ¬ b' ∧ ¬ c') ∨ (b' ∧ ¬ a' ∧ ¬ c') ∨ (c' ∧ ¬ a' ∧ ¬ b') :=
-  (or_congr
-    (and_congr ha (and_congr (not_congr hb) (not_congr hc)))
-    (or_congr
-      (and_congr hb (and_congr (not_congr ha) (not_congr hc)))
-      (and_congr hc (and_congr (not_congr ha) (not_congr hb))))).mp h
-
 theorem gradientRicciSoliton_classification_with_scaling_and_orientation
     {g : SmoothRiemannianMetric I M} {f : C^∞⟮I, M; ℝ⟯} {sigma : ℝ}
     (hcomplete : RiemannianMetricComplete (I := I) g)
@@ -204,17 +194,24 @@ theorem gradientRicciSoliton_classification_with_scaling_and_orientation
     let fnorm := f + ContMDiffMap.const (I := I)
       (I' := modelWithCornersSelf ℝ ℝ) (M := M) (n := ∞) (C / sigma)
     intro gaussian sphere cylinder
-    refine classificationExclusiveTrichotomy_of_iff ?_ ?_ ?_
-      (normalizedGradientRicciSoliton_solitonModelCovering_classification hn hdim)
-    · exact exists_solitonModelCovering_gaussian_iff (I := I)
+    have ha : (∃ cover : EuclideanSpace ℝ (Fin 3) → M,
+        solitonModelCovering (euclideanMetric (E := EuclideanSpace ℝ (Fin 3)))
+          (gaussianPotential (E := EuclideanSpace ℝ (Fin 3))) gnorm fnorm cover) ↔ gaussian := by
+      exact exists_solitonModelCovering_gaussian_iff (I := I)
         (V := EuclideanSpace ℝ (Fin 3)) (g := gnorm) (f := fnorm)
-    · constructor
+    have hb : (∃ cover : Metric.sphere (0 : EuclideanSpace ℝ (Fin 4)) 1 → M,
+        solitonModelCovering roundThreeSphereShrinkerMetric roundThreeSphereShrinkerPotential gnorm fnorm cover) ↔
+        sphere := by
+      constructor
       · rintro ⟨cover, hcover⟩
         exact ⟨cover, hcover, solitonModelCovering_roundThreeSphere_unscaled_metric hsigma hcover,
           (exists_solitonModelCovering_roundThreeSphere_iff hn).mp ⟨cover, hcover⟩⟩
       · rintro ⟨cover, hcover, _⟩
         exact ⟨cover, hcover⟩
-    · constructor
+    have hc : (∃ cover : (Metric.sphere (0 : EuclideanSpace Real (Fin 3)) 1 × Real) → M,
+        solitonModelCovering roundThreeCylinderShrinkerMetric roundThreeCylinderShrinkerPotential gnorm fnorm cover) ↔
+        cylinder := by
+      constructor
       · rintro ⟨cover, hcover⟩
         exact ⟨cover, hcover,
           solitonModelCovering_roundThreeCylinder_exists_nonvanishing_top_form_iff hcover,
@@ -223,6 +220,12 @@ theorem gradientRicciSoliton_classification_with_scaling_and_orientation
           solitonModelCovering_roundThreeCylinder_target_isometry_trichotomy hcover⟩
       · rintro ⟨cover, hcover, _⟩
         exact ⟨cover, hcover⟩
+    exact (or_congr
+      (and_congr ha (and_congr (not_congr hb) (not_congr hc)))
+      (or_congr
+        (and_congr hb (and_congr (not_congr ha) (not_congr hc)))
+        (and_congr hc (and_congr (not_congr ha) (not_congr hb))))).mp
+      (normalizedGradientRicciSoliton_solitonModelCovering_classification hn hdim)
   · intro D hD
     exact hu D ⟨hD.1, hD.2.1⟩
 
