@@ -768,15 +768,6 @@ private noncomputable def cauchyIteratedLimit
     E → ContinuousMultilinearMap ℝ (fun _ : Fin j => E) ℝ :=
   fun x => Classical.choose (cauchySeq_tendsto_of_complete (h_cauchy x))
 
-omit [NeZero d] in
-private lemma cauchyIteratedLimit_tendsto
-    {j : ℕ} {g : ℕ → E → ℝ}
-    (h_cauchy : ∀ x : E, CauchySeq (fun n => iteratedFDeriv ℝ j (g n) x))
-    (x : E) :
-    Filter.Tendsto (fun n => iteratedFDeriv ℝ j (g n) x) Filter.atTop
-      (𝓝 (cauchyIteratedLimit j g h_cauchy x)) :=
-  Classical.choose_spec (cauchySeq_tendsto_of_complete (h_cauchy x))
-
 noncomputable def cauchyLimitFun
     (g : ℕ → E → ℝ)
     (h_uniform_cauchy : ∀ ε > 0, ∃ N : ℕ, ∀ n n', N ≤ n → N ≤ n' → ∀ x : E,
