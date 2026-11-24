@@ -4,7 +4,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutio
 
 @[expose] public section
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 set_option autoImplicit false
 
@@ -13,10 +12,9 @@ noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 open Set
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.CheegerGromovCompactness
-open CanonicalNeighborhood CanonicalNeighborhood
+open CanonicalNeighborhood
 open scoped _root_.DifferentialGeometry.Manifold ContDiff
 
 universe u uE uH

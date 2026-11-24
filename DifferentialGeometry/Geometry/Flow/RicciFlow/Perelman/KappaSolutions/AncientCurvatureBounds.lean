@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Curvature.Bounds.NonnegativeCurvatur
 
 noncomputable section
 
-open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
 namespace DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.IsAncientKappaSolution
 
