@@ -110,14 +110,6 @@ private theorem exists_jet_bound {Z W : Type*} [NormedAddCommGroup Z] [NormedSpa
   exact Finset.single_le_sum (f := fun j => |B j|) (fun _ _ => abs_nonneg _)
     (Finset.mem_range.2 (by omega))
 
-omit [FiniteDimensional ℝ E] in
-private theorem norm_iteratedFDeriv_pair_le {u : E → E} {x : E} (hu : ContDiffAt ℝ ∞ u x)
-    (hdu : ContDiffAt ℝ ∞ (fderiv ℝ u) x) (i : ℕ) :
-    ‖iteratedFDeriv ℝ i (fun y => (u y, fderiv ℝ u y)) x‖ ≤
-      ‖iteratedFDeriv ℝ i u x‖ + ‖iteratedFDeriv ℝ (i + 1) u x‖ := by
-  refine (norm_iteratedFDeriv_prodMk_le hu hdu i).trans ?_
-  rw [norm_iteratedFDeriv_fderiv]
-
 private theorem sum_pair_le (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) {l k : ℕ} (hl : l ≤ k) :
     ∑ i ∈ Finset.range (l + 1), (a i + a (i + 1)) ≤ 2 * ∑ j ∈ Finset.range (k + 2), a j := by
   rw [Finset.sum_add_distrib]
@@ -340,7 +332,11 @@ private theorem exists_chart_error_jet_bound
   have hζ : ContDiffOn ℝ ∞ ζ V := (hu.mono hVV₀).prodMk (hdu.mono hVV₀)
   have hζ1 : ∀ i ≤ l, ‖iteratedFDeriv ℝ i ζ x‖ ≤ 1 := by
     intro i hi
-    refine (norm_iteratedFDeriv_pair_le huAt hduAt i).trans ?_
+    have hpair : ‖iteratedFDeriv ℝ i (fun y => (u y, fderiv ℝ u y)) x‖ ≤
+        ‖iteratedFDeriv ℝ i u x‖ + ‖iteratedFDeriv ℝ (i + 1) u x‖ := by
+      refine (norm_iteratedFDeriv_prodMk_le huAt hduAt i).trans ?_
+      rw [norm_iteratedFDeriv_fderiv]
+    refine hpair.trans ?_
     have h1 := hjet i (by omega)
     have h2 := hjet (i + 1) (by omega)
     calc
@@ -368,7 +364,9 @@ private theorem exists_chart_error_jet_bound
   set A : ℝ := ∑ j ∈ Finset.range (k + 2), ‖iteratedFDeriv ℝ j u x‖ with hA
   have hA0 : 0 ≤ A := Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hsum : ∑ i ∈ Finset.range (l + 1), ‖iteratedFDeriv ℝ i ζ x‖ ≤ 2 * A :=
-    (Finset.sum_le_sum fun i _ => norm_iteratedFDeriv_pair_le huAt hduAt i).trans
+    (Finset.sum_le_sum fun i _ => by
+      refine (norm_iteratedFDeriv_prodMk_le huAt hduAt i).trans ?_
+      rw [norm_iteratedFDeriv_fderiv]).trans
       (sum_pair_le (fun j => ‖iteratedFDeriv ℝ j u x‖) (fun _ => norm_nonneg _) hl)
   have hCle : Cl l ≤ ∑ l' ∈ Finset.range (k + 1), Cl l' :=
     Finset.single_le_sum (f := Cl) (fun _ _ => hCl0 _) (Finset.mem_range.2 (by omega))
