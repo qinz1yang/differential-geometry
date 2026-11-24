@@ -39,7 +39,10 @@ theorem zeroCuspComplement_subset_interior (Z : ZeroDomains W) (C : CuspCores W 
   by_contra hxi
   have hb : x ∈ W.model.boundary W.Carrier := by
     by_contra hb
-    exact hxi (mem_interior_of_not_mem_boundary W.model hb)
+    exact hxi (by
+      change x ∈ W.model.interior W.Carrier
+      rw [← ModelWithCorners.compl_boundary]
+      exact hb)
   rw [C.ports] at hb
   obtain ⟨b, t, rfl⟩ := mem_iUnion.1 hb
   exact hx (torusMap_mem_interior_zeroCusp Z C b t)

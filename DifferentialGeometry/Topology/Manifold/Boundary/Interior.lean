@@ -73,15 +73,6 @@ theorem mem_interior_of_isLocalDiffeomorphAt
     (hf : IsLocalDiffeomorphAt I J ∞ f x) : f x ∈ J.interior N :=
   (hf.isInteriorPoint_iff (by simp)).mp BoundarylessManifold.isInteriorPoint
 
-theorem mem_interior_of_not_mem_boundary
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {x : M}
-    (hx : x ∉ I.boundary M) : x ∈ I.interior M := by
-  change I.IsInteriorPoint x
-  rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint]
-  exact hx
-
 theorem mem_interior_of_boundary_eq_empty
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
