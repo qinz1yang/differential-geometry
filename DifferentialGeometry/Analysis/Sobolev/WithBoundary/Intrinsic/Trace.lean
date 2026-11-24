@@ -61,11 +61,6 @@ omit [IsManifold (𝓡∂ n) ∞ M] in
     boundaryRestrict (n := n) (M := M) (fun _ : M => (0 : ℝ)) =
       fun _ => (0 : ℝ) := rfl
 
-omit [IsManifold (𝓡∂ n) ∞ M] in
-theorem boundaryRestrict_continuous {u : M → ℝ} (hu : Continuous u) :
-    Continuous (boundaryRestrict (n := n) (M := M) u) :=
-  hu.comp continuous_subtype_val
-
 theorem boundaryRestrict_aestronglyMeasurable
     [T2Space M] [SigmaCompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric
@@ -73,7 +68,7 @@ theorem boundaryRestrict_aestronglyMeasurable
     {u : M → ℝ} (hu : Continuous u) :
     AEStronglyMeasurable (boundaryRestrict (n := n) (M := M) u)
       (surfaceMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) g) :=
-  (boundaryRestrict_continuous (n := n) (M := M) hu).aestronglyMeasurable
+  ((show Continuous (boundaryRestrict (n := n) (M := M) u) from hu.comp continuous_subtype_val)).aestronglyMeasurable
 
 instance instCompactSpaceBoundaryManifold [CompactSpace M] :
     CompactSpace
