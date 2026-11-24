@@ -553,21 +553,6 @@ lemma chartPulledWeightedMeasure_restrict_absolutelyContinuous
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma tensorL2ChartComponent_ae_zero_off_chartPouKernel_weighted
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (u : TensorL2 r s g) (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    ∀ᵐ y ∂((chartPulledWeightedMeasure (I := I) g α).restrict
-        (chartTargetEuclid (I := I) (M := M) α)),
-      y ∉ chartPouKernel (I := I) (M := M) α →
-        (tensorL2ChartComponent (I := I) (M := M) g r s u α P₀ :
-          EuclN → ℝ) y = 0 :=
-  (chartPulledWeightedMeasure_restrict_absolutelyContinuous (I := I) (M := M)
-    g α).ae_le
-    (tensorL2ChartComponent_ae_zero_off_chartPouKernel
-      (I := I) (M := M) g r s u α P₀)
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma tensorL2ChartComponentCutoff_ae_zero_off_cutoffChartKernelEuclid_weighted
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : TensorL2 r s g) (α : M) (P₀ : TensorCompIdx (E := E) r s) :
@@ -608,8 +593,11 @@ lemma componentLpLimit_ae_zero_off_chartPouKernel_weighted
     (chartPulledWeightedMeasure_restrict_absolutelyContinuous (I := I) (M := M)
       g α).ae_le
       (by rw [componentLpLimit]; exact Lp.coeFn_smul i.fst.val _)
-  have h_comp_zero := tensorL2ChartComponent_ae_zero_off_chartPouKernel_weighted
-    (I := I) (M := M) g r s uVec α P
+  have h_comp_zero :=
+    (chartPulledWeightedMeasure_restrict_absolutelyContinuous (I := I) (M := M)
+      g α).ae_le
+      (tensorL2ChartComponent_ae_zero_off_chartPouKernel
+        (I := I) (M := M) g r s uVec α P)
   filter_upwards [h_smul_w, h_comp_zero] with y hy hy_zero hyK
   rw [hy, smul_eq_mul, hy_zero hyK, mul_zero]
 
