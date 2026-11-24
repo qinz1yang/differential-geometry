@@ -17,7 +17,6 @@ theorem exists_isSubdivision_diam_lt_preserving_subcomplex
       A.faces ⊆ R.faces ∧ ∀ s ∈ R.faces,
         convexHull ℝ (s : Set E) ⊆ (regularNeighborhoodIn K A.space).space ∨
           diam (convexHull ℝ (s : Set E)) < ε := by
-  classical
   let B := restrict K A.spaceᶜ
   have := (restrict_faces_finite K A.spaceᶜ).to_subtype
   obtain ⟨B', hB', hfinB', -, hdiam⟩ :=
