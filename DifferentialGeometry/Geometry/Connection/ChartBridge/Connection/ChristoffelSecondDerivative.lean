@@ -83,69 +83,6 @@ theorem chartChristoffelBracketSecondDeriv_sub_abs_le
     _ = 3 * DifferentialGeometry.Tensor.Coordinates.chartGramPartial3DiffSum (I := I) (M := M) g₁ g₂ α y := by ring
 
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma invD_diffAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (m a b : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b)) y := by
-  have h := partialDeriv_contDiffOn_of_isOpen isOpen_interior
-    ((chartInvGramOnE_contDiffOn (I := I) g α a b).mono interior_subset) m
-  exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma inv_diffAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (a b : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartInvGramOnE (I := I) g α a b) y := by
-  have h := (chartInvGramOnE_contDiffOn (I := I) g α a b).mono interior_subset
-  exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma gramD1_diffAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (m a b : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g α a b)) y := by
-  have h := partialDeriv_contDiffOn_of_isOpen isOpen_interior
-    ((chartGramOnE_contDiffOn (I := I) g α a b).mono interior_subset) m
-  exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma gramD2_diffAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (d m a b : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ
-      (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g α a b))) y := by
-  have h1 := partialDeriv_contDiffOn_of_isOpen isOpen_interior
-    ((chartGramOnE_contDiffOn (I := I) g α a b).mono interior_subset) m
-  have h2 := partialDeriv_contDiffOn_of_isOpen isOpen_interior h1 d
-  exact (h2.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma bracket_diffAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j l : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartChristoffelBracket (I := I) g α i j l) y := by
-  exact ((_root_.DifferentialGeometry.Geometry.Connection.gramD1_diffAt (I := I) g α i l j hy).add
-    (_root_.DifferentialGeometry.Geometry.Connection.gramD1_diffAt (I := I) g α j l i hy)).sub
-      (_root_.DifferentialGeometry.Geometry.Connection.gramD1_diffAt (I := I) g α l i j hy)
-
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma bracketD_diffAt
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (m i j l : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartChristoffelBracketDeriv (I := I) g α m i j l) y := by
-  exact ((gramD2_diffAt (I := I) g α m i l j hy).add
-    (gramD2_diffAt (I := I) g α m j l i hy)).sub
-      (gramD2_diffAt (I := I) g α m l i j hy)
-
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partial_chartChristoffelBracketDeriv
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -153,9 +90,18 @@ lemma partial_chartChristoffelBracketDeriv
     (hy : y ∈ interior (extChartAt I α).target) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffelBracketDeriv (I := I) g α m i j l) y =
       chartChristoffelBracketSecondDeriv (I := I) g α d m i j l y := by
-  have h1 := gramD2_diffAt (I := I) g α m i l j hy
-  have h2 := gramD2_diffAt (I := I) g α m j l i hy
-  have h3 := gramD2_diffAt (I := I) g α m l i j hy
+  have hGramD2 (d m a b : Fin (Module.finrank ℝ E)) (y : E)
+      (hy : y ∈ interior (extChartAt I α).target) :
+      DifferentiableAt ℝ
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g α a b))) y := by
+    have h1 := partialDeriv_contDiffOn_of_isOpen isOpen_interior
+      ((chartGramOnE_contDiffOn (I := I) g α a b).mono interior_subset) m
+    have h2 := partialDeriv_contDiffOn_of_isOpen isOpen_interior h1 d
+    exact (h2.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
+  have h1 := hGramD2 m i l j y hy
+  have h2 := hGramD2 m j l i y hy
+  have h3 := hGramD2 m l i j y hy
   unfold chartChristoffelBracketDeriv chartChristoffelBracketSecondDeriv
   rw [partialDeriv_sub (i := d)
       (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
@@ -205,16 +151,52 @@ theorem partialDeriv2_chartChristoffel_eq
   rw [partialDerivWithin_eq_partialDeriv_of_isOpen hs_open hy,
     partialDerivWithin_eq_partialDeriv_of_isOpen hs_open hy] at hCongr
   rw [hCongr]
+  have hInvD (m k l : Fin (Module.finrank ℝ E)) (y : E)
+      (hy : y ∈ interior (extChartAt I α).target) :
+      DifferentiableAt ℝ
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α k l)) y := by
+    have h := partialDeriv_contDiffOn_of_isOpen isOpen_interior
+      ((chartInvGramOnE_contDiffOn (I := I) g α k l).mono interior_subset) m
+    exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
+  have hInv (k l : Fin (Module.finrank ℝ E)) (y : E)
+      (hy : y ∈ interior (extChartAt I α).target) :
+      DifferentiableAt ℝ (chartInvGramOnE (I := I) g α k l) y := by
+    have h := (chartInvGramOnE_contDiffOn (I := I) g α k l).mono interior_subset
+    exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
+  have hGramD1 (m a b : Fin (Module.finrank ℝ E)) (y : E)
+      (hy : y ∈ interior (extChartAt I α).target) :
+      DifferentiableAt ℝ
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g α a b)) y := by
+    have h := partialDeriv_contDiffOn_of_isOpen isOpen_interior
+      ((chartGramOnE_contDiffOn (I := I) g α a b).mono interior_subset) m
+    exact (h.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
+  have hGramD2 (d m a b : Fin (Module.finrank ℝ E)) (y : E)
+      (hy : y ∈ interior (extChartAt I α).target) :
+      DifferentiableAt ℝ
+        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
+          (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g α a b))) y := by
+    have h1 := partialDeriv_contDiffOn_of_isOpen isOpen_interior
+      ((chartGramOnE_contDiffOn (I := I) g α a b).mono interior_subset) m
+    have h2 := partialDeriv_contDiffOn_of_isOpen isOpen_interior h1 d
+    exact (h2.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
+  have hBracket (i j l : Fin (Module.finrank ℝ E)) (y : E)
+      (hy : y ∈ interior (extChartAt I α).target) :
+      DifferentiableAt ℝ (chartChristoffelBracket (I := I) g α i j l) y := by
+    exact ((hGramD1 i l j y hy).add (hGramD1 j l i y hy)).sub (hGramD1 l i j y hy)
+  have hBracketD (m i j l : Fin (Module.finrank ℝ E)) (y : E)
+      (hy : y ∈ interior (extChartAt I α).target) :
+      DifferentiableAt ℝ (chartChristoffelBracketDeriv (I := I) g α m i j l) y := by
+    exact ((hGramD2 m i l j y hy).add (hGramD2 m j l i y hy)).sub (hGramD2 m l i j y hy)
   have hSummand : ∀ l : Fin (Module.finrank ℝ E), DifferentiableAt ℝ
       (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α k l) z *
           chartChristoffelBracket (I := I) g α i j l z +
         chartInvGramOnE (I := I) g α k l z *
           chartChristoffelBracketDeriv (I := I) g α m i j l z) y := by
     intro l
-    exact ((invD_diffAt (I := I) g α m k l hy).mul
-      (bracket_diffAt (I := I) g α i j l hy)).add
-        ((inv_diffAt (I := I) g α k l hy).mul
-          (bracketD_diffAt (I := I) g α m i j l hy))
+    exact ((hInvD m k l y hy).mul
+      (hBracket i j l y hy)).add
+        ((hInv k l y hy).mul
+          (hBracketD m i j l y hy))
   rw [partialDeriv_const_mul (i := d) (1 / 2 : ℝ) _
     (DifferentiableAt.fun_sum fun l _ => hSummand l)]
   congr 1
@@ -225,10 +207,10 @@ theorem partialDeriv2_chartChristoffel_eq
         chartChristoffelBracketDeriv (I := I) g α m i j l z)
     (fun l _ => hSummand l)]
   refine Finset.sum_congr rfl fun l _ => ?_
-  have hInvD := invD_diffAt (I := I) g α m k l hy
-  have hBracket := bracket_diffAt (I := I) g α i j l hy
-  have hInv := inv_diffAt (I := I) g α k l hy
-  have hBracketD := bracketD_diffAt (I := I) g α m i j l hy
+  have hInvD := hInvD m k l y hy
+  have hBracket := hBracket i j l y hy
+  have hInv := hInv k l y hy
+  have hBracketD := hBracketD m i j l y hy
   rw [partialDeriv_add (i := d)
       (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α k l) z *
         chartChristoffelBracket (I := I) g α i j l z)
