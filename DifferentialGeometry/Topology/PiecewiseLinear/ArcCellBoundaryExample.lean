@@ -40,7 +40,6 @@ theorem exists_simplicialArc_one_with_interior_edge [FiniteDimensional ℝ E]
     (mem_simplexComplex_faces_iff T hT).mpr
       ⟨Finset.singleton_nonempty a, Finset.singleton_subset_iff.mpr ha⟩
   let _ : Finite K₀.faces := (simplexComplex_faces_finite T hT).to_subtype
-  let _ : Finite K.faces := inferInstance
   have hK₀space : K₀.space = convexHull ℝ (T : Set E) := simplexComplex_space T hT hTne
   have hK₀ball : IsPLBall 3 K₀.space := by
     rw [hK₀space]
@@ -125,7 +124,6 @@ theorem exists_simplicialArc_one_with_all_faces_interior [FiniteDimensional ℝ 
   let p := s.centroid ℝ id
   let q := t.centroid ℝ id
   let v : ℕ → E := fun i => if i = 0 then p else q
-  let _ : Finite K.faces := inferInstance
   have hsub : IsSubdivision K K₁ := barycentricSubdivision_isSubdivision K₁
   have hK : IsCombinatorialManifoldWithBoundary 3 K := hK₁.of_isSubdivision hsub
   have hp : ({p} : Finset E) ∈ K.faces :=
