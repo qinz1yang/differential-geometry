@@ -11982,7 +11982,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutoffRe
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateDecomposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventInteriorBlowupExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventInteriorHamiltonIveyBlowupExclusionWithInitialBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventSlabCurvatureCoefficient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateHamiltonIveyEventSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateHamiltonIveyPrefixSelection
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateKdataDiagonal
