@@ -60,12 +60,6 @@ lemma sqrt_add3_le_sum {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c
     DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt a b ha hb
   linarith
 
-lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
-    (x : X) :
-    (‖x‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖x‖ := by
-  rw [show ((‖x‖₊ : ℝ≥0∞)) = ‖x‖ₑ from (enorm_eq_nnnorm x).symm,
-    ← ofReal_norm x]
-
 lemma norm_sq_neg_sum_add_sum_le_two_mul
     {r' s' : ℕ} {X : Type*} [SeminormedAddCommGroup X]
     (x : Fin r' → X) (y : Fin s' → X) :
@@ -632,10 +626,10 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
     rw [h_l2_eq]
     exact SmoothCcTensorH1.l2NormSq_le_h1NormSq S
   have h_G4_S : eLpNorm rawInd 2 μ ≤ ENNReal.ofReal C₄ * ENNReal.ofReal ‖S‖ := by
-    rw [← coe_nnnorm_eq_ofReal_norm S]
+    rw [← show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (enorm_eq_nnnorm S).symm, ← ofReal_norm])]
     exact h_G4 S Idx Jdx
   have h_G2_S : eLpNorm h2 2 μ ≤ ENNReal.ofReal C₂ * ENNReal.ofReal ‖S‖ := by
-    rw [← coe_nnnorm_eq_ofReal_norm S]
+    rw [← show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (enorm_eq_nnnorm S).symm, ← ofReal_norm])]
     exact h_G2 S
   have h_sq_bound : (eLpNorm TinnerSqrt 2 μ) ^ 2 ≤
       ENNReal.ofReal (C_sq * ‖S‖ ^ 2) := by
@@ -654,7 +648,7 @@ theorem exists_eLpNorm_sqrt_g_inner_gradFun_tensorChartComponentScalar_le_const_
     rw [Real.sqrt_mul hC_sq_nn, pow_two, Real.sqrt_mul_self hS_nn]
   rw [h_sqrt_fact, ENNReal.ofReal_mul hC_nn,
     show ENNReal.ofReal ‖S‖ = (‖S‖₊ : ℝ≥0∞) from
-      (coe_nnnorm_eq_ofReal_norm S).symm]
+      (show (‖S‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖S‖ from (by rw [show (‖S‖₊ : ℝ≥0∞) = ‖S‖ₑ from (enorm_eq_nnnorm S).symm, ← ofReal_norm])).symm]
 
 end TensorSpectral
 end Parabolic

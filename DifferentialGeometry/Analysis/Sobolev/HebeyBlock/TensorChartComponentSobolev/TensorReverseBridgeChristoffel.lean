@@ -57,7 +57,7 @@ theorem tensorChartComponentScalar_eLpNorm_le_h1Norm_uniform
   have h_bound :=
     hC₀_bound T α Idx Jdx
   have h_coe : (‖T‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖T‖ :=
-    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.coe_nnnorm_eq_ofReal_norm T
+    (show (‖T‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖T‖ from (by rw [show (‖T‖₊ : ℝ≥0∞) = ‖T‖ₑ from (enorm_eq_nnnorm T).symm, ← ofReal_norm]))
   rw [h_coe] at h_bound
   exact h_bound
 
@@ -92,7 +92,7 @@ theorem tensorChartComponentScalar_wkpNormChart_le_h1Norm_of_grad_l2
     tensorChartComponentScalar_wkpNormChart_le_const_mul_h1Norm
       (I := I) (M := M) g r s α hC_grad_nn
       (fun T Idx Jdx => by
-        rw [DifferentialGeometry.Analysis.Parabolic.TensorSpectral.coe_nnnorm_eq_ofReal_norm T]
+        rw [(show (‖T‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖T‖ from (by rw [show (‖T‖₊ : ℝ≥0∞) = ‖T‖ₑ from (enorm_eq_nnnorm T).symm, ← ofReal_norm]))]
         exact hGrad_le T α Idx Jdx)
   set S : Finset M := chartAtlasPOUActiveFinset (I := I) (M := M)
     with hS_def
@@ -119,7 +119,7 @@ theorem tensorChartComponentScalar_wkpNormChart_le_h1Norm_of_grad_l2
         ENNReal.ofReal (Cα α) * (‖T‖₊ : ℝ≥0∞) ≤
           ENNReal.ofReal (∑ α ∈ S, Cα α) * (‖T‖₊ : ℝ≥0∞) :=
       mul_le_mul_of_nonneg_right h_const_le (zero_le)
-    rw [← DifferentialGeometry.Analysis.Parabolic.TensorSpectral.coe_nnnorm_eq_ofReal_norm T]
+    rw [← (show (‖T‖₊ : ℝ≥0∞) = ENNReal.ofReal ‖T‖ from (by rw [show (‖T‖₊ : ℝ≥0∞) = ‖T‖ₑ from (enorm_eq_nnnorm T).symm, ← ofReal_norm]))]
     exact h_per.trans h_envelope
   · have h_zero :=
       chartAtlasPOU_eq_zero_of_notMem_activeFinset
