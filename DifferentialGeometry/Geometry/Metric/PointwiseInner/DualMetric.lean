@@ -239,16 +239,6 @@ noncomputable def lowerAllUpperIndicesFn
       (fun i : Fin r => v (Fin.castAdd s i)))
     (fun j : Fin s => v (Fin.natAdd r j))
 
-private lemma castAdd_ne_natAdd {r s : ℕ} (i : Fin r) (j : Fin s) :
-    Fin.castAdd s i ≠ Fin.natAdd r j := by
-  intro h
-  have hcoe := Fin.val_eq_of_eq h
-  simp [Fin.castAdd, Fin.natAdd] at hcoe
-  omega
-
-private lemma natAdd_ne_castAdd {r s : ℕ} (j : Fin s) (i : Fin r) :
-    Fin.natAdd r j ≠ Fin.castAdd s i := fun h => castAdd_ne_natAdd i j h.symm
-
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
 lemma update_castAdd_eq_update
     {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
@@ -272,7 +262,7 @@ lemma update_castAdd_apply_natAdd
   classical
   funext j
   rw [Function.update_apply]
-  rw [ite_eq_right (natAdd_ne_castAdd j i)]
+  rw [ite_eq_right (by intro h; have hcoe := Fin.val_eq_of_eq h; simp [Fin.castAdd, Fin.natAdd] at hcoe; omega)]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
 lemma update_natAdd_apply_castAdd
@@ -282,7 +272,7 @@ lemma update_natAdd_apply_castAdd
   classical
   funext k
   rw [Function.update_apply]
-  rw [ite_eq_right (castAdd_ne_natAdd k j)]
+  rw [ite_eq_right (by intro h; have hcoe := Fin.val_eq_of_eq h; simp [Fin.castAdd, Fin.natAdd] at hcoe; omega)]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
 lemma update_natAdd_eq_update
