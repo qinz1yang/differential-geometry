@@ -23613,6 +23613,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCapNeighb
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCone
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCore
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellCover
+public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellLocal
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSubcomplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCellSurfaceTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCrossingArcs
