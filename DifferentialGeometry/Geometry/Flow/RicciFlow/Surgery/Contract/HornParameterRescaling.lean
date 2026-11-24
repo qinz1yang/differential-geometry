@@ -200,24 +200,11 @@ def rescaleHornParameters (P : TerminalCorePresentation D eps Lambda)
     rw [rescaled_half_range P lambda hlambda] at hx
     exact P.horn_spatial_neck c e x hx
 
-@[simp] theorem rescaleHornParameters_horn (P : TerminalCorePresentation D eps Lambda)
-    (lambda : ℝ) (hlambda : 0 < lambda) (c) (e : P.hornIndex c) (q : NeckCylinder) :
-    (P.rescaleHornParameters lambda hlambda).horn c e q = P.horn c e (q.1, q.2 / lambda) := rfl
-
 theorem rescaleHornParameters_range (P : TerminalCorePresentation D eps Lambda)
     (lambda : ℝ) (hlambda : 0 < lambda) (c) (e : P.hornIndex c) :
     range (fun q : HalfNeckCylinder => (P.rescaleHornParameters lambda hlambda).horn c e q.val) =
       range (fun q : HalfNeckCylinder => P.horn c e q.val) :=
   rescaled_half_range P lambda hlambda c e
-
-@[simp] theorem rescaleHornParameters_core (P : TerminalCorePresentation D eps Lambda)
-    (lambda : ℝ) (hlambda : 0 < lambda) :
-    (P.rescaleHornParameters lambda hlambda).core = P.core := rfl
-
-@[simp] theorem rescaleHornParameters_collar_radius (P : TerminalCorePresentation D eps Lambda)
-    (lambda : ℝ) (hlambda : 0 < lambda) (c) (e : P.hornIndex c) :
-    ((P.rescaleHornParameters lambda hlambda).hornCollar c e).radius =
-      lambda * (P.hornCollar c e).radius := rfl
 
 def restrictHornCollars (P : TerminalCorePresentation D eps Lambda)
     (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
@@ -230,20 +217,5 @@ def restrictHornCollars (P : TerminalCorePresentation D eps Lambda)
     horn_collar_eq := by
       intro c e q hq
       exact P.horn_collar_eq c e _ hq }
-
-@[simp] theorem restrictHornCollars_horn (P : TerminalCorePresentation D eps Lambda)
-    (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
-    (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius) :
-    (P.restrictHornCollars r hr hle).horn = P.horn := rfl
-
-@[simp] theorem restrictHornCollars_core (P : TerminalCorePresentation D eps Lambda)
-    (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
-    (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius) :
-    (P.restrictHornCollars r hr hle).core = P.core := rfl
-
-@[simp] theorem restrictHornCollars_radius (P : TerminalCorePresentation D eps Lambda)
-    (r : ∀ c, P.hornIndex c → ℝ) (hr : ∀ c e, 0 < r c e)
-    (hle : ∀ c e, r c e ≤ (P.hornCollar c e).radius) (c) (e : P.hornIndex c) :
-    ((P.restrictHornCollars r hr hle).hornCollar c e).radius = r c e := rfl
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.TerminalCorePresentation
