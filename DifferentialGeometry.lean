@@ -3275,7 +3275,6 @@ public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScalePara
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Adapter
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Coefficients
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.DoubledTame
-public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.LocalExistence
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Lp
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Reaction
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.GraphicalCurveShortening.Regularity
