@@ -20,7 +20,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-private theorem norm_sub_sq_le_length_mul_integral_deriv_sq
+private theorem norm_sub_sq_le_length_mul_integral_deriv_sq_vector
     {f : ℝ → F} {K : ℝ≥0} (hf : LipschitzWith K f) {a b : ℝ} (hab : a ≤ b) :
     ‖f b - f a‖ ^ 2 ≤ (b - a) * ∫ t in Icc a b, ‖deriv f t‖ ^ 2 := by
   let μ : Measure ℝ := volume.restrict (Icc a b)
@@ -68,7 +68,7 @@ theorem tendstoUniformlyOn_of_ae_tendsto_of_curve_energy_bound
     have hint : IntegrableOn (fun t => ‖deriv (γ n) t‖ ^ 2) (Icc a b) :=
       (MemLp.of_bound (aestronglyMeasurable_deriv (γ n) _)
         K (Eventually.of_forall fun _ => norm_deriv_le_of_lipschitz hK)).norm.integrable_sq
-    have h := norm_sub_sq_le_length_mul_integral_deriv_sq hK hst
+    have h := norm_sub_sq_le_length_mul_integral_deriv_sq_vector hK hst
     have hmono : (∫ z in Icc s t, ‖deriv (γ n) z‖ ^ 2) ≤ B :=
       (setIntegral_mono_set hint (Eventually.of_forall fun _ => sq_nonneg _)
         (Eventually.of_forall (Icc_subset_Icc hs.1 ht.2))).trans (hbound n)
