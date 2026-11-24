@@ -52,29 +52,6 @@ noncomputable def chartWeightedDivergenceIntegral
       ∫ x, localDivergenceWithin (I := I) g α X x * f x
         ∂(chartLocalMeasure (I := I) g α) := rfl
 
-theorem chartWeightedDivergenceIntegral_zero_weight
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
-    chartWeightedDivergenceIntegral (I := I) g α X (fun _ => (0 : ℝ)) = 0 := by
-  rw [chartWeightedDivergenceIntegral_def]
-  have h : (fun x : M => localDivergenceWithin (I := I) g α X x * 0) =
-      (fun _ : M => (0 : ℝ)) := by
-    funext x; rw [mul_zero]
-  rw [h, integral_zero]
-
-theorem chartWeightedDivergenceIntegral_eq_neg_tangentSectionAction_of_interior_support
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
-    {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
-    (hf_compactSupport : HasCompactSupport f)
-    (hf_support : tsupport f ⊆ (chartAt H α).source)
-    (hf_int : tsupport f ⊆ I.interior M) :
-    chartWeightedDivergenceIntegral (I := I) g α X f =
-      -∫ x, tangentSectionAction (I := I) X f x
-        ∂(chartLocalMeasure (I := I) g α) := by
-  rw [chartWeightedDivergenceIntegral_def]
-  exact chart_local_ibp_within (I := I) g α X hf hf_compactSupport hf_support hf_int
-
 section StokesGlobal
 
 variable [hI : HasSmoothBoundary E H I]
