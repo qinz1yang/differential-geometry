@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Parabolic.CurvatureOperatorRank
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ExteriorPositivity
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.ExteriorRank
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureOperatorSectionEvolution
-public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapRank
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Rank
 
 @[expose] public section
 

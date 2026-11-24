@@ -151,7 +151,6 @@ public import DifferentialGeometry.Analysis.Calculus.Continuity.Constancy
 public import DifferentialGeometry.Analysis.Calculus.Continuity.Extremum
 public import DifferentialGeometry.Analysis.Calculus.Continuity.Sandwich
 public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapLocality
-public import DifferentialGeometry.Analysis.Calculus.ContinuousLinearMapRank
 public import DifferentialGeometry.Analysis.Calculus.ContinuousMapDerivative
 public import DifferentialGeometry.Analysis.Calculus.Contraction
 public import DifferentialGeometry.Analysis.Calculus.Convergence.EventuallyForall
