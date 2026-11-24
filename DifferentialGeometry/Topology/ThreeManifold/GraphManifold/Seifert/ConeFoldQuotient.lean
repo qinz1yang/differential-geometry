@@ -425,10 +425,6 @@ theorem equilateralCones_constK : equilateralCones.constK = 9 / 64 := by
   simp [constK, equilateralCones, Real.cos_pi_div_three]
   norm_num
 
-theorem sqrt_equilateralCones_constK : Real.sqrt equilateralCones.constK = 3 / 8 := by
-  rw [equilateralCones_constK, show (9 / 64 : ℝ) = (3 / 8) ^ 2 by norm_num]
-  exact Real.sqrt_sq (by norm_num)
-
 theorem coneProfile_equilateral_canonical : coneProfile (9 / 64) (3 / 8) = 3 / 2 := by
   norm_num [coneProfile]
 
