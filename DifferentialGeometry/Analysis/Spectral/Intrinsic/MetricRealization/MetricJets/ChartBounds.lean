@@ -51,8 +51,6 @@ namespace Analysis
 namespace Spectral
 namespace MetricRealization
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -277,8 +275,8 @@ theorem chartMetricJet2DiffSum_realizeMetricAt_le_iteratedCovGradJetSum
   refine ⟨C₀ * Ncard, mul_nonneg hC₀ hNcard_nn, ?_⟩
   intro y hy
   set R : ℝ := iteratedCovGradJetSum (I := I) g_bg S ((extChartAt I α).symm y) with hR_def
-  have hR_nn : 0 ≤ R := iteratedCovGradJetSum_nonneg (I := I) g_bg S _
-  have h0 : DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M)
+  have : 0 ≤ R := iteratedCovGradJetSum_nonneg (I := I) g_bg S _
+  have : DifferentialGeometry.Tensor.Coordinates.chartGramDiffSum (I := I) (M := M)
         (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α
         ((extChartAt I α).symm y) ≤
       (Fintype.card ((Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
@@ -298,7 +296,7 @@ theorem chartMetricJet2DiffSum_realizeMetricAt_le_iteratedCovGradJetSum
           Finset.sum_le_sum (fun pq _ => (hcovgrad_jet_bound y hy pq.1 pq.2).1)
       _ = (Fintype.card ((Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
           rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
-  have h1 : DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum (I := I) (M := M)
+  have : DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum (I := I) (M := M)
         (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y ≤
       (Fintype.card ((Fin n) × (Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
     rw [DifferentialGeometry.Tensor.Coordinates.chartGramPartialDiffSum]
@@ -316,7 +314,7 @@ theorem chartMetricJet2DiffSum_realizeMetricAt_le_iteratedCovGradJetSum
           Finset.sum_le_sum (fun p _ => (hcovgrad_jet_bound y hy p.1 p.2.2).2.1 p.2.1)
       _ = (Fintype.card ((Fin n) × (Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
           rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
-  have h2 : DifferentialGeometry.Tensor.Coordinates.chartGramPartial2DiffSum (I := I) (M := M)
+  have : DifferentialGeometry.Tensor.Coordinates.chartGramPartial2DiffSum (I := I) (M := M)
         (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y ≤
       (Fintype.card ((Fin n) × (Fin n) × (Fin n) × (Fin n)) : ℝ) * (C₀ * R) := by
     rw [DifferentialGeometry.Tensor.Coordinates.chartGramPartial2DiffSum]
@@ -393,7 +391,7 @@ theorem chartMetricJet2DiffSum_realizeMetricAt_le_toHs_of_covariant_jet_bound
   refine ⟨C₁ * C₂, mul_nonneg hC₁_nn hC₂_pos.le, ?_⟩
   intro y hy
   set N : ℝ := ‖SmoothCcTensor.toHs (g := g_bg) (r := 0) (s := 2) (2 * k) S‖ with hN_def
-  have hN_nn : 0 ≤ N := norm_nonneg _
+  have : 0 ≤ N := norm_nonneg _
   calc DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M)
           (realizeMetricAt (I := I) g_bg u₁) (realizeMetricAt (I := I) g_bg u₂) α y
       ≤ C₁ * iteratedCovGradJetSum (I := I) g_bg S ((extChartAt I α).symm y) := hC₁ y hy

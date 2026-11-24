@@ -25,10 +25,8 @@ namespace Analysis
 namespace Parabolic
 namespace TensorSpectral
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Tensor.TensorRSRiemannian
 open DifferentialGeometry.TensorRSNabla
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -82,7 +80,7 @@ private lemma smulRight_add_right (r s : ℕ) {x : M}
     (φ : TangentSpace I x →L[ℝ] ℝ) (t₁ t₂ : TensorRSSpace r s I x) :
     φ.smulRight (t₁ + t₂) = φ.smulRight t₁ + φ.smulRight t₂ := by
   apply ContinuousLinearMap.ext
-  intro v
+  intro
   rw [add_apply, ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smulRight_apply,
     smul_add]
@@ -93,7 +91,7 @@ private lemma smulRight_smul_right (r s : ℕ) {x : M}
     (φ : TangentSpace I x →L[ℝ] ℝ) (c : ℝ) (t : TensorRSSpace r s I x) :
     φ.smulRight (c • t) = c • φ.smulRight t := by
   apply ContinuousLinearMap.ext
-  intro v
+  intro
   rw [smul_apply, ContinuousLinearMap.smulRight_apply,
     ContinuousLinearMap.smulRight_apply, smul_comm]
 

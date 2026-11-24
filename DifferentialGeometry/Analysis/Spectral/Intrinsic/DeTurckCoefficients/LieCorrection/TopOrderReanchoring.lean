@@ -21,8 +21,6 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.RicciFlow.DeTurck.DeTurckLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck

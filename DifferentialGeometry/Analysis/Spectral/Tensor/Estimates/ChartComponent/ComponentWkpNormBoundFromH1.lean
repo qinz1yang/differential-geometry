@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartia
 
 @[expose] public section
 
-open DifferentialGeometry.Geometry.Operator
 
 noncomputable section
 

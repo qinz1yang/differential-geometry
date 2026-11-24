@@ -23,7 +23,6 @@ namespace Parabolic
 namespace TensorSpectral
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [Module.Finite ℝ E]
@@ -102,8 +101,8 @@ private lemma exists_bound_on_compact_of_continuousOn
   rcases h_bdd with ⟨C, hC⟩
   refine ⟨max C 0 + 1, by linarith [le_max_right C 0], ?_⟩
   intro b hb
-  have h1 : f b ≤ C := hC ⟨b, hb, rfl⟩
-  have h2 : C ≤ max C 0 := le_max_left _ _
+  have : f b ≤ C := hC ⟨b, hb, rfl⟩
+  have : C ≤ max C 0 := le_max_left _ _
   linarith
 
 omit [T2Space M] in

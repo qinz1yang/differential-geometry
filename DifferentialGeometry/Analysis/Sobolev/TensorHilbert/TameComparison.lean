@@ -25,11 +25,10 @@ import all Mathlib.Tactic.Ring.Common
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter Topology
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
 open scoped BigOperators Manifold Topology ContDiff ENNReal NNReal
 
 namespace DifferentialGeometry
@@ -95,7 +94,7 @@ theorem exists_smoothCcToTensorHs_norm_le_of_iteratedCovGrad_jet_window
     have hUj : ∀ j ∈ Finset.range (a + k - 1 + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 2 j U‖ ≤ Clow j * SV := by
       intro j hj
-      have hj_le : j ≤ a + k - 1 := by rw [Finset.mem_range] at hj; omega
+      have : j ≤ a + k - 1 := by rw [Finset.mem_range] at hj; omega
       refine le_trans (hU j) ?_
       refine mul_le_mul_of_nonneg_left ?_ (hClow_nn j)
       have hsub : Finset.range (j + 1 + 1) ⊆ Finset.range (a + k - 1 + 1 + 1) :=
