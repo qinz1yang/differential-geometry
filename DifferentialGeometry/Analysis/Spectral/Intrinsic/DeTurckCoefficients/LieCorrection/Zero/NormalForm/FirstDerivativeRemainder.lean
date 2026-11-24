@@ -12,19 +12,6 @@ open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
 
-private lemma nf_D1R_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
-    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
-    (hfs : ∀ a b, f a b = f b a)
-    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
-    (i j : Fin n) :
-    (∑ b0, ∑ b3, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 i b3 * f b3 j)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga1 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hga0s b i a, hfs a j]
-  try ring
 private lemma nf_D1R_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a)
@@ -38,18 +25,14 @@ private lemma nf_D1R_h2 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s b i a, hfs a j]
   try ring
-private lemma nf_D1R_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+private lemma nf_D1R_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (hfs : ∀ a b, f a b = f b a)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (i j : Fin n) :
-    (∑ b0, ∑ b4, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 j b4 * f i b4)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga1 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hga0s b j a]
-  try ring
+    (∑ b0, ∑ b3, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 i b3 * f b3 j)) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga1 c d b * ig c d) :=
+  nf_D1R_h2 ig f ga0 ga1 hfs hga0s i j
 private lemma nf_D1R_h4 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
@@ -62,6 +45,13 @@ private lemma nf_D1R_h4 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s b j a]
   try ring
+private lemma nf_D1R_h3 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
+    (i j : Fin n) :
+    (∑ b0, ∑ b4, ∑ b1, ∑ b2, ig b1 b2 * ga1 b1 b2 b0 * (ga0 b0 j b4 * f i b4)) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga1 c d b * ig c d) :=
+  nf_D1R_h4 ig f ga0 ga1 hga0s i j
 private lemma nf_D1R_h5' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
@@ -326,47 +316,6 @@ private lemma nf_D1R_h8 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     exact inverse_metric_contraction ig cg hcol (fun b6 => ig b7 b8 * ga0 i b6 b10 * f b8 b10 * ga0 b7 j b11) b11
   rw [hstep]
   exact nf_D1R_h8' ig f ga0 higs hfs hga0s i j
-private lemma nf_D1R_h9 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
-    (higs : ∀ a b, ig a b = ig b a)
-    (hcgs : ∀ a b, cg a b = cg b a)
-    (i j : Fin n) :
-    (∑ b12, ∑ b13, ∑ b14, ∑ b15, ∑ b18, ∑ b16, ig b12 b13 *
-      (ig b14 b15 * (ga0 i b15 b16 * f b16 b13 * (ga1 b12 b14 b18 * cg b18 j)))) =
-      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, cg j a * f b c * ga0 i d b * ga1 e r a * ig c e * ig d r) := by
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-  rw [Finset.sum_comm]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl
-    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl
-    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl
-    (fun c _ => Finset.sum_congr rfl
-    (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
-  rw [higs e c, higs r d, hcgs a j]
-  try ring
 private lemma nf_D1R_h10 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
@@ -408,6 +357,15 @@ private lemma nf_D1R_h10 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs e c, higs r d, hcgs a j]
   try ring
+private lemma nf_D1R_h9 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (higs : ∀ a b, ig a b = ig b a)
+    (hcgs : ∀ a b, cg a b = cg b a)
+    (i j : Fin n) :
+    (∑ b12, ∑ b13, ∑ b14, ∑ b15, ∑ b18, ∑ b16, ig b12 b13 *
+      (ig b14 b15 * (ga0 i b15 b16 * f b16 b13 * (ga1 b12 b14 b18 * cg b18 j)))) =
+      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, cg j a * f b c * ga0 i d b * ga1 e r a * ig c e * ig d r) :=
+  nf_D1R_h10 ig cg f ga0 ga1 higs hcgs i j
 private lemma nf_D1R_h11 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
@@ -509,10 +467,10 @@ private lemma nf_D1R_h12 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   rw [higs r d, higs e c, hfs c b, hgbgs r e a, hcgs a j]
   try ring
 private lemma nf_D1R_h13 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
-    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
-    (∑ b19, ∑ b22, ∑ b20, ∑ b21, ig b20 b21 * ga1 b20 b21 b19 * (ga0 i j b22 * f b22 b19)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga1 c d b * ig c d) := by
+    (∑ b19, ∑ b22, ∑ b20, ∑ b21, ig b20 b21 * gbg b20 b21 b19 * (ga0 i j b22 * f b22 b19)) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * gbg c d b * ig c d) := by
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl
     (fun a _ => Finset.sum_congr rfl
@@ -522,17 +480,13 @@ private lemma nf_D1R_h14 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
     (∑ b19, ∑ b22, ∑ b20, ∑ b21, ig b20 b21 * ga0 b20 b21 b19 * (ga0 i j b22 * f b22 b19)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  ring
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d) :=
+  nf_D1R_h13 ig f ga0 ga0 i j
 private lemma nf_D1R_h15 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
-    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
-    (∑ b19, ∑ b23, ∑ b20, ∑ b21, ig b20 b21 * ga1 b20 b21 b19 * (ga0 i b19 b23 * f j b23)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga1 c d b * ig c d) := by
+    (∑ b19, ∑ b23, ∑ b20, ∑ b21, ig b20 b21 * gbg b20 b21 b19 * (ga0 i b19 b23 * f j b23)) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * gbg c d b * ig c d) := by
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl
     (fun a _ => Finset.sum_congr rfl
@@ -542,12 +496,8 @@ private lemma nf_D1R_h16 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 : Fin n → Fin n → Fin n → ℝ)
     (i j : Fin n) :
     (∑ b19, ∑ b23, ∑ b20, ∑ b21, ig b20 b21 * ga0 b20 b21 b19 * (ga0 i b19 b23 * f j b23)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga0 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  ring
+      (∑ a, ∑ b, ∑ c, ∑ d, f j a * ga0 i b a * ga0 c d b * ig c d) :=
+  nf_D1R_h15 ig f ga0 ga0 i j
 private lemma nf_D1R_h17' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
@@ -1383,47 +1333,6 @@ private lemma nf_D1R_h32 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       b49
   rw [hstep]
   exact nf_D1R_h32' ig f ga0 higs hfs hga0s i j
-private lemma nf_D1R_h33 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
-    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
-    (higs : ∀ a b, ig a b = ig b a)
-    (hcgs : ∀ a b, cg a b = cg b a)
-    (i j : Fin n) :
-    (∑ b50, ∑ b51, ∑ b52, ∑ b53, ∑ b56, ∑ b54, ig b50 b51 *
-      (ig b52 b53 * (ga0 j b53 b54 * f b54 b51 * (ga1 b50 b52 b56 * cg b56 i)))) =
-      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, cg i a * f b c * ga0 j d b * ga1 e r a * ig c e * ig d r) := by
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-  rw [Finset.sum_comm]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl
-    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl
-    (fun x2 _ => Finset.sum_congr rfl (fun x3 _ => Finset.sum_comm))))]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl
-    (fun x1 _ => Finset.sum_congr rfl (fun x2 _ => Finset.sum_comm)))]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl
-    (fun c _ => Finset.sum_congr rfl
-    (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
-  rw [higs e c, higs r d, hcgs a i]
-  try ring
 private lemma nf_D1R_h34 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
@@ -1465,6 +1374,15 @@ private lemma nf_D1R_h34 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs e c, higs r d, hcgs a i]
   try ring
+private lemma nf_D1R_h33 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (higs : ∀ a b, ig a b = ig b a)
+    (hcgs : ∀ a b, cg a b = cg b a)
+    (i j : Fin n) :
+    (∑ b50, ∑ b51, ∑ b52, ∑ b53, ∑ b56, ∑ b54, ig b50 b51 *
+      (ig b52 b53 * (ga0 j b53 b54 * f b54 b51 * (ga1 b50 b52 b56 * cg b56 i)))) =
+      (∑ a, ∑ b, ∑ c, ∑ d, ∑ e, ∑ r, cg i a * f b c * ga0 j d b * ga1 e r a * ig c e * ig d r) :=
+  nf_D1R_h34 ig cg f ga0 ga1 higs hcgs i j
 private lemma nf_D1R_h35 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
@@ -1565,50 +1483,32 @@ private lemma nf_D1R_h36 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
     (fun d _ => Finset.sum_congr rfl (fun e _ => Finset.sum_congr rfl (fun r _ => ?_))))))
   rw [higs r d, higs e c, hfs c b, hgbgs r e a, hcgs a i]
   try ring
+private lemma nf_D1R_h37_gen {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
+    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
+    (i j : Fin n) :
+    (∑ b57, ∑ b60, ∑ b58, ∑ b59, ig b58 b59 * gbg b58 b59 b57 * (ga0 j i b60 * f b60 b57)) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * gbg c d b * ig c d) := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl
+    (fun a _ => Finset.sum_congr rfl
+    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
+  rw [hga0s j i a]
+  try ring
 private lemma nf_D1R_h37 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (i j : Fin n) :
     (∑ b57, ∑ b60, ∑ b58, ∑ b59, ig b58 b59 * ga1 b58 b59 b57 * (ga0 j i b60 * f b60 b57)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga1 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hga0s j i a]
-  try ring
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga1 c d b * ig c d) :=
+  nf_D1R_h37_gen ig f ga0 ga1 hga0s i j
 private lemma nf_D1R_h38 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (i j : Fin n) :
     (∑ b57, ∑ b60, ∑ b58, ∑ b59, ig b58 b59 * ga0 b58 b59 b57 * (ga0 j i b60 * f b60 b57)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hga0s j i a]
-  try ring
-private lemma nf_D1R_h39 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
-    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
-    (i j : Fin n) :
-    (∑ b57, ∑ b61, ∑ b58, ∑ b59, ig b58 b59 * ga1 b58 b59 b57 * (ga0 j b57 b61 * f i b61)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga1 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  ring
-private lemma nf_D1R_h40 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
-    (ga0 : Fin n → Fin n → Fin n → ℝ)
-    (i j : Fin n) :
-    (∑ b57, ∑ b61, ∑ b58, ∑ b59, ig b58 b59 * ga0 b58 b59 b57 * (ga0 j b57 b61 * f i b61)) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f i a * ga0 j b a * ga0 c d b * ig c d) := by
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  ring
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j a * ga0 c d b * ig c d) :=
+  nf_D1R_h37_gen ig f ga0 ga0 hga0s i j
 private lemma nf_D1R_h41' {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (higs : ∀ a b, ig a b = ig b a)
@@ -1850,12 +1750,12 @@ private lemma nf_D1R_h44 {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
       b68
   rw [hstep]
   exact nf_D1R_h44' ig f ga0 hga0s i j
-private lemma nf_D1R_h45 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
-    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+private lemma nf_D1R_h45_gen {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 gbg : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (i j : Fin n) :
-    (∑ b69, ∑ b70, ∑ b71, ∑ b72, ig b69 b70 * (ga1 i j b71 * (ga0 b70 b71 b72 * f b72 b69))) =
-      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j c * ig b d) := by
+    (∑ b69, ∑ b70, ∑ b71, ∑ b72, ig b69 b70 * (gbg i j b71 * (ga0 b70 b71 b72 * f b72 b69))) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * gbg i j c * ig b d) := by
   rw [Finset.sum_congr rfl
     (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
   rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
@@ -1867,23 +1767,21 @@ private lemma nf_D1R_h45 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
   rw [hga0s d c a]
   try ring
+private lemma nf_D1R_h45 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+    (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
+    (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
+    (i j : Fin n) :
+    (∑ b69, ∑ b70, ∑ b71, ∑ b72, ig b69 b70 * (ga1 i j b71 * (ga0 b70 b71 b72 * f b72 b69))) =
+      (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 c d a * ga1 i j c * ig b d) :=
+  nf_D1R_h45_gen ig f ga0 ga1 hga0s i j
 private lemma nf_D1R_h46 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 : Fin n → Fin n → Fin n → ℝ)
     (hga0s : ∀ a b k, ga0 a b k = ga0 b a k)
     (i j : Fin n) :
     (∑ b69, ∑ b70, ∑ b71, ∑ b72, ig b69 b70 * (ga0 i j b71 * (ga0 b70 b71 b72 * f b72 b69))) =
       (∑ a, ∑ b, ∑ c, ∑ d, f a b * ga0 i j c * ga0 c d a * ig b d) := by
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  rw [Finset.sum_congr rfl (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_comm)]
-  rw [Finset.sum_comm]
-  rw [Finset.sum_congr rfl
-    (fun x0 (_ : x0 ∈ Finset.univ) => Finset.sum_congr rfl (fun x1 _ => Finset.sum_comm))]
-  refine Finset.sum_congr rfl
-    (fun a _ => Finset.sum_congr rfl
-    (fun b _ => Finset.sum_congr rfl (fun c _ => Finset.sum_congr rfl (fun d _ => ?_))))
-  rw [hga0s d c a]
-  try ring
+  simpa only [mul_assoc, mul_left_comm, mul_comm] using
+    nf_D1R_h45_gen ig f ga0 ga0 hga0s i j
 private lemma nf_D1R_h47 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga0 ga1 : Fin n → Fin n → Fin n → ℝ)
     (hfs : ∀ a b, f a b = f b a)
@@ -2699,8 +2597,8 @@ private theorem d1r_normalized {n : ℕ} (ig cg f : Fin n → Fin n → ℝ)
   rw [nf_D1R_h36 ig cg f ga0 gbg higs hcgs hfs hgbgs i j]
   rw [nf_D1R_h37 ig f ga0 ga1 hga0s i j]
   rw [nf_D1R_h38 ig f ga0 hga0s i j]
-  rw [nf_D1R_h39 ig f ga0 ga1 i j]
-  rw [nf_D1R_h40 ig f ga0 i j]
+  rw [nf_D1R_h15 ig f ga0 ga1 j i]
+  rw [nf_D1R_h16 ig f ga0 j i]
   rw [nf_D1R_h41 ig cg f ga0 ga1 higs hcgs hga0s hga1s hcol i j]
   rw [nf_D1R_h42 ig cg f ga0 higs hcgs hga0s hcol i j]
   rw [nf_D1R_h43 ig cg f ga0 ga1 higs hcgs hga1s hcol i j]
