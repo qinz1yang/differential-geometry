@@ -26,9 +26,6 @@ private lemma innerₗ_injective_lp :
     exact congrArg (fun f : Y →ₗ[ℝ] ℝ => f z) h
   exact ext_inner_right ℝ (fun z => by simpa only [innerₗ_apply_apply] using h' z)
 
-private instance weakBilinInner_t2Space : T2Space (WeakBilin (innerₗ Y)) :=
-  (WeakBilin.isEmbedding innerₗ_injective_lp).t2Space
-
 omit [NeZero d] in
 private theorem gradLpOfWitness_eq_of_hasWeakPartialDeriv (hΩ : IsOpen Ω)
     {v : E → ℝ} (hv : DeGiorgi.MemW1pWitness 2 v Ω) {G : Y}
@@ -107,6 +104,8 @@ private theorem exists_subseq_tendsto_inner_gradients_finset
   obtain ⟨τ, hτ, hfixed⟩ := hSfix t ψ hψ
   have ha_comp : Tendsto (fun n => S t (ψ (τ n))) atTop (𝓝 a) :=
     ha.comp hτ.tendsto_atTop
+  have : T2Space (WeakBilin (innerₗ Y)) :=
+    (WeakBilin.isEmbedding innerₗ_injective_lp).t2Space
   have ha_eq : a = show WeakBilin (innerₗ Y) from
       DeGiorgi.gradLpOfWitness (hv i) :=
     tendsto_nhds_unique ha_comp hfixed
