@@ -1536,16 +1536,6 @@ lemma RadialVolumeComparisonBounds.radialC2
         (radialCurve (I := I) g p w) (Set.Icc (0 : ℝ) b) :=
   radialC2OnBallIcc (I := I) g p domainRadius_le_expMapC2Radius time_le_one
 
-omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
-lemma TwoSidedRadialVolumeComparisonBounds.radialC2
-    {g : SmoothRiemannianMetric I M} {p : M}
-    {R b : ℝ}
-    (domainRadius_le_expMapC2Radius : R ≤ expMapC2Radius (I := I) g p)
-    (time_le_one : b ≤ 1) :
-    ∀ w ∈ Metric.ball (0 : E) R,
-      ContMDiffOn 𝓘(ℝ, ℝ) I (2 : ℕ∞)
-        (radialCurve (I := I) g p w) (Set.Icc (0 : ℝ) b) :=
-  radialC2OnBallIcc (I := I) g p domainRadius_le_expMapC2Radius time_le_one
 
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [SigmaCompactSpace M] in
 lemma radialC1AtBall
