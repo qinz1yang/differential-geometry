@@ -200,15 +200,6 @@ private lemma eigenFinsetSeq_mem (g : SmoothRiemannianMetric I M) (r s : ℕ)
   rw [Option.mem_toFinset]
   exact Encodable.decode₂_encode i
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma eigenFinsetSeq_tendsto (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    [Encodable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s)] :
-    Filter.Tendsto (eigenFinsetSeq (I := I) (M := M) g r s)
-      Filter.atTop Filter.atTop :=
-  Filter.tendsto_atTop_finset_of_monotone
-    (eigenFinsetSeq_monotone (I := I) (M := M) g r s)
-    (eigenFinsetSeq_mem (I := I) (M := M) g r s)
-
 private def ellOneCoeff (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (u : TensorL2 r s g) (C : ℝ) (k : ℕ)
     (i : TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s) : ℝ :=
@@ -442,7 +433,10 @@ private lemma partialSumLp_tendsto (g : SmoothRiemannianMetric I M) (r s' : ℕ)
         (𝓝 (tensorL2ChartComponent (I := I) (M := M) g r s' u α P₀)) := by
     have := h_mapped
     rwa [HasSum, SummationFilter.unconditional_filter] at this
-  exact h_tendsto_finset.comp (eigenFinsetSeq_tendsto (I := I) (M := M) g r s')
+  exact h_tendsto_finset.comp
+    (Filter.tendsto_atTop_finset_of_monotone
+      (eigenFinsetSeq_monotone (I := I) (M := M) g r s')
+      (eigenFinsetSeq_mem (I := I) (M := M) g r s'))
 
 private lemma ellOnePartial_tendsto (g : SmoothRiemannianMetric I M) (r s' : ℕ)
     [Encodable (TensorSpectral.TensorEigenIdx (I := I) (M := M) g r s')]
@@ -464,7 +458,10 @@ private lemma ellOnePartial_tendsto (g : SmoothRiemannianMetric I M) (r s' : ℕ
     have h := h_hasSum
     rw [h_hasSum.tsum_eq]
     rwa [HasSum, SummationFilter.unconditional_filter] at h
-  exact h_tendsto_finset.comp (eigenFinsetSeq_tendsto (I := I) (M := M) g r s')
+  exact h_tendsto_finset.comp
+    (Filter.tendsto_atTop_finset_of_monotone
+      (eigenFinsetSeq_monotone (I := I) (M := M) g r s')
+      (eigenFinsetSeq_mem (I := I) (M := M) g r s'))
 
 private lemma gateElement_chartComponent_memWkp_of_tail
     (g : SmoothRiemannianMetric I M) (r s' : ℕ)
