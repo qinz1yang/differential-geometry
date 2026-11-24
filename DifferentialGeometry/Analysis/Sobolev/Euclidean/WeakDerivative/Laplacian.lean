@@ -29,73 +29,6 @@ theorem laplacian_eq_sum_euclidean_fderiv
     (by norm_num)) (differentiableAt_const _)]
   simp [iteratedFDeriv_two_apply]
 
-theorem integral_mul_laplacian_eq_neg_integral_weak_gradient
-    {Ω : Set E} {u : E → ℝ} {G : E → E}
-    (hu : LocallyIntegrable u (volume.restrict Ω))
-    (hG : ∀ j, LocallyIntegrable (fun x => G x j) (volume.restrict Ω))
-    (hgrad : DeGiorgi.HasWeakGrad G u Ω)
-    {φ : E → ℝ} (hφ : DeGiorgi.IsSmoothTestOn Ω φ) :
-    (∫ x in Ω, u x * Laplacian.laplacian φ x) =
-      -∫ x in Ω, inner ℝ (G x) (DeGiorgi.smoothGradField φ x) := by
-  let D (j : Fin d) (x : E) := fderiv ℝ φ x (EuclideanSpace.single j 1)
-  have hD (j : Fin d) : ContDiff ℝ ∞ (D j) :=
-    (hφ.1.fderiv_right (by simp)).clm_apply contDiff_const
-  have hDc (j : Fin d) : HasCompactSupport (D j) := hφ.2.1.fderiv_apply ℝ _
-  have hDs (j : Fin d) : tsupport (D j) ⊆ Ω :=
-    (tsupport_fderiv_apply_subset ℝ _).trans hφ.2.2
-  have hweak (j : Fin d) := hgrad j (D j) (hD j) (hDc j) (hDs j)
-  have hleftI (j : Fin d) : IntegrableOn
-      (fun x => u x * fderiv ℝ (D j) x (EuclideanSpace.single j 1)) Ω := by
-    exact hu.integrable_smul_right_of_hasCompactSupport
-      (((hD j).continuous_fderiv (by simp)).clm_apply continuous_const)
-      ((hDc j).fderiv_apply ℝ _)
-  have hrightI (j : Fin d) : IntegrableOn (fun x => G x j * D j x) Ω := by
-    have hi := hG j
-    exact hi.integrable_smul_right_of_hasCompactSupport (hD j).continuous (hDc j)
-  have hEq : (∫ x in Ω, u x * Laplacian.laplacian φ x) =
-      -∫ x in Ω, inner ℝ (G x) (DeGiorgi.smoothGradField φ x) := by
-    simp_rw [laplacian_eq_sum_euclidean_fderiv (hφ.1.contDiffAt.of_le (by norm_cast)),
-      Finset.mul_sum]
-    rw [integral_finsetSum _ (fun j _ => hleftI j)]
-    simp_rw [hweak]
-    rw [Finset.sum_neg_distrib, ← integral_finsetSum _ (fun j _ => hrightI j)]
-    congr 1
-    apply integral_congr_ae
-    filter_upwards with x
-    simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial,
-      DeGiorgi.smoothGradField, D, mul_comm]
-  exact hEq
-
-theorem integral_mul_laplacian_eq_of_hasWeakDiv
-    {Ω : Set E} {u f : E → ℝ} {G : E → E}
-    (hu : LocallyIntegrable u (volume.restrict Ω))
-    (hG : ∀ j, LocallyIntegrable (fun x => G x j) (volume.restrict Ω))
-    (hgrad : DeGiorgi.HasWeakGrad G u Ω) (hdiv : DeGiorgi.HasWeakDiv f G Ω)
-    {φ : E → ℝ} (hφ : DeGiorgi.IsSmoothTestOn Ω φ) :
-    (∫ x in Ω, u x * Laplacian.laplacian φ x) = ∫ x in Ω, f x * φ x := by
-  rw [integral_mul_laplacian_eq_neg_integral_weak_gradient hu hG hgrad hφ]
-  have hh := hdiv φ hφ.1 hφ.2.1 hφ.2.2
-  have heq : (∫ x in Ω, inner ℝ (G x) (DeGiorgi.smoothGradField φ x)) =
-      ∫ x in Ω, ∑ j, G x j * fderiv ℝ φ x (EuclideanSpace.single j 1) := by
-    apply integral_congr_ae
-    filter_upwards with x
-    simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial,
-      DeGiorgi.smoothGradField, mul_comm]
-  rw [heq, hh, neg_neg]
-
-end DifferentialGeometry.Analysis.Sobolev.Euclidean
-
-end
-
-noncomputable section
-open Set Filter MeasureTheory InnerProductSpace
-open scoped Topology ContDiff ENNReal
-
-namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
-
-variable {d : ℕ}
-local notation "E" => EuclideanSpace ℝ (Fin d)
-
 private theorem integrable_mul_test
     {Ω : Set E} {u ψ : E → ℝ} (hu : LocallyIntegrableOn u Ω volume)
     (hψ : Continuous ψ) (hc : HasCompactSupport ψ) (hs : tsupport ψ ⊆ Ω) :
@@ -159,6 +92,29 @@ theorem integral_mul_laplacian_eq_of_hasWeakDiv_of_locallyIntegrableOn
     simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial,
       DeGiorgi.smoothGradField, mul_comm]
   rw [heq, hh, neg_neg]
+
+theorem integral_mul_laplacian_eq_neg_integral_weak_gradient
+    {Ω : Set E} {u : E → ℝ} {G : E → E}
+    (hu : LocallyIntegrable u (volume.restrict Ω))
+    (hG : ∀ j, LocallyIntegrable (fun x => G x j) (volume.restrict Ω))
+    (hgrad : DeGiorgi.HasWeakGrad G u Ω)
+    {φ : E → ℝ} (hφ : DeGiorgi.IsSmoothTestOn Ω φ) :
+    (∫ x in Ω, u x * Laplacian.laplacian φ x) =
+      -∫ x in Ω, inner ℝ (G x) (DeGiorgi.smoothGradField φ x) := by
+  exact integral_mul_laplacian_eq_neg_integral_weak_gradient_of_locallyIntegrableOn
+    (locallyIntegrableOn_of_locallyIntegrable_restrict hu)
+    (fun j => locallyIntegrableOn_of_locallyIntegrable_restrict (hG j)) hgrad hφ
+
+theorem integral_mul_laplacian_eq_of_hasWeakDiv
+    {Ω : Set E} {u f : E → ℝ} {G : E → E}
+    (hu : LocallyIntegrable u (volume.restrict Ω))
+    (hG : ∀ j, LocallyIntegrable (fun x => G x j) (volume.restrict Ω))
+    (hgrad : DeGiorgi.HasWeakGrad G u Ω) (hdiv : DeGiorgi.HasWeakDiv f G Ω)
+    {φ : E → ℝ} (hφ : DeGiorgi.IsSmoothTestOn Ω φ) :
+    (∫ x in Ω, u x * Laplacian.laplacian φ x) = ∫ x in Ω, f x * φ x := by
+  exact integral_mul_laplacian_eq_of_hasWeakDiv_of_locallyIntegrableOn
+    (locallyIntegrableOn_of_locallyIntegrable_restrict hu)
+    (fun j => locallyIntegrableOn_of_locallyIntegrable_restrict (hG j)) hgrad hdiv hφ
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
 
