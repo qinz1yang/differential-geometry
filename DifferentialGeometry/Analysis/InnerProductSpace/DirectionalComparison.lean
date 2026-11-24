@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalSaturat
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped InnerProductSpace
 
@@ -22,7 +22,7 @@ theorem norm_sub_le_of_common_directions {V : Type*}
     (hg : ‖g‖ ≤ 1 + ε)
     (ht : ∀ a : Fin k, ∃ w : V, ‖w‖ = 1 ∧ 1 - ε ≤ f w a ∧ 1 - ε ≤ A (g w) a) :
     ‖f - A.comp g‖ ≤ 2 * Real.sqrt (k * (4 * ε + ε ^ 2)) := by
-  have hAn := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
+  have := _root_.ContinuousLinearMap.norm_le_one_of_comp_adjoint A hA
   have hrow (a : Fin k) :
       ‖(EuclideanSpace.proj a : StrongDual ℝ _).comp (f - A.comp g)‖ ≤
         2 * Real.sqrt (4 * ε + ε ^ 2) := by
@@ -40,7 +40,7 @@ theorem norm_sub_le_of_common_directions {V : Type*}
             ((ContinuousLinearMap.opNorm_comp_le A g).trans (by gcongr))
             (norm_nonneg _) zero_le_one
         _ = 1 + ε := by ring
-    have hs := ContinuousLinearMap.norm_sub_le_of_common_unit_saturation
+    have := ContinuousLinearMap.norm_sub_le_of_common_unit_saturation
       ((EuclideanSpace.proj a : StrongDual ℝ _).comp f)
       ((EuclideanSpace.proj a : StrongDual ℝ _).comp (A.comp g))
       hε (hf a) hAg w hw hwf hwg

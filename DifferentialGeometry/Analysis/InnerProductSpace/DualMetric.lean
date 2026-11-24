@@ -41,7 +41,7 @@ theorem dualInner_eq_sum_inv_gram {V ι : Type*} [NormedAddCommGroup V]
         (v := fun i : ι => b i) b.linearIndependent)
   have hGdet : G.det ≠ 0 := hGpos.det_pos.ne'
   have hunit : IsUnit G.det := isUnit_iff_ne_zero.mpr hGdet
-  have hGmul : G * G⁻¹ = 1 := Matrix.mul_nonsing_inv G hunit
+  have : G * G⁻¹ = 1 := Matrix.mul_nonsing_inv G hunit
   have hGinv : G⁻¹ * G = 1 := Matrix.nonsing_inv_mul G hunit
   have hGx : G.mulVec (b.repr x) = cx := by
     funext j
@@ -65,7 +65,7 @@ theorem dualInner_eq_sum_inv_gram {V ι : Type*} [NormedAddCommGroup V]
       _ = inner ℝ y (b j) := by rw [b.sum_repr]
       _ = cy j := by
         simp [cy, y, InnerProductSpace.toDual_symm_apply, LinearMap.toContinuousLinearMap]
-  have hxcoord : b.repr x = G⁻¹.mulVec cx := by
+  have : b.repr x = G⁻¹.mulVec cx := by
     calc
       b.repr x = (1 : Matrix ι ι ℝ).mulVec (b.repr x) := by simp
       _ = (G⁻¹ * G).mulVec (b.repr x) := by rw [hGinv]
@@ -138,7 +138,7 @@ theorem flat_symm_inner_eq_sum_inv_gram {V ι : Type*} [AddCommGroup V] [Module 
         · simp [hij]
   have hGdet : G.det ≠ 0 := Matrix.det_ne_zero_of_right_inverse hGC
   have hunit : IsUnit G.det := isUnit_iff_ne_zero.mpr hGdet
-  have hGmul : G * G⁻¹ = 1 := Matrix.mul_nonsing_inv G hunit
+  have : G * G⁻¹ = 1 := Matrix.mul_nonsing_inv G hunit
   have hGinv : G⁻¹ * G = 1 := Matrix.nonsing_inv_mul G hunit
   have hGx : G.mulVec (b.repr x) = cx := by
     funext j
@@ -164,7 +164,7 @@ theorem flat_symm_inner_eq_sum_inv_gram {V ι : Type*} [AddCommGroup V] [Module 
         simp [map_smul, mul_comm]
       _ = B y (b j) := by rw [b.sum_repr]
       _ = cy j := by simp [cy, y]
-  have hxcoord : b.repr x = G⁻¹.mulVec cx := by
+  have : b.repr x = G⁻¹.mulVec cx := by
     calc
       b.repr x = (1 : Matrix ι ι ℝ).mulVec (b.repr x) := by simp
       _ = (G⁻¹ * G).mulVec (b.repr x) := by rw [hGinv]

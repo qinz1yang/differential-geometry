@@ -138,7 +138,7 @@ theorem heatKernel_summable (g : SmoothRiemannianMetric I M) {t : Real} (ht : 0 
 theorem heatKernel_symm (g : SmoothRiemannianMetric I M) (t : Real) (x y : M) :
     heatKernel g t x y = heatKernel g t y x := by
   apply tsum_congr
-  intro i
+  intro
   ring
 
 theorem continuousOn_heatKernel (g : SmoothRiemannianMetric I M) :
@@ -237,7 +237,7 @@ theorem integral_mul_heatKernel_diagonal (g : SmoothRiemannianMetric I M)
     _ = ∑' i, ∫ x, F i x ∂riemannianVolumeMeasure (I := I) (M := M) g := hinter.symm
     _ = _ := by
       apply tsum_congr
-      intro i
+      intro
       rw [← integral_const_mul]
       apply integral_congr_ae
       exact Filter.Eventually.of_forall fun x => by dsimp only [F, K]; ring
@@ -287,7 +287,7 @@ theorem integral_heatKernel_mul (g : SmoothRiemannianMetric I M)
     _ = ∑' i, ∫ y, F i y ∂riemannianVolumeMeasure (I := I) (M := M) g := hinter.symm
     _ = _ := by
       apply tsum_congr
-      intro i
+      intro
       rw [← integral_const_mul]
       apply integral_congr_ae
       exact Filter.Eventually.of_forall fun y => by dsimp only [F, K]; ring

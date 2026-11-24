@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 
@@ -26,10 +26,10 @@ theorem conorm_homotopy {E T : Type*} [NormedAddCommGroup E] [InnerProductSpace 
       _ ≤ ε := hab W hW
   have hε0 : 0 ≤ ε := (abs_nonneg _).trans hbound
   have hd : -ε ≤ inner ℝ (b W - a W) ξ := (abs_le.mp hbound).1
-  have hτd : -ε ≤ τ * inner ℝ (b W - a W) ξ := by
-    have h1 := mul_le_mul_of_nonneg_left hd hτ0
-    have h2 : -ε ≤ τ * -ε := by
-      have h3 : 0 ≤ (1 - τ) * ε := mul_nonneg (sub_nonneg.mpr hτ1) hε0
+  have : -ε ≤ τ * inner ℝ (b W - a W) ξ := by
+    have := mul_le_mul_of_nonneg_left hd hτ0
+    have : -ε ≤ τ * -ε := by
+      have : 0 ≤ (1 - τ) * ε := mul_nonneg (sub_nonneg.mpr hτ1) hε0
       nlinarith
     linarith
   have hvec : (1 - τ) • a W + τ • b W = a W + τ • (b W - a W) := by

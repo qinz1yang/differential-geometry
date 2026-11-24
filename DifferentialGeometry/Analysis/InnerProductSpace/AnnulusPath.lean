@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Interpolation
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped ContDiff InnerProductSpace
 
@@ -188,7 +188,7 @@ theorem exists_contDiff_path_in_annulus {x z : E} {R m : ℝ}
         (hasDerivAt_cos_parameter t)
     · have hth : |Real.pi * Real.sin (Real.pi * t) / 2| ≤ Real.pi / 2 := by
         rw [abs_div, abs_mul, abs_of_pos Real.pi_pos, abs_of_pos (by norm_num : (0 : ℝ) < 2)]
-        have h := mul_le_mul_of_nonneg_left (Real.abs_sin_le_one (Real.pi * t)) Real.pi_pos.le
+        have := mul_le_mul_of_nonneg_left (Real.abs_sin_le_one (Real.pi * t)) Real.pi_pos.le
         linarith
       rw [norm_smul, Real.norm_eq_abs]
       exact mul_le_mul hth hder (norm_nonneg _) (by positivity)

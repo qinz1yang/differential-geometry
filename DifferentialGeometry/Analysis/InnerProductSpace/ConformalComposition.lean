@@ -47,9 +47,9 @@ private theorem eq_I_mul_or_eq_neg_I_mul {a b : ℂ}
       nlinarith [sq_nonneg (b.re + a.im), sq_nonneg (b.im - a.re)]
     apply Complex.ext <;> simp <;> linarith
   · right
-    have h1 : b.re - a.im = 0 := by
+    have : b.re - a.im = 0 := by
       nlinarith [sq_nonneg (b.re - a.im), sq_nonneg (b.im + a.re)]
-    have h2 : b.im + a.re = 0 := by
+    have : b.im + a.re = 0 := by
       nlinarith [sq_nonneg (b.re - a.im), sq_nonneg (b.im + a.re)]
     apply Complex.ext <;> simp <;> linarith
 

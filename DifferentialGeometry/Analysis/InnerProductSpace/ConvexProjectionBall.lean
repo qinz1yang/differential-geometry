@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Metric.ConvexProjection
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Metric
 
@@ -35,7 +35,7 @@ theorem norm_convexProjection_closedBall_eq_one {x : E} (hx : 1 ≤ ‖x‖) :
   have hden : 0 < 2 * (‖x - p‖ + 1) := by positivity
   have ht : 0 < t := div_pos (sub_pos.mpr hplt) hden
   have htnorm : ‖p‖ + t * ‖x - p‖ < 1 := by
-    have hmul : t * (2 * (‖x - p‖ + 1)) = 1 - ‖p‖ :=
+    have : t * (2 * (‖x - p‖ + 1)) = 1 - ‖p‖ :=
       div_mul_cancel₀ _ (ne_of_gt hden)
     nlinarith [norm_nonneg (x - p)]
   have hy : p + t • (x - p) ∈ closedBall (0 : E) 1 := by

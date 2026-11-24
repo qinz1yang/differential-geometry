@@ -29,9 +29,9 @@ theorem inner_add_smul_self_le {E : Type*} [NormedAddCommGroup E] [InnerProductS
   have hB : 0 ≤ inner ℝ b b := real_inner_self_nonneg
   have h1 : 0 ≤ α * β * inner ℝ (a - b) (a - b) :=
     mul_nonneg (mul_nonneg hα hβ) hsq
-  have h2 : 0 ≤ α * (1 - α - β) * inner ℝ a a :=
+  have : 0 ≤ α * (1 - α - β) * inner ℝ a a :=
     mul_nonneg (mul_nonneg hα (by linarith)) hA
-  have h3 : 0 ≤ β * (1 - α - β) * inner ℝ b b :=
+  have : 0 ≤ β * (1 - α - β) * inner ℝ b b :=
     mul_nonneg (mul_nonneg hβ (by linarith)) hB
   rw [hexp]
   rw [hsqexp] at h1

@@ -55,8 +55,8 @@ theorem upper_test_le_of_tendstoLocallyUniformlyOn
       intro he
       apply hyx
       exact sub_eq_zero.mp (e.injective (he.trans e.map_zero.symm))
-    have hpos : 0 < ‖e (y - x)‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hne)
-    have hle := (hrsub hy).2.1
+    have : 0 < ‖e (y - x)‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hne)
+    have := (hrsub hy).2.1
     dsimp only [psi]
     simp only [sub_self, map_zero, norm_zero, zero_pow two_ne_zero, add_zero]
     linarith

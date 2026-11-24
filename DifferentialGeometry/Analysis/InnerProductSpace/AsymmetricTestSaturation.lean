@@ -13,11 +13,11 @@ namespace ContinuousLinearMap
 theorem saturation_of_test_gain {α G ℓ ℓ₀ ς e : ℝ} (hℓ₀ : 0 < ℓ₀) (hℓ : ℓ₀ ≤ ℓ) (he : 0 ≤ e)
     (htest : |α - G / ℓ| ≤ ς) (hgain : ℓ - e ≤ G) : 1 - (ς + e / ℓ₀) ≤ α := by
   have hℓpos : 0 < ℓ := hℓ₀.trans_le hℓ
-  have h1 : 1 - e / ℓ ≤ G / ℓ := by
+  have : 1 - e / ℓ ≤ G / ℓ := by
     have hid : 1 - e / ℓ = (ℓ - e) / ℓ := by field_simp
     rw [hid]
     exact div_le_div_of_nonneg_right hgain hℓpos.le
-  have h2 : e / ℓ ≤ e / ℓ₀ := div_le_div_of_nonneg_left he hℓ₀ hℓ
+  have : e / ℓ ≤ e / ℓ₀ := div_le_div_of_nonneg_left he hℓ₀ hℓ
   linarith [(abs_le.mp htest).1]
 
 theorem short_gain_of_long_tests {Ψx Ψy Ψz Ux Uz b ℓ t β δ E : ℝ}
@@ -36,7 +36,7 @@ theorem norm_sub_le_of_asymmetric_tests (f g : StrongDual ℝ E) (w : E) (hw : �
     (htest₁ : |f w - G₁ / ℓ₁| ≤ ς) (hgain₁ : ℓ₁ - e ≤ G₁)
     (htest₂ : |g w - G₂ / ℓ₂| ≤ ς) (hgain₂ : ℓ₂ - e ≤ G₂) :
     ‖f - g‖ ≤ 2 * Real.sqrt (4 * (ς + e / ℓ₀) + (ς + e / ℓ₀) ^ 2) := by
-  have hε : 0 ≤ e / ℓ₀ := div_nonneg he hℓ₀.le
+  have : 0 ≤ e / ℓ₀ := div_nonneg he hℓ₀.le
   exact norm_sub_le_of_common_unit_saturation f g (by positivity) (by linarith) (by linarith) w hw
     (saturation_of_test_gain hℓ₀ hℓ₁ he htest₁ hgain₁)
     (saturation_of_test_gain hℓ₀ hℓ₂ he htest₂ hgain₂)

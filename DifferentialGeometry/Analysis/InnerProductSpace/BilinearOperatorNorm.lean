@@ -108,7 +108,7 @@ theorem norm_sum_smul_sq_le_sum_sq_mul_sum_norm_sq
       _ = ∑ i, |c i| * ‖a i‖ := by
         refine Finset.sum_congr rfl (fun i _ => ?_)
         rw [norm_smul, Real.norm_eq_abs]
-  have h2 : 0 ≤ ∑ i, |c i| * ‖a i‖ :=
+  have : 0 ≤ ∑ i, |c i| * ‖a i‖ :=
     Finset.sum_nonneg (fun i _ => mul_nonneg (abs_nonneg _) (norm_nonneg _))
   have h3 := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun i => |c i|) (fun i => ‖a i‖)
   have h4 : (∑ i, |c i| ^ 2) = ∑ i, c i ^ 2 := by

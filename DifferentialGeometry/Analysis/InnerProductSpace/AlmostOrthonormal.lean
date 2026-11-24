@@ -7,7 +7,7 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open scoped BigOperators InnerProductSpace
 
@@ -142,7 +142,7 @@ theorem norm_sq_sum_smul_bounds_of_abs_inner_le {V : Type*} [NormedAddCommGroup 
       ‖∑ i, β i • u i‖ ^ 2 ≤ (1 + ((n : ℝ) - 1) * η) * ∑ i, β i ^ 2 := by
     intro β
     set s : ℝ := ∑ i, β i ^ 2 with hs
-    have hs0 : 0 ≤ s := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+    have : 0 ≤ s := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
     have hdiag : ∑ i, β i * β i * ⟪u i, u i⟫_ℝ = s := by
       rw [hs]
       apply Finset.sum_congr rfl
@@ -167,8 +167,8 @@ theorem norm_sq_sum_smul_bounds_of_abs_inner_le {V : Type*} [NormedAddCommGroup 
     have hoff_bound := abs_sum_offdiag_mul_le (n := n) (by omega) β
       (fun i j => ⟪u i, u j⟫_ℝ) hη0 hoff
     rw [hcast] at hoff_bound
-    have hoff_upper := (abs_le.mp hoff_bound).2
-    have hoff_lower := (abs_le.mp hoff_bound).1
+    have := (abs_le.mp hoff_bound).2
+    have := (abs_le.mp hoff_bound).1
     rw [norm_sq_sum_smul_eq u β, hsplit]
     constructor <;> nlinarith
   have hcoef : 0 ≤ 1 + ((n : ℝ) - 1) * η := by
@@ -187,7 +187,7 @@ theorem norm_sq_sum_smul_bounds_of_abs_inner_le {V : Type*} [NormedAddCommGroup 
     have hwn := (hcomb c).2
     have hS0 : 0 ≤ S := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
     have hcs : S ≤ ‖w‖ * ‖v‖ := hwv ▸ real_inner_le_norm w v
-    have h2 : S ^ 2 ≤ (1 + ((n : ℝ) - 1) * η) * S * ‖v‖ ^ 2 := by
+    have : S ^ 2 ≤ (1 + ((n : ℝ) - 1) * η) * S * ‖v‖ ^ 2 := by
       have : S ^ 2 ≤ ‖w‖ ^ 2 * ‖v‖ ^ 2 := by
         rw [← mul_pow]
         exact pow_le_pow_left₀ hS0 hcs 2
@@ -231,7 +231,7 @@ theorem norm_sq_sum_smul_le_of_abs_inner_le {V : Type*} [NormedAddCommGroup V]
     rw [← hT β, hβ, norm_zero] at hlow
     have hsum0 : ∑ i, β i ^ 2 = 0 := by
       have hpos : 0 < 1 - ((n : ℝ) - 1) * η := by linarith
-      have hnonneg : 0 ≤ ∑ i, β i ^ 2 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+      have : 0 ≤ ∑ i, β i ^ 2 := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
       nlinarith
     funext i
     have hi := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg (β j))).mp hsum0 i
@@ -267,11 +267,11 @@ theorem norm_sq_sum_smul_le_of_abs_inner_le {V : Type*} [NormedAddCommGroup V]
       simpa only [hBs, hC] using
         Finset.sum_mul_sq_le_sq_mul_sq Finset.univ β (fun i => ⟪u i, v⟫_ℝ)
     have hpos : 0 < 1 - ((n : ℝ) - 1) * η := by linarith
-    have hBs0 : 0 ≤ Bs := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+    have : 0 ≤ Bs := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
     have hC0 : 0 ≤ C := Finset.sum_nonneg (fun _ _ => sq_nonneg _)
     have hN0 : 0 ≤ N := sq_nonneg _
     rw [← hNeq] at hcs
-    have h1 : (1 - ((n : ℝ) - 1) * η) * N ^ 2 ≤ N * C := by
+    have : (1 - ((n : ℝ) - 1) * η) * N ^ 2 ≤ N * C := by
       have : (1 - ((n : ℝ) - 1) * η) * (Bs * C) ≤ N * C :=
         mul_le_mul_of_nonneg_right hlow hC0 |>.trans_eq' (by ring)
       nlinarith
@@ -298,7 +298,7 @@ theorem norm_sq_sum_smul_le_of_abs_inner_le {V : Type*} [NormedAddCommGroup V]
       have h := hlower_sum v
       have h0 : ∀ i, ⟪u i, v⟫_ℝ = 0 := fun i => congrFun hv i
       simp only [h0, sq, mul_zero, Finset.sum_const_zero] at h
-      have hpos : 0 < 1 - ((n : ℝ) - 1) * η := by linarith
+      have : 0 < 1 - ((n : ℝ) - 1) * η := by linarith
       have hsq : ‖v‖ ^ 2 = 0 := by nlinarith [sq_nonneg ‖v‖]
       exact norm_eq_zero.mp (sq_eq_zero_iff.mp hsq)
     have hfrL : Module.finrank ℝ V = Module.finrank ℝ (Fin n → ℝ) := by

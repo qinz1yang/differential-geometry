@@ -55,7 +55,7 @@ theorem heat_coeff_mem_unit_interval {g : SmoothRiemannianMetric I M}
       Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) ≤ 1 := by
   refine ⟨Real.exp_pos _, ?_⟩
   rw [Real.exp_le_one_iff]
-  have hlam : 0 ≤ EigenIdx.lambda (I := I) (M := M) i :=
+  have : 0 ≤ EigenIdx.lambda (I := I) (M := M) i :=
     lambda_nonneg (I := I) (M := M) i
   nlinarith
 
@@ -64,7 +64,7 @@ private lemma heat_coeff_sq_le_one {g : SmoothRiemannianMetric I M}
     (i : EigenIdx (I := I) (M := M) g) {t : ℝ} (ht : 0 ≤ t) :
     (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t)) ^ 2 ≤ 1 := by
   obtain ⟨h_pos, h_le⟩ := heat_coeff_mem_unit_interval (I := I) (M := M) i ht
-  have h_nn : 0 ≤ Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) := h_pos.le
+  have : 0 ≤ Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) := h_pos.le
   nlinarith [sq_nonneg (Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) - 1)]
 
 lemma summable_basis_coeff_sq
@@ -309,7 +309,7 @@ lemma norm_heatTerm_sum_le
           ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i, u⟫_ℝ •
           resolventHilbertEigenbasisSigma (I := I) (M := M) g i‖ ≤ ‖u‖ := by
   have h_sq := norm_sq_heatTerm_sum_le (I := I) (M := M) g ht u
-  have h_lhs_nn : 0 ≤ ‖∑' i : EigenIdx (I := I) (M := M) g,
+  have : 0 ≤ ‖∑' i : EigenIdx (I := I) (M := M) g,
       Real.exp (-(EigenIdx.lambda (I := I) (M := M) i) * t) •
         ⟪resolventHilbertEigenbasisSigma (I := I) (M := M) g i, u⟫_ℝ •
         resolventHilbertEigenbasisSigma (I := I) (M := M) g i‖ := norm_nonneg _
@@ -428,7 +428,7 @@ private theorem heatSemigroup_eq_abstractSpectralSemigroup
       (resolventHilbertEigenbasisSigma (I := I) (M := M) g)
       (fun i => lambda_nonneg (I := I) (M := M) i) ht u]
   apply tsum_congr
-  intro i
+  intro
   rw [DifferentialGeometry.Analysis.Parabolic.heatCoeff_def]
 
 theorem heatSemigroup_opNorm_le_one (g : SmoothRiemannianMetric I M)

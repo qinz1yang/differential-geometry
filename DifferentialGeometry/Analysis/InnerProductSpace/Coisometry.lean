@@ -16,7 +16,7 @@ protected theorem norm_le_one_of_comp_adjoint (A : V →L[ℝ] W)
     (hA : A.comp A.adjoint = ContinuousLinearMap.id ℝ W) : ‖A‖ ≤ 1 := by
   have hs := ContinuousLinearMap.norm_adjoint_comp_self A.adjoint
   rw [ContinuousLinearMap.adjoint_adjoint, hA, LinearIsometryEquiv.norm_map] at hs
-  have hb : ‖A‖ * ‖A‖ ≤ 1 := by rw [← hs]; exact ContinuousLinearMap.norm_id_le
+  have : ‖A‖ * ‖A‖ ≤ 1 := by rw [← hs]; exact ContinuousLinearMap.norm_id_le
   nlinarith [norm_nonneg A]
 
 theorem coisometry_adjoint_single {m k : ℕ}
@@ -38,7 +38,7 @@ theorem coisometry_adjoint_single {m k : ℕ}
   have h1 := hin (ContinuousLinearMap.adjoint A (EuclideanSpace.single a 1))
   rw [hAA, real_inner_self_eq_norm_sq] at h1
   norm_num at h1
-  have hn := norm_nonneg (ContinuousLinearMap.adjoint A (EuclideanSpace.single a (1 : ℝ)))
+  have := norm_nonneg (ContinuousLinearMap.adjoint A (EuclideanSpace.single a (1 : ℝ)))
   nlinarith
 
 end ContinuousLinearMap

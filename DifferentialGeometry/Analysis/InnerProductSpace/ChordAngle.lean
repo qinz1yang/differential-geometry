@@ -19,9 +19,9 @@ theorem sqrt_bilin_self_sub_le_arccos
     {v w : V} (hv : H v v = 1) (hw : H w w = 1) :
     Real.sqrt (H (v - w) (v - w)) ≤ Real.arccos (H v w) := by
   let c := H v w
-  have hc2 : c ^ 2 ≤ 1 := by
-    have hq : 0 ≤ H (v - c • w) (v - c • w) := hpsd _
-    have he : H (v - c • w) (v - c • w) = 1 - c ^ 2 := by
+  have : c ^ 2 ≤ 1 := by
+    have : 0 ≤ H (v - c • w) (v - c • w) := hpsd _
+    have : H (v - c • w) (v - c • w) = 1 - c ^ 2 := by
       simp only [map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply,
         smul_eq_mul, hv, hw, hsym w v]
       ring

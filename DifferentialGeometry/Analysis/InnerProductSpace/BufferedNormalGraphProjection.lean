@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.NormalGraphStation
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Metric
 open scoped ContDiff Topology
 
@@ -48,10 +48,10 @@ theorem exists_contDiffOn_unique_nearest_buffered_normal_graph
   have hq : ContDiff ℝ m q := (hu.comp contDiff_fst).add contDiff_snd
   have hmaps : MapsTo q V (ball (0 : L) (4 * R)) := by
     intro p hp
-    have h1 : ‖u p.1‖ < 2 * R :=
+    have : ‖u p.1‖ < 2 * R :=
       (L.norm_orthogonalProjectionOnto_apply_le (p.1 - o)).trans_lt
         (by simpa only [mem_ball, dist_eq_norm] using hp.1)
-    have h2 : ‖p.2‖ < 2 * R := by simpa only [mem_ball, dist_zero_right] using hp.2
+    have : ‖p.2‖ < 2 * R := by simpa only [mem_ball, dist_zero_right] using hp.2
     rw [mem_ball, dist_zero_right]
     exact (norm_add_le _ _).trans_lt (by linarith)
   have hdg : ContDiffOn ℝ m (fderiv ℝ g) (ball (0 : L) (4 * R)) :=
@@ -98,10 +98,10 @@ theorem exists_contDiffOn_unique_nearest_buffered_normal_graph
   let P : H → H := fun z => o + orthogonalCoordinateSum L (T z, g (T z))
   have hT : ContDiffOn ℝ m T (ball o R) := hu.contDiffOn.add hh
   have hTmem (z : H) (hz : z ∈ ball o R) : T z ∈ ball (0 : L) (4 * R) := by
-    have hunorm : ‖u z‖ < R :=
+    have : ‖u z‖ < R :=
       (L.norm_orthogonalProjectionOnto_apply_le (z - o)).trans_lt
         (by simpa only [mem_ball, dist_eq_norm] using hz)
-    have hhnorm := (hroot z hz).1
+    have := (hroot z hz).1
     rw [mem_ball, dist_zero_right]
     exact (norm_add_le _ _).trans_lt (by linarith)
   have hP : ContDiffOn ℝ m P (ball o R) :=
@@ -116,7 +116,7 @@ theorem exists_contDiffOn_unique_nearest_buffered_normal_graph
     obtain ⟨_, _, t, ht, hyrep⟩ := minimizer_mem_buffered_normal_graph L o g W R a
       hR ha hvalue hgraph hsheet z y hz hy hmin
     have ht4 : t ∈ ball (0 : L) (4 * R) := by
-      have ht' : dist t 0 < 5 * R / 2 := ht
+      have : dist t 0 < 5 * R / 2 := ht
       change dist t 0 < 4 * R
       linarith
     have hmgraph : IsMinOn (fun w => dist (o + orthogonalCoordinateSum L (u z, v z)) w)
@@ -131,7 +131,7 @@ theorem exists_contDiffOn_unique_nearest_buffered_normal_graph
         (by simpa only [mem_ball, dist_eq_norm] using (show dist z o < R from hz).le)
     have hsmall := (normal_graph_remainder_small_of_scaled_bounds g t (v z) R a hR ha
       (hdiff t ht4).1 (hdiff t ht4).2 (hvalue t ht4) (hfirst t ht4) (hsecond t ht4) hvnorm).1
-    have hnsmall : ‖t - u z‖ ≤ R / 4 := by
+    have : ‖t - u z‖ ≤ R / 4 := by
       have heq : t - u z = -(ContinuousLinearMap.adjoint (fderiv ℝ g t)) (g t - v z) :=
         eq_neg_of_add_eq_zero_left hstation
       rw [heq, norm_neg]
