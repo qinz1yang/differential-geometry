@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
 public import Mathlib.Analysis.ODE.PicardLindelof
 public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Analysis.ODE.Gronwall
@@ -175,59 +176,10 @@ theorem IsVariationalSolutionOn.unique_Ioo {a b : ℝ} (ht₀ : t₀ ∈ Ioo a b
     (h₂ : IsVariationalSolutionOn f α δ t₀ y₂ (Ioo a b))
     (hcont : ContinuousOn (fun t => fderiv ℝ (f t) (α t)) (Ioo a b)) :
     EqOn y₁ y₂ (Ioo a b) := by
-  intro t ht
-  set A : ℝ → E →L[ℝ] E := fun t => fderiv ℝ (f t) (α t) with hA_def
-  let v : ℝ → E → E := fun t y => (A t) y
-  set a' := (a + min t t₀) / 2 with ha'
-  set b' := (b + max t t₀) / 2 with hb'
-  have hmin_lt : a < min t t₀ := lt_min ht.1 ht₀.1
-  have hmax_lt : max t t₀ < b := max_lt ht.2 ht₀.2
-  have hmin_le_t : min t t₀ ≤ t := min_le_left _ _
-  have hmin_le_t₀ : min t t₀ ≤ t₀ := min_le_right _ _
-  have ht_le_max : t ≤ max t t₀ := le_max_left _ _
-  have ht₀_le_max : t₀ ≤ max t t₀ := le_max_right _ _
-  have ha'_lt_min : a' < min t t₀ := by rw [ha']; linarith
-  have ha_lt_a' : a < a' := by rw [ha']; linarith
-  have hmax_lt_b' : max t t₀ < b' := by rw [hb']; linarith
-  have hb'_lt_b : b' < b := by rw [hb']; linarith
-  have hsub : Ioo a' b' ⊆ Ioo a b := fun s hs =>
-    ⟨lt_trans ha_lt_a' hs.1, lt_trans hs.2 hb'_lt_b⟩
-  have ht_mem' : t ∈ Ioo a' b' :=
-    ⟨lt_of_lt_of_le ha'_lt_min hmin_le_t, lt_of_le_of_lt ht_le_max hmax_lt_b'⟩
-  have ht₀_mem' : t₀ ∈ Ioo a' b' :=
-    ⟨lt_of_lt_of_le ha'_lt_min hmin_le_t₀, lt_of_le_of_lt ht₀_le_max hmax_lt_b'⟩
-  have hab_le : a' ≤ b' := le_of_lt (lt_trans ha'_lt_min (lt_of_le_of_lt hmin_le_t
-    (lt_of_lt_of_le ht_mem'.2 (le_refl _))))
-  have hIcc_sub : Icc a' b' ⊆ Ioo a b := fun s hs =>
-    ⟨lt_of_lt_of_le ha_lt_a' hs.1, lt_of_le_of_lt hs.2 hb'_lt_b⟩
-  have hbd : ∃ M : ℝ, 0 ≤ M ∧ ∀ τ ∈ Icc a' b', ‖A τ‖ ≤ M := by
-    have hcont' : ContinuousOn A (Icc a' b') := hcont.mono hIcc_sub
-    have hcont_norm : ContinuousOn (fun τ => ‖A τ‖) (Icc a' b') :=
-      continuous_norm.comp_continuousOn hcont'
-    have hcpt : IsCompact (Icc a' b') := isCompact_Icc
-    have hne : (Icc a' b').Nonempty := ⟨a', left_mem_Icc.mpr hab_le⟩
-    rcases hcpt.exists_isMaxOn hne hcont_norm with ⟨τ₁, _, hτ₁_max⟩
-    exact ⟨‖A τ₁‖, norm_nonneg _, fun τ hτ => hτ₁_max hτ⟩
-  obtain ⟨M, hM_nn, hMbd⟩ := hbd
-  let K : ℝ≥0 := ⟨M, hM_nn⟩
-  have hv_lip : ∀ τ ∈ Ioo a' b', LipschitzOnWith K (v τ) univ := by
-    intro τ hτ
-    have hlip : LipschitzWith K (A τ) :=
-      (A τ).lipschitzWith_of_opNorm_le (hMbd τ (Ioo_subset_Icc_self hτ))
-    exact (LipschitzWith.lipschitzOnWith (s := (univ : Set E)) hlip)
-  have hy₁_d : ∀ τ ∈ Ioo a' b',
-      HasDerivAt y₁ ((A τ) (y₁ τ)) τ := by
-    intro τ hτ
-    exact (h₁.2 τ (hsub hτ)).hasDerivAt (isOpen_Ioo.mem_nhds (hsub hτ))
-  have hy₂_d : ∀ τ ∈ Ioo a' b',
-      HasDerivAt y₂ ((A τ) (y₂ τ)) τ := by
-    intro τ hτ
-    exact (h₂.2 τ (hsub hτ)).hasDerivAt (isOpen_Ioo.mem_nhds (hsub hτ))
-  exact (ODE_solution_unique_of_mem_Ioo (v := v) (s := fun _ => univ) (K := K)
-    hv_lip ht₀_mem'
-    (fun τ hτ => ⟨hy₁_d τ hτ, mem_univ _⟩)
-    (fun τ hτ => ⟨hy₂_d τ hτ, mem_univ _⟩)
-    (by rw [h₁.1, h₂.1])) ht_mem'
+  exact Flow.linearODE_unique_on_Ioo (A := fun τ => fderiv ℝ (f τ) (α τ)) ht₀ hcont
+    (fun τ hτ => (h₁.2 τ hτ).hasDerivAt (isOpen_Ioo.mem_nhds hτ))
+    (fun τ hτ => (h₂.2 τ hτ).hasDerivAt (isOpen_Ioo.mem_nhds hτ))
+    (by rw [h₁.1, h₂.1])
 
 end Uniqueness
 
