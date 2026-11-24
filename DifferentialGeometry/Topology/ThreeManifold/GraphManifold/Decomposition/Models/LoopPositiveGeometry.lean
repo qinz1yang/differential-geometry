@@ -89,10 +89,6 @@ private theorem ballPositive_source : {x : EuclideanSpace ℝ (Fin 3) | ‖x‖ 
   rw [loopBallChart_source,mem_ball_zero_iff]
   exact lt_trans hx (by norm_num)
 
-theorem loopBallPositive_open : IsOpen loopBallPositive :=
-  loopBallChart.toOpenPartialHomeomorph.isOpen_image_of_subset_source
-    (isOpen_lt continuous_norm continuous_const) ballPositive_source
-
 theorem loopBallPositive_solid : loopBallPositive ⊆ solidTorusSet.{0} := by
   rintro p ⟨x,hx,rfl⟩
   let xb : ClosedCell 3 := ⟨x,hx.le⟩
@@ -164,7 +160,9 @@ theorem loopBallDefining_positive_height {z : loopCircleBase} (hp : 0 < loopBall
   have hm : loopCircleSection z ∈ loopBallPositive :=
     ⟨loopBallChart.symm (loopCircleSection z),ht.2,loopBallChart.right_inv ht.1⟩
   have hmem : loopCircleSection z ∈ interior loopBallPositive := by
-    rw [loopBallPositive_open.interior_eq]
+    rw [(show IsOpen loopBallPositive from
+    loopBallChart.toOpenPartialHomeomorph.isOpen_image_of_subset_source
+      (isOpen_lt continuous_norm continuous_const) ballPositive_source).interior_eq]
     exact hm
   have hi : loopCircleSection z ∈ interior solidTorusSet.{0} :=
     interior_mono loopBallPositive_solid hmem

@@ -52,7 +52,15 @@ theorem loopBallDefining_positive_interior {z : loopCircleBase} (hp : 0 < loopBa
     rintro p ⟨x,hx,he⟩
     exact ⟨⟨x,hx.le⟩,(loopBallChart_ball ⟨x,hx.le⟩).symm.trans he⟩
   apply interior_mono hs
-  rwa [loopBallPositive_open.interior_eq]
+  have hopen : IsOpen loopBallPositive :=
+    loopBallChart.toOpenPartialHomeomorph.isOpen_image_of_subset_source
+      (isOpen_lt continuous_norm continuous_const) (by
+        intro x hx
+        change ‖x‖ < 1 at hx
+        change x ∈ loopBallChart.source
+        rw [loopBallChart_source, mem_ball_zero_iff]
+        exact lt_trans hx (by norm_num))
+  rwa [hopen.interior_eq]
 
 theorem loopHandleBall_intersection_face {p : SphereCarrier.{0}}
     (hh : p ∈ Set.range (standardLoopBallHandleCycle.handle
