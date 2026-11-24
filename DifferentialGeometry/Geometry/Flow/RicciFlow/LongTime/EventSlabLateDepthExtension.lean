@@ -156,8 +156,9 @@ theorem exists_subseq_htraced_extendAt_late_cond
     hr₀ hw hseed hκ ρnc hradii hkappa hphi
     (hpinch_of_extendAt hend hGi hat hts hpinch Hs ts ys R hHs hts')
     hε hεX hεN hqs hwitC (Ctime := 2 * Ctime) (Cq := 2) (qcan := fun n => 2 * qcan n) hqcan2
-    (hcondC_of_global Hs ts ys R
-      (hderiv_of_extendAt hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts')) hbcadC
+    (fun φ hφ D T _K hD hT _hK _htr =>
+      hcondC_of_global (hderiv_of_extendAt hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts')
+        φ hφ D T hD hT) hbcadC
 
 private theorem scalar_eq_of_eventPrefix_P6CD (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {T : ℝ} (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)

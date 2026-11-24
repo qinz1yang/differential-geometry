@@ -287,13 +287,11 @@ theorem hgrad_of_selection_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
 
-theorem hcondC_of_global (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
-    (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) {P : ℝ → ℝ → ℕ → Prop}
+theorem hcondC_of_global {P : ℝ → ℝ → ℕ → Prop}
     (h : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop, P D T n) :
-    ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T K : ℝ, 0 < D → 0 < T → 0 ≤ K →
-      (∀ᶠ n in map φ atTop, (Hs n).isTracedRegion (ts n) (ys n) (2 * D / Real.sqrt (R n))
-        (T / R n) (K * R n)) → ∀ᶠ n in map φ atTop, P D T n :=
-  fun _ hφ D T _ hD hT _ _ => (h D T hD hT).filter_mono hφ.tendsto_atTop
+    ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T : ℝ, 0 < D → 0 < T →
+      ∀ᶠ n in map φ atTop, P D T n :=
+  fun _ hφ D T hD hT => (h D T hD hT).filter_mono hφ.tendsto_atTop
 
 section Seq
 
