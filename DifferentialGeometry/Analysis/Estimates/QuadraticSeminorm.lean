@@ -1,9 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Estimates.ProductBounds
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.NormNum
 
 @[expose] public section
 

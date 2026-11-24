@@ -1,14 +1,5 @@
 module
 
-public import Mathlib.Analysis.Calculus.ContDiff.Operations
-public import Mathlib.Analysis.Calculus.Deriv.ZPow
-public import Mathlib.Analysis.Calculus.FDeriv.CompCLM
-public import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
-public import Mathlib.Analysis.Complex.Basic
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.NormNum
-public import Lean.Elab.Tactic.Omega
-public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Analysis.Complex.NormalizedGradient
 public import DifferentialGeometry.Analysis.Complex.BranchedCoordinate
 

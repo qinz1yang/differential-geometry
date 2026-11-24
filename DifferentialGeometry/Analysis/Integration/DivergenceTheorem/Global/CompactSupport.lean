@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.MeasureTheory.Integral.Bochner.Set
-public import Mathlib.Topology.Algebra.Support
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Global.PartitionOfUnity
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Local.ChartInvariance
 public import DifferentialGeometry.Analysis.Integration.Measure.Family.Basic

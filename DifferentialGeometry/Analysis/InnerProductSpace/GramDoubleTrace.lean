@@ -3,7 +3,6 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.HilbertSchmidt
 public import Mathlib.LinearAlgebra.Basis.Basic
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 @[expose] public section

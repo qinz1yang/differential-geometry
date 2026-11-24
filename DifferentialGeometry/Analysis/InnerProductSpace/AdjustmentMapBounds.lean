@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 public import DifferentialGeometry.Analysis.Calculus.AdjustmentFactorization
 
 @[expose] public section

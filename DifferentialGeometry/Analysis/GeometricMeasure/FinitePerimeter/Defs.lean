@@ -6,8 +6,6 @@ Authors: Zhengyang Zhang
 module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation.Basic
-public import Mathlib.MeasureTheory.Integral.CompactlySupported
-public import Mathlib.Topology.Order.LiminfLimsup
 
 @[expose] public section
 

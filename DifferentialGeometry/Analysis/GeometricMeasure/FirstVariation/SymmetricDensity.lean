@@ -7,7 +7,6 @@ module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.FirstVariation.Basic
 public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Basic
-public import Mathlib.MeasureTheory.Covering.BesicovitchVectorSpace
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 
 @[expose] public section

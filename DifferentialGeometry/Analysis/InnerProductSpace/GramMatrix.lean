@@ -1,12 +1,8 @@
 module
 
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
-public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.LinearAlgebra.Matrix.PosDef
-public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
-public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import DifferentialGeometry.Analysis.InnerProductSpace.GramSchmidt
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.Density
 

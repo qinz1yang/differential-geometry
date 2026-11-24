@@ -6,10 +6,8 @@ Authors: Zhengyang Zhang
 module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.General
-public import Mathlib.Analysis.Calculus.FDeriv.Measurable
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Topology.Algebra.Support
-public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Analysis.InnerProductSpace.Trace
 
 @[expose] public section
