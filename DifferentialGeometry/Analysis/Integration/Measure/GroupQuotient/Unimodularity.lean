@@ -57,13 +57,6 @@ theorem modularCharacterFun_eq_one {F : Set G}
   apply (ENNReal.mul_left_inj hpos hvol).mp
   simpa only [ENNReal.coe_one, one_mul] using hmap
 
-theorem isMulRightInvariant_of_finite_fundamentalDomain {F : Set G}
-    (hF : IsFundamentalDomain Γ F μ) (hvol : μ F ≠ ⊤) :
-    IsMulRightInvariant μ where
-  map_mul_right_eq_self g := by
-    rw [map_right_mul_eq_modularCharacterFun_smul μ g,
-      modularCharacterFun_eq_one hF hvol g, one_smul]
-
 end Group
 
 section PO
@@ -79,8 +72,9 @@ theorem volume_isMulRightInvariant (Γ : Subgroup (PO n 1))
     change InnerRegular (Measure.haar : Measure (PO n 1))
     infer_instance
   obtain ⟨F, hF⟩ := hfd.ExistsIsFundamentalDomain
-  exact isMulRightInvariant_of_finite_fundamentalDomain hF
-    (by rwa [← hF.covolume_eq_volume volume])
+  refine ⟨fun g => ?_⟩
+  rw [map_right_mul_eq_modularCharacterFun_smul (volume : Measure (PO n 1)) g,
+    modularCharacterFun_eq_one hF (by rwa [← hF.covolume_eq_volume volume]) g, one_smul]
 
 end PO
 
