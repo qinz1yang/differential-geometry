@@ -41,7 +41,6 @@ private theorem exists_seam_strip (hf : IsCylindricalDiagram f P S)
       (∀ x ∈ P, g (x, 0) = f (x, 0)) ∧
       ∀ z ∈ P ×ˢ Icc (-1 / 4) (1 / 4),
         ∃ t ∈ Icc (0 : ℝ) 1, g z = f (z.1, t) := by
-  classical
   let L := P ×ˢ Icc (-1 / 4 : ℝ) 0
   let R := P ×ˢ Icc (0 : ℝ) (1 / 4)
   let C := P ×ˢ Icc (-1 / 4 : ℝ) (1 / 4)
