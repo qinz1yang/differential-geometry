@@ -3098,7 +3098,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientMassPair
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientScalarSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceDual
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceExpansion
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceFormula
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTensorEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
