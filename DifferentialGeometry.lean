@@ -1829,7 +1829,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGrap
 public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedNormalGraphValue
 public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphFamily
 public import DifferentialGeometry.Analysis.InnerProductSpace.BufferedSectionGraphJets
-public import DifferentialGeometry.Analysis.InnerProductSpace.CauchySchwarz
 public import DifferentialGeometry.Analysis.InnerProductSpace.Cayley
 public import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
 public import DifferentialGeometry.Analysis.InnerProductSpace.CodimOne
