@@ -106,29 +106,6 @@ variable {EQ : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ]
   {HQ : Type*} [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ}
   {Q : Type*} [TopologicalSpace Q] [ChartedSpace HQ Q]
 
-private theorem mfderivWithin_comp_curve_apply
-    {f : ℝ → P} {g : P → Q} {J : Set ℝ} {t : ℝ}
-    (hg : MDifferentiableAt IP IQ g (f t))
-    (hf : MDifferentiableWithinAt 𝓘(ℝ, ℝ) IP f J t)
-    (hgf : MDifferentiableWithinAt 𝓘(ℝ, ℝ) IQ (g ∘ f) J t)
-    (u : TangentSpace 𝓘(ℝ, ℝ) t) :
-    mfderivWithin 𝓘(ℝ, ℝ) IQ (g ∘ f) J t u =
-      mfderiv IP IQ g (f t) (mfderivWithin 𝓘(ℝ, ℝ) IP f J t u) := by
-  by_cases hJ : UniqueDiffWithinAt ℝ J t
-  · exact congrArg (fun L => L u)
-      (mfderiv_comp_mfderivWithin t hg hf hJ.uniqueMDiffWithinAt)
-  · have hn : ¬UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t :=
-      fun h => hJ h.uniqueDiffWithinAt
-    have hf0 : mfderivWithin 𝓘(ℝ, ℝ) IP f J t = 0 :=
-      hf.mfderivWithin.trans
-        (fderivWithin_zero_of_not_uniqueDiffWithinAt
-          (f := writtenInExtChartAt 𝓘(ℝ, ℝ) IP t f) hn)
-    have hgf0 : mfderivWithin 𝓘(ℝ, ℝ) IQ (g ∘ f) J t = 0 :=
-      hgf.mfderivWithin.trans
-        (fderivWithin_zero_of_not_uniqueDiffWithinAt
-          (f := writtenInExtChartAt 𝓘(ℝ, ℝ) IQ t (g ∘ f)) hn)
-    simp only [hf0, hgf0, zero_apply, ContinuousLinearMap.map_zero]
-
 theorem coframeConnectionForm_comp_apply (cov : CovariantDerivative I F V)
     {b : P → M} (q : ∀ z, V (b z) ≃ₗᵢ[ℝ] F) {f : Q → P} {x : Q}
     (hq : ∀ w : F, ContMDiffAt IP (I.prod 𝓘(ℝ, F)) 1
@@ -141,45 +118,6 @@ theorem coframeConnectionForm_comp_apply (cov : CovariantDerivative I F V)
   congr 3
   exact congrArg (fun L => L U) (mfderiv_comp x
     ((hq w).mdifferentiableAt (by simp)) (hf.mdifferentiableAt (by simp)))
-
-omit [ContMDiffVectorBundle 1 F V I] in
-private theorem mdifferentiableAt_inverse_coframe_apply
-    (q : ∀ y, V y ≃ₗᵢ[ℝ] F) {x : M}
-    (e : Trivialization F (π F V)) [MemTrivializationAtlas e]
-    (he : x ∈ e.baseSet)
-    (hA : ContMDiffAt I 𝓘(ℝ, F →L[ℝ] F) 1
-      (fun y => (e.continuousLinearMapAt ℝ y).comp
-        (q y).symm.toContinuousLinearEquiv.toContinuousLinearMap) x)
-    {Z : ∀ y, V y}
-    (hz : MDifferentiableAt I 𝓘(ℝ, F)
-      (fun y => e.continuousLinearMapAt ℝ y (Z y)) x) :
-    MDifferentiableAt I 𝓘(ℝ, F) (fun y => q y (Z y)) x := by
-  let A : M → F →L[ℝ] F := fun y =>
-    (e.continuousLinearMapAt ℝ y).comp (q y).symm.toContinuousLinearEquiv.toContinuousLinearMap
-  have hA : ContMDiffAt I 𝓘(ℝ, F →L[ℝ] F) 1 A x := hA
-  have hinv : (A x).IsInvertible := by
-    refine ⟨(q x).symm.toContinuousLinearEquiv.trans (e.continuousLinearEquivAt ℝ x he), ?_⟩
-    apply ContinuousLinearMap.ext
-    intro w
-    change e.continuousLinearEquivAt ℝ x he ((q x).symm w) =
-      e.continuousLinearMapAt ℝ x ((q x).symm w)
-    rw [e.coe_continuousLinearEquivAt_eq]
-  have hAi := hinv.contDiffAt_map_inverse.comp_contMDiffAt hA
-  have hh := (hAi.mdifferentiableAt (by simp)).clm_apply hz
-  apply hh.congr_of_eventuallyEq
-  filter_upwards [e.open_baseSet.mem_nhds he] with y hy
-  have hAe : A y = ((q y).symm.toContinuousLinearEquiv.trans
-      (e.continuousLinearEquivAt ℝ y hy)).toContinuousLinearMap := by
-    apply ContinuousLinearMap.ext
-    intro w
-    change e.continuousLinearMapAt ℝ y ((q y).symm w) =
-      e.continuousLinearEquivAt ℝ y hy ((q y).symm w)
-    rw [e.coe_continuousLinearEquivAt_eq]
-  dsimp only [Function.comp_def]
-  rw [hAe, ContinuousLinearMap.inverse_equiv]
-  change q y (Z y) = q y ((e.continuousLinearEquivAt ℝ y hy).symm
-    (e.continuousLinearMapAt ℝ y (Z y)))
-  rw [e.symm_continuousLinearEquivAt_eq, e.symmL_continuousLinearMapAt hy]
 
 theorem coframe_covariantDerivative
     (cov : CovariantDerivative I F V)
@@ -202,8 +140,30 @@ theorem coframe_covariantDerivative
     apply ((e.mdifferentiableAt_section_iff I Z he).mp hZ).congr_of_eventuallyEq
     filter_upwards [e.open_baseSet.mem_nhds he] with y hy
     exact e.continuousLinearMapAt_apply_of_mem ℝ hy (Z y)
-  have hqZ : MDifferentiableAt I 𝓘(ℝ, F) (fun y => q y (Z y)) x :=
-    mdifferentiableAt_inverse_coframe_apply q e he hA hz
+  have hqZ : MDifferentiableAt I 𝓘(ℝ, F) (fun y => q y (Z y)) x := by
+    have hinv : (A x).IsInvertible := by
+      refine ⟨(q x).symm.toContinuousLinearEquiv.trans (e.continuousLinearEquivAt ℝ x he), ?_⟩
+      apply ContinuousLinearMap.ext
+      intro w
+      change e.continuousLinearEquivAt ℝ x he ((q x).symm w) =
+        e.continuousLinearMapAt ℝ x ((q x).symm w)
+      rw [e.coe_continuousLinearEquivAt_eq]
+    have hAi := hinv.contDiffAt_map_inverse.comp_contMDiffAt hA
+    have hh := (hAi.mdifferentiableAt (by simp)).clm_apply hz
+    apply hh.congr_of_eventuallyEq
+    filter_upwards [e.open_baseSet.mem_nhds he] with y hy
+    have hAe : A y = ((q y).symm.toContinuousLinearEquiv.trans
+        (e.continuousLinearEquivAt ℝ y hy)).toContinuousLinearMap := by
+      apply ContinuousLinearMap.ext
+      intro w
+      change e.continuousLinearMapAt ℝ y ((q y).symm w) =
+        e.continuousLinearEquivAt ℝ y hy ((q y).symm w)
+      rw [e.coe_continuousLinearEquivAt_eq]
+    dsimp only [Function.comp_def]
+    rw [hAe, ContinuousLinearMap.inverse_equiv]
+    change q y (Z y) = q y ((e.continuousLinearEquivAt ℝ y hy).symm
+      (e.continuousLinearMapAt ℝ y (Z y)))
+    rw [e.symm_continuousLinearEquivAt_eq, e.symmL_continuousLinearMapAt hy]
   have hA := hA.mdifferentiableAt (by simp)
   have hd := congrArg (fun L => L X) (hA.mvfderiv_clm_apply hqZ)
   have hwder := congrArg (fun L => L X)
@@ -603,11 +563,31 @@ theorem orthonormalFrameConnectionForm_curveWithin_apply (cov : CovariantDerivat
     (F := F) V I n hn hq).mdifferentiableWithinAt (by simp)
   have hc := ((contMDiff_orthonormalFrame_column (I := I) (n := n) w (Q t)).of_le hn).mdifferentiableAt
     (by simp)
-  have hd := mfderivWithin_comp_curve_apply
-    (IP := I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F)))
-    (IQ := I.prod 𝓘(ℝ, F)) (f := Q) (g := C)
-    hc hQ ((hq w).mdifferentiableWithinAt (by simp))
-    ((NormedSpace.fromTangentSpace t).symm 1)
+  have hd : mfderivWithin 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F)) (C ∘ Q) J t
+      ((NormedSpace.fromTangentSpace t).symm 1) =
+      mfderiv (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F)))
+        (I.prod 𝓘(ℝ, F)) C (Q t)
+        (mfderivWithin 𝓘(ℝ, ℝ)
+          (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F))) Q J t
+          ((NormedSpace.fromTangentSpace t).symm 1)) := by
+    let u : TangentSpace 𝓘(ℝ, ℝ) t := (NormedSpace.fromTangentSpace t).symm 1
+    by_cases hJ : UniqueDiffWithinAt ℝ J t
+    · exact congrArg (fun L => L u)
+        (mfderiv_comp_mfderivWithin t hc hQ hJ.uniqueMDiffWithinAt)
+    · have hn : ¬UniqueMDiffWithinAt 𝓘(ℝ, ℝ) J t :=
+        fun h => hJ h.uniqueDiffWithinAt
+      have hf0 : mfderivWithin 𝓘(ℝ, ℝ)
+          (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F))) Q J t = 0 :=
+        hQ.mfderivWithin.trans
+          (fderivWithin_zero_of_not_uniqueDiffWithinAt
+            (f := writtenInExtChartAt 𝓘(ℝ, ℝ)
+              (I.prod 𝓘(ℝ, skewAdjoint.submodule ℝ (F →L[ℝ] F))) t Q) hn)
+      have hgf0 : mfderivWithin 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F)) (C ∘ Q) J t = 0 :=
+        ((hq w).mdifferentiableWithinAt (by simp)).mfderivWithin.trans
+          (fderivWithin_zero_of_not_uniqueDiffWithinAt
+            (f := writtenInExtChartAt 𝓘(ℝ, ℝ)
+              (I.prod 𝓘(ℝ, F)) t (C ∘ Q)) hn)
+      simp only [hf0, hgf0, zero_apply, ContinuousLinearMap.map_zero]
   change mfderivWithin 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, F))
     (fun s => (⟨γ s, (q s).symm w⟩ : TotalSpace F V)) J t
     ((NormedSpace.fromTangentSpace t).symm 1) = _ at hd
