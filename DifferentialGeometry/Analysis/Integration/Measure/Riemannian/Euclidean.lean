@@ -122,15 +122,6 @@ theorem chartLocalMeasure_euclideanMetric (x₀ : E) :
   rw [hdens, modelHaar]
   exact addHaar_withDensity_sqrt_det_gramMatrix_eq_volume (chartModelBasis E)
 
-end EuclideanVolume
-
-section ModelSpaceVolume
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-
-local instance Euclidean.instMeasurableSpace_differentialGeometry_2 : MeasurableSpace E := borel E
-local instance instBorelSpaceEuclidean2 : BorelSpace E := ⟨rfl⟩
-
 theorem riemannianVolumeMeasure_euclideanMetric
     [T2Space E] [SigmaCompactSpace E] :
     riemannianVolumeMeasure (I := 𝓘(ℝ, E)) (M := E) (euclideanMetric (E := E)) =
@@ -168,7 +159,7 @@ theorem riemannianVolumeMeasure_euclideanMetric
     exact tsum_ofReal_pou_eq_one (I := 𝓘(ℝ, E)) ρ x
   rw [hsum, withDensity_one]
 
-end ModelSpaceVolume
+end EuclideanVolume
 
 end Measure
 end Integral
