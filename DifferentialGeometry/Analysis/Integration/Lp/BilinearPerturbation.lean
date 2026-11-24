@@ -115,13 +115,6 @@ private theorem nirenberg_lower_order_flux_le_of_bounds
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-private theorem memLp_flux_factor
-    {a b e p z : α → ℝ}
-    (ha : MemLp a ∞ μ) (hb : MemLp b ∞ μ) (he : MemLp e ∞ μ)
-    (hp : MemLp p 2 μ) (hz : MemLp z 2 μ) :
-    MemLp (fun x => a x * p x + b x * e x * z x) 2 μ :=
-  (ha.fun_mul (r := 2) hp).add ((hb.fun_mul (r := ∞) he).fun_mul (r := 2) hz)
-
 theorem abs_integral_bilinear_perturbation_le
     {a b e t p q z w : α → ℝ} {L ε : ℝ}
     (ha : AEStronglyMeasurable a μ) (hb : AEStronglyMeasurable b μ)
@@ -139,7 +132,7 @@ theorem abs_integral_bilinear_perturbation_le
   have hbLp : MemLp b ∞ μ := memLp_top_of_bound hb L (by simpa only [Real.norm_eq_abs] using hbL)
   have heLp : MemLp e ∞ μ := memLp_top_of_bound he 1 (by simpa only [Real.norm_eq_abs] using heL)
   have htLp : MemLp t ∞ μ := memLp_top_of_bound ht L (by simpa only [Real.norm_eq_abs] using htL)
-  have hf1 := memLp_flux_factor haLp hbLp heLp hp hz
+  have hf1 := (haLp.fun_mul (r := 2) hp).add ((hbLp.fun_mul (r := ∞) heLp).fun_mul (r := 2) hz)
   have hf2 : MemLp (fun x => q x + 2 * t x * w x) 2 μ :=
     hq.add ((htLp.const_mul 2).fun_mul hw)
   have hflux : Integrable
@@ -183,7 +176,7 @@ theorem abs_integral_lower_order_bilinear_perturbation_le
   have haLp : MemLp a ∞ μ := memLp_top_of_bound ha L (by simpa only [Real.norm_eq_abs] using haL)
   have hbLp : MemLp b ∞ μ := memLp_top_of_bound hb L (by simpa only [Real.norm_eq_abs] using hbL)
   have heLp : MemLp e ∞ μ := memLp_top_of_bound he 1 (by simpa only [Real.norm_eq_abs] using heL)
-  have hf1 := memLp_flux_factor haLp hbLp heLp hp hz
+  have hf1 := (haLp.fun_mul (r := 2) hp).add ((hbLp.fun_mul (r := ∞) heLp).fun_mul (r := 2) hz)
   have hflux := hf1.integrable_mul (heLp.fun_mul (r := 2) hw)
   refine abs_integral_le_integral_abs.trans ?_
   calc
