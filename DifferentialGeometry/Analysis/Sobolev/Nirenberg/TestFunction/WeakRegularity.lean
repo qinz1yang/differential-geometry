@@ -18,16 +18,6 @@ variable {d : ℕ} [NeZero d]
 local notation "EuclN" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-private lemma locallyIntegrable_continuous_mul
-    {η f : EuclN → ℝ} (hη : Continuous η)
-    (hf_localInt : LocallyIntegrable f (volume : Measure EuclN)) :
-    LocallyIntegrable (fun x => η x * f x) (volume : Measure EuclN) := by
-  rw [← locallyIntegrableOn_univ] at hf_localInt ⊢
-  have hcl : IsLocallyClosed (Set.univ : Set EuclN) :=
-    isClosed_univ.isLocallyClosed
-  exact LocallyIntegrableOn.continuousOn_mul hf_localInt hη.continuousOn hcl
-
-omit [NeZero d] in
 private lemma locallyIntegrable_of_restrict_univ
     {f : EuclN → ℝ}
     (hf : LocallyIntegrable f ((volume : Measure EuclN).restrict Set.univ)) :
@@ -77,19 +67,19 @@ theorem hasWeakPartialDeriv_nirenbergTestFunction
     locallyIntegrable_diffQuot (d := d) k h hg_j_localInt'
   have h_F_localInt : LocallyIntegrable
       (fun y => (η y)^2 * diffQuot k h u y) (volume : Measure EuclN) :=
-    locallyIntegrable_continuous_mul (d := d) hη_sq_cont h_dq_u_localInt
+    MeasureTheory.locallyIntegrableOn_univ.1 (MeasureTheory.LocallyIntegrableOn.continuousOn_mul (MeasureTheory.locallyIntegrableOn_univ.mpr h_dq_u_localInt) hη_sq_cont.continuousOn isClosed_univ.isLocallyClosed)
   have h_F_localInt_restrict : LocallyIntegrable
       (fun y => (η y)^2 * diffQuot k h u y)
       ((volume : Measure EuclN).restrict Set.univ) :=
     locallyIntegrable_to_restrict_univ (d := d) h_F_localInt
   have h_term1_localInt : LocallyIntegrable
       (fun y => (η y)^2 * diffQuot k h g_j y) (volume : Measure EuclN) :=
-    locallyIntegrable_continuous_mul (d := d) hη_sq_cont h_dq_g_localInt
+    MeasureTheory.locallyIntegrableOn_univ.1 (MeasureTheory.LocallyIntegrableOn.continuousOn_mul (MeasureTheory.locallyIntegrableOn_univ.mpr h_dq_g_localInt) hη_sq_cont.continuousOn isClosed_univ.isLocallyClosed)
   have h_term2_localInt : LocallyIntegrable
       (fun y => 2 * η y * (fderiv ℝ η y) (EuclideanSpace.single j 1) *
           diffQuot k h u y)
       (volume : Measure EuclN) :=
-    locallyIntegrable_continuous_mul (d := d) h_2η_partial_cont h_dq_u_localInt
+    MeasureTheory.locallyIntegrableOn_univ.1 (MeasureTheory.LocallyIntegrableOn.continuousOn_mul (MeasureTheory.locallyIntegrableOn_univ.mpr h_dq_u_localInt) h_2η_partial_cont.continuousOn isClosed_univ.isLocallyClosed)
   have h_partial_localInt : LocallyIntegrable
       (fun y => (η y)^2 * diffQuot k h g_j y +
         2 * η y * (fderiv ℝ η y) (EuclideanSpace.single j 1) *
