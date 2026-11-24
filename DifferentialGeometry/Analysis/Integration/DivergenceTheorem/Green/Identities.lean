@@ -28,12 +28,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-theorem contMDiff_exp_neg {f : M → ℝ}
-    (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) :
-    ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x => Real.exp (-f x)) := by
-  simpa only [Function.comp_def] using Real.contDiff_exp.contMDiff.comp hf.neg
-
 theorem green_first_integral_inner_grad_eq_neg_integral_smul_laplacian
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
@@ -201,12 +195,12 @@ theorem expNegWeightedGreen
       ∫ x, q x *
         ΔG (I := I) g
           ⟨fun x : M => Real.exp (-(f x)),
-            contMDiff_exp_neg hf⟩ x
+            Real.contDiff_exp.contMDiff.comp hf.neg⟩ x
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
   let expNeg : M → ℝ := fun x => Real.exp (-(f x))
   have hexp : ContMDiff I 𝓘(ℝ, ℝ) ∞ expNeg := by
-    exact contMDiff_exp_neg hf
+    exact Real.contDiff_exp.contMDiff.comp hf.neg
   have hgreen := green_second_integral_smul_laplacian_sub_eq_zero
     (I := I) g (f := expNeg) (h := q) hexp hq
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
@@ -248,7 +242,7 @@ theorem expNegLap
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (x : M) :
     ΔG (I := I) g
         ⟨fun x : M => Real.exp (-(f x)),
-          contMDiff_exp_neg hf⟩ x =
+          Real.contDiff_exp.contMDiff.comp hf.neg⟩ x =
       Real.exp (-(f x)) *
         (-ΔG (I := I) g ⟨_, hf⟩ x +
           g.inner x ((gradG (I := I) g ⟨_, hf⟩ :
@@ -259,7 +253,7 @@ theorem expNegLap
   let expNeg : M → ℝ := fun y => Real.exp (-(f y))
   let phi : M → ℝ := fun y => -expNeg y
   have hexp : ContMDiff I 𝓘(ℝ, ℝ) ∞ expNeg := by
-    exact contMDiff_exp_neg hf
+    exact Real.contDiff_exp.contMDiff.comp hf.neg
   have hphi : ContMDiff I 𝓘(ℝ, ℝ) ∞ phi := by
     simpa [phi] using hexp.neg
   let expNegMap : C^∞⟮I, M; ℝ⟯ := ⟨expNeg, hexp⟩
@@ -344,7 +338,7 @@ theorem expNegGreen
   change q x *
       ΔG (I := I) g
         ⟨fun x : M => Real.exp (-(f x)),
-          contMDiff_exp_neg hf⟩ x =
+          Real.contDiff_exp.contMDiff.comp hf.neg⟩ x =
     q x *
       (Real.exp (-(f x)) *
         (-ΔG (I := I) g ⟨_, hf⟩ x +
@@ -373,7 +367,8 @@ theorem expNegLap_eq_gradSq
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
       ((gradG (I := I) g ⟨f, hf⟩ :
         Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
-  have hexp : ContMDiff I 𝓘(ℝ, ℝ) ∞ expNeg := contMDiff_exp_neg hf
+  have hexp : ContMDiff I 𝓘(ℝ, ℝ) ∞ expNeg := by
+    simpa only [Function.comp_def] using Real.contDiff_exp.contMDiff.comp hf.neg
   have hfin : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := I) (M := M) g
   have hzero : ∫ x, ΔG (I := I) g ⟨expNeg, hexp⟩ x
