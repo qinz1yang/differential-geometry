@@ -91,23 +91,6 @@ private theorem component_eLpNorm_six
     _ = ENNReal.ofReal (Cs * Cw) * (‖S‖₊ : ℝ≥0∞) := by
       rw [ENNReal.ofReal_mul hCs, mul_assoc]
 
-private theorem sqrt_sum_sq_le_sum_abs {ι : Type*}
-    (K : Finset ι) (f : ι → ℝ) :
-    Real.sqrt (∑ i ∈ K, (f i) ^ 2) ≤ ∑ i ∈ K, |f i| := by
-  classical
-  have hsquares : ∑ i ∈ K, (f i) ^ 2 = ∑ i ∈ K, |f i| ^ 2 := by
-    refine Finset.sum_congr rfl (fun i _ => ?_)
-    exact (sq_abs (f i)).symm
-  rw [hsquares]
-  have hsum_nn : 0 ≤ ∑ i ∈ K, |f i| :=
-    Finset.sum_nonneg (fun i _ => abs_nonneg (f i))
-  calc
-    Real.sqrt (∑ i ∈ K, |f i| ^ 2)
-        ≤ Real.sqrt ((∑ i ∈ K, |f i|) ^ 2) :=
-      Real.sqrt_le_sqrt
-        (Finset.sum_sq_le_sq_sum_of_nonneg
-          (fun i _ => abs_nonneg (f i)))
-    _ = ∑ i ∈ K, |f i| := Real.sqrt_sq hsum_nn
 
 theorem h1_lp6_fiber_rs
     (hDim : Module.finrank ℝ E = 3)
@@ -153,6 +136,21 @@ theorem h1_lp6_fiber_rs
         (I := I) (M := M) g r s x (S.toCcTensor.toSection x),
         ← SmoothCcTensor.toFun_apply (I := I) (M := M) S.toCcTensor x]
       exact hrec S.toCcTensor x
+    have hsqrt :
+        Real.sqrt (∑ q ∈ K, (comp q x) ^ 2) ≤ ∑ q ∈ K, |comp q x| := by
+      have hsquares : ∑ i ∈ K, (comp i x) ^ 2 = ∑ i ∈ K, |comp i x| ^ 2 := by
+        refine Finset.sum_congr rfl (fun i _ => ?_)
+        exact (sq_abs (comp i x)).symm
+      rw [hsquares]
+      have hsum_nn : 0 ≤ ∑ i ∈ K, |comp i x| :=
+        Finset.sum_nonneg (fun i _ => abs_nonneg (comp i x))
+      calc
+        Real.sqrt (∑ i ∈ K, |comp i x| ^ 2)
+            ≤ Real.sqrt ((∑ i ∈ K, |comp i x|) ^ 2) :=
+          Real.sqrt_le_sqrt
+            (Finset.sum_sq_le_sq_sum_of_nonneg
+              (fun i _ => abs_nonneg (comp i x)))
+        _ = ∑ i ∈ K, |comp i x| := Real.sqrt_sq hsum_nn
     calc
       fiber x ≤ Real.sqrt (Cr * ∑ q ∈ K, (comp q x) ^ 2) :=
         Real.sqrt_le_sqrt hsquare
@@ -160,7 +158,7 @@ theorem h1_lp6_fiber_rs
         Real.sqrt_mul hCr _
       _ ≤ Real.sqrt Cr * ∑ q ∈ K, |comp q x| :=
         mul_le_mul_of_nonneg_left
-          (sqrt_sum_sq_le_sum_abs K (fun q => comp q x)) (Real.sqrt_nonneg _)
+          hsqrt (Real.sqrt_nonneg _)
   have hfiber_meas : AEStronglyMeasurable fiber μ := by
     have hinner := SmoothCcTensor.continuous_inner_self
       (I := I) (M := M) S.toCcTensor
