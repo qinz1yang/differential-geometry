@@ -3330,7 +3330,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Ke
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Mass
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Near
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Piece
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Scale
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Series
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Shell
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Late.Summation
