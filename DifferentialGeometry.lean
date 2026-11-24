@@ -5752,8 +5752,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.FacePartitio
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.FibreHomeomorph
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.InteriorLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimCorner
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimLocalModel
-public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.SlimSide
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.StageGeometryCorners
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModel
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCircle.VerticalLocalModelReduction
