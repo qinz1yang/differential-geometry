@@ -241,31 +241,7 @@ universe u
 
 def T2Interval.interiorGeometryOfFold {W : CompactCarrier.{u}} (B : T2Interval W) :
     B.presentation.cutCarrier.InteriorGeometry
-      (B.presentation.components.piece (B.piece none)) := by
-  letI := DifferentialGeometry.Manifold.interiorChartedSpace
-    B.presentation.cutCarrier.model ∞
-    (M := B.presentation.cutCarrier.pieceInterior
-      (B.presentation.components.piece (B.piece none)))
-  letI := DifferentialGeometry.Manifold.interiorIsManifold
-    B.presentation.cutCarrier.model ∞
-    (M := B.presentation.cutCarrier.pieceInterior
-      (B.presentation.components.piece (B.piece none)))
-  let Φ := (DifferentialGeometry.Manifold.interiorAtlasDiffeomorph
-    B.presentation.cutCarrier.model ∞).symm.trans B.interiorDiffeo
-  have hcompat : metricFiberCompatible torusTimesLineGeometry.metric Φ.symm
-      Φ.symm.isLocalDiffeomorph := by
-    intro x y hxy
-    have heq := Φ.symm.injective hxy
-    subst y
-    rfl
-  have hcomplete : RiemannianMetricComplete
-      (foldMetric torusTimesLineGeometry.metric Φ.symm Φ.symm.isLocalDiffeomorph
-        Φ.symm.surjective hcompat) := by
-    rw [foldMetric_eq_pullback]
-    exact DifferentialGeometry.Geometry.Metric.riemannianMetricComplete_pullbackMetricCross
-      torusTimesLineGeometry.complete Φ
-  exact GeometricStructure.ofFold torusTimesLineGeometry.metric torusTimesLineGeometry.atlas
-    (by decide) Φ.symm Φ.symm.isLocalDiffeomorph Φ.symm.surjective hcompat hcomplete
+      (B.presentation.components.piece (B.piece none)) := B.interiorGeometry
 
 theorem T2Interval.interiorGeometryOfFold_model {W : CompactCarrier.{u}} (B : T2Interval W) :
     letI := DifferentialGeometry.Manifold.interiorChartedSpace
