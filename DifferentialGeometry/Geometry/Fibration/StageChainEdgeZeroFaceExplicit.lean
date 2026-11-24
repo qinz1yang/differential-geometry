@@ -11,7 +11,7 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
 
 namespace DifferentialGeometry.Geometry.Collapse
