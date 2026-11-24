@@ -64,11 +64,6 @@ theorem contDiffOn_quadraticLevelVectorField (c : ℝ) :
   exact (((contDiffAt_const.mul (contDiffAt_fst.sub contDiffAt_const)).inv
     (mul_ne_zero (by norm_num) (sub_ne_zero.mpr hp))).smul contDiffAt_snd).contDiffWithinAt
 
-theorem continuous_quadraticLevelScaling (a c : ℝ) :
-    Continuous (fun p : ℝ × E => quadraticLevelScaling a c p.2 p.1) :=
-  (Real.continuous_sqrt.comp ((continuous_fst.sub continuous_const).div_const _)).smul
-    continuous_snd
-
 theorem contDiffOn_quadraticLevelScaling (a c : ℝ) :
     ContDiffOn ℝ ∞ (fun p : ℝ × E => quadraticLevelScaling a c p.2 p.1)
       {p | 0 < (p.1 - c) / (a - c)} := by
