@@ -38,9 +38,6 @@ theorem hasDerivAt_handleStep {c d : ℝ} (hcd : c < d) (t : ℝ) :
   intro x y hxy
   exact Real.smoothTransition.monotone (div_le_div_of_nonneg_right (by linarith) (by linarith))
 
-theorem handleStep_pos {c d t : ℝ} (hcd : c < d) (ht : c < t) : 0 < handleStep c d t :=
-  Real.smoothTransition.pos_of_pos (div_pos (by linarith) (by linarith))
-
 theorem lt_of_handleStep_pos {c d t : ℝ} (hcd : c < d) (h : 0 < handleStep c d t) : c < t := by
   by_contra hct
   rw [handleStep_of_le hcd (not_lt.mp hct)] at h
@@ -213,10 +210,11 @@ theorem exists_handleHeight {a : ℝ} (ha : 0 < a) (ha' : a < 1 / 2) {T₀ T₁ 
       by_contra hneg
       have hta : t ≤ a := by
         by_contra hta
-        have := handleStep_pos haa' (not_le.mp hta)
-        change 0 < β₁ t at this
-        rw [h] at this
-        exact lt_irrefl 0 this
+        have hpos : 0 < handleStep a a' t :=
+          Real.smoothTransition.pos_of_pos (div_pos (by linarith) (by linarith))
+        change 0 < β₁ t at hpos
+        rw [h] at hpos
+        exact lt_irrefl 0 hpos
       exact hneg (hderO t ⟨ht.1, by linarith⟩).1
     have hsplit : (-b1') * T₀ t + (1 - β₁ t) * deriv T₀ t +
         (b1' * M t + β₁ t * ((-b2') * L t + (1 - β₂ t) * ((u₁ - u₀) / (1 - 2 * a)) +
