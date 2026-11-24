@@ -40,7 +40,6 @@ theorem IsPLCellOn.exists_planar_chart_boundary_complement
           (χ '' (Function.invFunOn u P '' D i)) ∧
         χ '' (Function.invFunOn u P '' J i) =
           frontier (χ '' (Function.invFunOn u P '' D i)) := by
-  classical
   obtain ⟨P, r, u, hr, hu, hSdef, hBdef⟩ := hS
   have hP : IsPLBall 3 P := ⟨r, hr⟩
   have hB : B = u '' frontier P := by
