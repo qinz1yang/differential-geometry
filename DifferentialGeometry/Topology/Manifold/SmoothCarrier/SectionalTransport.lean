@@ -381,14 +381,6 @@ theorem SmoothCarrier.coefficientSectional_chart_eq
     ← symm_toBase_eq_of_chart_eq (hchart j) x] at key
   exact key
 
-private theorem linearIndependent_pair_of_injective {E : Type*} [NormedAddCommGroup E]
-    [NormedSpace ℝ E] {f : E →L[ℝ] E} (hf : Function.Injective f) {v u : E}
-    (hvu : LinearIndependent ℝ ![v, u]) : LinearIndependent ℝ ![f v, f u] := by
-  refine LinearIndependent.pair_iff.mpr fun s t hst => LinearIndependent.pair_iff.mp hvu s t ?_
-  apply hf
-  rw [map_add, map_smul, map_smul, map_zero]
-  exact hst
-
 private theorem span_pair_map_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (f : E →L[ℝ] E) {v u v' u' : E}
     (h : Submodule.span ℝ ({v', u'} : Set E) = Submodule.span ℝ ({v, u} : Set E)) :
@@ -637,8 +629,14 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
     G'.pos x a ha
   have hpos := bilin_gram_pos_of_linearIndependent (E := E) (B := G'.inner x)
     (fun a c => G'.symm x a c) hGco hvu
-  refine ⟨linearIndependent_pair_of_injective (E := E)
-      (f := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x) hlinvx.injective hvu,
+  refine ⟨(by
+      let f : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.toBase A) x
+      have hf : Function.Injective f := hlinvx.injective
+      refine LinearIndependent.pair_iff.mpr fun s t hst =>
+        LinearIndependent.pair_iff.mp hvu s t ?_
+      apply hf
+      rw [map_add, map_smul, map_smul, map_zero]
+      exact hst),
     hpos, ?_, ?_, hB7 j x hx v u, fun d hxd => ?_, fun v' u' hspan => ?_⟩
   · rw [← hG' x v v, ← hG' x u u, ← hG' x v u]
     exact hpos
@@ -660,8 +658,14 @@ theorem SmoothCarrier.coefficientSectional_transport_of_witnesses
       (Filter.eventually_of_mem ((ψ j).open_source.mem_nhds hy)
         (coefficientPullback_symm (hbsymm j) hmaps))
       (isCoercive_coefficientPullback (hbco j) hmaps hinvκ _ hy)
-      (linearIndependent_pair_of_injective (E := E)
-        (f := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x) hθli.injective hvu')
+      (by
+        let f : E →L[ℝ] E := mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x
+        have hf : Function.Injective f := hθli.injective
+        refine LinearIndependent.pair_iff.mpr fun s t hst =>
+          LinearIndependent.pair_iff.mp hvu' s t ?_
+        apply hf
+        rw [map_add, map_smul, map_smul, map_zero]
+        exact hst)
       (span_pair_map_eq (E := E) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (SmoothCarrier.chart A j) x) hspan)
     exact ⟨hvu', hcar, (hB7 j x hx v' u').symm.trans (hcar.trans (hB7 j x hx v u))⟩
 
