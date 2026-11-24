@@ -29,7 +29,6 @@ theorem IsPLHomeomorphOn.exists_disk_boundary_collar
       A ∈ 𝓝ˢ[D] (r '' stdSimplexBoundary 2) ∧
       MapsTo ρ ((r '' stdSimplexBoundary 2) ×ˢ Ico (0 : ℝ) 1)
         (D \ (r '' stdSimplexBoundary 2)) := by
-  classical
   let _ : DecidableEq (Fin 3 → ℝ) := Classical.decEq _
   let Δ : Set (Fin 3 → ℝ) := Convexity.StdSimplex.coordinateSet ℝ (Fin 3)
   let C : Set (Fin 3 → ℝ) := stdSimplexBoundary 2
