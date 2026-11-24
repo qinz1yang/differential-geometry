@@ -128,8 +128,6 @@ theorem moebiusHalf_moebiusHalf (v : AddCircle (1 : ℝ)) : moebiusHalf (moebius
   rw [show s + 1 / 2 + 1 / 2 = s + ((1 : ℤ) : ℝ) by push_cast; ring]
   exact h
 
-theorem continuous_moebiusHalf : Continuous moebiusHalf := continuous_id.add continuous_const
-
 theorem moebiusTube_equiv (v : AddCircle (1 : ℝ)) (t : ℝ) :
     moebiusTube (moebiusHalf v, -t) = moebiusTube (v, t) := by
   obtain ⟨s, rfl⟩ := QuotientAddGroup.mk_surjective v
@@ -380,7 +378,7 @@ theorem moebius_one_sided_data (n : ℕ) (ε : ℝ) :
       IsLocalDiffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) n moebiusDouble ∧ Surjective moebiusDouble ∧
       ∀ v w, moebiusDouble v = moebiusDouble w ↔ w = v ∨ w = moebiusHalf v :=
   ⟨fun x => isLocalDiffeomorphAt_of_le_top (isLocalDiffeomorph_moebiusTube x) n,
-    continuous_moebiusHalf, moebiusHalf_moebiusHalf, moebiusTube_equiv,
+    (continuous_id.add continuous_const), moebiusHalf_moebiusHalf, moebiusTube_equiv,
     fun _ _ _ _ h => moebiusTube_inj h,
     fun x => isLocalDiffeomorphAt_of_le_top (isLocalDiffeomorph_moebiusDouble x) n,
     surjective_moebiusDouble, fun _ _ => moebiusDouble_eq_iff⟩
