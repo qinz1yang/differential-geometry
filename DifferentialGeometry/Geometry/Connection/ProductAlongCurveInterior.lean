@@ -20,26 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
     {K : Type*} [TopologicalSpace K] {I' : ModelWithCorners ℝ F K}
     {N : Type*} [TopologicalSpace N] [ChartedSpace K N] [IsManifold I' ∞ N]
 
-omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in
-private theorem mdifferentiableAt_tangentBundle_prod {γ : ℝ → M} {γ' : ℝ → N}
-    {Z : ∀ t, TangentSpace I (γ t)} {Z' : ∀ t, TangentSpace I' (γ' t)} {x : ℝ}
-    (hZ : MDifferentiableAt 𝓘(ℝ, ℝ) I.tangent
-      (fun u => (⟨γ u, Z u⟩ : TangentBundle I M)) x)
-    (hZ' : MDifferentiableAt 𝓘(ℝ, ℝ) I'.tangent
-      (fun u => (⟨γ' u, Z' u⟩ : TangentBundle I' N)) x) :
-    MDifferentiableAt 𝓘(ℝ, ℝ) (I.prod I').tangent
-      (fun u => (⟨(γ u, γ' u), (Z u, Z' u)⟩ : TangentBundle (I.prod I') (M × N))) x := by
-  have hpair : MDifferentiableAt 𝓘(ℝ, ℝ) (I.tangent.prod I'.tangent)
-      (fun u => ((⟨γ u, Z u⟩ : TangentBundle I M),
-        (⟨γ' u, Z' u⟩ : TangentBundle I' N))) x := hZ.prodMk hZ'
-  have hsm : ∀ y : TangentBundle I M × TangentBundle I' N,
-      MDifferentiableAt (I.tangent.prod I'.tangent) (I.prod I').tangent
-        ⇑(equivTangentBundleProd I M I' N).symm y := fun y =>
-    (contMDiff_equivTangentBundleProd_symm (I := I) (I' := I') (M := M) (M' := N)
-      (n := ∞)).mdifferentiable (by simp) y
-  exact (MDifferentiableAt.comp x (hsm _) hpair).congr_of_eventuallyEq
-    (Filter.Eventually.of_forall fun u => rfl)
-
 theorem covDerivAlong_prod_of_isInteriorPoint [T2Space M] [T2Space N]
     (g : SmoothRiemannianMetric I M) (g' : SmoothRiemannianMetric I' N)
     (γ : ℝ → M) (γ' : ℝ → N)
@@ -51,7 +31,18 @@ theorem covDerivAlong_prod_of_isInteriorPoint [T2Space M] [T2Space N]
     (hint : I.IsInteriorPoint (γ x)) (hint' : I'.IsInteriorPoint (γ' x)) :
     covDerivAlong (g.prod g') (fun u => (γ u, γ' u)) (fun u => (Z u, Z' u)) x =
       (covDerivAlong g γ Z x, covDerivAlong g' γ' Z' x) := by
-  have hpair := mdifferentiableAt_tangentBundle_prod (I := I) (I' := I') hZ hZ'
+  have hpair : MDifferentiableAt 𝓘(ℝ, ℝ) (I.prod I').tangent
+      (fun u => (⟨(γ u, γ' u), (Z u, Z' u)⟩ : TangentBundle (I.prod I') (M × N))) x := by
+    have hpair : MDifferentiableAt 𝓘(ℝ, ℝ) (I.tangent.prod I'.tangent)
+        (fun u => ((⟨γ u, Z u⟩ : TangentBundle I M),
+          (⟨γ' u, Z' u⟩ : TangentBundle I' N))) x := hZ.prodMk hZ'
+    have hsm : ∀ y : TangentBundle I M × TangentBundle I' N,
+        MDifferentiableAt (I.tangent.prod I'.tangent) (I.prod I').tangent
+          ⇑(equivTangentBundleProd I M I' N).symm y := fun y =>
+      (contMDiff_equivTangentBundleProd_symm (I := I) (I' := I') (M := M) (M' := N)
+        (n := ∞)).mdifferentiable (by simp) y
+    exact (MDifferentiableAt.comp x (hsm _) hpair).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall fun u => rfl)
   have hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I γ x :=
     ((mdifferentiableAt_totalSpace I _).mp hZ).1
   have hγ' : MDifferentiableAt 𝓘(ℝ, ℝ) I' γ' x :=
