@@ -18,14 +18,14 @@ theorem norm_le_sqrt_sum_component_bounds
   have hs : 0 ≤ ∑ i, b i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg _
   apply T.opNorm_le_bound (Real.sqrt_nonneg _)
   intro x
-  have hsum : ‖T x‖ ^ 2 ≤ (∑ i, b i ^ 2) * ‖x‖ ^ 2 := by
+  have : ‖T x‖ ^ 2 ≤ (∑ i, b i ^ 2) * ‖x‖ ^ 2 := by
     rw [PiLp.norm_sq_eq_of_L2, Finset.sum_mul]
     apply Finset.sum_le_sum
     intro i _
     have h := hT x i
     nlinarith [norm_nonneg (T x i)]
-  have hroot := Real.sq_sqrt hs
-  have hp := mul_nonneg (Real.sqrt_nonneg (∑ i, b i ^ 2)) (norm_nonneg x)
+  have := Real.sq_sqrt hs
+  have := mul_nonneg (Real.sqrt_nonneg (∑ i, b i ^ 2)) (norm_nonneg x)
   nlinarith [sq_nonneg (Real.sqrt (∑ i, b i ^ 2) * ‖x‖ - ‖T x‖), norm_nonneg (T x)]
 
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℝ E]

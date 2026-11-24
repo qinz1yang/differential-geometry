@@ -30,7 +30,7 @@ theorem almost_orthonormal_pair_bounds {u₁ u₂ : V} (hu₁ : ‖u₁‖ = 1) 
     have hz : ⟪z, v⟫ = p ^ 2 + r ^ 2 := by
       simp only [z, inner_add_left, inner_smul_left, RCLike.conj_to_real, p, r]
       ring
-    have hzz : ‖z‖ ^ 2 ≤ (1 + δ) * (p ^ 2 + r ^ 2) := by
+    have : ‖z‖ ^ 2 ≤ (1 + δ) * (p ^ 2 + r ^ 2) := by
       rw [← real_inner_self_eq_norm_sq]
       have h11 : ⟪u₁, u₁⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hu₁, one_pow]
       have h22 : ⟪u₂, u₂⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hu₂, one_pow]
@@ -52,7 +52,7 @@ theorem almost_orthonormal_pair_bounds {u₁ u₂ : V} (hu₁ : ‖u₁‖ = 1) 
     have hcs : p ^ 2 + r ^ 2 ≤ ‖z‖ * ‖v‖ := hz ▸ real_inner_le_norm z v
     have hS : 0 ≤ p ^ 2 + r ^ 2 := by positivity
     have hδ0 : 0 ≤ 1 + δ := by linarith [abs_nonneg ⟪u₁, u₂⟫]
-    have hsq : (p ^ 2 + r ^ 2) ^ 2 ≤ (1 + δ) * (p ^ 2 + r ^ 2) * ‖v‖ ^ 2 := by
+    have : (p ^ 2 + r ^ 2) ^ 2 ≤ (1 + δ) * (p ^ 2 + r ^ 2) * ‖v‖ ^ 2 := by
       have h1 : (p ^ 2 + r ^ 2) ^ 2 ≤ (‖z‖ * ‖v‖) ^ 2 := pow_le_pow_left₀ hS hcs 2
       rw [mul_pow] at h1
       nlinarith [sq_nonneg ‖v‖]
@@ -77,9 +77,9 @@ theorem almost_orthonormal_pair_bounds {u₁ u₂ : V} (hu₁ : ‖u₁‖ = 1) 
         (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right h₂ (norm_nonneg _))
       have ha : a₁ ^ 2 + a₂ ^ 2 ≤ (1 + δ) * ‖v‖ ^ 2 := hunit v
       have hb : b₁ ^ 2 + b₂ ^ 2 ≤ (Real.sqrt 2 * ε * ‖v‖) ^ 2 := by
-        have e1 : b₁ ^ 2 ≤ (ε * ‖v‖) ^ 2 := by
+        have : b₁ ^ 2 ≤ (ε * ‖v‖) ^ 2 := by
           rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hb₁ 2
-        have e2 : b₂ ^ 2 ≤ (ε * ‖v‖) ^ 2 := by
+        have : b₂ ^ 2 ≤ (ε * ‖v‖) ^ 2 := by
           rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) hb₂ 2
         have : (Real.sqrt 2 * ε * ‖v‖) ^ 2 = 2 * (ε * ‖v‖) ^ 2 := by
           rw [mul_assoc, mul_pow, Real.sq_sqrt (by norm_num)]
@@ -87,8 +87,8 @@ theorem almost_orthonormal_pair_bounds {u₁ u₂ : V} (hu₁ : ‖u₁‖ = 1) 
         linarith
       set A := Real.sqrt (1 + δ) * ‖v‖
       set B := Real.sqrt 2 * ε * ‖v‖
-      have hA0 : 0 ≤ A := by positivity
-      have hB0 : 0 ≤ B := by positivity
+      have : 0 ≤ A := by positivity
+      have : 0 ≤ B := by positivity
       have hA : a₁ ^ 2 + a₂ ^ 2 ≤ A ^ 2 := by
         rw [mul_pow, Real.sq_sqrt (by linarith)]
         exact ha
@@ -102,7 +102,7 @@ theorem almost_orthonormal_pair_bounds {u₁ u₂ : V} (hu₁ : ‖u₁‖ = 1) 
         exact abs_le_of_sq_le_sq' h3 (by positivity) |>.2
       rw [hw₁, hw₂, show (Real.sqrt (1 + δ) + Real.sqrt 2 * ε) * ‖v‖ = A + B by ring]
       nlinarith
-    · intro hsmall s₁ s₂
+    · intro _ s₁ s₂
       have hε4 : ε < 1 / 4 := by linarith
       have hn₁ : 1 - ε ≤ ‖w₁‖ := by
         have := norm_sub_norm_le u₁ (u₁ - w₁)
@@ -112,18 +112,18 @@ theorem almost_orthonormal_pair_bounds {u₁ u₂ : V} (hu₁ : ‖u₁‖ = 1) 
         have := norm_sub_norm_le u₂ (u₂ - w₂)
         rw [sub_sub_cancel, norm_sub_rev] at this
         linarith
-      have hC : |⟪w₁, w₂⟫| ≤ δ + 2 * ε + ε ^ 2 := by
+      have : |⟪w₁, w₂⟫| ≤ δ + 2 * ε + ε ^ 2 := by
         have hsplit : ⟪w₁, w₂⟫ = ⟪u₁, u₂⟫ + ⟪w₁ - u₁, u₂⟫ + ⟪u₁, w₂ - u₂⟫ + ⟪w₁ - u₁, w₂ - u₂⟫ := by
           simp only [inner_sub_left, inner_sub_right]
           ring
         rw [hsplit]
-        have t1 : |⟪w₁ - u₁, u₂⟫| ≤ ε := by
+        have : |⟪w₁ - u₁, u₂⟫| ≤ ε := by
           have := abs_real_inner_le_norm (w₁ - u₁) u₂
           rw [hu₂, mul_one] at this; linarith
-        have t2 : |⟪u₁, w₂ - u₂⟫| ≤ ε := by
+        have : |⟪u₁, w₂ - u₂⟫| ≤ ε := by
           have := abs_real_inner_le_norm u₁ (w₂ - u₂)
           rw [hu₁, one_mul] at this; linarith
-        have t3 : |⟪w₁ - u₁, w₂ - u₂⟫| ≤ ε ^ 2 := by
+        have : |⟪w₁ - u₁, w₂ - u₂⟫| ≤ ε ^ 2 := by
           have := abs_real_inner_le_norm (w₁ - u₁) (w₂ - u₂)
           nlinarith [norm_nonneg (w₁ - u₁), norm_nonneg (w₂ - u₂)]
         calc _ ≤ |⟪u₁, u₂⟫ + ⟪w₁ - u₁, u₂⟫ + ⟪u₁, w₂ - u₂⟫| + |⟪w₁ - u₁, w₂ - u₂⟫| := abs_add_le _ _
@@ -141,10 +141,10 @@ theorem almost_orthonormal_pair_bounds {u₁ u₂ : V} (hu₁ : ‖u₁‖ = 1) 
       set B := ⟪w₂, w₂⟫
       set C := ⟪w₁, w₂⟫
       have hCl : |C| < (1 - ε) ^ 2 := by nlinarith
-      have hD : 0 < A * B - C ^ 2 := by
-        have hC2 : C ^ 2 < ((1 - ε) ^ 2) ^ 2 := by
+      have : 0 < A * B - C ^ 2 := by
+        have : C ^ 2 < ((1 - ε) ^ 2) ^ 2 := by
           rw [← sq_abs]; exact pow_lt_pow_left₀ hCl (abs_nonneg _) (by norm_num)
-        have hAB : ((1 - ε) ^ 2) ^ 2 ≤ A * B := by
+        have : ((1 - ε) ^ 2) ^ 2 ≤ A * B := by
           rw [sq]; exact mul_le_mul hA hB (by positivity) ((sq_nonneg _).trans hA)
         linarith
       set D := A * B - C ^ 2

@@ -51,7 +51,7 @@ theorem exists_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →L[
       rw [hv]
       rfl
     have h1 := hlower v
-    have h2 := hGpos v hne
+    have := hGpos v hne
     rw [hz] at h1
     nlinarith
   have hrank : Module.finrank ℝ V = Module.finrank ℝ (V →L[ℝ] ℝ) := by
@@ -77,8 +77,8 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
     le_trans (mul_nonneg hm.le (hGnn v)) (hlower v)
   obtain ⟨w₁, hw₁⟩ := exists_representer G Hf hGpos hδ1 hlower β
   set w₂ := w - w₁ with hw₂def
-  have hsplit : β w = β w₁ + β w₂ := by rw [hw₂def, map_sub]; ring
-  have hmain : G b b / (1 + δ) ≤ β w₁ := by
+  have : β w = β w₁ + β w₂ := by rw [hw₂def, map_sub]; ring
+  have : G b b / (1 + δ) ≤ β w₁ := by
     have hββ : Hf w₁ b = G b b := by rw [hw₁, ← hb]
     have hw₁w₁ : Hf w₁ w₁ = β w₁ := by rw [hw₁]
     have hcs := sq_apply_le_mul Hf hHsymm hHnn w₁ b
@@ -89,7 +89,7 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
     by_cases hbb : G b b = 0
     · rw [hbb]
       nlinarith
-    · have hbpos : 0 < G b b := lt_of_le_of_ne (hGnn b) (Ne.symm hbb)
+    · have : 0 < G b b := lt_of_le_of_ne (hGnn b) (Ne.symm hbb)
       have h1 : G b b ^ 2 ≤ β w₁ * ((1 + δ) * G b b) :=
         hcs.trans (mul_le_mul_of_nonneg_left hup hβnn)
       nlinarith
@@ -97,7 +97,7 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
     by_cases hbb : G b b = 0
     · rw [hbb, Real.sqrt_zero, mul_zero]
     · exact (abs_nonneg _).trans (herror b)
-  have herr : |β w₂| ≤ σ * √(G b b) / (1 - δ) := by
+  have : |β w₂| ≤ σ * √(G b b) / (1 - δ) := by
     have hrep : Hf w₂ = ξ - β := by rw [hw₂def, map_sub, hw, hw₁]
     have hcs := abs_apply_le_sqrt_mul_sqrt G hGsymm hGnn b w₂
     have hbw : G b w₂ = β w₂ := by rw [hb]
@@ -113,10 +113,10 @@ theorem le_apply_representer [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V →
         simpa [hz] using hcs
       rw [this, zero_mul]
       exact hσb
-    · have hpos : 0 < √(G w₂ w₂) := Real.sqrt_pos.mpr (lt_of_le_of_ne (hGnn w₂) (Ne.symm hz))
+    · have : 0 < √(G w₂ w₂) := Real.sqrt_pos.mpr (lt_of_le_of_ne (hGnn w₂) (Ne.symm hz))
       have hsq : √(G w₂ w₂) ^ 2 = G w₂ w₂ := Real.sq_sqrt (hGnn w₂)
       have hkey : (1 - δ) * √(G w₂ w₂) ≤ σ := by
-        have h3 : (1 - δ) * (√(G w₂ w₂) * √(G w₂ w₂)) ≤ σ * √(G w₂ w₂) := by
+        have : (1 - δ) * (√(G w₂ w₂) * √(G w₂ w₂)) ≤ σ * √(G w₂ w₂) := by
           nlinarith [hlw, hHw₂, hsq]
         nlinarith
       have hsb := Real.sqrt_nonneg (G b b)
@@ -141,7 +141,7 @@ theorem apply_representer_pos [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V �
   have hm : 0 < 1 - δ := by linarith
   have hp : 0 < 1 + δ := by linarith
   set s := √(G b b) with hs
-  have hspos : 0 < s := hmpos.trans_le hβm
+  have : 0 < s := hmpos.trans_le hβm
   have hss : G b b = s ^ 2 := by
     rw [hs, Real.sq_sqrt]
     by_contra hneg
@@ -149,12 +149,12 @@ theorem apply_representer_pos [FiniteDimensional ℝ V] (G Hf : V →L[ℝ] V �
     rw [Real.sqrt_eq_zero'.mpr hneg.le] at hs
     linarith
   rw [hss] at hl
-  have hb' : σ * (1 + δ) < (1 - δ) * s := by
+  have : σ * (1 + δ) < (1 - δ) * s := by
     have h1 : σ * (1 + δ) < (1 - δ) * m := by
       rw [div_mul_eq_mul_div, lt_div_iff₀ hp] at hbudget
       exact hbudget
     nlinarith
-  have hgoal : σ * s / (1 - δ) < s ^ 2 / (1 + δ) := by
+  have : σ * s / (1 - δ) < s ^ 2 / (1 + δ) := by
     rw [div_lt_div_iff₀ hm hp]
     nlinarith
   linarith

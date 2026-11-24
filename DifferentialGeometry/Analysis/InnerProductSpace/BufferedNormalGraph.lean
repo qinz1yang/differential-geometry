@@ -28,7 +28,7 @@ private theorem buffered_graph_candidate
   let v : Lᗮ := Lᗮ.orthogonalProjectionOnto (z - o)
   have hz' : ‖z - o‖ < R := by simpa only [mem_ball, dist_eq_norm] using hz
   have hu : ‖u‖ < R := (L.norm_orthogonalProjectionOnto_apply_le (z - o)).trans_lt hz'
-  have hv : ‖v‖ < R := (Lᗮ.norm_orthogonalProjectionOnto_apply_le (z - o)).trans_lt hz'
+  have : ‖v‖ < R := (Lᗮ.norm_orthogonalProjectionOnto_apply_le (z - o)).trans_lt hz'
   have huz : o + ((u : H) + (v : H)) = z := by
     change o + (L.starProjection (z - o) + Lᗮ.starProjection (z - o)) = z
     rw [L.starProjection_add_starProjection_orthogonal]
@@ -44,8 +44,8 @@ private theorem buffered_graph_candidate
     rw [dist_comm, dist_eq_norm, heq]
     change ‖g u - v‖ < 3 * R / 2
     have hh := norm_sub_le (g u) v
-    have hb := hsmall u hu4
-    have haR := mul_le_mul_of_nonneg_right ha hR.le
+    have := hsmall u hu4
+    have := mul_le_mul_of_nonneg_right ha hR.le
     nlinarith
   exact ⟨hu, hcandidate⟩
 
@@ -72,7 +72,7 @@ theorem exists_nearest_on_buffered_normal_graph
   let K : Set L := closedBall 0 (5 * R / 2)
   have hK4 : K ⊆ ball (0 : L) (4 * R) := by
     intro t ht
-    have ht' : ‖t‖ ≤ 5 * R / 2 := by simpa only [K, mem_closedBall, dist_zero_right] using ht
+    have : ‖t‖ ≤ 5 * R / 2 := by simpa only [K, mem_closedBall, dist_zero_right] using ht
     rw [mem_ball, dist_zero_right]
     linarith
   have huK : u ∈ K := by
@@ -87,7 +87,7 @@ theorem exists_nearest_on_buffered_normal_graph
       ((continuousOn_const : ContinuousOn (fun _ : L => z) K).sub hq).norm
   obtain ⟨t, ht, hmin⟩ := (isCompact_closedBall (0 : L) (5 * R / 2)).exists_isMinOn
     ⟨u, huK⟩ hdist
-  have htnear : dist z (q t) < 3 * R / 2 := (hmin huK).trans_lt hcandidate
+  have : dist z (q t) < 3 * R / 2 := (hmin huK).trans_lt hcandidate
   have hhorizontal (s : L) : ‖s - u‖ ≤ dist z (q s) := by
     have heq : L.orthogonalProjectionOnto (q s - z) = s - u := by
       have hsub : q s - z = ((s : H) + (g s : H)) - (z - o) := by
@@ -113,7 +113,7 @@ theorem exists_nearest_on_buffered_normal_graph
   · obtain ⟨s, _hs, rfl⟩ := hsheet y ⟨hy, hyball⟩
     by_cases hsK : s ∈ K
     · exact hmin hsK
-    · have hslarge : 5 * R / 2 < ‖s‖ := by
+    · have : 5 * R / 2 < ‖s‖ := by
         simpa only [K, mem_closedBall, dist_zero_right, not_le] using hsK
       have hh := hhorizontal s
       have htri : ‖s‖ ≤ ‖s - u‖ + ‖u‖ := by
@@ -122,10 +122,10 @@ theorem exists_nearest_on_buffered_normal_graph
           _ ≤ _ := norm_add_le _ _
       change dist z (q t) ≤ dist z (q s)
       linarith
-  · have hyfar : 3 * R ≤ dist y o := le_of_not_gt hyball
+  · have : 3 * R ≤ dist y o := le_of_not_gt hyball
     have htri := dist_triangle y z o
     rw [dist_comm y z] at htri
-    have hzo : dist z o < R := hz
+    have : dist z o < R := hz
     linarith
 
 theorem minimizer_mem_buffered_normal_graph
@@ -153,7 +153,7 @@ theorem minimizer_mem_buffered_normal_graph
   have hynear : dist y o < 5 * R / 2 := by
     have ht := dist_triangle y z o
     rw [dist_comm y z] at ht
-    have hzdist : dist z o < R := hz
+    have : dist z o < R := hz
     linarith
   have hy3 : y ∈ ball o (3 * R) := by
     change dist y o < 3 * R

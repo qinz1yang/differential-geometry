@@ -27,7 +27,7 @@ theorem quadratic_eq_zero_iff_mem_ker
     ext w
     let c : ℝ := B v w
     let q : ℝ := B w w
-    have hq : 0 ≤ q := hpsd w
+    have : 0 ≤ q := hpsd w
     by_contra hc
     let a : ℝ := -c / (q + 1)
     have hden_pos : 0 < q + 1 := by linarith

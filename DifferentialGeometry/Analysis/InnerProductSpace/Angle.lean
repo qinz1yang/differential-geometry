@@ -18,7 +18,7 @@ theorem norm_sub_lt_four_mul_sin_half_of_arccos_inner_gt {V : Type*}
     (h : Real.pi - τ < Real.arccos ⟪v, w⟫_ℝ)
     (h' : Real.pi - τ < Real.arccos ⟪v', w⟫_ℝ) :
     ‖v - v'‖ < 4 * Real.sin (τ / 2) := by
-  have hsin : 0 < Real.sin (τ / 2) :=
+  have : 0 < Real.sin (τ / 2) :=
     Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith [Real.pi_pos])
   have hcos : Real.cos τ = 1 - 2 * Real.sin (τ / 2) ^ 2 := by
     have h2 := Real.cos_two_mul (τ / 2)
@@ -41,7 +41,7 @@ theorem norm_sub_lt_four_mul_sin_half_of_arccos_inner_gt {V : Type*}
       rw [hexp, hu, hw]
       nlinarith [hx, hcos]
     exact (sq_lt_sq₀ (norm_nonneg _) (by positivity)).mp hsq
-  have htri : ‖v - v'‖ ≤ ‖v + w‖ + ‖v' + w‖ := by
+  have : ‖v - v'‖ ≤ ‖v + w‖ + ‖v' + w‖ := by
     have hsplit : v - v' = (v + w) - (v' + w) := by abel
     rw [hsplit]
     exact norm_sub_le _ _

@@ -40,7 +40,7 @@ theorem areaElement_eq_energyDensity_iff {V : Type*} [NormedAddCommGroup V]
     have hsquare : ‖v‖ ^ 2 * ‖w‖ ^ 2 - ⟪v, w⟫_ℝ ^ 2 =
         ((‖v‖ ^ 2 + ‖w‖ ^ 2) / 2) ^ 2 := by
       rw [← h, Real.sq_sqrt hnonneg]
-    have hzero : (‖v‖ ^ 2 - ‖w‖ ^ 2) ^ 2 + 4 * ⟪v, w⟫_ℝ ^ 2 = 0 := by
+    have : (‖v‖ ^ 2 - ‖w‖ ^ 2) ^ 2 + 4 * ⟪v, w⟫_ℝ ^ 2 = 0 := by
       nlinarith
     have hdiag : ‖v‖ ^ 2 = ‖w‖ ^ 2 := by
       nlinarith [sq_nonneg (‖v‖ ^ 2 - ‖w‖ ^ 2), sq_nonneg ⟪v, w⟫_ℝ]
