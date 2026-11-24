@@ -29,12 +29,6 @@ local notation "I_hs" => modelWithCornersEuclideanHalfSpace n
 local notation "EuN" => EuclideanSpace ℝ (Fin n)
 local notation "EuStd" => EuclideanSpace ℝ (Fin (Module.finrank ℝ EuN))
 
-private theorem lpNorm_coe_le_norm_of_measure_le
-    {P : Type*} [MeasurableSpace P] {μ ν : Measure P}
-    (hν : ν ≤ μ) (f : Lp ℝ 2 μ) : lpNorm f 2 ν ≤ ‖f‖ := by
-  rw [← toReal_eLpNorm, Lp.norm_def]
-  exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top _) (eLpNorm_mono_measure _ hν)
-
 private theorem exists_uniform_lp_weak_time_deriv_norm_le_initial_of_cutoff
     {q : SmoothRiemannianMetric I_hs M}
     {D : RealTimeInterval}
@@ -164,13 +158,17 @@ private theorem exists_uniform_lp_weak_time_deriv_norm_le_initial_of_cutoff
     rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_mul hE, Real.sqrt_sq (norm_nonneg _)] at hs
   have hUnorm : lpNorm (UL u) 2 ν ≤ P * ‖f₀‖ := by
     calc
-      lpNorm (UL u) 2 ν ≤ ‖UL u‖ := lpNorm_coe_le_norm_of_measure_le hmeasure _
+      lpNorm (UL u) 2 ν ≤ ‖UL u‖ := by
+        rw [← toReal_eLpNorm, Lp.norm_def]
+        exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top _) (eLpNorm_mono_measure _ hmeasure)
       _ ≤ ‖UL‖ * ‖u‖ := UL.le_opNorm u
       _ ≤ ‖UL‖ * (Real.sqrt E * ‖f₀‖) := mul_le_mul_of_nonneg_left huenergy (norm_nonneg _)
       _ = P * ‖f₀‖ := (mul_assoc _ _ _).symm
   have hVnorm (i) : lpNorm (VL i u) 2 ν ≤ Q i * ‖f₀‖ := by
     calc
-      lpNorm (VL i u) 2 ν ≤ ‖VL i u‖ := lpNorm_coe_le_norm_of_measure_le hmeasure _
+      lpNorm (VL i u) 2 ν ≤ ‖VL i u‖ := by
+        rw [← toReal_eLpNorm, Lp.norm_def]
+        exact ENNReal.toReal_mono (Lp.eLpNorm_ne_top _) (eLpNorm_mono_measure _ hmeasure)
       _ ≤ ‖VL i‖ * ‖u‖ := (VL i).le_opNorm u
       _ ≤ ‖VL i‖ * (Real.sqrt E * ‖f₀‖) := mul_le_mul_of_nonneg_left huenergy (norm_nonneg _)
       _ = Q i * ‖f₀‖ := (mul_assoc _ _ _).symm
