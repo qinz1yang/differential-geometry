@@ -11,15 +11,14 @@ open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.CheegerGromovCompa
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Metric
 open scoped Manifold ContDiff ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev StandardCurvatureComparison.E3 := EuclideanSpace ℝ (Fin 3)
-private local instance (U : Opens StandardCurvatureComparison.E3) : SigmaCompactSpace U :=
+private local instance (U : Opens (EuclideanSpace ℝ (Fin 3))) : SigmaCompactSpace U :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen (𝓡 3) U.isOpen)
 
 theorem exists_uniform_curvature_bound_of_standard_metric_close_on_opens
     (θ : ℝ) (hθ : 0 ≤ θ) (hθ1 : θ < 1) :
     ∃ ε A : ℝ, 0 < ε ∧ 0 < A ∧
-      ∀ (U : Opens StandardCurvatureComparison.E3) (g : SmoothRiemannianMetric (𝓡 3) U)
+      ∀ (U : Opens (EuclideanSpace ℝ (Fin 3))) (g : SmoothRiemannianMetric (𝓡 3) U)
         (S : StandardSolution) (τ : ℝ), τ ∈ Icc 0 θ → ∀ x : U,
         (∀ j ≤ 2, metricDerivNorm j g ((S.val.metric τ).restrictOpen U)
           (Geometry.Neck.StandardCap.metric.restrictOpen U) x ≤ ε) →

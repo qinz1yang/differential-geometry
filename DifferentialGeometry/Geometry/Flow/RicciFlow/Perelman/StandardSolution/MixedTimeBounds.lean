@@ -12,12 +12,11 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow
 open scoped Manifold ContDiff ENNReal BigOperators
 namespace DifferentialGeometry.RicciFlow
-abbrev MixedTimeBounds.E3 := EuclideanSpace ℝ (Fin 3)
 
 theorem uniformStandardLifetime_mixed_curvature_bounds_positive (θ : ℝ) (hθ : 0 ≤ θ)
     (hlt : ENNReal.ofReal θ < uniformStandardLifetime) (N : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ S : StandardSolution, ∀ a b : ℕ, a + 2 * b ≤ N →
-      ∀ t ∈ Ioc 0 θ, ∀ x : MixedTimeBounds.E3,
+      ∀ t ∈ Ioc 0 θ, ∀ x : (EuclideanSpace ℝ (Fin 3)),
       Real.sqrt (normSq0S (S.val.metric t) x (4 + a)
         (iteratedCovariantTimeDerivWithin S.val.metric
           (fun r => nablaKRm04Field S.val.toSolutionOn r a x) S.val.domain b t)) ≤ B := by
@@ -49,7 +48,7 @@ theorem uniformStandardLifetime_mixed_curvature_bounds_positive (θ : ℝ) (hθ 
 theorem uniformStandardLifetime_mixed_curvature_bounds_closed (θ : ℝ) (hθ : 0 ≤ θ)
     (hlt : ENNReal.ofReal θ < uniformStandardLifetime) (N : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ S : StandardSolution, ∀ a b : ℕ, a + 2 * b ≤ N →
-      ∀ t ∈ Icc 0 θ, ∀ x : MixedTimeBounds.E3,
+      ∀ t ∈ Icc 0 θ, ∀ x : (EuclideanSpace ℝ (Fin 3)),
       Real.sqrt (normSq0S (S.val.metric t) x (4 + a)
         (iteratedCovariantTimeDerivWithin S.val.metric
           (fun r => nablaKRm04Field S.val.toSolutionOn r a x) S.val.domain b t)) ≤ B := by

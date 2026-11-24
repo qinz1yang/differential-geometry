@@ -18,11 +18,10 @@ open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Parabolic
 open DifferentialGeometry.Integral.Measure
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow
-abbrev StandardScalarLower.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem scalar_lower_closed (S : PartialStandardSolution)
     (T : ℝ) (hT : 0 < T) (hTl : ENNReal.ofReal T < S.lifetime) :
-    ∀ t ∈ Icc 0 T, ∀ x : StandardScalarLower.E3, 1 ≤ metricScalarAt (S.metric t) x := by
+    ∀ t ∈ Icc 0 T, ∀ x : (EuclideanSpace ℝ (Fin 3)), 1 ≤ metricScalarAt (S.metric t) x := by
   have hslab : Icc 0 T ⊆ S.domain :=
     (Icc_subset_lifetimeInterval_iff S.lifetime S.lifetime_pos T hT.le).mpr hTl
   have hreg : Ioc 0 T ⊆ S.domain ∩ (lifetimeInterval S.lifetime S.lifetime_pos).regular := by
@@ -42,7 +41,7 @@ private theorem scalar_lower_closed (S : PartialStandardSolution)
   exact h t ht x
 
 theorem PartialStandardSolution.one_le_scalar (S : PartialStandardSolution)
-    (t : ℝ) (ht : t ∈ S.domain) (x : StandardScalarLower.E3) : 1 ≤ metricScalarAt (S.metric t) x := by
+    (t : ℝ) (ht : t ∈ S.domain) (x : (EuclideanSpace ℝ (Fin 3))) : 1 ≤ metricScalarAt (S.metric t) x := by
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
   by_cases hp : 0 < t
   · exact scalar_lower_closed S t hp htime.2 t ⟨hp.le, le_rfl⟩ x
