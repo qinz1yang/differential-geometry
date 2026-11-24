@@ -133,7 +133,7 @@ theorem exists_boundaryTangent_localFlow {X : (q : M) → TangentSpace (𝓡∂ 
   let C : M → ℝ × G := fun y => A (e y)
   have hC : ContMDiffOn I 𝓘(ℝ, ℝ × G) ∞ C (chartAt (EuclideanHalfSpace (n + 1)) q₀).source :=
     A.contDiff.contMDiff.comp_contMDiffOn (contMDiffOn_extChartAt (I := I) (x := q₀) (n := ∞))
-  have hCH : ∀ y, 0 ≤ (C y).1 := fun y => chartHeight_nonneg (n := n + 1) q₀ y
+  have hCH : ∀ y, 0 ≤ (C y).1 := fun y => (chartAt (EuclideanHalfSpace (n + 1)) q₀ y).property
   let O : Set M := (chartAt (EuclideanHalfSpace (n + 1)) q₀).source ∩ C ⁻¹' W
   have hO : IsOpen O :=
     hC.continuousOn.isOpen_inter_preimage (chartAt (EuclideanHalfSpace (n + 1)) q₀).open_source hW

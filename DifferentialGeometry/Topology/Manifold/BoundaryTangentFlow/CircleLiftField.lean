@@ -224,7 +224,7 @@ theorem exists_local_circleLiftField (p : M → Circle) (hp : ContMDiff (𝓡∂
         ⟨mem_chart_source _ q₀, ?_⟩, ?_⟩
       · have hne : chartHeight (n := n + 1) q₀ q₀ ≠ 0 := fun h =>
           hb ((chartHeight_eq_zero_iff (n := n + 1) q₀ (mem_chart_source _ q₀)).mp h)
-        exact lt_of_le_of_ne (chartHeight_nonneg (n := n + 1) q₀ q₀) hne.symm
+        exact lt_of_le_of_ne (chartAt (EuclideanHalfSpace (n + 1)) q₀ q₀).property hne.symm
       · intro y hy hyb
         have h0 := (chartHeight_eq_zero_iff (n := n + 1) q₀ hy.1).mpr hyb
         have hpos : 0 < chartHeight (n := n + 1) q₀ y := hy.2

@@ -20,9 +20,6 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
 
 def chartHeight (p : M) (y : M) : ℝ := extChartAt (𝓡∂ n) p y 0
 
-theorem chartHeight_nonneg (p y : M) : 0 ≤ chartHeight (n := n) p y :=
-  (chartAt (EuclideanHalfSpace n) p y).property
-
 theorem contMDiffOn_chartHeight {k : ℕ∞ω} [IsManifold (𝓡∂ n) k M] (p : M) :
     ContMDiffOn (𝓡∂ n) 𝓘(ℝ, ℝ) k (chartHeight (n := n) p)
       (chartAt (EuclideanHalfSpace n) p).source := by
@@ -47,7 +44,7 @@ theorem chartHeight_eq_zero_iff (p : M) {y : M}
       simpa only [interior_range_modelWithCornersEuclideanHalfSpace] using! h
   rw [ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint, hi]
   exact ⟨fun h => by rw [h]; exact lt_irrefl _,
-    fun h => le_antisymm (not_lt.mp h) (chartHeight_nonneg (n := n) p y)⟩
+    fun h => le_antisymm (not_lt.mp h) (chartAt (EuclideanHalfSpace n) p y).property⟩
 
 theorem mfderiv_chartHeight (p : M) {y : M}
     (hy : y ∈ (chartAt (EuclideanHalfSpace n) p).source) :
@@ -137,7 +134,7 @@ theorem mfderiv_chartHeight_eq_pos_smul_proj (p : M) {y : M}
   mfderiv_eq_pos_smul_proj_of_nonneg
     (((contMDiffOn_chartHeight (n := n) p).contMDiffAt
       ((chartAt (EuclideanHalfSpace n) p).open_source.mem_nhds hy)).mdifferentiableAt one_ne_zero)
-    hb ((chartHeight_eq_zero_iff (n := n) p hy).mpr hb) (Filter.Eventually.of_forall (chartHeight_nonneg (n := n) p))
+    hb ((chartHeight_eq_zero_iff (n := n) p hy).mpr hb) (Filter.Eventually.of_forall fun y => (chartAt (EuclideanHalfSpace n) p y).property)
     (mfderiv_chartHeight_ne_zero (n := n) p hy)
 
 end DifferentialGeometry.Manifold.BoundaryCollar

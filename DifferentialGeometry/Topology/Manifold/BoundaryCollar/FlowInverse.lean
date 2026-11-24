@@ -93,7 +93,7 @@ theorem exists_smooth_boundary_flow_rightInverse
   have hDnonneg (y : M) (hy : y ∈ O) : 0 ≤ (D y).1 := by
     apply (hhalf (D y) (hDsource y hy)).mp
     rw [hDcoord y hy]
-    exact chartHeight_nonneg (n := n + 1) p y
+    exact (chartAt (EuclideanHalfSpace (n + 1)) p y).property
   have hstart (y : M) (hy : y ∈ O) : A.symm (0, (D y).2) ∈ c.target := by
     have hh := hpath (D y) (hDsource y hy) 0 ⟨le_rfl, hDnonneg y hy⟩
     rw [hΦzero] at hh
