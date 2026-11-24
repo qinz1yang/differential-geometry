@@ -239,12 +239,6 @@ noncomputable def vectorFunctionalPositiveEnvelope (L : C_c(X, H) →ₗ[ℝ] �
     (hL : IsLocallyBoundedCcFunctional L) : C_c(X, ℝ) →ₚ[ℝ] ℝ :=
   toRealPositiveLinear (vectorFunctionalEnvelopeNNReal L hL)
 
-private theorem vectorFunctionalPositiveEnvelope_apply_nonneg
-    (L : C_c(X, H) →ₗ[ℝ] ℝ) (hL : IsLocallyBoundedCcFunctional L)
-    (f : C_c(X, ℝ≥0)) :
-    vectorFunctionalPositiveEnvelope L hL f.toReal = vectorFunctionalEnvelope L f :=
-  eq_toRealPositiveLinear_toReal _ _
-
 section RadonMeasure
 
 variable [T2Space X] [LocallyCompactSpace X] [MeasurableSpace X] [BorelSpace X]
@@ -263,7 +257,9 @@ theorem riesz_representation_positive_envelope (L : C_c(X, H) →ₗ[ℝ] ℝ)
       ∫ x, (f x : ℝ) ∂vectorFunctionalEnvelopeMeasure L hL := by
   change vectorFunctionalEnvelope L f = _
   rw [vectorFunctionalEnvelopeMeasure,
-    ← vectorFunctionalPositiveEnvelope_apply_nonneg L hL f]
+    ← show vectorFunctionalPositiveEnvelope L hL f.toReal = vectorFunctionalEnvelope L f from
+      CompactlySupportedContinuousMap.eq_toRealPositiveLinear_toReal
+        (vectorFunctionalEnvelopeNNReal L hL) f]
   simpa only [toReal_apply] using
     (RealRMK.integral_rieszMeasure (vectorFunctionalPositiveEnvelope L hL) f.toReal).symm
 
