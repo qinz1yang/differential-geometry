@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Rank
+public import DifferentialGeometry.Topology.FundamentalGroup.FiniteGeneration.CompactFundamentalGroup
+public import DifferentialGeometry.Topology.VanKampen.FiniteConnectedSumFreeProduct
+public import DifferentialGeometry.Topology.Algebra.Group.FreeProduct.FiniteIndecomposable
+public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Foundations
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.PrimeDecomposition.Splitting
 
 @[expose] public section
