@@ -44,12 +44,6 @@ theorem measurePreserving_tail_prod_head (n : Nat) :
   funext x
   rfl
 
-theorem map_tail_prod_head_volume (n : Nat) :
-    Measure.map
-      (fun x : EuclideanSpace Real (Fin (n + 1)) => ((fun i : Fin n => x i.succ), x 0))
-      volume = ((volume : Measure (Fin n → Real)).prod volume) :=
-  (measurePreserving_tail_prod_head n).map_eq
-
 end EuclideanSpace
 
 namespace DifferentialGeometry.Analysis
@@ -176,7 +170,7 @@ theorem map_tail_prod_head_modelHaar (n : Nat) :
   rw [MeasureTheory.Measure.map_smul _
     (EuclideanSpace.measurePreserving_tail_prod_head n).measurable.aemeasurable]
   congr 1
-  exact EuclideanSpace.map_tail_prod_head_volume n
+  exact (EuclideanSpace.measurePreserving_tail_prod_head n).map_eq
 
 theorem map_tail_prod_head_modelHaar_restrict_half_space (n : Nat) (a : Real) :
     MeasureTheory.Measure.map
