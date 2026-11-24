@@ -15,15 +15,6 @@ namespace DifferentialGeometry.Topology.Manifold
 
 
 
-private theorem verticalAxialDerivative_continuousOn
-    {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [TopologicalSpace H] {J : ModelWithCorners ℝ E H}
-    [TopologicalSpace N] [ChartedSpace H N] [IsManifold J ∞ N]
-    (A : PartialDiffeomorph (J.prod 𝓘(ℝ, ℝ)) (J.prod 𝓘(ℝ, ℝ)) (N × ℝ) (N × ℝ) ∞) :
-    ContinuousOn (fun q : N × ℝ => deriv (fun t => (A (q.1, t)).2) q.2) A.source := by
-  exact (contMDiffOn_deriv_snd A.open_source
-    (contMDiff_snd.comp_contMDiffOn A.contMDiffOn_toFun)).continuousOn
-
 theorem exists_uniform_vertical_width_of_pos_axial_derivative
     {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {J : ModelWithCorners ℝ E H}
@@ -41,7 +32,9 @@ theorem exists_uniform_vertical_width_of_pos_axial_derivative
   let f : N × ℝ → ℝ := fun q => (A q).2
   let d : N × ℝ → ℝ := fun q => deriv (fun t => (A (q.1, t)).2) q.2
   let W := (A.source ∩ d ⁻¹' Ioi (0 : ℝ)) ∩ f ⁻¹' Ioo l u
-  have hd : ContinuousOn d A.source := verticalAxialDerivative_continuousOn A
+  have hd : ContinuousOn d A.source :=
+    (contMDiffOn_deriv_snd A.open_source
+      (contMDiff_snd.comp_contMDiffOn A.contMDiffOn_toFun)).continuousOn
   have hf : ContinuousOn f A.source := A.contMDiffOn_toFun.continuousOn.snd
   have hW : IsOpen W :=
     (hf.mono inter_subset_left).isOpen_inter_preimage
