@@ -119,14 +119,6 @@ def ScalarCurvatureComparisonOfRicciBound (I : ModelWithCorners ℝ E H)
     ∀ z ∈ K, |metricScalarAt (I := I) g₁ z - metricScalarAt (I := I) g₂ z| ≤
       scalarC eps Kb
 
-theorem scalarCurvatureComparison :
-    ScalarCurvatureComparisonOfRicciBound.{u, uE, uH} I
-      (scalarComparisonC (Module.finrank ℝ E)) := by
-  intro N' _ _ _ _ _ g₁ g₂ K eps Kb heps0 heps1 _ hEq hJet1 hJet2 hRic z hz
-  have hmain := abs_metricScalarAt_sub_le_of_jetBounds (I := I) (M' := N') g₂ g₁
-    hEq hJet1 hJet2 hz (fun v w => hRic z hz v w)
-  exact hmain
-
 end General
 
 section Transport
