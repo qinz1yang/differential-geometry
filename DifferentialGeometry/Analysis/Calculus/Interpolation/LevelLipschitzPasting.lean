@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set Metric
 open scoped NNReal ENNReal

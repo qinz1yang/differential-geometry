@@ -10,7 +10,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set MeasureTheory
 

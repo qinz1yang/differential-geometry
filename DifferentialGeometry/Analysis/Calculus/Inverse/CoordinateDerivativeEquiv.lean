@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
 @[expose] public section
 
-noncomputable section
+section
 open Filter Topology
 open scoped ContDiff Manifold
 

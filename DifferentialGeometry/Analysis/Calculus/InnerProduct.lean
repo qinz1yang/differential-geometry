@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Manifold
 open scoped ContDiff Manifold RealInnerProductSpace

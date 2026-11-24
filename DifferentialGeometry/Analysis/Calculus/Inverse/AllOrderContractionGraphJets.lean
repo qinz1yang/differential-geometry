@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.ScaledContractionGr
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Filter Metric
 open scoped ContDiff Topology
 namespace DifferentialGeometry.Analysis

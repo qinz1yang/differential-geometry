@@ -10,7 +10,7 @@ public import Mathlib.Analysis.Calculus.TangentCone.Real
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Calculus
 

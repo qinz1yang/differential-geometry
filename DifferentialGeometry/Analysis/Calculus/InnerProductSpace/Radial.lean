@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 open scoped InnerProductSpace
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

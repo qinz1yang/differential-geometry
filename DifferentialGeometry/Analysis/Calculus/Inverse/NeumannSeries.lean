@@ -4,7 +4,7 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 namespace Analysis

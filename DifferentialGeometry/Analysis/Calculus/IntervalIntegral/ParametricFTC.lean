@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set MeasureTheory Filter
 open scoped Topology

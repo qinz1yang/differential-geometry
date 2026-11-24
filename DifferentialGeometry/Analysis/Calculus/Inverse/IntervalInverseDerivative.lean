@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 
 @[expose] public section
 
-noncomputable section
+section
 open Set
 
 namespace DifferentialGeometry.Analysis

@@ -23,7 +23,7 @@ import all Mathlib.Topology.Neighborhoods
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Filter Function
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis

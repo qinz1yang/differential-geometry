@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.WithTop
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Set
 open scoped Topology

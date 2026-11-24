@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Compactness.TimeInterval
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter Metric
 

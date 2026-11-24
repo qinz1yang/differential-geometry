@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open scoped ContDiff Topology
 

@@ -4,7 +4,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry
 namespace Analysis

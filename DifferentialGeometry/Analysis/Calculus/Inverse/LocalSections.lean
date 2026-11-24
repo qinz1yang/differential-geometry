@@ -7,7 +7,7 @@ public import Mathlib.Data.Set.Function
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Function Filter
 open scoped Topology ContDiff
