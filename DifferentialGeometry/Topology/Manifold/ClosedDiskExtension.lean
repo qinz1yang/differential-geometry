@@ -48,18 +48,6 @@ private theorem diskBoundaryInverse_mem_closedBall {p : ℂ} (hp : ‖p‖ = 1)
   rw [Metric.mem_closedBall, dist_zero_right]
   nlinarith [norm_nonneg (diskBoundaryInverse p q)]
 
-private theorem diskBoundaryInverse_left_inv {p z : ℂ} (hp : ‖p‖ = 1)
-    (hz : 0 < (conj p * z).re) :
-    diskBoundaryInverse p (diskBoundaryCoordinates p z) = z := by
-  have hnorm : ‖conj p * z‖ = ‖z‖ := by rw [norm_mul, Complex.norm_conj, hp, one_mul]
-  have hrad : 1 - (1 - ‖z‖ ^ 2) - (conj p * z).im ^ 2 = (conj p * z).re ^ 2 := by
-    rw [sub_sub_cancel, ← hnorm]
-    exact Complex.sq_norm_sub_sq_im _
-  have hunit : p * conj p = 1 := by rw [Complex.mul_conj', hp]; norm_num
-  change p * ((Real.sqrt (1 - (1 - ‖z‖ ^ 2) - (conj p * z).im ^ 2) : ℂ) +
-    (conj p * z).im * Complex.I) = z
-  rw [hrad, Real.sqrt_sq hz.le, Complex.re_add_im, ← mul_assoc, hunit, one_mul]
-
 private theorem diskBoundaryCoordinates_self {p : ℂ} (hp : ‖p‖ = 1) :
     diskBoundaryCoordinates p p = (0, 0) := by
   have hunit : conj p * p = 1 := by rw [Complex.conj_mul', hp]; norm_num
@@ -113,7 +101,15 @@ theorem exists_contMDiffOn_extension_across_closedDisk_boundary
     nlinarith [norm_nonneg z]
   change g (diskBoundaryCoordinates p z) = f z
   rw [heq ⟨hz.1.2, mem_univ _, hzt⟩]
-  exact congrArg f (diskBoundaryInverse_left_inv hp hz.1.1.2)
+  exact congrArg f (by
+    have hnorm : ‖conj p * z‖ = ‖z‖ := by rw [norm_mul, Complex.norm_conj, hp, one_mul]
+    have hrad : 1 - (1 - ‖z‖ ^ 2) - (conj p * z).im ^ 2 = (conj p * z).re ^ 2 := by
+      rw [sub_sub_cancel, ← hnorm]
+      exact Complex.sq_norm_sub_sq_im _
+    have hunit : p * conj p = 1 := by rw [Complex.mul_conj', hp]; norm_num
+    change p * ((Real.sqrt (1 - (1 - ‖z‖ ^ 2) - (conj p * z).im ^ 2) : ℂ) +
+      (conj p * z).im * Complex.I) = z
+    rw [hrad, Real.sqrt_sq hz.1.1.2.le, Complex.re_add_im, ← mul_assoc, hunit, one_mul])
 
 theorem exists_contMDiffOn_extension_closedDisk
     {f : ℂ → M} (hf : ContMDiffOn 𝓘(ℝ, ℂ) I ∞ f (Metric.closedBall (0 : ℂ) 1)) :
