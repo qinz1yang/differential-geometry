@@ -184,11 +184,6 @@ private theorem support_right_lip
     · simp only [f', ite_eq_right hi, norm_zero]
       positivity
 
-private lemma real_abs_neg_mul_add_le {lam v c A K : ℝ} (hlam : 0 ≤ lam)
-    (hv : |v| ≤ A) (hc : |c| ≤ K) : |-lam * v + c| ≤ lam * A + K := by
-  calc |-lam * v + c| ≤ |-lam * v| + |c| := abs_add_le _ _
-    _ = lam * |v| + |c| := by rw [abs_mul, abs_neg, abs_of_nonneg hlam]
-    _ ≤ lam * A + K := add_le_add (mul_le_mul_of_nonneg_left hv hlam) hc
 
 omit [BoundarylessManifold I M] in
 private lemma scalarGalerkinPert_continuousOn_of_parts
@@ -337,7 +332,27 @@ theorem galerkin_subseq_on
     have ht' : t ∈ Icc (0 : Real) tau := Set.Ico_subset_Icc_self ht
     have hlam : 0 ≤ Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i :=
       tensor_lambda_nonneg (I := I) (M := M) i
-    have h := real_abs_neg_mul_add_le hlam (hcoord N t ht' i) (hforce N t ht' i)
+    have h : |-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
+        (scalarGalerkinPert (I := I) (M := M) S T t
+          (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i| ≤
+        (Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * Real.sqrt B0 +
+          Kpert * Real.sqrt B2 := by
+      calc
+        |-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i +
+            (scalarGalerkinPert (I := I) (M := M) S T t
+              (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i| ≤
+            |-(Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * V N t i| +
+              |(scalarGalerkinPert (I := I) (M := M) S T t
+                (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i| :=
+          abs_add_le _ _
+        _ = (Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * |V N t i| +
+              |(scalarGalerkinPert (I := I) (M := M) S T t
+                (scalarGalerkinVec (I := I) (M := M) q (Fs N) (V N t) 2)).coeff i| := by
+          rw [abs_mul, abs_neg, abs_of_nonneg hlam]
+        _ ≤ (Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i) * Real.sqrt B0 +
+              Kpert * Real.sqrt B2 :=
+          add_le_add (mul_le_mul_of_nonneg_left (hcoord N t ht' i) hlam)
+            (hforce N t ht' i)
     have hL : (L i : Real) =
         Analysis.Parabolic.TensorSpectral.TensorEigenIdx.lambda (I := I) (M := M) i * Real.sqrt B0 +
           Kpert * Real.sqrt B2 := by
