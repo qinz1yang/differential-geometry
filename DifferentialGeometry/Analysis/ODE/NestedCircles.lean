@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Calculus.MeanValue
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 

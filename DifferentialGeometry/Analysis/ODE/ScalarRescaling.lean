@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.ScalarComparison
 
 @[expose] public section
 
-noncomputable section
+section
 
 open DifferentialGeometry.Analysis.ODE
 

@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Real Set intervalIntegral
 

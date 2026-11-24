@@ -7,7 +7,7 @@ public import Mathlib.Basic.ENNReal.Basic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 open scoped ENNReal

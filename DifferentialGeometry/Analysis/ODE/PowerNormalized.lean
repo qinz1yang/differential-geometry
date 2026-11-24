@@ -7,7 +7,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 
