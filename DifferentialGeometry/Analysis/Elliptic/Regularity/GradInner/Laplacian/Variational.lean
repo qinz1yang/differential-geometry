@@ -2,9 +2,210 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.Chart
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Pairing.LaplacianDomain
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.Laplacian.LpIdentity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.PairingCLM
+public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Ricci.Basic
 
 @[expose] public section
+
+section PairingsSource
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Operator
+
+noncomputable section
+
+open Bundle Manifold Set MeasureTheory Filter Topology Function
+open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
+  RealInnerProductSpace ENNReal NNReal
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Laplacian
+namespace GradInnerLaplacianRhs
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.DivergenceTheorem
+
+open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
+open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Laplacian.GradInnerLpIdentity
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+noncomputable def gradInnerLaplacianRhsOfPairings
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (h_ricci_part h_hess_part :
+      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g) :=
+  gradInnerCLM (I := I) (M := M) g φ u_h
+    - gradInnerCLM (I := I) (M := M) g
+        (smoothLaplacianBundle (I := I) (M := M) g φ) u_h
+    - gradInnerCLM (I := I) (M := M) g φ
+        (preimageLift (I := I) (M := M) g hu_h)
+    - (2 : ℝ) • h_ricci_part
+    - (2 : ℝ) • h_hess_part
+
+omit [NeZero (Module.finrank ℝ E)] in
+@[simp] theorem gradInnerLaplacianRhsOfPairings_def
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (h_ricci_part h_hess_part :
+      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
+    gradInnerLaplacianRhsOfPairings (I := I) (M := M) g φ hu_h
+        h_ricci_part h_hess_part =
+      gradInnerCLM (I := I) (M := M) g φ u_h
+        - gradInnerCLM (I := I) (M := M) g
+            (smoothLaplacianBundle (I := I) (M := M) g φ) u_h
+        - gradInnerCLM (I := I) (M := M) g φ
+            (preimageLift (I := I) (M := M) g hu_h)
+        - (2 : ℝ) • h_ricci_part
+        - (2 : ℝ) • h_hess_part := rfl
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem gradInnerLaplacianRhsOfPairings_ricci_add
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (h_ricci_part1 h_ricci_part2 h_hess_part :
+      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
+    gradInnerLaplacianRhsOfPairings (I := I) (M := M) g φ hu_h
+        (h_ricci_part1 + h_ricci_part2) h_hess_part =
+      gradInnerLaplacianRhsOfPairings (I := I) (M := M) g φ hu_h
+          h_ricci_part1 h_hess_part -
+        (2 : ℝ) • h_ricci_part2 := by
+  unfold gradInnerLaplacianRhsOfPairings
+  rw [smul_add]
+  abel
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem gradInnerLaplacianRhsOfPairings_hess_add
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (h_ricci_part h_hess_part1 h_hess_part2 :
+      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
+    gradInnerLaplacianRhsOfPairings (I := I) (M := M) g φ hu_h
+        h_ricci_part (h_hess_part1 + h_hess_part2) =
+      gradInnerLaplacianRhsOfPairings (I := I) (M := M) g φ hu_h
+          h_ricci_part h_hess_part1 -
+        (2 : ℝ) • h_hess_part2 := by
+  unfold gradInnerLaplacianRhsOfPairings
+  rw [smul_add]
+  abel
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem gradInnerLaplacianRhsOfPairings_norm_lt_top
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (h_ricci_part h_hess_part :
+      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
+    eLpNorm
+        ((gradInnerLaplacianRhsOfPairings (I := I) (M := M) g φ hu_h
+            h_ricci_part h_hess_part : Lp ℝ 2 _) : M → ℝ) 2
+        (riemannianVolumeMeasure (I := I) (M := M) g) < ⊤ :=
+  Lp.memLp _
+
+omit [NeZero (Module.finrank ℝ E)] in
+theorem gradInnerLaplacianRhsOfPairings_norm_le
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (h_ricci_part h_hess_part :
+      Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)) :
+    ‖gradInnerLaplacianRhsOfPairings (I := I) (M := M) g φ hu_h
+        h_ricci_part h_hess_part‖ ≤
+      ‖gradInnerCLM (I := I) (M := M) g φ u_h‖ +
+      ‖gradInnerCLM (I := I) (M := M) g
+        (smoothLaplacianBundle (I := I) (M := M) g φ) u_h‖ +
+      ‖gradInnerCLM (I := I) (M := M) g φ
+        (preimageLift (I := I) (M := M) g hu_h)‖ +
+      2 * ‖h_ricci_part‖ +
+      2 * ‖h_hess_part‖ := by
+  unfold gradInnerLaplacianRhsOfPairings
+  have hstep1 : ‖gradInnerCLM (I := I) (M := M) g φ u_h
+        - gradInnerCLM (I := I) (M := M) g
+            (smoothLaplacianBundle (I := I) (M := M) g φ) u_h
+        - gradInnerCLM (I := I) (M := M) g φ
+            (preimageLift (I := I) (M := M) g hu_h)
+        - (2 : ℝ) • h_ricci_part
+        - (2 : ℝ) • h_hess_part‖ ≤
+      ‖gradInnerCLM (I := I) (M := M) g φ u_h
+        - gradInnerCLM (I := I) (M := M) g
+            (smoothLaplacianBundle (I := I) (M := M) g φ) u_h
+        - gradInnerCLM (I := I) (M := M) g φ
+            (preimageLift (I := I) (M := M) g hu_h)
+        - (2 : ℝ) • h_ricci_part‖ +
+      ‖(2 : ℝ) • h_hess_part‖ := by
+    exact norm_sub_le _ _
+  have hstep2 : ‖gradInnerCLM (I := I) (M := M) g φ u_h
+        - gradInnerCLM (I := I) (M := M) g
+            (smoothLaplacianBundle (I := I) (M := M) g φ) u_h
+        - gradInnerCLM (I := I) (M := M) g φ
+            (preimageLift (I := I) (M := M) g hu_h)
+        - (2 : ℝ) • h_ricci_part‖ ≤
+      ‖gradInnerCLM (I := I) (M := M) g φ u_h
+        - gradInnerCLM (I := I) (M := M) g
+            (smoothLaplacianBundle (I := I) (M := M) g φ) u_h
+        - gradInnerCLM (I := I) (M := M) g φ
+            (preimageLift (I := I) (M := M) g hu_h)‖ +
+      ‖(2 : ℝ) • h_ricci_part‖ := by
+    exact norm_sub_le _ _
+  have hstep3 : ‖gradInnerCLM (I := I) (M := M) g φ u_h
+        - gradInnerCLM (I := I) (M := M) g
+            (smoothLaplacianBundle (I := I) (M := M) g φ) u_h
+        - gradInnerCLM (I := I) (M := M) g φ
+            (preimageLift (I := I) (M := M) g hu_h)‖ ≤
+      ‖gradInnerCLM (I := I) (M := M) g φ u_h
+        - gradInnerCLM (I := I) (M := M) g
+            (smoothLaplacianBundle (I := I) (M := M) g φ) u_h‖ +
+      ‖gradInnerCLM (I := I) (M := M) g φ
+        (preimageLift (I := I) (M := M) g hu_h)‖ := by
+    exact norm_sub_le _ _
+  have hstep4 : ‖gradInnerCLM (I := I) (M := M) g φ u_h
+        - gradInnerCLM (I := I) (M := M) g
+            (smoothLaplacianBundle (I := I) (M := M) g φ) u_h‖ ≤
+      ‖gradInnerCLM (I := I) (M := M) g φ u_h‖ +
+      ‖gradInnerCLM (I := I) (M := M) g
+        (smoothLaplacianBundle (I := I) (M := M) g φ) u_h‖ := by
+    exact norm_sub_le _ _
+  have h_smul_ricci : ‖(2 : ℝ) • h_ricci_part‖ = 2 * ‖h_ricci_part‖ := by
+    rw [norm_smul]
+    simp
+  have h_smul_hess : ‖(2 : ℝ) • h_hess_part‖ = 2 * ‖h_hess_part‖ := by
+    rw [norm_smul]
+    simp
+  linarith [hstep1, hstep2, hstep3, hstep4, h_smul_ricci, h_smul_hess,
+    norm_nonneg (gradInnerCLM (I := I) (M := M) g φ u_h),
+    norm_nonneg (gradInnerCLM (I := I) (M := M) g
+      (smoothLaplacianBundle (I := I) (M := M) g φ) u_h),
+    norm_nonneg (gradInnerCLM (I := I) (M := M) g φ
+      (preimageLift (I := I) (M := M) g hu_h)),
+    norm_nonneg ((2 : ℝ) • h_ricci_part),
+    norm_nonneg ((2 : ℝ) • h_hess_part)]
+
+end GradInnerLaplacianRhs
+end Laplacian
+end Analysis
+end DifferentialGeometry
+
+end
+end PairingsSource
+
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
@@ -414,3 +615,135 @@ end Analysis
 end DifferentialGeometry
 
 end
+
+section VariationalIdentitySource
+noncomputable section
+
+open Bundle Manifold Set MeasureTheory Filter Topology Function
+open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
+  RealInnerProductSpace ENNReal NNReal
+
+namespace DifferentialGeometry
+namespace Analysis
+namespace Laplacian
+namespace GradInnerLaplacianDomain
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.Integral.DivergenceTheorem
+
+open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
+open DifferentialGeometry.Analysis.Laplacian.MetricExtension
+open DifferentialGeometry.Analysis.Laplacian.GradInnerLpIdentity
+open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianRhs
+open DifferentialGeometry.Analysis.Laplacian.HessianPairingLapDom
+open DifferentialGeometry.Analysis.Laplacian.HessianPairingChart
+open DifferentialGeometry.Analysis.Laplacian.RicciPairingCLM
+open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianVariational
+
+private local instance : MeasurableSpace E := borel E
+private local instance : BorelSpace E := ⟨rfl⟩
+private local instance : MeasurableSpace M := borel M
+private local instance : BorelSpace M := ⟨rfl⟩
+
+variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
+
+noncomputable def gradInnerLaplacianPreimage
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    H1Compl (I := I) (M := M) g :=
+  Laplacian.resolvent (I := I) (M := M) g
+    (gradInnerLaplacianRhs (I := I) (M := M) g φ hu_h)
+
+theorem gradInnerLaplacianPreimage_mem_laplacianDomain
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    gradInnerLaplacianPreimage (I := I) (M := M) g φ hu_h ∈
+      laplacianDomain (I := I) (M := M) g := by
+  unfold gradInnerLaplacianPreimage
+  exact (laplacianDomain_mem_iff (I := I) (M := M) g).mpr
+    ⟨gradInnerLaplacianRhs (I := I) (M := M) g φ hu_h, rfl⟩
+
+theorem gradInnerCLM_mem_image_laplacianDomain_of_variational
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hvar_id :
+      gradInnerCLM (I := I) (M := M) g φ u_h =
+        H1ComplToLp (I := I) (M := M) g
+          (gradInnerLaplacianPreimage (I := I) (M := M) g φ hu_h)) :
+    gradInnerCLM (I := I) (M := M) g φ u_h ∈
+      Set.image (H1ComplToLp (I := I) (M := M) g)
+        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) :=
+  ⟨gradInnerLaplacianPreimage (I := I) (M := M) g φ hu_h,
+    gradInnerLaplacianPreimage_mem_laplacianDomain
+      (I := I) (M := M) g φ hu_h, hvar_id.symm⟩
+
+theorem gradInnerLaplacianPreimage_eq_resolvent
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    gradInnerLaplacianPreimage (I := I) (M := M) g φ hu_h =
+      Laplacian.resolvent (I := I) (M := M) g
+        (gradInnerLaplacianRhs
+          (I := I) (M := M) g φ hu_h) := rfl
+
+theorem gradInnerCLM_smoothToH1Compl_mem_image_laplacianDomain_of_rhs_identification
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯) (v : SmoothScalar g)
+    (h_identify : gradInnerLaplacianRhs (I := I) (M := M) g φ
+          (smoothToH1Compl_mem_laplacianDomainPow_two (I := I) (M := M) g v) =
+        smoothToLp (I := I) (M := M) g
+          (gradInnerSmoothBundle (I := I) (M := M) g φ v).oneSubLapClassical) :
+    gradInnerCLM (I := I) (M := M) g φ
+        (smoothToH1Compl (I := I) (M := M) g v) ∈
+      Set.image (H1ComplToLp (I := I) (M := M) g)
+        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) :=
+  gradInnerCLM_eq_H1ComplToLp_resolvent_of_variational (I := I) (M := M) g φ
+    (smoothToH1Compl_mem_laplacianDomainPow_two (I := I) (M := M) g v)
+    (gradInnerCLM_smoothToH1Compl_eq_resolvent_of_rhs_identification
+      (I := I) (M := M) g φ v h_identify)
+
+omit [SigmaCompactSpace M] in
+omit [NeZero (Module.finrank ℝ E)] in
+theorem mem_image_laplacianDomain_iff_smoothMulH1Compl_mem_pow_two
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
+    gradInnerCLM (I := I) (M := M) g φ u_h ∈
+      Set.image (H1ComplToLp (I := I) (M := M) g)
+        (laplacianDomain (I := I) (M := M) g : Set (H1Compl g)) ↔
+      smoothMulH1Compl (I := I) (M := M) g φ u_h ∈
+        laplacianDomainPow (I := I) (M := M) g 2 := by
+  rw [← smoothMulH1Compl_mem_pow_two_iff_gradInnerCLM_mem_image
+    (I := I) (M := M) g φ hu_h]
+
+theorem smoothMulH1Compl_mem_pow_two_of_variational_identity
+    (g : SmoothRiemannianMetric I M) (φ : C^∞⟮I, M; ℝ⟯)
+    {u_h : H1Compl (I := I) (M := M) g}
+    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
+    (hvar_id :
+      gradInnerCLM (I := I) (M := M) g φ u_h =
+        H1ComplToLp (I := I) (M := M) g
+          (Laplacian.resolvent (I := I) (M := M) g
+            (gradInnerLaplacianRhs
+              (I := I) (M := M) g φ hu_h))) :
+    smoothMulH1Compl (I := I) (M := M) g φ u_h ∈
+      laplacianDomainPow (I := I) (M := M) g 2 := by
+  have h_image := gradInnerCLM_eq_H1ComplToLp_resolvent_of_variational
+    (I := I) (M := M) g φ hu_h hvar_id
+  exact (smoothMulH1Compl_mem_pow_two_iff_gradInnerCLM_mem_image
+    (I := I) (M := M) g φ hu_h).mpr h_image
+
+end GradInnerLaplacianDomain
+end Laplacian
+end Analysis
+end DifferentialGeometry
+
+end
+end VariationalIdentitySource
