@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.PartitionOfUnity
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

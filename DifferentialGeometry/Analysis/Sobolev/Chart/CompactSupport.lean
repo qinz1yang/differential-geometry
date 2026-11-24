@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set _root_.Manifold
 

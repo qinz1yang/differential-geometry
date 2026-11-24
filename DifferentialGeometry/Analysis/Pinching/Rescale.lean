@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Pinching.Admissible
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 
@@ -57,8 +57,8 @@ theorem rescalePinchingFunction_le_phi_one_mul_max
 theorem rescalePinchingFunction_le_of_half_le {Phi : ℝ → ℝ}
     (hPhi : AdmissiblePinchingFunction Phi) {lam : ℝ} (hlam : 1 / 2 ≤ lam) (u : ℝ) :
     rescalePinchingFunction lam Phi u ≤ 2 * Phi u + 2 * Phi 0 := by
-  have hp0 := hPhi.pos 0
-  have hpu := hPhi.pos u
+  have := hPhi.pos 0
+  have := hPhi.pos u
   rcases le_or_gt 1 lam with h1 | h1
   · have := hPhi.rescale_le h1 u
     linarith
@@ -67,7 +67,7 @@ theorem rescalePinchingFunction_le_of_half_le {Phi : ℝ → ℝ}
       rw [inv_le_comm₀ hlam0 (by norm_num)]
       linarith
     have hpl := hPhi.pos (lam * u)
-    have hbound : Phi (lam * u) ≤ Phi u + Phi 0 := by
+    have : Phi (lam * u) ≤ Phi u + Phi 0 := by
       rcases le_or_gt 0 u with hu | hu
       · have := hPhi.mono (show lam * u ≤ u by nlinarith)
         linarith

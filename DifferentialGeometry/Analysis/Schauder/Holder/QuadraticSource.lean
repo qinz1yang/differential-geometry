@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 
 @[expose] public section
 
-noncomputable section
+section
 open Set
 open scoped NNReal ENNReal
 

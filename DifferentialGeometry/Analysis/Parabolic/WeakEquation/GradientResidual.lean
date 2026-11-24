@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartInverseG
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Geometry.Operator
 

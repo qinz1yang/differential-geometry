@@ -511,7 +511,7 @@ private theorem MemWkp_of_cross_chart_pushforward_k
               (toEuclidean (E := E)) (extChartAt I γ z)
                   = (toEuclidean (E := E)) ((toEuclidean (E := E)).symm y) := by rw [h_ext_γ_z]
               _ = y := by simp⟩
-          have h_one : η_γ_local y = 1 :=
+          have : η_γ_local y = 1 :=
             hη_γ_local_one y (Metric.self_subset_cthickening K_E_γ hy_in_KEγ)
           have h_ne_zero : η_γ_local y ≠ 0 := by linarith
           exact subset_tsupport _ (by simpa [Function.mem_support] using h_ne_zero)
@@ -579,7 +579,7 @@ theorem contMDiff_dense_in_WkpChart_k
     (h_per_chart α).choose_spec.1
   have hK_chart : ∀ α : S, K_α α ⊆ (chartAt H (α : M)).source := fun α =>
     (h_per_chart α).choose_spec.2.1
-  have hK_tsupp_in_int : ∀ α : S, tsupport
+  have : ∀ α : S, tsupport
       ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M (α : M)
         : C^∞⟮I, M; ℝ⟯) : M → ℝ) ⊆ interior (K_α α) := fun α =>
     (h_per_chart α).choose_spec.2.2.1
@@ -639,7 +639,7 @@ theorem contMDiff_dense_in_WkpChart_k
   set K_total : ℝ := (∑ γ : S, ∑ α : S, K_pair γ α) + 1 with hK_total_def
   have hK_total_pos : 0 < K_total := by
     rw [hK_total_def]
-    have h_sum_nn : 0 ≤ ∑ γ : S, ∑ α : S, K_pair γ α := by
+    have : 0 ≤ ∑ γ : S, ∑ α : S, K_pair γ α := by
       refine Finset.sum_nonneg ?_
       intro γ _
       refine Finset.sum_nonneg ?_

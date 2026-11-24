@@ -7,7 +7,7 @@ public import Mathlib.Order.Interval.Set.Basic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 
@@ -22,7 +22,7 @@ theorem interpolation_enclosure {t f c a u : ℝ} (hc : |f - t| < c) (hu : u ∈
       _ < c := by rw [one_mul]; exact hc
   refine ⟨hlt, fun ha => ?_⟩
   have := abs_sub_abs_le_abs_sub ((1 - u) * t + u * f) t
-  have h2 := abs_sub_comm ((1 - u) * t + u * f) t
+  have := abs_sub_comm ((1 - u) * t + u * f) t
   linarith [abs_sub_abs_le_abs_sub t ((1 - u) * t + u * f)]
 
 theorem three_quarters_lt_interpolation_deriv {d u : ℝ} (hd : 3 / 4 < d) (hu : u ∈ Icc (0 : ℝ) 1) :

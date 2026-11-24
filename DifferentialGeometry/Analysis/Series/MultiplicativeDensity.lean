@@ -43,12 +43,12 @@ theorem radialLevelDensity_of_ratio_tendsto_one {rho : ℕ → ℝ} (hpos : ∀ 
   have hspec : rho k < (1 + e / 2) * rho i := Nat.find_spec hex
   have hmin : ∀ j : ℕ, j < k → (1 + e / 2) * rho i ≤ rho j :=
     fun j hj => not_lt.mp (Nat.find_min hex (by rwa [hk] at hj))
-  have hlt : (1 + e / 2) * rho i < rho J := by
+  have : (1 + e / 2) * rho i < rho J := by
     have h := (lt_div_iff₀ (by linarith : (0 : ℝ) < 1 + e / 2)).mp hi
     rwa [mul_comm] at h
   have hJk : J < k := by
     by_contra hcon
-    have hle : rho J ≤ rho k := hanti (not_lt.mp hcon)
+    have : rho J ≤ rho k := hanti (not_lt.mp hcon)
     linarith
   have hkpos : 0 < k := Nat.lt_of_le_of_lt (Nat.zero_le J) hJk
   refine ⟨k - 1, hmin (k - 1) (Nat.sub_one_lt hkpos.ne'), ?_⟩

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.ChartP
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Manifold
 open scoped Manifold ContDiff

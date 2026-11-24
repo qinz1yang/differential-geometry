@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.RadiusEscape
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology ENNReal
@@ -38,7 +38,7 @@ theorem exists_strictMono_subsequence_escape
     exists_radius_of_not_eventually_bounded d f hsmall hfail
   have hRnonneg : 0 ≤ R := by
     by_contra h
-    have hRneg : R < 0 := lt_of_not_ge h
+    have : R < 0 := lt_of_not_ge h
     obtain ⟨n, _hn, y, hy, _hf⟩ := houter (R / 2) (by linarith) 0 0
     have hzero : ENNReal.ofReal (R / 2) = 0 :=
       ENNReal.ofReal_eq_zero.mpr (by linarith)

@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Ring
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Real
 

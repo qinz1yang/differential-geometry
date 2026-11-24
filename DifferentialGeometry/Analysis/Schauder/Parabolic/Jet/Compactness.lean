@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Schauder.Parabolic.Jet.Convergence
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter Set Topology
 open scoped NNReal

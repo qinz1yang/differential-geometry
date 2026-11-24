@@ -6,7 +6,7 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 
