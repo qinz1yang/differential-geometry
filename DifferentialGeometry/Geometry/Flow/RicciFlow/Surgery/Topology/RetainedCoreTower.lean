@@ -56,17 +56,6 @@ namespace RetainedCoreHistory
 
 end RetainedCoreHistory
 
-namespace ObservedHistory
-
-private theorem coreCompatibility_restrict {K : ObservedHistory.{u}} {t : Icc (0 : ℝ) K.horizon}
-    (i : Fin (K.restrict t).eventCount)
-    (h : ∀ j : Fin K.eventCount, (K.event j).coreCompatibility) :
-    ((K.restrict t).event i).coreCompatibility := by
-  rw [eq_of_heq (ObservedHistory.restrict_event K t i)]
-  exact h _
-
-end ObservedHistory
-
 namespace RetainedCoreObservationTower
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservationTower P g)
@@ -74,11 +63,9 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} (T : RetainedCoreObservatio
 theorem hasCoreCompatibleEvents_toObservationTower :
     hasCoreCompatibleEvents T.toObservationTower := by
   intro b hb i
-  simp only [ObservationTower.observe, ObservationTower.atIndex,
-    RetainedCoreObservationTower.toObservationTower]
-  refine ObservedHistory.coreCompatibility_restrict i ?_
-  intro j
-  exact RetainedCoreEvent.coreCompatibility ((T.history (Nat.ceil b)).coreEvent j)
+  simp only [ObservationTower.observe, ObservationTower.atIndex]
+  rw [eq_of_heq (ObservedHistory.restrict_event _ _ i)]
+  exact RetainedCoreEvent.coreCompatibility ((T.history (Nat.ceil b)).coreEvent _)
 
 end RetainedCoreObservationTower
 
@@ -97,19 +84,18 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 @[simp] theorem empty_eventCount (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g : P.Metric) (n : ℕ) : ((empty P g).history n).eventCount = 0 := rfl
 
-private theorem restrict_eventCount_eq_zero {H : ObservedHistory.{u}}
-    (t : Icc (0 : ℝ) H.horizon) (hc : H.eventCount = 0) : (H.restrict t).eventCount = 0 := by
-  rw [ObservedHistory.restrict_eventCount]
-  have hlt := (H.activeStage t).isLt
-  omega
-
 private theorem empty_observe_eventCount (P : OrientedThreeStage.{u}) [IsEmpty P.Carrier]
     (g : P.Metric) (b : ℝ) (hb : 0 ≤ b) :
-    ((empty P g).toObservationTower.observe b hb).eventCount = 0 :=
-  restrict_eventCount_eq_zero (H := (empty P g).toObservationTower.history (Nat.ceil b)) _
-    (by
-      rw [RetainedCoreObservationTower.toObservationTower, RetainedCoreHistory.toHistory_eventCount]
-      exact RetainedCoreObservationTower.empty_eventCount P g (Nat.ceil b))
+    ((empty P g).toObservationTower.observe b hb).eventCount = 0 := by
+  simp only [ObservationTower.observe, ObservationTower.atIndex]
+  rw [ObservedHistory.restrict_eventCount]
+  let t : Icc (0 : ℝ) ((empty P g).toObservationTower.history (Nat.ceil b)).horizon :=
+    ⟨b, hb, by rw [ObservationTower.horizon_eq]; exact Nat.le_ceil b⟩
+  have hlt := ((empty P g).toObservationTower.history (Nat.ceil b)).activeStage t |>.isLt
+  have hzero : ((empty P g).toObservationTower.history (Nat.ceil b)).eventCount = 0 :=
+    RetainedCoreObservationTower.empty_eventCount P g (Nat.ceil b)
+  change (((empty P g).toObservationTower.history (Nat.ceil b)).activeStage t).val = 0
+  omega
 
 theorem towerExtinct_empty (P : OrientedThreeStage.{u}) [hP : IsEmpty P.Carrier]
     (g : P.Metric) :
