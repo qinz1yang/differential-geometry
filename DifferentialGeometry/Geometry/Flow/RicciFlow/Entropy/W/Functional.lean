@@ -93,23 +93,6 @@ private theorem wEntropyBracket_scale_eq {n : Nat} {tau c : Real}
             rw [hscalar x, hgrad x]
   rw [hmain]
 
-theorem wFunctional_scale_invariant_of_weightedMeasure_eq [MeasurableSpace M]
-    {mu scaledMu : Measure M} {n : Nat} {tau c : Real}
-    {scalarCurvature gradPotentialNormSq scaledScalarCurvature
-      scaledGradPotentialNormSq potential : M -> Real}
-    (hmeasure :
-      perelmanWeightedMeasure scaledMu n (c * tau) potential =
-        perelmanWeightedMeasure mu n tau potential)
-    (hscalar : ∀ x : M, c * scaledScalarCurvature x = scalarCurvature x)
-    (hgrad : ∀ x : M, c * scaledGradPotentialNormSq x = gradPotentialNormSq x) :
-    wFunctional scaledMu n (c * tau) scaledScalarCurvature
-        scaledGradPotentialNormSq potential =
-      wFunctional mu n tau scalarCurvature gradPotentialNormSq potential := by
-  unfold wFunctional
-  rw [hmeasure]
-  exact integral_congr_ae <| Filter.Eventually.of_forall fun x =>
-    wEntropyBracket_scale_eq (M := M) hscalar hgrad x
-
 theorem wFunctional_diffeomorphism_invariant_of_map [MeasurableSpace M]
     {mu pullbackMu : Measure M} {n : Nat} {tau : Real}
     {scalarCurvature gradPotentialNormSq potential : M -> Real} (phi : M -> M)
