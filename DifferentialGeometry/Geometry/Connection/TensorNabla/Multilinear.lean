@@ -32,15 +32,6 @@ theorem contMDiff_curry_zero :
           (𝕜 := ℝ) (F := F) (E := V) p.1 p.2⟩ : TotalSpace ℝ (Bundle.Trivial M ℝ))) :=
   ContMDiff.multilinear_bundle_curry_zero contMDiff_id
 
-private theorem contMDiff_uncurry_zero :
-    ContMDiff (I.prod 𝓘(ℝ, ℝ))
-      (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin 0 => F) ℝ)) ∞
-      (fun p : TotalSpace ℝ (Bundle.Trivial M ℝ) =>
-        (⟨p.1, (Bundle.continuousMultilinearMap.curryFin0Equiv
-          (𝕜 := ℝ) (F := F) (E := V) p.1).symm p.2⟩ : TotalSpace
-            (ContinuousMultilinearMap ℝ (fun _ : Fin 0 => F) ℝ)
-            (Bundle.continuousMultilinearMap ℝ 0 F V))) :=
-  ContMDiff.multilinear_bundle_uncurry_zero contMDiff_id
 
 theorem contMDiff_curry_succ (k : ℕ) :
     ContMDiff (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin (k + 1) => F) ℝ))
@@ -53,16 +44,6 @@ theorem contMDiff_curry_succ (k : ℕ) :
             (fun x => V x →L[ℝ] Bundle.continuousMultilinearMap ℝ k F V x))) :=
   ContMDiff.multilinear_bundle_curry_left contMDiff_id
 
-private theorem contMDiff_uncurry_succ (k : ℕ) :
-    ContMDiff (I.prod 𝓘(ℝ, F →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ))
-      (I.prod 𝓘(ℝ, ContinuousMultilinearMap ℝ (fun _ : Fin (k + 1) => F) ℝ)) ∞
-      (fun p : TotalSpace (F →L[ℝ] ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)
-        (fun x => V x →L[ℝ] Bundle.continuousMultilinearMap ℝ k F V x) =>
-        (⟨p.1, (Bundle.continuousMultilinearMap.curryLeftEquiv
-          (𝕜 := ℝ) (F := F) (E := V) k p.1).symm p.2⟩ : TotalSpace
-            (ContinuousMultilinearMap ℝ (fun _ : Fin (k + 1) => F) ℝ)
-            (Bundle.continuousMultilinearMap ℝ (k + 1) F V))) :=
-  ContMDiff.multilinear_bundle_uncurry_left contMDiff_id
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   [IsManifold I ∞ M] [T2Space M] [ContMDiffVectorBundle ∞ F V I]
@@ -86,22 +67,6 @@ def multilinear (cov : CovariantDerivative I F V) : (k : ℕ) →
         I M F V (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)
         (Bundle.continuousMultilinearMap ℝ k F V) cov (multilinear cov k))
 
-private theorem multilinear_succ_contMDiff (cov : CovariantDerivative I F V)
-    [ContMDiffCovariantDerivative cov ∞] (k : ℕ)
-    (ih : ContMDiffCovariantDerivative (multilinear cov k) ∞) :
-    ContMDiffCovariantDerivative (multilinear cov (k + 1)) ∞ := by
-  let : CompleteSpace E := FiniteDimensional.complete ℝ E
-  let : CompleteSpace F := FiniteDimensional.complete ℝ F
-  let := ih
-  let covH := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
-    I M F V (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)
-    (Bundle.continuousMultilinearMap ℝ k F V) cov (multilinear cov k)
-  have hH : ContMDiffCovariantDerivative covH ∞ := inferInstance
-  exact ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
-    (fun x => (Bundle.continuousMultilinearMap.curryLeftEquiv
-      (𝕜 := ℝ) (F := F) (E := V) k x).toLinearEquiv)
-    (contMDiff_curry_succ (I := I) (F := F) (V := V) k)
-    (contMDiff_uncurry_succ (I := I) (F := F) (V := V) k) covH
 
 instance multilinear_contMDiff (cov : CovariantDerivative I F V)
     [ContMDiffCovariantDerivative cov ∞] (k : ℕ) :
@@ -109,8 +74,24 @@ instance multilinear_contMDiff (cov : CovariantDerivative I F V)
   induction k with
   | zero =>
     exact ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv _
-      contMDiff_curry_zero contMDiff_uncurry_zero (trivial I M ℝ)
-  | succ k ih => exact multilinear_succ_contMDiff cov k ih
+      contMDiff_curry_zero (ContMDiff.multilinear_bundle_uncurry_zero contMDiff_id) (trivial I M ℝ)
+  | succ k ih =>
+    have hsucc :
+        ContMDiffCovariantDerivative (multilinear cov (k + 1)) ∞
+        := by
+          let : CompleteSpace E := FiniteDimensional.complete ℝ E
+          let : CompleteSpace F := FiniteDimensional.complete ℝ F
+          let := ih
+          let covH := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen
+            I M F V (ContinuousMultilinearMap ℝ (fun _ : Fin k => F) ℝ)
+            (Bundle.continuousMultilinearMap ℝ k F V) cov (multilinear cov k)
+          have hH : ContMDiffCovariantDerivative covH ∞ := inferInstance
+          exact ContMDiffCovariantDerivative.pullbackFiberwiseLinearEquiv
+            (fun x => (Bundle.continuousMultilinearMap.curryLeftEquiv
+              (𝕜 := ℝ) (F := F) (E := V) k x).toLinearEquiv)
+            (contMDiff_curry_succ (I := I) (F := F) (V := V) k)
+            (ContMDiff.multilinear_bundle_uncurry_left contMDiff_id) covH
+    exact hsucc
 
 theorem multilinear_apply_zero (cov : CovariantDerivative I F V)
     (T : ∀ x, Bundle.continuousMultilinearMap ℝ 0 F V x)
