@@ -135,15 +135,6 @@ theorem smoothChartExt_support_subset_kPouCompact
     exact smoothChartExt_apply_of_notMem_target (I := I) (M := M) g α v h_notMem
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem smoothChartExt_tsupport_subset_kPouCompact
-    (g : SmoothRiemannianMetric I M) (α : M) (v : SmoothScalar g) :
-    tsupport (smoothChartExt (I := I) (M := M) g α v) ⊆
-      kPouCompact (I := I) (M := M) α := by
-  refine closure_minimal (smoothChartExt_support_subset_kPouCompact
-    (I := I) (M := M) g α v) ?_
-  exact (kPouCompact_isCompact (I := I) (M := M) α).isClosed
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem smoothChartExtPartial_tsupport_subset_kPouCompact
     (g : SmoothRiemannianMetric I M) (α : M) (j : Fin (Module.finrank ℝ E))
     (v : SmoothScalar g) :
@@ -153,7 +144,9 @@ theorem smoothChartExtPartial_tsupport_subset_kPouCompact
       tsupport (smoothChartExt (I := I) (M := M) g α v) :=
     tsupport_fderiv_apply_subset (𝕜 := ℝ) (EuclideanSpace.single j 1)
   exact h_fderiv_support.trans
-    (smoothChartExt_tsupport_subset_kPouCompact (I := I) (M := M) g α v)
+    (closure_minimal
+      (smoothChartExt_support_subset_kPouCompact (I := I) (M := M) g α v)
+      (kPouCompact_isCompact (I := I) (M := M) α).isClosed)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 theorem exists_density_sup_on_kPouCompact
