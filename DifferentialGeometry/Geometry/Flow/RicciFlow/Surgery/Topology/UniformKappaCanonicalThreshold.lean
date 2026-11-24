@@ -32,13 +32,6 @@ private theorem curvatureOperatorLowerBoundAt_mono_three {M : Type u} [Topologic
     (((DimensionThree.curvatureOperatorLowerBoundAt_iff_neg_sectionalMin_le
       (I := Topology.Manifold.ThreeSpaceModel) g basis horth).mp h).trans hK)
 
-private theorem rescalePinchingFunction_antitone_scale {Phi : ℝ → ℝ}
-    (hPhi : DifferentialGeometry.Analysis.AdmissiblePinchingFunction Phi) {A₀ A : ℝ} (hA₀ : 0 < A₀)
-    (hA : A₀ ≤ A) (v : ℝ) :
-    DifferentialGeometry.Analysis.rescalePinchingFunction A Phi v ≤ DifferentialGeometry.Analysis.rescalePinchingFunction A₀ Phi v := by
-  exact DifferentialGeometry.Analysis.rescalePinchingFunction_antitone
-    hPhi hA₀ hA v
-
 theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
     {eps : ℝ} (heps : 0 < eps) (hsmall : eps < 1 / 11) :
     ∃ C : ℝ, 1 ≤ C ∧
@@ -172,7 +165,7 @@ theorem exists_uniform_canonical_threshold_of_parabolically_noncollapsed
       (DifferentialGeometry.Analysis.rescalePinchingFunction (rho ^ 2)⁻¹ Phi) := by
     intro v hv y
     exact curvatureOperatorLowerBoundAt_mono_three _ _ _ (hpin2 v (h3car hv) y)
-      (rescalePinchingFunction_antitone_scale hPhi hA₀ hA0A _)
+      (DifferentialGeometry.Analysis.rescalePinchingFunction_antitone hPhi hA₀ hA0A _)
   have hncAux : Perelman.ParabolicallyKappaNoncollapsedBelowScale
       ((G.flow.timeShift a).timeRestrict W) kappa rho := by
     refine ⟨hrho, ?_⟩
