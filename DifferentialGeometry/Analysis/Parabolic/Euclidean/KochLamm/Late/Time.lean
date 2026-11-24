@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Exponents
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
 

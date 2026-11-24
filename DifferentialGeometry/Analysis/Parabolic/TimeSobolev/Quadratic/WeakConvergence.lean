@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.Operator.WeakConvergence
