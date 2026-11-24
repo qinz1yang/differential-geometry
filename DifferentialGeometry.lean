@@ -1797,7 +1797,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.AreaEnergy
 public import DifferentialGeometry.Analysis.InnerProductSpace.AsymmetricTestSaturation
 public import DifferentialGeometry.Analysis.InnerProductSpace.Basic
 public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearConormalStability
-public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearForm
 public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearForm.Nullspace
 public import DifferentialGeometry.Analysis.InnerProductSpace.BilinearOperatorNorm
 public import DifferentialGeometry.Analysis.InnerProductSpace.BlockCoisometry
