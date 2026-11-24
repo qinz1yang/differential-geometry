@@ -78,14 +78,6 @@ theorem smooth_exact_disk_density_of_plateauDiskDensity
       Tendsto (fun j => diskArea g (w j).map) atTop (𝓝 (diskArea g v.1.map)) :=
   hd v
 
-omit [FiniteDimensional ℝ E] in
-theorem exists_smoothDisk_sequence_of_smoothDisk (g : SmoothRiemannianMetric I Q)
-    (γ : Surgery.Topology.ContinuousFreeLoop Q) (w : SmoothDisk (I := I) (Q := Q))
-    (htrace : ∀ θ, w.map (diskBoundary θ) = γ θ) :
-    ∃ w' : ℕ → SmoothDisk (I := I) (Q := Q),
-      (∀ j θ, (w' j).map (diskBoundary θ) = γ θ) ∧
-      Tendsto (fun j => diskArea g (w' j).map) atTop (𝓝 (diskArea g w.map)) :=
-  ⟨fun _ => w, fun _ _ => htrace _, tendsto_const_nhds⟩
 
 theorem hasDiskSmoothExtensionDensity_of_smoothDisk_competitors [I.Boundaryless] [T2Space Q]
     [CompactSpace Q] [Nonempty Q] (g : SmoothRiemannianMetric I Q)
