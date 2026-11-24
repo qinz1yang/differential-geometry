@@ -30,9 +30,6 @@ theorem isImmersion_cellOne_val :
     Manifold.IsImmersion (𝓡∂ 1) (𝓡 1) ∞ (Subtype.val : ClosedCell 1 → EuclideanSpace ℝ (Fin 1)) :=
   (DifferentialGeometry.Topology.Manifold.isSmoothEmbedding_closedCell_inclusion 0).isImmersion
 
-theorem abs_apply_le_one (z : ClosedCell 1) : |(z : EuclideanSpace ℝ (Fin 1)) 0| ≤ 1 :=
-  (PiLp.norm_apply_le (z : EuclideanSpace ℝ (Fin 1)) 0).trans z.2
-
 theorem eq_single (x : EuclideanSpace ℝ (Fin 1)) : EuclideanSpace.single (0 : Fin 1) (x 0) = x := by
   ext i
   fin_cases i
@@ -40,7 +37,7 @@ theorem eq_single (x : EuclideanSpace ℝ (Fin 1)) : EuclideanSpace.single (0 : 
 
 def cellOneToIcc (z : ClosedCell 1) : Icc (0 : ℝ) 1 :=
   ⟨((z : EuclideanSpace ℝ (Fin 1)) 0 + 1) / 2, by
-    have h := abs_le.mp (abs_apply_le_one z)
+    have h := abs_le.mp ((PiLp.norm_apply_le (z : EuclideanSpace ℝ (Fin 1)) 0).trans z.2)
     constructor <;> linarith [h.1, h.2]⟩
 
 def iccToCellOne (t : Icc (0 : ℝ) 1) : ClosedCell 1 :=
