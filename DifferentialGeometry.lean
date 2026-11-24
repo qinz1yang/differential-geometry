@@ -2952,7 +2952,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianEquat
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianScalarSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeDual
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeEquation
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatHessianTimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatInteriorRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatNirenbergEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.HeatThirdWeakDerivative
