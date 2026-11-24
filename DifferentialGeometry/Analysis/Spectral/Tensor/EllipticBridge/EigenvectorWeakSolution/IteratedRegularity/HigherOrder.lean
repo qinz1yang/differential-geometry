@@ -52,18 +52,6 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M]
   [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma fin_cons_last_succ
-    {a : Fin (Module.finrank ℝ E)} {m : ℕ}
-    (dirs : Fin (m + 1) → Fin (Module.finrank ℝ E)) :
-    (Fin.cons a dirs : Fin (m + 2) → Fin (Module.finrank ℝ E))
-        (Fin.last (m + 1)) = dirs (Fin.last m) := by
-  have h : (Fin.last (m + 1) : Fin (m + 2)) = (Fin.last m).succ := by
-    ext; simp [Fin.last]
-  rw [h, Fin.cons_succ]
-
-omit [CompleteSpace E] [CompactSpace M] [I.Boundaryless] [T2Space M]
-  [SigmaCompactSpace M] in
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma fin_initial_cons
     {a : Fin (Module.finrank ℝ E)} {m : ℕ}
     (dirs : Fin (m + 1) → Fin (Module.finrank ℝ E)) :
