@@ -37,13 +37,6 @@ namespace SmoothDiffeoBounded
 variable {d : ℕ} {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
     (Φ : SmoothDiffeoBounded d Ω Ω')
 
-lemma image_toFun : Φ.toFun '' Ω = Ω' := Φ.bijOn.image_eq
-
-lemma injOn_toFun : Set.InjOn Φ.toFun Ω := Φ.bijOn.injOn
-
-lemma mapsTo_toFun {x : EuclideanSpace ℝ (Fin d)} (hx : x ∈ Ω) :
-    Φ.toFun x ∈ Ω' := Φ.bijOn.mapsTo hx
-
 lemma mapsTo_invFun {y : EuclideanSpace ℝ (Fin d)} (hy : y ∈ Ω') :
     Φ.invFun y ∈ Ω := Φ.invFun_bijOn.mapsTo hy
 
@@ -88,7 +81,7 @@ lemma toFun_preimage_inter_eq_invFun_image
   simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_image]
   constructor
   · rintro ⟨hxs, hxΩ⟩
-    refine ⟨Φ.toFun x, ⟨hxs, Φ.mapsTo_toFun hxΩ⟩, Φ.left_inv hxΩ⟩
+    refine ⟨Φ.toFun x, ⟨hxs, Φ.bijOn.mapsTo hxΩ⟩, Φ.left_inv hxΩ⟩
   · rintro ⟨y, ⟨hys, hyΩ'⟩, hxy⟩
     refine ⟨?_, ?_⟩
     · rw [← hxy, Φ.right_inv hyΩ']; exact hys
