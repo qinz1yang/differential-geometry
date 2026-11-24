@@ -204,22 +204,6 @@ theorem canonicalMetric_ricciTensor_ker_map
     rw [hRic, e.apply_symm_apply, hv]
     rfl
 
-theorem canonicalMetric_ricciTensor_nullity
-    (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
-    (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
-    (hsol : gradientRicciSoliton (I := I) g f sigma)
-    {t : Real} (ht : t ∈ canonicalTimeDomain sigma) (x : M) :
-    Module.finrank Real (ricciTensor (I := I)
-      (canonicalMetric (I := I) g f sigma hcomplete hsol ht) x).ker =
-    Module.finrank Real (ricciTensor (I := I) g
-      (canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
-        (canonicalFlowParameter sigma t) x)).ker := by
-  let Φ := canonicalFlowDiffeomorph (I := I) g f sigma hcomplete hsol
-    (canonicalFlowParameter sigma t)
-  let e := Φ.mfderivToContinuousLinearEquiv (by decide) x
-  rw [← canonicalMetric_ricciTensor_ker_map g f sigma hcomplete hsol ht x]
-  exact (e.toLinearEquiv.finrank_map_eq _).symm
-
 theorem canonicalMetric_ricciTensor_pos_everywhere_iff
     (g : SmoothRiemannianMetric I M) (f : C^∞⟮I, M; Real⟯)
     (sigma : Real) (hcomplete : RiemannianMetricComplete (I := I) g)
