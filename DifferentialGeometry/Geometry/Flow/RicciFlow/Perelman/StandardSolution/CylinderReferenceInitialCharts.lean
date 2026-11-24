@@ -267,8 +267,6 @@ theorem cylinderReferenceInitialMap_pointed_of_distance (x : (EuclideanSpace ℝ
   · change cylinderReferenceInitialMap (StandardCap.pointedInitialRotation x) ‖x‖ L hfit
       (cylinderReferenceCopy.equiv (spherePoint, 0)) = x
     rw [cylinderReferenceInitialMap_apply]
-    change StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation x) ‖x‖
-      (cylinderReferenceCopy.equiv.symm (cylinderReferenceCopy.equiv (spherePoint, 0))) = x
     rw [cylinderReferenceCopy.equiv.symm_apply_apply]
     exact StandardCap.pointedInitialRotation_center x
 
