@@ -2683,7 +2683,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.GlobalExistence
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Parametric
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Solution
 public import DifferentialGeometry.Analysis.ODE.Flow.LinearODE.Variational
-public import DifferentialGeometry.Analysis.ODE.Flow.LipschitzBounds
 public import DifferentialGeometry.Analysis.ODE.Flow.LocalIntegralCurve
 public import DifferentialGeometry.Analysis.ODE.Flow.Lyapunov
 public import DifferentialGeometry.Analysis.ODE.Flow.NoReturn
