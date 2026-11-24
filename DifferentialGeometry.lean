@@ -11104,7 +11104,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Clo
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsFromExits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsSourceRealization
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainSectionBinding
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainSlimArcs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCollapseFromResidualExits
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedCollapseGraphOrGeometric
