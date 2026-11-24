@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.CutoffIntegral
+public import DifferentialGeometry.Analysis.Calculus.Cutoff.Profile
 public import DifferentialGeometry.Geometry.Comparison.Distance.Calabi
 public import DifferentialGeometry.Geometry.Comparison.DistanceIndex
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CalabiTail
