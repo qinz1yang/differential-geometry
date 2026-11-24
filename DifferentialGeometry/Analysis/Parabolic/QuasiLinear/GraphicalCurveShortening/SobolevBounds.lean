@@ -37,13 +37,6 @@ private theorem exists_lp_graphDiffusionCoefficient_h2_bound
       (Ω := Ω) (ι := ι) g F hF R
   exact ⟨C, hC, fun μ _ p u hu a ha hbound heval => hc μ hu a ha hbound heval⟩
 
-private theorem memLp_linear_shift
-    {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    (L : X →L[ℝ] Y) (f : X) {T : ℝ} (u : timeL2 X T) :
-    MemLp (fun t => L (f + u t)) 2 (timeMeasure T) :=
-  L.comp_memLp' ((memLp_const f).add (Lp.memLp u))
-
 private theorem graph_slope_h2_inclusion
     {ι : Type*}
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -121,7 +114,7 @@ private theorem exists_timeL2_graphDiffusionCoefficient_h2_of_bounded_state
   let slope : ℝ → PiLp 2 (fun _ : ι => TensorHs g 0 0 2) :=
     fun t => D₂ (f₀ + u t)
   have hslope : MemLp slope 2 (timeMeasure T) :=
-    memLp_linear_shift D₂ f₀ u
+    D₂.comp_memLp' ((memLp_const f₀).add (Lp.memLp u))
   have ha : AEStronglyMeasurable (fun t => alpha (w t)) (timeMeasure T) :=
     hAlpha.comp_aestronglyMeasurable hw
   have hbound : ∀ᵐ t ∂timeMeasure T, ‖P (slope t)‖ ≤ ‖D₁‖ * (‖K f₀‖ + R) := by
