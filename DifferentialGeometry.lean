@@ -1944,7 +1944,6 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.ChordAngle
 public import DifferentialGeometry.Analysis.InnerProductSpace.CodimOne
 public import DifferentialGeometry.Analysis.InnerProductSpace.CofactorNormal
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
-public import DifferentialGeometry.Analysis.InnerProductSpace.CompactFamily
 public import DifferentialGeometry.Analysis.InnerProductSpace.Complexification
 public import DifferentialGeometry.Analysis.InnerProductSpace.ComplexificationRealPart
 public import DifferentialGeometry.Analysis.InnerProductSpace.ConformalComposition
