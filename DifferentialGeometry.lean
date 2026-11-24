@@ -3009,11 +3009,9 @@ public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GalerkinTimeL2
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GivenGradientCommutator
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientEnergy
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientFluxBound
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientH1
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientMassPairing
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientScalarSource
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceDual
-public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceExpansion
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientSourceRegularity
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTensorEquation
 public import DifferentialGeometry.Analysis.Parabolic.Dirichlet.GradientTimeDual
