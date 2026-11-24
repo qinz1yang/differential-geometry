@@ -20,13 +20,6 @@ open CurveShortening
 
 variable {g' g phi : ℝ → ℝ} {a b : ℝ}
 
-private theorem sub_le_integral_of_upperDini_of_le_Ico (hab : a ≤ b)
-    (hcont : ContinuousOn g (Icc a b)) (hDini : ∀ x ∈ Ico a b, ∀ r : ℝ, g' x < r →
-      ∀ᶠ z in 𝓝[>] x, slope g x z < r)
-    (phiint : IntegrableOn phi (Icc a b)) (hphig : ∀ x ∈ Ico a b, g' x ≤ phi x) :
-    g b - g a ≤ ∫ y in a..b, phi y := by
-  exact DifferentialGeometry.Analysis.sub_le_integral_of_upperDini_le hab hcont hDini phiint hphig
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [CompleteSpace E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
