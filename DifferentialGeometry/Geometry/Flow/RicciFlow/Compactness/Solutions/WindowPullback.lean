@@ -282,16 +282,5 @@ noncomputable def solutionWindowCompactnessPullback
     rw [hset]
     exact hK.image Φ.symm.continuous
 
-theorem hasMetricWindowSubsequence_of_pullback
-    [NeZero (Module.finrank ℝ E)]
-    [BoundarylessManifold I M] [BoundarylessManifold I N]
-    [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I ((∞ : WithTop ℕ∞) + 1) M]
-    [IsManifold I 1 N] [IsManifold I 2 N] [IsManifold I ((∞ : WithTop ℕ∞) + 1) N]
-    [T2Space N]
-    (hne : Nonempty M) (W : SolutionWindowCompactness (I := I) (M := N)) (Φ : M ≃ₘ⟮I, I⟯ N) :
-    HasMetricWindowSubsequence (E := E) (H := H) (I := I) (M := M) :=
-  hasMetricWindowSubsequence_of_solution (I := I) hne
-    (solutionWindowCompactnessPullback (I := I) W Φ)
-
 end CheegerGromovCompactness
 end DifferentialGeometry
