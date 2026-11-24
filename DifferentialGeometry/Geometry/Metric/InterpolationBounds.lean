@@ -48,7 +48,9 @@ theorem exists_geodesicInterpolation_ambient_bound (g : SmoothRiemannianMetric �
     exists_compact_embedding_and_retraction (E := E) (M := M)
   refine ⟨n, e, r, he, hleft, ?_⟩
   by_cases hdim : Module.finrank ℝ E = 0
-  · let : Subsingleton M := subsingleton_of_zero_model hdim
+  · let : Subsingleton E := Module.finrank_zero_iff.mp hdim
+    let : DiscreteTopology M := ChartedSpace.discreteTopology E M
+    let : Subsingleton M := subsingleton_of_preconnected_totallyDisconnected
     let q : M := Classical.choice ‹Nonempty M›
     have hconst : geodesicInterpolation g = fun _ _ _ => q := by
       funext x y t
@@ -83,7 +85,9 @@ theorem riemannianEDistOf_geodesicInterpolation
     riemannianEDistOf g (geodesicInterpolation g x y s) (geodesicInterpolation g x y t) =
       ENNReal.ofReal |s - t| * riemannianEDistOf g x y := by
   by_cases hdim : Module.finrank ℝ E = 0
-  · let : Subsingleton M := subsingleton_of_zero_model hdim
+  · let : Subsingleton E := Module.finrank_zero_iff.mp hdim
+    let : DiscreteTopology M := ChartedSpace.discreteTopology E M
+    let : Subsingleton M := subsingleton_of_preconnected_totallyDisconnected
     have hyx : y = x := Subsingleton.elim y x
     subst hyx
     simp only [geodesicInterpolation, dite_eq_left hdim, riemannianEDistOf_self, mul_zero]
