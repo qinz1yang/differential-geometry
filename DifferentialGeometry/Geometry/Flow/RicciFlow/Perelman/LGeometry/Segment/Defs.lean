@@ -29,13 +29,6 @@ def isFiniteActionLCurve (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
     IntervalIntegrable (lDensity S T gamma) volume a b ∧
     ∀ s ∈ Icc a b, (gamma s, T - s) ∈ Ω
 
-theorem isFiniteActionLCurve.absolutelyContinuousOnInterval
-    (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
-    (Ω : Set (M × ℝ)) (a b : ℝ) (gamma : ℝ → M)
-    (hgamma : isFiniteActionLCurve S T Ω a b gamma) :
-    let _ : PseudoMetricSpace M := (S.base.metric T).toPseudoMetricSpace
-    AbsolutelyContinuousOnInterval gamma a b := hgamma.1
-
 theorem isFiniteActionLCurve_congr_region
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ)
     {Ω Ω' : Set (M × ℝ)} {a b : ℝ} (gamma : ℝ → M)
