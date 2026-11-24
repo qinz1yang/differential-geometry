@@ -110,15 +110,6 @@ theorem FiniteControlledRadius.eventually_escape_window
     h.curvature_limit.eventually_gt_atTop C
   exact hdist.and hcurv
 
-theorem FiniteControlledRadius.exists_source_index_after
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
-    {X : NormalizedSequence.{u} eps kappa sigma Phi}
-    (h : FiniteControlledRadius X) {eta C : ℝ} (heta : 0 < eta) :
-    ∃ N : ℕ, ∀ i : ℕ, N ≤ i →
-      |Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| < eta ∧
-        C < (X.term i).S.scalar 0 (h.points i) := by
-  exact Filter.eventually_atTop.mp (h.eventually_escape_window heta)
-
 theorem FiniteControlledRadius.exists_strictMono_source_escape
     {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     {X : NormalizedSequence.{u} eps kappa sigma Phi}
@@ -128,14 +119,14 @@ theorem FiniteControlledRadius.exists_strictMono_source_escape
           1 / ((k : ℝ) + 1) ∧
         (k : ℝ) < (X.term (I k)).S.scalar 0 (h.points (I k)) := by
   let N : ℕ → ℕ := fun k => Classical.choose
-    (h.exists_source_index_after (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity))
+    (Filter.eventually_atTop.mp (h.eventually_escape_window (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity)))
   have hN : ∀ k i, N k ≤ i →
       |Geometry.Metric.metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint (h.points i) - h.radius| <
           1 / ((k : ℝ) + 1) ∧
         (k : ℝ) < (X.term i).S.scalar 0 (h.points i) := by
     intro k i hi
     exact Classical.choose_spec
-      (h.exists_source_index_after (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity)) i hi
+      (Filter.eventually_atTop.mp (h.eventually_escape_window (eta := 1 / ((k : ℝ) + 1)) (C := (k : ℝ)) (by positivity))) i hi
   let I : ℕ → ℕ := fun k => Nat.rec (N 0) (fun k prev => max (N (k + 1)) (prev + 1)) k
   have hstep : ∀ k, I k < I (k + 1) := by
     intro k
