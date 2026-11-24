@@ -67,11 +67,6 @@ section LinearAlgebra
 
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
 
-theorem eq_repr_smul_basis_zero (b : Basis (Fin 1) ℝ V) (w : V) :
-    w = b.repr w 0 • b 0 := by
-  conv_lhs => rw [← b.sum_repr w]
-  simp
-
 theorem exists_basis_orientation_eq [FiniteDimensional ℝ V] (h : finrank ℝ V = 1)
     (o : Orientation ℝ V (Fin 1)) : ∃ b : Basis (Fin 1) ℝ V, b.orientation = o := by
   let b₀ : Basis (Fin 1) ℝ V := Module.finBasisOfFinrankEq ℝ V h
@@ -93,7 +88,10 @@ theorem convex_basis_orientation (o : Orientation ℝ V (Fin 1)) :
     Convex ℝ {w : V | ∃ b : Basis (Fin 1) ℝ V, b 0 = w ∧ b.orientation = o} := by
   rintro w₁ ⟨b₁, rfl, h₁⟩ w₂ ⟨b₂, rfl, h₂⟩ a c ha hc hac
   set r := b₁.repr (b₂ 0) 0
-  have hr : b₂ 0 = r • b₁ 0 := eq_repr_smul_basis_zero b₁ (b₂ 0)
+  have hr : b₂ 0 = r • b₁ 0 := by
+    change b₂ 0 = (b₁.repr (b₂ 0)) 0 • b₁ 0
+    conv_lhs => rw [← b₁.sum_repr (b₂ 0)]
+    simp
   have hr0 : r ≠ 0 := by
     intro h
     apply b₂.ne_zero 0
