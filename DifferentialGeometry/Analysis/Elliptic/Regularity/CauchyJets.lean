@@ -51,20 +51,6 @@ private theorem continuousOn_ellipticOperator
     exact (hbeta i).mul (hd.clm_apply contDiffOn_const)
   exact ((hprincipal.add hdrift).add (hc.mul hw)).continuousOn
 
-private theorem fderiv_fderiv_curve_tangent_eq_zero
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {w : E → ℝ} {z τ : E} {γ : ℝ → E}
-    (hw : ContDiffAt ℝ 2 w z) (hγ : HasDerivAt γ τ 0) (hγ0 : γ 0 = z)
-    (hzero : (fun t => fderiv ℝ w (γ t)) =ᶠ[𝓝 0] (fun _ => 0)) :
-    fderiv ℝ (fderiv ℝ w) z τ = 0 := by
-  have hd := (hw.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
-  have hdγ : HasFDerivAt (fderiv ℝ w) (fderiv ℝ (fderiv ℝ w) z) (γ 0) := by
-    simpa only [hγ0] using hd.hasFDerivAt
-  have hcomp := hdγ.comp_hasDerivAt 0 hγ
-  have hconst : HasDerivAt (fun t => fderiv ℝ w (γ t)) 0 0 :=
-    (hasDerivAt_const (0 : ℝ) (0 : E →L[ℝ] ℝ)).congr_of_eventuallyEq hzero
-  exact hcomp.unique hconst
-
 private theorem symmetric_form_eq_zero_of_posDef_contraction
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (e : OrthonormalBasis (Fin 2) ℝ E)
@@ -184,7 +170,14 @@ theorem fderiv_fderiv_eq_zero_on_regular_frontier_of_elliptic
   have hnearZero : (fun t => fderiv ℝ w (γ t)) =ᶠ[𝓝 0] (fun _ => 0) := by
     filter_upwards [hnear] with t ht
     exact (hzero _ ht).2
-  have hker := fderiv_fderiv_curve_tangent_eq_zero hw2 hγ hγ0 hnearZero
+  have hker : fderiv ℝ (fderiv ℝ w) z τ = 0 := by
+    have hd := (hw2.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
+    have hdγ : HasFDerivAt (fderiv ℝ w) (fderiv ℝ (fderiv ℝ w) z) (γ 0) := by
+      simpa only [hγ0] using hd.hasFDerivAt
+    have hcomp := hdγ.comp_hasDerivAt 0 hγ
+    have hconst : HasDerivAt (fun t => fderiv ℝ w (γ t)) 0 0 :=
+      (hasDerivAt_const (0 : ℝ) (0 : E →L[ℝ] ℝ)).congr_of_eventuallyEq hnearZero
+    exact hcomp.unique hconst
   have hOp0 := hEqClosed ⟨hz.1, frontier_subset_closure hz.2⟩
   have hprincipal : (∑ i : Fin 2, ∑ j : Fin 2, A z i j *
       fderiv ℝ (fderiv ℝ w) z (e i) (e j)) = 0 := by
