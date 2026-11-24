@@ -77,8 +77,8 @@ theorem exists_loopCircle_param_of_arc_decomposition
     ∃ g : loopCircle → E, Continuous g ∧ BijOn g univ S ∧
       g '' ((fun t : ℝ => (t : loopCircle)) '' Icc 0 ((1 : ℝ) / 2)) = A ∧
         g ((0 : ℝ) : loopCircle) = γ 0 ∧ g (((1 : ℝ) / 2 : ℝ) : loopCircle) = γ 1 := by
-  set pA : Path (γ 0) (γ 1) := arcPathOfParam hγ with hpAdef
-  set pB : Path (γ 1) (γ 0) := arcPathOfParamRev hδ hδ1 hδ0 with hpBdef
+  set pA : Path (γ 0) (γ 1) := arcPathOfParam hγ
+  set pB : Path (γ 1) (γ 0) := arcPathOfParamRev hδ hδ1 hδ0
   set ℓ : Path (γ 0) (γ 0) := pA.trans pB with hℓdef
   have hrangeA : Set.range pA = A := range_arcPathOfParam hγ
   have hrangeB : Set.range pB = B := range_arcPathOfParamRev hδ hδ1 hδ0
