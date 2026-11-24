@@ -1362,7 +1362,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.WeakEqu
 public import DifferentialGeometry.Analysis.Elliptic.Planar.CoordinateChange
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Dirichlet
 public import DifferentialGeometry.Analysis.Elliptic.Planar.FirstOrderReduction
-public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientFactorJets
 public import DifferentialGeometry.Analysis.Elliptic.Planar.GradientGauge
 public import DifferentialGeometry.Analysis.Elliptic.Planar.IsothermalPrincipal
 public import DifferentialGeometry.Analysis.Elliptic.Planar.NodalArcs
