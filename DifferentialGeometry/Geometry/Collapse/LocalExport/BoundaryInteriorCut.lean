@@ -9,7 +9,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Filter Function Manifold Bundle
+open Bundle
 open scoped ContDiff Manifold Topology ENNReal NNReal
 open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.MetricGeometry DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
