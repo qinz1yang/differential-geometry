@@ -330,7 +330,6 @@ public import DifferentialGeometry.Analysis.Calculus.FiniteDimensional
 public import DifferentialGeometry.Analysis.Calculus.FiniteDimensional.DerivativeBounds
 public import DifferentialGeometry.Analysis.Calculus.FiniteLevels
 public import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
-public import DifferentialGeometry.Analysis.Calculus.FiniteProductCompactness
 public import DifferentialGeometry.Analysis.Calculus.FiniteSumBounds
 public import DifferentialGeometry.Analysis.Calculus.FiniteTelescope
 public import DifferentialGeometry.Analysis.Calculus.FirstPositiveCrossing
