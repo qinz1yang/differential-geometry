@@ -486,25 +486,7 @@ lemma chosenSecondPartialWeakPartialDeriv_memLp
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
     h_memW1p l₂
 
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma memLp_restrict_of_memLp_chartTarget
-    (α : M)
-    {f : EuclN → ℝ}
-    (hf : MemLp f 2 ((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α)))
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp f 2 ((volume : Measure EuclN).restrict K) := by
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have h_eq : ((volume : Measure EuclN).restrict
-      (chartTargetEuclid (I := I) (M := M) α)).restrict K =
-        (volume : Measure EuclN).restrict K := by
-    rw [Measure.restrict_restrict hK_meas]
-    congr 1
-    exact Set.inter_eq_self_of_subset_left hK_in
-  rw [← h_eq]
-  exact hf.restrict K
+
 
 noncomputable def diffTwiceChartBilinearH1ComplDataOfDiff
     {g : SmoothRiemannianMetric I M} {α : M}
@@ -608,25 +590,65 @@ noncomputable def diffTwiceChartBilinearH1ComplDataOfDiff
     chosenSecondPartialWeakPartialDeriv_isWeakPartial
       (I := I) (M := M) (h_wpDeriv_memW1p i) l₂
   u_chart_deriv2_locally_memLp := fun _K hK hKin =>
-    memLp_restrict_of_memLp_chartTarget (I := I) (M := M) α
-      (chosenSecondPartialUChartDeriv_memLp
-        (I := I) (M := M) h_uDeriv_memW1p l₂) hK hKin
+    by
+      have hK_meas : MeasurableSet _K := hK.isClosed.measurableSet
+      have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict _K =
+            (volume : Measure EuclN).restrict _K := by
+        rw [Measure.restrict_restrict hK_meas]
+        congr 1
+        exact Set.inter_eq_self_of_subset_left hKin
+      rw [← h_eq]
+      exact (chosenSecondPartialUChartDeriv_memLp
+        (I := I) (M := M) h_uDeriv_memW1p l₂).restrict _K
   f_chart_deriv2_locally_memLp := fun _K hK hKin =>
-    memLp_restrict_of_memLp_chartTarget (I := I) (M := M) α
-      (chosenSecondPartialFChartDeriv_memLp
-        (I := I) (M := M) h_fDeriv_memW1p l₂) hK hKin
+    by
+      have hK_meas : MeasurableSet _K := hK.isClosed.measurableSet
+      have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict _K =
+            (volume : Measure EuclN).restrict _K := by
+        rw [Measure.restrict_restrict hK_meas]
+        congr 1
+        exact Set.inter_eq_self_of_subset_left hKin
+      rw [← h_eq]
+      exact (chosenSecondPartialFChartDeriv_memLp
+        (I := I) (M := M) h_fDeriv_memW1p l₂).restrict _K
   u_chart_second_deriv_locally_memLp := fun _K hK hKin =>
-    memLp_restrict_of_memLp_chartTarget (I := I) (M := M) α
-      (chosenSecondPartialUChartDeriv_memLp
-        (I := I) (M := M) h_uDeriv_memW1p l₂) hK hKin
+    by
+      have hK_meas : MeasurableSet _K := hK.isClosed.measurableSet
+      have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict _K =
+            (volume : Measure EuclN).restrict _K := by
+        rw [Measure.restrict_restrict hK_meas]
+        congr 1
+        exact Set.inter_eq_self_of_subset_left hKin
+      rw [← h_eq]
+      exact (chosenSecondPartialUChartDeriv_memLp
+        (I := I) (M := M) h_uDeriv_memW1p l₂).restrict _K
   weak_partial_deriv2_locally_memLp := fun i _K hK hKin =>
-    memLp_restrict_of_memLp_chartTarget (I := I) (M := M) α
-      (chosenSecondPartialWeakPartialDeriv_memLp
-        (I := I) (M := M) (h_wpDeriv_memW1p i) l₂) hK hKin
+    by
+      have hK_meas : MeasurableSet _K := hK.isClosed.measurableSet
+      have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict _K =
+            (volume : Measure EuclN).restrict _K := by
+        rw [Measure.restrict_restrict hK_meas]
+        congr 1
+        exact Set.inter_eq_self_of_subset_left hKin
+      rw [← h_eq]
+      exact (chosenSecondPartialWeakPartialDeriv_memLp
+        (I := I) (M := M) (h_wpDeriv_memW1p i) l₂).restrict _K
   weak_partial_second_deriv_locally_memLp := fun i _K hK hKin =>
-    memLp_restrict_of_memLp_chartTarget (I := I) (M := M) α
-      (chosenSecondPartialWeakPartialDeriv_memLp
-        (I := I) (M := M) (h_wpDeriv_memW1p i) l₂) hK hKin
+    by
+      have hK_meas : MeasurableSet _K := hK.isClosed.measurableSet
+      have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict _K =
+            (volume : Measure EuclN).restrict _K := by
+        rw [Measure.restrict_restrict hK_meas]
+        congr 1
+        exact Set.inter_eq_self_of_subset_left hKin
+      rw [← h_eq]
+      exact (chosenSecondPartialWeakPartialDeriv_memLp
+        (I := I) (M := M) (h_wpDeriv_memW1p i) l₂).restrict _K
   twice_differentiated_variational_identity := h_identity
 
 noncomputable def diffTwiceChartBilinearH1ComplDataOfLaplacianDomainPowTwo
