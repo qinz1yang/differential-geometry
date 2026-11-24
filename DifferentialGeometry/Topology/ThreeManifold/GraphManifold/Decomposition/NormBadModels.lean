@@ -28,11 +28,6 @@ def Vertex.rawTorus (v : Vertex W) (R : RawGraphPresentation X)
     (ψ : X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ v.piece.Piece) (i : Fin R.externalCount) : Torus → W.Carrier :=
   fun t => v.piece.map (ψ (R.external.torusMap i t))
 
-theorem Vertex.continuous_rawTorus (v : Vertex W) (R : RawGraphPresentation X)
-    (ψ : X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ v.piece.Piece) (i : Fin R.externalCount) :
-    Continuous (v.rawTorus R ψ i) :=
-  v.piece.continuous_map.comp (ψ.continuous.comp (R.external.torusMap_isEmbedding i).continuous)
-
 theorem Vertex.injective_rawTorus (v : Vertex W) (R : RawGraphPresentation X)
     (ψ : X.Carrier ≃ₘ⟮X.model, 𝓡∂ 3⟯ v.piece.Piece) (i : Fin R.externalCount) :
     Injective (v.rawTorus R ψ i) :=
@@ -90,14 +85,14 @@ theorem face_homeomorph_torus_of_raw (f : Fin D.faceCount) {X : CompactCarrier.{
   have hzB : z ∈ v.boundaryImage := D.face_subset_boundaryImage f hz
   rw [hB] at hzB
   obtain ⟨i₀, hzi⟩ := mem_iUnion.mp hzB
-  have hcont := v.continuous_rawTorus R ψ i₀
+  have hcont := v.piece.continuous_map.comp (ψ.continuous.comp (R.external.torusMap_isEmbedding i₀).continuous)
   have hconn : IsPreconnected (range (v.rawTorus R ψ i₀)) := isPreconnected_range hcont
   have hsub : range (v.rawTorus R ψ i₀) ⊆ D.face f :=
     D.subset_face_of_isPreconnected f hconn
       (fun x hx => hB ▸ mem_iUnion.mpr ⟨i₀, hx⟩) hzi hz
   let B : Set W.Carrier := ⋃ (j : Fin R.externalCount) (_ : j ≠ i₀), range (v.rawTorus R ψ j)
   have hBc : IsClosed B := isClosed_iUnion_of_finite fun j => isClosed_iUnion_of_finite fun _ =>
-    (isCompact_range (v.continuous_rawTorus R ψ j)).isClosed
+    (isCompact_range (v.piece.continuous_map.comp (ψ.continuous.comp (R.external.torusMap_isEmbedding j).continuous))).isClosed
   have hAc : IsClosed (range (v.rawTorus R ψ i₀)) := (isCompact_range hcont).isClosed
   have hcover : D.face f ⊆ range (v.rawTorus R ψ i₀) ∪ B := by
     intro x hx
