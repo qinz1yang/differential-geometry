@@ -56,14 +56,6 @@ theorem tendsto_integral_weight_mul_sq_of_tendsto_eLpNorm (hΩ : MeasurableSet �
   rw [← ENNReal.ofReal_toReal (ha n).eLpNorm_lt_top.ne]
   exact ENNReal.ofReal_le_ofReal h3
 
-omit [NeZero d] in
-theorem memLp_fderiv_apply {φ : E → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hc : HasCompactSupport φ)
-    (i : Fin d) :
-    MemLp (fun x => fderiv ℝ φ x (EuclideanSpace.single i 1)) 2 (volume.restrict Ω) := by
-  have hderiv : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ φ x (EuclideanSpace.single i 1)) :=
-    (hφ.fderiv_right (m := (⊤ : ℕ∞)) (by norm_cast)).clm_apply contDiff_const
-  exact (hderiv.continuous.memLp_of_hasCompactSupport (hc.fderiv_apply (𝕜 := ℝ) _)).restrict Ω
-
 theorem nonneg_h01_of_smooth_stab (hΩ : IsOpen Ω) {W : E → ℝ} (hWm : Measurable W) {B : ℝ}
     (hB0 : 0 ≤ B) (hWB : ∀ x ∈ Ω, |W x| ≤ B)
     (hstab : ∀ φ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → tsupport φ ⊆ Ω →
@@ -83,7 +75,10 @@ theorem nonneg_h01_of_smooth_stab (hΩ : IsOpen Ω) {W : E → ℝ} (hWm : Measu
     have h := tendsto_integral_weight_mul_sq_of_tendsto_eLpNorm hΩ.measurableSet (c := fun _ => (1 : ℝ))
       measurable_const zero_le_one (fun _ _ => by simp)
       (a := fun n x => fderiv ℝ (φ n) x (EuclideanSpace.single i 1))
-      (w := fun x => hw.weakGrad x i) (fun n => memLp_fderiv_apply (hφs n) (hφc n) i)
+      (w := fun x => hw.weakGrad x i) (fun n => by
+        have hderiv : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ (φ n) x (EuclideanSpace.single i 1)) :=
+          ((hφs n).fderiv_right (m := (⊤ : ℕ∞)) (by norm_cast)).clm_apply contDiff_const
+        exact (hderiv.continuous.memLp_of_hasCompactSupport ((hφc n).fderiv_apply (𝕜 := ℝ) _)).restrict Ω)
       (hw.weakGrad_component_memLp i) (hφg i)
     simpa using h
   have hsum : Tendsto (fun n => ∑ i : Fin d, ∫ x in Ω,
@@ -99,6 +94,10 @@ theorem nonneg_h01_of_smooth_stab (hΩ : IsOpen Ω) {W : E → ℝ} (hWm : Measu
   refine ge_of_tendsto (hsum.add hPlim) (Eventually.of_forall fun n => ?_)
   have h := hstab (φ n) (hφs n) (hφc n) (hφΩ n)
   rwa [integral_finsetSum _ (fun i _ =>
-    (memLp_fderiv_apply (hφs n) (hφc n) i).integrable_sq)] at h
+    (show MemLp (fun x => fderiv ℝ (φ n) x (EuclideanSpace.single i 1)) 2 (volume.restrict Ω) from by
+      have hderiv : ContDiff ℝ (⊤ : ℕ∞) (fun x => fderiv ℝ (φ n) x (EuclideanSpace.single i 1)) :=
+        ((hφs n).fderiv_right (m := (⊤ : ℕ∞)) (by norm_cast)).clm_apply contDiff_const
+      exact (hderiv.continuous.memLp_of_hasCompactSupport ((hφc n).fderiv_apply (𝕜 := ℝ) _)).restrict Ω
+    ).integrable_sq)] at h
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean
