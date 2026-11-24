@@ -169,9 +169,6 @@ def comp (d : NoncollapsedCanonicalHypotheses H t y R hR) (ψ : ℕ → ℕ) (h�
   kappa_pos := d.kappa_pos
   volume_ge := fun D L B hD hL hB => hψ.eventually (d.volume_ge D L B hD hL hB)
 
-theorem comp_kappa (d : NoncollapsedCanonicalHypotheses H t y R hR) (ψ : ℕ → ℕ) (hψ : Tendsto ψ atTop atTop) :
-    (d.comp ψ hψ).kappa = d.kappa := rfl
-
 def ofTracedKappa (N : CanonicalCurvatureHypotheses H) {κ : ℝ} (hκ : 0 < κ) {ρnc : ℕ → ℝ}
     (hradii : Tendsto (fun n => ρnc n * Real.sqrt (R n)) atTop atTop)
     (hkappa : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop,
