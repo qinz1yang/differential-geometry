@@ -210,10 +210,6 @@ def retainedCore : Set E.tubes.core :=
 
 def retainedOutput (x : E.retainedCore) : Q.Carrier := Classical.choose x.2
 
-theorem retainedOutput_eq (x : E.retainedCore) :
-    E.presentation (E.capping.coreInclusion x.1) = Sum.inl (E.retainedOutput x) :=
-  Classical.choose_spec x.2
-
 theorem retainedCore_isEmpty_iff : IsEmpty E.retainedCore ↔ IsEmpty Q.Carrier := by
   constructor
   · intro h
