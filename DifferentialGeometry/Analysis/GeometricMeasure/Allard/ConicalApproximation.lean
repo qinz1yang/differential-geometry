@@ -72,11 +72,11 @@ private theorem exists_tangentProjection_divergence {n ℓ : ℕ}
     exact hfv
   exact ⟨p, hp_meas, hp_plane, hp_proj, hp_div⟩
 
-private theorem conicalFirstVariation : ∀ {n ℓ : ℕ} (_hn : 1 ≤ n) {U : Set (Amb n ℓ)} (V : Varifold n U) (p : Amb n ℓ → (Amb n ℓ →L[ℝ] Amb n ℓ)) (H : Amb n ℓ → Amb n ℓ) (_hLoc : LocallyIntegrableOn H U V.weight) (_hdiv : HasTangentDivergence V p H) (_hT1 : AEStronglyMeasurable p V.weight) (_hT2 : ∀ᵐ x ∂V.weight, ∃ P : Submodule ℝ (Amb n ℓ), Module.finrank ℝ P = n ∧ p x = P.starProjection) (_hPx : ∀ x, ‖x - p x x‖ ≤ ‖x‖) (g : Amb n ℓ → ℝ) (β τ : ℝ) (_hg : ContDiff ℝ 1 g) (_hgs : tsupport g ⊆ closedBall 0 β) (_hβU : closedBall (0 : Amb n ℓ) β ⊆ U) (_hτ : 0 < τ) (_hτ1 : τ ≤ 1),
+private theorem conicalFirstVariation : ∀ {n ℓ : ℕ} (_hn : 1 ≤ n) {U : Set (Amb n ℓ)} (V : Varifold n U) (p : Amb n ℓ → (Amb n ℓ →L[ℝ] Amb n ℓ)) (H : Amb n ℓ → Amb n ℓ) (_hdiv : HasTangentDivergence V p H) (_hT1 : AEStronglyMeasurable p V.weight) (_hT2 : ∀ᵐ x ∂V.weight, ∃ P : Submodule ℝ (Amb n ℓ), Module.finrank ℝ P = n ∧ p x = P.starProjection) (_hPx : ∀ x, ‖x - p x x‖ ≤ ‖x‖) (g : Amb n ℓ → ℝ) (β τ : ℝ) (_hg : ContDiff ℝ 1 g) (_hgs : tsupport g ⊆ closedBall 0 β) (_hβU : closedBall (0 : Amb n ℓ) β ⊆ U) (_hτ : 0 < τ) (_hτ1 : τ ≤ 1),
     ∫ x, ((τ ^ n)⁻¹ * g (τ⁻¹ • x) - g x) ∂V.weight =
           ∫ x, (∫ s in (1 : ℝ)..τ⁻¹, s ^ n * fderiv ℝ g (s • x) (x - p x x)) ∂V.weight -
           ∫ x, (∫ s in (1 : ℝ)..τ⁻¹, s ^ (n - 1) * g (s • x)) * inner ℝ x (H x) ∂V.weight := by
-  intro n ℓ hn U V p H hLoc hdiv hT1 hT2 hPx g β τ hg hgs hβU hτ hτ1
+  intro n ℓ hn U V p H hdiv hT1 hT2 hPx g β τ hg hgs hβU hτ hτ1
   have hτ1' : (1 : ℝ) ≤ τ⁻¹ := one_le_inv_iff₀.2 ⟨hτ, hτ1⟩
   have hn0 : n ≠ 0 := by omega
   have hgd : Differentiable ℝ g := hg.differentiable one_ne_zero
@@ -502,10 +502,10 @@ private theorem conicalLayerCake : ∀ {n ℓ : ℕ} (ν : Measure (Amb n ℓ)) 
           integral_inv_of_pos ha hR]
         field_simp
 
-private theorem conicalFTC : ∀ {n ℓ : ℕ} (_hn : 1 ≤ n) (g : Amb n ℓ → ℝ) (_hg : ContDiff ℝ 1 g) (τ : ℝ) (_hτ : 0 < τ) (_hτ1 : τ ≤ 1) (x : Amb n ℓ),
+private theorem conicalFTC : ∀ {n ℓ : ℕ} (g : Amb n ℓ → ℝ) (_hg : ContDiff ℝ 1 g) (τ : ℝ) (x : Amb n ℓ),
     (τ ^ n)⁻¹ * g (τ⁻¹ • x) - g x = n * (∫ s in (1 : ℝ)..τ⁻¹, s ^ (n - 1) * g (s • x)) +
           ∫ s in (1 : ℝ)..τ⁻¹, s ^ n * fderiv ℝ g (s • x) x := by
-  intro n ℓ hn g hg τ hτ hτ1 x
+  intro n ℓ g hg τ x
   have hgd : Differentiable ℝ g := hg.differentiable one_ne_zero
   have hg'c : Continuous (fderiv ℝ g) := hg.continuous_fderiv one_ne_zero
   have hd : ∀ s ∈ uIcc (1 : ℝ) τ⁻¹, HasDerivAt (fun s : ℝ => s ^ n * g (s • x))
@@ -654,7 +654,7 @@ private theorem conicalMonotonicityIdentity : ∀ {n ℓ : ℕ} (_hn : 1 ≤ n) 
       (∫ s in (1 : ℝ)..σ⁻¹, s ^ n * fderiv ℝ (g k) (s • x) (x - p x x)) =
         q x * (L k x - n * F k x) := by
     intro k x
-    have hftc := conicalFTC hn (g k) (hgcd k) σ hσ hσ1 x
+    have hftc := conicalFTC (g k) (hgcd k) σ x
     simp only [hLdef, hFdef]
     rw [hftc, add_sub_cancel_left]
     by_cases hx : x = 0
@@ -675,7 +675,7 @@ private theorem conicalMonotonicityIdentity : ∀ {n ℓ : ℕ} (_hn : 1 ≤ n) 
   have hid : ∀ k, ∫ x, L k x ∂V.weight =
       ∫ x, q x * (L k x - n * F k x) ∂V.weight - ∫ x, F k x * inner ℝ x (H x) ∂V.weight := by
     intro k
-    have h := conicalFirstVariation hn V p H hLoc hdiv hT1 hT2 hPx (g k) R' σ (hgcd k) (hgsupp k) hεU hσ hσ1
+    have h := conicalFirstVariation hn V p H hdiv hT1 hT2 hPx (g k) R' σ (hgcd k) (hgsupp k) hεU hσ hσ1
     simp only [hJ] at h
     exact h
   set Li : Amb n ℓ → ℝ := fun x => (σ ^ n)⁻¹ * γi ‖σ⁻¹ • x‖ - γi ‖x‖ with hLidef
@@ -1176,7 +1176,7 @@ private theorem conicalTestFunctionEstimate : ∀ {n ℓ : ℕ} (_hn : 1 ≤ n) 
     simp only [add_apply, smul_apply, smul_eq_mul,
       ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, innerSL_apply_apply]
     ring
-  have hP1 := conicalFirstVariation hn V p H hLoc hdiv hT1 hT2 hPx g b τ hgcd' htsuppb hballb hτ hτ1
+  have hP1 := conicalFirstVariation hn V p H hdiv hT1 hT2 hPx g b τ hgcd' htsuppb hballb hτ hτ1
   have hAm : MeasurableSet (closedBall (0 : Amb n ℓ) 1 \ closedBall 0 lam) :=
     measurableSet_closedBall.diff measurableSet_closedBall
   have hμ1 : V.weight (closedBall 0 1) < ⊤ := by
