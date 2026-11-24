@@ -1,8 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.CurvatureNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedLength.UpperSupportTrace
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Minimizer.CompleteManifoldExistence
 public import DifferentialGeometry.Geometry.Operator.GradientTouchingSupport
 public import DifferentialGeometry.Geometry.Operator.Laplacian.LocalOrthonormalTrace
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.GradientPullback

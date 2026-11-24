@@ -99,7 +99,6 @@ end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
 
-set_option autoImplicit false
 
 noncomputable section
 
