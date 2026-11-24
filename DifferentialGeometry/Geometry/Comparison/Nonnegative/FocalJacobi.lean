@@ -795,18 +795,6 @@ theorem hasParallelShiftBound_of_sec_nonneg (g : SmoothRiemannianMetric I M)
   hasParallelShiftBound_of_focalJacobiBound (I := I) g hEnorm
     (hasFocalJacobiBound_of_sec_nonneg (I := I) g hEnorm hsec)
 
-private theorem hasOrthogonalBoundaryShift_relBoundary_of_sec_nonneg
-    (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
-    (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
-      tensor04SectionalNonnegativeCone (I := I) (M := M))
-    {C : Set M} (hC : IsTotallyConvex (I := I) g C) (hCclosed : IsClosed C)
-    (hdim : maxSliceDim I C = Module.finrank ℝ E)
-    (hBne : (relBoundary I C).Nonempty)
-    (hsupp : HasSupportingHalfSpaces (I := I) g hEnorm C (relBoundary I C)) :
-    HasOrthogonalBoundaryShift (I := I) g hEnorm C (relBoundary I C) :=
-  hasOrthogonalBoundaryShift_relBoundary (I := I) g hEnorm hC hCclosed hdim hBne hsupp
-    (hasParallelShiftBound_of_sec_nonneg (I := I) g hEnorm hsec)
-
 theorem concaveOn_infDist_relBoundary_of_sec_nonneg
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     (hsec : ∀ z : M, metricRm04At (I := I) (M := M) g z ∈
