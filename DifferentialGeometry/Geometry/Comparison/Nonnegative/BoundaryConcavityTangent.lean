@@ -52,15 +52,6 @@ private theorem tangent_gInner_smul_right (g : SmoothRiemannianMetric I M) (p : 
     (r : ℝ) (a b : TangentSpace I p) : g.inner p a (r • b) = r * g.inner p a b := by
   rw [(g.inner p a).map_smul r b, smul_eq_mul]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [SigmaCompactSpace M] [ConnectedSpace M]
-  [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
-  [CompleteSpace M] [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-private theorem tangent_gInner_sub_right (g : SmoothRiemannianMetric I M) (p : M)
-    (a b d : TangentSpace I p) :
-    g.inner p a (b - d) = g.inner p a b - g.inner p a d := by
-  rw [(g.inner p a).map_sub]
-
 omit [ConnectedSpace M] in
 private theorem tangent_mem_sliceTangent_of_minimizing
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
