@@ -31,11 +31,6 @@ private theorem punctureReflection_apply (p : ℝ × ℝ) :
 private theorem punctureReflection_symm_apply (p : ℝ × ℝ) :
     punctureReflection.symm p = (p.1, -p.2) := rfl
 
-private theorem punctureReflection_measurePreserving :
-    MeasurePreserving punctureReflection volume volume := by
-  rw [Measure.volume_eq_prod ℝ ℝ]
-  exact (MeasurePreserving.id volume).prod (Measure.measurePreserving_neg volume)
-
 private theorem puncture_integral_eq_zero_prod
     {β : ℝ × ℝ → ℝ × ℝ} {D : ℝ × ℝ → ℝ}
     (hβ : Continuous β) (hβc : HasCompactSupport β)
@@ -79,7 +74,10 @@ private theorem puncture_integral_eq_zero_prod
     ext p
     simp [r, L, U, punctureReflection_apply]
   have hchange : (∫ p in U, D (r.symm p)) = ∫ p in L, D p := by
-    have he := punctureReflection_measurePreserving.setIntegral_preimage_emb
+    have hmp : MeasurePreserving punctureReflection volume volume := by
+      rw [Measure.volume_eq_prod ℝ ℝ]
+      exact (MeasurePreserving.id volume).prod (Measure.measurePreserving_neg volume)
+    have he := hmp.setIntegral_preimage_emb
       r.toHomeomorph.toMeasurableEquiv.measurableEmbedding D L
     rw [hpre] at he
     exact he
