@@ -599,12 +599,6 @@ theorem nonempty_parabolicUpperSupportAt_const_mul
     Nonempty (ParabolicUpperSupportAt G T X (fun s y => c * w s y) t x) := by
   exact h.map fun hs => hs.constMul c hc
 
-private theorem spacetimeSlab_isCompact
-    [CompactSpace M] (T : Real) :
-    IsCompact (spacetimeSlab (M := M) T) := by
-  unfold spacetimeSlab
-  exact isCompact_Icc.prod isCompact_univ
-
 private theorem derivWithin_nonpos_at_Icc_min_of_pos
     {φ : Real -> Real} {T t : Real}
     (hmin : IsLocalMinOn φ (Set.Icc 0 T) t)
@@ -712,7 +706,7 @@ theorem strict_barrier_nonnegative_of_positive_time
         (continuous_const.mul continuous_fst).continuousOn
       exact hw_cont.add hlinear
     have hslab_compact : IsCompact (spacetimeSlab (M := M) T) :=
-      spacetimeSlab_isCompact (M := M) T
+      (by unfold spacetimeSlab; exact isCompact_Icc.prod isCompact_univ)
     have hslab_nonempty : (spacetimeSlab (M := M) T).Nonempty :=
       ⟨(tb, xb), ⟨htb, trivial⟩⟩
     obtain ⟨p0, hp0, hp0min⟩ :=
