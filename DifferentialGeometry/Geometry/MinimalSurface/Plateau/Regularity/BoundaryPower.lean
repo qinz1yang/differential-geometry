@@ -165,7 +165,15 @@ theorem exists_uniform_boundary_weak_gradient_power_bound
         e.norm_map, e.dist_map]
     have htransport : (∫ x in Q c s, ‖fderiv ℝ (f n) x‖ ^ 2) =
         ∫ z in SC c s, ‖fderiv ℝ (Φ ∘ diskExtension (u n)) z‖ ^ 2 := by
-      simp only [f, e.norm_fderiv_comp]
+      have hnorm : ∀ x, ‖fderiv ℝ (f n) x‖ =
+          ‖fderiv ℝ (Φ ∘ diskExtension (u n)) (e x)‖ := by
+        intro x
+        simp only [f]
+        have hd := e.toContinuousLinearEquiv.comp_right_fderiv
+          (f := Φ ∘ diskExtension (u n)) (x := x)
+        erw [hd]
+        exact ContinuousLinearMap.opNorm_comp_linearIsometryEquiv _ e
+      simp only [hnorm]
       have h := e.measurePreserving.setIntegral_preimage_emb e.toMeasurableEquiv.measurableEmbedding
         (fun z => ‖fderiv ℝ (Φ ∘ diskExtension (u n)) z‖ ^ 2) (SC c s)
       simpa only [hpre] using h
