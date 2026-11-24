@@ -124,16 +124,6 @@ open Module
 
 namespace DifferentialGeometry.Topology.Manifold
 
-private theorem orientation_map_units_smul
-    {E F ι : Type*} [AddCommGroup E] [Module ℝ E]
-    [AddCommGroup F] [Module ℝ F] (L : E ≃ₗ[ℝ] F)
-    (σ : ℝˣ) (o : Orientation ℝ E ι) :
-    Orientation.map ι L (σ • o) = σ • Orientation.map ι L o := by
-  rcases lt_or_gt_of_ne σ.ne_zero with hσ | hσ
-  · rw [Module.Ray.units_smul_of_neg σ hσ, Orientation.map_neg,
-      Module.Ray.units_smul_of_neg σ hσ]
-  · rw [Module.Ray.units_smul_of_pos σ hσ, Module.Ray.units_smul_of_pos σ hσ]
-
 theorem orientation_map_eq_of_matched_pullbacks
     {C E F ι : Type*} [AddCommGroup C] [Module ℝ C]
     [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
@@ -154,8 +144,12 @@ theorem orientation_map_units_smul_of_matched_pullbacks
     (hmatch : Orientation.map ι R.symm oE = Orientation.map ι K.symm oF)
     (hA : Orientation.map ι A oV = σ • oE) :
     Orientation.map ι (A.trans (R.symm.trans K)) oV = σ • oF := by
-  rw [DifferentialGeometry.orientation_map_trans, hA, orientation_map_units_smul,
-    orientation_map_eq_of_matched_pullbacks R K oE oF hmatch]
+  rw [DifferentialGeometry.orientation_map_trans, hA]
+  rcases lt_or_gt_of_ne σ.ne_zero with hσ | hσ
+  · simp only [Module.Ray.units_smul_of_neg σ hσ, Orientation.map_neg,
+      orientation_map_eq_of_matched_pullbacks R K oE oF hmatch]
+  · simp only [Module.Ray.units_smul_of_pos σ hσ,
+      orientation_map_eq_of_matched_pullbacks R K oE oF hmatch]
 
 theorem basisDet_pos_iff_of_orientation_map_eq_units_smul
     {V W : Type*} [AddCommGroup V] [Module ℝ V]
