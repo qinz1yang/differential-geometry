@@ -564,28 +564,6 @@ theorem chart_sum_integral
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp only [ENNReal.toReal_ofReal (hρ_nonneg x), smul_eq_mul, ρ, mul_comm]
 
-theorem volume_variation_formula_from_chart_derivs
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    (g_fam : ℝ → SmoothRiemannianMetric I M)
-    (f : ℝ → M → ℝ) (t : ℝ)
-    (Iα : M → ℝ)
-    (Iglobal : ℝ)
-    (hα_deriv : ∀ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-      HasDerivAt
-        (fun s : ℝ => ∫ x, f s x
-          ∂((chartLocalMeasure (I := I) (g_fam s) α).withDensity
-              (fun y : M => ENNReal.ofReal ((chartAtlasPOU I M) α y))))
-        (Iα α) t)
-    (hα_sum_val : ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M), Iα α = Iglobal) :
-    HasDerivAt
-      (fun s : ℝ => ∑ α ∈ chartAtlasPOUFinset (I := I) (M := M),
-        ∫ x, f s x
-          ∂((chartLocalMeasure (I := I) (g_fam s) α).withDensity
-              (fun y : M => ENNReal.ofReal ((chartAtlasPOU I M) α y))))
-      Iglobal t := by
-  rw [← hα_sum_val]
-  exact HasDerivAt.fun_sum hα_deriv
-
 theorem integral_riemannianMeasureFamily_eq_finset_sum
     {P : Type*}
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -630,8 +608,8 @@ theorem volume_variation_formula_of_chart_integrals
     exact integral_riemannianMeasureFamily_eq_finset_sum (I := I) (M := M)
       g_fam f s hs
   refine HasDerivAt.congr_of_eventuallyEq ?_ hfun
-  exact volume_variation_formula_from_chart_derivs (I := I) (M := M)
-    g_fam f t Iα Iglobal hα_deriv hα_sum_val
+  rw [← hα_sum_val]
+  exact HasDerivAt.fun_sum hα_deriv
 
 end Measure
 end Integral
