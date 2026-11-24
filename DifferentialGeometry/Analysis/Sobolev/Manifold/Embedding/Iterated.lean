@@ -1330,22 +1330,6 @@ private noncomputable def carrierK (α : M) :
         : C^∞⟮I, M; ℝ⟯) : M → ℝ)))
 
 omit [I.Boundaryless] in
-private lemma carrierK_isCompact [CompactSpace M] (α : M) :
-    IsCompact (carrierK (I := I) (M := M) α) :=
-  (Chart.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
-    (I := I) (M := M) α).1
-
-omit [I.Boundaryless] in
-private lemma carrierK_isClosed [CompactSpace M] (α : M) :
-    IsClosed (carrierK (I := I) (M := M) α) :=
-  (carrierK_isCompact (I := I) (M := M) α).isClosed
-
-omit [I.Boundaryless] in
-private lemma carrierK_volume_lt_top [CompactSpace M] (α : M) :
-    MeasureTheory.volume (carrierK (I := I) (M := M) α) ≠ ⊤ :=
-  (carrierK_isCompact (I := I) (M := M) α).measure_lt_top.ne
-
-omit [I.Boundaryless] in
 private lemma carrierK_subset_target [CompactSpace M] (α : M) :
     carrierK (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
   (Chart.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
@@ -1401,8 +1385,8 @@ theorem memWkp_chartPushed_mono_exponent [CompactSpace M]
         (chartTargetEuclid (I := I) (M := M) α) :=
     EuclideanIteratedMonoExp.memWkp_mono_exponent_of_tsupport_subset
       (d := Module.finrank ℝ E) k h_target_open
-      (carrierK_isClosed (I := I) (M := M) α)
-      (carrierK_volume_lt_top (I := I) (M := M) α)
+      ((Chart.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid (I := I) (M := M) α).1.isClosed)
+      ((Chart.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid (I := I) (M := M) α).1.measure_lt_top.ne)
       hp'_one hp'_le_p h_chartRaw_tsupport h_chartRaw_memWkp_p
   have h_ae : chartPushed (I := I) (M := M)
         (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u
