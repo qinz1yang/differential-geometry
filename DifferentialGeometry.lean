@@ -736,7 +736,6 @@ public import DifferentialGeometry.Analysis.Calculus.SecondDerivative.TraceHessi
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivativeComposition
 public import DifferentialGeometry.Analysis.Calculus.SecondDerivativePolarization
 public import DifferentialGeometry.Analysis.Calculus.SecondDifference
-public import DifferentialGeometry.Analysis.Calculus.SecondOrderOperator
 public import DifferentialGeometry.Analysis.Calculus.SecondSlotDerivative
 public import DifferentialGeometry.Analysis.Calculus.SeedArithmetic
 public import DifferentialGeometry.Analysis.Calculus.SeedScaleAlignment
