@@ -22,17 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ N] [IsManifold I ∞ M] in
-private theorem mfderiv_slice {F : ℝ × N → M} {t : ℝ} {x : N}
-    (hF : MDifferentiableAt (𝓘(ℝ, ℝ).prod I) I F (t, x)) :
-    mfderiv I I (fun y => F (t, y)) x =
-      (mfderiv (𝓘(ℝ, ℝ).prod I) I F (t, x)).comp (ContinuousLinearMap.inr ℝ ℝ E) := by
-  have h1 : (fun y => F (t, y)) = F ∘ (fun y : N => (t, y)) := rfl
-  have hmd : MDifferentiableAt I (𝓘(ℝ, ℝ).prod I) (fun y : N => (t, y)) x :=
-    mdifferentiableAt_const.prodMk mdifferentiableAt_id
-  rw [h1, mfderiv_comp x hF hmd, mfderiv_prod_right]
-  rfl
-
 theorem isLocalDiffeomorphAt_graphMap {F : ℝ × N → M} {J : Set ℝ} {U : Set N}
     (hJ : IsOpen J) (hU : IsOpen U)
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) I ∞ F (J ×ˢ U))
@@ -60,7 +49,13 @@ theorem isLocalDiffeomorphAt_graphMap {F : ℝ × N → M} {J : Set ℝ} {U : Se
     hvw
   have h1 : v.1 = w.1 := (Prod.ext_iff.mp hvw').1
   obtain ⟨t, x⟩ := p
-  have hslice := mfderiv_slice hFd
+  have hslice : mfderiv I I (fun y => F (t, y)) x =
+      (mfderiv (𝓘(ℝ, ℝ).prod I) I F (t, x)).comp (ContinuousLinearMap.inr ℝ ℝ E) := by
+    have h1 : (fun y => F (t, y)) = F ∘ (fun y : N => (t, y)) := rfl
+    have hmd : MDifferentiableAt I (𝓘(ℝ, ℝ).prod I) (fun y : N => (t, y)) x :=
+      mdifferentiableAt_const.prodMk mdifferentiableAt_id
+    rw [h1, mfderiv_comp x hFd hmd, mfderiv_prod_right]
+    rfl
   have hinj := himm t hp.1 x hp.2
   let A : (ℝ × E) →L[ℝ] E := mfderiv (𝓘(ℝ, ℝ).prod I) I F (t, x)
   have h2 : A v = A w := (Prod.ext_iff.mp hvw').2
