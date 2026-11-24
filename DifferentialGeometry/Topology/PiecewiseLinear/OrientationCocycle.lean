@@ -9,7 +9,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.DoubleCoverComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceStarBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.Orientation
-public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Int.Defs
 import all Mathlib.Algebra.Group.Semigroup
