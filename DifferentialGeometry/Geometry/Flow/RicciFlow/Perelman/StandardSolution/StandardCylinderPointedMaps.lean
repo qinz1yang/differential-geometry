@@ -161,8 +161,6 @@ def standardCylinderPointedMaps (τ : ℝ) (hτ : 0 < τ)
     change cylinderReferenceInitialMap (StandardCap.pointedInitialRotation (x (φ k)))
       ‖x (φ k)‖ ((k : ℝ) + 1) (hfit k) (cylinderReferenceCopy.equiv (spherePoint, 0)) = x (φ k)
     rw [cylinderReferenceInitialMap_apply]
-    change StandardCap.initialPolarDiffeomorph (StandardCap.pointedInitialRotation (x (φ k))) ‖x (φ k)‖
-      (cylinderReferenceCopy.equiv.symm (cylinderReferenceCopy.equiv (spherePoint, 0))) = x (φ k)
     rw [cylinderReferenceCopy.equiv.symm_apply_apply]
     exact StandardCap.pointedInitialRotation_center (x (φ k))
 
