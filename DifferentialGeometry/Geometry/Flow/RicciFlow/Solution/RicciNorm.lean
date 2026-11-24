@@ -106,14 +106,6 @@ def RicciNormLaplacianComponentsOn
   ∀ (t : Real) (x : M),
     ricciNormLap t x = 2 * roughLapInner t x + 2 * nablaRicNormSq t x
 
-omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
-theorem ricciNormLaplacianComponentsOn_of_bochner
-    (ricciNormLap roughLapInner nablaRicNormSq : Real -> M -> Real)
-    (h_lap : DifferentialGeometry.Geometry.Curvature.RicciNormLaplacianComponentsInFrame
-      (M := M) (Time := Real) ricciNormLap roughLapInner nablaRicNormSq) :
-    RicciNormLaplacianComponentsOn ricciNormLap roughLapInner nablaRicNormSq :=
-  h_lap
-
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem ricciNormLaplacianComponentsOn_of_normSq_laplacian_expansion
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
