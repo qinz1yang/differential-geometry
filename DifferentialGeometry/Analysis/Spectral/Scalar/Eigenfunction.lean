@@ -33,7 +33,7 @@ import all Mathlib.Tactic.Ring.Common
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.HeatEquation
 

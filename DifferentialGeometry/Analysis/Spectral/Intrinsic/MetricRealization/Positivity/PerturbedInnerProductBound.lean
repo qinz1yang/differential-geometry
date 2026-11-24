@@ -21,17 +21,15 @@ public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 public import Mathlib.MeasureTheory.Function.ContinuousMapDense
 public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
-public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Multilinear.BilinearForm
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
 public import DifferentialGeometry.Geometry.Metric.RiemannianMetricTensor
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators

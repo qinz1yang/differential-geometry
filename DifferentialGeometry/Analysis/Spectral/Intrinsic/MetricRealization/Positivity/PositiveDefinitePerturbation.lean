@@ -1,9 +1,5 @@
 module
 
-public import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
-public import Mathlib.Geometry.Manifold.VectorBundle.Hom
-public import Mathlib.Analysis.InnerProductSpace.Basic
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import Mathlib.Analysis.Calculus.DerivativeTest
@@ -30,14 +26,13 @@ public import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Ba
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram
 public import DifferentialGeometry.Geometry.Curvature.Riemann.RawFields
-public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Defs
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
 
-noncomputable section
+section
 
 open Bundle Set IsManifold ContinuousLinearMap
 open scoped Manifold Topology Bundle ContDiff BigOperators

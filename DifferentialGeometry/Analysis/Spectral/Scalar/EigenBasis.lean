@@ -1,8 +1,5 @@
 module
 
-public import Mathlib.Analysis.InnerProductSpace.l2Space
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.InnerProductSpace.Spectrum
 public import DifferentialGeometry.Analysis.Spectral.Scalar.Compactness
 
 @[expose] public section

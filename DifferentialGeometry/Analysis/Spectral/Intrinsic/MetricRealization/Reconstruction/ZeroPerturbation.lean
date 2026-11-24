@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Manifold MeasureTheory Set Filter
 open scoped Manifold Topology ContDiff ENNReal NNReal BigOperators

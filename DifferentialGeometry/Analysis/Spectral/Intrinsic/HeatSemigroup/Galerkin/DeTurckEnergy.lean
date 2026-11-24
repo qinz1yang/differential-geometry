@@ -34,7 +34,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-private lemma oneThird_lt_one : (1 : ℝ) / 3 < 1 := by norm_num
 
 open scoped Classical in
 def deTurckGalerkinForcing (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)

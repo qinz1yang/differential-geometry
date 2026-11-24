@@ -1,13 +1,11 @@
 module
 
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.MetricRealization.Reconstruction.TensorHilbertSobolev
-public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.Defs
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.SobolevNonlinearity.DenseCore
 public import DifferentialGeometry.Analysis.Calculus.HomogeneousBounds
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle Manifold Set Filter ContinuousLinearMap
 open DifferentialGeometry.Integral.L2
