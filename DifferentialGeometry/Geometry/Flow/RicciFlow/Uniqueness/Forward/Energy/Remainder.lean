@@ -228,7 +228,9 @@ theorem uhlSpeed_low
       ((uhlRm2Vec (I := I) g basisAt Rm04 roughLapRm04 B ricciOneUp t x
         (basisAt x i)) (basisAt x j)) (basisAt x k) =
           uhlRaisedDeriv (I := I) g basisAt Rm04 roughLapRm04 B ricciOneUp t x i j k :=
-    quadOfComp_vec (I := I) (basisAt x) _ i j k
+    by
+      unfold uhlRm2Vec
+      rw [quadOfComp_basis, Module.Basis.sum_repr]
   change (g t).inner x
       (((uhlRm2Vec (I := I) g basisAt Rm04 roughLapRm04 B ricciOneUp t x
         (basisAt x i)) (basisAt x j)) (basisAt x k)) (basisAt x l) = _
@@ -294,7 +296,9 @@ theorem gapDot_uhl
           (basisAt x i)) (basisAt x j)) (basisAt x k) =
             uhlRaisedDeriv (I := I) g₂ basisAt Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂
               t x i j k :=
-      quadOfComp_vec (I := I) (basisAt x) _ i j k
+      by
+        unfold uhlRm2Vec
+        rw [quadOfComp_basis, Module.Basis.sum_repr]
     congr 1
     funext a
     fin_cases a <;> simp [vec4, hv]

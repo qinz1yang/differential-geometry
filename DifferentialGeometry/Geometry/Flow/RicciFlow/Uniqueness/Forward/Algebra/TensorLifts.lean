@@ -77,14 +77,6 @@ theorem quadOfComp_basis (b : Module.Basis Idx Real (TangentSpace I x))
   change (b.constr Real fun k' => ∑ l, c i j k' l • b l) (b k) = _
   rw [Module.Basis.constr_basis]
 
-omit [IsManifold I ∞ M] [IsManifold I 1 M] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-theorem quadOfComp_vec (b : Module.Basis Idx Real (TangentSpace I x))
-    (V : Idx -> Idx -> Idx -> TangentSpace I x) (i j k : Idx) :
-    ((quadOfComp (I := I) b (fun i j k l => b.repr (V i j k) l) (b i)) (b j)) (b k) =
-      V i j k := by
-  rw [quadOfComp_basis]
-  exact b.sum_repr (V i j k)
-
 omit [IsManifold I ∞ M] [IsManifold I 2 M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 theorem coeff_quadOfComp (frame : Idx -> (y : M) -> TangentSpace I y)
     (hframe : IsLocalFrameOn I E 1 frame u) (hx : x ∈ u)
@@ -211,7 +203,9 @@ theorem rm_of_uhlenbeck
           Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂ t y (basisAt y i)) (basisAt y j)) (basisAt y k) =
         uhlRaisedDeriv (I := I) g₁ basisAt Rm04₁ roughLapRm04₁ B₁ ricciOneUp₁ t y i j k -
           uhlRaisedDeriv (I := I) g₂ basisAt Rm04₂ roughLapRm04₂ B₂ ricciOneUp₂ t y i j k :=
-    quadOfComp_vec (I := I) (basisAt y) _ i j k
+    by
+      unfold uhlRmDiffSpeed
+      rw [quadOfComp_basis, Module.Basis.sum_repr]
   rw [hval]
   have h₁ := rmVecComp_deriv (I := I) (D := D) g₁ (basisAt y)
     Rm04₁ roughLapRm04₁ B₁ ricciOneUp₁ (metricRicciAt (I := I) (g₁ t) y) hev₁

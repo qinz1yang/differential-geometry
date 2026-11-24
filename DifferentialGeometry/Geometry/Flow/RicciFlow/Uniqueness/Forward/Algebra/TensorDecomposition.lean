@@ -115,8 +115,7 @@ theorem lowOfComp_eval (g : SmoothRiemannianMetric I M) {x : M}
   have hv1 : (vec4 (I := I) (b i) (b j) (b k) (b l)) 1 = b j := rfl
   have hv2 : (vec4 (I := I) (b i) (b j) (b k) (b l)) 2 = b k := rfl
   have hv3 : (vec4 (I := I) (b i) (b j) (b k) (b l)) 3 = b l := rfl
-  rw [hv0, hv1, hv2, hv3, quadOfComp_vec (I := I) b
-    (fun i' j' k' => raiseAt (I := I) g x b (fun m : Idx => c i' j' k' m)) i j k,
+  rw [hv0, hv1, hv2, hv3, quadOfComp_basis, Module.Basis.sum_repr,
     metField0_eval, DifferentialGeometry.TensorMetric.inner_raiseAt]
 
 end Fiber
@@ -342,7 +341,9 @@ theorem uhlRm2_deriv
       ((uhlRm2Vec (I := I) g basisAt Rm04 roughLapRm04 B ricciOneUp t y (basisAt y i))
           (basisAt y j)) (basisAt y k) =
         uhlRaisedDeriv (I := I) g basisAt Rm04 roughLapRm04 B ricciOneUp t y i j k :=
-    quadOfComp_vec (I := I) (basisAt y) _ i j k
+    by
+      unfold uhlRm2Vec
+      rw [quadOfComp_basis, Module.Basis.sum_repr]
   rw [hval]
   have h := rmVecComp_deriv (I := I) (D := D) g (basisAt y)
     Rm04 roughLapRm04 B ricciOneUp (metricRicciAt (I := I) (g t) y) hev
