@@ -23,16 +23,6 @@ variable {H M X : Type*} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace
     let _ := pullbackChartedSpace (H := H) h
     chartAt H x = h.toOpenPartialHomeomorph.trans (chartAt H (h x)) := rfl
 
-omit [ChartedSpace H M] in
-private theorem trans_cancel (h : X ≃ₜ M) (e e' : OpenPartialHomeomorph M H) :
-    (h.toOpenPartialHomeomorph.trans e).symm.trans
-      (h.toOpenPartialHomeomorph.trans e') = e.symm.trans e' := by
-  rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
-    OpenPartialHomeomorph.trans_assoc, ← OpenPartialHomeomorph.trans_assoc h.toOpenPartialHomeomorph.symm,
-    ← Homeomorph.symm_toOpenPartialHomeomorph, ← Homeomorph.trans_toOpenPartialHomeomorph,
-    Homeomorph.symm_trans_self]
-  simp
-
 instance instHasGroupoidPullback (h : X ≃ₜ M) (G : StructureGroupoid H) [HasGroupoid M G] :
     let _ := pullbackChartedSpace (H := H) h
     HasGroupoid X G := by
@@ -40,7 +30,15 @@ instance instHasGroupoidPullback (h : X ≃ₜ M) (G : StructureGroupoid H) [Has
   change HasGroupoid X G
   constructor
   rintro _ _ ⟨e, he, rfl⟩ ⟨e', he', rfl⟩
-  rw [trans_cancel]
+  have hcancel :
+      (h.toOpenPartialHomeomorph.trans e).symm.trans
+        (h.toOpenPartialHomeomorph.trans e') = e.symm.trans e' := by
+    rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm,
+      OpenPartialHomeomorph.trans_assoc, ← OpenPartialHomeomorph.trans_assoc h.toOpenPartialHomeomorph.symm,
+      ← Homeomorph.symm_toOpenPartialHomeomorph, ← Homeomorph.trans_toOpenPartialHomeomorph,
+      Homeomorph.symm_trans_self]
+    simp
+  rw [hcancel]
   exact G.compatible he he'
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
