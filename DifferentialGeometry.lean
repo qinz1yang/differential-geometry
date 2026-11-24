@@ -2589,7 +2589,6 @@ public import DifferentialGeometry.Analysis.Normed.Matrix.Entrywise
 public import DifferentialGeometry.Analysis.Normed.Matrix.InverseConjugation
 public import DifferentialGeometry.Analysis.Normed.Matrix.InverseCovector
 public import DifferentialGeometry.Analysis.Normed.Matrix.WeightedInverseCovector
-public import DifferentialGeometry.Analysis.Normed.Multilinear.BasisSum
 public import DifferentialGeometry.Analysis.Normed.Operator.HomogeneousBounds
 public import DifferentialGeometry.Analysis.Normed.Operator.Surjective
 public import DifferentialGeometry.Analysis.Normed.Operator.SurjectivePerturbation
