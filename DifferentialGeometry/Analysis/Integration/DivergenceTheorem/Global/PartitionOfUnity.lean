@@ -145,12 +145,6 @@ theorem tangentSectionAction_const
   rw [mfderiv_const]
   rfl
 
-omit [Module.Finite ℝ E] in
-theorem tangentSectionAction_zero_fun
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
-    tangentSectionAction (I := I) X (fun _ : M => (0 : ℝ)) x = 0 :=
-  tangentSectionAction_const (I := I) X 0 x
-
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
 private lemma pou_tsum_eq_finset_sum_eventually
     (ρ : SmoothPartitionOfUnity M I M univ) (x : M) :
