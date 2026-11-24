@@ -3707,7 +3707,6 @@ public import DifferentialGeometry.Analysis.Schauder.Holder.Composition
 public import DifferentialGeometry.Analysis.Schauder.Holder.Cutoff
 public import DifferentialGeometry.Analysis.Schauder.Holder.Derivative
 public import DifferentialGeometry.Analysis.Schauder.Holder.DerivativeExtension
-public import DifferentialGeometry.Analysis.Schauder.Holder.DerivativeLimit
 public import DifferentialGeometry.Analysis.Schauder.Holder.GlobalExtension
 public import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
 public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
