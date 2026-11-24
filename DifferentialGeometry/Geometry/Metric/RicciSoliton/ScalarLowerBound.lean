@@ -49,11 +49,6 @@ private theorem log_one_add_sq_hasDerivAt (t : Real) :
     all_goals norm_num
   exact hpoly.log (by positivity)
 
-private theorem deriv_log_one_add_sq (t : Real) :
-    deriv (fun s : Real => Real.log (1 + s ^ 2)) t =
-      2 * t / (1 + t ^ 2) :=
-  (log_one_add_sq_hasDerivAt t).deriv
-
 private theorem deriv_deriv_log_one_add_sq (t : Real) :
     deriv (deriv (fun s : Real => Real.log (1 + s ^ 2))) t =
       2 * (1 - t ^ 2) / (1 + t ^ 2) ^ 2 := by
@@ -61,7 +56,7 @@ private theorem deriv_deriv_log_one_add_sq (t : Real) :
       deriv (fun s : Real => Real.log (1 + s ^ 2)) =
         fun s => 2 * s / (1 + s ^ 2) := by
     funext s
-    exact deriv_log_one_add_sq s
+    exact (log_one_add_sq_hasDerivAt s).deriv
   rw [hfirst]
   have hnum : HasDerivAt (fun s : Real => 2 * s) 2 t := by
     convert! (hasDerivAt_id t).const_mul 2 using 1
@@ -145,7 +140,7 @@ private theorem exists_log_one_add_sq_distance_support_data
       (2 * r / (1 + r ^ 2)) • gradientFun (I := I) g rho x := by
     have h := gradientFun_comp (I := I) g houter_at hrho_mdiff
     change gradientFun (I := I) g phi x = _ at h
-    rw [hrho_x, deriv_log_one_add_sq] at h
+    rw [hrho_x, (log_one_add_sq_hasDerivAt _).deriv] at h
     exact h
   have hcoef : 0 ≤ 2 * r / (1 + r ^ 2) := by positivity
   have hgrad_norm : Real.sqrt
@@ -158,7 +153,7 @@ private theorem exists_log_one_add_sq_distance_support_data
   have houter_deriv_diff : DifferentiableAt Real (deriv outer) r := by
     have hfirst : deriv outer = fun s => 2 * s / (1 + s ^ 2) := by
       funext s
-      exact deriv_log_one_add_sq s
+      exact (log_one_add_sq_hasDerivAt s).deriv
     rw [hfirst]
     have : 1 + r ^ 2 ≠ 0 := by positivity
     fun_prop
@@ -169,7 +164,7 @@ private theorem exists_log_one_add_sq_distance_support_data
     (leviCivitaConnection (I := I) g) g houter_diff houter_deriv_diff_x
       hrho_eventually hgrad_rho
   change laplacian (I := I) (leviCivitaConnection (I := I) g) g phi x = _ at hlap
-  rw [hrho_x, deriv_log_one_add_sq, deriv_deriv_log_one_add_sq, hnorm] at hlap
+  rw [hrho_x, (log_one_add_sq_hasDerivAt _).deriv, deriv_deriv_log_one_add_sq, hnorm] at hlap
   refine ⟨phi, hphi_inf, ?_, hphi_upper, hphi_eventually, hgrad_phi,
     hgrad_norm, ?_⟩
   · simp only [phi, outer, hrho_x]
@@ -1264,11 +1259,6 @@ private theorem squared_cutoff_hasDerivAt (T t : Real) :
   convert! hinner.pow 2 using 1
   all_goals ring
 
-private theorem deriv_squared_cutoff (T t : Real) :
-    deriv (fun s : Real => (T ^ 2 - s ^ 2) ^ 2) t =
-      -4 * t * (T ^ 2 - t ^ 2) :=
-  (squared_cutoff_hasDerivAt T t).deriv
-
 private theorem deriv_deriv_squared_cutoff (T t : Real) :
     deriv (deriv (fun s : Real => (T ^ 2 - s ^ 2) ^ 2)) t =
       8 * t ^ 2 - 4 * (T ^ 2 - t ^ 2) := by
@@ -1276,7 +1266,7 @@ private theorem deriv_deriv_squared_cutoff (T t : Real) :
       deriv (fun s : Real => (T ^ 2 - s ^ 2) ^ 2) =
         fun s => -4 * s * (T ^ 2 - s ^ 2) := by
     funext s
-    exact deriv_squared_cutoff T s
+    exact (squared_cutoff_hasDerivAt T s).deriv
   rw [hfirst]
   have hleft : HasDerivAt (fun s : Real => -4 * s) (-4) t := by
     convert! (hasDerivAt_id t).const_mul (-4) using 1
@@ -1365,14 +1355,14 @@ private theorem weighted_scalar_cutoff_estimate
   have houter_deriv_diff : DifferentiableAt Real (deriv outer) r := by
     have hfirst : deriv outer = fun s => -4 * s * (T ^ 2 - s ^ 2) := by
       funext s
-      exact deriv_squared_cutoff T s
+      exact (squared_cutoff_hasDerivAt T s).deriv
     rw [hfirst]
     fun_prop
   have hlap_cutoff := laplacian_comp_at (I := I)
     (leviCivitaConnection (I := I) g) g houter_diff
       (hrho_x ▸ houter_deriv_diff) hrho_eventually hgrad_rho
   change laplacian (I := I) (leviCivitaConnection (I := I) g) g cutoff x = _ at hlap_cutoff
-  rw [hrho_x, deriv_squared_cutoff, deriv_deriv_squared_cutoff,
+  rw [hrho_x, (squared_cutoff_hasDerivAt T _).deriv, deriv_deriv_squared_cutoff,
     hnorm_rho] at hlap_cutoff
   have hgrad_cutoff_eq : gradientFun (I := I) g cutoff x =
       (-4 * r * (T ^ 2 - r ^ 2)) •
@@ -1381,7 +1371,7 @@ private theorem weighted_scalar_cutoff_estimate
       (houter_diff (rho x))
       (hrho_inf.mdifferentiableAt (by simp))
     change gradientFun (I := I) g cutoff x = _ at h
-    rw [hrho_x, deriv_squared_cutoff] at h
+    rw [hrho_x, (squared_cutoff_hasDerivAt T _).deriv] at h
     exact h
   have hcutoff_x : cutoff x = (T ^ 2 - r ^ 2) ^ 2 := by
     simp only [cutoff, outer, hrho_x]
