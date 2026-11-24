@@ -79,13 +79,6 @@ theorem circleBase_marker (C : StageChainWithPlanes P Kj Ξ Γ S eg c cw)
   rw [(C.toChain.theta_retains_circle i w₀).2]
   exact C.circlePatch_marker i w₀ hw₀
 
-private theorem circle_image_chart {A B : Type} (f : A → B) (t : A → A)
-    (s : Set A) (v : Set B) (φ : B → A) (hbij : BijOn f s v)
-    (hinv : InvOn φ f s v) (hmaps : MapsTo φ v s)
-    (hret : ∀ w, f (t w) = f w) :
-    BijOn f (t '' s) v ∧ InvOn (t ∘ φ) f (t '' s) v ∧ MapsTo (t ∘ φ) v (t '' s) :=
-  Set.BijOn.image_of_fibre_preserving hbij hinv hmaps hret
-
 private theorem circle_image_chart_contDiff {A B : Type}
     [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup B] [NormedSpace ℝ B]
     (t : A → A) (φ : B → A) (s : Set A) (v : Set B)
