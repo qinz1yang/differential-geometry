@@ -1327,16 +1327,6 @@ theorem lRegularizedJacobiPair_zero
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
-theorem lRegularizedJacobi_eq_zero
-    {S : SolutionOn (I := I) (M := M) D} {T s : Real}
-    {alpha : Real → M} {Y : ∀ r, TangentSpace I (alpha r)}
-    (hY : HasLRegularizedJacobiAt S T alpha Y s)
-    (W : TangentSpace I (alpha s)) :
-    lRegularizedJacobiPair S T alpha Y s W = 0 :=
-  hY.2.2.2 W
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lRegularizedJacobiPair_sub
     (S : SolutionOn (I := I) (M := M) D) (T : Real)
     (alpha : Real → M)
