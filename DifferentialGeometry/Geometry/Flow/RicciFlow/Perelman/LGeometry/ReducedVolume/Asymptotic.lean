@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
 namespace DifferentialGeometry.RicciFlow.Perelman
 open Filter Set
 open DifferentialGeometry.Geometry.Curvature
@@ -16,7 +15,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] {D : RealTimeInterval}
 
-def asymptoticReducedVolume (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) : ℝ≥0∞ :=
+noncomputable def asymptoticReducedVolume (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (p : M) : ℝ≥0∞ :=
   ⨅ tau : Set.Ioi (0 : ℝ), redVolume S T p tau
 
 theorem asymptoticReducedVolume_le_redVolume
