@@ -46,14 +46,6 @@ private theorem factor_lift (p : Z) (u : E) (x₀ : X) {b R : ℝ}
   choose a ha hb using hex
   exact ⟨a, ha x₀ rfl, hb⟩
 
-private theorem product_dist_le_sum {A B : Type*} [MetricSpace A] [MetricSpace B]
-    (x y : WithLp 2 (A × B)) :
-    dist x y ≤ dist x.fst y.fst + dist x.snd y.snd := by
-  nlinarith [WithLp.prod_dist_sq_eq_add_sq x y, dist_nonneg (x := x) (y := y),
-    dist_nonneg (x := x.fst) (y := y.fst), dist_nonneg (x := x.snd) (y := y.snd),
-    mul_nonneg (dist_nonneg (x := x.fst) (y := y.fst))
-      (dist_nonneg (x := x.snd) (y := y.snd))]
-
 theorem exists_factor_approximation_of_common_coordinate
     {L η θ : ℝ}
     (hL : 1 ≤ L) (hη : 0 < η) (hη1 : η < 1) (hθ : 0 < θ) :
@@ -118,7 +110,15 @@ theorem exists_factor_approximation_of_common_coordinate
       rw [← hcoord, ← hcoord]
       have := dist_triangle_right (f.toFun (a x)).fst (f.toFun (a x')).fst u
       linarith [hfirst x hx, hfirst x' hx']
-    have hu := product_dist_le_sum (g.toFun (a x)) (g.toFun (a x'))
+    have hu : dist (g.toFun (a x)) (g.toFun (a x')) ≤
+        dist (g.toFun (a x)).fst (g.toFun (a x')).fst +
+          dist (g.toFun (a x)).snd (g.toFun (a x')).snd := by
+      nlinarith [WithLp.prod_dist_sq_eq_add_sq (g.toFun (a x)) (g.toFun (a x')),
+        dist_nonneg (x := g.toFun (a x)) (y := g.toFun (a x')),
+        dist_nonneg (x := (g.toFun (a x)).fst) (y := (g.toFun (a x')).fst),
+        dist_nonneg (x := (g.toFun (a x)).snd) (y := (g.toFun (a x')).snd),
+        mul_nonneg (dist_nonneg (x := (g.toFun (a x)).fst) (y := (g.toFun (a x')).fst))
+          (dist_nonneg (x := (g.toFun (a x)).snd) (y := (g.toFun (a x')).snd))]
     have hl := WithLp.dist_snd_le (g.toFun (a x)) (g.toFun (a x'))
     change |dist (g.toFun (a x)).snd (g.toFun (a x')).snd - dist x x'| < _
     exact abs_lt.mpr ⟨by linarith [(ha x hx).2.1, (ha x' hx').2.1],
@@ -184,7 +184,15 @@ theorem exists_factor_approximation_of_common_coordinate
     linarith
   have hxR : dist x x₀ < R := by dsimp [R]; linarith
   have hza : dist z (a x) < dist (f.toFun z).fst (f.toFun (a x)).fst + 3 * b := by
-    have hsum := product_dist_le_sum (f.toFun z) (f.toFun (a x))
+    have hsum : dist (f.toFun z) (f.toFun (a x)) ≤
+        dist (f.toFun z).fst (f.toFun (a x)).fst +
+          dist (f.toFun z).snd (f.toFun (a x)).snd := by
+      nlinarith [WithLp.prod_dist_sq_eq_add_sq (f.toFun z) (f.toFun (a x)),
+        dist_nonneg (x := f.toFun z) (y := f.toFun (a x)),
+        dist_nonneg (x := (f.toFun z).fst) (y := (f.toFun (a x)).fst),
+        dist_nonneg (x := (f.toFun z).snd) (y := (f.toFun (a x)).snd),
+        mul_nonneg (dist_nonneg (x := (f.toFun z).fst) (y := (f.toFun (a x)).fst))
+          (dist_nonneg (x := (f.toFun z).snd) (y := (f.toFun (a x)).snd))]
     have hs := WithLp.dist_snd_le (f.toFun (a x)) (WithLp.toLp 2 (u, x))
     have hd := (abs_le.mp (f.distortion z hzb (a x) (ha x hxR).2.2)).1
     rw [dist_comm (f.toFun (a x)).snd] at hs
