@@ -58,21 +58,6 @@ private theorem dirichletEnergyDensity_continuous
       (gradFun (I := modelWithCornersEuclideanHalfSpace n) h u.toFun x)) :=
   continuous_g_inner_gradFun_gradFun h u.smooth u.smooth
 
-private theorem dirichletEnergyDensity_integrable
-    {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
-    (h k : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
-    (u : SmoothScalarDirichlet q) :
-    Integrable (fun x : M => h.inner x
-      (gradFun (I := modelWithCornersEuclideanHalfSpace n) h u.toFun x)
-      (gradFun (I := modelWithCornersEuclideanHalfSpace n) h u.toFun x))
-      (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) k) := by
-  let _ : IsFiniteMeasure
-      (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) k) :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := modelWithCornersEuclideanHalfSpace n) (M := M) k
-  exact (dirichletEnergyDensity_continuous h u).integrable_of_hasCompactSupport
-    (HasCompactSupport.of_compactSpace _)
-
 private theorem dirichletEnergy_self_le_aux
     {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (h : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
@@ -101,9 +86,22 @@ private theorem dirichletEnergy_self_le_aux
       (differential1FormFun (I := modelWithCornersEuclideanHalfSpace n) u.toFun x)
     rw [pow_one] at hnorm
     simpa only [dirichletEnergyDensity_eq_normSq] using hnorm
-  have hqint := dirichletEnergyDensity_integrable q q u
-  have hhqint := (dirichletEnergyDensity_integrable h q u).const_mul Cg
-  have hhint := (dirichletEnergyDensity_integrable h h u).const_mul Cg
+  have hDens :
+      ∀ (h' k : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M),
+        Integrable (fun x : M => h'.inner x
+          (gradFun (I := modelWithCornersEuclideanHalfSpace n) h' u.toFun x)
+          (gradFun (I := modelWithCornersEuclideanHalfSpace n) h' u.toFun x))
+          (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) k) := by
+    intro h' k
+    let _ : IsFiniteMeasure
+        (riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) k) :=
+      riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
+        (I := modelWithCornersEuclideanHalfSpace n) (M := M) k
+    exact (dirichletEnergyDensity_continuous h' u).integrable_of_hasCompactSupport
+      (HasCompactSupport.of_compactSpace _)
+  have hqint := hDens q q
+  have hhqint := (hDens h q).const_mul Cg
+  have hhint := (hDens h h).const_mul Cg
   unfold dirichletEnergy
   calc
     ∫ x, q.inner x
