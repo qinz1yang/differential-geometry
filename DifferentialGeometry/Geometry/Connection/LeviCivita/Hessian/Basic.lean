@@ -186,27 +186,6 @@ theorem leviCivita_nablaDuSec_symm
   rw [hleft, hright, hleft_eval, hright_eval]
   linarith
 
-private theorem leviCivita_nablaDuSec_coordFrame_symm
-    [T2Space M]
-    (g : SmoothRiemannianMetric I M) (u : M -> Real)
-    (hu : ContMDiff I 𝓘(Real, Real) ∞ u)
-    (duSec : OneFormSection (I := I) (M := M))
-    (nablaDuSec : TwoTensorSection (I := I) (M := M))
-    (hnabla : NablaOneFormRealizes (I := I)
-      (leviCivitaConnection (I := I) g) duSec nablaDuSec)
-    (hdu : DuFieldRealizes (I := I) u duSec)
-    (x : M) (i j : CoordinateIdx (𝕜 := Real) E) :
-    nablaDuSec x (vec2
-        (coordinateFrameAtToBasis (I := I) x i)
-        (coordinateFrameAtToBasis (I := I) x j)) =
-    nablaDuSec x (vec2
-        (coordinateFrameAtToBasis (I := I) x j)
-        (coordinateFrameAtToBasis (I := I) x i)) := by
-  exact leviCivita_nablaDuSec_symm
-    (I := I) g u hu duSec nablaDuSec hnabla hdu x
-    (coordinateFrameAtToBasis (I := I) x i)
-    (coordinateFrameAtToBasis (I := I) x j)
-
 theorem hessSymm
     [T2Space M]
     (g : SmoothRiemannianMetric I M) (u : M -> Real)
