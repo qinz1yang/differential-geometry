@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNoClosedBaseComponent
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
+public import DifferentialGeometry.Topology.Connected.NoCompactClopen
 
 @[expose] public section
 

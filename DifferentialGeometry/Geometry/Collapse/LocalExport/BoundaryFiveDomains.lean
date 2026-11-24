@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFacesSaturation
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCoresSat
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceCorollaries
 
 @[expose] public section
