@@ -388,7 +388,6 @@ public import DifferentialGeometry.Analysis.Calculus.IntegralMeanValue
 public import DifferentialGeometry.Analysis.Calculus.IntegratedHarnackCalculus
 public import DifferentialGeometry.Analysis.Calculus.Integration.WeightedIdentity
 public import DifferentialGeometry.Analysis.Calculus.IntermediateValue
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.AffineLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.AffineNeck
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteTranslation

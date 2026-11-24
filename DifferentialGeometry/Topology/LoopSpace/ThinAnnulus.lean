@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.MulAction
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.AffineLipschitz
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.MonotoneArc
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
 public import DifferentialGeometry.Topology.LoopSpace.PolarAnnulus
 
