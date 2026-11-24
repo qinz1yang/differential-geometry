@@ -121,37 +121,6 @@ private def covDGamma
     (∑ a : ι, Gamma dir i a * A a j k) -
     (∑ a : ι, Gamma dir j a * A i a k)
 
-private theorem curvVarAlg
-    {ι : Type*} [Fintype ι]
-    (Gamma A : ι -> ι -> ι -> Real)
-    (dA : ι -> ι -> ι -> ι -> Real)
-    (hGammaSymm : ∀ a b c : ι, Gamma a b c = Gamma b a c)
-    (i k j m : ι) :
-    dA i k j m - dA k i j m +
-        (∑ a : ι, (A k j a * Gamma i a m + Gamma k j a * A i a m)) -
-        (∑ a : ι, (A i j a * Gamma k a m + Gamma i j a * A k a m)) =
-      covDGamma Gamma A dA i m k j -
-        covDGamma Gamma A dA k m i j := by
-  classical
-  unfold covDGamma
-  have hmid :
-      (∑ a : ι, Gamma i k a * A a j m) =
-        ∑ a : ι, Gamma k i a * A a j m := by
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [hGammaSymm i k a]
-  have hleft :
-      (∑ a : ι, A k j a * Gamma i a m) =
-        ∑ a : ι, Gamma i a m * A k j a := by
-    refine Finset.sum_congr rfl fun a _ => ?_
-    ring
-  have hright :
-      (∑ a : ι, A i j a * Gamma k a m) =
-        ∑ a : ι, Gamma k a m * A i j a := by
-    refine Finset.sum_congr rfl fun a _ => ?_
-    ring
-  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hleft, hright, hmid]
-  ring
-
 def gammaCoordDerivAt
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
     (timeSet : Set Real) (base : Real) (x0 : M)
@@ -376,8 +345,34 @@ private theorem curvVarCoord
       ∀ a b c : CoordinateIdx (𝕜 := Real) E, Gamma a b c = Gamma b a c := by
     intro a b c
     exact hsymm a b c
-  simpa [Gamma, A, dA, gammaCovCoordAt, covDGamma] using
-    (curvVarAlg Gamma A dA hGammaSymm i k j m)
+  have hcurv :
+      dA i k j m - dA k i j m +
+          (∑ a : CoordinateIdx (𝕜 := Real) E,
+            (A k j a * Gamma i a m + Gamma k j a * A i a m)) -
+          (∑ a : CoordinateIdx (𝕜 := Real) E,
+            (A i j a * Gamma k a m + Gamma i j a * A k a m)) =
+        covDGamma Gamma A dA i m k j -
+          covDGamma Gamma A dA k m i j := by
+    classical
+    unfold covDGamma
+    have hmid :
+        (∑ a : CoordinateIdx (𝕜 := Real) E, Gamma i k a * A a j m) =
+          ∑ a : CoordinateIdx (𝕜 := Real) E, Gamma k i a * A a j m := by
+      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [hGammaSymm i k a]
+    have hleft :
+        (∑ a : CoordinateIdx (𝕜 := Real) E, A k j a * Gamma i a m) =
+          ∑ a : CoordinateIdx (𝕜 := Real) E, Gamma i a m * A k j a := by
+      refine Finset.sum_congr rfl fun a _ => ?_
+      ring
+    have hright :
+        (∑ a : CoordinateIdx (𝕜 := Real) E, A i j a * Gamma k a m) =
+          ∑ a : CoordinateIdx (𝕜 := Real) E, Gamma k a m * A i j a := by
+      refine Finset.sum_congr rfl fun a _ => ?_
+      ring
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hleft, hright, hmid]
+    ring
+  simpa [Gamma, A, dA, gammaCovCoordAt, covDGamma] using hcurv
 
 omit [SigmaCompactSpace M] [T2Space M] [DecidableEq (CoordinateIdx (𝕜 := Real) E)] in
 theorem lcRicciVarCoord
