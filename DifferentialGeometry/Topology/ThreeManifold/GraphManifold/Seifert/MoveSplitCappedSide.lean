@@ -183,12 +183,8 @@ theorem sgnR_ne_zero (t : Bool) : sgnR t ≠ 0 := by
 theorem abs_sgnR_mul (t : Bool) (a : ℝ) : |sgnR t * a| = |a| := by
   rcases sgnR_eq t with h | h <;> rw [h] <;> simp
 
-def sideFlip (t : Bool) :
-    (S2 × ℝ) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ, ℝ), (𝓡 2).prod 𝓘(ℝ, ℝ)⟯ (S2 × ℝ) :=
-  (Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit
-    (Units.mk0 (sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph
 
-theorem sideFlip_apply (t : Bool) (q : S2 × ℝ) : sideFlip t q = (q.1, sgnR t * q.2) :=
+theorem sideFlip_apply (t : Bool) (q : S2 × ℝ) : (Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph q = (q.1, sgnR t * q.2) :=
   rfl
 
 theorem tube_projIcc (t : Bool) (z : S2) {a : ℝ} (ha : |a| ≤ 2) :
@@ -242,13 +238,13 @@ theorem exists_sideBall (t : Bool) :
     have hp : IsLocalDiffeomorphAt (𝓡 3) ((𝓡 2).prod 𝓘(ℝ, ℝ)) ∞
         (Manifold.spherePolarChart (n := 2) poleS2).symm x :=
       (Manifold.spherePolarChart (n := 2) poleS2).symm.isLocalDiffeomorphAt _ _ ∞ hx0
-    have hf := (sideFlip t).isLocalDiffeomorph
+    have hf := ((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph).isLocalDiffeomorph
       ((Manifold.spherePolarChart (n := 2) poleS2).symm x)
-    have hl1 : 1 < |(sideFlip t ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| := by
+    have hl1 : 1 < |(((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph) ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| := by
       rw [sideFlip_apply, Manifold.spherePolarChart_symm_apply, abs_sgnR_mul,
         abs_of_nonneg (norm_nonneg x)]
       exact h1
-    have hl3 : |(sideFlip t ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| < 3 := by
+    have hl3 : |(((Diffeomorph.refl (𝓡 2) S2 ∞).prodCongr (LinearEquiv.smulOfUnit (Units.mk0 (sgnR t) (sgnR_ne_zero t))).toContinuousLinearEquiv.toDiffeomorph) ((Manifold.spherePolarChart (n := 2) poleS2).symm x)).2| < 3 := by
       rw [sideFlip_apply, Manifold.spherePolarChart_symm_apply, abs_sgnR_mul,
         abs_of_nonneg (norm_nonneg x)]
       exact h3
