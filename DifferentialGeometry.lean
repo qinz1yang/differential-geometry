@@ -6436,7 +6436,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.ContributorSlot
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChartApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarSingularMargin
