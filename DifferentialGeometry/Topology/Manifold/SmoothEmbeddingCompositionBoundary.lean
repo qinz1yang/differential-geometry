@@ -540,12 +540,6 @@ section BoundaryWitness
 
 variable {x y : ℝ} [Fact (x < y)]
 
-theorem not_boundarylessManifold_Icc :
-    ¬ BoundarylessManifold (𝓡∂ 1) (Set.Icc x y) := by
-  intro h
-  exact Set.disjoint_left.mp ((𝓡∂ 1).disjoint_interior_boundary)
-    (h.isInteriorPoint' (⊥ : Set.Icc x y)) Icc_isBoundaryPoint_bot
-
 theorem not_boundaryless_modelWithCornersEuclideanHalfSpace :
     ¬ (𝓡∂ 1).Boundaryless := by
   intro h
