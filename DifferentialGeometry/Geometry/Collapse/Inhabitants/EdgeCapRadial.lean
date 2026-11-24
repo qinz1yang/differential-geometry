@@ -8,9 +8,8 @@ public import DifferentialGeometry.Geometry.Comparison.DistanceHessianLocal
 
 set_option autoImplicit false
 noncomputable section
-open Bundle Set Function Manifold Metric MeasureTheory
-open DifferentialGeometry DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Riemannian
-open DifferentialGeometry.Geometry.Collapse
+open Set MeasureTheory
+open DifferentialGeometry
 open DifferentialGeometry.Geometry.Collapse.EdgeCapSurface
 open DifferentialGeometry.Geometry.Collapse.EdgeCapProduct
 open DifferentialGeometry.Geometry.Collapse.EdgeCapDistance
