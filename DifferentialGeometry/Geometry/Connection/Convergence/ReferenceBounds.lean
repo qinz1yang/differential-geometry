@@ -22,24 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem connection_difference_sub_reference
-    (g h R : SmoothRiemannianMetric I M) (x : M) (u w : TangentSpace I x) :
-    CovariantDerivative.difference (metricCov h) (metricCov g) x u w =
-      CovariantDerivative.difference (metricCov h) (metricCov R) x u w -
-        CovariantDerivative.difference (metricCov g) (metricCov R) x u w := by
-  obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x u
-  have hYdiff := Y.mdifferentiableAt (x := x)
-  have hpair (g₁ g₂ : SmoothRiemannianMetric I M) :
-      CovariantDerivative.difference (metricCov g₁) (metricCov g₂) x u w =
-        (metricCov g₁).toFun Y x w - (metricCov g₂).toFun Y x w := by
-    have hh := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
-      (I := I) g₁ g₂ hYdiff w
-    simpa only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
-      metricCov, hY] using hh
-  rw [hpair, hpair, hpair]
-  abel
-
 theorem connectionDifference_norm_le_of_reference_metric_bounds
     (R g h : SmoothRiemannianMetric I M) {K : Set M}
     {L₁ L₂ J₁ J₂ : ℝ}
@@ -96,7 +78,22 @@ theorem connectionDifference_norm_le_of_reference_metric_bounds
   have houtput : Real.sqrt (g.inner x (A - B) (A - B)) ≤
       Real.sqrt L₁ * Real.sqrt (R.inner x (A - B) (A - B)) :=
     (Real.sqrt_le_sqrt (hg.2 x hx (A - B)).2).trans_eq (Real.sqrt_mul hL₁ _)
-  rw [connection_difference_sub_reference g h R x u w]
+  have hsub : CovariantDerivative.difference (metricCov h) (metricCov g) x u w =
+      CovariantDerivative.difference (metricCov h) (metricCov R) x u w -
+        CovariantDerivative.difference (metricCov g) (metricCov R) x u w := by
+    obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
+      (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x u
+    have hYdiff := Y.mdifferentiableAt (x := x)
+    have hpair (g₁ g₂ : SmoothRiemannianMetric I M) :
+        CovariantDerivative.difference (metricCov g₁) (metricCov g₂) x u w =
+          (metricCov g₁).toFun Y x w - (metricCov g₂).toFun Y x w := by
+      have hh := DifferentialGeometry.RicciFlow.DeTurck.connectionDifference_apply
+        (I := I) g₁ g₂ hYdiff w
+      simpa only [DifferentialGeometry.RicciFlow.DeTurck.connectionDifference,
+        metricCov, hY] using hh
+    rw [hpair, hpair, hpair]
+    abel
+  rw [hsub]
   change Real.sqrt (g.inner x (A - B) (A - B)) ≤ _
   calc
     _ ≤ Real.sqrt L₁ * (C * Real.sqrt (R.inner x u u) *
