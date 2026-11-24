@@ -101,14 +101,6 @@ theorem contDiffOn_one_chartRep {f : A → B} (hf : ContMDiff I J 1 f) (p : A) (
       simp only [mem_preimage, extChartAt_source] at h ⊢
       exact h))
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ A] [FiniteDimensional ℝ E'] [J.Boundaryless]
-  [IsManifold J ∞ B] in
-theorem isOpen_chartRep_domain {f : A → B} (hf : Continuous f) (p : A) (q : B) :
-    IsOpen ((extChartAt I p).target ∩
-      (extChartAt I p).symm ⁻¹' (f ⁻¹' (extChartAt J q).source)) :=
-  (continuousOn_extChartAt_symm p).isOpen_inter_preimage (isOpen_extChartAt_target p)
-    ((isOpen_extChartAt_source q).preimage hf)
-
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [J.Boundaryless] in
 theorem isInvertible_fderiv_chartRep_iff {f : A → B} (hf : ContMDiff I J 1 f) {p : A} {q : B}
     {y : E} (hy : y ∈ (extChartAt I p).target)
@@ -240,7 +232,9 @@ theorem exists_isOpen_eventually_injOn_isInvertible_mfderiv {m : ℕ} (hm : 1 �
   let rep : E → E' := fun y => extChartAt J (h a) (h ((extChartAt I a).symm y))
   let O : Set E := (extChartAt I a).target ∩
     (extChartAt I a).symm ⁻¹' (h ⁻¹' (extChartAt J (h a)).source)
-  have hO : IsOpen O := isOpen_chartRep_domain (I := I) (J := J) hh.continuous a (h a)
+  have hO : IsOpen O :=
+    (continuousOn_extChartAt_symm a).isOpen_inter_preimage (isOpen_extChartAt_target a)
+      ((isOpen_extChartAt_source (h a)).preimage hh.continuous)
   have hsrc₀ : h ((extChartAt I a).symm (extChartAt I a a)) ∈ (extChartAt J (h a)).source := by
     rw [extChartAt_to_inv]
     exact mem_extChartAt_source (h a)
@@ -274,7 +268,10 @@ theorem exists_isOpen_eventually_injOn_isInvertible_mfderiv {m : ℕ} (hm : 1 �
   have hGd : ∀ᶠ j in atTop, ∀ y ∈ closedBall (extChartAt I a a) ρ,
       DifferentiableAt ℝ (fun y => extChartAt J (h a) (hs j ((extChartAt I a).symm y))) y := by
     filter_upwards [hev] with j hj y hy
-    have hOj := isOpen_chartRep_domain (I := I) (J := J) (hsm j).continuous a (h a)
+    have hOj : IsOpen ((extChartAt I a).target ∩
+        (extChartAt I a).symm ⁻¹' (hs j ⁻¹' (extChartAt J (h a)).source)) :=
+      (continuousOn_extChartAt_symm a).isOpen_inter_preimage (isOpen_extChartAt_target a)
+        ((isOpen_extChartAt_source (h a)).preimage (hsm j).continuous)
     have hyO : y ∈ (extChartAt I a).target ∩
         (extChartAt I a).symm ⁻¹' (hs j ⁻¹' (extChartAt J (h a)).source) :=
       ⟨(hKO hy).1, hj hy⟩
