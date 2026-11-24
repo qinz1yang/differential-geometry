@@ -161,13 +161,6 @@ theorem GeometricCutoffFrontier.toFrontier_ofFrontier
     GeometricCutoffRecord.toFrontier (GeometricCutoffRecord.ofFrontier F) = F := by
   rfl
 
-theorem two_le_order_of_order_lower {ι : Type*} {parameters : CutoffParameters}
-    {delta : ι → ℝ} {order : ι → ℕ}
-    (h : ∀ α, max (parameters.modelOrder + 6) (2 * ⌊(delta α)⁻¹⌋₊ + 4) ≤ order α) :
-    ∀ α, 2 ≤ order α :=
-  fun α => le_trans (le_trans (by norm_num) (Nat.le_add_left 4 (2 * ⌊(delta α)⁻¹⌋₊)))
-    (le_trans (le_max_right _ _) (h α))
-
 theorem recenterBuffer {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {parameters : CutoffParameters} (h : HasRecenterConstants.{u} parameters)
     {delta : (H.event i).transition.trace.tubes.Index → ℝ}
@@ -180,7 +173,9 @@ theorem recenterBuffer {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     ∀ x : neckBuffer (parameters.recenterConstant * delta b.1.1),
       (x.1.1, (if b.1.2 then (1 : ℝ) else -1) * (1 + x.1.2)) ∈ neckBuffer (delta b.1.1) :=
   Classical.choose (recenter_fields_of_recenterConstants (H := H) (i := i)
-    (parameters := parameters) h neck (two_le_order_of_order_lower order_lower) delta_le b)
+    (parameters := parameters) h neck
+    (fun α => le_trans (le_trans (by norm_num) (Nat.le_add_left 4 (2 * ⌊(delta α)⁻¹⌋₊)))
+      (le_trans (le_max_right _ _) (order_lower α))) delta_le b)
 
 noncomputable def recenterNeck {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {parameters : CutoffParameters} (h : HasRecenterConstants.{u} parameters)
@@ -194,7 +189,9 @@ noncomputable def recenterNeck {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     NormalizedNeck (H.event i).terminal.metric
       (parameters.recenterConstant * delta b.1.1) (order b.1.1) :=
   Classical.choose (Classical.choose_spec (recenter_fields_of_recenterConstants (H := H) (i := i)
-    (parameters := parameters) h neck (two_le_order_of_order_lower order_lower) delta_le b))
+    (parameters := parameters) h neck
+    (fun α => le_trans (le_trans (by norm_num) (Nat.le_add_left 4 (2 * ⌊(delta α)⁻¹⌋₊)))
+      (le_trans (le_max_right _ _) (order_lower α))) delta_le b))
 
 theorem recenterNeck_spec {H : ObservedHistory.{u}} {i : Fin H.eventCount}
     {parameters : CutoffParameters} (h : HasRecenterConstants.{u} parameters)
@@ -215,7 +212,8 @@ theorem recenterNeck_spec {H : ObservedHistory.{u}} {i : Fin H.eventCount}
       parameters.recenterConstant * delta b.1.1 :=
   Classical.choose_spec (Classical.choose_spec (recenter_fields_of_recenterConstants
     (H := H) (i := i) (parameters := parameters)
-    h neck (two_le_order_of_order_lower order_lower) delta_le b))
+    h neck (fun α => le_trans (le_trans (by norm_num) (Nat.le_add_left 4 (2 * ⌊(delta α)⁻¹⌋₊)))
+      (le_trans (le_max_right _ _) (order_lower α))) delta_le b))
 
 structure GeometricCutoffFrontierReduction (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     (parameters : CutoffParameters) where
