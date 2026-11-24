@@ -10,7 +10,6 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 namespace IsCombinatorialManifoldWithBoundary
 
-open Classical in
 theorem edgeGraph_neighborSet_ncard_eq_one_or_two
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (G : Geometry.SimplicialComplex ℝ E) [Finite G.faces]
