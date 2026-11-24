@@ -22,8 +22,7 @@ namespace DifferentialGeometry.Geometry.Metric
 open DifferentialGeometry.RicciFlow.StandardCap
 
 namespace Polar
-abbrev E3 := EuclideanSpace ℝ (Fin 3)
-abbrev Sphere2 := Metric.sphere (0 : E3) 1
+abbrev Sphere2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 end Polar
 
 theorem standardCapMetric_polar_pullback (q : Polar.Sphere2 × ℝ) (hq : 0 < q.2)
@@ -31,7 +30,7 @@ theorem standardCapMetric_polar_pullback (q : Polar.Sphere2 × ℝ) (hq : 0 < q.
     Neck.StandardCap.metric.inner (euclideanPolarMap q)
       (mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap q v)
       (mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap q w) =
-      warpingFunction q.2 ^ 2 * (roundMetric (E := Polar.E3) (n := 2)).inner q.1 v.1 w.1 +
+      warpingFunction q.2 ^ 2 * (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner q.1 v.1 w.1 +
         v.2 * w.2 := by
   exact DifferentialGeometry.Geometry.Metric.metric_polar_pullback Neck.StandardCap.metric warpingFunction
     (fun x hx v w => Neck.StandardCap.metric_inner_of_ne_zero hx v w) q hq v w
@@ -41,7 +40,7 @@ theorem metric_polar_pullback_cylindrical (q : Polar.Sphere2 × ℝ)
     Neck.StandardCap.metric.inner (euclideanPolarMap q)
       (mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap q v)
       (mfderiv ((𝓡 2).prod 𝓘(ℝ)) (𝓡 3) euclideanPolarMap q w) =
-      (roundCylinderMetric (E := Polar.E3) (n := 2)).inner q v w := by
+      (roundCylinderMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)).inner q v w := by
   rw [DifferentialGeometry.Geometry.Metric.metric_polar_pullback Neck.StandardCap.metric warpingFunction
       (fun x hx v w => Neck.StandardCap.metric_inner_of_ne_zero hx v w) q
       (transitionEnd_pos.trans_le hq),

@@ -10,9 +10,8 @@ noncomputable section
 open Function Manifold DifferentialGeometry
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.Geometry.Metric
-abbrev CompE3 := EuclideanSpace ℝ (Fin 3)
-variable {S T : Type*} [TopologicalSpace S] [ChartedSpace CompE3 S] [IsManifold (𝓡 3) ∞ S]
-  [TopologicalSpace T] [ChartedSpace CompE3 T] [IsManifold (𝓡 3) ∞ T]
+variable {S T : Type*} [TopologicalSpace S] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) S] [IsManifold (𝓡 3) ∞ S]
+  [TopologicalSpace T] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) T] [IsManifold (𝓡 3) ∞ T]
 variable {E H P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace P] [ChartedSpace H P]
 
@@ -28,7 +27,7 @@ theorem metric_inner_comp_of_isometry
   exact hmetric (φ x) (mfderiv I (𝓡 3) φ x v) (mfderiv I (𝓡 3) φ x w)
 
 variable [T2Space S] [T2Space T]
-variable {V : Type*} [TopologicalSpace V] [ChartedSpace CompE3 V] [IsManifold (𝓡 3) ∞ V] [T2Space V]
+variable {V : Type*} [TopologicalSpace V] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) V] [IsManifold (𝓡 3) ∞ V] [T2Space V]
 
 theorem scaled_pullback_comp_of_isometry
     (g : SmoothRiemannianMetric (𝓡 3) S) (h : SmoothRiemannianMetric (𝓡 3) T)
