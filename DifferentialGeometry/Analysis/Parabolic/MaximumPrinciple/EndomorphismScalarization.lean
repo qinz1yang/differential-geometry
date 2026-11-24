@@ -175,7 +175,7 @@ theorem parabolicOperatorWithDrift_sum_inner_endomorphism_apply_of_normal_eigenf
       (fun q y ↦ ∑ i, u i q y) t x = _
   rw [hsum]
   apply Finset.sum_congr rfl
-  intro i hi
+  intro i _
   exact derivWithin_sub_heatOperatorWithDrift_inner_endomorphism_apply_of_normal_eigenvector
     (I := I) G cov hcov hT ht A (v i) x hx X hGconn hAt hA
       (heigen i) (hv i) (hunit i)

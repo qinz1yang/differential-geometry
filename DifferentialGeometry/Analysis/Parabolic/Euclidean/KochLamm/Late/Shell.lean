@@ -92,7 +92,7 @@ theorem kochLammLateShell_norm {T R : ℝ} {A₁ A_q : ℝ≥0}
   have hpiece : ∀ c ∈ s,
       ∫ y in kochLammLateShell x R k ∩ Metric.ball c R,
         ‖(1 : ℝ) • g y‖ ∂volume ≤ D := by
-    intro c hcMem
+    intro c _
     let S₀ : Set V := kochLammLateShell x R k ∩ Metric.ball c R
     have hS₀m : MeasurableSet S₀ :=
       hshellM.inter Metric.isOpen_ball.measurableSet

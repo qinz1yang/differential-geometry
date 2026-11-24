@@ -138,7 +138,7 @@ theorem one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (hT : 0 < T) (hT1 : T 
       2 * Real.sqrt T * ‖timeModeCoeff (I := I) (M := M) f i‖ := by
   set lam := TensorEigenIdx.lambda (I := I) (M := M) i with hlam_def
   have hlam_nn : 0 ≤ lam := tensor_lambda_nonneg (I := I) (M := M) i
-  have hbase_nn : (0 : ℝ) ≤ 1 + lam := by linarith
+  have : (0 : ℝ) ≤ 1 + lam := by linarith
   set φ := ‖solutionModeCoeff (I := I) (M := M) (a := a) hT.le f i‖ with hφ_def
   set ff := ‖timeModeCoeff (I := I) (M := M) f i‖ with hff_def
   have hφ_nn : 0 ≤ φ := norm_nonneg _
@@ -154,7 +154,7 @@ theorem one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (hT : 0 < T) (hT1 : T 
       (Real.sqrt_sq hrhs_nn).symm]
     refine Real.sqrt_le_sqrt ?_
     nlinarith [hsl_nn, hsl_sq]
-  have hconv : φ ≤ Real.sqrt T * ff := by
+  have : φ ≤ Real.sqrt T * ff := by
     have hTle : T ≤ Real.sqrt T := by
       have hsqrt_ge : Real.sqrt T * Real.sqrt T = T := Real.mul_self_sqrt hT.le
       have hsqrt_le_one : Real.sqrt T ≤ 1 :=
@@ -162,7 +162,7 @@ theorem one_add_lambda_sqrt_mul_norm_solutionModeCoeff_le (hT : 0 < T) (hT1 : T 
       nlinarith [Real.sqrt_nonneg T, hsqrt_ge, hsqrt_le_one]
     calc φ ≤ T * ff := norm_solutionModeCoeff_le (I := I) (M := M) (a := a) hT.le f i
       _ ≤ Real.sqrt T * ff := mul_le_mul_of_nonneg_right hTle hff_nn
-  have hhalf : Real.sqrt lam * φ ≤ Real.sqrt T * ff :=
+  have : Real.sqrt lam * φ ≤ Real.sqrt T * ff :=
     sqrt_lambda_mul_norm_solutionModeCoeff_le (I := I) (M := M) (a := a) hT.le f i
   calc (1 + lam) ^ (1 / 2 : ℝ) * φ
       ≤ (1 + Real.sqrt lam) * φ := mul_le_mul_of_nonneg_right hsqrt_le hφ_nn
@@ -549,7 +549,7 @@ theorem maximalRegularityOp_norm_le
   have hsq : ‖maximalRegularityOp (I := I) (M := M) a hT f‖ ^ 2 ≤
       (2 * ‖f‖) ^ 2 := by
     rw [hnormsq, hinit, hderiv, norm_zero]
-    have h2f_nonneg : 0 ≤ 2 * ‖f‖ := mul_nonneg (by norm_num) (norm_nonneg _)
+    have : 0 ≤ 2 * ‖f‖ := mul_nonneg (by norm_num) (norm_nonneg _)
     nlinarith [hderiv_le, norm_nonneg
       (maximalRegularityDerivField (I := I) (M := M) a hT.le f)]
   have h := Real.sqrt_le_sqrt hsq

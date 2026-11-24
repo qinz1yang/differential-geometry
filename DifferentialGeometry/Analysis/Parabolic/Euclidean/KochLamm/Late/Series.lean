@@ -29,7 +29,7 @@ theorem kochLammLateWeight_le (d k : ℕ) :
     · have hk1 : (1 : ℝ) ≤ (k : ℝ) := by
         exact_mod_cast Nat.one_le_iff_ne_zero.mpr hk0
       have hkpos : 0 ≤ (k : ℝ) := by positivity
-      have hkmul : 0 ≤ (k : ℝ) * ((k : ℝ) - 1) :=
+      have : 0 ≤ (k : ℝ) * ((k : ℝ) - 1) :=
         mul_nonneg hkpos (sub_nonneg.mpr hk1)
       nlinarith
   unfold kochLammLateWeight kochLammLateLinWt

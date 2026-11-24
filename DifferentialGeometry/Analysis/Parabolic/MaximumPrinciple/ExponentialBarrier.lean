@@ -29,7 +29,7 @@ theorem exists_exponential_barrier_parameters
   let A := C + Ch + 1
   let B := A + 1
   let kappa := (2 * (C + 1) * Real.exp S)⁻¹
-  have hC1 : 0 < C + 1 := by linarith
+  have : 0 < C + 1 := by linarith
   have hden : 0 < 2 * (C + 1) * Real.exp S := by positivity
   refine ⟨A, B, kappa, inv_pos.mpr hden, ?_, ?_, ?_⟩
   · dsimp only [A]
@@ -65,7 +65,7 @@ theorem control_mul_exponentialBarrierPsi_lt_phi
   have htau : t - origin ∈ Set.Icc (0 : Real) (stop - origin) := by
     constructor <;> linarith
   have hfactor : 0 < epsilon * Real.exp (A * (t - origin)) := by positivity
-  have hstrict : C * kappa * Real.exp ((B - A) * (t - origin)) < h :=
+  have : C * kappa * Real.exp ((B - A) * (t - origin)) < h :=
     (hsmall (t - origin) htau).trans_le hh
   have hexp : Real.exp (B * (t - origin)) =
       Real.exp (A * (t - origin)) *

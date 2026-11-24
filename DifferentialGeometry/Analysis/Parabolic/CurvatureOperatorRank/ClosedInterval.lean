@@ -81,12 +81,12 @@ theorem curvatureOperator_rank_spatially_constant_and_locally_constant_from_left
   apply PositiveSystem.finrank_range_spatially_constant_and_locally_constant_of_contMDiffOn_on_Icc
     g cov hT hg hcovsmooth hcov A hApos hA (fun _ _ => 0) hzero
     (fun _ x B => Q x B) ?_ ?_ ?_
-  · intro q hq x B hB v hv
+  · intro q hq x B hB v _
     exact (curvatureOperatorReactionEndomorphism3_isPositive hB.toLinearMap).inner_nonneg_left v
-  · intro s t hs hst ht K hK R hR
+  · intro s t _ _ _ _ _ R _
     obtain ⟨L, hL⟩ := hReactionLipschitz R
     refine ⟨L, L.coe_nonneg, ?_⟩
-    intro q hq x hx B C hB hC hBR hCR
+    intro q hq x _ B C hB _ hBR hCR
     exact (hL x).norm_sub_le
       (mem_closedBall_zero_iff.mpr hBR) (mem_closedBall_zero_iff.mpr hCR)
   · intro q hq x

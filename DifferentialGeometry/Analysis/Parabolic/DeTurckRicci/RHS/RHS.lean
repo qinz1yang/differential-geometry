@@ -139,7 +139,7 @@ private theorem rhsTermBound (gBase g₀ : SmoothRiemannianMetric I M) {Λ C₀ 
     rwa [hb, Real.sqrt_one, mul_one] at this
   have hvB : Real.sqrt (gBase.inner x v v) ≤ Λ * Real.sqrt (g₀.inner x v v) := hcross v
   have hSv0 : (0 : ℝ) ≤ Real.sqrt (g₀.inner x v v) := Real.sqrt_nonneg _
-  have hSw0 : (0 : ℝ) ≤ Real.sqrt (g₀.inner x w w) := Real.sqrt_nonneg _
+  have : (0 : ℝ) ≤ Real.sqrt (g₀.inner x w w) := Real.sqrt_nonneg _
   have hpair : ∀ (Y : TangentSpace I x) (c : ℝ),
       Real.sqrt (gBase.inner x Y Y) ≤ c →
       |g₀.inner x Y w| ≤ Λ * c * Real.sqrt (g₀.inner x w w) := by
@@ -390,7 +390,7 @@ theorem uniformRHSBilin_of
       Kl * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by
     rw [g₀.symm x v _]
     have h := hKl x w v
-    have heq : Kl * Real.sqrt (g₀.inner x w w) * Real.sqrt (g₀.inner x v v)
+    have : Kl * Real.sqrt (g₀.inner x w w) * Real.sqrt (g₀.inner x v v)
         = Kl * Real.sqrt (g₀.inner x v v) * Real.sqrt (g₀.inner x w w) := by ring
     linarith
   rcases abs_le.mp h1 with ⟨h1l, h1r⟩
@@ -414,11 +414,11 @@ theorem uniformRHSBilin
   have hCd0 : 0 ≤ riemannDiffC Λ Λ Λ := by
     unfold riemannDiffC
     positivity
-  have hKr0 : 0 ≤ ricciZeroC (E := E) Λ Kb := by
+  have : 0 ≤ ricciZeroC (E := E) Λ Kb := by
     dsimp [ricciZeroC]
     exact mul_nonneg (Nat.cast_nonneg _) <|
       mul_nonneg (sq_nonneg _) (add_nonneg hCd0 (Real.sqrt_nonneg _))
-  have hKl0 : 0 ≤ vfZeroC (E := E) Λ := by
+  have : 0 ≤ vfZeroC (E := E) Λ := by
     dsimp [vfZeroC, connectionDifferenceZeroC, connectionDifferenceOneC]
     positivity
   refine ⟨rhsZeroC (E := E) Λ Kb, ?_,
@@ -433,11 +433,11 @@ theorem rhsZeroC_nonneg {Kb Λ : ℝ} (hΛ : 1 ≤ Λ) :
   have hCd0 : 0 ≤ riemannDiffC Λ Λ Λ := by
     unfold riemannDiffC
     positivity
-  have hRic0 : 0 ≤ ricciZeroC (E := E) Λ Kb := by
+  have : 0 ≤ ricciZeroC (E := E) Λ Kb := by
     dsimp [ricciZeroC]
     exact mul_nonneg (Nat.cast_nonneg _) <|
       mul_nonneg (sq_nonneg _) (add_nonneg hCd0 (Real.sqrt_nonneg _))
-  have hVF0 : 0 ≤ vfZeroC (E := E) Λ := by
+  have : 0 ≤ vfZeroC (E := E) Λ := by
     dsimp [vfZeroC, connectionDifferenceZeroC, connectionDifferenceOneC]
     positivity
   dsimp [rhsZeroC]

@@ -105,7 +105,7 @@ theorem heatDuhamel_sqrt {t : ℝ} (ht : 0 < t) (ht1 : t ≤ 1) {K : ℝ≥0}
       (volume.restrict (Set.uIoc (0 : ℝ) t))) :
     ‖heatDuhamel t f x‖ ≤ Real.sqrt t * (K : ℝ) := by
   have htsqrt : t ≤ Real.sqrt t := by
-    have hsqrt_le : Real.sqrt t ≤ 1 := Real.sqrt_le_one.mpr ht1
+    have : Real.sqrt t ≤ 1 := Real.sqrt_le_one.mpr ht1
     nlinarith [Real.sq_sqrt ht.le, Real.sqrt_nonneg t]
   exact (heatDuhamel_norm ht f hf x hmeas).trans
     (mul_le_mul_of_nonneg_right htsqrt (NNReal.coe_nonneg K))

@@ -51,7 +51,7 @@ theorem exists_continuous_solution_family_of_compact_of_localExistence_unique
     exact ⟨i, hi⟩
   let d : Real := (cover.image T).min' (hcoverne.image T)
   have had : a < d := by
-    exact (Finset.lt_min'_iff _ _).mpr (fun z hz => by
+    exact (Finset.lt_min'_iff _ _).mpr (fun _ hz => by
       obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp hz
       exact hT i)
   have hdT (i : P) (hi : i ∈ cover) : d ≤ T i :=

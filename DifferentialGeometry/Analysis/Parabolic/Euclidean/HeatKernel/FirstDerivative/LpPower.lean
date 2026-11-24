@@ -21,7 +21,7 @@ variable {V : Type*}
 
 theorem baseD1Maj_sq_int :
     Integrable (fun x : V ↦ baseD1Maj x ^ 2) := by
-  have hdim : 0 < Module.finrank ℝ V := Module.finrank_pos
+  have : 0 < Module.finrank ℝ V := Module.finrank_pos
   have h := (MeasureTheory.integrable_norm_rpow_mul_exp_neg_mul_sq_norm
     (V := V) (a := (2 : ℝ)⁻¹) (p := 2) (by positivity) (by norm_num)).const_mul
       ((4 : ℝ)⁻¹ * (baseHeatMass V)⁻¹ ^ 2)
@@ -45,7 +45,7 @@ theorem baseD1Maj_sq_int :
 
 theorem baseD1Maj_rpow {p : ℝ} (hp1 : 1 ≤ p) (hp2 : p ≤ 2) :
     Integrable (fun x : V ↦ (baseD1Maj x) ^ p) := by
-  have hp0 : 0 ≤ p := zero_le_one.trans hp1
+  have : 0 ≤ p := zero_le_one.trans hp1
   have hmajor : Integrable (fun x : V ↦ baseD1Maj x + baseD1Maj x ^ 2) :=
     (baseD1Maj_int (V := V)).add (baseD1Maj_sq_int (V := V))
   refine hmajor.mono' ?_ ?_

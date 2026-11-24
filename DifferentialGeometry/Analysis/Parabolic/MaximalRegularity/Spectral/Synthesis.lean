@@ -59,8 +59,8 @@ def singleModeCLM {σ : ℝ}
     ℝ →L[ℝ] TensorHs (I := I) (M := M) g r s σ :=
   LinearMap.mkContinuous
     { toFun := fun c => c • tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i
-      map_add' := fun c d => by rw [add_smul]
-      map_smul' := fun a c => by rw [smul_smul]; rfl }
+      map_add' := fun c _ => by rw [add_smul]
+      map_smul' := fun _ c => by rw [smul_smul]; rfl }
     (Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ))
     (fun c => by
       change ‖c • tensorHsBasisVec (I := I) (M := M) (g := g) (r := r) (s := s) σ i‖ ≤ _
@@ -152,10 +152,10 @@ theorem norm_singleModeTimeL2 (i : TensorEigenIdx (I := I) (M := M) g r s)
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * ‖gf‖ := by
   have hsq := norm_singleModeTimeL2_sq (I := I) (M := M)
     (σ := σ) i gf
-  have hrhs_nonneg : 0 ≤ Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * ‖gf‖ :=
+  have : 0 ≤ Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ) * ‖gf‖ :=
     mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg _)
   have h := Real.sqrt_le_sqrt (le_of_eq hsq)
-  have h' := Real.sqrt_le_sqrt (le_of_eq hsq.symm)
+  have := Real.sqrt_le_sqrt (le_of_eq hsq.symm)
   have hsqrt : ‖singleModeTimeL2 (I := I) (M := M) (σ := σ) i gf‖ =
       Real.sqrt (tensorSobolevWeight (I := I) (M := M) i σ * ‖gf‖ ^ 2) := by
     rw [← hsq, Real.sqrt_sq (norm_nonneg _)]

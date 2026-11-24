@@ -71,7 +71,7 @@ theorem exists_shell_cover (x : V) {rho : ℝ} (hrho : 0 < rho) (k : ℕ) :
       4 * (((k + 1 : ℕ) : ℝ) * rho) / rho + 1 ≤
         5 * ((k + 1 : ℕ) : ℝ) := by
     rw [hratio]
-    have hk1 : (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by
+    have : (1 : ℝ) ≤ ((k + 1 : ℕ) : ℝ) := by
       exact_mod_cast Nat.succ_le_succ (Nat.zero_le k)
     linarith
   have hpow :
