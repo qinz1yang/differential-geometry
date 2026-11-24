@@ -560,20 +560,6 @@ private theorem chartModelBasis_repr_continuousWithinAt
       (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr.toLinearMap).continuous_of_finiteDimensional
   exact hlin.continuousWithinAt.comp hf (Set.mapsTo_univ _ _)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-  [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem cwa_finset_sum {ι : Type*} {N : Type*} [AddCommMonoid N] [TopologicalSpace N]
-    [ContinuousAdd N] {f : ι → (ℝ × M) → N} (s : Finset ι) {t : Set (ℝ × M)} {x : ℝ × M}
-    (h : ∀ i ∈ s, ContinuousWithinAt (f i) t x) :
-    ContinuousWithinAt (fun a : ℝ × M => ∑ i ∈ s, f i a) t x := by
-  classical
-  induction s using Finset.induction with
-  | empty => simpa using continuousWithinAt_const
-  | insert i s hi ih =>
-      simp only [Finset.sum_insert hi]
-      exact (h i (Finset.mem_insert_self i s)).add
-        (ih (fun j hj => h j (Finset.mem_insert_of_mem hj)))
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 private theorem flow_chartGramMatrix_alpha_continuousWithinAt
@@ -834,8 +820,44 @@ theorem conjugating_flow_pullback_chartGram_joint_regular
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
           DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
         S (t₀, b₀) := by
-      refine cwa_finset_sum _ (fun p _ => ?_)
-      exact cwa_finset_sum _ (fun q _ => hsummand p q)
+      have hinner : ∀ p : Fin (Module.finrank ℝ E),
+          ContinuousWithinAt
+            (fun r : ℝ × M => ∑ q : Fin (Module.finrank ℝ E),
+              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
+                  (mfderiv I I (Φ_fam r.1 : M → M) r.2
+                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
+              ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+                (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
+                  (mfderiv I I (Φ_fam r.1 : M → M) r.2
+                    (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
+              DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+            S (t₀, b₀) := by
+        intro p
+        classical
+        induction (Finset.univ : Finset (Fin (Module.finrank ℝ E))) using Finset.induction with
+        | empty => simpa using continuousWithinAt_const
+        | insert q s hq ih =>
+            simp only [Finset.sum_insert hq]
+            exact (hsummand p q).add ih
+      classical
+      refine Finset.induction (motive := fun s : Finset (Fin (Module.finrank ℝ E)) =>
+        ContinuousWithinAt
+          (fun r : ℝ × M => ∑ p ∈ s, ∑ q : Fin (Module.finrank ℝ E),
+            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+              (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
+                (mfderiv I I (Φ_fam r.1 : M → M) r.2
+                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ i r.2)))) p *
+            ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E).repr
+              (e.continuousLinearMapAt ℝ ((Φ_fam r.1 : M → M) r.2)
+                (mfderiv I I (Φ_fam r.1 : M → M) r.2
+                  (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ j r.2)))) q *
+            DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g_DT r.1) α ((Φ_fam r.1 : M → M) r.2) p q)
+          S (t₀, b₀)) ?_ ?_ Finset.univ
+      · simpa using continuousWithinAt_const
+      · intro p s hp ih
+        simp only [Finset.sum_insert hp]
+        exact (hinner p).add ih
     have horbit_cwa : ContinuousWithinAt (fun r : ℝ × M => (Φ_fam r.1 : M → M) r.2) S (t₀, b₀) :=
       (hΦorbit_joint.mono hS_sub).continuousWithinAt ht₀b₀
     have hsrc0 : α ∈ (extChartAt I α).source := mem_extChartAt_source (I := I) α
