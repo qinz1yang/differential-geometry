@@ -7629,7 +7629,6 @@ public import DifferentialGeometry.Geometry.Comparison.ExpandedIntrinsicEightInt
 public import DifferentialGeometry.Geometry.Comparison.FactorEndpointRecognition
 public import DifferentialGeometry.Geometry.Comparison.FactorGeometry
 public import DifferentialGeometry.Geometry.Comparison.FarPoint
-public import DifferentialGeometry.Geometry.Comparison.FiniteAnglePattern
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalPiDirections
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
 public import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
