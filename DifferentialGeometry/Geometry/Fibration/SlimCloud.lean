@@ -289,7 +289,7 @@ section Row
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
-private theorem sgp06_plane_exists
+private theorem exists_plane_field_of_slim_cloud
     {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
     [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -440,7 +440,7 @@ theorem exists_rank_one_plane_field {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (
     γc βc Lmax τ γ δ εr e T V vs ζ Λz P hβ2 hβ1 hLmax hΛ hLΛ he hT
     hΛzT hσs hσθ hvθ hζ hζθ hζL hεr
   have hσ1 : σs < 1 / 100 := hσθ.trans hθ2
-  have hpt := sgp06_plane_exists (P := P) hΔ hΛ hLΛ he hT hσs hσ1 hΓ hΓ1 hsg hsgΓ
+  have hpt := exists_plane_field_of_slim_cloud (P := P) hΔ hΛ hLΛ he hT hσs hσ1 hΓ hΓ1 hsg hsgΓ
     hsgC heg hegΓ hrowP
   choose! plane hplane using hpt
   exact ⟨plane, fun x hx => (hplane x hx).1, fun select hselect x hx =>

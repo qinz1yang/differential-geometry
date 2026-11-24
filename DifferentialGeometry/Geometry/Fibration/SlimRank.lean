@@ -84,11 +84,11 @@ section Row
 attribute [local instance] LocalChartAtlas.instMetricN LocalChartAtlas.instChartedN
   LocalChartAtlas.instMetricC
 
-private theorem sgp05_row_radius_eq (Δ r : ℝ) :
+private theorem row_radius_eq (Δ r : ℝ) :
     95 / 100 * (1000000 * Δ) * r = 950000 * Δ * r := by
   ring
 
-private theorem sgp05_row_scalar_bounds {θ eg C : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
+private theorem row_scalar_bounds {θ eg C : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (heg1 : eg < 1 / 100) (hG : 4000 ≤ C) :
     θ ^ 2 / 10 ^ 6 < 1 / 100 ∧ eg < 2 / 5 ∧ eg ≤ C := by
   refine ⟨?_, heg1.trans (by norm_num),
@@ -161,7 +161,7 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
   obtain ⟨h1, h2, h3, -⟩ := hfc
   have hqL : q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) := h3 (h2 (h1 hqts))
   have hqD : q ∈ ball i.1 (95 / 100 * (1000000 * Δ) * ρ i.1) := by
-    rw [sgp05_row_radius_eq]
+    rw [row_radius_eq]
     exact h2 (h1 hqts)
   have hηq8 : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q| ≤
       8 * 10 ^ 5 * Δ := by rw [hηq]; exact hηp8
@@ -243,7 +243,7 @@ theorem slim_rank {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ
             ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
   obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ := slim_model_approximation hΔ hβ₂ hβ₂1 heg heg1
   have hG := four_le_sgpGraphBound
-  obtain ⟨hθ2, he25, heC⟩ := sgp05_row_scalar_bounds hθ hθ1 heg1 hG
+  obtain ⟨hθ2, he25, heC⟩ := row_scalar_bounds hθ hθ1 heg1 hG
   refine ⟨θ, hθ, hθ1, Lc, min η₀ (min (1 / (1000 * (1000000 * Δ))) (1 / 2 / 100)), hLc,
     lt_min hη₀ (lt_min (by positivity) (by norm_num)), ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
