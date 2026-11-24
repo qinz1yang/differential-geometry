@@ -178,13 +178,6 @@ theorem tensorInnerPointwise_0s_zero_right
   rw [tensorInnerPointwise_0s_symm]
   exact tensorInnerPointwise_0s_zero_left (I := I) (M := M) g x s S
 
-theorem tensorInnerPointwise_0s_zero_arity_nonneg
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (S : ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) :
-    0 ≤ covariantTensorInnerPointwise (I := I) (M := M) 0 g x S S := by
-  change 0 ≤ S (fun i => Fin.elim0 i) * S (fun i => Fin.elim0 i)
-  exact mul_self_nonneg _
-
 theorem tensorInnerPointwise_0s_zero_arity_eq_zero_iff
     (g : SmoothRiemannianMetric I M) (x : M)
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin 0 => E) ℝ) :
@@ -270,7 +263,9 @@ theorem tensorInnerPointwise_0s_nonneg
     (S : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
     0 ≤ covariantTensorInnerPointwise (I := I) (M := M) s g x S S := by
   induction s with
-  | zero => exact tensorInnerPointwise_0s_zero_arity_nonneg (I := I) (M := M) g x S
+  | zero =>
+      change 0 ≤ S (fun i => Fin.elim0 i) * S (fun i => Fin.elim0 i)
+      exact mul_self_nonneg _
   | succ s ih =>
       classical
       set n := Module.finrank ℝ E with hn_def
