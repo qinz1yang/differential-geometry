@@ -300,15 +300,6 @@ private lemma densityOnEuclid_aemeasurable_restrict_chartTarget
   exact (densityOnEuclid_continuousOn (I := I) g α).aemeasurable
     (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [CompactSpace M] in
-private lemma densityOnEuclid_lt_top_ae_restrict_chartTarget
-    (g : SmoothRiemannianMetric I M) (α : M) :
-    ∀ᵐ y ∂((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)),
-      ENNReal.ofReal (densityOnEuclid (I := I) g α y) < ⊤ :=
-  Filter.Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top)
-
 omit [NeZero (Module.finrank ℝ E)] [T2Space M] [CompactSpace M] in
 lemma setIntegral_chartPulledWeighted_eq_setIntegral_density_mul_volume
     (g : SmoothRiemannianMetric I M) (α : M) (f : EuclN → ℝ) :
@@ -322,7 +313,7 @@ lemma setIntegral_chartPulledWeighted_eq_setIntegral_density_mul_volume
   unfold chartPulledWeightedMeasure
   rw [setIntegral_withDensity_eq_setIntegral_toReal_smul₀
       (densityOnEuclid_aemeasurable_restrict_chartTarget (I := I) (M := M) g α)
-      (densityOnEuclid_lt_top_ae_restrict_chartTarget (I := I) (M := M) g α)
+      (Filter.Eventually.of_forall (fun _ => ENNReal.ofReal_lt_top))
       f h_target_meas]
   refine MeasureTheory.setIntegral_congr_fun h_target_meas (fun y hy => ?_)
   have hy_pos : 0 < densityOnEuclid (I := I) g α y :=
