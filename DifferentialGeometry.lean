@@ -2617,7 +2617,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.SmoothDepe
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.CoproductDerivative
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FiniteOrder
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderExistence
-public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.FirstOrderSmoothness
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.LinearMapSmoothness
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.Variational.OrbitComparison
 public import DifferentialGeometry.Analysis.ODE.Flow.HittingTime
