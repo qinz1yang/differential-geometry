@@ -134,31 +134,30 @@ variable {M : Type*} [TopologicalSpace M]
   [T2Space M] [LocallyCompactSpace M]
   {H : Type*} [TopologicalSpace H] [ChartedSpace H M]
 
-abbrev QuotientType := orbitRel.Quotient G M
 
 noncomputable abbrev quotientRepresentative
-    (x : QuotientType (G := G) (M := M)) : M :=
+    (x : orbitRel.Quotient G M) : M :=
   (Quotient.mk_surjective (s := orbitRel G M)).hasRightInverse.choose x
 
 namespace orbitRel.Quotient
 
-variable {x : QuotientType (G := G) (M := M)}
+variable {x : orbitRel.Quotient G M}
 
 noncomputable abbrev localInverseAt
-    (x : QuotientType (G := G) (M := M)) :
-    OpenPartialHomeomorph (QuotientType (G := G) (M := M)) M :=
+    (x : orbitRel.Quotient G M) :
+    OpenPartialHomeomorph (orbitRel.Quotient G M) M :=
   isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.localInverseAt (quotientRepresentative x)
 
 private lemma localInverseAt_apply_mk {g : G} {m : M}
     (hm : g • m ∈ (localInverseAt x).target) :
     localInverseAt x (Quotient.mk'' m) = g • m := by
-  change localInverseAt x (⟦m⟧ : QuotientType (G := G) (M := M)) = g • m
+  change localInverseAt x (⟦m⟧ : orbitRel.Quotient G M) = g • m
   rw [← orbitRel.Quotient.quotient_smul_eq (g := g),
     ← isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.localInverseAt_symm,
     (localInverseAt x).right_inv hm]
 
 private lemma localInverseAt_symm_trans_eqOn_smul
-    (x y : QuotientType (G := G) (M := M)) (g : G) :
+    (x y : orbitRel.Quotient G M) (g : G) :
     ((g • ·) ⁻¹' (localInverseAt y).target).EqOn
       ((localInverseAt x).symm.trans (localInverseAt y)) (g • ·) := by
   intro m hm
@@ -167,7 +166,7 @@ private lemma localInverseAt_symm_trans_eqOn_smul
     using localInverseAt_apply_mk hm
 
 private lemma exists_smul_mem_localInverseAt_target {m : M}
-    (hm : (Quotient.mk'' m : QuotientType (G := G) (M := M)) ∈
+    (hm : (Quotient.mk'' m : orbitRel.Quotient G M) ∈
       (localInverseAt x).source) :
     ∃ g : G, g • m ∈ (localInverseAt x).target := by
   obtain ⟨g, hg⟩ := MulAction.mem_orbit_iff.mp ((MulAction.orbitRel_apply).mp
@@ -175,7 +174,7 @@ private lemma exists_smul_mem_localInverseAt_target {m : M}
       (isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul.apply_localInverseAt_of_mem hm)))
   exact ⟨g, by simpa [hg] using (localInverseAt x).map_source hm⟩
 
-variable (x y : QuotientType (G := G) (M := M))
+variable (x y : orbitRel.Quotient G M)
 
 private noncomputable def transitionMap : OpenPartialHomeomorph H H :=
   (chartAt H (quotientRepresentative x)).symm.trans
@@ -252,9 +251,9 @@ instance isManifold_quotient_of_contMDiffConstSMul
 
 private noncomputable def quotientChartPartialDiffeomorph
     [ContMDiffConstSMul I n G M]
-    (x : QuotientType (G := G) (M := M)) :
-    PartialDiffeomorph I I (QuotientType (G := G) (M := M)) M n := by
-  let e : OpenPartialHomeomorph (QuotientType (G := G) (M := M)) M :=
+    (x : orbitRel.Quotient G M) :
+    PartialDiffeomorph I I (orbitRel.Quotient G M) M n := by
+  let e : OpenPartialHomeomorph (orbitRel.Quotient G M) M :=
     (chartAt H x).trans (chartAt H (quotientRepresentative x)).symm
   exact
     { toPartialEquiv := e.toPartialEquiv
@@ -275,7 +274,7 @@ private noncomputable def quotientChartPartialDiffeomorph
 
 private lemma quotientChartPartialDiffeomorph_mem_source
     [ContMDiffConstSMul I n G M]
-    (x : QuotientType (G := G) (M := M)) :
+    (x : orbitRel.Quotient G M) :
     x ∈ (quotientChartPartialDiffeomorph (n := n) I x).source := by
   change x ∈ ((chartAt H x).trans
     (chartAt H (quotientRepresentative x)).symm).source
@@ -289,8 +288,8 @@ private lemma quotientChartPartialDiffeomorph_mem_source
 
 private lemma quotientChartPartialDiffeomorph_apply
     [ContMDiffConstSMul I n G M]
-    (x : QuotientType (G := G) (M := M))
-    {y : QuotientType (G := G) (M := M)}
+    (x : orbitRel.Quotient G M)
+    {y : orbitRel.Quotient G M}
     (hy : y ∈ (quotientChartPartialDiffeomorph (n := n) I x).source) :
     quotientChartPartialDiffeomorph (n := n) I x y = localInverseAt x y := by
   change ((chartAt H x).trans
@@ -309,7 +308,7 @@ private lemma quotientChartPartialDiffeomorph_apply
 
 private lemma quotientChartPartialDiffeomorph_apply_self
     [ContMDiffConstSMul I n G M]
-    (x : QuotientType (G := G) (M := M)) :
+    (x : orbitRel.Quotient G M) :
     quotientChartPartialDiffeomorph (n := n) I x x = quotientRepresentative x := by
   rw [quotientChartPartialDiffeomorph_apply (n := n) I x
     (quotientChartPartialDiffeomorph_mem_source (n := n) I x)]
@@ -329,10 +328,10 @@ private lemma quotientChartPartialDiffeomorph_apply_self
 
 private lemma quotientChartPartialDiffeomorph_symm_apply
     [ContMDiffConstSMul I n G M]
-    (x : QuotientType (G := G) (M := M)) {m : M}
+    (x : orbitRel.Quotient G M) {m : M}
     (hm : m ∈ (quotientChartPartialDiffeomorph (n := n) I x).target) :
     (quotientChartPartialDiffeomorph (n := n) I x).symm m =
-      (Quotient.mk'' m : QuotientType (G := G) (M := M)) := by
+      (Quotient.mk'' m : orbitRel.Quotient G M) := by
   change ((chartAt H x).trans
     (chartAt H (quotientRepresentative x)).symm).symm m = Quotient.mk'' m
   rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm]
@@ -370,7 +369,7 @@ omit [TopologicalSpace M] [ProperlyDiscontinuousSMul G M]
   [LocallyCompactSpace M] in
 private lemma exists_smul_eq_quotientRepresentative (m : M) :
     ∃ g : G, g • m =
-      quotientRepresentative (Quotient.mk'' m : QuotientType (G := G) (M := M)) := by
+      quotientRepresentative (Quotient.mk'' m : orbitRel.Quotient G M) := by
   apply MulAction.mem_orbit_iff.mp
   apply MulAction.orbitRel_apply.mp
   apply Quotient.exact
@@ -381,7 +380,7 @@ theorem isLocalDiffeomorph_quotientMk_of_properlyDiscontinuousSMul
     [ContMDiffConstSMul I n G M] :
     IsLocalDiffeomorph I I n (Quotient.mk (orbitRel G M)) := by
   intro m
-  let x : QuotientType (G := G) (M := M) := Quotient.mk'' m
+  let x : orbitRel.Quotient G M := Quotient.mk'' m
   obtain ⟨g, hg⟩ :=
     exists_smul_eq_quotientRepresentative (G := G) (M := M) m
   let phi := quotientChartPartialDiffeomorph (n := n) I x
