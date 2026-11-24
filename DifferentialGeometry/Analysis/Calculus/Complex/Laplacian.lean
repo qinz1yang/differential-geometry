@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.LinearAlgebra.PlanarBilinear
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Complex InnerProductSpace
 open scoped Topology

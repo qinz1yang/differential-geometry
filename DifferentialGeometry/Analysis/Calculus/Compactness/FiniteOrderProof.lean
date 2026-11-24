@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.FiniteJet
 
 set_option autoImplicit false
 
-noncomputable section
+section
 open Filter Topology
 
 namespace DifferentialGeometry.CheegerGromovCompactness

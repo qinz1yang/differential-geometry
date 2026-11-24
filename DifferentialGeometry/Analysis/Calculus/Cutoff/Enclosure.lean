@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter Metric Set
 open scoped ContDiff Manifold Topology

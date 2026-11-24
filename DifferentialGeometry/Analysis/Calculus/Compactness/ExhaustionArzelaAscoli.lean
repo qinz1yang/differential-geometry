@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

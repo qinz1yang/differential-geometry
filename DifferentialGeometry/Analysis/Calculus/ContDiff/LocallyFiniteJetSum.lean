@@ -7,7 +7,7 @@ public import Mathlib.Topology.Algebra.Monoid
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Function Filter
 open scoped Topology ContDiff
 

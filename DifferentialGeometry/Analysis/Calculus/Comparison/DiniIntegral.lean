@@ -6,7 +6,7 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 open Set MeasureTheory Filter intervalIntegral
 open scoped Topology
 

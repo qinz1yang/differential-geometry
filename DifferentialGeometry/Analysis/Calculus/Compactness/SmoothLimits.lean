@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Composition
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 

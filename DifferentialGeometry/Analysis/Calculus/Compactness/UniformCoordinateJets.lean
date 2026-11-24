@@ -30,7 +30,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Calculus
 

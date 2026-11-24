@@ -4,7 +4,7 @@ public import Mathlib.Geometry.Manifold.BumpFunction
 
 @[expose] public section
 
-noncomputable section
+section
 open Filter Set
 open scoped Topology
 

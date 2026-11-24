@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter
 

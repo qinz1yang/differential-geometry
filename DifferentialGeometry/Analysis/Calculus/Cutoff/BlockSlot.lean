@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Filter Set
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Analysis

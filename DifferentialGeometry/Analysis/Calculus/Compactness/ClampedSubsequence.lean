@@ -9,7 +9,7 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.DiagonalSubsequ
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace ContinuousMap
 

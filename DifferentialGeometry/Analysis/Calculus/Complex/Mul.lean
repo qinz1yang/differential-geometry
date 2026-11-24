@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Complex.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Analysis

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.Basic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Metric Filter
 open scoped Topology

@@ -11,7 +11,7 @@ public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

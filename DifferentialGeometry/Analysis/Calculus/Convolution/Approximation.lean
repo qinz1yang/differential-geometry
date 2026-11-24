@@ -7,7 +7,7 @@ public import Mathlib.Topology.MetricSpace.Holder
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory
 open scoped NNReal
