@@ -26,7 +26,7 @@ private theorem norm_phaseLine (t : ℝ) :
 
 private theorem smul_inv_phaseLine {t : ℝ} (ht : t ≠ 0) :
     t⁻¹ • (phaseLine t * Complex.I) = (2 * Real.pi : ℂ) * Complex.I := by
-  have ht' : (t : ℂ) ≠ 0 := by exact_mod_cast ht
+  have : (t : ℂ) ≠ 0 := by exact_mod_cast ht
   rw [phaseLine, Complex.real_smul, Complex.ofReal_inv]
   push_cast
   field_simp
@@ -65,7 +65,7 @@ private theorem tendsto_inv_smul_phaseCurve :
           mul_le_mul_of_nonneg_left htaylor (abs_nonneg _)
       _ = (2 * Real.pi) ^ 2 * |t| := by
           rw [norm_phaseLine]
-          have htne : |t| ≠ 0 := abs_ne_zero.mpr ht
+          have : |t| ≠ 0 := abs_ne_zero.mpr ht
           rw [abs_inv, inv_mul_eq_div]
           field_simp
   · have hc : Continuous fun t : ℝ => (2 * Real.pi) ^ 2 * |t| :=
@@ -120,7 +120,7 @@ theorem not_differentiableAt_norm_exp_two_pi_I_mul_sub_one :
     tendsto_nhds_unique hright hright2
   have h2 : deriv (fun t : ℝ => ‖phaseCurve t - 1‖) 0 = -(2 * Real.pi) :=
     tendsto_nhds_unique hleft hleft2
-  have hsum : (2 : ℝ) * Real.pi = -(2 * Real.pi) := h1.symm.trans h2
+  have : (2 : ℝ) * Real.pi = -(2 * Real.pi) := h1.symm.trans h2
   linarith [Real.pi_pos]
 
 end DifferentialGeometry.Analysis

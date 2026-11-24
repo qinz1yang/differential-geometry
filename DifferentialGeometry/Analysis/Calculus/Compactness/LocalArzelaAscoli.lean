@@ -75,7 +75,7 @@ theorem exists_locallyLipschitz_subseq_limit_of_eventually_lipschitzOn_closedBal
     intro x
     obtain ⟨L, hL⟩ := hlocal (dist x p + 1) (by positivity)
     apply Metric.equicontinuousAt_iff.mpr
-    intro epsilon hepsilon
+    intro epsilon _
     refine ⟨min 1 (epsilon / ((L : ℝ) + 1)), lt_min one_pos (by positivity), ?_⟩
     intro y hy n
     have hy1 : dist y x < 1 := hy.trans_le (min_le_left _ _)

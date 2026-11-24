@@ -19,11 +19,11 @@ theorem exists_boundedOn_ball_not_boundedOn_ball :
       ¬ (∃ C : ℝ, ∀ z ∈ Metric.ball (0 : ℝ) 1, ‖F z‖ ≤ C) := by
   let L : ℝ →L[ℝ] ℝ →L[ℝ] ℝ := ContinuousLinearMap.mul ℝ ℝ
   have hval : L 1 1 = 1 := by simp [L]
-  have hLpos : 0 < ‖L‖ := by
+  have : 0 < ‖L‖ := by
     refine norm_pos_iff.mpr fun hzero => ?_
     rw [hzero] at hval
     simp at hval
-  have hLone : 1 ≤ ‖L‖ := by
+  have : 1 ≤ ‖L‖ := by
     have h1 : ‖L 1 1‖ ≤ ‖L 1‖ * ‖(1 : ℝ)‖ :=
       ContinuousLinearMap.le_opNorm (L 1) 1
     have h2 : ‖L 1‖ ≤ ‖L‖ * ‖(1 : ℝ)‖ := ContinuousLinearMap.le_opNorm L 1
@@ -33,7 +33,7 @@ theorem exists_boundedOn_ball_not_boundedOn_ball :
   refine ⟨fun z => (|z - 1 / 2|)⁻¹ • L, ⟨4 * ‖L‖, by positivity, ?_⟩, ?_⟩
   · intro z hz
     rw [Metric.mem_ball, Real.dist_eq, sub_zero] at hz
-    have hzlt : z < 1 / 4 := (abs_lt.mp hz).2
+    have : z < 1 / 4 := (abs_lt.mp hz).2
     have hsub : z - 1 / 2 < 0 := by linarith
     have habs : |z - 1 / 2| = 1 / 2 - z := by rw [abs_of_neg hsub]; ring
     have hge : 1 / 4 ≤ |z - 1 / 2| := by rw [habs]; linarith
@@ -59,7 +59,7 @@ theorem exists_boundedOn_ball_not_boundedOn_ball :
         simpa using this
       simp only [z]
       linarith
-    have hzle : z ≤ 1 / 2 := by
+    have : z ≤ 1 / 2 := by
       have : 0 < (n : ℝ)⁻¹ := inv_pos.mpr hnpos
       simp only [z]
       linarith
@@ -75,9 +75,9 @@ theorem exists_boundedOn_ball_not_boundedOn_ball :
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hpos), hdist, inv_inv]
     simp only [] at hbound
     rw [hval2] at hbound
-    have hbig : C < (n : ℝ) * ‖L‖ := by
-      have hle : (n : ℝ) ≤ (n : ℝ) * ‖L‖ := by nlinarith
-      have hlt : C < (n : ℝ) := by
+    have : C < (n : ℝ) * ‖L‖ := by
+      have : (n : ℝ) ≤ (n : ℝ) * ‖L‖ := by nlinarith
+      have : C < (n : ℝ) := by
         have h0 : (0 : ℝ) ≤ (Nat.ceil (max C 0) : ℝ) := Nat.cast_nonneg _
         simp only [n]
         push_cast

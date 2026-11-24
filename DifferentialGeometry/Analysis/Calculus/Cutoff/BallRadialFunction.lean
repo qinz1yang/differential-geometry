@@ -23,7 +23,7 @@ private theorem positive_quadratic_root {a b : ℝ} (hb : 0 < b) :
       (-a + Real.sqrt (a ^ 2 + b)) ^ 2 +
         2 * a * (-a + Real.sqrt (a ^ 2 + b)) = b := by
   have harg : 0 ≤ a ^ 2 + b := by positivity
-  have habs : |a| < Real.sqrt (a ^ 2 + b) := by
+  have : |a| < Real.sqrt (a ^ 2 + b) := by
     rw [← Real.sqrt_sq_eq_abs a]
     exact Real.sqrt_lt_sqrt (sq_nonneg a) (by linarith)
   refine ⟨by linarith [le_abs_self a], by linarith [neg_le_abs a], ?_⟩

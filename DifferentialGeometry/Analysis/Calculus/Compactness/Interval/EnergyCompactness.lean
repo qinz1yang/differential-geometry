@@ -123,7 +123,7 @@ theorem tendsto_integral_curve_gap_sq_of_uniform_convergence
       have hdist : dist (u n t) (v n t) < 2 * (Real.sqrt ε / 3) := by
         have h := dist_triangle (u n t) (f t) (v n t)
         have h1 := hun t ht
-        have h2 := hvn t ht
+        have := hvn t ht
         rw [dist_comm (f t) (u n t)] at h1
         linarith
       exact pow_le_pow_left₀ (norm_nonneg _) (by simpa only [dist_eq_norm] using hdist.le) 2

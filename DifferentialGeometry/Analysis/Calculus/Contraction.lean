@@ -59,7 +59,7 @@ theorem eq_of_eq_of_lipschitz {a b : ℝ × ℝ → ℝ} {La Lb : ℝ}
   have hdx : |x - x'| = 0 := by
     by_contra hne
     have hpos : 0 < |x - x'| := lt_of_le_of_ne (abs_nonneg _) (Ne.symm hne)
-    have hle : |x - x'| ≤ La * (Lb * |x - x'|) :=
+    have : |x - x'| ≤ La * (Lb * |x - x'|) :=
       hxle.trans (mul_le_mul_of_nonneg_left hyle hLa)
     have hlt : La * Lb * |x - x'| < 1 * |x - x'| :=
       mul_lt_mul_of_pos_right hprod hpos

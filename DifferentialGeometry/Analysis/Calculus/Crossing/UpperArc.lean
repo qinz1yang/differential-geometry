@@ -29,7 +29,7 @@ theorem exists_upperArc_Icc {g : ℝ → ℝ} (hg : Continuous g)
   have hKle : (K : ℝ) ≤ M := Int.floor_le _
   have hKlt : M < K + 1 := Int.lt_floor_add_one _
   have hjK : j ≤ K := Int.le_floor.mpr hMj
-  have hjK' : (j : ℝ) ≤ K := by exact_mod_cast hjK
+  have : (j : ℝ) ≤ K := by exact_mod_cast hjK
   have htm0 : 0 < tm := by
     rcases eq_or_lt_of_le htm.1 with he | hlt
     · rw [hM, ← he] at hMj; linarith
@@ -38,7 +38,7 @@ theorem exists_upperArc_Icc {g : ℝ → ℝ} (hg : Continuous g)
     rcases eq_or_lt_of_le htm.2 with he | hlt
     · rw [hM, he] at hMj; linarith
     · exact hlt
-  have hMK : (K : ℝ) < M := by
+  have : (K : ℝ) < M := by
     refine lt_of_le_of_ne hKle fun he => ?_
     have hloc : IsLocalMax g tm := by
       filter_upwards [Ioo_mem_nhds htm0 htm1] with u hu

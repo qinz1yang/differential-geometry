@@ -108,10 +108,10 @@ theorem exists_strictMonoOn_dist_of_hasDerivWithinAt_ne_zero {E : Type*}
       rw [inner_add_left, inner_add_right, inner_add_right, a1]
       have h2 := (abs_le.mp a2).1
       have h3 := (abs_le.mp a3).1
-      have h4 := (abs_le.mp a4).1
+      have := (abs_le.mp a4).1
       have hxd : 0 < x * ‖v‖ ^ 2 := by positivity
       nlinarith [hxd]
-  intro a ha b hb hab
+  intro _ ha _ hb hab
   have := hmono ha hb hab
   exact lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) this
 

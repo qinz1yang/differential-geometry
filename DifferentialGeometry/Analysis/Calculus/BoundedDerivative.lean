@@ -17,7 +17,7 @@ theorem tendsto_of_norm_deriv_le {E : Type*} [NormedAddCommGroup E] [NormedSpace
     (hderiv : ∀ s : ℝ, s < b → HasDerivAt P (P' s) s)
     (hbound : ∀ s : ℝ, s < b → ‖P' s‖ ≤ C) :
     ∃ w : E, Tendsto P (𝓝[<] b) (𝓝 w) := by
-  have hNB : (𝓝[<] b).NeBot := nhdsLT_neBot b
+  have : (𝓝[<] b).NeBot := nhdsLT_neBot b
   suffices hcauchy : Cauchy (Filter.map P (𝓝[<] b)) by
     exact cauchy_map_iff_exists_tendsto.mp hcauchy
   refine Metric.cauchy_iff.mpr ⟨Filter.map_neBot, ?_⟩

@@ -25,9 +25,9 @@ theorem intervalIntegral_ge_of_weighted_potential_lower_bound
   · simpa only [neg_div, neg_mul] using h
   · have hkinInner : 0 ≤ inner ℝ (deriv α t) (deriv α t) := by
       simpa only [real_inner_eq_re_inner] using real_inner_self_nonneg (x := deriv α t)
-    have hkin : 0 ≤ (1 / 2 : ℝ) * inner ℝ (deriv α t) (deriv α t) :=
+    have : 0 ≤ (1 / 2 : ℝ) * inner ℝ (deriv α t) (deriv α t) :=
       mul_nonneg (by norm_num) hkinInner
-    have hpot := mul_le_mul_of_nonneg_left (hV t ht (α t)) (by positivity : 0 ≤ 2 * t ^ 2)
+    have := mul_le_mul_of_nonneg_left (hV t ht (α t)) (by positivity : 0 ≤ 2 * t ^ 2)
     nlinarith
 
 end DifferentialGeometry.Analysis
@@ -44,8 +44,8 @@ theorem intervalIntegral_ge_of_weighted_density_lower_bound
   have h := intervalIntegral.integral_ge_of_mul_sq_le hab hint (C := -(2 * B))
     (fun t ht => ?_)
   · simpa only [neg_div, neg_mul] using h
-  · have hKt := hK t ht
-    have hVt := mul_le_mul_of_nonneg_left (hV t ht) (by positivity : 0 ≤ 2 * t ^ 2)
+  · have := hK t ht
+    have := mul_le_mul_of_nonneg_left (hV t ht) (by positivity : 0 ≤ 2 * t ^ 2)
     nlinarith
 
 end DifferentialGeometry.Analysis

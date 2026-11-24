@@ -42,8 +42,8 @@ theorem exists_unique_cross_of_add_one (hh : ContDiff ℝ 1 h)
       (t₀ + 1) (mem_univ _) hu.2 hc₁).2
     rw [hper, hk, hj] at hlt'
     rw [hk, hj] at hlt
-    have h3 : k < j := by exact_mod_cast hlt
-    have h4 : j < k + 1 := by exact_mod_cast hlt'
+    have : k < j := by exact_mod_cast hlt
+    have : j < k + 1 := by exact_mod_cast hlt'
     omega
   exact forall_mem_Ioo_of_cross_pos hh (by linarith) hk hpos hnoc
 
@@ -94,8 +94,8 @@ theorem forall_ne_int_of_eq_endpoint (hh : ContDiff ℝ 1 h)
       (forall_mem_Ioo_of_cross_pos' hg ha1 hk₁ hpos hnoa)).1
     have hB := (mem_Icc_of_forall_Ioo hg.continuous hb2
       (forall_mem_Ioo_of_cross_pos hg hb2 hk₂ hgood.1 hnob)).2
-    have hA' : g a < k₁ := lt_of_le_of_ne hA.2 (hgna k₁)
-    have hB' : (k₂ : ℝ) < g b := lt_of_le_of_ne hB.1 (fun he => hgna k₂ (by rw [hgend, he]))
+    have : g a < k₁ := lt_of_le_of_ne hA.2 (hgna k₁)
+    have : (k₂ : ℝ) < g b := lt_of_le_of_ne hB.1 (fun he => hgna k₂ (by rw [hgend, he]))
     rw [hk₁, hk₂] at hgood
     linarith [hgood.2]
   intro t ht k hk

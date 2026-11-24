@@ -23,7 +23,7 @@ theorem radial_contDiff (b : ContDiffBump (0 : E)) :
 
 theorem radial_mapsTo (b : ContDiffBump (0 : E)) :
     MapsTo b.radial Set.univ (Metric.ball 0 b.rOut) := by
-  intro x _hx
+  intro x _
   by_cases hbx : b x = 0
   · rw [radial, hbx, zero_smul, Metric.mem_ball, dist_self]
     exact b.rOut_pos

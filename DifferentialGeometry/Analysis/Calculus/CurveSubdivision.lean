@@ -30,7 +30,7 @@ theorem exists_uniform_positive_functionals {a b : ℝ} {v : ℝ → E}
   have hLx' : L (v x) = ‖v x‖ := by simpa only [RCLike.ofReal_real_eq_id, id_eq] using hLx
   refine ⟨L, hL, ?_⟩
   intro y hy hxy
-  have hclose : ‖v x - v y‖ < c / 2 := by simpa only [dist_eq_norm] using hunif x hx y hy hxy
+  have : ‖v x - v y‖ < c / 2 := by simpa only [dist_eq_norm] using hunif x hx y hy hxy
   have hbound := L.le_opNorm (v x - v y)
   rw [hL, one_mul, map_sub, Real.norm_eq_abs] at hbound
   have hl := (le_abs_self (L (v x) - L (v y))).trans hbound
@@ -118,7 +118,7 @@ theorem strictMonoOn_chord_interpolation
       (y - a) / (b - a) * (L (γ b) - L (γ a)) + L (γ a) :=
     by linarith only [mul_lt_mul_of_pos_right hratio (sub_pos.mpr hends)]
   simp only [AffineMap.lineMap_apply_module, map_add, map_smul, smul_eq_mul]
-  have hweighted := add_lt_add_of_le_of_lt
+  have := add_lt_add_of_le_of_lt
     (mul_le_mul_of_nonneg_left hcurve.le (sub_nonneg.mpr hτ.2))
     (mul_lt_mul_of_pos_left hchord hτpos)
   nlinarith

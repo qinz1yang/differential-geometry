@@ -17,7 +17,7 @@ theorem bijective_shear_of_compactSupport_lipschitz {X : Type*} [TopologicalSpac
   · rintro ⟨p, y⟩ ⟨q, z⟩ h
     have hz : y = z := congrArg Prod.snd h
     subst hz
-    have h1 : p - a (p, y) = q - a (q, y) := congrArg Prod.fst h
+    have : p - a (p, y) = q - a (q, y) := congrArg Prod.fst h
     have hpq : p = q := by
       rcases le_total p q with hle | hle
       · have hs := hslope p q y hle

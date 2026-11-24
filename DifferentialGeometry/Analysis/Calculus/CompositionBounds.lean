@@ -42,7 +42,7 @@ theorem norm_fderiv_comp_sub_le {W : F → G} {U V : E → F} {x : E}
   apply (ContinuousLinearMap.norm_comp_sub_comp_le _ _ _ _).trans
   have h1 := mul_le_mul hDW hderiv (norm_nonneg _) hA
   have h2 := mul_le_mul hLip hDV (norm_nonneg _) (mul_nonneg hB (norm_nonneg _))
-  have h3 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hvalue hB) hL
+  have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hvalue hB) hL
   nlinarith
 
 theorem c1_comp_sub_le_of_derivative_bounds {W : F → G} {U V : E → F} {x : E}
@@ -96,7 +96,7 @@ theorem norm_sub_and_fderiv_sub_le_of_c2 {F' G : Type*}
   constructor
   · exact hval
   · by_cases hε0 : ε = 0
-    · have hy0 : y₁ = y₂ := by
+    · have : y₁ = y₂ := by
         have h : ‖y₁ - y₂‖ = 0 := le_antisymm (by simpa [hε0] using hy) (norm_nonneg _)
         exact sub_eq_zero.mp (norm_eq_zero.mp h)
       have hd0 : d₁ = d₂ := by
@@ -110,7 +110,7 @@ theorem norm_sub_and_fderiv_sub_le_of_c2 {F' G : Type*}
       · have hd0 : d₁ = d₂ := by
           have h : ‖d₁ - d₂‖ = 0 := le_antisymm (by simpa [hν0] using hd) (norm_nonneg _)
           exact sub_eq_zero.mp (norm_eq_zero.mp h)
-        have hd20 : d₂ = 0 := by
+        have : d₂ = 0 := by
           have h : ‖d₂‖ = 0 := le_antisymm (by simpa [hν0] using hd₂) (norm_nonneg _)
           exact norm_eq_zero.mp h
         subst d₂
