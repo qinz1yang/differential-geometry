@@ -278,11 +278,6 @@ theorem ancientTimeInterval_slab_not_regular_of_carrier
   intro hslab
   exact terminalTime_not_mem_regular D hcarrier (hslab ⟨by linarith, le_rfl⟩)
 
-theorem carrier_subset_iInter_arcHorizon_subset_arcHorizon {T : Nat → Real}
-    {D : RealTimeInterval} (h : D.carrier ⊆ ⋂ m : Nat, Set.Icc (-(T m)) 0) (n : Nat) :
-    D.carrier ⊆ Set.Icc (-(T n)) 0 :=
-  h.trans (Set.iInter_subset _ n)
-
 theorem iInter_arcHorizon_of_const (c : Real) :
     (⋂ _n : Nat, Set.Icc (-c) 0) = Set.Icc (-c) 0 := by
   ext t
@@ -316,7 +311,7 @@ theorem not_Icc_subset_carrier_of_carrier_subset_iInter_arcHorizon {T : Nat → 
     (hApos : 0 < A) (hA : T 0 < A) : ¬ (Set.Icc (-A) 0 ⊆ D.carrier) := by
   intro hsub
   have h0 : Set.Icc (-A) 0 ⊆ Set.Icc (-(T 0)) 0 :=
-    hsub.trans (carrier_subset_iInter_arcHorizon_subset_arcHorizon h 0)
+    hsub.trans (h.trans (Set.iInter_subset _ 0))
   have hmem : (-A) ∈ Set.Icc (-A) 0 := ⟨le_rfl, by linarith⟩
   have := (h0 hmem).1
   linarith
