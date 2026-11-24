@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Complex.Exponential
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Complex
 open scoped ComplexConjugate

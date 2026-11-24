@@ -9,7 +9,7 @@ public import Mathlib.Topology.Order.OrderClosed
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Calculus.Variation
 

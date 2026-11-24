@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Finit
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set Filter MeasureTheory
 open scoped Topology ContDiff

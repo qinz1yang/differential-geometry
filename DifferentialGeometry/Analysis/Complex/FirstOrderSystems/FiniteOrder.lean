@@ -8,7 +8,7 @@ public import Mathlib.Analysis.Normed.Ring.Units
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Filter
 open scoped ContDiff Topology

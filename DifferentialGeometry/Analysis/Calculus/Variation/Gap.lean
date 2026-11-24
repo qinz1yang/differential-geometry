@@ -5,7 +5,7 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

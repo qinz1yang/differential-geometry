@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.WeakDerivative
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set intervalIntegral
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev

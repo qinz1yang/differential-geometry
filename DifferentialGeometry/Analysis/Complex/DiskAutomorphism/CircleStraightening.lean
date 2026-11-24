@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Transitivit
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped ComplexConjugate ContDiff NNReal
 

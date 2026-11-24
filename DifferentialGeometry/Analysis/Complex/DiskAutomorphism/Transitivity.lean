@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped ComplexConjugate
 
@@ -104,7 +104,7 @@ end Complex
 
 end
 
-noncomputable section
+section
 
 namespace Real
 
@@ -169,7 +169,7 @@ end Complex
 
 end
 
-noncomputable section
+section
 
 open Set
 open scoped ComplexConjugate
@@ -247,7 +247,7 @@ end Complex
 
 end
 
-noncomputable section
+section
 
 open Set
 open scoped ComplexConjugate

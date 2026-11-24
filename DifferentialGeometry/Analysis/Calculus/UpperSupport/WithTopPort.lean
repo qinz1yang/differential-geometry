@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped ComplexConjugate
 

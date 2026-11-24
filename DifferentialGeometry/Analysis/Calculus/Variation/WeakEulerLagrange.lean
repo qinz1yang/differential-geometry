@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Variation.QuadraticLagrangi
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open MeasureTheory Set
 

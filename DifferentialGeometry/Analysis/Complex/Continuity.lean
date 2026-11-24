@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Complex.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped ContDiff
 

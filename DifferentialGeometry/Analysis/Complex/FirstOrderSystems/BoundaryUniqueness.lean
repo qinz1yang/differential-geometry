@@ -18,7 +18,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Reflection
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter Metric MeasureTheory
 open scoped Topology ContDiff NNReal

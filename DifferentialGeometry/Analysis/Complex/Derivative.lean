@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.PoincareDis
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Complex
 
