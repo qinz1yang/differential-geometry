@@ -5835,7 +5835,6 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBi
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.BoundaryRowBindingsIdx
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureScaleGeometry
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBallSandwich
-public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandApplications
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryBandUpperDistance
 public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspBoundaryGeometry
