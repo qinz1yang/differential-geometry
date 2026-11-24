@@ -817,24 +817,6 @@ theorem exists_smooth_support
           ← ENNReal.ofReal_mul (mul_nonneg hCg hCm.le)]
       _ ≤ ENNReal.ofReal ε := ENNReal.ofReal_le_ofReal hgscale
 
-theorem exists_smooth_grad
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M] [I.Boundaryless]
-    [NeZero (Module.finrank ℝ E)]
-    (g : SmoothRiemannianMetric I M) {u : M → ℝ} {L B : NNReal}
-    (hu : ∀ x y, edist (u x) (u y) ≤ (L : ENNReal) *
-      riemannianEDistOf (I := I) g x y)
-    (hB : ∀ x, ‖u x‖₊ ≤ B) {ε : ℝ} (hε : 0 < ε) :
-    ∃ v : M → ℝ, ContMDiff I 𝓘(ℝ, ℝ) ∞ v ∧
-      eLpNorm (fun x : M => Real.sqrt (g.inner x
-          (gradFun (I := I) g (fun y => u y - v y) x)
-          (gradFun (I := I) g (fun y => u y - v y) x))) 2
-        (riemannianMeasure (I := I) g (chartAtlasPOU I M)) ≤
-      ENNReal.ofReal ε := by
-  obtain ⟨φ, hφ, _hφ_support, _hL2, hgrad⟩ :=
-    exists_smooth_support (I := I) (M := M) g (u := u) hu hB
-      (U := Set.univ) isOpen_univ (Set.subset_univ _) hε
-  exact ⟨φ, hφ, hgrad⟩
-
 end IntrinsicLp
 end Sobolev
 end Analysis
