@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Smoot
 
 @[expose] public section
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

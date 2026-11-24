@@ -9,7 +9,6 @@ public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Smoot
 
 set_option autoImplicit false
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 

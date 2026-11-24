@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Metric.Scaling.Parabolic
 
 @[expose] public section
 
-noncomputable section
 
 namespace DifferentialGeometry.RicciFlow.Perelman
 
