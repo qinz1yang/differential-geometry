@@ -72,12 +72,6 @@ theorem sq_le_compNormSq5
             Finset.sum_nonneg fun _ _ => sq_nonneg _) (Finset.mem_univ m)
   exact le_trans hd (le_trans hc (le_trans hb (le_trans ha hm)))
 
-theorem abs_le_sqrt_compNormSq5
-    (T : Idx → Idx → Idx → Idx → Idx → Real) (m a b c d : Idx) :
-    |T m a b c d| ≤ Real.sqrt (compNormSq5 T) := by
-  rw [← Real.sqrt_sq_eq_abs]
-  exact Real.sqrt_le_sqrt (sq_le_compNormSq5 T m a b c d)
-
 def nablaStarRm (R : Idx → Idx → Idx → Idx → Real)
     (T : Idx → Idx → Idx → Idx → Idx → Real)
     (m a b c d : Idx) : Real :=
@@ -109,7 +103,7 @@ theorem abs_nablaStarRm_le
     have hbnd : |R a e c f| ≤ Real.sqrt (compNormSq4 R) :=
       abs_le_sqrt_compNormSq4 R a e c f
     have hbnd2 : |T m e b f d| ≤ Real.sqrt (compNormSq5 T) :=
-      abs_le_sqrt_compNormSq5 T m e b f d
+      Real.abs_le_sqrt (sq_le_compNormSq5 T m e b f d)
     exact mul_le_mul hbnd hbnd2 (abs_nonneg _) hsqrtR
   calc
     (∑ e : Idx, ∑ f : Idx, |R a e c f * T m e b f d|)
@@ -157,7 +151,7 @@ theorem abs_nablaRmReactionDown_le
     refine Finset.sum_le_sum fun d _ => ?_
     rw [abs_mul]
     have hbnd1 : |T m a b c d| ≤ Real.sqrt NT := by
-      rw [hNT]; exact abs_le_sqrt_compNormSq5 T m a b c d
+      rw [hNT]; exact Real.abs_le_sqrt (sq_le_compNormSq5 T m a b c d)
     have hbnd2 :
         |nablaStarRm R T m a b c d| ≤
           (Fintype.card Idx : Real) ^ 2 * (Real.sqrt NR * Real.sqrt NT) := by
