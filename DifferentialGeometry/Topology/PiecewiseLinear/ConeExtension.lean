@@ -89,7 +89,7 @@ theorem exists_isPLHomeomorphOn_coneComplex [FiniteDimensional ℝ E] [FiniteDim
   have h'₁ : IsConeBase q L'₁ := hL'.of_isSubdivision hL'₁
   have hC₁ : Finite (coneComplex h₁).faces := (coneComplex_faces_finite h₁ hfin₁).to_subtype
   have hC'₁ : Finite (coneComplex h'₁).faces := (coneComplex_faces_finite h'₁ hfin'₁).to_subtype
-  set f' : F → E := Function.invFunOn f L.space with hf'def
+  set f' : F → E := Function.invFunOn f L.space
   let φ : E → F := fun v => if v = p then q else f v
   let φ' : F → E := fun u => if u = q then p else f' u
   have hφp : φ p = q := by simp [φ]
@@ -98,8 +98,8 @@ theorem exists_isPLHomeomorphOn_coneComplex [FiniteDimensional ℝ E] [FiniteDim
     simp only [φ, ite_eq_right (ne_of_mem_of_not_mem hv (h₁.notMem_face hσ))]
   have hφ' : ∀ σ ∈ L'₁.faces, ∀ v ∈ σ, φ' v = f' v := fun σ hσ v hv => by
     simp only [φ', ite_eq_right (ne_of_mem_of_not_mem hv (h'₁.notMem_face hσ))]
-  set g := simplicialMap (coneComplex h₁) φ with hgdef
-  set g' := simplicialMap (coneComplex h'₁) φ' with hg'def
+  set g := simplicialMap (coneComplex h₁) φ
+  set g' := simplicialMap (coneComplex h'₁) φ'
   have hspace : (coneComplex h₁).space = (coneComplex hL).space :=
     (coneComplex_isSubdivision hL hL₁).space_eq
   have hspace' : (coneComplex h'₁).space = (coneComplex hL').space :=
