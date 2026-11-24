@@ -447,18 +447,6 @@ theorem lRegularizedIndex_smul_right
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
-theorem lRegularizedIndex_add_adjacent
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (alpha : Real → M) (Y W : ∀ s, TangentSpace I (alpha s))
-    (a c b : Real)
-    (hac : IntervalIntegrable (lRegularizedIndexIntegrand S T alpha Y W)
-      MeasureTheory.volume a c)
-    (hcb : IntervalIntegrable (lRegularizedIndexIntegrand S T alpha Y W)
-      MeasureTheory.volume c b) :
-    lRegularizedIndex S T alpha Y W a c + lRegularizedIndex S T alpha Y W c b =
-      lRegularizedIndex S T alpha Y W a b := by
-  exact intervalIntegral.integral_add_adjacent_intervals hac hcb
-
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
 theorem lRegularizedIndex_add_smul_self
@@ -575,7 +563,9 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_cross_pos
         (fun s ↦ k • W s) c b,
       lRegularizedIndex_smul_right (I := I) S T k alpha W W c b]
     ring
-  have hjoin := lRegularizedIndex_add_adjacent (I := I) S T alpha W W a c b hWWac hWWcb
+  have hjoin : lRegularizedIndex S T alpha W W a c +
+      lRegularizedIndex S T alpha W W c b = lRegularizedIndex S T alpha W W a b :=
+    intervalIntegral.integral_add_adjacent_intervals hWWac hWWcb
   rw [hprefix, htail, hYY, zero_add]
   dsimp only [Q] at hk
   rw [← hjoin] at hk
@@ -636,7 +626,9 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_cross_neg
         (fun s ↦ k • W s) a c,
       lRegularizedIndex_smul_right (I := I) S T k alpha W W a c]
     ring
-  have hjoin := lRegularizedIndex_add_adjacent (I := I) S T alpha W W a c b hWWac hWWcb
+  have hjoin : lRegularizedIndex S T alpha W W a c +
+      lRegularizedIndex S T alpha W W c b = lRegularizedIndex S T alpha W W a b :=
+    intervalIntegral.integral_add_adjacent_intervals hWWac hWWcb
   rw [hprefix, htail, hYY, zero_add]
   dsimp only [Q] at hk
   rw [← hjoin] at hk
