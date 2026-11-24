@@ -170,8 +170,8 @@ def relativeKeptInteriorDiffeomorph :
   let e := T.contractAlongKeptDiffeomorph S K hK hext hk hconn hi
   let et : (⊤ : TopologicalSpace.Opens C.Carrier) ≃ₘ⟮C.model, D.model⟯
       (⊤ : TopologicalSpace.Opens D.Carrier) :=
-    (topOpensDiffeomorph (I := C.model) C.Carrier).trans
-      (e.trans (topOpensDiffeomorph (I := D.model) D.Carrier).symm)
+    (DifferentialGeometry.Manifold.topOpensDiffeomorph (I := C.model) C.Carrier).trans
+      (e.trans (DifferentialGeometry.Manifold.topOpensDiffeomorph (I := D.model) D.Carrier).symm)
   exact (componentInteriorDiffeomorph T.cutCarrier T.components i).symm.trans
     ((pieceInteriorCongr et).trans (componentInteriorDiffeomorph U.cutCarrier U.components j))
 
