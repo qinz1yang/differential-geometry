@@ -34,15 +34,4 @@ theorem IsSolutionOn.eventually_lt_time_of_scalar_tendsto_atTop
       (a := a) (T := T) (l := l) (x := x) (t := t) hS.scalarCont htmem hscalar
   exact (tendsto_order.mp htend).1 b hb
 
-theorem IsSolutionOn.tendsto_time_of_scalar_tendsto_atTop
-    {a T : ℝ} {haT : a < T}
-    {S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen a T haT)}
-    (hS : IsSolutionOn S) {α : Type*} {l : Filter α} {x : α → M} {t : α → ℝ}
-    (htmem : ∀ᶠ i in l, t i ∈ Ico a T)
-    (hscalar : Tendsto (fun i => S.scalar (t i) (x i)) l atTop) :
-    Tendsto t l (𝓝 T) := by
-  exact DifferentialGeometry.Analysis.tendsto_time_of_tendsto_atTop_of_compact
-    (M := M) (f := fun q : ℝ × M => S.scalar q.1 q.2)
-    (a := a) (T := T) (l := l) (x := x) (t := t) hS.scalarCont htmem hscalar
-
 end DifferentialGeometry.RicciFlow
