@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Multilinear
-public import DifferentialGeometry.Analysis.Calculus.MultilinearPullback
+public import DifferentialGeometry.Analysis.Calculus.Multilinear.AffineSlots
 public import DifferentialGeometry.Geometry.Connection.Laplacian.CovariantTensor
 public import DifferentialGeometry.Geometry.Connection.Laplacian.PullbackTensor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.HamiltonHarnack.Evolution

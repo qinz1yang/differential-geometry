@@ -643,10 +643,7 @@ public import DifferentialGeometry.Analysis.Calculus.MonotoneQuotient
 public import DifferentialGeometry.Analysis.Calculus.MonotoneRatio
 public import DifferentialGeometry.Analysis.Calculus.Multilinear
 public import DifferentialGeometry.Analysis.Calculus.Multilinear.AffineSlots
-public import DifferentialGeometry.Analysis.Calculus.Multilinear.SlotBilinear
 public import DifferentialGeometry.Analysis.Calculus.MultilinearBounds
-public import DifferentialGeometry.Analysis.Calculus.MultilinearPullback
-public import DifferentialGeometry.Analysis.Calculus.MultilinearZero
 public import DifferentialGeometry.Analysis.Calculus.NeumannSeries
 public import DifferentialGeometry.Analysis.Calculus.NoCrossing
 public import DifferentialGeometry.Analysis.Calculus.NormDerivative

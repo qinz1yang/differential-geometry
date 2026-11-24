@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-public import DifferentialGeometry.Analysis.Calculus.MultilinearZero
+public import DifferentialGeometry.Analysis.Calculus.Multilinear.AffineSlots
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Derivation.CoordinateRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Bounds
 public import DifferentialGeometry.Geometry.Operator.Gradient.MetricSharpSmoothness

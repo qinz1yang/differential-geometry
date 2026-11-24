@@ -7,6 +7,10 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Normed.Module.Multilinear.Basic
 public import Mathlib.Tactic
 public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap
+public import DifferentialGeometry.Analysis.Calculus.Multilinear
 
 @[expose] public section
 
@@ -479,3 +483,124 @@ theorem hasDerivWithinAt_of_affine_slots
   exact hfixed.congr_deriv (by ring)
 
 end DifferentialGeometry.Analysis
+
+end
+
+section SlotBilinear
+
+noncomputable section
+
+namespace ContinuousMultilinearMap
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+
+noncomputable def slotBilin {n : ℕ}
+    (f : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ)
+    (i j : Fin n) (hij : i ≠ j) (base : Fin n → E) : E →L[ℝ] E →L[ℝ] ℝ :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun c => LinearMap.toContinuousLinearMap
+        { toFun := fun v => f (Function.update (Function.update base i c) j v)
+          map_add' := fun v1 v2 => by
+            rw [f.map_update_add (Function.update base i c) j v1 v2]
+          map_smul' := fun r v => by
+            rw [f.map_update_smul (Function.update base i c) j r v]
+            rfl }
+      map_add' := fun c1 c2 => by
+        ext v
+        change f (Function.update (Function.update base i (c1 + c2)) j v) =
+          f (Function.update (Function.update base i c1) j v) +
+          f (Function.update (Function.update base i c2) j v)
+        rw [Function.update_comm hij c1 v base, Function.update_comm hij c2 v base,
+          Function.update_comm hij (c1 + c2) v base]
+        rw [f.map_update_add (Function.update base j v) i c1 c2]
+      map_smul' := fun r c => by
+        ext v
+        change f (Function.update (Function.update base i (r • c)) j v) =
+          r • f (Function.update (Function.update base i c) j v)
+        rw [Function.update_comm hij (r • c) v base, Function.update_comm hij c v base,
+          f.map_update_smul (Function.update base j v) i r c] }
+
+@[simp] lemma slotBilin_apply {n : ℕ}
+    (f : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) ℝ)
+    (i j : Fin n) (hij : i ≠ j) (base : Fin n → E) (c v : E) :
+    slotBilin f i j hij base c v =
+      f (Function.update (Function.update base i c) j v) := rfl
+
+end ContinuousMultilinearMap
+
+end
+
+end SlotBilinear
+
+section MultilinearPullback
+
+set_option autoImplicit false
+
+noncomputable section
+
+namespace ContinuousMultilinearMap
+
+variable {𝕜 P E F G : Type*} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup P] [NormedSpace 𝕜 P]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G]
+  {ι : Type*} [Finite ι]
+
+theorem differentiableAt_of_compContinuousLinearMap
+    {f : P → ContinuousMultilinearMap 𝕜 (fun _ : ι => F) G}
+    {A : P → E →L[𝕜] F} {x : P} (e : E ≃L[𝕜] F)
+    (hAx : A x = e.toContinuousLinearMap)
+    (hA : DifferentiableAt 𝕜 A x)
+    (hf : DifferentiableAt 𝕜 (fun y => (f y).compContinuousLinearMap (fun _ => A y)) x) :
+    DifferentiableAt 𝕜 f x := by
+  have hInv : DifferentiableAt 𝕜 (fun y => (A y).inverse) x := by
+    have hinv : DifferentiableAt 𝕜 ContinuousLinearMap.inverse (A x) := by
+      rw [hAx]
+      exact (contDiffAt_map_inverse (n := 1) e).differentiableAt (by simp)
+    exact hinv.comp x hA
+  have h := hf.continuousMultilinearMapCompContinuousLinearMap (fun _ => hInv)
+  apply h.congr_of_eventuallyEq
+  have hneigh : ∀ᶠ y in nhds x, A y ∈ Set.range
+      (fun e : E ≃L[𝕜] F => e.toContinuousLinearMap) :=
+    hA.continuousAt (ContinuousLinearEquiv.isOpen.mem_nhds ⟨e, hAx.symm⟩)
+  filter_upwards [hneigh] with y hy
+  obtain ⟨ey, hEy⟩ := hy
+  rw [← hEy, ContinuousLinearMap.inverse_equiv]
+  ext v
+  simp only [ContinuousMultilinearMap.compContinuousLinearMap_apply,
+    ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
+
+end ContinuousMultilinearMap
+
+end
+
+end MultilinearPullback
+
+section MultilinearZero
+
+noncomputable section
+
+namespace DifferentialGeometry.Analysis.Calculus
+
+variable {E F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem cml_deriv_zero {n : ℕ}
+    {A : ℝ → ContinuousMultilinearMap ℝ (fun _ : Fin n => E) F}
+    {A' : ContinuousMultilinearMap ℝ (fun _ : Fin n => E) F}
+    {V : Fin n → ℝ → E} {V' : Fin n → E} {s : ℝ}
+    (hA : HasDerivAt A A' s) (hV : ∀ i, HasDerivAt (V i) (V' i) s)
+    (hzero : A s = 0) :
+    HasDerivAt (fun r => A r (fun i => V i r))
+      (A' (fun i => V i s)) s := by
+  simpa only [hzero, zero_apply, Finset.sum_const_zero, add_zero] using
+    hA.continuousMultilinearMap_apply hV
+
+end DifferentialGeometry.Analysis.Calculus
+
+end
+
+end MultilinearZero
