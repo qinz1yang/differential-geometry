@@ -2116,7 +2116,6 @@ public import DifferentialGeometry.Analysis.Integration.IntervalEndpointBound
 public import DifferentialGeometry.Analysis.Integration.IntervalGreenIdentity
 public import DifferentialGeometry.Analysis.Integration.IntervalIntegral.CauchySchwarz
 public import DifferentialGeometry.Analysis.Integration.IntervalIntegral.Truncation
-public import DifferentialGeometry.Analysis.Integration.IntervalUnion
 public import DifferentialGeometry.Analysis.Integration.Jensen
 public import DifferentialGeometry.Analysis.Integration.L2.Basic
 public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
@@ -2440,7 +2439,6 @@ public import DifferentialGeometry.Analysis.Integration.Riemannian.Energy
 public import DifferentialGeometry.Analysis.Integration.SqrtIntegrability
 public import DifferentialGeometry.Analysis.Integration.UniformConvergence
 public import DifferentialGeometry.Analysis.Integration.WeightedActionPartition
-public import DifferentialGeometry.Analysis.Integration.WeightedBadSet
 public import DifferentialGeometry.Analysis.Integration.WeightedComparison
 public import DifferentialGeometry.Analysis.Integration.WeightedEndpointBound
 public import DifferentialGeometry.Analysis.Integration.WeightedIntegral
