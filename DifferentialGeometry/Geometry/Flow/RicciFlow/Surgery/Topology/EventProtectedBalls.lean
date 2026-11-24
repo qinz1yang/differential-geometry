@@ -165,21 +165,6 @@ theorem riemannianVolumeMeasure_ball_eq_of_regularCrossing
   have heq : F p = q := E.regularCrossing_right_unique (hFcross p hp) hcross
   simpa only [heq] using hvolume r hr hrR
 
-theorem volume_ball_lower_bound_of_regularCrossing
-    (p : E.incoming.terminalRegularOpen) (q : Q.Carrier)
-    (hcross : E.RegularCrossing p.val q) {R r κ : ℝ} (hr : 0 < r) (hrR : r < R)
-    (hcpt : IsCompact (riemannianClosedBallOf E.terminal.metric p R))
-    (hprotected : ∀ x ∈ riemannianClosedBallOf E.terminal.metric p R,
-      x.val ∈ interior (Subtype.val '' E.old))
-    (hvolume : ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
-        (riemannianBallOf E.terminal.metric p r)) :
-    ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric
-        (riemannianBallOf E.outputMetric q r) := by
-  rw [E.riemannianVolumeMeasure_ball_eq_of_regularCrossing p q hcross hr hrR hcpt hprotected]
-  exact hvolume
-
 end DifferentialGeometry.RicciFlow.Surgery.Topology.MetricCutCapEvent
 
 end
@@ -310,19 +295,6 @@ theorem riemannianVolumeMeasure_ball_eq_of_regularCrossing_of_output_buffer
     riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
       (riemannianBallOf E.terminal.metric p r) :=
   volume_ball_eq_of_output_regularCrossing_buffer E p q hcross hr hrR hprotected
-
-theorem volume_ball_lower_bound_of_regularCrossing_of_output_buffer
-    (p : E.incoming.terminalRegularOpen) (q : Q.Carrier)
-    (hcross : E.RegularCrossing p.val q) {R r κ : ℝ} (hr : 0 < r) (hrR : r < R)
-    (hprotected : riemannianClosedBallOf E.outputMetric q R ⊆ interior (range E.oldOutput))
-    (hvolume : ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel E.incoming.terminalRegularOpen E.terminal.metric
-        (riemannianBallOf E.terminal.metric p r)) :
-    ENNReal.ofReal κ * ENNReal.ofReal r ^ 3 ≤
-      riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric
-        (riemannianBallOf E.outputMetric q r) := by
-  rw [E.riemannianVolumeMeasure_ball_eq_of_regularCrossing_of_output_buffer p q hcross hr hrR hprotected]
-  exact hvolume
 
 theorem exists_terminal_ball_volume_eq_of_output_buffer
     (q : Q.Carrier) {R : ℝ}
