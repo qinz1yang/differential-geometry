@@ -2824,7 +2824,6 @@ public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.Int
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.PushforwardSmooth
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Regularity.SpatialC1
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.CompactTrajectory
-public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.EuclideanCk
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.EuclideanLocalCk
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.FlowRegularity
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.SmoothDependence.GlobalClosedManifold
