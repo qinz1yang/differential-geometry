@@ -122,22 +122,4 @@ theorem lReducedJacobian_tail_le
           ∂(modelHaar (E := E)) :=
       lintegral_mono_set inter_subset_right
 
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-theorem lReducedJacobian_tail_lim
-    (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
-    (T : Real) (x : M) (tau : Real) (htau : 0 < tau) :
-    Tendsto
-      (fun R : Real ↦
-        ∫⁻ Z : E in
-          lInjDomain S T x tau ∩
-            {Z | R < Real.sqrt ((S.base.metric T).inner x Z Z)},
-          ENNReal.ofReal (lReducedJacobian S T x Z tau * lSourceDensity S T x)
-            ∂(modelHaar (E := E)))
-      atTop (nhds 0) := by
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le
-    tendsto_const_nhds (lSourceGaussian_tail_tendsto_zero S T x)
-    (fun _ ↦ bot_le)
-    (fun R ↦ lReducedJacobian_tail_le S hS T x tau R htau)
-
 end DifferentialGeometry.RicciFlow.Perelman
