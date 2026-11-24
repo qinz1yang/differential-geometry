@@ -6,12 +6,11 @@ public import DifferentialGeometry.Geometry.Operator.Gradient.LipschitzBound
 
 @[expose] public section
 
-noncomputable section
-open Set Filter
+open Set
 open scoped Manifold ContDiff Topology NNReal
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.CheegerGromovCompactness CanonicalNeighborhood
-open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Geometry.Operator
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData (I := I) ancientTimeInterval)

@@ -9,7 +9,6 @@ open scoped EuclideanSpace
 
 section
 set_option autoImplicit false
-noncomputable section
 open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -61,6 +60,5 @@ theorem backwardSliceShrinker_noncompact_of_not_round
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-end
 
 end

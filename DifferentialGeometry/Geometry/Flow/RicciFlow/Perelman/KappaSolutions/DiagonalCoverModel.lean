@@ -11,7 +11,6 @@ section
 
 set_option autoImplicit false
 
-noncomputable section
 
 open scoped Manifold ContDiff
 
@@ -61,6 +60,5 @@ theorem ShrinkingCylinderCover.exists_diagonal_shrinking_model
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-end
 
 end
