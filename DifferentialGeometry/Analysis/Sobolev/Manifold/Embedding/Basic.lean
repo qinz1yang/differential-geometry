@@ -100,13 +100,6 @@ theorem eLpNorm_chartPushed_p_le_wkpNorm_one
   exact h_per_α.trans h_le_tsum
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-private theorem tsupport_pou_isCompact
-    [CompactSpace M]
-    (ρ : SmoothPartitionOfUnity M I M Set.univ) (α : M) :
-    IsCompact (tsupport (ρ α : M → ℝ)) :=
-  (isClosed_tsupport _).isCompact
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
 private theorem image_extChartAt_tsupport_pou_isCompact
     [CompactSpace M]
     (ρ : SmoothPartitionOfUnity M I M Set.univ)
@@ -119,7 +112,7 @@ private theorem image_extChartAt_tsupport_pou_isCompact
     rwa [extChartAt_source]
   have hcont : ContinuousOn (extChartAt I α) (tsupport (ρ α : M → ℝ)) :=
     (continuousOn_extChartAt α).mono hsub
-  exact (tsupport_pou_isCompact ρ α).image_of_continuousOn hcont
+  exact ((isClosed_tsupport (ρ α : M → ℝ)).isCompact).image_of_continuousOn hcont
 
 omit [IsManifold I ∞ M] in
 private theorem image_chartPOU_subset_chartTargetEuclid
@@ -138,16 +131,6 @@ private theorem image_chartPOU_subset_chartTargetEuclid
     rw [← hxz]
     exact (extChartAt I α).map_source hx_source
   exact ⟨z, hz_target, hzy⟩
-
-omit [IsManifold I ∞ M] in
-private theorem chartImage_tsupport_isCompact_toEuclidean
-    [CompactSpace M]
-    (ρ : SmoothPartitionOfUnity M I M Set.univ)
-    (hρ : ρ.IsSubordinate (fun β : M => (chartAt H β).source))
-    (α : M) :
-    IsCompact (toEuclidean '' ((extChartAt I α) '' (tsupport (ρ α : M → ℝ)))) :=
-  (image_extChartAt_tsupport_pou_isCompact (I := I) (M := M) ρ hρ α).image
-    toEuclidean.continuous
 
 omit [IsManifold I ∞ M] in
 private theorem chartPushed_eq_zero_off_image_tsupport
@@ -200,7 +183,8 @@ theorem volume_chartImage_tsupport_lt_top
     MeasureTheory.volume
         (toEuclidean '' ((extChartAt I α) '' (tsupport (ρ α : M → ℝ))))
       < (⊤ : ℝ≥0∞) := by
-  have hK := chartImage_tsupport_isCompact_toEuclidean (I := I) (M := M) ρ hρ α
+  have hK := (image_extChartAt_tsupport_pou_isCompact (I := I) (M := M) ρ hρ α).image
+    toEuclidean.continuous
   exact hK.measure_lt_top
 
 private theorem chartPushed_ae_eq_indicator
@@ -322,9 +306,10 @@ theorem eLpNorm_chartPushed_q_le_chartPushed_p_subexp
   have hq_lt_top : q < ⊤ := lt_of_le_of_lt hqp (lt_top_iff_ne_top.mpr hp_top)
   have hq_pos_real : 0 < q.toReal := ENNReal.toReal_pos hq_pos hq_lt_top.ne
   have hSα_meas : MeasurableSet Sα :=
-    (chartImage_tsupport_isCompact_toEuclidean (I := I) (M := M)
+    ((image_extChartAt_tsupport_pou_isCompact (I := I) (M := M)
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
-      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α).measurableSet
+      (DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M) α).image
+      toEuclidean.continuous).measurableSet
   have hSα_subset : Sα ⊆ chartTargetEuclid (I := I) (M := M) α :=
     image_chartPOU_subset_chartTargetEuclid (I := I) (M := M)
       (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M)
