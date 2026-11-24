@@ -293,15 +293,6 @@ structure ConeDistanceRealization {g : SmoothRiemannianMetric Topology.Manifold.
           Metric.coneDistance (r, q) (conePoint angles r γ) < err i
 
 omit [SigmaCompactSpace W] in
-theorem endComparisonAngle_le_endRayAngle {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
-    (d : ℝ) (a b : EndRay H.endpoint) {s t : ℝ}
-    (hs : s ∈ Set.Ioc 0 (min a.length d)) (ht : t ∈ Set.Ioc 0 (min b.length d)) :
-    endComparisonAngle a b s t ≤ endRayAngle H.endpoint d a b := by
-  rw [endRayAngle, limitingRadialAngle, ← radialComparisonAngle_endRay]
-  exact le_csSup (positiveRectangleValues_radial_bddAbove (endRayLength H.endpoint d)
-    (endRayFamily H.endpoint) a b) ⟨s, hs, t, ht, rfl⟩
-
-omit [SigmaCompactSpace W] in
 theorem endRayAngle_eq_of_endAngles {g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W} (H : FiniteHorn g)
     {d : ℝ} (hd : 0 < d)
     (hmono : ∀ a b : EndRay H.endpoint,
@@ -334,7 +325,9 @@ theorem exists_d_endComparisonAngle_le_angle {g : SmoothRiemannianMetric Topolog
   refine ⟨d, hd, ?_⟩
   intro γ γ' s t hs ht
   rw [endRayAngle_eq_of_endAngles H hd hmono angles γ γ']
-  exact endComparisonAngle_le_endRayAngle H d γ γ' hs ht
+  rw [endRayAngle, limitingRadialAngle, ← radialComparisonAngle_endRay]
+  exact le_csSup (positiveRectangleValues_radial_bddAbove (endRayLength H.endpoint d)
+    (endRayFamily H.endpoint) γ γ') ⟨s, hs, t, ht, rfl⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Neck.finite_horn_endComparisonAngle_le_angle :
     ∃ H₀ : ℝ, 0 < H₀ ∧ ∀ (g : SmoothRiemannianMetric Topology.Manifold.ThreeSpaceModel W) (H : FiniteHorn g),
