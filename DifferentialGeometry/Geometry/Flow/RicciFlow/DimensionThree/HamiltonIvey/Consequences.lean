@@ -117,20 +117,6 @@ theorem hamilton_ivey_pinching_positive_time
           metricRm04At_mem_algebraicCurvatureTensorSubmodule (S.family.metric t) x⟩ < 0 at hnu
       linarith only [hnu])
 
-theorem curvatureOperatorNonnegative_of_ancient
-    {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
-    (hS : IsSolutionOn (I := I) S) {T : Real}
-    (hancient : Set.Iio T ⊆ D.regular)
-    (hdim : Module.finrank Real E = 3) {t : Real} (ht : t < T) (x : M) :
-    (⟨S.base.rm04 t x, metricRm04At_mem_algebraicCurvatureTensorSubmodule
-      (I := I) (S.base.metric t) x⟩ :
-        algebraicCurvatureTensorSubmodule (I := I) (M := M) x) ∈
-      algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M) := by
-  exact curvatureOperator_nonnegative_of_complete_ancient (I := I) (M := M) S hS
-    (fun r hr => D.regular_subset (hancient (hr.trans_lt ht)))
-    (fun r hr => hancient (hr.trans ht))
-    (fun r _ => RiemannianMetricComplete.of_compact (S.base.metric r)) hdim x
-
 theorem hamilton_ivey_negative_ratio_tendsto_zero
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn (I := I) S)
