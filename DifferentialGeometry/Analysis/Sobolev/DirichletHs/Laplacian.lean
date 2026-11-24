@@ -145,12 +145,6 @@ theorem dirichletHsLaplacian_norm_le
     _ = 1 * ‖v‖ := by rw [LinearIsometryEquiv.norm_map]
     _ = ‖v‖ := one_mul _
 
-theorem dirichletHsLaplacian_opNorm_le_one :
-    ‖dirichletHsLaplacian g σ‖ ≤ 1 :=
-  ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
-    rw [one_mul]
-    exact dirichletHsLaplacian_norm_le v
-
 def dirichletHsOneSubLaplacian
     (g : SmoothRiemannianMetric (Laplacian.I_half n) M) (σ : ℝ) :
     DirichletHs g (σ + 2) →L[ℝ] DirichletHs g σ :=
