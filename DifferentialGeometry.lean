@@ -22748,7 +22748,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellBoundaryExamp
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellGluing
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcCellUnionBallPair
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcChainCells
-public import DifferentialGeometry.Topology.PiecewiseLinear.ArcChainCover
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcChainNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcDerivedNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.ArcPatternEnds
