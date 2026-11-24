@@ -90,26 +90,6 @@ private theorem rellich_kondrachov_W01p_seq_finset_aux
     (fun n => (hu_mem i (ψ n)).1.1) (Lp.memLp a)).mp (by
       simpa [S, t] using ha)
 
-private theorem rellich_kondrachov_W01p_seq_finset
-    {ι : Type*} (s : Finset ι)
-    {Ω : Set (EuclideanSpace ℝ (Fin d))}
-    (hΩ_open : IsOpen Ω) (hΩ_bdd : Bornology.IsBounded Ω)
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ ∞)
-    (u : ι → ℕ → EuclideanSpace ℝ (Fin d) → ℝ)
-    (hu_mem : ∀ i n, DeGiorgi.MemW01p p (u i n) Ω)
-    (R : ι → ℝ)
-    (hu_bdd_fun : ∀ i n, eLpNorm (u i n) p (volume.restrict Ω) ≤ ENNReal.ofReal (R i))
-    (hu_bdd_grad : ∀ i n, ∑ j : Fin d,
-      eLpNorm (fun x => (Classical.choose (hu_mem i n).2).weakGrad x j)
-        p (volume.restrict Ω) ≤ ENNReal.ofReal (R i)) :
-    ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ i ∈ s,
-      ∃ v : EuclideanSpace ℝ (Fin d) → ℝ, MemLp v p (volume.restrict Ω) ∧
-        Tendsto (fun n => eLpNorm (fun x => u i (φ n) x - v x) p
-          (volume.restrict Ω)) atTop (𝓝 0) := by
-  classical
-  exact rellich_kondrachov_W01p_seq_finset_aux (hfact := ⟨hp_one⟩)
-    s hΩ_open hΩ_bdd hp_one hp_top u hu_mem R hu_bdd_fun hu_bdd_grad
-
 theorem rellich_kondrachov_W01p_seq_coordinates
     {ι : Type*} [Finite ι]
     {Ω : Set (EuclideanSpace ℝ (Fin d))}
@@ -128,7 +108,7 @@ theorem rellich_kondrachov_W01p_seq_coordinates
         (volume.restrict Ω)) atTop (𝓝 0) := by
   classical
   let _ : Fintype ι := Fintype.ofFinite ι
-  obtain ⟨φ, hφ, h⟩ := rellich_kondrachov_W01p_seq_finset Finset.univ
+  obtain ⟨φ, hφ, h⟩ := rellich_kondrachov_W01p_seq_finset_aux (hfact := ⟨hp_one⟩) Finset.univ
     hΩ_open hΩ_bdd hp_one hp_top u hu_mem R hu_bdd_fun hu_bdd_grad
   choose v hv ht using fun i => h i (Finset.mem_univ i)
   exact ⟨φ, v, hφ, hv, ht⟩
