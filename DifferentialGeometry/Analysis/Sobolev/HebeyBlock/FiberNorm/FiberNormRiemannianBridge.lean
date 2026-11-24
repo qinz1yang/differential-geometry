@@ -51,21 +51,6 @@ theorem triv_eq_toModel_at_chartCenter
   rw [h_local]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
-    [SigmaCompactSpace M] in
-theorem symmL_toModel_eq_self_at_chartCenter
-    (r s : ℕ) (b₀ : M) (T : TensorRSSpace r s I b₀) :
-    (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) b₀).symmL ℝ b₀
-          (TensorRSSpace.toModel (𝕜 := ℝ) (I := I) T) = T := by
-  have h_mem : b₀ ∈ (trivializationAt (TensorRSModel r s ℝ E)
-      (fun y : M => TensorRSSpace r s I y) b₀).baseSet :=
-    ⟨mem_baseSet_trivializationAt _ _ b₀, mem_baseSet_trivializationAt _ _ b₀⟩
-  rw [← triv_eq_toModel_at_chartCenter (I := I) r s b₀ T]
-  exact Trivialization.symmL_continuousLinearMapAt
-      (trivializationAt (TensorRSModel r s ℝ E)
-        (fun y : M => TensorRSSpace r s I y) b₀) h_mem T
-
 attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
   Bundle.continuousMultilinearMap.instNormedSpace
   Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
@@ -113,7 +98,11 @@ theorem gNorm_le_modelNorm_pointwise
   refine ⟨D₀, hD₀_pos, fun T => ?_⟩
   have h_inv := hD₀_bound x₀ (Set.mem_singleton x₀)
     (TensorRSSpace.toModel (𝕜 := ℝ) (I := I) T)
-  rw [symmL_toModel_eq_self_at_chartCenter (I := I) r s x₀ T] at h_inv
+  have h_mem : x₀ ∈ (trivializationAt (TensorRSModel r s ℝ E)
+      (fun y : M => TensorRSSpace r s I y) x₀).baseSet :=
+    ⟨mem_baseSet_trivializationAt _ _ x₀, mem_baseSet_trivializationAt _ _ x₀⟩
+  nth_rw 1 [← triv_eq_toModel_at_chartCenter (I := I) r s x₀ T] at h_inv
+  rw [Trivialization.symmL_continuousLinearMapAt _ h_mem T] at h_inv
   exact h_inv
 
 end HebeyBlock
