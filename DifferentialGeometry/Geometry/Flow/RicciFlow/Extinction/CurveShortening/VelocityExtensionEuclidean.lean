@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShort
 public import DifferentialGeometry.Geometry.VectorField.VelocityExtension
 public import DifferentialGeometry.Geometry.Bundle.Tangent.SmoothSectionExtension
 public import DifferentialGeometry.Geometry.Curve.LoopSlice
-public import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Prod
 
 @[expose] public section
 

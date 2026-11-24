@@ -33,7 +33,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Analysis.Calculus.Inverse.SmoothLocalInverse
 public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.Analysis.Calculus.SmoothGluing
-public import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Prod
 
 @[expose] public section
 

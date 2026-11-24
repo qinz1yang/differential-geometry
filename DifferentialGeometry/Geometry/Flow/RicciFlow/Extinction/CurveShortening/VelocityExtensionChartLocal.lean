@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LocalExistence
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.LoopFamilyVelocityExtension
-public import DifferentialGeometry.Analysis.Calculus.FDeriv.ProdGraph
+public import DifferentialGeometry.Analysis.Calculus.FDeriv.Prod
 public import DifferentialGeometry.Geometry.Coordinates.ChartReading
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ChartReading
 
