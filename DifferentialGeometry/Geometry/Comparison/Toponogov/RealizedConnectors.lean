@@ -59,14 +59,6 @@ def RealizedConnectors (g : SmoothRiemannianMetric I M) (p : M)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
-theorem RealizedConnectors.exists_connector
-    {g : SmoothRiemannianMetric I M} {p : M} {β : ℝ → M} {J : Set ℝ}
-    (h : RealizedConnectors (I := I) g p β J) {r : ℝ} (hr : r ∈ J) :
-    Nonempty (RealizedMinimizingConnector (I := I) g p (β r)) :=
-  h r hr
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem RealizedConnectors.mono
     {g : SmoothRiemannianMetric I M} {p : M} {β : ℝ → M} {J K : Set ℝ}
     (h : RealizedConnectors (I := I) g p β J) (hKJ : K ⊆ J) :

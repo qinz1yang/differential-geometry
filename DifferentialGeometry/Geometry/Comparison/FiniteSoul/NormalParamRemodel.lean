@@ -60,10 +60,6 @@ def remodelTriv (L : F ≃L[ℝ] F') (hσ : IsInducing (remodelEquiv F F' V))
 @[simp] theorem remodelTriv_baseSet (L : F ≃L[ℝ] F') (hσ : IsInducing (remodelEquiv F F' V))
     (e : Trivialization F (π F V)) : (remodelTriv L hσ e).baseSet = e.baseSet := rfl
 
-theorem remodelTriv_apply (L : F ≃L[ℝ] F') (hσ : IsInducing (remodelEquiv F F' V))
-    (e : Trivialization F (π F V)) (z : TotalSpace F' V) :
-    remodelTriv L hσ e z = ((e ⟨z.proj, z.snd⟩).1, L (e ⟨z.proj, z.snd⟩).2) := rfl
-
 theorem remodelTriv_snd (L : F ≃L[ℝ] F') (hσ : IsInducing (remodelEquiv F F' V))
     (e : Trivialization F (π F V)) (b : B) (v : V b) :
     (remodelTriv L hσ e ⟨b, v⟩).2 = L (e ⟨b, v⟩).2 := rfl

@@ -273,11 +273,6 @@ noncomputable def coordinateShiftIsometry (e : M ≃ᵢ WithLp 2 (F × Y)) (c : 
   e.trans (shiftProduct c)
 
 omit [CompleteSpace M] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] in
-theorem coordinateShiftIsometry_fst (e : M ≃ᵢ WithLp 2 (F × Y)) (c : F) (x : M) :
-    (coordinateShiftIsometry e c x).fst = (e x).fst - c := by
-  rfl
-
-omit [CompleteSpace M] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] in
 theorem coordinateShiftIsometry_zero (e : M ≃ᵢ WithLp 2 (F × Y)) :
     coordinateShiftIsometry e 0 = e := by
   ext x
