@@ -23,10 +23,6 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev OperatorEquation.I_half (n : ℕ) [NeZero n] :
-    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
-  modelWithCornersEuclideanHalfSpace n
-
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
@@ -34,10 +30,10 @@ open DifferentialGeometry.Analysis.Parabolic.MaximalRegularity
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Hs
 
-variable {g : SmoothRiemannianMetric (OperatorEquation.I_half n) M}
+variable {g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
 variable {a T : ℝ}
 
-def timeDirichletHsLaplacian (g : SmoothRiemannianMetric (OperatorEquation.I_half n) M)
+def timeDirichletHsLaplacian (g : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
     (a : ℝ) {T : ℝ} :
     timeL2 (DirichletHs g (a + 2)) T →L[ℝ]
       timeL2 (DirichletHs g a) T :=

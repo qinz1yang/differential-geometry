@@ -25,12 +25,8 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev WeakCompactness.I_half (n : ℕ) [NeZero n] :
-    ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
-  modelWithCornersEuclideanHalfSpace n
-
 theorem exists_weakly_convergent_subsequence_timeL2
-    (q : SmoothRiemannianMetric (WeakCompactness.I_half n) M) {T C : ℝ}
+    (q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M) {T C : ℝ}
     (U : ℕ → timeL2 (H1ComplDirichlet q) T)
     (hU : ∀ m, ‖U m‖ ≤ C) :
     ∃ φ : ℕ → ℕ, ∃ u : timeL2 (H1ComplDirichlet q) T,
