@@ -12,12 +12,6 @@ namespace DifferentialGeometry.Geometry
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-lemma det_adjoint (f : E →ₗ[ℝ] E) : f.adjoint.det = f.det := by
-  let b := stdOrthonormalBasis ℝ E
-  rw [← LinearMap.det_toMatrix b.toBasis, ← LinearMap.det_toMatrix b.toBasis f,
-    LinearMap.toMatrix_adjoint]
-  simp
-
 theorem det_sub_one_eq_det_mul (A : E ≃ₗᵢ[ℝ] E) :
     (A.toLinearMap - 1).det = A.toLinearMap.det * (1 - A.toLinearMap).det := by
   have hfactor : A.toLinearMap - 1 =
@@ -27,7 +21,12 @@ theorem det_sub_one_eq_det_mul (A : E ≃ₗᵢ[ℝ] E) :
   rw [hfactor, map_mul, ← A.adjoint_toLinearMap_eq_symm]
   have hadj : 1 - A.toLinearMap.adjoint = (1 - A.toLinearMap).adjoint := by
     simp
-  rw [hadj, det_adjoint]
+  have hdet_adjoint (f : E →ₗ[ℝ] E) : f.adjoint.det = f.det := by
+    let b := stdOrthonormalBasis ℝ E
+    rw [← LinearMap.det_toMatrix b.toBasis, ← LinearMap.det_toMatrix b.toBasis f,
+      LinearMap.toMatrix_adjoint]
+    simp
+  rw [hadj, hdet_adjoint]
 
 theorem exists_unit_fixed_vector_of_det_ne (A : E ≃ₗᵢ[ℝ] E)
     (hdet : A.toLinearMap.det ≠ (-1 : ℝ) ^ Module.finrank ℝ E) :
