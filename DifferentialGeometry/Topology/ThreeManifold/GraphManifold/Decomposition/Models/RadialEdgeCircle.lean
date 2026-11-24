@@ -64,9 +64,6 @@ local instance radialEdgeCircle_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ 
 
 def radialEdgeProjection (p : radialEdgeSet) : Circle := (edgeProductInverse p).2
 
-theorem radialEdgeProjection_smooth :
-    ContMDiff (𝓡∂ 3) (𝓡 1) ∞ radialEdgeProjection := edgeProductInverse_smooth.snd
-
 theorem radialEdgeProjection_onto (p : radialEdgeSet) :
     Surjective (mfderiv (𝓡∂ 3) (𝓡 1) radialEdgeProjection p) := by
   have hd := (edgeProduct.symm.mfderivToContinuousLinearEquiv (by simp) p).surjective
@@ -140,11 +137,6 @@ theorem radialEdge_height_coordinates (p : radialEdgeSet) :
 def radialEdgeRotation (p : radialEdgeSet) (t : ℝ) : radialEdgeSet :=
   edgeProductMap ((edgeProductInverse p).1, Circle.exp t * (edgeProductInverse p).2)
 
-theorem radialEdgeRotation_smooth (p : radialEdgeSet) :
-    ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 3) ∞ (radialEdgeRotation p) :=
-  edgeProductMap_smooth.comp
-    (contMDiff_const.prodMk (contMDiff_circleExp.mul contMDiff_const))
-
 theorem radialEdgeRotation_zero (p : radialEdgeSet) : radialEdgeRotation p 0 = p := by
   change edgeProductMap ((edgeProductInverse p).1, Circle.exp 0 * (edgeProductInverse p).2) = p
   rw [Circle.exp_zero, one_mul]
@@ -182,10 +174,10 @@ theorem radialEdgeRotation_derivative (p : radialEdgeSet) :
 def radialEdgeCircle : GraphManifold.EdgeCirclePiece carrier where
   piece := radialEdgePiece
   proj := radialEdgeProjection
-  proj_smooth := radialEdgeProjection_smooth
+  proj_smooth := edgeProductInverse_smooth.snd
   proj_submersion := radialEdgeProjection_onto
   boundary_submersion := fun p hp =>
-    ⟨radialEdgeRotation p, radialEdgeRotation_smooth p, radialEdgeRotation_zero p,
+    ⟨radialEdgeRotation p, edgeProductMap_smooth.comp (contMDiff_const.prodMk (contMDiff_circleExp.mul contMDiff_const)), radialEdgeRotation_zero p,
       radialEdgeRotation_boundary p hp, radialEdgeRotation_derivative p⟩
   fibre := radialEdgeFibre
   fibre_embedding := radialEdgeFibre_embedding
