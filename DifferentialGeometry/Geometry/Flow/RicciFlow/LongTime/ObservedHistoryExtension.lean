@@ -108,37 +108,11 @@ theorem ext_lt_horizon (R : (K'.restrict a).SamePresentation K) (hext : (a : ℝ
   rw [hvv]
   exact v.2.2.trans_lt (R.horizon_eq.symm.le.trans_lt hext)
 
-theorem ext_good_ext_of_good_lt (R : (K'.restrict a).SamePresentation K)
-    (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
-    (hlt : (v : ℝ) < K.horizon)
-    {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z')
-    {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (h : K.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z) :
-    K'.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z' :=
-  (hasSpatialCanonicalTimeControl_restrict_iff R hvv hz hlt).mp h
-
-theorem ext_not_good_of_not_spatial (R : (K'.restrict a).SamePresentation K)
-    (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
-    {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z')
-    {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hbad : ¬ ∃ W : SpatialCanonicalWitness (K.stageMetric (K.activeStage v) v) eps C1 C2 z,
-        W.capTubeHasNeckChart eps) :
-    ¬ K'.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z' :=
-  fun h => hbad (hasSpatialCanonicalTimeControl_of_samePresentation_restrict R hvv hz h).1
-
 theorem ext_exists_point (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
     (z : (K.stageAt v).Carrier) : ∃ z' : (K'.stageAt v').Carrier, HEq z z' :=
   ⟨cast (congrArg OrientedThreeStage.Carrier (stageAt_restrict_eq R v v' hvv)) z,
     (cast_heq _ _).symm⟩
-
-theorem ext_not_good_ext_of_not_good (R : (K'.restrict a).SamePresentation K)
-    (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v)
-    {z : (K.stageAt v).Carrier} {z' : (K'.stageAt v').Carrier} (hz : HEq z z')
-    {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
-    (hbad : ¬ K.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v z) :
-    ¬ K'.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v' z' :=
-  fun h => hbad (hasSpatialCanonicalTimeControl_of_samePresentation_restrict R hvv hz h)
 
 theorem ext_good_of_good_interior (R : (K'.restrict a).SamePresentation K)
     {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
