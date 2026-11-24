@@ -61,10 +61,6 @@ theorem mfderiv_closedBallLinearIsometryDiffeomorph_coe (A : E ≃ₗᵢ[ℝ] E)
   rw [mfderiv_eq_fderiv, A.toContinuousLinearEquiv.toContinuousLinearMap.fderiv]
   rfl
 
-theorem closedBallLinearIsometryDiffeomorph_isometry (A : E ≃ₗᵢ[ℝ] E) :
-    Isometry (closedBallLinearIsometryDiffeomorph I r h A) :=
-  fun x y => A.toLinearIsometry.isometry x.val y.val
-
 end DifferentialGeometry.Topology.Manifold
 
 namespace DifferentialGeometry.Topology.Manifold
