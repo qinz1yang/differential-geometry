@@ -130,31 +130,6 @@ attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem metricDifference2JetNorm_nonneg
-    (g₀ g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
-    0 ≤ metricDifference2JetNorm (I := I) g₀ g₁ g₂ x := by
-  let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 2 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 2
-  let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 3 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 3
-  let : Bundle.RiemannianBundle (fun b : M => TensorRSSpace 0 4 I b) :=
-    Tensor0SBundle.tensorRSRiemannianBundle (I := I) (M := M) g₀ 0 4
-  rw [metricDifference2JetNorm_eq_riemannianNorm_sum (I := I) g₀ g₁ g₂ x]
-  exact add_nonneg
-    (add_nonneg
-      (norm_nonneg (metricDifferenceMixedSection (I := I) g₁ g₂ x))
-      (norm_nonneg (metricDifferenceCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x)))
-    (norm_nonneg (metricDifferenceSecondCovariantDerivativeMixedSection (I := I) g₀ g₁ g₂ x))
-
-attribute [-instance] Bundle.continuousMultilinearMap.instNormedAddCommGroup
-  Bundle.continuousMultilinearMap.instNormedSpace
-  Bundle.continuousMultilinearMap.mixedInstNormedAddCommGroup
-  Bundle.continuousMultilinearMap.mixedInstNormedSpace
-  Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
-  Tensor0SBundle.tensorRSSpaceNormedSpace in
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
 theorem metricDifference2JetNorm_continuous
     (g₀ g₁ g₂ : SmoothRiemannianMetric I M) :
     Continuous (fun x : M => metricDifference2JetNorm (I := I) g₀ g₁ g₂ x) := by
