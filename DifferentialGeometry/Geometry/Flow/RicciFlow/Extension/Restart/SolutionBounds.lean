@@ -213,12 +213,6 @@ private theorem exists_gRefDiag_bound (gRef : SmoothRiemannianMetric I M) (α₀
     _ ≤ ∑ a' : Fin (Module.finrank ℝ E), Ci a' :=
         Finset.single_le_sum (fun i _ => (hCi_pos i).le) (Finset.mem_univ a)
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M]
-    [BoundarylessManifold I M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-private theorem goodSet_subset_chartSource (α₀ : M) :
-    chartLeviCivitaGoodSet (I := I) α₀ ⊆ (chartAt H α₀).source :=
-  fun _ hz => extChartAt_source I α₀ ▸ hz.1.1
-
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
 private theorem chartJet0_le_of_equiv
@@ -231,7 +225,7 @@ private theorem chartJet0_le_of_equiv
     |DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g α₀ i j
       (extChartAt I α₀ x)| ≤ C * M0 := by
   have hxsrc : x ∈ (extChartAt I α₀).source := by
-    rw [extChartAt_source]; exact goodSet_subset_chartSource α₀ (hQ hx)
+    rw [extChartAt_source]; exact (fun hz => extChartAt_source I α₀ ▸ hz.1.1) (hQ hx)
   have hred : DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) g α₀ i j
     (extChartAt I α₀ x)
       = DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α₀ x i j := by
