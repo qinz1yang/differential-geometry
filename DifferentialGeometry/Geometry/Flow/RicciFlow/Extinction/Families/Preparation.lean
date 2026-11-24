@@ -486,25 +486,27 @@ theorem FlatteningProfile.beta_strictMonoOn (P : FlatteningProfile) :
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   hT2 hCompact hConnected hBoundary in
-theorem FlatteningProfile.hasDerivAt_beta (P : FlatteningProfile) (x : ℝ) :
-    HasDerivAt P.beta (P.psi x) x :=
-  intervalIntegral.integral_hasDerivAt_right (P.smooth.continuous.intervalIntegrable _ _)
-    (Continuous.stronglyMeasurableAtFilter P.smooth.continuous volume (𝓝 x))
-    P.smooth.continuous.continuousAt
-
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
-  [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
-  hT2 hCompact hConnected hBoundary in
 theorem FlatteningProfile.deriv_beta (P : FlatteningProfile) (x : ℝ) :
     deriv P.beta x = P.psi x :=
-  (P.hasDerivAt_beta x).deriv
+  by
+    have h : HasDerivAt P.beta (P.psi x) x :=
+      intervalIntegral.integral_hasDerivAt_right (P.smooth.continuous.intervalIntegrable _ _)
+        (Continuous.stronglyMeasurableAtFilter P.smooth.continuous volume (𝓝 x))
+        P.smooth.continuous.continuousAt
+    exact h.deriv
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
   hT2 hCompact hConnected hBoundary in
 theorem FlatteningProfile.differentiable_beta (P : FlatteningProfile) :
     Differentiable ℝ P.beta :=
-  fun x => (P.hasDerivAt_beta x).differentiableAt
+  by
+    intro x
+    have h : HasDerivAt P.beta (P.psi x) x :=
+      intervalIntegral.integral_hasDerivAt_right (P.smooth.continuous.intervalIntegrable _ _)
+        (Continuous.stronglyMeasurableAtFilter P.smooth.continuous volume (𝓝 x))
+        P.smooth.continuous.continuousAt
+    exact h.differentiableAt
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
@@ -758,9 +760,15 @@ private lemma deriv_beta_affine (P : FlatteningProfile) (N : ℕ) (i : ℤ) (x :
     deriv (fun y : ℝ => P.beta ((N : ℝ) * y - (i : ℝ))) x = (N : ℝ) * P.psi ((N : ℝ) * x - (i : ℝ)) := by
   have hinner : HasDerivAt (fun y : ℝ => (N : ℝ) * y - (i : ℝ)) (N : ℝ) x := by
     simpa using ((hasDerivAt_id x).const_mul (N : ℝ)).sub_const (i : ℝ)
+  have hderiv : HasDerivAt P.beta (P.psi ((N : ℝ) * x - (i : ℝ)))
+      ((N : ℝ) * x - (i : ℝ)) :=
+    intervalIntegral.integral_hasDerivAt_right (P.smooth.continuous.intervalIntegrable _ _)
+      (Continuous.stronglyMeasurableAtFilter P.smooth.continuous volume
+        (𝓝 ((N : ℝ) * x - (i : ℝ))))
+      P.smooth.continuous.continuousAt
   have h2 : HasDerivAt (fun y : ℝ => P.beta ((N : ℝ) * y - (i : ℝ)))
-      (P.psi ((N : ℝ) * x - (i : ℝ)) * (N : ℝ)) x :=
-    (P.hasDerivAt_beta _).comp x hinner
+      (P.psi ((N : ℝ) * x - (i : ℝ)) * (N : ℝ)) x := by
+    simpa only [Function.comp_def] using hderiv.comp x hinner
   rw [h2.deriv, mul_comm]
 
 omit [CompleteSpace E] hCompact hConnected in

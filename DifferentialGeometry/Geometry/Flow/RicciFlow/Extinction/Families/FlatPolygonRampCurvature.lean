@@ -466,7 +466,13 @@ theorem initialRamp_flatPolygon_curvature_mul_speed
     intro y
     have hin : HasDerivAt (fun y : ℝ => (N : ℝ) * y - (i : ℝ)) N y := by
       simpa using ((hasDerivAt_id y).const_mul (N : ℝ)).sub_const (i : ℝ)
-    have h := (P.hasDerivAt_beta _).comp y hin
+    have hderiv : HasDerivAt P.beta (P.psi ((N : ℝ) * y - (i : ℝ)))
+        ((N : ℝ) * y - (i : ℝ)) :=
+      intervalIntegral.integral_hasDerivAt_right (P.smooth.continuous.intervalIntegrable _ _)
+        (Continuous.stronglyMeasurableAtFilter P.smooth.continuous MeasureTheory.volume
+          (𝓝 ((N : ℝ) * y - (i : ℝ))))
+        P.smooth.continuous.continuousAt
+    have h := hderiv.comp y hin
     simpa only [φ, a, Function.comp_def, mul_comm] using h
   have ha : DifferentiableAt ℝ a x := by
     exact ((P.smooth.differentiable (by norm_num)).comp
