@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Curvature
 public import DifferentialGeometry.Geometry.Collapse.TorusModel.TorusCircleFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdge

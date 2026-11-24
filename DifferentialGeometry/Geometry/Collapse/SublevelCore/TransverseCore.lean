@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Topology.Morse.RegularLevel.OutwardFieldIsotopy
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedCoreTransfer
-public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedOutwardGradient
 public import DifferentialGeometry.Geometry.Metric.Comparison.RadialProperSublevel
 public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
 
@@ -10,7 +9,6 @@ public import DifferentialGeometry.Topology.OpenPartialHomeomorph.Frontier
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Bundle
 open scoped Manifold ContDiff Topology NNReal ENNReal

@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.FlatTorus.Metric
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.HorizontalChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
