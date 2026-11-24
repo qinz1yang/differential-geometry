@@ -52,23 +52,22 @@ namespace DifferentialGeometry.Geometry.Neck.StandardCap
 
 open DifferentialGeometry.RicciFlow.StandardCap
 
-abbrev GrowingInitialCylinderCharts.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev GrowingInitialCylinderCharts.S2 := Metric.sphere (0 : GrowingInitialCylinderCharts.E3) 1
+abbrev GrowingInitialCylinderCharts.S2 := Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 abbrev GrowingInitialCylinderCharts.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 
-def initialPolarDiffeomorph (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ) :
-    PartialDiffeomorph GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (GrowingInitialCylinderCharts.S2 × ℝ) GrowingInitialCylinderCharts.E3 ∞ :=
+def initialPolarDiffeomorph (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a : ℝ) :
+    PartialDiffeomorph GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (GrowingInitialCylinderCharts.S2 × ℝ) (EuclideanSpace ℝ (Fin 3)) ∞ :=
   (roundCylinderDiffeomorph (n := 2) e a).toPartialDiffeomorph.trans
     (euclideanPolarDiffeomorph (n := 2))
 
-@[simp] theorem initialPolarDiffeomorph_apply (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ)
+@[simp] theorem initialPolarDiffeomorph_apply (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a : ℝ)
     (q : GrowingInitialCylinderCharts.S2 × ℝ) :
-    initialPolarDiffeomorph e a q = (a + q.2) • e (q.1 : GrowingInitialCylinderCharts.E3) := by
+    initialPolarDiffeomorph e a q = (a + q.2) • e (q.1 : (EuclideanSpace ℝ (Fin 3))) := by
   change euclideanPolarMap (roundCylinderDiffeomorph (n := 2) e a q) = _
   rw [roundCylinderDiffeomorph_apply]
   rfl
 
-@[simp] theorem initialPolarDiffeomorph_source (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ) :
+@[simp] theorem initialPolarDiffeomorph_source (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a : ℝ) :
     (initialPolarDiffeomorph e a).source = {q : GrowingInitialCylinderCharts.S2 × ℝ | 0 < a + q.2} := by
   ext q
   change (q ∈ (univ : Set (GrowingInitialCylinderCharts.S2 × ℝ)) ∧
@@ -76,27 +75,27 @@ def initialPolarDiffeomorph (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] 
   rw [roundCylinderDiffeomorph_apply]
   simp only [mem_univ, true_and]
 
-@[simp] theorem initialPolarDiffeomorph_target (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ) :
+@[simp] theorem initialPolarDiffeomorph_target (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a : ℝ) :
     (initialPolarDiffeomorph e a).target = {0}ᶜ := by
   ext x
   change (x ≠ 0 ∧ (euclideanPolarDiffeomorph (n := 2)).symm x ∈
     (univ : Set (GrowingInitialCylinderCharts.S2 × ℝ))) ↔ x ≠ 0
   simp only [mem_univ, and_true]
 
-theorem initialPolarDiffeomorph_norm (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ)
+theorem initialPolarDiffeomorph_norm (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a : ℝ)
     {q : GrowingInitialCylinderCharts.S2 × ℝ} (hq : 0 < a + q.2) :
     ‖initialPolarDiffeomorph e a q‖ = a + q.2 := by
   rw [initialPolarDiffeomorph_apply, norm_smul, e.norm_map,
     norm_eq_of_mem_sphere, mul_one, Real.norm_eq_abs, abs_of_pos hq]
 
-theorem initialPolarDiffeomorph_symm_height (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ)
-    {x : GrowingInitialCylinderCharts.E3} (hx : x ≠ 0) :
+theorem initialPolarDiffeomorph_symm_height (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a : ℝ)
+    {x : (EuclideanSpace ℝ (Fin 3))} (hx : x ≠ 0) :
     ((initialPolarDiffeomorph e a).symm x).2 = ‖x‖ - a := by
   change ((roundCylinderDiffeomorph (n := 2) e a).symm
     ((euclideanPolarDiffeomorph (n := 2)).symm x)).2 = _
   rw [roundCylinderDiffeomorph_symm_apply, euclideanPolarDiffeomorph_symm_snd hx]
 
-private theorem initialPolarDiffeomorph_mfderiv (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ)
+private theorem initialPolarDiffeomorph_mfderiv (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a : ℝ)
     (q : GrowingInitialCylinderCharts.S2 × ℝ) (v : TangentSpace GrowingInitialCylinderCharts.CylinderModel q) :
     mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialPolarDiffeomorph e a) q v =
       mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) euclideanPolarMap (roundCylinderDiffeomorph (n := 2) e a q)
@@ -108,12 +107,12 @@ private theorem initialPolarDiffeomorph_mfderiv (e : GrowingInitialCylinderChart
     ((roundCylinderDiffeomorph (n := 2) e a).contMDiff.mdifferentiableAt (by decide)),
     ContinuousLinearMap.comp_apply]
 
-theorem initialPolarDiffeomorph_metric_inner (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a : ℝ)
+theorem initialPolarDiffeomorph_metric_inner (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a : ℝ)
     (q : GrowingInitialCylinderCharts.S2 × ℝ) (hq : transitionEnd ≤ a + q.2) (v w : TangentSpace GrowingInitialCylinderCharts.CylinderModel q) :
     metric.inner (initialPolarDiffeomorph e a q)
       (mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialPolarDiffeomorph e a) q v)
       (mfderiv GrowingInitialCylinderCharts.CylinderModel (𝓡 3) (initialPolarDiffeomorph e a) q w) =
-      (roundCylinderMetric (E := GrowingInitialCylinderCharts.E3) (n := 2)).inner q v w := by
+      (roundCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).inner q v w := by
   rw [initialPolarDiffeomorph_mfderiv, initialPolarDiffeomorph_mfderiv]
   change metric.inner (euclideanPolarMap (roundCylinderDiffeomorph (n := 2) e a q))
     _ _ = _
@@ -125,7 +124,7 @@ theorem initialPolarDiffeomorph_metric_inner (e : GrowingInitialCylinderCharts.E
   rw [Diffeomorph.pullbackMetric_inner] at h
   exact h
 
-theorem openCylinder_subset_polar_source (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3)
+theorem openCylinder_subset_polar_source (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3)))
     {a L : ℝ} (hfit : transitionEnd + L ≤ a) :
     (openCylinder L : Set (GrowingInitialCylinderCharts.S2 × ℝ)) ⊆ (initialPolarDiffeomorph e a).source := by
   intro q hq
@@ -134,25 +133,25 @@ theorem openCylinder_subset_polar_source (e : GrowingInitialCylinderCharts.E3 �
   have hz : -L < q.2 := hq.1
   linarith [transitionEnd_pos]
 
-def initialCylinderImage (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a L : ℝ)
-    (hfit : transitionEnd + L ≤ a) : Opens GrowingInitialCylinderCharts.E3 :=
+def initialCylinderImage (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
+    (hfit : transitionEnd + L ≤ a) : Opens (EuclideanSpace ℝ (Fin 3)) :=
   ⟨initialPolarDiffeomorph e a '' (openCylinder L : Set (GrowingInitialCylinderCharts.S2 × ℝ)),
     image_opens_isOpen _ (openCylinder_subset_polar_source e hfit)⟩
 
-def initialCylinderChart (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a L : ℝ)
+def initialCylinderChart (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
     openCylinder L ≃ₘ⟮GrowingInitialCylinderCharts.CylinderModel, 𝓡 3⟯ initialCylinderImage e a L hfit :=
   PartialDiffeomorph.toOpensDiffeo (initialPolarDiffeomorph e a)
     (openCylinder_subset_polar_source e hfit)
 
-@[simp] theorem initialCylinderChart_apply (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a L : ℝ)
+@[simp] theorem initialCylinderChart_apply (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) (q : openCylinder L) :
-    (initialCylinderChart e a L hfit q : GrowingInitialCylinderCharts.E3) = initialPolarDiffeomorph e a q.val := rfl
+    (initialCylinderChart e a L hfit q : (EuclideanSpace ℝ (Fin 3))) = initialPolarDiffeomorph e a q.val := rfl
 
-theorem initialCylinderImage_eq_shell (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a L : ℝ)
+theorem initialCylinderImage_eq_shell (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
-    (initialCylinderImage e a L hfit : Set GrowingInitialCylinderCharts.E3) =
-      {x : GrowingInitialCylinderCharts.E3 | a - L < ‖x‖ ∧ ‖x‖ < a + L} := by
+    (initialCylinderImage e a L hfit : Set (EuclideanSpace ℝ (Fin 3))) =
+      {x : (EuclideanSpace ℝ (Fin 3)) | a - L < ‖x‖ ∧ ‖x‖ < a + L} := by
   ext x
   constructor
   · rintro ⟨q, hq, rfl⟩
@@ -173,11 +172,11 @@ theorem initialCylinderImage_eq_shell (e : GrowingInitialCylinderCharts.E3 ≃�
     rw [initialPolarDiffeomorph_symm_height e a hx0]
     exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
-theorem initialCylinderChart_pullback (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a L : ℝ)
+theorem initialCylinderChart_pullback (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) :
     Diffeomorph.pullbackMetricCross (metric.restrictOpen (initialCylinderImage e a L hfit))
       (initialCylinderChart e a L hfit) =
-        (roundCylinderMetric (E := GrowingInitialCylinderCharts.E3) (n := 2)).restrictOpen (openCylinder L) := by
+        (roundCylinderMetric (E := (EuclideanSpace ℝ (Fin 3))) (n := 2)).restrictOpen (openCylinder L) := by
   apply SmoothRiemannianMetric.ext_inner
   intro q v w
   rw [Diffeomorph.pullbackMetricCross_inner, SmoothRiemannianMetric.restrictOpen_inner,
@@ -192,17 +191,17 @@ theorem initialCylinderChart_pullback (e : GrowingInitialCylinderCharts.E3 ≃�
       (openCylinder_subset_polar_source e hfit) q w]
   exact initialPolarDiffeomorph_metric_inner e a q.val (by linarith [q.property.1]) v w
 
-theorem initialCylinderChart_distance (e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3) (a L : ℝ)
+theorem initialCylinderChart_distance (e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3))) (a L : ℝ)
     (hfit : transitionEnd + L ≤ a) (q : openCylinder L) :
-    (riemannianEDistOf metric 0 (initialCylinderChart e a L hfit q : GrowingInitialCylinderCharts.E3)).toReal = a + q.val.2 := by
+    (riemannianEDistOf metric 0 (initialCylinderChart e a L hfit q : (EuclideanSpace ℝ (Fin 3)))).toReal = a + q.val.2 := by
   rw [distance_zero, initialCylinderChart_apply]
   apply initialPolarDiffeomorph_norm
   linarith [transitionEnd_pos, q.property.1]
 
-theorem exists_pointedInitialRotation (x : GrowingInitialCylinderCharts.E3) :
-    ∃ e : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3, initialPolarDiffeomorph e ‖x‖ (spherePoint, 0) = x := by
+theorem exists_pointedInitialRotation (x : (EuclideanSpace ℝ (Fin 3))) :
+    ∃ e : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3)), initialPolarDiffeomorph e ‖x‖ (spherePoint, 0) = x := by
   by_cases hx : x = 0
-  · refine ⟨LinearIsometryEquiv.refl ℝ GrowingInitialCylinderCharts.E3, ?_⟩
+  · refine ⟨LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin 3)), ?_⟩
     simp [hx]
   let p := ((euclideanPolarDiffeomorph (n := 2)).symm x).1
   obtain ⟨e, _, he⟩ := exists_sphereDiffeo_det_one (n := 2) (by norm_num) spherePoint p
@@ -215,17 +214,17 @@ theorem exists_pointedInitialRotation (x : GrowingInitialCylinderCharts.E3) :
   rw [hq]
   exact (euclideanPolarDiffeomorph (n := 2)).right_inv' hx
 
-def pointedInitialRotation (x : GrowingInitialCylinderCharts.E3) : GrowingInitialCylinderCharts.E3 ≃ₗᵢ[ℝ] GrowingInitialCylinderCharts.E3 :=
+def pointedInitialRotation (x : (EuclideanSpace ℝ (Fin 3))) : (EuclideanSpace ℝ (Fin 3)) ≃ₗᵢ[ℝ] (EuclideanSpace ℝ (Fin 3)) :=
   (exists_pointedInitialRotation x).choose
 
-theorem pointedInitialRotation_center (x : GrowingInitialCylinderCharts.E3) :
+theorem pointedInitialRotation_center (x : (EuclideanSpace ℝ (Fin 3))) :
     initialPolarDiffeomorph (pointedInitialRotation x) ‖x‖ (spherePoint, 0) = x :=
   (exists_pointedInitialRotation x).choose_spec
 
-theorem initialCylinderChart_center (x : GrowingInitialCylinderCharts.E3) (L : ℝ) (hL : 0 < L)
+theorem initialCylinderChart_center (x : (EuclideanSpace ℝ (Fin 3))) (L : ℝ) (hL : 0 < L)
     (hfit : transitionEnd + L ≤ ‖x‖) :
     (initialCylinderChart (pointedInitialRotation x) ‖x‖ L hfit
-      ⟨(spherePoint, 0), by exact ⟨neg_neg_of_pos hL, hL⟩⟩ : GrowingInitialCylinderCharts.E3) = x :=
+      ⟨(spherePoint, 0), by exact ⟨neg_neg_of_pos hL, hL⟩⟩ : (EuclideanSpace ℝ (Fin 3))) = x :=
   pointedInitialRotation_center x
 
 end DifferentialGeometry.Geometry.Neck.StandardCap
