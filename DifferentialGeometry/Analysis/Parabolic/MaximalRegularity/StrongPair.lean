@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.LinearIntegralEquation
-public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupLaw
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Semigroup
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic
 
 @[expose] public section

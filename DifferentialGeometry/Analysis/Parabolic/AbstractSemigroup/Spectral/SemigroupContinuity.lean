@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupLaw
+public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Semigroup
 
 @[expose] public section
 

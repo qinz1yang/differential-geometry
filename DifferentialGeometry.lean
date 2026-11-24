@@ -2947,7 +2947,6 @@ public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral
 public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.DuhamelTimeRegularity
 public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.Semigroup
 public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupContinuity
-public import DifferentialGeometry.Analysis.Parabolic.AbstractSemigroup.Spectral.SemigroupLaw
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Absorption
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Composition
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Cutoff
