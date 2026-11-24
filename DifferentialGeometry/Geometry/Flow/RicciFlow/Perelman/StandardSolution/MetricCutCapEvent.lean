@@ -14,11 +14,8 @@ open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Geometry.Neck DifferentialGeometry.Topology.Manifold DifferentialGeometry.Topology.ThreeManifold.Surgery
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow
-abbrev MetricCutCapEvent.E3 := EuclideanSpace ℝ (Fin 3)
-abbrev E2 := EuclideanSpace ℝ (Fin 2)
 abbrev MetricCutCapEvent.CylinderModel := (𝓡 2).prod 𝓘(ℝ)
 abbrev HalfSpaceModel := (𝓡 2).prod (𝓡∂ 1)
-abbrev HalfSpaceProductModel := ModelProd E2 (EuclideanHalfSpace 1)
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [TopologicalSpace H] (I : ModelWithCorners ℝ E H) [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
@@ -39,13 +36,13 @@ local notation "Ret" => finiteCapRetained hL hδ f hf hdisj R
 
 def MetricCutCapEventOn :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace HalfSpaceProductModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    let : ChartedSpace MetricCutCapEvent.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     SmoothRiemannianMetric (𝓡 3) Ret → Prop :=
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace HalfSpaceProductModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    let : ChartedSpace MetricCutCapEvent.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     fun gRet =>
       IsSolutionOn incoming ∧ IsTerminalLimitMetric incoming.base.metric a s gTerminal ∧
@@ -63,8 +60,8 @@ theorem metricCutCapEventOn_of_retained_identity
     (hTerminal : IsTerminalLimitMetric incoming.base.metric a s gTerminal)
     (hGeometry : OrientedFiniteCutCapGeometry I hdim hL hδ f hf hdisj hs hδ1 R o) :
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-    let : ChartedSpace HalfSpaceProductModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-    let : ChartedSpace MetricCutCapEvent.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+    let : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+    let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
     ∀ gRet : SmoothRiemannianMetric (𝓡 3) Ret,
       (let Φ := finiteRetainedCoreInclusion hL hδ f hf hdisj R
@@ -74,8 +71,8 @@ theorem metricCutCapEventOn_of_retained_identity
            gRet.inner (Φ p) (mfderiv HalfSpaceModel (𝓡 3) Φ p v) (mfderiv HalfSpaceModel (𝓡 3) Φ p w)) →
       MetricCutCapEventOn I a s has incoming gTerminal hdim hL hδ f hf hdisj hs hδ1 R hRet o gRet := by
   let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I hdim
-  let : ChartedSpace HalfSpaceProductModel (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
-  let : ChartedSpace MetricCutCapEvent.E3 Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
+  let : ChartedSpace (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanHalfSpace 1)) (retainedCore f R) := retainedCoreChartedSpace I hdim hδ f hf hdisj R
+  let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) Q := finiteCapChartedSpace I hdim hL hδ f hf hdisj
   let : IsManifold (𝓡 3) ∞ Q := finiteCapQuotient_isManifold hdim hL hδ f hf hdisj hs
   dsimp only
   intro gRet hTensor
