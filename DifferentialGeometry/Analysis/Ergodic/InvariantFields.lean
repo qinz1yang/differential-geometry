@@ -12,7 +12,6 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import DifferentialGeometry.Analysis.Ergodic.HomogeneousSpace
-public import DifferentialGeometry.Analysis.Integration.Measure.GroupQuotient.InvariantMeasure
 
 @[expose] public section
 
