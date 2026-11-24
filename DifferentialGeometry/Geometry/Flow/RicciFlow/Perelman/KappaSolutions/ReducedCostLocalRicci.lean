@@ -9,11 +9,9 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Re
 
 set_option autoImplicit false
 
-noncomputable section
-
 namespace DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
-open _root_.Bundle Set
+open Set
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Geometry.Curvature
 open CanonicalNeighborhood
@@ -26,12 +24,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-local instance localRicciTopology : TopologicalSpace F.M := F.topology
-local instance localRicciCharted : ChartedSpace H F.M := F.charted
-local instance localRicciSmooth : IsManifold I ∞ F.M := F.smooth
-local instance localRicciC1 : IsManifold I 1 F.M := IsManifold.of_le (n := ∞) (by decide)
-local instance localRicciT2 : T2Space F.M := F.t2
-local instance localRicciSigma : SigmaCompactSpace F.M := F.sigmaCompact
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
+  PointedFlowData.t2 PointedFlowData.sigmaCompact
 
 theorem ricciTensor_le_of_sqrt_redLength_le
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
