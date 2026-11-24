@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthHamiltonIveyExtension
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarExtensionCongruence
 
 @[expose] public section
 
@@ -26,24 +27,6 @@ namespace ObservedHistory
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
-
-private theorem scalar_eq_final_P6HFH (K : RetainedCoreHistory.{u})
-    (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
-    (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
-    let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
-      ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
-      hTs).toHistory
-    ∀ (τ : Icc (0 : ℝ) E.horizon) (τ' : Icc (0 : ℝ) K.toHistory.horizon), (τ : ℝ) = τ' →
-    ∀ (p : (E.stageAt τ).Carrier) (p' : (K.toHistory.stageAt τ').Carrier), HEq p p' →
-      metricScalarAt (E.stageMetric (E.activeStage τ) τ) p =
-        metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' := by
-  intro E τ τ' hττ p p' hp
-  have hidx : @Eq (Fin (K.toHistory.eventCount + 1)) (E.activeStage τ)
-      (K.toHistory.activeStage τ') := K.activeStage hfin hT hTs τ τ' hττ
-  have hmet : E.stageMetric (E.activeStage τ) τ' =
-      K.toHistory.stageMetric (E.activeStage τ) τ' := K.stageMetric hfin hT hTs _ _
-  rw [hττ]
-  exact RetainedCoreHistory.scalar_congr K.toHistory hidx τ' _ hmet p p' hp
 
 theorem false_of_noCanonicalTimeControl_terminal_slab_lateHamiltonIveySelection :
     ∀ epsW : ℝ, ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
@@ -345,7 +328,7 @@ theorem false_of_noCanonicalTimeControl_terminal_slab_lateHamiltonIveySelection 
     (fun n => (K n).horizon_slab_initial_metric ((htl n).trans (htK n))) htl htK Hs ts ys R rfl HEq.rfl hys hRn
   have hscal : ∀ n, metricScalarAt ((K n).toHistory.stageMetric
       ((K n).toHistory.activeStage (σ n)) (σ n)) (y n) = R n := fun n =>
-    (scalar_eq_final_P6HFH (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
+    (scalar_eq_of_extendAt (K n) ((htl n).trans (htK n)) (htl n) (htK n) (ts n) (σ n) (hσ' n)
       (ys n) (y n) (hysK n)).symm.trans (hscalE n)
   obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
     (fun m => y (ψ m)) (fun m => R (ψ m)) (fun m => hR (ψ m)) (fun m => hscal (ψ m))
