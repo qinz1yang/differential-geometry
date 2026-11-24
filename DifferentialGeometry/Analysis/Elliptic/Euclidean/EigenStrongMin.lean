@@ -122,11 +122,6 @@ theorem projL_single_one :
   ext j
   fin_cases j <;> simp [projL_apply]
 
-theorem fderiv_apply_const {v : E2 → ℝ} {y : E2}
-    (hddv : DifferentiableAt ℝ (fderiv ℝ v) y) (c h : E2) :
-    fderiv ℝ (fun z => fderiv ℝ v z c) y h = fderiv ℝ (fderiv ℝ v) y h c := by
-  simpa using congrArg (fun L : E2 →L[ℝ] ℝ => L h) (fderiv_clm_apply (𝕜 := ℝ) hddv (differentiableAt_const c))
-
 theorem laplacian_lift {Ω : Set E2} (hΩ : IsOpen Ω) {v : E2 → ℝ} (hv : ContDiffOn ℝ 2 v Ω)
     (k : ℝ) {x : E3} (hx : projL x ∈ Ω) :
     Laplacian.laplacian (lift v k) x =
@@ -146,7 +141,12 @@ theorem laplacian_lift {Ω : Set E2} (hΩ : IsOpen Ω) {v : E2 → ℝ} (hv : Co
     (hasFDerivAt_fderiv_lift_apply hΩ hv k hx (EuclideanSpace.single 2 1)).fderiv]
   have hddv : DifferentiableAt ℝ (fderiv ℝ v) (projL x) :=
     (hvx.fderiv_right (m := 1) (by norm_num)).differentiableAt (by norm_num)
-  rw [fderiv_apply_const hddv, fderiv_apply_const hddv]
+  have hfac (c h : E2) :
+      fderiv ℝ (fun z => fderiv ℝ v z c) (projL x) h =
+        fderiv ℝ (fderiv ℝ v) (projL x) h c := by
+    simpa using congrArg (fun L : E2 →L[ℝ] ℝ => L h)
+      (fderiv_clm_apply (𝕜 := ℝ) hddv (differentiableAt_const c))
+  rw [hfac, hfac]
   simp [projL_single_zero, projL_single_one, projL_single_two]
   ring
 
