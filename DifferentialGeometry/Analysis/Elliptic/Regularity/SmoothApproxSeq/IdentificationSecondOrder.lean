@@ -174,16 +174,6 @@ private theorem smoothToH1Compl_smoothApproxSeqWkpThree_cauchy
   exact h_cauchy_smooth.map
     (smoothToH1Compl (I := I) (M := M) g).uniformContinuous
 
-private theorem smoothToH1Compl_smoothApproxSeqWkpThree_has_limit
-    (g : SmoothRiemannianMetric I M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2) :
-    ∃ u_star : H1Compl g,
-      Tendsto (fun n => smoothToH1Compl (I := I) (M := M) g
-        (smoothApproxSeqWkpThree (I := I) (M := M) g hu_h n)) atTop (𝓝 u_star) :=
-  cauchySeq_tendsto_of_complete
-    (smoothToH1Compl_smoothApproxSeqWkpThree_cauchy (I := I) (M := M) g hu_h)
-
 private theorem eLpNorm_diff_smoothApproxSeqWkpThree_tendsto_zero
     (g : SmoothRiemannianMetric I M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -435,7 +425,8 @@ theorem smoothApproxSeqWkpThree_tendsto_h1Compl
       atTop (𝓝 u_h) := by
   classical
   obtain ⟨u_star, h_tendsto_star⟩ :=
-    smoothToH1Compl_smoothApproxSeqWkpThree_has_limit (I := I) (M := M) g hu_h
+    cauchySeq_tendsto_of_complete
+      (smoothToH1Compl_smoothApproxSeqWkpThree_cauchy (I := I) (M := M) g hu_h)
   suffices h_eq : u_star = u_h by
     convert h_tendsto_star using 2
     exact h_eq.symm
