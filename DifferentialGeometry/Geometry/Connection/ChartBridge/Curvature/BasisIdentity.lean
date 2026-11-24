@@ -102,25 +102,6 @@ lemma exists_globalSmooth_chartBasisVec_ext
   intro y hyU
   exact hW_eq y (hV_sub_W hyU.1) Unit.unit
 
-omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma chartChristoffel_contDiffAt_self [I.Boundaryless]
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (b i m : Fin (Module.finrank ℝ E)) :
-    ContDiffAt ℝ ∞ (chartChristoffel (I := I) g x b i m) (extChartAt I x x) := by
-  classical
-  have hxsrc : x ∈ (chartAt H x).source := mem_chart_source H x
-  have hxsrc_ext : x ∈ (extChartAt I x).source := by
-    rw [extChartAt_source_eq_chartAt_source]; exact hxsrc
-  have hxtgt : extChartAt I x x ∈ (extChartAt I x).target :=
-    (extChartAt I x).map_source hxsrc_ext
-  have hxint : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
-    extChartAt_target_subset_interior_of_boundaryless (I := I) x hxtgt
-  have hon : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g x b i m)
-      (interior (extChartAt I x).target) :=
-    chartChristoffel_contDiffOn_interior (I := I) g x b i m
-  exact hon.contDiffAt (isOpen_interior.mem_nhds hxint)
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] [T2Space M] in
 lemma leviCivita_finset_sum_apply
@@ -203,8 +184,19 @@ lemma leviCivitaConnection_chartBasisVec_secondCovDeriv [I.Boundaryless]
     rw [leviCivitaConnection_chartBasisVec_alpha_basis_apply (I := I) g x b i hy_good]
   have hΓc_diff : ∀ m : Fin (Module.finrank ℝ E), MDiffAt (Γc m) x := by
     intro m
-    have hΓ_cda : ContDiffAt ℝ ∞ (chartChristoffel (I := I) g x b i m) (extChartAt I x x) :=
-      chartChristoffel_contDiffAt_self (I := I) g x b i m
+    have hΓ_cda : ContDiffAt ℝ ∞ (chartChristoffel (I := I) g x b i m) (extChartAt I x x) := by
+      classical
+      have hxsrc : x ∈ (chartAt H x).source := mem_chart_source H x
+      have hxsrc_ext : x ∈ (extChartAt I x).source := by
+        rw [extChartAt_source_eq_chartAt_source]; exact hxsrc
+      have hxtgt : extChartAt I x x ∈ (extChartAt I x).target :=
+        (extChartAt I x).map_source hxsrc_ext
+      have hxint : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
+        extChartAt_target_subset_interior_of_boundaryless (I := I) x hxtgt
+      have hon : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g x b i m)
+          (interior (extChartAt I x).target) :=
+        chartChristoffel_contDiffOn_interior (I := I) g x b i m
+      exact hon.contDiffAt (isOpen_interior.mem_nhds hxint)
     have hΓ_d : DifferentiableAt ℝ (chartChristoffel (I := I) g x b i m) (extChartAt I x x) :=
       hΓ_cda.differentiableAt (by simp)
     have hΓ_mdiff : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ)
@@ -274,7 +266,20 @@ lemma leviCivitaConnection_chartBasisVec_secondCovDeriv [I.Boundaryless]
     intro m
     rw [chartBasisVecFiber_self (I := I) x a]
     exact mvfderiv_comp_extChartAt_apply_basis (I := I) x
-      (chartChristoffel_contDiffAt_self (I := I) g x b i m) a
+      (by
+        classical
+        have hxsrc : x ∈ (chartAt H x).source := mem_chart_source H x
+        have hxsrc_ext : x ∈ (extChartAt I x).source := by
+          rw [extChartAt_source_eq_chartAt_source]; exact hxsrc
+        have hxtgt : extChartAt I x x ∈ (extChartAt I x).target :=
+          (extChartAt I x).map_source hxsrc_ext
+        have hxint : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E) :=
+          extChartAt_target_subset_interior_of_boundaryless (I := I) x hxtgt
+        have hon : ContDiffOn ℝ ∞ (chartChristoffel (I := I) g x b i m)
+            (interior (extChartAt I x).target) :=
+          chartChristoffel_contDiffOn_interior (I := I) g x b i m
+        exact hon.contDiffAt (isOpen_interior.mem_nhds hxint)
+      ) a
   have hframe_x : ∀ m : Fin (Module.finrank ℝ E),
       DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x m x = DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x m :=
     fun m => chartBasisVecFiber_self (I := I) x m
