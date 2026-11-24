@@ -499,12 +499,6 @@ theorem eLpNorm_translate_sub_le_of_memW01p
   exact le_of_tendsto_of_tendsto' tendsto_const_nhds h_sum_tendsto hLHS_le
 
 omit [NeZero d] in
-private lemma isCompact_closure_of_bounded
-    {Ω : Set E} (hΩ_bdd : Bornology.IsBounded Ω) :
-    IsCompact (closure Ω) :=
-  hΩ_bdd.isCompact_closure
-
-omit [NeZero d] in
 private lemma indicator_support_subset_closure
     {Ω : Set E} {u : E → ℝ} (x : E) (hx : x ∉ closure Ω) :
     Ω.indicator u x = 0 := by
@@ -532,7 +526,7 @@ theorem rellich_kondrachov_W01p_seq
           Filter.atTop (𝓝 0) := by
   classical
   set K : Set E := closure Ω with hK_def
-  have hK_compact : IsCompact K := isCompact_closure_of_bounded (d := d) hΩ_bdd
+  have hK_compact : IsCompact K := hΩ_bdd.isCompact_closure
   have hΩ_meas : MeasurableSet Ω := hΩ_open.measurableSet
   set u_ext : ℕ → E → ℝ := fun n => Ω.indicator (u n) with hu_ext_def
   have hu_ext_support : ∀ n, ∀ x, x ∉ K → u_ext n x = 0 := by
