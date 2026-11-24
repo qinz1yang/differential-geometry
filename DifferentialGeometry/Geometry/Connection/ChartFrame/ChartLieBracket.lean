@@ -74,18 +74,6 @@ private lemma mpullbackWithin_extChartAt_symm_eq_chartE_repr_symm
   rfl
 
 omit [FiniteDimensional ℝ E] in
-private lemma mpullbackWithin_extChartAt_symm_eventuallyEq_chartE_repr_symm
-    {x : M} (V : Π y : M, TangentSpace I y)
-    (hxint : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E)) :
-    VectorField.mpullbackWithin 𝓘(ℝ, E) I (extChartAt I x).symm V (range I) =ᶠ[𝓝 (extChartAt I x x)]
-      chartESectionRepr (I := I) x V ∘ (extChartAt I x).symm := by
-  classical
-  have htgt_nhds : (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) :=
-    Filter.mem_of_superset (isOpen_interior.mem_nhds hxint) interior_subset
-  filter_upwards [htgt_nhds] with y hy
-  exact mpullbackWithin_extChartAt_symm_eq_chartE_repr_symm V hy
-
-omit [FiniteDimensional ℝ E] in
 private lemma mlieBracket_eq_chart_fderiv_diff_tangent_at_center
     (x : M) (X Y : Π y : M, TangentSpace I y)
     (hxint : extChartAt I x x ∈ interior ((extChartAt I x).target : Set E))
@@ -120,13 +108,23 @@ private lemma mlieBracket_eq_chart_fderiv_diff_tangent_at_center
         fderiv ℝ (chartESectionRepr (I := I) x X ∘ (extChartAt I x).symm)
           (extChartAt I x x) :=
     Filter.EventuallyEq.fderiv_eq
-      (mpullbackWithin_extChartAt_symm_eventuallyEq_chartE_repr_symm (x := x) X hxint)
+      (by
+      classical
+      have htgt_nhds : (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) :=
+        Filter.mem_of_superset (isOpen_interior.mem_nhds hxint) interior_subset
+      filter_upwards [htgt_nhds] with y hy
+      exact mpullbackWithin_extChartAt_symm_eq_chartE_repr_symm X hy)
   have hWE_eq :
       fderiv ℝ (VectorField.mpullbackWithin 𝓘(ℝ, E) I φ.symm Y (range I)) (extChartAt I x x) =
         fderiv ℝ (chartESectionRepr (I := I) x Y ∘ (extChartAt I x).symm)
           (extChartAt I x x) :=
     Filter.EventuallyEq.fderiv_eq
-      (mpullbackWithin_extChartAt_symm_eventuallyEq_chartE_repr_symm (x := x) Y hxint)
+      (by
+      classical
+      have htgt_nhds : (extChartAt I x).target ∈ 𝓝 (extChartAt I x x) :=
+        Filter.mem_of_superset (isOpen_interior.mem_nhds hxint) interior_subset
+      filter_upwards [htgt_nhds] with y hy
+      exact mpullbackWithin_extChartAt_symm_eq_chartE_repr_symm Y hy)
   change VectorField.mlieBracketWithin I X Y univ x =
         fderiv ℝ (chartESectionRepr (I := I) x Y ∘ (extChartAt I x).symm)
             (extChartAt I x x) (X x)
