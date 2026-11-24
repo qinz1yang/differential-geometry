@@ -87,10 +87,6 @@ theorem solMap_eq_fakeMap_of_mem {q : ℂ × Circle} (h3 : ‖q.1‖ < 3)
   · rw [S.solMap_of_real (not_le.mp h2)]
     exact (S.fake_eq_real h3 hV).symm
 
-theorem continuousOn_symm_torusPD :
-    ContinuousOn (fun q : ℂ × Circle => S.G.symm (torusPD q)) {q | ‖q.1‖ < 4} :=
-  S.G.symm.continuous.comp_continuousOn torusPD.toOpenPartialHomeomorph.continuousOn
-
 theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
     IsLocalDiffeomorphAt (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3) ∞ S.solMap q := by
   have hcn : Continuous fun q : ℂ × Circle => ‖q.1‖ := continuous_norm.comp continuous_fst
@@ -98,7 +94,7 @@ theorem isLocalDiffeomorphAt_solMap {q : ℂ × Circle} (h3 : ‖q.1‖ < 3) :
   by_cases hV : S.G.symm (torusPD q) ∈ S.V
   · have hU : IsOpen ({q : ℂ × Circle | ‖q.1‖ < 3} ∩
         (fun q : ℂ × Circle => S.G.symm (torusPD q)) ⁻¹' S.V) :=
-      (S.continuousOn_symm_torusPD.mono fun q (hq : ‖q.1‖ < 3) =>
+      ((S.G.symm.continuous.comp_continuousOn torusPD.toOpenPartialHomeomorph.continuousOn).mono fun q (hq : ‖q.1‖ < 3) =>
         show ‖q.1‖ < 4 by linarith).isOpen_inter_preimage hO3 S.V_open
     refine IsLocalDiffeomorphAt.of_eventuallyEq ?_ (S.isLocalDiffeomorphAt_fakeMap
       (by linarith) ?_)
