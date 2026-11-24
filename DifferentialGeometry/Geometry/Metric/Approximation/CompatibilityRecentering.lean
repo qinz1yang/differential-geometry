@@ -32,18 +32,6 @@ private theorem product_change_bound
   apply (sq_le_sq₀ dist_nonneg hε).mp
   linarith
 
-private theorem recenter_original_ball_guard {ε δ C : ℝ}
-    (hε : 0 < ε) (hδ : 0 < δ) (hC : 0 ≤ C)
-    (hbound : ε ≤ recenterTolerance δ (C + 1)) :
-    C + δ⁻¹ < ε⁻¹ := by
-  have hi : 0 < δ⁻¹ := inv_pos.mpr hδ
-  have hR : 0 < C + 1 + δ⁻¹ + 2 := by linarith
-  have heR : ε ≤ (100 * (C + 1 + δ⁻¹ + 2))⁻¹ := by
-    simpa only [one_div] using hbound.trans (min_le_right _ _)
-  have hh := (inv_le_inv₀ (by positivity : 0 < (100 * (C + 1 + δ⁻¹ + 2))⁻¹) hε).mpr heR
-  rw [inv_inv] at hh
-  linarith
-
 end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.MetricGeometry
@@ -79,7 +67,14 @@ theorem exists_recentered_splitting_compatibility_witnesses
           (WithLp.toLp 2 ((φ.toFun x).fst - (φ.toFun c).fst, (φ.toFun x).snd)) < δ := by
   have hC1 : 0 ≤ C + 1 := by linarith
   have hi : 0 < δ⁻¹ := inv_pos.mpr hδ
-  have hguard := recenter_original_ball_guard φ.error_pos hδ hC hε
+  have hguard : C + δ⁻¹ < ε⁻¹ := by
+    have hi : 0 < δ⁻¹ := inv_pos.mpr hδ
+    have hR : 0 < C + 1 + δ⁻¹ + 2 := by linarith
+    have heR : ε ≤ (100 * (C + 1 + δ⁻¹ + 2))⁻¹ := by
+      simpa only [one_div] using hε.trans (min_le_right _ _)
+    have hh := (inv_le_inv₀ (by positivity : 0 < (100 * (C + 1 + δ⁻¹ + 2))⁻¹) φ.error_pos).mpr heR
+    rw [inv_inv] at hh
+    linarith
   have hc' : dist c p ≤ C := by simpa only [dist_comm] using hc
   have hcold : c ∈ ball p ε⁻¹ := by change dist c p < ε⁻¹; linarith
   let tc := (Q (ψ.toFun c).fst).fst
