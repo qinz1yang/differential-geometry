@@ -25,49 +25,41 @@ theorem norm_sq_clm_complex (L : ℂ →L[ℝ] ℝ) :
     ‖L‖ ^ 2 = (L 1) ^ 2 + (L Complex.I) ^ 2 := by
   simpa using OrthonormalBasis.norm_dual Complex.orthonormalBasisOneI L
 
-theorem integrable_gradSq {Ω : Set ℂ} {φ : ℂ → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
-    (hc : HasCompactSupport φ) :
-    Integrable (fun z => ‖fderiv ℝ φ z‖ ^ 2) (volume.restrict Ω) := by
-  have hcont : Continuous (fun z => ‖fderiv ℝ φ z‖ ^ 2) :=
-    ((hφ.continuous_fderiv (by simp)).norm).pow 2
-  have hcs : HasCompactSupport (fun z => ‖fderiv ℝ φ z‖ ^ 2) :=
-    (hc.fderiv (𝕜 := ℝ)).norm.comp_left (g := fun t : ℝ => t ^ 2) (by norm_num)
-  exact (hcont.integrable_of_hasCompactSupport hcs).restrict
-
-theorem integrable_weight_sq_complex {Ω U : Set ℂ} (hU : IsOpen U) (hΩU : Ω ⊆ U)
-    {W : ℂ → ℝ} (hW : ContinuousOn W U) {φ : ℂ → ℝ} (hφ : Continuous φ)
-    (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :
-    Integrable (fun z => W z * φ z ^ 2) (volume.restrict Ω) := by
-  have hcont : Continuous (fun z => W z * φ z ^ 2) := by
-    rw [← continuousOn_univ]
-    have h1 : ContinuousOn (fun z => W z * φ z ^ 2) U := hW.mul (hφ.pow 2).continuousOn
-    have h2 : ContinuousOn (fun z => W z * φ z ^ 2) (tsupport φ)ᶜ := by
-      refine continuousOn_const.congr (fun z hz => ?_) (f := fun _ => (0 : ℝ))
-      have : φ z = 0 := image_eq_zero_of_notMem_tsupport hz
-      simp [this]
-    have hcover : (Set.univ : Set ℂ) ⊆ U ∪ (tsupport φ)ᶜ := by
-      intro z _
-      by_cases hz : z ∈ tsupport φ
-      · exact Or.inl (hΩU (hs hz))
-      · exact Or.inr hz
-    exact (h1.union_of_isOpen h2 hU (isClosed_tsupport φ).isOpen_compl).mono hcover
-  have hcs : HasCompactSupport (fun z => W z * φ z ^ 2) := by
-    apply hc.mono
-    intro z hz
-    by_contra h
-    apply hz
-    have : φ z = 0 := Function.notMem_support.mp h
-    simp [this]
-  exact (hcont.integrable_of_hasCompactSupport hcs).restrict
-
 theorem integral_norm_form {Ω U : Set ℂ} (hU : IsOpen U) (hΩU : Ω ⊆ U)
     {W : ℂ → ℝ} (hW : ContinuousOn W U) {φ : ℂ → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hc : HasCompactSupport φ) (hs : tsupport φ ⊆ Ω) :
     (∫ z in Ω, (‖fderiv ℝ φ z‖ ^ 2 + W z * φ z ^ 2)) =
       (∫ z in Ω, ((fderiv ℝ φ z 1) ^ 2 + (fderiv ℝ φ z Complex.I) ^ 2)) +
         ∫ z in Ω, W z * φ z ^ 2 := by
-  rw [integral_add (integrable_gradSq hφ hc)
-    (integrable_weight_sq_complex hU hΩU hW hφ.continuous hc hs)]
+  rw [integral_add (by
+      have hcont : Continuous (fun z => ‖fderiv ℝ φ z‖ ^ 2) :=
+        ((hφ.continuous_fderiv (by simp)).norm).pow 2
+      have hcs : HasCompactSupport (fun z => ‖fderiv ℝ φ z‖ ^ 2) :=
+        (hc.fderiv (𝕜 := ℝ)).norm.comp_left (g := fun t : ℝ => t ^ 2) (by norm_num)
+      exact (hcont.integrable_of_hasCompactSupport hcs).restrict)
+    (by
+      have hcont : Continuous (fun z => W z * φ z ^ 2) := by
+        rw [← continuousOn_univ]
+        have h1 : ContinuousOn (fun z => W z * φ z ^ 2) U :=
+          hW.mul (hφ.continuous.pow 2).continuousOn
+        have h2 : ContinuousOn (fun z => W z * φ z ^ 2) (tsupport φ)ᶜ := by
+          refine continuousOn_const.congr (fun z hz => ?_) (f := fun _ => (0 : ℝ))
+          have : φ z = 0 := image_eq_zero_of_notMem_tsupport hz
+          simp [this]
+        have hcover : (Set.univ : Set ℂ) ⊆ U ∪ (tsupport φ)ᶜ := by
+          intro z _
+          by_cases hz : z ∈ tsupport φ
+          · exact Or.inl (hΩU (hs hz))
+          · exact Or.inr hz
+        exact (h1.union_of_isOpen h2 hU (isClosed_tsupport φ).isOpen_compl).mono hcover
+      have hcs : HasCompactSupport (fun z => W z * φ z ^ 2) := by
+        apply hc.mono
+        intro z hz
+        by_contra h
+        apply hz
+        have : φ z = 0 := Function.notMem_support.mp h
+        simp [this]
+      exact (hcont.integrable_of_hasCompactSupport hcs).restrict)]
   congr 1
   apply integral_congr_ae
   filter_upwards with z
