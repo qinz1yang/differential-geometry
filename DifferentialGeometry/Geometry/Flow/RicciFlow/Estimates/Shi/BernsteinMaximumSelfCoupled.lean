@@ -74,10 +74,6 @@ def _root_.DifferentialGeometry.Analysis.Parabolic.ParabolicCutoffLowerSupportAt
 def bernsteinSelfCoupledBound (c C A B Dcoef kappa T : Real) : Real :=
   Analysis.polynomialAbsorptionBound (T * Dcoef * kappa) (T * (B + 2 * A)) c C
 
-theorem one_le_bernsteinSelfCoupledBound (c C A B Dcoef kappa T : Real) :
-    1 ≤ bernsteinSelfCoupledBound c C A B Dcoef kappa T :=
-  Analysis.one_le_polynomialAbsorptionBound _ _ _ _
-
 variable [I.Boundaryless]
 variable [VectorBundle Real E (TangentSpace I : M → Type _)]
 
@@ -148,7 +144,7 @@ theorem bernstein_maximum_of_selfCoupled_cutoff
       cut.chi x * F t x ≤ bernsteinSelfCoupledBound c C A B Dcoef kappa T := by
   classical
   have hZ1 : (1 : Real) ≤ bernsteinSelfCoupledBound c C A B Dcoef kappa T :=
-    one_le_bernsteinSelfCoupledBound c C A B Dcoef kappa T
+    Analysis.one_le_polynomialAbsorptionBound _ _ _ _
   have hZ0 : (0 : Real) ≤ bernsteinSelfCoupledBound c C A B Dcoef kappa T :=
     le_trans zero_le_one hZ1
   by_cases hsupp : (cut.support).Nonempty
