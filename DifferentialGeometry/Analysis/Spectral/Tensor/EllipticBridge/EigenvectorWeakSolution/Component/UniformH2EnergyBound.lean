@@ -167,53 +167,12 @@ private noncomputable def perAlphaPCConstant
     (eigenvector_chartComponent_wkpNorm_two_energy_le
       (I := I) (M := M) g r s α P₀)
 
-open DifferentialGeometry.Analysis.Spectral in
-omit [CompleteSpace E] in
-private lemma perAlphaPCConstant_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s) :
-    0 ≤ perAlphaPCConstant (I := I) (M := M) g r s α P₀ :=
-  (Classical.choose_spec
-    (eigenvector_chartComponent_wkpNorm_two_energy_le
-      (I := I) (M := M) g r s α P₀)).1
-
-open DifferentialGeometry.Analysis.Spectral in
-omit [CompleteSpace E] in
-private lemma perAlphaPCConstant_bound
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
-    (i : TensorEigenIdx (I := I) (M := M) g r s) :
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.iteratedWeakSobolevNorm
-        (d := Module.finrank ℝ E) 2 2
-        (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
-        (chartTargetEuclid (I := I) (M := M) α)
-      ≤ ENNReal.ofReal
-          (perAlphaPCConstant (I := I) (M := M) g r s α P₀ *
-            (i.fst.val)⁻¹) *
-        ENNReal.ofReal
-          ‖tensorResolventEigenbasisVec (I := I) (M := M)
-            (tensorResolventL2_isCompactOperator (I := I) (M := M)
-              g r s) i‖ :=
-  (Classical.choose_spec
-    (eigenvector_chartComponent_wkpNorm_two_energy_le
-      (I := I) (M := M) g r s α P₀)).2 i
-
 private noncomputable def totalActivePCConstant
     (g : SmoothRiemannianMetric I M) (r s : ℕ) :
     ℝ :=
   ∑ α ∈ chartAtlasPOUActiveFinset I M,
     ∑ P₀ : TensorCompIdx (E := E) r s,
       perAlphaPCConstant (I := I) (M := M) g r s α P₀
-
-omit [CompleteSpace E] in
-private lemma totalActivePCConstant_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    0 ≤ totalActivePCConstant (I := I) (M := M) g r s := by
-  classical
-  unfold totalActivePCConstant
-  refine Finset.sum_nonneg fun α _ => ?_
-  exact Finset.sum_nonneg fun P₀ _ =>
-    perAlphaPCConstant_nonneg (I := I) (M := M) g r s α P₀
 
 omit [CompleteSpace E] in
 private lemma perAlphaPCConstant_le_totalActivePCConstant
@@ -232,7 +191,9 @@ private lemma perAlphaPCConstant_le_totalActivePCConstant
       (f := fun Q : TensorCompIdx (E := E) r s =>
         perAlphaPCConstant (I := I) (M := M) g r s α Q)
       (fun Q _ =>
-        perAlphaPCConstant_nonneg (I := I) (M := M) g r s α Q)
+        (Classical.choose_spec
+      (eigenvector_chartComponent_wkpNorm_two_energy_le
+        (I := I) (M := M) g r s α Q)).1)
       (Finset.mem_univ P₀)
   have h_outer_le :
       (∑ Q : TensorCompIdx (E := E) r s,
@@ -245,7 +206,9 @@ private lemma perAlphaPCConstant_le_totalActivePCConstant
         ∑ Q : TensorCompIdx (E := E) r s,
           perAlphaPCConstant (I := I) (M := M) g r s β Q)
       (fun β _ => Finset.sum_nonneg fun Q _ =>
-        perAlphaPCConstant_nonneg (I := I) (M := M) g r s β Q) hα
+        (Classical.choose_spec
+      (eigenvector_chartComponent_wkpNorm_two_energy_le
+        (I := I) (M := M) g r s β Q)).1) hα
   exact h_inner_le.trans h_outer_le
 
 open DifferentialGeometry.Analysis.Spectral in
@@ -268,11 +231,19 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le_uniform_β
                   g r s) i‖ := by
   classical
   refine ⟨totalActivePCConstant (I := I) (M := M) g r s,
-    totalActivePCConstant_nonneg (I := I) (M := M) g r s, ?_⟩
+    (by
+      unfold totalActivePCConstant
+      exact Finset.sum_nonneg fun α _ =>
+        Finset.sum_nonneg fun P₀ _ =>
+          (Classical.choose_spec
+            (eigenvector_chartComponent_wkpNorm_two_energy_le
+              (I := I) (M := M) g r s α P₀)).1), ?_⟩
   intro α P₀ i
   by_cases hα : α ∈ chartAtlasPOUActiveFinset I M
   · have h_per :=
-      perAlphaPCConstant_bound (I := I) (M := M) g r s α P₀ i
+      (Classical.choose_spec
+        (eigenvector_chartComponent_wkpNorm_two_energy_le
+          (I := I) (M := M) g r s α P₀)).2 i
     have h_C_le :
         perAlphaPCConstant (I := I) (M := M) g r s α P₀ ≤
           totalActivePCConstant (I := I) (M := M) g r s :=
@@ -303,7 +274,9 @@ theorem eigenvector_chartComponent_wkpNorm_two_energy_le_uniform_β
     have hμinv_nn : 0 ≤ (i.fst.val)⁻¹ := (inv_pos.mpr hμ_pos).le
     have h_per_const_nn :
         0 ≤ perAlphaPCConstant (I := I) (M := M) g r s α P₀ :=
-      perAlphaPCConstant_nonneg (I := I) (M := M) g r s α P₀
+      (Classical.choose_spec
+      (eigenvector_chartComponent_wkpNorm_two_energy_le
+        (I := I) (M := M) g r s α P₀)).1
     have h_real_le :
         perAlphaPCConstant (I := I) (M := M) g r s α P₀ *
             (i.fst.val)⁻¹ ≤
