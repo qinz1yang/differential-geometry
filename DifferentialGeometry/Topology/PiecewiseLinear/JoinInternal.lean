@@ -24,10 +24,6 @@ def internalJoinFaces : Set (Finset E) :=
   {u | ∃ s t : Finset E, (s = ∅ ∨ s ∈ A.faces) ∧ (t = ∅ ∨ t ∈ B.faces) ∧
     (s.Nonempty ∨ t.Nonempty) ∧ u = s ∪ t}
 
-theorem mem_internalJoinFaces_iff {u : Finset E} :
-    u ∈ internalJoinFaces A B ↔ ∃ s t : Finset E, (s = ∅ ∨ s ∈ A.faces) ∧
-      (t = ∅ ∨ t ∈ B.faces) ∧ (s.Nonempty ∨ t.Nonempty) ∧ u = s ∪ t := Iff.rfl
-
 theorem internalJoinFaces_isRelLowerSet :
     IsRelLowerSet (internalJoinFaces A B) Finset.Nonempty := by
   rintro u ⟨s, t, hs, ht, hne, rfl⟩

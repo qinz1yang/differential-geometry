@@ -287,12 +287,6 @@ noncomputable def deletedBranchTriangulation (T : NormalSingularSetTriangulation
     rw [hD']
     exact T.map_boundaryComplex_deletedBranchComplex_space c _
 
-theorem deletedBranchTriangulation_complex (T : NormalSingularSetTriangulation D BdM)
-    (c : T.Branch)
-    (hD' : doublePointSet D' D'.domain = doublePointSet D D.domain \ T.branchCarrier c) :
-    (T.deletedBranchTriangulation c hD').complex = T.deletedBranchComplex c :=
-  rfl
-
 theorem nonempty_of_doublePointSet_eq_sdiff_branchCarrier
     (T : NormalSingularSetTriangulation D BdM) (c : T.Branch)
     (hD' : doublePointSet D' D'.domain = doublePointSet D D.domain \ T.branchCarrier c) :

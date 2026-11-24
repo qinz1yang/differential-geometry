@@ -58,16 +58,6 @@ def LocallyFinitePLPieceIn.restrict {Y : Set X} (T : LocallyFinitePLPieceIn E n 
     exact T.bijOn.injOn (hsub hmem) (T.bijOn.surjOn.mapsTo_invFunOn hY)
       ((hbij.invOn_invFunOn.2 hy.2).trans (T.bijOn.invOn_invFunOn.2 hY).symm)
 
-theorem LocallyFinitePLPieceIn.restrict_complex {Y : Set X}
-    (T : LocallyFinitePLPieceIn E n X Y) (L : Geometry.SimplicialComplex ℝ E)
-    (hfin : L.faces.Finite) (hsub : L.space ⊆ T.complex.space) :
-    (T.restrict L hfin hsub).complex = L := rfl
-
-theorem LocallyFinitePLPieceIn.restrict_map {Y : Set X}
-    (T : LocallyFinitePLPieceIn E n X Y) (L : Geometry.SimplicialComplex ℝ E)
-    (hfin : L.faces.Finite) (hsub : L.space ⊆ T.complex.space) :
-    (T.restrict L hfin hsub).map = T.map := rfl
-
 theorem PLPieceIn.isPLHomeomorphInto {Y : Set X}
     (T : PLPieceIn (EuclideanSpace ℝ (Fin n)) n X Y) :
     IsPLHomeomorphInto n T.map T.complex.space := by
