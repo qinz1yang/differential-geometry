@@ -56,7 +56,7 @@ def innerClipCLM {R : ℝ} (hR : 0 < R) : E →L[ℝ] (E →ᵇ ℝ) :=
           ((continuous_const.inner (continuous_clipToRadius hR))) (‖a‖ * R) fun y => by
             refine (norm_inner_le_norm _ _).trans ?_
             exact mul_le_mul_of_nonneg_left (norm_clipToRadius_le hR y) (norm_nonneg _)
-      map_add' := fun a b => by
+      map_add' := fun a _ => by
         ext y
         simp [inner_add_left]
       map_smul' := fun c a => by

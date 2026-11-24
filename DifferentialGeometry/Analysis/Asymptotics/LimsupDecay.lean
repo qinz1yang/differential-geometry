@@ -134,7 +134,7 @@ theorem exists_radius_power_bound_of_dyadic_decay
   let q : ℝ := -Real.log t / Real.log 2
   have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   have hq0 : 0 < q := div_pos (neg_pos.mpr (Real.log_neg ht0 ht1)) hl2
-  have hq1 : q ≤ 1 := by
+  have : q ≤ 1 := by
     apply (div_le_one hl2).mpr
     have hlog := Real.log_le_log (by norm_num : (0 : ℝ) < 1 / 2) (le_max_right θ (1 / 2))
     rw [Real.log_div (by norm_num) (by norm_num), Real.log_one] at hlog

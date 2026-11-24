@@ -58,11 +58,11 @@ theorem geometric_band_shift_window_of_four_thirds_le
   · refine Or.inr ⟨?_, le_of_not_gt h⟩
     have hb0 : 0 < b := by linarith
     have hc : 0 < a * b ^ k := mul_pos ha (pow_pos hb0 k)
-    have ht' : a * b ^ k * b < t := by
+    have : a * b ^ k * b < t := by
       rw [pow_succ] at ht
       linarith
     have hcoef : (1 : ℝ) ≤ 3 / 4 * b := by linarith
-    have hcle : a * b ^ k ≤ 3 / 4 * (a * b ^ k * b) := by
+    have : a * b ^ k ≤ 3 / 4 * (a * b ^ k * b) := by
       nlinarith [mul_le_mul_of_nonneg_left hcoef hc.le]
     nlinarith
 

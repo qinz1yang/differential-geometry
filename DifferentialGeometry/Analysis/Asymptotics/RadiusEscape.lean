@@ -113,7 +113,7 @@ theorem exists_subsequence_radius_escape
   have habslim := squeeze_zero (fun k => abs_nonneg _) (fun k => (habs k).le) hlim
   refine ⟨R, ind, hR₀, strictMono_nat_of_lt_succ hind, hinner, y, hfinite, ?_, ?_⟩
   · apply Metric.tendsto_nhds.mpr
-    intro eps heps
+    intro _ heps
     filter_upwards [habslim.eventually (eventually_lt_nhds heps)] with k hk
     rwa [Real.dist_eq]
   · apply tendsto_atTop_mono (fun n => (hy n).2.2.le)
@@ -142,7 +142,7 @@ theorem tendsto_radius_of_inner_bounds_of_escape
     have hlow : r ≤ (d n (y n)).toReal :=
       (ENNReal.ofReal_le_iff_le_toReal (hfin n)).mp (le_of_not_gt hnot)
     exact har.trans_le hlow
-  · intro b hb
+  · intro _ hb
     filter_upwards [hdist.eventually_lt_const hb] with n hn
     exact (ENNReal.toReal_mono (hfinite n) (hupper n)).trans_lt hn
 

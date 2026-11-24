@@ -25,17 +25,17 @@ theorem exists_envelope (τ : ℕ → ℝ) (a : ℕ → ℝ) (ha : ∀ j, 0 < a 
   · exact Real.sSup_nonneg (by rintro x ⟨j, -, rfl⟩; exact (ha j).le)
   · refine Metric.tendsto_atTop.2 fun ε hε => ?_
     obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 ha0 (ε / 2) (by linarith)
-    refine ⟨∑ j ∈ Finset.range N, |τ j| + 1, fun t ht => ?_⟩
-    have hle : sSup (a '' {j | t ≤ τ j}) ≤ ε / 2 := by
+    refine ⟨∑ j ∈ Finset.range N, |τ j| + 1, fun t _ => ?_⟩
+    have : sSup (a '' {j | t ≤ τ j}) ≤ ε / 2 := by
       refine Real.sSup_le ?_ (by linarith)
       rintro x ⟨j, hj, rfl⟩
       have hjN : N ≤ j := by
         by_contra hlt
         have hmem : j ∈ Finset.range N := Finset.mem_range.2 (not_le.1 hlt)
-        have h1 : |τ j| ≤ ∑ i ∈ Finset.range N, |τ i| :=
+        have : |τ j| ≤ ∑ i ∈ Finset.range N, |τ i| :=
           Finset.single_le_sum (fun i _ => abs_nonneg (τ i)) hmem
-        have h2 := le_abs_self (τ j)
-        have h3 : t ≤ τ j := hj
+        have := le_abs_self (τ j)
+        have : t ≤ τ j := hj
         linarith
       have := hN j hjN
       rw [Real.dist_eq, sub_zero, abs_of_pos (ha j)] at this

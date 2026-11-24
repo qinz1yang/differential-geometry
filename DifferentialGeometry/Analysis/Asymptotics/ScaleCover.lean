@@ -46,7 +46,7 @@ theorem not_scaleWindowCover_geometric
     have hlt : c ^ (k + 1) < a := by
       rw [hadef, lt_div_iff₀ he1, pow_succ]
       have hp : 0 < c ^ k := pow_pos hc0 k
-      have hm := mul_lt_mul_of_pos_left hstep hp
+      have := mul_lt_mul_of_pos_left hstep hp
       nlinarith
     exact absurd (lt_of_lt_of_le (lt_of_lt_of_le hlt hlo) hmono) (lt_irrefl _)
   have hle : c ^ k ≤ c ^ j :=

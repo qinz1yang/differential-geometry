@@ -26,15 +26,15 @@ private theorem tendsto_of_eventual_multiplicative_comparison
   have hdK : d < K := by dsimp only [K]; linarith [le_abs_self d]
   let delta : ℝ := eta / (4 * K)
   have hdelta : 0 < delta := div_pos heta (mul_pos (by norm_num) hK)
-  have hdelta_eq : delta * (4 * K) = eta :=
+  have : delta * (4 * K) = eta :=
     div_mul_cancel₀ eta (ne_of_gt (mul_pos (by norm_num) hK))
   have hbound := ha.eventually (gt_mem_nhds hdK)
   have hclose := Metric.tendsto_nhds.mp ha (eta / 2) (by linarith)
   filter_upwards [hbound, hclose, hcomparison 1 (by norm_num), hcomparison delta hdelta]
     with i hiK hiclose hiunit hidelta
   have hbK : b i ≤ 2 * K := by nlinarith [hiunit.1]
-  have hmulA := mul_le_mul_of_nonneg_left hiK.le hdelta.le
-  have hmulB := mul_le_mul_of_nonneg_left hbK hdelta.le
+  have := mul_le_mul_of_nonneg_left hiK.le hdelta.le
+  have := mul_le_mul_of_nonneg_left hbK hdelta.le
   have hdiff : |b i - a i| ≤ eta / 2 := by
     apply abs_le.mpr
     constructor

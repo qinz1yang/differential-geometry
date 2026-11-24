@@ -24,8 +24,8 @@ theorem eventually_one_le_const_mul
     ∀ᶠ n : ℕ in atTop, 1 ≤ a * f n := by
   have h : ∀ᶠ n : ℕ in atTop, 1 / a ≤ f n := hf.eventually_ge_atTop (1 / a)
   filter_upwards [h] with n hn
-  have hmul : a * (1 / a) ≤ a * f n := mul_le_mul_of_nonneg_left hn ha.le
-  have ha' : a * (1 / a) = 1 := by field_simp
+  have : a * (1 / a) ≤ a * f n := mul_le_mul_of_nonneg_left hn ha.le
+  have : a * (1 / a) = 1 := by field_simp
   linarith
 
 end Tendsto

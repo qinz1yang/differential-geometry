@@ -49,7 +49,7 @@ theorem eventually_le_mul_of_product_bounds {q : ℝ → ℝ} {b a C : ℝ}
       _ ≤ max 1 (2 * C / a) * q (t n) :=
         le_mul_of_one_le_left hRpos (le_max_left _ _)
   · have hs1 := hcone s hs hsN.le
-    have hbs : 0 < b - s := sub_pos.mpr hs.2
+    have : 0 < b - s := sub_pos.mpr hs.2
     have hbt : b - t n ≤ b - s := sub_le_sub_left hst b
     have hbt0 : 0 < b - t n := sub_pos.mpr (ht n).2
     have hlow := hlower n

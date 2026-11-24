@@ -39,7 +39,7 @@ theorem eventually_exp_pinching_mul_inv_le_two
           fun x => (3 * (9 * K * theta)) *
             (Phi (9 * (K * R x)) / (9 * (K * R x))) := by
         filter_upwards [hR.eventually_gt_atTop 0] with x hx
-        have hKRx : K * R x ≠ 0 := (mul_pos hKpos hx).ne'
+        have : K * R x ≠ 0 := (mul_pos hKpos hx).ne'
         field_simp
       have hmain : Tendsto
           (fun x => (3 * (9 * K * theta)) *
@@ -57,13 +57,13 @@ theorem eventually_exp_pinching_mul_inv_le_two
 
 theorem exp_mul_one_sub_le_one (x : ℝ) : Real.exp x * (1 - x) ≤ 1 := by
   have h := Real.add_one_le_exp (-x)
-  have h1 : Real.exp x * Real.exp (-x) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
-  have h2 : 0 < Real.exp x := Real.exp_pos x
+  have : Real.exp x * Real.exp (-x) = 1 := by rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
+  have : 0 < Real.exp x := Real.exp_pos x
   nlinarith
 
 theorem exp_half_lt_two : Real.exp (1 / 2) < 2 := by
   have h := Real.exp_one_lt_d9
-  have hsq : Real.exp (1 / 2) * Real.exp (1 / 2) = Real.exp 1 := by
+  have : Real.exp (1 / 2) * Real.exp (1 / 2) = Real.exp 1 := by
     rw [← Real.exp_add]
     norm_num
   nlinarith [Real.exp_pos (1 / 2)]

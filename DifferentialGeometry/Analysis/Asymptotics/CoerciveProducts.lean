@@ -17,9 +17,9 @@ theorem tendsto_mul_atTop_of_nat_succ_le_mul
   refine tendsto_atTop_mono (fun k => ?_)
     ((tendsto_atTop_add_const_right atTop 1 tendsto_natCast_atTop_atTop).atTop_div_const
       two_pos)
-  have h1 := hT k
+  have := hT k
   have h2 := hσ k
-  have h3 := hT2 k
+  have := hT2 k
   have h4 := hc k
   nlinarith [mul_le_mul_of_nonneg_left h2 h4.le,
     mul_nonneg h4.le (by nlinarith : (0 : ℝ) ≤ T k - 2)]

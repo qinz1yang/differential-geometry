@@ -44,8 +44,8 @@ theorem exists_diagonal_accuracy {w0 : ℝ} (hw0 : 0 < w0) (C : ℝ → ℝ → 
         (Finset.mem_range.mpr (Nat.lt_succ_of_le hm))).trans ((le_max_right _ _).trans ht))
     have hnb : n ≤ ⌈t⌉₊ := Nat.cast_le.mp (((le_max_left _ _).trans ht).trans (Nat.le_ceil t))
     have hnN : n ≤ N t := by rw [hN]; exact Nat.le_findGreatest hnb hP
-    have hnN' : (n : ℝ) ≤ N t := by exact_mod_cast hnN
-    have hn' : w0 < n * ε := by rwa [div_lt_iff₀ hε] at hn
+    have : (n : ℝ) ≤ N t := by exact_mod_cast hnN
+    have : w0 < n * ε := by rwa [div_lt_iff₀ hε] at hn
     change w0 / ((N t : ℝ) + 1) < ε
     rw [div_lt_iff₀ (by positivity)]
     nlinarith

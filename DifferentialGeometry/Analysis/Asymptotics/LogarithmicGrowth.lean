@@ -75,7 +75,7 @@ theorem nonnegative_of_eventually_log_lower_bound
         (Real.log (tseq i * ascale i * (-Eseq i)) - 3)) :
     0 ≤ E := by
   by_contra hnonneg
-  have hnegative : E < 0 := lt_of_not_ge hnonneg
+  have : E < 0 := lt_of_not_ge hnonneg
   let q : ℝ := -E
   have hq : 0 < q := by
     dsimp only [q]
@@ -99,7 +99,7 @@ theorem nonnegative_of_eventually_log_lower_bound
     filter_upwards [hscalarUpper, hnegEventually, htimeHalf, hleastHalf] with i hi hs ht hq'
     exact ⟨hi, hs, ht, hq'⟩
   have hscaleLarge : ∀ C : ℝ, 0 < C → ∀ᶠ i in atTop, C < ascale i := by
-    intro C hC
+    intro C _
     exact ha (eventually_gt_atTop C)
   let A : ℝ := max ((S + 1) / (q / 2) + 4) 4
   have hAleft : (S + 1) / (q / 2) + 4 ≤ A := by
@@ -142,13 +142,13 @@ theorem nonnegative_of_eventually_log_lower_bound
     have hprod0' : Real.exp A < (T / 2) * ascale i * (q / 2) := by
       nlinarith [hprod0]
     exact hprod0'.trans hprod2
-  have htimePos : 0 < tseq i := lt_trans (by positivity) hti
+  have : 0 < tseq i := lt_trans (by positivity) hti
   have hscalePos : 0 < ascale i := lt_trans hBpos hscalei
   have hleastPos : 0 < -Eseq i := lt_trans (by positivity) hqi
   have hlog : A < Real.log (tseq i * ascale i * (-Eseq i)) := by
     have hprodPos : 0 < tseq i * ascale i * (-Eseq i) := by positivity
     exact Real.lt_log_iff_exp_lt hprodPos |>.2 hprod
-  have hineq : Sseq i ≥ (-Eseq i) *
+  have : Sseq i ≥ (-Eseq i) *
       (Real.log (tseq i * ascale i * (-Eseq i)) - 3) :=
     hboundi hli
   have hlogPos : 0 < Real.log (tseq i * ascale i * (-Eseq i)) - 3 := by
@@ -166,10 +166,10 @@ theorem nonnegative_of_eventually_log_lower_bound
           rw [mul_add, hqa]
         _ ≤ q / 2 * A := hAm
     simpa [mul_comm] using hAm'.trans_lt hm
-  have hmulTarget : S + 1 < (q / 2) *
+  have : S + 1 < (q / 2) *
       (Real.log (tseq i * ascale i * (-Eseq i)) - 3) := by
     nlinarith [hmulLog, hq]
-  have hmulLeast : (q / 2) *
+  have : (q / 2) *
       (Real.log (tseq i * ascale i * (-Eseq i)) - 3) <
       (-Eseq i) * (Real.log (tseq i * ascale i * (-Eseq i)) - 3) :=
     mul_lt_mul_of_pos_right hqi hlogPos
