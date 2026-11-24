@@ -118,14 +118,6 @@ lemma tensorChartComponent_continuous
   have h := tensorChartComponent_contMDiff (I := I) (M := M) g r s S α Idx Jdx
   exact h.continuous
 
-omit [NeZero (Module.finrank ℝ E)] in
-private lemma tensorChartComponent_measurable
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (S : SmoothCcTensor g r s) (α : M)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    Measurable (tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx) :=
-  (tensorChartComponent_continuous (I := I) (M := M) g r s S α Idx Jdx).measurable
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 private lemma tensorChartComponentScalar_continuous

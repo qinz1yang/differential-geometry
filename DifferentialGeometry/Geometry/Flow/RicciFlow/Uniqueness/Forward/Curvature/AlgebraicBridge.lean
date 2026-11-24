@@ -48,10 +48,6 @@ private theorem inner_expand (g : SmoothRiemannianMetric I M)
     tensor02_expand (I := I) (metricTensorField (I := I) g x) basis W Z]
   exact Finset.sum_congr rfl fun p _ => by rw [metField0]
 
-private theorem mulVanish_deriv {f A : Real -> Real} {A' : Real} {s : Set Real} {t : Real}
-    (hf : ContinuousWithinAt f s t) (hA : HasDerivWithinAt A A' s t) (hA0 : A t = 0) :
-    HasDerivWithinAt (fun r : Real => f r * A r) (f t * A') s t :=
-  DifferentialGeometry.hasDerivWithinAt_mul_of_eq_zero hf hA hA0
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
 private theorem vecCurve_deriv

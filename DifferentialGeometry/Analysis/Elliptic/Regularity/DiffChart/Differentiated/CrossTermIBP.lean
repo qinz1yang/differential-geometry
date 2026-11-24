@@ -62,14 +62,6 @@ lemma exists_smooth_global_extension
       (chartTargetEuclid_isOpen (I := I) (M := M) α) hK_compact hK_in hφ_chart
   exact ⟨δ, φExt, hδ, hsub, hφExt, fun y hy => heq hy⟩
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private lemma weightedInvGramDerivOnEuclid_contDiffOn_chart
-    (g : SmoothRiemannianMetric I M) (α : M)
-    (i j l : Fin (Module.finrank ℝ E)) :
-    ContDiffOn ℝ (⊤ : ℕ∞) (weightedInvGramDerivOnEuclid (I := I) g α i j l)
-      (chartTargetEuclid (I := I) (M := M) α) := by
-  have h := weightedInvGramDerivOnEuclid_contDiffOn (I := I) g α i j l
-  exact h
 
 private lemma cross_derivative_term_ibp_single
     (g : SmoothRiemannianMetric I M) (α : M)

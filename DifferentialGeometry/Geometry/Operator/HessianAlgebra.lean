@@ -103,14 +103,6 @@ private theorem chartChristoffel_scaleMetric
   rw [hginv, hpd l j i, hpd l i j, hpd i j l]
   field_simp
 
-omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [T2Space M]
-    [I.Boundaryless] in
-private theorem chartHessianTensor_scaleMetric
-    (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ : M)
-    (f : M → Real) (i j : Fin (Module.finrank Real E)) (x : M) :
-    chartHessianTensor (I := I) (scaleMetric (I := I) c hc g) x₀ f i j x =
-      chartHessianTensor (I := I) g x₀ f i j x := by
-  simp only [chartHessianTensor_def, chartChristoffel_scaleMetric (I := I) c hc g]
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [T2Space M]
     [I.Boundaryless] in

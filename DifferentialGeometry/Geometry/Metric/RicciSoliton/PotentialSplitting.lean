@@ -104,16 +104,6 @@ private def verticalUnit (p : M × Real) :
   ((0 : TangentSpace I p.1),
     (1 : TangentSpace (modelWithCornersSelf Real Real) p.2))
 
-omit [FiniteDimensional Real E] [IsManifold I ∞ M] [T2Space M]
-    [I.Boundaryless] in
-private theorem potential_eq_slice_add_quadratic
-    (u : C^∞⟮I.prod (modelWithCornersSelf Real Real), M × Real; Real⟯)
-    (sigma a : Real)
-    (ha : ∀ p : M × Real,
-      deriv (fun t : Real => u (p.1, t)) p.2 = (sigma / 2) * p.2 + a) :
-    ∀ p : M × Real,
-      u p = u (p.1, 0) + (sigma / 4) * p.2 ^ 2 + a * p.2 := by
-  exact eq_add_quadratic_of_deriv_eq_affine (I := I) u sigma a ha
 
 set_option backward.isDefEq.respectTransparency false in
 theorem gradientRicciSoliton_prod_real_line_potential_splitting

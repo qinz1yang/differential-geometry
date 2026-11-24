@@ -24,14 +24,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 variable {P : Type*} [TopologicalSpace P]
 
-private lemma chartGramOnE_diffAt_int
-    (g : SmoothRiemannianMetric I M) (α : M) (i j : Fin (Module.finrank ℝ E))
-    {y : E} (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (chartGramOnE (I := I) g α i j) y := by
-  have hcd : ContDiffOn ℝ ∞ (chartGramOnE (I := I) g α i j)
-      (interior (extChartAt I α).target) :=
-    (chartGramOnE_contDiffOn (I := I) g α i j).mono interior_subset
-  exact (hcd.contDiffAt (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
 
 private lemma fderiv_chartGramOnE_diffAt_int
     (g : SmoothRiemannianMetric I M) (α : M) (i j : Fin (Module.finrank ℝ E))

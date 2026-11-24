@@ -122,13 +122,6 @@ theorem perturbedInner_pos_of_gOpBound
     0 < perturbedInner g h x v v :=
   perturbedInner_pos_of_metricCauchySchwarzBound g h hδ_lt hδ x v hv
 omit [Module.Finite ℝ E] in
-private lemma gSublevel_isVonNBounded
-    (g : SmoothRiemannianMetric I M) (x : M) {r : ℝ} (hr : 0 < r) :
-    Bornology.IsVonNBounded ℝ
-      {v : TangentSpace I x | g.inner x v v < r} := by
-  exact DifferentialGeometry.Analysis.InnerProductSpace.isVonNBounded_sublevel_smul
-    (g.inner x) hr (g.isVonNBounded x)
-omit [Module.Finite ℝ E] in
 theorem perturbedInner_isVonNBounded
     (g : SmoothRiemannianMetric I M)
     (h : ∀ x : M, TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)
