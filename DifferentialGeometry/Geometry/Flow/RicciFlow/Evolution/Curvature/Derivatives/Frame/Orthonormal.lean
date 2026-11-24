@@ -207,11 +207,6 @@ def deltaInvMetric {Idx : Type*} [DecidableEq Idx] :
     if i = j then 1 else 0
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem deltaInvMetric_apply {Idx : Type*} [DecidableEq Idx]
-    (t : Real) (x : M) (i j : Idx) :
-    deltaInvMetric (M := M) (Idx := Idx) t x i j = if i = j then 1 else 0 := rfl
-
-omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem deltaInvMetric_orthonormal {Idx : Type*} [DecidableEq Idx]
     (t : Real) (x : M) :
     InverseMetricOrthonormalAt (M := M) (Idx := Idx) (deltaInvMetric (M := M)) t x := by
