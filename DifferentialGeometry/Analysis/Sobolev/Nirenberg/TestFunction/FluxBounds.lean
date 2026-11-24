@@ -30,20 +30,6 @@ open DifferentialGeometry.Analysis.Sobolev.NirenbergCrossBoundsNonSmooth
 variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-theorem integral_shifted_principal_ge_local
-    {Ω : Set E} (hΩ : MeasurableSet Ω) {g : Fin d → E → ℝ} {η : E → ℝ}
-    (hg : ∀ i, MemLp (g i) 2 (volume.restrict Ω))
-    (hη : Continuous η) (hηc : HasCompactSupport η)
-    {A : Fin d → Fin d → E → ℝ} (hA : ∀ i j, ContinuousOn (A i j) Ω)
-    {lam : ℝ} (hcoer : ∀ y ∈ Ω, ∀ ξ : Fin d → ℝ,
-      lam * ∑ i, (ξ i)^2 ≤ ∑ i, ∑ j, A i j y * ξ i * ξ j)
-    (k : Fin d) (h : ℝ) (hηs : cthickening |h| (tsupport η) ⊆ Ω) :
-    lam * (∫ x, (η x)^2 * ∑ i, (diffQuot k h (g i) x)^2) ≤
-      ∑ i, ∑ j, ∫ x, Sobolev.translate k h (A i j) x * (η x)^2 *
-        diffQuot k h (g i) x * diffQuot k h (g j) x := by
-  exact DifferentialGeometry.Analysis.Elliptic.integral_translate_mul_diffQuot_self_ge
-    hΩ hg hA hcoer hη hηc k h hηs
-
 private theorem continuousOn_translate_diffQuot
     {Ω K : Set E} {c : E → ℝ} (hc : ContinuousOn c Ω)
     (k : Fin d) (s : ℝ) (hKΩ : cthickening |s| K ⊆ Ω) :
@@ -352,7 +338,7 @@ theorem integral_nirenberg_flux_lower_bound_local
       simpa only [mul_pow] using
         (Elliptic.memLp_cutoff_mul_diffQuot hΩ (hg i) hη.continuous hηc k s hηs).integrable_sq
   have hP : lam * ∑ i, En₀ i ≤ ∑ i, ∑ j, P₀ i j := by
-    have hi := integral_shifted_principal_ge_local hΩ hg hη.continuous hηc hA hcoer k s hηs
+    have hi := DifferentialGeometry.Analysis.Elliptic.integral_translate_mul_diffQuot_self_ge hΩ hg hA hcoer hη.continuous hηc k s hηs
     rwa [hE] at hi
   have hF (i j') : |F₀ i j' - P₀ i j'| ≤
       ε * (En₀ i + En₀ j') + ((4 * ε)⁻¹ * L^2 + L^4) * G₀ i + (ε⁻¹ * L^4 + 1) * W := by
