@@ -134,15 +134,6 @@ lemma metricTrace_congr (g : SmoothRiemannianMetric I M) (x : M)
   exact Finset.sum_congr rfl (fun m _ =>
     Finset.sum_congr rfl (fun n _ => by rw [hyperbolic m n]))
 
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-lemma metricTrace_eq_sum (g : SmoothRiemannianMetric I M) (x : M)
-    (h : ChartMetricPerturbation E) :
-    metricTrace (I := I) g x h =
-      ∑ p : Fin (Module.finrank ℝ E) × Fin (Module.finrank ℝ E),
-        chartInvGramMatrix (I := I) g x x p.1 p.2 *
-          h p.1 p.2 (extChartAt I x x) := by
-  rw [metricTrace_def, ← Finset.sum_product', Finset.univ_product_univ]
-
 end TraceAndRaising
 
 section InvGramPerturbation
