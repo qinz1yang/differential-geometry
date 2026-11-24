@@ -13,19 +13,6 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis.Integration
 
-private theorem intervalIntegral_pos_of_continuousOn
-    {g : ℝ → ℝ} {b r : ℝ}
-    (hg : ContinuousOn g (Set.Icc 0 b))
-    (hgpos : ∀ t ∈ Set.Ioo 0 b, 0 < g t)
-    (hr : 0 < r) (hrb : r < b) :
-    0 < ∫ t in (0 : ℝ)..r, g t := by
-  refine intervalIntegral.integral_pos hr ?_ ?_ ?_
-  · exact hg.mono (Set.Icc_subset_Icc_right hrb.le)
-  · intro t ht
-    exact (hgpos t ⟨ht.1, lt_of_le_of_lt ht.2 hrb⟩).le
-  · refine ⟨r / 2, ⟨by positivity, by linarith⟩, ?_⟩
-    exact hgpos (r / 2) ⟨by positivity, by linarith⟩
-
 theorem eventually_intervalIntegral_ratio_between
     {f g : ℝ → ℝ} {b c C : ℝ} (hb : 0 < b)
     (hf : ContinuousOn f (Set.Icc 0 b))
@@ -119,8 +106,13 @@ theorem tendsto_intervalIntegral_ratio_of_tendsto_ratio
   have hgint : IntervalIntegrable g volume 0 r :=
     ContinuousOn.intervalIntegrable_of_Icc (μ := volume) (a := 0) (b := r)
       hrpos.le (hg.mono (Set.Icc_subset_Icc_right hrb.le))
-  have hden : 0 < ∫ t in (0 : ℝ)..r, g t :=
-    intervalIntegral_pos_of_continuousOn hg hgpos hrpos hrb
+  have hden : 0 < ∫ t in (0 : ℝ)..r, g t := by
+    refine intervalIntegral.integral_pos hrpos ?_ ?_ ?_
+    · exact hg.mono (Set.Icc_subset_Icc_right hrb.le)
+    · intro t ht
+      exact (hgpos t ⟨ht.1, lt_of_le_of_lt ht.2 hrb⟩).le
+    · refine ⟨r / 2, ⟨by positivity, by linarith⟩, ?_⟩
+      exact hgpos (r / 2) ⟨by positivity, by linarith⟩
   have hpoint : ∀ t ∈ Set.Ioo (0 : ℝ) r, |f t - g t| ≤ (ε / 2) * g t := by
     intro t ht
     have htδ : dist t 0 < δ := by
