@@ -295,12 +295,12 @@ theorem exists_diffeomorph_one_of_collar_data {n : ℕ}
     have h1 := hπcA (p, ⟨0, le_rfl, haA.le⟩) haA
     rwa [hcA0] at h1
   have hbdB : ∀ x, (𝓡∂ (n + 1)).IsBoundaryPoint x → rB (h x) = 0 := fun x hx =>
-    (hrBz _).mpr ((Diffeomorph.isBoundaryPoint_apply_iff hk1 h).mpr hx)
+    (hrBz _).mpr (((((h.isLocalDiffeomorph x).isBoundaryPoint_iff (lt_of_lt_of_le zero_lt_one hk1).ne')).symm).mpr hx)
   have hintB : ∀ x, 0 < rA x → 0 < rB (h x) := by
     intro x hx
     refine lt_of_le_of_ne (hrB0 _) (fun h0 => ?_)
     have hb := (hrBz _).mp h0.symm
-    rw [Diffeomorph.isBoundaryPoint_apply_iff hk1 h] at hb
+    rw [show (𝓡∂ (n + 1)).IsBoundaryPoint (h x) ↔ (𝓡∂ (n + 1)).IsBoundaryPoint x from (((h.isLocalDiffeomorph x).isBoundaryPoint_iff (lt_of_lt_of_le zero_lt_one hk1).ne')).symm] at hb
     exact hx.ne' ((hrAz x).mpr hb)
   have hg1 : ∀ x, (g x).1 = e (πB (h x)) := fun x => by rw [hgdef]
   have hg2 : ∀ x, (g x).2 = rB (h x) := fun x => by rw [hgdef]
@@ -606,7 +606,8 @@ theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
     exact (hA.false ⟨x, hx⟩).elim
   have hB : Nonempty (BoundaryManifold I B) :=
     ⟨⟨h (Classical.arbitrary (BoundaryManifold I A)),
-      (Diffeomorph.isBoundaryPoint_apply_iff hk1 h).mpr
+      ((((h.isLocalDiffeomorph (Classical.arbitrary (BoundaryManifold I A))).isBoundaryPoint_iff
+        (lt_of_lt_of_le zero_lt_one hk1).ne')).symm).mpr
         (Classical.arbitrary (BoundaryManifold I A)).2⟩⟩
   obtain ⟨rA', hrA, hrA0, hrAz, aA, haA, hcollA⟩ :=
     DifferentialGeometry.Manifold.Boundary.exists_definingFunction_sublevel_collar (n := n) (M := A)
@@ -636,7 +637,7 @@ theorem exists_diffeomorph_one_smooth_near_boundary {n : ℕ}
     have h1 := hπcB (q, ⟨0, le_rfl, haB.le⟩) haB
     rwa [hcB0] at h1
   have hhbd : ∀ p : BoundaryManifold I A, I.IsBoundaryPoint (h p) := fun p =>
-    (Diffeomorph.isBoundaryPoint_apply_iff hk1 h).mpr p.2
+    ((((h.isLocalDiffeomorph p).isBoundaryPoint_iff (lt_of_lt_of_le zero_lt_one hk1).ne')).symm).mpr p.2
   set g : A → EuclideanSpace ℝ (Fin N) × ℝ := fun x => (e (πB (h x)), rB' (h x)) with hgdef
   set Og : Set A := h ⁻¹' {y | rB' y < aB} with hOgdef
   have hOg : IsOpen Og := (isOpen_lt rB'.continuous continuous_const).preimage h.continuous

@@ -33,20 +33,13 @@ variable {n : ℕ}
   {B : Type*} [TopologicalSpace B] [ChartedSpace (EuclideanHalfSpace (n + 1)) B]
   [IsManifold (𝓡∂ (n + 1)) ∞ B]
 
-omit [IsManifold (𝓡∂ (n + 1)) ∞ A] [IsManifold (𝓡∂ (n + 1)) ∞ B] in
-theorem Diffeomorph.isBoundaryPoint_apply_iff {k : ℕ∞ω} (hk : 1 ≤ k)
-    (h : A ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ B) {x : A} :
-    (𝓡∂ (n + 1)).IsBoundaryPoint (h x) ↔ (𝓡∂ (n + 1)).IsBoundaryPoint x :=
-  (((h.isLocalDiffeomorph x).isBoundaryPoint_iff
-    (lt_of_lt_of_le zero_lt_one hk).ne')).symm
-
 def Diffeomorph.boundaryRestrict {k : ℕ∞ω} (hk : 1 ≤ k) (hk' : k ≤ ∞)
     (h : A ≃ₘ^k⟮𝓡∂ (n + 1), 𝓡∂ (n + 1)⟯ B) :
     BoundaryManifold (𝓡∂ (n + 1)) A ≃ₘ^k⟮HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1)),
       HasSmoothBoundary.boundaryModel (𝓡∂ (n + 1))⟯ BoundaryManifold (𝓡∂ (n + 1)) B where
-  toFun p := ⟨h p, (Diffeomorph.isBoundaryPoint_apply_iff hk h (x := p)).mpr p.2⟩
+  toFun p := ⟨h p, ((((h.isLocalDiffeomorph p).isBoundaryPoint_iff (lt_of_lt_of_le zero_lt_one hk).ne')).symm).mpr p.2⟩
   invFun q := ⟨h.symm q, by
-    have h1 := (Diffeomorph.isBoundaryPoint_apply_iff hk h (x := h.symm q)).mp
+    have h1 := ((((h.isLocalDiffeomorph (h.symm q)).isBoundaryPoint_iff (lt_of_lt_of_le zero_lt_one hk).ne')).symm).mp
     rw [h.apply_symm_apply] at h1
     exact h1 q.2⟩
   left_inv p := Subtype.ext (h.symm_apply_apply p.1)
