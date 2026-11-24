@@ -56,16 +56,6 @@ private theorem linearMap_eq_sum_basis (L : E →L[ℝ] ℝ) :
     _ = _ := by
       simp [Module.Basis.coord_apply, mul_comm]
 
-private theorem tendsto_on_product_nhds
-    {ι X Y : Type*} [TopologicalSpace X] [UniformSpace Y]
-    {l : Filter ι} {U : Set X} {F : ι → X → Y} {f : X → Y}
-    (hf : TendstoLocallyUniformlyOn F f l U) (hc : ContinuousOn f U)
-    {x : X} (hx : x ∈ U) :
-    Tendsto (fun tx : ι × X => F tx.1 tx.2) (l ×ˢ 𝓝[U] x) (𝓝 (f x)) := by
-  have hbase : Tendsto (fun tx : ι × X => f tx.2) (l ×ˢ 𝓝[U] x) (𝓝 (f x)) :=
-    (hc x hx).tendsto.comp tendsto_snd
-  exact hbase.congr_uniformity (tendstoLocallyUniformlyOn_iff_forall_tendsto.mp hf x hx)
-
 private theorem tendsto_fderiv_chartGram_joint
     {ι : Type*} {l : Filter ι} [NeBot l]
     (g : ι → SmoothRiemannianMetric I M) (g₀ : SmoothRiemannianMetric I M)
@@ -118,18 +108,25 @@ private theorem tendsto_fderiv_chartGram_joint
       Tendsto (fun nx : ι × E => fderiv ℝ (chartGramOnE (I := I) (g nx.1) α i j) nx.2)
         (l ×ˢ 𝓝 x) (𝓝 (D i j x)) := by
     intro x hx i j
+    have hprod {F : ι → E → ℝ} {f : E → ℝ}
+        (hf : TendstoLocallyUniformlyOn F f l U) (hc : ContinuousOn f U) :
+        Tendsto (fun tx : ι × E => F tx.1 tx.2) (l ×ˢ 𝓝[U] x) (𝓝 (f x)) := by
+      have hbase : Tendsto (fun tx : ι × E => f tx.2) (l ×ˢ 𝓝[U] x) (𝓝 (f x)) :=
+        (hc x hx).tendsto.comp tendsto_snd
+      exact hbase.congr_uniformity
+        (tendstoLocallyUniformlyOn_iff_forall_tendsto.mp hf x hx)
     have hΓ : ∀ p q r, Tendsto (fun nx : ι × E =>
         chartChristoffel (I := I) (g nx.1) α p q r nx.2)
         (l ×ˢ 𝓝 x) (𝓝 (Γ p q r x)) := by
       intro p q r
       simpa only [hU.nhdsWithin_eq hx] using
-        tendsto_on_product_nhds (hconn p q r) (hΓcont p q r) hx
+        hprod (hconn p q r) (hΓcont p q r)
     have hG : ∀ p q, Tendsto (fun nx : ι × E =>
         chartGramOnE (I := I) (g nx.1) α p q nx.2)
         (l ×ˢ 𝓝 x) (𝓝 (G₀ p q x)) := by
       intro p q
       simpa only [hU.nhdsWithin_eq hx] using
-        tendsto_on_product_nhds (hgram p q) (hGcont p q) hx
+        hprod (hgram p q) (hGcont p q)
     have hsum := tendsto_finsetSum Finset.univ (fun k _ =>
       ((tendsto_finsetSum Finset.univ (fun r _ => (hΓ k i r).mul (hG r j))).add
         (tendsto_finsetSum Finset.univ (fun r _ => (hΓ k j r).mul (hG r i)))).smul
