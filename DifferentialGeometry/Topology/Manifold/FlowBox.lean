@@ -17,9 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [I.Boundaryless]
 
-abbrev FiberModel (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] : Type _ :=
-  Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ
-
 theorem exists_diffeomorph_prod_of_globalFlow
     (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     (hsub : ∀ x, Function.Surjective (mfderiv I 𝓘(ℝ, ℝ) f x))
@@ -27,16 +24,16 @@ theorem exists_diffeomorph_prod_of_globalFlow
     (hadd : ∀ s t x, Phi (s + t) x = Phi t (Phi s x))
     (hcont : ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ (fun p : ℝ × M => Phi p.1 p.2))
     (hfPhi : ∀ t x, f (Phi t x) = f x + t) :
-    letI : ChartedSpace (FiberModel E) ({x : M // f x = 0}) :=
+    letI : ChartedSpace ((Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ)) ({x : M // f x = 0}) :=
       DifferentialGeometry.Topology.Manifold.submersionFiberChartedSpace f 0
         (fun x _ => DifferentialGeometry.Topology.Manifold.isSubmersionAtOfComplement_of_surjective_mfderiv
           f hf x (hsub x));
-      ∃ e : M ≃ₘ⟮I, (modelWithCornersSelf ℝ (FiberModel E)).prod 𝓘(ℝ, ℝ)⟯
+      ∃ e : M ≃ₘ⟮I, (modelWithCornersSelf ℝ ((Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ))).prod 𝓘(ℝ, ℝ)⟯
           ({x : M // f x = 0}) × ℝ,
         (∀ x, (e x).2 = f x) ∧
         ∀ t x, e (Phi t x) = ((e x).1, (e x).2 + t) := by
   classical
-  let : ChartedSpace (FiberModel E) ({x : M // f x = 0}) :=
+  let : ChartedSpace ((Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ)) ({x : M // f x = 0}) :=
     DifferentialGeometry.Topology.Manifold.submersionFiberChartedSpace f 0
       (fun x _ => DifferentialGeometry.Topology.Manifold.isSubmersionAtOfComplement_of_surjective_mfderiv
         f hf x (hsub x))
@@ -60,7 +57,7 @@ theorem exists_diffeomorph_prod_of_globalFlow
     apply Prod.ext
     · exact Subtype.ext h1
     · exact h2
-  have hFdiff : ContMDiff I (modelWithCornersSelf ℝ (FiberModel E)) ∞ F := by
+  have hFdiff : ContMDiff I (modelWithCornersSelf ℝ ((Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ))) ∞ F := by
     have hpair : ContMDiff I (𝓘(ℝ, ℝ).prod I) ∞ (fun x : M => (-f x, x)) :=
       (contDiff_neg.contMDiff.comp hf).prodMk contMDiff_id
     have hcomp : ContMDiff I I ∞ (fun x : M => Phi (-f x) x) :=
@@ -68,18 +65,18 @@ theorem exists_diffeomorph_prod_of_globalFlow
     exact DifferentialGeometry.Topology.Manifold.contMDiff_submersionFiberCorestrict
       f 0 _ (fun x => Phi (-f x) x) hcomp (fun x => by
         rw [hfPhi, add_neg_cancel])
-  have he : ContMDiff I ((modelWithCornersSelf ℝ (FiberModel E)).prod 𝓘(ℝ, ℝ)) ∞ e :=
+  have he : ContMDiff I ((modelWithCornersSelf ℝ ((Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ))).prod 𝓘(ℝ, ℝ)) ∞ e :=
     hFdiff.prodMk hf
-  have heInv : ContMDiff ((modelWithCornersSelf ℝ (FiberModel E)).prod 𝓘(ℝ, ℝ)) I ∞ eInv := by
-    have hinc : ContMDiff ((modelWithCornersSelf ℝ (FiberModel E)).prod 𝓘(ℝ, ℝ)) I ∞
+  have heInv : ContMDiff ((modelWithCornersSelf ℝ ((Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ))).prod 𝓘(ℝ, ℝ)) I ∞ eInv := by
+    have hinc : ContMDiff ((modelWithCornersSelf ℝ ((Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ))).prod 𝓘(ℝ, ℝ)) I ∞
         (fun p : ({x : M // f x = 0}) × ℝ => p.1.1) :=
       (DifferentialGeometry.Topology.Manifold.contMDiff_submersionFiberInclusion f 0 _).comp
         contMDiff_fst
-    have htuple : ContMDiff ((modelWithCornersSelf ℝ (FiberModel E)).prod 𝓘(ℝ, ℝ))
+    have htuple : ContMDiff ((modelWithCornersSelf ℝ ((Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ))).prod 𝓘(ℝ, ℝ))
         (𝓘(ℝ, ℝ).prod I) ∞ (fun p : ({x : M // f x = 0}) × ℝ => (p.2, p.1.1)) :=
       contMDiff_snd.prodMk hinc
     exact hcont.comp htuple
-  let d : M ≃ₘ⟮I, (modelWithCornersSelf ℝ (FiberModel E)).prod 𝓘(ℝ, ℝ)⟯
+  let d : M ≃ₘ⟮I, (modelWithCornersSelf ℝ ((Fin (Module.finrank ℝ E - Module.finrank ℝ ℝ) → ℝ))).prod 𝓘(ℝ, ℝ)⟯
       ({x : M // f x = 0}) × ℝ :=
     { toEquiv := ⟨e, eInv, hleft, hright⟩
       contMDiff_toFun := he
