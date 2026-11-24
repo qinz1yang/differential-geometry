@@ -3706,7 +3706,6 @@ public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Regularity.PointwiseDerivative
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.HilbertBasis
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.LionsMagenes
-public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.LpMultiplication
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.C1Velocity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MetricFamily.Velocity
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.MixedWeakDerivative
