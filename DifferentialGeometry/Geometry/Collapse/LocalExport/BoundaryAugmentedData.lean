@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
 
 @[expose] public section

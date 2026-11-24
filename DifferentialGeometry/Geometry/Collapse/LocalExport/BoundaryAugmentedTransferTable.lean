@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.BlockCoordinate
 

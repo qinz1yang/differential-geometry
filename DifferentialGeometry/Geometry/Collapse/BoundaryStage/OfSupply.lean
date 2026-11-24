@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Collapse.BoundaryStage.Existence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageChainWithBounds
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlot
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutput
 
 @[expose] public section
 
@@ -112,7 +113,6 @@ theorem stageMap_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ 
   rfl
 
 end Slots
-
 
 namespace BoundarySeparatedCollar
 
@@ -476,7 +476,6 @@ theorem full_marker_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc 
   · simp only [References.planes_ofSupply, markerCLM_ofSupply]
     rfl
 
-
 theorem zero_block_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) (Φ : BoundaryInteriorSlots S)
     {st : Fin 3} {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -539,7 +538,6 @@ theorem zero_block_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc �
     rfl
   · simp only [References.planes_ofSupply, zeroBlockCLM_ofSupply]
     rfl
-
 
 theorem normal_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) (Φ : BoundaryInteriorSlots S)
@@ -646,7 +644,6 @@ theorem small_block_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc 
       (Fin S.boundaryCollar.cusp.count) →ₗ[ℝ] WithLp 2 (ℝ² × ℝ))
   exact hR.small_block x hx m hm
 
-
 namespace BoundaryEnhancedPlaneSpecWithComparableRadii
 
 theorem ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -693,8 +690,6 @@ def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
 
 end AugmentedData
 
-
-
 namespace AugmentedPlaneModel
 
 def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -729,7 +724,6 @@ theorem map_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b
   cases σ <;> rfl
 
 end StageSlot
-
 
 theorem stageZeroCutoff_ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
     θ W g δn n B oM) (Φ : BoundaryInteriorSlots S)
@@ -937,7 +931,6 @@ def ofSupply (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
     exact Iff.rfl
 
 end WithBounds
-
 
 namespace AugmentedPlaneModel
 

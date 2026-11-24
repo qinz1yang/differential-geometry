@@ -6416,7 +6416,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageSu
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZero
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZeroFibre
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupply
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySupportAndCover
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupportTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryToriRimProduct
