@@ -14,20 +14,6 @@ open scoped ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
-private theorem measurePreserving_add_timeMeasure (a b : ℝ) :
-    MeasurePreserving (fun s : ℝ => a + s) (timeMeasure (b - a))
-      (volume.restrict (Icc a b)) := by
-  have h := (measurePreserving_add_right volume a).restrict_image_emb
-    (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
-  simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel, add_comm a] using h
-
-private theorem measurePreserving_sub_timeMeasure (a b : ℝ) :
-    MeasurePreserving (fun t : ℝ => t - a) (volume.restrict (Icc a b))
-      (timeMeasure (b - a)) := by
-  have h := (measurePreserving_add_right volume (-a)).restrict_image_emb
-    (Homeomorph.addRight (-a)).isClosedEmbedding.measurableEmbedding (Icc a b)
-  simpa only [timeMeasure, image_add_const_Icc, add_neg_cancel, sub_eq_add_neg] using h
-
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
 theorem timeL2.integral_mul_bilinear_le_of_forced_timeH1_test_identity
@@ -215,8 +201,16 @@ theorem integral_mul_bilinear_le_of_timeH1_mass_dual_integral_on
       (3 * (K : ℝ) / 2) * ∫ s, B (u (a + s)) (u (a + s)) ∂timeMeasure (b - a) +
         ∫ s, ζ s * β (a + s) (u (a + s)) ∂timeMeasure (b - a) := by
   subst μ
-  let hf := measurePreserving_add_timeMeasure a b
-  let hb := measurePreserving_sub_timeMeasure a b
+  have hf : MeasurePreserving (fun s : ℝ => a + s) (timeMeasure (b - a))
+      (volume.restrict (Icc a b)) := by
+    have h := (measurePreserving_add_right volume a).restrict_image_emb
+      (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
+    simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel, add_comm a] using h
+  have hb : MeasurePreserving (fun t : ℝ => t - a) (volume.restrict (Icc a b))
+      (timeMeasure (b - a)) := by
+    have h := (measurePreserving_add_right volume (-a)).restrict_image_emb
+      (Homeomorph.addRight (-a)).isClosedEmbedding.measurableEmbedding (Icc a b)
+    simpa only [timeMeasure, image_add_const_Icc, add_neg_cancel, sub_eq_add_neg] using h
   let U : timeL2 X (b - a) := Lp.compMeasurePreserving (fun s => a + s) hf u
   let P : timeL2 (X →L[ℝ] ℝ) (b - a) := Lp.compMeasurePreserving (fun s => a + s) hf β
   have hU : (U : ℝ → X) =ᵐ[timeMeasure (b - a)] fun s => u (a + s) :=

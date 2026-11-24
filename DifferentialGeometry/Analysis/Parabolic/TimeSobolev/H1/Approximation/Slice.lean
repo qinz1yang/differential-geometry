@@ -21,13 +21,6 @@ namespace TimeSobolev
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 variable {T a b : ℝ}
 
-theorem shift_preserving (a b : ℝ) :
-    MeasurePreserving (fun t : ℝ => t + a) (timeMeasure (b - a))
-      (volume.restrict (Icc a b)) := by
-  have h := (measurePreserving_add_right volume a).restrict_image_emb
-    (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
-  simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel] using h
-
 namespace timeL2
 
 def slice (f : timeL2 X T) (a b : ℝ) (ha : 0 ≤ a) (hbT : b ≤ T) :
@@ -40,7 +33,12 @@ def slice (f : timeL2 X T) (a b : ℝ) (ha : 0 ≤ a) (hbT : b ≤ T) :
     exact Measure.restrict_mono hset le_rfl
   have hf : MemLp (fun t : ℝ => f t) 2 (volume.restrict (Icc a b)) :=
     (Lp.memLp f).mono_measure hle
-  exact (hf.comp_measurePreserving (shift_preserving a b)).toLp (fun t => f (t + a))
+  have hshift : MeasurePreserving (fun t : ℝ => t + a) (timeMeasure (b - a))
+      (volume.restrict (Icc a b)) := by
+    have h := (measurePreserving_add_right volume a).restrict_image_emb
+      (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
+    simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel] using h
+  exact (hf.comp_measurePreserving hshift).toLp (fun t => f (t + a))
 
 omit [NormedSpace ℝ X] [CompleteSpace X] in
 theorem slice_coe (f : timeL2 X T) (a b : ℝ) (ha : 0 ≤ a) (hbT : b ≤ T) :
@@ -173,24 +171,23 @@ theorem aestronglyMeasurable_add_timeMeasure
     (measurePreserving_add_right_timeMeasure_restrict hI).quasiMeasurePreserving
   simpa only [Function.comp_def, add_comm c] using h
 
-theorem memLp_add_timeMeasure
-    {X : Type*} [TopologicalSpace X] [ContinuousENorm X]
-    {p : ℝ≥0∞} {T c d : ℝ} {f : ℝ → X}
-    (hf : MemLp f p (timeMeasure T)) (hc : 0 ≤ c) (hd : d ≤ T) :
-    MemLp (fun t => f (t + c)) p (timeMeasure (d - c)) := by
-  have hI : Icc c d ⊆ Icc (0 : ℝ) T :=
-    fun _ ht => ⟨hc.trans ht.1, ht.2.trans hd⟩
-  have h := (hf.restrict (Icc c d)).comp_measurePreserving
-    (measurePreserving_add_right_timeMeasure_restrict hI)
-  simpa only [Function.comp_def, add_comm c] using h
-
 theorem timeL2.toLp_add_eq_slice
     {X : Type*} [NormedAddCommGroup X] {T c d : ℝ} {f : ℝ → X}
     (hf : MemLp f 2 (timeMeasure T)) (hc : 0 ≤ c) (hd : d ≤ T) :
-    (memLp_add_timeMeasure hf hc hd).toLp (fun t => f (t + c)) =
+    (show MemLp (fun t : ℝ => f (t + c)) 2 (timeMeasure (d - c)) from by
+      have hI : Icc c d ⊆ Icc (0 : ℝ) T :=
+        fun _ ht => ⟨hc.trans ht.1, ht.2.trans hd⟩
+      have h := (hf.restrict (Icc c d)).comp_measurePreserving
+        (measurePreserving_add_right_timeMeasure_restrict hI)
+      simpa only [Function.comp_def, add_comm c] using h).toLp (fun t => f (t + c)) =
       timeL2.slice (hf.toLp f) c d hc hd := by
   apply Lp.ext
-  filter_upwards [(memLp_add_timeMeasure hf hc hd).coeFn_toLp,
+  filter_upwards [(show MemLp (fun t : ℝ => f (t + c)) 2 (timeMeasure (d - c)) from by
+      have hI : Icc c d ⊆ Icc (0 : ℝ) T :=
+        fun _ ht => ⟨hc.trans ht.1, ht.2.trans hd⟩
+      have h := (hf.restrict (Icc c d)).comp_measurePreserving
+        (measurePreserving_add_right_timeMeasure_restrict hI)
+      simpa only [Function.comp_def, add_comm c] using h).coeFn_toLp,
     timeL2.slice_coe (hf.toLp f) c d hc hd,
     ae_add_right_timeMeasure hc hd hf.coeFn_toLp] with t ht hs hf'
   exact ht.trans (hf'.symm.trans hs.symm)
