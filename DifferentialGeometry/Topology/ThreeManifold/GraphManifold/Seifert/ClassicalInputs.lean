@@ -141,8 +141,6 @@ theorem isotopic_iff_torusMatrix_eq_of_torusMappingClassLinear (h : TorusMapping
   have hu : torusUnit φ = torusUnit ψ := Units.ext hm
   exact (h φ).trans (hu ▸ (h ψ).symm)
 
-def discModel : Set ℂ := {z | ‖z‖ ≤ 1}
-
 def annulusModel : Set ℂ := {z | 1 ≤ ‖z‖ ∧ ‖z‖ ≤ 2}
 
 def pantsModel : Set ℂ := {z | ‖z‖ ≤ 4 ∧ 1 ≤ ‖z - 2‖ ∧ 1 ≤ ‖z + 2‖}
@@ -163,7 +161,7 @@ def IsModelEmbedding {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] (B : 
     Set.range e = S
 
 def IsPlanarElementary (B : CompactSurface.{u}) : Prop :=
-  ∃ e : B.Carrier → ℂ, IsModelEmbedding B e discModel ∨ IsModelEmbedding B e annulusModel ∨
+  ∃ e : B.Carrier → ℂ, IsModelEmbedding B e (Metric.closedBall (0 : ℂ) 1) ∨ IsModelEmbedding B e annulusModel ∨
     IsModelEmbedding B e pantsModel
 
 def IsElementarySurface (B : CompactSurface.{u}) : Prop :=
