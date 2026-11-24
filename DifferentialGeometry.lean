@@ -12014,7 +12014,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardNeckedR
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedBufferedFootprint
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeConstruction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedFreshFootprint
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedLocalTerminalScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedScalarDerivativeGradientBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedShortTimeScalarBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedSliceDichotomy
