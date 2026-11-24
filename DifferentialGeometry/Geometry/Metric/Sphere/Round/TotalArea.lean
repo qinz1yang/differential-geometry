@@ -30,12 +30,6 @@ local notation "sphereVolume" =>
   riemannianVolumeMeasure (I := 𝓡 2) (M := sphere (0 : E3) 1)
     (roundMetric (E := E3) (n := 2))
 
-private theorem coe_ne_zero_of_isometryEquiv {base : sphere (0 : E3) 1}
-    (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ (base : E3))ᗮ) {y : E2} (hy : y ≠ 0) : (R y : E3) ≠ 0 := by
-  intro h
-  have hzero : R y = 0 := Subtype.ext h
-  exact hy (R.injective (by simpa using hzero))
-
 private def equatorialDirection (base : sphere (0 : E3) 1)
     (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ (base : E3))ᗮ) : E2 → sphere (0 : E3) 1 :=
   fun y => DifferentialGeometry.Topology.Manifold.sphereDirection base (R y : E3)
@@ -48,13 +42,14 @@ private theorem contMDiffOn_equatorialDirection (base : sphere (0 : E3) 1)
   have hsd := DifferentialGeometry.Topology.Manifold.contMDiffOn_sphereDirection
     (E := E3) (n := 2) base
   have hmaps : ({0}ᶜ : Set E2) ⊆ (fun y : E2 => (R y : E3)) ⁻¹' ({0}ᶜ : Set E3) :=
-    fun y hy => coe_ne_zero_of_isometryEquiv R (Set.mem_compl_singleton_iff.mp hy)
+    fun y hy h => (Set.mem_compl_singleton_iff.mp hy)
+      ((R.map_eq_zero_iff).mp (Subtype.ext h))
   exact (hsd.comp hR hmaps).congr (fun y _ => rfl)
 
 private theorem equatorialDirection_smul (base : sphere (0 : E3) 1)
     (R : E2 ≃ₗᵢ[ℝ] (ℝ ∙ (base : E3))ᗮ) {y : E2} (hy : y ≠ 0) {s : ℝ} (hs : 0 < s) :
     equatorialDirection base R (s • y) = equatorialDirection base R y := by
-  have hRy : (R y : E3) ≠ 0 := coe_ne_zero_of_isometryEquiv R hy
+  have hRy : (R y : E3) ≠ 0 := fun h => hy ((R.map_eq_zero_iff).mp (Subtype.ext h))
   have h1 : (R (s • y) : E3) =
       (s * ‖(R y : E3)‖) •
         ((DifferentialGeometry.Topology.Manifold.sphereDirection base (R y : E3) : E3)) := by
@@ -174,7 +169,7 @@ private theorem equatorialDirection_image_eq (base : sphere (0 : E3) 1)
   · rintro ⟨y, hy, rfl⟩
     have hn : ‖y‖ = 1 := mem_sphere_zero_iff_norm.mp hy
     have hyne : y ≠ 0 := by intro h; rw [h, norm_zero] at hn; norm_num at hn
-    have hRy : (R y : E3) ≠ 0 := coe_ne_zero_of_isometryEquiv R hyne
+    have hRy : (R y : E3) ≠ 0 := fun h => hyne ((R.map_eq_zero_iff).mp (Subtype.ext h))
     change ⟪(DifferentialGeometry.Topology.Manifold.sphereDirection base (R y : E3) : E3),
       (base : E3)⟫ = 0
     rw [DifferentialGeometry.Topology.Manifold.coe_sphereDirection base hRy,
