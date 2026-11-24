@@ -78,13 +78,6 @@ private local instance potentialFamilyMeasurable : MeasurableSpace M := borel M
 private local instance potentialFamilyBorel : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem surfaceFlow_extinction_sub_pos (hdim : Module.finrank ℝ E = 2)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
-    (hscal : ∀ x, 0 < S.scalar 0 x) {t : ℝ} (ht : t ∈ Ico 0 T) :
-    0 < flowExtinctionTime S - t := by
-  exact sub_pos.mpr (surfaceFlow_lt_extinctionTime hT S hS hdim hscal ht)
-
-omit [NeZero (Module.finrank ℝ E)] in
 theorem surfaceFlow_poissonRHS_integral_eq_zero (hdim : Module.finrank ℝ E = 2)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 T hT)) (hS : IsSolutionOn S)
     (hscal : ∀ x, 0 < S.scalar 0 x) {t : ℝ} (ht : t ∈ Ico 0 T) :
@@ -97,7 +90,7 @@ theorem surfaceFlow_poissonRHS_integral_eq_zero (hdim : Module.finrank ℝ E = 2
     (scalarSmoothOfSolution S t).continuous.integrable_of_hasCompactSupport
       (HasCompactSupport.of_compactSpace _)
   have hC := totalScalarCurvature_pos (S.family.metric 0) hscal
-  have hpos := surfaceFlow_extinction_sub_pos hdim S hS hscal ht
+  have hpos := sub_pos.mpr (surfaceFlow_lt_extinctionTime hT S hS hdim hscal ht)
   rw [integral_sub hint (integrable_const _), integral_const, smul_eq_mul]
   have hR : (∫ x, S.scalar t x ∂μ) = totalScalarCurvature (S.family.metric t) := rfl
   have hA : μ.real univ = surfaceArea (S.family.metric t) := rfl
