@@ -2209,7 +2209,6 @@ public import DifferentialGeometry.Analysis.Integration.Integral.HalfPlaneLaplac
 public import DifferentialGeometry.Analysis.Integration.Integral.IntervalAverage
 public import DifferentialGeometry.Analysis.Integration.Integral.IsometricDerivative
 public import DifferentialGeometry.Analysis.Integration.Integral.Laplacian
-public import DifferentialGeometry.Analysis.Integration.Integral.LaplacianTests
 public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzGreen
 public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzIntegrationByParts
 public import DifferentialGeometry.Analysis.Integration.Integral.LipschitzProductIntegrationByParts
@@ -3891,7 +3890,6 @@ public import DifferentialGeometry.Analysis.Schauder.Holder.DerivativeLimit
 public import DifferentialGeometry.Analysis.Schauder.Holder.GlobalExtension
 public import DifferentialGeometry.Analysis.Schauder.Holder.HigherOrderComposition
 public import DifferentialGeometry.Analysis.Schauder.Holder.Interpolation
-public import DifferentialGeometry.Analysis.Schauder.Holder.IteratedDerivative
 public import DifferentialGeometry.Analysis.Schauder.Holder.LocalDerivativeLimit
 public import DifferentialGeometry.Analysis.Schauder.Holder.Localization
 public import DifferentialGeometry.Analysis.Schauder.Holder.Multilinear
@@ -4141,7 +4139,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Div
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.FiniteSum
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Integrability
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian.Calculus
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.LinearOperator
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Locality
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Mixed
