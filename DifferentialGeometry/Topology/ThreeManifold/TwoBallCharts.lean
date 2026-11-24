@@ -56,12 +56,9 @@ private def stereographicInversePartial (p : S3) :
   contMDiffOn_toFun := (stereographicInverse_isLocalDiffeomorph p).contMDiff.contMDiffOn
   contMDiffOn_invFun := (stereographic_isLocalDiffeomorphOn p).contMDiffOn
 
-private def doubleSpace : E3 ≃ₘ[ℝ] E3 :=
-  (LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph
-
 private def standardHemisphereChart (p : S3) :
     PartialDiffeomorph (𝓡 3) (𝓡 3) E3 S3 ∞ :=
-  doubleSpace.toPartialDiffeomorph.trans (stereographicInversePartial p)
+  ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph).toPartialDiffeomorph.trans (stereographicInversePartial p)
 
 private def oppositeHemisphereChart (p : S3) :
     PartialDiffeomorph (𝓡 3) (𝓡 3) E3 S3 ∞ :=
@@ -71,7 +68,7 @@ private def oppositeHemisphereChart (p : S3) :
 private theorem standardHemisphereChart_source (p : S3) :
     (standardHemisphereChart p).source = univ := by
   ext x
-  change (x ∈ (univ : Set E3) ∧ doubleSpace x ∈ (stereographic' 3 p).target) ↔ x ∈ univ
+  change (x ∈ (univ : Set E3) ∧ ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph) x ∈ (stereographic' 3 p).target) ↔ x ∈ univ
   rw [stereographic'_target]
   simp only [mem_univ, and_self]
 
@@ -83,7 +80,8 @@ private theorem oppositeHemisphereChart_source (p : S3) :
   rw [standardHemisphereChart_source]
   simp only [mem_univ, and_self]
 
-private theorem doubleSpace_image_ball : doubleSpace '' ball (0 : E3) 1 = ball 0 2 := by
+private theorem doubleSpace_image_ball :
+    ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph) '' ball (0 : E3) 1 = ball 0 2 := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -102,7 +100,7 @@ private theorem doubleSpace_image_ball : doubleSpace '' ball (0 : E3) 1 = ball 0
       norm_num
 
 private theorem doubleSpace_image_closedBall :
-    doubleSpace '' closedBall (0 : E3) 1 = closedBall 0 2 := by
+    ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph) '' closedBall (0 : E3) 1 = closedBall 0 2 := by
   ext x
   constructor
   · rintro ⟨y, hy, rfl⟩
@@ -126,8 +124,8 @@ private theorem hemisphere_complement (p : S3) :
       ((standardHemisphereChart p) '' ball (0 : E3) 1)ᶜ := by
   have h := antipodal_image_stereographic_symm_closedBall (n := 3) p (by norm_num : (0 : ℝ) < 2)
   norm_num only [show (4 : ℝ) / 2 = 2 by norm_num] at h
-  change (Neg.neg ∘ ((stereographic' 3 p).symm ∘ doubleSpace)) '' closedBall 0 1 =
-    (((stereographic' 3 p).symm ∘ doubleSpace) '' ball 0 1)ᶜ
+  change (Neg.neg ∘ ((stereographic' 3 p).symm ∘ ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph))) '' closedBall 0 1 =
+    (((stereographic' 3 p).symm ∘ ((LinearEquiv.smulOfNeZero ℝ E3 (2 : ℝ) (by norm_num)).toContinuousLinearEquiv.toDiffeomorph)) '' ball 0 1)ᶜ
   rw [image_comp, image_comp, image_comp, doubleSpace_image_closedBall, doubleSpace_image_ball]
   exact h
 
