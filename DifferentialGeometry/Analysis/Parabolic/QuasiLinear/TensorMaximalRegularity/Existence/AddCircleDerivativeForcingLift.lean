@@ -37,13 +37,6 @@ def scalarH0ToNatZeroPi
     tensorHsInclusion (g := g) (r := 0) (s := 0)
       (by norm_num : ((0 : ℕ) : ℝ) ≤ (0 : ℝ)))
 
-private theorem norm_scalarH0ToNatZeroPi_le_one
-    {ι : Type*} [Fintype ι]
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) :
-    ‖scalarH0ToNatZeroPi (ι := ι) g‖ ≤ 1 := by
-  exact ContinuousLinearMap.norm_piLpMap_le _ zero_le_one
-    (fun _ => tensorHsInclusion_opNorm_le_one _)
-
 def normalizedPrincipalOperator
     {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
@@ -106,7 +99,10 @@ private theorem norm_normalizedPrincipalOperator_le
           ‖parameterPrincipalOperatorH0Pi (ι := ι) g a‖ :=
       ContinuousLinearMap.opNorm_comp_le _ _
     _ ≤ 1 * ‖parameterPrincipalOperatorH0Pi (ι := ι) g a‖ :=
-      mul_le_mul_of_nonneg_right (norm_scalarH0ToNatZeroPi_le_one g) (norm_nonneg _)
+      mul_le_mul_of_nonneg_right (by
+        unfold scalarH0ToNatZeroPi
+        exact ContinuousLinearMap.norm_piLpMap_le _ zero_le_one
+          (fun _ => tensorHsInclusion_opNorm_le_one _)) (norm_nonneg _)
     _ = ‖parameterPrincipalOperatorH0Pi (ι := ι) g a‖ := one_mul _
 
 private theorem tensorHsInclusion_parameterPrincipalOperatorHsPi_normalized
