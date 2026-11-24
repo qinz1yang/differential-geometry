@@ -49,23 +49,6 @@ theorem contMDiff_iteratedCovDerivAlong (g : SmoothRiemannianMetric I M)
       exact (hσ.inv hσ0).contMDiff.smul_bundle
         (contMDiff_covDerivAlong g ih (m := (⊤ : ℕ∞)) (by simp))
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-private theorem contDiffAt_inner_along (g : SmoothRiemannianMetric I M)
-    {c : ℝ → M} {V W : ∀ x, TangentSpace I (c x)} {x : ℝ}
-    (hV : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun y => (⟨c y, V y⟩ : TangentBundle I M)) x)
-    (hW : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent ∞
-      (fun y => (⟨c y, W y⟩ : TangentBundle I M)) x) :
-    ContDiffAt ℝ ∞ (fun y => g.inner (c y) (V y) (W y)) x := by
-  have hc := (contMDiff_proj (TangentSpace I)).contMDiffAt.comp x hV
-  have hg := (g.contMDiff.contMDiffAt).comp x hc
-  have htotal := ContMDiffAt.clm_bundle_apply₂
-    (F₁ := E) (F₂ := E) (F₃ := ℝ) (E₃ := Bundle.Trivial M ℝ) hg hV hW
-  rw [contMDiffAt_totalSpace] at htotal
-  exact htotal.2.contDiffAt
-
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 private theorem deriv_inner_eq (g : SmoothRiemannianMetric I M)
@@ -138,8 +121,15 @@ theorem iterated_covDerivAlong_inner (g : SmoothRiemannianMetric I M)
   have hWs (i : ℕ) : ContMDiff 𝓘(ℝ, ℝ) I.tangent ∞
       (fun y => (⟨c y, Wj i y⟩ : TangentBundle I M)) :=
     contMDiff_iteratedCovDerivAlong g hσ hσ0 hW i
-  have hd (i j : ℕ) (y : ℝ) : DifferentiableAt ℝ (fun z => f i j z) y :=
-    (contDiffAt_inner_along g (hVs i y) (hWs j y)).differentiableAt (by simp)
+  have hd (i j : ℕ) (y : ℝ) : DifferentiableAt ℝ (fun z => f i j z) y := by
+    have hc := (contMDiff_proj (TangentSpace I)).contMDiffAt.comp y (hVs i y)
+    have hg := (g.contMDiff.contMDiffAt).comp y hc
+    have htotal := ContMDiffAt.clm_bundle_apply₂
+      (F₁ := E) (F₂ := E) (F₃ := ℝ) (E₃ := Bundle.Trivial M ℝ) hg (hVs i y) (hWs j y)
+    rw [contMDiffAt_totalSpace] at htotal
+    have hinner : ContDiffAt ℝ ∞ (fun z => g.inner (c z) (Vj i z) (Wj j z)) y := by
+      simpa using htotal.2.contDiffAt
+    exact hinner.differentiableAt (by simp)
   have hsuccV (i : ℕ) : iteratedCovDerivAlong g c σ 1 (Vj i) = Vj (i + 1) := by
     simp only [Vj, iteratedCovDerivAlong, Function.iterate_succ_apply',
       Function.iterate_zero_apply]
