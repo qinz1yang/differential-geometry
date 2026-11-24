@@ -12174,7 +12174,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayLimit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayTwoLevelTime
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleAndTracedRegionCollarAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleAndTracedRegionResidual
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleDistanceControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleSeparation
