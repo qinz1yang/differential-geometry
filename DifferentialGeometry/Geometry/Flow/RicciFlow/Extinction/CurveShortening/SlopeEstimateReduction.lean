@@ -209,11 +209,4 @@ theorem curveShorteningLeastAreaSlope_of_subsingleton [Subsingleton M]
   simp only [sub_self, zero_div, mul_zero, zero_add]
   linarith [hε]
 
-omit [SigmaCompactSpace M] [CompactSpace M] [Nonempty M] [I.Boundaryless] in
-theorem curveShorteningLeastAreaIntegratedBound_of_subsingleton [Subsingleton M]
-    (B : RicciBackground (I := I) (M := M) D a b) :
-    curveShorteningLeastAreaIntegratedBound (I := I) (M := M) B :=
-  curveShorteningLeastAreaIntegratedBound_of_slope B
-    (curveShorteningLeastAreaSlope_of_subsingleton B)
-
 end DifferentialGeometry.RicciFlow.Extinction.CurveShortening
