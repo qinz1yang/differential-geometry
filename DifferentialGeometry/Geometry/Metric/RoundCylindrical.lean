@@ -27,11 +27,6 @@ abbrev PolarSpace (n : ℕ) :=
 def rayMetric : SmoothRiemannianMetric 𝓘(ℝ, ℝ) positiveRay :=
   (flatModelMetric ℝ).restrictOpen positiveRay
 
-private theorem rayMetric_inner (x : positiveRay) (v w : ℝ) :
-    rayMetric.inner x v w = v * w := by
-  change w * v = v * w
-  ring
-
 def metric (n : ℕ) : SmoothRiemannianMetric (𝓘(ℝ, ℝ).prod (𝓡 n)) (PolarSpace n) :=
   rayMetric.warpedProduct (roundMetric (E := EuclideanSpace ℝ (Fin (n + 1))) (n := n))
     (fun r : positiveRay => radius (r : ℝ))
@@ -44,7 +39,9 @@ theorem metric_inner (n : ℕ) (x : PolarSpace n)
       v.1 * w.1 + radius (x.1 : ℝ) ^ 2 *
         (roundMetric (E := EuclideanSpace ℝ (Fin (n + 1))) (n := n)).inner x.2 v.2 w.2 := by
   apply Eq.trans (SmoothRiemannianMetric.warpedProduct_inner _ _ _ _ _ x v w)
-  rw [rayMetric_inner]
+  rw [show rayMetric.inner x.1 v.1 w.1 = v.1 * w.1 from by
+    change w.1 * v.1 = v.1 * w.1
+    ring]
 
 def cylinderMetric (n : ℕ) : SmoothRiemannianMetric (𝓘(ℝ, ℝ).prod (𝓡 n)) (PolarSpace n) :=
   rayMetric.prod (scaleMetric 4 (by norm_num)
@@ -57,7 +54,9 @@ theorem cylinderMetric_inner (n : ℕ) (x : PolarSpace n)
         (roundMetric (E := EuclideanSpace ℝ (Fin (n + 1))) (n := n)).inner x.2 v.2 w.2 := by
   apply Eq.trans (SmoothRiemannianMetric.prod_inner _ _ x v w)
   change rayMetric.inner x.1 v.1 w.1 + 4 * _ = _
-  rw [rayMetric_inner]
+  rw [show rayMetric.inner x.1 v.1 w.1 = v.1 * w.1 from by
+    change w.1 * v.1 = v.1 * w.1
+    ring]
   rfl
 
 theorem metric_inner_eq_cylinderMetric_of_transitionEnd_le (n : ℕ) {x : PolarSpace n}
