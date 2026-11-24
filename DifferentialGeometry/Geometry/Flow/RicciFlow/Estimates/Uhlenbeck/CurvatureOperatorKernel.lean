@@ -47,26 +47,6 @@ noncomputable def uhlenbeckEndomorphismLinearEquivAt
     (uhlenbeckEndomorphismAt (basisAt x) iota t).toLinearMap
     (uhlenbeckEndomorphism_invertible hT S basisAt iota hiota0 hgram ht x)
 
-omit [T2Space M] [CompleteSpace E] in
-@[simp] theorem uhlenbeckEndomorphismLinearEquivAt_apply
-    {T : Real} (hT : 0 < T)
-    (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
-    {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    (basisAt : ∀ x : M, Module.Basis Idx Real (TangentSpace I x))
-    (iota : MatrixComp M Idx)
-    (hiota0 : ∀ x : M, ∀ a k : Idx, iota 0 x a k = if a = k then 1 else 0)
-    (hgram : ∀ t : Real, t ∈ Icc 0 T → ∀ x : M, ∀ a b : Idx,
-      movingFrameGramInFrame
-          (metricCompInFrame (I := I) S (fun a x => basisAt x a))
-          iota t x a b =
-        movingFrameGramInFrame
-          (metricCompInFrame (I := I) S (fun a x => basisAt x a))
-          iota 0 x a b)
-    {t : Real} (ht : t ∈ Icc 0 T) (x : M) (v : TangentSpace I x) :
-    uhlenbeckEndomorphismLinearEquivAt hT S basisAt iota hiota0 hgram ht x v =
-      uhlenbeckEndomorphismAt (basisAt x) iota t v :=
-  rfl
-
 theorem uhlenbeckPulledRm04At_eq_pullback
     [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M]
     {T : Real} (hT : 0 < T)
