@@ -1693,7 +1693,6 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.Steine
 public import DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric.SteinerVolume
 public import DifferentialGeometry.Analysis.GeometricMeasure.Isoperimetric.IsoperimetricInequality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Basic
-public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.C1Approximation
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.Integrality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Lipschitz.TangentialDifferential
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.AnnularMonotonicity
