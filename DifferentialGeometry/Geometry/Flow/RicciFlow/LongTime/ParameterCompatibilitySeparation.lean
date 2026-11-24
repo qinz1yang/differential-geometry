@@ -26,13 +26,6 @@ theorem paramCompat_of_eq {p q : CutoffParameters} {θ : ℝ}
   rw [hd, hr]
   exact hq
 
-theorem mul_lt_of_two_max_lt {M R s : ℝ} (hR : 0 ≤ R)
-    (h : 2 * max (3 / (1 : ℝ) ^ 2) (2 * ((max M 0 / 4 + 1) * R)) < s) : M * R < s := by
-  have hmx : 2 * ((max M 0 / 4 + 1) * R) ≤ max (3 / (1 : ℝ) ^ 2) (2 * ((max M 0 / 4 + 1) * R)) :=
-    le_max_right _ _
-  have hM : M * R ≤ max M 0 * R := mul_le_mul_of_nonneg_right (le_max_left _ _) hR
-  nlinarith
-
 theorem hsepX_of_paramCompat {Hs : ℕ → ObservedHistory.{u}} {pX : ℕ → CutoffParameters}
     {θ : ℝ} (hθ : 0 ≤ θ) {T₀X a Tn R : ℕ → ℝ}
     (recordsX : ∀ n (e : Fin (Hs n).eventCount), T₀X n ≤ (Hs n).time e.succ →
@@ -57,7 +50,12 @@ theorem hsepX_of_paramCompat {Hs : ℕ → ObservedHistory.{u}} {pX : ℕ → Cu
     nlinarith
   have hs := hscale_of_paramCompat (r := 1) (recordsX n) (hpc n) hθ (hTn0 n) (hwin n) (hTn n)
     hδn h3 hQb0 e he b hae
-  exact mul_lt_of_two_max_lt (by linarith) hs
+  have hmx : 2 * ((max M 0 / 4 + 1) * R n) ≤
+      max (3 / (1 : ℝ) ^ 2) (2 * ((max M 0 / 4 + 1) * R n)) :=
+    le_max_right _ _
+  have hM : M * R n ≤ max M 0 * R n :=
+    mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)
+  nlinarith
 
 theorem hsepX_of_paramCompat_rescale {Hs : ℕ → ObservedHistory.{u}}
     {q : ℕ → CutoffParameters} {c : ℕ → ℝ} (hc : ∀ n, 0 < c n) {T₀X aSeed a Tn R : ℕ → ℝ}
