@@ -20,11 +20,10 @@ open scoped Manifold ContDiff Topology ENNReal
 
 namespace DifferentialGeometry.RicciFlow
 
-abbrev StandardTerminalGeometry.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem PartialStandardSolution.terminal_edist_le
     (S : PartialStandardSolution) {a t : ℝ} (ha : 0 ≤ a) (hat : a ≤ t)
-    (ht : t ∈ S.domain) (x y : StandardTerminalGeometry.E3) :
+    (ht : t ∈ S.domain) (x y : (EuclideanSpace ℝ (Fin 3))) :
     riemannianEDistOf (S.metric t) x y ≤ riemannianEDistOf (S.metric a) x y := by
   have htime := (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht
   have hslab : Icc a t ⊆ S.domain := by
@@ -35,7 +34,7 @@ private theorem PartialStandardSolution.terminal_edist_le
     intro s hs
     exact (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos s).mpr
       ⟨ha.trans_lt hs.1, (ENNReal.ofReal_le_ofReal hs.2.le).trans_lt htime.2⟩
-  have hquad : ∀ z : StandardTerminalGeometry.E3, ∀ v : TangentSpace (𝓡 3) z,
+  have hquad : ∀ z : (EuclideanSpace ℝ (Fin 3)), ∀ v : TangentSpace (𝓡 3) z,
       (S.metric t).inner z v v ≤ (1 : ℝ) * (S.metric a).inner z v v := by
     intro z v
     have hanti := Perelman.CanonicalNeighborhood.metric_inner_antitoneOn_of_ricci_nonnegative_interior
@@ -52,7 +51,7 @@ theorem standard_curvature_derivative_bounds_of_terminal_scalar_bound
     {tau T r R : ℝ} (htau : 0 < tau) (hT : 0 < T)
     (hr : 0 ≤ r) (hrR : r < R) (A : ℝ) :
     ∃ C : ℕ → ℝ, (∀ m, 0 ≤ C m) ∧ ∀ (S : PartialStandardSolution)
-      (t : ℝ), t ∈ S.domain → 2 * tau ≤ t → t ≤ T → ∀ p : StandardTerminalGeometry.E3,
+      (t : ℝ), t ∈ S.domain → 2 * tau ≤ t → t ≤ T → ∀ p : (EuclideanSpace ℝ (Fin 3)),
         (∀ y ∈ riemannianClosedBallOf (S.metric t) p R,
           metricScalarAt (S.metric t) y ≤ A) →
         ∀ m : ℕ, ∀ s ∈ Icc (t - tau / 2) t,
@@ -85,11 +84,11 @@ theorem standard_curvature_derivative_bounds_of_terminal_scalar_bound
       ⟨ha.trans_le hv.1, (ENNReal.ofReal_le_ofReal hv.2.le).trans_lt htime.2⟩
   have hrad_eq : rad / Real.sqrt K = rho :=
     mul_div_cancel_right₀ _ (Real.sqrt_pos.mpr hK).ne'
-  have hball : IsCompact {z : StandardTerminalGeometry.E3 | riemannianEDistOf (S.metric a) y z ≤
+  have hball : IsCompact {z : (EuclideanSpace ℝ (Fin 3)) | riemannianEDistOf (S.metric a) y z ≤
       ENNReal.ofReal (rad / Real.sqrt K)} := by
     rw [hrad_eq]
     exact (S.complete a (hdom ⟨le_rfl, hat.le⟩)).closedEBall_isCompact y rho
-  have hcurv : ∀ v ∈ Icc a t, ∀ z : StandardTerminalGeometry.E3,
+  have hcurv : ∀ v ∈ Icc a t, ∀ z : (EuclideanSpace ℝ (Fin 3)),
       riemannianEDistOf (S.metric a) y z ≤ ENNReal.ofReal (rad / Real.sqrt K) →
         curvDerivNormSq (I := 𝓡 3) 0 (S.metric v) z ≤ K ^ 2 := by
     intro v hv z hz
@@ -158,7 +157,7 @@ namespace DifferentialGeometry.RicciFlow
 theorem standard_injectivity_radius_lower_of_terminal_scalar_bound
     {tau r R : ℝ} (htau : 0 < tau) (hr : 0 ≤ r) (hrR : r < R) (A : ℝ) :
     ∃ eta : ℝ, 0 < eta ∧ ∀ (S : PartialStandardSolution) (t : ℝ),
-      t ∈ S.domain → tau ≤ t → t < 1 → ∀ p : StandardTerminalGeometry.E3,
+      t ∈ S.domain → tau ≤ t → t < 1 → ∀ p : (EuclideanSpace ℝ (Fin 3)),
         (∀ y ∈ riemannianClosedBallOf (S.metric t) p R,
           metricScalarAt (S.metric t) y ≤ A) →
         ∀ y ∈ riemannianClosedBallOf (S.metric t) p r,
@@ -214,12 +213,12 @@ theorem standard_injectivity_radius_lower_of_terminal_scalar_bound
   let ball : FlowMetricBall S.toSolutionOn ⟨t, ht⟩ := ⟨y, rho, hrho⟩
   have hvol := (S.spatially_noncollapsed_of_time_ge ⟨t, ht⟩ htaut ht1 ball hrhotau hcurv).2
   have hvol' : ENNReal.ofReal ((standardParabolicNoncollapseCoeff / 1000000) *
-      rho ^ Module.finrank ℝ StandardTerminalGeometry.E3) ≤ riemannianVolumeMeasure (𝓡 3) StandardTerminalGeometry.E3
+      rho ^ Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) ≤ riemannianVolumeMeasure (𝓡 3) (EuclideanSpace ℝ (Fin 3))
       (S.metric t) (riemannianBallOf (S.metric t) y rho) := by
     rw [ENNReal.ofReal_mul hkappa.le, ENNReal.ofReal_pow hrho.le]
     exact hvol
   exact hasInjRadiusAt_of_expMap_injOn (S.pointedFlow.atTime t) y (mul_pos hiota hrho)
-    (hinj StandardTerminalGeometry.E3 (S.metric t) (S.complete t ht) y rho hrho hcurv hvol')
+    (hinj (EuclideanSpace ℝ (Fin 3)) (S.metric t) (S.complete t ht) y rho hrho hcurv hvol')
 
 end DifferentialGeometry.RicciFlow
 end
@@ -237,11 +236,11 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
 private def standardTerminalMetricSequence (S : ℕ → PartialStandardSolution)
-    (time : ℕ → ℝ) (point : ℕ → StandardTerminalGeometry.E3) : PointedRiemannianSeq (𝓡 3) :=
+    (time : ℕ → ℝ) (point : ℕ → (EuclideanSpace ℝ (Fin 3))) : PointedRiemannianSeq (𝓡 3) :=
   ⟨fun i => ((S i).pointedFlow.atTime (time i)).repoint (point i)⟩
 
 theorem exists_standard_terminal_pairwise_metric_approximation_within_radius
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardTerminalGeometry.E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → (EuclideanSpace ℝ (Fin 3)))
     {tau rho : ℝ} (htau : 0 < tau) (hrho : 0 < rho)
     (htime : ∀ i, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1)
     (hscalar : ∀ r : ℝ, 0 < r → r < rho → ∃ A : ℝ, ∀ᶠ i in atTop,
@@ -250,7 +249,7 @@ theorem exists_standard_terminal_pairwise_metric_approximation_within_radius
     ∃ phi : ℕ → ℕ, StrictMono phi ∧
       ∀ r : ℝ, 0 < r → r < rho → ∀ eps : ℝ, 0 < eps → eps < 1 → ∀ m : ℕ,
         ∃ N : ℕ, ∀ k l : ℕ, N ≤ k → N ≤ l →
-          ∃ F : PartialDiffeomorph (𝓡 3) (𝓡 3) StandardTerminalGeometry.E3 StandardTerminalGeometry.E3 ∞,
+          ∃ F : PartialDiffeomorph (𝓡 3) (𝓡 3) (EuclideanSpace ℝ (Fin 3)) (EuclideanSpace ℝ (Fin 3)) ∞,
             F (point (phi k)) = point (phi l) ∧
             Nonempty (PartialDiffeomorphMetricApproximation
               (riemannianClosedBallOf ((S (phi k)).metric (time (phi k))) (point (phi k)) r)
@@ -261,7 +260,7 @@ theorem exists_standard_terminal_pairwise_metric_approximation_within_radius
   let Y := standardTerminalMetricSequence S time point
   have hc : SeqMetricComplete Y := ⟨fun i => (S i).pointedFlow_complete (time i) (htime i).1⟩
   have hconn : ∀ i, ConnectedSpace (Y.obj i).M := fun _ => by
-    change ConnectedSpace StandardTerminalGeometry.E3
+    change ConnectedSpace (EuclideanSpace ℝ (Fin 3))
     infer_instance
   apply exists_subsequence_bidirectional_pairwise_metric_approximation_within_radius Y hc hconn hrho
   · intro r hr hrrho m
@@ -288,7 +287,7 @@ theorem exists_standard_terminal_pairwise_metric_approximation_within_radius
     exact hb (S i) (time i) (htime i).1 (htime i).2.1 (htime i).2.2 (point i) hi y hy
 
 theorem exists_standard_terminal_pointed_convergence_within_radius
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → StandardTerminalGeometry.E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point : ℕ → (EuclideanSpace ℝ (Fin 3)))
     {tau rho : ℝ} (htau : 0 < tau) (hrho : 0 < rho)
     (htime : ∀ i, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1)
     (hscalar : ∀ r : ℝ, 0 < r → r < rho → ∃ A : ℝ, ∀ᶠ i in atTop,
@@ -324,7 +323,7 @@ theorem exists_standard_terminal_pointed_convergence_within_radius
   have hc : SeqMetricComplete Y := ⟨fun k => (S (f k)).pointedFlow_complete
     (time (f k)) (htime (f k)).1⟩
   have hconn : ∀ k, ConnectedSpace (Y.obj k).M := fun _ => by
-    change ConnectedSpace StandardTerminalGeometry.E3
+    change ConnectedSpace (EuclideanSpace ℝ (Fin 3))
     infer_instance
   let P : ∀ k, ProperMetricOn (Y.obj k) := fun k =>
     properMetricOn (Y.obj k) (hc.complete k) (hconn k)

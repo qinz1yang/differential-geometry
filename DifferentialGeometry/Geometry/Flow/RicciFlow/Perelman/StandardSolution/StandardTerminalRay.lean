@@ -18,7 +18,6 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-abbrev StandardTerminalRay.E3 := EuclideanSpace ℝ (Fin 3)
 
 private theorem quadratic_upper_bound_of_sub_le {a b D : ℝ}
     (h : a - b ≤ (D ^ 2 - 1) * b) : a ≤ D ^ 2 * b := by
@@ -27,7 +26,7 @@ private theorem quadratic_upper_bound_of_sub_le {a b D : ℝ}
     _ = D ^ 2 * b := by rw [sub_mul, one_mul, sub_add_cancel]
 
 theorem exists_standard_terminal_isometric_segment_of_scalar_escape
-    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point y : ℕ → StandardTerminalRay.E3)
+    (S : ℕ → PartialStandardSolution) (time : ℕ → ℝ) (point y : ℕ → (EuclideanSpace ℝ (Fin 3)))
     {tau rho : ℝ} (htau : 0 < tau) (hrho : 0 < rho)
     (htime : ∀ i, time i ∈ (S i).domain ∧ tau ≤ time i ∧ time i < 1)
     (hscalar : ∀ r : ℝ, 0 < r → r < rho → ∃ A : ℝ, ∀ᶠ i in atTop,
@@ -64,7 +63,7 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
         let _ : EMetricSpace L.M := L.emetricSpace
         let _ : MetricSpace L.M := EMetricSpace.toMetricSpace
           (fun x z => riemannianEDistOf_ne_top L.metric x z)
-        ∃ (phi : ℕ → ℕ) (gamma : ℕ → ℝ → StandardTerminalRay.E3) (g : C(Ico 0 rho, L.M)),
+        ∃ (phi : ℕ → ℕ) (gamma : ℕ → ℝ → (EuclideanSpace ℝ (Fin 3))) (g : C(Ico 0 rho, L.M)),
           StrictMono phi ∧ Isometry g ∧ g ⟨0, le_rfl, hrho⟩ = L.basepoint ∧
           (∀ n,
             let ell := (riemannianEDistOf ((S (f (phi n))).metric (time (f (phi n))))
@@ -143,11 +142,11 @@ theorem exists_standard_terminal_isometric_segment_of_scalar_escape
   obtain ⟨gamma, hgamma, phi, g, hphi, hg, hgbase, hconv, hescape, hmissing⟩ :=
     maps.exists_isometric_segment_subseq_limit_with_missing_endpoint_of_complete
       (fun n => (S (f n)).complete (time (f n)) (htime (f n)).1)
-      (fun _ => by change PreconnectedSpace StandardTerminalRay.E3; infer_instance)
+      (fun _ => by change PreconnectedSpace (EuclideanSpace ℝ (Fin 3)); infer_instance)
       hrho radius (fun n => (hradius n).1) hradiusconv (fun n => y (f n))
       (hdistance.comp hf.tendsto_atTop) (fun n => (htargets n).symm.subset)
       hlower hupper hcompact hradial
-  change ℕ → ℝ → StandardTerminalRay.E3 at gamma
+  change ℕ → ℝ → (EuclideanSpace ℝ (Fin 3)) at gamma
   let ell (n : ℕ) := (riemannianEDistOf ((S (f n)).metric (time (f n)))
     (point (f n)) (y (f n))).toReal
   have hell : Tendsto ell atTop (𝓝 rho) := hdistance.comp hf.tendsto_atTop
