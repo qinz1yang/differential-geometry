@@ -142,17 +142,6 @@ theorem wkpNormChart_finset_sum_le
       gcongr
       exact ih hS_mem
 
-theorem chartPushed_eq_zero_off_compact
-    [T2Space M] [SigmaCompactSpace M] (α : M) (u : M → ℝ) {y : EuclN}
-    (hy_target : y ∈ chartTargetEuclid (I := I) (M := M) α)
-    (hy_off : y ∉ toEuclidean '' ((extChartAt I α) ''
-      (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α) :
-        M → ℝ)))) :
-    chartPushed (I := I) (M := M)
-        (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α u y = 0 :=
-  DifferentialGeometry.Analysis.Sobolev.Chart.chartPushed_support_subset_compact_in_target
-    (I := I) (M := M) α u y hy_target hy_off
-
 theorem wkpNormChart_eq_finset_sum
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     (k : ℕ) {p : ℝ≥0∞} (hp : 1 ≤ p) (u : M → ℝ) :
