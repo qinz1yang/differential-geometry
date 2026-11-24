@@ -230,14 +230,10 @@ def timeDerivativeDriverResidualEstimateWithCurvatureLowerBound {P : OrientedThr
                     ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ (2 : ℕ))⁻¹ ≤
                   (((records (ind n) i).rescale (c n) (hc n)).static b).neck.scale
 
-private theorem transportDriverBoundParameters {D : ℝ → ℝ → Prop}
-    {Q₀ Q₁ t₀ t₁ : ℝ} (hQ : Q₀ = Q₁) (ht : t₀ = t₁) (h : D Q₀ t₀) : D Q₁ t₁ :=
-  Eq.mp (congrArg₂ D hQ ht) h
-
 private theorem transportDriverSlabBound {α : Type _} {D : α → ℝ → ℝ → Prop}
     {s₀ s₁ : α} {Q₀ Q₁ t₀ t₁ : ℝ} (hs : s₀ = s₁)
     (hQ : Q₀ = Q₁) (ht : t₀ = t₁) (h : D s₀ Q₀ t₀) : D s₁ Q₁ t₁ :=
-  transportDriverBoundParameters hQ ht (Eq.mp (congrArg (fun slab => D slab Q₀ t₀) hs) h)
+  Eq.mp (congrArg₂ (D s₁) hQ ht) (Eq.mp (congrArg (fun slab => D slab Q₀ t₀) hs) h)
 
 private theorem applyDriverResidue
     {H : Prop} {S : H → Type _} {Q : Prop}
@@ -389,9 +385,10 @@ theorem exists_cutoffRecords_and_forall_subseq_depthExtendable_of_timeDerivative
       ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime
         ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
         (min ((K n).time j₀.succ) (Tn n : ℝ)) := fun n j₀ =>
-    transportDriverBoundParameters
-      (D := fun Q t => ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime Q
-        (min ((K n).time j₀.succ) t)) (hQe n) (hTc n) (hslab0 n j₀)
+    Eq.mp
+      (congrArg₂ (fun Q t => ((K n).toHistory.event j₀).incoming.DerivativeBoundBefore Ctime Q
+        (min ((K n).time j₀.succ) t)) (hQe n) (hTc n))
+      (hslab0 n j₀)
   have hderF : ∀ n, (G n).DerivativeBoundBefore Ctime
       ((q.rescale (c n) (hc n)).neckRadius (Tn n) ^ 2)⁻¹
       (min (K n).horizon (Tn n : ℝ)) := fun n =>
