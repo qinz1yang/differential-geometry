@@ -40,18 +40,6 @@ theorem integrableOn_bilinear_fderiv_of_lipschitz
   filter_upwards [ae_restrict_mem hD] with z hz
   exact hC (f z) (hfK hz)
 
-theorem integrableOn_weighted_bilinear_fderiv_of_lipschitz
-    {f : ℂ → F} {L : ℝ≥0} (hf : LipschitzWith L f)
-    {D : Set ℂ} (hD : MeasurableSet D) (hDfinite : volume D ≠ ∞)
-    {K : Set F} (hK : IsCompact K) (hfK : MapsTo f D K)
-    (A : F → F →L[ℝ] F →L[ℝ] ℝ) (hA : ContinuousOn A K)
-    {weight : ℂ → ℝ} (hweight : AEStronglyMeasurable weight (volume.restrict D))
-    {C : ℝ} (hbound : ∀ᵐ z ∂volume.restrict D, ‖weight z‖ ≤ C) (v w : ℂ) :
-    IntegrableOn (fun z => weight z *
-      A (f z) (fderiv ℝ f z v) (fderiv ℝ f z w)) D := by
-  exact (integrableOn_bilinear_fderiv_of_lipschitz hf hD hDfinite hK hfK A hA v w).bdd_mul
-    hweight hbound
-
 end DifferentialGeometry.Analysis
 
 end
