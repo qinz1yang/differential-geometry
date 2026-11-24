@@ -1390,7 +1390,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Variati
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.InductiveSuccessor
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.LeibnizCoefficients
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.VariationalIdentity.SuccessorSource
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.H2
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.LocalRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Chart.VariationalData
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.L2
@@ -1402,7 +1401,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.Identity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.IntegralIdentity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.LaplacianDomain.Variational.SmoothApproximation
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2.NonSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ManifoldH2.Smooth
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.NirenbergCrossBound
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Ricci.PairingCLM
