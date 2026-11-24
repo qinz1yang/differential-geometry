@@ -15,7 +15,7 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open _root_.Bundle Filter _root_.Manifold Set
+open Filter Set
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
@@ -98,9 +98,9 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open _root_.Bundle Filter _root_.Manifold Set
+open Filter Set
 open DifferentialGeometry.Geometry DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Operator DifferentialGeometry.Tensor.Coordinates
+open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 open DifferentialGeometry.Analysis.Schauder

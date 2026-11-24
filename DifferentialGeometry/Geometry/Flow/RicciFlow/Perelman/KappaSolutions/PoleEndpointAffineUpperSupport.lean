@@ -9,9 +9,8 @@ noncomputable section
 
 namespace DifferentialGeometry.CheegerGromovCompactness
 
-open Filter _root_.Manifold Set TopologicalSpace
+open Filter Set TopologicalSpace
 open DifferentialGeometry.Geometry.Curvature
-open DifferentialGeometry.Geometry.Connection
 open DifferentialGeometry.Geometry.Riemannian.Geodesic
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.Perelman
