@@ -19,8 +19,8 @@ theorem eq_zero_of_integral_deriv_eq_neg_mul
     (hlam : 0 ≤ lam) :
     ∀ t ∈ Icc (0 : ℝ) T, y t = 0 := by
   intro t ht
-  have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, ht.1.trans ht.2⟩
-  have hbase : y t = y 0 + ∫ τ in (0 : ℝ)..t, d τ := hy t ht
+  have : (0 : ℝ) ∈ Icc (0 : ℝ) T := ⟨le_rfl, ht.1.trans ht.2⟩
+  have : y t = y 0 + ∫ τ in (0 : ℝ)..t, d τ := hy t ht
   have hsquare : y t ^ 2 = y 0 ^ 2 + ∫ τ in (0 : ℝ)..t, 2 * y τ * d τ := by
     refine Parabolic.QuasiLinear.sq_eq_base_add_integral_of_indefinite (hdint t ht) ?_
     intro x hx
@@ -28,7 +28,7 @@ theorem eq_zero_of_integral_deriv_eq_neg_mul
       simpa only [uIcc_of_le ht.1] using hx
     have hxT : x ∈ Icc (0 : ℝ) T :=
       ⟨hx'.1, hx'.2.trans ht.2⟩
-    have hxhy := hy x hxT
+    have := hy x hxT
     linarith
   have hsquare0 : y t ^ 2 = ∫ τ in (0 : ℝ)..t, 2 * y τ * d τ := by
     simpa only [hy0, pow_two, zero_mul, zero_add] using hsquare

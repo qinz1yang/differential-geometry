@@ -23,7 +23,7 @@ theorem IsMIntegralCurveOn.map
   have hD : (mfderiv I J f (γ t)).comp ((1 : ℝ →L[ℝ] ℝ).smulRight (V (γ t))) =
       (1 : ℝ →L[ℝ] ℝ).smulRight (W (f (γ t))) := by
     apply ContinuousLinearMap.ext
-    intro r
+    intro _
     simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
       one_apply_eq_self, map_smul, hrelated t ht]
   exact hD ▸ h

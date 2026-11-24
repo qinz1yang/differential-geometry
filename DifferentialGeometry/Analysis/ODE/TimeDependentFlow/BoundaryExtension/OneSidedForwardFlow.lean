@@ -67,7 +67,7 @@ private theorem flow_mfderiv_continuousWithinAt_zero_of_jointSmooth
       rw [show Φ 0 x = y₀ from rfl]
       exact continuousAt_extChartAt (I := I) y₀
     exact ContinuousAt.comp (g := fun y : M => c y) (f := fun s : ℝ => Φ s x) hcont_c horbit_cont
-  have hbase_nhds : (fun s : ℝ => c (Φ s x)) ⁻¹' c.target ∈ nhds (0 : ℝ) :=
+  have : (fun s : ℝ => c (Φ s x)) ⁻¹' c.target ∈ nhds (0 : ℝ) :=
     hbase_cont.preimage_mem_nhds (hctgt_open.mem_nhds hc0_target)
   have hfib : ∀ s : ℝ, Φ s x ∈ (chartAt H y₀).source →
       mfderivWithin 𝓘(ℝ, E) I c.symm c.target (c (Φ s x)) (P s)

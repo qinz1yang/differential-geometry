@@ -68,7 +68,7 @@ theorem time_dependent_vf_chart_local_picard_with_bounds
   have hCont_at_centre : ContinuousOn (fun t : ℝ => f t x₀) (Set.Icc 0 L) :=
     (hCont_t x₀).continuousOn
   have hcompactL : IsCompact (Set.Icc (0 : ℝ) L) := isCompact_Icc
-  have hnonemptyL : (Set.Icc (0 : ℝ) L).Nonempty := ⟨0, by simp [hL.le]⟩
+  have : (Set.Icc (0 : ℝ) L).Nonempty := ⟨0, by simp [hL.le]⟩
   obtain ⟨Mctr, hMctr⟩ :
       ∃ Mctr : ℝ, ∀ t ∈ Set.Icc (0 : ℝ) L, ‖f t x₀‖ ≤ Mctr := by
     have hbdd : Bornology.IsBounded ((fun t : ℝ => ‖f t x₀‖) '' Set.Icc 0 L) :=
@@ -81,11 +81,11 @@ theorem time_dependent_vf_chart_local_picard_with_bounds
   have ha_pos : 0 < a := by rw [ha_def]; linarith
   set r' : ℝ := r / 4 with hr'_def
   have hr'_pos : 0 < r' := by rw [hr'_def]; linarith
-  have hr'_lt_a : r' < a := by rw [hr'_def, ha_def]; linarith
+  have : r' < a := by rw [hr'_def, ha_def]; linarith
   set Lbound : ℝ := max Mctr 0 + K * a + 1 with hLbound_def
   have hLbound_pos : 0 < Lbound := by
-    have hKa : 0 ≤ K * a := mul_nonneg hK ha_pos.le
-    have hM0 : 0 ≤ max Mctr 0 := le_max_right _ _
+    have : 0 ≤ K * a := mul_nonneg hK ha_pos.le
+    have : 0 ≤ max Mctr 0 := le_max_right _ _
     rw [hLbound_def]; linarith
   set T : ℝ := min L ((a - r') / (Lbound + 1)) with hT_def
   have hT_pos : 0 < T := by
@@ -128,10 +128,10 @@ theorem time_dependent_vf_chart_local_picard_with_bounds
       exact Metric.mem_ball.mpr (lt_of_le_of_lt hy_le ha_lt_r)
     have h_x₀_open : x₀ ∈ Metric.ball x₀ r := Metric.mem_ball_self hr
     have hLip := (hLipt t ht').dist_le_mul y hy_open x₀ h_x₀_open
-    have hdist : dist y x₀ ≤ a := by
+    have : dist y x₀ ≤ a := by
       rw [Metric.mem_closedBall, haN] at hy
       exact hy
-    have hMctr_t : ‖f t x₀‖ ≤ max Mctr 0 :=
+    have : ‖f t x₀‖ ≤ max Mctr 0 :=
       le_trans (hMctr t ht') (le_max_left _ _)
     have hKKn_eq : (Kn : ℝ) = K := Real.coe_toNNReal _ hK
     calc ‖f t y‖
@@ -187,7 +187,7 @@ theorem time_dependent_vf_chart_local_picard_with_bounds
       have : (LboundN : ℝ) = Lbound := hLboundN
       rw [this]; exact hLb
     · exact hmul_max
-  have hr'_le_r : r' ≤ r := by rw [hr'_def]; linarith
+  have : r' ≤ r := by rw [hr'_def]; linarith
   have ha_le_r : a ≤ r := by rw [ha_def]; linarith
   have hball_aN_sub_r : Metric.closedBall x₀ (aN : ℝ) ⊆ Metric.closedBall x₀ r :=
     _root_.Metric.closedBall_subset_closedBall (by rw [haN]; exact ha_le_r)
@@ -206,7 +206,7 @@ theorem time_dependent_vf_chart_local_picard_with_bounds
       apply ODE.hasDerivWithinAt_picard_Icc t₀_set.2 hPL.continuousOn_uncurry
         β.continuous_compProj.continuousOn
         (fun _ _ ↦ β.compProj_mem_closedBall hPL.mul_max_le) y ht |>.congr_of_mem _ ht
-      intro t' ht'
+      intro _ ht'
       nth_rw 1 [← hβ]
       rw [ODE.FunSpace.compProj_of_mem ht', ODE.FunSpace.next_apply]
   choose! flow hflow_initial hflow_rest using hpt

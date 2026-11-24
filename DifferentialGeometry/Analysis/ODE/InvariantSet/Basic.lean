@@ -80,7 +80,7 @@ theorem IsIntegralCurve.mem_posTangentConeAt_of_mapsTo_Icc
   apply hC
   constructor
   · exact le_add_of_nonneg_right hpos.le
-  · have hlt' : h < b - a := hlt
+  · have : h < b - a := hlt
     linarith
 
 theorem HasDerivWithinAt.mem_posTangentConeAt_of_eventually_mem_right
@@ -160,7 +160,7 @@ theorem IsForwardInvariantForODE.inter
 
 theorem isForwardInvariantForODE_univ (f : ℝ → E → E) :
     IsForwardInvariantForODE f univ := by
-  intro a b hab γ hγ ha
+  intro a b hab γ hγ _
   exact mapsTo_univ γ _
 
 theorem Convex.vectorFieldTangentTo_of_sub_mem

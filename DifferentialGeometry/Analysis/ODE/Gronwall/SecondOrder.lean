@@ -75,7 +75,7 @@ lemma exists_gron_small
   have hfrac_le : A / (A + 1) ≤ 1 := by
     rw [div_le_iff₀ hA1_pos]
     linarith
-  have hbA_le : b * A ≤ B₀ / 2 := by
+  have : b * A ≤ B₀ / 2 := by
     have hhalf_nonneg : 0 ≤ B₀ / 2 := by positivity
     calc
       b * A = (B₀ / 2) * (A / (A + 1)) := by
@@ -104,7 +104,7 @@ lemma exists_gron_smallK
   have hA1_pos : 0 < A + 1 := by linarith
   have hden_pos : 0 < 2 * (A + 1) := by positivity
   refine ⟨K, B, lt_min zero_lt_one (div_pos hB₀ hden_pos), half_pos hB₀, ?_⟩
-  intro k hk_nonneg hk_le
+  intro k _ hk_le
   have hk_le_one : k ≤ 1 := hk_le.trans (min_le_left _ _)
   have hmax : max k 1 = 1 := max_eq_right hk_le_one
   have hgb :
@@ -126,7 +126,7 @@ lemma exists_gron_smallK
         field_simp [hA1_pos.ne']
       _ ≤ (B₀ / 2) * 1 := mul_le_mul_of_nonneg_left hfrac_le hhalf_nonneg
       _ = B₀ / 2 := by ring
-  have hkA_le : k * A ≤ B₀ / 2 := by
+  have : k * A ≤ B₀ / 2 := by
     calc
       k * A ≤ K * A := mul_le_mul_of_nonneg_right hk_le hA_nonneg
       _ ≤ (B₀ / (2 * (A + 1))) * A :=
@@ -167,7 +167,7 @@ theorem pair_le_gronwall2
         _ ≤ max K 1 * ‖Z t‖ + eps := le_add_of_nonneg_right heps
     · calc ‖Y'' t‖ ≤ K * ‖Y t‖ + eps := hbound t ht
         _ ≤ max K 1 * ‖Z t‖ + eps := by
-            have hmul : K * ‖Y t‖ ≤ max K 1 * ‖Z t‖ :=
+            have : K * ‖Y t‖ ≤ max K 1 * ‖Z t‖ :=
               mul_le_mul (le_max_left K 1) h2 (norm_nonneg _)
                 (hK.trans (le_max_left K 1))
             linarith

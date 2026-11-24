@@ -68,19 +68,19 @@ theorem nagumo_mapsTo_of_lipschitzOn_closedBall [CompleteSpace E]
       rw [Metric.infDist_eq_iInf]
       simpa [dist_eq_norm] using hmin.symm
     have heq : g x = q x := by simp [g, q, hdist]
-    have hnormal : inner ℝ (γ x - p) (f x p) ≤ 0 :=
+    have : inner ℝ (γ x - p) (f x p) ≤ 0 :=
       Convex.real_inner_sub_nonpos_of_norm_eq_iInf_of_mem_posTangentConeAt
         hconvex hp hmin (htangent x hx p hp)
     have hγR : dist (γ x) p₀ ≤ R := hbound (mem_Icc_of_Ico hx)
-    have hR : 0 ≤ R := dist_nonneg.trans hγR
+    have : 0 ≤ R := dist_nonneg.trans hγR
     have hpR : dist p p₀ ≤ 2 * R := by
-      have hnear : dist (γ x) p ≤ dist (γ x) p₀ := by
+      have : dist (γ x) p ≤ dist (γ x) p₀ := by
         rw [dist_eq_norm, ← hdist]
         exact Metric.infDist_le_dist_of_mem hp₀
       calc
         dist p p₀ ≤ dist p (γ x) + dist (γ x) p₀ := dist_triangle _ _ _
         _ ≤ 2 * R := by rw [dist_comm p]; linarith
-    have hLip : ‖f x (γ x) - f x p‖ ≤ (L : ℝ) * ‖γ x - p‖ :=
+    have : ‖f x (γ x) - f x p‖ ≤ (L : ℝ) * ‖γ x - p‖ :=
       (hL x hx).norm_sub_le (by change dist (γ x) p₀ ≤ 2 * R; linarith) hpR
     have hinner :
         inner ℝ (γ x - p) (f x (γ x) - f x p) ≤
@@ -92,8 +92,8 @@ theorem nagumo_mapsTo_of_lipschitzOn_closedBall [CompleteSpace E]
         2 * inner ℝ (γ x - p) (f x (γ x)) ≤
           2 * (L : ℝ) * Metric.infDist (γ x) C ^ 2
       rw [hdist]
-      have hnorm : 0 ≤ ‖γ x - p‖ := norm_nonneg _
-      have hLnonneg : 0 ≤ (L : ℝ) := L.coe_nonneg
+      have : 0 ≤ ‖γ x - p‖ := norm_nonneg _
+      have : 0 ≤ (L : ℝ) := L.coe_nonneg
       rw [inner_sub_right] at hinner
       nlinarith [sq_nonneg ‖γ x - p‖]
     intro r hr

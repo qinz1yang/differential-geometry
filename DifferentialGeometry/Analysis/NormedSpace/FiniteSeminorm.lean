@@ -27,8 +27,8 @@ theorem sum_sq_seminorm_add_le
       refine Finset.sum_le_sum ?_
       intro i _
       have hxy := hp_add i x y
-      have hx := hp_nonneg i x
-      have hy := hp_nonneg i y
+      have := hp_nonneg i x
+      have := hp_nonneg i y
       have hsquare : p i (x + y) ^ 2 ≤ (p i x + p i y) ^ 2 :=
         pow_le_pow_left₀ (hp_nonneg i (x + y)) hxy 2
       nlinarith [sq_nonneg (p i x - p i y)]
@@ -83,7 +83,7 @@ theorem sum_sq_seminorm_sum_le
       intro s
       refine Finset.induction_on s ?_ ?_
       · simp [hzero i]
-      · intro a s ha ih
+      · intro a s ha _
         rw [Finset.sum_insert ha, Finset.sum_insert ha]
         calc
           p i (u a + ∑ j ∈ s, u j) ≤

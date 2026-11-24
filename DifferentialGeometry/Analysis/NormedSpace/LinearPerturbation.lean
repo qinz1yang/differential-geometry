@@ -27,26 +27,26 @@ theorem marker_ratio_bounds_of_perturbation (u : H →L[ℝ] W) (v : H →L[ℝ]
     have h2 : c * (5 * R / 4) < 1 / 100 * (5 * R / 4) :=
       mul_lt_mul_of_pos_right hc (by linarith)
     linarith
-  have hvE : |v E - R| ≤ ‖E - F‖ := by
+  have : |v E - R| ≤ ‖E - F‖ := by
     rw [← hvF, ← map_sub, ← Real.norm_eq_abs]
     exact (v.le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) hv)
-  have huE : ‖u E - R • η‖ ≤ ‖E - F‖ := by
+  have : ‖u E - R • η‖ ≤ ‖E - F‖ := by
     rw [← huF, ← map_sub]
     exact (u.le_opNorm _).trans (mul_le_of_le_one_left (norm_nonneg _) hu)
   have hv1 : R - ‖E - F‖ ≤ v E := by linarith [neg_abs_le (v E - R)]
-  have hu1 : ‖u E‖ ≤ R * (7 / 2 * ℓ) + ‖E - F‖ := by
+  have : ‖u E‖ ≤ R * (7 / 2 * ℓ) + ‖E - F‖ := by
     have h := norm_le_insert' (u E) (R • η)
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hR] at h
-    have h' : R * ‖η‖ ≤ R * (7 / 2 * ℓ) := mul_le_mul_of_nonneg_left hη hR.le
+    have : R * ‖η‖ ≤ R * (7 / 2 * ℓ) := mul_le_mul_of_nonneg_left hη hR.le
     linarith
-  have hkey : ‖E - F‖ * (1 + 4 * ℓ) < ℓ * R / 2 := by
+  have : ‖E - F‖ * (1 + 4 * ℓ) < ℓ * R / 2 := by
     have h1 : ‖E - F‖ * (1 + 4 * ℓ) ≤ ‖E - F‖ * (5 * ℓ) :=
       mul_le_mul_of_nonneg_left (by linarith) (norm_nonneg _)
     have h2 : ‖E - F‖ * (5 * ℓ) < R / 80 * (5 * ℓ) :=
       mul_lt_mul_of_pos_right hd (by linarith)
     nlinarith
   refine ⟨by linarith, ?_⟩
-  have h4 : 4 * ℓ * (R - ‖E - F‖) ≤ 4 * ℓ * v E :=
+  have : 4 * ℓ * (R - ‖E - F‖) ≤ 4 * ℓ * v E :=
     mul_le_mul_of_nonneg_left hv1 (by linarith)
   nlinarith
 

@@ -39,7 +39,7 @@ theorem exists_smooth_leftEdge_coordinates
     simpa only [γ', Function.comp_def] using hφ.comp hmap
   have hfixed' : ∀ q ∈ Q, ∀ x : ℂ, 0 ≤ (-Complex.reCLM) x → v' (q, x) = -1 := by
     rintro ⟨p, z⟩ ⟨hp, hz⟩ x hx
-    have hx' : 0 ≤ -x.re := by simpa using hx
+    have : 0 ≤ -x.re := by simpa using hx
     have hxre : x.re ≤ 0 := by linarith
     dsimp only [v']
     rw [hfixed p hp x (Or.inl hxre)]
@@ -60,7 +60,7 @@ theorem exists_smooth_leftEdge_coordinates
         (b := 0) (by simp) hfixed_inc (hderiv p hp z) (by simpa using hzre)
         (t := 1) zero_le_one
       simpa only [Complex.reCLM_apply, Complex.one_re] using h
-    have hpos : 0 < (φ p 1 z).re := by
+    have : 0 < (φ p 1 z).re := by
       by_contra hnot
       have hle : (φ p 1 z).re ≤ 0 := le_of_not_gt hnot
       have hxre : (φ p 1 z).re = 0 := le_antisymm hle hge
@@ -74,7 +74,7 @@ theorem exists_smooth_leftEdge_coordinates
         simpa only [Function.comp_def, neg_one_smul] using hcomp
       have hfixed_rev : ∀ y : ℂ, 0 ≤ (-Complex.reCLM) y → (-v (p, y)) = -1 := by
         intro y hy
-        have hy' : 0 ≤ -y.re := by simpa using hy
+        have : 0 ≤ -y.re := by simpa using hy
         have hyre : y.re ≤ 0 := by linarith
         rw [hfixed p hp y (Or.inl hyre)]
       have htrans := integralCurve_eq_translation_in_constant_halfSpace
@@ -96,7 +96,7 @@ theorem exists_smooth_leftEdge_coordinates
       have hz_eq : z = x - 1 := by
         rw [hgroup] at hback
         exact hback
-      have hzneg : z.re = -1 := by
+      have : z.re = -1 := by
         rw [hz_eq]
         simp [x, hxre]
       linarith
