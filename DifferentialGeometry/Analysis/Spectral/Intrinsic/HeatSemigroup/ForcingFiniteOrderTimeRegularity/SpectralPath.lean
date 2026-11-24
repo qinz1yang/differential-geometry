@@ -44,20 +44,6 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-private lemma continuousLinearMap_map_fintype_sum
-    {ι V W : Type*} [Fintype ι]
-    [TopologicalSpace V] [AddCommMonoid V] [Module ℝ V]
-    [TopologicalSpace W] [AddCommMonoid W] [Module ℝ W]
-    (L : V →L[ℝ] W) (f : ι → V) :
-    L (∑ i, f i) = ∑ i, L (f i) := by
-  classical
-  change L (Finset.univ.sum f) = Finset.univ.sum (fun i => L (f i))
-  generalize (Finset.univ : Finset ι) = s
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-      rw [Finset.sum_insert hi, Finset.sum_insert hi, ContinuousLinearMap.map_add, ih]
-
 section FiniteOrderSpectralPathEngine
 
 open DifferentialGeometry.Analysis.Laplacian.TensorRegularity
@@ -526,8 +512,7 @@ theorem spectralPathFiniteOrder_section_jointContMDiffOn_local
       rw [Bundle.Trivialization.continuousLinearMapAt_apply,
         Bundle.Trivialization.coe_linearMapAt_of_mem _ hpbase]
     rw [h1, toSection_eq_sum_chartBasisFiberSection (I := I) (M := M) g 0 2 (T_rep p.2) α hpx,
-      continuousLinearMap_map_fintype_sum
-        ((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
+      map_sum ((trivializationAt (Tensor0SBundle.TensorRSModel 0 2 ℝ E)
         (fun y : M => Tensor0SBundle.TensorRSSpace 0 2 I y) α).continuousLinearMapAt
           ℝ p.1)]
     refine Finset.sum_congr rfl (fun Q _ => ?_)
@@ -617,7 +602,7 @@ theorem spectralPathFiniteOrder_toFun_timeJet_eq_of_coeff_jets_local
         Tensor0SBundle.TensorRSSpace.toModel v
           = Tensor0SBundle.TensorRSSpace.toModelL (𝕜 := ℝ) (I := I) 0 2 x v := fun v => rfl
     rw [h1, toSection_eq_sum_chartBasisFiberSection (I := I) (M := M) g 0 2 Z α hx,
-      h3, continuousLinearMap_map_fintype_sum
+      h3, map_sum
         (Tensor0SBundle.TensorRSSpace.toModelL (𝕜 := ℝ) (I := I) 0 2 x)]
     exact Finset.sum_congr rfl (fun Q _ => by
       rw [ContinuousLinearMap.map_smul
