@@ -81,11 +81,8 @@ theorem continuous_c {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) :
 theorem lam_nonneg {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) :
     0 ≤ B.lam := B.ellipticity_pos.le
 
-theorem capLam_pos {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) :
-    0 < B.capLam := lt_of_lt_of_le B.ellipticity_pos B.ellipticity_le_upper
-
 theorem capLam_nonneg {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω) :
-    0 ≤ B.capLam := B.capLam_pos.le
+    0 ≤ B.capLam := (lt_of_lt_of_le B.ellipticity_pos B.ellipticity_le_upper).le
 
 theorem bounded_a_on_compact {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {K : Set E} (hK : IsCompact K) :
