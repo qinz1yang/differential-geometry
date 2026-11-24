@@ -118,60 +118,6 @@ private theorem tensor0SModel_eval_update_basis_sum {s : ℕ}
       simp [smul_eq_mul]
 
 omit [CompleteSpace 𝕜] in
-private theorem tensor0SModel_one_eval_basis_sum
-    (basis : Module.Basis Idx 𝕜 E)
-    (α : Tensor0SModel (𝕜 := 𝕜) (E := E) 1) (v : E) :
-    α (fun _ : Fin 1 => v) =
-      ∑ k : Idx, basis.coord k v * α (fun _ : Fin 1 => basis k) := by
-  have hupdate (w : E) :
-      Function.update (fun _ : Fin 1 => v) (0 : Fin 1) w =
-        fun _ : Fin 1 => w := by
-    funext q
-    fin_cases q
-    simp
-  have h := tensor0SModel_eval_update_basis_sum basis α
-    (fun _ : Fin 1 => v) (0 : Fin 1) v
-  simpa [hupdate] using h
-
-omit [CompleteSpace 𝕜] in
-private theorem tensor0SModel_two_eval_first_basis_sum
-    (basis : Module.Basis Idx 𝕜 E)
-    (α : Tensor0SModel (𝕜 := 𝕜) (E := E) 2) (v w : E) :
-    α (fun q : Fin 2 => if q = 0 then v else w) =
-      ∑ k : Idx, basis.coord k v *
-        α (fun q : Fin 2 => if q = 0 then basis k else w) := by
-  let base : Fin 2 → E := fun q => if q = 0 then v else w
-  have hupdate (z : E) :
-      Function.update base (0 : Fin 2) z =
-        fun q : Fin 2 => if q = 0 then z else w := by
-    funext q
-    fin_cases q <;> simp [base]
-  have h := tensor0SModel_eval_update_basis_sum basis α base (0 : Fin 2) v
-  have hbase : Function.update base (0 : Fin 2) v = base := by
-    funext q
-    fin_cases q <;> simp [base]
-  simpa [hbase, hupdate] using h
-
-omit [CompleteSpace 𝕜] in
-private theorem tensor0SModel_two_eval_second_basis_sum
-    (basis : Module.Basis Idx 𝕜 E)
-    (α : Tensor0SModel (𝕜 := 𝕜) (E := E) 2) (v w : E) :
-    α (fun q : Fin 2 => if q = 0 then v else w) =
-      ∑ k : Idx, basis.coord k w *
-        α (fun q : Fin 2 => if q = 0 then v else basis k) := by
-  let base : Fin 2 → E := fun q => if q = 0 then v else w
-  have hupdate (z : E) :
-      Function.update base (1 : Fin 2) z =
-        fun q : Fin 2 => if q = 0 then v else z := by
-    funext q
-    fin_cases q <;> simp [base]
-  have h := tensor0SModel_eval_update_basis_sum basis α base (1 : Fin 2) w
-  have hbase : Function.update base (1 : Fin 2) w = base := by
-    funext q
-    fin_cases q <;> simp [base]
-  simpa [hbase, hupdate] using h
-
-omit [CompleteSpace 𝕜] in
 theorem covariantDeriv_tensor0SModelAt_apply_basis_slots {s : ℕ}
     (basis : Module.Basis Idx 𝕜 E)
     (dα_X : Tensor0SModel (𝕜 := 𝕜) (E := E) s)
@@ -247,7 +193,18 @@ theorem covariantDeriv_tensor0SModelAt_one_apply_basis
     fin_cases q
     simp
   rw [hcorr]
-  rw [tensor0SModel_one_eval_basis_sum basis α (ΓX (basis j))]
+  have hsum : α (fun _ : Fin 1 => ΓX (basis j)) =
+      ∑ k : Idx, basis.coord k (ΓX (basis j)) * α (fun _ : Fin 1 => basis k) := by
+    have hupdate (w : E) :
+        Function.update (fun _ : Fin 1 => ΓX (basis j)) (0 : Fin 1) w =
+          fun _ : Fin 1 => w := by
+      funext q
+      fin_cases q
+      simp
+    have h := tensor0SModel_eval_update_basis_sum basis α
+      (fun _ : Fin 1 => ΓX (basis j)) (0 : Fin 1) (ΓX (basis j))
+    simpa [hupdate] using h
+  rw [hsum]
 
 omit [CompleteSpace 𝕜] in
 theorem covariantDeriv_tensor0SModelAt_two_apply_basis
@@ -283,8 +240,36 @@ theorem covariantDeriv_tensor0SModelAt_two_apply_basis
       funext q
       fin_cases q <;> simp
   rw [hfin]
-  rw [tensor0SModel_two_eval_first_basis_sum basis A (ΓX (basis j)) (basis l)]
-  rw [tensor0SModel_two_eval_second_basis_sum basis A (basis j) (ΓX (basis l))]
+  have hfirst : A (fun q : Fin 2 => if q = 0 then ΓX (basis j) else basis l) =
+      ∑ k : Idx, basis.coord k (ΓX (basis j)) *
+        A (fun q : Fin 2 => if q = 0 then basis k else basis l) := by
+    let base : Fin 2 → E := fun q => if q = 0 then ΓX (basis j) else basis l
+    have hupdate (z : E) :
+        Function.update base (0 : Fin 2) z =
+          fun q : Fin 2 => if q = 0 then z else basis l := by
+      funext q
+      fin_cases q <;> simp [base]
+    have h := tensor0SModel_eval_update_basis_sum basis A base (0 : Fin 2) (ΓX (basis j))
+    have hbase : Function.update base (0 : Fin 2) (ΓX (basis j)) = base := by
+      funext q
+      fin_cases q <;> simp [base]
+    simpa [hbase, hupdate] using h
+  have hsecond : A (fun q : Fin 2 => if q = 0 then basis j else ΓX (basis l)) =
+      ∑ k : Idx, basis.coord k (ΓX (basis l)) *
+        A (fun q : Fin 2 => if q = 0 then basis j else basis k) := by
+    let base : Fin 2 → E := fun q => if q = 0 then basis j else ΓX (basis l)
+    have hupdate (z : E) :
+        Function.update base (1 : Fin 2) z =
+          fun q : Fin 2 => if q = 0 then basis j else z := by
+      funext q
+      fin_cases q <;> simp [base]
+    have h := tensor0SModel_eval_update_basis_sum basis A base (1 : Fin 2) (ΓX (basis l))
+    have hbase : Function.update base (1 : Fin 2) (ΓX (basis l)) = base := by
+      funext q
+      fin_cases q <;> simp [base]
+    simpa [hbase, hupdate] using h
+  rw [hfirst]
+  rw [hsecond]
   abel
 
 omit [CompleteSpace 𝕜] in
