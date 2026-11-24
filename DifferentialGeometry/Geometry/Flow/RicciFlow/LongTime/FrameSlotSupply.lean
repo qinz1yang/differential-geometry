@@ -201,7 +201,7 @@ def R4Slot {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry
       depthExtensionBlock (fun k => (F.tower.history (ind k)).rescale (c k) (hc k)) t y'
         (centerScalar (fun k => (F.tower.history (ind k)).rescale (c k) (hc k)) t y')
 
-theorem sepBound {R : ℕ → ℝ} (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (C : ℝ) (hC : 0 ≤ C) :
+theorem sepBound {R : ℕ → ℝ} (hR : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n) (C : ℝ) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ s : ℝ, ((n : ℝ) + 1) * R n ≤ s →
       2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) < s := by
   have hR1 : ∀ᶠ n in atTop, 1 ≤ R n := by
@@ -336,8 +336,8 @@ theorem exists_cutoffSlot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
         2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) <
           (((F.tower.history (ind n)).recordsKRescale (hc n) (recKHo n) j hj).static b
             ).neck.scale := by
-    intro T _ C hC
-    obtain ⟨N, hN⟩ := sepBound hRr C hC
+    intro T _ C _
+    obtain ⟨N, hN⟩ := sepBound hRr C
     filter_upwards [eventually_ge_atTop N] with n hn j hj b _
     refine hN n hn _ ?_
     have h1 := hscaleK n j hj b

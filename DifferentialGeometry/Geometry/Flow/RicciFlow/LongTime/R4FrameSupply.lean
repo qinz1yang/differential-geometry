@@ -249,8 +249,8 @@ theorem r4Slot_of_engine {P : OrientedThreeStage.{u}} {g : P.Metric}
         2 * max (3 / ((1 : ℝ) / 100) ^ 2) (C * R n) <
           (((F.tower.history (ind n)).recordsKRescale (hc n) (recKHo n) j hj).static b
             ).neck.scale := by
-    intro T _ C hC
-    obtain ⟨N, hN⟩ := sepBound hRr C hC
+    intro T _ C _
+    obtain ⟨N, hN⟩ := sepBound hRr C
     filter_upwards [eventually_ge_atTop N] with n hn j hj b _
     refine hN n hn _ ?_
     have h1 := hscaleK n j hj b
