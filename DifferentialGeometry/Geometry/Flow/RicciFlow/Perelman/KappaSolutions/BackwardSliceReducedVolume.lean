@@ -68,15 +68,6 @@ private theorem backwardSliceApproximateMetricCompactness_of_redLength_le
     (fun k => properMetricOn (X.obj (phi k)) (hcomplete.complete (phi k)) (hconnected (phi k)))
     hpair⟩
 
-private theorem exists_backward_slice_centers_with_approximate_metric_compactness
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i) :
-    ∃ q : ℕ → F.M,
-      (∀ i, redLength F.S 0 p (q i) (tau i) ≤ (Module.finrank ℝ E : ℝ) / 2) ∧
-      backwardSliceApproximateMetricCompactness F hF tau htau q := by
-  classical
-  choose q hq using fun i => exists_redLength_le_half_finrank_of_ancient F hF p (htau i)
-  exact ⟨q, hq, backwardSliceApproximateMetricCompactness_of_redLength_le F hF p tau htau q hq⟩
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 
@@ -353,33 +344,6 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
 
 variable (F : PointedFlowData.{u, uE, uH} (I := I) ancientTimeInterval)
 
-private theorem exists_backward_slice_reducedLength_limit_with_mass
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    (p : F.M) (tau : ℕ → ℝ) (htau : ∀ i, 0 < tau i)
-    (hescape : Tendsto tau atTop atTop) (q : ℕ → F.M)
-    {A : ℝ} (hbase : ∀ i, redLength F.S 0 p (q i) (tau i) ≤ A) :
-    ∃ (P : PointedRiemannianManifold.{u, uE, uH} (I := I)) (phi : ℕ → ℕ),
-      StrictMono phi ∧
-      ∃ (Phi : PointedRiemannianConvergenceMaps (backwardSliceSequence F tau htau q) P phi)
-        (C : MetricConvergenceData Phi),
-        (∀ i, C.domain i = CanonicalMetricCompactness.canonicalSourceData Phi i) ∧
-        (∀ i, (C.domain i).referenceMetric = (C.domain i).limitMetric) ∧
-        MetricComplete P ∧ ConnectedSpace P.M ∧
-        ∃ ell : C(P.M, ℝ), (∀ x, 0 ≤ ell x) ∧ ell P.basepoint ≤ A ∧
-          (∀ x y, |Real.sqrt (ell x) - Real.sqrt (ell y)| ≤
-            Real.sqrt 3 / 2 * (riemannianEDistOf P.metric x y).toReal) ∧
-          (∀ K : Set P.M, IsCompact K → TendstoUniformlyOn
-            (fun i x => redLength F.S 0 p (Phi.map i x) (tau (phi i))) ell atTop K) ∧
-          normalizedShrinkerMass P.metric ell = asymptoticReducedVolume F.S 0 p := by
-  let _ : NeZero (Module.finrank ℝ E) := neZero_finrank_of_isAncientKappaSolution F hF
-  obtain ⟨P, phi, hphi, Phi, C, hcanonical, href, hcomplete, hconnected,
-      ell, hnonneg, hbaseLimit, hLip, hconv⟩ :=
-    exists_backward_slice_reducedLength_limit F hF p tau htau q hbase
-  refine ⟨P, phi, hphi, Phi, C, hcanonical, href, hcomplete, hconnected,
-    ell, hnonneg, hbaseLimit, hLip, hconv, ?_⟩
-  exact normalizedShrinkerMass_eq_asymptoticReducedVolume_of_reducedLength_limit F hF
-    p tau htau q P (hescape.comp hphi.tendsto_atTop) Phi C hcanonical hcomplete ell
-    (fun x => (hconv {x} isCompact_singleton).tendsto_at (mem_singleton x))
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions
 

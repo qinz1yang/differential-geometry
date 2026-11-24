@@ -268,12 +268,6 @@ local instance terminalConstantRankProductSemilocallySimplyConnected :
     SemilocallySimplyConnectedSpace F.M :=
   manifold_semilocallySimplyConnectedSpace (I := I) (M := F.M)
 
-omit [I.Boundaryless] in
-private theorem terminalTangentFinrank_aux (x : F.M) :
-    Module.finrank ℝ (TangentSpace I x) = 3 :=
-  (show Module.finrank ℝ (TangentSpace I x) =
-    Module.finrank ℝ (DifferentialGeometry.Topology.Morse.MorseModel 3) from rfl).trans
-    DifferentialGeometry.Topology.Morse.finrank_morseModel_three
 
 theorem terminalGlobalAlternative_of_terminalConstantRankParallelKernel
     [ConnectedSpace F.M] {kappa : ℝ}

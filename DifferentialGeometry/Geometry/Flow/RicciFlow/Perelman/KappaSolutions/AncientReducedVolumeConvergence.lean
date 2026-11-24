@@ -162,13 +162,6 @@ theorem ancient_reducedVolume_tendsto_terminal
   exact tendsto_lintegral_of_dominated_convergence_of_measure_sandwich bound
     hmeas hbound hfin hpoint hc hlower hupper
 
-private theorem ancient_reducedVolume_upperSemicontinuousWithinAt_terminal
-    {kappa : ℝ} (hF : IsAncientKappaSolution kappa F)
-    {tau : ℝ} (htau : 0 < tau) (p : F.M) :
-    UpperSemicontinuousWithinAt (fun T => intrinsicReducedVolume F.S T p tau) (Iio 0) 0 := by
-  have hcont : ContinuousWithinAt (fun T => intrinsicReducedVolume F.S T p tau) (Iio 0) 0 :=
-    ancient_reducedVolume_tendsto_terminal F hF htau p
-  exact hcont.upperSemicontinuousWithinAt
 
 theorem ancient_reducedVolume_antitone
     {kappa : ℝ} (hF : IsAncientKappaSolution kappa F) (p : F.M) :

@@ -365,42 +365,6 @@ private theorem eventually_le_edistOf_atZero_of_lower_bound
   exact le_edistOf_of_quad (I := I) ((X.term i).S.base.metric 0)
     ((X.term i).S.base.metric t) hc (hi t ht) x y
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private theorem eventually_riemannianClosedBall_atTime_subset_atZero
-    (X : PointedFlowSeq.{u, uE, uH} (I := I))
-    (hlower : ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
-      ∀ᶠ i in atTop,
-        let _ : TopologicalSpace (X.term i).M := (X.term i).topology
-        let _ : ChartedSpace H (X.term i).M := (X.term i).charted
-        let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
-        ∀ t ∈ Set.Icc (-T) 0, ∀ x : (X.term i).M, ∀ v : TangentSpace I x,
-          c * ((X.term i).S.base.metric 0).inner x v v ≤
-            ((X.term i).S.base.metric t).inner x v v) :
-    ∀ T : ℝ, 0 < T → ∃ c : ℝ, 0 < c ∧
-      ∀ᶠ i in atTop,
-        let _ : TopologicalSpace (X.term i).M := (X.term i).topology
-        let _ : ChartedSpace H (X.term i).M := (X.term i).charted
-        let _ : IsManifold I ∞ (X.term i).M := (X.term i).smooth
-        ∀ t ∈ Set.Icc (-T) 0, ∀ A : ℝ, 0 < A →
-          {y : (X.term i).M |
-              riemannianEDistOf (I := I) ((X.term i).S.base.metric t)
-                (X.term i).basepoint y ≤ ENNReal.ofReal (Real.sqrt c * A)} ⊆
-            {y : (X.term i).M |
-              riemannianEDistOf (I := I) ((X.term i).S.base.metric 0)
-                (X.term i).basepoint y ≤ ENNReal.ofReal A} := by
-  intro T hT
-  obtain ⟨c, hc, hev⟩ := eventually_le_edistOf_atZero_of_lower_bound (I := I) X hlower T hT
-  refine ⟨c, hc, hev.mono ?_⟩
-  intro i hi _ _ _ t ht A hA y hy
-  have hstep := hi t ht (X.term i).basepoint y
-  have hsplit : ENNReal.ofReal (Real.sqrt c * A) =
-      ENNReal.ofReal (Real.sqrt c) * ENNReal.ofReal A :=
-    ENNReal.ofReal_mul (Real.sqrt_nonneg c)
-  rw [hsplit] at hy
-  have h0 : ENNReal.ofReal (Real.sqrt c) ≠ 0 :=
-    ne_of_gt (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr hc))
-  have htop : ENNReal.ofReal (Real.sqrt c) ≠ ⊤ := ENNReal.ofReal_ne_top
-  exact (ENNReal.mul_le_mul_iff_right h0 htop).mp (hstep.trans hy)
 
 structure AncientFlowLimitExtension
     (X : PointedFlowSeq.{u, uE, uH} (I := I))

@@ -66,18 +66,5 @@ theorem NormalizedSequence.exists_terminal_curvDerivNorm_bound
       rw [riemannianEDistOf_self]
       exact bot_le)
 
-private theorem exists_terminal_derivative_bound_on_prefix
-    {eps kappa sigma : ℝ} {Phi : ℝ → ℝ} (X : NormalizedSequence.{u} eps kappa sigma Phi)
-    (N m : ℕ) : ∃ C : ℝ, ∀ i, i < N → ∀ y : (X.term i).M,
-      curvDerivNorm (I := Topology.Manifold.ThreeSpaceModel) m ((X.term i).S.base.metric 0) y ≤ C := by
-  induction N with
-  | zero => exact ⟨0, fun i hi => absurd hi (Nat.not_lt_zero i)⟩
-  | succ N ih =>
-    obtain ⟨C, hC⟩ := ih
-    obtain ⟨K, hK⟩ := X.exists_terminal_curvDerivNorm_bound N m
-    refine ⟨max C K, fun i hi y => ?_⟩
-    rcases Nat.lt_succ_iff_lt_or_eq.mp hi with hlt | rfl
-    · exact (hC i hlt y).trans (le_max_left _ _)
-    · exact (hK y).trans (le_max_right _ _)
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
