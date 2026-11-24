@@ -2623,7 +2623,6 @@ public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 public import DifferentialGeometry.Analysis.ODE.Flow.Gluing
 public import DifferentialGeometry.Analysis.ODE.Flow.Growth
 public import DifferentialGeometry.Analysis.ODE.Flow.HalfSpace
-public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.ChartLocalInfiniteOrder
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.FiniteOrder
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.InfiniteOrder
 public import DifferentialGeometry.Analysis.ODE.Flow.HigherRegularity.SmoothDependence
