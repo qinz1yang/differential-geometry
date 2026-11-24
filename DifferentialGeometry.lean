@@ -1347,7 +1347,6 @@ public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.BaseFCh
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Bootstrap.H2RegularitySuccessor
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.CommutatorRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.Defs
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.EffectiveSourceRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.EffectiveSourceSuccessorRegularity
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.InteriorH2
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Iterated.NirenbergInterior.MixedPartials
