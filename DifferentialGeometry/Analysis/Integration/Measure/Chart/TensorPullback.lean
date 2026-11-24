@@ -64,17 +64,6 @@ lemma tensorTrivProjPushedNormSq_apply_of_notMem
   unfold tensorTrivProjPushedNormSq
   simp [hy]
 
-lemma tensorTrivProjPushedNormSq_nonneg
-    (r s : ℕ) (α : M)
-    (S : Π b : M, TensorRSSpace r s I b)
-    (y : EuclN) :
-    0 ≤ tensorTrivProjPushedNormSq (I := I) (M := M) r s α S y := by
-  classical
-  unfold tensorTrivProjPushedNormSq
-  split_ifs with hy
-  · exact sq_nonneg _
-  · exact le_rfl
-
 theorem tensorTrivProjPushedNormSq_continuousOn_chartTarget
     (r s : ℕ) (α : M)
     (S : Π b : M, TensorRSSpace r s I b)
