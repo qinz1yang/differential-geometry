@@ -5,7 +5,6 @@ public import DifferentialGeometry.Topology.ThreeManifold.ChartSphereBall
 
 @[expose] public section
 
-noncomputable section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology

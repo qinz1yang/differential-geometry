@@ -20,7 +20,6 @@ import all Mathlib.Topology.Separation.Regular
 
 @[expose] public section
 
-noncomputable section
 
 open Set Metric Manifold
 open scoped Manifold ContDiff Topology
