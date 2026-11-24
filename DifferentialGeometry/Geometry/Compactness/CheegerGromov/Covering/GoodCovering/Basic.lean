@@ -411,8 +411,7 @@ theorem exists_finite_cover (hd : InjectivityRadiusDecay (I := I) X) (hre : hd.R
   simp only [Set.mem_ofPred_eq]
   linarith
 
-structure GoodCovering (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
-    (hD : 0 < D) where
+structure GoodCovering (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat) where
   centers : Set ((X.obj k).M)
   disjoint : centers.PairwiseDisjoint (hd.lambdaBall D k)
   maximal : ∀ T : Set ((X.obj k).M),
@@ -426,7 +425,7 @@ structure GoodCovering (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : 
      ENNReal.ofReal (hd.lambda D (hd.dist k x (X.obj k).basepoint)) ≤ edist x y)
 
 theorem exists_goodCovering (hd : InjectivityRadiusDecay (I := I) X) (D : Real) (k : Nat)
-    (hD : 0 < D) : Nonempty (hd.GoodCovering D k hD) := by
+    (hD : 0 < D) : Nonempty (hd.GoodCovering D k) := by
   obtain ⟨S, hSdisj, hSmax⟩ := hd.exists_lambdaNet D k
   exact ⟨{ centers := S
            disjoint := hSdisj
