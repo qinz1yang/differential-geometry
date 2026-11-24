@@ -200,9 +200,6 @@ namespace ObservedComparisonRecord
 
 variable {H : ObservedHistory.{u}} {c A : ℝ}
 
-theorem not_nonempty_of_threshold_lt (h : extinctionThreshold c A < H.horizon) :
-    ¬ Nonempty (ObservedComparisonRecord H c A) :=
-  fun hne => (isEmpty_of_threshold_lt h).false hne.some
 
 end ObservedComparisonRecord
 
