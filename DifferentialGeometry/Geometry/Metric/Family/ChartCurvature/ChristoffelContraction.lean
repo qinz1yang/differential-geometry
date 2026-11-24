@@ -85,7 +85,7 @@ theorem chartChristoffelContraction_opens_contDiffOn
     ContDiffOn ℝ ∞
       (fun p => chartChristoffelContraction (g (t p)) α (v p) (w p) (x p)) s := by
   apply chartChristoffelContraction_contDiffOn hg α ht hx hv hw htD
-  rwa [interior_extChartAt_opens_target]
+  rwa [extChartAt_opens_target, U.isOpen.interior_eq]
 
 theorem chartChristoffelContraction_opens_joint_contDiffOn
     {U : TopologicalSpace.Opens E} {D : RealTimeInterval}

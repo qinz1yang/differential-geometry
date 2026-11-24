@@ -19,8 +19,4 @@ theorem extChartAt_opens_target (U : TopologicalSpace.Opens F) (α : U) :
   rw [OpenPartialHomeomorph.subtypeRestr_def, OpenPartialHomeomorph.trans_refl,
     TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target]
 
-theorem interior_extChartAt_opens_target (U : TopologicalSpace.Opens F) (α : U) :
-    interior (extChartAt 𝓘(ℝ, F) α).target = (U : Set F) := by
-  rw [extChartAt_opens_target, U.isOpen.interior_eq]
-
 end DifferentialGeometry
