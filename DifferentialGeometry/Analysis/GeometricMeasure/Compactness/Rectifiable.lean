@@ -6,8 +6,6 @@ Authors: Zhengyang Zhang
 module
 
 public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.Rectifiability
-public import DifferentialGeometry.Analysis.GeometricMeasure.Density.Semicontinuity
-public import DifferentialGeometry.Analysis.GeometricMeasure.Varifold.RadonConvergence
 
 @[expose] public section
 
