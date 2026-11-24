@@ -1518,7 +1518,6 @@ public import DifferentialGeometry.Analysis.Estimates.ElementaryBounds
 public import DifferentialGeometry.Analysis.Estimates.EnergyPairing
 public import DifferentialGeometry.Analysis.Estimates.ExponentialSums
 public import DifferentialGeometry.Analysis.Estimates.FilterBounds
-public import DifferentialGeometry.Analysis.Estimates.FiniteSumYoung
 public import DifferentialGeometry.Analysis.Estimates.FirstOrderInterpolation
 public import DifferentialGeometry.Analysis.Estimates.GaussianSeries
 public import DifferentialGeometry.Analysis.Estimates.GeometricTail
