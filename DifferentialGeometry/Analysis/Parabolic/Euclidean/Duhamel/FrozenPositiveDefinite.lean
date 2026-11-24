@@ -314,9 +314,6 @@ theorem spd_factorLap (A : Matrix n n ℝ) (hA : A.PosDef)
     change inner ℝ (EuclideanSpace.basisFun n ℝ i)
       (spdSqrtEquiv A hA (spdSqrtEquiv A hA (EuclideanSpace.basisFun n ℝ j))) = A i j
     rw [spdSqrt_comp]
-    change (⟪EuclideanSpace.basisFun n ℝ i,
-      Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A
-        (EuclideanSpace.basisFun n ℝ j)⟫_ℝ) = A i j
     rw [Matrix.inner_toEuclideanCLM]
     simp [EuclideanSpace.basisFun_apply, dotProduct, Matrix.mulVec]
   rw [show factorLap (spdSqrtEquiv A hA) B =
