@@ -114,11 +114,6 @@ theorem not_loopFamilyEmbeddedOffFinset_of_constantLoop
       linarith
   exact hne (hinj hconst)
 
-omit hBoundary hT2 hCompact hNonempty [SigmaCompactSpace M] in
-theorem loopFamilyEmbeddedOffFinset_empty (γ : ℝ → ContinuousFreeLoop M) :
-    LoopFamilyEmbeddedOffFinset (M := M) γ (∅ : Set ℝ) :=
-  LoopFamilyEmbeddedOffFinset.of_slicewiseEmbedding fun t ht => (Set.notMem_empty t ht).elim
-
 omit [CompleteSpace E] [SigmaCompactSpace M] hT2 hCompact hNonempty hBoundary in
 theorem curveShorteningUniformLocalDependence_iff_familyExtension
     (B : SmoothMetricWindow (I := I) (M := M) D a b) {d : ℝ} (had : a < d)
