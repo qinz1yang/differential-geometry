@@ -31,12 +31,9 @@ theorem CircleRegion.defining_continuous (l : Fin R.definingCount) :
     Continuous (R.defining l) :=
   (R.defining_smooth l).continuous
 
-theorem CircleRegion.isClosed_cornerBase : IsClosed R.cornerBase :=
-  R.cornerBase_compact.isClosed
-
 theorem CircleRegion.isCompact_traceSet : IsCompact (R.traceSet i) := by
   refine R.cornerBase_compact.of_isClosed_subset ?_ (fun c hc => hc.1)
-  exact R.isClosed_cornerBase.inter
+  exact R.cornerBase_compact.isClosed.inter
     (isClosed_eq (R.defining_continuous i) continuous_const)
 
 theorem CircleRegion.defining_nonpos {c : R.Base} (hc : c ∈ R.cornerBase)
