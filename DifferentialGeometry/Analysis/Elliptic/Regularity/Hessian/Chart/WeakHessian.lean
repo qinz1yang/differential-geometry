@@ -119,28 +119,6 @@ theorem chosenChartFirstWeakPartial_memLp_chartTarget
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
     (chartPushedPouFun_memW1p (I := I) (M := M) g α hu_h) j
 
-theorem chosenChartFirstWeakPartial_locally_memLp
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
-    (j : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α j) 2
-      ((volume : Measure EuclN).restrict K) := by
-  have h_global :
-      MemLp (chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α j) 2
-        ((volume : Measure EuclN).restrict
-          (chartTargetEuclid (I := I) (M := M) α)) :=
-    chosenChartFirstWeakPartial_memLp_chartTarget (I := I) (M := M) g α hu_h j
-  have h_measure : ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)).restrict K =
-      (volume : Measure EuclN).restrict K :=
-    (Measure.restrict_restrict hK_compact.isClosed.measurableSet).trans
-      (congrArg (fun s : Set EuclN => (volume : Measure EuclN).restrict s)
-        (Set.inter_eq_self_of_subset_left hK_in))
-  exact h_measure ▸ h_global.restrict K
-
 noncomputable def chosenChartSecondWeakPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -189,27 +167,6 @@ theorem chosenChartSecondWeakPartial_memLp_chartTarget
   unfold chosenChartSecondWeakPartial
   exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
     h_inner_memW1p l
-
-theorem chosenChartSecondWeakPartial_locally_memLp
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
-    (k l : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (chosenChartSecondWeakPartial (I := I) (M := M) (u_h := u_h) g α k l) 2
-      ((volume : Measure EuclN).restrict K) := by
-  have h_global := chosenChartSecondWeakPartial_memLp_chartTarget
-    (I := I) (M := M) g α hu_h k l
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have h_eq : ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)).restrict K =
-      (volume : Measure EuclN).restrict K := by
-    rw [Measure.restrict_restrict hK_meas]
-    congr 1
-    exact Set.inter_eq_self_of_subset_left hK_in
-  rw [← h_eq]
-  exact h_global.restrict K
 
 noncomputable def chartChristoffelCorrectionWeak
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -281,43 +238,6 @@ private lemma chartChristoffel_toE_symm_bounded_on_compact
     rw [hKne] at hy
     exact absurd hy (Set.notMem_empty y)
 
-private lemma chartChristoffelCorrectionWeak_summand_memLp
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
-    (k l m : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (fun y : EuclN =>
-        chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y) *
-          chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m y) 2
-      ((volume : Measure EuclN).restrict K) := by
-  classical
-  have h_partial_memLp : MemLp
-      (chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m) 2
-      ((volume : Measure EuclN).restrict K) :=
-    chosenChartFirstWeakPartial_locally_memLp (I := I) (M := M) g α hu_h m
-      hK_compact hK_in
-  obtain ⟨C, hC_nn, hC_bd⟩ := chartChristoffel_toE_symm_bounded_on_compact
-    (I := I) (M := M) g α k l m hK_compact hK_in
-  have h_chris_contOn_K : ContinuousOn (fun y : EuclN =>
-      chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y)) K :=
-    (chartChristoffel_toE_symm_continuousOn_chartTargetEuclid
-      (I := I) (M := M) g α k l m).mono hK_in
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have h_chris_aemeas :
-      AEStronglyMeasurable (fun y : EuclN =>
-        chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y))
-        ((volume : Measure EuclN).restrict K) := by
-    refine ContinuousOn.aestronglyMeasurable_of_isCompact h_chris_contOn_K
-      hK_compact hK_meas
-  refine MemLp.of_le_mul (c := C) h_partial_memLp
-    (h_chris_aemeas.mul h_partial_memLp.aestronglyMeasurable) ?_
-  refine (MeasureTheory.ae_restrict_iff' hK_meas).mpr ?_
-  refine Filter.Eventually.of_forall (fun y hy => ?_)
-  simp only [Real.norm_eq_abs, abs_mul]
-  exact mul_le_mul_of_nonneg_right (hC_bd y hy) (abs_nonneg _)
-
 theorem chartChristoffelCorrectionWeak_memLp_chartTarget_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
@@ -328,10 +248,49 @@ theorem chartChristoffelCorrectionWeak_memLp_chartTarget_compact
     MemLp (chartChristoffelCorrectionWeak (I := I) (M := M) (u_h := u_h) g α k l) 2
       ((volume : Measure EuclN).restrict K) := by
   classical
+  have h_partial_memLp (m : Fin (Module.finrank ℝ E)) :
+      MemLp (chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m) 2
+        ((volume : Measure EuclN).restrict K) := by
+    have h_global :
+        MemLp (chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m) 2
+          ((volume : Measure EuclN).restrict
+            (chartTargetEuclid (I := I) (M := M) α)) :=
+      chosenChartFirstWeakPartial_memLp_chartTarget (I := I) (M := M) g α hu_h m
+    have h_measure : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict K =
+        (volume : Measure EuclN).restrict K :=
+      (Measure.restrict_restrict hK_compact.isClosed.measurableSet).trans
+        (congrArg (fun s : Set EuclN => (volume : Measure EuclN).restrict s)
+          (Set.inter_eq_self_of_subset_left hK_in))
+    exact h_measure ▸ h_global.restrict K
+  have h_summand (m : Fin (Module.finrank ℝ E)) :
+      MemLp (fun y : EuclN =>
+          chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y) *
+            chosenChartFirstWeakPartial (I := I) (M := M) (u_h := u_h) g α m y) 2
+        ((volume : Measure EuclN).restrict K) := by
+    classical
+    obtain ⟨C, hC_nn, hC_bd⟩ := chartChristoffel_toE_symm_bounded_on_compact
+      (I := I) (M := M) g α k l m hK_compact hK_in
+    have h_chris_contOn_K : ContinuousOn (fun y : EuclN =>
+        chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y)) K :=
+      (chartChristoffel_toE_symm_continuousOn_chartTargetEuclid
+        (I := I) (M := M) g α k l m).mono hK_in
+    have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
+    have h_chris_aemeas :
+        AEStronglyMeasurable (fun y : EuclN =>
+          chartChristoffel (I := I) g α k l m ((toEuclidean (E := E)).symm y))
+          ((volume : Measure EuclN).restrict K) := by
+      refine ContinuousOn.aestronglyMeasurable_of_isCompact h_chris_contOn_K
+        hK_compact hK_meas
+    refine MemLp.of_le_mul (c := C) (h_partial_memLp m)
+      (h_chris_aemeas.mul (h_partial_memLp m).aestronglyMeasurable) ?_
+    refine (MeasureTheory.ae_restrict_iff' hK_meas).mpr ?_
+    refine Filter.Eventually.of_forall (fun y hy => ?_)
+    simp only [Real.norm_eq_abs, abs_mul]
+    exact mul_le_mul_of_nonneg_right (hC_bd y hy) (abs_nonneg _)
   unfold chartChristoffelCorrectionWeak
   exact MeasureTheory.memLp_finsetSum (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
-    (fun m _ => chartChristoffelCorrectionWeak_summand_memLp
-      (I := I) (M := M) g α hu_h k l m hK_compact hK_in)
+    (fun m _ => h_summand m)
 
 noncomputable def chartTensorWeakHessianRaw
     (g : SmoothRiemannianMetric I M) (α : M)
@@ -358,9 +317,22 @@ theorem chartTensorWeakHessianRaw_memLp_chartTarget_compact
     (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
     MemLp (chartTensorWeakHessianRaw (I := I) (M := M) (u_h := u_h) g α k l) 2
       ((volume : Measure EuclN).restrict K) := by
+  have h_second :
+      MemLp (chosenChartSecondWeakPartial (I := I) (M := M) (u_h := u_h) g α k l) 2
+        ((volume : Measure EuclN).restrict K) := by
+    have h_global := chosenChartSecondWeakPartial_memLp_chartTarget
+      (I := I) (M := M) g α hu_h k l
+    have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
+    have h_eq : ((volume : Measure EuclN).restrict
+          (chartTargetEuclid (I := I) (M := M) α)).restrict K =
+        (volume : Measure EuclN).restrict K := by
+      rw [Measure.restrict_restrict hK_meas]
+      congr 1
+      exact Set.inter_eq_self_of_subset_left hK_in
+    rw [← h_eq]
+    exact h_global.restrict K
   unfold chartTensorWeakHessianRaw
-  exact (chosenChartSecondWeakPartial_locally_memLp
-    (I := I) (M := M) g α hu_h k l hK_compact hK_in).sub
+  exact h_second.sub
     (chartChristoffelCorrectionWeak_memLp_chartTarget_compact
       (I := I) (M := M) g α hu_h k l hK_compact hK_in)
 
