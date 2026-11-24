@@ -33,7 +33,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.WalkArcPath
 public import DifferentialGeometry.Topology.PiecewiseLinear.PolygonCircleParametrization
 public import DifferentialGeometry.Topology.Homotopy.DeformationRetractLoopPower
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedNeighborhoodHomology
-public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallIntersectionBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
 public import DifferentialGeometry.Topology.SimplicialComplex.GeometricConnectivity
 
 @[expose] public section

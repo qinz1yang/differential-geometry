@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarSectorPolyhedron
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Topology.Homotopy.Lifting
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereDisk

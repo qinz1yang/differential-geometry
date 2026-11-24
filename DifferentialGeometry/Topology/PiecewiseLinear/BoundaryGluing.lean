@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.ComplexUnion
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldDisjointUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereGluing
 

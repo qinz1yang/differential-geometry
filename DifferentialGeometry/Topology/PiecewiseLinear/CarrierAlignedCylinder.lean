@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalReparametrization
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.FullLongitudeStraightening
 public import DifferentialGeometry.Topology.PiecewiseLinear.LongitudeFoliation
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedMeridianDisk

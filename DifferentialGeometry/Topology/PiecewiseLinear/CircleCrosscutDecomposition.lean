@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.BallFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLArcTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.BallDensity
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphereCellComplement
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightLevels
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLHeightLevelTopology
 

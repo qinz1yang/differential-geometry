@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CapPreservingCylinderUntwisting
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleAnnulusIsotopy
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCellChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicCellGluing

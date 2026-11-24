@@ -13,7 +13,9 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLManifoldTopology
-public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCylinder
+public import DifferentialGeometry.Topology.PiecewiseLinear.BallIntersectionBoundary
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
+public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
 
 @[expose] public section
 

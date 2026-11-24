@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCapping
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.BoundaryGluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.PrismSphere
 
 @[expose] public section

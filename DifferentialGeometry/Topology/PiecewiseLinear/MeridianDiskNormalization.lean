@@ -37,7 +37,6 @@ public import DifferentialGeometry.Topology.PlanarJordan.Crosscut
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCrosscutTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceSplitCenteredPrism
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleCrosscutDecomposition
 public import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheoremDiskArcSide
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalAnnuli

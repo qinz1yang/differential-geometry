@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.External.CanonicalTopology.Topology.LoopSpace.Basic
 public import DifferentialGeometry.Topology.ConvexFrontier
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveHeightLevels
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.FaceBallVocabulary
 public import DifferentialGeometry.Topology.PiecewiseLinear.HeightFiberCircle
 public import DifferentialGeometry.Topology.PiecewiseLinear.SingularLevelPolygons

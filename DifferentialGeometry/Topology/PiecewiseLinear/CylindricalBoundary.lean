@@ -5,7 +5,7 @@ Authors: Yuan Liao
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexNhdsWithin
 
 @[expose] public section

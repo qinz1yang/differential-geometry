@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Connected.FiniteUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CurveInclusion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCancellation
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
+public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalDiagram
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleArcs
 public import DifferentialGeometry.Topology.PiecewiseLinear.CircleIntersection
 public import DifferentialGeometry.Topology.PiecewiseLinear.DiskCrosscutExtension

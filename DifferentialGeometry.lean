@@ -23237,7 +23237,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CanonicalWindowCompo
 public import DifferentialGeometry.Topology.PiecewiseLinear.CapComplex
 public import DifferentialGeometry.Topology.PiecewiseLinear.CapDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CapLevelPolygons
-public import DifferentialGeometry.Topology.PiecewiseLinear.CapPreservingCylinderUntwisting
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierAlignedCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierAnnulusContact
 public import DifferentialGeometry.Topology.PiecewiseLinear.CarrierBandDescent
@@ -23587,7 +23586,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallMeridians
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallModel
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicBallUnion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CyclicCellGluing
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderCut
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndMap
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylinderSplice
@@ -23608,7 +23606,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMeridianB
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalPointedUntwisting
 public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalProduct
-public import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalReparametrization
 public import DifferentialGeometry.Topology.PiecewiseLinear.DeletedBalls
 public import DifferentialGeometry.Topology.PiecewiseLinear.Derived
 public import DifferentialGeometry.Topology.PiecewiseLinear.DerivedCapTrace
@@ -24200,7 +24197,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MoiseChain.Defs
 public import DifferentialGeometry.Topology.PiecewiseLinear.MouthConnectivity
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodContractiblePolygon
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCycle
-public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodCylinder
 public import DifferentialGeometry.Topology.PiecewiseLinear.NeighborhoodEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedAnnularNeighborhoods
 public import DifferentialGeometry.Topology.PiecewiseLinear.NestedCircleBicollar
