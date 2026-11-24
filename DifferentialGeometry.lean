@@ -1309,13 +1309,10 @@ public import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalSmooth
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchy.Uniqueness
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyJets
 public import DifferentialGeometry.Analysis.Elliptic.Planar.BoundaryCauchyUniqueness
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AffineDirichletPerturbation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1IsothermalPrincipal
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.C1PrincipalChart
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Coefficients
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenExcess
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenReplacement
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalCoordinates
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.LocalDiffeomorphism
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.Noncritical

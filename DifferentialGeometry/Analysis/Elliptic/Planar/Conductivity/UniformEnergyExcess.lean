@@ -1,8 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Asymptotics.CoupledEnergyExcess
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenExcess
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenReplacement
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Coefficients
-public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.AffineDirichletPerturbation
+public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.FrozenComparison
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.NoncriticalPerturbation
 public import DifferentialGeometry.Analysis.Elliptic.Planar.Conductivity.UniformEnergyExcess
 public import DifferentialGeometry.Analysis.Elliptic.Scaling
