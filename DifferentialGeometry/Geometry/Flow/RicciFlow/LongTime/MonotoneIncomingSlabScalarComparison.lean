@@ -167,13 +167,6 @@ theorem hnotK_theta_mono {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (
   exact hnotK n ⟨i, hi, hl, A, b, x, h1, h2, h3.trans (mul_le_mul_of_nonneg_right (hθ n)
     (inv_nonneg.mpr ((recordsK n i hi).static b).neck.scale_pos.le))⟩
 
-private theorem half_le :
-    ∀ n : ℕ, (fun _ : ℕ => (1 : ℝ) / 2) n ≤ (fun n : ℕ => 1 - 1 / ((n : ℝ) + 2)) n := by
-  intro n
-  change (1 : ℝ) / 2 ≤ 1 - 1 / ((n : ℝ) + 2)
-  have h2 : (2 : ℝ) ≤ (n : ℝ) + 2 := by linarith [n.cast_nonneg (α := ℝ)]
-  have : 1 / ((n : ℝ) + 2) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) h2
-  linarith
 
 namespace ObservedHistory
 
