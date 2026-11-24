@@ -33,11 +33,6 @@ def FlowSequence.timeRestrict (X : FlowSequence.{u}) (D : RealTimeInterval)
   D := D
   term i := (X.term i).timeRestrict D (hcarrier i) (hregular i)
 
-@[simp] theorem FlowSequence.timeRestrict_atTime (X : FlowSequence.{u}) (D : RealTimeInterval)
-    (hcarrier : ∀ i, D.carrier ⊆ (X.interval i).carrier)
-    (hregular : ∀ i, D.regular ⊆ (X.interval i).regular) (t : ℝ) :
-    (X.timeRestrict D hcarrier hregular).atTime t = X.atTime t := rfl
-
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
 end
@@ -68,28 +63,12 @@ def reindex (k : ℕ → ℕ) : FlowSequence.{u} where
   interval i := X.interval (k i)
   term i := X.term (k i)
 
-@[simp] theorem reindex_atTime (k : ℕ → ℕ) (t : ℝ) :
-    (X.reindex k).atTime t = (X.atTime t).subseq k := rfl
-
-@[simp] theorem timeRestrict_term_metric (D : RealTimeInterval)
-    (hcarrier : ∀ i, D.carrier ⊆ (X.interval i).carrier)
-    (hregular : ∀ i, D.regular ⊆ (X.interval i).regular) (i : ℕ) :
-    ((X.timeRestrict D hcarrier hregular).term i).S.base.metric =
-      (X.term i).S.base.metric := rfl
-
 def singletonTime (t : ℝ) (ht : ∀ i, t ∈ (X.interval i).carrier) : PointedFlowSeq Topology.Manifold.ThreeSpaceModel :=
   X.timeRestrict (RealTimeInterval.closed t t le_rfl)
     (fun i s hs => by
       have hst : s = t := le_antisymm hs.2 hs.1
       simpa only [hst] using ht i)
     (fun _ s hs => False.elim (lt_irrefl t (hs.1.trans hs.2)))
-
-@[simp] theorem singletonTime_atTime (t : ℝ) (ht : ∀ i, t ∈ (X.interval i).carrier)
-    (s : ℝ) : (X.singletonTime t ht).atTime s = X.atTime s := rfl
-
-@[simp] theorem singletonTime_term_metric (t : ℝ)
-    (ht : ∀ i, t ∈ (X.interval i).carrier) (i : ℕ) :
-    ((X.singletonTime t ht).term i).S.base.metric = (X.term i).S.base.metric := rfl
 
 variable {X}
 
@@ -104,15 +83,6 @@ def timeRestrictMaps {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.
   base_mem := F.base_mem
   basepoint_map := F.basepoint_map
 
-@[simp] theorem timeRestrictMaps_partialDiffeomorph
-    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f)
-    (D : RealTimeInterval)
-    (hcarrier : ∀ i, D.carrier ⊆ (X.interval i).carrier)
-    (hregular : ∀ i, D.regular ⊆ (X.interval i).regular) (i : ℕ) :
-    (timeRestrictMaps F D hcarrier hregular).partialDiffeomorph i =
-      F.partialDiffeomorph i := rfl
-
 def singletonTimeMaps {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f)
     (t : ℝ) (ht : ∀ i, t ∈ (X.interval i).carrier) :
@@ -122,12 +92,6 @@ def singletonTimeMaps {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold
   base_mem := F.base_mem
   basepoint_map := F.basepoint_map
 
-@[simp] theorem singletonTimeMaps_partialDiffeomorph
-    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f)
-    (t : ℝ) (ht : ∀ i, t ∈ (X.interval i).carrier) (i : ℕ) :
-    (singletonTimeMaps F t ht).partialDiffeomorph i = F.partialDiffeomorph i := rfl
-
 def reindexMaps {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
     (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f)
     (k : ℕ → ℕ) (hk : StrictMono k) :
@@ -136,12 +100,6 @@ def reindexMaps {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.Three
   source_exhausts := F.source_exhausts.comp_subseq hk
   base_mem i := F.base_mem (k i)
   basepoint_map i := F.basepoint_map (k i)
-
-@[simp] theorem reindexMaps_partialDiffeomorph
-    {P : PointedRiemannianManifold.{u, 0, 0} Topology.Manifold.ThreeSpaceModel} {f : ℕ → ℕ}
-    (F : PointedRiemannianConvergenceMaps (X.atTime 0) P f)
-    (k : ℕ → ℕ) (hk : StrictMono k) (i : ℕ) :
-    (reindexMaps F k hk).partialDiffeomorph i = F.partialDiffeomorph (k i) := rfl
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FlowSequence
 
