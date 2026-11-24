@@ -81,15 +81,6 @@ def scalarLaplacianTraceInFrame
   fun t x => ∑ i : Idx, ∑ j : Idx, gInv t x i j * roughLapRic t x i j
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
-@[simp] theorem scalarLaplacianTraceInFrame_apply
-    (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
-    (roughLapRic : Real -> M -> Idx -> Idx -> Real)
-    (t : Real) (x : M) :
-    scalarLaplacianTraceInFrame (M := M) gInv roughLapRic t x =
-      ∑ i : Idx, ∑ j : Idx, gInv t x i j * roughLapRic t x i j := by
-  rfl
-
-omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] in
 theorem scalarLaplacianTraceInFrame_realizes
     (gInv : Real -> DifferentialGeometry.Geometry.Curvature.InverseMetricComponents M Idx)
     (roughLapRic : Real -> M -> Idx -> Idx -> Real) :
