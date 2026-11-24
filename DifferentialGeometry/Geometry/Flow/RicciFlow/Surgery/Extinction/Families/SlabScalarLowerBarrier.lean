@@ -159,14 +159,6 @@ theorem stageInitial_scalarLowerBound_of_terminal
   have h := G.scalar_preserving (-3 / (2 * (H.time i.succ + c))) hle hterm x
   rwa [H.event_output i] at h
 
-theorem stageInitial_scalarLowerBound_of_terminalLowerBound
-    {H : ObservedHistory.{u}} {parameters : CutoffParameters}
-    (cutoff : ∀ i : Fin H.eventCount, GeometricCutoffRecord H i parameters) {c : ℝ} (hc : 0 < c)
-    (hterm : TerminalScalarLowerBound H c) :
-    ∀ i : Fin H.eventCount, ∀ x : (H.stage i.succ).Carrier,
-      -3 / (2 * (H.time i.succ + c)) ≤ metricScalarAt (H.initialMetric i.succ) x :=
-  fun i => stageInitial_scalarLowerBound_of_terminal (cutoff i) hc (hterm i)
-
 theorem terminalScalarLowerBound_of_incomingSlab
     {P : OrientedThreeStage.{u}} {a s c : ℝ} (hab : a < s) (ha : 0 ≤ a) (hc : 0 < c)
     (G : P.IncomingSlab a s) (L : G.TerminalLimitMetric)
