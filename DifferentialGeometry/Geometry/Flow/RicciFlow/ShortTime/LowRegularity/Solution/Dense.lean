@@ -264,7 +264,7 @@ structure LowRegularityTimeSolution
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) S‖ ≤ R →
         metricCauchySchwarzBound (I := I) (M := M) g₀
           (ccTensorBilinSymm (I := I) g₀ S) δ)
-    (hT : 0 < T) (hT1 : T ≤ 1) where
+    (hT : 0 < T) where
   u : MaximalRegularitySolutionSpace (I := I) (M := M) ((1 : ℕ) : ℝ) T
   gforce : timeL2 (TensorHs (I := I) (M := M) g₀ 0 2 ((1 : ℕ) : ℝ)) T
   solution_eq :
@@ -312,9 +312,9 @@ structure LowRegularityPartialSolution (g₀ g_bg : SmoothRiemannianMetric I M) 
   T₀ : ℝ
   maxTime_pos : 0 < T₀
   solution :
-    ∀ {T : ℝ} (hT : 0 < T) (_hTT₀ : T ≤ T₀) (hT1 : T ≤ 1),
+    ∀ {T : ℝ} (hT : 0 < T) (_hTT₀ : T ≤ T₀),
       Nonempty (LowRegularityTimeSolution (I := I) (M := M) g₀ g_bg R δ T
-        radius_pos contraction_lt_one metric_bound hT hT1)
+        radius_pos contraction_lt_one metric_bound hT)
 
 theorem exists_lowRegularity_partial_solution
     (hDim : Module.finrank ℝ E = 3)
@@ -462,7 +462,7 @@ theorem exists_lowRegularity_partial_solution
     maxTime_pos := hT₀
     solution := ?_
   }⟩
-  intro T hT hTT₀ hT1
+  intro T hT hTT₀
   obtain ⟨u, gforce, hu, hstate, hforce, htrace, hevolution, hforce_norm⟩ :=
     hsol hT hTT₀
   exact ⟨{
