@@ -106,10 +106,6 @@ theorem tendsto_Tn_atTop_of_scale_le {Tn c : ℕ → ℝ} {C : ℝ} (hc : ∀ k,
     _ ≤ C * Tn k := mul_le_mul_of_nonneg_right (hbd k) hTk
     _ = Tn k * C := mul_comm _ _
 
-theorem tendsto_atTop_of_nat_succ_le {T : ℕ → ℝ} (h : ∀ n : ℕ, (n : ℝ) + 1 ≤ T n) :
-    Tendsto T atTop atTop :=
-  tendsto_atTop_mono h (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
-
 theorem exists_slow_reindex (T : ℕ → ℝ) {s : ℕ → ℝ} (hs : Tendsto s atTop atTop) :
     ∃ σ : ℕ → ℕ, Tendsto σ atTop atTop ∧ ∀ᶠ n in atTop, ∀ i, n ≤ i → T (σ n) ≤ s i := by
   classical

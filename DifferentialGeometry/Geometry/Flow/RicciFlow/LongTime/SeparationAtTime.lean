@@ -21,7 +21,7 @@ universe u
 theorem tendsto_Tn_atTop {H : ℕ → ObservedHistory.{u}} (Tn : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (hlate : ∀ n : ℕ, (n : ℝ) + 1 ≤ (Tn n : ℝ)) :
     Tendsto (fun n => (Tn n : ℝ)) atTop atTop :=
-  DifferentialGeometry.Analysis.Asymptotics.tendsto_atTop_of_nat_succ_le hlate
+  tendsto_atTop_mono hlate (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
 
 theorem tendsto_mul_Tn_atTop {Ho : ℕ → RetainedCoreHistory.{u}} {r : ℕ → ℝ}
     (hr : ∀ k, 0 < r k) (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -29,7 +29,7 @@ theorem tendsto_mul_Tn_atTop {Ho : ℕ → RetainedCoreHistory.{u}} {r : ℕ →
     Tendsto (fun k => r k ^ 2 * (((Ho k).rescaleTime (pow_pos (hr k) 2) (Tno k) :
       Icc (0 : ℝ) ((Ho k).rescale (r k ^ 2) (pow_pos (hr k) 2)).toHistory.horizon) : ℝ))
       atTop atTop := by
-  refine DifferentialGeometry.Analysis.Asymptotics.tendsto_atTop_of_nat_succ_le fun k => ?_
+  refine tendsto_atTop_mono (fun k => ?_) (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
   rw [(Ho k).mul_rescaleTime (pow_pos (hr k) 2) (Tno k)]
   exact hlate k
 
