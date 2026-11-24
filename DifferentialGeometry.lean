@@ -365,7 +365,6 @@ public import DifferentialGeometry.Analysis.Calculus.Holder.Path
 public import DifferentialGeometry.Analysis.Calculus.HolderInterpolation
 public import DifferentialGeometry.Analysis.Calculus.Homeomorphism.Quantitative
 public import DifferentialGeometry.Analysis.Calculus.HomogeneousBounds
-public import DifferentialGeometry.Analysis.Calculus.Implicit.SmoothBranch
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction
 public import DifferentialGeometry.Analysis.Calculus.ImplicitFunction.LocalRecord
 public import DifferentialGeometry.Analysis.Calculus.Inequalities
