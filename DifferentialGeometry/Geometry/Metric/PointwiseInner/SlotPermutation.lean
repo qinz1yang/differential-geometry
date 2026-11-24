@@ -21,19 +21,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private lemma sum_cons_collapse {n s : ℕ}
-    (F : Fin n → (Fin s → Fin n) → ℝ)
-    (G : (Fin (s + 1) → Fin n) → ℝ)
-    (hF : ∀ p i, F p i = G (Fin.cons p i)) :
-    ∑ p : Fin n, ∑ i : Fin s → Fin n, F p i =
-      ∑ I : Fin (s + 1) → Fin n, G I := by
-  rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (s + 1) => Fin n))
-        (fun pi => F pi.1 pi.2) G
-        (fun pi => by
-          change F pi.1 pi.2 = G ((Fin.consEquiv _) pi)
-          rw [hF]; rfl)]
-  rw [Fintype.sum_prod_type]
-
 theorem tensorInnerPointwise_0s_eq_sum
     (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ)
     (S T : ContinuousMultilinearMap ℝ (fun _ : Fin s => E) ℝ) :
@@ -72,6 +59,17 @@ theorem tensorInnerPointwise_0s_eq_sum
         exact absurd (Finset.mem_univ _) hb
   | succ s ih =>
       set n := Module.finrank ℝ E with hn_def
+      have hsum_cons {m : ℕ} (F : Fin n → (Fin m → Fin n) → ℝ)
+          (G : (Fin (m + 1) → Fin n) → ℝ)
+          (hF : ∀ p i, F p i = G (Fin.cons p i)) :
+          ∑ p : Fin n, ∑ i : Fin m → Fin n, F p i =
+            ∑ I : Fin (m + 1) → Fin n, G I := by
+        rw [← Fintype.sum_equiv (Fin.consEquiv (fun _ : Fin (m + 1) => Fin n))
+              (fun pi => F pi.1 pi.2) G
+              (fun pi => by
+                change F pi.1 pi.2 = G ((Fin.consEquiv _) pi)
+                rw [hF]; rfl)]
+        rw [Fintype.sum_prod_type]
       rw [tensorInnerPointwise_0s_succ]
       have hstep :
           ∀ p q : Fin n,
@@ -153,7 +151,7 @@ theorem tensorInnerPointwise_0s_eq_sum
                         ((Fin.cons p i : Fin (s + 1) → Fin n) a)) *
                       T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J a)) := by
         intro p i
-        refine sum_cons_collapse
+        refine hsum_cons
           (fun q j =>
             (∏ a : Fin (s + 1),
                 (gramMatrixAt (I := I) (M := M) g x)⁻¹
@@ -184,7 +182,7 @@ theorem tensorInnerPointwise_0s_eq_sum
                         (gramMatrixAt (I := I) (M := M) g x)⁻¹ (K a) (J a)) *
                       S (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (K a)) *
                         T (fun a => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (J a)) := by
-        refine sum_cons_collapse
+        refine hsum_cons
           (fun p i =>
             ∑ J : Fin (s + 1) → Fin n,
               (∏ a : Fin (s + 1),
