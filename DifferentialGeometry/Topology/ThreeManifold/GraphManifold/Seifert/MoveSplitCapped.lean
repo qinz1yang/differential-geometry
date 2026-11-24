@@ -172,12 +172,6 @@ def hostPortOf {c : Fin E.toTorus.pairing.count} {β : Bool}
   (E.standardPort (E.hostPiece j b) h.2.1).symm
     ⟨E.seamSide c β, (E.sidePiece_seamSide c β).trans hH⟩
 
-theorem standardPort_hostPortOf {c : Fin E.toTorus.pairing.count} {β : Bool}
-    (hH : E.seamPiece c β = E.hostPiece j b) :
-    (E.standardPort (E.hostPiece j b) h.2.1 (hostPortOf (h := h) hH)).val = E.seamSide c β := by
-  unfold hostPortOf
-  rw [Equiv.apply_symm_apply]
-
 open Classical in
 def cappedSide (D : E.SideData h K a δ₂) (c : E.CappedSeam j)
     (β : Bool) : Σ i : E.CappedPiece j b, Fin (E.cappedKind j b i) :=
@@ -251,7 +245,7 @@ theorem cappedCollarPoint_side (D : E.SideData h K a δ₂) (hC : E.CappedCondit
     rw [D.collar _ τ r hr hr1,
       D.port_solidOf (l := hostPortOf (h := h) hH) (E.hostSide_ne_of_ne h c.2 β hH),
       ← E.cutMap_sideCollar_hostPort h _ _ (mul_nonneg hC.pos.le hr) hδr hδr1,
-      standardPort_hostPortOf]
+      hostPortOf, Equiv.apply_symm_apply]
   · rw [cappedSide_of_not_host D c hH, sideTwist_of_not_host D c hH]
     change SplitTube.coreMap K (E.pieceMap (E.seamPiece c.1 β)
       (((E.piece (E.seamPiece c.1 β)).base.shrink hC.pos hC.le_one).collar
@@ -496,7 +490,7 @@ theorem recover_cappedSide (D : E.SideData h K a δ₂) (c : E.CappedSeam j) (β
     change (E.standardPort (E.hostPiece j b) h.2.1
       (D.port (D.solidOf (hostPortOf (h := h) hH)))).val = _
     rw [D.port_solidOf (l := hostPortOf (h := h) hH) (E.hostSide_ne_of_ne h c.2 β hH),
-      standardPort_hostPortOf]
+      hostPortOf, Equiv.apply_symm_apply]
   · rw [cappedSide_of_not_host D c hH]
     change ((E.piece (E.seamPiece c.1 β)).port ((E.piece (E.seamPiece c.1 β)).port.symm
       ⟨E.seamSide c.1 β, E.sidePiece_seamSide c.1 β⟩)).val = _

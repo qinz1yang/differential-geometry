@@ -44,13 +44,6 @@ def hostPortOf {c : Fin σ.toTorus.pairing.count} {β : Bool}
   (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1).symm
     ⟨σ.seamSide c β, (σ.sidePiece_seamSide c β).trans hH⟩
 
-theorem standardPort_hostPortOf {c : Fin σ.toTorus.pairing.count} {β : Bool}
-    (hH : σ.seamPiece c β = σ.hostPiece j b) :
-    (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1
-      (σ.hostPortOf h hH)).val = σ.seamSide c β := by
-  unfold hostPortOf
-  rw [Equiv.apply_symm_apply]
-
 theorem hostPortOf_ne_hostSide {c : Fin σ.toTorus.pairing.count} (hc : c ≠ j) {β : Bool}
     (hH : σ.seamPiece c β = σ.hostPiece j b) : σ.hostPortOf h hH ≠ σ.hostSide h := by
   intro he
@@ -171,6 +164,6 @@ theorem solid_collar_eq_fixed {c : Fin σ.toTorus.pairing.count} (hc : c ≠ j) 
   rw [fixedCapPresentation_sideCollar_seamSide, sideTwist_of_host D c hH, D.collar _ τ r hr hr1,
     D.port_solidOf (σ.hostPortOf_ne_hostSide hc hH),
     ← σ.cutMap_sideCollar_hostPort S _ _ (mul_nonneg hδ.le hr) hδr hδr1,
-    standardPort_hostPortOf]
+    hostPortOf, Equiv.apply_symm_apply]
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert.RelativeNormalization.MixedStage

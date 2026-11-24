@@ -77,7 +77,7 @@ theorem recover_capSide (c : CapSeam σ j) (β : Bool) :
   · rw [capSide_of_host D hC c hH]
     change (σ.standardPort (σ.hostPiece j b) (σ.hostPiece_not_frozen h) h.2.2.1
       (D.port (D.solidOf (σ.hostPortOf h hH)))).val = _
-    rw [D.port_solidOf (σ.hostPortOf_ne_hostSide c.2 hH), standardPort_hostPortOf]
+    rw [D.port_solidOf (σ.hostPortOf_ne_hostSide c.2 hH), hostPortOf, Equiv.apply_symm_apply]
   · rw [capSide_of_not_host D hC c hH]
     change (capTorus D hC).sideEquiv.symm ((capCut D hC).side c.1 β) = _
     change (capTorus D hC).sideEquiv.symm ((capTorus D hC).sideEquiv
