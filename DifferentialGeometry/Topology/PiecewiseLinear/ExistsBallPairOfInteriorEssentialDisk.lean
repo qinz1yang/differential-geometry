@@ -191,7 +191,7 @@ theorem exists_ball_pair_of_interior_essential_disk
       rcases hcover hz' with h | h
       · exact hzN (interior_subset h)
       · exact h hzR
-  set Bs := closure (R.space \ N) ∪ D₀ ∪ D₁ with hBsdef
+  set Bs := closure (R.space \ N) ∪ D₀ ∪ D₁
   have hBsR : closure (R.space \ N) ⊆ R.space := closure_minimal sdiff_subset hRclosed
   have hsdiff : Bs \ P = interior R.space \ N := by
     ext z
