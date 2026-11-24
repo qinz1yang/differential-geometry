@@ -88,7 +88,7 @@ structure ControlledCapPresentation {M : ConnectedClosedOrientedManifold.{u} 3}
       ((presentation (uncut i).1).cutMap (uncutDiffeomorph i z).val).val
   uncut_kind_mem : ∀ i : {i : Fin T.components.count // i ∉ support}, i.val ∉ frozen →
     oldKind i.val ∈ ({1, 2, 3} : Finset ℕ)
-  uncut_product : ∀ i, i.val ∉ frozen →
+  uncutProduct : ∀ i, i.val ∉ frozen →
     ProductFibredPiece (presentation (uncut i).1) (uncut i).2 (oldKind i.val)
   uncut_hyperbolic : ∀ i, i.val ∈ frozen →
     ∃ g : (presentation (uncut i).1).cutCarrier.InteriorGeometry
@@ -104,7 +104,7 @@ structure ControlledCapPresentation {M : ConnectedClosedOrientedManifold.{u} 3}
   newPiece_injective : Injective newPiece
   newPiece_ne_uncut : ∀ b i, newPiece b ≠ uncut i
   piece_exhausted : ∀ z, (∃ i, uncut i = z) ∨ ∃ b, newPiece b = z
-  new_product : ∀ b, ProductFibredPiece (presentation (newPiece b).1) (newPiece b).2 1
+  newProduct : ∀ b, ProductFibredPiece (presentation (newPiece b).1) (newPiece b).2 1
   origin : ∀ c, Fin (presentation c).components.count → Fin T.components.count
   uncut_origin : ∀ i, origin (uncut i).1 (uncut i).2 = i.val
   retained_origin : ∀ c i (z : (presentation c).components.piece i) (x : X.tubes.core),
