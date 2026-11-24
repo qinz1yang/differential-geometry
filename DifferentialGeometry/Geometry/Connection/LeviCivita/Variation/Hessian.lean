@@ -45,21 +45,6 @@ private theorem mvfderiv_hasDerivAt_of_joint
 
 variable [FiniteDimensional Real E] [IsManifold I ∞ M] [T2Space M]
 
-private theorem hessianSec_eval_sections
-    (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
-    (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
-      (∞ : WithTop ℕ∞))
-    (f : M → Real) (hf : ContMDiff I 𝓘(Real, Real) (∞ : WithTop ℕ∞) f)
-    (X Y : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I : M → Type _))
-    (x : M) :
-    hessianSec (I := I) cov hcov f hf x (vec2 (I := I) (X x) (Y x)) =
-      mvfderiv (I := I) (fun y => mvfderiv (I := I) f y (Y y)) x (X x) -
-        mvfderiv (I := I) f x (cov (fun y => Y y) x (X x)) := by
-  rw [(hessianSec_nabla (I := I) cov hcov f hf) x X (Y x)]
-  have heval := DifferentialGeometry.Tensor.Coordinates.nabla0SFun_one_eval_smooth_slots (I := I) cov X Y
-    (duSec (I := I) f hf) x
-  simpa only [nablaDuAt, duSec_apply, differential1FormFun_apply_eq_mvfderiv] using heval
-
 theorem hasDerivAt_hessianSec
     [I.Boundaryless]
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
@@ -101,7 +86,11 @@ theorem hasDerivAt_hessianSec
         mvfderiv (I := I) (fun y => mvfderiv (I := I) u y (Y y)) x (X x) -
           mvfderiv (I := I) u x (cov (fun y => Y y) x (X x)) := by
     rw [← hX, ← hY]
-    exact hessianSec_eval_sections cov hcov u hu X Y x
+    exact by
+      rw [(hessianSec_nabla (I := I) cov hcov u hu) x X (Y x)]
+      have heval := DifferentialGeometry.Tensor.Coordinates.nabla0SFun_one_eval_smooth_slots (I := I) cov X Y
+        (duSec (I := I) u hu) x
+      simpa only [nablaDuAt, duSec_apply, differential1FormFun_apply_eq_mvfderiv] using heval
   rw [← hvalue ft hft] at hsub
   exact hsub.congr_of_eventuallyEq
     (Filter.Eventually.of_forall fun r => hvalue (f r) (hfs r))
