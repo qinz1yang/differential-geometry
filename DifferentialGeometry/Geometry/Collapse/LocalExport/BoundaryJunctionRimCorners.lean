@@ -1,6 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerConstancy
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimBaseSmooth
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageZero
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.LocalCornerDescent
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryResidualFaceDefiningFunction
 public import DifferentialGeometry.Geometry.Collapse.BoundaryRimCore
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimsOfPrimitives

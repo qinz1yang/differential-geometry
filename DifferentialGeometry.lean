@@ -6107,7 +6107,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarC
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimChoice
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompactSlimFaces
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCompletionCore
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerConstancy
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCornerDescentFamily
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseEquation
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspBaseTransversality
