@@ -819,7 +819,7 @@ private theorem mickle_rado_vitali_bound
     (K : Set (EuclideanSpace ℝ (Fin (m + 1)))) (C : ℝ≥0∞) (r : ℝ)
     (hK : IsClosed K) (hpsiK : psi K = 0)
     (hbound : ∀ z ∈ K, ∀ tau ∈ Ioo (0 : ℝ) r, psi (ball z tau) ≤ C * ENNReal.ofReal (tau ^ (m + 1)))
-    (c0 : EuclideanSpace ℝ (Fin (m + 1))) (hc0 : c0 ∈ K) (t : ℝ) (_ht : 0 < t) (htr : 6 * t ≤ r) :
+    (c0 : EuclideanSpace ℝ (Fin (m + 1))) (hc0 : c0 ∈ K) (t : ℝ) (htr : 6 * t ≤ r) :
     psi (ball c0 t) * (volume : Measure (EuclideanSpace ℝ (Fin (m + 1)))) (ball 0 1) ≤
       C * 6 ^ (m + 1) * (volume : Measure (EuclideanSpace ℝ (Fin (m + 1)))) (ball c0 (2 * t) \ K) := by
   set mu : Measure (EuclideanSpace ℝ (Fin (m + 1))) := volume with hmu
@@ -929,7 +929,7 @@ private theorem mickle_rado_density_zero
     (Eventually.of_forall fun _ ↦ bot_le) ?_
   filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < r / 6 by positivity)] with t ht
   have ht0 : 0 < t := ht.1
-  have h0 := mickle_rado_vitali_bound m psi K C r hK hpsiK hbound c hcK t ht0
+  have h0 := mickle_rado_vitali_bound m psi K C r hK hpsiK hbound c hcK t
     (by linarith [ht.2])
   set V := mu (closedBall c (2 * t)) with hV
   set A := mu (K ∩ closedBall c (2 * t)) with hA
