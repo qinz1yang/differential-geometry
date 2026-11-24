@@ -136,18 +136,6 @@ omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem realizedGramDeriv_self_eq_zero (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2)
-    {δ : ℝ} (hδ_lt : δ < 1)
-    (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
-    (α : M) (i j : Fin (Module.finrank ℝ E)) (y : E) :
-    realizedGramDeriv (I := I) g₀ T T hδ_lt hδ hδ_lt hδ α i j y = 0 := by
-  rw [realizedGramDeriv, sub_self]
-
-omit [BoundarylessManifold I M] in
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [SigmaCompactSpace M] in
 theorem realizedLinearizedChristoffelPrincipal_self_eq_zero
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ_lt : δ < 1)
@@ -167,13 +155,13 @@ theorem realizedLinearizedChristoffelPrincipal_self_eq_zero
     intro l
     have h1 : (realizedGramDeriv (I := I) g₀ T T hδ_lt hδ hδ_lt hδ x l j) = fun _ : E
       => (0 : ℝ) := by
-      funext z; exact realizedGramDeriv_self_eq_zero (I := I) g₀ T hδ_lt hδ x l j z
+      funext z; exact by rw [realizedGramDeriv, sub_self]
     have h2 : (realizedGramDeriv (I := I) g₀ T T hδ_lt hδ hδ_lt hδ x l i) = fun _ : E
       => (0 : ℝ) := by
-      funext z; exact realizedGramDeriv_self_eq_zero (I := I) g₀ T hδ_lt hδ x l i z
+      funext z; exact by rw [realizedGramDeriv, sub_self]
     have h3 : (realizedGramDeriv (I := I) g₀ T T hδ_lt hδ hδ_lt hδ x i j) = fun _ : E
       => (0 : ℝ) := by
-      funext z; exact realizedGramDeriv_self_eq_zero (I := I) g₀ T hδ_lt hδ x i j z
+      funext z; exact by rw [realizedGramDeriv, sub_self]
     rw [h1, h2, h3, partialDeriv_const, partialDeriv_const, partialDeriv_const]
     ring
   rw [Finset.sum_congr rfl (fun l _ => hzero l), Finset.sum_const_zero, mul_zero]
