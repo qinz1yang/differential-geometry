@@ -1606,7 +1606,6 @@ public import DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation.Ba
 public import DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation.Compactness
 public import DifferentialGeometry.Analysis.GeometricMeasure.BoundedVariation.Extension
 public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.C1ParametricCoarea
-public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.C1Sard
 public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.EilenbergInequality
 public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.RectifiableCoareaFormula
 public import DifferentialGeometry.Analysis.GeometricMeasure.Coarea.SubmanifoldCoarea
