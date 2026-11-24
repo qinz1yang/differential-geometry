@@ -8,7 +8,6 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.SubcomplexOrientationCocycle
 public import DifferentialGeometry.Topology.PiecewiseLinear.TorusOfOrientableEulerCharZero
 public import DifferentialGeometry.Topology.SimplicialComplex.EdgeConnectivity
-public import DifferentialGeometry.Topology.PiecewiseLinear.SingularGeneralPosition
 
 @[expose] public section
 
