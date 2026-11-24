@@ -22,7 +22,6 @@ theorem exists_isSubdivision_stellar_of_facet
     ∃ R : Geometry.SimplicialComplex ℝ E, IsSubdivision R K ∧ R.faces.Finite ∧
       ∀ s, s ∈ R.faces ↔ (s ∈ K.faces ∧ s ≠ t) ∨
         ∃ u : Finset E, u ⊂ t ∧ s = insert (t.centroid ℝ id) u := by
-  classical
   let L := SimplicialComplex.geometricFaceCostar K t
   have hLK : L.faces ⊆ K.faces := fun _ hs => hs.1
   have hL (s : Finset E) : s ∈ L.faces ↔ s ∈ K.faces ∧ s ≠ t := by
