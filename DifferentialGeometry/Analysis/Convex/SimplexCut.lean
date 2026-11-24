@@ -50,39 +50,6 @@ theorem convexHull_insert_inter_hyperplane {s : Set E} {a : E} {ℓ : E →ₗ[�
     subst s
     simp [ha]
 
-private theorem exists_combo_of_mem_convexHull_insert_finset [DecidableEq E] {p : E}
-    {σ : Finset E} (hpσ : p ∉ σ) {x : E}
-    (hx : x ∈ convexHull ℝ ((insert p σ : Finset E) : Set E)) :
-    x = p ∨ ∃ z ∈ convexHull ℝ (σ : Set E), ∃ s : ℝ, 0 < s ∧ s ≤ 1 ∧ x = p + s • (z - p) := by
-  obtain ⟨μ, hμ₀, hμ₁, hμx⟩ := Finset.mem_convexHull'.mp hx
-  rw [Finset.sum_insert hpσ] at hμ₁ hμx
-  have hτ₀ : 0 ≤ ∑ v ∈ σ, μ v :=
-    Finset.sum_nonneg fun v hv => hμ₀ v (Finset.mem_insert_of_mem hv)
-  by_cases h1 : μ p = 1
-  · left
-    have hzero : ∀ v ∈ σ, μ v = 0 := by
-      refine (Finset.sum_eq_zero_iff_of_nonneg fun v hv =>
-        hμ₀ v (Finset.mem_insert_of_mem hv)).mp ?_
-      linarith
-    rw [← hμx, h1, one_smul, Finset.sum_eq_zero fun v hv => by rw [hzero v hv, zero_smul],
-      add_zero]
-  right
-  have hlt : μ p < 1 := lt_of_le_of_ne (by linarith) h1
-  have hs : 0 < 1 - μ p := by linarith
-  refine ⟨∑ v ∈ σ, ((1 - μ p)⁻¹ * μ v) • v, ?_, 1 - μ p, hs, ?_, ?_⟩
-  · refine (convex_convexHull ℝ _).sum_mem
-      (fun v hv => mul_nonneg (inv_pos.mpr hs).le (hμ₀ v (Finset.mem_insert_of_mem hv))) ?_
-      fun v hv => subset_convexHull ℝ _ (Finset.mem_coe.mpr hv)
-    rw [← Finset.mul_sum]
-    have : ∑ v ∈ σ, μ v = 1 - μ p := by linarith
-    rw [this, inv_mul_cancel₀ hs.ne']
-  · linarith [hμ₀ p (Finset.mem_insert_self p σ)]
-  · rw [smul_sub, Finset.smul_sum]
-    simp_rw [smul_smul, mul_inv_cancel_left₀ hs.ne']
-    rw [← hμx]
-    simp only [sub_smul, one_smul]
-    abel
-
 private theorem convexHull_insert_union_convexHull_insert_of_midpoint_finset [DecidableEq E]
     {F : Finset E} {c d m : E} (hm : c + d = m + m) (hcF : c ∉ F) (hdF : d ∉ F)
     (hmF : m ∉ F) (hcm : c ≠ m) (hdm : d ≠ m) (hcd : c ≠ d) :

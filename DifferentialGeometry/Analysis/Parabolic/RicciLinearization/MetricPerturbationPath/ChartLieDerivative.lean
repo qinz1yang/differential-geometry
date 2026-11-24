@@ -31,7 +31,6 @@ namespace RicciFlow.DeTurck
 namespace RicciLinearization
 
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
@@ -77,15 +76,6 @@ theorem hasDerivAt_metricPerturbationPath_chartLieDeTurckComp (g₀ : SmoothRiem
   rw [hcomp]
   exact ((hjoint.comp s₀ ((contDiffAt_id).prodMk contDiffAt_const)).differentiableAt
     (by simp)).hasDerivAt
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma hasDerivAt_fderiv_comm_at' (Φ : ℝ × E → ℝ) (s₀ : ℝ) (y₀ : E) (v : E)
-    (hΦ : ContDiffAt ℝ ∞ Φ (s₀, y₀)) :
-    HasDerivAt
-      (fun s => fderiv ℝ (fun y => Φ (s, y)) y₀ v)
-      (fderiv ℝ (fun y => deriv (fun s => Φ (s, y)) s₀) y₀ v)
-      s₀ := by
-  exact DifferentialGeometry.Analysis.hasDerivAt_fderiv_comm_of_contDiffAt Φ s₀ y₀ v hΦ
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [SigmaCompactSpace M] in
 theorem hasDerivAt_metricPerturbationPath_chartDeTurckVFComp (g₀ : SmoothRiemannianMetric I M)

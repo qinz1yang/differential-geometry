@@ -38,16 +38,6 @@ local instance tangentSpaceNormedSpace (y : M) :
   change NormedSpace ℝ E
   infer_instance
 
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private theorem tangentSpaceNormedAddCommGroup_eq (y : M) :
-    tangentSpaceNormedAddCommGroup (I := I) (M := M) y =
-      DifferentialGeometry.Analysis.ODE.tangentSpaceNormedAddCommGroup (I := I) (M := M) y := rfl
-
-omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-private theorem tangentSpaceNormedSpace_eq (y : M) :
-    tangentSpaceNormedSpace (I := I) (M := M) y =
-      DifferentialGeometry.Analysis.ODE.tangentSpaceNormedSpace (I := I) (M := M) y := rfl
-
 local instance tangentCovectorNormedAddCommGroup (y : M) :
     NormedAddCommGroup (TangentSpace I y →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
