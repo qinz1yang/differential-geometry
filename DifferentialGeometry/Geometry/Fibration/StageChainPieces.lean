@@ -11,15 +11,14 @@ noncomputable section
 
 open Set Function Metric Bundle Manifold Filter
 open scoped ContDiff Manifold Topology
-open DifferentialGeometry.Geometry.Riemannian DifferentialGeometry.MetricGeometry
+open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold DifferentialGeometry.Topology.ThreeManifold
-open DifferentialGeometry.Topology DifferentialGeometry.Topology.Ehresmann
+open DifferentialGeometry.Topology
 
 namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
-local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -68,12 +67,5 @@ theorem StageChainWithPlanes.zero_pieces
   obtain ⟨-, -, hfk, -⟩ := (Ĉ.row_strong hεr).1.1 k
   exact hfk
 
-namespace StageChainWithAdjustmentBound
-
-section Slim
-
-end Slim
-
-end StageChainWithAdjustmentBound
 
 end DifferentialGeometry.Geometry.Collapse
