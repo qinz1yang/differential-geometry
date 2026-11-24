@@ -3049,7 +3049,6 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.Opera
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Formula
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.Remainder
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckLinearization.PrincipalSymbol.SecondOrder
-public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.LieDerivative.Pairing
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.PrincipalSymbol
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Pullback.Cartan.Cancellation
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Defs
