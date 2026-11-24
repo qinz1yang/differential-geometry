@@ -67,14 +67,6 @@ theorem thr_le {c σ T₁ BR : ℝ} (hc : 0 < c) (hσ1 : 1 ≤ σ) (hk2 : 2 * T�
   rw [div_le_iff₀ hc]
   nlinarith [mul_nonneg (show (0 : ℝ) ≤ σ / 2 - BR by linarith) hc.le]
 
-private theorem inv_sq_le {nom S ε ρ : ℝ} (hn : 0 < nom) (hS : 0 < S) (hρ : 0 < ρ)
-    (hB1 : 1 ≤ 2 * nom ^ 2 * S) (hnε : nom ≤ ε * ρ) : (ρ ^ 2)⁻¹ ≤ 2 * ε ^ 2 * S := by
-  have h2 : nom ^ 2 ≤ (ε * ρ) ^ 2 := pow_le_pow_left₀ hn.le hnε 2
-  have h3 := mul_le_mul_of_nonneg_right h2 (by positivity : (0 : ℝ) ≤ 2 * S)
-  have hC : 1 ≤ (2 * ε ^ 2 * S) * ρ ^ 2 := by nlinarith
-  rw [inv_le_iff_one_le_mul₀' (by positivity)]
-  linarith
-
 theorem age_le {c S nom t τ : ℝ} (hc : 0 < c) (hS : 0 < S) (hn : 0 < nom)
     (hw : t - τ / c ≤ 1 / 2 * (c * S)⁻¹) (hSlo : (2 * nom ^ 2)⁻¹ ≤ S) : c * t - τ ≤ nom ^ 2 := by
   have hB1 : 1 ≤ 2 * nom ^ 2 * S := by
@@ -87,12 +79,6 @@ theorem age_le {c S nom t τ : ℝ} (hc : 0 < c) (hS : 0 < S) (hn : 0 < nom)
     field_simp
   refine le_of_mul_le_mul_right ?_ (by positivity : (0 : ℝ) < 2 * S)
   nlinarith
-
-private theorem nom_lt {nom d r r₀ : ℝ} (hs : nom < d ^ 2 * r) (hd0 : 0 < d) (hd1 : d < 1)
-    (hr : 0 < r) (hra : r ≤ r₀) : nom < r₀ := by
-  have hdd : d ^ 2 < 1 := by nlinarith
-  have : d ^ 2 * r ≤ r := by nlinarith
-  linarith
 
 private theorem false_of_le_mul_lt_two_mul_le {cc c S X R Q ε : ℝ} (hc : 0 < c) (hS : 0 < S) (hcws : cc * (c * S) ≤ X)
     (hX : X < 2 * R) (hR : R ≤ c * Q) (hQS : Q ≤ 2 * ε ^ 2 * S) (hεcc : 4 * ε ^ 2 ≤ cc) :
@@ -224,8 +210,14 @@ theorem false_of_not_cap_window_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ}
     have hs : nom < q₀.delta tio ^ 2 * q₀.neckRadius tio := by
       rw [← hnomdef, ← htio, ← hpδ, ← hpρ]
       exact (records i' hTt).nominal_small ⟨b.1.1⟩
-    exact nom_lt hs (q₀.delta_pos tio htio0) (q₀.delta_lt_one tio htio0)
-      (q₀.neckRadius_pos tio htio0) (hρanti (mem_Ici.mpr le_rfl) (mem_Ici.mpr htio0) htio0)
+    have hd0 : 0 < q₀.delta tio := q₀.delta_pos tio htio0
+    have hd1 : q₀.delta tio < 1 := q₀.delta_lt_one tio htio0
+    have hr : 0 < q₀.neckRadius tio := q₀.neckRadius_pos tio htio0
+    have hra : q₀.neckRadius tio ≤ q₀.neckRadius 0 :=
+      hρanti (mem_Ici.mpr le_rfl) (mem_Ici.mpr htio0) htio0
+    have hdd : q₀.delta tio ^ 2 < 1 := by nlinarith
+    have hle : q₀.delta tio ^ 2 * q₀.neckRadius tio ≤ q₀.neckRadius tio := by nlinarith
+    linarith
   have hage_o : c * t - tio ≤ nom ^ 2 := age_le hc hSo hnpos hw3' hSlo
   have ht34 : 3 / 4 * σ < t := (le_max_right _ _).trans_lt htI.1
   have hnn : nom ^ 2 ≤ q₀.neckRadius 0 ^ 2 := pow_le_pow_left₀ hnpos.le hnρ0.le 2
@@ -253,7 +245,11 @@ theorem false_of_not_cap_window_point {H₀ : RetainedCoreHistory.{u}} {c : ℝ}
     positivity
   have hQS : Q ≤ 2 * εr ^ 2 * So := by
     rw [← hQdef]
-    exact inv_sq_le hnpos hSo hρo hB1 hnomε
+    have h2 : nom ^ 2 ≤ (εr * ρo) ^ 2 := pow_le_pow_left₀ hnpos.le hnomε 2
+    have h3 := mul_le_mul_of_nonneg_right h2 (by positivity : (0 : ℝ) ≤ 2 * So)
+    have hC : 1 ≤ (2 * εr ^ 2 * So) * ρo ^ 2 := by nlinarith only [hB1, h3]
+    rw [inv_le_iff_one_le_mul₀' (by positivity)]
+    linarith only [hC]
   have hρoρ0 : ρo ≤ q₀.neckRadius 0 := by
     rw [← hρodef]
     exact hρanti (mem_Ici.mpr le_rfl) (mem_Ici.mpr hσo0) hσo0
