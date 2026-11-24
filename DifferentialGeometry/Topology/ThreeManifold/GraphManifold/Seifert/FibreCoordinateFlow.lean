@@ -198,24 +198,21 @@ instance boundarylessManifold_collar :
     (CircleFibration.isInteriorPoint_of_projection F
       (PartialDiffeomorph.isInteriorPoint_of_mem_target c x.2))
 
-variable (F c) in
-def CollarTotal : Type u := TopologicalSpace.Opens.comap F.projection (collarOpens c)
-
-instance : TopologicalSpace (CollarTotal F c) :=
+instance : TopologicalSpace ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) :=
   inferInstanceAs (TopologicalSpace (TopologicalSpace.Opens.comap F.projection (collarOpens c)))
 
-instance : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (CollarTotal F c) :=
+instance : ChartedSpace (EuclideanSpace ℝ (Fin 3)) ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) :=
   DifferentialGeometry.Manifold.interiorChartedSpace C.model ∞
     (M := TopologicalSpace.Opens.comap F.projection (collarOpens c))
 
-instance : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (CollarTotal F c) :=
+instance : IsManifold 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) :=
   DifferentialGeometry.Manifold.interiorIsManifold C.model ∞
     (M := TopologicalSpace.Opens.comap F.projection (collarOpens c))
 
-instance : T2Space (CollarTotal F c) :=
+instance : T2Space ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) :=
   inferInstanceAs (T2Space (TopologicalSpace.Opens.comap F.projection (collarOpens c)))
 
-instance : SigmaCompactSpace (CollarTotal F c) := by
+instance : SigmaCompactSpace ((TopologicalSpace.Opens.comap F.projection (collarOpens c))) := by
   have : LocallyCompactSpace U := U.isOpen.locallyCompactSpace
   have : LocallyCompactSpace (TopologicalSpace.Opens.comap F.projection (collarOpens c)) :=
     (TopologicalSpace.Opens.comap F.projection (collarOpens c)).isOpen.locallyCompactSpace
@@ -224,14 +221,14 @@ instance : SigmaCompactSpace (CollarTotal F c) := by
 
 variable (F c) in
 def collarTotalEquiv : TopologicalSpace.Opens.comap F.projection (collarOpens c)
-    ≃ₘ⟮C.model, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ CollarTotal F c :=
+    ≃ₘ⟮C.model, 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))⟯ (TopologicalSpace.Opens.comap F.projection (collarOpens c)) :=
   DifferentialGeometry.Manifold.interiorAtlasDiffeomorph C.model ∞
 
 variable (F c) in
-def collarMap (y : CollarTotal F c) : Circle × ℝ :=
+def collarMap (y : (TopologicalSpace.Opens.comap F.projection (collarOpens c))) : Circle × ℝ :=
   c.symm (F.projection ((collarTotalEquiv F c).symm y).val)
 
-theorem collarMap_eq (y : CollarTotal F c) :
+theorem collarMap_eq (y : (TopologicalSpace.Opens.comap F.projection (collarOpens c))) :
     c (collarMap F c y) = F.projection ((collarTotalEquiv F c).symm y).val :=
   c.toPartialEquiv.right_inv ((collarTotalEquiv F c).symm y).2
 
@@ -245,7 +242,7 @@ theorem contMDiff_collarMap :
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ((𝓡 1).prod 𝓘(ℝ, ℝ)) ∞ (collarMap F c) :=
   contMDiff_collarBase.comp (collarTotalEquiv F c).symm.contMDiff
 
-theorem surjective_mfderiv_collarMap (y : CollarTotal F c) :
+theorem surjective_mfderiv_collarMap (y : (TopologicalSpace.Opens.comap F.projection (collarOpens c))) :
     Function.Surjective (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ((𝓡 1).prod 𝓘(ℝ, ℝ))
       (collarMap F c) y) := by
   set x := (collarTotalEquiv F c).symm y
@@ -467,9 +464,9 @@ theorem isCompact_collarMap_preimage {R : ℝ} (hsrc : ∀ θ s, |s| ≤ R → (
 
 section CollarLift
 
-variable {X : (y : CollarTotal F c) → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) y}
+variable {X : (y : (TopologicalSpace.Opens.comap F.projection (collarOpens c))) → TangentSpace 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) y}
   (hX : ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)).tangent ∞
-    (fun y ↦ (⟨y, X y⟩ : TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) (CollarTotal F c))))
+    (fun y ↦ (⟨y, X y⟩ : TangentBundle 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ((TopologicalSpace.Opens.comap F.projection (collarOpens c))))))
   (hXc : IsCompact (tsupport X))
 
 variable (X) in
@@ -491,7 +488,7 @@ theorem collarLift_of_not_mem {r : ℝ} {x : U} (hx : F.projection x ∉ c.targe
     collarLift X hX hXc r x = x :=
   dite_eq_right hx
 
-theorem flowX_eq_self {y : CollarTotal F c} (hy : y ∉ tsupport X) (r : ℝ) :
+theorem flowX_eq_self {y : (TopologicalSpace.Opens.comap F.projection (collarOpens c))} (hy : y ∉ tsupport X) (r : ℝ) :
     DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph X hX hXc r y = y := by
   rw [DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph_apply]
   exact DifferentialGeometry.Analysis.ODE.curveAt_eq_self_of_not_mem_tsupport X hX _ hy r
@@ -553,7 +550,7 @@ theorem contMDiff_collarLift :
   · let O := TopologicalSpace.Opens.comap F.projection (collarOpens c)
     let W : TopologicalSpace.Opens (ℝ × U) := ⟨univ ×ˢ (O : Set U), isOpen_univ.prod O.isOpen⟩
     have hjoint : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin 3)))
-        𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (fun p : ℝ × CollarTotal F c =>
+        𝓘(ℝ, EuclideanSpace ℝ (Fin 3)) ∞ (fun p : ℝ × (TopologicalSpace.Opens.comap F.projection (collarOpens c)) =>
           DifferentialGeometry.Topology.Ehresmann.compactSupportFlowDiffeomorph X hX hXc p.1
             p.2) :=
       DifferentialGeometry.Analysis.ODE.contMDiff_globalFlow_joint_of_compactSupport X hX hXc
