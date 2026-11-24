@@ -34,14 +34,6 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-private theorem chooseFamilyData_FAM {ι : Type*} {q : ι → Prop}
-    {α : ∀ j, q j → Type*} {p : ∀ j hj, α j hj → Prop}
-    (h : ∀ j hj, ∃ a, p j hj a) :
-    ∃ f : ∀ j hj, α j hj, ∀ j hj, p j hj (f j hj) := by
-  classical
-  exact ⟨fun j hj => Classical.choose (h j hj),
-    fun j hj => Classical.choose_spec (h j hj)⟩
-
 theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edge_disk_sections
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :
@@ -279,8 +271,9 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
       (hρpos j) hσk (show β 2 ≤ β₀k by rw [hβ2]; exact hβ₂k) (hmodt j) Y a F hsec1
     exact ⟨c, ζc, h1, h2, h3, h4, h5, Y, mY, a, F, h6, h7, h8⟩
   clear hK2
-  obtain ⟨cc, hcdata⟩ := chooseFamilyData_FAM hcdata
-  obtain ⟨ζc, hcc⟩ := chooseFamilyData_FAM hcdata
+  have hcdata0 := hcdata
+  choose cc hcdata using hcdata0
+  choose ζc hcc using hcdata
   let circle : CircleFamily 𝓘(ℝ, E3) (X i) ρ hρpos β :=
     { centres := J
       finite_centres := hJfin
@@ -361,12 +354,13 @@ theorem eventually_nonempty_localChartFamily_with_circle_adapted_centres_and_edg
     (fun p _ => (hdata p (ρ p) (hρpos p) (hρb p).2.le).2.2.2)
   clear hE
   have hecent := fun j (hj : j ∈ Je) => (hF j hj).2
-  obtain ⟨ec, hec⟩ := chooseFamilyData_FAM hecent
-  obtain ⟨sc, hsc⟩ := chooseFamilyData_FAM hscent
-  obtain ⟨Yc, hYc⟩ := chooseFamilyData_FAM (fun j (hj : j ∈ J) => (hcc j hj).2.2.2.2.2)
-  obtain ⟨mYc, hmYc⟩ := chooseFamilyData_FAM hYc
-  obtain ⟨ac, hac⟩ := chooseFamilyData_FAM hmYc
-  obtain ⟨Fc, hFc⟩ := chooseFamilyData_FAM hac
+  choose ec hec using hecent
+  choose sc hsc using hscent
+  have hYsrc := fun j (hj : j ∈ J) => (hcc j hj).2.2.2.2.2
+  choose Yc hYc using hYsrc
+  choose mYc hmYc using hYc
+  choose ac hac using hmYc
+  choose Fc hFc using hac
   refine ⟨{ contMDiff_scale := hρsm
             lipschitz_scale := hρlip
             circle := circle
