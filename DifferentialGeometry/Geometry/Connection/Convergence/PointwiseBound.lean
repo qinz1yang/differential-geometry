@@ -19,35 +19,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-private theorem connectionDifference_inner_metricCovDeriv
-    (h g : SmoothRiemannianMetric I M) (x : M) (v w z : TangentSpace I x) :
-    h.inner x (CovariantDerivative.difference (leviCivitaConnection h) (leviCivitaConnection g) x w v) z =
-      (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![v, w, z] +
-        (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![w, v, z] -
-        (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![z, v, w] := by
-  let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
-  obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x v
-  obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x w
-  obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at
-    (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x z
-  have hvec (a b : TangentSpace I x) :
-      (fun q : Fin 2 => if q = 0 then a else b) = ![a, b] := by
-    funext q
-    fin_cases q <;> rfl
-  have hk := connectionDifference_koszul_nabla h g X Y Z (x := x)
-  simp only [hvec] at hk
-  have hD (W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I))
-      (a b : TangentSpace I x) :
-      Tensor0SBundle.nabla0SFun 2 (leviCivitaConnection g) W
-          (Tensor0SBundle.metricTensorField h) x ![a, b] =
-        metricCovDeriv h g 1 x ![W x, a, b] := by
-    change Tensor0SBundle.nabla0SFun 2 (leviCivitaConnection g) W
-      (metricCovDeriv h g 0) x ![a, b] = _
-    exact (metricCovDeriv_one_apply_section h g W x ![a, b]).symm
-  rw [hD, hD, hD] at hk
-  simpa only [hX, hY, hZ] using hk
 
 theorem connectionDifference_norm_le_of_metric_lower_bound
     (h g : SmoothRiemannianMetric I M) (x : M) {c : ℝ} (hc : 0 < c)
@@ -72,7 +43,35 @@ theorem connectionDifference_norm_le_of_metric_lower_bound
   have h1 := (le_abs_self _).trans (hbound v w A)
   have h2 := (le_abs_self _).trans (hbound w v A)
   have h3 := (neg_le_abs _).trans (hbound A v w)
-  have heq := connectionDifference_inner_metricCovDeriv h g x v w A
+  have heq :
+      h.inner x (CovariantDerivative.difference (leviCivitaConnection h) (leviCivitaConnection g) x w v) A =
+        (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![v, w, A] +
+          (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![w, v, A] -
+          (1 / 2 : ℝ) * metricCovDeriv h g 1 x ![A, v, w]
+      := by
+        let _ : CompleteSpace E := FiniteDimensional.complete ℝ E
+        obtain ⟨X, hX⟩ := ContMDiffSection.exists_eq_at
+          (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x v
+        obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
+          (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x w
+        obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at
+          (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x A
+        have hvec (a b : TangentSpace I x) :
+            (fun q : Fin 2 => if q = 0 then a else b) = ![a, b] := by
+          funext q
+          fin_cases q <;> rfl
+        have hk := connectionDifference_koszul_nabla h g X Y Z (x := x)
+        simp only [hvec] at hk
+        have hD (W : ContMDiffSection I E (∞ : WithTop ℕ∞) (TangentSpace I))
+            (a b : TangentSpace I x) :
+            Tensor0SBundle.nabla0SFun 2 (leviCivitaConnection g) W
+                (Tensor0SBundle.metricTensorField h) x ![a, b] =
+              metricCovDeriv h g 1 x ![W x, a, b] := by
+          change Tensor0SBundle.nabla0SFun 2 (leviCivitaConnection g) W
+            (metricCovDeriv h g 0) x ![a, b] = _
+          exact (metricCovDeriv_one_apply_section h g W x ![a, b]).symm
+        rw [hD, hD, hD] at hk
+        simpa only [hX, hY, hZ] using hk
   have hs : S A ^ 2 = g.inner x A A := Real.sq_sqrt (hg A)
   have hineq : c * (S A * S A) ≤ (3 / 2 : ℝ) * N * S v * S w * S A := by
     have hl := hcg A
