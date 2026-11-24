@@ -27,11 +27,6 @@ def collarHeightIoo (h : Ioo (0 : ℝ) 1) : EuclideanHalfSpace 1 :=
 theorem collarHeightIoo_coord (h : Ioo (0 : ℝ) 1) : (collarHeightIoo h).val 0 = h :=
   collarHeight_coord _ _
 
-theorem isOpenEmbedding_collarHeightIoo : IsOpenEmbedding collarHeightIoo := by
-  have hinc : IsOpenEmbedding (Set.inclusion (fun x hx => le_of_lt hx.1 : Ioo (0 : ℝ) 1 ⊆ Ici 0)) :=
-    IsOpenEmbedding.inclusion _ (isOpen_Ioo.preimage continuous_subtype_val)
-  exact halfSpaceOneHomeomorph.symm.isOpenEmbedding.comp hinc
-
 def collarChart (m : Fin (Fintype.card (G.OwnedSide i))) :
     Torus × Ioo (0 : ℝ) 1 → G.cutCarrier.pieceInterior (G.components.piece i) :=
   fun q => ⟨_, G.collarTorus_mem_pieceInterior i q.2.2.1 q.2.2.2 m q.1⟩
@@ -52,7 +47,10 @@ private theorem collarChart_isOpenEmbedding (m : Fin (Fintype.card (G.OwnedSide 
   let B := G.pieceBoundaryTori i
   let j : Torus × Ioo (0 : ℝ) 1 → Torus × EuclideanHalfSpace 1 :=
     Prod.map id collarHeightIoo
-  have hj : IsOpenEmbedding j := IsOpenEmbedding.id.prodMap isOpenEmbedding_collarHeightIoo
+  have hj : IsOpenEmbedding j := IsOpenEmbedding.id.prodMap (by
+    have hinc : IsOpenEmbedding (Set.inclusion (fun x hx => le_of_lt hx.1 : Ioo (0 : ℝ) 1 ⊆ Ici 0)) :=
+      IsOpenEmbedding.inclusion _ (isOpen_Ioo.preimage continuous_subtype_val)
+    exact halfSpaceOneHomeomorph.symm.isOpenEmbedding.comp hinc)
   have hsrc : ∀ q, j q ∈ (B.collar m).source := fun q => by
     rw [B.source_eq m]
     exact collarHeightIoo_mem_source q
