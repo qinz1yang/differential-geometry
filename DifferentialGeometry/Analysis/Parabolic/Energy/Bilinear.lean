@@ -27,24 +27,6 @@ private theorem energy_bound_of_coercivity_algebra
     nlinarith only [he, hcoer, hnegative, hsource, hmassbound]
   nlinarith only [hb]
 
-private theorem integral_time_shift_weight
-    (a b : ℝ) (ζ g : ℝ → ℝ) :
-    (∫ s, ζ s * g (a + s) ∂timeMeasure (b - a)) =
-      ∫ t in Icc a b, ζ (t - a) * g t := by
-  have hshift : MeasurePreserving (fun s : ℝ => a + s)
-      (timeMeasure (b - a)) (volume.restrict (Icc a b)) := by
-    have h := (measurePreserving_add_right volume a).restrict_image_emb
-      (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
-    simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel, add_comm a] using h
-  simpa only [add_sub_cancel_left] using
-    hshift.integral_comp (Homeomorph.addLeft a).isClosedEmbedding.measurableEmbedding
-      (fun t => ζ (t - a) * g t)
-
-private theorem integral_time_shift
-    (a b : ℝ) (g : ℝ → ℝ) :
-    (∫ s, g (a + s) ∂timeMeasure (b - a)) = ∫ t in Icc a b, g t := by
-  simpa only [one_mul] using integral_time_shift_weight a b (fun _ => 1) g
-
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
 private theorem integral_neg_bilinear_comp_le_on
@@ -73,9 +55,30 @@ private theorem integral_neg_bilinear_comp_le_on
   have he := integral_neg_bilinear_comp_le_of_timeH1_mass_dual_integral_on hab μ hμ
     F hF hCF B u ℓ β w hwmass hwderiv hpair L hBL hBLpos
     hζsmooth hζ hζpos hζlip hζ0 hζb
-  rw [integral_time_shift_weight a b ζ (fun t => -(F t (u t) (L (u t)))),
-    integral_time_shift a b (fun t => -(B (u t) (L (u t)))),
-    integral_time_shift_weight a b ζ (fun t => -(β t (L (u t))))] at he
+  have hshift : MeasurePreserving (fun s : ℝ => a + s)
+      (timeMeasure (b - a)) (volume.restrict (Icc a b)) := by
+    have h := (measurePreserving_add_right volume a).restrict_image_emb
+      (Homeomorph.addRight a).isClosedEmbedding.measurableEmbedding (Icc (0 : ℝ) (b - a))
+    simpa only [timeMeasure, image_add_const_Icc, zero_add, sub_add_cancel, add_comm a] using h
+  have h1 : (∫ s, ζ s * -(F (a + s) (u (a + s)) (L (u (a + s))))
+        ∂timeMeasure (b - a)) =
+      ∫ t in Icc a b, ζ (t - a) * -(F t (u t) (L (u t))) := by
+    simpa only [add_sub_cancel_left] using
+      hshift.integral_comp (Homeomorph.addLeft a).isClosedEmbedding.measurableEmbedding
+        (fun t => ζ (t - a) * -(F t (u t) (L (u t))))
+  have h2 : (∫ s, -(B (u (a + s)) (L (u (a + s))))
+        ∂timeMeasure (b - a)) =
+      ∫ t in Icc a b, -(B (u t) (L (u t))) := by
+    simpa only [add_sub_cancel_left] using
+      hshift.integral_comp (Homeomorph.addLeft a).isClosedEmbedding.measurableEmbedding
+        (fun t => -(B (u t) (L (u t))))
+  have h3 : (∫ s, ζ s * -(β (a + s) (L (u (a + s))))
+        ∂timeMeasure (b - a)) =
+      ∫ t in Icc a b, ζ (t - a) * -(β t (L (u t))) := by
+    simpa only [add_sub_cancel_left] using
+      hshift.integral_comp (Homeomorph.addLeft a).isClosedEmbedding.measurableEmbedding
+        (fun t => ζ (t - a) * -(β t (L (u t))))
+  rw [h1, h2, h3] at he
   simpa only [hμ] using he
 
 theorem integral_energy_le_of_coercivity
