@@ -2364,7 +2364,6 @@ public import DifferentialGeometry.Analysis.Integration.Measure.Radon.OuterMeasu
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.PolarRepresentation
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.VectorFunctionalEnvelope
 public import DifferentialGeometry.Analysis.Integration.Measure.Radon.VectorFunctionalL1
-public import DifferentialGeometry.Analysis.Integration.Measure.RadonCompactness
 public import DifferentialGeometry.Analysis.Integration.Measure.RadonNikodym
 public import DifferentialGeometry.Analysis.Integration.Measure.ReflectionSymmetry
 public import DifferentialGeometry.Analysis.Integration.Measure.RestrictLocally
