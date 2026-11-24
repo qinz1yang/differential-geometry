@@ -324,16 +324,6 @@ theorem exists_stageFlow_of_no_event (O : ObservationTower P g) {a b : ℝ} (ha 
     · intro _
       exact lt_horizon_staticIdx O hs.2
 
-theorem postMetricAt_inner (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
-    (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t t' : ℝ} (ht : t ∈ Ioo a b)
-    (ht' : t' ∈ Ioo a b) (x : (postStage O t).Carrier) (v w : TangentSpace ThreeModel x) :
-    (postMetricAt O t t').inner x v w =
-      (postMetric O t').inner (postStageEquiv O ha hno ht ht' x)
-        (mfderiv ThreeModel ThreeModel (postStageEquiv O ha hno ht ht') x v)
-        (mfderiv ThreeModel ThreeModel (postStageEquiv O ha hno ht ht') x w) := by
-  rw [postMetricAt_of_eq O (postStage_eq_of_no_event O ha hno ht ht')]
-  exact Diffeomorph.pullbackMetric_inner _ _ x v w
-
 theorem exists_noEvent_interval (O : ObservationTower P g) {τ : ℝ} (hτ : 0 < τ)
     (hreg : τ ∉ O.eventTimes) :
     ∃ a b : ℝ, 0 ≤ a ∧ a < τ ∧ τ < b ∧ ∀ s ∈ O.eventTimes, s ∉ Ioo a b := by
