@@ -23,18 +23,6 @@ structure AnnularConvergence (Y : Type*) [MetricSpace Y] (W : Type*) [MetricSpac
       ∃ y w, (y, w) ∈ relation a b i ∧
         _root_.Metric.coneDistance x y < error a b i
 
-private theorem tendsto_of_compact_zero
-    {X : Type*} [TopologicalSpace X] [CompactSpace X]
-    (f : X → ℝ) (hf : Continuous f) (x : X)
-    (hzero : ∀ z, f z = 0 → z = x)
-    (y : ℕ → X) (hy : Tendsto (fun i => f (y i)) atTop (𝓝 0)) :
-    Tendsto y atTop (𝓝 x) := by
-  apply (isCompact_univ : IsCompact (univ : Set X)).tendsto_nhds_of_unique_mapClusterPt
-    (Eventually.of_forall fun _ => mem_univ _)
-  intro z _ hz
-  have hcluster := hz.continuousAt_comp hf.continuousAt
-  exact hzero z (eq_of_nhds_neBot (hcluster.clusterPt.mono hy))
-
 theorem AnnularConvergence.exists_convergent_annular_representatives
     {Y : Type*} [MetricSpace Y] [CompactSpace Y]
     {W : Type*} [MetricSpace W] [Nonempty W]
@@ -80,9 +68,14 @@ theorem AnnularConvergence.exists_convergent_annular_representatives
       (C.error_zero a b ha hab)
     exact hrel.mono fun _ hi => hi.2.le
   have hyB : Tendsto y atTop (𝓝 xB) := by
-    apply tendsto_of_compact_zero (fun z : B => _root_.Metric.coneDistance x (P z))
-      (_root_.Metric.continuous_coneDistance.comp (continuous_const.prodMk hP)) xB ?_ y hnear
-    intro z heq
+    apply (isCompact_univ : IsCompact (univ : Set B)).tendsto_nhds_of_unique_mapClusterPt
+      (Eventually.of_forall fun _ => mem_univ _)
+    intro z _ hz
+    have hf : Continuous (fun z : B => _root_.Metric.coneDistance x (P z)) :=
+      _root_.Metric.continuous_coneDistance.comp (continuous_const.prodMk hP)
+    have hcluster := hz.continuousAt_comp hf.continuousAt
+    have heq : _root_.Metric.coneDistance x (P z) = 0 :=
+      eq_of_nhds_neBot (hcluster.clusterPt.mono hnear)
     have hzpos : 0 < (P z).1 := ha.trans_le z.1.2.1
     have hp := (_root_.Metric.coneDistance_eq_zero_iff (ha.trans_le hx.1) hzpos).mp heq
     exact Prod.ext (Subtype.ext (congrArg Prod.fst hp).symm)
