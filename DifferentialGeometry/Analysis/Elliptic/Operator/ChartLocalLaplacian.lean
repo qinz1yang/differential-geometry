@@ -139,15 +139,6 @@ lemma chartPullback_tsupport_subset_chartTargetEuclid
     (euclideanChartImageOfTsupport_subset_chartTargetEuclid (I := I) (M := M) α hf_support)
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-lemma chartPullback_hasCompactSupport
-    (α : M) {f : M → ℝ} (hf_cs : HasCompactSupport f)
-    (hf_support : tsupport f ⊆ (chartAt H α).source) :
-    HasCompactSupport (chartPullback (I := I) α f) :=
-  HasCompactSupport.of_support_subset_isCompact
-    (euclideanChartImageOfTsupport_isCompact (I := I) (M := M) α hf_cs hf_support)
-    (chartPullback_support_subset (I := I) α f)
-
-omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
 private lemma chartPullback_eq_compose_on_chartTargetEuclid
     (α : M) (f : M → ℝ) {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
