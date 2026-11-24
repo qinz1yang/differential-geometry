@@ -37,14 +37,6 @@ noncomputable def uhlenbeckCurvatureOperatorMatrixAsMatrix
     (pulledRm : FourComp M (Fin 3)) : Real → M → Matrix (Fin 3) (Fin 3) Real :=
   fun t x i j => uhlenbeckCurvatureOperatorMatrix pulledRm t x (i, j)
 
-omit [TopologicalSpace M] in
-@[simp] theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_apply
-    (pulledRm : FourComp M (Fin 3)) (t : Real) (x : M)
-    (i j : Fin 3) :
-    uhlenbeckCurvatureOperatorMatrixAsMatrix pulledRm t x i j =
-      uhlenbeckCurvatureOperatorMatrix pulledRm t x (i, j) := by
-  rfl
-
 omit [FiniteDimensional Real E] [CompleteSpace E] in
 theorem uhlenbeckCurvatureOperatorMatrixAsMatrix_eq_curvatureOperatorMatrixAt
     {x : M} {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
