@@ -45,14 +45,6 @@ theorem isPathConnected_punctured (c : BallChart n I M) [T2Space M] [ConnectedSp
   exact isPathConnected_compl_image_ball c.chart.toOpenPartialHomeomorph (one_lt_rank_euclideanSpace hn)
     (fun z hz => c.closedBall_subset_source (Metric.closedBall_subset_closedBall (by norm_num) hz))
 
-theorem connectedSpace_punctured (c : BallChart n I M) [T2Space M] [ConnectedSpace M]
-    (hn : 2 ≤ n) : ConnectedSpace c.Punctured :=
-  isConnected_iff_connectedSpace.mp (c.isPathConnected_punctured hn).isConnected
-
-theorem pathConnectedSpace_punctured (c : BallChart n I M) [T2Space M] [ConnectedSpace M]
-    (hn : 2 ≤ n) : PathConnectedSpace c.Punctured :=
-  isPathConnected_iff_pathConnectedSpace.mp (c.isPathConnected_punctured hn)
-
 end
 
 section Three
@@ -63,11 +55,13 @@ variable {H : Type*} [TopologicalSpace H]
 
 instance instConnectedSpacePuncturedThree (c : BallChart 3 I M) [T2Space M] [ConnectedSpace M] :
     ConnectedSpace c.Punctured :=
-  c.connectedSpace_punctured (by norm_num)
+  isConnected_iff_connectedSpace.mp
+    (c.isPathConnected_punctured (by norm_num)).isConnected
 
 instance instPathConnectedSpacePuncturedThree (c : BallChart 3 I M) [T2Space M] [ConnectedSpace M] :
     PathConnectedSpace c.Punctured :=
-  c.pathConnectedSpace_punctured (by norm_num)
+  isPathConnected_iff_pathConnectedSpace.mp
+    (c.isPathConnected_punctured (by norm_num))
 
 end Three
 
