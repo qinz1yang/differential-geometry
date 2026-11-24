@@ -135,12 +135,6 @@ private lemma wkpCompositionConstant_pos
     exact_mod_cast Nat.zero_lt_succ k
   positivity
 
-private lemma wkpComp_const'_nonneg
-    {d : ℕ} {kmax : ℕ} {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
-    (Φ : SmoothDiffeoBoundedAtOrder d Ω Ω' kmax) (k : ℕ) (p : ℝ≥0∞) :
-    0 ≤ Φ.wkpCompositionConstant k p :=
-  (wkpCompositionConstant_pos Φ k p).le
-
 private lemma wkpNorm_comp_smoothDiffeoBoundedAtOrder_le
     {d : ℕ} [NeZero d] {kmax : ℕ} (k : ℕ) (hk : k ≤ kmax)
     {p : ℝ≥0∞} (hp_one : 1 ≤ p) (hp_top : p ≠ (⊤ : ℝ≥0∞))
@@ -249,7 +243,7 @@ private lemma wkpNorm_chartTransitionTransportCLM_le
       hΩαβ_open hcE_smooth' hCcoeff_nn
       (fun j hj y _ => hCcoeff_bound y j hj)
   set Kcomp : ℝ := Φ.wkpCompositionConstant k 2 with hKcomp_def
-  have hKcomp_nn : 0 ≤ Kcomp := wkpComp_const'_nonneg Φ k 2
+  have hKcomp_nn : 0 ≤ Kcomp := (wkpCompositionConstant_pos Φ k 2).le
   refine ⟨Kc' * (Kcomp * Kχ), by positivity, ?_⟩
   intro f hf
   set T : EuclN → ℝ := fun y => (f : EuclN → ℝ) y with hT_def
