@@ -27,17 +27,12 @@ variable {E : Type uE} {F : Type uF}
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-private def inlCLM (E : Type uE) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (F : Type uF) [NormedAddCommGroup F] [NormedSpace ℝ F] :
-    E →L[ℝ] E × F :=
-  (1 : E →L[ℝ] E).prod (0 : E →L[ℝ] F)
-
 omit [CompleteSpace F] in
 private theorem fderiv_partial_eq_comp {f : E → ℝ → F} (p : E × ℝ)
     (hd : DifferentiableAt ℝ (fun q : E × ℝ => f q.1 q.2) p) :
     fderiv ℝ (fun y : E => f y p.2) p.1 =
-      (fderiv ℝ (fun q : E × ℝ => f q.1 q.2) p).comp (inlCLM E ℝ) := by
-  have hseg : HasFDerivAt (fun y : E => (y, p.2)) (inlCLM E ℝ) p.1 := by
+      (fderiv ℝ (fun q : E × ℝ => f q.1 q.2) p).comp (ContinuousLinearMap.inl ℝ E ℝ) := by
+  have hseg : HasFDerivAt (fun y : E => (y, p.2)) (ContinuousLinearMap.inl ℝ E ℝ) p.1 := by
     change HasFDerivAt (fun y : E => (id y, p.2))
       ((ContinuousLinearMap.id ℝ E).prod (0 : E →L[ℝ] ℝ)) p.1
     exact (hasFDerivAt_id p.1).prodMk (hasFDerivAt_const p.2 p.1)
@@ -58,16 +53,16 @@ private theorem partial_fderiv_contDiffOn {f : E → ℝ → F}
     hf.fderiv_of_isOpen isOpen_univ
       (le_of_eq (by norm_num : (↑(⊤ : ℕ∞) : WithTop ℕ∞) + 1 = (↑(⊤ : ℕ∞) : WithTop ℕ∞)))
   have hcompOn : ContDiffOn ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-      (fun p : E × ℝ => (fderiv ℝ (fun q : E × ℝ => f q.1 q.2) p).comp (inlCLM E ℝ)) Set.univ := by
+      (fun p : E × ℝ => (fderiv ℝ (fun q : E × ℝ => f q.1 q.2) p).comp (ContinuousLinearMap.inl ℝ E ℝ)) Set.univ := by
     let precompA : ((E × ℝ) →L[ℝ] F) →L[ℝ] E →L[ℝ] F :=
       { toLinearMap :=
-          { toFun := fun L => L.comp (inlCLM E ℝ)
+          { toFun := fun L => L.comp (ContinuousLinearMap.inl ℝ E ℝ)
             map_add' := by intro L M; ext x; simp
             map_smul' := by intro c L; ext x; simp }
         cont := by
           fun_prop }
     have hpre : ContDiff ℝ (↑(⊤ : ℕ∞) : WithTop ℕ∞)
-        (fun L : (E × ℝ) →L[ℝ] F => L.comp (inlCLM E ℝ)) := by
+        (fun L : (E × ℝ) →L[ℝ] F => L.comp (ContinuousLinearMap.inl ℝ E ℝ)) := by
       exact (precompA : ((E × ℝ) →L[ℝ] F) →L[ℝ] E →L[ℝ] F).contDiff
     exact ContDiff.comp_contDiffOn hpre hfd
   convert hcompOn using 1
@@ -123,7 +118,7 @@ private theorem hasFDerivAt_paramIntervalIntegral (f : E → ℝ → F)
   rcases IsCompact.exists_bound_of_continuousOn hcompct hfdNormCont with ⟨M, hM⟩
   have hM0 : 0 ≤ M := le_trans (norm_nonneg _) (hM (x₀, 0) (by
     constructor <;> simp))
-  let C : ℝ := ‖(inlCLM E ℝ : E →L[ℝ] E × ℝ)‖ * (M + 1)
+  let C : ℝ := ‖(ContinuousLinearMap.inl ℝ E ℝ : E →L[ℝ] E × ℝ)‖ * (M + 1)
   have hCbound : ∀ y ∈ s, ∀ t ∈ Set.Icc (0 : ℝ) 1, ‖F' y t‖ ≤ C := by
     intro y hy t ht
     have hyc : y ∈ Metric.closedBall x₀ 1 := by
@@ -131,21 +126,21 @@ private theorem hasFDerivAt_paramIntervalIntegral (f : E → ℝ → F)
       exact Metric.mem_closedBall.mpr (by simpa [dist_eq_norm] using hyt)
     have hb : ‖fderiv ℝ (fun q : E × ℝ => f q.1 q.2) (y, t)‖ ≤ M := by
       simpa using hM (y, t) ⟨hyc, ht⟩
-    have hcompnorm : ‖(fderiv ℝ (fun q : E × ℝ => f q.1 q.2) (y, t)).comp (inlCLM E ℝ)‖ ≤
-        ‖fderiv ℝ (fun q : E × ℝ => f q.1 q.2) (y, t)‖ * ‖(inlCLM E ℝ : E →L[ℝ] E × ℝ)‖ :=
+    have hcompnorm : ‖(fderiv ℝ (fun q : E × ℝ => f q.1 q.2) (y, t)).comp (ContinuousLinearMap.inl ℝ E ℝ)‖ ≤
+        ‖fderiv ℝ (fun q : E × ℝ => f q.1 q.2) (y, t)‖ * ‖(ContinuousLinearMap.inl ℝ E ℝ : E →L[ℝ] E × ℝ)‖ :=
       ContinuousLinearMap.opNorm_comp_le _ _
     calc
-      ‖F' y t‖ = ‖(fderiv ℝ (fun q : E × ℝ => f q.1 q.2) (y, t)).comp (inlCLM E ℝ)‖ := by
+      ‖F' y t‖ = ‖(fderiv ℝ (fun q : E × ℝ => f q.1 q.2) (y, t)).comp (ContinuousLinearMap.inl ℝ E ℝ)‖ := by
         congr 1
         exact fderiv_partial_eq_comp (f := f) (y, t)
           (((hf (y, t) (Set.mem_univ _)).differentiableWithinAt (by
             norm_num : (↑(⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).differentiableAt Filter.univ_mem)
-      _ ≤ ‖fderiv ℝ (fun q : E × ℝ => f q.1 q.2) (y, t)‖ * ‖(inlCLM E ℝ : E →L[ℝ] E × ℝ)‖ :=
+      _ ≤ ‖fderiv ℝ (fun q : E × ℝ => f q.1 q.2) (y, t)‖ * ‖(ContinuousLinearMap.inl ℝ E ℝ : E →L[ℝ] E × ℝ)‖ :=
         hcompnorm
-      _ ≤ M * ‖(inlCLM E ℝ : E →L[ℝ] E × ℝ)‖ := by
+      _ ≤ M * ‖(ContinuousLinearMap.inl ℝ E ℝ : E →L[ℝ] E × ℝ)‖ := by
         exact mul_le_mul_of_nonneg_right hb (norm_nonneg _)
-      _ ≤ ‖(inlCLM E ℝ : E →L[ℝ] E × ℝ)‖ * (M + 1) := by
-        nlinarith [hM0, norm_nonneg (inlCLM E ℝ : E →L[ℝ] E × ℝ)]
+      _ ≤ ‖(ContinuousLinearMap.inl ℝ E ℝ : E →L[ℝ] E × ℝ)‖ * (M + 1) := by
+        nlinarith [hM0, norm_nonneg (ContinuousLinearMap.inl ℝ E ℝ : E →L[ℝ] E × ℝ)]
       _ = C := by
         simp [C]
   have h_bound : ∀ᵐ t ∂volume.restrict (Ι (0 : ℝ) 1), ∀ x ∈ s, ‖F' x t‖ ≤ (fun _ : ℝ => C) t := by
@@ -166,7 +161,7 @@ private theorem hasFDerivAt_paramIntervalIntegral (f : E → ℝ → F)
             ((hf (x, t) (Set.mem_univ _)).differentiableWithinAt (by
               norm_num : (↑(⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).differentiableAt Filter.univ_mem
           have hemb : DifferentiableAt ℝ (fun y : E => (y, t)) x := by
-            have h0 : HasFDerivAt (fun y : E => (y, t)) (inlCLM E ℝ) x := by
+            have h0 : HasFDerivAt (fun y : E => (y, t)) (ContinuousLinearMap.inl ℝ E ℝ) x := by
               change HasFDerivAt (fun y : E => (id y, t))
                 ((ContinuousLinearMap.id ℝ E).prod (0 : E →L[ℝ] ℝ)) x
               exact (hasFDerivAt_id x).prodMk (hasFDerivAt_const t x)
