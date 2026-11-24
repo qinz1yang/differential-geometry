@@ -136,24 +136,6 @@ theorem riemannianBallOf_standardCapMetric {r : ℝ} (hr : 0 < r) :
   simp only [dist_eq_norm, sub_zero]
   exact ENNReal.ofReal_lt_ofReal_iff hr
 
-private theorem capRadius_lower {ε R : ℝ} (hε0 : 0 ≤ ε) (hε : ε < 1 / 200)
-    (hR₁ : 1 ≤ R) (hR₂ : R ≤ 200) : R - 1 ≤ Real.sqrt (1 - ε) * R := by
-  have h1 : 0 ≤ 1 - ε := by linarith
-  have h2 : 1 - ε ≤ 1 := by linarith
-  have hR0 : 0 ≤ R := by linarith
-  have hsqrt : 1 - ε ≤ Real.sqrt (1 - ε) := Real.le_sqrt_of_sq_le (by nlinarith)
-  have hmul : (1 - ε) * R ≤ Real.sqrt (1 - ε) * R := mul_le_mul_of_nonneg_right hsqrt hR0
-  nlinarith
-
-private theorem capRadius_upper {ε R : ℝ} (hε0 : 0 ≤ ε) (hε : ε < 1 / 200)
-    (hR₁ : 1 ≤ R) (hR₂ : R ≤ 200) : Real.sqrt (1 + ε) * R ≤ R + 1 := by
-  have hR0 : 0 ≤ R := by linarith
-  have hsqrt : Real.sqrt (1 + ε) ≤ 1 + ε := by
-    rw [Real.sqrt_le_iff]
-    exact ⟨by linarith, by nlinarith⟩
-  have hmul : Real.sqrt (1 + ε) * R ≤ (1 + ε) * R := mul_le_mul_of_nonneg_right hsqrt hR0
-  nlinarith
-
 theorem riemannianBallOf_sandwich_of_quadratic_close
     (h : SmoothRiemannianMetric ThreeModel ThreeSpace) {ε R s : ℝ} (hε0 : 0 ≤ ε)
     (hε : ε < 1 / 200) (hR₁ : 1 ≤ R) (hR₂ : R ≤ 200) (hs : 0 < s)
@@ -167,11 +149,25 @@ theorem riemannianBallOf_sandwich_of_quadratic_close
     sub_pos.mpr (lt_trans hε (by norm_num))
   have hc₂ : (0 : ℝ) < 1 + ε := add_pos_of_pos_of_nonneg zero_lt_one hε0
   have hlow : (R - 1) * s ≤ Real.sqrt (1 - ε) * (R * s) := by
+    have hbase : R - 1 ≤ Real.sqrt (1 - ε) * R := by
+      have h1 : 0 ≤ 1 - ε := by linarith
+      have h2 : 1 - ε ≤ 1 := by linarith
+      have hR0 : 0 ≤ R := by linarith
+      have hsqrt : 1 - ε ≤ Real.sqrt (1 - ε) := Real.le_sqrt_of_sq_le (by nlinarith)
+      have hmul : (1 - ε) * R ≤ Real.sqrt (1 - ε) * R := mul_le_mul_of_nonneg_right hsqrt hR0
+      nlinarith
     rw [← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (capRadius_lower hε0 hε hR₁ hR₂) hs.le
+    exact mul_le_mul_of_nonneg_right hbase hs.le
   have hup : Real.sqrt (1 + ε) * (R * s) ≤ (R + 1) * s := by
+    have hbase : Real.sqrt (1 + ε) * R ≤ R + 1 := by
+      have hR0 : 0 ≤ R := by linarith
+      have hsqrt : Real.sqrt (1 + ε) ≤ 1 + ε := by
+        rw [Real.sqrt_le_iff]
+        exact ⟨by linarith, by nlinarith⟩
+      have hmul : Real.sqrt (1 + ε) * R ≤ (1 + ε) * R := mul_le_mul_of_nonneg_right hsqrt hR0
+      nlinarith
     rw [← mul_assoc]
-    exact mul_le_mul_of_nonneg_right (capRadius_upper hε0 hε hR₁ hR₂) hs.le
+    exact mul_le_mul_of_nonneg_right hbase hs.le
   exact ⟨Set.Subset.trans (riemannianBallOf_mono (I := ThreeModel) h p hlow)
       (riemannianBallOf_subset_of_mul_inner_le (I := ThreeModel)
         Geometry.Neck.StandardCap.standardCapMetric h hc₁ hlower p (R * s)),
