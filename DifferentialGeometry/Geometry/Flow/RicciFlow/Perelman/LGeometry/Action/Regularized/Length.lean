@@ -37,20 +37,6 @@ theorem lRegularizedDensity_eq_lRegularizedLagrangian_squareReparametrization
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-theorem lLength_eq_lRegularizedAction_squareReparametrization
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (gamma : Real → M) (tau1 tau2 : Real)
-    (htau1 : 0 ≤ tau1) (htau2 : 0 ≤ tau2)
-    (hgamma : ∀ s ∈ Set.uIcc (Real.sqrt tau1) (Real.sqrt tau2),
-      MDifferentiableAt 𝓘(Real, Real) I gamma (s ^ 2)) :
-    lLength S T gamma tau1 tau2 =
-      lRegularizedAction S T (squareReparametrization gamma)
-        (Real.sqrt tau1) (Real.sqrt tau2) := by
-  simpa only [lRegularizedAction, lRegularizedDensity_eq_lRegularizedLagrangian_squareReparametrization] using
-    lLength_squareReparametrization (I := I) S T gamma tau1 tau2 htau1 htau2 hgamma
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 theorem lLength_eq_lRegularizedAction_squareReparametrization_ae
     (S : SolutionOn (I := I) (M := M) D) (T : Real)
     (gamma : Real → M) (tau1 tau2 : Real)
