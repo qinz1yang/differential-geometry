@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.MetricDivergenceHigherRegularity
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 
 @[expose] public section
 

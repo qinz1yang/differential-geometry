@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Basic
-public import DifferentialGeometry.Analysis.Sobolev.Tools.StrictStrongSupport
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Algebra.SmoothExtension
 public import DifferentialGeometry.Geometry.Coordinates.Chart.Extension
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
