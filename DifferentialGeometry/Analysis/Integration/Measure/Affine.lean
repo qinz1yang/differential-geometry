@@ -39,11 +39,6 @@ theorem map_add_smul_restrict_addHaar (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set
   change (ν.restrict (e ⁻¹' Ω)).map e = _
   rw [← e.restrict_map, hmap, Measure.restrict_smul]
 
-theorem map_add_smul_addHaar (b : E) {r : ℝ} (hr : r ≠ 0) :
-    ν.map (fun x => b + r • x) =
-      ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • ν := by
-  simpa using map_add_smul_restrict_addHaar ν b hr univ
-
 theorem map_prod_add_smul_restrict_addHaar
     {T : Type*} [MeasurableSpace T] (μ : Measure T) [SFinite μ]
     (b : E) {r : ℝ} (hr : r ≠ 0) (Ω : Set E) :

@@ -23,7 +23,10 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 private theorem map_affine_le_volume_of_one_le (b : E) {r : ℝ} (hr : 1 ≤ r) :
     (volume : Measure E).map (fun x => b + r • x) ≤ volume := by
   have hr0 : 0 < r := zero_lt_one.trans_le hr
-  rw [Measure.map_add_smul_addHaar volume b hr0.ne']
+  have hmap : (volume : Measure E).map (fun x => b + r • x) =
+      ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| • (volume : Measure E) := by
+    simpa using Measure.map_add_smul_restrict_addHaar (volume : Measure E) b hr0.ne' univ
+  rw [hmap]
   have hcoef : ENNReal.ofReal |(r ^ Module.finrank ℝ E)⁻¹| ≤ 1 := by
     apply ENNReal.ofReal_le_one.mpr
     rw [abs_of_nonneg (inv_nonneg.mpr (pow_nonneg hr0.le _))]
