@@ -121,9 +121,7 @@ def ThickSequenceHasHyperbolicSubsequence {P : OrientedThreeStage.{u}} {g : P.Me
       PointedSmoothConverges (S.subsequence σ hσ) M
 
 def ThickLimitsSequentiallyCompact {P : OrientedThreeStage.{u}} {g : P.Metric}
-    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (_H : AnalyticSurgeryProfile F δ)
-    (_hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
-    (_hneg : EventuallyNegativeScalar F) (w : ℝ) : Prop :=
+    {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (w : ℝ) : Prop :=
   0 < w → ∀ models : ℕ → FiniteVolumeHyperbolicModel.{u},
     (∀ j, IsWThickLimit F w (models j)) →
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ M : FiniteVolumeHyperbolicModel.{u},
