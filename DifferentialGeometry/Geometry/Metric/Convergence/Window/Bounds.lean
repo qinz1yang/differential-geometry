@@ -96,37 +96,6 @@ structure MetricLogDerivativeAssumptions
                 (gSeq i s).inner x v v)
             MeasureTheory.volume t0 t
 
-private theorem metric_factor_one_le
-    {C A t t0 : Real}
-    (hC : 1 <= C) (hA : 0 <= A) :
-    1 <= metricEquivalenceFactor C A t t0 := by
-  have harg_nonneg : 0 <= 2 * A * |t - t0| := by
-    nlinarith [hA, abs_nonneg (t - t0)]
-  have hexp : 1 <= Real.exp (2 * A * |t - t0|) :=
-    Real.one_le_exp harg_nonneg
-  have hprod : 0 <= (C - 1) * (Real.exp (2 * A * |t - t0|) - 1) :=
-    mul_nonneg (sub_nonneg.mpr hC) (sub_nonneg.mpr hexp)
-  rw [metricEquivalenceFactor]
-  nlinarith
-
-private theorem metric_factor_inv_mul
-    {C A t t0 g : Real}
-    (hC : 1 <= C) :
-    (metricEquivalenceFactor C A t t0)⁻¹ * g =
-      Real.exp (-(2 * A) * |t - t0|) * (C⁻¹ * g) := by
-  have hCne : C ≠ 0 := by nlinarith
-  rw [metricEquivalenceFactor,
-    show -(2 * A) * |t - t0| = -(2 * A * |t - t0|) by ring,
-    Real.exp_neg]
-  field_simp [hCne, Real.exp_ne_zero]
-
-private theorem metric_factor_mul
-    {C A t t0 g : Real} :
-    Real.exp ((2 * A) * |t - t0|) * (C * g) =
-      metricEquivalenceFactor C A t t0 * g := by
-  rw [metricEquivalenceFactor]
-  ring
-
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M] [SigmaCompactSpace M] in
 theorem metricUniformEquivalentOnWindow_of_log_derivative_bound
     (K : Set M) (β ψ t0 C A : Real)
@@ -145,7 +114,15 @@ theorem metricUniformEquivalentOnWindow_of_log_derivative_bound
     MetricUniformEquivalentOnWindow (I := I) K β ψ gRef gSeq
       (fun t : Real => metricEquivalenceFactor C A t t0) := by
   intro i t ht
-  refine ⟨metric_factor_one_le hC hlog.quad_bound.1, ?_⟩
+  refine ⟨?_, ?_⟩
+  · have harg_nonneg : 0 <= 2 * A * |t - t0| := by
+      nlinarith [hlog.quad_bound.1, abs_nonneg (t - t0)]
+    have hexp : 1 <= Real.exp (2 * A * |t - t0|) :=
+      Real.one_le_exp harg_nonneg
+    have hprod : 0 <= (C - 1) * (Real.exp (2 * A * |t - t0|) - 1) :=
+      mul_nonneg (sub_nonneg.mpr hC) (sub_nonneg.mpr hexp)
+    change 1 <= C * Real.exp (2 * A * |t - t0|)
+    nlinarith
   intro x hx v
   by_cases hv : v = 0
   · subst v
@@ -202,8 +179,13 @@ theorem metricUniformEquivalentOnWindow_of_log_derivative_bound
     calc
       (metricEquivalenceFactor C A t t0)⁻¹ * gRef.inner x v v
           = Real.exp (-(2 * A) * |t - t0|) *
-              (C⁻¹ * gRef.inner x v v) :=
-            metric_factor_inv_mul hC
+              (C⁻¹ * gRef.inner x v v) := by
+            have hCne : C ≠ 0 := by nlinarith
+            change (C * Real.exp (2 * A * |t - t0|))⁻¹ * gRef.inner x v v =
+              Real.exp (-(2 * A) * |t - t0|) * (C⁻¹ * gRef.inner x v v)
+            rw [show -(2 * A) * |t - t0| = -(2 * A * |t - t0|) by ring,
+              Real.exp_neg]
+            field_simp [hCne, Real.exp_ne_zero]
       _ <= Real.exp (-(2 * A) * |t - t0|) * f t0 := hlow_exp
       _ <= f t := hscalar.1
   · have hhigh0 : f t0 <= C * gRef.inner x v v := h0.2
@@ -216,8 +198,10 @@ theorem metricUniformEquivalentOnWindow_of_log_derivative_bound
       f t <= Real.exp ((2 * A) * |t - t0|) * f t0 := hscalar.2
       _ <= Real.exp ((2 * A) * |t - t0|) *
           (C * gRef.inner x v v) := hhigh_exp
-      _ = metricEquivalenceFactor C A t t0 * gRef.inner x v v :=
-          metric_factor_mul
+      _ = metricEquivalenceFactor C A t t0 * gRef.inner x v v := by
+          change Real.exp ((2 * A) * |t - t0|) * (C * gRef.inner x v v) =
+            C * Real.exp (2 * A * |t - t0|) * gRef.inner x v v
+          ring
 
 structure MetricWindowBoundsAssumptions
     (K : Set M) (β ψ t0 : Real)
