@@ -200,20 +200,6 @@ theorem canonicalLateBombieriGiustiStepConstant_le_polynomial
   exact hraw.trans (mul_le_mul_of_nonneg_right hcoefficient
     (pow_nonneg hm_nonneg 4))
 
-theorem one_le_canonicalLateBombieriGiustiReverseCost
-    (g : SmoothRiemannianMetric I M)
-    (hdim : 2 < (Module.finrank ℝ E : ℝ))
-    (rho : SmoothScalar g)
-    (τ c d D lower upper : ℝ) (k : ℕ) :
-    1 ≤ canonicalLateBombieriGiustiReverseCost (I := I) (M := M)
-      g hdim rho τ c d D lower upper k := by
-  unfold canonicalLateBombieriGiustiReverseCost
-  exact Real.one_le_rpow
-    (one_le_moserLocalBoundFactor g hdim
-      (bombieriGiustiReciprocalLocalizer rho lower upper k)
-      (by norm_num) _ _ _)
-    (by norm_num)
-
 theorem exists_polynomial_bound_canonicalLateBombieriGiustiReverseCost
     (g : SmoothRiemannianMetric I M)
     (hdim : 2 < (Module.finrank ℝ E : ℝ))
@@ -298,8 +284,13 @@ theorem summable_canonicalLateBombieriGiustiThreshold
       g hdim rho hτc hcd hdD hlowerUpper with ⟨C, hC, hbound⟩
   exact summable_geometric_mul_bombieriGiustiThreshold_of_polynomial_le
     (2 * (Module.finrank ℝ E + 2)) hp₀ hc₀ hC
-    (fun k => one_le_canonicalLateBombieriGiustiReverseCost
-      g hdim rho τ c d D lower upper k)
+    (fun k => by
+      rw [canonicalLateBombieriGiustiReverseCost]
+      exact Real.one_le_rpow
+        (one_le_moserLocalBoundFactor g hdim
+          (bombieriGiustiReciprocalLocalizer rho lower upper k)
+          (by norm_num) _ _ _)
+        (by norm_num))
     hbound
 
 theorem localizedSpacetimeRpowNorm_inv_le_canonicalLateBombieriGiustiReverseCost_of_supersolution
@@ -413,8 +404,13 @@ theorem localizedSpacetimeRpowNorm_inv_le_canonicalLateBombieriGiustiReverseCost
         rho hlowerUpper k)
   have hcost : 0 ≤ canonicalLateBombieriGiustiReverseCost (I := I) (M := M)
       g hdim rho τ c d D lower upper k :=
-    zero_le_one.trans (one_le_canonicalLateBombieriGiustiReverseCost
-      g hdim rho τ c d D lower upper k)
+    zero_le_one.trans (by
+      rw [canonicalLateBombieriGiustiReverseCost]
+      exact Real.one_le_rpow
+        (one_le_moserLocalBoundFactor g hdim
+          (bombieriGiustiReciprocalLocalizer rho lower upper k)
+          (by norm_num) _ _ _)
+        (by norm_num))
   change localizedSpacetimeRpowNorm (I := I) (M := M)
       (bombieriGiustiSpatialCutoff rho lower upper k) inv p₀ aInner bInner ≤
     canonicalLateBombieriGiustiReverseCost (I := I) (M := M)
@@ -507,8 +503,13 @@ theorem fixed_bombieri_giusti_late_reciprocal_bound_of_summable
       (bombieriGiustiDescendingLevel τ c)
       (bombieriGiustiIncreasingLevel d D)
       C hC hP u hu hpos (τ := τ) (D := D) hp₀
-      (fun k => one_le_canonicalLateBombieriGiustiReverseCost
-        g hdim rho τ c d D lower upper k)
+      (fun k => by
+        rw [canonicalLateBombieriGiustiReverseCost]
+        exact Real.one_le_rpow
+          (one_le_moserLocalBoundFactor g hdim
+            (bombieriGiustiReciprocalLocalizer rho lower upper k)
+            (by norm_num) _ _ _)
+          (by norm_num))
       hmeasure hmeasure_le_one
       (fun k => (bombieriGiustiDescendingLevel_strictAnti hτc
         (Nat.lt_succ_self k)).le)
