@@ -2020,7 +2020,7 @@ private theorem pointwise_estimate :
 
 private theorem ae_l1_density :
     ∀ (P n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))), IsOpen U → ∀ (M₁ M₂ : Set (EuclideanSpace ℝ (Fin P))) (θ₁ θ₂ : EuclideanSpace ℝ (Fin P) → ℝ),
-      M₁ ⊆ U → M₂ ⊆ U → NullMeasurableSet M₁ (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) →
+      M₁ ⊆ U → NullMeasurableSet M₁ (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) →
       NullMeasurableSet M₂ (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) → (∀ x ∈ M₁, 0 < θ₁ x) →
       (∀ x ∈ M₂, 0 < θ₂ x) → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → K ⊆ U →
         IntegrableOn θ₁ (M₁ ∩ K) (μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))) →
@@ -2031,7 +2031,7 @@ private theorem ae_l1_density :
           ‖M₂.indicator θ₂ z - θ₂ x / θ₁ x * M₁.indicator θ₁ z‖ₑ ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) ≤
             ENNReal.ofReal ε * ∫⁻ z in M₁ ∩ closedBall x s, ENNReal.ofReal (θ₁ z)
               ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) := by
-  intro P n U hU M₁ M₂ θ₁ θ₂ hM₁U _hM₂U hM₁ hM₂ hθ₁ hθ₂ hθ₁i hθ₂i
+  intro P n U hU M₁ M₂ θ₁ θ₂ hM₁U hM₁ hM₂ hθ₁ hθ₂ hθ₁i hθ₂i
   refine ball_reduction P _ U (M₁ ∩ M₂) _ hU
     (inter_subset_left.trans hM₁U) fun y r hyr => ?_
   filter_upwards [local_differentiation P n M₁ M₂ θ₁ θ₂ y r hM₁ hM₂ hθ₁ hθ₂
@@ -2047,9 +2047,9 @@ private theorem ae_l1_density :
 theorem weighted_approximate_tangent_space_locality :
     ∀ (P n : ℕ) (U : Set (EuclideanSpace ℝ (Fin P))), IsOpen U → ∀ (M₁ M₂ : Set (EuclideanSpace ℝ (Fin P))) (θ₁ θ₂ : EuclideanSpace ℝ (Fin P) → ℝ), M₁ ⊆ U → M₂ ⊆ U → NullMeasurableSet M₁ (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) → NullMeasurableSet M₂ (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) → (∀ x ∈ M₁, 0 < θ₁ x) → (∀ x ∈ M₂, 0 < θ₂ x) → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → K ⊆ U → IntegrableOn θ₁ (M₁ ∩ K) (μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))) → (∀ K : Set (EuclideanSpace ℝ (Fin P)), IsCompact K → K ⊆ U → IntegrableOn θ₂ (M₂ ∩ K) (μHE[n] : Measure (EuclideanSpace ℝ (Fin P)))) → ∀ᵐ x ∂((μHE[n] : Measure (EuclideanSpace ℝ (Fin P))).restrict (M₁ ∩ M₂)), ∀ Q : Submodule ℝ (EuclideanSpace ℝ (Fin P)), HasWeightedApproximateTangentSpaceAt n M₁ θ₁ x Q → HasWeightedApproximateTangentSpaceAt n M₂ θ₂ x Q := by
   intro P n U hU M₁ M₂ θ₁ θ₂ hM₁U hM₂U hM₁ hM₂ hθ₁ hθ₂ hθ₁i hθ₂i
-  filter_upwards [ae_l1_density P n U hU M₁ M₂ θ₁ θ₂ hM₁U hM₂U hM₁ hM₂ hθ₁ hθ₂
+  filter_upwards [ae_l1_density P n U hU M₁ M₂ θ₁ θ₂ hM₁U hM₁ hM₂ hθ₁ hθ₂
     hθ₁i hθ₂i, ae_restrict_mem₀ (hM₁.inter hM₂)] with x hdens hx Q hQ
-  obtain ⟨ρ, hρ, hρU⟩ := nhds_basis_closedBall.mem_iff.1 (hU.mem_nhds (hM₁U hx.1))
+  obtain ⟨ρ, hρ, hρU⟩ := nhds_basis_closedBall.mem_iff.1 (hU.mem_nhds (hM₂U hx.2))
   exact tangent_transfer P n M₁ M₂ θ₁ θ₂ x (θ₂ x / θ₁ x) ρ hρ hM₁ hM₂
     (fun y hy => (hθ₁ y hy).le) (hθ₁i _ (isCompact_closedBall x ρ) hρU)
     (hθ₂i _ (isCompact_closedBall x ρ) hρU) (div_mul_cancel₀ (θ₂ x) (hθ₁ x hx.1).ne').symm
