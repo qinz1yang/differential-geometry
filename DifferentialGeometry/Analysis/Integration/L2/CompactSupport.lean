@@ -169,13 +169,6 @@ section DirectionalDerivative
 variable [T2Space M] [SigmaCompactSpace M]
 
 omit [Module.Finite ℝ E] [T2Space M] [SigmaCompactSpace M] in
-private lemma vectorFieldAction_eq_zero_of_vectorField_eq_zero
-    (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : C^∞⟮I, M; ℝ⟯)
-    {x : M} (hx : X x = 0) :
-    Geometry.VectorField.smoothVectorFieldAction I M X f x = 0 := by
-  simp [Geometry.VectorField.smoothVectorFieldAction, hx]
-
-omit [Module.Finite ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem compactlySupportedSmoothTangentSections_action_mem
     {X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯}
     (hX : X ∈ compactlySupportedSmoothTangentSections I M)
@@ -196,7 +189,7 @@ theorem compactlySupportedSmoothTangentSections_action_mem
     apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).injective
     rw [map_zero]
     exact not_ne_iff.mp hXx
-  exact vectorFieldAction_eq_zero_of_vectorField_eq_zero X f this
+  simp [Geometry.VectorField.smoothVectorFieldAction, this]
 
 omit [Module.Finite ℝ E] [T2Space M] [SigmaCompactSpace M] in
 theorem compactlySupportedSmoothFunctions_action_of_smooth_section
