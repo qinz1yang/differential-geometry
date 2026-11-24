@@ -207,14 +207,6 @@ theorem hasDerivAt_det_eq_trace_adjugate_mul
   rw [perm_sum_eq_trace_adjugate_mul (n := n) (G t) G'] at h
   exact h
 
-lemma adjugate_eq_det_smul_inv
-    {A : Matrix n n ℝ} (h : IsUnit A.det) :
-    adjugate A = A.det • A⁻¹ := by
-  rw [Matrix.inv_def]
-  rw [smul_smul]
-  rw [Ring.mul_inverse_cancel _ h]
-  rw [one_smul]
-
 theorem hasDerivAt_det_eq_det_mul_trace_inv_mul
     (G : ℝ → Matrix n n ℝ) (G' : Matrix n n ℝ) (t : ℝ)
     (hG : ∀ i j, HasDerivAt (fun t => G t i j) (G' i j) t)
@@ -222,7 +214,7 @@ theorem hasDerivAt_det_eq_det_mul_trace_inv_mul
     HasDerivAt (fun t => (G t).det)
       ((G t).det * trace ((G t)⁻¹ * G')) t := by
   have h := hasDerivAt_det_eq_trace_adjugate_mul (n := n) G G' t hG
-  have hadj := adjugate_eq_det_smul_inv (n := n) (A := G t) hunit
+  have hadj : adjugate (G t) = (G t).det • (G t)⁻¹ := by rw [Matrix.inv_def, smul_smul, Ring.mul_inverse_cancel _ hunit, one_smul]
   have hrewrite : trace (adjugate (G t) * G') = (G t).det * trace ((G t)⁻¹ * G') := by
     rw [hadj]
     rw [Matrix.smul_mul]
