@@ -4530,7 +4530,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Smo
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.Support
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakDerivativeBound
-public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotient.WeakLimit
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientBounds
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProduct
 public import DifferentialGeometry.Analysis.Sobolev.Tools.DifferenceQuotientProductWeakLimitLocal
