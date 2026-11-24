@@ -29,7 +29,6 @@ theorem IsPLTorus.carriesFirstHomologyOnto_image_sdiff_of_disk {ι : Type*} [Fin
     {φ : E3 → Y} {S : Set Y} (hφ : ContinuousOn φ Θ) (hφi : InjOn φ Θ) (hS : φ '' Θ ⊆ S)
     (hZ : CarriesFirstHomologyOnto (φ '' Tr) S) :
     CarriesFirstHomologyOnto (φ '' (Tr \ J)) S := by
-  classical
   have hCΘ : ∀ i, C i ⊆ Θ := fun i => (subset_iUnion C i).trans (hCeq.subset.trans hTrΘ)
   have hTrU : ∀ z ∈ Tr, ∃ i, z ∈ C i := fun z hz => mem_iUnion.mp (hCeq.symm ▸ hz)
   obtain ⟨p, hp⟩ := hJc.nonempty
