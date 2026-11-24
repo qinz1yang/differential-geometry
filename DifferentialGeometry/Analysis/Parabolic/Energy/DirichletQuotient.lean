@@ -95,11 +95,6 @@ namespace DifferentialGeometry.Analysis
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [MeasurableSpace X]
   [BorelSpace X] (μ : Measure X) [IsFiniteMeasure μ]
 
-private theorem norm_toLp_sq_eq_integral (u : C(X, ℝ)) :
-    ‖u.toLp 2 μ ℝ‖ ^ 2 = ∫ x, (u x) ^ 2 ∂μ := by
-  rw [← real_inner_self_eq_norm_sq,ContinuousMap.inner_toLp]
-  simp only [conj_trivial,← pow_two]
-
 theorem dirichlet_quotient_derivative_le_of_integrals
     (u z f R : C(X, ℝ)) {energy dirichlet : ℝ → ℝ} {t A K : ℝ}
     (henergy : energy t = ∫ x, (u x) ^ 2 ∂μ) (hpositive : 0 < energy t)
@@ -111,12 +106,15 @@ theorem dirichlet_quotient_derivative_le_of_integrals
     (hR : ∀ x, R x ≤ K) :
     ∃ N' : ℝ, HasDerivAt (fun s => dirichlet s / energy s) N' t ∧
       N' ≤ K * (dirichlet t / energy t) + A ^ 2 / 2 := by
+  have hnorm (v : C(X, ℝ)) : ‖v.toLp 2 μ ℝ‖ ^ 2 = ∫ x, (v x) ^ 2 ∂μ := by
+    rw [← real_inner_self_eq_norm_sq,ContinuousMap.inner_toLp]
+    simp only [conj_trivial,← pow_two]
   have hinner (v w : C(X, ℝ)) : ⟪v.toLp 2 μ ℝ, w.toLp 2 μ ℝ⟫_ℝ = ∫ x, v x * w x ∂μ := by
     rw [ContinuousMap.inner_toLp]
     simp only [conj_trivial,mul_comm]
   have hres : ‖f.toLp 2 μ ℝ‖ ≤ A * ‖u.toLp 2 μ ℝ‖ := by
     have hsq : ‖f.toLp 2 μ ℝ‖ ^ 2 ≤ A ^ 2 * ‖u.toLp 2 μ ℝ‖ ^ 2 := by
-      rw [norm_toLp_sq_eq_integral,norm_toLp_sq_eq_integral,← integral_const_mul]
+      rw [hnorm f,hnorm u,← integral_const_mul]
       apply integral_mono
       · exact (f.continuous.pow 2).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
       · exact (continuous_const.mul (u.continuous.pow 2)).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
@@ -138,10 +136,10 @@ theorem dirichlet_quotient_derivative_le_of_integrals
     · intro x
       exact mul_le_mul_of_nonneg_right (hR x) (sq_nonneg _)
   apply hasDerivAt_dirichlet_quotient_le (u.toLp 2 μ ℝ) (z.toLp 2 μ ℝ) (f.toLp 2 μ ℝ)
-    (henergy.trans (norm_toLp_sq_eq_integral μ u).symm) hpositive
+    (henergy.trans (hnorm u).symm) hpositive
     (hdirichlet.trans (hinner z u).symm) hDnonneg
   · simpa only [hinner] using hE
-  · simpa only [norm_toLp_sq_eq_integral,hinner] using hD
+  · simpa only [hnorm,hinner] using hD
   · exact hres
   · exact hC
 
