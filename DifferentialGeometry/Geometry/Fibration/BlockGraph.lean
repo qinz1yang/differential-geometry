@@ -8,8 +8,6 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Function Metric
-open scoped ContDiff Manifold Topology
 
 namespace DifferentialGeometry.Geometry.Fibration
 
