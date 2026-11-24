@@ -14,7 +14,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -222,7 +221,7 @@ theorem false_of_not_hasSpatialCanonicalTimeControl_eventSlab_closed_rings :
       rw [Fin.le_def]
       simp only [Fin.val_castSucc, Fin.val_succ] at hi ⊢
       omega
-    have h2 := (K n).time_strictMono.monotone h1
+    have := (K n).time_strictMono.monotone h1
     linarith [hjt n, htTK n]
   have hq0 (n : ℕ) : 0 < qcan n := by
     have := hqcan n
@@ -237,7 +236,7 @@ theorem false_of_not_hasSpatialCanonicalTimeControl_eventSlab_closed_rings :
     have h := hslabT' n (j n) x v
       ⟨hv.1, lt_min (hv.2.trans (htj n)) (hv.2.trans_le (htTK n))⟩ hlt
     rw [hctime]
-    have h0 : 0 ≤ (Ctime : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2 :=
+    have : 0 ≤ (Ctime : ℝ) * ((K n).toHistory.event (j n)).incoming.flow.scalar v x ^ 2 :=
       mul_nonneg Ctime.coe_nonneg (sq_nonneg _)
     linarith
   have hnot := fun n => (K n).not_capWindowPoint_prefix_of_late (j n).castSucc (recordsK n)

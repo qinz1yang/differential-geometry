@@ -9,7 +9,6 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
@@ -52,7 +51,7 @@ theorem eventually_neck_scale_separated_of_small_coefficient {K : ℕ → Retain
   set Qb : ℝ := max (max 1 Cg) 1 with hQbdef
   set cs : ℝ := 1 / (2 * max (Ctime' : ℝ) 1) with hcsdef
   have hQb : 0 < Qb := lt_of_lt_of_le one_pos (le_max_right _ _)
-  have hcs : 0 < cs := by
+  have : 0 < cs := by
     have : (0 : ℝ) < max (Ctime' : ℝ) 1 := lt_of_lt_of_le one_pos (le_max_right _ _)
     positivity
   set η : ℝ := min (1 / (4 * Qb)) (cs / (Qb * θ₀)) with hηdef
@@ -63,7 +62,7 @@ theorem eventually_neck_scale_separated_of_small_coefficient {K : ℕ → Retain
     rwa [mul_one_div_cancel (by positivity)] at h
   have hηT : θ₀ * η ≤ cs / Qb := by
     have h := mul_le_mul_of_nonneg_left (min_le_right (1 / (4 * Qb)) (cs / (Qb * θ₀))) hθ₀.le
-    have he : θ₀ * (cs / (Qb * θ₀)) = cs / Qb := by
+    have : θ₀ * (cs / (Qb * θ₀)) = cs / Qb := by
       field_simp
     linarith
   filter_upwards [hSN η hη] with n hn

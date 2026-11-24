@@ -12,7 +12,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlo
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter Function
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -261,7 +260,7 @@ theorem kappa_noncollapsing_at_four_radius_of_depth_extension {P : OrientedThree
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hkN
-    have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
+    have : (N : ℝ) ≤ k := by exact_mod_cast hkN
     exact (ObservedHistory.freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
   exact exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos
@@ -477,7 +476,7 @@ theorem kappa_noncollapsing_at_eight_radius_of_depth_extension {P : OrientedThre
   have hTf : ∀ᶠ k in atTop, Tf / c k ≤ (Tn k : ℝ) := by
     obtain ⟨N, hN⟩ := exists_nat_ge Tf
     filter_upwards [eventually_ge_atTop N] with k hkN
-    have h1' : (N : ℝ) ≤ k := by exact_mod_cast hkN
+    have : (N : ℝ) ≤ k := by exact_mod_cast hkN
     exact (ObservedHistory.freshK_prep hanti (Ho k) (Tno k) (pTo k) (hr k) hA0
       (by linarith [hk k]) (h2r k) (hvolo k) (hR1 k) (hRρ k)).1
   exact exists_kappa_volume_lower_bound_of_fresh_window_and_far_past_bound (Ho := Ho) (c := c) (haT := haT) hc seedTrace σ y R hsT hκ hRpos

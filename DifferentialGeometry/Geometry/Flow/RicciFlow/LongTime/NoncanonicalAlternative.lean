@@ -9,7 +9,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.RicciFlo
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Function Filter Manifold
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
@@ -59,7 +58,7 @@ theorem residual_conditions_of_estimates {P : OrientedThreeStage.{u}} {g : P.Met
       (hnotδF.{u} hε hε' Ctime) (hnotmF.{u} hε hε' Ctime) := by
   have hb := forall_subseq_depthExtendable_of_recentCutoffSupplyOnTerminalSlab (Qt := Qt) hε hε' hεX hεN hεle hC1 hC2' hCt hC2 hanti hder
     hfresh hrcs hδq hfine ha₀ hHI0 hT₀δ hT hTr hΛ
-  have hspec := hnotPackF_spec.{u} hε hε' Ctime
+  have := hnotPackF_spec.{u} hε hε' Ctime
   have hspec5 := Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (Classical.choose_spec (hnotPackExF.{u} hε hε' Ctime)))))
   obtain ⟨-, -, -, -, -, -, -, -, hprod⟩ := hspec5
@@ -71,7 +70,7 @@ theorem residual_conditions_of_estimates {P : OrientedThreeStage.{u}} {g : P.Met
     hroom hball hdistσ hfin hlt⟩
   let NfT : ℕ → ℝ := hnotNfF.{u} hε hε' Ctime
   intro p recordsK hcan hδp hacc hrad hord hJ8 hwit hJ7b n yG' hyG
-  have hfinK : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon := fun n =>
+  have : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon := fun n =>
     (hfin n).1.trans (hfin n).2
   have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k => by
     have : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl
@@ -172,7 +171,7 @@ theorem fine_residual_conditions_of_estimates {P : OrientedThreeStage.{u}} {g : 
     (C2b := LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
     (Ctimeb := (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal) hε hεX hεN hεle hη hη' hC1
     hC1 hCt hC2 hanti hder hfresh hrcs hδq hfine ha₀ hHI0 hT₀δ hT hTr hΛ
-  have hspec := hnotPackF_spec.{u} hη hη' Ctime
+  have := hnotPackF_spec.{u} hη hη' Ctime
   have hspec5 := Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
     (Classical.choose_spec (Classical.choose_spec (hnotPackExF.{u} hη hη' Ctime)))))
   obtain ⟨-, -, -, -, -, -, -, -, hprod⟩ := hspec5
@@ -184,7 +183,7 @@ theorem fine_residual_conditions_of_estimates {P : OrientedThreeStage.{u}} {g : 
     hroom hball hdistσ hfin hlt⟩
   let NfT : ℕ → ℝ := hnotNfF.{u} hη hη' Ctime
   intro p recordsK hcan hδp hacc hrad hord hJ8 hwit hJ7b n yG' hyG
-  have hfinK : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon := fun n =>
+  have : ∀ n, (K n).time (Fin.last (K n).eventCount) < (K n).horizon := fun n =>
     (hfin n).1.trans (hfin n).2
   have hTno : ∀ k, (Tno k : ℝ) = c k * (Tn k : ℝ) := fun k => by
     have : (Tn k : ℝ) = (Tno k : ℝ) / c k := rfl

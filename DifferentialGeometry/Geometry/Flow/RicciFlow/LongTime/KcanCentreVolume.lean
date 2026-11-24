@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Measure.BallComparison
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set
 open scoped Manifold ContDiff ENNReal
@@ -56,7 +55,7 @@ theorem centre_volume_of_witness (ε C1 C2 : ℝ) (hC2 : 0 < C2) :
       have := pow_le_pow_left₀ hb.le hbC 2
       rwa [inv_pow, Real.sq_sqrt hC2.le] at this
     have hb4 : b ^ 4 * C2 ^ 2 ≤ 1 := by
-      have h0 : 0 ≤ b ^ 2 := by positivity
+      have : 0 ≤ b ^ 2 := by positivity
       have : b ^ 2 * C2 ≤ 1 := by
         have := mul_le_mul_of_nonneg_right hb2 hC2.le
         rwa [inv_mul_cancel₀ hC2.ne'] at this

@@ -7,7 +7,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshol
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature
@@ -61,7 +60,7 @@ theorem exists_lateKdata_nominal_diag {H : ℕ → RetainedCoreHistory.{u}}
               ((recs (ind n) i).static b).inclusion
                 (((recs (ind n) i).static b).witness.cap z)) := by
   choose T₁ hT₁ using fun n : ℕ => hP5L (Rn n) (ζ n) (m₀ n) (hζ n)
-  have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
+  have : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
   have h2 : ∀ n : ℕ, ∃ T : ℝ, ∀ s ≥ T,
       q.delta s ≤ min (δ₀ n) (1 / (2 * q.recenterConstant)) := by
     intro n
@@ -93,12 +92,12 @@ theorem exists_lateKdata_nominal_diag {H : ℕ → RetainedCoreHistory.{u}}
     have hδs := hTδ n _ (hle2 n _ hi)
     have hρs := hTρ n _ (hle3 n _ hi)
     have ht0 : 0 ≤ (H (ind n)).time i.succ := (H (ind n)).toHistory.time_nonneg i.succ
-    have hdel1 : q.delta ((H (ind n)).time i.succ) < 1 := q.delta_lt_one _ ht0
-    have hdel0 : 0 < q.delta ((H (ind n)).time i.succ) := q.delta_pos _ ht0
+    have : q.delta ((H (ind n)).time i.succ) < 1 := q.delta_lt_one _ ht0
+    have : 0 < q.delta ((H (ind n)).time i.succ) := q.delta_pos _ ht0
     have hρle : q.neckRadius ((H (ind n)).time i.succ) ≤ q.neckRadius 0 :=
       hρa (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr ht0) ht0
     have hδρ : q.delta ((H (ind n)).time i.succ) ^ 2 * q.neckRadius 0 ≤ 1 / (2 * S n) := by
-      have hc := hSpos n
+      have := hSpos n
       have h1 : q.delta ((H (ind n)).time i.succ) * q.neckRadius 0 ≤ 1 / (2 * S n) := by
         have h2 := (le_div_iff₀ (by positivity)).1 hρs
         rw [le_div_iff₀ (by positivity)]

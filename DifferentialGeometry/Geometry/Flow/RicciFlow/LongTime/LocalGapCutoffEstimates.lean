@@ -774,7 +774,7 @@ theorem local_gap_cutoff_of_cutoff_records {P : OrientedThreeStage.{u}} {g : P.M
     fun n i hi b => hJ8 n i ((hwin_le n).trans hi) b
   have hJ12 : ∃ Tδ : ℝ, ∀ (n : ℕ) (τ : ℝ), Tδ ≤ τ →
       (p n).recenterConstant * (p n).delta τ ≤ 1 / 2 := by
-    have hrc : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
+    have : 0 < q.recenterConstant := by linarith [q.recenterConstant_ge_four]
     obtain ⟨Tδ, hTδ⟩ := Filter.eventually_atTop.mp
       (hδq.eventually (ge_mem_nhds (show (0 : ℝ) < 1 / (2 * q.recenterConstant) by positivity)))
     refine ⟨Tδ, fun n τ hτ => ?_⟩

@@ -6,7 +6,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HclosF
 
 set_option autoImplicit false
 
-noncomputable section
 
 open Set Filter
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
@@ -94,7 +93,7 @@ theorem ObservedHistory.ricciTensor_le_of_seed_trace_or_scalar_bound (H : Observ
   intro z ξ hz
   have hs0 : 0 < s := by
     by_contra hneg
-    have hle := not_lt.mp hneg
+    have := not_lt.mp hneg
     nlinarith
   let τI : Icc (0 : ℝ) H.horizon := ⟨s, hs0.le, hsT.trans Tn.2.2⟩
   have hk : H.activeStage τI = Fin.last H.eventCount :=
@@ -114,7 +113,7 @@ theorem ObservedHistory.ricciTensor_le_of_seed_trace_or_scalar_bound (H : Observ
       exact (sqrt_rmNormSq_le_of_hamiltonIvey_scalar _ z ha₀ hs0 hQ hQs hC hfix hsc).trans hKC
   have hg : 0 ≤ (H.stageMetric (Fin.last H.eventCount) s).inner z ξ ξ :=
     metric_inner_self_nonneg _ z ξ
-  have hK' : K ≤ 1 / ℓ ^ 2 := by
+  have : K ≤ 1 / ℓ ^ 2 := by
     rw [le_div_iff₀ (pow_pos hℓ 2)]
     exact hKℓ
   calc ricciTensor (H.stageMetric (Fin.last H.eventCount) s) z ξ ξ ≤
@@ -164,17 +163,17 @@ theorem ObservedHistory.seed_trace_edist_le_add_drift_of_firstExit (H : Observed
   have hK1 : 1 ≤ K := le_max_left _ _
   have hQ : 0 < Q := hR.trans_le hRQ
   have hC : 0 ≤ C := by linarith
-  have h3 : 1 ≤ Real.sqrt 3 := by
+  have : 1 ≤ Real.sqrt 3 := by
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]
     exact Real.sqrt_le_sqrt (by norm_num)
   have hCK : C ≤ K := by
     refine le_trans ?_ (le_max_right _ _)
-    have hm : C ≤ max C (2 * Real.exp 4) := le_max_left _ _
+    have : C ≤ max C (2 * Real.exp 4) := le_max_left _ _
     nlinarith
   have hr : 0 < r := hsmall.1
   have hQr : 2500 * K ≤ Q * r ^ 2 := hRr.trans (mul_le_mul_of_nonneg_right hRQ (sq_nonneg r))
   obtain ⟨hℓr, hKr, hKℓ, -⟩ := seq_scale_bounds hK1 hQ hr hQr
-  have hsK : 0 < Real.sqrt K := Real.sqrt_pos.2 (by linarith)
+  have : 0 < Real.sqrt K := Real.sqrt_pos.2 (by linarith)
   have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.2 hQ
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR
   have hℓ : 0 < 1 / Real.sqrt K / Real.sqrt Q := by positivity
@@ -187,11 +186,11 @@ theorem ObservedHistory.seed_trace_edist_le_add_drift_of_firstExit (H : Observed
   have hKC : 2 * Real.sqrt 3 * (C / 2 + max C (2 * Real.exp 4)) * Q ≤ K * Q :=
     mul_le_mul_of_nonneg_right (le_max_right _ _) hQ.le
   have hRad0 : 0 ≤ max Rad 0 := le_max_right _ _
-  have hB0 : 0 ≤ max B 0 := le_max_right _ _
-  have hL0 : 0 ≤ L := by
+  have : 0 ≤ max B 0 := le_max_right _ _
+  have : 0 ≤ L := by
     have : 0 ≤ 16 * Real.sqrt K * max B 0 := by positivity
     linarith
-  have hdrift := drift_le (by linarith : (0 : ℝ) < K) hR hRQ hτB
+  have := drift_le (by linarith : (0 : ℝ) < K) hR hRQ hτB
   have hdr0 : 0 ≤ 8 / (1 / Real.sqrt K / Real.sqrt Q) * (v - τ) :=
     mul_nonneg (by positivity) (by linarith)
   have hrad' : Rad / Real.sqrt Q ≤ max Rad 0 / Real.sqrt R :=
@@ -217,10 +216,10 @@ theorem ObservedHistory.seed_trace_edist_le_add_drift_of_firstExit (H : Observed
     rw [← ENNReal.ofReal_add (by positivity) (by positivity),
       ← ENNReal.ofReal_add (by positivity) hdr0, hdσ, ← ENNReal.ofReal_add hA (by positivity)]
     apply ENNReal.ofReal_le_ofReal
-    have hsum : L / 2 / Real.sqrt R + max Rad 0 / Real.sqrt R +
+    have : L / 2 / Real.sqrt R + max Rad 0 / Real.sqrt R +
         8 * Real.sqrt K * max B 0 / Real.sqrt R =
         (L / 2 + max Rad 0 + 8 * Real.sqrt K * max B 0) / Real.sqrt R := by ring
-    have hle : (L / 2 + max Rad 0 + 8 * Real.sqrt K * max B 0) / Real.sqrt R ≤
+    have : (L / 2 + max Rad 0 + 8 * Real.sqrt K * max B 0) / Real.sqrt R ≤
         L / Real.sqrt R := div_le_div_of_nonneg_right (by linarith) hsR.le
     linarith
   have hmargin : riemannianEDistOf (H.stageMetric (Fin.last H.eventCount) v)
