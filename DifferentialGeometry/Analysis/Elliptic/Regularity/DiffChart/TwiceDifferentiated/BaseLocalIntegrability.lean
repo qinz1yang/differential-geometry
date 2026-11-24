@@ -167,59 +167,6 @@ lemma base_f_chart_locally_memLp
     h_weighted.smul_measure hc_ne_top
   exact h_smul.mono_measure h_le
 
-private lemma chosenWeakPartial_base_wp_locally_memLp
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
-    (l₁ l₂ : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK_compact : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-        (d := Module.finrank ℝ E) 2 l₂
-        ((chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-          (laplacianDomainPow_succ_subset_laplacianDomain
-            (I := I) (M := M) g 1 hu_h)).weakPartial l₁)
-        (chartTargetEuclid (I := I) (M := M) α)) 2
-      ((volume : Measure EuclN).restrict K) := by
-  have h_w1p := base_weak_partial_memW1p (I := I) (M := M) g α hu_h l₁
-  have h_global :=
-    DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
-      h_w1p l₂
-  have hK_meas : MeasurableSet K := hK_compact.isClosed.measurableSet
-  have h_eq : ((volume : Measure EuclN).restrict
-        (chartTargetEuclid (I := I) (M := M) α)).restrict K =
-      (volume : Measure EuclN).restrict K := by
-    rw [Measure.restrict_restrict hK_meas]
-    congr 1
-    exact Set.inter_eq_self_of_subset_left hK_in
-  rw [← h_eq]
-  exact h_global.restrict K
-
-private lemma integral_chosenWeakPartial_base_eq_integral_chosenSecond
-    (g : SmoothRiemannianMetric I M) (α : M)
-    {u_h : H1Compl (I := I) (M := M) g}
-    (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
-    (l₁ l₂ : Fin (Module.finrank ℝ E))
-    (ψ : EuclN → ℝ) :
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y *
-        (DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
-          (d := Module.finrank ℝ E) 2 l₂
-          ((chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
-            (laplacianDomainPow_succ_subset_laplacianDomain
-              (I := I) (M := M) g 1 hu_h)).weakPartial l₁)
-          (chartTargetEuclid (I := I) (M := M) α)) y * ψ y
-      ∂(volume : Measure EuclN)) =
-    (∫ y in chartTargetEuclid (I := I) (M := M) α,
-      densityOnEuclid (I := I) g α y *
-        chosenSecondPartialChartPushedU (I := I) (M := M) g α u_h l₁ l₂ y * ψ y
-      ∂(volume : Measure EuclN)) := by
-  have h_aeEq := chosenWeakPartialOrZero_base_weak_partial_ae_eq_chosenSecond
-    (I := I) (M := M) g α hu_h l₁ l₂
-  refine MeasureTheory.integral_congr_ae ?_
-  filter_upwards [h_aeEq] with y hy
-  rw [hy]
-
 end TwiceDifferentiatedVariationalIdentity
 end Laplacian
 end Analysis
