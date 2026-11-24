@@ -52,10 +52,6 @@ private theorem closure_subset_union_separator (p : ComplementPair S) :
   rw [← isOpen_compl_iff, hcompl]
   exact p.isOpen_right
 
-private theorem closure_right_subset_union_separator (p : ComplementPair S) :
-    closure p.right ⊆ p.right ∪ S :=
-  p.swap.closure_subset_union_separator
-
 private theorem separator_inter_closure_left_nonempty
     [ConnectedSpace X] (p : ComplementPair S) :
     (S ∩ closure p.left).Nonempty := by

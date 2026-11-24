@@ -62,15 +62,6 @@ private theorem fixed_graphs_eventuallyEq_of_coincident_germs
   rw [hzy]
   exact hXz.symm
 
-private theorem zero_germ_of_closure_interior_zero_of_nodal_alternative
-    {v : ℂ → ℝ}
-    (halt : (∀ᶠ z in 𝓝 (0 : ℂ), v z = 0) ∨
-      ∃ ρ : ℝ, 0 < ρ ∧ ∀ z ∈ Metric.ball (0 : ℂ) ρ,
-        z ≠ 0 → fderiv ℝ v z ≠ 0)
-    (hcl : (0 : ℂ) ∈ closure (interior (v ⁻¹' ({0} : Set ℝ)))) :
-    ∀ᶠ z in 𝓝 (0 : ℂ), v z = 0 := by
-  exact DifferentialGeometry.Analysis.zero_germ_of_closure_interior_zero_set halt hcl
-
 private theorem fixed_isothermal_zero_germ_of_coincident_pair_limit
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {X : ℂ → E} (P : E →L[ℝ] ℂ) (height : E → ℝ)
