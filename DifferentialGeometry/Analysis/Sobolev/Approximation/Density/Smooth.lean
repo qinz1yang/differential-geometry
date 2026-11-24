@@ -44,7 +44,7 @@ lemma chartImagePOUTsupport_isCompact
   have hTα_chart_source : Tα ⊆ (chartAt H α).source :=
     DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M α
   have hTα_ext_source : Tα ⊆ (extChartAt I α).source := by
-    intro x hx
+    intro _ hx
     rw [extChartAt_source]
     exact hTα_chart_source hx
   have hcont_ext : ContinuousOn (extChartAt I α) Tα :=
@@ -57,7 +57,7 @@ lemma chartImagePOUTsupport_subset_target
     [T2Space M] [SigmaCompactSpace M] (α : M) :
     chartImagePOUTsupport (I := I) (M := M) α ⊆
       chartTargetEuclid (I := I) (M := M) α := by
-  intro y hy
+  intro _ hy
   unfold chartImagePOUTsupport at hy
   obtain ⟨z, ⟨x, hx_support, hxz⟩, hzy⟩ := hy
   have hx_chart : x ∈ (chartAt H α).source :=
@@ -192,7 +192,7 @@ lemma chartCutoff_smul_chartPushed_memWkp
     (d := Module.finrank ℝ E) 1 hp_one
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     hη_smooth (C := C) ?_ hu_α
-  intro j hj x hx
+  intro j _ x hx
   interval_cases j
   · rw [norm_iteratedFDeriv_zero]
     exact hη_bound_zero x hx

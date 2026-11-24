@@ -163,8 +163,7 @@ open scoped Topology ENNReal
 
 namespace DifferentialGeometry.Analysis.Sobolev.Euclidean
 
-variable {d : ℕ} [NeZero d]
-variable {ι : Type*} [Fintype ι]
+variable {d : ℕ} [NeZero d] {ι : Type*} [Fintype ι]
 
 omit [NeZero d] in
 theorem exists_holder_representative_of_campanato_bound_constants

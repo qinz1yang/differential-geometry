@@ -65,7 +65,7 @@ private theorem hasFDerivAt_of_continuous_weak_partials_global
       rw [← (EuclideanSpace.basisFun (Fin d) ℝ).sum_repr z]
       simp only [map_sum, map_smul]
       apply Finset.sum_congr rfl
-      intro j hj
+      intro j _
       congr 1
       simp only [EuclideanSpace.basisFun_apply]
       change fderiv ℝ (mollifyEps (hε q.1) u) q.2 (EuclideanSpace.single j 1) =

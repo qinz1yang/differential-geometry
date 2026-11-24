@@ -18,8 +18,7 @@ namespace Chart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -88,7 +87,7 @@ omit [IsManifold I ∞ M] in
 lemma support_chartPullback_subset_chartAt_source (α : M)
     (ψ : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ) :
     Function.support (chartPullback I α ψ) ⊆ (chartAt H α).source := by
-  intro x hx
+  intro _ hx
   simp only [Function.mem_support, ne_eq] at hx
   by_contra hx_off
   apply hx

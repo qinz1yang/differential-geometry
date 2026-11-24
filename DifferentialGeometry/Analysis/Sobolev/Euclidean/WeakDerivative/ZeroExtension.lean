@@ -121,7 +121,7 @@ theorem HasWeakPartialDeriv.ae_eq_zero_off_of_ae_eq_zero_off
               (v := EuclideanSpace.single j 1)) hxSupp)
           change u x * fderiv ℝ φ x (EuclideanSpace.single j 1) = 0
           rw [hx hxU.2, zero_mul]
-      have hleft : (∫ x in Ω, u x * fderiv ℝ φ x (EuclideanSpace.single j 1)) = 0 := by
+      have : (∫ x in Ω, u x * fderiv ℝ φ x (EuclideanSpace.single j 1)) = 0 := by
         rw [integral_congr_ae hprod]
         simp
       have hright : (∫ x in Ω, v x * φ x) = 0 := by

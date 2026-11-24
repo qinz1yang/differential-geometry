@@ -94,7 +94,7 @@ theorem MemW1pWitness.weakGrad_ae_eq_restrict_preimage_of_eqOn
     (heq : EqOn f g s) :
     hf.weakGrad =ᵐ[(volume.restrict Ω).restrict (v ⁻¹' s)] hg.weakGrad := by
   apply hf.weakGrad_ae_eq_restrict_of_eqOn hΩ hg
-  intro x hx
+  intro _ hx
   exact heq hx
 
 theorem MemW1pWitness.weakGrad_ae_eq_restrict_preimage_of_cutoffs
