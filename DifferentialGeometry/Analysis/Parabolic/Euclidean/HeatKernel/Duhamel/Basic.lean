@@ -82,11 +82,6 @@ def d2DuhamelMajor (v w : V) (K : ℝ≥0) (t s : ℝ) : ℝ :=
   d2DuhamelConst v w K * heatScaleThreeQuartersInv (t - s)
 
 omit [Nontrivial V] in
-theorem d2DuhamelMajor_intble {t : ℝ} (v w : V) (K : ℝ≥0) :
-    IntervalIntegrable (d2DuhamelMajor v w K t) volume 0 t := by
-  exact (scale34_intble).const_mul (d2DuhamelConst v w K)
-
-omit [Nontrivial V] in
 theorem d2DuhamelMajor_int {t : ℝ} (v w : V) (K : ℝ≥0) :
     ∫ s : ℝ in 0..t, d2DuhamelMajor v w K t s =
       d2DuhamelConst v w K * (4 * t ^ (1 / 4 : ℝ)) := by
@@ -114,7 +109,7 @@ theorem heatD2Duhamel_int {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
       (volume.restrict (Set.uIoc (0 : ℝ) t))) :
     IntervalIntegrable
       (fun s : ℝ => heatD2Convolution (t - s) v w (f s) x) volume 0 t := by
-  apply (d2DuhamelMajor_intble v w K).mono_fun' hmeas
+  apply ((scale34_intble).const_mul (d2DuhamelConst v w K)).mono_fun' hmeas
   have hne : ∀ᵐ s ∂(volume : Measure ℝ), s ≠ t := by
     simp [ae_iff, measure_singleton]
   filter_upwards [ae_restrict_mem measurableSet_uIoc,
@@ -124,7 +119,7 @@ theorem heatD2Duhamel_int {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
   rw [heatD2Convolution_eq_cancel (sub_pos.mpr hstlt) (hf s ⟨hs.1.le, hs.2⟩) v w x]
   refine (heatD2Cancel_norm (sub_pos.mpr hstlt)
     (hf s ⟨hs.1.le, hs.2⟩) v w x).trans_eq ?_
-  unfold d2DuhamelMajor d2DuhamelConst
+  unfold d2DuhamelConst
   ring
 
 theorem heatD2Duhamel_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
@@ -145,13 +140,13 @@ theorem heatD2Duhamel_norm {t : ℝ} (ht : 0 < t) {K : ℝ≥0}
       intervalIntegral.norm_integral_le_integral_norm ht.le
     _ ≤ ∫ s : ℝ in 0..t, d2DuhamelMajor v w K t s := by
       apply intervalIntegral.integral_mono_on_of_le_Ioo ht.le hint.norm
-        (d2DuhamelMajor_intble v w K)
+        ((scale34_intble).const_mul (d2DuhamelConst v w K))
       intro s hs
       rw [heatD2Convolution_eq_cancel (sub_pos.mpr hs.2)
         (hf s ⟨hs.1.le, hs.2.le⟩) v w x]
       refine (heatD2Cancel_norm (sub_pos.mpr hs.2)
         (hf s ⟨hs.1.le, hs.2.le⟩) v w x).trans_eq ?_
-      unfold d2DuhamelMajor d2DuhamelConst
+      unfold d2DuhamelConst
       ring
     _ = d2DuhamelConst v w K * (4 * t ^ (1 / 4 : ℝ)) :=
       d2DuhamelMajor_int v w K
