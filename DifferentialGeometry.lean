@@ -3062,7 +3062,6 @@ public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.In
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.Regularity.JointChart
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RicciTimeContinuity
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.ShortTimeExistence
-public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.FlatChristoffelCorrection
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.JointSmoothness
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.L2JetBound
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.VectorField.MetricContinuity
