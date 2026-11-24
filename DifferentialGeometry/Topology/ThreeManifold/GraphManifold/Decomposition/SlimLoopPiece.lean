@@ -119,12 +119,4 @@ theorem clopenPiece_boundary_empty (hO : IsClopen O) (hint : O ⊆ W.interior)
       (hint (map_mem_clopenPiece hO hx₀ q))) hb
   · exact clopenFn_ne_zero _ hz
 
-theorem contMDiff_of_comp_localDiffeo {E' H' N : Type*} [NormedAddCommGroup E']
-    [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
-    [ChartedSpace H' N] (P : PieceEmbedding W) {g : N → P.Piece} (hg : Continuous g)
-    (hP : ∀ q, IsLocalDiffeomorphAt (𝓡∂ 3) W.model ∞ P.map q)
-    (hgs : ContMDiff J W.model ∞ (P.map ∘ g)) : ContMDiff J (𝓡∂ 3) ∞ g :=
-  DifferentialGeometry.contMDiff_of_continuous_of_comp_isLocalDiffeomorph
-    (f := P.map) (g := g) hP hg hgs
-
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold
