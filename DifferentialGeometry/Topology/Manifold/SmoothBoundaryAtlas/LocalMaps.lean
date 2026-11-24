@@ -102,20 +102,4 @@ theorem partialDiffeomorphOfBoundaryChart_source
     let _ := C.toChartedSpace
     (C.partialDiffeomorphOfBoundaryChart φ x₀ hK).source = Subtype.val ⁻¹' φ.source := rfl
 
-theorem partialDiffeomorphOfBoundaryChart_apply_val
-    (φ : PartialDiffeomorph I (𝓡 n) M (EuclideanSpace ℝ (Fin n)) ∞) (x₀ : K)
-    (hK : ∀ x ∈ φ.source, x ∈ K ↔ 0 ≤ φ x 0) (x : K) (hx : x.val ∈ φ.source) :
-    (C.partialDiffeomorphOfBoundaryChart φ x₀ hK x).val = φ x.val :=
-  OpenPartialHomeomorph.restrictSubtypes_apply φ.toOpenPartialHomeomorph K
-    {v : EuclideanSpace ℝ (Fin n) | 0 ≤ v 0} x₀ (0 : EuclideanHalfSpace n) hK x hx
-
-theorem partialDiffeomorphOfBoundaryChart_symm_apply_val
-    (φ : PartialDiffeomorph I (𝓡 n) M (EuclideanSpace ℝ (Fin n)) ∞) (x₀ : K)
-    (hK : ∀ x ∈ φ.source, x ∈ K ↔ 0 ≤ φ x 0)
-    (y : EuclideanHalfSpace n) (hy : y.val ∈ φ.target) :
-    let _ := C.toChartedSpace
-    ((C.partialDiffeomorphOfBoundaryChart φ x₀ hK).symm y).val = φ.symm y.val :=
-  OpenPartialHomeomorph.restrictSubtypes_symm_apply φ.toOpenPartialHomeomorph K
-    {v : EuclideanSpace ℝ (Fin n) | 0 ≤ v 0} x₀ (0 : EuclideanHalfSpace n) hK y hy
-
 end DifferentialGeometry.Topology.SmoothBoundaryAtlas
