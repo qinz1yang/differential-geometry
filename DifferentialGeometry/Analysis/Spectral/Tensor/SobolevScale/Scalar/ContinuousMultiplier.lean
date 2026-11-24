@@ -4,32 +4,6 @@ public import Mathlib.MeasureTheory.Function.Holder
 public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
 public import DifferentialGeometry.Analysis.Heat.Smoothing.Scalar.HeatFlow
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.Parametric.ScalarSmulJet
-import all Mathlib.Algebra.Group.Action.Pi
-import all Mathlib.Algebra.Group.Basic
-import all Mathlib.Algebra.Group.Semigroup
-import all Mathlib.Algebra.GroupWithZero.Defs
-import all Mathlib.Algebra.GroupWithZero.Nat
-import all Mathlib.Algebra.Module.Defs
-import all Mathlib.Algebra.Order.GroupWithZero.Basic
-import all Mathlib.Algebra.Order.GroupWithZero.Defs
-import all Mathlib.Algebra.Order.Ring.Defs
-import all Mathlib.Algebra.Order.ZeroLEOne
-import all Mathlib.Algebra.Ring.Defs
-import all Mathlib.Analysis.Normed.Group.Completion
-import all Mathlib.Analysis.Normed.Group.Defs
-import all Mathlib.Analysis.Normed.Group.Real
-import all Mathlib.Analysis.Normed.Group.Uniform
-import all Mathlib.Basic.ENNReal.Holder
-import all Mathlib.Data.FunLike.Basic
-import all Mathlib.Data.FunLike.Equiv
-import all Mathlib.Order.Notation
-import all Mathlib.Tactic.NormNum.Basic
-import all Mathlib.Tactic.Positivity.Core
-import all Mathlib.Topology.Algebra.Group.Defs
-import all Mathlib.Topology.Algebra.Monoid.Defs
-import all Mathlib.Topology.Algebra.Ring.Real
-import all Mathlib.Topology.Algebra.UniformMulAction
-import all Mathlib.Topology.MetricSpace.ProperSpace
 
 @[expose] public section
 
@@ -46,8 +20,7 @@ open DifferentialGeometry.Integral.Measure
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (∞ : WithTop ℕ∞) M]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (∞ : WithTop ℕ∞) M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 
 local instance ContinuousMultiplier.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
@@ -148,8 +121,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
 open DifferentialGeometry.Integral.Measure
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
-variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (∞ : WithTop ℕ∞) M]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (∞ : WithTop ℕ∞) M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩

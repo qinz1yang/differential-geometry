@@ -27,8 +27,7 @@ namespace WeightedL2
 
 open DifferentialGeometry.Analysis.WeightedL2
 
-variable {ι : Type*} {w : ι → ℝ} [hw : PositiveWeights w]
-variable {v : ι → ℝ} [hv : PositiveWeights v]
+variable {ι : Type*} {w : ι → ℝ} [hw : PositiveWeights w] {v : ι → ℝ} [hv : PositiveWeights v]
 
 def diagonalFun (a : ι → ℝ) (C : ℝ)
     (h : ∀ i, |a i| * Real.sqrt (w i / v i) ≤ C) (c : WeightedL2 v) :
