@@ -742,20 +742,6 @@ private theorem hlp_real (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) (M : ℝ) (hM
 
 end DiscreteLogConvex
 
-omit [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-private theorem exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm
-    (g : SmoothRiemannianMetric I M) :
-    ∃ K : ℝ, 1 ≤ K ∧
-      ∀ (s' : ℕ) (S : Integral.L2.SmoothCcTensor g 0 s'),
-        Integral.L2.tensorL2Norm (I := I) g 0 s'
-            (rawTensorConnLapSmooth (I := I) g 0 s' S).toFun ≤
-          K * Integral.L2.tensorL2Norm (I := I) g 0 (s' + 1 + 1)
-            (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad (I := I) g 0 (s' + 1)
-              (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad (I := I) g 0 s'
-                S)).toFun :=
-  DifferentialGeometry.Analysis.Elliptic.exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm_covariantTensor
-    (I := I) (M := M) g
-
 omit [BoundarylessManifold I M] in
 private theorem l2jet_logConvex_iteratedCovGrad
     (g : SmoothRiemannianMetric I M) (s : ℕ) :
@@ -770,7 +756,8 @@ private theorem l2jet_logConvex_iteratedCovGrad
               (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad (I := I) g 0 s
                 (i + 2) u).toFun := by
   classical
-  obtain ⟨K, hK1, htrace⟩ := exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm (I := I) (M := M) g
+  obtain ⟨K, hK1, htrace⟩ :=
+    DifferentialGeometry.Analysis.Elliptic.exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm_covariantTensor (I := I) (M := M) g
   refine ⟨K, hK1, ?_⟩
   intro u i
   simp only [DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad_succ (I := I) g 0 s (i + 1) u,
