@@ -42,18 +42,6 @@ theorem mass_ge (hΩ : MeasurableSet Ω) {ρ : E → ℝ} (hρm : Measurable ρ)
   intro x hx
   exact mul_le_mul_of_nonneg_right (hρ0 x hx) (sq_nonneg _)
 
-theorem abs_pot_le (hΩ : MeasurableSet Ω) {W : E → ℝ} {B : ℝ}
-    (hWB : ∀ x ∈ Ω, |W x| ≤ B) {v : E → ℝ} (hv : MemLp v 2 (volume.restrict Ω)) :
-    |∫ x in Ω, W x * v x ^ 2| ≤ B * ∫ x in Ω, v x ^ 2 := by
-  have hWae : ∀ᵐ x ∂(volume.restrict Ω), |W x| ≤ B := ae_restrict_of_forall_mem hΩ hWB
-  rw [← integral_const_mul]
-  have h := norm_integral_le_of_norm_le (hv.integrable_sq.const_mul B)
-    (f := fun x => W x * v x ^ 2) (Eventually.mono hWae fun x hx => by
-      have hsq : |v x ^ 2| = v x ^ 2 := abs_of_nonneg (sq_nonneg _)
-      rw [Real.norm_eq_abs, abs_mul, hsq]
-      exact mul_le_mul_of_nonneg_right hx (sq_nonneg _))
-  simpa only [Real.norm_eq_abs] using h
-
 theorem tendsto_weight_sq (hΩ : MeasurableSet Ω) {c : E → ℝ} (hcm : Measurable c) {B : ℝ}
     (hB0 : 0 ≤ B) (hB : ∀ x ∈ Ω, |c x| ≤ B) {a : ℕ → E → ℝ} {w : E → ℝ}
     (ha : ∀ n, MemLp (a n) 2 (volume.restrict Ω)) (hw : MemLp w 2 (volume.restrict Ω)) {R : ℝ}
@@ -138,7 +126,15 @@ theorem exists_rayleigh_minimizer (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded 
     fun v hv => mass_ge hΩm hρm hc₀.le hρ0 hρB (hL2 v hv)
   have hP : ∀ v (hv : DeGiorgi.MemW01p 2 v Ω),
       |∫ x in Ω, W x * v x ^ 2| ≤ B * ∫ x in Ω, v x ^ 2 :=
-    fun v hv => abs_pot_le hΩm hWB (hL2 v hv)
+    fun v hv => by
+      have hWae : ∀ᵐ x ∂(volume.restrict Ω), |W x| ≤ B := ae_restrict_of_forall_mem hΩm hWB
+      rw [← integral_const_mul]
+      have h := norm_integral_le_of_norm_le ((hL2 v hv).integrable_sq.const_mul B)
+        (f := fun x => W x * v x ^ 2) (Eventually.mono hWae fun x hx => by
+          have hsq : |v x ^ 2| = v x ^ 2 := abs_of_nonneg (sq_nonneg _)
+          rw [Real.norm_eq_abs, abs_mul, hsq]
+          exact mul_le_mul_of_nonneg_right hx (sq_nonneg _))
+      simpa only [Real.norm_eq_abs] using h
   have hBI : ∀ v (hv : DeGiorgi.MemW01p 2 v Ω),
       B * (∫ x in Ω, v x ^ 2) ≤ (B / c₀) * ∫ x in Ω, ρ x * v x ^ 2 := by
     intro v hv
