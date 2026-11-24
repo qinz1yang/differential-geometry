@@ -55,10 +55,6 @@ theorem atStage_isLocalDiffeomorph (E : RegularOpenBackwardTraceWithCrossings H 
     IsLocalDiffeomorph ThreeModel ThreeModel ∞ (E.atStage j hj hl) :=
   E.localDiffeo j hj hl
 
-theorem atStage_last (E : RegularOpenBackwardTraceWithCrossings H first U) (x : U) :
-    E.atStage (Fin.last H.eventCount) (Fin.le_last first) le_rfl x = x.1 :=
-  H.backwardSurvivorMap_last first (Fin.last H.eventCount) (Fin.le_last first) _
-
 theorem atStage_crossing (E : RegularOpenBackwardTraceWithCrossings H first U) (i : Fin H.eventCount)
     (hf : first ≤ i.castSucc) (hl : i.succ ≤ Fin.last H.eventCount) (x : U) :
     (H.event i).RegularCrossing
