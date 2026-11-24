@@ -99,7 +99,7 @@ theorem isBridgeDisk_standardBox_axis :
     · exact isPiecewiseAffineOn_of_affine_of_isHPolytope
         ((AffineMap.const ℝ ℝ ((0 : ℝ), (0 : ℝ))).prod (AffineMap.id ℝ ℝ))
         isHPolytope_Icc
-    · refine ⟨fun t ht => ⟨rfl, ht⟩, fun s _ t _ h => congrArg Prod.snd h, ?_⟩
+    · refine ⟨fun t ht => ⟨rfl, ht⟩, fun _ _ t _ h => congrArg Prod.snd h, ?_⟩
       rintro ⟨⟨x, y⟩, t⟩ ⟨hxy, ht⟩
       exact ⟨t, ht, Prod.ext hxy.symm rfl⟩
   have hAB : A₀ ⊆ (boundaryComplex 2 B).space := by
@@ -131,7 +131,7 @@ theorem isBridgeDisk_standardBox_axis :
     constructor
     · rintro ⟨⟨hxy, ht⟩, hfr⟩
       have hxy0 : (x, y) = ((0 : ℝ), (0 : ℝ)) := hxy
-      have hx0 : x = 0 := congrArg Prod.fst hxy0
+      have : x = 0 := congrArg Prod.fst hxy0
       have hy0 : y = 0 := congrArg Prod.snd hxy0
       subst x y
       rcases (mem_frontier_standard_box_on_disk (by norm_num) ht).mp hfr with h | h | h

@@ -74,7 +74,7 @@ theorem isPLHomeomorphOn_squareUpperHalf :
   let A : ℝ × ℝ →ᵃ[ℝ] ℝ × ℝ :=
     { toFun := fun p => L p + ((0 : ℝ), (-1 : ℝ))
       linear := L
-      map_vadd' := fun p v => by
+      map_vadd' := fun p _ => by
         simp only [vadd_eq_add, map_add]
         abel }
   have hA : ∀ p : ℝ × ℝ, A p = (p.1, 2 * p.2 - 1) := fun p =>
@@ -136,7 +136,7 @@ theorem exists_isPLHomeomorphOn_square_concat {σ₁ σ₂ : ℝ × ℝ → E}
       (Icc (0 : ℝ) 1 ×ˢ Icc (0 : ℝ) (1 / 2) ∩ Icc (0 : ℝ) 1 ×ˢ Icc (1 / 2 : ℝ) 1)
       (σ₁ '' (Icc 0 1 ×ˢ Icc 0 1) ∩ σ₂ '' (Icc 0 1 ×ˢ Icc 0 1)) := by
     rw [hPQ]
-    intro y hy
+    intro _ hy
     obtain ⟨q, ⟨hq1, hq2⟩, rfl⟩ := hmeet hy
     have hq2' : q.2 = 1 := hq2
     refine ⟨(q.1, 1 / 2), ⟨hq1, rfl⟩, ?_⟩
