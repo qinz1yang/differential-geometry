@@ -293,12 +293,6 @@ theorem contDiffAt_coreFold_ofComplex {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOp
     ContDiffAt.comp (g := foldSign w₀) u (contDiff_foldSign w₀).contDiffAt hmid
   exact hG.congr_of_eventuallyEq h2
 
-private theorem injective_of_det_ne_zero {f : ℂ →L[ℝ] ℂ} (h : f.det ≠ 0) :
-    Function.Injective f := by
-  have hu : IsUnit (f : ℂ →ₗ[ℝ] ℂ) :=
-    (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 h)
-  exact LinearMap.ker_eq_bot.1 ((LinearMap.isUnit_iff_ker_eq_bot _).1 hu)
-
 theorem injective_fderiv_coreFold {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hΔU : ∀ z : ℍ, z ∈ Hyperbolic.idealTriangle → (z : ℂ) ∈ U) (hF : ContDiffOn ℝ ∞ F U)
     (hwall : ∀ i : Fin 3, ∃ V : Set ℍ, IsOpen V ∧ Hyperbolic.wall i ⊆ V ∧
@@ -320,7 +314,7 @@ theorem injective_fderiv_coreFold {F : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U
   have h1 := hcore.comp u hsm
   have hcomp := (hS (F (ζ : ℂ))).comp u h1
   rw [(hcomp.congr_of_eventuallyEq (coreFold_ofComplex_eventuallyEq hwall hu)).fderiv]
-  exact hSinj.comp ((injective_of_det_ne_zero (hdet _ hζ)).comp (injective_smulFDeriv w z₀))
+  exact hSinj.comp ((by let f : ℂ →L[ℝ] ℂ := fderiv ℝ F (ζ : ℂ); have hu : IsUnit (f : ℂ →ₗ[ℝ] ℂ) := (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (hdet ζ hζ)); exact LinearMap.ker_eq_bot.1 ((LinearMap.isUnit_iff_ker_eq_bot _).1 hu) : Function.Injective (fderiv ℝ F (ζ : ℂ))).comp (injective_smulFDeriv w z₀))
 
 theorem exists_mem_pantsGroup_smul_eq_of_coreFold_eq {F : ℂ → ℂ}
     (hinj : Set.InjOn (fun z : ℍ => F z) Hyperbolic.idealTriangle)
