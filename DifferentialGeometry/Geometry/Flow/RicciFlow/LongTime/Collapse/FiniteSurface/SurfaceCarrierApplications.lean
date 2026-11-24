@@ -2,7 +2,10 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
-public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrierApplications
+public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
+public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
+public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingCoordinateRegularity
+public import DifferentialGeometry.Topology.Order.Interval
 
 @[expose] public section
 
