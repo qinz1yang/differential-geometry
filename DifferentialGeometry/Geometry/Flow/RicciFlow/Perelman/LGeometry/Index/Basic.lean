@@ -212,21 +212,6 @@ omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   simp [lIndex]
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [I.Boundaryless]
-  [SigmaCompactSpace M] in
-theorem lIndex_add_adjacent
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (gamma : Real → M) (Y W : ∀ tau, TangentSpace I (gamma tau))
-    (a b c : Real)
-    (hab : IntervalIntegrable (lIndexIntegrand S T gamma Y W)
-      MeasureTheory.volume a b)
-    (hbc : IntervalIntegrable (lIndexIntegrand S T gamma Y W)
-      MeasureTheory.volume b c) :
-    lIndex S T gamma Y W a b + lIndex S T gamma Y W b c =
-      lIndex S T gamma Y W a c := by
-  simpa [lIndex] using intervalIntegral.integral_add_adjacent_intervals hab hbc
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [SigmaCompactSpace M] in
 theorem lIndex_green
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
