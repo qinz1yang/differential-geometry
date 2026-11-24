@@ -59,7 +59,6 @@ open scoped _root_.Manifold ContDiff
 
 local notation "SphereAmbient" => EuclideanSpace ℝ (Fin 3)
 local notation "SphereTwo" => Metric.sphere (0 : SphereAmbient) 1
-abbrev CylinderDeckProductForm.CylinderI := (𝓡 2).prod (𝓘(ℝ, ℝ))
 local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 
 private local instance cylinderProductSpherePreconnected : PreconnectedSpace SphereTwo :=
@@ -71,17 +70,17 @@ private def cylinderProductSpherePoint : SphereTwo :=
   ⟨EuclideanSpace.single (0 : Fin 3) (1 : ℝ), by
     simp only [Metric.mem_sphere, dist_zero_right, PiLp.norm_single, norm_one]⟩
 
-variable (Phi : (SphereTwo × ℝ) ≃ₘ⟮CylinderDeckProductForm.CylinderI, CylinderDeckProductForm.CylinderI⟯ (SphereTwo × ℝ))
+variable (Phi : (SphereTwo × ℝ) ≃ₘ⟮((𝓡 2).prod (𝓘(ℝ, ℝ))), ((𝓡 2).prod (𝓘(ℝ, ℝ)))⟯ (SphereTwo × ℝ))
 
 private theorem cylinderProduct_fst_horizontal (x : SphereTwo) (s : ℝ)
     (v : TangentSpace (𝓡 2) x) :
     mfderiv (𝓡 2) (𝓡 2) (fun y : SphereTwo => (Phi (y, s)).1) x v =
-      (mfderiv CylinderDeckProductForm.CylinderI CylinderDeckProductForm.CylinderI Phi (x, s) (v, 0)).1 := by
+      (mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ))) Phi (x, s) (v, 0)).1 := by
   change mfderiv (𝓡 2) (𝓡 2)
     ((fun p : SphereTwo × ℝ => (Phi p).1) ∘ fun y : SphereTwo => (y, s)) x v = _
   erw [mfderiv_comp_apply x ((Phi.mdifferentiable (by decide) (x, s)).fst)
     (mdifferentiableAt_id.prodMk mdifferentiableAt_const) v, mfderiv_prod_left]
-  change mfderiv CylinderDeckProductForm.CylinderI (𝓡 2)
+  change mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) (𝓡 2)
     ((Prod.fst : SphereTwo × ℝ → SphereTwo) ∘ Phi) (x, s) (v, 0) = _
   erw [mfderiv_comp_apply (x, s) mdifferentiableAt_fst
     (Phi.mdifferentiable (by decide) (x, s)) (v, 0), mfderiv_fst]
@@ -89,12 +88,12 @@ private theorem cylinderProduct_fst_horizontal (x : SphereTwo) (s : ℝ)
 
 private theorem cylinderProduct_fst_vertical (x : SphereTwo) (s a : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) (𝓡 2) (fun r : ℝ => (Phi (x, r)).1) s a =
-      (mfderiv CylinderDeckProductForm.CylinderI CylinderDeckProductForm.CylinderI Phi (x, s) (0, a)).1 := by
+      (mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ))) Phi (x, s) (0, a)).1 := by
   change mfderiv 𝓘(ℝ, ℝ) (𝓡 2)
     ((fun p : SphereTwo × ℝ => (Phi p).1) ∘ fun r : ℝ => (x, r)) s a = _
   rw [mfderiv_comp_apply s ((Phi.mdifferentiable (by decide) (x, s)).fst)
     (mdifferentiableAt_const.prodMk mdifferentiableAt_id) a, mfderiv_prod_right]
-  change mfderiv CylinderDeckProductForm.CylinderI (𝓡 2)
+  change mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) (𝓡 2)
     ((Prod.fst : SphereTwo × ℝ → SphereTwo) ∘ Phi) (x, s) (0, a) = _
   rw [mfderiv_comp_apply (x, s) mdifferentiableAt_fst
     (Phi.mdifferentiable (by decide) (x, s)) (0, a), mfderiv_fst]
@@ -103,12 +102,12 @@ private theorem cylinderProduct_fst_vertical (x : SphereTwo) (s a : ℝ) :
 private theorem cylinderProduct_snd_horizontal (x : SphereTwo) (s : ℝ)
     (v : TangentSpace (𝓡 2) x) :
     mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (fun y : SphereTwo => (Phi (y, s)).2) x v =
-      (mfderiv CylinderDeckProductForm.CylinderI CylinderDeckProductForm.CylinderI Phi (x, s) (v, 0)).2 := by
+      (mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ))) Phi (x, s) (v, 0)).2 := by
   change mfderiv (𝓡 2) 𝓘(ℝ, ℝ)
     ((fun p : SphereTwo × ℝ => (Phi p).2) ∘ fun y : SphereTwo => (y, s)) x v = _
   erw [mfderiv_comp_apply x ((Phi.mdifferentiable (by decide) (x, s)).snd)
     (mdifferentiableAt_id.prodMk mdifferentiableAt_const) v, mfderiv_prod_left]
-  change mfderiv CylinderDeckProductForm.CylinderI 𝓘(ℝ, ℝ)
+  change mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) 𝓘(ℝ, ℝ)
     ((Prod.snd : SphereTwo × ℝ → ℝ) ∘ Phi) (x, s) (v, 0) = _
   erw [mfderiv_comp_apply (x, s) mdifferentiableAt_snd
     (Phi.mdifferentiable (by decide) (x, s)) (v, 0), mfderiv_snd]
@@ -116,12 +115,12 @@ private theorem cylinderProduct_snd_horizontal (x : SphereTwo) (s : ℝ)
 
 private theorem cylinderProduct_snd_vertical (x : SphereTwo) (s a : ℝ) :
     mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun r : ℝ => (Phi (x, r)).2) s a =
-      (mfderiv CylinderDeckProductForm.CylinderI CylinderDeckProductForm.CylinderI Phi (x, s) (0, a)).2 := by
+      (mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ))) Phi (x, s) (0, a)).2 := by
   change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
     ((fun p : SphereTwo × ℝ => (Phi p).2) ∘ fun r : ℝ => (x, r)) s a = _
   rw [mfderiv_comp_apply s ((Phi.mdifferentiable (by decide) (x, s)).snd)
     (mdifferentiableAt_const.prodMk mdifferentiableAt_id) a, mfderiv_prod_right]
-  change mfderiv CylinderDeckProductForm.CylinderI 𝓘(ℝ, ℝ)
+  change mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) 𝓘(ℝ, ℝ)
     ((Prod.snd : SphereTwo × ℝ → ℝ) ∘ Phi) (x, s) (0, a) = _
   rw [mfderiv_comp_apply (x, s) mdifferentiableAt_snd
     (Phi.mdifferentiable (by decide) (x, s)) (0, a), mfderiv_snd]
@@ -167,10 +166,10 @@ variable {T t₀ t₁ : ℝ} (hdifferent : t₀ ≠ t₁)
   (hmetric : ∀ t : ℝ, t = t₀ ∨ t = t₁ →
     ∀ (p : SphereTwo × ℝ) (v w : TangentSpace (𝓡 2) p.1) (a c : ℝ),
       (2 * (T - t)) * (sphereMetric).inner (Phi p).1
-          (mfderiv CylinderDeckProductForm.CylinderI CylinderDeckProductForm.CylinderI Phi p (v, a)).1
-          (mfderiv CylinderDeckProductForm.CylinderI CylinderDeckProductForm.CylinderI Phi p (w, c)).1 +
-        (mfderiv CylinderDeckProductForm.CylinderI CylinderDeckProductForm.CylinderI Phi p (v, a)).2 *
-          (mfderiv CylinderDeckProductForm.CylinderI CylinderDeckProductForm.CylinderI Phi p (w, c)).2 =
+          (mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ))) Phi p (v, a)).1
+          (mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ))) Phi p (w, c)).1 +
+        (mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ))) Phi p (v, a)).2 *
+          (mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ))) Phi p (w, c)).2 =
       (2 * (T - t)) * (sphereMetric).inner p.1 v w + a * c)
 
 include hdifferent hmetric
@@ -275,7 +274,7 @@ theorem _root_.DifferentialGeometry.Geometry.Metric.Cylinder.isometry_eq_prod_sp
   have hlineSquare : ∀ s : ℝ, deriv line s ^ 2 = 1 := by
     intro s
     have hderiv : deriv line s =
-        (mfderiv CylinderDeckProductForm.CylinderI CylinderDeckProductForm.CylinderI Phi (x₀, s) (0, 1)).2 := by
+        (mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ))) Phi (x₀, s) (0, 1)).2 := by
       change fderiv ℝ (fun r : ℝ => (Phi (x₀, r)).2) s 1 = _
       have h := cylinderProduct_snd_vertical Phi x₀ s 1
       rw [mfderiv_eq_fderiv] at h
