@@ -3257,7 +3257,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Carleson.Weighte
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Covering.Quantitative
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.ClassicalSchauder
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Estimate
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.Gauge
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Cutoff.LocalSource
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Duhamel.Frozen
