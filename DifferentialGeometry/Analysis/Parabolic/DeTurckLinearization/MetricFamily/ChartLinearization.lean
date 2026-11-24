@@ -295,17 +295,6 @@ private lemma hasDerivAt_chartGramOnE
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [I.Boundaryless] in
-private lemma s_differentiableAt_chartGramOnE
-    {g₀ : SmoothRiemannianMetric I M} {α : M} {h : ChartMetricPerturbation E}
-    {gfam : ℝ → SmoothRiemannianMetric I M}
-    (hfam : IsMetricPerturbationFamily (I := I) g₀ α h gfam)
-    (i j : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentiableAt ℝ (fun s : ℝ => chartGramOnE (I := I) (gfam s) α i j y) 0 :=
-  (hasDerivAt_chartGramOnE (I := I) hfam i j hy).differentiableAt
-
-omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
-    [I.Boundaryless] in
 private lemma hasDerivAt_partial_chartGramOnE
     {g₀ : SmoothRiemannianMetric I M} {α : M} {h : ChartMetricPerturbation E}
     {gfam : ℝ → SmoothRiemannianMetric I M}
