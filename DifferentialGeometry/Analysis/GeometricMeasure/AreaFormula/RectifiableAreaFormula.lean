@@ -15,7 +15,6 @@ open scoped CompactlySupported ENNReal NNReal Topology
 
 namespace DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 
-open DifferentialGeometry.Analysis.GeometricMeasure.Submanifold
 open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 open Classical in
@@ -115,7 +114,7 @@ private theorem exists_biLipschitz_chart_cover_of_submanifold_cover : ∀ (n N p
     have hψcontAt : ContinuousAt ψ u₀ := hψC.continuousOn.continuousAt (hV.mem_nhds hu₀)
     obtain ⟨δ₃, hδ₃, hδ₃'⟩ := Metric.continuousAt_iff.mp hψcontAt s hs
     set r := min (min δ₁ δ₂) δ₃ / 2 with hr
-    have hmin0 : 0 < min (min δ₁ δ₂) δ₃ := lt_min (lt_min hδ₁ hδ₂) hδ₃
+    have : 0 < min (min δ₁ δ₂) δ₃ := lt_min (lt_min hδ₁ hδ₂) hδ₃
     have hr0 : 0 < r := by rw [hr]; linarith
     have hrmin : r < min (min δ₁ δ₂) δ₃ := by rw [hr]; linarith
     have hrlt : ∀ u ∈ Metric.closedBall u₀ r,
@@ -154,9 +153,9 @@ private theorem exists_biLipschitz_chart_cover_of_submanifold_cover : ∀ (n N p
       intro u hu v hv
       rw [dist_eq_norm, dist_eq_norm]
       have h1 := hMV u hu v hv
-      have h2 := hAlow (u - v)
+      have := hAlow (u - v)
       have h3 : A (u - v) = (ψ u - ψ v) - ((ψ u - A u) - (ψ v - A v)) := by rw [map_sub]; abel
-      have h4 : ‖A (u - v)‖ ≤ ‖ψ u - ψ v‖ + m / 2 * ‖u - v‖ := by
+      have : ‖A (u - v)‖ ≤ ‖ψ u - ψ v‖ + m / 2 * ‖u - v‖ := by
         rw [h3]; exact (norm_sub_le _ _).trans (add_le_add le_rfl h1)
       have h5 : m / 2 * ‖u - v‖ ≤ ‖ψ u - ψ v‖ := by linarith
       have hKAeq : (KA : ℝ) * m = 1 := by rw [hm]; exact mul_inv_cancel₀ hKA0'.ne'
@@ -183,7 +182,7 @@ private theorem exists_biLipschitz_chart_cover_of_submanifold_cover : ∀ (n N p
         _ ≤ ((K0 + Lf * K0 : ℝ≥0) : ℝ) * dist u v := by
           push_cast
           rw [hK0r]
-          have h0 : 0 ≤ (‖A‖ + m / 2) * dist u v := by positivity
+          have : 0 ≤ (‖A‖ + m / 2) * dist u v := by positivity
           have h1 : (‖A‖ + m / 2 + ↑Lf * (‖A‖ + m / 2)) * dist u v =
               (‖A‖ + m / 2) * dist u v + ↑Lf * ((‖A‖ + m / 2) * dist u v) := by ring
           rw [h1]
@@ -393,12 +392,12 @@ private theorem lintegral_areaJacobian_on_chart_piece : ∀ (n N p : ℕ) (ψ : 
       intro x hx y hy
       have hb : ‖x - y‖ ≤ K * ‖L x - L y‖ := by
         simpa only [dist_eq_norm] using hK.le_mul_dist x y
-      have herr : ‖G x - G y - (L x - L y)‖ ≤ (δ : ℝ) * K * ‖L x - L y‖ := by
+      have : ‖G x - G y - (L x - L y)‖ ≤ (δ : ℝ) * K * ‖L x - L y‖ := by
         calc ‖G x - G y - (L x - L y)‖ ≤ δ * ‖x - y‖ := by
               simpa only [map_sub] using hG x hx y hy
           _ ≤ δ * (K * ‖L x - L y‖) := mul_le_mul_of_nonneg_left hb δ.2
           _ = (δ : ℝ) * K * ‖L x - L y‖ := by ring
-      have htri : ‖L x - L y‖ ≤ ‖G x - G y‖ + ‖G x - G y - (L x - L y)‖ := by
+      have : ‖L x - L y‖ ≤ ‖G x - G y‖ + ‖G x - G y - (L x - L y)‖ := by
         simpa only [norm_sub_rev, add_comm] using norm_le_norm_sub_add (L x - L y) (G x - G y)
       rw [dist_eq_norm, dist_eq_norm, NNReal.coe_inv, NNReal.coe_sub hδ.le, NNReal.coe_one,
         NNReal.coe_mul, inv_mul_eq_div, le_div_iff₀ (sub_pos.mpr hδR)]
@@ -496,7 +495,7 @@ private theorem lintegral_areaJacobian_on_chart_piece : ∀ (n N p : ℕ) (ψ : 
       simp only [mem_smul_set, image_add_left, mem_preimage, singleton_add] at hy
       rcases hy with ⟨a, az, ha⟩
       exact ⟨a, az, by simp only [ha, add_neg_cancel_left]⟩
-    have norm_a : ‖a‖ ≤ ‖z‖ + ε :=
+    have : ‖a‖ ≤ ‖z‖ + ε :=
       calc
         ‖a‖ = ‖z + (a - z)‖ := by simp only [add_sub_cancel]
         _ ≤ ‖z‖ + ‖a - z‖ := norm_add_le _ _

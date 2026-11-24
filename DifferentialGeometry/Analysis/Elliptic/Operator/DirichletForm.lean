@@ -21,7 +21,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Analysis.Sobolev.IntrinsicH1Lp
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
@@ -123,7 +122,7 @@ theorem shiftedForm_self_nonneg (g : SmoothRiemannianMetric I M)
   unfold shiftedForm
   refine add_nonneg (dirichletForm_self_nonneg (I := I) (M := M) g u) ?_
   apply integral_nonneg
-  intro x
+  intro
   exact mul_self_nonneg _
 
 theorem shiftedForm_zero_left (g : SmoothRiemannianMetric I M)
@@ -261,7 +260,7 @@ theorem dirichletForm_add_left (g : SmoothRiemannianMetric I M)
     · have hpair_u₂ := (u₂.2 : IsH1Pair (I := I) (M := M) g _ _).2.2
       exact hpair_u₂ _ (Lp.aestronglyMeasurable (gradL2 g v))
     · refine Filter.Eventually.of_forall (fun x => ?_)
-      have hCS := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M)
+      have := abs_metric_inner_le_sqrt_metric_quadratic (I := I) (M := M)
         g x ((gradL2 g u₂ : M → E) x) ((gradL2 g v : M → E) x)
       rwa [show ‖_‖ = |_| from Real.norm_eq_abs _]
 

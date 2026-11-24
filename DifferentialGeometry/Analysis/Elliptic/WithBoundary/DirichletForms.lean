@@ -15,7 +15,6 @@ namespace DifferentialGeometry.Analysis.Parabolic.Dirichlet
 
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
-open DifferentialGeometry.Integral.DivergenceTheorem (tangentSectionAction)
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Geometry.Operator
 

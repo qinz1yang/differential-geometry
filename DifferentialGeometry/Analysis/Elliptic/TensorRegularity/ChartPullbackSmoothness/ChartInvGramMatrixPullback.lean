@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Elliptic.MetricExtension
 
 open DifferentialGeometry.Geometry.Operator
 
-noncomputable section
+section
 
 open Bundle Manifold Set MeasureTheory Filter Topology Function
 open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
@@ -16,8 +16,6 @@ namespace Analysis
 namespace Laplacian
 namespace TensorRegularity
 
-open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Laplacian.MetricExtension
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

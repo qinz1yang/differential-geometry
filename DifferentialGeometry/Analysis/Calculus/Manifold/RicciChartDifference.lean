@@ -23,7 +23,6 @@ namespace Spectral
 namespace DeTurckCoefficients
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -268,7 +267,7 @@ theorem chartRicciSecondOrderTerm_sub_abs_le
   classical
   rw [chartRicciSecondOrderTerm, chartRicciSecondOrderTerm, ← Finset.sum_sub_distrib]
   set jet2 : ℝ := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y with hjet2_def
-  have hjet2_nn : 0 ≤ jet2 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
+  have : 0 ≤ jet2 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_
   refine le_trans (Finset.sum_le_sum
     (g := fun _ : Fin (Module.finrank ℝ E) => 2 * Cdiff * jet2) (fun j _ => ?_)) ?_
@@ -480,7 +479,7 @@ theorem chartRicci_pou_lip
     positivity
   refine ⟨C, hC_pos, ?_⟩
   intro α hα k₁ k₂ b hb i k
-  have hjet2_nn : 0 ≤ DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M)
+  have : 0 ≤ DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M)
       (gSeq k₁) (gSeq k₂) α (extChartAt I α b) :=
     DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _
   have hjet1_le_jet2 : DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M)
@@ -567,7 +566,7 @@ theorem exists_chartRicciTensor_lipschitz_on_compact
     exists_chartChristoffelDeriv_lipschitz_on_compact (I := I) (M := M) g₁ g₂ α m hK hKsub
   choose Cm hCm_pos hCm using hCdiff_each
   set Cdiff : ℝ := Finset.univ.sup' Finset.univ_nonempty Cm with hCdiff_def
-  have hCdiff_nn : 0 ≤ Cdiff :=
+  have : 0 ≤ Cdiff :=
     le_trans (hCm_pos (Classical.arbitrary _)).le
       (Finset.le_sup' Cm (Finset.mem_univ (Classical.arbitrary _)))
   obtain ⟨Mg1, hMg1_nn, hMg1⟩ := Parabolic.TensorSpectral.chartChristoffel_bdd_on_compact (I := I) g₁ α hK hKsub
@@ -577,7 +576,7 @@ theorem exists_chartRicciTensor_lipschitz_on_compact
   refine ⟨2 * (Module.finrank ℝ E : ℝ) * Cdiff +
       4 * (Module.finrank ℝ E : ℝ) ^ 2 * Clip * Mg + 1, ?_, ?_⟩
   · have h1 : 0 ≤ 2 * (Module.finrank ℝ E : ℝ) * Cdiff := by positivity
-    have h2 : 0 ≤ 4 * (Module.finrank ℝ E : ℝ) ^ 2 * Clip * Mg := by
+    have : 0 ≤ 4 * (Module.finrank ℝ E : ℝ) ^ 2 * Clip * Mg := by
       have : 0 ≤ Clip := hClip_pos.le
       positivity
     linarith

@@ -6,7 +6,6 @@ import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 
 @[expose] public section
 
-open DifferentialGeometry.SmoothRiemannianMetric (abs_metric_inner_le_sqrt_metric_quadratic)
 
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Connection
@@ -23,7 +22,6 @@ namespace Curvature
 
 open DifferentialGeometry.Integral.L2
 
-open DifferentialGeometry.Analysis.Laplacian
 open DifferentialGeometry.RicciFlow DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral

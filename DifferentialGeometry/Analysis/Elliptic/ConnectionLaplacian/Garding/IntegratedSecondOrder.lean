@@ -15,7 +15,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
@@ -101,9 +100,9 @@ theorem secondCovGrad_l2NormSq_le_of_cross_bound
   set nLap : ℝ := tensorL2Norm (I := I) (M := M) g 0 s
     (rawTensorConnLapSmooth (I := I) g 0 s S).toFun with hnLap_def
   set nS : ℝ := tensorL2Norm (I := I) (M := M) g 0 s S.toFun with hnS_def
-  have hnGrad_nn : 0 ≤ nGrad := tensorL2Norm_nonneg (I := I) (M := M) g 0 (s + 1) _
-  have hnLap_nn : 0 ≤ nLap := tensorL2Norm_nonneg (I := I) (M := M) g 0 s _
-  have hnS_nn : 0 ≤ nS := tensorL2Norm_nonneg (I := I) (M := M) g 0 s _
+  have : 0 ≤ nGrad := tensorL2Norm_nonneg (I := I) (M := M) g 0 (s + 1) _
+  have : 0 ≤ nLap := tensorL2Norm_nonneg (I := I) (M := M) g 0 s _
+  have : 0 ≤ nS := tensorL2Norm_nonneg (I := I) (M := M) g 0 s _
   have hweitz :
       nHess ^ 2 =
         nLap ^ 2 -

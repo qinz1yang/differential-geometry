@@ -20,7 +20,6 @@ namespace Analysis
 namespace Elliptic
 
 open DifferentialGeometry.Tensor
-open DifferentialGeometry.Tensor0SBundle
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -107,7 +106,7 @@ theorem reprNormSq_le_sum_components_sq
     exact hbase
   set sumSq : ℝ := ∑ p ∈ V,
     (tensorChartComponentRaw (I := I) (M := M) g r s T α p.1 p.2 b) ^ 2
-  have h_sumSq_nn : 0 ≤ sumSq :=
+  have : 0 ≤ sumSq :=
     Finset.sum_nonneg (fun _ _ => sq_nonneg _)
   have h_combined : ‖tensorRSChartESectionRepr (I := I) r s α
       (fun y : M => T.toSection y) b‖ ^ 2 ≤
@@ -246,7 +245,7 @@ theorem chartTargetPouWeightedL2NormSq_repr_le_sum_chartComp
                   (chartTargetEuclid (I := I) (M := M) α)) ^ 2 := by
   classical
   set Bnorm : ℝ := tensorChartBasisNormConstant (E := E) r s with hBnorm_def
-  have hBnorm_nn : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
+  have : 0 ≤ Bnorm := tensorChartBasisNormConstant_nonneg (E := E) r s
   set V : Finset ((Fin r → Fin (Module.finrank ℝ E)) ×
       (Fin s → Fin (Module.finrank ℝ E))) := Finset.univ with hV_def
   set N : ℝ := (V.card : ℝ) with hN_def

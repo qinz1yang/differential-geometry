@@ -25,17 +25,10 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 open DifferentialGeometry.Integral.Measure
-open DifferentialGeometry.Integral.DivergenceTheorem
 
 open DifferentialGeometry.Analysis.Laplacian.GradInnerLpIdentity
-open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
-open DifferentialGeometry.Analysis.Laplacian.MetricExtension
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianRhs
 open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianVariational
 open DifferentialGeometry.Analysis.Laplacian.HessianChartAlphaChristoffelDischarge
-open DifferentialGeometry.Analysis.Laplacian.HessianBridgeSmoothLp
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianDomain
-open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianSmooth
 open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianSmoothCanonical
 open DifferentialGeometry.Analysis.Laplacian.GradInnerLaplacianDensityExtension
 

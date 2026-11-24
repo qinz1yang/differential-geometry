@@ -15,7 +15,6 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
@@ -124,10 +123,10 @@ theorem secondCovGrad_l2NormSq_le_rawConnLap_covariantTensor
   set nHess : ℝ := tensorL2Norm (I := I) (M := M) g 0 (3 + 1)
     (covGrad (I := I) (M := M) g 0 3 S).toFun with hnHess_def
   have hnGrad_nn : 0 ≤ nGrad := tensorL2Norm_nonneg (I := I) (M := M) g 0 3 _
-  have hnLap_nn : 0 ≤ nLap := tensorL2Norm_nonneg (I := I) (M := M) g 0 2 _
-  have hnT_nn : 0 ≤ nT := tensorL2Norm_nonneg (I := I) (M := M) g 0 2 _
-  have hnCurv_nn : 0 ≤ nCurv := tensorL2Norm_nonneg (I := I) (M := M) g 0 3 _
-  have hnHess_nn : 0 ≤ nHess := tensorL2Norm_nonneg (I := I) (M := M) g 0 (3 + 1) _
+  have : 0 ≤ nLap := tensorL2Norm_nonneg (I := I) (M := M) g 0 2 _
+  have : 0 ≤ nT := tensorL2Norm_nonneg (I := I) (M := M) g 0 2 _
+  have : 0 ≤ nCurv := tensorL2Norm_nonneg (I := I) (M := M) g 0 3 _
+  have : 0 ≤ nHess := tensorL2Norm_nonneg (I := I) (M := M) g 0 (3 + 1) _
   have hgreen :
       nHess ^ 2 =
         - tensorL2Inner (I := I) (M := M) g 0 3

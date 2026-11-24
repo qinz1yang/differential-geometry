@@ -22,9 +22,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Elliptic
 
-open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.L2
-open DifferentialGeometry.Integral.DivergenceTheorem
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -45,7 +43,7 @@ private lemma sq_le_two_sq_add_sq
     (h : a ≤ m * (b + c)) :
     a ^ 2 ≤ 2 * m ^ 2 * (b ^ 2 + c ^ 2) := by
   have hsum : 0 ≤ m * (b + c) := mul_nonneg hm (add_nonneg hb hc)
-  have hsquare : a * a ≤ (m * (b + c)) * (m * (b + c)) :=
+  have : a * a ≤ (m * (b + c)) * (m * (b + c)) :=
     mul_le_mul h h ha hsum
   have hpair : (b + c) ^ 2 ≤ 2 * (b ^ 2 + c ^ 2) := by
     nlinarith [sq_nonneg (b - c)]
@@ -229,7 +227,7 @@ theorem exists_integrated_curvatureCrossBound
   set nCurv : ℝ := tensorL2Norm (I := I) (M := M) g 0 (s + 1)
     (pointwiseTensorCurv (I := I) (M := M) g s S).toFun with hnCurv_def
   have hnGrad_nn : 0 ≤ nGrad := tensorL2Norm_nonneg (I := I) (M := M) g 0 (s + 1) _
-  have hnS_nn : 0 ≤ nS := tensorL2Norm_nonneg (I := I) (M := M) g 0 s _
+  have : 0 ≤ nS := tensorL2Norm_nonneg (I := I) (M := M) g 0 s _
   have hval_eq :
       tensorL2Inner (I := I) (M := M) g 0 (s + 1)
         (rawTensorConnLapSmooth (I := I) g 0 (s + 1)
