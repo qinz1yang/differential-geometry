@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.Metric.ScalarConvergence
-public import DifferentialGeometry.Analysis.Calculus.Derivative.SuperlevelMonotonicity
+public import DifferentialGeometry.Analysis.Calculus.Derivative.MaximumPrincipleLimit
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
 public import DifferentialGeometry.Topology.LocalHomeomorphism

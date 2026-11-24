@@ -265,7 +265,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Scaling
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Sign
 public import DifferentialGeometry.Analysis.Calculus.Derivative.SliceDifferentiability
 public import DifferentialGeometry.Analysis.Calculus.Derivative.SqrtSupport
-public import DifferentialGeometry.Analysis.Calculus.Derivative.SuperlevelMonotonicity
 public import DifferentialGeometry.Analysis.Calculus.Derivative.TargetModulus
 public import DifferentialGeometry.Analysis.Calculus.Derivative.TrilinearBasis
 public import DifferentialGeometry.Analysis.Calculus.Derivative.UniformLimit
