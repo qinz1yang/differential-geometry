@@ -81,20 +81,6 @@ variable [NeZero (Module.finrank ℝ E)]
 
 attribute [local instance] Fintype.ofFinite Classical.propDecidable
 
-private lemma abs_triple_prod_sub_le (A₁ A₂ B₁ B₂ C₁ C₂ : ℝ) :
-    |A₁ * B₁ * C₁ - A₂ * B₂ * C₂| ≤
-      |A₁ - A₂| * |B₁| * |C₁| + |A₂| * |B₁ - B₂| * |C₁| +
-        |A₂| * |B₂| * |C₁ - C₂| := by
-  have hsplit : A₁ * B₁ * C₁ - A₂ * B₂ * C₂ =
-      (A₁ - A₂) * B₁ * C₁ + A₂ * (B₁ - B₂) * C₁ + A₂ * B₂ * (C₁ - C₂) := by ring
-  rw [hsplit]
-  refine (abs_add_le _ _).trans ?_
-  refine add_le_add ((abs_add_le _ _).trans ?_) (le_of_eq ?_)
-  · refine add_le_add (le_of_eq ?_) (le_of_eq ?_)
-    · rw [abs_mul, abs_mul]
-    · rw [abs_mul, abs_mul]
-  · rw [abs_mul, abs_mul]
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem partialDeriv_chartInvGramOnE_sub_abs_le
     (g₁ g₂ : SmoothRiemannianMetric I M) (α : M) {y : E}
@@ -134,7 +120,21 @@ theorem partialDeriv_chartInvGramOnE_sub_abs_le
     refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
     refine le_trans (Finset.sum_le_sum (g := fun _ : Fin (Module.finrank ℝ E) =>
       (2 * Cinv * M_b * Q + M_b ^ 2) * jet1) (fun b _ => ?_)) ?_
-    · have htp := abs_triple_prod_sub_le
+    · have htp_generic : ∀ (A₁ A₂ B₁ B₂ C₁ C₂ : ℝ),
+          |A₁ * B₁ * C₁ - A₂ * B₂ * C₂| ≤
+            |A₁ - A₂| * |B₁| * |C₁| + |A₂| * |B₁ - B₂| * |C₁| +
+              |A₂| * |B₂| * |C₁ - C₂| := by
+        intro A₁ A₂ B₁ B₂ C₁ C₂
+        have hsplit : A₁ * B₁ * C₁ - A₂ * B₂ * C₂ =
+            (A₁ - A₂) * B₁ * C₁ + A₂ * (B₁ - B₂) * C₁ + A₂ * B₂ * (C₁ - C₂) := by ring
+        rw [hsplit]
+        refine (abs_add_le _ _).trans ?_
+        refine add_le_add ((abs_add_le _ _).trans ?_) (le_of_eq ?_)
+        · refine add_le_add (le_of_eq ?_) (le_of_eq ?_)
+          · rw [abs_mul, abs_mul]
+          · rw [abs_mul, abs_mul]
+        · rw [abs_mul, abs_mul]
+      have htp := htp_generic
         (chartInvGramOnE (I := I) g₁ α k a y) (chartInvGramOnE (I := I) g₂ α k a y)
         (chartInvGramOnE (I := I) g₁ α b l y) (chartInvGramOnE (I := I) g₂ α b l y)
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartGramOnE (I := I) g₁ α a b) y)
