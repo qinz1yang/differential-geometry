@@ -21,9 +21,6 @@ namespace DifferentialGeometry.RicciFlow
 
 abbrev StandardShiftedSupport.E3 := EuclideanSpace ℝ (Fin 3)
 
-private theorem half_scalar (r : ℝ) : r / 2 = (1 / 2 : ℝ) * r := by
-  ring
-
 theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
     (S : PartialStandardSolution)
     (a t₀ : ℝ) (ha : 0 ≤ a) (hat : a < t₀)
@@ -83,7 +80,8 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
       ((1 / 2 : ℝ) * metricScalarAt (Q.base.metric s) y) •
           metricTensorField (Q.base.metric s) y -
         metricRicci (Q.base.metric s) y
-    rw [metricRicci_apply, half_scalar]
+    rw [metricRicci_apply, div_eq_mul_inv, mul_comm]
+    ring
   change ∀ t ∈ Icc 0 τ, 0 < t → ∀ x : StandardShiftedSupport.E3,
     Nonempty (ParabolicUpperSupportAt G τ (fun _ _ => 0) u t x)
   intro t ht hp x
@@ -97,7 +95,8 @@ theorem PartialStandardSolution.shifted_leastUpperRicci_upper_support
     rw [hmin]
     change metricScalarAt (Q.base.metric t) x / 2 - r1 =
       (1 / 2 : ℝ) * metricScalarAt (Q.base.metric t) x - r1
-    rw [half_scalar]
+    rw [div_eq_mul_inv, mul_comm]
+    ring
   have hleft' : ∀ z : TangentSpace (𝓡 3) x,
       sec t x (vec x (basis 0) z) =
         ((1 / 2 : ℝ) * Q.scalar t x - r1) *
