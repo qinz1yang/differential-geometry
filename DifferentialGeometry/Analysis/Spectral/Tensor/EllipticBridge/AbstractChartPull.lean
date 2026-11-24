@@ -664,19 +664,6 @@ private lemma continuous_lhs
 
 omit [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-private lemma continuous_rhs
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (Sg : SmoothCcTensor g r s)
-    (hSg : tsupport Sg.toFun ⊆ (chartAt H α).source) :
-    Continuous (fun u : TensorL2 r s g =>
-      ∑ Q : CompIdx E r s,
-        (⟪chartPullCoeffLp (I := I) (M := M) g r s α Sg Q hSg,
-            tensorL2ChartComponent (I := I) (M := M) g r s u α Q⟫_ℝ : ℝ)) :=
-  continuous_finsetSum _ (fun Q _ =>
-    continuous_chartPullCoeff_pairing (I := I) (M := M) g r s α Sg Q hSg)
-
-omit [CompleteSpace E] in
-omit [NeZero (Module.finrank ℝ E)] in
 private lemma headline_on_smooth
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (Sg : SmoothCcTensor g r s)
@@ -716,7 +703,7 @@ private lemma headline_fun_eq
     UniformSpace.Completion.denseRange_coe
   refine hdense.equalizer
     (continuous_lhs (I := I) (M := M) g r s α Sg)
-    (continuous_rhs (I := I) (M := M) g r s α Sg hSg) ?_
+    (continuous_finsetSum _ (fun Q _ => continuous_chartPullCoeff_pairing (I := I) (M := M) g r s α Sg Q hSg)) ?_
   funext T
   exact headline_on_smooth (I := I) (M := M) g r s α Sg hSg T
 
