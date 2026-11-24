@@ -3864,7 +3864,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Derivati
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Derivative.SobolevNorm
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Jet.CompactBound
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.BallL2
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Local.Sobolev
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.MetricTargetCampanato
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.MixedWeakPartial
