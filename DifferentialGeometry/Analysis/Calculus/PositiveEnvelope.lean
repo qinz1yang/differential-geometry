@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 set_option autoImplicit false
 
-namespace FILL910
+namespace DifferentialGeometry.Analysis.Calculus
 open Set
 
 def prefixKappaMinimum (κ : ℕ → ℝ) : ℕ → ℝ
@@ -41,4 +41,4 @@ theorem _root_.DifferentialGeometry.Analysis.Calculus.exists_antitone_positive_e
   · intro n
     simpa using prefixKappaMinimum_le κ n
 
-end FILL910
+end DifferentialGeometry.Analysis.Calculus
