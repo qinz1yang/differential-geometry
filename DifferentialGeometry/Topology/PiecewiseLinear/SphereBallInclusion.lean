@@ -17,7 +17,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 theorem IsPLSphere.not_subset_of_isPLBall {n : ℕ} {S B : Set E}
     (hS : IsPLSphere n S) (hB : IsPLBall n B) : ¬S ⊆ B := by
-  classical
   intro hSB
   cases n with
   | zero =>
