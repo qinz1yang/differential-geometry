@@ -20,14 +20,6 @@ variable {E F G : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem contDiffOn_weighted_composition
-    {U : Set E} {V : Set F} {f : E → F} {g : F → G} {a : E → ℝ}
-    (hg : ContDiffOn ℝ (∞ : WithTop ℕ∞) g V)
-    (hf : ContDiffOn ℝ (∞ : WithTop ℕ∞) f U)
-    (ha : ContDiffOn ℝ (∞ : WithTop ℕ∞) a U) (hmap : MapsTo f U V) :
-    ContDiffOn ℝ (∞ : WithTop ℕ∞) (fun x => a x • g (f x)) U :=
-  ha.smul (hg.comp hf hmap)
-
 theorem mapCInfConvergenceOnCompacts_smul_comp [ProperSpace F]
     {U : Set E} {V : Set F} (hU : IsOpen U) (hV : IsOpen V)
     {f : ℕ → E → F} {g : ℕ → F → G} {a : ℕ → E → ℝ}

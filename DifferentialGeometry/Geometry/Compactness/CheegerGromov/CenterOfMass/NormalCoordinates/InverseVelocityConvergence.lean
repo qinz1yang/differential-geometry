@@ -39,9 +39,8 @@ theorem invVelocitySum_contDiff
   classical
   simp only [invVelocitySum]
   refine ContDiffOn.sum fun i _ => ?_
-  exact contDiffOn_weighted_composition (g := fun p : E × E => (e.symm p).2)
-    he.snd (hctr.prodMk (contDiffOn_pi.mp hxi i))
-    (contDiffOn_pi.mp hmu i) (fun z hz => hmap z hz i)
+  exact (contDiffOn_pi.mp hmu i).smul
+    (he.snd.comp (hctr.prodMk (contDiffOn_pi.mp hxi i)) (fun z hz => hmap z hz i))
 
 theorem invVelocitySum_convergence
     {ι : Type*} [Fintype ι]
