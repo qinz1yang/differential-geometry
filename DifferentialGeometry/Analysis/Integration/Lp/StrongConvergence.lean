@@ -72,26 +72,6 @@ theorem tendsto_integral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq_of_measure_
   · exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hvg
       (fun _ => zero_le) (fun n => eLpNorm_mono_measure _ hν)
 
-theorem tendsto_integral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq
-    (u v : ℕ → P → X) (f g : P → X)
-    (hu : ∀ n, MemLp (u n) 2 μ) (hv : ∀ n, MemLp (v n) 2 μ)
-    (huf : Tendsto (fun n => eLpNorm (fun x => u n x - f x) 2 μ) atTop (𝓝 0))
-    (hvg : Tendsto (fun n => eLpNorm (fun x => v n x - g x) 2 μ) atTop (𝓝 0))
-    (hfg : f =ᵐ[μ] g) :
-    Tendsto (fun n => ∫ x, ‖u n x - v n x‖ ^ 2 ∂μ) atTop (𝓝 0) :=
-  tendsto_integral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq_of_measure_le
-    le_rfl u v f g hu hv huf hvg hfg
-
-theorem tendsto_setIntegral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq
-    (S : Set P) (u v : ℕ → P → X) (f g : P → X)
-    (hu : ∀ n, MemLp (u n) 2 μ) (hv : ∀ n, MemLp (v n) 2 μ)
-    (huf : Tendsto (fun n => eLpNorm (fun x => u n x - f x) 2 μ) atTop (𝓝 0))
-    (hvg : Tendsto (fun n => eLpNorm (fun x => v n x - g x) 2 μ) atTop (𝓝 0))
-    (hfg : f =ᵐ[μ.restrict S] g) :
-    Tendsto (fun n => ∫ x in S, ‖u n x - v n x‖ ^ 2 ∂μ) atTop (𝓝 0) :=
-  tendsto_integral_norm_sub_sq_of_tendsto_eLpNorm_sub_of_ae_eq_of_measure_le
-    Measure.restrict_le_self u v f g hu hv huf hvg hfg
-
 end MeasureTheory
 
 end
