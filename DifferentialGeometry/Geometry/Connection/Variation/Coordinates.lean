@@ -46,41 +46,6 @@ def christoffelVariationCovDerivCoordAt
     (∑ a : CoordinateIdx (𝕜 := Real) E,
       christoffelCoordAt cov x dir j a * A x i a k)
 
-private theorem christoffel_curv_variation_algebra
-    (Γ : CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E → Real)
-    (A : CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E →
-      CoordinateIdx (𝕜 := Real) E → Real)
-    (dA : CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E →
-      CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E → Real)
-    (hΓsymm : ∀ a b c : CoordinateIdx (𝕜 := Real) E, Γ a b c = Γ b a c)
-    (i k j m : CoordinateIdx (𝕜 := Real) E) :
-    dA i k j m - dA k i j m +
-        (∑ a : CoordinateIdx (𝕜 := Real) E,
-          (A k j a * Γ i a m + Γ k j a * A i a m)) -
-        (∑ a : CoordinateIdx (𝕜 := Real) E,
-          (A i j a * Γ k a m + Γ i j a * A k a m)) =
-      christoffelVariationCovDerivCoordAtFromData Γ A dA i m k j -
-        christoffelVariationCovDerivCoordAtFromData Γ A dA k m i j := by
-  classical
-  unfold christoffelVariationCovDerivCoordAtFromData
-  have hmid :
-      (∑ a : CoordinateIdx (𝕜 := Real) E, Γ i k a * A a j m) =
-        ∑ a : CoordinateIdx (𝕜 := Real) E, Γ k i a * A a j m := by
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [hΓsymm i k a]
-  have hleft :
-      (∑ a : CoordinateIdx (𝕜 := Real) E, A k j a * Γ i a m) =
-        ∑ a : CoordinateIdx (𝕜 := Real) E, Γ i a m * A k j a := by
-    refine Finset.sum_congr rfl fun a _ => ?_
-    ring
-  have hright :
-      (∑ a : CoordinateIdx (𝕜 := Real) E, A i j a * Γ k a m) =
-        ∑ a : CoordinateIdx (𝕜 := Real) E, Γ k a m * A i j a := by
-    refine Finset.sum_congr rfl fun a _ => ?_
-    ring
-  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hleft, hright, hmid]
-  ring
-
 theorem hasDerivWithinAt_christoffelCurvCoeff_of_connectionVariation
     {cov : Real → CovariantDerivative I E (TangentSpace I : M → Type _)}
     {A : Real → M → CoordinateIdx (𝕜 := Real) E → CoordinateIdx (𝕜 := Real) E →
@@ -174,6 +139,33 @@ theorem hasDerivWithinAt_christoffelCurvCoeff_of_connectionVariation
       (fun s : Real => christoffelCurvCoeffAt (cov s) x i k j m) _ J t at h
     exact h.congr_deriv (by simp only [Finset.sum_add_distrib])
   refine hraw.congr_deriv ?_
-  exact christoffel_curv_variation_algebra Γ At dA hSymm i k j m
+  have hderiv :
+      dA i k j m - dA k i j m +
+          (∑ a : CoordinateIdx (𝕜 := Real) E,
+            (At k j a * Γ i a m + Γ k j a * At i a m)) -
+          (∑ a : CoordinateIdx (𝕜 := Real) E,
+            (At i j a * Γ k a m + Γ i j a * At k a m)) =
+        christoffelVariationCovDerivCoordAtFromData Γ At dA i m k j -
+          christoffelVariationCovDerivCoordAtFromData Γ At dA k m i j := by
+    classical
+    unfold christoffelVariationCovDerivCoordAtFromData
+    have hmid :
+        (∑ a : CoordinateIdx (𝕜 := Real) E, Γ i k a * At a j m) =
+          ∑ a : CoordinateIdx (𝕜 := Real) E, Γ k i a * At a j m := by
+      refine Finset.sum_congr rfl fun a _ => ?_
+      rw [show Γ i k a = Γ k i a from hSymm i k a]
+    have hleft :
+        (∑ a : CoordinateIdx (𝕜 := Real) E, At k j a * Γ i a m) =
+          ∑ a : CoordinateIdx (𝕜 := Real) E, Γ i a m * At k j a := by
+      refine Finset.sum_congr rfl fun a _ => ?_
+      ring
+    have hright :
+        (∑ a : CoordinateIdx (𝕜 := Real) E, At i j a * Γ k a m) =
+          ∑ a : CoordinateIdx (𝕜 := Real) E, Γ k a m * At i j a := by
+      refine Finset.sum_congr rfl fun a _ => ?_
+      ring
+    rw [Finset.sum_add_distrib, Finset.sum_add_distrib, hleft, hright, hmid]
+    ring
+  exact hderiv
 
 end DifferentialGeometry.Geometry.Connection
