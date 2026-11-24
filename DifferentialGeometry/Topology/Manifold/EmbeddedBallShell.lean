@@ -14,17 +14,6 @@ namespace DifferentialGeometry.Topology.Manifold
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]
 
-private theorem preimage_eq_of_equiv_fix_compl {X : Type*} (f : X ≃ X) {K S : Set X}
-    (hKS : K ⊆ S) (hfix : ∀ x, x ∉ K → f x = x) : f ⁻¹' S = S := by
-  ext x
-  by_cases hxK : x ∈ K
-  · have hfxK : f x ∈ K := by
-      by_contra h
-      have he : f x = x := f.injective (hfix _ h)
-      exact h (he.symm ▸ hxK)
-    exact iff_of_true (hKS hfxK) (hKS hxK)
-  · simp only [mem_preimage, hfix x hxK]
-
 theorem exists_smooth_embeddedBallShell_parametrization
     {n : ℕ} [Fact (finrank ℝ E = n + 1)]
     (φ : PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E ∞)
@@ -38,8 +27,15 @@ theorem exists_smooth_embeddedBallShell_parametrization
     exists_diffeomorph_straightening_embedded_closedBall φ hr hrs isOpen_ball hsub
   let B : E ≃L[ℝ] E := (Units.mk0 ε hε.ne') • A
   have hBe (x : E) : B x = ε • A x := rfl
-  have hpre (S : Set E) (hKS : K ⊆ S) : F ⁻¹' S = S :=
-    preimage_eq_of_equiv_fix_compl F.toEquiv hKS (fun x hx ↦ (hfix x hx).1)
+  have hpre (S : Set E) (hKS : K ⊆ S) : F ⁻¹' S = S := by
+    ext x
+    by_cases hxK : x ∈ K
+    · have hfxK : F x ∈ K := by
+        by_contra h
+        have he : F x = x := F.injective (hfix _ h).1
+        exact h (he.symm ▸ hxK)
+      exact iff_of_true (hKS hfxK) (hKS hxK)
+    · simp only [mem_preimage, (hfix x hxK).1]
   have hpreB : F ⁻¹' ball 0 R = ball 0 R := hpre _ hKB
   have hpreC : F ⁻¹' closedBall 0 R = closedBall 0 R := hpre _ (hKB.trans ball_subset_closedBall)
   have hsubB : (fun x ↦ B x + φ 0) '' closedBall 0 r ⊆ ball 0 R := by
