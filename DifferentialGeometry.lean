@@ -2863,7 +2863,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.FirstOrder
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Reaction
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.SelfCoupled
-public import DifferentialGeometry.Analysis.Parabolic.Bernstein.TimeTruncation
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.TowerHeatBound
 public import DifferentialGeometry.Analysis.Parabolic.Bernstein.Truncation
 public import DifferentialGeometry.Analysis.Parabolic.BlowupRate
