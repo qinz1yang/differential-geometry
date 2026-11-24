@@ -419,9 +419,6 @@ theorem nonLipschitzReaction_not_locallyLipschitz :
   exact nonLipschitzReaction_not_lipschitzOnWith_Icc hhalf K
     (hLipschitz.mono hsubset)
 
-theorem rankLossSolution_nonneg (t : ℝ) : 0 ≤ rankLossSolution t := by
-  exact sq_nonneg _
-
 theorem rankLossSolution_pos_of_lt {t : ℝ} (ht : t < 1) :
     0 < rankLossSolution t := by
   rw [rankLossSolution, max_eq_left (le_of_lt (sub_pos.mpr ht))]
