@@ -19,18 +19,6 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Geometry.Operator
 open DifferentialGeometry.Integral.Measure
 
-private theorem sum_mul_add_bound_mono {ι : Type*} [Fintype ι]
-    {v : ι → ι → ℝ} {q : ι → ℝ}
-    (c : ι → ι → ℝ) (b d e : ℝ)
-    (hv : ∀ i j, v i j ≤ q i) (hc : ∀ i j, 0 ≤ c i j) :
-    (∑ i, ∑ j, c i j * v i j) + b + d + e ≤
-      (∑ i, ∑ j, c i j * q i) + b + d + e := by
-  exact add_le_add
-    (add_le_add
-      (add_le_add
-        (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
-          mul_le_mul_of_nonneg_left (hv i j) (hc i j)) le_rfl) le_rfl) le_rfl
-
 private theorem sum_mul_add_sum_mul_bound_mono {ι : Type*} [Fintype ι]
     {v : ι → ι → ℝ} {q : ι → ℝ} {r s : ℝ}
     (A : ι → ι → ℝ) (C : ι → ℝ) (b d e f g h : ℝ)
@@ -211,10 +199,11 @@ theorem exists_uniform_lp_weak_gradient_equation_source_bound_of_cutoff
   have hRnorm' : ‖R‖ ≤ KR := by
     apply hRnorm.trans
     dsimp only [KR]
-    exact sum_mul_add_bound_mono
-      (v := fun i j => ‖H i j‖) (q := Q)
-      (fun i j => lpNorm (fun p => (ρ p)⁻¹ * A i j p) ∞ ν) _ _ _
-      hHnorm (fun _ _ => lpNorm_nonneg)
+    exact add_le_add
+      (add_le_add
+        (add_le_add
+          (Finset.sum_le_sum fun i _ => Finset.sum_le_sum fun j _ =>
+            mul_le_mul_of_nonneg_left (hHnorm i j) lpNorm_nonneg) le_rfl) le_rfl) le_rfl
   refine ⟨R, H, F, hR, hH, hprops.2.2.1, hprops.2.2.2.1, hHnorm, hRnorm', ?_,
     hprops.2.2.2.2.2⟩
   intro k
