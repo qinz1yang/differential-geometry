@@ -55,19 +55,6 @@ private noncomputable def lIndexPotential
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem lRegularizedIndexIntegrand_eq_potential
-    (S : SolutionOn (I := I) (M := M) D) (T : Real)
-    (alpha : Real → M) (Y W : ∀ s, TangentSpace I (alpha s)) (s : Real) :
-    lRegularizedIndexIntegrand S T alpha Y W s =
-      (1 / 2 : Real) * (S.base.metric (T - s ^ 2)).inner (alpha s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha Y s)
-        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha W s) +
-      lIndexPotential S T alpha s (Y s) (W s) := by
-  simp only [lRegularizedIndexIntegrand, lIndexPotential]
-  ring
-
-omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
-  [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem lIndexPotential_smul
     (S : SolutionOn (I := I) (M := M) D) (T : Real)
     (alpha : Real → M) (s c : Real) (Y W : E) :
@@ -313,9 +300,24 @@ private theorem lRegularizedIndexIntegrand_smul_self_of_hasDerivAt
       f' • P s + f s • covDerivAlong (I := I) g alpha P s := by
     rw [← hderiv]
     exact hDW0
-  have hI := lRegularizedIndexIntegrand_eq_potential S T alpha
-    (fun r => f r • P r) (fun r => f r • P r) s
-  have hI0 := lRegularizedIndexIntegrand_eq_potential S T alpha P P s
+  have hI : lRegularizedIndexIntegrand S T alpha (fun r => f r • P r)
+        (fun r => f r • P r) s =
+      (1 / 2 : Real) * (S.base.metric (T - s ^ 2)).inner (alpha s)
+        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+          (fun r => f r • P r) s)
+        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha
+          (fun r => f r • P r) s) +
+      lIndexPotential S T alpha s ((fun r => f r • P r) s)
+        ((fun r => f r • P r) s) := by
+    simp only [lRegularizedIndexIntegrand, lIndexPotential]
+    ring
+  have hI0 : lRegularizedIndexIntegrand S T alpha P P s =
+      (1 / 2 : Real) * (S.base.metric (T - s ^ 2)).inner (alpha s)
+        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha P s)
+        (covDerivAlong (I := I) (S.base.metric (T - s ^ 2)) alpha P s) +
+      lIndexPotential S T alpha s (P s) (P s) := by
+    simp only [lRegularizedIndexIntegrand, lIndexPotential]
+    ring
   let G : TangentSpace I (alpha s) → TangentSpace I (alpha s) → Real :=
     fun x y => g.inner (alpha s) x y
   have hGadd : ∀ x y z : TangentSpace I (alpha s), G (x + y) z = G x z + G y z := by
