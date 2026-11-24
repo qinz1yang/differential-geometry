@@ -173,18 +173,6 @@ theorem coordContractDt_eq_metricVariationContract {s : Nat}
   refine Finset.sum_congr rfl fun I0 _ => ?_
   rw [Finset.mul_sum]
 
-private theorem sum_one_idx {Idx : Type*} [Fintype Idx]
-    {A : Type*} [AddCommMonoid A]
-    (F : (Fin 1 -> Idx) -> A) :
-    (∑ I0 : Fin 1 -> Idx, F I0) =
-      ∑ i : Idx, F (fun _ : Fin 1 => i) := by
-  classical
-  rw [Fintype.sum_equiv (Equiv.funUnique (Fin 1) Idx)
-    F (fun i : Idx => F (fun _ : Fin 1 => i))]
-  intro I0
-  congr 1
-  funext a
-  simpa [Equiv.funUnique] using congrArg I0 (Subsingleton.elim a (0 : Fin 1))
 
 omit [FiniteDimensional ℝ E] in
 private theorem eval2_sum_left {Idx : Type*} [Fintype Idx] {x : M}
@@ -309,11 +297,21 @@ theorem metricVariationContract_one {x : M}
         2 * ∑ i : Idx, ∑ j : Idx,
           (∑ p : Idx, ∑ r : Idx, gInv i p * gInv j r * q p r) *
             a i * b j := by
+    have hsum_one_idx (F : (Fin 1 -> Idx) -> Real) :
+        (∑ I0 : Fin 1 -> Idx, F I0) =
+          ∑ i : Idx, F (fun _ : Fin 1 => i) := by
+      classical
+      rw [Fintype.sum_equiv (Equiv.funUnique (Fin 1) Idx)
+        F (fun i : Idx => F (fun _ : Fin 1 => i))]
+      intro I0
+      congr 1
+      funext a
+      simpa [Equiv.funUnique] using congrArg I0 (Subsingleton.elim a (0 : Fin 1))
     unfold metricVariationContract
-    rw [sum_one_idx]
+    rw [hsum_one_idx]
     refine congrArg (fun z : Real => 2 * z) ?_
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [sum_one_idx]
+    rw [hsum_one_idx]
     refine Finset.sum_congr rfl fun j _ => ?_
     simp [tensor0SComponent, cotangentToDual_apply, a, b]
   have hsharpA :
