@@ -173,16 +173,6 @@ private theorem loopRim_union {b : Bool} {p : Circle × (ℝ × ℝ)}
   have hy : ((1 / 16 : ℝ) * p.2.2) / (1 / 16) = p.2.2 := by ring
   rw [hx, hy]
 
-private theorem loop_singleton_union (f : Fin 1 → Set SphereCarrier.{0}) :
-    (⋃ k, f k) = f 0 := by
-  ext z
-  constructor
-  · intro hz
-    obtain ⟨k, hk⟩ := mem_iUnion.mp hz
-    have he : k = 0 := Subsingleton.elim _ _
-    exact he ▸ hk
-  · exact fun hz => mem_iUnion.mpr ⟨0, hz⟩
-
 private theorem loopUnion_away : range cycleInstanceUnion.map \ (⋃ b, (loopRim b).target) =
     (range loopBall.map ∪ range loopHandle.map) \ (⋃ b, (loopRim b).target) := by
   ext z
@@ -194,8 +184,7 @@ private theorem loopUnion_away : range cycleInstanceUnion.map \ (⋃ b, (loopRim
       rwa [Subtype.range_coe] at hu
     rw [loopForm.union_eq] at hmodel
     rcases hmodel with hraw | hneck
-    · rw [loop_singleton_union, loop_singleton_union] at hraw
-      exact hraw
+    · simpa only [Set.iUnion, iSup_unique, Fin.default_eq_zero, loopBall, loopHandle] using hraw
     · obtain ⟨k, hk⟩ := mem_iUnion.mp hneck
       obtain ⟨b, q, hq, he⟩ := mem_iUnion.mp hk
       have hk0 : k = 0 := Subsingleton.elim _ _
@@ -226,8 +215,7 @@ private theorem loopUnion_away : range cycleInstanceUnion.map \ (⋃ b, (loopRim
     change z ∈ range (Subtype.val : solidTorusSet.{0} → SphereCarrier.{0})
     rw [Subtype.range_coe, loopForm.union_eq]
     left
-    rw [loop_singleton_union, loop_singleton_union]
-    exact hu
+    simpa only [Set.iUnion, iSup_unique, Fin.default_eq_zero, loopBall, loopHandle] using hu
 
 private theorem loopHandle_inter : range loopHandle.map ∩ range loopBall.map =
     loopHandle.endDisk false ∪ loopHandle.endDisk true := by
