@@ -80,15 +80,6 @@ theorem unitCylinder_exists_short_connector (x y : SpatialNeckCylinder) :
   · rw [hmetric]
     exact hlen
 
-private theorem cylinder_affine_mem_Icc {r a b t : ℝ}
-    (ha : a ∈ Icc (-r) r) (hb : b ∈ Icc (-r) r) (ht : t ∈ Icc 0 1) :
-    a + t * (b - a) ∈ Icc (-r) r := by
-  have hloA := mul_nonneg (sub_nonneg.mpr ht.2) (sub_nonneg.mpr ha.1)
-  have hloB := mul_nonneg ht.1 (sub_nonneg.mpr hb.1)
-  have hhiA := mul_nonneg (sub_nonneg.mpr ht.2) (sub_nonneg.mpr ha.2)
-  have hhiB := mul_nonneg ht.1 (sub_nonneg.mpr hb.2)
-  constructor <;> nlinarith
-
 theorem unitCylinder_exists_short_core_connector (epsilon : ℝ)
     (x y : spatialNeckBuffer epsilon)
     (hx : x ∈ spatialNeckClosedCore epsilon) (hy : y ∈ spatialNeckClosedCore epsilon) :
@@ -102,7 +93,10 @@ theorem unitCylinder_exists_short_core_connector (epsilon : ℝ)
   have hheight (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
       (γ t).2 ∈ Icc (-epsilon⁻¹) epsilon⁻¹ := by
     rw [haxial]
-    exact cylinder_affine_mem_Icc hx hy ht
+    have hconv : Convex ℝ (Icc (-epsilon⁻¹) epsilon⁻¹) := convex_Icc _ _
+    have h := hconv hx hy (show 0 ≤ 1 - t by linarith [ht.2]) ht.1 (by ring)
+    convert h using 1
+    ring
   let τ : ℝ → Icc (0 : ℝ) 1 := Set.projIcc 0 1 zero_le_one
   let β : ℝ → spatialNeckBuffer epsilon := fun t =>
     ⟨γ (τ t), by
