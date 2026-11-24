@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.Laplacian
 
 @[expose] public section
 
-noncomputable section
+section
 
 open InnerProductSpace Laplacian
 open scoped ContDiff

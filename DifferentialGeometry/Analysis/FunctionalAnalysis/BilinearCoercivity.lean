@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.FiniteDimensional.Coercivity
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 

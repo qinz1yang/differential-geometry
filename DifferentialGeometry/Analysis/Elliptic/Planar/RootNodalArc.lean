@@ -14,7 +14,7 @@ public import DifferentialGeometry.Analysis.Calculus.RadialReparametrization.Smo
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 
 open Set Filter Metric
 open scoped Topology ContDiff NNReal

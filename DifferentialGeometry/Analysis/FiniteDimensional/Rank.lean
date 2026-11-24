@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter
 open scoped Topology

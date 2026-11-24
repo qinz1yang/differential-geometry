@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComp
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter MeasureTheory
 open scoped Topology ContDiff

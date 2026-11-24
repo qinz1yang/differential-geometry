@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Complex.Norm
 
 @[expose] public section
 
-noncomputable section
+section
 
 open InnerProductSpace
 

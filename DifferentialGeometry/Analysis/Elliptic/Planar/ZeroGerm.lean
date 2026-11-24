@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter
 

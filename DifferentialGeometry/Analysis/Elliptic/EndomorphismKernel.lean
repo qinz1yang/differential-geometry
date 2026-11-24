@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.Laplacian.VectorBundle
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Bundle CovariantDerivative
 open scoped Manifold ContDiff BigOperators Topology InnerProductSpace

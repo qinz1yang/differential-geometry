@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Order.Ring.Defs
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped ENNReal BigOperators
 

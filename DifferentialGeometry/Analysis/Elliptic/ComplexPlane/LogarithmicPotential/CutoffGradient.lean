@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.LogarithmicPot
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter MeasureTheory
 open scoped Topology ContDiff Convolution NNReal

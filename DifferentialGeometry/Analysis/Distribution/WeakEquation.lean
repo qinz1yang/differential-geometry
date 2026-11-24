@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set
 open scoped ContDiff Topology

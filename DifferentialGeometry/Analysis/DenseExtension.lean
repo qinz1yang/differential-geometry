@@ -15,7 +15,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter Set
 open MeasureTheory

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimReg
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter Manifold
 open scoped Topology Manifold ContDiff ENNReal

@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Regularization
 
 @[expose] public section
 
-noncomputable section
+section
 
 open MeasureTheory Filter
 open scoped Topology
