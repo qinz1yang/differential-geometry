@@ -34,16 +34,10 @@ theorem IsSolutionOn.continuousOn_rmNormSq (hS : IsSolutionOn S) :
   intro p
   rfl
 
-theorem IsSolutionOn.continuousOn_riemannNorm (hS : IsSolutionOn S) :
-    ContinuousOn (fun p : ℝ × M =>
-      Real.sqrt (normSq0S (S.base.metric p.1) p.2 4 (S.base.rm04 p.1 p.2)))
-      (D.carrier ×ˢ (univ : Set M)) :=
-  hS.continuousOn_rmNormSq.sqrt
-
 theorem IsSolutionOn.continuousOn_riemannNorm_time (hS : IsSolutionOn S) (x : M) :
     ContinuousOn (fun t : ℝ =>
       Real.sqrt (normSq0S (S.base.metric t) x 4 (S.base.rm04 t x))) D.carrier := by
-  exact hS.continuousOn_riemannNorm.comp (f := fun t : ℝ => (t, x))
+  exact hS.continuousOn_rmNormSq.sqrt.comp (f := fun t : ℝ => (t, x))
     (continuous_id.prodMk continuous_const).continuousOn (fun t ht => ⟨ht, mem_univ x⟩)
 
 theorem IsSolutionOn.continuousOn_ricciAt {D : RealTimeInterval}
@@ -113,7 +107,7 @@ theorem IsSolutionOn.eventually_scalar_riemann_bounds_on_compact
     hcenter.comp (f := (Prod.fst : (ℝ × M) × M → ℝ × M)) (x := ((t,x),z)) continuous_fst.continuousAt
   have hrm0 : ContinuousAt (fun p : ℝ × M =>
       Real.sqrt (normSq0S (S.base.metric p.1) p.2 4 (S.base.rm04 p.1 p.2))) (t,z) :=
-    hS.continuousOn_riemannNorm.continuousAt (prod_mem_nhds (D.regular_mem_nhds ht) univ_mem)
+    hS.continuousOn_rmNormSq.sqrt.continuousAt (prod_mem_nhds (D.regular_mem_nhds ht) univ_mem)
   have hcurv : ContinuousAt (fun q : (ℝ × M) × M =>
       Real.sqrt (normSq0S (S.base.metric q.1.1) q.2 4 (S.base.rm04 q.1.1 q.2))) ((t,x),z) :=
     hrm0.comp (f := fun q : (ℝ × M) × M => (q.1.1,q.2)) (x := ((t,x),z)) hparameter.continuousAt
