@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 
@@ -45,8 +45,8 @@ theorem eventually_ratio_bounds_of_tendstoUniformlyOn
   · have hhigh : f n y < C * (F x + ε) := by
       have := mul_lt_mul_of_pos_left hxclose.2 hCpos
       linarith [hr.2]
-    have hmain : F y < C * (F x + ε) + ε := by linarith [hyclose.1]
-    have htarget : C * (F x + ε) + ε < 3 * C * F x / 2 := by
+    have : F y < C * (F x + ε) + ε := by linarith [hyclose.1]
+    have : C * (F x + ε) + ε < 3 * C * F x / 2 := by
       dsimp only [ε]
       field_simp
       nlinarith [hCpos, hFx, hC]
@@ -74,8 +74,8 @@ theorem eventually_bounds_of_ratio_and_tendsto_at_center
   have hεpos : 0 < ε := lt_min (half_pos hFx) one_pos
   filter_upwards [hconv ε hεpos, hratio] with n hx hn
   have hx' := abs_lt.mp hx
-  have hεlo : ε ≤ F x / 2 := min_le_left _ _
-  have hεhi : ε ≤ 1 := min_le_right _ _
+  have : ε ≤ F x / 2 := min_le_left _ _
+  have : ε ≤ 1 := min_le_right _ _
   have hxlo : F x / 2 < f n x := by linarith [hx'.1]
   have hxhi : f n x < F x + 1 := by linarith [hx'.2]
   intro y hy
@@ -84,12 +84,12 @@ theorem eventually_bounds_of_ratio_and_tendsto_at_center
   · have hlow : F x / (2 * C) < f n x / C := by
       field_simp
       nlinarith [hxlo]
-    have hdiv : f n x / C ≤ f n y := by
+    have : f n x / C ≤ f n y := by
       rw [div_le_iff₀ hCpos]
       simpa only [mul_comm] using hratio'.1
     linarith
   · have hhigh : f n y ≤ C * f n x := hratio'.2
-    have hmul : C * f n x < C * (F x + 1) := mul_lt_mul_of_pos_left hxhi hCpos
+    have : C * f n x < C * (F x + 1) := mul_lt_mul_of_pos_left hxhi hCpos
     linarith
 
 end DifferentialGeometry.Analysis

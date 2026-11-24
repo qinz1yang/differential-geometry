@@ -28,8 +28,8 @@ def reverseEquiv {m : ℕ} (first last : Fin (m + 1)) (h : first ≤ last) :
   left_inv k := by
     apply Fin.ext
     change last.val - (last.val - k.val) = k.val
-    have hk := k.isLt
-    have hfl : first.val ≤ last.val := h
+    have := k.isLt
+    have : first.val ≤ last.val := h
     omega
   right_inv x := by
     apply Subtype.ext

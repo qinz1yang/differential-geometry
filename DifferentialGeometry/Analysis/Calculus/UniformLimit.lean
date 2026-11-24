@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Cauchy
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology NNReal ContDiff
@@ -80,7 +80,7 @@ theorem exists_contDiff_of_uniform_cauchy_iteratedFDeriv
     have hev : ∀ᶠ n' in atTop, ‖iteratedFDeriv ℝ j (g n) x -
         iteratedFDeriv ℝ j (g n') x‖ ≤ ε / 2 :=
       Filter.eventually_atTop.mpr ⟨N, fun n' hn' => hN n n' hn hn' x⟩
-    have hle : ‖iteratedFDeriv ℝ j (g n) x - Lx‖ ≤ ε / 2 :=
+    have : ‖iteratedFDeriv ℝ j (g n) x - Lx‖ ≤ ε / 2 :=
       le_of_tendsto hlim hev
     rw [dist_eq_norm, norm_sub_rev]
     linarith

@@ -111,7 +111,7 @@ theorem hasFDerivWithinAt_tsum {f : α → E → F} {f' : α → E → E →L[�
   obtain ⟨t, ht⟩ := (htail0.eventually (gt_mem_nhds (show (0 : ℝ) < ε / 3 by positivity))).exists
   set δ := ∑' i : {i // i ∉ t}, u (i : α) with hδ
   have hδlt : δ < ε / 3 := ht
-  have hδnn : 0 ≤ δ := tsum_nonneg fun i => le_trans (norm_nonneg _) (hf' (i : α) x hx)
+  have : 0 ≤ δ := tsum_nonneg fun i => le_trans (norm_nonneg _) (hf' (i : α) x hx)
   have hSt : HasFDerivWithinAt (fun y => ∑ i ∈ t, f i y) (∑ i ∈ t, f' i x) s x :=
     HasFDerivWithinAt.fun_sum fun i _ => hf (i : α) x hx
   rw [hasFDerivWithinAt_iff_tendsto, Metric.tendsto_nhds] at hSt
@@ -129,7 +129,7 @@ theorem hasFDerivWithinAt_tsum {f : α → E → F} {f' : α → E → E →L[�
       = (g y - St y - (g x - St x)) + (St y - St x - St' (y - x))
         + (St' - G) (y - x) := by
     simp only [hGdef, hSt'_def, sub_apply]; abel
-  have hT1 : ‖g y - St y - (g x - St x)‖ ≤ δ * ‖y - x‖ := by
+  have : ‖g y - St y - (g x - St x)‖ ≤ δ * ‖y - x‖ := by
     have hsy : (g y - St y) = ∑' i : {i // i ∉ t}, f (i : α) y := by
       rw [hg, hSt_def, eq_comm, eq_sub_iff_add_eq, add_comm]
       exact (hsf y hys).sum_add_tsum_subtype_compl t
@@ -138,7 +138,7 @@ theorem hasFDerivWithinAt_tsum {f : α → E → F} {f' : α → E → E →L[�
       exact (hsf x hx).sum_add_tsum_subtype_compl t
     rw [hsy, hsx, hδ]
     exact tsum_compl_diff_le hf hf' hu hs hx hys hsf t
-  have hT3 : ‖(St' - G) (y - x)‖ ≤ δ * ‖y - x‖ := by
+  have : ‖(St' - G) (y - x)‖ ≤ δ * ‖y - x‖ := by
     calc ‖(St' - G) (y - x)‖ ≤ ‖St' - G‖ * ‖y - x‖ := ContinuousLinearMap.le_opNorm _ _
       _ ≤ δ * ‖y - x‖ := by
           gcongr
@@ -159,12 +159,12 @@ theorem hasFDerivWithinAt_tsum {f : α → E → F} {f' : α → E → E →L[�
             + ‖y - x‖⁻¹ * ‖St y - St x - St' (y - x)‖
             + ‖y - x‖⁻¹ * ‖(St' - G) (y - x)‖ := by ring
       _ < ε / 3 + ε / 3 + ε / 3 := by
-          have e1 : ‖y - x‖⁻¹ * ‖g y - St y - (g x - St x)‖ < ε / 3 := by
+          have : ‖y - x‖⁻¹ * ‖g y - St y - (g x - St x)‖ < ε / 3 := by
             calc ‖y - x‖⁻¹ * ‖g y - St y - (g x - St x)‖
                 ≤ ‖y - x‖⁻¹ * (δ * ‖y - x‖) := by gcongr
               _ = δ := by field_simp
               _ < ε / 3 := hδlt
-          have e3 : ‖y - x‖⁻¹ * ‖(St' - G) (y - x)‖ < ε / 3 := by
+          have : ‖y - x‖⁻¹ * ‖(St' - G) (y - x)‖ < ε / 3 := by
             calc ‖y - x‖⁻¹ * ‖(St' - G) (y - x)‖
                 ≤ ‖y - x‖⁻¹ * (δ * ‖y - x‖) := by gcongr
               _ = δ := by field_simp
@@ -287,7 +287,7 @@ theorem contDiffOn_Icc_tsum_pow_div_factorial :
       rw [Nat.add_sub_cancel] at hch
       calc k ! * (n + k).choose k * n ! = (n + k).choose k * k ! * n ! := by ring
         _ = (n + k)! := hch
-    have hpos : (0 : ℝ) < (n + k).descFactorial k := by
+    have : (0 : ℝ) < (n + k).descFactorial k := by
       exact_mod_cast Nat.descFactorial_pos.mpr hle
     rw [← hid]; push_cast; field_simp
   have hf : ∀ n : ℕ, ContDiffOn ℝ (⊤ : ℕ∞) (fun t : ℝ => t ^ n / n !) (Set.Icc (0 : ℝ) 1) :=
@@ -310,7 +310,7 @@ theorem contDiffOn_Icc_tsum_pow_div_factorial :
     have hnorm2 : ‖(n ! : ℝ)‖ = (n ! : ℝ) := by
       rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
     rw [hnorm1, hnorm2]
-    have hnum : (n.descFactorial k : ℝ) * ‖x ^ (n - k)‖ ≤ (n.descFactorial k : ℝ) :=
+    have : (n.descFactorial k : ℝ) * ‖x ^ (n - k)‖ ≤ (n.descFactorial k : ℝ) :=
       calc (n.descFactorial k : ℝ) * ‖x ^ (n - k)‖
           ≤ (n.descFactorial k : ℝ) * 1 := by
             gcongr
@@ -587,7 +587,7 @@ theorem exists_summable_iteratedFDerivWithin_mul
       with hSsqrt_def
     set Ctime : ℝ := Ssqrt * ρ i ^ (-((m0 : ℝ) / 2))
       with hCtime_def
-    have hCtime_nn : 0 ≤ Ctime := by
+    have : 0 ≤ Ctime := by
       rw [hCtime_def]
       exact mul_nonneg (Finset.sum_nonneg (fun k _ => Real.sqrt_nonneg _))
         (Real.rpow_nonneg hbase_pos.le _)
@@ -601,7 +601,7 @@ theorem exists_summable_iteratedFDerivWithin_mul
             (Finset.mem_range.mpr (by omega)))
           (Real.rpow_nonneg hbase_pos.le _))
     set Cspace : ℝ := Csp * ρ i ^ pSp with hCspace_def
-    have hCspace_nn : 0 ≤ Cspace := by
+    have : 0 ≤ Cspace := by
       rw [hCspace_def]
       exact mul_nonneg hCsp (pow_nonneg hbase_pos.le pSp)
     have hsnd := iteratedFDerivWithin_snd_le (X := X) (ψ i) hO (hψ i) hBO hUD

@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.Complex.Beltrami.LinearParts
 
 section
 
-noncomputable section
+section
 open scoped ComplexConjugate
 
 namespace DifferentialGeometry.Analysis
@@ -18,11 +18,11 @@ theorem normSq_add_beltrami_mul_conj
     (a + b + 2 * Real.sqrt (a * b - c ^ 2)) / 4 *
         Complex.normSq (z + beltramiCoefficient a b c * conj z) =
       a * z.re ^ 2 + 2 * c * z.re * z.im + b * z.im ^ 2 := by
-  have hb : 0 < b := by nlinarith [sq_nonneg c]
+  have : 0 < b := by nlinarith [sq_nonneg c]
   let d := Real.sqrt (a * b - c ^ 2)
-  have hd : 0 < d := Real.sqrt_pos.mpr hdet
-  have hd2 : d ^ 2 = a * b - c ^ 2 := Real.sq_sqrt hdet.le
-  have hs : a + b + 2 * d ≠ 0 := (by positivity : 0 < a + b + 2 * d).ne'
+  have : 0 < d := Real.sqrt_pos.mpr hdet
+  have : d ^ 2 = a * b - c ^ 2 := Real.sq_sqrt hdet.le
+  have : a + b + 2 * d ≠ 0 := (by positivity : 0 < a + b + 2 * d).ne'
   change (a + b + 2 * d) / 4 *
     Complex.normSq (z + (((a - b : ℝ) + (2 * c : ℝ) * Complex.I) /
       (a + b + 2 * d : ℝ)) * conj z) = _
@@ -40,11 +40,11 @@ theorem beltrami_eq_iff_metric_columns
     {a b c : ℝ} (ha : 0 < a) (hdet : 0 < a * b - c ^ 2) (u v : ℂ) :
     u + Complex.I * v = beltramiCoefficient a b c * (u - Complex.I * v) ↔
       v = ((c : ℂ) + Real.sqrt (a * b - c ^ 2) * Complex.I) / a * u := by
-  have hb : 0 < b := by nlinarith [sq_nonneg c]
+  have : 0 < b := by nlinarith [sq_nonneg c]
   let d := Real.sqrt (a * b - c ^ 2)
   let μ := beltramiCoefficient a b c
   let η : ℂ := ((c : ℂ) + d * Complex.I) / a
-  have hd : 0 < d := Real.sqrt_pos.mpr hdet
+  have : 0 < d := Real.sqrt_pos.mpr hdet
   have hd2 : d ^ 2 = a * b - c ^ 2 := Real.sq_sqrt hdet.le
   have hs : a + b + 2 * d ≠ 0 := (by positivity : 0 < a + b + 2 * d).ne'
   have hμ : (1 - μ) + Complex.I * (1 + μ) * η = 0 := by
@@ -80,7 +80,7 @@ end
 
 section
 
-noncomputable section
+section
 open scoped ComplexConjugate
 
 namespace DifferentialGeometry.Analysis
@@ -92,7 +92,7 @@ theorem metric_columns_iff_oriented_conformal_gram
         (conj u * v).re = lam * c ∧ 0 ≤ (conj u * v).im := by
   let d := Real.sqrt (a * b - c ^ 2)
   have hd : 0 < d := Real.sqrt_pos.mpr hdet
-  have hd2 : d ^ 2 = a * b - c ^ 2 := Real.sq_sqrt hdet.le
+  have : d ^ 2 = a * b - c ^ 2 := Real.sq_sqrt hdet.le
   have ha0 : a ≠ 0 := ha.ne'
   have hn : Complex.normSq (((c : ℂ) + d * Complex.I) / a) = b / a := by
     rw [Complex.normSq_div, Complex.normSq_add_mul_I, Complex.normSq_ofReal]
@@ -188,7 +188,7 @@ theorem beltrami_eq_iff_positive_conformal_gram
     have hnorm := Complex.normSq_mul (conj (L 1)) (L Complex.I)
     rw [Complex.normSq_conj, h1, hI, Complex.normSq_apply, hc] at hnorm
     have hj : 0 < (conj (L 1) * L Complex.I).im := by
-      have hpos : 0 < lam ^ 2 * (a * b - c ^ 2) := mul_pos (sq_pos_of_pos hp) hdet
+      have : 0 < lam ^ 2 * (a * b - c ^ 2) := mul_pos (sq_pos_of_pos hp) hdet
       nlinarith
     exact ⟨lam, hp, h1, hI, hc, hj⟩
   · rintro ⟨lam, hlam, h1, hI, hc, hi⟩

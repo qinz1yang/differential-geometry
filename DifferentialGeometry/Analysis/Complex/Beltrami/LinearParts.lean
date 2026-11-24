@@ -106,7 +106,7 @@ theorem apply_eq_smul_of_same_beltrami
     (hLBel : complexAntilinearPart L = μ * complexLinearPart L)
     (hKBel : complexAntilinearPart K = μ * complexLinearPart K) (z : ℂ) :
     L z = (complexLinearPart L / complexLinearPart K) * K z := by
-  have hα := complexLinearPart_ne_zero_of_beltrami_of_ne_zero hK hKBel
+  have := complexLinearPart_ne_zero_of_beltrami_of_ne_zero hK hKBel
   rw [(beltrami_eq_iff_complex_linear_factor L μ).mp hLBel z,
     (beltrami_eq_iff_complex_linear_factor K μ).mp hKBel z]
   field_simp

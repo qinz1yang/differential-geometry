@@ -12,7 +12,7 @@ public import Mathlib.Tactic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter Topology Set
 open scoped Manifold ContDiff
@@ -36,7 +36,7 @@ theorem exists_lt_seq_of_lt {t₀ t : ℝ} (ht : t < T) :
   refine ⟨n, ?_⟩
   have hgap : 0 < T - t := sub_pos.mpr ht
   have hpos : (0 : ℝ) < (n : ℝ) + 2 := by positivity
-  have h1 : (T - t₀) / ((n : ℝ) + 2) < T - t := by
+  have : (T - t₀) / ((n : ℝ) + 2) < T - t := by
     rw [div_lt_iff₀ hpos]
     rw [div_lt_iff₀ hgap] at hn
     nlinarith [le_abs_self (T - t₀), abs_nonneg (T - t₀)]

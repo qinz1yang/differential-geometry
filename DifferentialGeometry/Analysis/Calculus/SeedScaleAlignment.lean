@@ -45,7 +45,7 @@ theorem eventually_auxiliary_window_fits {χ C β0 βbase : ℝ}
     ∀ᶠ j in atTop, χ * β0 / (C * (χ * L j) + 1) ≤ βbase := by
   let B := max 1 ((χ * β0) / (βbase * (C * χ)))
   filter_upwards [hL.eventually_ge_atTop B] with j hj
-  have hLj : 1 ≤ L j := (le_max_left _ _).trans hj
+  have : 1 ≤ L j := (le_max_left _ _).trans hj
   have hden : 0 < C * (χ * L j) + 1 := by positivity
   have hbound : χ * β0 ≤ L j * (βbase * (C * χ)) :=
     (div_le_iff₀ (mul_pos hbase (mul_pos hC hχ))).mp ((le_max_right _ _).trans hj)

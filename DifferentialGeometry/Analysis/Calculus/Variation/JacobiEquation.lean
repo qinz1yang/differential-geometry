@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter
 open scoped Topology ContDiff
@@ -100,7 +100,7 @@ theorem hasDerivAt_equation_of_geodesic_family {Γ : E → E →L[ℝ] E →L[�
   set z₀ : ℝ × ℝ := (t₀, h₀) with hz₀
   set e₁ : ℝ × ℝ := ((1 : ℝ), (0 : ℝ)) with he₁
   set e₂ : ℝ × ℝ := ((0 : ℝ), (1 : ℝ)) with he₂
-  have h2 : (2 : WithTop ℕ∞) ≠ 0 := by norm_num
+  have : (2 : WithTop ℕ∞) ≠ 0 := by norm_num
   have hYev : ∀ᶠ z in 𝓝 z₀, DifferentiableAt ℝ Y z :=
     (hY.eventually (by simp)).mono fun z hz => hz.differentiableAt (by simp)
   have hVev : ∀ᶠ z in 𝓝 z₀, DifferentiableAt ℝ V z :=

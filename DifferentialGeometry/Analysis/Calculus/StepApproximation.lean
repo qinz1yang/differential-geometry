@@ -43,7 +43,7 @@ theorem antitoneOn_and_mul_le_of_sparse_steps (rho delta : ℝ → ℝ) (s r : �
     exact hr (sparseStepIndex_le s hunb (hxy.trans (sparseStepIndex_spec s hunb y).1))
   · intro x y hx hxy hyθ
     have hy0 : 0 ≤ y := hx.trans hxy
-    have h1 : sparseStepIndex s hunb x ≤ sparseStepIndex s hunb y :=
+    have : sparseStepIndex s hunb x ≤ sparseStepIndex s hunb y :=
       sparseStepIndex_le s hunb (hxy.trans (sparseStepIndex_spec s hunb y).1)
     have h2 : sparseStepIndex s hunb y ≤ sparseStepIndex s hunb x + 1 := by
       refine sparseStepIndex_le s hunb ?_

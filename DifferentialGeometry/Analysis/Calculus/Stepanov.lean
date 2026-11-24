@@ -80,7 +80,7 @@ theorem hasFDerivAt_of_relative_dense {s : Set E} {f : E → F}
   let δ := min 1 (ε / (2 * (C + ‖A‖ + 1)))
   have hδ : 0 < δ := lt_min zero_lt_one (div_pos hε (by positivity))
   have hδ1 : δ ≤ 1 := min_le_left _ _
-  have hδC : (C + ‖A‖) * δ ≤ ε / 2 := by
+  have : (C + ‖A‖) * δ ≤ ε / 2 := by
     have hb := (le_div_iff₀ (by positivity : 0 < 2 * (C + ‖A‖ + 1))).mp
       (min_le_right 1 (ε / (2 * (C + ‖A‖ + 1))))
     change δ * (2 * (C + ‖A‖ + 1)) ≤ ε at hb
@@ -92,7 +92,7 @@ theorem hasFDerivAt_of_relative_dense {s : Set E} {f : E → F}
   obtain ⟨z, hzs, hyz⟩ := hy
   have hyz' : dist y z ≤ dist y x := by
     exact hyz.trans (mul_le_of_le_one_left dist_nonneg hδ1)
-  have hzx : dist z x ≤ 2 * dist y x := by
+  have : dist z x ≤ 2 * dist y x := by
     calc
       dist z x ≤ dist z y + dist y x := dist_triangle _ _ _
       _ ≤ 2 * dist y x := by rw [dist_comm z y]; linarith
@@ -138,7 +138,7 @@ theorem isClosed_centeredPiece {f : E → F} (hf : Continuous f) (N k : ℕ) :
     simp only [centeredPiece, mem_ofPred_eq, mem_iInter, ← not_lt, ← imp_iff_not_or]
   rw [he]
   apply isClosed_iInter
-  intro y
+  intro
   exact (isClosed_le continuous_const (continuous_const.dist continuous_id)).union
     (isClosed_le (continuous_const.dist hf)
       (continuous_const.mul (continuous_const.dist continuous_id)))
@@ -157,10 +157,10 @@ theorem lipschitzOnWith_smallPiece (f : E → F) (N k j : ℕ) :
   apply LipschitzOnWith.of_dist_le_mul
   intro x hx y hy
   apply hy.1 x
-  have hxy := dist_triangle_right x y (denseSeq E j)
-  have hk : 0 < ((k : ℝ) + 1)⁻¹ := by positivity
-  have hxb : dist x (denseSeq E j) < ((k : ℝ) + 1)⁻¹ / 3 := hx.2
-  have hyb : dist y (denseSeq E j) < ((k : ℝ) + 1)⁻¹ / 3 := hy.2
+  have := dist_triangle_right x y (denseSeq E j)
+  have : 0 < ((k : ℝ) + 1)⁻¹ := by positivity
+  have : dist x (denseSeq E j) < ((k : ℝ) + 1)⁻¹ / 3 := hx.2
+  have : dist y (denseSeq E j) < ((k : ℝ) + 1)⁻¹ / 3 := hy.2
   linarith
 
 theorem ae_differentiableAt_smallPiece {f : E → F} (hf : Continuous f) (N k j : ℕ) :

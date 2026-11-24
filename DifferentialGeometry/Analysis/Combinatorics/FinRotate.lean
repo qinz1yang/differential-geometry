@@ -8,14 +8,14 @@ public import Mathlib.Tactic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace Fin
 
 theorem fin_eq_of_int_eq {len : ℕ} {j k : Fin len} {m : ℤ}
     (h : ((j : ℕ) : ℤ) = (k : ℕ) + len * m) : j = k := by
-  have hj := j.2
-  have hk := k.2
+  have := j.2
+  have := k.2
   have hm : m = 0 := by
     by_contra hm0
     rcases lt_or_gt_of_ne hm0 with hlt | hgt

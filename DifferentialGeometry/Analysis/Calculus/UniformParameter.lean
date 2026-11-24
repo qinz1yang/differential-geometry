@@ -32,8 +32,8 @@ theorem exists_uniform_parameter_interval_of_eventual_witnesses
   obtain ⟨N, hN⟩ := hgood
   obtain ⟨j, hj⟩ := exists_nat_ge (max (R - T) (N : ℝ))
   have hjN : N ≤ j := by exact_mod_cast (le_max_right (R - T) (N : ℝ)).trans hj
-  have hjR : R - T ≤ (j : ℝ) := (le_max_left (R - T) (N : ℝ)).trans hj
-  have hφj : (j : ℝ) ≤ (φ j : ℝ) := by exact_mod_cast hφ.id_le j
+  have : R - T ≤ (j : ℝ) := (le_max_left (R - T) (N : ℝ)).trans hj
+  have : (j : ℝ) ≤ (φ j : ℝ) := by exact_mod_cast hφ.id_le j
   have hRle : R ≤ T + (φ j : ℝ) := by linarith
   exact hp (φ j) R ⟨hR, hRle⟩ (hN j hjN)
 

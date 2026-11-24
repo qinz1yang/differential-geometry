@@ -22,7 +22,7 @@ theorem IsMinimizer.prefix {X : Type*} {L : (ℝ → X) → ℝ → ℝ → ℝ}
     ∀ δ, δ 0 = γ 0 → δ τ = γ τ → L γ 0 τ ≤ L δ 0 τ := by
   have _ := hbdd
   have _ := hτ
-  have _ := hτσ
+  have := hτσ
   intro δ hδ0 hδτ
   have h := hmin (splice δ γ τ) (hsplice0 δ) (hspliceσ δ)
   rw [hspliceL δ] at h

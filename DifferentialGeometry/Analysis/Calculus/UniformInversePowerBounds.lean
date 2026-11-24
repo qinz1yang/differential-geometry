@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Linarith
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open scoped BigOperators
 namespace DifferentialGeometry.Analysis
 
@@ -58,9 +58,9 @@ theorem exists_uniform_inverse_power_bound_of_eventual_on
           _ ≤ (max 1 (R j w)) ^ (K + 2) :=
             pow_le_pow_right₀ (le_max_left 1 (R j w))
               (Nat.add_le_add_right hk 2)
-      have hDj : B j * r ^ (k + 2) ≤ D j w :=
+      have : B j * r ^ (k + 2) ≤ D j w :=
         mul_le_mul_of_nonneg_left hpow (hB j)
-      have hsum : D j w ≤ ∑ i ∈ Finset.range (N w), D i w :=
+      have : D j w ≤ ∑ i ∈ Finset.range (N w), D i w :=
         Finset.single_le_sum (fun i _ => hD i w) (Finset.mem_range.2 hj)
       have : ∑ i ∈ Finset.range (N w), D i w ≤
           max (C w) (∑ i ∈ Finset.range (N w), D i w) := le_max_right _ _
