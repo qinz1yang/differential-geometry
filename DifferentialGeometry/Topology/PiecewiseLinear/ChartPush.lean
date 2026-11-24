@@ -165,7 +165,7 @@ theorem exists_isPLHomeomorphOn_push_of_chart {U : Set E} {V : Set (ℝ × ℝ �
   have hψ21 : ∀ z, (ψ z).2.1 = z.2.1 := fun z => by simp [hψdef, hfdef, hwdef]
   have hψ22 : ∀ z, (ψ z).2.2 = z.2.2 + ε * τ z * s := fun z => by
     simp [hψdef, hfdef, hwdef, mul_assoc]
-  set K := Metric.closedBall (φ x) (r / 2) with hKdef
+  set K := Metric.closedBall (φ x) (r / 2)
   have hKc : IsCompact K := isCompact_closedBall _ _
   have hKV : K ⊆ V := (Metric.closedBall_subset_closedBall (half_le_self hr.le)).trans hball
   have hKball : K ⊆ Metric.ball (φ x) r := Metric.closedBall_subset_ball (half_lt_self hr)
@@ -174,7 +174,7 @@ theorem exists_isPLHomeomorphOn_push_of_chart {U : Set E} {V : Set (ℝ × ℝ �
     have h0 : τ z = 0 := hτ0 fun h => hz (Metric.ball_subset_closedBall h)
     simp [hψdef, hfdef, h0]
   have hΨ := isPLHomeomorphOn_univ_chartConj hU hφ hψ hKc hKV hψfix
-  set g := Function.invFunOn φ U with hgdef
+  set g := Function.invFunOn φ U
   set Ψ := fun y => if y ∈ U then g (ψ (φ y)) else y with hΨdef
   have hgφ : ∀ y ∈ U, g (φ y) = y := fun y hy => hφ.bijOn.invOn_invFunOn.1 hy
   have hφg : ∀ z ∈ V, φ (g z) = z := fun z hz => hφ.bijOn.invOn_invFunOn.2 hz
@@ -196,7 +196,7 @@ theorem exists_isPLHomeomorphOn_push_of_chart {U : Set E} {V : Set (ℝ × ℝ �
     have hV1 := hKV (hψK _ hyK)
     simp only [hΨdef, ite_eq_left hyU]
     exact ⟨hgV _ hV1, hφg _ hV1⟩
-  set W := U ∩ φ ⁻¹' (τ ⁻¹' {1}) with hWdef
+  set W := U ∩ φ ⁻¹' (τ ⁻¹' {1})
   have hW : W ∈ 𝓝 x := by
     have hcont : ContinuousAt φ x :=
       hφ.isPiecewiseAffineOn.continuousAt hU hx
