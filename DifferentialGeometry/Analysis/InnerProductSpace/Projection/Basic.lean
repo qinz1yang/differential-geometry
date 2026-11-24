@@ -7,7 +7,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoo
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 

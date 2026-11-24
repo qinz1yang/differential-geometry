@@ -4,7 +4,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped InnerProductSpace
 

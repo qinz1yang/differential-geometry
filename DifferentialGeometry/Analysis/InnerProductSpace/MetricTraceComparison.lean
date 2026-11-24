@@ -5,7 +5,7 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 
 @[expose] public section
 
-noncomputable section
+section
 
 open scoped BigOperators
 

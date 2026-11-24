@@ -10,7 +10,7 @@ public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter
 open scoped ComplexConjugate InnerProductSpace Topology

@@ -7,7 +7,7 @@ public import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace Submodule
 

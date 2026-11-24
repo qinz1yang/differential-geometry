@@ -6,7 +6,7 @@ public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace LinearIsometryEquiv
 

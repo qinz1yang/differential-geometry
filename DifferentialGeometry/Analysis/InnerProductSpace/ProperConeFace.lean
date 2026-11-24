@@ -11,7 +11,7 @@ open scoped RealInnerProductSpace
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 
-noncomputable section
+section
 
 variable {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace ℝ E]

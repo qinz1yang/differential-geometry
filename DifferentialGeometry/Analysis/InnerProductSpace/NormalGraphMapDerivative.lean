@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.InnerProductSpace.OrthogonalErrorCoo
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 namespace DifferentialGeometry.Analysis
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 

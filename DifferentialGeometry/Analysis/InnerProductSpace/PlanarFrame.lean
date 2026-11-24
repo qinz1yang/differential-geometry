@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Normed.Euclidean
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 

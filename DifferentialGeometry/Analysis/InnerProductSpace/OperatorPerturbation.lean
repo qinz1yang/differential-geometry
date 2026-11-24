@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.Basic
 @[expose] public section
 
 open scoped InnerProductSpace
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.InnerProductSpace
 
