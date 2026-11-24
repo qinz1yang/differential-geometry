@@ -49,13 +49,6 @@ def euclideanChartComponentJetNormSum (g : SmoothRiemannianMetric I M) (r s : �
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma bareChartJetContent_nonneg (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (X : SmoothCcTensor g r s) (α : M) (N : ℕ) (y : EuclN) :
-    0 ≤ euclideanChartComponentJetNormSum (I := I) (M := M) g r s X α N y :=
-  Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
-
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-    [T2Space M] [SigmaCompactSpace M] in
 lemma norm_iteratedFDeriv_tensorComponentEuclideanChart_le_euclideanChartComponentJetNormSum
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (X : SmoothCcTensor g r s) (α : M)
@@ -288,7 +281,7 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
         refine le_trans (norm_add_le _ _) ?_
         set RHS : ℝ := euclideanChartComponentJetNormSum (I := I) (M := M) g r s X α (l + (p + 1)) y
           with hRHS_def
-        have hRHS_nn : 0 ≤ RHS := bareChartJetContent_nonneg (I := I) (M := M) g r s X α _ y
+        have hRHS_nn : 0 ≤ RHS := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
         have hA : ‖iteratedFDeriv ℝ l
               (fun z => euclidPartial (E := E) m0
                 (tensorComponentEuclideanChart (I := I) (M := M) g r (s + p) Z α Idx Jtail) z) y‖ ≤
@@ -434,7 +427,7 @@ theorem norm_iteratedFDeriv_iteratedCovGrad_le_chartJetNorm
   intro p l hlP Idx Jdx y hy
   refine (hmain p l hlP Idx Jdx y hy).trans ?_
   refine mul_le_mul_of_nonneg_right ?_
-    (bareChartJetContent_nonneg (I := I) (M := M) g r s X α _ y)
+    (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
   exact Finset.le_sup' Cp (Finset.mem_range.mpr (by omega))
 
 end Sobolev

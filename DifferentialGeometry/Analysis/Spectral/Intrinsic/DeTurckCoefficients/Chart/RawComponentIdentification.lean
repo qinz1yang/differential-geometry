@@ -171,7 +171,7 @@ theorem chartComponentJetSeminormSum_le_euclideanChartComponentJetNormSum
     (toEuclidean (E := E) y) with hB_def
   have hB : 0 ≤ B := by
     rw [hB_def]
-    exact bareChartJetContent_nonneg (I := I) (M := M) g 0 2 S α N _
+    exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
   have hterm : ∀ (Jdx : Fin 2 → Fin (Module.finrank ℝ E))
       (m : ℕ), m ∈ Finset.range (N + 1) →
       ‖iteratedFDerivWithin ℝ m (tensorChartComponentOnModel (I := I) (M := M) g S α Jdx)
