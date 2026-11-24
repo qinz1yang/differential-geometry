@@ -201,7 +201,7 @@ theorem tensorComponent_chartBilinIdentity_of_dirichlet
       ((tensorPrincipalForm (I := I) (M := M) g α hK hK_target).principalIntegrand
         (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) φ)
       (volume : Measure EuclN) :=
-    integrable_of_contDiff_hasCompactSupport (E := E) hP_principal hcs_principal
+    hP_principal.continuous.integrable_of_hasCompactSupport hcs_principal
   have hint_prc : Integrable
       (fun y => densityOnEuclid (I := I) g α y *
         covPrincipalRotationCoeff (I := I) (M := M) g r s T α P₀ y * φ y)
@@ -211,7 +211,7 @@ theorem tensorComponent_chartBilinIdentity_of_dirichlet
       (fun y => (densityOnEuclid (I := I) g α y *
         covPrincipalRotationCoeff (I := I) (M := M) g r s T α P₀ y) * φ y) := by
       funext y; ring
-    exact integrable_of_contDiff_hasCompactSupport (E := E) hP_prc
+    exact hP_prc.continuous.integrable_of_hasCompactSupport
       (heq ▸ hcs_mul _)
   have hint_lov : Integrable
       (fun y => densityOnEuclid (I := I) g α y *
@@ -223,18 +223,18 @@ theorem tensorComponent_chartBilinIdentity_of_dirichlet
         covLowerOrderRotationValueCoeff (I := I) (M := M) g r s T α P₀ y) *
           φ y) := by
       funext y; ring
-    exact integrable_of_contDiff_hasCompactSupport (E := E) hP_lov
+    exact hP_lov.continuous.integrable_of_hasCompactSupport
       (heq ▸ hcs_mul _)
   have hint_grad : ∀ l : Fin (Module.finrank ℝ E), Integrable
       (fun y => weightedGradCoeff (I := I) (M := M) g r s T α P₀ l y *
         euclidPartial (E := E) l φ y) (volume : Measure EuclN) := fun l =>
-    integrable_of_contDiff_hasCompactSupport (E := E) (hP_grad l)
+    (hP_grad l).continuous.integrable_of_hasCompactSupport
       (hasCompactSupport_mul_of_hasCompactSupport (E := E) (hcs_dφ l))
   have hint_ibp : ∀ l : Fin (Module.finrank ℝ E), Integrable
       (fun y => euclidPartial (E := E) l
           (weightedGradCoeff (I := I) (M := M) g r s T α P₀ l) y * φ y)
       (volume : Measure EuclN) := fun l =>
-    integrable_of_contDiff_hasCompactSupport (E := E) (hP_ibp l) (hcs_mul _)
+    (hP_ibp l).continuous.integrable_of_hasCompactSupport (hcs_mul _)
   have hsetInt_to_int : ∀ X : EuclN → ℝ,
       (∀ y, y ∉ chartTargetEuclid (I := I) (M := M) α → X y = 0) →
       ∫ y in chartTargetEuclid (I := I) (M := M) α, X y ∂chartHaar =

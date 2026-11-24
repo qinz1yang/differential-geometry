@@ -228,12 +228,6 @@ lemma contDiff_mul_chartTest
   intro y hy
   rw [image_eq_zero_of_notMem_tsupport hy, mul_zero]
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-lemma integrable_of_contDiff_hasCompactSupport
-    {P : EuclN → ℝ} (hP : ContDiff ℝ ∞ P) (hP_cs : HasCompactSupport P) :
-    Integrable P (volume : Measure EuclN) :=
-  hP.continuous.integrable_of_hasCompactSupport hP_cs
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 lemma chartPushedRaw_chartTestPullback_eqOn (α : M) (φ : EuclN → ℝ) :
@@ -520,7 +514,7 @@ theorem tensorComponent_chartBilinIdentity
       ((tensorPrincipalForm (I := I) (M := M) g α hK hK_target).principalIntegrand
         (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) φ)
       (volume : Measure EuclN) :=
-    integrable_of_contDiff_hasCompactSupport (E := E) hP_principal hcs_principal
+    hP_principal.continuous.integrable_of_hasCompactSupport hcs_principal
   have hint_source : Integrable
       (fun y => densityOnEuclid (I := I) g α y *
         sourcePairingCoeff (I := I) (M := M) g r s F α P₀ y * φ y)
@@ -530,7 +524,7 @@ theorem tensorComponent_chartBilinIdentity
       (fun y => (densityOnEuclid (I := I) g α y *
         sourcePairingCoeff (I := I) (M := M) g r s F α P₀ y) * φ y) := by
       funext y; ring
-    exact integrable_of_contDiff_hasCompactSupport (E := E) hP_source
+    exact hP_source.continuous.integrable_of_hasCompactSupport
       (heq ▸ hcs_mul _)
   have hint_prc : Integrable
       (fun y => densityOnEuclid (I := I) g α y *
@@ -541,7 +535,7 @@ theorem tensorComponent_chartBilinIdentity
       (fun y => (densityOnEuclid (I := I) g α y *
         covPrincipalRotationCoeff (I := I) (M := M) g r s T α P₀ y) * φ y) := by
       funext y; ring
-    exact integrable_of_contDiff_hasCompactSupport (E := E) hP_prc
+    exact hP_prc.continuous.integrable_of_hasCompactSupport
       (heq ▸ hcs_mul _)
   have hint_lov : Integrable
       (fun y => densityOnEuclid (I := I) g α y *
@@ -553,18 +547,18 @@ theorem tensorComponent_chartBilinIdentity
         covLowerOrderRotationValueCoeff (I := I) (M := M) g r s T α P₀ y) *
           φ y) := by
       funext y; ring
-    exact integrable_of_contDiff_hasCompactSupport (E := E) hP_lov
+    exact hP_lov.continuous.integrable_of_hasCompactSupport
       (heq ▸ hcs_mul _)
   have hint_grad : ∀ l : Fin (Module.finrank ℝ E), Integrable
       (fun y => weightedGradCoeff (I := I) (M := M) g r s T α P₀ l y *
         euclidPartial (E := E) l φ y) (volume : Measure EuclN) := fun l =>
-    integrable_of_contDiff_hasCompactSupport (E := E) (hP_grad l)
+    (hP_grad l).continuous.integrable_of_hasCompactSupport
       (hasCompactSupport_mul_of_hasCompactSupport (E := E) (hcs_dφ l))
   have hint_ibp : ∀ l : Fin (Module.finrank ℝ E), Integrable
       (fun y => euclidPartial (E := E) l
           (weightedGradCoeff (I := I) (M := M) g r s T α P₀ l) y * φ y)
       (volume : Measure EuclN) := fun l =>
-    integrable_of_contDiff_hasCompactSupport (E := E) (hP_ibp l) (hcs_mul _)
+    (hP_ibp l).continuous.integrable_of_hasCompactSupport (hcs_mul _)
   have hsetInt_to_int : ∀ X : EuclN → ℝ,
       (∀ y, y ∉ chartTargetEuclid (I := I) (M := M) α → X y = 0) →
       ∫ y in chartTargetEuclid (I := I) (M := M) α, X y ∂chartHaar =
@@ -894,7 +888,7 @@ theorem tensorComponent_chartBilinIdentity
           (I := I) (M := M) α l
           (weightedGradCoeff_contDiffOn (I := I) (M := M) g r s T α P₀ l)))
         hφ' hφ_support
-    exact integrable_of_contDiff_hasCompactSupport (E := E) hcd (hcs_mul _)
+    exact hcd.continuous.integrable_of_hasCompactSupport (hcs_mul _)
   have hWeakRHS_volume :
       ∫ y, tensorComponentWeakRHS (I := I) (M := M) g r s T F α P₀ y
         * φ y ∂(volume : Measure EuclN) =
