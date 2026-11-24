@@ -294,17 +294,6 @@ theorem formsSing_of_maximal
   rcases hRmEx with ⟨Rm04, hRm⟩
   exact ⟨Rm04, hRm, rmUnbounded_of_maximal (I := I) hdim hS hmax hRm⟩
 
-theorem formsSing_of_maximal_metric
-    {alpha omega : Real} {hαω : alpha < omega}
-    {S : SolutionOn (I := I) (M := M)
-      (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)}
-    (hdim : Module.finrank ℝ E = 3)
-    (hS : IsSolutionOn (I := I) S)
-    (hmax : isMaximalAtTerminalTime (I := I) hαω S) :
-    FormsSingularityAt (I := I) S := by
-  exact formsSing_of_maximal (I := I) hdim hS hmax
-    ⟨S.base.rm04, rm04Realizes_metric (I := I) S⟩
-
 def singularIffMaximalAtTerminalTime
     {alpha omega : Real} {hαω : alpha < omega}
     (S : SolutionOn (I := I) (M := M)
