@@ -28,11 +28,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-private lemma chartGramMatrix_inv_isHermitian
-    (g : SmoothRiemannianMetric I M) (α b : M) :
-    (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹.IsHermitian :=
-  (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g α b).inv
-
 private lemma chartTensorInnerPointwise_0s_symm
     (g : SmoothRiemannianMetric I M) (α b : M) (n : ℕ)
     (S T : Tensor0SModel n ℝ E) :
@@ -52,7 +47,7 @@ private lemma chartTensorInnerPointwise_0s_symm
       have hG :
           (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ j i =
             (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix g α b)⁻¹ i j := by
-        have hherm := chartGramMatrix_inv_isHermitian (I := I) (M := M) g α b
+        have hherm := (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_isHermitian (I := I) g α b).inv
         have := hherm.apply i j
         simpa [star_trivial] using this
       rw [ih, hG]
