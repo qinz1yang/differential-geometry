@@ -414,7 +414,6 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialContrac
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.RadialLipschitzPasting
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeIntervalDiffeomorph
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.RelativeRectangleExtension
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.SmallPerturbation
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.VerticalInterpolation
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.WeightedAverage
 public import DifferentialGeometry.Analysis.Calculus.Interval

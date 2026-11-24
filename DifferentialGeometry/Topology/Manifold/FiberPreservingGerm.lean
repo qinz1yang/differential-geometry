@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.SmallPerturbation
+public import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
 public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 
 @[expose] public section

@@ -9,7 +9,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.SmallGermCutoff
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.SmallPerturbation
+public import DifferentialGeometry.Analysis.Calculus.Inverse.VectorParameterizedInverse
 public import DifferentialGeometry.Topology.Manifold.EuclideanBoundaryCoordinates
 
 @[expose] public section
