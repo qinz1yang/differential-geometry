@@ -3106,7 +3106,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatPotential.Sc
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.HeatSemigroup.Schauder
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.Holder.Jet
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.InvariantSubmanifold
-public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.BasisPotential
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Carleson
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Carrier
 public import DifferentialGeometry.Analysis.Parabolic.Euclidean.KochLamm.Defs
