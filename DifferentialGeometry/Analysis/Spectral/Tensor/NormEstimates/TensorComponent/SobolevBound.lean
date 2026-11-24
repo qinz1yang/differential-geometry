@@ -45,15 +45,6 @@ noncomputable def chartAtlasPOUActiveFinset
   ((chartAtlasPOU I M).locallyFinite.finite_nonempty_of_compact).toFinset
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma mem_chartAtlasPOU_activeFinset_iff (α : M) :
-    α ∈ chartAtlasPOUActiveFinset I M ↔
-      (Function.support (fun x : M =>
-        ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)).Nonempty := by
-  classical
-  unfold chartAtlasPOUActiveFinset
-  exact Set.Finite.mem_toFinset _
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 lemma chartAtlasPOU_eq_zero_of_notMem_activeFinset
     {α : M} (hα : α ∉ chartAtlasPOUActiveFinset I M) :
     ∀ x : M, ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x = 0 := by
@@ -63,7 +54,9 @@ lemma chartAtlasPOU_eq_zero_of_notMem_activeFinset
       ¬ (Function.support (fun y : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) y)).Nonempty := by
     intro h
-    exact hα ((mem_chartAtlasPOU_activeFinset_iff (I := I) (M := M) α).mpr h)
+    exact hα (by
+      unfold chartAtlasPOUActiveFinset
+      exact (Set.Finite.mem_toFinset _).mpr h)
   rw [Set.not_nonempty_iff_eq_empty, Function.support_eq_empty_iff] at h_empty
   have := congrFun h_empty x
   simpa using this
@@ -109,41 +102,10 @@ private noncomputable def perAlphaConstant
   Classical.choose (tensorChartComponentScalar_eLpNorm_le_uniform
     (I := I) (M := M) g r s α)
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma perAlphaConstant_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M) :
-    0 ≤ perAlphaConstant (I := I) (M := M) g r s α :=
-  (Classical.choose_spec (tensorChartComponentScalar_eLpNorm_le_uniform
-    (I := I) (M := M) g r s α)).1
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma perAlphaConstant_bound
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
-    (S : SmoothCcTensor g r s)
-    (Idx : Fin r → Fin (Module.finrank ℝ E))
-    (Jdx : Fin s → Fin (Module.finrank ℝ E)) :
-    eLpNorm (tensorChartComponentScalar (I := I) (M := M)
-        g r s S α Idx Jdx) 2
-      (riemannianVolumeMeasure (I := I) (M := M) g) ≤
-      ENNReal.ofReal (perAlphaConstant (I := I) (M := M) g r s α) *
-        ENNReal.ofReal
-          (tensorL2Norm (I := I) (M := M) g r s S.toFun) :=
-  (Classical.choose_spec (tensorChartComponentScalar_eLpNorm_le_uniform
-    (I := I) (M := M) g r s α)).2 S Idx Jdx
-
 private noncomputable def totalActiveConstant
     (g : SmoothRiemannianMetric I M) (r s : ℕ) : ℝ :=
   ∑ α ∈ chartAtlasPOUActiveFinset I M,
     perAlphaConstant (I := I) (M := M) g r s α
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma totalActiveConstant_nonneg
-    (g : SmoothRiemannianMetric I M) (r s : ℕ) :
-    0 ≤ totalActiveConstant (I := I) (M := M) g r s := by
-  classical
-  unfold totalActiveConstant
-  exact Finset.sum_nonneg (fun α _ =>
-    perAlphaConstant_nonneg (I := I) (M := M) g r s α)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma perAlphaConstant_le_totalActiveConstant
@@ -165,7 +127,8 @@ private lemma perAlphaConstant_le_totalActiveConstant
       0 ≤ ∑ β ∈ (chartAtlasPOUActiveFinset I M).erase α,
             perAlphaConstant (I := I) (M := M) g r s β :=
     Finset.sum_nonneg (fun β _ =>
-      perAlphaConstant_nonneg (I := I) (M := M) g r s β)
+      (Classical.choose_spec (tensorChartComponentScalar_eLpNorm_le_uniform
+        (I := I) (M := M) g r s β)).1)
   linarith
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -183,7 +146,11 @@ private theorem tensorChartComponentScalar_eLpNorm_le_smoothCcTensor
               (tensorL2Norm (I := I) (M := M) g r s S.toFun) := by
   classical
   refine ⟨totalActiveConstant (I := I) (M := M) g r s,
-    totalActiveConstant_nonneg (I := I) (M := M) g r s, ?_⟩
+    (by
+      unfold totalActiveConstant
+      exact Finset.sum_nonneg (fun α _ =>
+        (Classical.choose_spec (tensorChartComponentScalar_eLpNorm_le_uniform
+          (I := I) (M := M) g r s α)).1)), ?_⟩
   intro S α Idx Jdx
   by_cases hα : α ∈ chartAtlasPOUActiveFinset I M
   · have h_per :
@@ -193,7 +160,8 @@ private theorem tensorChartComponentScalar_eLpNorm_le_smoothCcTensor
           ENNReal.ofReal (perAlphaConstant (I := I) (M := M) g r s α) *
             ENNReal.ofReal
               (tensorL2Norm (I := I) (M := M) g r s S.toFun) :=
-      perAlphaConstant_bound (I := I) (M := M) g r s α S Idx Jdx
+      (Classical.choose_spec (tensorChartComponentScalar_eLpNorm_le_uniform
+        (I := I) (M := M) g r s α)).2 S Idx Jdx
     have h_const_le :
         ENNReal.ofReal (perAlphaConstant (I := I) (M := M) g r s α) ≤
           ENNReal.ofReal (totalActiveConstant (I := I) (M := M) g r s) :=
