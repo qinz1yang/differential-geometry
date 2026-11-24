@@ -42,10 +42,6 @@ theorem coneApexOne_refl_two {p : ℕ} (hθ : σ.θ₁ * p = Real.pi) {z : ℂ} 
   simp only [coneApexOne, σ.coneDisc_vertexOne_refl_two hc, mul_pow,
     Geometry.Euclidean.EuclidShape.exp_pow_eq_one hθ, one_mul, map_add, map_div₀, map_pow, map_ofNat]
 
-theorem coneApexOne_rotate {p : ℕ} (hθ : σ.θ₁ * p = Real.pi) {z : ℂ} (hz : 0 < z.im) :
-    σ.coneApexOne p (σ.refl 1 (σ.refl 2 z)) = σ.coneApexOne p z := by
-  rw [coneApexOne_refl_one, coneApexOne_refl_two σ hθ hz, Complex.conj_conj]
-
 theorem hasDerivAt_coneApexOne (p : ℕ) {z : ℂ} (hz : 0 < z.im) :
     HasDerivAt (σ.coneApexOne p)
       (p * Geometry.Hyperbolic.coneDisc σ.vertexOne z ^ (p - 1) *
