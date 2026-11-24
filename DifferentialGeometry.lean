@@ -951,7 +951,6 @@ public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UniqueCont
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.UnitGauge
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeApproximation
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeCalculus
-public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.WeakGaugeContinuous
 public import DifferentialGeometry.Analysis.Complex.FirstOrderSystems.ZeroExtension
 public import DifferentialGeometry.Analysis.Complex.GradientRegularity
 public import DifferentialGeometry.Analysis.Complex.HolomorphicBoundaryRegularity
