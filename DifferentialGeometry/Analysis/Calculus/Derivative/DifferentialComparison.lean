@@ -6,7 +6,7 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter Topology
 open scoped NNReal

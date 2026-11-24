@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Normed.Module.HahnBanach
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open Set Filter MeasureTheory
 open scoped Topology NNReal
 namespace DifferentialGeometry.Analysis

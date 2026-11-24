@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Basic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Function
 open scoped Topology ContDiff Manifold

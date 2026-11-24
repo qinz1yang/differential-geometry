@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 @[expose] public section
 
 set_option autoImplicit false
-noncomputable section
+section
 open scoped BigOperators ContDiff
 namespace DifferentialGeometry.Analysis
 variable {H ι : Type*} [NormedAddCommGroup H]

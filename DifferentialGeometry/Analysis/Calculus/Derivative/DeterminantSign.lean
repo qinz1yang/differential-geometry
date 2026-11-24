@@ -7,7 +7,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set Filter Topology
 

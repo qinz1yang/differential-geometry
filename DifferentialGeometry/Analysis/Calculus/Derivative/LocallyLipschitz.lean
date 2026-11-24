@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Rademacher
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter MeasureTheory Set
 open scoped Topology

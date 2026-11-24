@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Cutoff.Ball
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis
 

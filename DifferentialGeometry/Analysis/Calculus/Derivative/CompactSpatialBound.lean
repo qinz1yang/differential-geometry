@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Integration.Lp.SpatialDerivative
 
 @[expose] public section
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Calculus
 

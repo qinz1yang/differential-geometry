@@ -6,7 +6,7 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set
 open scoped Topology Manifold ContDiff

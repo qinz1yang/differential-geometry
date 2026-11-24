@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance.Cutoff
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter Topology
 open scoped ContDiff Manifold
@@ -116,7 +116,7 @@ end DifferentialGeometry.Geometry.Metric
 
 end
 
-noncomputable section
+section
 
 open Set
 open scoped ContDiff Manifold
