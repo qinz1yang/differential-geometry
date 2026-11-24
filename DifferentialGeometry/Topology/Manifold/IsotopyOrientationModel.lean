@@ -236,9 +236,20 @@ theorem preservesOrientation_of_contMDiff_isotopy [PreconnectedSpace U]
       simp only [f]
       rw [hJ0]
       simp [Diffeomorph.preservesOrientation_refl]
-    have hpos :=
-      Manifold.pos_of_continuous_ne_zero_of_pos_zero
-        hfcont hfne hf0 t
+    have hpos : 0 < f t := by
+      rcases le_total (0 : ℝ) t with ht | ht
+      · by_contra hcon
+        have hneg : f t < 0 := lt_of_le_of_ne (not_lt.mp hcon) (hfne t)
+        have hsub := intermediate_value_Icc' (f := f) ht hfcont.continuousOn
+        have hmem : (0 : ℝ) ∈ Icc (f t) (f 0) := ⟨le_of_lt hneg, le_of_lt hf0⟩
+        obtain ⟨c, -, hc⟩ := hsub hmem
+        exact hfne c hc
+      · by_contra hcon
+        have hneg : f t < 0 := lt_of_le_of_ne (not_lt.mp hcon) (hfne t)
+        have hsub := intermediate_value_Icc (f := f) ht hfcont.continuousOn
+        have hmem : (0 : ℝ) ∈ Icc (f t) (f 0) := ⟨le_of_lt hneg, le_of_lt hf0⟩
+        obtain ⟨c, -, hc⟩ := hsub hmem
+        exact hfne c hc
     by_contra hcon
     simp only [f, hcon, ite_false] at hpos
     norm_num at hpos

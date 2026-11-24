@@ -48,23 +48,6 @@ open DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem pos_of_continuous_ne_zero_of_pos_zero {f : ℝ → ℝ} (hf : Continuous f)
-    (hne : ∀ t, f t ≠ 0) (h0 : 0 < f 0) : ∀ t, 0 < f t := by
-  intro t
-  rcases le_total (0 : ℝ) t with ht | ht
-  · by_contra hcon
-    have hneg : f t < 0 := lt_of_le_of_ne (not_lt.mp hcon) (hne t)
-    have hsub := intermediate_value_Icc' (f := f) ht hf.continuousOn
-    have hmem : (0 : ℝ) ∈ Icc (f t) (f 0) := ⟨le_of_lt hneg, le_of_lt h0⟩
-    obtain ⟨c, -, hc⟩ := hsub hmem
-    exact hne c hc
-  · by_contra hcon
-    have hneg : f t < 0 := lt_of_le_of_ne (not_lt.mp hcon) (hne t)
-    have hsub := intermediate_value_Icc (f := f) ht hf.continuousOn
-    have hmem : (0 : ℝ) ∈ Icc (f t) (f 0) := ⟨le_of_lt hneg, le_of_lt h0⟩
-    obtain ⟨c, -, hc⟩ := hsub hmem
-    exact hne c hc
-
 private theorem orientation_map_coordinates_comp {U : Type u} [TopologicalSpace U]
     [ChartedSpace ThreeSpace U] [IsManifold ThreeModel ∞ U]
     {o : ManifoldOrientation ThreeModel U 3} (R : Diffeomorph ThreeModel ThreeModel U U ∞)
@@ -271,7 +254,20 @@ theorem preservesOrientation_of_jointlySmooth_isotopy {U : Type u} [TopologicalS
       simp only [f]
       rw [hJ0]
       simp [Diffeomorph.preservesOrientation_refl]
-    have hpos := pos_of_continuous_ne_zero_of_pos_zero hfcont hfne hf0 t₁
+    have hpos : 0 < f t₁ := by
+      rcases le_total (0 : ℝ) t₁ with ht | ht
+      · by_contra hcon
+        have hneg : f t₁ < 0 := lt_of_le_of_ne (not_lt.mp hcon) (hfne t₁)
+        have hsub := intermediate_value_Icc' (f := f) ht hfcont.continuousOn
+        have hmem : (0 : ℝ) ∈ Icc (f t₁) (f 0) := ⟨le_of_lt hneg, le_of_lt hf0⟩
+        obtain ⟨c, -, hc⟩ := hsub hmem
+        exact hfne c hc
+      · by_contra hcon
+        have hneg : f t₁ < 0 := lt_of_le_of_ne (not_lt.mp hcon) (hfne t₁)
+        have hsub := intermediate_value_Icc (f := f) ht hfcont.continuousOn
+        have hmem : (0 : ℝ) ∈ Icc (f t₁) (f 0) := ⟨le_of_lt hneg, le_of_lt hf0⟩
+        obtain ⟨c, -, hc⟩ := hsub hmem
+        exact hfne c hc
     by_contra hcon
     simp only [f, hcon, ite_false] at hpos
     norm_num at hpos
