@@ -265,7 +265,7 @@ theorem exists_uniform_local_holder_representative_of_scaled_dyadic_energy
   have hloghalf : Real.log (1 / 2 : ℝ) < 0 := Real.log_neg (by norm_num) (by norm_num)
   let q : ℝ := Real.log σ / Real.log (1 / 2 : ℝ)
   have hq : 0 < q := div_pos_of_neg_of_neg (Real.log_neg hσ hσ1) hloghalf
-  have hq1 : q ≤ 1 := (div_le_one_of_neg hloghalf).mpr
+  have : q ≤ 1 := (div_le_one_of_neg hloghalf).mpr
     (Real.log_le_log (by norm_num) (le_max_right _ _))
   have hpow : (1 / 2 : ℝ) ^ q = σ := by
     rw [Real.rpow_def_of_pos (by norm_num)]
@@ -278,7 +278,7 @@ theorem exists_uniform_local_holder_representative_of_scaled_dyadic_energy
   have hα1 : α ≤ 1 := by dsimp only [α]; linarith
   have hαq : 2 * α = q := by dsimp only [α]; ring
   have hqE : 0 ≤ (d : ℝ) - 2 + 2 * α := by
-    have hd' : (2 : ℝ) ≤ d := by exact_mod_cast hd
+    have : (2 : ℝ) ≤ d := by exact_mod_cast hd
     linarith
   refine ⟨α, hα, hα1, ?_⟩
   intro N B hB x₀ hx₀
@@ -286,8 +286,8 @@ theorem exists_uniform_local_holder_representative_of_scaled_dyadic_energy
   have hR₀ : 0 < R₀ := div_pos (sub_pos.mpr hx₀) (by norm_num)
   let S : ℝ := R₀ / 2 ^ N
   have hS : 0 < S := div_pos hR₀ (by positivity)
-  have hSR : S ≤ R₀ := div_le_self hR₀.le (one_le_pow₀ (by norm_num))
-  have hmargin : ‖x₀‖ + 2 * R₀ < 1 := by dsimp only [R₀]; linarith
+  have : S ≤ R₀ := div_le_self hR₀.le (one_le_pow₀ (by norm_num))
+  have : ‖x₀‖ + 2 * R₀ < 1 := by dsimp only [R₀]; linarith
   have hbase (b : Eu) (hb : b ∈ Metric.ball x₀ S) : ‖b‖ + R₀ < 1 := by
     have hn : ‖b‖ ≤ dist b x₀ + ‖x₀‖ := by
       simpa only [dist_eq_norm, sub_add_cancel] using norm_add_le (b - x₀) x₀
@@ -331,7 +331,7 @@ theorem exists_uniform_local_holder_representative_of_scaled_dyadic_energy
       hi0.mono_set hsub
     have hmono : MonotoneOn (fun s => ∫ x in Metric.ball b s, ‖hw.weakGrad x‖ ^ 2)
         (Ioc (0 : ℝ) S) := by
-      intro a ha c hc hac
+      intro _ _ _ hc hac
       exact setIntegral_mono_set (hi.mono_set (ball_subset_ball hc.2))
         (Eventually.of_forall fun _ => sq_nonneg _)
         (Eventually.of_forall (ball_subset_ball hac))

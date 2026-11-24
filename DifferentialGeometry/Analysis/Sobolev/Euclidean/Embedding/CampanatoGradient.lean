@@ -132,7 +132,7 @@ theorem exists_uniform_holder_bound_of_mean_square_excess
   have hCCpos : 0 < DeGiorgi.CCampanatoHolder d α := by
     unfold DeGiorgi.CCampanatoHolder
     exact div_pos (by positivity : (0 : ℝ) < 2 ^ (d + 3)) hden
-  have hH : 0 ≤ H := mul_nonneg hCCpos.le hCcamp
+  have : 0 ≤ H := mul_nonneg hCCpos.le hCcamp
   let Cvec : ℝ := Real.sqrt (∑ _ : Fin m, H ^ 2)
   have hCvec : 0 ≤ Cvec := Real.sqrt_nonneg _
   refine ⟨Cvec, hCvec, ?_⟩

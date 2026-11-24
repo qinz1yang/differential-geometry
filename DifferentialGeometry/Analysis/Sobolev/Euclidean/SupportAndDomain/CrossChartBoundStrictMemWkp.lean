@@ -373,7 +373,7 @@ lemma wkpNorm_le_of_tsupport_subset_mem_small
     exact image_eq_zero_of_notMem_tsupport hx_off
   have h_meas_diff : MeasurableSet (Ω \ Ω') :=
     hΩ.measurableSet.diff hΩ'.measurableSet
-  have hu_zero_diff_ae : ∀ᵐ x ∂(volume.restrict (Ω \ Ω')), u x = 0 := by
+  have : ∀ᵐ x ∂(volume.restrict (Ω \ Ω')), u x = 0 := by
     refine (ae_restrict_iff' h_meas_diff).mpr ?_
     refine Filter.Eventually.of_forall ?_
     intro x hx
@@ -529,7 +529,7 @@ theorem cross_chart_bound_strict_strong_memWkp
     DifferentialGeometry.Integral.Measure.chartAtlasPOU_isSubordinate I M γ hx.2
   by_cases hKM_empty : K_M = ∅
   · refine ⟨1, one_pos, ?_⟩
-    intro v _hv_mem hv_support
+    intro v _ hv_support
     have h_pushed_zero := chartPushed_chartPullback_zero_of_K_M_empty
       (I := I) (M := M) γ α hK_α_in_α hKM_empty hv_support
     rw [h_pushed_zero]
@@ -737,10 +737,10 @@ theorem cross_chart_bound_strict_strong_memWkp
     have hp_zero : p ≠ 0 := by
       intro hpz; rw [hpz] at hp_one
       exact absurd hp_one (by norm_num)
-    have hq_pos : 0 < p.toReal := ENNReal.toReal_pos hp_zero hp_top
-    have hjLB_pos : 0 < Φ.jacobianLowerBound := Φ.jacobian_lower_bound_pos
+    have : 0 < p.toReal := ENNReal.toReal_pos hp_zero hp_top
+    have : 0 < Φ.jacobianLowerBound := Φ.jacobian_lower_bound_pos
     have hjLB_inv_pos : 0 < 1 / Φ.jacobianLowerBound := by positivity
-    have hKchg_pos : 0 < (1 / Φ.jacobianLowerBound) ^ (1 / p.toReal) :=
+    have : 0 < (1 / Φ.jacobianLowerBound) ^ (1 / p.toReal) :=
       Real.rpow_pos_of_pos hjLB_inv_pos _
     rw [hK_chain_def]
     unfold DifferentialGeometry.Analysis.Sobolev.Euclidean.SmoothDiffeoBoundedAtOrder.wkpCompositionConstant
@@ -750,18 +750,18 @@ theorem cross_chart_bound_strict_strong_memWkp
       have h_card : Fintype.card (Fin 0 → Fin (Module.finrank ℝ E)) = 1 := by
         rw [Fintype.card_fun]; simp
       exact_mod_cast h_card
-    have h_card_pos : 0 < (Finset.range (1 + 1)).sum
+    have : 0 < (Finset.range (1 + 1)).sum
         (fun j => (Fintype.card (Fin j → Fin (Module.finrank ℝ E)) : ℝ)) := by
       have h_le := Finset.single_le_sum (s := Finset.range (1 + 1))
         (f := fun j => (Fintype.card (Fin j → Fin (Module.finrank ℝ E)) : ℝ))
         (fun j _ => by positivity) h_zero_in
       rw [h_at_zero] at h_le
       exact lt_of_lt_of_le zero_lt_one h_le
-    have h_kfact_D_pos : 0 < ((1 : ℕ).factorial : ℝ) * Φ.derivBoundMaxOne ^ 1 := by
+    have : 0 < ((1 : ℕ).factorial : ℝ) * Φ.derivBoundMaxOne ^ 1 := by
       refine mul_pos ?_ ?_
       · exact_mod_cast Nat.factorial_pos 1
       · exact pow_pos Φ.derivBoundMaxOne_pos 1
-    have h_k1_pos : (0 : ℝ) < ((1 + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.zero_lt_succ 1
+    have : (0 : ℝ) < ((1 + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.zero_lt_succ 1
     positivity
   set K : ℝ := K_leib * K_chain * K_leib_α with hK_def
   have hK_pos : 0 < K := mul_pos (mul_pos hK_leib_pos hK_chain_pos) hK_leib_α_pos

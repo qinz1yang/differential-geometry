@@ -31,10 +31,10 @@ private def spaceTimeEquiv : X ≃L[ℝ] ℝ × E :=
         intro p
         ext i <;> rfl
       map_add' := by
-        intro x y
+        intro x _
         ext i <;> rfl
       map_smul' := by
-        intro a x
+        intro _ x
         ext i <;> rfl }
 
 private theorem spaceTimeEquiv_measurePreserving :

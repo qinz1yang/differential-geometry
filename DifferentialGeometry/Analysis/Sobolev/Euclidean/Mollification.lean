@@ -92,9 +92,9 @@ theorem normed_convolution_eventuallyEq_of_eqOn_cthickening
   intro y hy
   apply hfg
   apply Metric.mem_cthickening_of_dist_le y x δ S hx
-  have hdist := dist_triangle y z x
-  have hyz := Metric.mem_closedBall.mp hy
-  have hzx := Metric.mem_ball.mp hz
+  have := dist_triangle y z x
+  have := Metric.mem_closedBall.mp hy
+  have := Metric.mem_ball.mp hz
   linarith
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

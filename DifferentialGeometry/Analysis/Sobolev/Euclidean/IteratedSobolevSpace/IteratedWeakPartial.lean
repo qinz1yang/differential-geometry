@@ -149,7 +149,7 @@ theorem memWkp_add_two_of_iterated_partials
         rwa [iterWeakPartial_zero, MemWkp.one_iff_memW1p] at h
       · intro a
         apply ih (u := chosenWeakPartialOrZero 2 a u Ω)
-        · intro j hj α
+        · intro j _ α
           have h := h1 (j + 1) (by omega) (Fin.cons a α)
           simpa [iterWeakPartial_succ] using h
         · intro α

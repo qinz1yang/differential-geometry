@@ -440,7 +440,7 @@ lemma exists_diagonal_extraction_lp
       (hψ.comp hσ).tendsto_atTop.eventually (h_ev t)
     obtain ⟨N, hN⟩ := eventually_atTop.mp h_ev_comp
     let τ : ℕ → ℕ := fun n => n + N
-    have hτ : StrictMono τ := fun a b hab => Nat.add_lt_add_right hab N
+    have hτ : StrictMono τ := fun a _ hab => Nat.add_lt_add_right hab N
     have hmem : ∀ n, MemLp (s t (ψ (σ (τ n)))) 2 (volume.restrict Ω) := by
       intro n
       exact hN (τ n) (by dsimp [τ]; omega)
@@ -595,14 +595,14 @@ lemma smooth_extract_of_sequence
     have h2 : ENNReal.ofReal ‖h‖ * ENNReal.ofReal R ≤
         ENNReal.ofReal ‖h‖ * ENNReal.ofReal (max R 0) :=
       mul_le_mul' le_rfl (ENNReal.ofReal_le_ofReal hR_le_max)
-    have hmaxR_nn : 0 ≤ max R 0 := le_max_right R 0
+    have : 0 ≤ max R 0 := le_max_right R 0
     have hdelta_pos : 0 < (max R 0 + 1) := by linarith
     have hh_le : ‖h‖ ≤ ε / (max R 0 + 1) := hh.le
     have hh_nn : 0 ≤ ‖h‖ := norm_nonneg _
     have h3 : ‖h‖ * max R 0 ≤ ε := by
-      have h3a : ‖h‖ * max R 0 ≤ ‖h‖ * (max R 0 + 1) :=
+      have : ‖h‖ * max R 0 ≤ ‖h‖ * (max R 0 + 1) :=
         mul_le_mul_of_nonneg_left (by linarith) hh_nn
-      have h3b : ‖h‖ * (max R 0 + 1) ≤ ε := by
+      have : ‖h‖ * (max R 0 + 1) ≤ ε := by
         rw [show (ε : ℝ) = ε / (max R 0 + 1) * (max R 0 + 1) from
           (div_mul_cancel₀ ε hdelta_pos.ne').symm]
         exact mul_le_mul_of_nonneg_right hh_le (by linarith)
@@ -747,8 +747,8 @@ theorem rellich_kondrachov_Wkp_seq_smooth
         rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul]
         simp [ENNReal.ofReal_mul hR, mul_comm]
   let R1 : ℝ := R * (d : ℝ) + R
-  have hRd_nonneg : 0 ≤ R * (d : ℝ) := mul_nonneg hR (Nat.cast_nonneg d)
-  have hR1_nonneg : 0 ≤ R1 := by
+  have : 0 ≤ R * (d : ℝ) := mul_nonneg hR (Nat.cast_nonneg d)
+  have : 0 ≤ R1 := by
     dsimp [R1]
     linarith
   have h_fun_le_R1 : ∀ t n, eLpNorm (s t n) 2 (volume.restrict Ω) ≤ ENNReal.ofReal R1 := by

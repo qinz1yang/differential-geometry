@@ -93,7 +93,7 @@ theorem exists_boundary_cap_in_ball_of_short_lift_increment
   have hα : 0 < α := Real.arccos_pos.mpr (by linarith)
   have hαhalf : α < Real.pi / 2 := Real.arccos_lt_pi_div_two.mpr (by linarith)
   have ha₀b₀ : a₀ ≤ b₀ := by
-    have hh : α / Real.pi < 1 / 2 := (div_lt_iff₀ Real.pi_pos).mpr (by linarith)
+    have : α / Real.pi < 1 / 2 := (div_lt_iff₀ Real.pi_pos).mpr (by linarith)
     dsimp only [a₀, b₀]
     linarith
   have ha0 : a 0 = Γ (ψ b₀) := by
@@ -117,7 +117,7 @@ theorem exists_boundary_cap_in_ball_of_short_lift_increment
   have haLip : LipschitzWith (Kf * (Real.nnabs ρ * Real.nnabs (2 * α))) a := by
     have hparam : LipschitzWith (Real.nnabs (2 * α)) (fun s : ℝ => -α + 2 * α * s) := by
       apply LipschitzWith.of_dist_le_mul
-      intro x y
+      intro _ _
       simp only [Real.dist_eq, add_sub_add_left_eq_sub, ← mul_sub, abs_mul, Real.coe_nnabs]
       exact le_rfl
     exact hf.comp ((lipschitzWith_circleMap (-1) ρ).comp hparam)

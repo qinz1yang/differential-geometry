@@ -140,7 +140,7 @@ theorem ae_norm_sub_le_of_weakly_harmonic_of_memW01p_sub
     _ ≤ ∑ i, ‖EuclideanSpace.single i ((h x - c) i)‖ := norm_sum_le _ _
     _ ≤ ∑ _i : ι, K := by
       apply Finset.sum_le_sum
-      intro i hi
+      intro i _
       simpa only [PiLp.norm_single, Real.norm_eq_abs, PiLp.sub_apply] using hx i
     _ = Fintype.card ι * K := by simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 

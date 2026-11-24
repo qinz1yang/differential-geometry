@@ -55,7 +55,7 @@ private theorem integral_plane_energy_constant_cap
     have heq : f =ᶠ[𝓝 z] (fun _ => p) :=
       attachThinAnnulus_eventuallyEq_inner u (fun _ => p) T 1 (1 / 2)
         (by
-          have hh : ‖z‖ < 1/2 := by simpa only [Metric.mem_ball, dist_zero_right] using hz
+          have : ‖z‖ < 1/2 := by simpa only [Metric.mem_ball, dist_zero_right] using hz
           linarith)
     simp only [e, heq.fderiv_eq, fderiv_const_apply, zero_apply,
       norm_zero, zero_pow (by decide : 2 ≠ 0), zero_add, zero_div, Pi.zero_apply]
@@ -188,7 +188,7 @@ theorem exists_lipschitz_retracted_disk_filling_of_small_boundary_energy
       simpa using h
     rw [hb0] at he
     have hzmem : ‖b t - p‖ < η := by
-      have he' : ‖b t - p‖ ^ 2 < η ^ 2 := by
+      have : ‖b t - p‖ ^ 2 < η ^ 2 := by
         simpa [b] using he.trans_lt hsmall
       nlinarith [norm_nonneg (b t - p)]
     simpa only [b, htz, Metric.mem_ball, dist_eq_norm] using hzmem
@@ -467,7 +467,7 @@ private theorem complex_opNorm_sq_le_four_column_energy (A : ℂ →L[ℝ] F) :
         · exact Complex.abs_re_le_norm z
         · exact Complex.abs_im_le_norm z
       _ = (‖A 1‖ + ‖A Complex.I‖) * ‖z‖ := by ring
-  have hs := pow_le_pow_left₀ (norm_nonneg A) hn 2
+  have := pow_le_pow_left₀ (norm_nonneg A) hn 2
   nlinarith [sq_nonneg (‖A 1‖ - ‖A Complex.I‖)]
 
 private theorem column_energy_le_complex_opNorm_sq (A : ℂ →L[ℝ] F) :
@@ -535,13 +535,13 @@ theorem integral_fderiv_sq_le_of_exterior_eq_of_filling_energy_bound
       ∫ z in Metric.closedBall (0 : ℂ) Q, eu z :=
     setIntegral_mono_set hiu (Eventually.of_forall fun z => by dsimp [eu]; positivity)
       (Eventually.of_forall fun _ hz => hz.1)
-  have hsum : (∫ z in Metric.closedBall (0 : ℂ) Q, ef z) ≤
+  have : (∫ z in Metric.closedBall (0 : ℂ) Q, ef z) ≤
       B + ∫ z in Metric.closedBall (0 : ℂ) Q, eu z := by linarith
-  have huop : (∫ z in Metric.closedBall (0 : ℂ) Q, eu z) ≤
+  have : (∫ z in Metric.closedBall (0 : ℂ) Q, eu z) ≤
       ∫ z in Metric.closedBall (0 : ℂ) Q, ‖fderiv ℝ u z‖ ^ 2 :=
     integral_mono_ae hiu (integrableOn_fderiv_sq_of_lipschitz hu Q)
       (Eventually.of_forall fun z => column_energy_le_complex_opNorm_sq _)
-  have hfop : (∫ z in Metric.closedBall (0 : ℂ) Q, ‖fderiv ℝ f z‖ ^ 2) ≤
+  have : (∫ z in Metric.closedBall (0 : ℂ) Q, ‖fderiv ℝ f z‖ ^ 2) ≤
       4 * ∫ z in Metric.closedBall (0 : ℂ) Q, ef z := by
     rw [← integral_const_mul]
     exact integral_mono_ae (integrableOn_fderiv_sq_of_lipschitz hf Q) (hif.const_mul 4)
@@ -622,7 +622,7 @@ theorem integral_target_energy_le_of_exterior_eq_of_filling_bound
   have hboundρ : ∀ᵐ z ∂volume.restrict (Metric.closedBall (0 : ℂ) ρ), ‖A (f z)‖ ≤ Λ := by
     filter_upwards [ae_restrict_mem measurableSet_closedBall] with z hz
     exact hΛ _ (hfρ hz)
-  have hcap : (∫ z in Metric.closedBall (0 : ℂ) ρ, ef z) ≤ Λ * B := by
+  have : (∫ z in Metric.closedBall (0 : ℂ) ρ, ef z) ≤ Λ * B := by
     have h := norm_integral_quadratic_add_div_two_le (fun z => A (f z))
       (fun a b => (hAρ.apply_continuousLinearMap a).apply_continuousLinearMap b) hboundρ
       (memLp_fderiv_column_of_lipschitz hf (Q := ρ) 1)

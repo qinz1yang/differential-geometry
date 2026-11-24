@@ -98,7 +98,7 @@ theorem exists_uniform_wkpNorm_smul_le
         have hu_W1 : DeGiorgi.MemW1p (d := d) p u Ω := hu.memW1p
         have hae := chosenWeakPartialOrZero_smul_smooth_bounded_ae (d := d)
           hp hΩ hη_smooth h0
-          (fun x hx => by
+          (fun x _ => by
             have h := hbound 1 (by omega) x
             rwa [norm_iteratedFDeriv_one] at h) hu_W1 i
         rw [wkpNorm_congr_ae (d := d) hp hΩ hae]
