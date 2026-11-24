@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.JetCongruence
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SeminormCalculus
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.FiniteMetricRegularity
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.FixedChart.RawMetricDerivative
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric

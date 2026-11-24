@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Jacobi.JetBounds
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.MetricJets
 public import DifferentialGeometry.Analysis.Multilinear.Polarization
-public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.BinomialBounds
+public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SeminormCalculus
 public import Mathlib.Analysis.Normed.Group.Basic
 
 @[expose] public section
