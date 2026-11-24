@@ -11838,7 +11838,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaRescali
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaScalarWindowShallowSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindowTower
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSmallScale
