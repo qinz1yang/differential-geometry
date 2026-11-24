@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.AbsolutelyContinuous
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Concatenation
+public import DifferentialGeometry.Analysis.Integration.CurveConcatenation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Segment.Defs
 
 @[expose] public section
@@ -19,6 +19,30 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [RegularSpace M] [PreconnectedSpace M] {D : RealTimeInterval}
+
+omit [RegularSpace M] [PreconnectedSpace M] in
+theorem intervalIntegrable_lDensity_piecewise_Iic
+    (S : SolutionOn (I := I) (M := M) D) (T a c b : Real)
+    (gamma0 gamma1 : Real -> M) (hac : a ≤ c) (hcb : c ≤ b)
+    (h0 : IntervalIntegrable (lDensity S T gamma0) volume a c)
+    (h1 : IntervalIntegrable (lDensity S T gamma1) volume c b) :
+    IntervalIntegrable (lDensity S T (Set.piecewise (Set.Iic c) gamma0 gamma1)) volume a b := by
+  exact (DifferentialGeometry.Analysis.intervalIntegral_curveDensity_piecewise_Iic
+    (ρ := fun gamma s => lDensity S T gamma s)
+    (fun gamma delta s h => lDensity_congr S T s h) hac hcb gamma0 gamma1 h0 h1).1
+
+omit [RegularSpace M] [PreconnectedSpace M] in
+theorem lLength_piecewise_Iic
+    (S : SolutionOn (I := I) (M := M) D) (T a c b : Real)
+    (gamma0 gamma1 : Real -> M) (hac : a ≤ c) (hcb : c ≤ b)
+    (h0 : IntervalIntegrable (lDensity S T gamma0) volume a c)
+    (h1 : IntervalIntegrable (lDensity S T gamma1) volume c b) :
+    lLength S T (Set.piecewise (Set.Iic c) gamma0 gamma1) a b =
+      lLength S T gamma0 a c + lLength S T gamma1 c b := by
+  simpa only [lLength] using
+    (DifferentialGeometry.Analysis.intervalIntegral_curveDensity_piecewise_Iic
+      (ρ := fun gamma s => lDensity S T gamma s)
+      (fun gamma delta s h => lDensity_congr S T s h) hac hcb gamma0 gamma1 h0 h1).2
 
 theorem isFiniteActionLCurve.mono
     {S : SolutionOn (I := I) (M := M) D} {T : ℝ}
