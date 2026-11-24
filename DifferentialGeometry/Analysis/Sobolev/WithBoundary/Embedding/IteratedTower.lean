@@ -29,10 +29,6 @@ abbrev pOne (d : ℕ) (p : ℝ) : ℝ := TowerStep.pOne d p
 abbrev subcriticalConstant (k d : ℕ) [NeZero d] (p : ℝ) : ℝ :=
   TowerStep.subcriticalConstant k d p
 
-lemma subcriticalConstant_nonneg (k : ℕ) (p : ℝ) :
-    0 ≤ subcriticalConstant k d p :=
-  TowerStep.subcriticalConstant_nonneg k d p
-
 theorem MemWkpHalfSpace_subcritical_iterated
     (k : ℕ) {p : ℝ} (hp_one : 1 ≤ p) (hp_dim : p < (d : ℝ))
     {Ω : Set EuN} (hΩ : IsHalfSpaceRelOpen (d := d) Ω)
@@ -73,7 +69,7 @@ theorem MemWkpHalfSpace_succ_subcritical_step
   · rw [show (ENNReal.ofReal ((d : ℝ) * p / ((d : ℝ) - p))) =
       ENNReal.ofReal (pOne d p) from by rw [hpOne_eq]]
     exact h_mem
-  · refine ⟨subcriticalConstant k d p, subcriticalConstant_nonneg k p, ?_⟩
+  · refine ⟨subcriticalConstant k d p, DifferentialGeometry.Analysis.Sobolev.Chart.TowerStep.subcriticalConstant_nonneg k d p, ?_⟩
     rw [show (ENNReal.ofReal ((d : ℝ) * p / ((d : ℝ) - p))) =
       ENNReal.ofReal (pOne d p) from by rw [hpOne_eq]]
     exact h_norm
@@ -112,7 +108,7 @@ theorem wkpNormChart_succ_subcritical_step_withBoundary_perChart
   classical
   set C : ℝ := EuclideanTowerStep.subcriticalConstant k n p with hC_def
   have hC_nn : 0 ≤ C :=
-    EuclideanTowerStep.subcriticalConstant_nonneg (d := n) k p
+    DifferentialGeometry.Analysis.Sobolev.Chart.TowerStep.subcriticalConstant_nonneg (d := n) k p
   refine ⟨C, hC_nn, ?_⟩
   intro u h_compact h_support hu
   have h_per_chart : ∀ α : M,
