@@ -91,8 +91,13 @@ private theorem term_g0Term_operatorField_abs_le_jetProduct
         have hstep := hCfG q (covGrad (I := I) (M := M) g₀ 0 2 u₀)
         refine le_trans hstep ?_
         refine mul_le_mul_of_nonneg_left ?_ (hCfG_nn q)
-        refine le_trans (termJet_jetSum_mono (I := I) (M := M) g₀ (2 + 1)
-          (Nat.succ_le_of_lt hqmem) (covGrad (I := I) (M := M) g₀ 0 2 u₀)) ?_
+        refine le_trans
+          (Finset.sum_le_sum_of_subset_of_nonneg
+            (s := Finset.range (q + 1)) (t := Finset.range (2 * a + 1))
+            (f := fun j => ‖iteratedCovGrad (I := I) g₀ 0 (2 + 1) j
+              (covGrad (I := I) (M := M) g₀ 0 2 u₀)‖)
+            (Finset.range_subset_range.mpr (Nat.succ_le_of_lt hqmem))
+            (fun _ _ _ => norm_nonneg _)) ?_
         exact termJet_jetSum_covGrad_le (I := I) (M := M) g₀ 2 (2 * a + 1) u₀
       refine le_trans (Finset.sum_le_sum hq) ?_
       rw [← Finset.sum_mul]
@@ -416,7 +421,8 @@ theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric I M)
     rw [← mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_
       (mul_nonneg hCL_nn (Finset.sum_nonneg fun p _ => hcX_nn p))
-    exact termJet_jetSum_mono (I := I) (M := M) g₀ 2 (by omega) u₀
+    exact (Finset.sum_le_sum_of_subset_of_nonneg
+      (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
   have hYb : ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 σ r Y‖ ≤
       (CR * ∑ p ∈ Finset.range (2 * r + 1), cY p) *
         ∑ j ∈ Finset.range (NB + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 j u₀‖ := by
@@ -434,7 +440,8 @@ theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric I M)
     rw [← mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_
       (mul_nonneg hCR_nn (Finset.sum_nonneg fun p _ => hcY_nn p))
-    exact termJet_jetSum_mono (I := I) (M := M) g₀ 2 (by omega) u₀
+    exact (Finset.sum_le_sum_of_subset_of_nonneg
+      (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
   refine le_trans
     (iterL_pair_le (I := I) (M := M) g₀ σ a r hr X Y) ?_
   calc ‖oneMinusConnLapSmoothIter (I := I) g₀ 0 σ (a - r) X‖ *

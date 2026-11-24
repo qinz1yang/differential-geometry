@@ -136,7 +136,7 @@ theorem iterL_window_pair (g : SmoothRiemannianMetric I M)
     rw [← mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_
       (mul_nonneg hCL_nn (Finset.sum_nonneg fun p _ => hcX_nn p))
-    exact termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+    exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
   have hYb : ‖oneMinusConnLapSmoothIter (I := I) g 0 σ r Y‖ ≤
       (CR * ∑ p ∈ Finset.range (2 * r + 1), cY p) *
         ∑ j ∈ Finset.range (NB + 1),
@@ -155,7 +155,7 @@ theorem iterL_window_pair (g : SmoothRiemannianMetric I M)
     rw [← mul_assoc]
     refine mul_le_mul_of_nonneg_left ?_
       (mul_nonneg hCR_nn (Finset.sum_nonneg fun p _ => hcY_nn p))
-    exact termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+    exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
   refine le_trans (iterL_pair_le (I := I) (M := M) g σ a r hr X Y) ?_
   calc
     ‖oneMinusConnLapSmoothIter (I := I) g 0 σ (a - r) X‖ *
@@ -191,8 +191,8 @@ private theorem jetProduct_le (g : SmoothRiemannianMetric I M) (s n p q : ℕ)
     fun m => Finset.sum_nonneg (fun j _ => norm_nonneg _)
   rcases le_total p q with hpq' | hqp'
   · have hp' : p ≤ n + 1 := by omega
-    exact mul_le_mul (termJet_jetSum_mono (I := I) (M := M) g s hp' S)
-      (termJet_jetSum_mono (I := I) (M := M) g s hq S) (hnonneg q) (hnonneg (n + 1))
+    exact mul_le_mul (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
+      (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _)) (hnonneg q) (hnonneg (n + 1))
   · have hq' : q ≤ n + 1 := by omega
     calc
       (∑ j ∈ Finset.range p, ‖iteratedCovGrad (I := I) g 0 s j S‖) *
@@ -203,8 +203,8 @@ private theorem jetProduct_le (g : SmoothRiemannianMetric I M) (s n p q : ℕ)
             ‖iteratedCovGrad (I := I) g 0 s j S‖) *
           (∑ j ∈ Finset.range (n + 2),
             ‖iteratedCovGrad (I := I) g 0 s j S‖) :=
-        mul_le_mul (termJet_jetSum_mono (I := I) (M := M) g s hq' S)
-          (termJet_jetSum_mono (I := I) (M := M) g s hp S)
+        mul_le_mul (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
+          (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
           (hnonneg p) (hnonneg (n + 1))
 
 theorem iterL_pair_jet_of (g : SmoothRiemannianMetric I M) (s n : ℕ)
@@ -261,9 +261,12 @@ theorem iterL_pair_jet_of (g : SmoothRiemannianMetric I M) (s n : ℕ)
       refine le_trans hstep ?_
       refine mul_le_mul_of_nonneg_left ?_ (hCG_nn q)
       refine le_trans
-        (termJet_jetSum_mono (I := I) (M := M) g (s + 1)
-          (m := q + 1) (m' := 2 * a + 1) (by omega)
-          (covGrad (I := I) (M := M) g 0 s S)) ?_
+        (Finset.sum_le_sum_of_subset_of_nonneg
+          (s := Finset.range (q + 1)) (t := Finset.range (2 * a + 1))
+          (f := fun j => ‖iteratedCovGrad (I := I) g 0 (s + 1) j
+            (covGrad (I := I) (M := M) g 0 s S)‖)
+          (Finset.range_subset_range.mpr (by omega))
+          (fun _ _ _ => norm_nonneg _)) ?_
       exact termJet_jetSum_covGrad_le (I := I) (M := M) g s (2 * a + 1) S
     refine le_trans (Finset.sum_le_sum hterm) ?_
     rw [← Finset.sum_mul]
@@ -408,7 +411,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
               ‖iteratedCovGrad (I := I) g 0 s₀ j u‖ ≤
             ∑ j ∈ Finset.range (NA + 1),
               ‖iteratedCovGrad (I := I) g 0 s₀ j u‖ :=
-        termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+        (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
       calc
         CL * ∑ c ∈ Finset.range (2 * (i - (i + q) / 2) + 1),
             ‖iteratedCovGrad (I := I) g 0 (σ + 1) c
@@ -455,7 +458,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
       rw [← mul_assoc]
       refine mul_le_mul_of_nonneg_left ?_
         (mul_nonneg hCR_nn (Finset.sum_nonneg fun p _ => hcZ p))
-      exact termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+      exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
     refine le_trans (iterL_pair_le (I := I) (M := M) g (σ + 1) i
       ((i + q) / 2) (by omega)
       (pointwiseTensorCurv (I := I) (M := M) g σ
@@ -535,7 +538,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
       rw [← mul_assoc]
       refine mul_le_mul_of_nonneg_left ?_
         (mul_nonneg hCL_nn (Finset.sum_nonneg fun p _ => hcS p))
-      exact termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+      exact (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
     set D : SmoothCcTensor g 0 σ :=
       rawTensorConnLapSmooth (I := I) g 0 σ
           (covDivergence (I := I) (M := M) g σ
@@ -595,7 +598,7 @@ theorem curv_iterL_pair_le (g : SmoothRiemannianMetric I M)
               ‖iteratedCovGrad (I := I) g 0 s₀ j u‖ ≤
             ∑ j ∈ Finset.range (NB + 1),
               ‖iteratedCovGrad (I := I) g 0 s₀ j u‖ :=
-        termJet_jetSum_mono (I := I) (M := M) g s₀ (by omega) u
+        (Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_subset_range.mpr (by omega)) (fun _ _ _ => norm_nonneg _))
       calc
         CR * ∑ c ∈ Finset.range (2 * ((q - i - 1) / 2) + 1),
             ‖iteratedCovGrad (I := I) g 0 σ c D‖
