@@ -66,14 +66,6 @@ theorem fineCapRealization_of_hasCanonicalWindow (S : E.PresentedStaticCap fixed
 
 end Contracts
 
-theorem le_order_of_delta_le {δ : ℝ} {m' k : ℕ} (hδ : 0 < δ)
-    (hle : δ ≤ ((m' : ℝ) + 1)⁻¹) (hk : 2 * ⌊δ⁻¹⌋₊ + 4 ≤ k) : m' ≤ k := by
-  have hm : ((m' : ℝ) + 1) ≤ δ⁻¹ := by
-    have h := (inv_le_inv₀ (inv_pos.mpr (by positivity)) hδ).mpr hle
-    rwa [inv_inv] at h
-  have hfl : m' ≤ ⌊δ⁻¹⌋₊ := Nat.le_floor (by linarith)
-  omega
-
 theorem exists_fineCapRealization_of_canonicalInsertion (fixed : StaticCapScaffold) (D' : ℝ)
     (hD' : StandardCap.transitionEnd ≤ D') (m' : ℕ) (ε' : ℝ) (hε' : 0 < ε') :
     ∃ δs : ℝ, 0 < δs ∧
@@ -96,7 +88,12 @@ theorem exists_fineCapRealization_of_canonicalInsertion (fixed : StaticCapScaffo
   have hδt : δ ≤ (2 * fixed.collarLength + 5 * StandardCap.transitionEnd / 2 + 3)⁻¹ :=
     hδ.trans ((min_le_right _ _).trans (min_le_left _ _))
   have hδm : δ ≤ ((m' : ℝ) + 1)⁻¹ := hδ.trans ((min_le_right _ _).trans (min_le_right _ _))
-  have hmk : m' ≤ k := le_order_of_delta_le hδ0 hδm hk
+  have hmk : m' ≤ k := by
+    have hm : ((m' : ℝ) + 1) ≤ δ⁻¹ := by
+      have h := (inv_le_inv₀ (inv_pos.mpr (by positivity)) hδ0).mpr hδm
+      rwa [inv_inv] at h
+    have hfl : m' ≤ ⌊δ⁻¹⌋₊ := Nat.le_floor (by linarith)
+    omega
   obtain ⟨hAB', hfit, hclose⟩ := hwin δ hδ0 hδw'
   have htip := DifferentialGeometry.Geometry.Neck.StandardCap.collapseTip_mem_buffer fixed.collar_pos hδ0 hδt
   have hc := hclose k hmk E.terminal.metric x₀ d.oriented
