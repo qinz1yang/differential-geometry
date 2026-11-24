@@ -45,38 +45,6 @@ private theorem crossingDepthLate_parameters
     linarith only [hC0]
   exact ⟨hΔ0, hT'0, hT'lt, hgap, hTg0, hCΔ⟩
 
-private theorem crossingDepthLate_time_bound
-    {C M R gap span Δ : ℝ} (hC0 : 0 ≤ C) (hM : 0 ≤ M) (hR : 0 < R)
-    (hΔ0 : 0 < Δ) (hspan : span ≤ gap / R) (hgap : gap ≤ 3 * Δ / 4)
-    (hCΔ : 4 * C * (M + 1) * Δ ≤ 1 / 2) :
-    (2 * C) * (2 * (M + 1) * R) * span ≤ 1 / 2 := by
-  calc
-    (2 * C) * (2 * (M + 1) * R) * span ≤
-        (2 * C) * (2 * (M + 1) * R) * (gap / R) :=
-      mul_le_mul_of_nonneg_left hspan (by positivity)
-    _ = 4 * C * (M + 1) * gap := by
-      field_simp [ne_of_gt hR]
-      ring
-    _ ≤ 4 * C * (M + 1) * Δ :=
-      mul_le_mul_of_nonneg_left (hgap.trans (by linarith only [hΔ0])) (by positivity)
-    _ ≤ 1 / 2 := hCΔ
-
-private theorem crossingDepthLate_scalar_bounds
-    {q R K M : ℝ} (hK : 0 ≤ K) (hM : 0 ≤ M) (hR : 0 < R) (hq : q < R) :
-    0 < 2 * (M + 1) * R ∧
-      2 * q ≤ 2 * (M + 1) * R ∧
-      M * R ≤ 2 * (M + 1) * R ∧
-      2 * (2 * (M + 1) * R) ≤ 2 * ((9 * K + 4 * (M + 1)) * R) ∧
-      ∀ z : ℝ, z ≤ K * R → 3 ^ 2 * z ≤ 2 * ((9 * K + 4 * (M + 1)) * R) := by
-  have hMR : 0 ≤ M * R := mul_nonneg hM hR.le
-  have hKR : 0 ≤ K * R := mul_nonneg hK hR.le
-  refine ⟨by positivity, ?_, ?_, ?_, ?_⟩
-  · nlinarith only [hq, hM, hR, hMR]
-  · nlinarith only [hM, hR, hMR]
-  · nlinarith only [hKR, hMR, hR]
-  · intro z hz
-    nlinarith only [hz, hM, hR, hMR, hKR]
-
 private theorem crossingDepthLate_scalar_of_rm
     {P : OrientedThreeStage.{u}} (g : P.Metric) (x : P.Carrier)
     {B : ℝ} (hB : 0 ≤ B)
@@ -180,8 +148,24 @@ theorem depthExtendable_add_of_windowAnchorBound_late
   have : IsManifold ThreeModel 1 ((H n).stage (Fin.last (H n).eventCount)).Carrier := by
     infer_instance
   have hR := (lt_of_lt_of_le (by positivity) (hqcan n)).trans (hqR n)
-  obtain ⟨hprop0, hqprop, hanchorprop, hstepprop, hcurvprop⟩ :=
-    crossingDepthLate_scalar_bounds (K := K₁) (q := qcan n) hK₁ hM hR (hqR n)
+  have hscalarBounds :
+      0 < 2 * (M + 1) * (G n).flow.scalar (t n) (y n) ∧
+        2 * qcan n ≤ 2 * (M + 1) * (G n).flow.scalar (t n) (y n) ∧
+        M * (G n).flow.scalar (t n) (y n) ≤
+          2 * (M + 1) * (G n).flow.scalar (t n) (y n) ∧
+        2 * (2 * (M + 1) * (G n).flow.scalar (t n) (y n)) ≤
+          2 * ((9 * K₁ + 4 * (M + 1)) * (G n).flow.scalar (t n) (y n)) ∧
+        ∀ z : ℝ, z ≤ K₁ * (G n).flow.scalar (t n) (y n) →
+          3 ^ 2 * z ≤ 2 * ((9 * K₁ + 4 * (M + 1)) * (G n).flow.scalar (t n) (y n)) := by
+    have hMR : 0 ≤ M * (G n).flow.scalar (t n) (y n) := mul_nonneg hM hR.le
+    have hKR : 0 ≤ K₁ * (G n).flow.scalar (t n) (y n) := mul_nonneg hK₁ hR.le
+    refine ⟨by positivity, ?_, ?_, ?_, ?_⟩
+    · nlinarith only [hqR n, hM, hR, hMR]
+    · nlinarith only [hM, hR, hMR]
+    · nlinarith only [hKR, hMR, hR]
+    · intro z hz
+      nlinarith only [hz, hM, hR, hMR, hKR]
+  obtain ⟨hprop0, hqprop, hanchorprop, hstepprop, hcurvprop⟩ := hscalarBounds
   have hut0 : 0 ≤ t n - Tg / (G n).flow.scalar (t n) (y n) := by
     rw [sub_nonneg, div_le_iff₀ hR]
     linarith only [h4]
@@ -223,7 +207,18 @@ theorem depthExtendable_add_of_windowAnchorBound_late
     have htime : ((2 * Ctime : ℝ≥0) : ℝ) * (2 * (M + 1) * (G n).flow.scalar (t n) (y n)) *
         ((a : ℝ) - w) ≤ 1 / 2 := by
       push_cast
-      exact crossingDepthLate_time_bound hC0 hM hR hΔ0 haw hgap hCΔ
+      calc
+        (2 * (Ctime : ℝ)) * (2 * (M + 1) * (G n).flow.scalar (t n) (y n)) *
+            ((a : ℝ) - w) ≤
+            (2 * (Ctime : ℝ)) * (2 * (M + 1) * (G n).flow.scalar (t n) (y n)) *
+              ((Tg - T') / (G n).flow.scalar (t n) (y n)) :=
+          mul_le_mul_of_nonneg_left haw (by positivity)
+        _ = 4 * (Ctime : ℝ) * (M + 1) * (Tg - T') := by
+          field_simp [ne_of_gt hR]
+          ring
+        _ ≤ 4 * (Ctime : ℝ) * (M + 1) * Δ :=
+          mul_le_mul_of_nonneg_left (hgap.trans (by linarith only [hΔ0])) (by positivity)
+        _ ≤ 1 / 2 := hCΔ
     have hstep := (K n).scalar_le_two_mul_of_backwardPointTrace_of_scalar_le_at
       (Ctime := 2 * Ctime) (qcan := 2 * qcan n) (M := 2 * (M + 1) * (G n).flow.scalar (t n) (y n))
       hwa hat' B hdin.1 hdin.2.1 hdin.2.2 hprop0 hqprop
