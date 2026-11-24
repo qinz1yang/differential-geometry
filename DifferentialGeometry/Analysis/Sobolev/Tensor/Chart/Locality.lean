@@ -138,14 +138,6 @@ theorem wtwokTwoChartTerm_lt_top
   intro Jdx _
   exact wkpNorm_lt_top_of_memWkp (d := Module.finrank ℝ E) (hT α Idx Jdx)
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-theorem wtwokTwoChartTerm_ne_top
-    (g : SmoothRiemannianMetric I M) {r s : ℕ} {k : ℕ}
-    {T : SmoothCcTensor g r s}
-    (hT : MemWtwokTwo (I := I) (M := M) g k T) (α : M) :
-    wtwokTwoChartTerm (I := I) (M := M) g k T α ≠ ⊤ :=
-  (wtwokTwoChartTerm_lt_top (I := I) (M := M) g hT α).ne
-
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wtwokTwoNorm_eq_finset_sum_chartTerm
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
@@ -233,7 +225,7 @@ theorem wtwokTwoNormReal_le_finset_sum
   rw [wtwokTwoNormReal_eq_finset_sum_toReal (I := I) (M := M) g k T]
   rw [ENNReal.toReal_sum]
   intro α _
-  exact wtwokTwoChartTerm_ne_top (I := I) (M := M) g hT α
+  exact (wtwokTwoChartTerm_lt_top (I := I) (M := M) g hT α).ne
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wtwokTwoNormReal_ge_finset_sum
@@ -246,7 +238,7 @@ theorem wtwokTwoNormReal_ge_finset_sum
   rw [wtwokTwoNormReal_eq_finset_sum_toReal (I := I) (M := M) g k T]
   rw [ENNReal.toReal_sum]
   intro α _
-  exact wtwokTwoChartTerm_ne_top (I := I) (M := M) g hT α
+  exact (wtwokTwoChartTerm_lt_top (I := I) (M := M) g hT α).ne
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem wtwokTwoNormReal_eq_finset_sum
@@ -270,7 +262,7 @@ theorem wtwokTwoChartTerm_toReal_le_wtwokTwoNormReal
       wtwokTwoNormReal (I := I) (M := M) g k T := by
   unfold wtwokTwoNormReal
   refine ENNReal.toReal_le_toReal
-    (wtwokTwoChartTerm_ne_top (I := I) (M := M) g hT α)
+    ((wtwokTwoChartTerm_lt_top (I := I) (M := M) g hT α).ne)
     (wtwokTwoNorm_ne_top (I := I) (M := M) g hT) |>.mpr ?_
   exact wtwokTwoChartTerm_le_wtwokTwoNorm (I := I) (M := M) g k T hα
 
