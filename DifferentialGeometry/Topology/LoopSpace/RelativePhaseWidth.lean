@@ -124,7 +124,7 @@ theorem lipschitzOnWith_of_scalar_pieces
       _ ≤ edist (f x) (f z) + edist (f z) (f y) := edist_triangle _ _ _
       _ ≤ (K : ℝ≥0∞) * edist x z + (K : ℝ≥0∞) * edist z y := add_le_add
         (hin ⟨hxS, hx⟩ ⟨hzS, hzr.le⟩) (hout ⟨hzS, hzr.ge⟩ ⟨hyS, hy⟩)
-      _ = _ := by rw [← mul_add, edist_add_edist_of_mem_segment hz]
+      _ = _ := by rw [← mul_add, edist_dist, edist_dist, edist_dist, ← ENNReal.ofReal_add (dist_nonneg) (dist_nonneg), dist_add_dist_of_mem_segment hz]
   intro x hx y hy
   by_cases hxr : a x ≤ r
   · by_cases hyr : a y ≤ r

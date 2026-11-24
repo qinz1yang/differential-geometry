@@ -25,11 +25,6 @@ theorem exists_sphere_point_on_segment {x y : V} {r : ℝ}
   obtain ⟨t, ht, htr⟩ := intermediate_value_Icc (zero_le_one : (0 : ℝ) ≤ 1) hf.continuousOn hr
   exact ⟨AffineMap.lineMap x y t, lineMap_mem_segment ℝ x y ht, htr⟩
 
-theorem edist_add_edist_of_mem_segment {x y z : V} (h : z ∈ segment ℝ x y) :
-    edist x z + edist z y = edist x y := by
-  rw [edist_dist, edist_dist, edist_dist, ← ENNReal.ofReal_add (dist_nonneg) (dist_nonneg),
-    dist_add_dist_of_mem_segment h]
-
 theorem lipschitzOnWith_of_radial_pieces {f : V → Q} {S : Set V} {r : ℝ} {K : ℝ≥0}
     (hS : Convex ℝ S)
     (hin : LipschitzOnWith K f (S ∩ {z | ‖z‖ ≤ r}))
