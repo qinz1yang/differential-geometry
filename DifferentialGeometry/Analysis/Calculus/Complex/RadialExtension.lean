@@ -127,7 +127,7 @@ theorem det_fderiv_radialExtension_geometricCircleHomeomorph
     rw [← radialExtension_geometricCircleHomeomorph_eq_exp_log δ hδ (Complex.slitPlane_ne_zero hz),
       Complex.normSq_eq_norm_sq, radialExtension_norm, Complex.normSq_eq_norm_sq]
   rw [hnorm, Complex.normSq_inv]
-  have hz0 : Complex.normSq z ≠ 0 := by
+  have : Complex.normSq z ≠ 0 := by
     rw [Complex.normSq_eq_norm_sq]
     exact pow_ne_zero 2 (norm_ne_zero_iff.mpr (Complex.slitPlane_ne_zero hz))
   have hid : (1 : ℂ →L[ℝ] ℂ).toLinearMap.det = 1 := LinearMap.det_id
@@ -154,7 +154,7 @@ theorem fderiv_radialExtension_radialDirection
       (geometricCircleHomeomorph δ (radialDirection z) : ℂ) := by
   have hz0 := Complex.slitPlane_ne_zero hz
   have hn : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr hz0
-  have hnC : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast hn
+  have : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast hn
   rw [(hasFDerivAt_radialExtension_geometricCircleHomeomorph δ hδ hz hf).fderiv,
     ← radialExtension_geometricCircleHomeomorph_eq_exp_log δ hδ hz0]
   simp only [_root_.smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul,
@@ -179,7 +179,7 @@ theorem fderiv_radialExtension_tangentDirection
         (Complex.I * (geometricCircleHomeomorph δ (radialDirection z) : ℂ)) := by
   have hz0 := Complex.slitPlane_ne_zero hz
   have hn : ‖z‖ ≠ 0 := norm_ne_zero_iff.mpr hz0
-  have hnC : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast hn
+  have : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast hn
   rw [(hasFDerivAt_radialExtension_geometricCircleHomeomorph δ hδ hz hf).fderiv,
     ← radialExtension_geometricCircleHomeomorph_eq_exp_log δ hδ hz0]
   simp only [_root_.smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul,

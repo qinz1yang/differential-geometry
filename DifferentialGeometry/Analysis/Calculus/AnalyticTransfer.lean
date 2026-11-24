@@ -283,7 +283,7 @@ def linearIsometryEquivRange {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     ext
     simp [map_smul]
   norm_map' := by
-    intro x
+    intro
     simp [e.norm_map]
 
 theorem contDiff_of_comp_linearIsometry_omega {E : Type*} [NormedAddCommGroup E]

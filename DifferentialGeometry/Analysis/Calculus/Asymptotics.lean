@@ -8,7 +8,7 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter
 
@@ -21,7 +21,7 @@ theorem eventually_le_sub_of_sub_le_inv
     ∀ T : ℝ, 0 < T → ∀ᶠ x in l, f x ≤ t x - T / R x := by
   intro T hT
   filter_upwards [h (T + 1) (by linarith), hclose] with x hx hcx
-  have hdiv : (T + 1) / R x = T / R x + 1 / R x := by
+  have : (T + 1) / R x = T / R x + 1 / R x := by
     rw [add_div]
   linarith
 
@@ -41,9 +41,9 @@ theorem eventually_two_mul_max_lt_of_tendsto_mul_forall
   have hle : 2 * max (3 / r ^ 2) (2 * (Qb * R n)) ≤
       (2 * (3 / r ^ 2) + 4 * Qb) * R n := by
     have ha : 0 < 3 / r ^ 2 := by positivity
-    have h1 : 0 ≤ 3 / r ^ 2 * (R n - 1) :=
+    have : 0 ≤ 3 / r ^ 2 * (R n - 1) :=
       mul_nonneg ha.le (by linarith)
-    have h2 : 0 ≤ Qb * R n := mul_nonneg hQb (by linarith)
+    have : 0 ≤ Qb * R n := mul_nonneg hQb (by linarith)
     rcases le_total (3 / r ^ 2) (2 * (Qb * R n)) with h | h
     · rw [max_eq_right h]
       nlinarith

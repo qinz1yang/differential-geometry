@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Asymptotics.EventuallyBounds
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter
 open scoped Topology
@@ -29,7 +29,7 @@ theorem eventually_one_le_mul_succ_sq {a₀ : ℝ} (ha₀ : 0 < a₀) :
     ∀ᶠ n : ℕ in atTop, 1 ≤ a₀ * (((n : ℝ) + 1) * ((n : ℝ) + 1)) := by
   apply Filter.Tendsto.eventually_one_le_const_mul ha₀
   exact tendsto_atTop_mono (fun n => by
-    have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     nlinarith) (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop)
 
 theorem eventually_max_le_sub_div_of_tendsto_atTop
@@ -91,7 +91,7 @@ theorem eventually_le_sq_and_le_of_tendsto_atTop {L : ℕ → ℝ} (hL : Tendsto
     (θ Rad : ℝ) :
     ∀ᶠ n in atTop, θ ≤ L n ^ 2 ∧ Rad ≤ L n := by
   filter_upwards [hL.eventually_ge_atTop (max (max θ Rad) 1)] with n hn
-  have h1 : (1 : ℝ) ≤ L n := (le_max_right _ _).trans hn
+  have : (1 : ℝ) ≤ L n := (le_max_right _ _).trans hn
   have hθ : θ ≤ L n := ((le_max_left θ Rad).trans (le_max_left _ _)).trans hn
   refine ⟨hθ.trans ?_, ((le_max_right θ Rad).trans (le_max_left _ _)).trans hn⟩
   nlinarith

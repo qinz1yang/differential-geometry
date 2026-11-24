@@ -18,7 +18,7 @@ theorem exists_time_interval_with_weighted_gap_le_one
     dsimp [K]
     exact mul_nonneg (mul_nonneg (by norm_num) hC) hM1
   have hK1 : 0 < K + 1 := by linarith
-  have hε : 0 < ε := by
+  have : 0 < ε := by
     dsimp [ε]
     exact lt_min (by linarith) (one_div_pos.mpr hK1)
   refine ⟨T - ε, T + ε, by linarith, by linarith, ?_⟩
@@ -29,9 +29,9 @@ theorem exists_time_interval_with_weighted_gap_le_one
     ring
   rw [hcoef]
   have hεK : ε ≤ 1 / (K + 1) := min_le_right _ _
-  have hmul : K * ε ≤ K * (1 / (K + 1)) :=
+  have : K * ε ≤ K * (1 / (K + 1)) :=
     mul_le_mul_of_nonneg_left hεK hK
-  have hfrac : K * (1 / (K + 1)) ≤ 1 := by
+  have : K * (1 / (K + 1)) ≤ 1 := by
     rw [mul_one_div, div_le_iff₀ hK1]
     linarith
   linarith

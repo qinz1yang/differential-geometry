@@ -8,7 +8,7 @@ public import Mathlib.Algebra.EuclideanDomain.Field
 
 @[expose] public section
 
-noncomputable section
+section
 open Set
 
 namespace DifferentialGeometry.Analysis
@@ -27,7 +27,7 @@ theorem radius_power_bound_of_geometric_decay
   have hscale : r ≤ θ ^ n * R := (div_le_iff₀ hR).mp hhi
   have hnear : θ ^ n ≤ r / (θ * R) := by
     rw [pow_succ] at hlo
-    have hh := (lt_div_iff₀ hR).mp hlo
+    have := (lt_div_iff₀ hR).mp hlo
     apply (le_div_iff₀ (mul_pos hθ hR)).mpr
     nlinarith
   have hp : (θ ^ q) ^ n ≤ (r / (θ * R)) ^ q := by
@@ -45,7 +45,7 @@ end DifferentialGeometry.Analysis
 
 end
 
-noncomputable section
+section
 open Set
 
 namespace DifferentialGeometry.Analysis

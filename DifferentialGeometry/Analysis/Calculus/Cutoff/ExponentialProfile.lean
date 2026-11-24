@@ -24,25 +24,25 @@ def flattenedExponentialProfile (R r : ℝ) : ℝ :=
 private theorem leftRamp_one {R r : ℝ} (hR : 0 < R) (hr : -R / 2 ≤ r) :
     leftRamp R r = 1 := by
   apply Real.smoothTransition.one_of_one_le
-  have hh : -2 ≤ 4 * r / R := (le_div_iff₀ hR).mpr (by linarith)
+  have : -2 ≤ 4 * r / R := (le_div_iff₀ hR).mpr (by linarith)
   linarith
 
 private theorem rightRamp_one {R r : ℝ} (hR : 0 < R) (hr : r ≤ R / 2) :
     rightRamp R r = 1 := by
   apply Real.smoothTransition.one_of_one_le
-  have hh : 4 * r / R ≤ 2 := (div_le_iff₀ hR).mpr (by linarith)
+  have : 4 * r / R ≤ 2 := (div_le_iff₀ hR).mpr (by linarith)
   linarith
 
 private theorem leftRamp_zero {R r : ℝ} (hR : 0 < R) (hr : r ≤ -3 * R / 4) :
     leftRamp R r = 0 := by
   apply Real.smoothTransition.zero_of_nonpos
-  have hh : 4 * r / R ≤ -3 := (div_le_iff₀ hR).mpr (by linarith)
+  have : 4 * r / R ≤ -3 := (div_le_iff₀ hR).mpr (by linarith)
   linarith
 
 private theorem rightRamp_zero {R r : ℝ} (hR : 0 < R) (hr : 3 * R / 4 ≤ r) :
     rightRamp R r = 0 := by
   apply Real.smoothTransition.zero_of_nonpos
-  have hh : 3 ≤ 4 * r / R := (le_div_iff₀ hR).mpr (by linarith)
+  have : 3 ≤ 4 * r / R := (le_div_iff₀ hR).mpr (by linarith)
   linarith
 
 theorem contDiff_flattenedExponentialProfile (R : ℝ) : ContDiff ℝ ∞ (flattenedExponentialProfile R) := by
@@ -109,7 +109,7 @@ theorem flattenedExponentialProfile_sign {R r : ℝ} (hR : 0 < R) :
   · have hraw : Real.exp (-r) - 1 < 0 :=
       sub_neg.mpr (by simpa using Real.exp_lt_exp.mpr (neg_neg_of_pos hr))
     have hn : flattenedExponentialProfile R r < 0 := by
-      have hh := positive_blend (neg_pos.mpr hraw) (neg_pos.mpr hQ)
+      have := positive_blend (neg_pos.mpr hraw) (neg_pos.mpr hQ)
         (show rightRamp R r ∈ Icc (0 : ℝ) 1 from
           ⟨Real.smoothTransition.nonneg _, Real.smoothTransition.le_one _⟩)
       rw [flattenedExponentialProfile, leftRamp_one hR (by linarith)]
@@ -127,7 +127,7 @@ private theorem flattened_lower_left {R r : ℝ} (hR : 0 < R) (hr : r ≤ -R / 2
     sub_le_sub_right (Real.exp_le_exp.mpr (by linarith)) 1
   rw [flattenedExponentialProfile, rightRamp_one hR (by linarith)]
   simp only [mul_one, sub_self, zero_mul, add_zero]
-  have hh := mul_nonneg (show 0 ≤ leftRamp R r from Real.smoothTransition.nonneg _)
+  have := mul_nonneg (show 0 ≤ leftRamp R r from Real.smoothTransition.nonneg _)
     (sub_nonneg.mpr hraw)
   nlinarith
 
@@ -137,7 +137,7 @@ theorem mem_central_interval_of_flattenedExponentialProfile_mem_Ico {R a r : ℝ
   have hn : r ≤ 0 := (flattenedExponentialProfile_sign hR).2.mp hr.1
   have hl : -R / 2 < r := by
     by_contra h
-    have hh := flattened_lower_left hR (le_of_not_gt h)
+    have := flattened_lower_left hR (le_of_not_gt h)
     linarith [hr.2]
   exact ⟨hl, hn.trans_lt (half_pos hR)⟩
 

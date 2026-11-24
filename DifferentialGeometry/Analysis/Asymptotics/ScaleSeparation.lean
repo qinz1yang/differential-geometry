@@ -5,7 +5,7 @@ public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Filter
 open scoped Topology
@@ -21,10 +21,10 @@ theorem eventually_two_mul_max_lt_mul_of_scale_separation
     ∀ᶠ n in atTop, 2 * max A (C * R n) < c n * s n := by
   obtain ⟨N, hN⟩ := exists_nat_gt (max (2 * A) (2 * C) + 1)
   filter_upwards [eventually_ge_atTop N] with n hn
-  have hnN : (N : ℝ) ≤ n := by exact_mod_cast hn
+  have : (N : ℝ) ≤ n := by exact_mod_cast hn
   have hbig : max (2 * A) (2 * C) < (n : ℝ) + 1 := by
     linarith
-  have hA' : 2 * A < (n : ℝ) + 1 := (le_max_left _ _).trans_lt hbig
+  have : 2 * A < (n : ℝ) + 1 := (le_max_left _ _).trans_lt hbig
   have hC' : 2 * C < (n : ℝ) + 1 := (le_max_right _ _).trans_lt hbig
   have hmul : c n * (((n : ℝ) + 1) * max (((n : ℝ) + 1) / c n) (Q n)) =
       ((n : ℝ) + 1) * max ((n : ℝ) + 1) (c n * Q n) := by

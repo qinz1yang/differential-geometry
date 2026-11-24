@@ -112,7 +112,7 @@ private theorem abs_clip_sub_le {u v : ℝ} (hv : v ∈ Icc (-1 : ℝ) 0) :
   · by_cases hu : 0 ≤ u
     · rw [min_eq_right hu, max_eq_right (by norm_num), zero_sub, abs_neg,
         abs_of_nonneg hu]
-      have h := le_abs_self (u - v)
+      have := le_abs_self (u - v)
       linarith [hv.2]
     · rw [min_eq_left (le_of_not_ge hu), max_eq_right (le_of_not_ge hl),
         sub_self, abs_zero]
@@ -124,7 +124,7 @@ theorem clippedAffineTime_mem_source {s τ q Q v : ℝ} (hq : 0 < q) :
   have hhi : max (-1 : ℝ) (min (q * (s + v / Q - τ)) 0) ≤ 0 :=
     max_le (by norm_num) (min_le_right _ _)
   have hl := div_le_div_of_nonneg_right hlo hq.le
-  have hh := div_nonpos_of_nonpos_of_nonneg hhi hq.le
+  have := div_nonpos_of_nonpos_of_nonneg hhi hq.le
   simp only [neg_div, one_div] at hl
   constructor <;> dsimp [clippedAffineTime] <;> linarith
 

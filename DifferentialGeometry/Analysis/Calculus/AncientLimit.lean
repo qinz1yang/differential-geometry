@@ -21,7 +21,7 @@ public import DifferentialGeometry.Analysis.ODE.Comparison
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 namespace DifferentialGeometry.Analysis.Calculus
 
@@ -64,23 +64,23 @@ theorem hamilton_ancient_matrix_limit
     0 ≤ q := by
   by_contra hq
   have hq' : q < 0 := lt_of_not_ge hq
-  have hneg : 0 < -q := neg_pos.mpr hq'
+  have : 0 < -q := neg_pos.mpr hq'
   by_cases hc0 : c = 0
   · have hbad := hshift (t - 1) (by linarith)
     simp [hc0] at hbad
     linarith
-  have hc' : 0 < c := lt_of_le_of_ne hc (Ne.symm hc0)
-  have hratio_nonneg : 0 ≤ c / (2 * (-q)) := by positivity
+  have : 0 < c := lt_of_le_of_ne hc (Ne.symm hc0)
+  have : 0 ≤ c / (2 * (-q)) := by positivity
   obtain ⟨n : Nat, hn⟩ := exists_nat_gt (c / (2 * (-q)))
   have hncast : c / (2 * (-q)) < (n : Real) := by
     exact_mod_cast hn
-  have hnpos : 0 < (n : Real) := by
+  have : 0 < (n : Real) := by
     have : 0 ≤ (n : Real) := Nat.cast_nonneg n
     linarith
   have hden_pos : 0 < 2 * (-q) := by positivity
-  have hmul : c < (n : Real) * (2 * (-q)) := by
+  have : c < (n : Real) * (2 * (-q)) := by
     exact (div_lt_iff₀ hden_pos).mp hncast
-  have hterm : c / (2 * (n : Real)) < -q := by
+  have : c / (2 * (n : Real)) < -q := by
     apply (div_lt_iff₀ (by positivity : 0 < 2 * (n : Real))).2
     nlinarith
   have hbad := hshift (t - (n : Real)) (by linarith)
@@ -97,11 +97,11 @@ theorem hamilton_ancient_matrix_limit_of_all_origins
     by_contra hc
     have hcneg : c < 0 := lt_of_not_ge hc
     let epsilon := -c / (4 * (abs q + 1))
-    have hepsilon : 0 < epsilon := by
+    have : 0 < epsilon := by
       dsimp only [epsilon]
       exact div_pos (neg_pos.mpr hcneg) (by positivity)
     have hbad := hshift (t - epsilon) (by linarith)
-    have habs : q ≤ abs q := le_abs_self q
+    have : q ≤ abs q := le_abs_self q
     change 0 ≤ q + c / (2 * (t - (t - epsilon))) at hbad
     rw [show t - (t - epsilon) = epsilon by ring] at hbad
     have heq : c / (2 * epsilon) = -2 * (abs q + 1) := by
@@ -176,7 +176,7 @@ theorem hamilton_ancient_two_time_limit
   apply le_of_tendsto hleft
   filter_upwards [] with n
   have h := hshift (t₁ - ((n : Real) + 1)) (by
-    have hn : 0 ≤ (n : Real) := Nat.cast_nonneg n
+    have : 0 ≤ (n : Real) := Nat.cast_nonneg n
     linarith)
   have hdeneq : t₂ - (t₁ - ((n : Real) + 1)) = denominator n := by
     dsimp only [denominator]

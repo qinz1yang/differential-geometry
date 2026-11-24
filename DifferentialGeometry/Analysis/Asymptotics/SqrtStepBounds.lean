@@ -38,7 +38,7 @@ theorem le_add_of_local_sqrt_step_bound
       simp
     | succ N ih =>
       intro s hs hs0
-      have h4N : (0 : ℝ) < 4 ^ N := by positivity
+      have : (0 : ℝ) < 4 ^ N := by positivity
       by_cases hcase : T / 4 ^ N ≤ s + T
       · exact ih s hcase hs0
       · replace hcase := not_le.mp hcase
@@ -90,7 +90,7 @@ theorem le_add_of_local_sqrt_step_bound
     · rw [← hzero]
       exact mul_nonneg (by norm_num) (Real.sqrt_nonneg 0)
     · exact le_of_lt (mul_pos (by norm_num) (Real.sqrt_pos.mpr hpos))
-  have hnon : 0 ≤ 24 * Real.sqrt K * Real.sqrt (t + T) :=
+  have : 0 ≤ 24 * Real.sqrt K * Real.sqrt (t + T) :=
     mul_nonneg hfac (Real.sqrt_nonneg _)
   nlinarith
 

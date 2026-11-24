@@ -18,7 +18,7 @@ theorem sublevel_comp_of_monotone {Z : Type*} {ψ : ℝ → ℝ} (hmono : Monoto
   · intro h
     by_contra hnot
     have hsx : s < F x := lt_of_not_ge hnot
-    have hsFx : s ≤ F x := by
+    have : s ≤ F x := by
       calc
         s = ψ s := (hid s hs).symm
         _ ≤ ψ (F x) := hmono hsx.le
@@ -39,10 +39,10 @@ theorem level_comp_of_monotone {Z : Type*} {ψ : ℝ → ℝ} (hmono : Monotone 
   simp only [Set.mem_ofPred_eq]
   constructor
   · intro h
-    have hxle : F x ≤ s := (Set.ext_iff.mp hsub x).mp h.le
-    have hxge : s ≤ F x := by
+    have : F x ≤ s := (Set.ext_iff.mp hsub x).mp h.le
+    have : s ≤ F x := by
       by_contra hlt
-      have hxlt : F x < s := lt_of_not_ge hlt
+      have : F x < s := lt_of_not_ge hlt
       rcases le_total (F x) 2 with h2 | h2
       · have := hle (F x) h2
         linarith

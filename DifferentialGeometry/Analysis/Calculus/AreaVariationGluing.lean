@@ -81,13 +81,13 @@ theorem forall_add_le_of_eventually_nhdsGT_of_cocycle {P : ℝ → ℝ → Prop}
         have hju : ((j : ℝ) + 1) * u ≤ (m : ℝ) * u :=
           mul_le_mul_of_nonneg_right (by exact_mod_cast hjm) hupos.le
         have hguard : t + (j : ℝ) * u + u ≤ b := by
-          have h1 : t + ((j : ℝ) + 1) * u ≤ t + h := by
+          have : t + ((j : ℝ) + 1) * u ≤ t + h := by
             rw [hmul] at hju
             linarith
-          have h2 : t + (j : ℝ) * u + u = t + ((j : ℝ) + 1) * u := by ring
+          have : t + (j : ℝ) * u + u = t + ((j : ℝ) + 1) * u := by ring
           linarith
         have hsau : a ≤ t + (j : ℝ) * u := by
-          have h0 : 0 ≤ (j : ℝ) * u := mul_nonneg (Nat.cast_nonneg j) hupos.le
+          have : 0 ≤ (j : ℝ) * u := mul_nonneg (Nat.cast_nonneg j) hupos.le
           linarith [ht.1]
         have hnext := hcomp t ((j : ℝ) * u) u hprev (hstep _ hsau hguard)
         rwa [show (j : ℝ) * u + u = ((j + 1 : ℕ) : ℝ) * u by push_cast; ring] at hnext

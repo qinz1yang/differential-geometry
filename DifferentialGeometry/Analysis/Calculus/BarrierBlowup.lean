@@ -5,7 +5,7 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Filter
 open scoped Topology
@@ -25,8 +25,8 @@ theorem le_blowupTime_of_lower_barrier_bound {s b : ℝ → ℝ} {ω T : ℝ}
     ((hpole.eventually_gt_atTop B).and hnear).exists
   have htpos : 0 < t := ht.1
   have htT : t < T := ht.2
-  have hbt : b t ≤ s t := hb t htpos (lt_trans htT hTω) htT
-  have hst : s t ≤ B := hB t ⟨htpos.le, htT.le⟩
+  have : b t ≤ s t := hb t htpos (lt_trans htT hTω) htT
+  have : s t ≤ B := hB t ⟨htpos.le, htT.le⟩
   linarith
 
 end DifferentialGeometry.Analysis

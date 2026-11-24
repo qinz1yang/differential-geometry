@@ -11,7 +11,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Bundle Set Filter
 open scoped Manifold Topology ContDiff
@@ -101,7 +101,7 @@ theorem exists_smooth_approx_C2_on_compact (g : SmoothRiemannianMetric I M) {u :
       rw [← hδP]
       refine mul_le_mul_of_nonneg_left ?_ hδ'.le
       nlinarith [abs_nonneg CΓ]
-    have hδH : (δ' + δ' * |CΓ|) * Cg * Cg ≤ ε := by
+    have : (δ' + δ' * |CΓ|) * Cg * Cg ≤ ε := by
       rw [← hδP]
       have h1 : (δ' + δ' * |CΓ|) * Cg * Cg = δ' * ((1 + |CΓ|) * Cg ^ 2) := by ring
       rw [h1]
@@ -131,10 +131,10 @@ theorem exists_smooth_approx_C2_on_compact (g : SmoothRiemannianMetric I M) {u :
     have hD1 : ‖fderiv ℝ ((fun y => us k y - u y) ∘ ψ.symm) z‖ ≤ δ' := by
       rw [hev.fderiv_eq, ← norm_iteratedFDeriv_one]
       exact hk0 k hk 1 (by norm_num) z hzK
-    have hD2 : ‖fderiv ℝ (fderiv ℝ ((fun y => us k y - u y) ∘ ψ.symm)) z‖ ≤ δ' := by
+    have : ‖fderiv ℝ (fderiv ℝ ((fun y => us k y - u y) ∘ ψ.symm)) z‖ ≤ δ' := by
       rw [hev.fderiv.fderiv_eq, ← norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
       exact hk0 k hk 2 le_rfl z hzK
-    have hCΓz : christoffelBound g y₀ z ≤ |CΓ| := by
+    have : christoffelBound g y₀ z ≤ |CΓ| := by
       have h := hCΓ z hzK
       rw [Real.norm_eq_abs] at h
       exact (le_abs_self _).trans (h.trans (le_abs_self _))

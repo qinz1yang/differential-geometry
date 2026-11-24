@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Positivity
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Filter
 open scoped Topology
@@ -55,7 +55,7 @@ theorem exists_tendsto_atTop_le_and_inv_sq_le {ι : Type*} {l : Filter ι} {L ε
       positivity
     · simp only [h0, ↓reduceIte] at hi
       have hεpos : 0 < ε i := lt_of_le_of_ne (hε0 i) (Ne.symm h0)
-      have hs : 0 < Real.sqrt (ε i) := Real.sqrt_pos.mpr hεpos
+      have : 0 < Real.sqrt (ε i) := Real.sqrt_pos.mpr hεpos
       have hle : min (L i) (Real.sqrt (ε i))⁻¹ ≤ (Real.sqrt (ε i))⁻¹ := min_le_right _ _
       have hsq : min (L i) (Real.sqrt (ε i))⁻¹ ^ 2 ≤ ((Real.sqrt (ε i))⁻¹) ^ 2 :=
         pow_le_pow_left₀ hi.le hle 2
