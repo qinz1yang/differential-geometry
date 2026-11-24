@@ -4,6 +4,7 @@ public import Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.Calculus.VectorField
+public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
 
 @[expose] public section
 

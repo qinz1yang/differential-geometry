@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.FixedPoint.PartialForcing
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.CompactResolvent
 public import DifferentialGeometry.Geometry.Metric.Trace
+public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.CrossScaleCompatibility
 
 @[expose] public section
 
