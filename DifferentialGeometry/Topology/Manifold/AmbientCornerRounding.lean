@@ -25,19 +25,6 @@ open scoped ContDiff Manifold Topology
 
 namespace OpenPartialHomeomorph
 
-private theorem prod_smoothAbsCorner_image {P : Type*} [TopologicalSpace P]
-    {ε : ℝ} (hε : 0 < ε) {U : Set (P × (ℝ × ℝ))}
-    (hstrip : (univ : Set P) ×ˢ closedBall (0 : ℝ × ℝ) ε ⊆ U) :
-    ((Homeomorph.refl P).prodCongr (Homeomorph.smoothAbsCorner hε)) '' U = U := by
-  let F := (Homeomorph.refl P).prodCongr (Homeomorph.smoothAbsCorner hε)
-  have hfix : EqOn F id Uᶜ := by
-    intro p hp
-    have hp' : p.2 ∉ closedBall (0 : ℝ × ℝ) ε := fun h => hp (hstrip ⟨mem_univ _, h⟩)
-    exact Prod.ext rfl ((Homeomorph.smoothAbsCorner_eqOn_compl hε).1 hp')
-  have hc := hfix.image_eq_self
-  rw [F.image_compl] at hc
-  exact compl_injective hc
-
 theorem exists_homeomorph_smoothAbs_corner {X P : Type*}
     [TopologicalSpace X] [T2Space X] [TopologicalSpace P] [CompactSpace P]
     (e : OpenPartialHomeomorph X (P × (ℝ × ℝ))) {ε : ℝ} (hε : 0 < ε)
@@ -61,8 +48,15 @@ theorem exists_homeomorph_smoothAbs_corner {X P : Type*}
     intro p hp
     have hp' : p.2 ∉ closedBall (0 : ℝ × ℝ) ε := fun h => hp ⟨mem_univ _, h⟩
     exact Prod.ext rfl ((Homeomorph.smoothAbsCorner_eqOn_compl hε).1 hp')
-  have hFtarget : F '' e.target = e.target :=
-    prod_smoothAbsCorner_image hε hstrip
+  have hFtarget : F '' e.target = e.target := by
+    have hfix' : EqOn F id e.targetᶜ := by
+      intro p hp
+      have hp' : p.2 ∉ closedBall (0 : ℝ × ℝ) ε :=
+        fun h => hp (hstrip ⟨mem_univ _, h⟩)
+      exact Prod.ext rfl ((Homeomorph.smoothAbsCorner_eqOn_compl hε).1 hp')
+    have hc := hfix'.image_eq_self
+    rw [F.image_compl] at hc
+    exact compl_injective hc
   obtain ⟨H, hH, hHi, hC, hCs, hHfix, hHifix, hImage⟩ :=
     e.exists_homeomorph_extension F hK hstrip hfix
   have hsector (A : Set X) (S T : Set (ℝ × ℝ))
@@ -156,7 +150,17 @@ theorem exists_homeomorph_smoothAbs_corner
         intro hh
         exact hx ⟨e x, ⟨mem_univ _, hh⟩, e.toPartialEquiv.left_inv hxs⟩
       have ht : ((e x).1, Homeomorph.smoothAbsCorner hε (e x).2) ∈ e.target := by
-        rw [← OpenPartialHomeomorph.prod_smoothAbsCorner_image hε hstrip]
+        rw [← show ((Homeomorph.refl P).prodCongr
+            (Homeomorph.smoothAbsCorner hε)) '' e.target = e.target from by
+          let F' := (Homeomorph.refl P).prodCongr (Homeomorph.smoothAbsCorner hε)
+          have hfix' : EqOn F' id e.targetᶜ := by
+            intro p hp
+            have hp' : p.2 ∉ closedBall (0 : ℝ × ℝ) ε :=
+              fun h => hp (hstrip ⟨mem_univ _, h⟩)
+            exact Prod.ext rfl ((Homeomorph.smoothAbsCorner_eqOn_compl hε).1 hp')
+          have hc := hfix'.image_eq_self
+          rw [F'.image_compl] at hc
+          exact compl_injective hc]
         exact ⟨e x, e.map_source hxs, rfl⟩
       have hl := ((e.isLocalDiffeomorphAt _ _ ∞ hxs).comp _ _
         (DifferentialGeometry.Topology.Manifold.isLocalDiffeomorphAt_prod_smoothAbsCorner hε hp)).comp
