@@ -966,16 +966,6 @@ theorem redLength_mul
     mul_ne_zero (by norm_num) (Real.sqrt_pos.2 htau).ne'
   exact mul_div_cancel₀ _ hden
 
-omit [NeZero (Module.finrank Real E)] [I.Boundaryless] [T2Space M]
-  [CompactSpace M] in
-theorem redLength_eq_zero
-    (S : SolutionOn (I := I) (M := M) D) (T : Real) (x y : M)
-    {tau : Real} (htau : 0 < tau) :
-    redLength S T x y tau = 0 ↔ lCost S T x y tau = 0 := by
-  have hden : 2 * Real.sqrt tau ≠ 0 :=
-    mul_ne_zero (by norm_num) (Real.sqrt_pos.2 htau).ne'
-  simp only [redLength, div_eq_zero_iff, hden, or_false]
-
 theorem redLength_diff_ae
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (x : M) (tau : Real) (htau : 0 < tau)
