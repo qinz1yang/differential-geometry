@@ -428,10 +428,6 @@ theorem ricTr
   simpa [ricciCompInFrame, SolutionOn.ricciAt, SolutionFamily.ricciAt, rmComp,
     IsLocalFrameOn.toBasisAt_coe] using h a b
 
-private theorem sumSwap {Idx : Type*} [Fintype Idx] (F : Idx → Idx → Real) :
-    (∑ p : Idx, ∑ r : Idx, F p r) = ∑ p : Idx, ∑ r : Idx, F r p :=
-  Finset.sum_comm
-
 private theorem sumMulPair
     {Idx : Type*} [Fintype Idx] (gInv : Idx → Idx → Real) (Xf Yf : Idx → Real) :
     (∑ p : Idx, (∑ r : Idx, gInv p r * Xf r) * Yf p)
@@ -552,7 +548,7 @@ theorem rmRicciId
     intro F₁ F₂ F₃ F₄
     simp only [← Finset.sum_add_distrib]
   rw [hsum4]
-  refine Eq.trans (sumSwap _) ?_
+  refine Eq.trans (Finset.sum_comm) ?_
   refine Finset.sum_congr rfl fun p _ => Finset.sum_congr rfl fun r _ => ?_
   rw [coordInvSymmOn (I := I) S x₀ (t : Real) hx₀ r p]
   ring
@@ -877,7 +873,7 @@ theorem ricCommOfSolution
       _ = ∑ p : CoordinateIdx (𝕜 := Real) E, ∑ r : CoordinateIdx (𝕜 := Real) E,
             coordInv (I := I) S x₀ (t : Real) x₀ r p *
               (rmComp (I := I) S x₀ (t : Real) x₀ i j c p * Rf r) :=
-          sumSwap _
+          Finset.sum_comm
       _ = ∑ p : CoordinateIdx (𝕜 := Real) E, ∑ r : CoordinateIdx (𝕜 := Real) E,
             coordInv (I := I) S x₀ (t : Real) x₀ p r *
               (Rf r * rmComp (I := I) S x₀ (t : Real) x₀ i j c p) := by
