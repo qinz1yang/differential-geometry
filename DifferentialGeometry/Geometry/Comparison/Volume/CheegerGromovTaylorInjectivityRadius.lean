@@ -25,7 +25,7 @@ open DifferentialGeometry.Geometry.Riemannian.BonnetMyers
 open DifferentialGeometry.Integral.Measure
 open scoped _root_.Manifold ContDiff _root_.Topology ENNReal
 
-universe u uE uH
+universe uE
 
 variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E]

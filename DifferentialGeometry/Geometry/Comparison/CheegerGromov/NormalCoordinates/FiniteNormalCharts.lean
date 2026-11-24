@@ -20,7 +20,6 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-universe u
 
 section
 
