@@ -345,10 +345,6 @@ theorem slabSet_eq {N : Type uN} {f : N → ℝ} {a b : ℝ} (hab : a ≤ b) :
     slabSet f a b = f ⁻¹' Icc a b :=
   Set.ext (mem_slabSet_iff hab)
 
-theorem slabQuadratic_eq_zero_iff {a b t : ℝ} : slabQuadratic a b t = 0 ↔ t = a ∨ t = b := by
-  unfold slabQuadratic
-  rw [mul_eq_zero, sub_eq_zero, sub_eq_zero]
-
 variable {E : Type*} {H : Type*} {N : Type uN} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N] [T2Space N]
@@ -377,7 +373,10 @@ theorem mfderiv_slabQuadratic_comp_ne_zero {f : N → ℝ} (hf : ContMDiff I �
     hasMFDerivAt_iff_hasFDerivAt.mpr hd.hasFDerivAt
   have hc := hφ.comp x hD
   have hne : 2 * f x - a - b ≠ 0 := by
-    rcases slabQuadratic_eq_zero_iff.mp hx with h | h <;> rw [h] <;> intro h' <;> linarith
+    rcases (by
+      unfold slabQuadratic
+      rw [mul_eq_zero, sub_eq_zero, sub_eq_zero] :
+        slabQuadratic a b (f x) = 0 ↔ f x = a ∨ f x = b).mp hx with h | h <;> rw [h] <;> intro h' <;> linarith
   change mfderiv I 𝓘(ℝ, ℝ) (slabQuadratic a b ∘ f) x ≠ 0
   rw [hc.mfderiv]
   intro h
@@ -395,7 +394,10 @@ def slabAtlas (hdim : Module.finrank ℝ E = 2) {f : N → ℝ} (hf : ContMDiff 
     SmoothBoundaryAtlas I 2 (slabSet f a b) :=
   SmoothBoundaryAtlas.regularSublevel I (n := 1) hdim (contMDiff_slabQuadratic_comp hf a b) 0
     fun x hx => mfderiv_slabQuadratic_comp_ne_zero hf hab hx
-      (hreg x (slabQuadratic_eq_zero_iff.mp hx))
+      (hreg x ((by
+      unfold slabQuadratic
+      rw [mul_eq_zero, sub_eq_zero, sub_eq_zero] :
+        slabQuadratic a b (f x) = 0 ↔ f x = a ∨ f x = b).mp hx))
 
 omit [T2Space N] in
 theorem slab_isBoundaryPoint {hdim : Module.finrank ℝ E = 2} {f : N → ℝ}
@@ -405,7 +407,9 @@ theorem slab_isBoundaryPoint {hdim : Module.finrank ℝ E = 2} {f : N → ℝ}
     (𝓡∂ 2).IsBoundaryPoint x ↔ f x = a ∨ f x = b := by
   let := (slabAtlas hdim hf hab hreg).toChartedSpace
   exact (SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff I (n := 1) hdim
-    (contMDiff_slabQuadratic_comp hf a b) 0 _ x).trans slabQuadratic_eq_zero_iff
+    (contMDiff_slabQuadratic_comp hf a b) 0 _ x).trans (by
+      unfold slabQuadratic
+      rw [mul_eq_zero, sub_eq_zero, sub_eq_zero])
 
 theorem exists_annulus_of_surfaceSlab (hcirc : CircleClassification.{0, 0, uN})
     (hdim : Module.finrank ℝ E = 2) {f : N → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) {a b : ℝ}
