@@ -40,12 +40,6 @@ private theorem map_source_homotopy {Q : Type w} [TopologicalSpace Q]
   rw [hPeq, hP₁Xeq]
   exact hsource.map ⟨f, hf⟩
 
-private theorem source_homotopic_of_injective_of_range_subset
-    {Q : Type w} [TopologicalSpace Q] [T2Space Q] {p q : Q}
-    {P₀ P₁ : Path p q} (hP₀ : Function.Injective ⇑P₀)
-    (hP₁ : Set.range ⇑P₁ ⊆ Set.range ⇑P₀) : P₁.Homotopic P₀ :=
-  DifferentialGeometry.Topology.Path.source_homotopic_of_injective_of_range_subset hP₀ hP₁
-
 theorem push_source_homotopy {Q : Type w} [TopologicalSpace Q] [T2Space Q]
     (f : Q → X) (hf : Continuous f) {p q : Q} {P₀ P₁ : Path p q}
     (hP₀ : Function.Injective ⇑P₀) (hP₁ : Set.range ⇑P₁ ⊆ Set.range ⇑P₀)
