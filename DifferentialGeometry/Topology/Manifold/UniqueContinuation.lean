@@ -62,24 +62,6 @@ private theorem mem_agree_iff
       (fun z => (⟨z, mfderiv I J f₂ y v⟩ : TangentBundle J N))
       hbase
 
-private theorem agree_closed
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
-    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {G : Type*} [TopologicalSpace G] (J : ModelWithCorners ℝ F G)
-    {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
-    {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J 1 N]
-    [T2Space (TangentBundle J N)]
-    {f₁ f₂ : M → N}
-    (h₁ : ContMDiff I J 2 f₁)
-    (h₂ : ContMDiff I J 2 f₂) :
-    IsClosed (agreeLocus I J f₁ f₂) :=
-  isClosed_compl_iff.mpr <|
-    FiberBundle.isOpenMap_proj E (TangentSpace I) _
-      (isClosed_eq
-        (h₁.continuous_tangentMap (by norm_num))
-        (h₂.continuous_tangentMap (by norm_num))).isOpen_compl
-
 theorem eq_of_preconnected_of_locally_eq_of_eq_mfderiv
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -99,7 +81,11 @@ theorem eq_of_preconnected_of_locally_eq_of_eq_mfderiv
     (hdp : mfderiv I J f₁ p = mfderiv I J f₂ p) :
     f₁ = f₂ := by
   have hclosed : IsClosed (agreeLocus I J f₁ f₂) :=
-    agree_closed I J h₁ h₂
+    isClosed_compl_iff.mpr <|
+      FiberBundle.isOpenMap_proj E (TangentSpace I) _
+        (isClosed_eq
+          (h₁.continuous_tangentMap (by norm_num))
+          (h₂.continuous_tangentMap (by norm_num))).isOpen_compl
   have hopen : IsOpen (agreeLocus I J f₁ f₂) := by
     rw [isOpen_iff_mem_nhds]
     intro x hx
