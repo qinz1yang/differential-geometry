@@ -23,30 +23,7 @@ namespace SmoothDiffeoBoundedAtOrder
 variable {d : ℕ} {kmax : ℕ} {Ω Ω' : Set (EuclideanSpace ℝ (Fin d))}
     (Φ : SmoothDiffeoBoundedAtOrder d Ω Ω' kmax)
 
-lemma image_toFun : Φ.toFun '' Ω = Ω' := Φ.bijOn.image_eq
-
-lemma injOn_toFun : Set.InjOn Φ.toFun Ω := Φ.bijOn.injOn
-
-lemma mapsTo_toFun {x : EuclideanSpace ℝ (Fin d)} (hx : x ∈ Ω) :
-    Φ.toFun x ∈ Ω' := Φ.bijOn.mapsTo hx
-
-lemma mapsTo_invFun {y : EuclideanSpace ℝ (Fin d)} (hy : y ∈ Ω') :
-    Φ.invFun y ∈ Ω := Φ.invFun_bijOn.mapsTo hy
-
 lemma continuous_toFun : Continuous Φ.toFun := Φ.toFun_smooth.continuous
-
-lemma continuous_invFun : Continuous Φ.invFun := Φ.invFun_smooth.continuous
-
-lemma differentiable_toFun : Differentiable ℝ Φ.toFun :=
-  Φ.toFun_smooth.differentiable (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)
-
-lemma differentiable_invFun : Differentiable ℝ Φ.invFun :=
-  Φ.invFun_smooth.differentiable (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)
-
-lemma comp_toFun_contDiff {u : EuclideanSpace ℝ (Fin d) → ℝ}
-    (hu : ContDiff ℝ (⊤ : ℕ∞) u) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun x => u (Φ.toFun x)) :=
-  hu.comp Φ.toFun_smooth
 
 lemma derivBoundMaxOne_pos : 0 < Φ.derivBoundMaxOne := by
   unfold derivBoundMaxOne
@@ -66,25 +43,25 @@ lemma toFun_preimage_inter_eq_invFun_image
   simp only [Set.mem_inter_iff, Set.mem_preimage, Set.mem_image]
   constructor
   · rintro ⟨hxs, hxΩ⟩
-    refine ⟨Φ.toFun x, ⟨hxs, Φ.mapsTo_toFun hxΩ⟩, Φ.left_inv hxΩ⟩
+    refine ⟨Φ.toFun x, ⟨hxs, Φ.bijOn.mapsTo hxΩ⟩, Φ.left_inv hxΩ⟩
   · rintro ⟨y, ⟨hys, hyΩ'⟩, hxy⟩
     refine ⟨?_, ?_⟩
     · rw [← hxy, Φ.right_inv hyΩ']; exact hys
-    · rw [← hxy]; exact Φ.mapsTo_invFun hyΩ'
+    · rw [← hxy]; exact Φ.invFun_bijOn.mapsTo hyΩ'
 
 lemma toFun_preimage_null
     {s : Set (EuclideanSpace ℝ (Fin d))} (hs : volume (s ∩ Ω') = 0) :
     volume (Φ.toFun ⁻¹' s ∩ Ω) = 0 := by
   rw [Φ.toFun_preimage_inter_eq_invFun_image]
   exact MeasureTheory.addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero
-    (volume) Φ.differentiable_invFun.differentiableOn hs
+    (volume) (Φ.invFun_smooth.differentiable (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)).differentiableOn hs
 
 lemma toFun_quasiMeasurePreserving :
     MeasureTheory.Measure.QuasiMeasurePreserving Φ.toFun
       (volume.restrict Ω) (volume.restrict Ω') := by
   exact DifferentialGeometry.Integral.Measure.quasiMeasurePreserving_of_measurable_of_differentiable_leftInverse
     (d := d) (Ω := Ω) (Ω' := Ω')
-    Φ.continuous_toFun.measurable Φ.differentiable_invFun
+    Φ.continuous_toFun.measurable (Φ.invFun_smooth.differentiable (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0))
     Φ.bijOn.mapsTo Φ.invFun_bijOn.mapsTo Φ.left_inv Φ.right_inv
 
 end SmoothDiffeoBoundedAtOrder
@@ -99,7 +76,7 @@ lemma SmoothDiffeoBoundedAtOrder.lintegral_image_eq
   have hΩ_meas : MeasurableSet Ω := hΩ.measurableSet
   have h_inj : Set.InjOn Φ.toFun Ω := Φ.bijOn.injOn
   have hΦ_diff : ∀ x, HasFDerivAt Φ.toFun (fderiv ℝ Φ.toFun x) x := fun x =>
-    (Φ.differentiable_toFun x).hasFDerivAt
+    ((Φ.toFun_smooth.differentiable (by simp : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0)) x).hasFDerivAt
   have hΦ_deriv_within : ∀ x ∈ Ω, HasFDerivWithinAt Φ.toFun (fderiv ℝ Φ.toFun x) Ω x :=
     fun x _hx => (hΦ_diff x).hasFDerivWithinAt
   have h_chg :=
@@ -222,7 +199,7 @@ private lemma SmoothDiffeoBoundedAtOrder.norm_iterClassicalPartial_comp_le_unifo
   intro j β hj x
   have hj_le_kmax : j ≤ kmax := hj.trans hk
   have hcomp_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun y : E => ψ (Φ.toFun y)) :=
-    Φ.comp_toFun_contDiff hψ_smooth
+    hψ_smooth.comp Φ.toFun_smooth
   have h1 := norm_iterClassicalPartial_le_iteratedFDeriv (d := d) j β hcomp_smooth x
   have h2 := Φ.norm_iteratedFDeriv_comp_toFun_le_sum hψ_smooth hj_le_kmax x
   have h3 := h1.trans h2
@@ -278,12 +255,12 @@ private lemma SmoothDiffeoBoundedAtOrder.exists_cutoff_for_comp
   have hKtargetΩtarget : Ktarget ⊆ Ωtarget := hψ_support
   set Ksource : Set E := Φ.invFun '' Ktarget with hKsource_def
   have hKsource_compact : IsCompact Ksource :=
-    hKtarget_compact.image Φ.continuous_invFun
+    hKtarget_compact.image Φ.invFun_smooth.continuous
   have hKsourceΩsource : Ksource ⊆ Ωsource := by
     intro x hx
     rcases hx with ⟨y, hy_in, hxy⟩
     rw [← hxy]
-    exact Φ.mapsTo_invFun (hKtargetΩtarget hy_in)
+    exact Φ.invFun_bijOn.mapsTo (hKtargetΩtarget hy_in)
   obtain ⟨δ, η, hδ_pos, _hδ_subset, hη_smooth, hη_compact, _hη_range, hη_one, hη_support⟩ :=
     exists_smooth_cutoff_with_neighborhood (d := d) hKsource_compact hΩ_open
       hKsourceΩsource
@@ -316,7 +293,7 @@ private theorem SmoothDiffeoBoundedAtOrder.comp_smooth_compactSupport_memWkp
     Φ.exists_cutoff_for_comp hΩ_open hψ_compact hψ_support
   let g : E → ℝ := fun x => η x * ψ (Φ.toFun x)
   have hg_smooth : ContDiff ℝ (⊤ : ℕ∞) g :=
-    hη_smooth.mul (Φ.comp_toFun_contDiff hψ_smooth)
+    hη_smooth.mul (hψ_smooth.comp Φ.toFun_smooth)
   have hg_compact : HasCompactSupport g :=
     HasCompactSupport.mul_right hη_compact
   have hg_support : tsupport g ⊆ Ωsource :=
@@ -348,7 +325,7 @@ private theorem SmoothDiffeoBoundedAtOrder.iterWeakPartial_comp_smooth_ae_eq_ite
   let g : E → ℝ := fun x => η x * ψ (Φ.toFun x)
   let comp_smooth : E → ℝ := fun x => ψ (Φ.toFun x)
   have hcomp_smooth_smooth : ContDiff ℝ (⊤ : ℕ∞) comp_smooth :=
-    Φ.comp_toFun_contDiff hψ_smooth
+    hψ_smooth.comp Φ.toFun_smooth
   have hg_smooth : ContDiff ℝ (⊤ : ℕ∞) g :=
     hη_smooth.mul hcomp_smooth_smooth
   have hg_compact : HasCompactSupport g :=
