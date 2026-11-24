@@ -567,13 +567,6 @@ private lemma ofReal_mul_muPow_le_ofReal {C μ : ℝ} (hC : 0 ≤ C)
   · calc C * μ ≤ C * 1 := mul_le_mul_of_nonneg_left hμ_le hC
       _ = C := mul_one C
 
-private lemma sum_le_ofReal_sum_mul {ι : Type*} [Fintype ι]
-    {a : ι → ℝ≥0∞} {C : ι → ℝ} {R : ℝ≥0∞}
-    (hC : ∀ j, 0 ≤ C j) (ha : ∀ j, a j ≤ ENNReal.ofReal (C j) * R) :
-    (∑ j, a j) ≤ ENNReal.ofReal (∑ j, C j) * R := by
-  rw [ENNReal.ofReal_sum_of_nonneg (fun j _ => hC j), Finset.sum_mul]
-  exact Finset.sum_le_sum (fun j _ => ha j)
-
 private lemma add_le_ofReal_add_mul {a b R : ℝ≥0∞} {C D : ℝ}
     (hC : 0 ≤ C) (hD : 0 ≤ D)
     (ha : a ≤ ENNReal.ofReal C * R) (hb : b ≤ ENNReal.ofReal D * R) :
@@ -707,13 +700,15 @@ theorem eigenvectorChartRHS_eLpNorm_le_energy
           g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) 2 μw)
       ≤ ENNReal.ofReal (∑ P : TensorCompIdx (E := E) r (s + 1), C2 P) * Rhs := by
-    exact sum_le_ofReal_sum_mul hC2_nn hA2
+    rw [ENNReal.ofReal_sum_of_nonneg (fun P _ => hC2_nn P), Finset.sum_mul]
+    exact Finset.sum_le_sum (fun P _ => hA2 P)
   have h_sum3 : (∑ P : TensorCompIdx (E := E) r s,
         eLpNorm ((crossRightLimitComponent (I := I) (M := M)
           g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) 2 μw)
       ≤ ENNReal.ofReal (∑ P : TensorCompIdx (E := E) r s, C3 P) * Rhs := by
-    exact sum_le_ofReal_sum_mul hC3_nn hA3
+    rw [ENNReal.ofReal_sum_of_nonneg (fun P _ => hC3_nn P), Finset.sum_mul]
+    exact Finset.sum_le_sum (fun P _ => hA3 P)
   have h_sum4 : (∑ P : TensorCompIdx (E := E) r s,
         ∑ k : Fin (Module.finrank ℝ E),
           eLpNorm ((partialLpLimit (I := I) (M := M)
@@ -721,15 +716,18 @@ theorem eigenvectorChartRHS_eLpNorm_le_energy
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) 2 μw)
       ≤ ENNReal.ofReal (∑ P : TensorCompIdx (E := E) r s,
           ∑ k : Fin (Module.finrank ℝ E), C4 P k) * Rhs := by
-    exact sum_le_ofReal_sum_mul
-      (fun P => Finset.sum_nonneg (fun k _ => hC4_nn P k))
-      (fun P => sum_le_ofReal_sum_mul (hC4_nn P) (hA4 P))
+    rw [ENNReal.ofReal_sum_of_nonneg
+      (fun P _ => Finset.sum_nonneg (fun k _ => hC4_nn P k)), Finset.sum_mul]
+    exact Finset.sum_le_sum (fun P _ => by
+      rw [ENNReal.ofReal_sum_of_nonneg (fun k _ => hC4_nn P k), Finset.sum_mul]
+      exact Finset.sum_le_sum (fun k _ => hA4 P k))
   have h_sum5 : (∑ P : TensorCompIdx (E := E) r s,
         eLpNorm ((componentLpLimit (I := I) (M := M)
           g r s i α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) 2 μw)
       ≤ ENNReal.ofReal (∑ P : TensorCompIdx (E := E) r s, C5 P) * Rhs := by
-    exact sum_le_ofReal_sum_mul hC5_nn hA5
+    rw [ENNReal.ofReal_sum_of_nonneg (fun P _ => hC5_nn P), Finset.sum_mul]
+    exact Finset.sum_le_sum (fun P _ => hA5 P)
   have h_sum6 : (∑ P : TensorCompIdx (E := E) r s,
         ∑ l : Fin (Module.finrank ℝ E),
           eLpNorm ((cutoffPartialLpLimit (I := I) (M := M)
@@ -737,9 +735,11 @@ theorem eigenvectorChartRHS_eLpNorm_le_energy
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) 2 μw)
       ≤ ENNReal.ofReal (∑ P : TensorCompIdx (E := E) r s,
           ∑ l : Fin (Module.finrank ℝ E), C6 P l) * Rhs := by
-    exact sum_le_ofReal_sum_mul
-      (fun P => Finset.sum_nonneg (fun l _ => hC6_nn P l))
-      (fun P => sum_le_ofReal_sum_mul (hC6_nn P) (hA6 P))
+    rw [ENNReal.ofReal_sum_of_nonneg
+      (fun P _ => Finset.sum_nonneg (fun l _ => hC6_nn P l)), Finset.sum_mul]
+    exact Finset.sum_le_sum (fun P _ => by
+      rw [ENNReal.ofReal_sum_of_nonneg (fun l _ => hC6_nn P l), Finset.sum_mul]
+      exact Finset.sum_le_sum (fun l _ => hA6 P l))
   have h_aggr :
       eLpNorm (eigenvectorChartComponentFun (I := I) (M := M)
             g r s i α P₀) 2 μw
