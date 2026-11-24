@@ -7,6 +7,13 @@ public import Mathlib.Analysis.Calculus.FDeriv.Prod
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
+public import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import DifferentialGeometry.Analysis.TimeInterval
 
 @[expose] public section
 
@@ -113,3 +120,170 @@ theorem deriv_section {f : (ℝ × ℝ) × ℝ → ℝ} (hf : ContDiff ℝ ∞ f
   (hasDerivAt_section hf p x).deriv
 
 end DifferentialGeometry.Analysis
+end
+
+section AffineLineSecond
+
+noncomputable section
+
+namespace DifferentialGeometry.Analysis
+
+variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+
+theorem deriv_deriv_comp_affine_line
+    {f : E → F} {y v : E} {t : 𝕜}
+    (hf : ContDiffAt 𝕜 2 f (y + t • v)) :
+    deriv (deriv (fun r : 𝕜 => f (y + r • v))) t =
+      iteratedFDeriv 𝕜 2 f (y + t • v) ![v, v] := by
+  have hline (r : 𝕜) : HasDerivAt (fun s : 𝕜 => y + s • v) v r := by
+    have h :=
+      HasDerivAt.add (hasDerivAt_const r y) ((hasDerivAt_id r).smul_const v)
+    simp only [id_eq, one_smul, zero_add] at h
+    have heq : ((fun _ : 𝕜 => y) + fun s : 𝕜 => s • v) =
+        (fun s : 𝕜 => y + s • v) := by
+      funext s
+      rfl
+    rw [heq] at h
+    exact h
+  have hlineDeriv : deriv (fun s : 𝕜 => y + s • v) = fun _ => v :=
+    funext fun r => (hline r).deriv
+  have hlineSecond : iteratedDeriv 2 (fun s : 𝕜 => y + s • v) t = 0 := by
+    rw [iteratedDeriv_succ, iteratedDeriv_one, hlineDeriv]
+    exact deriv_const t v
+  have hlineSmooth : ContDiffAt 𝕜 2 (fun r : 𝕜 => y + r • v) t := by
+    simpa only [id_eq] using contDiffAt_const.add (contDiffAt_id.smul_const v)
+  have htuple : (fun _ : Fin 2 => v) = ![v, v] :=
+    funext <| Fin.forall_fin_two.mpr ⟨rfl, rfl⟩
+  have hcomp := iteratedDeriv_vcomp_two hf hlineSmooth
+  calc
+    deriv (deriv (fun r : 𝕜 => f (y + r • v))) t =
+        iteratedDeriv 2 (f ∘ fun r : 𝕜 => y + r • v) t := by
+      rw [iteratedDeriv_succ, iteratedDeriv_one]
+      rfl
+    _ = iteratedFDeriv 𝕜 2 f (y + t • v) (fun _ => deriv
+          (fun r : 𝕜 => y + r • v) t) +
+        fderiv 𝕜 f (y + t • v) (iteratedDeriv 2 (fun r : 𝕜 => y + r • v) t) := hcomp
+    _ = iteratedFDeriv 𝕜 2 f (y + t • v) ![v, v] := by
+      rw [hlineDeriv, hlineSecond]
+      simp only [map_zero, add_zero, htuple]
+
+end DifferentialGeometry.Analysis
+end
+end AffineLineSecond
+
+section Diagonal
+
+namespace DifferentialGeometry.Analysis
+
+theorem deriv_diagonal {F : ℝ × ℝ → ℝ} {t : ℝ} (hF : DifferentiableAt ℝ F (t, t)) :
+    deriv (fun s => F (s, s)) t =
+      deriv (fun s => F (s, t)) t + deriv (fun s => F (t, s)) t := by
+  have hd := hF.hasFDerivAt.comp_hasDerivAt (f := fun s => (s, s)) t
+    ((hasDerivAt_id t).prodMk (hasDerivAt_id t))
+  have hl := hF.hasFDerivAt.comp_hasDerivAt (f := fun s => (s, t)) t
+    ((hasDerivAt_id t).prodMk (hasDerivAt_const t t))
+  have hr := hF.hasFDerivAt.comp_hasDerivAt (f := fun s => (t, s)) t
+    ((hasDerivAt_const t t).prodMk (hasDerivAt_id t))
+  dsimp only [Function.comp_def] at hd hl hr
+  rw [hd.deriv, hl.deriv, hr.deriv, show ((1, 1) : ℝ × ℝ) = (1, 0) + (0, 1) by ext <;> simp,
+    map_add]
+
+end DifferentialGeometry.Analysis
+
+section
+
+open Set Filter
+
+namespace DifferentialGeometry.Analysis
+
+theorem derivWithin_diagonal {F : ℝ × ℝ → ℝ} {T : Set ℝ} {t : ℝ}
+    (hT : UniqueDiffWithinAt ℝ T t) (ht : t ∈ T)
+    (hF : DifferentiableWithinAt ℝ F (T ×ˢ T) (t, t)) :
+    derivWithin (fun s => F (s, s)) T t =
+      derivWithin (fun s => F (s, t)) T t + derivWithin (fun s => F (t, s)) T t := by
+  have hd := hF.hasFDerivWithinAt.comp_hasDerivWithinAt (f := fun s => (s, s)) t
+    (((hasDerivAt_id t).prodMk (hasDerivAt_id t)).hasDerivWithinAt (s := T))
+    (fun s hs => ⟨hs, hs⟩)
+  have hl := hF.hasFDerivWithinAt.comp_hasDerivWithinAt (f := fun s => (s, t)) t
+    (((hasDerivAt_id t).prodMk (hasDerivAt_const t t)).hasDerivWithinAt (s := T))
+    (fun s hs => ⟨hs, ht⟩)
+  have hr := hF.hasFDerivWithinAt.comp_hasDerivWithinAt (f := fun s => (t, s)) t
+    (((hasDerivAt_const t t).prodMk (hasDerivAt_id t)).hasDerivWithinAt (s := T))
+    (fun s hs => ⟨ht, hs⟩)
+  dsimp only [Function.comp_def] at hd hl hr
+  rw [hd.derivWithin hT, hl.derivWithin hT, hr.derivWithin hT,
+    show ((1, 1) : ℝ × ℝ) = (1, 0) + (0, 1) by ext <;> simp, map_add]
+
+end DifferentialGeometry.Analysis
+
+end
+end Diagonal
+
+section ClosedInterval
+
+set_option autoImplicit false
+
+namespace DifferentialGeometry.Analysis
+
+open Filter Set
+open scoped Topology
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+theorem hasDerivWithinAt_Icc_endpoints_of_tendsto_deriv
+    {f : ℝ → E} {a b : ℝ} {La Lb : E} (hab : a < b)
+    (hdiff : DifferentiableOn ℝ f (Ioo a b))
+    (hfa : ContinuousWithinAt f (Ioo a b) a)
+    (hfb : ContinuousWithinAt f (Ioo a b) b)
+    (hla : Tendsto (deriv f) (𝓝[>] a) (𝓝 La))
+    (hlb : Tendsto (deriv f) (𝓝[<] b) (𝓝 Lb)) :
+    HasDerivWithinAt f La (Icc a b) a ∧ HasDerivWithinAt f Lb (Icc a b) b := by
+  constructor
+  · exact (hasDerivWithinAt_Ici_of_tendsto_deriv hdiff hfa
+      (Ioo_mem_nhdsGT hab) hla).mono Icc_subset_Ici_self
+  · exact (hasDerivWithinAt_Iic_of_tendsto_deriv hdiff hfb
+      (Ioo_mem_nhdsLT hab) hlb).mono Icc_subset_Iic_self
+
+
+theorem derivWithin_abs_Icc_inter_Iic_ne_derivWithin_abs_Icc :
+    derivWithin (fun s : ℝ => |s|) (Set.Icc (-1 : ℝ) 1 ∩ Set.Iic 0) 0 ≠
+      derivWithin (fun s : ℝ => |s|) (Set.Icc (-1 : ℝ) 1) 0 := by
+  have hset : Set.Icc (-1 : ℝ) 1 ∩ Set.Iic 0 = Set.Icc (-1 : ℝ) 0 := by
+    ext s
+    simp only [Set.mem_inter_iff, Set.mem_Icc, Set.mem_Iic]
+    constructor
+    · rintro ⟨⟨h1, _⟩, h2⟩
+      exact ⟨h1, h2⟩
+    · rintro ⟨h1, h2⟩
+      exact ⟨⟨h1, by linarith⟩, h2⟩
+  have hleft : derivWithin (fun s : ℝ => |s|) (Set.Icc (-1 : ℝ) 1 ∩ Set.Iic 0) 0 = -1 := by
+    rw [hset]
+    have hder : HasDerivWithinAt (fun s : ℝ => |s|) (-1) (Set.Icc (-1 : ℝ) 0) 0 :=
+      (hasDerivWithinAt_neg (0 : ℝ) (Set.Icc (-1 : ℝ) 0)).congr_of_mem
+        (fun s hs => abs_of_nonpos hs.2) ⟨by norm_num, le_rfl⟩
+    exact hder.derivWithin
+      (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0) 0 ⟨by norm_num, le_rfl⟩)
+  have hright : derivWithin (fun s : ℝ => |s|) (Set.Icc (-1 : ℝ) 1) 0 = 0 := by
+    have hnot : ¬ DifferentiableWithinAt ℝ (fun s : ℝ => |s|) (Set.Icc (-1 : ℝ) 1) 0 :=
+      fun hd => not_differentiableAt_abs_zero
+        (hd.differentiableAt (Icc_mem_nhds (by norm_num : (-1 : ℝ) < 0) (by norm_num : (0 : ℝ) < 1)))
+    rw [derivWithin_zero_of_not_differentiableWithinAt hnot]
+  rw [hleft, hright]
+  norm_num
+
+theorem derivWithin_id_closedOpen_leftEndpoint (T : ℝ) (hT : 0 < T) :
+    derivWithin (fun s : ℝ => s) ((DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT).carrier ∩ Set.Iic 0) 0 =
+        0 ∧
+      derivWithin (fun s : ℝ => s) (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen 0 T hT).carrier 0 = 1 := by
+  refine ⟨DifferentialGeometry.Geometry.Curvature.derivWithin_closedOpen_inter_Iic_leftEndpoint (fun s : ℝ => s) hT, ?_⟩
+  exact ((hasDerivAt_id (0 : ℝ)).hasDerivWithinAt).derivWithin
+    (uniqueDiffOn_Ico (0 : ℝ) T 0 ⟨le_rfl, hT⟩)
+
+theorem not_forall_derivWithin_inter_Iic_eq :
+    ¬ (∀ (f : ℝ → ℝ) (s : Set ℝ) (t : ℝ), derivWithin f (s ∩ Set.Iic t) t = derivWithin f s t) :=
+  fun h => derivWithin_abs_Icc_inter_Iic_ne_derivWithin_abs_Icc
+    (h (fun s : ℝ => |s|) (Set.Icc (-1 : ℝ) 1) 0)
+end DifferentialGeometry.Analysis
+end ClosedInterval

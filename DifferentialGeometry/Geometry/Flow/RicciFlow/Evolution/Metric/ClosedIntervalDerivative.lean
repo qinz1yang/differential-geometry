@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.Algebra.MvPolynomial
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Basic
-public import DifferentialGeometry.Analysis.Calculus.Derivative.ClosedInterval
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Geometry.Curvature.Bounds.RicciPairing
 
 @[expose] public section

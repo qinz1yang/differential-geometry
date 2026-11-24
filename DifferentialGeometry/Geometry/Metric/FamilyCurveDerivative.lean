@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
+public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
 public import DifferentialGeometry.Geometry.Comparison.Variation.FirstVariation.Basic
 public import DifferentialGeometry.Geometry.Connection.SectionAlongRegularity
 public import DifferentialGeometry.Geometry.Metric.FamilySectionPairing

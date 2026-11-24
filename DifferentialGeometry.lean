@@ -220,13 +220,11 @@ public import DifferentialGeometry.Analysis.Calculus.DerivRight
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineComposition
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineCurveFamilies
-public import DifferentialGeometry.Analysis.Calculus.Derivative.AffineLineSecond
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AlmostEverywhereLipschitz
 public import DifferentialGeometry.Analysis.Calculus.Derivative.AntitoneOffFinite
 public import DifferentialGeometry.Analysis.Calculus.Derivative.BilinearForm
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Bounds
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ClippedReciprocal
-public import DifferentialGeometry.Analysis.Calculus.Derivative.ClosedInterval
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Comp
 public import DifferentialGeometry.Analysis.Calculus.Derivative.CompactOperatorBounds
 public import DifferentialGeometry.Analysis.Calculus.Derivative.CompactSpatialBound
@@ -235,7 +233,6 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.Coordinates.Jaco
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DerivativeNorm
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DeterminantSign
-public import DifferentialGeometry.Analysis.Calculus.Derivative.Diagonal
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
 public import DifferentialGeometry.Analysis.Calculus.Derivative.DirectionalContraction
 public import DifferentialGeometry.Analysis.Calculus.Derivative.Elementary
