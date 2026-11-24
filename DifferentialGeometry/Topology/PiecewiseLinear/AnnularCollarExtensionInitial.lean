@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.ManifoldInteriorDensity
-public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtension
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionAdaptation
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnularCollarExtensionComplement
 
 @[expose] public section
