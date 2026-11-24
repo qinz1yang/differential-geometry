@@ -26,17 +26,13 @@ variable {d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-private theorem eLpNorm_two_eq_lintegral {α F : Type*} [MeasurableSpace α] [NormedAddCommGroup F]
-    {μ : Measure α} {g : α → F} (hg : AEStronglyMeasurable g μ) :
-    eLpNorm g 2 μ = (∫⁻ x, ‖g x‖ₑ ^ 2 ∂μ) ^ (1 / 2 : ℝ) := by
-  have h := eLpNorm_nnreal_eq_lintegral (μ := μ) (p := 2) two_ne_zero hg
-  simp only [ENNReal.coe_ofNat, NNReal.coe_ofNat, ENNReal.rpow_two] at h
-  exact h
-
 private theorem lintegral_enorm_sq_eq_eLpNorm_sq {α F : Type*} [MeasurableSpace α]
     [NormedAddCommGroup F] {μ : Measure α} {g : α → F} (hg : AEStronglyMeasurable g μ) :
     ∫⁻ x, ‖g x‖ₑ ^ 2 ∂μ = eLpNorm g 2 μ ^ 2 := by
-  rw [eLpNorm_two_eq_lintegral hg, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+  rw [show eLpNorm g 2 μ = (∫⁻ x, ‖g x‖ₑ ^ 2 ∂μ) ^ (1 / 2 : ℝ) from by
+    simpa only [ENNReal.coe_ofNat, NNReal.coe_ofNat, ENNReal.rpow_two] using
+      eLpNorm_nnreal_eq_lintegral (p := 2) two_ne_zero hg,
+    ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
   norm_num
 
 private theorem exists_harmonicOnNhd_ae_eq_of_forall_radius (w : E → ℝ)
@@ -219,7 +215,11 @@ theorem exists_harmonic_close_of_almost_weakly_harmonic [NeZero d] {ε : ℝ} (h
     fun k => (H k).subConst isOpen_ball (lam k)
   have hgrad1 : ∀ k, eLpNorm (H k).weakGrad 2 (volume.restrict (ball (0 : E) 1)) ≤ 1 := by
     intro k
-    rw [eLpNorm_two_eq_lintegral (H k).weakGrad_memLp.aestronglyMeasurable]
+    rw [show eLpNorm (H k).weakGrad 2 (volume.restrict (ball (0 : E) 1)) =
+        (∫⁻ x, ‖(H k).weakGrad x‖ₑ ^ 2 ∂(volume.restrict (ball (0 : E) 1))) ^ (1 / 2 : ℝ) from by
+      simpa only [ENNReal.coe_ofNat, NNReal.coe_ofNat, ENNReal.rpow_two] using
+        eLpNorm_nnreal_eq_lintegral (p := 2) two_ne_zero
+          (H k).weakGrad_memLp.aestronglyMeasurable]
     exact ENNReal.rpow_le_one (hHle k) (by norm_num)
   let C : ℝ := max (DeGiorgi.CPoincVal d) 1
   have hC1 : (1 : ℝ≥0∞) ≤ ENNReal.ofReal C := by
