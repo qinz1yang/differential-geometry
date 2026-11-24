@@ -19,33 +19,6 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M]
 
-private theorem metricDerivNorm_restrict_open
-    (A B gRef : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
-    (a : ℕ) (x : U) :
-    metricDerivNorm (I := I) a (A.restrictOpen U) (B.restrictOpen U)
-      (gRef.restrictOpen U) x = metricDerivNorm (I := I) a A B gRef (x : M) := by
-  let _ : IsManifold I 1 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-  let _ : IsManifold I 2 M := IsManifold.of_le (I := I) (M := M) (n := ∞) (by decide)
-  let _ : IsManifold I 1 U := IsManifold.of_le (I := I) (M := U) (n := ∞) (by decide)
-  let _ : IsManifold I 2 U := IsManifold.of_le (I := I) (M := U) (n := ∞) (by decide)
-  have hcov (g : SmoothRiemannianMetric I M) :
-      metricCovDeriv (I := I) (g.restrictOpen U) (gRef.restrictOpen U) a x =
-        metricCovDeriv (I := I) g gRef a (x : M) := by
-    ext slots
-    rw [metricCovDeriv_eq_covDerivOfField, metricCovDeriv_eq_covDerivOfField]
-    exact covDerivOfField_restrictOpen (I := I) gRef U
-      (Tensor0SBundle.metricTensorField (I := I) (g.restrictOpen U))
-      (Tensor0SBundle.metricTensorField (I := I) g)
-      (by intro y v; rfl) a x slots
-  have hdiff : metricDiffCovDerivAt (I := I) a (A.restrictOpen U) (B.restrictOpen U)
-      (gRef.restrictOpen U) x = metricDiffCovDerivAt (I := I) a A B gRef (x : M) := by
-    unfold metricDiffCovDerivAt
-    rw [hcov A, hcov B]
-    rfl
-  unfold metricDerivNorm
-  rw [hdiff]
-  exact congrArg Real.sqrt
-    (Tensor0SBundle.normSq0S_restrictOpen_apply (I := I) gRef U (a + 2) x _)
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
