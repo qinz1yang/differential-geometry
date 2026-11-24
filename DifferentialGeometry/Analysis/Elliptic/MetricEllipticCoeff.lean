@@ -75,33 +75,6 @@ private def matrixQuad
     (xi : EuclN) : ℝ :=
   ⟪xi, DeGiorgi.matMulE B xi⟫_ℝ
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma matrixQuad_smul
-    (c : ℝ)
-    (B : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ)
-    (xi : EuclN) :
-    matrixQuad (E := E) (c • B) xi = c * matrixQuad (E := E) B xi := by
-  unfold matrixQuad
-  have h_mul : DeGiorgi.matMulE (c • B) xi = c • DeGiorgi.matMulE B xi := by
-    apply WithLp.ofLp_injective 2
-    simp only [DeGiorgi.matMulE_ofLp]
-    rw [Matrix.smul_mulVec]
-    rfl
-  rw [h_mul, inner_smul_right]
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-private lemma matrixQuad_one (xi : EuclN) :
-    matrixQuad (E := E)
-      (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) xi =
-      ‖xi‖ ^ 2 := by
-  unfold matrixQuad
-  have hmul : DeGiorgi.matMulE
-      (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) xi = xi := by
-    apply WithLp.ofLp_injective 2
-    rw [DeGiorgi.matMulE_ofLp]
-    exact Matrix.one_mulVec _
-  rw [hmul, real_inner_self_eq_norm_sq]
-
 omit [NeZero (Module.finrank ℝ E)] in
 private lemma weightedMatrix_inv
     (g : SmoothRiemannianMetric I M) (alpha : M) {y : EuclN}
@@ -202,7 +175,17 @@ theorem exists_normalizedEllipticCoeff_eq_smul_weightedInvGramOnEuclid
     have hraw := hlam_bound y (subset_closure hy) xi
     have hpiece : aFun y = s • weightedMatrix (I := I) g alpha y := by
       simp only [aFun, Set.piecewise, hy, ite_eq_left]
-    rw [hpiece, matrixQuad_smul]
+    have hquad : matrixQuad (E := E) (s • weightedMatrix (I := I) g alpha y) xi =
+        s * matrixQuad (E := E) (weightedMatrix (I := I) g alpha y) xi := by
+      unfold matrixQuad
+      have h_mul : DeGiorgi.matMulE (s • weightedMatrix (I := I) g alpha y) xi =
+          s • DeGiorgi.matMulE (weightedMatrix (I := I) g alpha y) xi := by
+        apply WithLp.ofLp_injective 2
+        simp only [DeGiorgi.matMulE_ofLp]
+        rw [Matrix.smul_mulVec]
+        rfl
+      rw [h_mul, inner_smul_right]
+    rw [hpiece, hquad]
     change lam * ‖xi‖ ^ 2 ≤ matrixQuad (E := E) (weightedMatrix (I := I) g alpha y) xi
       at hraw
     have hmul := mul_le_mul_of_nonneg_left hraw hs.le
@@ -222,8 +205,18 @@ theorem exists_normalizedEllipticCoeff_eq_smul_weightedInvGramOnEuclid
       exact h
     have hpiece : aFun y = s • weightedMatrix (I := I) g alpha y := by
       simp only [aFun, Set.piecewise, hy, ite_eq_left]
+    have hquad : matrixQuad (E := E) (s⁻¹ • dualMatrix (I := I) g alpha y) xi =
+        s⁻¹ * matrixQuad (E := E) (dualMatrix (I := I) g alpha y) xi := by
+      unfold matrixQuad
+      have h_mul : DeGiorgi.matMulE (s⁻¹ • dualMatrix (I := I) g alpha y) xi =
+          s⁻¹ • DeGiorgi.matMulE (dualMatrix (I := I) g alpha y) xi := by
+        apply WithLp.ofLp_injective 2
+        simp only [DeGiorgi.matMulE_ofLp]
+        rw [Matrix.smul_mulVec]
+        rfl
+      rw [h_mul, inner_smul_right]
     rw [hpiece, inv_smul_weighted (I := I) g alpha (h_target (subset_closure hy)) hs,
-      matrixQuad_smul]
+      hquad]
     have hs_inv : s⁻¹ = lam := by simp [s]
     rw [hs_inv]
     calc
@@ -243,14 +236,35 @@ theorem exists_normalizedEllipticCoeff_eq_smul_weightedInvGramOnEuclid
         by_cases hy : y ∈ Metric.ball c r
         · exact hco y hy xi
         · change 1 * ‖xi‖ ^ 2 ≤ matrixQuad (E := E) (aFun y) xi
-          rw [show aFun y = 1 by simp [aFun, hy], matrixQuad_one]
-          rw [one_mul]
+          have hone : matrixQuad (E := E)
+              (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) xi =
+              ‖xi‖ ^ 2 := by
+            unfold matrixQuad
+            have hmul : DeGiorgi.matMulE
+                (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) xi =
+                xi := by
+              apply WithLp.ofLp_injective 2
+              rw [DeGiorgi.matMulE_ofLp]
+              exact Matrix.one_mulVec _
+            rw [hmul, real_inner_self_eq_norm_sq]
+          rw [show aFun y = 1 by simp [aFun, hy], hone, one_mul]
       coercive_inv := Filter.Eventually.of_forall fun y xi => by
         by_cases hy : y ∈ Metric.ball c r
         · simpa [nu, matrixQuad] using hco_inv y hy xi
         · change (nu⁻¹)⁻¹ * ‖xi‖ ^ 2 ≤ matrixQuad (E := E) (aFun y)⁻¹ xi
           rw [inv_inv]
-          rw [show aFun y = 1 by simp [aFun, hy], inv_one, matrixQuad_one]
+          have hone : matrixQuad (E := E)
+              (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) xi =
+              ‖xi‖ ^ 2 := by
+            unfold matrixQuad
+            have hmul : DeGiorgi.matMulE
+                (1 : Matrix (Fin (Module.finrank ℝ E)) (Fin (Module.finrank ℝ E)) ℝ) xi =
+                xi := by
+              apply WithLp.ofLp_injective 2
+              rw [DeGiorgi.matMulE_ofLp]
+              exact Matrix.one_mulVec _
+            rw [hmul, real_inner_self_eq_norm_sq]
+          rw [show aFun y = 1 by simp [aFun, hy], inv_one, hone]
           exact mul_le_of_le_one_left (sq_nonneg _) (min_le_left _ _) }
   refine ⟨⟨coeff, rfl⟩, s, hs, ?_⟩
   intro y hy i j
