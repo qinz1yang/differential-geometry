@@ -407,11 +407,9 @@ public import DifferentialGeometry.Analysis.Calculus.Interpolation.VerticalInter
 public import DifferentialGeometry.Analysis.Calculus.Interpolation.WeightedAverage
 public import DifferentialGeometry.Analysis.Calculus.Interval
 public import DifferentialGeometry.Analysis.Calculus.IntervalChaining
-public import DifferentialGeometry.Analysis.Calculus.IntervalDecomposition
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegral.ParametricFTC
 public import DifferentialGeometry.Analysis.Calculus.IntervalIntegralMonotonicity
-public import DifferentialGeometry.Analysis.Calculus.IntervalPartition
 public import DifferentialGeometry.Analysis.Calculus.Inverse.AllOrderContractionGraphJets
 public import DifferentialGeometry.Analysis.Calculus.Inverse.BoundaryLocalInverse
 public import DifferentialGeometry.Analysis.Calculus.Inverse.CommonProjection
