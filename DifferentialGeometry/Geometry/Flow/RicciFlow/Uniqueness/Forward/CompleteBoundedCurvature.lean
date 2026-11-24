@@ -50,27 +50,6 @@ omit [NoncompactSpace M] in
     (S.timeRestrict hcar hreg).solution = S.solution.timeRestrict D' := by
   rfl
 
-omit [NoncompactSpace M] in
-theorem timeRestrict_complete
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D))
-    (hcar : D'.carrier ⊆ D.carrier) (hreg : D'.regular ⊆ D.regular)
-    (t : Real) (ht : t ∈ D'.carrier) :
-    DifferentialGeometry.RiemannianMetricComplete (I := I)
-      ((S.timeRestrict hcar hreg).solution.base.metric t) := by
-  exact S.complete t (hcar ht)
-
-omit [NoncompactSpace M] in
-theorem timeRestrict_curvature_bound
-    {D D' : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D))
-    (hcar : D'.carrier ⊆ D.carrier) (hreg : D'.regular ⊆ D.regular)
-    (t : Real) (ht : t ∈ D'.carrier) :
-    ∃ C : Real, 0 ≤ C ∧ ∀ x : M,
-      normSq0S (I := I) ((S.timeRestrict hcar hreg).solution.base.metric t) x 4
-        (metricRm04At (I := I) ((S.timeRestrict hcar hreg).solution.base.metric t) x) ≤ C := by
-  exact S.curvatureBound t (hcar ht)
-
 def timeShift
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : CompleteBoundedCurvatureSolutionOn (I := I) (M := M) (D := D)) (τ : Real) :
