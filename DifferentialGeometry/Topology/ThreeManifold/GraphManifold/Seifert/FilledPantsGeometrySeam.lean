@@ -1,5 +1,6 @@
 module
 
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockCharts
 import DifferentialGeometry.Analysis.Complex.Circle
 import DifferentialGeometry.Analysis.Complex.SmoothMul
@@ -85,7 +86,7 @@ theorem unitOf_seamBwd_fst {y : ℂ × Circle} (hy : y.1 ≠ c) :
   have : 0 < 2 * ‖y.1 - c‖ := by
     have := norm_pos_iff.mpr (sub_ne_zero.mpr hy)
     positivity
-  exact unitOf_ofReal_mul (Real.rpow_pos_of_pos this _) _
+  exact unitOf_smul (Real.rpow_pos_of_pos this _) _
 
 theorem norm_seamFwd_sub (y : ℂ × Circle) : ‖(seamFwd c P p q a b y).1 - c‖ = ‖y.1‖ ^ P / 2 := by
   rw [seamFwd, add_sub_cancel_left, norm_mul, Circle.norm_coe, mul_one, Complex.norm_real,
@@ -106,7 +107,7 @@ theorem unitOf_seamFwd_sub {y : ℂ × Circle} (hy : y.1 ≠ 0) :
   have : 0 < ‖y.1‖ ^ P / 2 := by
     have := norm_pos_iff.mpr hy
     positivity
-  exact unitOf_ofReal_mul this _
+  exact unitOf_smul this _
 
 variable (hP : P ≠ 0) (hdet : p * b - a * q = 1)
 include hdet

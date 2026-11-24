@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePlugCutComponents
@@ -1132,7 +1133,8 @@ private theorem boundedPlugSideBoundaryCoordinates_apply
         (E.boundedSplitCharts h hlin).e₁ (E.boundedSplitCharts h hlin).he₁ p.1,
         halfSpacePoint (ρ⁻¹ * p.2.val 0) (mul_nonneg (inv_nonneg.mpr hρ.le) p.2.property)) := by
   refine Prod.ext rfl ?_
-  exact (halfPoint_eq_self _ _ (halfSpaceScale_coord (inv_pos.mpr hρ) p.2).symm).symm
+  exact (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq _ (halfSpaceScale_coord (inv_pos.mpr hρ) p.2).symm).symm.trans
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _)
 
 set_option backward.isDefEq.respectTransparency false in
 theorem boundedPlugSideCanonicalMap_solidCollar (t : Bool)

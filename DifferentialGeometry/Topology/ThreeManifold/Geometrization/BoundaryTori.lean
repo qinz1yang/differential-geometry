@@ -29,8 +29,7 @@ theorem isCompact_halfCollar_le :
   refine hc.of_isClosed_subset (isClosed_le (((EuclideanSpace.proj 0).continuous.comp
     continuous_subtype_val).comp continuous_snd) continuous_const) fun q hq => ?_
   exact ⟨mem_univ _, q.2.1 0, ⟨q.2.2, hq⟩,
-    (GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ q.2.2).trans
-      (GraphManifold.halfPoint_eq_self q.2 q.2.2 rfl)⟩
+    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq q.2 rfl⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
 

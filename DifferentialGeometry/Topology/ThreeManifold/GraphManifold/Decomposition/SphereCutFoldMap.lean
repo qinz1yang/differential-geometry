@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.SmoothStretch
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCharts
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutOrientCore
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -437,7 +438,9 @@ theorem foldMap_smul (z : Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) {r :
   have h1 := X.foldStretch_lt_one j ha haμ hr hr2
   unfold foldMap
   rw [X.foldLift_smul j a z hr hr2, sideSign_mul,
-    ← halfPoint_eq_self (halfSpaceOneLift _) h0 (by rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left h0])]
+    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq
+      (s := smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1))
+      (halfSpacePoint (smoothStretch a (X.shellBase j) (X.shellSlope j) (r - 1)) h0) rfl]
   exact X.spheres j (ULift.up z) _ h0 h1
 
 omit [ConnectedSpace W.Carrier] in

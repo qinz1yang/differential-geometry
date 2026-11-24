@@ -1,5 +1,6 @@
 module
 
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
 public import DifferentialGeometry.Geometry.Thurston.FlatTwistedBundle
 import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BlockGeometryEuclideanSolid
@@ -180,7 +181,7 @@ theorem twoHolePhase_collar_two (n₁ n₂ : ℤ) (t : Circle) {m : ℝ}
     holeShear_of_near_one hn,
     show -planarCollarFormula 3 2 ((t : ℂ), m) - 3 / 2 =
       -(planarCollarFormula 3 2 ((t : ℂ), m) + 3 / 2) by ring,
-    unitOf_neg hne, he, unitOf_ofReal_mul hpos, mul_zpow, inv_zpow']
+    unitOf_neg hne, he, ← Complex.real_smul, unitOf_smul hpos, mul_zpow, inv_zpow']
 
 theorem twoHoleProductShear_productCollar (n₁ n₂ : ℤ) (j : Fin 3)
     (p : Torus × EuclideanHalfSpace 1) :

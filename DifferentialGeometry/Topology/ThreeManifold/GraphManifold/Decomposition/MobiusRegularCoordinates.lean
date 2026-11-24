@@ -1,5 +1,6 @@
 module
 
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBaseModel
 import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlockPresentation
@@ -168,7 +169,7 @@ theorem mobiusRegularAnnulusPoint_height {u : ℂ} (hu : u ≠ 0) :
 
 theorem unitOf_mobiusRegularAnnulusPoint (v : Circle) (y : ℝ) :
     unitOf (mobiusRegularAnnulusPoint v y) = v :=
-  unitOf_ofReal_mul (mobiusRegularRadius_pos v y) v
+  unitOf_smul (mobiusRegularRadius_pos v y) v
 
 theorem mobiusRegularHeight_annulusPoint (v : Circle) (y : ℝ) :
     mobiusRegularHeight (mobiusRegularAnnulusPoint v y) = y := by

@@ -23,6 +23,11 @@ theorem halfSpaceOneLift_val_zero_self (y : EuclideanHalfSpace 1) :
   rw [heq]
   exact halfSpaceOneHomeomorph.symm_apply_apply y
 
+theorem halfSpaceOneLift_of_eq (h : EuclideanHalfSpace 1) {s : ℝ} (e : s = h.val 0) :
+    halfSpaceOneLift s = h := by
+  subst e
+  exact halfSpaceOneLift_val_zero_self h
+
 theorem halfSpaceOneLift_coord_pos {t : ℝ} (ht : 0 < t) : 0 < (halfSpaceOneLift t).1 0 := by
   change 0 < max t 0
   exact lt_max_of_lt_left ht

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Analysis.LinearAlgebra.FiniteDimensional.Endomorphism
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CertificateSides
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CyclePartitionBallFace
@@ -113,7 +114,7 @@ theorem isOpen_capUnion (hbd : P.map '' (𝓡∂ 3).boundary P.Piece = S.zeroSph
       have hh1 : h.val 0 < 1 := by
         have : h.val 0 < s₀ := hp
         linarith
-      have hh : h = halfSpacePoint (h.val 0) hh0 := (halfPoint_eq_self h hh0 rfl).symm
+      have hh : h = halfSpacePoint (h.val 0) hh0 := ((DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq h rfl).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (h.val 0) hh0))
       obtain ⟨q, hq⟩ := hhalf z (h.val 0) hh0 hh1
       refine ⟨q, ?_⟩
       rw [liftPiece_map, hq, X.sideLift_collar j z hh0 hh1, ← hh]

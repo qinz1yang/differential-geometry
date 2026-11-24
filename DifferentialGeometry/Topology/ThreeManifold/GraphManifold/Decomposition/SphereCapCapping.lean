@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCapCarrier
 public import DifferentialGeometry.Topology.Embedding.LocalDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.Orientation.OpenCoverGluing
@@ -109,7 +110,7 @@ private theorem sphereCapCoreHalf_eq (i : Fin B.sphereCount)
   change B.sphereCapCore (B.sphere i p) =
     B.sphereCapSignedSeam i (p.1, 1 * p.2.val 0)
   rw [one_mul, B.sphereCapSignedSeam_positive i p.1 (p.2.val 0) p.2.property hp]
-  rw [halfPoint_eq_self p.2 p.2.property rfl]
+  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 rfl]
 
 private theorem sphereCapBallHalf_eq (i : Fin B.sphereCount)
     {p : ClosureSphere.{u} × EuclideanHalfSpace 1} (hp : p ∈ sphereHalfCollarSource) :
@@ -121,7 +122,8 @@ private theorem sphereCapBallHalf_eq (i : Fin B.sphereCount)
     (neg_nonpos.mpr p.2.property) (by linarith [show p.2.val 0 < 1 from hp])]
   congr 1
   exact congrArg (fun y => sphereCapBallCollar.{u} (p.1, y))
-    (halfPoint_eq_self p.2 (by simpa using p.2.property) (by simp)).symm
+    ((DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 (by simp)).symm.trans
+      (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (-(-p.2.val 0)) (by simpa using p.2.property)))
 
 theorem sphereCapCoreHalf_smooth (i : Fin B.sphereCount) :
     ContMDiffOn sphereHalfCollarModel (𝓡∂ 3) ∞
@@ -665,7 +667,8 @@ private theorem capBallHalfImmersion (i : Fin B.sphereCount)
     (neg_nonpos.mpr q.2.property) (by linarith [show q.2.val 0 < 1 from hq])]
   congr 1
   exact congrArg (fun y => sphereCapBallCollar.{u} (q.1, y))
-    (halfPoint_eq_self q.2 (by simpa using q.2.property) (by simp))
+    ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (-(-q.2.val 0)) (by simpa using q.2.property)).symm.trans
+      (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq q.2 (by simp)))
 
 private theorem capCoreHalfImmersion (i : Fin B.sphereCount)
     {p : ClosureSphere.{u} × EuclideanHalfSpace 1} (hp : p ∈ sphereHalfCollarSource) :
@@ -680,7 +683,7 @@ private theorem capCoreHalfImmersion (i : Fin B.sphereCount)
   filter_upwards [hopen.mem_nhds hp] with q hq
   change B.sphereCapSignedSeam i (q.1, 1 * q.2.val 0) = B.sphereCapCore (B.sphere i q)
   rw [one_mul, B.sphereCapSignedSeam_positive i q.1 (q.2.val 0) q.2.property hq]
-  rw [halfPoint_eq_self q.2 q.2.property rfl]
+  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq q.2 rfl]
 
 private theorem capBallOpenImmersion (i : Fin B.sphereCount) (x : ClosedCell 3)
     (hx : x ∈ sphereCapBallOpen) :

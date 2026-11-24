@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringComponent
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ElementarizeWiringSystem
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
@@ -346,7 +347,7 @@ theorem port_collar (e : T.OwnedSide i) (p : Torus × EuclideanHalfSpace 1)
         e.val p := by
   obtain ⟨⟨t, v⟩, h⟩ := p
   have hr : 0 ≤ h.val 0 := h.2
-  have hh : halfSpacePoint (h.val 0) hr = h := halfPoint_eq_self h hr rfl
+  have hh : halfSpacePoint (h.val 0) hr = h := (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (h.val 0) hr).symm.trans (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq h rfl)
   have hp' : h.val 0 < 1 := hp
   rw [sideCollar_shrink_reparam]
   change (collarPieceMap (D.level 0) (Wd.K e) (((planarBase.{u} 2 (Or.inl rfl)).shrink

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryDifferential
 
@@ -127,7 +128,7 @@ theorem surgeryQuotient_boundary :
       have h0 : p.2.val 0 = 0 :=
         (P.surgeryExternalDiffeomorphism_boundary_iff D E hd he hb hpatch j hp).mp (hSq.symm ▸ hq)
       have hp0 : p = (p.1, halfZero) :=
-        Prod.ext rfl (halfPoint_eq_self p.2 le_rfl h0.symm).symm
+        Prod.ext rfl ((DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 h0.symm).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl))
       refine ⟨E.torusMap j p.1, mem_iUnion.mpr ⟨j, ⟨p.1, rfl⟩⟩, ?_⟩
       rw [hp0] at hSq
       change P.surgeryExternalCollar E he j (p.1, halfZero) = q at hSq

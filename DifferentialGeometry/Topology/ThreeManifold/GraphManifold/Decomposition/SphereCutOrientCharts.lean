@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.ClosedModel
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellChart
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -83,10 +84,11 @@ theorem shellChart_smul (j : Fin 2) (z : Metric.sphere (0 : EuclideanSpace ℝ (
     z r hr hr2
   refine h.trans ?_
   congr 3
-  exact halfPoint_eq_self _ _ (by
-    rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left (add_nonneg (X.shellBase_pos j).le
-      (mul_nonneg (X.shellSlope_pos j).le (sub_nonneg.mpr hr)))]
-    rfl)
+  exact (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _).symm.trans
+    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq _ (by
+      rw [DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero, max_eq_left (add_nonneg (X.shellBase_pos j).le
+        (mul_nonneg (X.shellSlope_pos j).le (sub_nonneg.mpr hr)))]
+      rfl))
 
 variable (DQ : X.Q.Components)
 

@@ -1,6 +1,8 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 import DifferentialGeometry.Analysis.Complex.Circle
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
 import DifferentialGeometry.Analysis.Complex.UnitCircle
 import DifferentialGeometry.Topology.Manifold.InteriorConnected
 import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Composition
@@ -345,10 +347,6 @@ theorem holeNegChart_projection (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) 
     holeNegChart (mobiusLensGroup.projection x) = holeChartPoint (lensPair x).swap :=
   rfl
 
-theorem unitOf_ofReal_mul {r : ℝ} (hr : 0 < r) (v : Circle) : unitOf ((r : ℂ) * (v : ℂ)) = v := by
-  rw [← Complex.real_smul]
-  exact unitOf_smul hr v
-
 theorem coneScaleRatio_pos (q : ℂ × ℂ) (hq : coneSumP q ≠ 0) :
     0 < coneSecondScaleP q ^ 4 / ‖coneSumP q‖ :=
   div_pos (pow_pos (coneSecondScaleP_pos q) 4) (norm_pos_iff.mpr hq)
@@ -367,7 +365,7 @@ theorem solidChart_solidSection {y : PlaneLift.{u} × Circle} (hy : coneGood y) 
         EuclideanSpace ℝ (Fin 4))) := rfl
   rw [holeChartPoint_solidSectionLift hy] at h
   rw [solidChart, h]
-  exact Prod.ext rfl (unitOf_ofReal_mul (coneScaleRatio_pos _ hy) y.2)
+  exact Prod.ext rfl (unitOf_smul (coneScaleRatio_pos _ hy) y.2)
 
 theorem holeChartPoint_solidNegSectionLift {y : PlaneLift.{u} × Circle} (hy : coneNegGood y) :
     holeChartPoint (lensPair (sphereDownPoint (solidNegSectionLift y) :
@@ -394,7 +392,7 @@ theorem solidNegChart_solidNegSection {y : PlaneLift.{u} × Circle} (hy : coneNe
   refine Prod.ext rfl ?_
   dsimp only
   rw [Circle.coe_mul, circleI_sq_coe, show ∀ a b : ℂ, -(a * (-1 * b)) = a * b by intros; ring]
-  exact unitOf_ofReal_mul (coneScaleRatio_pos _ hy) y.2
+  exact unitOf_smul (coneScaleRatio_pos _ hy) y.2
 
 theorem contMDiffAt_solidChart {y : mobiusLens.{u}.Carrier}
     {x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1} (hx : lensDown y = mobiusLensGroup.projection x)
@@ -477,7 +475,7 @@ theorem solidSection_solidChart {y : mobiusLens.{u}.Carrier}
   refine exists_lensUnit_of_holeChartPoint (norm_sq_lensPair_sphere _) (norm_sq_lensPair_sphere x)
     hP2 h2 (hPS ▸ hS) hPS ?_ ?_
   · rw [hP, hY]
-  · rw [hP, unitOf_ofReal_mul (coneScaleRatio_pos _ hg), hY]
+  · rw [hP, ← Complex.real_smul, unitOf_smul (coneScaleRatio_pos _ hg), hY]
 
 theorem unitOf_neg {c : ℂ} (hc : c ≠ 0) : unitOf (-c) = circleI ^ 2 * unitOf c := by
   have hm : unitOf (-1 : ℂ) = circleI ^ 2 := by
@@ -541,7 +539,7 @@ theorem solidNegSection_solidNegChart {y : mobiusLens.{u}.Carrier}
     exact norm_sq_lensPair_sphere z
   obtain ⟨ε, hε, h⟩ := exists_lensUnit_of_holeChartPoint (hn _) (hn x) hP2 h1 (hPS ▸ hS) hPS
     (by rw [hP, hY]) (by
-      rw [hP, unitOf_ofReal_mul (coneScaleRatio_pos _ hg), hY]
+      rw [hP, ← Complex.real_smul, unitOf_smul (coneScaleRatio_pos _ hg), hY]
       dsimp only
       rw [unitOf_neg hc, ← mul_assoc, ← pow_add, show 2 + 2 = 4 from rfl, circleI_pow_four,
         one_mul])
@@ -913,7 +911,11 @@ def mobiusSeam (j : Fin 3) (hj : j.val ≠ 0) :
     change ((unitOf (mobiusBundleFibre _), unitOf (mobiusBundleFibre _) ^ 2 *
       (unitOf (mobiusBundleBase _ - planarCenter 3 j))⁻¹),
       4 * ‖mobiusBundleBase _ - planarCenter 3 j‖ - 2) = y
-    rw [hf, hsub, unitOf_ofReal_mul hpos, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle, circle_sq_mul_inv_inv, norm_mul,
+    have hmul : unitOf (((1 / 2 + y.2 / 4 : ℝ) : ℂ) *
+        ((y.1.1 ^ 2 * y.1.2⁻¹ : Circle) : ℂ)) = (y.1.1 ^ 2 * y.1.2⁻¹ : Circle) := by
+      rw [← Complex.real_smul]
+      exact unitOf_smul hpos _
+    rw [hf, hsub, hmul, show ∀ μ : Circle, unitOf (μ : ℂ) = μ from Complex.unitOf_circle, circle_sq_mul_inv_inv, norm_mul,
       Circle.norm_coe, mul_one, Complex.norm_real, Real.norm_of_nonneg hpos.le]
     exact Prod.ext rfl (by ring)
   right_inv' y hy := by
@@ -2113,7 +2115,7 @@ theorem mobiusFold_leftCollar_eventuallyEq (i : Fin 2) (t : Torus) :
   change (mobiusFold (solidInto i (solidCollar 2 q))).val = (mobiusSeamAt i (q.1, -q.2.val 0)).val
   rw [mobiusSeam_apply_val _ _ ⟨by linarith, by linarith⟩, mobiusFold_solidInto]
   have h := solidFoldAt_collar.{u} i q.1 h0 hq'
-  rw [halfPoint_eq_self q.2 h0 rfl] at h
+  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (q.2.val 0) h0, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq q.2 rfl] at h
   exact h
 
 theorem mobiusFold_rightCollarMatched_eventuallyEq (i : Fin 2) (t : Torus) :
@@ -2129,7 +2131,7 @@ theorem mobiusFold_rightCollarMatched_eventuallyEq (i : Fin 2) (t : Torus) :
     (mobiusSeamAt i (q.1, q.2.val 0)).val
   rw [mobiusSeam_apply_val _ _ ⟨by linarith, hq'⟩]
   have h := mobiusPantsFold_collar_eq_seam.{u} (holeOf i) (holeOf_ne i) q.1 h0 hq'
-  rw [halfPoint_eq_self q.2 h0 rfl] at h
+  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (q.2.val 0) h0, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq q.2 rfl] at h
   exact h
 
 theorem mfderiv_mobiusFold_leftCollar_apply (i : Fin 2) (t : Torus)
@@ -2603,7 +2605,7 @@ theorem holeShear_collar_one (t : Circle) {m : ℝ} (h0 : 0 ≤ m) (h1 : m ≤ 1
   have hn : ‖planarCollarFormula 3 1 ((t : ℂ), m) - 3 / 2‖ ≤ 3 / 4 := by
     rw [e, norm_mul, Circle.norm_coe, mul_one, Complex.norm_real, Real.norm_of_nonneg hpos.le]
     linarith
-  rw [holeShear_of_near_one hn, e, unitOf_ofReal_mul hpos]
+  rw [holeShear_of_near_one hn, e, ← Complex.real_smul, unitOf_smul hpos]
 
 theorem holeShear_collar_two (t : Circle) {m : ℝ} (h0 : 0 ≤ m) (h1 : m ≤ 1) :
     holeShear (planarCollarFormula 3 2 ((t : ℂ), m)) = 1 := by

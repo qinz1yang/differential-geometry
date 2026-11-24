@@ -1,5 +1,6 @@
 module
 
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MobiusTwistedCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.OnePiece
 
@@ -361,7 +362,8 @@ theorem mobiusSphereParam_phase (w : ℂ) (κ : Circle) :
   rw [show ((mobiusSphereScale w : ℂ) * κ) * (w + 1) -
     ((mobiusSphereScale w : ℂ) * κ) * (w - 1) =
       ((2 * mobiusSphereScale w : ℝ) : ℂ) * κ by push_cast; ring]
-  exact unitOf_ofReal_mul (by positivity [mobiusSphereScale_pos w]) κ
+  rw [← Complex.real_smul]
+  exact unitOf_smul (by positivity [mobiusSphereScale_pos w]) κ
 
 theorem mobiusSphereInverse_param (p : ℂ × Circle) :
     mobiusSphereInverse (mobiusSphereParam p.1 p.2) = p :=

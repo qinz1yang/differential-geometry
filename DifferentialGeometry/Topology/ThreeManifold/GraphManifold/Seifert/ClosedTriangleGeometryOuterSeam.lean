@@ -1,5 +1,6 @@
 module
 
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 import DifferentialGeometry.Analysis.Complex.UnitCircle
@@ -85,8 +86,11 @@ theorem outerBwd_fst_ne_zero {y : ℂ × Circle} (hy : ‖y.1‖ < 7 / 2) :
   exact (Real.rpow_pos_of_pos (by linarith) _).ne'
 
 theorem unitOf_outerBwd_fst {y : ℂ × Circle} (hy : ‖y.1‖ < 7 / 2) :
-    unitOf (outerBwd P p q a b y).1 = unitOf y.1 ^ (-b) * y.2 ^ a :=
-  unitOf_ofReal_mul (Real.rpow_pos_of_pos (by linarith) _) _
+    unitOf (outerBwd P p q a b y).1 = unitOf y.1 ^ (-b) * y.2 ^ a := by
+  change unitOf ((((7 - 2 * ‖y.1‖) ^ ((P : ℝ)⁻¹) : ℝ) : ℂ) *
+    ((unitOf y.1 ^ (-b) * y.2 ^ a : Circle) : ℂ)) = unitOf y.1 ^ (-b) * y.2 ^ a
+  rw [← Complex.real_smul]
+  exact unitOf_smul (Real.rpow_pos_of_pos (by linarith) _) _
 
 theorem norm_outerFwd_fst {y : ℂ × Circle} (hy : ‖y.1‖ ^ P < 7) :
     ‖(outerFwd P p q a b y).1‖ = 7 / 2 - ‖y.1‖ ^ P / 2 := by
@@ -94,8 +98,11 @@ theorem norm_outerFwd_fst {y : ℂ × Circle} (hy : ‖y.1‖ ^ P < 7) :
   linarith
 
 theorem unitOf_outerFwd_fst {y : ℂ × Circle} (hy : ‖y.1‖ ^ P < 7) :
-    unitOf (outerFwd P p q a b y).1 = unitOf y.1 ^ (-p) * y.2 ^ a :=
-  unitOf_ofReal_mul (by linarith) _
+    unitOf (outerFwd P p q a b y).1 = unitOf y.1 ^ (-p) * y.2 ^ a := by
+  change unitOf ((((7 / 2 - ‖y.1‖ ^ P / 2 : ℝ)) : ℂ) *
+    ((unitOf y.1 ^ (-p) * y.2 ^ a : Circle) : ℂ)) = unitOf y.1 ^ (-p) * y.2 ^ a
+  rw [← Complex.real_smul]
+  exact unitOf_smul (by linarith) _
 
 variable (hP : P ≠ 0) (hdet : p * b - a * q = 1)
 include hdet

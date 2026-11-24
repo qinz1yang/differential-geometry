@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveAbsorb
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplit
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
@@ -112,10 +113,12 @@ theorem halfSpaceScale_coord (hδ : 0 < δ) (s : EuclideanHalfSpace 1) :
 
 theorem halfSpaceScale_halfPoint (hδ : 0 < δ) (s : ℝ) (hs : 0 ≤ s) :
     halfSpaceScale hδ (halfSpacePoint s hs) = halfSpacePoint (δ * s) (mul_nonneg hδ.le hs) :=
-  (halfPoint_eq_self _ _ (halfSpaceScale_coord hδ _).symm).symm
+  ((DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq (halfSpaceScale hδ (halfSpacePoint s hs)) (halfSpaceScale_coord hδ _).symm).symm.trans
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (δ * s) (mul_nonneg hδ.le hs)))
 
 theorem halfSpaceScale_halfZero (hδ : 0 < δ) : halfSpaceScale hδ halfZero = halfZero :=
-  (halfSpaceScale_halfPoint hδ 0 le_rfl).trans (halfPoint_eq_self _ _ (by simp [halfZero]; rfl))
+  (halfSpaceScale_halfPoint hδ 0 le_rfl).trans ((DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (δ * 0) (mul_nonneg hδ.le le_rfl)).symm.trans
+      (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq halfZero (by simp [halfZero]; rfl)))
 
 def realScale (hδ : 0 < δ) : ℝ ≃ₘ⟮𝓘(ℝ, ℝ), 𝓘(ℝ, ℝ)⟯ ℝ where
   toFun s := δ * s

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Opposite
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Piece
 import all Mathlib.Algebra.Group.Basic
@@ -191,7 +192,7 @@ theorem cutMap_leftCollar (G : TorusPresentation W) (k : Fin G.pairing.count)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     G.cutMap (G.pairing.leftCollar k p) = G.seam k (p.1, -(p.2.val 0)) := by
   rw [G.seam_negative k p.1 _ (neg_nonpos.mpr p.2.property) (neg_lt_neg hp),
-    halfPoint_eq_self p.2 _ (neg_neg _)]
+    ← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 (neg_neg _)]
   rfl
 
 theorem cutMap_rightCollar (G : TorusPresentation W) (k : Fin G.pairing.count)
@@ -199,7 +200,7 @@ theorem cutMap_rightCollar (G : TorusPresentation W) (k : Fin G.pairing.count)
     G.cutMap (G.pairing.rightCollar k p) =
       G.seam k ((G.pairing.matching k).symm p.1, p.2.val 0) := by
   rw [G.seam_positive k _ _ p.2.property hp, Diffeomorph.apply_symm_apply,
-    halfPoint_eq_self p.2 _ rfl]
+    ← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 rfl]
   rfl
 
 def sideIndex (G : TorusPresentation W) : G.Side → Fin G.pairing.count ⊕ Fin G.externalCount
@@ -262,8 +263,10 @@ theorem disjoint_leftCollar_rightCollar (G : TorusPresentation W) (k : Fin G.pai
   have h0' : a'.val 0 = 0 := by
     simp only at h2
     linarith
-  have ha : a = halfZero := (halfPoint_eq_self a le_rfl h0.symm).symm
-  have ha' : a' = halfZero := (halfPoint_eq_self a' le_rfl h0'.symm).symm
+  have ha : a = halfZero :=
+    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq a h0.symm).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl)
+  have ha' : a' = halfZero :=
+    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq a' h0'.symm).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl)
   subst ha ha'
   rw [G.pairing.left_zero] at hpq
   rw [G.pairing.right_zero] at hpq

@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
@@ -68,13 +70,6 @@ def CircleFibration.toComponent {C : CompactCarrier.{u}} (D : C.Components) (i :
     (F : CircleFibration C (D.piece i)) : CircleFibration (componentCarrier C D i) ⊤ :=
   F.ofDiffeomorph (DifferentialGeometry.Manifold.topOpensDiffeomorph (I := C.model) (D.piece i))
 
-theorem halfPoint_eq_self (h : EuclideanHalfSpace 1) {s : ℝ} (hs : 0 ≤ s) (e : s = h.val 0) :
-    halfSpacePoint s hs = h := by
-  subst e
-  refine Subtype.ext (PiLp.ext fun j => ?_)
-  rw [Subsingleton.elim j 0]
-  rfl
-
 theorem isPreconnected_halfCollarSource : IsPreconnected halfCollarSource := by
   let f : ℝ → EuclideanHalfSpace 1 := fun s => halfSpacePoint (max s 0) (le_max_right s 0)
   have hf : Continuous f := Continuous.subtype_mk
@@ -87,7 +82,10 @@ theorem isPreconnected_halfCollarSource : IsPreconnected halfCollarSource := by
       change max s 0 < 1
       exact max_lt hs.2 one_pos
     · intro hh
-      refine ⟨h.val 0, ⟨h.property, hh⟩, halfPoint_eq_self h _ (max_eq_left h.property)⟩
+      refine ⟨h.val 0, ⟨h.property, hh⟩,
+        (halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _).symm.trans
+          (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq h
+            (max_eq_left h.property))⟩
   have hS : IsPreconnected {h : EuclideanHalfSpace 1 | h.val 0 < 1} :=
     himg ▸ isPreconnected_Ico.image f hf.continuousOn
   have : halfCollarSource =
@@ -182,7 +180,8 @@ theorem cutMap_leftCollar (G : RawGraphPresentation W) (k : Fin G.pairing.count)
     {p : Torus × EuclideanHalfSpace 1} (hp : p ∈ halfCollarSource) :
     G.cutMap (G.pairing.leftCollar k p) = G.seam k (p.1, -(p.2.val 0)) := by
   rw [G.seam_negative k p.1 _ (neg_nonpos.mpr p.2.property) (neg_lt_neg hp),
-    halfPoint_eq_self p.2 _ (neg_neg _)]
+    ← halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _,
+    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 (neg_neg _)]
   rfl
 
 theorem cutMap_rightCollar (G : RawGraphPresentation W) (k : Fin G.pairing.count)
@@ -190,7 +189,8 @@ theorem cutMap_rightCollar (G : RawGraphPresentation W) (k : Fin G.pairing.count
     G.cutMap (G.pairing.rightCollar k p) =
       G.seam k ((G.pairing.matching k).symm p.1, p.2.val 0) := by
   rw [G.seam_positive k _ _ p.2.property hp, Diffeomorph.apply_symm_apply,
-    halfPoint_eq_self p.2 _ rfl]
+    ← halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _,
+    DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 rfl]
   rfl
 
 theorem neg_mem_signedCollarSource {a : ℝ} (t : Torus) (h0 : 0 ≤ a) (h1 : a < 1) :
@@ -261,8 +261,12 @@ theorem disjoint_leftCollar_rightCollar (G : RawGraphPresentation W) (k : Fin G.
   have h0' : a'.val 0 = 0 := by
     simp only at h2
     linarith
-  have ha : a = halfZero := (halfPoint_eq_self a le_rfl h0.symm).symm
-  have ha' : a' = halfZero := (halfPoint_eq_self a' le_rfl h0'.symm).symm
+  have ha : a = halfZero :=
+    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq a h0.symm).symm.trans
+      (halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl)
+  have ha' : a' = halfZero :=
+    (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq a' h0'.symm).symm.trans
+      (halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl)
   subst ha ha'
   rw [G.pairing.left_zero] at hpq
   rw [G.pairing.right_zero] at hpq

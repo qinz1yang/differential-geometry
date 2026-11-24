@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.Manifold.Collar.CarrierInteriorPush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CollarGermAdapter
 public import DifferentialGeometry.Topology.Manifold.Sigma
@@ -302,13 +303,13 @@ theorem fold_leftCollar (c : Fin S.seamCount) {p : Torus × EuclideanHalfSpace 1
     S.fold (S.sideCollar (S.side c true) p) = S.seam c (p.1, -(p.2.val 0)) := by
   have h0 : -(p.2.val 0) ≤ 0 := neg_nonpos.mpr p.2.property
   have h1 : -1 < -(p.2.val 0) := neg_lt_neg hp
-  rw [S.seam_neg c p.1 _ h0 h1, S.fold_sideCollar, halfPoint_eq_self p.2 _ (neg_neg _)]
+  rw [S.seam_neg c p.1 _ h0 h1, S.fold_sideCollar, ← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 (neg_neg _)]
 
 theorem fold_rightCollar (c : Fin S.seamCount) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) :
     S.fold (S.sideCollar (S.side c false) (S.matching c p.1, p.2)) =
       S.seam c (p.1, p.2.val 0) := by
-  rw [S.seam_pos c p.1 _ p.2.property hp, S.fold_sideCollar, halfPoint_eq_self p.2 _ rfl]
+  rw [S.seam_pos c p.1 _ p.2.property hp, S.fold_sideCollar, ← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 rfl]
 
 theorem fold_leftPt (c : Fin S.seamCount) (t : Torus) :
     S.fold (S.leftPt c t) = S.seam c (t, 0) := by
@@ -544,7 +545,7 @@ theorem eq_halfZero_of_isBoundaryPoint (σ : S.Side) {p : Torus × EuclideanHalf
     (hp : p ∈ halfCollarSource) (hb : k.model.IsBoundaryPoint (S.sideCollar σ p)) :
     p = (p.1, halfZero) := by
   rcases eq_or_lt_of_le p.2.property with h0 | h0
-  · exact Prod.ext rfl (halfPoint_eq_self p.2 le_rfl h0).symm
+  · exact Prod.ext rfl ((DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 h0).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl))
   · exact absurd (S.sideCollar_isInteriorPoint σ hp h0)
       ((ModelWithCorners.isBoundaryPoint_iff_not_isInteriorPoint _).mp hb)
 
@@ -889,7 +890,7 @@ theorem isLocalDiffeomorphAt_externalMap (i : Fin S.externalCount)
   have hc := (S.sideCollar (S.externalSide i)).isLocalDiffeomorphAt halfCollarModel k.model ∞
     ((S.sideCollar_source _).symm ▸ hp)
   rcases eq_or_lt_of_le p.2.property with h0 | h0
-  · have hpz : p = (p.1, halfZero) := Prod.ext rfl (halfPoint_eq_self p.2 le_rfl h0).symm
+  · have hpz : p = (p.1, halfZero) := Prod.ext rfl ((DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 h0).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl))
     have hf : IsLocalDiffeomorphAt k.model W.model ∞ S.fold
         (S.sideCollar (S.externalSide i) p) := by
       rw [hpz]

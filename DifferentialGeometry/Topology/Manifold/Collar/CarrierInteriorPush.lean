@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.CategoryTheory.ComposableArrows.Basic
 public import Mathlib.CategoryTheory.Groupoid.Subgroupoid
@@ -145,7 +146,8 @@ theorem half_lt_of_not_mem_shell {j : Fin n} {p : C.Carrier} (hp : p ∈ (T.coll
   · refine Prod.ext rfl ?_
     change collarHalfPoint (q.2.val 0) = q.2
     rw [collarHalfPoint]
-    exact halfPoint_eq_self q.2 (le_max_right _ _) (max_eq_left q.2.property)
+    exact (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _).symm.trans
+      (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq q.2 (max_eq_left q.2.property))
   · exact (T.collar j).right_inv' hp
 
 theorem continuous_pushMap :

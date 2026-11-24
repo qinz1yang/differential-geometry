@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibreCollarAvoidance
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FibrePairingTopology
@@ -558,7 +559,8 @@ theorem fibreRetainedSeam_zero (j : Fin G.pairing.count) (t : Torus) :
   have hp := G.fibreRetainedSeam_negative φ h3 hI hδ hδ1 K O hOs hleft hright L O_L
     hO_Ls ι hι hrange hsm hbij ho hO η hη hO_L ρ hρ j t 0 le_rfl (by norm_num)
   have hz : halfSpacePoint (-0) (neg_nonneg.mpr (le_refl (0 : ℝ))) = halfZero :=
-    halfPoint_eq_self halfZero _ (by change -(0 : ℝ) = 0; simp)
+    (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _).symm.trans
+      (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq halfZero (by change -(0 : ℝ) = 0; simp))
   rw [hz] at hp
   let P := G.fibreRetainedPairing φ h3 hI K ι hι hrange hsm hbij ho O hO
     hδ hδ1 hleft hright

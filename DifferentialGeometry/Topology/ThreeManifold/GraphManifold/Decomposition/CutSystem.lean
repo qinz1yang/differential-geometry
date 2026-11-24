@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.Manifold.Collar.CarrierInteriorPush
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Seams
@@ -181,7 +182,7 @@ theorem cutMap_portPoint_inl (c : Fin D.seamCount) (b : Bool) {p : Torus × Eucl
     D.cutMap (D.portPoint (.inl (c, b)) p) =
       (D.seam c).collar (p.1, if b then -p.2.val 0 else p.2.val 0) := by
   have h := D.lift_eq c b p.1 (p.2.val 0) p.2.property hp
-  rw [halfPoint_eq_self p.2 p.2.property rfl] at h
+  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 rfl] at h
   exact h
 
 theorem cutMap_portPoint_inr (i : Fin n) {p : Torus × EuclideanHalfSpace 1}
@@ -231,7 +232,7 @@ theorem portPoint_not_mem_portTarget_flip (c : Fin D.seamCount) {b b' : Bool} (h
     refine Prod.ext rfl ?_
     change Manifold.collarHalfPoint (p.2.val 0 + 0) = p.2
     rw [add_zero, clampHalf_of_nonneg p.2.property]
-    exact halfPoint_eq_self p.2 p.2.property rfl
+    exact (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg _ _).symm.trans (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 rfl)
   have hcont : ContinuousAt (fun ε => D.portPoint (.inl (c, b)) (γ ε)) 0 := by
     change ContinuousAt (D.portPoint (.inl (c, b)) ∘ γ) 0
     refine ContinuousAt.comp ?_ hγ.continuousAt

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelFold
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelNeckApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugMap
@@ -107,7 +108,7 @@ theorem F_shellChart_mem_neck {η : ℝ} (hη0 : 0 ≤ η) (hη : η ≤ 1) {w :
       exact (hcw (mem_iUnion.mpr ⟨_, hcap⟩)).elim
     · have hp' : h.val 0 < s₀ := hp
       rcases (h.2 : 0 ≤ h.val 0).lt_or_eq with hpos | hzero
-      · have hh : h = halfSpacePoint (h.val 0) h.2 := (halfPoint_eq_self h h.2 rfl).symm
+      · have hh : h = halfSpacePoint (h.val 0) h.2 := ((DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq h rfl).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (h.val 0) h.2))
         refine ⟨z, h.val 0, hpos, by nlinarith [mul_nonneg hμ.le hη0], ?_⟩
         rw [← hcwe, hh]
         exact X.F_capCore_sphere hFs hF t z hpos (by linarith)

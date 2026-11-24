@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import Mathlib.Topology.Homeomorph.Quotient
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Calculus
 import DifferentialGeometry.Topology.Combinatorics.FinTwo
@@ -2205,7 +2206,8 @@ theorem outerFillingSignedModel_host_zero (q : ℤ) (t : Torus) :
           ((Merge.sectionFilling q).matching t).2) := by
   rw [outerFillingSignedModel_cap q t 0 (by norm_num) le_rfl]
   have hz : halfSpacePoint (-(0 : ℝ)) (neg_nonneg.mpr (le_refl 0)) = halfZero := by
-    exact halfPoint_eq_self halfZero _ (by change -(0 : ℝ) = 0; norm_num)
+    exact (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (-(0 : ℝ)) (neg_nonneg.mpr (le_refl 0))).symm.trans
+      (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq halfZero (by change -(0 : ℝ) = 0; norm_num))
   rw [hz]
   change outerFillingCutModel q (Sum.inr (solidCollar 1 (t, halfZero))) = _
   rw [outerFillingCutModel_boundary]

@@ -1,5 +1,6 @@
 module
 
+import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.LinearSeams
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusBigonIsotopy
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TorusCurveRelativePush
@@ -108,8 +109,11 @@ theorem extMap_of_lt {G : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p) {x : ℂ × Ci
 
 theorem extMap_real_mul (G : ℝ → TDiff) {r : ℝ} (hr : 1 ≤ r) (u w : Circle) :
     extMap G ((r : ℂ) * (u : ℂ), w) = ((r : ℂ) * ((G 0 (u, w)).1 : ℂ), (G 0 (u, w)).2) := by
+  have hcoe : unitOf ((r : ℂ) * (u : ℂ)) = u := by
+    rw [← Complex.real_smul]
+    exact unitOf_smul (by linarith : (0 : ℝ) < r) u
   simp only [extMap, DifferentialGeometry.Analysis.norm_real_mul_circle (by linarith : (0 : ℝ) ≤ r),
-    DifferentialGeometry.Topology.ThreeManifold.Seifert.unitOf_ofReal_mul (by linarith : (0 : ℝ) < r), extCut_of_ge hr]
+    hcoe, extCut_of_ge hr]
 
 theorem extMap_extMap {G H : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p)
     (hHG : ∀ t p, H t (G t p) = p) (x : ℂ × Circle) : extMap H (extMap G x) = x := by
@@ -124,7 +128,10 @@ theorem extMap_extMap {G H : ℝ → TDiff} (hG1 : ∀ p, G 1 p = p)
     set q := G t (unitOf x.1, x.2) with hq
     have he : extMap G x = (((‖x.1‖ : ℝ) : ℂ) * (q.1 : ℂ), q.2) := rfl
     rw [he]
-    simp only [extMap, DifferentialGeometry.Analysis.norm_real_mul_circle hpos.le, DifferentialGeometry.Topology.ThreeManifold.Seifert.unitOf_ofReal_mul hpos]
+    have hcoe : unitOf (((‖x.1‖ : ℝ) : ℂ) * (q.1 : ℂ)) = q.1 := by
+      rw [← Complex.real_smul]
+      exact unitOf_smul hpos q.1
+    simp only [extMap, DifferentialGeometry.Analysis.norm_real_mul_circle hpos.le, hcoe]
     change (((‖x.1‖ : ℝ) : ℂ) * ((H t (q.1, q.2)).1 : ℂ), (H t (q.1, q.2)).2) = x
     rw [show ((q.1, q.2) : Torus) = q from rfl, hq, hHG]
     refine Prod.ext ?_ rfl

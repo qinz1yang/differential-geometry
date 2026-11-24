@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelFoldApplications
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlace
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutRelPlugCut
@@ -209,7 +210,7 @@ theorem exists_placedPiece [ConnectedSpace P.Carrier] (hPk : P.kind = .withBound
     have hhalf : halfSpaceScale hν p.2 = halfSpacePoint (ν * p.2.val 0) hs0 := by
       rw [← halfSpaceScale_halfPoint hν (p.2.val 0) hp0]
       congr 1
-      exact (halfPoint_eq_self p.2 hp0 rfl).symm
+      exact (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 rfl).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (p.2.val 0) hp0)
     rw [hmap, hlift_apply, e.symm_apply_apply, hhalf]
     change Y.placedPlugMap F Ψ φ Θ h (Y.ports.collar (Y.portIndex t)
       (Y.marking t (torusConj (ε t) p.1), halfSpacePoint (ν * p.2.val 0) hs0)) = _

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCarrier
 public import DifferentialGeometry.Topology.Homology.HurewiczThreeWitness
 
@@ -179,7 +180,8 @@ theorem sphereCutSideSet_open (b : Bool) : IsOpen (sphereCutSideSet c A b) := by
     have hps : p ∈ sphereHalfCollarSource :=
       (sphereCutFullCollar_source c hs hd 0 b).subset (hVs hp)
     by_cases hzero : p.2.val 0 = 0
-    · have he : p.2 = halfZero := (halfPoint_eq_self p.2 le_rfl hzero.symm).symm
+    · have he : p.2 = halfZero :=
+        (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_of_eq p.2 hzero.symm).symm.trans (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg 0 le_rfl)
       right
       refine ⟨p.1, ?_⟩
       change sphereCutZero c 0 b p.1 = sphereCutFullCollar c hs hd 0 b (p.1, p.2)
