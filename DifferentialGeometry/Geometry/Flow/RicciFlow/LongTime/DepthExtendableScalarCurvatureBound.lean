@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarBound
-public import DifferentialGeometry.Topology.Compactness.SubsequenceUniformBoundAtLeastOne
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarSameSlabBound
 
 @[expose] public section

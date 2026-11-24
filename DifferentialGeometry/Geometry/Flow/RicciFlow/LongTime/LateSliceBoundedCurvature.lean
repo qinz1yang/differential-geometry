@@ -2,7 +2,6 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceDichotomy
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

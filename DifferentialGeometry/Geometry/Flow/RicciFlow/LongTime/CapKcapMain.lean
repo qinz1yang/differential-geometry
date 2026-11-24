@@ -3,13 +3,11 @@ module
 public import DifferentialGeometry.Geometry.Neck.StandardCapBallWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapInitScalar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapRecordsCompat
-public import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowScalarEstimate
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LapRJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedCapWindowUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelInputs
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

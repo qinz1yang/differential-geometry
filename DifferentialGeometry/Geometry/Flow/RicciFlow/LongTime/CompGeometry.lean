@@ -1,9 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Bundle.VectorField.Pushforward
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.FixedDomain
-public import DifferentialGeometry.Topology.Manifold.Diffeomorph
 
 @[expose] public section
 

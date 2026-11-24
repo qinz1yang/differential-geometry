@@ -8,7 +8,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateLinkedWi
 public import DifferentialGeometry.Geometry.Curvature.DerivativeNormScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedCapWindowUniform
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceKernelInputs
-import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section
 

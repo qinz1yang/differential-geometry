@@ -1,6 +1,5 @@
 module
 
-public import DifferentialGeometry.Analysis.Estimates.ParabolicWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapBirthBudgetCutoffRecords
 
 @[expose] public section

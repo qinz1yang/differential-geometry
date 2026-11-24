@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
-public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Locality
 
 @[expose] public section
 
