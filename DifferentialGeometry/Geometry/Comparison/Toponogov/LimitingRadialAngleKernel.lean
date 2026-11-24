@@ -7,8 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.Toponogov.LimitingRadialA
 
 set_option autoImplicit false
 noncomputable section
-open Filter Set
-open scoped Topology
+open Set
 
 namespace DifferentialGeometry.Toponogov
 

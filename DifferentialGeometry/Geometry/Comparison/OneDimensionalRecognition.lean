@@ -9,7 +9,6 @@ public import DifferentialGeometry.Topology.MetricSpace.SegmentCurves
 set_option autoImplicit false
 
 open Set Metric
-open scoped ENNReal
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

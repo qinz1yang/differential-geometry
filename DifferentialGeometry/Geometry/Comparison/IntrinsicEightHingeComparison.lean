@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.IntrinsicLocalComparison
 
 set_option autoImplicit false
 
-open Set Filter Metric Topology
+open Set Topology
 
 namespace Metric.MinimizingHinge
 

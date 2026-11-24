@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Comparison.LineDistance
 
 set_option autoImplicit false
 
-open Set Filter Topology
+open Set Topology
 
 namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 

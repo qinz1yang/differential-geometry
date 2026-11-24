@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Bundle Filter Manifold Set TopologicalSpace
+open Bundle Set TopologicalSpace
 open scoped Manifold ContDiff Topology
 open DifferentialGeometry.Geometry.Riemannian.Variation
 
