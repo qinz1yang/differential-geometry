@@ -20,10 +20,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace H Q] [IsManifold I ∞ Q]
 
 omit [TopologicalSpace Q] in
-theorem initialRamp_projection_lift (γ : Surgery.Topology.Circle → Q) (x t : ℝ) :
-    (initialRamp γ).projection.lift x t = γ x := rfl
-
-omit [TopologicalSpace Q] in
 theorem initialRamp_y (γ : Surgery.Topology.Circle → Q) (x t : ℝ) :
     (initialRamp γ).y x t = x := rfl
 
