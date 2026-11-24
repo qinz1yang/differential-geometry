@@ -140,20 +140,6 @@ theorem planarScalarOperator_comp_complex_conjugate
   rw [planarScalarOperator, hD]
   simpa only [K, b, mul_add, add_assoc] using hid
 
-private theorem normalized_power_hasFDerivAt (m : ℕ) (center z : ℂ) :
-    HasFDerivAt (fun v : ℂ => center + v ^ (m + 1) / ((m + 1 : ℕ) : ℂ))
-      (ContinuousLinearMap.mul ℝ ℂ (z ^ m)) z := by
-  have hm : ((m + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
-  have hd : HasDerivAt
-      (fun v : ℂ => center + v ^ (m + 1) / ((m + 1 : ℕ) : ℂ)) (z ^ m) z := by
-    convert (hasDerivAt_const z center).add
-      ((hasDerivAt_pow (m + 1) z).div_const ((m + 1 : ℕ) : ℂ)) using 1
-    simp only [Nat.add_sub_cancel, zero_add, mul_div_cancel_left₀ _ hm]
-  convert hd.hasFDerivAt.restrictScalars ℝ using 1
-  ext v
-  change z ^ m * v = v * z ^ m
-  exact mul_comm _ _
-
 theorem planarScalarOperator_normalized_power_pullback
     {m : ℕ} (hm : 1 ≤ m) (center : ℂ) {w : ℂ} (hw : w ≠ 0)
     (A : Matrix (Fin 2) (Fin 2) ℝ) (beta : ℂ) (c : ℝ) {f : ℂ → ℝ}
@@ -166,15 +152,28 @@ theorem planarScalarOperator_normalized_power_pullback
     ‖w ^ m‖ ^ 2 * planarScalarOperator (fun _ => A)
       (fun _ => ![beta.re, beta.im]) (fun _ => c) f (P w) := by
   intro P K b
+  have hderiv (z : ℂ) :
+      HasFDerivAt (fun v : ℂ => center + v ^ (m + 1) / ((m + 1 : ℕ) : ℂ))
+        (ContinuousLinearMap.mul ℝ ℂ (z ^ m)) z := by
+    have hm : ((m + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero m
+    have hd : HasDerivAt
+        (fun v : ℂ => center + v ^ (m + 1) / ((m + 1 : ℕ) : ℂ)) (z ^ m) z := by
+      convert (hasDerivAt_const z center).add
+        ((hasDerivAt_pow (m + 1) z).div_const ((m + 1 : ℕ) : ℂ)) using 1
+      simp only [Nat.add_sub_cancel, zero_add, mul_div_cancel_left₀ _ hm]
+    convert hd.hasFDerivAt.restrictScalars ℝ using 1
+    ext v
+    change z ^ m * v = v * z ^ m
+    exact mul_comm _ _
   have hP : ContDiffAt ℝ 2 P w :=
     contDiffAt_const.add ((contDiffAt_id.pow (m + 1)).div_const ((m + 1 : ℕ) : ℂ))
   have hfirst (v : ℂ) : fderiv ℝ P w v = w ^ m * v := by
-    rw [(normalized_power_hasFDerivAt m center w).fderiv]
+    rw [(hderiv w).fderiv]
     rfl
   have hsecond (v t : ℂ) :
       fderiv ℝ (fderiv ℝ P) w v t = ((m : ℂ) * w ^ (m - 1)) * v * t := by
     have hfun : fderiv ℝ P = fun z => ContinuousLinearMap.mul ℝ ℂ (z ^ m) :=
-      funext fun z => (normalized_power_hasFDerivAt m center z).fderiv
+      funext fun z => (hderiv z).fderiv
     rw [hfun]
     have hp := (hasDerivAt_pow m w).hasFDerivAt.restrictScalars ℝ
     have hd := ((ContinuousLinearMap.mul ℝ ℂ).hasFDerivAt.comp w hp).fderiv
