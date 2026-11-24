@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Slope
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
 public import DifferentialGeometry.Geometry.Metric.SmoothMapLipschitz
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.FoldFirstVariation
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.LocalAreaMinimality

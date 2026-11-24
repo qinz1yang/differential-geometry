@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
 public import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
 public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension

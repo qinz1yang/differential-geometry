@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
 public import DifferentialGeometry.Analysis.Integration.Measure.SmoothNullImage
 public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary

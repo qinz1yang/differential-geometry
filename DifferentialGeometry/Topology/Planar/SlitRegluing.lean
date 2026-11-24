@@ -9,7 +9,7 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
 public import DifferentialGeometry.Analysis.Integration.Measure.LipschitzSetTransport
 
 @[expose] public section

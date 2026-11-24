@@ -6,7 +6,7 @@ Authors: DifferentialGeometry contributors
 module
 
 public import Mathlib.Tactic.FinCases
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
 public import DifferentialGeometry.Geometry.Measure.Area.ForwardPhaseAnnulus
 public import DifferentialGeometry.Geometry.Measure.Area.Reparametrization
 

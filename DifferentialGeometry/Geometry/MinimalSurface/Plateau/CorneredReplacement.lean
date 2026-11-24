@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
-public import DifferentialGeometry.Analysis.Calculus.Interpolation.FiniteClosedCover
+public import DifferentialGeometry.Analysis.Calculus.Interpolation.LipschitzSelection
 public import DifferentialGeometry.Geometry.Measure.Area.LocalReparametrization
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.CorneredRadial
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SmoothExtension
