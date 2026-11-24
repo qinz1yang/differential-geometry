@@ -25,50 +25,6 @@ variable [SigmaCompactSpace M] [T2Space M]
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Integral.DivergenceTheorem
 
-private lemma traceChristoffelAlg
-    {Idx : Type*} [Fintype Idx]
-    (gInv : Idx → Idx → ℝ) (D : Idx → Idx → Idx → ℝ)
-    (hsym : ∀ i j : Idx, gInv i j = gInv j i) (p : Idx) :
-    (∑ a : Idx,
-        (1 / 2 : ℝ) *
-          ∑ l : Idx, gInv a l * (D p a l + D a p l - D l p a))
-      =
-    (1 / 2 : ℝ) * ∑ i : Idx, ∑ j : Idx, gInv i j * D p i j := by
-  classical
-  let S₁ : ℝ := ∑ a : Idx, ∑ l : Idx, gInv a l * D p a l
-  let S₂ : ℝ := ∑ a : Idx, ∑ l : Idx, gInv a l * D a p l
-  let S₃ : ℝ := ∑ a : Idx, ∑ l : Idx, gInv a l * D l p a
-  have hS₃ : S₃ = S₂ := by
-    unfold S₂ S₃
-    calc
-      (∑ a : Idx, ∑ l : Idx, gInv a l * D l p a)
-          = ∑ l : Idx, ∑ a : Idx, gInv a l * D l p a := by
-            rw [Finset.sum_comm]
-      _ = ∑ l : Idx, ∑ a : Idx, gInv l a * D l p a := by
-            refine Finset.sum_congr rfl fun l _ => ?_
-            refine Finset.sum_congr rfl fun a _ => ?_
-            rw [hsym a l]
-      _ = ∑ a : Idx, ∑ l : Idx, gInv a l * D a p l := rfl
-  have hsplit :
-      (∑ a : Idx, ∑ l : Idx, gInv a l * (D p a l + D a p l - D l p a))
-        = S₁ + S₂ - S₃ := by
-    unfold S₁ S₂ S₃
-    simp only [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
-  calc
-    (∑ a : Idx,
-        (1 / 2 : ℝ) *
-          ∑ l : Idx, gInv a l * (D p a l + D a p l - D l p a))
-        =
-      (1 / 2 : ℝ) *
-        (∑ a : Idx, ∑ l : Idx, gInv a l * (D p a l + D a p l - D l p a)) := by
-          rw [Finset.mul_sum]
-    _ = (1 / 2 : ℝ) * (S₁ + S₂ - S₃) := by
-          rw [hsplit]
-    _ = (1 / 2 : ℝ) * S₁ := by
-          rw [hS₃]
-          ring
-    _ = (1 / 2 : ℝ) * ∑ i : Idx, ∑ j : Idx, gInv i j * D p i j := rfl
-
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] in
 omit [InnerProductSpace ℝ E] in
 theorem lcTrace_halfTrace
@@ -125,7 +81,40 @@ theorem lcTrace_halfTrace
     _ =
       (1 / 2 : ℝ) * ∑ i : Fin (Module.finrank ℝ E),
         ∑ j : Fin (Module.finrank ℝ E), gInv i j * D p i j := by
-          exact traceChristoffelAlg gInv D hsym p
+            classical
+            let S₁ : ℝ := ∑ a : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E), gInv a l * D p a l
+            let S₂ : ℝ := ∑ a : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E), gInv a l * D a p l
+            let S₃ : ℝ := ∑ a : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E), gInv a l * D l p a
+            have hS₃ : S₃ = S₂ := by
+              unfold S₂ S₃
+              calc
+                (∑ a : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E), gInv a l * D l p a)
+                    = ∑ l : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E), gInv a l * D l p a := by
+                      rw [Finset.sum_comm]
+                _ = ∑ l : Fin (Module.finrank ℝ E), ∑ a : Fin (Module.finrank ℝ E), gInv l a * D l p a := by
+                      refine Finset.sum_congr rfl fun l _ => ?_
+                      refine Finset.sum_congr rfl fun a _ => ?_
+                      rw [hsym a l]
+                _ = ∑ a : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E), gInv a l * D a p l := rfl
+            have hsplit :
+                (∑ a : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E), gInv a l * (D p a l + D a p l - D l p a))
+                  = S₁ + S₂ - S₃ := by
+              unfold S₁ S₂ S₃
+              simp only [mul_add, mul_sub, Finset.sum_add_distrib, Finset.sum_sub_distrib]
+            calc
+              (∑ a : Fin (Module.finrank ℝ E),
+                  (1 / 2 : ℝ) *
+                    ∑ l : Fin (Module.finrank ℝ E), gInv a l * (D p a l + D a p l - D l p a))
+                  =
+                (1 / 2 : ℝ) *
+                  (∑ a : Fin (Module.finrank ℝ E), ∑ l : Fin (Module.finrank ℝ E), gInv a l * (D p a l + D a p l - D l p a)) := by
+                    rw [Finset.mul_sum]
+              _ = (1 / 2 : ℝ) * (S₁ + S₂ - S₃) := by
+                    rw [hsplit]
+              _ = (1 / 2 : ℝ) * S₁ := by
+                    rw [hS₃]
+                    ring
+              _ = (1 / 2 : ℝ) * ∑ i : Fin (Module.finrank ℝ E), ∑ j : Fin (Module.finrank ℝ E), gInv i j * D p i j := rfl
     _ =
       (1 / 2 : ℝ) *
         ∑ i : Fin (Module.finrank ℝ E),
