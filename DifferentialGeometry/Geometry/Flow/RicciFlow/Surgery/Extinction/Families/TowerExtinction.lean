@@ -109,11 +109,11 @@ theorem not_uniform_records_including_zero_horizon (T : ObservationTower P g)
 
 theorem uniform_records_below_threshold_of_isEmpty_at_zero (T : ObservationTower P g) {c A : ℝ}
     (h0 : IsEmpty ((T.observe 0 le_rfl).stage (Fin.last (T.observe 0 le_rfl).eventCount)).Carrier) :
-    ∀ (b : ℝ) (hb : 0 < b), b ≤ extinctionThreshold c A →
+    ∀ (b : ℝ) (hb : 0 < b),
       ∀ _terminal : ConnectedComponents ((T.observe b hb.le).stage
         (Fin.last (T.observe b hb.le).eventCount)).Carrier,
         Nonempty (ObservedComparisonRecord (T.observe b hb.le) c A) := by
-  intro b hb _hle terminal
+  intro b hb terminal
   have hb0 : 0 ≤ b := hb.le
   have hempty : IsEmpty ((T.observe b hb0).stage
       (Fin.last (T.observe b hb0).eventCount)).Carrier :=
