@@ -548,15 +548,6 @@ private theorem a1Term1Background (hDim : Module.finrank ℝ E = 3)
     (operatorFieldApplicationGdiag_nonneg (E := E) q)) (le_of_eq ?_)
   ring
 
-private theorem sqAddLe {a b s : ℝ} (h0 : 0 ≤ s) (h : s ≤ a + b) :
-    s ^ 2 ≤ 2 * a ^ 2 + 2 * b ^ 2 := by
-  nlinarith [mul_self_le_mul_self h0 h, sq_nonneg (a - b)]
-
-private theorem combine2 {a b c d u v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v)
-    (hc : 0 ≤ c) (hd : 0 ≤ d) (h1 : a ≤ c * u) (h2 : b ≤ d * v) :
-    2 * a + 2 * b ≤ 2 * (c + d) * (u + v) := by
-  nlinarith [mul_nonneg hc hv, mul_nonneg hd hu]
-
 theorem firstOrderAction_perIndex_jet_bound_background (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
     ∃ Cq K0 K1 : ℕ → ℝ, (∀ q, 0 ≤ Cq q) ∧ (∀ i, 0 ≤ K0 i) ∧ (∀ i, 0 ≤ K1 i) ∧
@@ -624,10 +615,37 @@ theorem firstOrderAction_perIndex_jet_bound_background (hDim : Module.finrank �
         operatorFieldApply (I := I) (M := M) g 3 2 A.firstOrderCoefficient
           (iteratedCovGrad (I := I) g 0 2 1 T) := rfl
   rw [hshape, iteratedCovGrad_add]
-  refine le_trans (sqAddLe (norm_nonneg _) (norm_add_le _ _)) ?_
-  refine combine2 ?_ ?_ (hC0_nn q) (hC1_nn q)
-    (harm0 T hT hδ0 hδ_le hδg hδZ q) (harm1 T hT hδ0 hδ_le hδg hδZ q)
-  · refine add_nonneg (add_nonneg (Finset.sum_nonneg (fun i _ => ?_)) ?_) ?_
+  set x := iteratedCovGrad (I := I) g 0 2 q
+    (operatorFieldApply (I := I) (M := M) g 2 2 A.zeroOrderCoefficient T)
+  set y := iteratedCovGrad (I := I) g 0 2 q
+    (operatorFieldApply (I := I) (M := M) g 3 2 A.firstOrderCoefficient
+      (iteratedCovGrad (I := I) g 0 2 1 T))
+  have hsq : ‖x + y‖ ^ 2 ≤ 2 * ‖x‖ ^ 2 + 2 * ‖y‖ ^ 2 := by
+    nlinarith [mul_self_le_mul_self (norm_nonneg (x + y)) (norm_add_le x y),
+      sq_nonneg (‖x‖ - ‖y‖)]
+  refine le_trans hsq ?_
+  have hS0_nn : (0 : ℝ) ≤ (∑ i ∈ Finset.range (q - 1), K0 i *
+      (1 + ∑ j ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (1 + ∑ j ∈ Finset.range (i + 4),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (∑ j ∈ Finset.range (q - i + 1),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
+    K0 (q - 1) *
+      (1 + ∑ j ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (1 + ∑ j ∈ Finset.range (q - 1 + 2),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (∑ j ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
+    K0 q *
+      (1 + ∑ j ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (1 + ∑ j ∈ Finset.range (q + 2),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (∑ j ∈ Finset.range 3,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) := by
+    refine add_nonneg (add_nonneg (Finset.sum_nonneg (fun i _ => ?_)) ?_) ?_
     · exact mul_nonneg (mul_nonneg (mul_nonneg (hK0_nn i)
         (by linarith only [hJ_nn 4])) (by linarith only [hJ_nn (i + 4)]))
         (hJ_nn _)
@@ -637,11 +655,57 @@ theorem firstOrderAction_perIndex_jet_bound_background (hDim : Module.finrank �
     · exact mul_nonneg (mul_nonneg (mul_nonneg (hK0_nn q)
         (by linarith only [hJ_nn 4])) (by linarith only [hJ_nn (q + 2)]))
         (hJ_nn _)
-  · refine add_nonneg (Finset.sum_nonneg (fun i _ => ?_)) ?_
+  have hS1_nn : (0 : ℝ) ≤ (∑ i ∈ Finset.range q, K1 i *
+      (1 + ∑ j ∈ Finset.range (i + 4),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (∑ j ∈ Finset.range (q - i + 2),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
+    K1 q *
+      (1 + ∑ j ∈ Finset.range (q + 2),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (∑ j ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) := by
+    refine add_nonneg (Finset.sum_nonneg (fun i _ => ?_)) ?_
     · exact mul_nonneg (mul_nonneg (hK1_nn i)
         (by linarith only [hJ_nn (i + 4)])) (hJ_nn _)
     · exact mul_nonneg (mul_nonneg (hK1_nn q)
         (by linarith only [hJ_nn (q + 2)])) (hJ_nn _)
+  have hcombine :
+      2 * ‖x‖ ^ 2 + 2 * ‖y‖ ^ 2 ≤
+      2 * (C0 q + C1 q) * ((∑ i ∈ Finset.range (q - 1), K0 i *
+      (1 + ∑ j ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (1 + ∑ j ∈ Finset.range (i + 4),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (∑ j ∈ Finset.range (q - i + 1),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
+    K0 (q - 1) *
+      (1 + ∑ j ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (1 + ∑ j ∈ Finset.range (q - 1 + 2),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (∑ j ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
+    K0 q *
+      (1 + ∑ j ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (1 + ∑ j ∈ Finset.range (q + 2),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (∑ j ∈ Finset.range 3,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2)) + (∑ i ∈ Finset.range q, K1 i *
+      (1 + ∑ j ∈ Finset.range (i + 4),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (∑ j ∈ Finset.range (q - i + 2),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) +
+    K1 q *
+      (1 + ∑ j ∈ Finset.range (q + 2),
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2) *
+      (∑ j ∈ Finset.range 4,
+        ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2))) := by
+    have h0 := harm0 T hT hδ0 hδ_le hδg hδZ q
+    have h1 := harm1 T hT hδ0 hδ_le hδg hδZ q
+    nlinarith [mul_nonneg (hC0_nn q) hS1_nn, mul_nonneg (hC1_nn q) hS0_nn]
+  exact hcombine
 
 theorem firstOrderAction_perIndex_jet_bound (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -693,15 +757,6 @@ theorem firstOrderAction_perIndex_jet_bound (hDim : Module.finrank ℝ E = 3)
                   (∑ j ∈ Finset.range 4,
                     ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2))) :=
   firstOrderAction_perIndex_jet_bound_background (I := I) (M := M) hDim g g
-
-private theorem sqrtOnePlus (x : ℝ) (hx : 0 ≤ x) :
-    Real.sqrt (1 + x) ≤ 1 + Real.sqrt x := by
-  have hle : (1 : ℝ) + x ≤ (1 + Real.sqrt x) ^ 2 := by
-    have := Real.sq_sqrt hx
-    nlinarith [Real.sqrt_nonneg x]
-  calc Real.sqrt (1 + x) ≤ Real.sqrt ((1 + Real.sqrt x) ^ 2) :=
-        Real.sqrt_le_sqrt hle
-    _ = 1 + Real.sqrt x := Real.sqrt_sq (by positivity)
 
 theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank ℝ E = 3)
     (g g_bg : SmoothRiemannianMetric I M) :
@@ -763,6 +818,14 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
     ‖iteratedCovGrad (I := I) g 0 2 j T‖ ^ 2 with hJ
   have hJ_nn : ∀ n, 0 ≤ J n := fun n =>
     Finset.sum_nonneg (fun _ _ => sq_nonneg _)
+  have hsqrt : ∀ x : ℝ, 0 ≤ x → Real.sqrt (1 + x) ≤ 1 + Real.sqrt x := by
+    intro x hx
+    have hle : (1 : ℝ) + x ≤ (1 + Real.sqrt x) ^ 2 := by
+      have := Real.sq_sqrt hx
+      nlinarith [Real.sqrt_nonneg x]
+    calc Real.sqrt (1 + x) ≤ Real.sqrt ((1 + Real.sqrt x) ^ 2) :=
+          Real.sqrt_le_sqrt hle
+      _ = 1 + Real.sqrt x := Real.sqrt_sq (by positivity)
   have hterm0 : ∀ i : ℕ,
       0 ≤ K0 i * (1 + J 4) * (1 + J (i + 4)) * J (q - i + 1) := fun i =>
     mul_nonneg (mul_nonneg (mul_nonneg (hK0_nn i)
@@ -836,9 +899,9 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
             Real.sqrt_mul (hK0_nn i)]
         rw [h1]
         refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)
-        refine mul_le_mul ?_ (sqrtOnePlus _ (hJ_nn (i + 4)))
+        refine mul_le_mul ?_ (hsqrt _ (hJ_nn (i + 4)))
           (Real.sqrt_nonneg _) ?_
-        · exact mul_le_mul_of_nonneg_left (sqrtOnePlus _ (hJ_nn 4))
+        · exact mul_le_mul_of_nonneg_left (hsqrt _ (hJ_nn 4))
             (Real.sqrt_nonneg _)
         · exact mul_nonneg (Real.sqrt_nonneg _)
             (by linarith only [Real.sqrt_nonneg (J 4)])
@@ -854,9 +917,9 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
             Real.sqrt_mul (hK0_nn (q - 1))]
         rw [h1]
         refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)
-        refine mul_le_mul ?_ (sqrtOnePlus _ (hJ_nn (q - 1 + 2)))
+        refine mul_le_mul ?_ (hsqrt _ (hJ_nn (q - 1 + 2)))
           (Real.sqrt_nonneg _) ?_
-        · exact mul_le_mul_of_nonneg_left (sqrtOnePlus _ (hJ_nn 4))
+        · exact mul_le_mul_of_nonneg_left (hsqrt _ (hJ_nn 4))
             (Real.sqrt_nonneg _)
         · exact mul_nonneg (Real.sqrt_nonneg _)
             (by linarith only [Real.sqrt_nonneg (J 4)])
@@ -870,9 +933,9 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
           Real.sqrt_mul (hK0_nn q)]
       rw [h1]
       refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)
-      refine mul_le_mul ?_ (sqrtOnePlus _ (hJ_nn (q + 2)))
+      refine mul_le_mul ?_ (hsqrt _ (hJ_nn (q + 2)))
         (Real.sqrt_nonneg _) ?_
-      · exact mul_le_mul_of_nonneg_left (sqrtOnePlus _ (hJ_nn 4))
+      · exact mul_le_mul_of_nonneg_left (hsqrt _ (hJ_nn 4))
           (Real.sqrt_nonneg _)
       · exact mul_nonneg (Real.sqrt_nonneg _)
           (by linarith only [Real.sqrt_nonneg (J 4)])
@@ -887,7 +950,7 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
             (by linarith only [hJ_nn (i + 4)])), Real.sqrt_mul (hK1_nn i)]
       rw [h1]
       refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)
-      exact mul_le_mul_of_nonneg_left (sqrtOnePlus _ (hJ_nn (i + 4)))
+      exact mul_le_mul_of_nonneg_left (hsqrt _ (hJ_nn (i + 4)))
         (Real.sqrt_nonneg _)
     · have h1 : Real.sqrt (K1 q * (1 + J (q + 2)) * J 4) =
           Real.sqrt (K1 q) * Real.sqrt (1 + J (q + 2)) *
@@ -896,7 +959,7 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
             (by linarith only [hJ_nn (q + 2)])), Real.sqrt_mul (hK1_nn q)]
       rw [h1]
       refine mul_le_mul_of_nonneg_right ?_ (Real.sqrt_nonneg _)
-      exact mul_le_mul_of_nonneg_left (sqrtOnePlus _ (hJ_nn (q + 2)))
+      exact mul_le_mul_of_nonneg_left (hsqrt _ (hJ_nn (q + 2)))
         (Real.sqrt_nonneg _)
 
 theorem firstOrderAction_perIndex_linear_bound (hDim : Module.finrank ℝ E = 3)
