@@ -109,13 +109,6 @@ private theorem hessian_skew
       leviCivitaConnection g (fun y => leviCivitaConnection g X y (V y)) x (W x) - (_ - _)
   abel
 
-private theorem hessian_conformal_pair_algebra
-    {a b c d e f p q r s : Real}
-    (hd : a + b + (c + d) = q + r + s * p)
-    (ha : e + c = q) (hb : b + f = r) :
-    a - e + (d - f) = p * s := by
-  linear_combination hd - ha - hb
-
 omit [BoundarylessManifold I M] in
 private theorem hessian_conformal_pair
     (g : SmoothRiemannianMetric I M)
@@ -170,16 +163,7 @@ private theorem hessian_conformal_pair
     (g.inner x (leviCivitaConnection g W x (V x)) (leviCivitaConnection g X x (Z x)) +
     g.inner x (W x) (leviCivitaConnection g (fun y => leviCivitaConnection g X y (Z y)) x (V x))) = _ at hd
   rw [mul_add] at hd
-  exact hessian_conformal_pair_algebra hd ha hb
-
-private theorem hessian_conformal_inner_algebra
-    {a b c d e f k xw xz xv vw vz wz pv pw pz : Real}
-    (h₁ : a + b = pv * wz) (h₂ : c + d = pw * vz) (h₃ : e + f = pz * vw)
-    (h₄ : a - c = k * (xw * vz - xv * wz))
-    (h₅ : b - e = k * (xz * vw - xv * wz))
-    (h₆ : d - f = k * (xz * vw - xw * vz)) :
-    a = k * (xw * vz - vw * xz) + (pv * wz + pw * vz - pz * vw) / 2 := by
-  linear_combination (h₁ + h₂ - h₃ + h₄ - h₅ - h₆) / 2
+  linear_combination hd - ha - hb
 
 private theorem hessian_conformal_inner
     (g : SmoothRiemannianMetric I M)
@@ -210,7 +194,7 @@ private theorem hessian_conformal_inner
   simp only [g.symm x (W x) (X x), g.symm x (V x) (X x),
     g.symm x (Z x) (X x), g.symm x (W x) (V x),
     g.symm x (Z x) (V x), g.symm x (Z x) (W x)] at h₄ h₅ h₆
-  exact hessian_conformal_inner_algebra h₁ h₂ h₃ h₄ h₅ h₆
+  linear_combination (h₁ + h₂ - h₃ + h₄ - h₅ - h₆) / 2
 
 omit [FiniteDimensional Real E] [IsManifold I ∞ M] [T2Space M] [BoundarylessManifold I M] in
 private theorem derivative_expression
@@ -387,14 +371,6 @@ private theorem mvfderiv_eq_orthonormal_pair_of_finrank_eq_two
   rw [map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul,
     g.symm x (B 0) v, g.symm x (B 1) v]
 
-private theorem conformal_factor_curvature_algebra
-    {k a b hv hw pv pw xv xw phi lap dk : Real}
-    (hc : pv * xv + k * a + hv / 2 -
-      (pw * -xw + k * -b + -hw / 2) = k * -a - k * -b)
-    (ha : a + a = phi) (ht : hv + hw = lap) (hd : dk = xv * pv + xw * pw) :
-    lap + 2 * k * phi + 2 * dk = 0 := by
-  linear_combination 2 * hc - 2 * k * ha - ht + 2 * hd
-
 private theorem conformal_factor_curvature_identity
     (g : SmoothRiemannianMetric I M) (hn : Module.finrank Real E = 2)
     (X : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (φ κ : C^∞⟮I, M; Real⟯)
@@ -427,15 +403,9 @@ private theorem conformal_factor_curvature_identity
   have hderiv := mvfderiv_eq_orthonormal_pair_of_finrank_eq_two g hn (κ : M → Real) x B hB (X x)
   rw [← hVx, ← hWx] at hderiv
   rw [g.symm x (V x) (leviCivitaConnection g X x (V x))] at hcomm
-  exact conformal_factor_curvature_algebra hcomm hA0 htr hderiv
+  linear_combination 2 * hcomm - 2 * κ x * hA0 - htr + 2 * hderiv
 
 open DifferentialGeometry.Integral.DivergenceTheorem
-
-private theorem divergence_curvature_algebra
-    {lap s d ds : Real}
-    (h : lap + 2 * (s / 2) * d + 2 * (ds / 2) = 0) :
-    lap + s * d = -ds := by
-  linarith only [h]
 
 theorem IsConformalVectorField.laplacian_divergence_add_scalarCurv_mul_divergence_of_finrank_eq_two
     (g : SmoothRiemannianMetric I M) (hn : Module.finrank Real E = 2)
@@ -478,7 +448,7 @@ theorem IsConformalVectorField.laplacian_divergence_add_scalarCurv_mul_divergenc
   change ΔG g φ x + 2 * (scalarCurv g x / 2) * divergenceG g X x +
     2 * (mvfderiv I (scalarCurv g) x (X x) / 2) = 0 at h
   change ΔG g φ x + scalarCurv g x * divergenceG g X x = _
-  exact divergence_curvature_algebra h
+  linarith only [h]
 
 theorem IsConformalVectorField.laplacian_divergence_of_constant_scalarCurv
     (g : SmoothRiemannianMetric I M) (hn : Module.finrank Real E = 2)
