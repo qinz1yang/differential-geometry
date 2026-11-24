@@ -34,10 +34,6 @@ section General
 variable {EM HM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM] [TopologicalSpace HM]
   {IM : ModelWithCorners ℝ EM HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
 
-theorem contMDiff_transport_comp {m : M → W.Carrier} (hm : ContMDiff IM W.model ∞ m)
-    (h : range m ⊆ S.zeroSphereᶜ) : ContMDiff IM X.Q.model ∞ (X.transport ∘ m) :=
-  X.transport.contMDiffOn.comp_contMDiff hm fun q => h ⟨q, rfl⟩
-
 theorem mfderiv_transport_comp_bijective {m : M → W.Carrier}
     (hm : ContMDiff IM W.model ∞ m) (h : range m ⊆ S.zeroSphereᶜ) (q : M)
     (hq : Bijective (mfderiv IM W.model m q)) :
@@ -118,7 +114,7 @@ theorem liftPiece_map_of_mem (P : PieceEmbedding W) (j : Fin 2)
 def liftPieceAway (P : PieceEmbedding W) (h : range P.map ⊆ S.zeroSphereᶜ) : PieceEmbedding X.Q where
   Piece := P.Piece
   map q := X.transport (P.map q)
-  smooth := X.contMDiff_transport_comp P.smooth h
+  smooth := X.transport.contMDiffOn.comp_contMDiff P.smooth fun q => h ⟨q, rfl⟩
   mfderiv_bijective q :=
     X.mfderiv_transport_comp_bijective P.smooth h q (P.mfderiv_bijective q)
   injective q q' hqq' :=
@@ -204,7 +200,7 @@ theorem liftTorusSeam_collar_apply (T : TorusSeam W) (h : T.collar.target ⊆ S.
 
 def liftEdgeHandle (H : EdgeHandle W) (h : range H.map ⊆ S.zeroSphereᶜ) : EdgeHandle X.Q where
   map p := X.transport (H.map p)
-  smooth := X.contMDiff_transport_comp H.smooth h
+  smooth := X.transport.contMDiffOn.comp_contMDiff H.smooth fun q => h ⟨q, rfl⟩
   mfderiv_bijective p := X.mfderiv_transport_comp_bijective H.smooth h p (H.mfderiv_bijective p)
   injective p p' hpp' :=
     H.injective (X.transport.toPartialEquiv.injOn (h ⟨p, rfl⟩) (h ⟨p', rfl⟩) hpp')
