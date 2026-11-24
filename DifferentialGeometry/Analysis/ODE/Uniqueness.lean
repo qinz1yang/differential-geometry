@@ -203,6 +203,35 @@ private theorem Icc_subset_of_isClosed_of_step {Q : Set ℝ} (hQ : IsClosed Q) {
       · exact hsub ⟨hst, hs.2.trans ht'.2⟩
   exact fun t ht => hsub ht ⟨ht.1, le_rfl⟩
 
+private theorem integralCurve_eq_on_Icc_of_agree_on_open_core
+    {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+    {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+    [IsManifold I ∞ M] [T2Space M] [I.Boundaryless]
+    {V₁ V₂ W : (x : M) → TangentSpace I x}
+    (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) 1 (fun x => (⟨x, W x⟩ : TangentBundle I M)))
+    {U : Set M} (hU : IsOpen U) (hV₁ : ∀ x ∈ U, V₁ x = W x)
+    (hV₂ : ∀ x ∈ U, V₂ x = W x) {γ₁ γ₂ : ℝ → M}
+    (hγ₁ : IsMIntegralCurve γ₁ V₁) (hγ₂ : IsMIntegralCurve γ₂ V₂) (h0 : γ₁ 0 = γ₂ 0) {T : ℝ}
+    (hmem : ∀ s ∈ Ico 0 T, γ₁ s ∈ U) : ∀ s ∈ Icc 0 T, γ₂ s = γ₁ s := by
+  have hQ : IsClosed {s : ℝ | γ₂ s = γ₁ s} := isClosed_eq hγ₂.continuous hγ₁.continuous
+  refine Icc_subset_of_isClosed_of_step hQ (by simp [h0]) fun t ht hIcc => ?_
+  have hxt : γ₂ t = γ₁ t := hIcc (right_mem_Icc.2 ht.1)
+  have hc₁ : IsMIntegralCurveAt γ₁ W t := by
+    have hev : ∀ᶠ s in 𝓝 t, γ₁ s ∈ U :=
+      hγ₁.continuous.continuousAt.preimage_mem_nhds (hU.mem_nhds (hmem t ht))
+    filter_upwards [hev] with s hs
+    have := hγ₁ s
+    rwa [hV₁ _ hs] at this
+  have hc₂ : IsMIntegralCurveAt γ₂ W t := by
+    have hev : ∀ᶠ s in 𝓝 t, γ₂ s ∈ U :=
+      hγ₂.continuous.continuousAt.preimage_mem_nhds (hU.mem_nhds (hxt ▸ hmem t ht))
+    filter_upwards [hev] with s hs
+    have := hγ₂ s
+    rwa [hV₂ _ hs] at this
+  have heq := isMIntegralCurveAt_eventuallyEq_of_contMDiffAt_boundaryless
+    hW.contMDiffAt hc₁ hc₂ hxt.symm
+  exact nhdsWithin_le_nhds (heq.mono fun s hs => hs.symm)
+
 theorem integralCurve_eq_on_Icc_of_agree_on_open
     {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
@@ -211,20 +240,9 @@ theorem integralCurve_eq_on_Icc_of_agree_on_open
     (hV₁ : ContMDiff I (I.prod 𝓘(ℝ, E)) 1 (fun x => (⟨x, V₁ x⟩ : TangentBundle I M)))
     {U : Set M} (hU : IsOpen U) (hV : ∀ x ∈ U, V₁ x = V₂ x) {γ₁ γ₂ : ℝ → M}
     (hγ₁ : IsMIntegralCurve γ₁ V₁) (hγ₂ : IsMIntegralCurve γ₂ V₂) (h0 : γ₁ 0 = γ₂ 0) {T : ℝ}
-    (hmem : ∀ s ∈ Ico 0 T, γ₁ s ∈ U) : ∀ s ∈ Icc 0 T, γ₂ s = γ₁ s := by
-  have hQ : IsClosed {s : ℝ | γ₂ s = γ₁ s} := isClosed_eq hγ₂.continuous hγ₁.continuous
-  refine Icc_subset_of_isClosed_of_step hQ (by simp [h0]) fun t ht hIcc => ?_
-  have hxt : γ₂ t = γ₁ t := hIcc (right_mem_Icc.2 ht.1)
-  have hc₁ : IsMIntegralCurveAt γ₁ V₁ t := hγ₁.isMIntegralCurveAt t
-  have hc₂ : IsMIntegralCurveAt γ₂ V₁ t := by
-    have hev : ∀ᶠ s in 𝓝 t, γ₂ s ∈ U :=
-      hγ₂.continuous.continuousAt.preimage_mem_nhds (hU.mem_nhds (hxt ▸ hmem t ht))
-    filter_upwards [hev] with s hs
-    have := hγ₂ s
-    rwa [← hV _ hs] at this
-  have heq := isMIntegralCurveAt_eventuallyEq_of_contMDiffAt_boundaryless
-    hV₁.contMDiffAt hc₁ hc₂ hxt.symm
-  exact nhdsWithin_le_nhds (heq.mono fun s hs => hs.symm)
+    (hmem : ∀ s ∈ Ico 0 T, γ₁ s ∈ U) : ∀ s ∈ Icc 0 T, γ₂ s = γ₁ s :=
+  integralCurve_eq_on_Icc_of_agree_on_open_core hV₁ hU (fun _ _ => rfl)
+    (fun x hx => (hV x hx).symm) hγ₁ hγ₂ h0 hmem
 
 end DifferentialGeometry.Analysis.ODE
 
@@ -241,19 +259,8 @@ theorem integralCurve_eq_on_Icc_of_agree_on_open_of_contMDiff_right
     (hV₂ : ContMDiff I (I.prod 𝓘(ℝ, E)) 1 (fun x => (⟨x, V₂ x⟩ : TangentBundle I M)))
     {U : Set M} (hU : IsOpen U) (hV : ∀ x ∈ U, V₁ x = V₂ x) {γ₁ γ₂ : ℝ → M}
     (hγ₁ : IsMIntegralCurve γ₁ V₁) (hγ₂ : IsMIntegralCurve γ₂ V₂) (h0 : γ₁ 0 = γ₂ 0) {T : ℝ}
-    (hmem : ∀ s ∈ Ico 0 T, γ₁ s ∈ U) : ∀ s ∈ Icc 0 T, γ₂ s = γ₁ s := by
-  have hQ : IsClosed {s : ℝ | γ₂ s = γ₁ s} := isClosed_eq hγ₂.continuous hγ₁.continuous
-  refine Icc_subset_of_isClosed_of_step hQ (by simp [h0]) fun t ht hIcc => ?_
-  have hxt : γ₂ t = γ₁ t := hIcc (right_mem_Icc.2 ht.1)
-  have hc₁ : IsMIntegralCurveAt γ₁ V₂ t := by
-    have hev : ∀ᶠ s in 𝓝 t, γ₁ s ∈ U :=
-      hγ₁.continuous.continuousAt.preimage_mem_nhds (hU.mem_nhds (hxt ▸ hmem t ht))
-    filter_upwards [hev] with s hs
-    have := hγ₁ s
-    rwa [hV _ hs] at this
-  have hc₂ : IsMIntegralCurveAt γ₂ V₂ t := hγ₂.isMIntegralCurveAt t
-  have heq := isMIntegralCurveAt_eventuallyEq_of_contMDiffAt_boundaryless
-    hV₂.contMDiffAt hc₁ hc₂ hxt.symm
-  exact nhdsWithin_le_nhds (heq.mono fun s hs => hs.symm)
+    (hmem : ∀ s ∈ Ico 0 T, γ₁ s ∈ U) : ∀ s ∈ Icc 0 T, γ₂ s = γ₁ s :=
+  integralCurve_eq_on_Icc_of_agree_on_open_core hV₂ hU (fun x hx => hV x hx)
+    (fun _ _ => rfl) hγ₁ hγ₂ h0 hmem
 
 end DifferentialGeometry.Analysis.ODE
