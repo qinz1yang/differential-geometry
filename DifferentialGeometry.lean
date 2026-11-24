@@ -4556,7 +4556,6 @@ public import DifferentialGeometry.Analysis.Spectral.BundleLowerKyFan
 public import DifferentialGeometry.Analysis.Spectral.CompactSelfAdjoint.Eigenbasis
 public import DifferentialGeometry.Analysis.Spectral.CompactSelfAdjoint.Spectrum
 public import DifferentialGeometry.Analysis.Spectral.Dirichlet.PositiveFirstEigenfunction
-public import DifferentialGeometry.Analysis.Spectral.DiscreteSpectrum
 public import DifferentialGeometry.Analysis.Spectral.Eigenfunction.JointSmoothness
 public import DifferentialGeometry.Analysis.Spectral.Eigenfunction.SobolevMembership
 public import DifferentialGeometry.Analysis.Spectral.FiniteDimensional.EigenpairDerivative
