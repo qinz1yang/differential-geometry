@@ -1,6 +1,9 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.SliceSmoothness
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Basic
+public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+public import Mathlib.Topology.Basic
 public import DifferentialGeometry.Analysis.Parabolic.Comparison
 
 @[expose] public section

@@ -743,7 +743,6 @@ public import DifferentialGeometry.Analysis.Calculus.SeparationConstants
 public import DifferentialGeometry.Analysis.Calculus.Sequences.Basic
 public import DifferentialGeometry.Analysis.Calculus.Sequences.SplitLimit
 public import DifferentialGeometry.Analysis.Calculus.Sign
-public import DifferentialGeometry.Analysis.Calculus.SliceSmoothness
 public import DifferentialGeometry.Analysis.Calculus.SlopeLimits
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.Bilinear
 public import DifferentialGeometry.Analysis.Calculus.SmoothApproximation.ChartUnion
