@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
-public import DifferentialGeometry.Analysis.Calculus.BilinearBounds
 public import DifferentialGeometry.Analysis.Calculus.FDeriv.Bounds
 
 @[expose] public section
