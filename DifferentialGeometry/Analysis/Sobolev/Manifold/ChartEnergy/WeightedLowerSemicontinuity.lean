@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Integration.Lp.BoundedComposition
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothHolderBound
+public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothInequality
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Gradient.QuadraticLowerSemicontinuity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.LipschitzWitness
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.WeakLimit
@@ -68,34 +68,6 @@ theorem mfderiv_comp_linearEquiv
       exact hU (heq ▸ h'.comp (L z) hi)
     rw [mfderiv_zero_of_not_mdifferentiableAt hc, mfderiv_zero_of_not_mdifferentiableAt hU]
     rfl
-
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [T3Space M] in
-private theorem sum_metric_mfderiv_plane_isometry
-    (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (U : ℂ → M)
-    (x : EuclideanSpace ℝ (Fin 2)) :
-    (∑ j : Fin 2, g.inner (U (Complex.orthonormalBasisOneI.repr.symm x))
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E)
-        (U ∘ Complex.orthonormalBasisOneI.repr.symm) x (EuclideanSpace.single j 1))
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E)
-        (U ∘ Complex.orthonormalBasisOneI.repr.symm) x (EuclideanSpace.single j 1))) =
-      2 * diskMapEnergyDensity g U (Complex.orthonormalBasisOneI.repr.symm x) := by
-  let e := Complex.orthonormalBasisOneI.repr.symm
-  have hd := mfderiv_comp_linearEquiv (E := E) U e.toContinuousLinearEquiv x
-  have hde (j : Fin 2) :
-      mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E) (U ∘ e) x
-        (EuclideanSpace.single j 1) =
-      mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) U (e x) (e (EuclideanSpace.single j 1)) := by
-    exact congrArg (fun L : EuclideanSpace ℝ (Fin 2) →L[ℝ] E =>
-      L (EuclideanSpace.single j 1)) hd
-  have h0 : e (EuclideanSpace.single 0 (1 : ℝ)) = (1 : ℂ) := by simp [e]
-  have h1 : e (EuclideanSpace.single 1 (1 : ℝ)) = Complex.I := by simp [e]
-  change (∑ j : Fin 2, g.inner (U (e x))
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E) (U ∘ e) x
-        (EuclideanSpace.single j 1))
-      (mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin 2)) 𝓘(ℝ, E) (U ∘ e) x
-        (EuclideanSpace.single j 1))) = 2 * diskMapEnergyDensity g U (e x)
-  simp only [Fin.sum_univ_two, hde, h0, h1, diskMapEnergyDensity, diskMapPartial]
-  ring
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M] in

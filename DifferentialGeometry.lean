@@ -3982,7 +3982,6 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.B
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.HigherOrder
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.IteratedHolder
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.RieszKernel
-public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothHolderBound
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Morrey.SmoothInequality
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Affine
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Basic
