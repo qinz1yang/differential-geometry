@@ -14,22 +14,6 @@ open scoped Topology ENNReal
 
 namespace DifferentialGeometry.Analysis.Integration
 
-private theorem volume_ball_eq_ofReal_pow_mul_unit
-    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
-    [MeasurableSpace E] [BorelSpace E]
-    {r : ℝ} (hr : 0 ≤ r) :
-    (volume : Measure E) (Metric.ball 0 r) =
-      ENNReal.ofReal (r ^ Module.finrank ℝ E) *
-        (volume : Measure E) (Metric.ball 0 1) := by
-  let _ : Nontrivial E :=
-    Module.nontrivial_of_finrank_pos
-      (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
-  have h1 := InnerProductSpace.volume_ball (0 : E) r
-  have h2 := InnerProductSpace.volume_ball (0 : E) 1
-  rw [h1, h2, _root_.ENNReal.ofReal_one, one_pow, one_mul,
-    ← ENNReal.ofReal_pow hr]
-
 private theorem volume_unitBall_pos
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -88,7 +72,15 @@ private theorem eventually_ratio_bounds
   filter_upwards [eventually_ball_abs_sub_lt hf hε,
     self_mem_nhdsWithin] with r hb hr
   have hrpos : (0 : ℝ) < r := hr
-  have hvol := volume_ball_eq_ofReal_pow_mul_unit (E := E) hrpos.le
+  have hvol : (volume : Measure E) (Metric.ball 0 r) =
+      ENNReal.ofReal (r ^ Module.finrank ℝ E) *
+        (volume : Measure E) (Metric.ball 0 1) := by
+    let _ : Nontrivial E :=
+      Module.nontrivial_of_finrank_pos
+        (Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E)))
+    rw [InnerProductSpace.volume_ball (0 : E) r,
+      InnerProductSpace.volume_ball (0 : E) 1, ENNReal.ofReal_one, one_pow,
+      one_mul, ← ENNReal.ofReal_pow hrpos.le]
   have hpowpos : 0 < r ^ Module.finrank ℝ E :=
     pow_pos hrpos (Module.finrank ℝ E)
   have hdenpos : 0 < ENNReal.ofReal (r ^ Module.finrank ℝ E) *
