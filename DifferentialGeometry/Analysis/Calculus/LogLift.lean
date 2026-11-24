@@ -64,19 +64,30 @@ theorem isLocalDiffeomorphAt_logLift {f : ℂ → ℂ} {θ : ℂ → ℝ} {O : S
       ((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
         (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) p₀ := h1.prodMk h2
   rw [hK'.hasMFDerivAt.mfderiv]
-  apply ContinuousLinearMap.isInvertible_of_injective_of_finrank_eq (E := EuclideanSpace ℝ (Fin 3))
-    (finrank_euclideanSpace_fin.trans finrank_complex_prod_real.symm)
-  refine (injective_iff_map_eq_zero _).2 fun v hv => ?_
-  have hv1 : fderiv ℝ f (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.fst hv
-  have hv2 : v 2 - fderiv ℝ θ (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.snd hv
-  have hdz : logPointDeriv p₀ v = 0 :=
-    Seifert.injective_of_det_ne_zero hdet (hv1.trans (map_zero _).symm)
-  obtain ⟨h0, h1'⟩ := eq_zero_of_logPointDeriv_eq_zero hdz
-  rw [hdz, map_zero, sub_zero] at hv2
-  ext i
-  fin_cases i
-  · exact h0
-  · exact h1'
-  · exact hv2
+  have hA : Function.Injective
+      ((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
+        (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) := by
+    refine (injective_iff_map_eq_zero _).2 fun v hv => ?_
+    have hv1 : fderiv ℝ f (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.fst hv
+    have hv2 : v 2 - fderiv ℝ θ (L p₀) (logPointDeriv p₀ v) = 0 := congrArg Prod.snd hv
+    have hdz : logPointDeriv p₀ v = 0 :=
+      Seifert.injective_of_det_ne_zero hdet (hv1.trans (map_zero _).symm)
+    obtain ⟨h0, h1'⟩ := eq_zero_of_logPointDeriv_eq_zero hdz
+    rw [hdz, map_zero, sub_zero] at hv2
+    ext i
+    fin_cases i
+    · exact h0
+    · exact h1'
+    · exact hv2
+  exact ⟨(LinearEquiv.ofBijective
+    (((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
+      (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) :
+      EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℂ × ℝ)
+    ⟨hA, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+      (finrank_euclideanSpace_fin.trans finrank_complex_prod_real.symm)
+      (f := (((fderiv ℝ f (L p₀) ∘L logPointDeriv p₀).prod
+        (DifferentialGeometry.Geometry.CoordinateMetrics.coord 2 - fderiv ℝ θ (L p₀) ∘L logPointDeriv p₀)) :
+        EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] ℂ × ℝ))).mp hA⟩).toContinuousLinearEquiv,
+    by ext x; rfl⟩
 
 end DifferentialGeometry.Analysis

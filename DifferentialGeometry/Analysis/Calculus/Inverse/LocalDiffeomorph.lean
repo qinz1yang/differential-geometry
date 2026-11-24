@@ -35,7 +35,10 @@ theorem isLocalDiffeomorphOn_of_injective_fderiv {E F : Type*} [NormedAddCommGro
   apply hf.contMDiffOn.isLocalDiffeomorphOn_of_isInvertible_mfderiv hS (by simp)
   intro x hx
   rw [mfderiv_eq_fderiv]
-  exact ContinuousLinearMap.isInvertible_of_injective_of_finrank_eq hEF (hd x hx)
+  exact ⟨(LinearEquiv.ofBijective (fderiv ℝ f x : E →ₗ[ℝ] F)
+    ⟨hd x hx, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hEF
+      (f := (fderiv ℝ f x : E →ₗ[ℝ] F))).mp (hd x hx)⟩).toContinuousLinearEquiv,
+    by ext x; rfl⟩
 
 namespace Diffeomorph
 
