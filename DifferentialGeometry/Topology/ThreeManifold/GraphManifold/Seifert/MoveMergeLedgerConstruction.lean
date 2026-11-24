@@ -87,13 +87,6 @@ theorem selectedFrozen_kept_iff (j : Fin σ.toTorus.pairing.count) (hj : j ∉ �
     (σ.toTorus.cutCarrier_kind_of_pos j.pos) (σ.selectedCarrier_interior_connected j)
     σ.frozen (σ.selectedFrozenDisjoint j hj) i
 
-theorem selectedFrozen_not_last (j : Fin σ.toTorus.pairing.count) (hj : j ∉ σ.prot) :
-    Fin.last (σ.toTorus.seamPair j)ᶜ.card ∉ σ.selectedFrozen j hj := by
-  classical
-  intro hi
-  obtain ⟨i, _hi, he⟩ := Finset.mem_image.mp hi
-  exact Fin.castSucc_ne_last _ he
-
 theorem selectedContractionKind_mem (j : Fin σ.toTorus.pairing.count) (hj : j ∉ σ.prot)
     {k : ℕ} (hk : k ∈ ({1, 2, 3} : Finset ℕ))
     (i : Fin (σ.selectedContraction j).components.count) (hi : i ∉ σ.selectedFrozen j hj) :
