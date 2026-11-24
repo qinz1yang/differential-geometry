@@ -39,11 +39,6 @@ theorem coneComplex_space_eq_coneSet [DecidableEq E] {p : E}
     (coneComplex h).space = coneSet p L.space :=
   Set.ext fun _ => mem_coneComplex_space_iff h
 
-theorem coneSet_subset_coneComplex_space [DecidableEq E] {p : E}
-    {L : Geometry.SimplicialComplex ℝ E} (h : IsConeBase p L) {X : Set E} (hX : X ⊆ L.space) :
-    coneSet p X ⊆ (coneComplex h).space := fun _ hx =>
-  (coneComplex_space_eq_coneSet h).ge (coneSet_mono p hX hx)
-
 theorem image_coneSet_of_radial {p : E} {q : F} {g f : E → F} {S : Set E} (hgp : g p = q)
     (hrad : ∀ z ∈ S, ∀ s : ℝ, 0 ≤ s → s ≤ 1 → g (p + s • (z - p)) = q + s • (f z - q))
     {X : Set E} (hXS : X ⊆ S) : g '' coneSet p X = coneSet q (f '' X) := by
@@ -78,23 +73,6 @@ theorem exists_isPLHomeomorphOn_coneComplex_pair [FiniteDimensional ℝ E] [Fini
       ∀ X ⊆ L.space, g '' coneSet p X = coneSet q (f '' X) := by
   obtain ⟨g, hg, hgf, hgp, hrad⟩ := exists_isPLHomeomorphOn_coneComplex hL hL' hf
   exact ⟨g, hg, hgf, hgp, hrad, fun _ hX => image_coneSet_of_radial hgp hrad hX⟩
-
-theorem exists_isPLHomeomorphOn_coneComplex_sheets [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
-    [DecidableEq E] [DecidableEq F] {p : E} {L : Geometry.SimplicialComplex ℝ E} [Finite L.faces]
-    (hL : IsConeBase p L) {q : F} {L' : Geometry.SimplicialComplex ℝ F} [Finite L'.faces]
-    (hL' : IsConeBase q L') {f : E → F} (hf : IsPLHomeomorphOn f L.space L'.space)
-    {A B : Set E} {A' B' : Set F} (hA : A ⊆ L.space) (hB : B ⊆ L.space)
-    (hfA : f '' A = A') (hfB : f '' B = B') :
-    ∃ g : E → F, IsPLHomeomorphOn g (coneComplex hL).space (coneComplex hL').space ∧
-      EqOn g f L.space ∧ g p = q ∧
-      g '' coneSet p A = coneSet q A' ∧ g '' coneSet p B = coneSet q B' ∧
-      g '' coneSet p (A ∩ B) = coneSet q (A' ∩ B') := by
-  obtain ⟨g, hg, hgf, hgp, hrad, hpair⟩ :=
-    exists_isPLHomeomorphOn_coneComplex_pair hL hL' hf
-  have hinter : f '' (A ∩ B) = A' ∩ B' := by
-    rw [hf.bijOn.injOn.image_inter hA hB, hfA, hfB]
-  exact ⟨g, hg, hgf, hgp, hfA ▸ hpair A hA, hfB ▸ hpair B hB,
-    hinter ▸ hpair (A ∩ B) ((inter_subset_left).trans hA)⟩
 
 theorem exists_isPLHomeomorphOn_coneComplex_fixing [FiniteDimensional ℝ E] [DecidableEq E] {p : E}
     {L L' : Geometry.SimplicialComplex ℝ E} [Finite L.faces] [Finite L'.faces]
