@@ -25,19 +25,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   [IsManifold I 1 M] [IsManifold I 2 M]
 
-private theorem tensorJet_succ_smooth_slots
-    (g : SmoothRiemannianMetric I M) (A : Tensor0SField (I := I) (M := M) (n := ∞) 2)
-    (a : ℕ) (X : ContMDiffSection I E ∞ (TangentSpace I : M → Type _))
-    (V : Fin (a + 2) → ContMDiffSection I E ∞ (TangentSpace I : M → Type _)) (x : M) :
-    covDerivOfField g A (a + 1) x (Fin.cons (X x) (fun q => V q x)) =
-      mvfderiv (I := I) (fun y => covDerivOfField g A a y (fun q => V q y)) x (X x) -
-        ∑ p : Fin (a + 2), covDerivOfField g A a x
-          (Function.update (fun q => V q x) p
-            ((leviCivitaConnection g) (fun y => V p y) x (X x))) := by
-  rw [covDerivOfField_succ, metricCovDerivStep_apply, totalNabla0SFun_apply_section]
-  exact nabla0SFun_eval_smooth_slots (leviCivitaConnection g) X V
-    (covDerivOfField g A a) x
-
 end Slots
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -78,7 +65,28 @@ theorem covDerivOfField_pullbackMetricCross
         covDerivOfField g B (a + 1) (Phi x)
           (Fin.cons (pushFwdSectionCross Phi X (Phi x))
             (fun q => pushFwdSectionCross Phi (V q) (Phi x))) := by
-      rw [tensorJet_succ_smooth_slots, tensorJet_succ_smooth_slots]
+      have htensorGp : covDerivOfField gp A (a + 1) x (Fin.cons (X x) (fun q => V q x)) =
+          mvfderiv (I := I) (fun y => covDerivOfField gp A a y (fun q => V q y)) x (X x) -
+            ∑ p : Fin (a + 2), covDerivOfField gp A a x
+              (Function.update (fun q => V q x) p
+                ((leviCivitaConnection gp) (fun y => V p y) x (X x))) := by
+        rw [covDerivOfField_succ, metricCovDerivStep_apply, totalNabla0SFun_apply_section]
+        exact nabla0SFun_eval_smooth_slots (leviCivitaConnection gp) X V (covDerivOfField gp A a) x
+      have htensorG : covDerivOfField g B (a + 1) (Phi x)
+          (Fin.cons (pushFwdSectionCross Phi X (Phi x))
+            (fun q => pushFwdSectionCross Phi (V q) (Phi x))) =
+          mvfderiv (I := J)
+            (fun y : N => covDerivOfField g B a y (fun q => pushFwdSectionCross Phi (V q) y))
+            (Phi x) (pushFwdSectionCross Phi X (Phi x)) -
+            ∑ p : Fin (a + 2), covDerivOfField g B a (Phi x)
+              (Function.update (fun q => pushFwdSectionCross Phi (V q) (Phi x)) p
+                ((leviCivitaConnection g) (fun y => pushFwdSectionCross Phi (V p) y)
+                  (Phi x) (pushFwdSectionCross Phi X (Phi x)))) := by
+        rw [covDerivOfField_succ, metricCovDerivStep_apply, totalNabla0SFun_apply_section]
+        exact nabla0SFun_eval_smooth_slots (leviCivitaConnection g)
+          (pushFwdSectionCross Phi X) (fun q => pushFwdSectionCross Phi (V q))
+          (covDerivOfField g B a) (Phi x)
+      rw [htensorGp, htensorG]
       apply congrArg₂ (fun r s : ℝ => r - s)
       · have heq : (fun y : M => covDerivOfField gp A a y (fun q => V q y)) =
             fun y => covDerivOfField g B a (Phi y)
