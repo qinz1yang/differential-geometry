@@ -1,12 +1,6 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.SphereLoopModel.SphereLoopGeom
-public import DifferentialGeometry.Topology.Manifold.DiffeomorphOrientationDichotomy
-public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackNaturality
-public import DifferentialGeometry.Topology.Ehresmann.CircleFibreTransport
-public import DifferentialGeometry.Topology.Manifold.OneManifold.CircleConsequences
-public import DifferentialGeometry.Topology.Manifold.AddCircle.Descent
-public import DifferentialGeometry.Topology.Manifold.AddCircle.DiffeomorphLift
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
 public import Mathlib.RingTheory.Etale.Weakly
@@ -119,8 +113,6 @@ public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.OfCompactT2
-public import DifferentialGeometry.Topology.Circle.OrientationReversing
-public import DifferentialGeometry.Topology.ThreeManifold.CircleFibre
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FibreCoordinate
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Topology.Manifold.TorusCollar
