@@ -82,31 +82,38 @@ theorem hasDerivAt_scalarHsToContinuous
       (by norm_num : (0 : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) u)
   choose S hS using hv
   have hcore (i : ℕ) : v i = ccTensorToHs g 0 (((1 : ℕ) : ℝ) + 1) (S i) := (hS i).symm
-  apply ContinuousMap.hasDerivAt_comp_of_tendsto
-    (f := fun i => L (v i)) (g := fun i => D (v i))
-    ((L.continuous.tendsto u).comp hvlim) ((D.continuous.tendsto u).comp hvlim)
-    (Filter.Eventually.of_forall ?_) x
-  intro i t
-  have hval (z : AddCircle (1 : ℝ)) :
-      L (v i) z = TensorRSField.scalar0 (S i).toSection z := by
-    change scalarHsToContinuous g
-      (tensorHsInclusion (by norm_num :
-        ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (v i)) z = _
-    rw [hcore, tensorHsInclusion_ccTensorToHs, scalarHsToContinuous_apply_ccTensorToHs]
-  have hder (z : AddCircle (1 : ℝ)) :
-      D (v i) z = TensorRSField.scalar0 (parameterDerivativeCcTensor g (S i)).toSection z := by
-    change scalarHsToContinuous g
-      (tensorHsInclusion (by norm_num :
-        ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ))
-        (parameterDerivativeHs g 1 (v i))) z = _
-    rw [hcore, parameterDerivativeHs_apply_ccTensorToHs,
-      tensorHsInclusion_ccTensorToHs, scalarHsToContinuous_apply_ccTensorToHs]
-  have hsmooth : ContDiff ℝ ∞ (fun r : ℝ =>
-      TensorRSField.scalar0 (S i).toSection (r : AddCircle (1 : ℝ))) := by
-    exact contMDiff_iff_contDiff.mp
-      ((TensorRSField.scalar0_smooth (S i).toSection).comp contMDiff_coe)
-  have h := (hsmooth.differentiable (by decide) t).hasDerivAt
-  simpa only [hval, hder, scalar0_parameterDerivativeCcTensor_coe] using h
+  refine hasDerivAt_of_tendstoUniformly
+    (f := fun i (t : ℝ) => L (v i) (t : AddCircle (1 : ℝ)))
+    (g := fun (t : ℝ) => L u (t : AddCircle (1 : ℝ)))
+    (f' := fun i (t : ℝ) => D (v i) (t : AddCircle (1 : ℝ)))
+    (g' := fun (t : ℝ) => D u (t : AddCircle (1 : ℝ)))
+    ((ContinuousMap.tendsto_iff_tendstoUniformly.mp ((D.continuous.tendsto u).comp hvlim)).comp
+      (fun t : ℝ => (t : AddCircle (1 : ℝ))))
+    (Filter.Eventually.of_forall ?_) ?_ x
+  · intro i t
+    have hval (z : AddCircle (1 : ℝ)) :
+        L (v i) z = TensorRSField.scalar0 (S i).toSection z := by
+      change scalarHsToContinuous g
+        (tensorHsInclusion (by norm_num :
+          ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ) + 1) (v i)) z = _
+      rw [hcore, tensorHsInclusion_ccTensorToHs, scalarHsToContinuous_apply_ccTensorToHs]
+    have hder (z : AddCircle (1 : ℝ)) :
+        D (v i) z = TensorRSField.scalar0 (parameterDerivativeCcTensor g (S i)).toSection z := by
+      change scalarHsToContinuous g
+        (tensorHsInclusion (by norm_num :
+          ((Module.finrank ℝ ℝ / 2 + 1 : ℕ) : ℝ) ≤ ((1 : ℕ) : ℝ))
+          (parameterDerivativeHs g 1 (v i))) z = _
+      rw [hcore, parameterDerivativeHs_apply_ccTensorToHs,
+        tensorHsInclusion_ccTensorToHs, scalarHsToContinuous_apply_ccTensorToHs]
+    have hsmooth : ContDiff ℝ ∞ (fun r : ℝ =>
+        TensorRSField.scalar0 (S i).toSection (r : AddCircle (1 : ℝ))) := by
+      exact contMDiff_iff_contDiff.mp
+        ((TensorRSField.scalar0_smooth (S i).toSection).comp contMDiff_coe)
+    have h := (hsmooth.differentiable (by decide) t).hasDerivAt
+    simpa only [hval, hder, scalar0_parameterDerivativeCcTensor_coe] using h
+  · intro t
+    exact (ContinuousMap.tendsto_iff_tendstoUniformly.mp ((L.continuous.tendsto u).comp hvlim)).tendsto_at
+      (t : AddCircle (1 : ℝ))
 
 end AddCircle
 
