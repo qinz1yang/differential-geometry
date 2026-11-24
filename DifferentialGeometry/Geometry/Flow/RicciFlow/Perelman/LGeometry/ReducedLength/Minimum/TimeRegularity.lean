@@ -166,13 +166,6 @@ private def redPotBound (E : Type uE) [NormedAddCommGroup E]
     (K sigma : Real) : Real :=
   2 * sigma * ((Module.finrank Real E : Real) ^ 2 * Real.sqrt K)
 
-omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] in
-private theorem redPotBound_nonneg
-    (K sigma : Real) (hsigma : 0 ≤ sigma) :
-    0 ≤ redPotBound E K sigma := by
-  exact mul_nonneg (mul_nonneg (by norm_num) hsigma)
-    (mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg K))
-
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [T2Space (TangentBundle I M)] in
 omit [SigmaCompactSpace M] in
@@ -361,7 +354,10 @@ private theorem redMinAct_eq_sInf_action [ConnectedSpace M]
     intro q hq z
     exact hRm q ⟨(sub_le_sub_left hb2sigma T).trans hq.1, hq.2⟩ z
   let P : Real := redPotBound E K sigma
-  have hP : 0 ≤ P := redPotBound_nonneg K sigma hsigma.le
+  have hP : 0 ≤ P := by
+    change 0 ≤ redPotBound E K sigma
+    exact mul_nonneg (mul_nonneg (by norm_num) hsigma.le)
+      (mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg K))
   let Sy : M → Set Real := fun y ↦ {r : Real | ∃ γ : Real → M,
     ContMDiff 𝓘(Real, Real) I 1 γ ∧ γ 0 = x ∧ γ b = y ∧
     lRegularizedAction S T γ 0 b = r}
@@ -479,7 +475,10 @@ private theorem redMinAct_le_lCost
     intro q hq z
     exact hRm q ⟨(sub_le_sub_left hb2sigma T).trans hq.1, hq.2⟩ z
   let P : Real := redPotBound E K sigma
-  have hP : 0 ≤ P := redPotBound_nonneg K sigma hsigma.le
+  have hP : 0 ≤ P := by
+    change 0 ≤ redPotBound E K sigma
+    exact mul_nonneg (mul_nonneg (by norm_num) hsigma.le)
+      (mul_nonneg (sq_nonneg _) (Real.sqrt_nonneg K))
   let Sy : M → Set Real := fun y ↦ {r : Real | ∃ γ : Real → M,
     ContMDiff 𝓘(Real, Real) I 1 γ ∧ γ 0 = x ∧ γ b = y ∧
     lRegularizedAction S T γ 0 b = r}
