@@ -31,15 +31,6 @@ theorem finsum_bilin_apply {F : ι → E →L[ℝ] E →L[ℝ] ℝ} (hF : (suppo
   rw [finsum_eq_sum_of_support_subset F (s := hF.toFinset) (by rw [Finite.coe_toFinset]),
     finsum_eq_sum_of_support_subset _ hsub, _root_.sum_apply, _root_.sum_apply]
 
-omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] in
-theorem exists_partition_ne_zero (ρ : SmoothPartitionOfUnity ι I M univ) (x : M) :
-    ∃ i, ρ i x ≠ 0 := by
-  by_contra hcon
-  push Not at hcon
-  have h := ρ.sum_eq_one (mem_univ x)
-  rw [finsum_eq_zero_of_forall_eq_zero hcon] at h
-  exact zero_ne_one h
-
 theorem exists_smoothMetric_glued_finsum (c : ι → M) (ρ : SmoothPartitionOfUnity ι I M univ)
     (hρ : ρ.IsSubordinate fun i => (extChartAt I (c i)).source)
     (G : ι → E → E →L[ℝ] E →L[ℝ] ℝ) (hG : ∀ i, ContDiff ℝ ∞ (G i))
@@ -74,8 +65,8 @@ theorem exists_smoothMetric_glued_finsum (c : ι → M) (ρ : SmoothPartitionOfU
   have hgpos : ∀ (x : M) (v : TangentSpace I x), v ≠ 0 → 0 < gm x v v := by
     intro x v hv
     rw [happ]
-    obtain ⟨i, hi⟩ := exists_partition_ne_zero ρ x
-    have hipos : 0 < ρ i x := lt_of_le_of_ne (ρ.nonneg i x) (Ne.symm hi)
+    obtain ⟨i, hipos⟩ := ρ.exists_pos_of_mem (mem_univ x)
+    have hi : ρ i x ≠ 0 := hipos.ne'
     have hxs : x ∈ (extChartAt I (c i)).source :=
       hρ i (subset_tsupport _ (mem_support.mpr hi))
     have hterm : 0 < ρ i x * G i (extChartAt I (c i) x)
