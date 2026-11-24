@@ -24,14 +24,6 @@ theorem graphPrimeStructure_of_normalize_of_elementarize
     GraphPrimeStructure.{u} :=
   graphPrimeStructure_of_normalize hM2 Wiring.elementarizeOnSubCollar hfin hnon
 
-theorem graphPrimeStructure_of_normalize_of_nonneg_of_elementarize
-    (hM2 : MoveSplitTerminalRaw.{u})
-    (hnon : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData)
-      (B : SeifertBlock (NoCuts.carrier Q) d), d.ports = 0 → d.cones.length = 3 →
-        d.orbChi ≤ 0 → ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1) :
-    GraphPrimeStructure.{u} :=
-  graphPrimeStructure_of_normalize_of_nonneg hM2 Wiring.elementarizeOnSubCollar hnon
-
 theorem graphPrimeStructure_of_sideData_of_nonneg_of_elementarize
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
       (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
