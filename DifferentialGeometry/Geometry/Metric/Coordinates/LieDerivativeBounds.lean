@@ -33,20 +33,6 @@ noncomputable def chartLieComponentMatrix (g : SmoothRiemannianMetric I M)
       chartGramOnE (I := I) g α i k z *
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (V k) z)
 
-private lemma abs_sum_mul_le {n : ℕ} (A B : Fin n → ℝ) {CA CB : ℝ}
-    (hCA : 0 ≤ CA)
-    (hA : ∀ k, |A k| ≤ CA) (hB : ∀ k, |B k| ≤ CB) :
-    |∑ k, A k * B k| ≤ (n : ℝ) * (CA * CB) := by
-  classical
-  calc
-    |∑ k, A k * B k| ≤ ∑ k, |A k * B k| := Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ _k : Fin n, CA * CB := by
-      refine Finset.sum_le_sum fun k _ => ?_
-      rw [abs_mul]
-      exact mul_le_mul (hA k) (hB k) (abs_nonneg _) hCA
-    _ = (n : ℝ) * (CA * CB) := by
-      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
-
 private lemma abs_sum2_mul_le {n : ℕ} (A B C D : Fin n → ℝ)
     {CA CB CC CD : ℝ} (hCA : 0 ≤ CA) (hCC : 0 ≤ CC)
     (hA : ∀ k, |A k| ≤ CA) (hB : ∀ k, |B k| ≤ CB)
@@ -101,16 +87,29 @@ theorem chartLieComponentMatrix_abs_le_of_component_bounds
     |chartLieComponentMatrix (I := I) g V α i j y| ≤
       (Module.finrank ℝ E : ℝ) * (V₀ * Q₁ + 2 * Q₀ * DV) := by
   classical
-  have h1 := abs_sum_mul_le
+  have hsum_mul : ∀ {n : ℕ} (A B : Fin n → ℝ) {CA CB : ℝ},
+      (0 : ℝ) ≤ CA →
+      (∀ k, |A k| ≤ CA) → (∀ k, |B k| ≤ CB) →
+      |∑ k, A k * B k| ≤ (n : ℝ) * (CA * CB) := by
+    intro n A B CA CB hCA hA hB
+    calc
+      |∑ k, A k * B k| ≤ ∑ k, |A k * B k| := Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ _k : Fin n, CA * CB := by
+        refine Finset.sum_le_sum fun k _ => ?_
+        rw [abs_mul]
+        exact mul_le_mul (hA k) (hB k) (abs_nonneg _) hCA
+      _ = (n : ℝ) * (CA * CB) := by
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+  have h1 := hsum_mul
     (fun k => V k y)
     (fun k => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k
       (chartGramOnE (I := I) g α i j) y)
     (CA := V₀) (CB := Q₁) hV₀ hV (fun k => hdgram k i j)
-  have h2 := abs_sum_mul_le
+  have h2 := hsum_mul
     (fun k => chartGramOnE (I := I) g α k j y)
     (fun k => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (V k) y)
     (CA := Q₀) (CB := DV) hQ₀ (fun k => hgram k j) (fun k => hdV i k)
-  have h3 := abs_sum_mul_le
+  have h3 := hsum_mul
     (fun k => chartGramOnE (I := I) g α i k y)
     (fun k => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (V k) y)
     (CA := Q₀) (CB := DV) hQ₀ (fun k => hgram i k) (fun k => hdV j k)
