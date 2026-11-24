@@ -11863,7 +11863,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaC
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaDoublingEndToEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEndToEnd
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventContact
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventInduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEventStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineBarrierCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineCapContracts
