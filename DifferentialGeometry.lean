@@ -3349,7 +3349,6 @@ public import DifferentialGeometry.Analysis.Parabolic.Galerkin.ProjectedFixedPoi
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.CoefficientRegularity
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Energy
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.Galerkin
-public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MapRegularity
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MassFamily
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.MassRegularity
 public import DifferentialGeometry.Analysis.Parabolic.HarmonicMapHeatFlow.StateMass
