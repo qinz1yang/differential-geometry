@@ -22,23 +22,11 @@ theorem ContDiffWithinAt.resolvent
   rw [hμ.unit_spec] at hi
   exact hi.comp_contDiffWithinAt x (contDiffWithinAt_const.sub hf)
 
-theorem ContDiffAt.resolvent
-    {f : E → A} {x : E} {n : WithTop ℕ∞}
-    (hf : ContDiffAt 𝕜 n f x) {μ : R} (hμ : μ ∈ resolventSet R (f x)) :
-    ContDiffAt 𝕜 n (fun y => _root_.resolvent (f y) μ) x :=
-  ContDiffWithinAt.resolvent hf hμ
-
 theorem ContDiffOn.resolvent
     {f : E → A} {s : Set E} {n : WithTop ℕ∞} (hf : ContDiffOn 𝕜 n f s)
     {μ : R} (hμ : ∀ x ∈ s, μ ∈ resolventSet R (f x)) :
     ContDiffOn 𝕜 n (fun x => _root_.resolvent (f x) μ) s :=
   fun x hx => (hf x hx).resolvent (hμ x hx)
-
-theorem ContDiff.resolvent
-    {f : E → A} {n : WithTop ℕ∞} (hf : ContDiff 𝕜 n f)
-    {μ : R} (hμ : ∀ x, μ ∈ resolventSet R (f x)) :
-    ContDiff 𝕜 n (fun x => _root_.resolvent (f x) μ) :=
-  contDiff_iff_contDiffAt.mpr (fun x => hf.contDiffAt.resolvent (hμ x))
 
 theorem HasFDerivAt.resolvent
     {f : E → A} {f' : E →L[𝕜] A} {x : E} (hf : HasFDerivAt f f' x)
