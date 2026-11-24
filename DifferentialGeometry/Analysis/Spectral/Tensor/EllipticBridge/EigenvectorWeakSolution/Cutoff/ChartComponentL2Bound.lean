@@ -43,17 +43,6 @@ private def cutoffKernelEuclid (α : M) : Set EuclN :=
   (toEuclidean : E ≃L[ℝ] EuclN) '' (cutoffChartKernel (I := I) (M := M) α)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffKernelEuclid_isCompact (α : M) :
-    IsCompact (cutoffKernelEuclid (I := I) (M := M) α) :=
-  (cutoffChartKernel_isCompact (I := I) (M := M) α).image
-    (toEuclidean (E := E)).continuous
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private lemma cutoffKernelEuclid_measurableSet (α : M) :
-    MeasurableSet (cutoffKernelEuclid (I := I) (M := M) α) :=
-  (cutoffKernelEuclid_isCompact (I := I) (M := M) α).isClosed.measurableSet
-
-omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private lemma cutoffKernelEuclid_subset_chartTargetEuclid (α : M) :
     cutoffKernelEuclid (I := I) (M := M) α ⊆
       chartTargetEuclid (I := I) (M := M) α := by
@@ -213,7 +202,8 @@ private lemma chartL2RestrictCLM_tensorL2ChartComponentCutoff_smooth_eq_zero
       = 0 := by
   classical
   have hKcompl_meas : MeasurableSet (cutoffKernelEuclid (I := I) (M := M) α)ᶜ :=
-    (cutoffKernelEuclid_measurableSet (I := I) (M := M) α).compl
+    (((cutoffChartKernel_isCompact (I := I) (M := M) α).image
+      (toEuclidean (E := E)).continuous).isClosed.measurableSet).compl
   have h_ae :
       ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s
           (S : TensorL2 r s g) α P₀ :
@@ -295,9 +285,11 @@ theorem eLpNorm_tensorL2ChartComponentCutoff_le
   set f : EuclN → ℝ := (w : EuclN → ℝ) with hf_def
   set K : Set EuclN := cutoffKernelEuclid (I := I) (M := M) α with hK_def
   have hK_compact : IsCompact K :=
-    cutoffKernelEuclid_isCompact (I := I) (M := M) α
+    (cutoffChartKernel_isCompact (I := I) (M := M) α).image
+      (toEuclidean (E := E)).continuous
   have hK_meas : MeasurableSet K :=
-    cutoffKernelEuclid_measurableSet (I := I) (M := M) α
+    ((cutoffChartKernel_isCompact (I := I) (M := M) α).image
+      (toEuclidean (E := E)).continuous).isClosed.measurableSet
   have hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
     cutoffKernelEuclid_subset_chartTargetEuclid (I := I) (M := M) α
   obtain ⟨_c_min, c_max, _hc_min_pos, hc_le, h_dens_bd⟩ :=
@@ -397,9 +389,11 @@ theorem eLpNorm_tensorL2ChartComponentCutoff_le_uniform
   classical
   set K : Set EuclN := cutoffKernelEuclid (I := I) (M := M) α with hK_def
   have hK_compact : IsCompact K :=
-    cutoffKernelEuclid_isCompact (I := I) (M := M) α
+    (cutoffChartKernel_isCompact (I := I) (M := M) α).image
+      (toEuclidean (E := E)).continuous
   have hK_meas : MeasurableSet K :=
-    cutoffKernelEuclid_measurableSet (I := I) (M := M) α
+    ((cutoffChartKernel_isCompact (I := I) (M := M) α).image
+      (toEuclidean (E := E)).continuous).isClosed.measurableSet
   have hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α :=
     cutoffKernelEuclid_subset_chartTargetEuclid (I := I) (M := M) α
   obtain ⟨_c_min, c_max, _hc_min_pos, hc_le, h_dens_bd⟩ :=
