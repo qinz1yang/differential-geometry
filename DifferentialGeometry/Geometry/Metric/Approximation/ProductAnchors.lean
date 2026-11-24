@@ -65,16 +65,6 @@ end DifferentialGeometry.MetricGeometry
 
 namespace DifferentialGeometry.MetricGeometry
 
-private theorem square_perturbation_bound {a b L η : ℝ}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hL : b ≤ L) (hη : |a - b| ≤ η) :
-    |a ^ 2 - b ^ 2| ≤ η * (2 * L + η) := by
-  have haL : a ≤ L + η := by linarith [(abs_le.mp hη).2]
-  calc
-    |a ^ 2 - b ^ 2| = |a - b| * |a + b| := by rw [← abs_mul]; congr 1; ring
-    _ ≤ η * (2 * L + η) :=
-      mul_le_mul hη (by rw [abs_of_nonneg (by linarith)]; linarith)
-        (abs_nonneg _) ((abs_nonneg _).trans hη)
-
 private theorem comparison_cosine_long_anchor_scalar_bound
     {B s η A C D E l t u r v : ℝ}
     (hB : 1 ≤ B) (hη : 0 ≤ η) (hηone : η ≤ 1)
@@ -96,8 +86,26 @@ private theorem comparison_cosine_long_anchor_scalar_bound
   have hlpos : 0 < l := by linarith
   have hden : 0 < 2 * D * l := by positivity
   have hdenlo : s ≤ 2 * D * l := by nlinarith only [hDlo, hl, hDpos]
-  have hsqD := square_perturbation_bound hD hA (by linarith [(abs_le.mp hAs).2] : A ≤ s + B) hDA
-  have hsqE := square_perturbation_bound hE hC (by linarith [(abs_le.mp hCs).2] : C ≤ s + B) hEC
+  have hsqD : |D ^ 2 - A ^ 2| ≤ η * (2 * (s + B) + η) := by
+    have hη0 : 0 ≤ η := (abs_nonneg _).trans hDA
+    have hAle : A ≤ s + B := by linarith [(abs_le.mp hAs).2]
+    have hDle : D ≤ s + B + η := by
+      linarith [(abs_le.mp hDA).2, (abs_le.mp hAs).2]
+    calc
+      |D ^ 2 - A ^ 2| = |D - A| * |D + A| := by rw [← abs_mul]; congr 1; ring
+      _ ≤ η * (2 * (s + B) + η) :=
+        mul_le_mul hDA (by rw [abs_of_nonneg (add_nonneg hD hA)]; linarith)
+          (abs_nonneg _) hη0
+  have hsqE : |E ^ 2 - C ^ 2| ≤ η * (2 * (s + B) + η) := by
+    have hη0 : 0 ≤ η := (abs_nonneg _).trans hEC
+    have hCle : C ≤ s + B := by linarith [(abs_le.mp hCs).2]
+    have hEle : E ≤ s + B + η := by
+      linarith [(abs_le.mp hEC).2, (abs_le.mp hCs).2]
+    calc
+      |E ^ 2 - C ^ 2| = |E - C| * |E + C| := by rw [← abs_mul]; congr 1; ring
+      _ ≤ η * (2 * (s + B) + η) :=
+        mul_le_mul hEC (by rw [abs_of_nonneg (add_nonneg hE hC)]; linarith)
+          (abs_nonneg _) hη0
   have ht2 : t ^ 2 ≤ B ^ 2 := by nlinarith only [sq_abs t, (sq_le_sq₀ (abs_nonneg t) hB0).mpr ht]
   have hu2 : u ^ 2 ≤ B ^ 2 := by nlinarith only [sq_abs u, (sq_le_sq₀ (abs_nonneg u) hB0).mpr hu]
   have hr2 : r ^ 2 ≤ B ^ 2 := by nlinarith only [sq_abs r, (sq_le_sq₀ (abs_nonneg r) hB0).mpr hr]
