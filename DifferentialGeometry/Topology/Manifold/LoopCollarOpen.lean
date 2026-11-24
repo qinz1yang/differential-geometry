@@ -57,9 +57,7 @@ namespace DifferentialGeometry.Topology.Manifold
 
 open DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry DifferentialGeometry.Topology
 
-abbrev TorusLineModel := (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ
-
-instance instChartedTorusLine : ChartedSpace TorusLineModel (Torus × ℝ) :=
+instance instChartedTorusLine : ChartedSpace ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) (Torus × ℝ) :=
   inferInstanceAs (ChartedSpace (ModelProd (ModelProd (EuclideanSpace ℝ (Fin 1))
     (EuclideanSpace ℝ (Fin 1))) ℝ) (Torus × ℝ))
 
@@ -93,7 +91,7 @@ def ofInjOnTorusLine {M : Type*} [TopologicalSpace M]
     (hinj : InjOn f U) : OpenPartialHomeomorph (Torus × ℝ) M :=
   haveI : Nonempty (Torus × ℝ) := ⟨((1, 1), 0)⟩
   ofInjOn f U hU hf hinj (fun V hVU hV =>
-    DifferentialGeometry.Topology.Manifold.isOpen_image_of_injOn (E₁ := TorusLineModel) (by simp) hV
+    DifferentialGeometry.Topology.Manifold.isOpen_image_of_injOn (E₁ := ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ)) (by simp) hV
       (hf.mono hVU) (hinj.mono hVU))
 
 def ofInjOnSigma {ι : Type*} [TopologicalSpace ι] {M : Type*} [TopologicalSpace M]
@@ -115,7 +113,7 @@ def ofInjOnSigma {ι : Type*} [TopologicalSpace ι] {M : Type*} [TopologicalSpac
     refine isOpen_iUnion fun j => ?_
     let emb : Torus × ℝ → (ι × Torus) × ℝ := fun p => ((j, p.1), p.2)
     have hemb : Continuous emb := by fun_prop
-    refine DifferentialGeometry.Topology.Manifold.isOpen_image_of_injOn (E₁ := TorusLineModel) (by simp)
+    refine DifferentialGeometry.Topology.Manifold.isOpen_image_of_injOn (E₁ := ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ)) (by simp)
       (hV.preimage hemb) (f := fun p => f (emb p)) ?_ ?_
     · exact (hf.mono hVU).comp hemb.continuousOn (fun p hp => hp)
     · intro p hp p' hp' h
