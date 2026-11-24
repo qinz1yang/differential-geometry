@@ -5,7 +5,9 @@ public import DifferentialGeometry.Geometry.Curvature.DimensionThree.LeastEigenv
 public import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.CurvatureUpperSupport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.DimensionThree.HamiltonIvey.Continuity
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalSmoothConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialJetTimeContinuity
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalSmoothConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalAncientConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.JetOperators
 public import DifferentialGeometry.Geometry.Operator.Gradient.Radial
 public import DifferentialGeometry.Topology.Manifold.SmallDiffeomorph

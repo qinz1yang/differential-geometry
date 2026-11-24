@@ -1,7 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.TimeJetConvergence
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalSmoothConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SpatialJetTimeContinuity
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalSmoothConvergence
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.LocalAncientConvergence
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.UniformParameter
 public import DifferentialGeometry.Geometry.Metric.Convergence.TensorNorm
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
