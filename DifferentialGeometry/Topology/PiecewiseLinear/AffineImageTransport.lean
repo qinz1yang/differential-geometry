@@ -25,7 +25,6 @@ theorem exists_isGlueIso_of_affineOn_faces
       L.space = f '' K.space ∧ IsGlueIso K L f ψ ∧ IsPLHomeomorphOn f K.space L.space ∧
       EqOn (simplicialMap K f) f K.space ∧
       (∀ t : Finset F, t ∈ L.faces ↔ ∃ s ∈ K.faces, t = s.image f) := by
-  classical
   obtain ⟨L, hfin, hspace, hfaces, hpl⟩ :=
     exists_simplicialComplex_image_of_affineOn_faces K hAff hinj
   let ψ := Function.invFunOn f K.vertices
