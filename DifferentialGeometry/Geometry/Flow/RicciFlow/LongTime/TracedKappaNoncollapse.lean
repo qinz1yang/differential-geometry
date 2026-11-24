@@ -194,7 +194,7 @@ theorem hnc_of_traced_kappa (H : ℕ → ObservedHistory.{u})
         ENNReal.ofReal (κ * r'' ^ 3) ≤
           Geometry.Collapse.ballVolume ((H n).stageMetric ((H n).activeStage v) v)
             (tr.point ((H n).activeStage v) le_rfl ((H n).activeStage_mono hvt)) r'') :
-    ∀ k : ℕ, ∀ σ ∈ Icc (-c k) 0, σ < 0 → ∀ᶠ n in atTop, ∀ z : W k n,
+    ∀ k : ℕ, ∀ σ ∈ Icc (-c k) 0, ∀ᶠ n in atTop, ∀ z : W k n,
       ∀ r : ℝ, 0 < r → r ≤ ρnc n * Real.sqrt (lam n) → Icc (σ - r ^ 2) σ ⊆ Icc (-τ k) 0 →
       IsCompact (riemannianClosedBallOf (h k n σ) z r) →
       (∀ s ∈ Icc (σ - r ^ 2) σ, ∀ w ∈ riemannianBallOf (h k n σ) z r,
@@ -202,7 +202,7 @@ theorem hnc_of_traced_kappa (H : ℕ → ObservedHistory.{u})
       ENNReal.ofReal (κ * r ^ 3) ≤
         Integral.Measure.riemannianVolumeMeasure ThreeModel (W k n) (h k n σ)
           (riemannianBallOf (h k n σ) z r) := by
-  intro k σ hσ _hσneg
+  intro k σ hσ
   filter_upwards [hdata k, hkappa k] with n hd hk
   intro z r hr hrρ hwinI hcpt hcurv
   obtain ⟨a, hat, ha, f, hf, hinj, hcross, hlast, hp⟩ := hd
