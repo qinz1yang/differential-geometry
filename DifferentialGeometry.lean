@@ -6534,7 +6534,6 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChartApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCoarseKernels
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConormApplications
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarSingularMargin
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.FoundationBoundaryCollarBlock
