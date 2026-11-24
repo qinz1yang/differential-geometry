@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import DifferentialGeometry.Analysis.Calculus.Compactness.ClampedSubsequence
-public import DifferentialGeometry.Analysis.Calculus.Compactness.PointwiseCompact
+public import DifferentialGeometry.Analysis.Calculus.Compactness.ArzelaAscoli
 public import DifferentialGeometry.Topology.Equicontinuity
 
 @[expose] public section

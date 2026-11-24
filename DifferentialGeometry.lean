@@ -113,7 +113,6 @@ public import DifferentialGeometry.Analysis.Calculus.Compactness.Interval.TraceC
 public import DifferentialGeometry.Analysis.Calculus.Compactness.LinearHessianLimits
 public import DifferentialGeometry.Analysis.Calculus.Compactness.Lipschitz
 public import DifferentialGeometry.Analysis.Calculus.Compactness.LocalArzelaAscoli
-public import DifferentialGeometry.Analysis.Calculus.Compactness.PointwiseCompact
 public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothLimits
 public import DifferentialGeometry.Analysis.Calculus.Compactness.SmoothMap
 public import DifferentialGeometry.Analysis.Calculus.Compactness.Superposition
