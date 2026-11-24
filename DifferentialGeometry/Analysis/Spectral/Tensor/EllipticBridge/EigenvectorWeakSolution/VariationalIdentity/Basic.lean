@@ -903,9 +903,19 @@ def eigenvectorTensorChartBilinearData
      f_chart_memLp_weighted :=
        eigenvectorChartRHS_memLp_weighted (I := I) (M := M)
          g r s i α P₀
-     weak_partial_locally_memLp := fun k _K hK hK_in =>
-       eigenvectorChartWeakPartial_locally_memLp (I := I) (M := M)
-         g r s i α P₀ k hK hK_in
+     weak_partial_locally_memLp := fun k _K hK hK_in => by
+       classical
+       let _ := hK
+       have h_memLp : MemLp (eigenvectorChartWeakPartial (I := I) (M := M)
+           g r s i α P₀ k) 2
+           (chartLebesgueMeasure (I := I) (M := M) α) := by
+         rw [eigenvectorChartWeakPartial]
+         exact Lp.memLp _
+       have h_le : (volume : Measure EuclN).restrict _K ≤
+           chartLebesgueMeasure (I := I) (M := M) α := by
+         rw [chartLebesgueMeasure]
+         exact Measure.restrict_mono hK_in (le_refl _)
+       exact h_memLp.mono_measure h_le
      weak_partial_isWeakPartial := fun k =>
        eigenvectorChartWeakPartial_hasWeakPartialDeriv (I := I) (M := M)
          g r s i α P₀ k

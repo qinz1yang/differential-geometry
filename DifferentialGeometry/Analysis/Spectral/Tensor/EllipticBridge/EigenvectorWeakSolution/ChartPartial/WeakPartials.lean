@@ -302,29 +302,6 @@ theorem eigenvectorChartWeakPartial_hasWeakPartialDeriv
   rw [hgLim_def, huLim_def] at h_closure
   exact h_closure
 
-theorem eigenvectorChartWeakPartial_locally_memLp
-    (g : SmoothRiemannianMetric I M) (r s : ℕ)
-    (i : TensorEigenIdx (I := I) (M := M) g r s)
-    (α : M) (P₀ : TensorCompIdx (E := E) r s)
-    (k : Fin (Module.finrank ℝ E))
-    {K : Set EuclN} (hK : IsCompact K)
-    (hK_in : K ⊆ chartTargetEuclid (I := I) (M := M) α) :
-    MemLp (eigenvectorChartWeakPartial (I := I) (M := M)
-        g r s i α P₀ k) 2
-      ((volume : Measure EuclN).restrict K) := by
-  classical
-  let _ := hK
-  have h_memLp : MemLp (eigenvectorChartWeakPartial (I := I) (M := M)
-      g r s i α P₀ k) 2
-      (chartLebesgueMeasure (I := I) (M := M) α) := by
-    rw [eigenvectorChartWeakPartial]
-    exact Lp.memLp _
-  have h_le : (volume : Measure EuclN).restrict K ≤
-      chartLebesgueMeasure (I := I) (M := M) α := by
-    rw [chartLebesgueMeasure]
-    exact Measure.restrict_mono hK_in (le_refl _)
-  exact h_memLp.mono_measure h_le
-
 end TensorSpectral
 end Parabolic
 end Analysis
