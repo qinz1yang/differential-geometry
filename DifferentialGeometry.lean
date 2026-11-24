@@ -593,7 +593,6 @@ public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteRegula
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteSelection
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Image
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Jet
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LimitIdentities
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalGerm
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalInvertibility
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LocalPullback

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.MapConvergence.LimitIdentities
+public import DifferentialGeometry.Analysis.Calculus.MapConvergence.FiniteLimitIdentities
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates.Metric.PointedLimits
 public import DifferentialGeometry.Geometry.Exponential.NormalBall.Chart
 
