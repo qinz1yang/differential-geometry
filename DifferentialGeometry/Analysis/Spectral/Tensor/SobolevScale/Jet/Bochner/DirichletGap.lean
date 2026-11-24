@@ -834,13 +834,6 @@ private theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_even_local
         rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
     _ = ((2 * k + 1 : ℕ) : ℝ) * (Cg * (k + 1)) * Nspec := by push_cast; ring
 
-private theorem norm_le_norm_add_norm_sub_odd_local
-    {V : Type*} [SeminormedAddCommGroup V] (u v : V) :
-    ‖u‖ ≤ ‖v‖ + ‖u - v‖ := by
-  calc
-    ‖u‖ = ‖v + (u - v)‖ := congrArg norm (by abel)
-    _ ≤ ‖v‖ + ‖u - v‖ := norm_add_le _ _
-
 private theorem sum_one_add_mul_mul_odd_local
     (k : ℕ) (c : ℕ → ℝ) (a b : ℝ) :
     ∑ i ∈ Finset.range (k + 1), (1 + c i * a) * b =
@@ -925,7 +918,7 @@ theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd
       (hcomm.trans (mul_le_mul_of_nonneg_left (hsubrange.trans heven_le) (hCcomm_nn i))).trans_eq
         (mul_assoc (Ccomm i) Ceven Nspec).symm
     calc ‖lap i‖
-        ≤ ‖main i‖ + ‖lap i - main i‖ := norm_le_norm_add_norm_sub_odd_local _ _
+        ≤ ‖main i‖ + ‖lap i - main i‖ := norm_le_norm_add_norm_sub' _ _
       _ ≤ Nspec + Ccomm i * Ceven * Nspec := add_le_add hmain hcommterm
       _ = (1 + Ccomm i * Ceven) * Nspec := by rw [add_mul, one_mul]
   have hbridge : jet (2 * k + 1) = ‖iteratedCovGrad (I := I) g₀ 0 3 (2 * k) U‖ :=
