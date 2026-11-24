@@ -43,35 +43,11 @@ abbrev volumeMeasureFamily [T2Space M] [SigmaCompactSpace M]
     Real → MeasureTheory.Measure M :=
   riemannianMeasureFamily (I := I) (M := M) (metricFamilyForMeasure (I := I) (M := M) G)
 
-@[simp]
-theorem volumeMeasureFamily_eq [T2Space M] [SigmaCompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
-      (t : Real) :
-    volumeMeasureFamily (I := I) (M := M) G t =
-      Measure.volumeMeasureAt (I := I) (M := M) G t := rfl
-
 abbrev volumeMeasureFamilyOn [T2Space M] [SigmaCompactSpace M]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D) :
     Real → MeasureTheory.Measure M :=
   riemannianMeasureFamily (I := I) (M := M) (metricFamilyForMeasureOn (I := I) (M := M) G)
-
-@[simp]
-theorem volumeMeasureFamilyOn_eq [T2Space M] [SigmaCompactSpace M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D)
-      (t : Real) :
-    volumeMeasureFamilyOn (I := I) (M := M) G t =
-      riemannianVolumeMeasure (I := I) (M := M)
-        (G.metric t) := rfl
-
-@[simp]
-theorem volumeMeasureFamilyOn_eq_volumeMeasureOn [T2Space M] [SigmaCompactSpace M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D)
-    (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.FlowTime D) :
-    volumeMeasureFamilyOn (I := I) (M := M) G (t : Real) =
-      Measure.volumeMeasureOn (I := I) (M := M) G t := rfl
 
 abbrev traceTimeDerivMetricAt
     (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
@@ -92,14 +68,6 @@ abbrev traceTimeDerivMetricOn
       (t : Real) (x : M) :
     Real :=
   traceTimeDerivMetric (I := I) (metricFamilyForMeasureOn (I := I) (M := M) G) t x
-
-@[simp]
-theorem traceTimeDerivMetricOn_eq
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D)
-      (t : Real) (x : M) :
-    traceTimeDerivMetricOn (I := I) G t x =
-      traceTimeDerivMetric (I := I) (metricFamilyForMeasureOn (I := I) (M := M) G) t x := rfl
 
 theorem volume_variation_formula
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
@@ -130,24 +98,6 @@ theorem volume_variation_formula_at
   simpa [volumeMeasureFamily, traceTimeDerivMetricAt] using
     (volume_variation_formula (I := I) (M := M)
       (g_fam := metricFamilyForMeasure (I := I) (M := M) G)
-      (f := f) (t₀ := t₀) hg hf)
-
-theorem volume_variation_formula_on
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamilyOn (I := I) (M := M) D)
-    {f : Real → M → Real} {t₀ : Real}
-    (hg : MetricFamilyRegularAt (I := I) (metricFamilyForMeasureOn (I := I) (M := M) G) t₀)
-    (hf : FunctionRegularAt f t₀) :
-    HasDerivAt
-      (fun s : Real => ∫ x, f s x ∂(volumeMeasureFamilyOn (I := I) (M := M) G s))
-      (∫ x, (deriv (fun s : Real => f s x) t₀
-            + (1 / 2 : Real) * traceTimeDerivMetricOn (I := I) G t₀ x * f t₀ x)
-          ∂(volumeMeasureFamilyOn (I := I) (M := M) G t₀))
-      t₀ := by
-  simpa [volumeMeasureFamilyOn, traceTimeDerivMetricOn] using
-    (volume_variation_formula (I := I) (M := M)
-      (g_fam := metricFamilyForMeasureOn (I := I) (M := M) G)
       (f := f) (t₀ := t₀) hg hf)
 
 private theorem chartGramMatrix_inv_symm
@@ -250,38 +200,6 @@ theorem traceTimeDerivMetricAt_eq_neg_two_scalar
           ring
     _ = (-2 : Real) * scalar t x := by
           rw [hScalar]
-
-theorem hasDerivAt_integral_volumeMeasureFamily_of_traceTimeDerivMetricAt
-    [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
-    (G : DifferentialGeometry.Geometry.Curvature.MetricConnectionFamily (I := I) (M := M) Real)
-    (scalar : Real → M → Real)
-    {f : Real → M → Real} {t₀ : Real}
-    (hg : MetricFamilyRegularAt (I := I)
-      (metricFamilyForMeasure (I := I) (M := M) G) t₀)
-    (hf : FunctionRegularAt f t₀)
-    (htrace :
-      ∀ x : M, traceTimeDerivMetricAt (I := I) G t₀ x =
-        (-2 : Real) * scalar t₀ x) :
-    HasDerivAt
-      (fun s : Real => ∫ x, f s x ∂(volumeMeasureFamily (I := I) (M := M) G s))
-      (∫ x, (deriv (fun s : Real => f s x) t₀ - scalar t₀ x * f t₀ x)
-          ∂(volumeMeasureFamily (I := I) (M := M) G t₀))
-      t₀ := by
-  have hclean :=
-    volume_variation_formula_at (I := I) (M := M) G (f := f) (t₀ := t₀) hg hf
-  refine hclean.congr_deriv ?_
-  apply integral_congr_ae
-  filter_upwards with x
-  have hx := htrace x
-  calc
-    deriv (fun s : Real => f s x) t₀ +
-        (1 / 2 : Real) * traceTimeDerivMetricAt (I := I) G t₀ x * f t₀ x
-        =
-        deriv (fun s : Real => f s x) t₀ +
-          ((1 / 2 : Real) * ((-2 : Real) * scalar t₀ x)) * f t₀ x := by
-          rw [hx]
-    _ = deriv (fun s : Real => f s x) t₀ - scalar t₀ x * f t₀ x := by
-          ring
 
 end
 
