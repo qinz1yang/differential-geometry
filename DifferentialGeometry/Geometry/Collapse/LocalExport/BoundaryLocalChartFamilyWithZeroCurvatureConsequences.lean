@@ -78,10 +78,6 @@ end Abstract
 
 attribute [local instance] interiorCharted interiorManifold
 
-private theorem boundary_cover_regions {Y : Type} (D : Y → ℝ≥0∞) :
-    {x | ENNReal.ofReal 35 ≤ D x} ⊆ {x | ENNReal.ofReal 10 < D x} := fun _ hx =>
-  lt_of_lt_of_le ((ENNReal.ofReal_lt_ofReal_iff (by norm_num)).mpr (by norm_num)) hx
-
 theorem edge_value_edgeB {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧

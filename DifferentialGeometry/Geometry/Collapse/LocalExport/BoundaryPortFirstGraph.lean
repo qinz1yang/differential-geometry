@@ -37,24 +37,6 @@ variable {κ : Type*} [Fintype κ] {W : κ → Type*} [∀ t, NormedAddCommGroup
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {Ep : Type*} [NormedAddCommGroup Ep] [NormedSpace ℝ Ep]
 
-private theorem tcp05_plane_block_assembly
-    {F : M → PiLp 2 (fun _ : κ => WithLp 2 (ℝ² × ℝ))} {x : M}
-    (hF : MDifferentiableAt I 𝓘(ℝ, PiLp 2 (fun _ : κ => WithLp 2 (ℝ² × ℝ))) F x)
-    {φ : κ → ℝ² → WithLp 2 (ℝ² × ℝ)} (hφ : ∀ t, Differentiable ℝ (φ t))
-    (η : M → ℝ²) (R : ℝ) (A : Finset κ) {b : ℝ} (hb : 0 ≤ b)
-    (ν : TangentSpace I x → ℝ) (hν : ∀ w, 0 ≤ ν w)
-    (hin : ∀ t ∈ A, ‖R⁻¹ • F x t - φ t (η x)‖ ≤ b ∧
-      ∀ w, ‖R⁻¹ • mvfderiv I (fun y => F y t) x w -
-        fderiv ℝ (φ t) (η x) (mvfderiv I η x w)‖ ≤ b * ν w)
-    (hout : ∀ t, t ∉ A → R⁻¹ • F x t - φ t (η x) = 0 ∧
-      ∀ w, R⁻¹ • mvfderiv I (fun y => F y t) x w -
-        fderiv ℝ (φ t) (η x) (mvfderiv I η x w) = 0) :
-    ‖R⁻¹ • F x - orthogonalBlocks φ (η x)‖ ≤ Real.sqrt (A.card : ℝ) * b ∧
-      ∀ w, ‖R⁻¹ • mvfderiv I F x w - fderiv ℝ (orthogonalBlocks φ) (η x) (mvfderiv I η x w)‖ ≤
-        Real.sqrt (A.card : ℝ) * (b * ν w) := by
-  exact Analysis.orthogonalBlocks_approximation_le (κ := κ) (W := fun _ : κ => WithLp 2 (ℝ² × ℝ)) (E := E) (H := H)
-    (I := I) (M := M) (Ep := ℝ²) (G := F) (x := x) hF hφ η R A hb ν hν hin hout
-
 end Generic
 
 section Budget
