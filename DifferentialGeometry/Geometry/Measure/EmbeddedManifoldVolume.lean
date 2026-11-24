@@ -44,7 +44,8 @@ omit [T2Space M] in
 private theorem volume_image_boundary_eq_zero_of_contMDiff
     (h : SmoothRiemannianMetric J N) (phi : M → N) (hphi : ContMDiff I J ∞ phi) :
     riemannianVolumeMeasure J N h (phi '' (I.boundary M)) = 0 :=
-  riemannianVolumeMeasure_image_boundary_eq_zero h (hphi.mdifferentiable (by simp))
+  riemannianVolumeMeasure_image_boundary_eq_zero_of_modelHaar_frontier_eq_zero h
+    (hphi.mdifferentiable (by simp)) modelHaar_frontier_range_eq_zero
 
 theorem volume_range_eq_of_isometric_embeddings
     (h : SmoothRiemannianMetric J N) (k : SmoothRiemannianMetric L P)

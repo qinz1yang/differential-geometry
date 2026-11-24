@@ -121,14 +121,6 @@ theorem riemannianVolumeMeasure_image_boundary_eq_zero_of_modelHaar_frontier_eq_
     exact Set.mem_iUnion₂.mpr ⟨x, hx, y, ⟨hy, hxy⟩, rfl⟩
   exact measure_mono_null hsub (measure_biUnion_null_iff hSc |>.mpr (fun x _ => hnull x))
 
-theorem riemannianVolumeMeasure_image_boundary_eq_zero
-    [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [SigmaCompactSpace N]
-    [Integral.DivergenceTheorem.WithBoundary.HasSmoothBoundary E G J]
-    (g : SmoothRiemannianMetric I M) {f : N → M} (hf : MDifferentiable J I f) :
-    riemannianVolumeMeasure (I := I) (M := M) g (f '' J.boundary N) = 0 :=
-  riemannianVolumeMeasure_image_boundary_eq_zero_of_modelHaar_frontier_eq_zero g hf
-    modelHaar_frontier_range_eq_zero
-
 end
 
 end DifferentialGeometry.Integral.Measure
