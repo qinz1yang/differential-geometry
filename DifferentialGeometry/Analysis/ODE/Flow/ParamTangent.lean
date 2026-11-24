@@ -10,7 +10,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Function Set
 open scoped ContDiff
@@ -20,21 +20,21 @@ namespace Analysis
 namespace ODE
 namespace Flow
 
-def paramTangentVF
+noncomputable def paramTangentVF
     (P : Type*) [NormedAddCommGroup P] [NormedSpace ℝ P]
     {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (v : ℝ → X → X) :
     ℝ → (X × (P →L[ℝ] X)) → X × (P →L[ℝ] X) :=
   fun t z => (v t z.1, (fderiv ℝ (v t) z.1).comp z.2)
 
-def paramTangentInitial
+noncomputable def paramTangentInitial
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     (a : P → X) (p : P) : X × (P →L[ℝ] X) :=
   (a p, fderiv ℝ a p)
 
-def paramTangentCurve
+noncomputable def paramTangentCurve
     {P X : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -443,7 +443,7 @@ theorem MapCInfConvergenceOnCompacts.paramTangentVF
 end CheegerGromovCompactness
 end DifferentialGeometry
 
-noncomputable section
+section
 
 open scoped ContDiff
 

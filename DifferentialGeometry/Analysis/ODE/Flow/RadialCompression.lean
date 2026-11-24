@@ -8,7 +8,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.GlobalSliceSmoothness
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Metric Real
 open DifferentialGeometry
@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Analysis.ODE.Flow
 def collarCompressionBump : ContDiffBump (3 : ℝ) :=
   ⟨3, 4, by norm_num, by norm_num⟩
 
-def collarCompressionVelocity (r : ℝ) : ℝ :=
+noncomputable def collarCompressionVelocity (r : ℝ) : ℝ :=
   collarCompressionBump r * smoothTransition (2 * r - 2) * (3 - r)
 
 theorem collarCompressionVelocity_smooth : ContDiff ℝ ∞ collarCompressionVelocity :=

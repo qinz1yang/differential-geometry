@@ -4,7 +4,7 @@ public import DifferentialGeometry.Analysis.ODE.Flow.C1Regularity.ContDiffOnOne
 
 @[expose] public section
 
-noncomputable section
+section
 
 open Set Function Filter Metric Asymptotics Real
 open scoped Topology NNReal

@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Analysis.ODE
 open Set Filter
 open scoped Manifold ContDiff _root_.Topology
 
-noncomputable section
+section
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]

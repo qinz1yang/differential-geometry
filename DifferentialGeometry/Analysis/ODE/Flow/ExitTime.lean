@@ -6,7 +6,7 @@ public import DifferentialGeometry.External.TauCeti.Geometry.Manifold.IntegralCu
 
 set_option autoImplicit false
 
-noncomputable section
+section
 
 open Set
 open scoped ENNReal Topology
@@ -17,7 +17,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M]
 
-def maximalFlowExitDomain (v : (x : M) → TangentSpace I x) (x : M) (a : ℝ) : Set ℝ :=
+noncomputable def maximalFlowExitDomain (v : (x : M) → TangentSpace I x) (x : M) (a : ℝ) : Set ℝ :=
   {t | 0 < t ∧ (t < a ∨ t - a ∈ maximalIntegralCurveInterval v x)}
 
 noncomputable def maximalFlowExitTime (v : (x : M) → TangentSpace I x) (x : M) (a : ℝ) : ℝ≥0∞ :=
