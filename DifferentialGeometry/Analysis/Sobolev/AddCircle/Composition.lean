@@ -93,18 +93,6 @@ private theorem parameterDerivativeCcTensor_sub
       parameterDerivativeCcTensor g S - parameterDerivativeCcTensor g T := by
   simp only [parameterDerivativeCcTensor, covGrad_sub, operatorFieldApplication_sub_right]
 
-private theorem norm_parameterDerivativeCcTensor_le
-    (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ))) (n : ℕ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ S : SmoothCcTensor g 0 0,
-      ‖ccTensorToHs g 0 (n : ℝ) (parameterDerivativeCcTensor g S)‖ ≤
-        C * ‖ccTensorToHs g 0 ((n : ℝ) + 1) S‖ := by
-  refine ⟨‖parameterDerivativeHs g n‖, norm_nonneg _, ?_⟩
-  intro S
-  have h := (parameterDerivativeHs g n).le_opNorm
-    (ccTensorToHs g 0 ((n : ℝ) + 1) S)
-  rw [parameterDerivativeHs_apply_ccTensorToHs] at h
-  exact h
-
 private theorem scalar0_sub_norm_le_sum_hs {ι : Type*} [Fintype ι]
     (g : SmoothRiemannianMetric 𝓘(ℝ, ℝ) (AddCircle (1 : ℝ)))
     {σ : ℝ} (hσ : 1 ≤ σ)
@@ -235,7 +223,15 @@ theorem exists_norm_comp_sub_le
         have hAi (i : ι) : A i ≤ A₀ := Finset.single_le_sum (fun j _ => hA j) (Finset.mem_univ i)
         have hBi (i : ι) : B i ≤ B₀ := Finset.single_le_sum (fun j _ => hB j) (Finset.mem_univ i)
         obtain ⟨V, hV, hvb⟩ := ih F hF
-        obtain ⟨D, hD, hd'⟩ := norm_parameterDerivativeCcTensor_le g (n + 1)
+        let D := ‖parameterDerivativeHs g (n + 1)‖
+        have hD : 0 ≤ D := norm_nonneg _
+        have hd' (S : SmoothCcTensor g 0 0) :
+            ‖ccTensorToHs g 0 (((n + 1 : ℕ) : ℝ)) (parameterDerivativeCcTensor g S)‖ ≤
+              D * ‖ccTensorToHs g 0 (((n + 1 : ℕ) : ℝ) + 1) S‖ := by
+          have h := (parameterDerivativeHs g (n + 1)).le_opNorm
+            (ccTensorToHs g 0 (((n + 1 : ℕ) : ℝ) + 1) S)
+          rw [parameterDerivativeHs_apply_ccTensorToHs] at h
+          exact h
         have hd (W : SmoothCcTensor g 0 0) :
             ‖ccTensorToHs g 0 ((n : ℝ) + 1) (parameterDerivativeCcTensor g W)‖ ≤
               D * ‖ccTensorToHs g 0 ((n : ℝ) + 1 + 1) W‖ := by
