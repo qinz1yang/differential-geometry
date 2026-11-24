@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
-public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Growth
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
 public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Calculus.UpperSupport.UnitDirections
+public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 public import DifferentialGeometry.Geometry.Geodesic.AffineUpperSupport
 public import DifferentialGeometry.Geometry.Geodesic.ChartInitialVelocity
 public import DifferentialGeometry.Geometry.Metric.Coordinates.ChartVelocityBound

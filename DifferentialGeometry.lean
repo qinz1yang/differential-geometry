@@ -852,12 +852,10 @@ public import DifferentialGeometry.Analysis.Calculus.UpperRightSlope
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.AffineComparison
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Barrier
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.ClockBarrier
-public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Growth
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Propagation
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Reparametrization
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Semicontinuity
-public import DifferentialGeometry.Analysis.Calculus.UpperSupport.UnitDirections
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.WithTopPort
 public import DifferentialGeometry.Analysis.Calculus.Variation.AffinePathAction
 public import DifferentialGeometry.Analysis.Calculus.Variation.ClockReparametrization
