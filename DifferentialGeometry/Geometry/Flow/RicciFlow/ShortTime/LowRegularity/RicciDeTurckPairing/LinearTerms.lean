@@ -8,6 +8,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.KoszulCovectorCoefficient
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.BilinearSlotInsertionBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderDecomposition
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderDecompositionInner
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.InteriorProductJetBound
@@ -791,101 +792,6 @@ theorem exists_connectionDifferenceMetricLoweredTensor_covariantJetNormSq_differ
       hpair gT gU T U hT hU hTtie hUtie hδ_le hδ0 hδT hδU hδZ
         R A D2 D3 hR hA hD2 hD3 hT2 hU2 hT3 hTU2 hTU3⟩
 
-theorem exists_bilinearSlotInsertionCoefficient_connectionDifferenceEndomorphism_jet_two_difference_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ B0 B1 : ℝ → ℝ,
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B0 R) ∧
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B1 R) ∧
-      ∀ (gT gU : SmoothRiemannianMetric I M)
-        (T U : SmoothCcTensor g 0 2)
-        (_hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        (_hU : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g U x u v =
-            ccTensorBilin (I := I) g U x v u)
-        (_hTtie : ∀ (x : M) (u v : TangentSpace I x),
-          gT.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
-        (_hUtie : ∀ (x : M) (u v : TangentSpace I x),
-          gU.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
-        {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g U) δ)
-        (R A D2 D3 : ℝ), 0 ≤ R → 0 ≤ A → 0 ≤ D2 → 0 ≤ D3 →
-        covariantJetNormSq (I := I) (M := M) g 2 U ≤ R ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D2 ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
-      covariantJetNormSq (I := I) (M := M) g 2
-          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
-            bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) ≤
-        ((Module.finrank ℝ E : ℝ) * B0 R * D3 +
-          (Module.finrank ℝ E : ℝ) * B1 R * D2 +
-          (Module.finrank ℝ E : ℝ) * B1 R * A * D2) ^ 2 := by
-  obtain ⟨B0, B1, hB0, hB1, hpair⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.exists_connectionSecondOrder_difference_tame_bound (I := I) (M := M) hDim g
-      (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
-  refine ⟨B0, B1, hB0, hB1, ?_⟩
-  intro gT gU T U hT hU hTtie hUtie δ hδ_le hδ0 hδT hδU
-    R A D2 D3 hR hA hD2 hD3 hU2 hT3 hTU2 hTU3
-  have hbT : bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-      (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) =
-      connectionDifferenceSection (I := I) gT g :=
-    (connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero
-      (I := I) (M := M) g gT).symm
-  have hbU : bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-      (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU) =
-      connectionDifferenceSection (I := I) gU g :=
-    (connectionDifferenceSection_eq_bilinearSlotInsertionCoefficient_zero
-      (I := I) (M := M) g gU).symm
-  have h0 : covariantJetNormSq (I := I) (M := M) g 2
-      (bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
-        bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) ≤
-      (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 := by
-    rw [hbT, hbU]
-    exact hpair gT gU T U hT hU hTtie hUtie
-      hδ_le hδ0 hδT hδ_le hδ0 hδU
-      R A D2 D3 hR hA hD2 hD3 hU2 hT3 hTU2 hTU3
-  calc
-    covariantJetNormSq (I := I) (M := M) g 2
-        (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
-          bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) =
-      covariantJetNormSq (I := I) (M := M) g 2
-        (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
-          (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT -
-            deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) := by
-      rw [DifferentialGeometry.Analysis.Sobolev.termSlotEndoCc_sub]
-    _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-            (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT -
-              deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) :=
-      covariantJetNormSq_bilinearSlotInsertionCoefficient_two_le (I := I) (M := M) g _
-    _ = (Module.finrank ℝ E : ℝ) ^ 2 *
-        covariantJetNormSq (I := I) (M := M) g 2
-          (bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT) -
-            bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
-              (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gU)) := by
-      rw [DifferentialGeometry.Analysis.Sobolev.termSlotEndoCc_sub]
-    _ ≤ (Module.finrank ℝ E : ℝ) ^ 2 *
-        (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 :=
-      mul_le_mul_of_nonneg_left h0 (pow_nonneg (Nat.cast_nonneg _) 2)
-    _ = ((Module.finrank ℝ E : ℝ) * B0 R * D3 +
-        (Module.finrank ℝ E : ℝ) * B1 R * D2 +
-        (Module.finrank ℝ E : ℝ) * B1 R * A * D2) ^ 2 := by ring
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 private theorem covariantJetNormSq_connectionDifferenceQuadraticCurvatureTerm_decomposition_le
     (g : SmoothRiemannianMetric I M)
@@ -1246,7 +1152,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
   obtain ⟨Cq, hCq, hquadp⟩ := exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   obtain ⟨Bs, hBs, harmb⟩ := termU_bdd_h2 (I := I) (M := M) hDim g
   obtain ⟨Bt, hBt, hhatb⟩ := hat_bdd_h2 (I := I) (M := M) hDim g
-  obtain ⟨A0, A1, hA0, hA1, harmp⟩ := exists_bilinearSlotInsertionCoefficient_connectionDifferenceEndomorphism_jet_two_difference_bound (I := I) (M := M) hDim g
+  obtain ⟨A0, A1, hA0, hA1, harmp⟩ := DifferentialGeometry.Analysis.Spectral.exists_bilinearSlotInsertionCoefficient_connectionDifferenceEndomorphism_jet_two_difference_bound (I := I) (M := M) hDim g
   obtain ⟨W0, W1, hW0, hW1, hhatp⟩ := exists_connectionDifferenceMetricLoweredTensor_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfrdef
   have hfr : 0 ≤ fr := Nat.cast_nonneg _

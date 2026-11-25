@@ -16,6 +16,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.S
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegral
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.CoefficientBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.LieSecondOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
 
 @[expose] public section
@@ -4667,9 +4668,9 @@ theorem exists_connectionDifferenceQuadraticTermDerivativeCoefficients_pairing_s
   obtain ⟨ρob, Bo, hρob, hBo, hob⟩ :=
     exists_connectionDifferenceMetricLoweringCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨L0, L1, hL0, hL1, hlp⟩ :=
-    lieSecondOrder_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_deTurckLieSecondOrder_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨Bl, hBl, hlb⟩ :=
-    deTurck_lie_term_two_coefficient_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.deTurck_lie_term_two_coefficient_sobolev_two_bound (I := I) (M := M) hDim g
   obtain ⟨P, hP, happ⟩ :=
     DifferentialGeometry.Analysis.Spectral.exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g 3 3 4
   let ρ : ℝ := min ρop ρob
