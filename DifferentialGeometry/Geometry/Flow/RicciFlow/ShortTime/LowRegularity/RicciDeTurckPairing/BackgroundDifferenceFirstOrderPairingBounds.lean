@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ReverseMetricSlot
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.ReindexedPureTraceCovariantJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferencePairingBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.CovariantDerivativeBackgroundDifference
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.FirstOrder
@@ -496,7 +497,7 @@ private theorem exists_deTurckLieBackgroundDifferenceLoweredCoefficient_differen
   obtain ⟨W0, W1, hW0, hW1, hw⟩ :=
     exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
   obtain ⟨S0, S1, hS0, hS1, hs⟩ :=
-    connSec_pair_h1 (I := I) (M := M) hDim g hδ₀0 hδ₀
+    exists_connectionSecondOrder_pairing_h1_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
   let JA : ℝ := covariantJetNormSq (I := I) (M := M) g 2
     (deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g g_bg)
   let JC : ℝ := covariantJetNormSq (I := I) (M := M) g 2

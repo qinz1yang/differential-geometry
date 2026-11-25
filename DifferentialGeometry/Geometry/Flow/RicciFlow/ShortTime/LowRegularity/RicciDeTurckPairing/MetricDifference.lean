@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferencePairingBounds
+
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.MetricCoefficientBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotDifferenceFactor
 
@@ -187,7 +189,7 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
               (metricComparisonEndomorphismField (I := I) (M := M) g gU)) ≤
         (B R * D2) ^ 2 := by
   obtain ⟨Bh, hBh, hbdd⟩ :=
-    RicciDeTurckLowOrder.exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_bound
+    DifferentialGeometry.Analysis.Sobolev.exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_bound
       (I := I) (M := M) g hδ₀0 hδ₀
   obtain ⟨C, hC, happ⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2

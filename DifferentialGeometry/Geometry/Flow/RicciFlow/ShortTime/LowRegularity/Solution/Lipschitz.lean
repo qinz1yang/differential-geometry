@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.ReindexedPureTraceCovariantJet
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferencePairingBounds
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContractionLinearity
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContractionJetBound
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetProduct
@@ -938,7 +939,7 @@ theorem lieSecondOrder_pair_h2
             deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gU) ≤
         (B0 R * D3 + B1 R * D2 + B1 R * A * D2) ^ 2 := by
   obtain ⟨C0, C1, hC0, hC1, hconn⟩ :=
-    connSec_sub_tame (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_connectionSecondOrder_difference_tame_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   let fr : ℝ := Module.finrank ℝ E
   let B0 : ℝ → ℝ := fun R => fr * C0 R
@@ -1010,7 +1011,7 @@ theorem lieSecondOrder_pair_h1
             deTurckLieCovariantDerivativeSecondOrderCoefficient (I := I) (M := M) g gU) ≤
         (B0 R * D2 + B1 R * A * D2) ^ 2 := by
   obtain ⟨C0, C1, hC0, hC1, hconn⟩ :=
-    connSec_pair_h1 (I := I) (M := M) hDim g
+    exists_connectionSecondOrder_pairing_h1_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   let fr : ℝ := Module.finrank ℝ E
   let B0 : ℝ → ℝ := fun R => fr * C0 R
@@ -1331,7 +1332,7 @@ theorem wXi_self_tame
           (metricLoweredConnectionDifference (I := I) (M := M) g gT g) ≤
         (B R * A) ^ 2 := by
   obtain ⟨B0, B1, hB0, hB1, hw⟩ :=
-    exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   let B : ℝ → ℝ := fun R => B0 0 + B1 0 + B1 0 * R
   refine ⟨B, ?_, ?_⟩
@@ -1885,7 +1886,7 @@ theorem lieOmega_pair_h1
   obtain ⟨C, hC, hpair⟩ :=
     omega_pair_h1 (I := I) (M := M) hDim g
   obtain ⟨Cr, hCr, hrevB⟩ :=
-    RicciDeTurckLowOrder.reverse_slot_sobolev_two_bound (I := I) (M := M) g
+    DifferentialGeometry.Analysis.Sobolev.reverse_slot_sobolev_two_bound (I := I) (M := M) g
   obtain ⟨Bs, hBs, hwSelf⟩ :=
     wXi_self_tame (I := I) (M := M) hDim g
   obtain ⟨W0, W1, hW0, hW1, hwDiff⟩ :=
@@ -1950,7 +1951,7 @@ theorem lieOmega_pair_h1
   have hAD :
       AD ≤ (fr * D2) ^ 2 := by
     have hraw :=
-      RicciDeTurckLowOrder.revSlot_pair_h2 (I := I) (M := M)
+      DifferentialGeometry.Analysis.Sobolev.exists_reverseSlot_deTurckLie_pairing_h2_bound (I := I) (M := M)
         g gT gU T U hT hU hTtie hUtie
     calc
       AD ≤ fr ^ 2 * covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
@@ -2770,7 +2771,7 @@ theorem termU_bdd_h2
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
         (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT)) ≤
       (Bs R * A) ^ 2 := by
-    rw [hbase, connSec_self_h2 (I := I) (M := M) g gT]
+    rw [hbase, connectionSecondOrder_covariantJetNormSq_two_bound (I := I) (M := M) g gT]
     exact hw
   calc
     covariantJetNormSq (I := I) (M := M) g 2
@@ -2828,7 +2829,7 @@ private theorem termD_pair_h1
         (((Module.finrank ℝ E : ℝ)) * B0 R * D2 +
           ((Module.finrank ℝ E : ℝ)) * B1 R * A * D2) ^ 2 := by
   obtain ⟨B0, B1, hB0, hB1, hpair⟩ :=
-    connSec_pair_h1 (I := I) (M := M) hDim g hδ₀0 hδ₀
+    exists_connectionSecondOrder_pairing_h1_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro gT gU T U hT hU hTtie hUtie
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU
@@ -2991,11 +2992,11 @@ theorem lieOmega_pair_h2
   obtain ⟨C, hC, hpair⟩ :=
     omega_pair (I := I) (M := M) hDim g
   obtain ⟨Cr, hCr, hrevB⟩ :=
-    RicciDeTurckLowOrder.reverse_slot_sobolev_two_bound (I := I) (M := M) g
+    DifferentialGeometry.Analysis.Sobolev.reverse_slot_sobolev_two_bound (I := I) (M := M) g
   obtain ⟨Bs, hBs, hwSelf⟩ :=
     wXi_self_tame (I := I) (M := M) hDim g
   obtain ⟨W0, W1, hW0, hW1, hwDiff⟩ :=
-    exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   let Hc : ℝ := Real.sqrt C
   let fr : ℝ := Module.finrank ℝ E
@@ -3060,7 +3061,7 @@ theorem lieOmega_pair_h2
   have hAD :
       AD ≤ (fr * D2) ^ 2 := by
     have hraw :=
-      RicciDeTurckLowOrder.revSlot_pair_h2 (I := I) (M := M)
+      DifferentialGeometry.Analysis.Sobolev.exists_reverseSlot_deTurckLie_pairing_h2_bound (I := I) (M := M)
         g gT gU T U hT hU hTtie hUtie
     calc
       AD ≤ fr ^ 2 * covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
@@ -3158,7 +3159,7 @@ theorem lie_omega_sobolev_two_bound
   obtain ⟨C, hC, happ⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 3
   obtain ⟨Cr, hCr, hrevB⟩ :=
-    RicciDeTurckLowOrder.reverse_slot_sobolev_two_bound (I := I) (M := M) g
+    DifferentialGeometry.Analysis.Sobolev.reverse_slot_sobolev_two_bound (I := I) (M := M) g
   obtain ⟨Bs, hBs, hwSelf⟩ :=
     wXi_self_tame (I := I) (M := M) hDim g
   let Hc : ℝ := Real.sqrt C
@@ -4992,10 +4993,10 @@ private theorem vb_pair_h1
   obtain ⟨ρb2, Bt2, hρb2, hBt2, htb2⟩ :=
     RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
   obtain ⟨B0m, B1m, hB0m, hB1m, hmcdp⟩ :=
-    RicciDeTurckLowOrder.mcd_pair_h1 (I := I) (M := M) hDim g
+    exists_metricConnectionDifference_pairing_h1_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Bm, hBm, hmcdb⟩ :=
-    RicciDeTurckLowOrder.metric_connection_difference_coefficient_sobolev_two_bound
+    DifferentialGeometry.Analysis.Sobolev.metric_connection_difference_coefficient_sobolev_two_bound
       (I := I) (M := M) hDim g (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨W0, W1, hW0, hW1, hwxip⟩ :=
     exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_bound
@@ -5462,10 +5463,10 @@ private theorem amixHalf_pair_h1
   obtain ⟨ρb4, Bt4, hρb4, hBt4, htb4⟩ :=
     RicciDeTurckLowOrder.trace_four_sobolev_two_bound (I := I) (M := M) hDim g
   obtain ⟨B0m, B1m, hB0m, hB1m, hmcdp⟩ :=
-    RicciDeTurckLowOrder.mcd_pair_h1 (I := I) (M := M) hDim g
+    exists_metricConnectionDifference_pairing_h1_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Bm, hBm, hmcdb⟩ :=
-    RicciDeTurckLowOrder.metric_connection_difference_coefficient_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.metric_connection_difference_coefficient_sobolev_two_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfrdef
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
@@ -6311,7 +6312,7 @@ private theorem connSec_bdd_h2
   obtain ⟨Bs, hBs, hw⟩ := wXi_self_tame (I := I) (M := M) hDim g
   refine ⟨Bs, hBs, ?_⟩
   intro gT T hT hTtie δ hδ_le hδ0 hδT hδZ R A hR hA hT2 hT3
-  rw [connSec_self_h2 (I := I) (M := M) g gT]
+  rw [connectionSecondOrder_covariantJetNormSq_two_bound (I := I) (M := M) g gT]
   exact hw gT T hT hTtie hδ_le hδ0 hδT hδZ R A hR hA hT2 hT3
 
 private theorem connIns_bdd_h2
@@ -6404,7 +6405,7 @@ private theorem connIns_pair_h1
         (Module.finrank ℝ E : ℝ) ^ 2 *
           (B0 R * D2 + B1 R * A * D2) ^ 2 := by
   obtain ⟨B0, B1, hB0, hB1, hpair⟩ :=
-    connSec_pair_h1 (I := I) (M := M) hDim g hδ₀0 hδ₀
+    exists_connectionSecondOrder_pairing_h1_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro gT gU T U hT hU hTtie hUtie
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU R A D2 hR hA hD2 hU2 hT3 hTU2
@@ -6524,7 +6525,7 @@ private theorem connInn_pair_h1
             connectionDifferenceContrInsertionInnerField (I := I) g gU) ≤
         (Module.finrank ℝ E : ℝ) * (B0 R * D2 + B1 R * A * D2) ^ 2 := by
   obtain ⟨B0, B1, hB0, hB1, hpair⟩ :=
-    connSec_pair_h1 (I := I) (M := M) hDim g hδ₀0 hδ₀
+    exists_connectionSecondOrder_pairing_h1_bound (I := I) (M := M) hDim g hδ₀0 hδ₀
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro gT gU T U hT hU hTtie hUtie
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU R A D2 hR hA hD2 hU2 hT3 hTU2
@@ -7972,10 +7973,10 @@ private theorem ricciCovariantDerivativeConnectionDifference_pairing_firstOrder_
   obtain ⟨Ca222, hCa222, h222a⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_covariantJetNormSq_one_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2
   obtain ⟨Be, hBe, hfsb⟩ :=
-    RicciDeTurckLowOrder.exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_bound (I := I) (M := M) g
+    DifferentialGeometry.Analysis.Sobolev.exists_metricComparisonEndomorphism_slot_one_covariantJetNormSq_two_bound (I := I) (M := M) g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Be0, Be1, hBe0, hBe1, hfsd⟩ :=
-    RicciDeTurckLowOrder.fullSlot_pair_h1 (I := I) (M := M) hDim g
+    exists_fullSlot_deTurckLie_pairing_h1_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   let c1 : ℝ := 2 * (Cf034 * Cd + 2 * (Ca034 * Kdag))
   let c2 : ℝ := 2 * (Cb034 * Kdag)
@@ -9214,7 +9215,7 @@ theorem metricCorrection_tame
   obtain ⟨Bs, hBs, hself⟩ :=
     wXi_self_tame (I := I) (M := M) hDim g
   obtain ⟨W0, W1, hW0, hW1, hw⟩ :=
-    exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   let H : ℝ := Real.sqrt C
   let B0 : ℝ → ℝ := fun R => H * R * W0 R
@@ -9351,7 +9352,7 @@ theorem metricCorrection_tame_h1
             metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) ≤
         (B0 R * D2 + B1 R * A * D2) ^ 2 := by
   obtain ⟨C, hC, hpair⟩ :=
-    metricCorrection_pair_h1 (I := I) (M := M) hDim g
+    exists_metricCorrection_pairing_h1_bound (I := I) (M := M) hDim g
   obtain ⟨Bs, hBs, hself⟩ :=
     wXi_self_tame (I := I) (M := M) hDim g
   obtain ⟨W0, W1, hW0, hW1, hw⟩ :=

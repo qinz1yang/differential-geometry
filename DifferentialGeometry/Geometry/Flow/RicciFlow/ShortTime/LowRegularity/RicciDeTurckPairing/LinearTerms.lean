@@ -1,5 +1,7 @@
 module
 
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferencePairingBounds
+
 public import DifferentialGeometry.Analysis.Estimates.QuarticInterpolation
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.JetDifference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Solution.Lipschitz
@@ -146,13 +148,13 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
   obtain ⟨ρb2, Bt2, hρb2, hBt2, htb2⟩ :=
     RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
   obtain ⟨B0m, B1m, hB0m, hB1m, hmcdp⟩ :=
-    RicciDeTurckLowOrder.mcd_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_metricConnectionDifference_pairing_h2_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Bm, hBm, hmcdb⟩ :=
-    RicciDeTurckLowOrder.metric_connection_difference_coefficient_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.metric_connection_difference_coefficient_sobolev_two_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨W0, W1, hW0, hW1, hwxip⟩ :=
-    exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Bs, hBs, hwxib⟩ := wXi_self_tame (I := I) (M := M) hDim g
   obtain ⟨Cip, hCip, hinterp⟩ := covariantJetNormSq_three_interpolation (I := I) (M := M) g 2
@@ -828,7 +830,7 @@ theorem exists_bilinearSlotInsertionCoefficient_connectionDifferenceEndomorphism
           (Module.finrank ℝ E : ℝ) * B1 R * D2 +
           (Module.finrank ℝ E : ℝ) * B1 R * A * D2) ^ 2 := by
   obtain ⟨B0, B1, hB0, hB1, hpair⟩ :=
-    connSec_sub_tame (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_connectionSecondOrder_difference_tame_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   refine ⟨B0, B1, hB0, hB1, ?_⟩
   intro gT gU T U hT hU hTtie hUtie δ hδ_le hδ0 hδT hδU
