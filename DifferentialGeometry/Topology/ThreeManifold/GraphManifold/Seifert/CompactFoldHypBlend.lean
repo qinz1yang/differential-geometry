@@ -4,6 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -22,7 +23,7 @@ theorem discAngle_mem_sector {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.pi / 
     (h1 : 0 ≤ w.im) (h2 : (exp (-((θ : ℂ) * I)) * w).im ≤ 0) :
     0 ≤ discAngle w ∧ discAngle w ≤ θ := by
   have hre : 0 ≤ w.re := Complex.re_nonneg_of_im_exp_neg_mul_nonpos hθ hθ' h1 h2
-  have hpos : 0 < ‖w‖ + w.re := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw hre
+  have hpos : 0 < ‖w‖ + w.re := Complex.pos_norm_add_re_of_re_nonneg hw hre
   have hm := halfArg_mem ‖w‖ w.re w.im
   have hn : 0 < ‖w‖ := norm_pos_iff.2 hw
   have hp := halfArg_polar_self hw hpos

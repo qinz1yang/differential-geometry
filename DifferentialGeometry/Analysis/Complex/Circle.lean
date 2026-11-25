@@ -244,6 +244,10 @@ theorem pos_norm_add_re {W : ℂ} (h : W.im ≠ 0 ∨ 0 < W.re) : 0 < ‖W‖ + 
     linarith [neg_abs_le W.re]
   · linarith [le_abs_self W.re]
 
+theorem pos_norm_add_re_of_re_nonneg {w : ℂ} (hw : w ≠ 0) (hre : 0 ≤ w.re) : 0 < ‖w‖ + w.re := by
+  have := norm_pos_iff.2 hw
+  linarith
+
 theorem norm_mul_ofReal_mul_exp_lt_one {u : ℂ} {ϖ : ℝ} (hu : ‖u‖ = 1) (hϖ0 : 0 ≤ ϖ)
     (hϖ1 : ϖ < 1) (φ : ℝ) : ‖u * ((ϖ : ℂ) * exp ((φ : ℂ) * I))‖ < 1 := by
   rw [norm_mul, hu, one_mul, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one,

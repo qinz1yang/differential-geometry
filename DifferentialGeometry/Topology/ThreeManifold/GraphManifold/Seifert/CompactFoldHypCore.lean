@@ -17,6 +17,7 @@ public import DifferentialGeometry.Analysis.Real.TrigBounds
 public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -245,7 +246,7 @@ theorem discAngle_mem_sector_open {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.
     exact lt_irrefl 0 h1
   obtain ⟨a, b⟩ := discAngle_mem_sector hθ hθ' hw h1.le h2.le
   have hp := halfArg_polar_self hw
-    (DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw (Complex.re_nonneg_of_im_exp_neg_mul_nonpos hθ hθ' h1.le h2.le))
+    (Complex.pos_norm_add_re_of_re_nonneg hw (Complex.re_nonneg_of_im_exp_neg_mul_nonpos hθ hθ' h1.le h2.le))
   refine ⟨lt_of_le_of_ne a fun e => ?_, lt_of_le_of_ne b fun e => ?_⟩
   · change (0 : ℝ) = discAngle w at e
     rw [← e, ofReal_zero, zero_mul, Complex.exp_zero, mul_one] at hp

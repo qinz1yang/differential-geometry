@@ -281,7 +281,7 @@ theorem tau_one_lt_tTwoThree_sphInj : σ.sphTau 1 < σ.sideTanTwo := by
 theorem sphPsiOne_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne) :
     0 < ‖σ.rotOne z‖ + (σ.rotOne z).re ∧ 0 ≤ σ.sphPsiOne z ∧ σ.sphPsiOne z ≤ σ.θ₁ := by
   have hv1 := one_add_conj_vertexOne_ne_sph hs hz
-  have hψ := HypFold.norm_add_re_pos_of_re (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
+  have hψ := Complex.pos_norm_add_re_of_re_nonneg (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
   obtain ⟨a, b⟩ := sector_one_sph hs hz
   have hneg : (exp ((σ.θ₁ : ℂ) * I) * conj (σ.rotOne z)).im =
       -(exp (-((σ.θ₁ : ℂ) * I)) * σ.rotOne z).im := by
@@ -293,7 +293,7 @@ theorem sphPsiOne_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
 theorem sphPsiTwo_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
     0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re ∧ 0 ≤ σ.sphPsiTwo z ∧ σ.sphPsiTwo z ≤ σ.θ₂ := by
   have hv2 := one_add_vertexTwo_ne_sph hs hz
-  have hψ := HypFold.norm_add_re_pos_of_re (rotTwo_ne_zero_sph hs hv2 h2) (re_rotTwo_nonneg_sph hs hz)
+  have hψ := Complex.pos_norm_add_re_of_re_nonneg (rotTwo_ne_zero_sph hs hv2 h2) (re_rotTwo_nonneg_sph hs hz)
   obtain ⟨a, b⟩ := sector_two_sph hs hz
   have hneg : (exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z)).im =
       -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
@@ -304,7 +304,7 @@ theorem sphPsiTwo_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.v
 
 theorem discAngle_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) :
     0 < ‖z‖ + z.re ∧ 0 ≤ discAngle z ∧ discAngle z ≤ σ.θ₃ := by
-  have hψ := HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem_sph hs hz)
+  have hψ := Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz)
   obtain ⟨a, b, -⟩ := (mem_triangle_iff_sph hs).1 hz
   rw [HypFold.wallSide_one_eq_neg_im] at b
   obtain ⟨c, d, -⟩ := discAngle_sector σ.θ₃_pos σ.θ₃_le hψ a b
@@ -1174,7 +1174,7 @@ theorem sphValidSector_sphInj {z : ℂ} (hn : ‖z‖ ≤ 1) (hw0 : 0 < σ.wallS
   have hz0 : z ≠ 0 := fun h => by
     rw [h, zero_im] at hY
     exact lt_irrefl 0 hY
-  have hψ : 0 < ‖z‖ + z.re := HypFold.norm_add_re_pos_of_re hz0 hX
+  have hψ : 0 < ‖z‖ + z.re := Complex.pos_norm_add_re_of_re_nonneg hz0 hX
   have c2 : σ.sphCanon 2 z < 1 := sphCanon_lt_one hs hn
   have c0 := (sphCanon_bounds_one hs d1).1
   have c1 := (sphCanon_bounds_zero hs d0).1

@@ -273,7 +273,7 @@ theorem continuousOn_refl (i : Fin 3) : ContinuousOn (σ.refl i) (Metric.ball 0 
       HypFold.one_sub_conj_mul_ne_zero (HypFold.norm_vertexTwo_lt_one hσ) hz
     have hm := (Complex.contDiffAt_diskMoebius hne).continuousAt
     have hw : ‖exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z)‖ < 1 := by
-      rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
+      rw [norm_mul, Complex.norm_exp_neg_two_mul_ofReal_mul_I, one_mul, Complex.norm_conj]
       exact Complex.norm_diskMoebius_lt_one (HypFold.norm_vertexTwo_lt_one hσ) hz
     have hd := HypFold.one_add_conj_mul_ne_zero (HypFold.norm_vertexTwo_lt_one hσ) hw
     have hg : ContinuousAt (fun z => exp (-(2 * (σ.θ₂ : ℂ) * I)) *

@@ -4,7 +4,6 @@ public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldShapeBridges
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
@@ -166,7 +165,7 @@ theorem exists_hasDerivAt_angleZeroInf {z : ℂ} (hz : 0 < z.im) :
     simp only [bridgeZero, outerBridge] at this
     simp only [ofReal_zero, add_zero, sub_zero, hη]
     linarith
-  have h := hasDerivAt_halfArg_twoCircle' (a := 0) (b := 3 / 2) (by norm_num) hA₀pos hG hw hPd
+  have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_aux (a := 0) (b := 3 / 2) (by norm_num) hA₀pos hG hw hPd
     hP0 hH hpos
   have he : (fun t : ℝ => σ.angleZeroInf (z + t)) = fun t : ℝ => halfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (3 / 2) A₀ (coneProfile K (η t)) (z + t).re
@@ -328,7 +327,7 @@ theorem exists_hasDerivAt_angleOneInf {z : ℂ} (hz : z ∈ σ.domOne) :
     simp only [bridgeOne, outerBridge] at this
     simp only [ofReal_zero, add_zero, sub_zero, hη]
     linarith
-  have h := hasDerivAt_negHalfArg_twoCircle' (a := 0) (b := -(3 / 2)) (by norm_num) hA₀pos hG
+  have h := DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_aux (a := 0) (b := -(3 / 2)) (by norm_num) hA₀pos hG
     hw hPd hP0 hH hpos
   have he : (fun t : ℝ => σ.angleOneInf (z + t)) = fun t : ℝ => negHalfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle 0 (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallOne (z + t))

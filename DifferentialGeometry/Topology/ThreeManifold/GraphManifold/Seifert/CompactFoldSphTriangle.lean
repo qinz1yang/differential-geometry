@@ -109,9 +109,6 @@ theorem conj_vertexOne_mul_re_sph (z : ℂ) : (conj σ.vertexOne * z).re =
     Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg, zero_mul, sub_zero]
   ring
 
-theorem norm_exp_neg_two_mul_sph (θ : ℝ) : ‖exp (-(2 * (θ : ℂ) * I))‖ = 1 :=
-  Complex.norm_eq_one_of_conj_mul_self (conj_exp_neg_two_mul_ofReal_mul_I_mul_self θ)
-
 theorem one_add_vertexTwo_mul_self_ne_sph : 1 + σ.vertexTwo * σ.vertexTwo ≠ 0 := by
   have := one_add_conj_mul_self_ne_sph σ.vertexTwo
   rwa [conj_vertexTwo_sph] at this
@@ -492,7 +489,7 @@ theorem refl_two_eq_self_sph {z : ℂ} (hw : σ.wallSide 2 z = 0) (h1 : 1 + σ.v
 theorem norm_sphMoeb_vertexTwo_refl_two {z : ℂ} (hz : z ∈ σ.reflChart 2) :
     ‖sphMoeb σ.vertexTwo (σ.refl 2 z)‖ = ‖sphMoeb σ.vertexTwo z‖ := by
   rw [sphMoeb_refl_two hs hz, reflTwoAux_sph hs, norm_mul, Complex.norm_conj,
-    _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.norm_exp_neg_two_mul_sph, one_mul]
+    Complex.norm_exp_neg_two_mul_ofReal_mul_I, one_mul]
 
 theorem sphMoeb_vertexTwo_vertexOne :
     sphMoeb σ.vertexTwo σ.vertexOne = -(exp (-((σ.θ₂ : ℂ) * I)) * σ.sphTOneTwo) := by

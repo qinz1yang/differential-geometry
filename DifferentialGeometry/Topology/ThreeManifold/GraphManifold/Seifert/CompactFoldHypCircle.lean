@@ -1,7 +1,6 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypTriangle
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
 public import DifferentialGeometry.Geometry.Hyperbolic.Circle
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle

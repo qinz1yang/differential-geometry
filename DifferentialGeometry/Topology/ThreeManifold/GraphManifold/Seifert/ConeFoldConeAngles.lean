@@ -245,12 +245,12 @@ theorem exists_hasDerivAt_angleOneCone {z : ℂ} (hz : z ∈ σ.domOne) :
   have hbr : ∀ t, σ.bridgeOne (γ t) = DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y t))
       (σ.wallOne (γ t)) (outerCofactor K (-(3 / 2)) (y t) η₁ (σ.cofOne (γ t))) := by
     intro t
-    rw [bridgeOne, outerBridge, twoCircle_swap, hηc t]
+    rw [bridgeOne, outerBridge, DifferentialGeometry.Geometry.Euclidean.twoCircle_swap, hηc t]
   have hpos : 0 < A₀ - ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y 0))
       (σ.wallOne (γ 0)) (outerCofactor K (-(3 / 2)) (y 0) η₁ (σ.cofOne (γ 0)))).re - -(3 / 2)) := by
     rw [← hbr 0, h0]
     exact σ.bridgeOne_cone_pos hz
-  have h := Seifert.hasDerivAt_negHalfArg_twoCircle' (a := -(3 / 2)) (b := 0) (by norm_num) hA₀pos hB hw
+  have h := DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_aux (a := -(3 / 2)) (b := 0) (by norm_num) hA₀pos hB hw
     hPd hP0 hH hpos
   have he : (fun t : ℝ => σ.angleOneCone (γ t)) = fun t : ℝ => negHalfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 A₀ (3 / 2 + coneProfile K (y t)) (σ.wallOne (γ t))
@@ -426,12 +426,12 @@ theorem exists_hasDerivAt_angleTwoCone (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
   have hbr : ∀ t, σ.bridgeTwo (γ t) = DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t))
       (σ.wallTwo (γ t)) (innerCofactor K (e t) η₁ (σ.cofTwo (γ t))) := by
     intro t
-    rw [bridgeTwo, innerBridge, twoCircle_swap, hηc t]
+    rw [bridgeTwo, innerBridge, DifferentialGeometry.Geometry.Euclidean.twoCircle_swap, hηc t]
   have hpos : 0 < A₀ + ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e 0))
       (σ.wallTwo (γ 0)) (innerCofactor K (e 0) η₁ (σ.cofTwo (γ 0)))).re - -(3 / 2)) := by
     rw [← hbr 0, h0]
     exact σ.bridgeTwo_cone_pos hθ hz
-  have h := Seifert.hasDerivAt_halfArg_twoCircle' (a := -(3 / 2)) (b := 3 / 2) (by norm_num) hA₀pos hB
+  have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_aux (a := -(3 / 2)) (b := 3 / 2) (by norm_num) hA₀pos hB
     hw hPd hP0 hH hpos
   have he2 : (fun t : ℝ => σ.angleTwoCone (γ t)) = fun t : ℝ => halfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t)) (σ.wallTwo (γ t))

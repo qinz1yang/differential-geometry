@@ -210,7 +210,7 @@ theorem discAngle_mem_Icc_sph {w : ℂ} {θ : ℝ} (hθ0 : 0 < θ) (hθ1 : θ �
       -(exp (-((θ : ℂ) * I)) * w).im := by
     simpa using Complex.im_exp_neg_ofReal_mul_I_mul (-θ) (conj w)
   rw [← hneg] at h2
-  have hψ := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hw (Complex.re_nonneg_of_im_exp_mul_conj_nonneg hθ0 hθ1 h.1 h2)
+  have hψ := Complex.pos_norm_add_re_of_re_nonneg hw (Complex.re_nonneg_of_im_exp_mul_conj_nonneg hθ0 hθ1 h.1 h2)
   obtain ⟨d0, d1, -⟩ := discAngle_sector hθ0 hθ1 hψ h.1 (by rwa [hneg] at h2)
   exact ⟨hψ, d0, d1⟩
 

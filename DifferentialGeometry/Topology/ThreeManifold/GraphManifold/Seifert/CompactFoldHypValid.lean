@@ -7,6 +7,7 @@ public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Analysis.Calculus.Derivative
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -20,10 +21,6 @@ open scoped ComplexConjugate ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
 namespace HypFold
-
-theorem norm_add_re_pos_of_re {w : ℂ} (hw : w ≠ 0) (hre : 0 ≤ w.re) : 0 < ‖w‖ + w.re := by
-  have := norm_pos_iff.2 hw
-  linarith
 
 variable {σ : CompactShape}
 
@@ -265,7 +262,7 @@ theorem valid_one {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.vertexOne) :
   have hne := rotOne_ne_zero h hz1 h1
   have hr := Complex.re_nonneg_of_im_exp_neg_mul_nonpos (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
   have hr' := Complex.re_exp_neg_mul_nonneg (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_pos σ) (CompactShape.θ₁_le σ) hs.1 hs.2
-  refine ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hne hr, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re ?_ hr', hr'⟩
+  refine ⟨Complex.pos_norm_add_re_of_re_nonneg hne hr, Complex.pos_norm_add_re_of_re_nonneg ?_ hr', hr'⟩
   exact mul_ne_zero (Complex.exp_ne_zero _) hne
 
 theorem valid_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
@@ -279,12 +276,12 @@ theorem valid_two {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo) :
     exact h2 (rotTwo_injOn h hz1 (norm_vertexTwo_lt_one h) (by rw [h0, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h]))
   have hr := Complex.re_nonneg_of_im_exp_neg_mul_nonpos (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
   have hr' := Complex.re_exp_neg_mul_nonneg (CompactShape.θ₂_pos σ) (CompactShape.θ₂_le σ) hs.1 hs.2
-  refine ⟨DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hne hr, DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re ?_ hr', hr⟩
+  refine ⟨Complex.pos_norm_add_re_of_re_nonneg hne hr, Complex.pos_norm_add_re_of_re_nonneg ?_ hr', hr⟩
   exact mul_ne_zero (Complex.exp_ne_zero _) hne
 
 omit h in
 theorem valid_three {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) : 0 < ‖z‖ + z.re :=
-  DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem hz)
+  Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem hz)
 
 theorem det_fderiv_cornerOne_pos_of_mem {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
     (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :

@@ -8,6 +8,7 @@ public import DifferentialGeometry.Topology.GroupAction.Involution
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
+public import DifferentialGeometry.Analysis.Complex.CircleRotation
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ theorem discAngle_eq_of_ray {θ : ℝ} (hθ0 : -Real.pi < θ) (hθ1 : θ < Real.
     (hre : 0 ≤ (exp (-((θ : ℂ) * I)) * w).re) : discAngle w = θ := by
   set u := exp (-((θ : ℂ) * I)) * w with hu
   have hu0 : u ≠ 0 := mul_ne_zero (Complex.exp_ne_zero _) hw
-  have hpos : 0 < ‖u‖ + u.re := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.norm_add_re_pos_of_re hu0 hre
+  have hpos : 0 < ‖u‖ + u.re := Complex.pos_norm_add_re_of_re_nonneg hu0 hre
   have hw' : w = u * exp ((θ : ℂ) * I) := by
     rw [hu, mul_comm (exp _) w, mul_assoc, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero,
       mul_one]
@@ -362,7 +363,7 @@ theorem continuousAt_refl (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ContinuousA
         conj (Complex.diskMoebius σ.vertexTwo z)) ≠ 0 := by
       rw [map_neg, neg_mul, sub_neg_eq_add]
       apply one_add_conj_mul_ne_zero hv
-      rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
+      rw [norm_mul, Complex.norm_exp_neg_two_mul_ofReal_mul_I, one_mul, Complex.norm_conj]
       exact Complex.norm_diskMoebius_lt_one hv hz
     have hm : ContinuousAt (Complex.diskMoebius σ.vertexTwo) z :=
       (Complex.contDiffAt_diskMoebius (one_sub_conj_mul_ne_zero hv hz)).continuousAt

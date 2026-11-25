@@ -201,7 +201,7 @@ protected theorem hasDerivAt_negHalfArg_twoCircle {a b A₀ : ℝ} {B w P : ℝ 
     simp only [hw0, ↓reduceIte, twoCircle_im]
     field_simp
 
-private theorem hasDerivAt_halfArg_twoCircle_aux {a b A₀ : ℝ} {B w P : ℝ → ℝ} {κ w' t₀ : ℝ}
+theorem hasDerivAt_halfArg_twoCircle_aux {a b A₀ : ℝ} {B w P : ℝ → ℝ} {κ w' t₀ : ℝ}
     (hab : a ≠ b) (hA₀ : 0 < A₀) (hB : HasDerivAt B (w t₀ * κ) t₀) (hw : HasDerivAt w w' t₀)
     (hP : DifferentiableAt ℝ P t₀) (hP0 : ∀ᶠ t in 𝓝 t₀, 0 < P t)
     (hH : ∀ᶠ t in 𝓝 t₀,
@@ -218,7 +218,7 @@ private theorem hasDerivAt_halfArg_twoCircle_aux {a b A₀ : ℝ} {B w P : ℝ �
     have hs : Real.sqrt (P t₀) ≠ 0 := (Real.sqrt_pos.2 hP0.self_of_nhds).ne'
     field_simp
 
-private theorem hasDerivAt_negHalfArg_twoCircle_aux {a b A₀ : ℝ} {B w P : ℝ → ℝ} {κ w' t₀ : ℝ}
+theorem hasDerivAt_negHalfArg_twoCircle_aux {a b A₀ : ℝ} {B w P : ℝ → ℝ} {κ w' t₀ : ℝ}
     (hab : a ≠ b) (hA₀ : 0 < A₀) (hB : HasDerivAt B (w t₀ * κ) t₀) (hw : HasDerivAt w w' t₀)
     (hP : DifferentiableAt ℝ P t₀) (hP0 : ∀ᶠ t in 𝓝 t₀, 0 < P t)
     (hH : ∀ᶠ t in 𝓝 t₀,

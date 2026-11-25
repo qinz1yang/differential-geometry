@@ -42,7 +42,7 @@ theorem refl_two_eq (z : ℂ) :
   rw [CompactShape.discInv_eq_mobInv h, reflTwoAux_eq h]
 
 theorem norm_reflTwoAux {z : ℂ} : ‖σ.reflTwoAux z‖ = ‖Complex.diskMoebius σ.vertexTwo z‖ := by
-  rw [reflTwoAux_eq h, norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
+  rw [reflTwoAux_eq h, norm_mul, Complex.norm_exp_neg_two_mul_ofReal_mul_I, one_mul, Complex.norm_conj]
 
 theorem norm_refl_lt_one (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.refl i z‖ < 1 := by
   fin_cases i
@@ -53,7 +53,7 @@ theorem norm_refl_lt_one (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : ‖σ.refl i
   · change ‖σ.refl 2 z‖ < 1
     rw [refl_two_eq h]
     apply norm_mobInv_lt_one (norm_vertexTwo_lt_one h)
-    rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
+    rw [norm_mul, Complex.norm_exp_neg_two_mul_ofReal_mul_I, one_mul, Complex.norm_conj]
     exact Complex.norm_diskMoebius_lt_one (norm_vertexTwo_lt_one h) hz
 
 theorem mem_reflChart (i : Fin 3) {z : ℂ} (hz : ‖z‖ < 1) : z ∈ σ.reflChart i := by
@@ -72,7 +72,7 @@ theorem mob_vertexTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) :
     Complex.diskMoebius σ.vertexTwo (σ.refl 2 z) = exp (-(2 * (σ.θ₂ : ℂ) * I)) * conj (Complex.diskMoebius σ.vertexTwo z) := by
   rw [refl_two_eq h, mob_mobInv (normSq_vertexTwo_ne_one h)]
   apply one_add_conj_mul_ne_zero (norm_vertexTwo_lt_one h)
-  rw [norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
+  rw [norm_mul, Complex.norm_exp_neg_two_mul_ofReal_mul_I, one_mul, Complex.norm_conj]
   exact Complex.norm_diskMoebius_lt_one (norm_vertexTwo_lt_one h) hz
 
 theorem rotTwo_refl_two {z : ℂ} (hz : ‖z‖ < 1) : σ.rotTwo (σ.refl 2 z) = conj (σ.rotTwo z) := by
@@ -194,7 +194,7 @@ theorem norm_disc_refl_one_one (z : ℂ) :
 theorem norm_disc_refl_two_two {z : ℂ} (hz : ‖z‖ < 1) :
     ‖σ.disc σ.vertexTwo (σ.refl 2 z)‖ = ‖σ.disc σ.vertexTwo z‖ := by
   rw [CompactShape.disc_eq_mob h, CompactShape.disc_eq_mob h, mob_vertexTwo_refl_two h hz,
-    norm_mul, CompactShape.norm_exp_neg_two_mul_sph, one_mul, Complex.norm_conj]
+    norm_mul, Complex.norm_exp_neg_two_mul_ofReal_mul_I, one_mul, Complex.norm_conj]
 
 theorem norm_disc_vertexOne_eq {z : ℂ} (hz : ‖z‖ < 1) :
     ‖σ.disc σ.vertexOne z‖ = ‖Complex.diskMoebius (CompactShape.sphTOneTwo σ : ℂ) (σ.rotTwo z)‖ := by

@@ -5,6 +5,7 @@ public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 
 @[expose] public section
 
@@ -273,12 +274,12 @@ theorem exists_hasDerivAt_angleTwoConeC (hθ : 0 < σ.θ₂) {z : ℂ} (hz : z �
   have hbr : ∀ t, σ.bridgeTwoC (γ t) = DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t))
       (σ.wallTwo (γ t)) (innerCofactor K (e t) η₁ (σ.cofTwoC (γ t))) := by
     intro t
-    rw [bridgeTwoC, innerBridge, twoCircle_swap, hηc t]
+    rw [bridgeTwoC, innerBridge, DifferentialGeometry.Geometry.Euclidean.twoCircle_swap, hηc t]
   have hpos : 0 < A₀ + ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e 0))
       (σ.wallTwo (γ 0)) (innerCofactor K (e 0) η₁ (σ.cofTwoC (γ 0)))).re - -(3 / 2)) := by
     rw [← hbr 0, h0]
     exact σ.bridgeTwoC_cone_pos hθ hz
-  have h := hasDerivAt_halfArg_twoCircle' (a := -(3 / 2)) (b := 3 / 2) (by norm_num) hA₀pos hB
+  have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_aux (a := -(3 / 2)) (b := 3 / 2) (by norm_num) hA₀pos hB
     hw hPd hP0 hH hpos
   have he2 : (fun t : ℝ => σ.angleTwoConeC (γ t)) = fun t : ℝ => halfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) A₀ (coneProfile K (e t)) (σ.wallTwo (γ t))

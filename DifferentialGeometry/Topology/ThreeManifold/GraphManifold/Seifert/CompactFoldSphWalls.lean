@@ -330,7 +330,7 @@ theorem sphCanon_zero_lt_of_wallOne {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z �
 
 theorem discAngle_of_wallOne_sph {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw : σ.wallSide 1 z = 0) : discAngle z = σ.θ₃ := by
-  have hpos := HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem_sph hs hz)
+  have hpos := Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz)
   have h2 : 0 ≤ -(exp (-((σ.θ₃ : ℂ) * I)) * z).im := by
     rw [← HypFold.wallSide_one_eq_neg_im]
     exact ((mem_triangle_iff_sph hs).1 hz).2.1
@@ -351,7 +351,7 @@ theorem im_rot_rotTwo_of_wallZero_sph {z : ℂ} (hz : z ∈ σ.triangle) (hw : �
 theorem sphPsiTwo_of_wallZero {z : ℂ} (hz : z ∈ σ.triangle) (h2 : z ≠ σ.vertexTwo)
     (hw : σ.wallSide 0 z = 0) : σ.sphPsiTwo z = σ.θ₂ := by
   have hne := rotTwo_ne_zero_sph hs (one_add_vertexTwo_ne_sph hs hz) h2
-  have hpos := HypFold.norm_add_re_pos_of_re hne (re_rotTwo_nonneg_sph hs hz)
+  have hpos := Complex.pos_norm_add_re_of_re_nonneg hne (re_rotTwo_nonneg_sph hs hz)
   obtain ⟨s1, s2⟩ := sector_two_sph hs hz
   have hneg : (exp ((σ.θ₂ : ℂ) * I) * conj (σ.rotTwo z)).im =
       -(exp (-((σ.θ₂ : ℂ) * I)) * σ.rotTwo z).im := by
@@ -380,7 +380,7 @@ theorem sphPsiOne_of_wallTwo {z : ℂ} (hz : z ∈ σ.triangle) (h1 : z ≠ σ.v
     (hw : σ.wallSide 2 z = 0) : σ.sphPsiOne z = σ.θ₁ := by
   have hv1 := one_add_conj_vertexOne_ne_sph hs hz
   have hv2 := one_add_vertexTwo_ne_sph hs hz
-  have hpos := HypFold.norm_add_re_pos_of_re (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
+  have hpos := Complex.pos_norm_add_re_of_re_nonneg (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz)
   obtain ⟨s1, s2⟩ := sector_one_sph hs hz
   have e := wallSide_two_eq_rotOne_sph hs hv1 (by rwa [conj_vertexTwo_sph])
   have hY : (σ.rotTwo z).im = 0 := sphSideTwo_of_wallTwo hs hv2 hw
@@ -702,7 +702,7 @@ theorem wall_mem_sphWallSetZero {G : Set ℂ} {P : SphFoldParams}
     (hδ : 0 < P.nuScale) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (hw0 : σ.wallSide 0 z = 0) (hG : z ∈ G) : z ∈ σ.sphWallSetZero G P := by
   refine ⟨hG, one_add_conj_vertexOne_ne_sph hs hz, one_add_vertexTwo_ne_sph hs hz,
-    HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem_sph hs hz),
+    Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz),
     hc1.trans_le (tauZero_le_of_wallZero_sph hs hz hw0), ?_,
     sphBlendThree_lt_of_wallZero hs hw hδ hz h0 hw0, ?_⟩
   · rcases lt_or_ge ‖σ.rotTwo z‖ P.blendTwoStart with h | h
@@ -717,7 +717,7 @@ theorem wall_mem_sphWallSetZero {G : Set ℂ} {P : SphFoldParams}
     · right
       have hne := rotTwo_ne_zero_sph hs (one_add_vertexTwo_ne_sph hs hz) h2
       have e := sphPsiTwo_of_wallZero hs hz h2 hw0
-      refine ⟨HypFold.norm_add_re_pos_of_re hne (re_rotTwo_nonneg_sph hs hz), ?_, ?_⟩ <;> rw [e] <;>
+      refine ⟨Complex.pos_norm_add_re_of_re_nonneg hne (re_rotTwo_nonneg_sph hs hz), ?_, ?_⟩ <;> rw [e] <;>
         linarith [σ.θ₂_pos, σ.θ₂_le, Real.pi_pos]
 
 theorem wall_mem_sphWallSetOne {G : Set ℂ} {P : SphFoldParams}
@@ -727,7 +727,7 @@ theorem wall_mem_sphWallSetOne {G : Set ℂ} {P : SphFoldParams}
     (hw1 : σ.wallSide 1 z = 0) (hG : z ∈ G) : z ∈ σ.sphWallSetOne G P := by
   have ht := discAngle_of_wallOne_sph hs hz h0 hw1
   refine ⟨hG, one_add_conj_vertexOne_ne_sph hs hz, one_add_vertexTwo_ne_sph hs hz,
-    HypFold.norm_add_re_pos_of_re h0 (re_nonneg_of_mem_sph hs hz),
+    Complex.pos_norm_add_re_of_re_nonneg h0 (re_nonneg_of_mem_sph hs hz),
     hc2.trans_le (tauOne_le_of_wallOne_sph hs hz hw1), ?_,
     sphBlendThree_gt_of_wallOne hs hw hδ hz h0 hw1, ?_, ?_⟩
   · rcases lt_or_ge ‖σ.rotOne z‖ P.blendOneStart with h | h
@@ -755,7 +755,7 @@ theorem wall_mem_sphWallSetTwo {G : Set ℂ} {P : SphFoldParams} (hg1 : 0 < P.ge
     exact hg1
   · right
     have e := sphPsiOne_of_wallTwo hs hz h1 hw2
-    refine ⟨HypFold.norm_add_re_pos_of_re (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz), ?_,
+    refine ⟨Complex.pos_norm_add_re_of_re_nonneg (rotOne_ne_zero_sph hs hv1 h1) (re_rotOne_nonneg_sph hs hz), ?_,
       ?_⟩ <;> rw [e] <;> linarith [σ.θ₁_pos, σ.θ₁_le, Real.pi_pos]
 
 theorem sphFoldChain_refl_zero {P : SphFoldParams} (hg1 : P.germOne ≤ P.cornerOne)

@@ -5,6 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+public import DifferentialGeometry.Analysis.Complex.Circle
 
 @[expose] public section
 
@@ -80,6 +81,9 @@ theorem norm_mul_exp_I (ζ : ℂ) (t : ℝ) : ‖ζ * exp ((t : ℂ) * I)‖ = �
 theorem norm_exp_two_mul_ofReal_mul_I (x : ℝ) : ‖exp (2 * (x : ℂ) * I)‖ = 1 := by
   rw [show 2 * (x : ℂ) * I = ((2 * x : ℝ) : ℂ) * I by push_cast; ring,
     _root_.Complex.norm_exp_ofReal_mul_I]
+
+theorem norm_exp_neg_two_mul_ofReal_mul_I (θ : ℝ) : ‖exp (-(2 * (θ : ℂ) * I))‖ = 1 :=
+  Complex.norm_eq_one_of_conj_mul_self (conj_exp_neg_two_mul_ofReal_mul_I_mul_self θ)
 
 theorem norm_neg_exp_ofReal_mul_I (x : ℝ) : ‖-exp ((x : ℂ) * I)‖ = 1 := by
   rw [norm_neg, _root_.Complex.norm_exp_ofReal_mul_I]

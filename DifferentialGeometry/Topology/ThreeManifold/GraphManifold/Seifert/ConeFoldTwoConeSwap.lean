@@ -272,7 +272,7 @@ theorem swap_bridgeTwoC {z : ℂ} (hz : z ∈ σ.domTwoC) (hz' : σ.swapPt z ∈
         _ = b * σ.wallSide 2 z * Real.sqrt q' := by ring
   rw [bridgeTwoC, bridgeTwoC, σ.swap_etaOne hθ, σ.swap_etaTwoC hθ, σ.swap_constK hθ, innerBridge,
     innerBridge, ← DifferentialGeometry.Geometry.Euclidean.twoCircle_neg_neg]
-  conv_rhs => rw [twoCircle_swap, neg_neg]
+  conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.twoCircle_swap, neg_neg]
   set C := (coneProfile σ.constK (σ.etaTwoC z) + coneProfile σ.constK (σ.etaOne z) + 3) *
     (9 - (coneProfile σ.constK (σ.etaTwoC z) - coneProfile σ.constK (σ.etaOne z)) ^ 2) *
       (2 * (σ.etaOne z * σ.etaTwoC z + σ.constK) /

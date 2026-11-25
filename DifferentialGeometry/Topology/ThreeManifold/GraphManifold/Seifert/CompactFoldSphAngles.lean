@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphBridges
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCircle
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldAngles
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 public import DifferentialGeometry.Analysis.Complex.StereographicRotationSmooth
@@ -412,7 +411,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo)
     hA0 hA hB hW (contDiffAt_sphCofBridgeTwo hs hz) (isOpen_sphDomTwo hs) hz
     (fun u hu => sphCofBridgeTwo_pos hs hu)
     (fun u hu => by have := heron_sphBridgeTwo hs hu; linear_combination this)
-    (by rw [← twoCircle_swap]; simpa [sphBridgeTwo] using hpos)
+    (by rw [← DifferentialGeometry.Geometry.Euclidean.twoCircle_swap]; simpa [sphBridgeTwo] using hpos)
   have e : (fun t => σ.sphAngleTwoAtTwo (sphCirc σ.vertexTwo z t)) = fun t =>
       halfArg (σ.sphModTwo (sphCirc σ.vertexTwo z t))
         ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) (3 / 2) (σ.sphModTwo (sphCirc σ.vertexTwo z t))
@@ -422,7 +421,7 @@ theorem exists_hasDerivAt_sphAngleTwoAtTwo {z : ℂ} (hz : z ∈ σ.sphDomTwo)
           (σ.sphModOne (sphCirc σ.vertexTwo z t)) (σ.sphSideTwo (sphCirc σ.vertexTwo z t))
           (σ.sphCofBridgeTwo (sphCirc σ.vertexTwo z t))).im := by
     funext t
-    rw [sphAngleTwoAtTwo, sphBridgeTwo, twoCircle_swap, sub_neg_eq_add]
+    rw [sphAngleTwoAtTwo, sphBridgeTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_swap, sub_neg_eq_add]
   rw [e]
   refine ⟨_, ?_, h⟩
   split_ifs with hw
@@ -484,7 +483,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
     hγ0 hA0 hA hB hW (contDiffAt_sphCofBridgeZero hs hz) isOpen_sphDomZero hz
     (fun u hu => sphCofBridgeZero_pos hs hu)
     (fun u hu => by have := heron_sphBridgeZero hs hu; linear_combination this)
-    (by rw [← twoCircle_swap]; simpa [sphBridgeZero] using hpos)
+    (by rw [← DifferentialGeometry.Geometry.Euclidean.twoCircle_swap]; simpa [sphBridgeZero] using hpos)
   have e : (fun t => σ.sphAngleZeroAtTwo (sphCirc σ.vertexTwo z t)) = fun t =>
       negHalfArg (σ.sphModTwo (sphCirc σ.vertexTwo z t))
         ((DifferentialGeometry.Geometry.Euclidean.twoCircle (-(3 / 2)) 0 (σ.sphModTwo (sphCirc σ.vertexTwo z t))
@@ -494,7 +493,7 @@ theorem exists_hasDerivAt_sphAngleZeroAtTwo {z : ℂ} (hz : z ∈ σ.sphDomZero)
           (σ.sphModThree (sphCirc σ.vertexTwo z t)) (σ.wallSide 0 (sphCirc σ.vertexTwo z t))
           (σ.sphCofBridgeZero (sphCirc σ.vertexTwo z t))).im := by
     funext t
-    rw [sphAngleZeroAtTwo, sphBridgeZero, twoCircle_swap, sub_neg_eq_add]
+    rw [sphAngleZeroAtTwo, sphBridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_swap, sub_neg_eq_add]
   rw [e]
   refine ⟨_, ?_, h⟩
   split_ifs with hw
@@ -604,7 +603,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
     hγ0 hA0 hA hB hW (contDiffAt_sphCofBridgeOne hs hz) isOpen_sphDomOne hz
     (fun u hu => sphCofBridgeOne_pos hs hu)
     (fun u hu => by have := heron_sphBridgeOne hs hu; linear_combination this)
-    (by rw [← twoCircle_swap]; simpa [sphBridgeOne] using hpos)
+    (by rw [← DifferentialGeometry.Geometry.Euclidean.twoCircle_swap]; simpa [sphBridgeOne] using hpos)
   have e : (fun t => σ.sphAngleOneAtOne (sphCirc σ.vertexOne z t)) = fun t =>
       halfArg (σ.sphModOne (sphCirc σ.vertexOne z t))
         ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 (σ.sphModOne (sphCirc σ.vertexOne z t))
@@ -614,7 +613,7 @@ theorem exists_hasDerivAt_sphAngleOneAtOne {z : ℂ} (hz : z ∈ σ.sphDomOne)
           (σ.sphModThree (sphCirc σ.vertexOne z t)) (σ.wallSide 1 (sphCirc σ.vertexOne z t))
           (σ.sphCofBridgeOne (sphCirc σ.vertexOne z t))).im := by
     funext t
-    rw [sphAngleOneAtOne, sphBridgeOne, twoCircle_swap]
+    rw [sphAngleOneAtOne, sphBridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_swap]
   rw [e]
   refine ⟨_, ?_, h⟩
   split_ifs with hw

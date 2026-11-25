@@ -9,6 +9,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Complex.Circle
+public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
 
 @[expose] public section
 
@@ -112,7 +113,7 @@ theorem bridgeZero_eq_twoCircle (z : ℂ) :
     σ.bridgeZero z = DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 (coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z))
       (3 / 2 + coneProfile σ.constK z.im) z.re
       (outerCofactor σ.constK (3 / 2) z.im (Geometry.Hyperbolic.cuspZeroHeight z) (1 / z.im)) := by
-  rw [bridgeZero, outerBridge, twoCircle_swap]
+  rw [bridgeZero, outerBridge, DifferentialGeometry.Geometry.Euclidean.twoCircle_swap]
 
 theorem three_halves_hole_pos {z : ℂ} (hz : 0 < z.im) :
     0 < coneProfile σ.constK (Geometry.Hyperbolic.cuspZeroHeight z) + ((σ.bridgeZero z).re - 3 / 2) := by
@@ -195,7 +196,7 @@ theorem exists_hasDerivAt_angleZeroHole {z : ℂ} (hz : 0 < z.im) :
     have := σ.three_halves_hole_pos hz
     rw [← hev 0, horoCurve_zero]
     exact this
-  have h := hasDerivAt_halfArg_twoCircle' (a := 3 / 2) (b := 0) (by norm_num) hA₀pos hB hx' hPd
+  have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_aux (a := 3 / 2) (b := 0) (by norm_num) hA₀pos hB hx' hPd
     hP0 hH hpos
   have he : (fun t : ℝ => σ.angleZeroHole (horoCurve z t)) = fun t : ℝ => halfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) 0 A₀ (3 / 2 + coneProfile K (y t)) (x t)
@@ -475,7 +476,7 @@ theorem exists_hasDerivAt_angleTwoHole (hθ : σ.θ₂ = 0) {z : ℂ} (hz : z �
       (innerCofactor K η₀ (η 0) (σ.cofTwo (horoCurve z 0)))).re - 3 / 2) := by
     rw [← hbr 0, h0]
     exact σ.bridgeTwo_hole_pos hθ hz
-  have h := hasDerivAt_negHalfArg_twoCircle' (a := 3 / 2) (b := -(3 / 2)) (by norm_num) hA₀pos hB
+  have h := DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_aux (a := 3 / 2) (b := -(3 / 2)) (by norm_num) hA₀pos hB
     hw hPd hP0 hH hpos
   have he : (fun t : ℝ => σ.angleTwoHole (horoCurve z t)) = fun t : ℝ => negHalfArg A₀
       ((DifferentialGeometry.Geometry.Euclidean.twoCircle (3 / 2) (-(3 / 2)) A₀ (coneProfile K (η t)) (σ.wallTwo (horoCurve z t))

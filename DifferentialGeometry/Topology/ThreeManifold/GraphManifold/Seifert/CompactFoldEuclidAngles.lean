@@ -77,7 +77,7 @@ theorem hasDerivAt_halfArg_circ {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ → �
   have hev := eventually_circ_mem (c := c) hs hz
   have hB' : HasDerivAt (fun t => B (circ c z t)) ((fun t => W (circ c z t)) 0 * κ) 0 := by
     simpa only [circ_zero] using hB
-  have h := hasDerivAt_halfArg_twoCircle' (a := a) (b := b) (A₀ := A z)
+  have h := DifferentialGeometry.Analysis.hasDerivAt_halfArg_twoCircle_aux (a := a) (b := b) (A₀ := A z)
     (B := fun t => B (circ c z t)) (w := fun t => W (circ c z t)) (P := fun t => P (circ c z t))
     hab hA0 hB' hW (differentiableAt_comp_circ hP) (hev.mono fun t ht => hPs _ ht)
     (hev.mono fun t ht => by rw [← hA t]; exact hH _ ht) (by simpa only [circ_zero] using hpos)
@@ -101,7 +101,7 @@ theorem hasDerivAt_negHalfArg_circ {a b : ℝ} (hab : a ≠ b) {A B W P : ℂ �
   have hev := eventually_circ_mem (c := c) hs hz
   have hB' : HasDerivAt (fun t => B (circ c z t)) ((fun t => W (circ c z t)) 0 * κ) 0 := by
     simpa only [circ_zero] using hB
-  have h := hasDerivAt_negHalfArg_twoCircle' (a := a) (b := b) (A₀ := A z)
+  have h := DifferentialGeometry.Analysis.hasDerivAt_negHalfArg_twoCircle_aux (a := a) (b := b) (A₀ := A z)
     (B := fun t => B (circ c z t)) (w := fun t => W (circ c z t)) (P := fun t => P (circ c z t))
     hab hA0 hB' hW (differentiableAt_comp_circ hP) (hev.mono fun t ht => hPs _ ht)
     (hev.mono fun t ht => by rw [← hA t]; exact hH _ ht) (by simpa only [circ_zero] using hpos)
