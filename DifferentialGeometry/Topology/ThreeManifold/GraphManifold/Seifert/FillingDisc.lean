@@ -327,7 +327,7 @@ def discCollar (p : ℕ) [NeZero p] :
     unfold discCollarInv
     rw [discCollarMap_val p hq, norm_seamRadius_smul p (by linarith),
       seamDepth_seamRadius p (by linarith), neg_neg, unitOf_smul (seamRadius_pos p (by linarith)),
-      halfSpaceOneLift_coord]
+      DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   right_inv' := by
     intro x hx
     have hx' : -seamDepth p ‖x.val.down‖ < 1 := hx

@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.HalfSpaceLiftPoint
 import DifferentialGeometry.Analysis.Complex.Circle
 import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates.Basic
@@ -1253,7 +1254,7 @@ theorem exists_productCollar_hole {j : Fin 3} (hj : j.val ≠ 0) {a : productSet
     change Manifold.halfSpaceOneLift (4 * (planarSign j *
       (‖a.val.1.down - planarCenter 3 j‖ - planarRadius j))) = halfZero
     rw [planarSign_hole hj, planarRadius_hole hj, ha, sub_self, mul_zero, mul_zero,
-      ← halfPoint_eq_halfSpaceOneLift 0 le_rfl]
+      ← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift 0 le_rfl]
     rfl
   exact ⟨(P.symm a).1, by rw [← h2]; exact P.right_inv hmem⟩
 

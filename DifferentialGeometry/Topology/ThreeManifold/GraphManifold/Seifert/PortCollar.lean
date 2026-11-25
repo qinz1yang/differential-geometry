@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Connected.Component
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration
 public import DifferentialGeometry.Topology.Torus.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.BaseMorseBicollar
@@ -357,7 +358,7 @@ theorem exists_collarWidth {E' H' X : Type*} [NormedAddCommGroup E']
     exact Manifold.halfSpaceOneHomeomorph.symm.continuous.comp
       ((continuous_const.max continuous_id).subtype_mk _)
   have h00 : Manifold.halfSpaceOneLift 0 = halfZero := by
-    rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift 0 le_rfl]
+    rw [← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift 0 le_rfl]
     rfl
   have hmem : (fun s : ℝ => Manifold.halfSpaceOneLift s) ⁻¹' v₁ ∈ 𝓝 (0 : ℝ) :=
     hcont.continuousAt.preimage_mem_nhds (by rw [h00]; exact hv₁.mem_nhds (hz rfl))
@@ -365,7 +366,7 @@ theorem exists_collarWidth {E' H' X : Type*} [NormedAddCommGroup E']
   refine ⟨min (ε / 2) (1 / 2), lt_min (by positivity) (by norm_num),
     lt_of_le_of_lt (min_le_right _ _) (by norm_num), fun t s hs hsa => ?_⟩
   have hsv : halfSpacePoint s hs ∈ v₁ := by
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift]
+    rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift]
     apply hball
     rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_nonneg hs]
     linarith [min_le_left (ε / 2) (1 / 2)]
@@ -828,7 +829,7 @@ theorem exists_portCollarWidth (hsrc : e.source = halfCollarSource)
   refine ⟨min a₀ (ℓ / 4), lt_min ha₀ (by positivity), lt_of_le_of_lt (min_le_left _ _) ha₀1,
     lt_of_le_of_lt (min_le_right _ _) (by linarith), fun t s hs hsa => ?_⟩
   have h := hP t s hs (hsa.trans (min_le_left _ _))
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift s hs] at h
+  rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift s hs] at h
   exact h
 
 theorem exists_portSeparation (hsrc : e.source = halfCollarSource)
@@ -862,7 +863,7 @@ theorem exists_portSeparation (hsrc : e.source = halfCollarSource)
       exact hpos)
   refine ⟨a', ha', fun t s hs hsa => ?_⟩
   have h := hP t s hs hsa
-  rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift s hs] at h
+  rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift s hs] at h
   exact h
 
 end CollarConstants
@@ -1104,7 +1105,7 @@ theorem exists_of_portBump_ne_zero {a M : ℝ} (ha : 0 < a) {x : U} (hx : portBu
     refine ⟨(e.symm x).1, s, h1, h2, ?_⟩
     have h3 : ((e.symm x).1, Manifold.halfSpaceOneLift s) = e.symm x := by
       refine Prod.ext rfl ?_
-      rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift s (by linarith)]
+      rw [← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift s (by linarith)]
       exact DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_coord_eq _
     rw [h3]
     exact (e.right_inv hxt).symm
@@ -1329,7 +1330,7 @@ theorem tsupport_portVectorField (hsrc : e.source = halfCollarSource) (ha : 0 < 
   apply isInteriorPoint_of_portHeight_pos F D
   rcases hsub hx with ⟨q, rfl⟩ | h
   · have h1 := hpos q.1 q.2.1 q.2.2.1 q.2.2.2
-    rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift] at h1
+    rw [← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift] at h1
     exact h1
   · have h1 : μ / 2 ≤ portHeight F D x := h.1
     linarith
@@ -1999,7 +2000,7 @@ theorem exists_open_portPieceMap_low (hsrc : e.source = halfCollarSource) (ha₁
     rw [portPieceMap_of_lt e A a₁ (q := (r.1, ⟨r.2.val 0, hr0, (le_of_lt hr).trans ha₁ℓ⟩)) hr]
     have h1 : (r.1, Manifold.halfSpaceOneLift (r.2.val 0)) = r := by
       refine Prod.ext rfl ?_
-      rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift _ hr0]
+      rw [← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift _ hr0]
       exact DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_coord_eq _
     rw [h1]
 
@@ -2672,7 +2673,7 @@ theorem exists_oldPortCollarPiece (F : CircleFibration C U) (D : BaseMorseData F
   · have hs1 : s.1 < 1 / 2 := lt_of_lt_of_le hs (min_le_right _ _)
     rw [h5 p s (lt_of_lt_of_le hs (min_le_left _ _)),
       heval _ (by rw [hsrc]; change max s.1 0 < 1; exact max_lt (by linarith) one_pos),
-      DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift]
+      DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift]
 
 end OldPortCollarPiece
 

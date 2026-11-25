@@ -126,7 +126,7 @@ private theorem mem_lowCut_iff_capCollar {s₁ : ℝ} {c : C.Carrier} :
   · rintro ⟨q, hq, rfl⟩
     refine ⟨(q.1.down, q.2.val 0), ⟨q.2.property, hq⟩, ?_⟩
     change B.sphere i (ULift.up q.1.down, halfSpaceOneLift (q.2.val 0)) = B.sphere i q
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord]
+    rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   · rintro ⟨p, hp, rfl⟩
     refine ⟨(ULift.up p.1, halfSpaceOneLift p.2), ?_, rfl⟩
     change (halfSpaceOneLift p.2).val 0 < s₁

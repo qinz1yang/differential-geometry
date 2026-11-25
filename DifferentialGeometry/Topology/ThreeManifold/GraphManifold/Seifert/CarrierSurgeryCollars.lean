@@ -55,7 +55,7 @@ private theorem surgeryClampedHalfPoint_zero :
     surgeryClampedHalfPoint 0 = halfZero := by
   change halfSpaceOneLift (min (0 : ℝ) (1 / 2)) = halfZero
   norm_num
-  exact (halfSpaceOneLift_coord halfZero).trans rfl
+  exact (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self halfZero).trans rfl
 
 private theorem shrinkHalfCollar_target_eq_image
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

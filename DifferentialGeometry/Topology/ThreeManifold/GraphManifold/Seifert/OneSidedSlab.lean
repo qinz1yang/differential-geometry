@@ -1092,7 +1092,7 @@ def pantsCutCollar (e : planarSet.{u} 3 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ slabSet
         mobiusCut.left_inv hm
       rw [e.apply_symm_apply, pantsMap_ospSlabPoint (hval q hq), hl]
       simp only [Diffeomorph.symm_apply_apply, neg_neg]
-      rw [collarClamp_of_mem hq, DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord]
+      rw [collarClamp_of_mem hq, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     right_inv' := fun p hp => by
       have h1 : -1 < (mobiusCut.symm (ospPantsMap (e p))).2 ∧
           (mobiusCut.symm (ospPantsMap (e p))).2 < 1 := mobiusCut.map_target hp
@@ -1511,7 +1511,7 @@ theorem isPreconnected_circleCollarSource : IsPreconnected circleCollarSource :=
     ext h
     constructor
     · intro hh
-      exact ⟨h.val 0, ⟨h.2, hh⟩, DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord h⟩
+      exact ⟨h.val 0, ⟨h.2, hh⟩, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self h⟩
     · rintro ⟨t, ht, rfl⟩
       change max t 0 < 1
       rw [max_eq_left ht.1]

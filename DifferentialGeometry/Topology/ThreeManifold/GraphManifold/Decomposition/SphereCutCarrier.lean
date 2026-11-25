@@ -935,7 +935,7 @@ private theorem sphereCutHalfPatch_symm_signed (c : SphereCutSignedCollars W)
 private theorem sphereCutSignedHalf_halfSigned (b : Bool) (p : ClosureSphere.{u} × EuclideanHalfSpace 1) :
     sphereCutSignedHalf b (sphereCutHalfSigned b p) = p := by
   change (p.1, halfSpaceOneLift (sphereCutSign b (sphereCutSign b (p.2.val 0)))) = p
-  rw [sphereCutSign_involutive, DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord]
+  rw [sphereCutSign_involutive, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
 
 private theorem sphereCutHalfPatch_symm (c : SphereCutSignedCollars W)
     (hs : ∀ j, (c j).source = sphereSignedCollarSource)

@@ -469,7 +469,7 @@ def mobiusCollar : PartialDiffeomorph circleCollarModel (𝓡∂ 2) (Circle × E
     rw [mobiusCollarFun_val hq, mobiusVec_cover, unitOf_smul hy, norm_smul, Circle.norm_coe,
       mul_one, Real.norm_eq_abs, abs_of_pos hy]
     have he : 8 * (1 - (1 - q.2.val 0 / 8)) = q.2.val 0 := by ring
-    rw [he, DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord]
+    rw [he, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   right_inv' w hw := by
     have hn := seven_eighths_lt_norm hw
     have hle := norm_mobiusVec_le_one w

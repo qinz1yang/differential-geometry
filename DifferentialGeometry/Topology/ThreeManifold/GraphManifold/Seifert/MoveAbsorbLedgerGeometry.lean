@@ -290,7 +290,7 @@ theorem IsAbsorbSeam.exists_diffeomorph_region (h : σ.IsAbsorbSeam j b)
     rw [hℓ1 _ h2]
     change σ.toTorus.cutMap (Λ (μ t, w) : σ.toTorus.cutCarrier.Carrier) = _
     have hΛw := hΛn' (μ t) (w.val 0) h1 h2
-    rw [halfSpaceOneLift_coord] at hΛw
+    rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self] at hΛw
     have hsrc : (Manifold.halfSpaceOneLift (10 - w.val 0)).val 0 < 1 := by
       rw [Manifold.lift_val_of_nonneg (by linarith)]
       linarith

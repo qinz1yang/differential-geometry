@@ -381,7 +381,7 @@ private theorem exists_foldLift_eq {y : X.C.Carrier}
         · have := X.shellSlope_pos j
           change q.2.val 0 < X.shellBase j at hq
           linarith
-        · rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord]
+        · rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     · have hs : X.capping.core y ∉ X.shellChart j '' foldShell := by
         rintro ⟨y', hy', he⟩
         obtain ⟨z, r, hr1, hr2, rfl⟩ := exists_smul_of_mem_foldShell hy'

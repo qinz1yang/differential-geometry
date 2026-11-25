@@ -40,7 +40,7 @@ private theorem fibreCollar_avoid_width {E : Type*} [NormedAddCommGroup E] [Norm
     have hs0 : s = 0 := hs
     subst s
     have he : halfSpaceOneLift 0 = halfZero := by
-      exact halfSpaceOneLift_coord halfZero
+      exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self halfZero
     refine ⟨?_, ?_⟩
     · change (t, halfSpaceOneLift 0) ∈ c.source
       rw [he, hc]
@@ -83,7 +83,7 @@ theorem exists_shrink_half_collars_avoiding_compact {E : Type*} [NormedAddCommGr
     (mul_lt_of_lt_one_right hδ hp).trans_le ((min_le_left m 1).trans (hme i))
   have he : halfSpaceOneLift (δ * p.2.val 0) = halfSpaceScale hδ p.2 := by
     rw [← halfSpaceScale_coord hδ p.2]
-    exact halfSpaceOneLift_coord _
+    exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self _
   rw [← he]
   exact hav i p.1 _ hs hlt
 

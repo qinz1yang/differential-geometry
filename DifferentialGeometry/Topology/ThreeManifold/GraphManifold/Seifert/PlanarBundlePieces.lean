@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarBundle
 public import DifferentialGeometry.Topology.Manifold.EmbeddingInterior
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Collars
@@ -682,11 +683,11 @@ theorem contMDiffOn_pieceCollarPull (l : Fin k) :
       Q.collar l (collarT Q l q, Manifold.halfSpaceOneLift (g q)) := by
     intro q _
     unfold pieceCollarPull
-    rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift]
+    rw [DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift]
   refine ((Q.collar l).contMDiffOn.comp hφ ?_).congr heq
   intro q hq
   change (collarT Q l q, Manifold.halfSpaceOneLift (g q)) ∈ (Q.collar l).source
-  rw [← DifferentialGeometry.Topology.ThreeManifold.GraphManifold.halfPoint_eq_halfSpaceOneLift _
+  rw [← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift _
     (collarShrink_nonneg w (collarS_nonneg Q l q))]
   exact Q.collar_mem_source l _ _
     (lt_of_le_of_lt (collarShrink_le w (collarS_nonneg Q l q)) (collarS_lt_one Q l hq))

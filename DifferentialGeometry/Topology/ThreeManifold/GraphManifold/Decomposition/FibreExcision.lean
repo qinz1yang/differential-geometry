@@ -551,7 +551,7 @@ private def fibreExcisionCollar :
     have he : (fibreExcisionSigned φ).symm.toPartialEquiv
         (fibreExcisionSigned φ (p.1, p.2.val 0)) = (p.1, p.2.val 0) :=
       (fibreExcisionSigned φ).left_inv hs
-    rw [he, halfSpaceOneLift_coord]
+    rw [he, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   · intro x hx
     have hn := fibreExcisionCollarTarget_nonneg φ hφ hx
     have hs : fibreExcisionCollarInv φ x ∈ halfCollarSource := by

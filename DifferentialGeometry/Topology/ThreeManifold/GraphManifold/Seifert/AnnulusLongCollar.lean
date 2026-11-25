@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PlanarModels
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusCollarStraightening
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
@@ -276,7 +277,7 @@ def annulusLongCollar (n : Fin 2) :
     unfold planarCollarInv
     rw [annulusLongMap_val n hp', hd, planarCollarFormula_sub, planarTwist_smul,
       planarTwist_planarTwist, unitOf_smul (annulusRadius_pos n hs0 hp'.le),
-      show 4 * (p.2.val 0 / 4) = p.2.val 0 by ring, halfSpaceOneLift_coord]
+      show 4 * (p.2.val 0 / 4) = p.2.val 0 by ring, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   right_inv' := by
     intro x hx
     have hx' : annulusDepth n x.val.down < 10 / 4 := hx
@@ -432,7 +433,7 @@ theorem annulusLongCollar_or {n n' : Fin 2} (h : n ≠ n') (x : planarSet.{u} 2)
         (((planarCollar.{u} 2 (Or.inl rfl) n').symm x).1, halfZero) := by
       refine Prod.ext rfl ?_
       change Manifold.halfSpaceOneLift (4 * annulusDepth n' x.val.down) = halfZero
-      rw [hd, mul_zero, ← halfPoint_eq_halfSpaceOneLift 0 le_rfl]
+      rw [hd, mul_zero, ← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift 0 le_rfl]
       rfl
     change (planarCollar.{u} 2 (Or.inl rfl) n') ((planarCollar.{u} 2 (Or.inl rfl) n').symm x) =
       x at hinv

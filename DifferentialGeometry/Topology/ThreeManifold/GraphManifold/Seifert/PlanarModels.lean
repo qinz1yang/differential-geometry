@@ -4,9 +4,11 @@ public import DifferentialGeometry.Analysis.Complex.Norm
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Real.NonnegSquare
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Peripheral
 public import DifferentialGeometry.Topology.Manifold.ConnectedInterior
+public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Inclusion
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.Ring.IsFormallyReal
@@ -641,11 +643,6 @@ theorem planarCollarFormula_mem {k : ℕ} (hk : k = 2 ∨ k = 3) (j : Fin k) (t 
       have hbound := DifferentialGeometry.Analysis.Complex.abs_sub_sub_norm_le_norm_sub p (planarCenter k j) (planarCenter k j')
       linarith only [hsep, hbound, hn, hs1]
 
-theorem halfSpaceOneLift_coord (h : EuclideanHalfSpace 1) :
-    Manifold.halfSpaceOneLift (h.val 0) = h := by
-  rw [← halfPoint_eq_halfSpaceOneLift _ h.2]
-  exact halfSpacePoint_coord_eq h
-
 def planarCollarMap (k : ℕ) (hk : k = 2 ∨ k = 3) (j : Fin k)
     (p : Circle × EuclideanHalfSpace 1) : planarSet.{u} k :=
   ⟨ULift.up (planarCollarFormula k j ((p.1 : ℂ), min (p.2.val 0) 1)),
@@ -701,7 +698,7 @@ def planarCollar (k : ℕ) (hk : k = 2 ∨ k = 3) (j : Fin k) :
     rw [planarCollarMap_val hk j hp, planarSign_mul_collar j p.1 hs0 hp'.le,
       planarCollarFormula_sub, planarTwist_smul, planarTwist_planarTwist,
       unitOf_smul (planarCollarRadius_pos j hs0 hp'.le),
-      show 4 * (p.2.val 0 / 4) = p.2.val 0 by ring, halfSpaceOneLift_coord]
+      show 4 * (p.2.val 0 / 4) = p.2.val 0 by ring, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
   right_inv' := by
     intro x hx
     have hx' : planarSign j * (‖x.val.down - planarCenter k j‖ - planarRadius j) < 1 / 4 := hx
@@ -842,7 +839,7 @@ theorem planarSet_boundary_eq {k : ℕ} (hk : k = 2 ∨ k = 3) :
         (unitOf (planarTwist j (x.val.down - planarCenter k j)), halfZero) := by
       change planarCollarInv k j x = _
       unfold planarCollarInv
-      rw [hj, sub_self, mul_zero, mul_zero, ← halfPoint_eq_halfSpaceOneLift 0 le_rfl]
+      rw [hj, sub_self, mul_zero, mul_zero, ← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift 0 le_rfl]
       rfl
     change (planarCollar.{u} k hk j) ((planarCollar.{u} k hk j).symm x) = x at hinv
     rw [h2] at hinv

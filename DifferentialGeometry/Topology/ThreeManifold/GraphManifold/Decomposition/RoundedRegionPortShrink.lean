@@ -94,7 +94,7 @@ theorem closure_shrink_target_subset {δ' δ : ℝ} (hδ' : 0 < δ') (hδ'δ : �
       have he : halfSpaceOneLift (δ' * (S.symm y).2.1 0) =
           halfSpaceScale hδ' (S.symm y).2 := by
         rw [← halfSpaceScale_coord hδ' (S.symm y).2]
-        exact halfSpaceOneLift_coord _
+        exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self _
       exact congrArg (fun s => c ((S.symm y).1, s)) he
   have h2 : c '' A ⊆ ((E.shrink hδ hδ1).collar i).target := by
     rintro _ ⟨⟨t, _⟩, ⟨-, s, hs, rfl⟩, rfl⟩
@@ -108,7 +108,7 @@ theorem closure_shrink_target_subset {δ' δ : ℝ} (hδ' : 0 < δ') (hδ'δ : �
       change (E.shrink hδ hδ1).collar i (t, halfSpaceOneLift (s / δ)) = _
       rw [E.shrink_collar_apply]
       have he : halfSpaceScale hδ (halfSpaceOneLift (s / δ)) = halfSpaceOneLift s := by
-        rw [← halfSpaceOneLift_coord (halfSpaceScale hδ (halfSpaceOneLift (s / δ))),
+        rw [← DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self (halfSpaceScale hδ (halfSpaceOneLift (s / δ))),
           halfSpaceScale_coord, Geometry.Collapse.halfSpaceOneLift_val_zero,
           max_eq_left (div_nonneg hs.1 hδ.le), mul_div_cancel₀ s hδ.ne']
       exact congrArg (fun z => c (t, z)) he

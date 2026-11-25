@@ -111,7 +111,7 @@ def smoothSideHomeo : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(
     refine Prod.ext rfl ?_
     change halfSpaceOneLift (collarStretchSymm (ε * smoothSideParam ε (p.2.val 0))) = p.2
     rw [eps_mul_smoothSideParam hε, rho_psi]
-    exact DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord p.2
+    exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self p.2
   right_inv' := by
     intro x hx
     obtain ⟨hqs, hq, h1, h2⟩ := sideTarget_param F i hε hx

@@ -95,11 +95,11 @@ def halfSpaceScale (hδ : 0 < δ) :
   left_inv s := by
     change halfSpaceOneLift (δ⁻¹ * max (δ * s.1 0) 0) = s
     rw [max_eq_left (mul_nonneg hδ.le s.2), inv_mul_cancel_left₀ hδ.ne']
-    exact halfSpaceOneLift_coord s
+    exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self s
   right_inv s := by
     change halfSpaceOneLift (δ * max (δ⁻¹ * s.1 0) 0) = s
     rw [max_eq_left (mul_nonneg (inv_nonneg.mpr hδ.le) s.2), mul_inv_cancel_left₀ hδ.ne']
-    exact halfSpaceOneLift_coord s
+    exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self s
   contMDiff_toFun := contMDiffOn_halfSpaceOneLift.comp_contMDiff
     ((contDiff_const.mul contDiff_id).contMDiff.comp contMDiff_halfSpaceOneCoordinate)
     (fun s => mem_Ici.mpr (mul_nonneg hδ.le s.2))

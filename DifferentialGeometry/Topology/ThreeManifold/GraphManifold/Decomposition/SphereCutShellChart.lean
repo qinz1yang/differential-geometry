@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Manifold.Diffeomorph
 public import DifferentialGeometry.Analysis.Normed.Sphere
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutShellCollar
 public import DifferentialGeometry.Topology.Schoenflies.BallFilling
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
@@ -244,7 +245,7 @@ private theorem capCollar_image_eq (s₀ : ℝ) :
   · rintro ⟨c, ⟨q, hq, rfl⟩, rfl⟩
     refine ⟨(q.1.down, q.2.val 0), ⟨q.2.property, hq⟩, ?_⟩
     change K.core (B.sphere i (ULift.up q.1.down, halfSpaceOneLift (q.2.val 0))) = _
-    rw [DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord]
+    rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
 
 theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
     {B : MixedBoundaryCertificate C} (K : RelativeSphereCapping C Q B) (i : Fin B.sphereCount) :
@@ -471,7 +472,7 @@ theorem RelativeSphereCapping.exists_shellBallChart {C Q : CompactCarrier.{u}}
       (by change h / 2 + h / 8 * (r - 1) ≤ _; nlinarith)
     have hr' : φ.toPartialEquiv (φ.symm.toPartialEquiv (capCollar K i (z, h / 2 + h / 8 * (r - 1)))) =
         capCollar K i (z, h / 2 + h / 8 * (r - 1)) := φ.right_inv hmem
-    rw [hr', capCollar, halfPoint_eq_halfSpaceOneLift]
+    rw [hr', capCollar, DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift]
   · rw [← capCollar_image_eq]
     change (Hpd.trans φ) '' Metric.ball 0 1 = A
     ext y

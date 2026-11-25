@@ -392,7 +392,7 @@ private theorem plugClampedHalfPoint_continuous : Continuous plugClampedHalfPoin
 private theorem plugClampedHalfPoint_zero : plugClampedHalfPoint 0 = halfZero := by
   change halfSpaceOneLift (min (0 : ℝ) (1 / 2)) = halfZero
   norm_num
-  exact (halfSpaceOneLift_coord halfZero).trans rfl
+  exact (DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self halfZero).trans rfl
 
 private theorem plugCollars_avoid_compact {n : ℕ} (A : BoundaryTori W n)
     {K : Set W.Carrier} (hK : IsCompact K) (hKI : K ⊆ W.interior) :
@@ -449,7 +449,7 @@ private theorem plugCollars_avoid_compact {n : ℕ} (A : BoundaryTori W n)
   have he : plugClampedHalfPoint ⟨s.1 0, s.2⟩ = s := by
     unfold plugClampedHalfPoint
     rw [min_eq_left hslo.le]
-    exact halfSpaceOneLift_coord s
+    exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self s
   have hsR : (⟨s.1 0, s.2⟩ : {r : ℝ // 0 ≤ r}) ∈ R := by
     apply haR
     change dist (s.1 0) (0 : ℝ) < a

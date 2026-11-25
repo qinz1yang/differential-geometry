@@ -333,14 +333,6 @@ theorem contMDiff_restrictCarrier_iff (hext : ∀ i, T.externalPiece i ∉ S)
       ContMDiff J W.model ∞ (fun x => (f x).val) :=
   (T.restrictAtlas S hext).contMDiff_iff_subtype_val f
 
-private theorem halfSpaceOneLift_coord (h : EuclideanHalfSpace 1) :
-    Manifold.halfSpaceOneLift (h.val 0) = h := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  change max (h.val 0) 0 = h.val 0
-  exact max_eq_left h.2
-
 private theorem halfSpaceOneLift_val (a : ℝ) : (Manifold.halfSpaceOneLift a).val 0 = max a 0 :=
   rfl
 
@@ -425,7 +417,7 @@ def leftCrossCollar (hext : ∀ i, T.externalPiece i ∉ S) (k : Fin T.pairing.c
     have h : T.leftCrossInv k (T.seam k (p.1, -(p.2.val 0))) = p := by
       rw [leftCrossInv, hinv]
       simp only [neg_neg]
-      rw [halfSpaceOneLift_coord]
+      rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     exact (congrArg (T.leftCrossInv k) hv).trans h
   right_inv' y hy := by
     have hy' : T.seam k ((T.seam k).symm y.val) = y.val := (T.seam k).right_inv' hy
@@ -495,7 +487,7 @@ def rightCrossCollar (hext : ∀ i, T.externalPiece i ∉ S) (k : Fin T.pairing.
     have h : T.rightCrossInv k (T.seam k ((T.pairing.matching k).symm p.1, p.2.val 0)) = p := by
       rw [rightCrossInv, hinv]
       simp only [Diffeomorph.apply_symm_apply]
-      rw [halfSpaceOneLift_coord]
+      rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     exact (congrArg (T.rightCrossInv k) hv).trans h
   right_inv' y hy := by
     have hy' : T.seam k ((T.seam k).symm y.val) = y.val := (T.seam k).right_inv' hy

@@ -25223,6 +25223,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.FlatGra
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Foundations
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation.Defs
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HyperbolicPieceGroup
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Incompressibility
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts

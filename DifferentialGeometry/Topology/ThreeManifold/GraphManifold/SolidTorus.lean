@@ -5,6 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Maps
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.Orientation
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.GraphPresentation
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluing
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.TorusGluingCollar
 public import DifferentialGeometry.Topology.Manifold.SmoothBoundaryAtlas.RegularSublevel
@@ -125,14 +126,6 @@ def solidTorusCollarInv (p : solidTorusSet.{u}) : Torus × EuclideanHalfSpace 1 
   ((unitOf (sphereFirst p.val), unitOf (sphereSecond p.val)),
     halfSpacePoint (-cliffordHeight p.val) (neg_nonneg.mpr p.2))
 
-theorem halfPoint_eq_halfSpaceOneLift (s : ℝ) (hs : 0 ≤ s) :
-    halfSpacePoint s hs = Manifold.halfSpaceOneLift s := by
-  apply Subtype.ext
-  ext i
-  rw [Subsingleton.elim i 0]
-  change s = max s 0
-  exact (max_eq_left hs).symm
-
 def solidTorusCollar :
     PartialDiffeomorph halfCollarModel (𝓡∂ 3) (Torus × EuclideanHalfSpace 1)
       solidTorusSet.{u} ∞ where
@@ -204,7 +197,7 @@ def solidTorusCollar :
           halfSpacePoint (-cliffordHeight p.val) (neg_nonneg.mpr p.2)) =
           fun p => Manifold.halfSpaceOneLift (-cliffordHeight p.val) := by
         funext p
-        exact halfPoint_eq_halfSpaceOneLift _ _
+        exact DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift _ _
       rw [heq]
       intro p
       exact (Manifold.contMDiffOn_halfSpaceOneLift.comp

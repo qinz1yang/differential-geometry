@@ -252,7 +252,7 @@ theorem surgerySeamMap_range (P : TorusPairing C) (j : Fin P.count) :
         constructor <;> linarith [v.2.property]⟩
       refine ⟨p, ?_⟩
       simp only [surgerySeamMap, p, neg_nonpos.mpr v.2.property, ↓reduceIte, neg_neg]
-      rw [halfSpaceOneLift_coord]
+      rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
       exact congrArg P.quotientMap ((P.leftCollar j).right_inv' hy)
     · let v := (P.rightCollar j).symm y
       have hv := (P.rightCollar j).map_target' hy
@@ -263,11 +263,11 @@ theorem surgerySeamMap_range (P : TorusPairing C) (j : Fin P.count) :
         refine ⟨p, ?_⟩
         simp only [surgerySeamMap, p, not_le.mpr hv0, ↓reduceIte,
           Diffeomorph.apply_symm_apply]
-        rw [halfSpaceOneLift_coord]
+        rw [DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
         exact congrArg P.quotientMap ((P.rightCollar j).right_inv' hy)
       · have hzero : v.2.1 0 = 0 := le_antisymm (le_of_not_gt hv0) v.2.property
         have hve : v.2 = halfZero := by
-          rw [← halfSpaceOneLift_coord v.2, hzero]
+          rw [← DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self v.2, hzero]
           exact Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero
         refine ⟨⟨((P.matching j).symm v.1, 0), by constructor <;> norm_num⟩, ?_⟩
         rw [P.surgerySeamMap_zero, P.matched_sides_equal,
@@ -416,7 +416,7 @@ theorem surgerySeamInverseCoordinates_fold (P : TorusPairing C) (j : Fin P.count
   by_cases hxl : x ∈ (P.leftCollar j).target
   · simp only [surgerySeamInverseCoordinates, hxl, ↓reduceIte, surgerySeamMap]
     rw [ite_eq_left (neg_nonpos.mpr ((P.leftCollar j).symm x).2.property), neg_neg,
-      halfSpaceOneLift_coord]
+      DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     exact congrArg P.quotientMap ((P.leftCollar j).right_inv' hxl)
   · have hxr := hx.resolve_left hxl
     simp only [surgerySeamInverseCoordinates, hxl, ↓reduceIte, surgerySeamMap]
@@ -429,12 +429,12 @@ theorem surgerySeamInverseCoordinates_fold (P : TorusPairing C) (j : Fin P.count
       apply congrArg P.quotientMap
       rw [← P.right_zero]
       have hv : ((P.rightCollar j).symm x).2 = halfZero := by
-        rw [← halfSpaceOneLift_coord ((P.rightCollar j).symm x).2, hezero]
+        rw [← DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self ((P.rightCollar j).symm x).2, hezero]
         exact Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero
       have he : (((P.rightCollar j).symm x).1, halfZero) = (P.rightCollar j).symm x :=
         Prod.ext rfl hv.symm
       exact (congrArg (P.rightCollar j) he).trans ((P.rightCollar j).right_inv' hxr)
-    · rw [ite_eq_right hzero, Diffeomorph.apply_symm_apply, halfSpaceOneLift_coord]
+    · rw [ite_eq_right hzero, Diffeomorph.apply_symm_apply, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
       exact congrArg P.quotientMap ((P.rightCollar j).right_inv' hxr)
 
 def surgerySeamHomeomorph (P : TorusPairing C)

@@ -264,7 +264,7 @@ theorem sphereCapSeamCoordinates_fold (i : Fin B.sphereCount) {x : SphereCapCut 
   | inl x =>
     have hx := (B.sphereCapSeamUnion_core i x).mp hx
     simp only [sphereCapSeamCoordinates, sphereCapSeamMap,
-      ((B.sphere i).symm x).2.property, ↓reduceIte, halfSpaceOneLift_coord]
+      ((B.sphere i).symm x).2.property, ↓reduceIte, DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
     exact congrArg B.sphereCapCore ((B.sphere i).right_inv' hx)
   | inr x =>
     have hx := (B.sphereCapSeamUnion_ball i x.1 x.2).mp hx
@@ -272,7 +272,7 @@ theorem sphereCapSeamCoordinates_fold (i : Fin B.sphereCount) {x : SphereCapCut 
     let v := sphereCapBallCollar.{u}.symm x.2
     by_cases hv0 : v.2.val 0 = 0
     · have hvz : v.2 = halfZero := by
-        rw [← halfSpaceOneLift_coord v.2, hv0]
+        rw [← DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self v.2, hv0]
         exact Geometry.Collapse.halfSpaceOneLift_zero_eq_halfZero
       have hve : (v.1, halfZero) = v := Prod.ext rfl hvz.symm
       change (if 0 ≤ -v.2.val 0 then
@@ -291,7 +291,7 @@ theorem sphereCapSeamCoordinates_fold (i : Fin B.sphereCount) {x : SphereCapCut 
         (lt_of_le_of_ne v.2.property (Ne.symm hv0)))
       dsimp only [v] at hn
       simp only [sphereCapSeamCoordinates, sphereCapSeamMap, hn, ↓reduceIte, neg_neg,
-        halfSpaceOneLift_coord]
+        DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self]
       have he := congrArg (B.sphereCapBall i) (sphereCapBallCollar.right_inv' hx.2)
       exact he.trans (congrArg B.sphereCapQuotientMap
         (congrArg (fun j => Sum.inr (j, x.2)) htag.symm))

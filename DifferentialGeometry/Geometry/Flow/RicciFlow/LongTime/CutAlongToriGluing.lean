@@ -138,7 +138,7 @@ def sideHomeo : OpenPartialHomeomorph (Torus × EuclideanHalfSpace 1) ↥(cutSet
     change halfSpaceOneLift (2 * (ε * sideParam ε (p.2.val 0)) - 1) = p.2
     rw [eps_mul_sideParam hε]
     have : 2 * (1/2 + p.2.val 0 / 2) - 1 = p.2.val 0 := by ring
-    rw [this]; exact DifferentialGeometry.Topology.ThreeManifold.Seifert.halfSpaceOneLift_coord p.2
+    rw [this]; exact DifferentialGeometry.Topology.Manifold.halfSpaceOneLift_val_zero_self p.2
   right_inv' := by
     intro x hx
     obtain ⟨hqs, hq, h1, h2⟩ := sideTarget_param F i hε hx

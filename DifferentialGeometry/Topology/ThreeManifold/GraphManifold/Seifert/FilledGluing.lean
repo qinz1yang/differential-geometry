@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Combinatorics.FinTwo
 import DifferentialGeometry.Topology.Manifold.InteriorConnected
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CliffordReversal
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledCarrier
 public import Mathlib.Geometry.Manifold.Sheaf.Basic
@@ -379,7 +380,7 @@ theorem exists_productCollar_one {a : productSet.{u} 3}
     change Manifold.halfSpaceOneLift (4 * (planarSign (1 : Fin 3) *
       (‖a.val.1.down - planarCenter 3 1‖ - planarRadius (1 : Fin 3)))) = halfZero
     rw [planarSign_one, planarCenter_one, planarRadius_one, ha, sub_self, mul_zero, mul_zero,
-      ← halfPoint_eq_halfSpaceOneLift 0 le_rfl]
+      ← DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift 0 le_rfl]
     rfl
   exact ⟨(P.symm a).1, by rw [← h2]; exact P.right_inv hmem⟩
 

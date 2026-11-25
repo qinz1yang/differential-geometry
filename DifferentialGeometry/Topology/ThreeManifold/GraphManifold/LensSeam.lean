@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.LensSolidTorus
 public import DifferentialGeometry.Topology.ThreeManifold.LensCover
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
@@ -236,7 +237,7 @@ def collar :
       have heq : (fun w : T.pieceSet => halfSpacePoint (-T.height w.val) (neg_nonneg.mpr w.2)) =
           fun w => Manifold.halfSpaceOneLift (-T.height w.val) := by
         funext w
-        exact halfPoint_eq_halfSpaceOneLift _ _
+        exact DifferentialGeometry.Topology.ThreeManifold.halfSpacePoint_eq_halfSpaceOneLift _ _
       rw [heq]
       intro w
       exact (Manifold.contMDiffOn_halfSpaceOneLift.comp
