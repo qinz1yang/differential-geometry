@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatial.PhysicalRequestsPort
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.DistinctPoleBirthStagePropagationPort
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialPhysicalPolicyReserveQuality
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
@@ -631,7 +632,8 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests_
   exact ⟨hStage.1, hStage.2.1, hStage.2.2.1, hStage.2.2.2.1, hStage.2.2.2.2.1⟩
 end
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq ball_volume_eq_of_metric_heq restricted_controlled_ball)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq restricted_controlled_ball)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage (metricBall_heq ballVolume_heq)
 
 private theorem restricted_small_parabolic_curvature
     (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizon)
@@ -652,9 +654,7 @@ private theorem restricted_small_parabolic_curvature
   have hxx' : HEq x x' := (cast_point_heq (H.restrict_stageAt a t) x).symm
   have hx' : x' ∈ riemannianBallOf
       (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t) p' r :=
-    (ball_mem_iff_of_metric_heq (H.restrict_stageAt a t)
-      ((H.restrict a).stageMetric ((H.restrict a).activeStage t) t)
-      (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t)
+    (metricBall_heq (H.restrict_stageAt a t)
       (H.restrict_sliceMetric a t) hp hxx' r).mp hx
   obtain ⟨A, hA⟩ := htraces x' hx'
   exact ⟨restrict_trace H a s' t hs't hxx' A,
@@ -1406,17 +1406,29 @@ private theorem closed_pole_volume_or_reserve_with_saved_window_scale_bound
             restricted_small_parabolic_curvature H u tR pR p hpR hseed
           have htestR : (H.restrict u).isParabolicallyRmControlledBall tR xR ρ :=
             restricted_controlled_ball H u tR xR x hxR htest
-          have hVolumeSeed := ball_volume_eq_of_metric_heq hstage
-            ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
-            (H.stageMetric (H.activeStage T) T) hmetric hpR r
-          have hVolumeX (s : ℝ) := ball_volume_eq_of_metric_heq hstage
-            ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
-            (H.stageMetric (H.activeStage T) T) hmetric hxR s
+          have hVolumeSeed :
+              riemannianVolumeMeasure ThreeModel ((H.restrict u).stageAt tR).Carrier
+                ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
+                (riemannianBallOf ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
+                  pR r) =
+              riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+                (H.stageMetric (H.activeStage T) T)
+                (riemannianBallOf (H.stageMetric (H.activeStage T) T) p r) := by
+            simpa only [Geometry.Collapse.ballVolume] using
+              (ballVolume_heq hstage hmetric hpR r)
+          have hVolumeX (s : ℝ) :
+              riemannianVolumeMeasure ThreeModel ((H.restrict u).stageAt tR).Carrier
+                ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
+                (riemannianBallOf ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
+                  xR s) =
+              riemannianVolumeMeasure ThreeModel (H.stageAt T).Carrier
+                (H.stageMetric (H.activeStage T) T)
+                (riemannianBallOf (H.stageMetric (H.activeStage T) T) x s) := by
+            simpa only [Geometry.Collapse.ballVolume] using
+              (ballVolume_heq hstage hmetric hxR s)
           have hxRestricted : xR ∈ riemannianBallOf
               ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR) pR (A * r) :=
-            (ball_mem_iff_of_metric_heq hstage
-              ((H.restrict u).stageMetric ((H.restrict u).activeStage tR) tR)
-              (H.stageMetric (H.activeStage T) T) hmetric hpR hxR (A * r)).mpr hx
+            (metricBall_heq hstage hmetric hpR hxR (A * r)).mpr hx
           have hreservej : (S.state j).radius / 100 < r := by
             rw [← hσj]
             exact hsmall

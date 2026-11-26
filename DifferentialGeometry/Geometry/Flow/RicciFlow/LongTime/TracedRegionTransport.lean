@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallFromBufferedTrace
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 
 @[expose] public section
@@ -116,7 +117,7 @@ theorem sectional_slice_to_tower (s : RegularSlice F.observation)
   set H := sliceTowerHistory s
   set cut := sliceTowerTime s
   obtain ⟨q', rfl⟩ := restrictPoint_surjective H cut t q
-  have hq' := (metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
+  have hq' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
     (restrictPoint_heq H cut t x0).symm (restrictPoint_heq H cut t q').symm r).mpr hq
   exact (sectional_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
     (restrictPoint_heq H cut t q').symm).mp (hsec q' hq')
@@ -142,9 +143,9 @@ theorem volume_slice_to_tower (s : RegularSlice F.observation)
   set H := sliceTowerHistory s
   set cut := sliceTowerTime s
   obtain ⟨z', rfl⟩ := restrictPoint_surjective H cut t z
-  have hz' := (metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
+  have hz' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
     (restrictPoint_heq H cut t x0).symm (restrictPoint_heq H cut t z').symm r).mpr hz
-  exact (hvol z' hz' ρ hρ hρr).trans_eq (ballVolume_heq (H.restrict_stageAt cut t)
+  exact (hvol z' hz' ρ hρ hρr).trans_eq (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq (H.restrict_stageAt cut t)
     (H.restrict_sliceMetric cut t) (restrictPoint_heq H cut t z').symm ρ)
 
 end Slice

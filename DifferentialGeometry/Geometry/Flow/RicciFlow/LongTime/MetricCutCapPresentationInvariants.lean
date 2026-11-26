@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTowerTrace
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 
 @[expose] public section
 
@@ -80,7 +81,7 @@ theorem isTracedRegion_of_samePresentation {H K : ObservedHistory.{u}}
   subst hpp
   obtain ⟨hρ, hτ, a, hat, ha, htr⟩ := h
   refine ⟨hρ, hτ, a, hat, ha, fun x hx => ?_⟩
-  have hx' := (LongTime.metricBall_heq rfl (hm _ t.1 (ObservedHistory.activeStage_mem _ t))
+  have hx' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq rfl (hm _ t.1 (ObservedHistory.activeStage_mem _ t))
     HEq.rfl HEq.rfl ρ).mpr hx
   obtain ⟨A, hA⟩ := htr x hx'
   refine ⟨BackwardPointTrace.mk A.point A.endpoint_eq (fun i hf hl =>

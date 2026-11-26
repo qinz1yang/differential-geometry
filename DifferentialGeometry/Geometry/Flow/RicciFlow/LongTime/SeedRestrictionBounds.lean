@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestrictionBack
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 
 @[expose] public section
 
@@ -42,7 +43,7 @@ theorem seed_trace_ball_bound_of_restriction (H : ObservedHistory.{u})
   have hvt' : v' ≤ t := hvt
   obtain ⟨q', rfl⟩ := restrictPoint_surjective H cut v' q
   have hc := traceAtOfRestriction_point_heq H cut (hat := hat) Y v' hav' hvt'
-  have hq' := (metricBall_heq (H.restrict_stageAt cut v') (H.restrict_sliceMetric cut v')
+  have hq' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut v') (H.restrict_sliceMetric cut v')
     hc.symm (restrictPoint_heq H cut v' q').symm R).mpr hq
   have heq := rmNormSq_heq (H.restrict_stageAt cut v') (H.restrict_sliceMetric cut v')
     (restrictPoint_heq H cut v' q').symm

@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Basic.Real.Basic
+public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Ring
@@ -97,5 +98,26 @@ theorem div_le_of_le_mul_of_pos (T₀ c a : ℕ → ℝ) (hc : ∀ n, 0 < c n)
 theorem le_of_max_one_div_le_div {c : ℝ} (hc : 0 < c) {T₀ t : ℝ}
     (h : max 1 (T₀ / c) ≤ t / c) : T₀ ≤ t :=
   (div_le_div_iff_of_pos_right hc).mp ((le_max_right _ _).trans h)
+
+theorem scaled_inverse_square_mul_square (K κ x : ℝ) (hx : x ≠ 0) :
+    K * (x ^ 2)⁻¹ * (κ * x) ^ 2 = κ ^ 2 * K := by
+  rw [mul_pow]
+  calc K * (x ^ 2)⁻¹ * (κ ^ 2 * x ^ 2) = κ ^ 2 * K * ((x ^ 2)⁻¹ * x ^ 2) := by ring
+    _ = κ ^ 2 * K := by rw [inv_mul_cancel₀ (pow_ne_zero 2 hx), mul_one]
+
+theorem sqrt_three_scaled_inverse_square (K σ κ x : ℝ) (hx : x ≠ 0) :
+    K * (x ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * x)) ^ 2 =
+      3 * σ ^ 2 * (κ ^ 2 * K) := by
+  rw [mul_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+  calc K * (x ^ 2)⁻¹ * (3 * (σ * κ * x) ^ 2) =
+        3 * (K * (x ^ 2)⁻¹ * ((σ * κ) * x) ^ 2) := by ring
+    _ = 3 * ((σ * κ) ^ 2 * K) := by
+      rw [scaled_inverse_square_mul_square K (σ * κ) x hx]
+    _ = 3 * σ ^ 2 * (κ ^ 2 * K) := by ring
+
+theorem sub_div_mul_square_eq (t v x : ℝ) (hx : x ≠ 0) :
+    v = t - (t - v) / x ^ 2 * x ^ 2 := by
+  rw [div_mul_cancel₀ _ (pow_ne_zero 2 hx)]
+  ring
 
 end DifferentialGeometry.Analysis

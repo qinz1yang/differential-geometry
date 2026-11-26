@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestriction
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 
 @[expose] public section
 
@@ -13,6 +14,8 @@ open Set Manifold DifferentialGeometry DifferentialGeometry.Topology
   DifferentialGeometry.RicciFlow.Surgery.Topology
   DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Tensor0SBundle
   DifferentialGeometry.Geometry.Collapse
+open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+  (metricBall_heq ballVolume_heq)
 open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.RicciFlow.LongTime
@@ -88,24 +91,6 @@ theorem restrictPoint_surjective (t : Icc (0 : ℝ) (H.restrict cut).horizon) :
   intro x
   refine ⟨cast (congrArg OrientedThreeStage.Carrier (H.restrict_stageAt cut t)).symm x, ?_⟩
   exact eq_of_heq ((restrictPoint_heq H cut t _).trans (cast_heq _ _))
-
-theorem metricBall_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
-    (hPQ : P = Q) (hgh : HEq g h) {p x : P.Carrier} {q y : Q.Carrier}
-    (hpq : HEq p q) (hxy : HEq x y) (r : ℝ) :
-    x ∈ riemannianBallOf g p r ↔ y ∈ riemannianBallOf h q r := by
-  subst Q
-  cases hgh
-  cases hpq
-  cases hxy
-  rfl
-
-theorem ballVolume_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metric}
-    (hPQ : P = Q) (hgh : HEq g h) {p : P.Carrier} {q : Q.Carrier}
-    (hpq : HEq p q) (r : ℝ) : ballVolume g p r = ballVolume h q r := by
-  subst Q
-  cases hgh
-  cases hpq
-  rfl
 
 theorem isTracedRegion_restrict_iff_of_observedHistory
     (t : Icc (0 : ℝ) (H.restrict cut).horizon) (p : ((H.restrict cut).stageAt t).Carrier)

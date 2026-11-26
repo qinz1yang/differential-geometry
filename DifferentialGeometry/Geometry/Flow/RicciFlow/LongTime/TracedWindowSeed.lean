@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTracedRegion
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRestrictionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
 
@@ -48,7 +49,7 @@ theorem slice_seed_tracedRegion_window
   let t' := restrictTime H cut (sliceTop s)
   let Y' := traceAtOfRestriction H cut (hat := hat) Y
   have hbound' := seed_trace_ball_bound_of_restriction H cut (hat := hat) Y hbound
-  have hy' := (metricBall_heq (H.restrict_stageAt cut (sliceTop s))
+  have hy' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut (sliceTop s))
     (H.restrict_sliceMetric cut (sliceTop s))
     (restrictPoint_heq H cut (sliceTop s) p).symm
     (restrictPoint_heq H cut (sliceTop s) y).symm r).mp hy

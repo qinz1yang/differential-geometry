@@ -4,6 +4,7 @@ public import DifferentialGeometry.Analysis.Calculus.Resolvent
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 public import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
 
 @[expose] public section
 
@@ -27,6 +28,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Analysis.Order
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -196,27 +198,5 @@ theorem lambda_mul_bounds {γc Δ Λ s' : ℝ} (hΔ : 0 < Δ)
     nlinarith
   · have := (le_div_iff₀ (by positivity)).mp h2
     nlinarith
-
-theorem tau_sqrt_lt {ε τ : ℝ} (hε : 0 < ε) (hτ : τ ≤ (ε ^ 2 / 5600) ^ 2) :
-    140 * Real.sqrt τ < ε ^ 2 / 20 := by
-  have h : Real.sqrt τ ≤ ε ^ 2 / 5600 := by
-    rw [show ε ^ 2 / 5600 = Real.sqrt ((ε ^ 2 / 5600) ^ 2) by
-      rw [Real.sqrt_sq (by positivity)]]
-    exact Real.sqrt_le_sqrt hτ
-  have hε2 : 0 < ε ^ 2 := by positivity
-  linarith
-
-theorem lt_div_of_le_div_two_mul {x c d : ℝ} (hc : 0 < c) (hd : 0 < d) (h : x ≤ c / (2 * d)) :
-    x < c / d := by
-  refine h.trans_lt ?_
-  rw [div_lt_div_iff_of_pos_left hc (by positivity) hd]
-  linarith
-
-theorem lt_inv_of_le_one_div {b Δ : ℝ} (hb : 0 < b) (hΔ : 0 < Δ) (h : b ≤ 1 / (200 * Δ)) :
-    100 * Δ < b⁻¹ := by
-  have h' : 200 * Δ ≤ b⁻¹ := by
-    rw [le_inv_comm₀ (by positivity) hb]
-    rwa [one_div] at h
-  linarith
 
 end DifferentialGeometry.Geometry.Collapse

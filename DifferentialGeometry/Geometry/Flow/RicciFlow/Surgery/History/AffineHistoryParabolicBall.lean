@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 
 @[expose] public section
 
@@ -17,6 +18,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.Surgery
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology
+open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage (metricBall_heq ballVolume_heq)
 
 universe u
 
@@ -487,10 +489,7 @@ theorem isParabolicallyRmControlledBall_shift_iff (hhor : J.horizon = K.horizon 
           (A.shiftTime hhor t))
         ((A.stageAt_shift_eq hhor t).symm ▸ p :
           (J.toHistory.stageAt (A.shiftTime hhor t)).Carrier) r :=
-      (ball_mem_iff_of_metric_heq (A.stageAt_shift_eq hhor t)
-        (J.toHistory.stageMetric (J.toHistory.activeStage (A.shiftTime hhor t))
-          (A.shiftTime hhor t))
-        (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+      (metricBall_heq (A.stageAt_shift_eq hhor t)
         (A.sliceMetric_shift_heq hhor hfinal t) (castPoint_heq _ p) (castPoint_heq _ x) r).mpr hx
     obtain ⟨B, hB⟩ := htraces y hy
     let C := (A.timeTraceEquiv hhor a t hat x).symm B
@@ -506,10 +505,7 @@ theorem isParabolicallyRmControlledBall_shift_iff (hhor : J.horizon = K.horizon 
     · intro y hy
       let x : (K.toHistory.stageAt t).Carrier := castPoint (A.stageAt_shift_eq hhor t) y
       have hx : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p r :=
-        (ball_mem_iff_of_metric_heq (A.stageAt_shift_eq hhor t)
-          (J.toHistory.stageMetric (J.toHistory.activeStage (A.shiftTime hhor t))
-            (A.shiftTime hhor t))
-          (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+        (metricBall_heq (A.stageAt_shift_eq hhor t)
           (A.sliceMetric_shift_heq hhor hfinal t) (castPoint_heq _ p)
           (castPoint_heq _ y).symm r).mp hy
       obtain ⟨B, hB⟩ := htraces x hx
@@ -533,10 +529,7 @@ theorem ball_volume_shift_eq (hhor : J.horizon = K.horizon + c)
     riemannianVolumeMeasure ThreeModel (K.toHistory.stageAt t).Carrier
       (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
       (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p r) :=
-  ball_volume_eq_of_metric_heq (A.stageAt_shift_eq hhor t)
-    (J.toHistory.stageMetric (J.toHistory.activeStage (A.shiftTime hhor t))
-      (A.shiftTime hhor t))
-    (K.toHistory.stageMetric (K.toHistory.activeStage t) t)
+  ballVolume_heq (A.stageAt_shift_eq hhor t)
     (A.sliceMetric_shift_heq hhor hfinal t) (castPoint_heq _ p) r
 
 end AffineEventPrefix

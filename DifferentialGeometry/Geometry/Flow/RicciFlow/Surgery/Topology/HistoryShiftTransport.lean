@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingRoom
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.AffineHistoryParabolicBall
 
 @[expose] public section
@@ -516,10 +517,8 @@ theorem isParabolicallyRmControlledBall_shift {K J : ObservedHistory.{u}} {c : �
   · intro y hy
     let x : (K.stageAt t).Carrier := castPoint (stageAt_shift_eq hcount htime hstage hhor t) y
     have hx : x ∈ riemannianBallOf (K.stageMetric (K.activeStage t) t) p r :=
-      (ball_mem_iff_of_metric_heq (stageAt_shift_eq hcount htime hstage hhor t)
-        (J.stageMetric (J.activeStage (shiftTime hcount htime hhor t))
-          (shiftTime hcount htime hhor t))
-        (K.stageMetric (K.activeStage t) t)
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq
+        (stageAt_shift_eq hcount htime hstage hhor t)
         (sliceMetric_shift_heq hcount htime hmetric hhor t)
         (castPoint_heq _ p) (castPoint_heq _ y).symm r).mp hy
     obtain ⟨B, hB⟩ := htraces x hx

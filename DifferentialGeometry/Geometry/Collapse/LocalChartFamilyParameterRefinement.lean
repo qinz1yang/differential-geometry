@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyParameterBounds
+public import DifferentialGeometry.Analysis.Order.MonotoneBound
 
 @[expose] public section
 
@@ -24,6 +25,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Integral.Measure
 open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Calculus
+open DifferentialGeometry.Analysis.Order
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -568,13 +570,6 @@ theorem sqrt_lt_of_lt_sq_div {ε τ : ℝ} (hε : 0 < ε) (hτ0 : 0 ≤ τ) (hτ
       rw [Real.sqrt_sq (by positivity)]]
     exact Real.sqrt_lt_sqrt hτ0 hτ
   linarith
-
-theorem four_mul_mul_lt_of_le_div {τ Δ β₂ : ℝ} (hΔ : 0 < Δ) (hβ₂ : 0 < β₂)
-    (hτ : τ ≤ β₂ / (8 * Δ)) : 4 * τ * Δ < β₂ := by
-  have h := (le_div_iff₀ (by positivity)).mp hτ
-  nlinarith only [h, hβ₂]
-
-theorem lt_of_le_half {x c : ℝ} (hc : 0 < c) (h : x ≤ c / 2) : x < c := by linarith
 
 theorem c14_stage_edge (p : LocalChartFamilyScaleParameters) {rσc rε rμ rτ rs rb' rs' : ℝ} (hrσc : 0 < rσc)
     (hrε : 0 < rε) (hrμ : 0 < rμ) (hrτ : 0 < rτ) (hrs : 0 < rs) (hrb' : 0 < rb') (hrs' : 0 < rs')

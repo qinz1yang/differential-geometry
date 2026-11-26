@@ -264,7 +264,7 @@ theorem exists_backward_smallParabolicCurvature_ball_of_noncollapsed_pinched {P 
       have e : K * ((θ * r) ^ 2)⁻¹ * (Real.sqrt 3 * (σ * κ * θ * r)) ^ 2 =
           3 * σ ^ 2 * (κ ^ 2 * K) := by
         simpa only [mul_assoc] using
-          sqrt_three_scaled_inverse_square K σ κ (θ * r) hr0.ne'
+          DifferentialGeometry.Analysis.sqrt_three_scaled_inverse_square K σ κ (θ * r) hr0.ne'
       rw [e]
       exact h3σκK
   · by_cases hvt' : (v : ℝ) = s.time
@@ -289,7 +289,7 @@ theorem exists_backward_smallParabolicCurvature_ball_of_noncollapsed_pinched {P 
       have hKr1 : K * ((θ * r) ^ 2)⁻¹ ≤ ((κ * (θ * r)) ^ 2)⁻¹ := by
         refine DifferentialGeometry.Analysis.le_inv_of_mul_le_one hr1sq ?_
         have e : K * ((θ * r) ^ 2)⁻¹ * (κ * (θ * r)) ^ 2 = κ ^ 2 * K :=
-          scaled_inverse_square_mul_square K κ (θ * r) hr0.ne'
+          DifferentialGeometry.Analysis.scaled_inverse_square_mul_square K κ (θ * r) hr0.ne'
         rw [e]
         exact hκ2K
       have hr1le : κ * (θ * r) ≤ 1 / 40 * (θ * r) := mul_le_mul_of_nonneg_right hκ40 hr0.le
@@ -311,7 +311,7 @@ theorem exists_backward_smallParabolicCurvature_ball_of_noncollapsed_pinched {P 
         (X.restrictFirst (s.history.activeStage_mono hav) (s.history.activeStage_mono hvt))
         hPhi (hpin s) hr1 hτpos hτle (by
           change (v : ℝ) = s.time - _
-          exact sub_div_mul_square_eq s.time v (κ * (θ * r)) hr1.ne')
+          exact DifferentialGeometry.Analysis.sub_div_mul_square_eq s.time v (κ * (θ * r)) hr1.ne')
         (fun u hvu hut q hq => (hinputs u hvu hut q hq).1)
         (fun u hvu hut q hq => (hinputs u hvu hut q hq).2) htopvol
       have hsecv : ∀ q ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage v) v)

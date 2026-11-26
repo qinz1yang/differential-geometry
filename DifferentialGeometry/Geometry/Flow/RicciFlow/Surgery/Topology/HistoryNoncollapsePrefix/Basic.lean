@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TowerInductionStep
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreTowerInduction
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 
 @[expose] public section
 
@@ -12,6 +13,8 @@ noncomputable section
 open Set
 open DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.Tensor0SBundle DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage
+  (metricBall_heq ballVolume_heq)
 open scoped Manifold ContDiff ENNReal
 
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -25,27 +28,6 @@ private theorem cast_point_heq {P Q : OrientedThreeStage.{u}} (h : P = Q) (p : P
     HEq (cast_point h p) p := by
   cases h
   exact HEq.rfl
-
-theorem ball_mem_iff_of_metric_heq
-    {P Q : OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
-    (hg : HEq g h) {p x : P.Carrier} {p' x' : Q.Carrier}
-    (hp : HEq p p') (hx : HEq x x') (r : ℝ) :
-    x ∈ riemannianBallOf g p r ↔ x' ∈ riemannianBallOf h p' r := by
-  cases hP
-  cases eq_of_heq hg
-  cases eq_of_heq hp
-  cases eq_of_heq hx
-  rfl
-
-theorem ball_volume_eq_of_metric_heq
-    {P Q : OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
-    (hg : HEq g h) {p : P.Carrier} {p' : Q.Carrier} (hp : HEq p p') (r : ℝ) :
-    riemannianVolumeMeasure ThreeModel P.Carrier g (riemannianBallOf g p r) =
-      riemannianVolumeMeasure ThreeModel Q.Carrier h (riemannianBallOf h p' r) := by
-  cases hP
-  cases eq_of_heq hg
-  cases eq_of_heq hp
-  rfl
 
 theorem curvature_normSq_eq_of_metric_heq
     {P Q : OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
@@ -171,9 +153,7 @@ private theorem restricted_controlled_ball (H : ObservedHistory.{u})
   have hxx' : HEq x x' := (cast_point_heq (H.restrict_stageAt a t) x).symm
   have hx' : x' ∈ riemannianBallOf
       (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t) p' r :=
-    (ball_mem_iff_of_metric_heq (H.restrict_stageAt a t)
-      ((H.restrict a).stageMetric ((H.restrict a).activeStage t) t)
-      (H.stageMetric (H.activeStage (lift_restricted_time H a t)) t)
+    (metricBall_heq (H.restrict_stageAt a t)
       (H.restrict_sliceMetric a t) hp hxx' r).mp hx
   obtain ⟨A, hA⟩ := htraces x' hx'
   exact ⟨restrict_trace H a s' t hs't hxx' A,
@@ -199,9 +179,7 @@ theorem noncollapsedBefore_of_isPrefixOf
   have hballR : R.toHistory.isParabolicallyRmControlledBall tR pR r :=
     restricted_controlled_ball J.toHistory a tR pR p hpR hball
   have hv := hncR tR pR r htt hr hballR
-  exact hv.trans_eq (ball_volume_eq_of_metric_heq hstage
-    (R.toHistory.stageMetric (R.toHistory.activeStage tR) tR)
-    (J.toHistory.stageMetric (J.toHistory.activeStage t) t)
+  exact hv.trans_eq (ballVolume_heq hstage
     (J.toHistory.restrict_sliceMetric a tR) hpR r)
 
 end RetainedCoreHistory

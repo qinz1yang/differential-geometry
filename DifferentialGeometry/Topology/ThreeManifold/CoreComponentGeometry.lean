@@ -168,3 +168,18 @@ theorem coreComponent_geometry (x : T.core) :
     · simpa [SphericalTubeSystem.coreBoundarySphere] using hq
 
 end DifferentialGeometry.Topology.SphericalCapping
+
+namespace DifferentialGeometry.Topology.SphericalCutCapTransition
+
+universe u
+
+variable {M Q : ClosedOrientedManifold.{u} 3} (E : SphericalCutCapTransition M Q)
+
+theorem coreInclusion_mem_componentSet (K : ConnectedComponents E.capped.Carrier)
+    (x : E.tubes.core) (hx : ConnectedComponents.mk (E.capping.coreInclusion x) = K)
+    (y : connectedComponent x) : E.capping.coreInclusion y ∈ E.capped.componentSet K := by
+  rw [ClosedOrientedManifold.mem_componentSet, ← hx]
+  exact ConnectedComponents.coe_eq_coe'.mpr
+    (E.capping.coreInclusion.continuous.image_connectedComponent_subset x ⟨y, y.2, rfl⟩)
+
+end DifferentialGeometry.Topology.SphericalCutCapTransition

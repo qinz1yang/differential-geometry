@@ -69,4 +69,24 @@ theorem inv_two_mul_le_of_le {Ω x y : ℝ} (hΩ : 0 < Ω) (h : x ≤ 2 * Ω * y
   rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
   linarith
 
+theorem lt_div_of_le_div_two_mul {x c d : ℝ} (hc : 0 < c) (hd : 0 < d) (h : x ≤ c / (2 * d)) :
+    x < c / d := by
+  refine h.trans_lt ?_
+  rw [div_lt_div_iff_of_pos_left hc (by positivity) hd]
+  linarith
+
+theorem lt_inv_of_le_one_div {b Δ : ℝ} (hb : 0 < b) (hΔ : 0 < Δ) (h : b ≤ 1 / (200 * Δ)) :
+    100 * Δ < b⁻¹ := by
+  have h' : 200 * Δ ≤ b⁻¹ := by
+    rw [le_inv_comm₀ (by positivity) hb]
+    rwa [one_div] at h
+  linarith
+
+theorem four_mul_mul_lt_of_le_div {τ Δ β₂ : ℝ} (hΔ : 0 < Δ) (hβ₂ : 0 < β₂)
+    (hτ : τ ≤ β₂ / (8 * Δ)) : 4 * τ * Δ < β₂ := by
+  have h := (le_div_iff₀ (by positivity)).mp hτ
+  nlinarith only [h, hβ₂]
+
+theorem lt_of_le_half {x c : ℝ} (hc : 0 < c) (h : x ≤ c / 2) : x < c := by linarith
+
 end DifferentialGeometry.Analysis.Order

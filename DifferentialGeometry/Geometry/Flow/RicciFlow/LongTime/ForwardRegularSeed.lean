@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvaturePresentation
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvatureRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
@@ -138,7 +139,7 @@ private theorem small_seed_forward_of_stage_bounds
     cast (congrArg OrientedThreeStage.Carrier (congrArg H.stage hstage)) z
   have hzt : HEq zt z := cast_heq _ _
   have hzτ : zt ∈ riemannianBallOf (H.stageMetric (H.activeStage t) τ) p (r / 2) :=
-    (LongTime.metricBall_heq (congrArg H.stage hstage)
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (congrArg H.stage hstage)
       (stage_metric_heq_forward H hstage τ) hp hzt.symm (r / 2)).mp hz
   have hztBall := ball_half_subset_of_quad_four_forward _ _ p hquad hzτ
   obtain ⟨B, hB⟩ := htraces zt hztBall
@@ -335,7 +336,7 @@ theorem exists_forward_regular_seed_in_history
   have hv := forward_half_ball_volume hA hseed hvol (H.stageMetric k τ)
     (hfour t τ ⟨le_rfl, htt⟩ ⟨htt, le_rfl⟩)
     (hfour τ t ⟨htt, le_rfl⟩ ⟨le_rfl, htt⟩)
-  have hvolτ := hv.trans_eq (LongTime.ballVolume_heq (congrArg H.stage hτk)
+  have hvolτ := hv.trans_eq (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq (congrArg H.stage hτk)
     (stage_metric_heq_forward H hτk τ) hp (r / 2)).symm
   have hdist := DifferentialGeometry.edistOf_le_of_quad (H.stageMetric k t) (H.stageMetric k τ)
     (by norm_num : (0 : ℝ) < 4)
@@ -360,7 +361,7 @@ theorem exists_forward_regular_seed_in_history
     nlinarith only [hm, hAr0]
   have hxτ : xτ ∈ riemannianBallOf (H.stageMetric (H.activeStage τ) τ) pτ
       ((32768 * Real.exp 3 * A) * (r / 2)) := by
-    apply (LongTime.metricBall_heq (congrArg H.stage hτk)
+    apply (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (congrArg H.stage hτk)
       (stage_metric_heq_forward H hτk τ) hp hxx _).mpr
     exact hxτ0.trans_le (ENNReal.ofReal_le_ofReal hAr)
   have hscalar := (hclose τ (hin τ ⟨htt, le_rfl⟩) t htin x).1
@@ -450,9 +451,9 @@ theorem exists_forward_regular_seed_same_flow
   rw [hpLift] at hseedK
   have hvolK : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
       ballVolume (K.stageMetric (K.activeStage tK) tK) pK r :=
-    hvol.trans_eq (LongTime.ballVolume_heq e hm hpK.symm r)
+    hvol.trans_eq (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq e hm hpK.symm r)
   have hxBallK : xK ∈ riemannianBallOf (K.stageMetric (K.activeStage tK) tK) pK (A * r) :=
-    (LongTime.metricBall_heq e hm hpK.symm hxK.symm (A * r)).mp hx
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq e hm hpK.symm hxK.symm (A * r)).mp hx
   have hRsame := metricScalarAt_heq e hm hxK.symm
   have hRxK : 0 < metricScalarAt (K.stageMetric (K.activeStage tK) tK) xK :=
     hRx.trans_eq hRsame

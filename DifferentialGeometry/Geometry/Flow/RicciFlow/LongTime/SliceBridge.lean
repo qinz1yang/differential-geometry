@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargerBallCanonicalSupply
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
 
@@ -49,13 +50,13 @@ theorem largerBallCanonicalLateSupply_of_history {P : OrientedThreeStage.{u}}
   let cut := DifferentialGeometry.RicciFlow.LongTime.sliceTowerTime s
   let t0 : Icc (0 : ℝ) s.history.horizon := ⟨s.time, s.positive.le, le_rfl⟩
   have hsmall' := DifferentialGeometry.RicciFlow.LongTime.smallParabolicCurvature_of_restriction H cut t0 p hsmall
-  have hvolume := DifferentialGeometry.RicciFlow.LongTime.ballVolume_heq (H.restrict_stageAt cut t0)
+  have hvolume := DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq (H.restrict_stageAt cut t0)
     (H.restrict_sliceMetric cut t0) (DifferentialGeometry.RicciFlow.LongTime.restrictPoint_heq H cut t0 p).symm r
   have hv : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
       ballVolume (H.stageMetric (H.activeStage (DifferentialGeometry.RicciFlow.LongTime.restrictTime H cut t0))
         (DifferentialGeometry.RicciFlow.LongTime.restrictTime H cut t0))
         (DifferentialGeometry.RicciFlow.LongTime.restrictPoint H cut t0 p) r := hvol.trans_eq hvolume
-  have hy' := (DifferentialGeometry.RicciFlow.LongTime.metricBall_heq (H.restrict_stageAt cut t0)
+  have hy' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut t0)
     (H.restrict_sliceMetric cut t0) (DifferentialGeometry.RicciFlow.LongTime.restrictPoint_heq H cut t0 p).symm
     (DifferentialGeometry.RicciFlow.LongTime.restrictPoint_heq H cut t0 y).symm (A * r)).mp hy
   have hR := metricScalarAt_heq (H.restrict_stageAt cut t0)

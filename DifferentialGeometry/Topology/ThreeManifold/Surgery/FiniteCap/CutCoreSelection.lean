@@ -83,4 +83,27 @@ theorem cuttingSpheres_same_component_retention (R : Set (ConnectedComponents (c
       cuttingSphereAttachment hδ f (fun i => (hf i).injective) hdisj ⟨c, z⟩ ∈ retainedCore f R := by
   rw [cuttingSphere_mem_retainedCore_iff hδ f hf hdisj R b y,
     cuttingSphere_mem_retainedCore_iff hδ f hf hdisj R c z, hbc]
+
+include hδ hf hdisj in
+theorem isClosed_retainedCore_ambient (R : Set (ConnectedComponents (cutCore f))) :
+    IsClosed ((Subtype.val : cutCore f → M) '' retainedCore f R) :=
+  (isClosed_cutCore f hf).isClosedMap_subtype_val _
+    (isClopen_retained_discardedCore hδ f hf hdisj R).1.isClosed
+
+omit [Finite ι] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M] in
+include hδ hdisj in
+theorem retainedCore_singleton_pathConnectedSpace
+    [Finite ι] [TopologicalSpace M] [T2Space M] [LocallyPathConnectedSpace M]
+    (ho : ∀ i, _root_.Topology.IsOpenEmbedding (f i))
+    (c : ConnectedComponents (cutCore f)) : PathConnectedSpace (retainedCore f {c}) := by
+  let : LocallyPathConnectedSpace (cutCore f) :=
+    cutCore_locallyPathConnectedSpace hδ f ho hdisj
+  obtain ⟨p, rfl⟩ := ConnectedComponents.surjective_coe c
+  apply isPathConnected_iff_pathConnectedSpace.mp
+  have he : retainedCore f {ConnectedComponents.mk p} = connectedComponent p := by
+    ext x
+    exact ConnectedComponents.coe_eq_coe'
+  rw [he, ← pathComponent_eq_connectedComponent]
+  exact isPathConnected_pathComponent
+
 end DifferentialGeometry.Topology.ThreeManifold.Surgery

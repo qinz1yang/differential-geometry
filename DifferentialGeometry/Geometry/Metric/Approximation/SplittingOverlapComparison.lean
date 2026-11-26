@@ -1,6 +1,9 @@
 module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
+public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
+public import DifferentialGeometry.Geometry.Metric.Approximation.OverlapComparison
+public import DifferentialGeometry.Geometry.Metric.Comparison.DistanceScaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.CoisometryAlignment
 public import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
 public import DifferentialGeometry.Geometry.Metric.Approximation.RawScaleThreshold
@@ -12,7 +15,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-open Set Metric
+open Bundle Manifold Set Metric
 open DifferentialGeometry.Geometry.Riemannian
 open scoped Manifold ContDiff InnerProductSpace
 
@@ -241,5 +244,118 @@ theorem exists_scaled_raw_coisometry_parameter_riemannian {j k : ℕ}
   abel
 
 end ScaledRawParameter
+
+attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
+
+section CenteredAffine
+
+universe u
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+  {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {M : Type u} [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [T2Space (TangentBundle I M)] [SigmaCompactSpace M] [ConnectedSpace M]
+  [CompleteSpace M] [RiemannianBundle (fun x : M => TangentSpace I x)]
+  [IsRiemannianManifold I M]
+  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
+
+theorem centered_affine_c1_of_splittingCompatible {j k : ℕ} {A B : Type*}
+    [MetricSpace A] [MetricSpace B]
+    (g : SmoothRiemannianMetric I M) (hmetric : IsMetricNorm g)
+    (F : M → EuclideanSpace ℝ (Fin j)) (G : M → EuclideanSpace ℝ (Fin k))
+    {p : M} {a₀ : A} {b₀ : B} {δ₁ ε τ a L T s H₀ α : ℝ}
+    (φ : DifferentialGeometry.MetricGeometry.KleinerLottApprox p
+      (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) δ₁)
+    (ψ : DifferentialGeometry.MetricGeometry.KleinerLottApprox p
+      (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) ε)
+    (hcomp : DifferentialGeometry.MetricGeometry.SplittingCompatible φ ψ τ) (ha0 : 0 < a)
+    (ha : 20 * (j : ℝ) * τ ≤ a) (ha2 : 2 * a ≤ τ⁻¹) (hHτ : H₀ ≤ τ⁻¹) (hHε : H₀ ≤ ε⁻¹)
+    (hHa : H₀ + ε ≤ a) (hL : 0 < L) (hT : 0 ≤ T) (hα : 0 ≤ α) (hs : T + 2 * (3 * ε) < s)
+    (hH : L + s + 3 * (3 * ε) < H₀)
+    (hF : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin j)) 1 F (ball p L))
+    (hG : ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) 1 G (ball p L))
+    (hDF : ∀ x ∈ ball p L, ∀ i : Fin j,
+      ‖(EuclideanSpace.proj i : StrongDual ℝ _).comp (mvfderiv I F x)‖ ≤ 1 + α)
+    (hDG : ∀ x ∈ ball p L, ‖mvfderiv I G x‖ ≤ 1 + α)
+    (htestF : ∀ x ∈ ball p L, ∀ y ∈ ball p H₀, T < dist x y →
+      ∀ w ∈ minimizingInitialDirections g hmetric x y,
+        ‖mvfderiv I F x w - (dist x y)⁻¹ • ((φ.toFun y).fst - (φ.toFun x).fst)‖ ≤ α)
+    (htestG : ∀ x ∈ ball p L, ∀ y ∈ ball p H₀, T < dist x y →
+      ∀ w ∈ minimizingInitialDirections g hmetric x y,
+        ‖mvfderiv I G x w - (dist x y)⁻¹ • ((ψ.toFun y).fst - (ψ.toFun x).fst)‖ ≤ α) :
+    ∃ Λ : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin j), ∃ b,
+      Λ.comp (ContinuousLinearMap.adjoint Λ) = ContinuousLinearMap.id ℝ _ ∧
+      (∀ x ∈ ball p H₀, ‖(φ.toFun x).fst - Λ (ψ.toFun x).fst - b‖ ≤ (1 + 24 * j) * τ) ∧
+      ∀ x ∈ ball p L,
+        max ‖F x - (Λ (G x) + (F p - Λ (G p)))‖ ‖mvfderiv I F x - Λ.comp (mvfderiv I G x)‖ ≤
+          max 1 L * (2 * Real.sqrt (j * (4 * (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
+            (s - 2 * (3 * ε))) + (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
+              (s - 2 * (3 * ε))) ^ 2))) := by
+  obtain ⟨Λ, b, hΛ, hval, hd⟩ :=
+    DifferentialGeometry.MetricGeometry.norm_sub_comp_le_of_splittingCompatible_common_endpoints
+      (TX := fun x : M => TangentSpace I x) φ ψ hcomp ha0 ha ha2 hHτ hHε hHa hT hα hs hH
+      (minimizingInitialDirections g hmetric) (minimizingInitialDirections_nonempty g hmetric)
+      (fun _x _y _w hw => hw.1) (mvfderiv I F) (mvfderiv I G) hDF hDG htestF htestG
+  exact ⟨Λ, b, hΛ, hval, fun x hx =>
+    ((DifferentialGeometry.Geometry.Comparison.centered_affine_c1_of_mfderiv_bound g hmetric F G Λ p hL
+      (c := 2 * Real.sqrt (j * (4 * (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
+        (s - 2 * (3 * ε))) + (α + (3 * (3 * ε) + 2 * ((1 + 24 * j) * τ)) /
+          (s - 2 * (3 * ε))) ^ 2)))
+      (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) (Real.sqrt_nonneg _)) hF hG hd) x hx).2⟩
+
+theorem exists_centered_affine_c1_parameter_riemannian (g : SmoothRiemannianMetric I M)
+    (hmetric : IsMetricNorm g) {j k : ℕ}
+    (hj : 1 ≤ j) (hjk : j ≤ k) (hkn : k ≤ Module.finrank ℝ E)
+    {τ ν a : ℝ} (hτ : 0 < τ) (hτone : τ < 1) (hν : 0 < ν) (hνone : ν < 1)
+    (ha0 : 0 < a) (ha : 20 * (j : ℝ) * τ ≤ a) (ha2 : 2 * a ≤ τ⁻¹) :
+    ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∀ p : M,
+      (∀ y ∈ ball p σ⁻¹, SectionalBoundedBelowAt g y (-σ)) →
+      (¬ ∃ (W : Type u) (m : MetricSpace W), letI := m
+        ∃ w : W, Nonempty (DifferentialGeometry.MetricGeometry.KleinerLottApprox p
+          (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin (k + 1))), w)) ν)) →
+      ∀ (A B : Type u) [MetricSpace A] [MetricSpace B] (a₀ : A) (b₀ : B)
+        (φ : DifferentialGeometry.MetricGeometry.KleinerLottApprox p
+          (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin j)), a₀)) σ)
+        (ψ : DifferentialGeometry.MetricGeometry.KleinerLottApprox p
+          (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), b₀)) σ)
+        (F : M → EuclideanSpace ℝ (Fin j)) (G : M → EuclideanSpace ℝ (Fin k))
+        {L T s H₀ α : ℝ}, H₀ ≤ τ⁻¹ → H₀ ≤ σ⁻¹ → H₀ + σ ≤ a → 0 < L → 0 ≤ T → 0 ≤ α →
+        T + 2 * (3 * σ) < s → L + s + 3 * (3 * σ) < H₀ →
+        ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin j)) 1 F (ball p L) →
+        ContMDiffOn I 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) 1 G (ball p L) →
+        (∀ x ∈ ball p L, ∀ i : Fin j,
+          ‖(EuclideanSpace.proj i : StrongDual ℝ _).comp (mvfderiv I F x)‖ ≤ 1 + α) →
+        (∀ x ∈ ball p L, ‖mvfderiv I G x‖ ≤ 1 + α) →
+        (∀ x ∈ ball p L, ∀ y ∈ ball p H₀, T < dist x y →
+          ∀ w ∈ minimizingInitialDirections g hmetric x y,
+            ‖mvfderiv I F x w - (dist x y)⁻¹ • ((φ.toFun y).fst - (φ.toFun x).fst)‖ ≤ α) →
+        (∀ x ∈ ball p L, ∀ y ∈ ball p H₀, T < dist x y →
+          ∀ w ∈ minimizingInitialDirections g hmetric x y,
+            ‖mvfderiv I G x w - (dist x y)⁻¹ • ((ψ.toFun y).fst - (ψ.toFun x).fst)‖ ≤ α) →
+        ∃ Λ : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin j), ∃ b,
+          Λ.comp (ContinuousLinearMap.adjoint Λ) = ContinuousLinearMap.id ℝ _ ∧
+          (∀ x ∈ ball p H₀, ‖(φ.toFun x).fst - Λ (ψ.toFun x).fst - b‖ ≤ (1 + 24 * j) * τ) ∧
+          ∀ x ∈ ball p L,
+            max ‖F x - (Λ (G x) + (F p - Λ (G p)))‖
+              ‖mvfderiv I F x - Λ.comp (mvfderiv I G x)‖ ≤
+              max 1 L * (2 * Real.sqrt (j * (4 * (α + (3 * (3 * σ) + 2 * ((1 + 24 * j) * τ)) /
+                (s - 2 * (3 * σ))) + (α + (3 * (3 * σ) + 2 * ((1 + 24 * j) * τ)) /
+                  (s - 2 * (3 * σ))) ^ 2))) := by
+  obtain ⟨σ, hσ, hσone, hprop⟩ :=
+    DifferentialGeometry.MetricGeometry.exists_splitting_compatibility_parameter_riemannian.{u} (I := I)
+      hj hjk hkn hτ hτone hν hνone
+  exact ⟨σ, hσ, hσone, fun p hsec hno A B _ _ a₀ b₀ φ ψ F G L T s H₀ α hHτ hHσ hHa hL hT hα
+    hs hH hF hG hDF hDG htestF htestG =>
+    centered_affine_c1_of_splittingCompatible g hmetric F G φ ψ
+      (hprop M g (DifferentialGeometry.simultaneousMetricAlignment g hmetric)
+        p hsec hno A B a₀ b₀ φ ψ)
+      ha0 ha ha2 hHτ hHσ hHa hL hT hα hs hH hF hG hDF hDG htestF htestG⟩
+
+end CenteredAffine
+
+attribute [instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
+  DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
 end DifferentialGeometry.MetricGeometry

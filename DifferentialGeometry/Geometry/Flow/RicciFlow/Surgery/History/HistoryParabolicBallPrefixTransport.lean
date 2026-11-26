@@ -1,6 +1,7 @@
 module
 
 public import Batteries.Tactic.OpenPrivate
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.ParabolicBallPresentation
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
@@ -41,7 +42,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq ball_mem_iff_of_metric_heq restricted_controlled_ball)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq restricted_controlled_ball)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage (metricBall_heq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_normSq_eq_of_metric_heq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (backwardPointTrace_point_heq_of_index_eq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (regularCrossing_iff_of_samePresentation)
@@ -189,9 +191,7 @@ theorem isParabolicallyRmControlledBall_of_restrict (H : ObservedHistory.{u})
   have hxx' : HEq x x' := cast_point_heq (H.restrict_stageAt a t).symm x'
   have hx : x ∈ riemannianBallOf
       ((H.restrict a).stageMetric ((H.restrict a).activeStage t) t) p r :=
-    (ball_mem_iff_of_metric_heq (H.restrict_stageAt a t)
-      ((H.restrict a).stageMetric ((H.restrict a).activeStage t) t)
-      (H.stageMetric (H.activeStage (liftRestrictedTime H a t)) t)
+    (metricBall_heq (H.restrict_stageAt a t)
       (H.restrict_sliceMetric a t) hp hxx' r).mpr hx'
   obtain ⟨A, hA⟩ := htraces x hx
   exact ⟨Topology.ObservedHistory.extendRestrictedBackwardPointTrace H a s t hst hxx' A,

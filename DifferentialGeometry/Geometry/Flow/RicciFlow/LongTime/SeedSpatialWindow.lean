@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHalfDepth
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvaturePresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvatureRestriction
@@ -83,9 +84,9 @@ theorem regular_history_canonical_of_supply
   have hyS : HEq yS y := cast_heq _ _
   have hvolS : ENNReal.ofReal (A⁻¹ * r ^ 3) ≤
       ballVolume (s.history.stageMetric (s.history.activeStage us) us) pS r :=
-    hvol.trans_eq (LongTime.ballVolume_heq e hm hpS r).symm
+    hvol.trans_eq (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq e hm hpS r).symm
   have hyBall : yS ∈ riemannianBallOf (s.history.stageMetric (s.history.activeStage us) us)
-      pS (A * r) := (LongTime.metricBall_heq e hm hpS hyS (A * r)).mpr hy
+      pS (A * r) := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq e hm hpS hyS (A * r)).mpr hy
   have hRS : K₁ * (r ^ 2)⁻¹ ≤
       metricScalarAt (s.history.stageMetric (s.history.activeStage us) us) yS :=
     hR.trans_eq (metricScalarAt_heq e hm hyS).symm

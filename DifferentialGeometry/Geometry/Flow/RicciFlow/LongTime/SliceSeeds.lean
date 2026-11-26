@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsEnlarge
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRestrictionBack
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScalarExclusion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
@@ -32,7 +33,7 @@ theorem smallParabolicCurvature_of_restriction (H : ObservedHistory.{u})
   refine ⟨hr, restrictTime H cut a, hat, ha, ?_⟩
   intro x hx
   obtain ⟨x', rfl⟩ := restrictPoint_surjective H cut t x
-  have hx' := (metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
+  have hx' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut t) (H.restrict_sliceMetric cut t)
     (restrictPoint_heq H cut t p).symm (restrictPoint_heq H cut t x').symm r).mpr hx
   obtain ⟨A, hA⟩ := htrace x' hx'
   let B := traceAtOfRestriction H cut (hat := hat) A
@@ -85,12 +86,12 @@ theorem enlarged_rm_bound_of_slice_seed (Hp : AnalyticSurgeryProfile F δ)
   let H := sliceTowerHistory s
   let cut := sliceTowerTime s
   have hs := smallParabolicCurvature_of_restriction H cut v y hseed
-  have hvolume := ballVolume_heq (H.restrict_stageAt cut v) (H.restrict_sliceMetric cut v)
+  have hvolume := DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.ballVolume_heq (H.restrict_stageAt cut v) (H.restrict_sliceMetric cut v)
     (restrictPoint_heq H cut v y).symm (a * r)
   have hv : ENNReal.ofReal (c₁ * (a * r) ^ 3) ≤
       ballVolume (H.stageMetric (H.activeStage (restrictTime H cut v)) v)
         (restrictPoint H cut v y) (a * r) := hvol.trans_eq hvolume
-  have hq' := (metricBall_heq (H.restrict_stageAt cut v) (H.restrict_sliceMetric cut v)
+  have hq' := (DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.metricBall_heq (H.restrict_stageAt cut v) (H.restrict_sliceMetric cut v)
     (restrictPoint_heq H cut v y).symm (restrictPoint_heq H cut v q).symm (20 * r)).mp hq
   have hb := hbound (sliceTowerIndex s) (restrictTime H cut v)
     (restrictPoint H cut v y) r hr hTv hrv hs hv (restrictPoint H cut v q) hq'
