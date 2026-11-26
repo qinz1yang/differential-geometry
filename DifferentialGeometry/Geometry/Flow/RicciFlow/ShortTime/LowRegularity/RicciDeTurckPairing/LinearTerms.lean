@@ -141,13 +141,13 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
   obtain ⟨Cipp, hCipp, happIp⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 3 1
   obtain ⟨Cw, hCw, happW⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 1
   obtain ⟨ρt1, Ct1, hρt1, hCt1, htp1⟩ :=
-    RicciDeTurckLowOrder.trace1_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceOne_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρb1, Bt1, hρb1, hBt1, htb1⟩ :=
-    RicciDeTurckLowOrder.trace_one_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceOne_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρt2, Ct2, hρt2, hCt2, htp2⟩ :=
-    RicciDeTurckLowOrder.trace2_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρb2, Bt2, hρb2, hBt2, htb2⟩ :=
-    RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨B0m, B1m, hB0m, hB1m, hmcdp⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_metricConnectionDifference_pairing_h2_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
@@ -1636,9 +1636,9 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
           B1 R * A4 * (D3 + N)) ^ 2 := by
   obtain ⟨Ca, hCa, happ⟩ := exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 6 2
   obtain ⟨ρp, Cp, hρp, hCp, hlcvp⟩ :=
-    RicciDeTurckLowOrder.pairTrace_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLiePairTrace_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρb, Bp, hρb, hBp, hlcvb⟩ :=
-    RicciDeTurckLowOrder.pair_trace_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLiePairTrace_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Dx, hDx, hcovb⟩ := exists_deTurckLieCovariantDerivativeRemainderPairTrace_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨Cx, hCx, hcovp⟩ := exists_deTurckLieCovariantDerivativeRemainderPairTrace_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   obtain ⟨Cip, hCip, hinterp⟩ := covariantJetNormSq_three_interpolation (I := I) (M := M) g 2

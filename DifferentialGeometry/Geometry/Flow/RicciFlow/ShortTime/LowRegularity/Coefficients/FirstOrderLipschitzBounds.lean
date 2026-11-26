@@ -1868,9 +1868,9 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_se
               (I := I) (M := M) g gU) ≤
         (B0 * D3 + B1 * D2 + B1 * A * D2) ^ 2 := by
   obtain ⟨ρp, Cp, hρp, hCp, hpurePair⟩ :=
-    RicciDeTurckLowOrder.trace2_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρb, Cb, hρb, hCb, hpureBdd⟩ :=
-    RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ch, hCh, hhs⟩ :=
     hs2_low2 (I := I) (M := M) g 2
   obtain ⟨K0, K1, hK0, hK1, hker⟩ :=
@@ -3105,9 +3105,9 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
             deTurckLieFirstOrderCoeff (I := I) (M := M) g gU g) ≤
         (B0 * D3 + B1 * D2 + B1 * A * D2) ^ 2 := by
   obtain ⟨ρt, Ct, hρt, hCt, htracePair⟩ :=
-    RicciDeTurckLowOrder.trace2_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρb, Tb, hρb, hTb, htraceBdd⟩ :=
-    RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρp, Pp, P0, P1, hρp, hPp, hP0, hP1, hpsi⟩ :=
     psi_pair_h2 (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)

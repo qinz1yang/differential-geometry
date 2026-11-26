@@ -947,9 +947,9 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
               deTurckLieFirstOrderCoeff (I := I) (M := M) g gU g)) ≤
         (B * N) ^ 2 := by
   obtain ⟨ρt, Ct, hρt, hCt, htracePair⟩ :=
-    RicciDeTurckLowOrder.trace2_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρb, Tb, hρb, hTb, htraceBdd⟩ :=
-    RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρp, Pp, Bp, hρp, hPp, hBp, hpsi⟩ :=
     DifferentialGeometry.Analysis.Spectral.exists_deTurckLieFirstOrderBackgroundCoefficient_difference_pairing_secondOrder_bound (I := I) (M := M) hDim g gB hδ₀0 hδ₀
   obtain ⟨Cp, hCp, hpiece⟩ :=

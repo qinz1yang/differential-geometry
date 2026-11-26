@@ -241,17 +241,17 @@ private theorem exists_backgroundMixedConnectionHalf_pairing_secondOrder_bound
           (B0 * D3 + B1 * A *
             ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖) ^ 2 := by
   obtain ⟨ρ2p, Ct2, hρ2p, hCt2, hp2⟩ :=
-    RicciDeTurckLowOrder.trace2_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρ2b, Bt2, hρ2b, hBt2, hb2⟩ :=
-    RicciDeTurckLowOrder.trace_two_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρ3p, Ct3, hρ3p, hCt3, hp3⟩ :=
-    RicciDeTurckLowOrder.trace3_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceThree_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρ3b, Bt3, hρ3b, hBt3, hb3⟩ :=
-    RicciDeTurckLowOrder.trace_three_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceThree_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρ4p, Ct4, hρ4p, hCt4, hp4⟩ :=
-    RicciDeTurckLowOrder.trace4_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceFour_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρ4b, Bt4, hρ4b, hBt4, hb4⟩ :=
-    RicciDeTurckLowOrder.trace_four_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceFour_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Kb, Cb, hKb, hCb, hkOne, hkPair⟩ :=
     exists_backgroundConnectionDifferenceLowering_pairing_secondOrder_bound (I := I) (M := M) hDim g gB
   obtain ⟨Ch, hCh, hhs⟩ := hs2_low2 (I := I) (M := M) g 2
@@ -1450,9 +1450,9 @@ theorem exists_deTurckLieConnectionDifferenceDerivCoeffField_background_differen
   obtain ⟨Bt0, Bt1, hBt0, hBt1, hcoreBdd⟩ :=
     deTurckLieBackgroundDifferenceCoefficient_secondOrder_bound (I := I) (M := M) hDim g gB
   obtain ⟨ρp, Cp, hρp, hCp, htracePair⟩ :=
-    RicciDeTurckLowOrder.pairTrace_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLiePairTrace_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρb, Pb, hρb, hPb, htraceBdd⟩ :=
-    RicciDeTurckLowOrder.pair_trace_sobolev_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLiePairTrace_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   let fr : ℝ := Module.finrank ℝ E
   let a : ℝ := C * fr
   let ρ : ℝ := min ρp ρb

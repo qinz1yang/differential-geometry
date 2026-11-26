@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.InverseMetricDifferenceCoefficient
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.MetricComparisonEndomorphismJetBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotDifferenceFactor
@@ -173,55 +174,6 @@ private theorem fullSlot2_decomp
     inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gm]
   rfl
 
-omit [CompactSpace M] in
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [I.Boundaryless] in
-private theorem jet3_add_c2
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (A B : SmoothCcTensor g r s) :
-    (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g r s j (A + B)‖ ^ 2) ≤
-      2 * ((∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2) +
-        ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
-  calc
-    (∑ j ∈ Finset.range 3,
-        ‖iteratedCovGrad (I := I) g r s j (A + B)‖ ^ 2) ≤
-        ∑ j ∈ Finset.range 3,
-          2 * (‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
-      refine Finset.sum_le_sum fun j _ => ?_
-      rw [iteratedCovGrad_add]
-      have htri := norm_add_le
-        (iteratedCovGrad (I := I) g r s j A)
-        (iteratedCovGrad (I := I) g r s j B)
-      calc
-        ‖iteratedCovGrad (I := I) g r s j A +
-            iteratedCovGrad (I := I) g r s j B‖ ^ 2 ≤
-            (‖iteratedCovGrad (I := I) g r s j A‖ +
-              ‖iteratedCovGrad (I := I) g r s j B‖) ^ 2 :=
-          pow_le_pow_left₀ (norm_nonneg _) htri 2
-        _ ≤ 2 * (‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 +
-            ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
-          nlinarith [sq_nonneg
-            (‖iteratedCovGrad (I := I) g r s j A‖ -
-              ‖iteratedCovGrad (I := I) g r s j B‖)]
-    _ = 2 * ((∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2) +
-        ∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g r s j B‖ ^ 2) := by
-      simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
-
-
-omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-omit [I.Boundaryless] in
-private theorem jet3_nonneg_c2
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (A : SmoothCcTensor g r s) :
-    0 ≤ ∑ j ∈ Finset.range 3,
-      ‖iteratedCovGrad (I := I) g r s j A‖ ^ 2 :=
-  Finset.sum_nonneg fun _ _ => sq_nonneg _
-
 omit [BoundarylessManifold I M] in
 private theorem jet3_fiber_c2
     (hDim : Module.finrank ℝ E = 3)
@@ -323,7 +275,7 @@ theorem invCoeff_h2_lip
   let C0 : ℝ := Cmul ^ 2 * Cp * A ^ 2
   let C : ℝ := (Cpt + 1) * C0
   have hJ0 : 0 ≤ J0 := by
-    exact jet3_nonneg_c2 (I := I) (M := M) g
+    exact covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
       (fullSlot2 (I := I) (M := M) g g)
   have hB0 : 0 ≤ B0 := Real.sqrt_nonneg _
   have hB0sq : B0 ^ 2 = J0 := by
@@ -376,7 +328,7 @@ theorem invCoeff_h2_lip
           ∑ j ∈ Finset.range 3,
             ‖iteratedCovGrad (I := I) g 2 2 j
               (fullSlot2 (I := I) (M := M) g g)‖ ^ 2) :=
-        jet3_add_c2 (I := I) (M := M) g _ _
+        covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
       _ ≤ 2 * ((Cinv * NT) ^ 2 + J0) :=
         mul_le_mul_of_nonneg_left (add_le_add hinvT le_rfl)
           (by norm_num)
@@ -399,7 +351,7 @@ theorem invCoeff_h2_lip
           ∑ j ∈ Finset.range 3,
             ‖iteratedCovGrad (I := I) g 2 2 j
               (fullSlot2 (I := I) (M := M) g g)‖ ^ 2) :=
-        jet3_add_c2 (I := I) (M := M) g _ _
+        covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
       _ ≤ 2 * ((Cinv * NU) ^ 2 + J0) :=
         mul_le_mul_of_nonneg_left (add_le_add hinvU le_rfl)
           (by norm_num)

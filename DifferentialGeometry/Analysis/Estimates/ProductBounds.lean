@@ -66,6 +66,20 @@ theorem sq_add_sq_le_sq_add_of_nonneg {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) 
     a ^ 2 + b ^ 2 ≤ (a + b) ^ 2 := by
   nlinarith [mul_nonneg ha hb]
 
+theorem two_mul_sq_add_sq_le_sq_two_mul_add_of_nonneg
+    {K₁ K₂ N : ℝ} (hK₁ : 0 ≤ K₁) (hK₂ : 0 ≤ K₂) (hN : 0 ≤ N) :
+    2 * ((K₁ * N) ^ 2 + (K₂ * N) ^ 2) ≤
+      (2 * (K₁ + K₂) * N) ^ 2 := by
+  have h₁ : 0 ≤ K₁ * N := mul_nonneg hK₁ hN
+  have h₂ : 0 ≤ K₂ * N := mul_nonneg hK₂ hN
+  calc
+    2 * ((K₁ * N) ^ 2 + (K₂ * N) ^ 2) ≤
+        2 * (K₁ * N + K₂ * N) ^ 2 :=
+      mul_le_mul_of_nonneg_left (Analysis.sq_add_sq_le_sq_add_of_nonneg h₁ h₂) (by norm_num)
+    _ ≤ 4 * (K₁ * N + K₂ * N) ^ 2 :=
+      mul_le_mul_of_nonneg_right (by norm_num) (sq_nonneg _)
+    _ = (2 * (K₁ + K₂) * N) ^ 2 := by ring
+
 theorem three_term_sq_le_weighted_product {b0 b1 a p u d : ℝ}
     (hp1 : (1 : ℝ) ≤ p) (hpa : a ^ 2 ≤ p)
     (hu : 0 ≤ u) (hd : d ^ 2 ≤ u) :

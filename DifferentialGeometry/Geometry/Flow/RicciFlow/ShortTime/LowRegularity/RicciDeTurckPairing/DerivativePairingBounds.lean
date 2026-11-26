@@ -447,7 +447,7 @@ theorem exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound
           (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
             (T - U)‖) ^ 2 := by
   obtain ⟨ρ, C0, hρ, hC0, hlip⟩ :=
-    RicciDeTurckLowOrder.trace2_pair_h2 (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_pairing_h2_bound (I := I) (M := M) hDim g
   let L : ℝ := 22 * C0 ^ 2
   let C : ℝ := Real.sqrt L
   have hL : 0 ≤ L := mul_nonneg (by norm_num) (sq_nonneg C0)
