@@ -17,7 +17,7 @@ noncomputable section
 
 open Complex Filter Set
 open scoped ComplexConjugate ContDiff Topology
-open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_switch_cases)
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_switch_cases timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -786,8 +786,8 @@ theorem sphFoldChain_refl_zero {P : SphFoldParams} (hg1 : P.germOne ≤ P.corner
     exact sphCornerTwo_refl_zero hs _ _ _ _ hψ h1 h2 (timeCutoff_switch_cases hab2 hβ a6 b6)
   have hL' : P.lens ≤ P.switchEnd := hL.trans hβ.le
   simp only [c5, ite_false, sph_not_lens ha2 hL' c5 a6, sph_not_lens ha2 hL' c5 b6]
-  exact sphCornerThree_refl_zero hs _ _ _ _ (Or.inr ⟨coneStep_eq_zero (by linarith) a7.le,
-    coneStep_eq_zero (by linarith) b7.le⟩)
+  exact sphCornerThree_refl_zero hs _ _ _ _ (Or.inr ⟨timeCutoff_eq_zero_of_le (by linarith) a7.le,
+    timeCutoff_eq_zero_of_le (by linarith) b7.le⟩)
 
 theorem sphFoldChain_refl_one {P : SphFoldParams} (hg2 : P.germTwo ≤ P.cornerTwo)
     (ha1 : P.blendOneStart ≤ P.cornerOne) (hab1 : P.blendOneStart < P.blendOneEnd)
@@ -816,8 +816,8 @@ theorem sphFoldChain_refl_one {P : SphFoldParams} (hg2 : P.germTwo ≤ P.cornerT
     exact sphCornerOne_refl_one hs _ _ _ _ (timeCutoff_switch_cases hab1 hβ a6 b6)
   have hL' : P.lens ≤ P.switchEnd := hL.trans hβ.le
   simp only [c4, ite_false, sph_not_lens ha1 hL' c4 a6, sph_not_lens ha1 hL' c4 b6]
-  exact sphCornerThree_refl_one hs _ _ _ _ a4 a8 a9 (Or.inr ⟨coneStep_eq_one (by linarith) a7.le,
-    coneStep_eq_one (by linarith) b7.le⟩)
+  exact sphCornerThree_refl_one hs _ _ _ _ a4 a8 a9 (Or.inr ⟨timeCutoff_eq_one_of_le (by linarith) a7.le,
+    timeCutoff_eq_one_of_le (by linarith) b7.le⟩)
 
 theorem sphFoldChain_refl_two {P : SphFoldParams} (hβ : P.switchStart < P.switchEnd)
     (hL : P.lens ≤ P.switchStart) {G : Set ℂ} {z : ℂ} (hz : z ∈ σ.sphWallNbhd G P 2) :
@@ -828,9 +828,9 @@ theorem sphFoldChain_refl_two {P : SphFoldParams} (hβ : P.switchStart < P.switc
   have f3 : ¬ ‖z‖ < P.germOuter := not_lt.2 a5.le
   have f3' : ¬ ‖σ.refl 2 z‖ < P.germOuter := not_lt.2 b5.le
   have s0 : σ.sphLensSwitch P.switchStart P.switchEnd z = 0 :=
-    coneStep_eq_zero hβ (by linarith [le_abs_self (σ.sphSideTwo z)])
+    timeCutoff_eq_zero_of_le hβ (by linarith [le_abs_self (σ.sphSideTwo z)])
   have s0' : σ.sphLensSwitch P.switchStart P.switchEnd (σ.refl 2 z) = 0 :=
-    coneStep_eq_zero hβ (by linarith [le_abs_self (σ.sphSideTwo (σ.refl 2 z))])
+    timeCutoff_eq_zero_of_le hβ (by linarith [le_abs_self (σ.sphSideTwo (σ.refl 2 z))])
   simp only [sphFoldChain, f3, f3', n1, n2, a4, b4, ite_false, ite_true]
   by_cases c1 : ‖σ.rotOne z‖ < P.germOne
   · simp only [c1, ite_true]

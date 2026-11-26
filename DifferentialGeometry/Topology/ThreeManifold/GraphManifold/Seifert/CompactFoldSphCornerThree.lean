@@ -8,6 +8,7 @@ public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -40,7 +41,7 @@ def sphCornerThree (σ : CompactShape) (a b w δ : ℝ) (z : ℂ) : ℂ :=
 
 theorem sphCornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : ‖z‖ ≤ a)
     (hψ : 0 < ‖z‖ + z.re) : σ.sphCornerThree a b w δ z = compactOuterGerm σ.p₃ z := by
-  rw [sphCornerThree, sphAngleCornerThree, sphOuterRadial, coneStep_eq_zero hab hd,
+  rw [sphCornerThree, sphAngleCornerThree, sphOuterRadial, timeCutoff_eq_zero_of_le hab hd,
     compactOuterGerm, Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rw [show ((Real.pi - σ.p₃ * discAngle z : ℝ) : ℂ) * I =
@@ -165,10 +166,10 @@ theorem exists_hasDerivAt_sphAngleCornerThree_circ {a b w δ : ℝ} (hw : 0 < w)
     simp only [sphCirc_zero (show (1 : ℂ) + conj 0 * z ≠ 0 by simp), Pi.sub_apply, zero_mul,
       zero_add]
   have hpR : (0 : ℝ) < σ.p₃ := by exact_mod_cast le_trans (by norm_num) σ.two_le_p₃
-  have hτ0 : 0 ≤ τ₀ := coneStep_nonneg _ _ _
-  have hτ1 : τ₀ ≤ 1 := coneStep_le_one _ _ _
-  have hs0 : 0 ≤ σ.sphNuThree w δ z := coneStep_nonneg _ _ _
-  have hs1 : σ.sphNuThree w δ z ≤ 1 := coneStep_le_one _ _ _
+  have hτ0 : 0 ≤ τ₀ := (timeCutoff_mem_Icc _ _ _).1
+  have hτ1 : τ₀ ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
+  have hs0 : 0 ≤ σ.sphNuThree w δ z := (timeCutoff_mem_Icc _ _ _).1
+  have hs1 : σ.sphNuThree w δ z ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
   have hD : (1 - τ₀) * (0 - σ.p₃ * 1) + τ₀ * (((0 - ν') * σ.sphAngleZeroAtThree z +
       (1 - σ.sphNuThree w δ z) * d₀) + (ν' * σ.sphAngleOneAtThree z +
         σ.sphNuThree w δ z * d₁)) < 0 := by
@@ -231,7 +232,7 @@ theorem sphCornerThree_eq_bridgeZero {a b w δ : ℝ} (hab : a < b) (hw : 0 < w)
   have hm : σ.sphModThree z = 3 - compactProfileSlope * sphCanonF (σ.sphTau 2) ‖z‖ := by
     rw [sphModThree, sphCanon_two_eq_F, Complex.sphMoeb_zero]
   rw [sphBridgeZero_eq_polar_three hs hz0 hpos0, sphCornerThree, sphAngleCornerThree,
-    sphOuterRadial, coneStep_eq_one hab hd, sphNuThree, coneStep_eq_zero (by linarith) hν, hm]
+    sphOuterRadial, timeCutoff_eq_one_of_le hab hd, sphNuThree, timeCutoff_eq_zero_of_le (by linarith) hν, hm]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, sub_zero]
 
 theorem sphCornerThree_eq_bridgeOne {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z : ℂ}
@@ -241,7 +242,7 @@ theorem sphCornerThree_eq_bridgeOne {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) 
   have hm : σ.sphModThree z = 3 - compactProfileSlope * sphCanonF (σ.sphTau 2) ‖z‖ := by
     rw [sphModThree, sphCanon_two_eq_F, Complex.sphMoeb_zero]
   rw [sphBridgeOne_eq_polar_three hs hz1 hpos1, sphCornerThree, sphAngleCornerThree,
-    sphOuterRadial, coneStep_eq_one hab hd, sphNuThree, coneStep_eq_one (by linarith) hν, hm]
+    sphOuterRadial, timeCutoff_eq_one_of_le hab hd, sphNuThree, timeCutoff_eq_one_of_le (by linarith) hν, hm]
   simp only [sub_self, zero_mul, one_mul, zero_add]
 
 theorem sphCornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}

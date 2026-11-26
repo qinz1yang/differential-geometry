@@ -1,11 +1,13 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeWalls
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldTwoConeCorner
 public import DifferentialGeometry.Analysis.Calculus.CircularArc
 public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -183,10 +185,10 @@ theorem angleConeC_mem (hθ : 0 < σ.θ₂) {p : ℕ} (hp : σ.θ₁ * p = Real.
     0 ≤ σ.angleConeC p a b φa φb z ∧ σ.angleConeC p a b φa φb z ≤ Real.pi := by
   have h1 := σ.angleOneCone_mem hz1 hw1
   have h2 := σ.angleTwoConeC_mem hθ hz2 hw2
-  have hl0 := coneStep_nonneg φa φb (discAngle (σ.discOne z))
-  have hl1 := coneStep_le_one φa φb (discAngle (σ.discOne z))
-  have ht0 := coneStep_nonneg a b (σ.etaOne z)
-  have ht1 := coneStep_le_one a b (σ.etaOne z)
+  have hl0 := (timeCutoff_mem_Icc φa φb (discAngle (σ.discOne z))).1
+  have hl1 := (timeCutoff_mem_Icc φa φb (discAngle (σ.discOne z))).2
+  have ht0 := (timeCutoff_mem_Icc a b (σ.etaOne z)).1
+  have ht1 := (timeCutoff_mem_Icc a b (σ.etaOne z)).2
   have hp0 : (0 : ℝ) ≤ p := Nat.cast_nonneg p
   have ha0 : 0 ≤ Real.pi - p * discAngle (σ.discOne z) := by
     have : (p : ℝ) * discAngle (σ.discOne z) ≤ p * σ.θ₁ := mul_le_mul_of_nonneg_left hφ.2 hp0
@@ -448,7 +450,7 @@ theorem coneRegion_wall_one {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tr
       (σ.coneRadial_lt_foldH hp (Geometry.Hyperbolic.le_coneHeight hv hz.1) h1).1
     have hΘ : σ.angleConeC p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = Real.pi := by
       rw [angleConeC, angleConeBlendC, coneLambda, hangle,
-        coneStep_eq_zero hφ (σ.foldPhiA_pos h₁ h₂).le, angleOneCone,
+        timeCutoff_eq_zero_of_le hφ (σ.foldPhiA_pos h₁ h₂).le, angleOneCone,
         σ.bridgeOne_im_of_wallOne hwall, negHalfArg_zero]
       ring
     rw [cornerConeC, hΘ, Complex.exp_pi_mul_I]
@@ -500,7 +502,7 @@ theorem coneRegion_wall_two {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real
       (show σ.vertexOne.im ≤ σ.etaOne z from Geometry.Hyperbolic.le_coneHeight hv hz.1) h1
     have hΘ : σ.angleConeC p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = 0 := by
       rw [angleConeC, angleConeBlendC, coneLambda, hφθ,
-        coneStep_eq_one hφ (σ.foldPhiB_lt h₁ h₂).le, angleTwoConeC,
+        timeCutoff_eq_one_of_le hφ (σ.foldPhiB_lt h₁ h₂).le, angleTwoConeC,
         σ.bridgeTwoC_im_of_wallTwo hw2, halfArg_zero]
       have : Real.pi - (p : ℝ) * σ.θ₁ = 0 := by rw [mul_comm, hpθ]; ring
       rw [this]

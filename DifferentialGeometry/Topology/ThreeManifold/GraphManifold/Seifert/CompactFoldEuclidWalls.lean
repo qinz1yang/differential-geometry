@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
 public import DifferentialGeometry.Analysis.Real.TrigBounds
@@ -7,6 +8,7 @@ public import DifferentialGeometry.Analysis.Real.TrigBounds
 public import Mathlib.Topology.Order.OrderClosed
 
 public import DifferentialGeometry.Analysis.Complex.Polar
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -49,8 +51,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerOn
   have hm : (σ.p₁ : ℝ) * σ.psiOne z < Real.pi := by
     rw [← σ.θ₁_mul, mul_comm σ.θ₁]
     exact mul_lt_mul_of_pos_left hψ1 hp
-  have hs0 := coneStep_nonneg σ.lensWidth σ.switchTop (σ.wallSide 2 z)
-  have hs1 := coneStep_le_one σ.lensWidth σ.switchTop (σ.wallSide 2 z)
+  have hs0 := (timeCutoff_mem_Icc σ.lensWidth σ.switchTop (σ.wallSide 2 z)).1
+  have hs1 := (timeCutoff_mem_Icc σ.lensWidth σ.switchTop (σ.wallSide 2 z)).2
   have hin : 0 < σ.lensSwitch σ.lensWidth σ.switchTop z * σ.angleOneAtOne z +
       (1 - σ.lensSwitch σ.lensWidth σ.switchTop z) * σ.angleTwoAtOne z ∧
       σ.lensSwitch σ.lensWidth σ.switchTop z * σ.angleOneAtOne z +
@@ -60,7 +62,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerOn
       (by unfold Geometry.Euclidean.EuclidShape.lensSwitch; linarith) ⟨a1', a1.2⟩ ⟨a2.1, a2'⟩
     rw [sub_sub_cancel] at e
     exact e
-  exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
     ⟨mul_pos hp hψ0, hm⟩ hin
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTwo_mem_open {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z)
@@ -83,8 +85,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTw
   have hm : (σ.p₂ : ℝ) * σ.psiTwo z < Real.pi := by
     rw [← σ.θ₂_mul, mul_comm σ.θ₂]
     exact mul_lt_mul_of_pos_left hψ1 hp
-  exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    ⟨mul_pos hp hψ0, hm⟩ (Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
+    ⟨mul_pos hp hψ0, hm⟩ (Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
       ⟨a2', a2.2⟩ ⟨a0.1, a0'⟩)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerThree_mem_open {z : ℂ} (hz : z ∈ σ.triangle)
@@ -108,9 +110,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTh
   have hm : (σ.p₃ : ℝ) * discAngle z < Real.pi := by
     rw [← σ.θ₃_mul, mul_comm σ.θ₃]
     exact mul_lt_mul_of_pos_left hψ1 hp
-  exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
     ⟨by linarith, by linarith [mul_pos hp hψ0]⟩
-    (Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) ⟨a0.1, a0'⟩ ⟨a1', a1.2⟩)
+    (Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) ⟨a0.1, a0'⟩ ⟨a1', a1.2⟩)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_preFold_pos {z : ℂ} (hz : z ∈ σ.triangle) (hpos : ∀ i, 0 < σ.wallSide i z) :
     0 < (σ.preFold z).im := by
@@ -162,8 +164,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.im_preFold_no
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.outerRadial_lt {z : ℂ} (h0 : z ≠ 0) :
     outerRadial σ.p₃ σ.outerBlendStart σ.outerBlendEnd σ.radThree ‖z‖ < 7 / 2 := by
   have hd := norm_pos_iff.2 h0
-  have hτ0 := coneStep_nonneg σ.outerBlendStart σ.outerBlendEnd ‖z‖
-  have hτ1 := coneStep_le_one σ.outerBlendStart σ.outerBlendEnd ‖z‖
+  have hτ0 := (timeCutoff_mem_Icc σ.outerBlendStart σ.outerBlendEnd ‖z‖).1
+  have hτ1 := (timeCutoff_mem_Icc σ.outerBlendStart σ.outerBlendEnd ‖z‖).2
   have hA : 0 < ‖z‖ ^ σ.p₃ := by positivity
   have hB : 3 - Geometry.Euclidean.EuclidShape.profileSlope * (‖z‖ - σ.radThree) < 7 / 2 := by
     unfold Geometry.Euclidean.EuclidShape.profileSlope
@@ -390,11 +392,11 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.refl_mapsTo_w
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lensSwitch_eq_one {z : ℂ} (h : σ.switchTop < σ.wallSide 2 z) :
     σ.lensSwitch σ.lensWidth σ.switchTop z = 1 :=
-  coneStep_eq_one σ.lensWidth_lt_switchTop h.le
+  timeCutoff_eq_one_of_le σ.lensWidth_lt_switchTop h.le
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.lensSwitch_eq_zero {z : ℂ} (h : |σ.wallSide 2 z| < σ.cornerShrink) :
     σ.lensSwitch σ.lensWidth σ.switchTop z = 0 :=
-  coneStep_eq_zero σ.lensWidth_lt_switchTop
+  timeCutoff_eq_zero_of_le σ.lensWidth_lt_switchTop
     (by linarith [le_abs_self (σ.wallSide 2 z), σ.cornerShrink_lt_lensWidth])
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.not_lens_of {z : ℂ} {d r : ℝ} (hr : σ.blendStart < r) (hd : ¬ d < r)
@@ -411,9 +413,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.switch_cases 
       (σ.lensSwitch σ.lensWidth σ.switchTop z = 1 ∧
         σ.lensSwitch σ.lensWidth σ.switchTop z' = 1) := by
   rcases h with h | h
-  · exact Or.inl (coneStep_eq_zero σ.params.2.2.1 h.le)
+  · exact Or.inl (timeCutoff_eq_zero_of_le σ.params.2.2.1 h.le)
   rcases h' with h' | h'
-  · exact Or.inl (coneStep_eq_zero σ.params.2.2.1 h'.le)
+  · exact Or.inl (timeCutoff_eq_zero_of_le σ.params.2.2.1 h'.le)
   exact Or.inr ⟨σ.lensSwitch_eq_one h, σ.lensSwitch_eq_one h'⟩
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.preFold_refl_zero {z : ℂ} (hz : z ∈ σ.wallNbhdZero) :
@@ -443,8 +445,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.preFold_refl_
     exact σ.cornerTwo_refl_zero _ _ _ _ hψ h1 h2 (σ.switch_cases a4 b4)
   simp only [c5, ite_false, σ.not_lens_of σ.blendStart_lt_radTwo_sub c5 a4,
     σ.not_lens_of σ.blendStart_lt_radTwo_sub c5 b4]
-  exact σ.cornerThree_refl_zero _ _ _ _ (Or.inr ⟨coneStep_eq_zero (by norm_num) a5.le,
-    coneStep_eq_zero (by norm_num) b5.le⟩)
+  exact σ.cornerThree_refl_zero _ _ _ _ (Or.inr ⟨timeCutoff_eq_zero_of_le (by norm_num) a5.le,
+    timeCutoff_eq_zero_of_le (by norm_num) b5.le⟩)
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSetOne : Set ℂ :=
   {z | |σ.wallSide 1 z| < σ.cornerShrink ∧ 0 < ‖z‖ + z.re ∧ z ∈ σ.goodSet ∧
@@ -533,8 +535,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.preFold_refl_
     exact σ.cornerOne_refl_one _ _ _ _ (σ.switch_cases a4 b4)
   simp only [c4, ite_false, σ.not_lens_of σ.blendStart_lt_radOne_sub c4 a4,
     σ.not_lens_of σ.blendStart_lt_radOne_sub c4 b4]
-  exact σ.cornerThree_refl_one _ _ _ _ a2 a6 a7 (Or.inr ⟨coneStep_eq_one (by norm_num) a5.le,
-    coneStep_eq_one (by norm_num) b5.le⟩)
+  exact σ.cornerThree_refl_one _ _ _ _ a2 a6 a7 (Or.inr ⟨timeCutoff_eq_one_of_le (by norm_num) a5.le,
+    timeCutoff_eq_one_of_le (by norm_num) b5.le⟩)
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.wallSetTwo : Set ℂ :=
   {z | |σ.wallSide 2 z| < σ.cornerShrink ∧ z ∈ σ.goodSet ∧

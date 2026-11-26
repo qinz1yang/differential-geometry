@@ -1,7 +1,9 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidAngles
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -80,8 +82,8 @@ theorem angleCone_refl_one (p : ℕ) {a b φa φb : ℝ} (hφ : φa < φb) (z : 
   have h1 : discAngle (σ.discOne z) ≤ φa := le_trans (le_abs_self _) hl
   have h2 : -discAngle (σ.discOne z) ≤ φa := le_trans (neg_le_abs _) hl
   rw [angleCone, angleCone, angleConeBlend, angleConeBlend, coneLambda, coneLambda,
-    σ.etaOne_refl_one, σ.discAngle_discOne_refl_one, coneStep_eq_zero hφ h1,
-    coneStep_eq_zero hφ h2, σ.angleOneCone_refl_one]
+    σ.etaOne_refl_one, σ.discAngle_discOne_refl_one, timeCutoff_eq_zero_of_le hφ h1,
+    timeCutoff_eq_zero_of_le hφ h2, σ.angleOneCone_refl_one]
   ring
 
 theorem cornerCone_refl_one (p : ℕ) {a b φa φb : ℝ} (hφ : φa < φb) (z : ℂ)
@@ -99,7 +101,7 @@ theorem angleCone_refl_two (hθ : σ.θ₂ = 0) {p : ℕ} (hp : σ.θ₁ * p = R
   have hφ0 : 2 * σ.θ₁ - Real.pi < discAngle (σ.discOne z) := by linarith
   have hr := σ.discAngle_discOne_refl_two hz hφ0
   rw [angleCone, angleCone, angleConeBlend, angleConeBlend, coneLambda, coneLambda,
-    σ.etaOne_refl_two hz.1, hr, coneStep_eq_one hφ hl, coneStep_eq_one hφ hl',
+    σ.etaOne_refl_two hz.1, hr, timeCutoff_eq_one_of_le hφ hl, timeCutoff_eq_one_of_le hφ hl',
     σ.angleTwoCone_refl_two hθ hz.1]
   have e : (p : ℝ) * (2 * σ.θ₁ - discAngle (σ.discOne z)) =
       2 * Real.pi - p * discAngle (σ.discOne z) := by

@@ -1,11 +1,13 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphCornerOne
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -36,11 +38,11 @@ theorem sphCornerTwo_eq_apex {σ : CompactShape} {a b β β' : ℝ} (hab : a < b
     {z : ℂ} (hd : ‖σ.rotTwo z‖ ≤ a)
     (hψ : σ.rotTwo z = 0 ∨ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     σ.sphCornerTwo a b β β' z = -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2 := by
-  have hτ : Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖ = 0 := coneStep_eq_zero hab hd
+  have hτ : Analysis.Parabolic.Energy.timeCutoff a b ‖σ.rotTwo z‖ = 0 := timeCutoff_eq_zero_of_le hab hd
   have hp : σ.p₂ ≠ 0 := by have := σ.two_le_p₂; omega
   rcases hψ with h | h
   · simp only [sphCornerTwo, sphInnerRadial, h, norm_zero]
-    rw [coneStep_eq_zero hab ha]
+    rw [timeCutoff_eq_zero_of_le hab ha]
     simp [zero_pow hp]
   · rw [sphCornerTwo, sphAngleCornerTwo, sphInnerRadial, hτ, Geometry.Euclidean.EuclidShape.polar_pow h, sphPsiTwo]
     simp only [sub_zero, one_mul, zero_mul, add_zero]
@@ -134,10 +136,10 @@ theorem exists_hasDerivAt_sphAngleCornerTwo_circ {a b β β' : ℝ} (hβ : β < 
     filter_upwards [eventually_rotTwo_sphCirc hs hv2] with t ht
     rw [sphAngleCornerTwo, ht, norm_mul, _root_.Complex.norm_exp_ofReal_mul_I, mul_one]
   have hpR : (0 : ℝ) < σ.p₂ := by exact_mod_cast le_trans (by norm_num) σ.two_le_p₂
-  have hτ0 : 0 ≤ τ₀ := coneStep_nonneg _ _ _
-  have hτ1 : τ₀ ≤ 1 := coneStep_le_one _ _ _
-  have hs0 : 0 ≤ σ.sphLensSwitch β β' z := coneStep_nonneg _ _ _
-  have hs1 : σ.sphLensSwitch β β' z ≤ 1 := coneStep_le_one _ _ _
+  have hτ0 : 0 ≤ τ₀ := (timeCutoff_mem_Icc _ _ _).1
+  have hτ1 : τ₀ ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
+  have hs0 : 0 ≤ σ.sphLensSwitch β β' z := (timeCutoff_mem_Icc _ _ _).1
+  have hs1 : σ.sphLensSwitch β β' z ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
   have hD : 0 < (1 - τ₀) * (σ.p₂ * 1) + τ₀ * (((0 - sw') * σ.sphAngleTwoAtTwo z +
       (1 - σ.sphLensSwitch β β' z) * d₂) + (sw' * σ.sphAngleZeroAtTwo z +
         σ.sphLensSwitch β β' z * d₀)) := by
@@ -208,7 +210,7 @@ theorem sphCornerTwo_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < �
   have hm : σ.sphModTwo z = 3 / 2 + compactProfileSlope * sphCanonF (σ.sphTau 1) ‖σ.rotTwo z‖ := by
     rw [sphModTwo, sphCanon_one_eq_F hs, norm_rotTwo_sph hs]
   rw [sphBridgeTwo_eq_polar_two hs hz2 hpos2, sphCornerTwo, sphAngleCornerTwo, sphInnerRadial,
-    coneStep_eq_one hab hd, sphLensSwitch, coneStep_eq_zero hβ hsw, hm]
+    timeCutoff_eq_one_of_le hab hd, sphLensSwitch, timeCutoff_eq_zero_of_le hβ hsw, hm]
   simp only [sub_self, zero_mul, one_mul, zero_add, sub_zero, add_zero, zero_div]
 
 theorem sphCornerTwo_eq_bridgeZero {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
@@ -218,7 +220,7 @@ theorem sphCornerTwo_eq_bridgeZero {a b β β' : ℝ} (hab : a < b) (hβ : β < 
   have hm : σ.sphModTwo z = 3 / 2 + compactProfileSlope * sphCanonF (σ.sphTau 1) ‖σ.rotTwo z‖ := by
     rw [sphModTwo, sphCanon_one_eq_F hs, norm_rotTwo_sph hs]
   rw [sphBridgeZero_eq_polar_two hs hz0 hpos0, sphCornerTwo, sphAngleCornerTwo, sphInnerRadial,
-    coneStep_eq_one hab hd, sphLensSwitch, coneStep_eq_one hβ hsw, hm]
+    timeCutoff_eq_one_of_le hab hd, sphLensSwitch, timeCutoff_eq_one_of_le hβ hsw, hm]
   simp only [sub_self, zero_mul, one_mul, zero_add, zero_div]
 
 theorem sphCornerTwo_refl_two (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.reflChart 2)

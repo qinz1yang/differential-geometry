@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Geometry.Hyperbolic.TriangleTrig
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypBlend
@@ -9,6 +10,7 @@ public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Smooth
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -509,10 +511,10 @@ theorem hypSwitch_cases {a b β β' d : ℝ} (hab : a < b) (hβ0 : 0 < β) (hβ 
     (h1 : d < a ∨ 2 * β' < lensCoord σ z) (h2 : d < a ∨ 2 * β' < lensCoord σ z') :
     Analysis.Parabolic.Energy.timeCutoff a b d = 0 ∨ (lensSwitch σ β β' z = 1 ∧ lensSwitch σ β β' z' = 1) := by
   rcases h1 with h1 | h1
-  · exact Or.inl (coneStep_eq_zero hab h1.le)
+  · exact Or.inl (timeCutoff_eq_zero_of_le hab h1.le)
   rcases h2 with h2 | h2
-  · exact Or.inl (coneStep_eq_zero hab h2.le)
-  exact Or.inr ⟨coneStep_eq_one hβ (by linarith), coneStep_eq_one hβ (by linarith)⟩
+  · exact Or.inl (timeCutoff_eq_zero_of_le hab h2.le)
+  exact Or.inr ⟨timeCutoff_eq_one_of_le hβ (by linarith), timeCutoff_eq_one_of_le hβ (by linarith)⟩
 
 theorem isOpen_hypWallSetZero (L : HypLayout) : IsOpen (hypWallSetZero σ L) := by
   refine isOpen_iff_mem_nhds.2 fun z hz => ?_
@@ -727,8 +729,8 @@ theorem hypPreFold_refl_zero {L : HypLayout} (hab : L.a < L.b) (hb1 : L.b < 1)
   have nl' : ¬ |lensCoord σ (σ.refl 0 z)| < L.β := fun q => by
     linarith [le_abs_self (lensCoord σ (σ.refl 0 z))]
   simp only [nl, nl', ite_false]
-  exact cornerThree_refl_zero h _ _ _ _ (Or.inr ⟨coneStep_eq_zero (by norm_num) a6.le,
-    coneStep_eq_zero (by norm_num) b6.le⟩)
+  exact cornerThree_refl_zero h _ _ _ _ (Or.inr ⟨timeCutoff_eq_zero_of_le (by norm_num) a6.le,
+    timeCutoff_eq_zero_of_le (by norm_num) b6.le⟩)
 
 theorem hypPreFold_refl_one {L : HypLayout} (hab : L.a < L.b) (hb1 : L.b < 1)
     (hc1 : canonForm (tauOne σ) L.b < -L.e) (hβ0 : 0 < L.β) (hβ : L.β < L.β') {z : ℂ}
@@ -766,8 +768,8 @@ theorem hypPreFold_refl_one {L : HypLayout} (hab : L.a < L.b) (hb1 : L.b < 1)
   have nl' : ¬ |lensCoord σ (σ.refl 1 z)| < L.β := fun q => by
     linarith [le_abs_self (lensCoord σ (σ.refl 1 z))]
   simp only [nl, nl', ite_false]
-  exact cornerThree_refl_one h _ _ _ _ a2 a7 a8 (Or.inr ⟨coneStep_eq_one (by norm_num) a6.le,
-    coneStep_eq_one (by norm_num) b6.le⟩)
+  exact cornerThree_refl_one h _ _ _ _ a2 a7 a8 (Or.inr ⟨timeCutoff_eq_one_of_le (by norm_num) a6.le,
+    timeCutoff_eq_one_of_le (by norm_num) b6.le⟩)
 
 theorem hypPreFold_refl_two {L : HypLayout} (hβ0 : 0 < L.β) (hβ : L.β < L.β') {z : ℂ}
     (hz : z ∈ hypWallNbhd σ L 2) :
@@ -782,9 +784,9 @@ theorem hypPreFold_refl_two {L : HypLayout} (hβ0 : 0 < L.β) (hβ : L.β < L.β
   have l : |lensCoord σ z| < L.β := by linarith
   have l' : |lensCoord σ (σ.refl 2 z)| < L.β := by linarith
   have s0 : lensSwitch σ L.β L.β' z = 0 :=
-    coneStep_eq_zero hβ (by linarith [le_abs_self (lensCoord σ z)])
+    timeCutoff_eq_zero_of_le hβ (by linarith [le_abs_self (lensCoord σ z)])
   have s0' : lensSwitch σ L.β L.β' (σ.refl 2 z) = 0 :=
-    coneStep_eq_zero hβ (by linarith [le_abs_self (lensCoord σ (σ.refl 2 z))])
+    timeCutoff_eq_zero_of_le hβ (by linarith [le_abs_self (lensCoord σ (σ.refl 2 z))])
   simp only [hypPreFold, g3, g3', n0, n1, c0, c1, l, l', ite_false, ite_true]
   by_cases q1 : hd σ 0 z < L.g
   · simp only [q1, ite_true]

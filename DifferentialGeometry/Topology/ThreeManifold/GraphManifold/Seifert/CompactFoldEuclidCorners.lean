@@ -21,7 +21,7 @@ noncomputable section
 
 open Complex Filter
 open scoped ComplexConjugate ContDiff Topology
-open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff)
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
@@ -30,8 +30,8 @@ def innerRadial (p : ℕ) (a b r₀ d : ℝ) : ℝ :=
 
 theorem innerRadial_pos {p : ℕ} {a b r₀ d : ℝ} (hr₀ : r₀ < 1) (hd : 0 < d) :
     0 < innerRadial p a b r₀ d := by
-  have hτ0 := coneStep_nonneg a b d
-  have hτ1 := coneStep_le_one a b d
+  have hτ0 := (timeCutoff_mem_Icc a b d).1
+  have hτ1 := (timeCutoff_mem_Icc a b d).2
   have hR : 0 < 3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (d - r₀) := by
     unfold Geometry.Euclidean.EuclidShape.profileSlope
     nlinarith
@@ -58,8 +58,8 @@ theorem exists_hasDerivAt_innerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
     · simp only [Pi.sub_apply, Pi.add_apply, mul_one]
       ring
   refine ⟨_, ?_, h'⟩
-  have hτ0 := coneStep_nonneg a b d
-  have hτ1 := coneStep_le_one a b d
+  have hτ0 := (timeCutoff_mem_Icc a b d).1
+  have hτ1 := (timeCutoff_mem_Icc a b d).2
   have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab d
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have h1 : 0 ≤ deriv (timeCutoff a b) d *
@@ -85,14 +85,14 @@ theorem outerRadial_pos {p : ℕ} {a b r₀ d : ℝ} (hab : a < b) (hb : b ≤ 1
     unfold Geometry.Euclidean.EuclidShape.profileSlope
     nlinarith
   rcases lt_or_ge d b with hdb | hdb
-  · have hτ0 := coneStep_nonneg a b d
-    have hτ1 := coneStep_le_one a b d
+  · have hτ0 := (timeCutoff_mem_Icc a b d).1
+    have hτ1 := (timeCutoff_mem_Icc a b d).2
     have hd1 : d ^ p ≤ 1 := pow_le_one₀ hd0 (by linarith)
     have := Analysis.Real.convex_comb_pos hτ0 hτ1 (by linarith : (0 : ℝ) < 7 / 2 - d ^ p / 2) hR
     unfold outerRadial
     linarith
   · unfold outerRadial
-    rw [coneStep_eq_one hab hdb]
+    rw [timeCutoff_eq_one_of_le hab hdb]
     linarith
 
 theorem exists_hasDerivAt_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ} (hab : a < b)
@@ -112,8 +112,8 @@ theorem exists_hasDerivAt_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ d : ℝ
     · simp only [Pi.sub_apply, mul_one]
       ring
   refine ⟨_, ?_, h'⟩
-  have hτ0 := coneStep_nonneg a b d
-  have hτ1 := coneStep_le_one a b d
+  have hτ0 := (timeCutoff_mem_Icc a b d).1
+  have hτ1 := (timeCutoff_mem_Icc a b d).2
   have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab d
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have h1 : deriv (timeCutoff a b) d * ((3 - Geometry.Euclidean.EuclidShape.profileSlope * (d - r₀)) -
@@ -231,10 +231,10 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
     convert h using 1
     simp only [circ_zero, Pi.sub_apply, zero_mul, zero_add]
   have hpR : (0 : ℝ) < σ.p₁ := by exact_mod_cast σ.one_le_p₁
-  have hτ0 : 0 ≤ τ₀ := coneStep_nonneg _ _ _
-  have hτ1 : τ₀ ≤ 1 := coneStep_le_one _ _ _
-  have hs0 : 0 ≤ σ.lensSwitch β β' z := coneStep_nonneg _ _ _
-  have hs1 : σ.lensSwitch β β' z ≤ 1 := coneStep_le_one _ _ _
+  have hτ0 : 0 ≤ τ₀ := (timeCutoff_mem_Icc _ _ _).1
+  have hτ1 : τ₀ ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
+  have hs0 : 0 ≤ σ.lensSwitch β β' z := (timeCutoff_mem_Icc _ _ _).1
+  have hs1 : σ.lensSwitch β β' z ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
   have hD : 0 < (1 - τ₀) * (σ.p₁ * 1) + τ₀ * ((sw' * σ.angleOneAtOne z +
       σ.lensSwitch β β' z * d₁) + ((0 - sw') * σ.angleTwoAtOne z +
         (1 - σ.lensSwitch β β' z) * d₂)) := by
@@ -287,12 +287,12 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.polar_pow {w 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
     (hd : ‖z - σ.vertexOne‖ ≤ a) (hψ : z = σ.vertexOne ∨ 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     σ.cornerOne a b β β' z = σ.apexOne z := by
-  have hτ : timeCutoff a b ‖z - σ.vertexOne‖ = 0 := coneStep_eq_zero hab hd
+  have hτ : timeCutoff a b ‖z - σ.vertexOne‖ = 0 := timeCutoff_eq_zero_of_le hab hd
   rcases hψ with h | h
   · subst h
     have hp := σ.one_le_p₁
     simp only [Geometry.Euclidean.EuclidShape.cornerOne, innerRadial, Geometry.Euclidean.EuclidShape.apexOne, sub_self, norm_zero, Geometry.Euclidean.EuclidShape.rotOne_vertexOne]
-    rw [coneStep_eq_zero hab ha]
+    rw [timeCutoff_eq_zero_of_le hab ha]
     simp [zero_pow (by omega : σ.p₁ ≠ 0)]
   · rw [Geometry.Euclidean.EuclidShape.cornerOne, Geometry.Euclidean.EuclidShape.angleCornerOne, innerRadial, hτ, Geometry.Euclidean.EuclidShape.apexOne, Geometry.Euclidean.EuclidShape.polar_pow h, Geometry.Euclidean.EuclidShape.norm_rotOne, Geometry.Euclidean.EuclidShape.psiOne]
     simp only [sub_zero, one_mul, zero_mul, add_zero]
@@ -304,7 +304,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerOne_eq_
     (hd : b ≤ ‖z - σ.vertexOne‖) (hs : β' ≤ σ.wallSide 2 z) :
     σ.cornerOne a b β β' z = σ.bridgeOne z := by
   rw [σ.bridgeOne_eq_polar_one hz1 hpos1, Geometry.Euclidean.EuclidShape.cornerOne, Geometry.Euclidean.EuclidShape.angleCornerOne, innerRadial,
-    coneStep_eq_one hab hd, Geometry.Euclidean.EuclidShape.lensSwitch, coneStep_eq_one hβ hs, Geometry.Euclidean.EuclidShape.modOne_eq]
+    timeCutoff_eq_one_of_le hab hd, Geometry.Euclidean.EuclidShape.lensSwitch, timeCutoff_eq_one_of_le hβ hs, Geometry.Euclidean.EuclidShape.modOne_eq]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, zero_div]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerOne_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
@@ -312,7 +312,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerOne_eq_
     (hd : b ≤ ‖z - σ.vertexOne‖) (hs : σ.wallSide 2 z ≤ β) :
     σ.cornerOne a b β β' z = σ.bridgeTwo z := by
   rw [σ.bridgeTwo_eq_polar_one hz2 hpos2, Geometry.Euclidean.EuclidShape.cornerOne, Geometry.Euclidean.EuclidShape.angleCornerOne, innerRadial,
-    coneStep_eq_one hab hd, Geometry.Euclidean.EuclidShape.lensSwitch, coneStep_eq_zero hβ hs, Geometry.Euclidean.EuclidShape.modOne_eq]
+    timeCutoff_eq_one_of_le hab hd, Geometry.Euclidean.EuclidShape.lensSwitch, timeCutoff_eq_zero_of_le hβ hs, Geometry.Euclidean.EuclidShape.modOne_eq]
   simp only [sub_self, zero_mul, one_mul, zero_add, sub_zero, zero_div]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerOne_refl_one (a b β β' : ℝ) {z : ℂ}
@@ -440,10 +440,10 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
     convert h using 1
     simp only [circ_zero, Pi.sub_apply, zero_mul, zero_add]
   have hpR : (0 : ℝ) < σ.p₂ := by exact_mod_cast σ.one_le_p₂
-  have hτ0 : 0 ≤ τ₀ := coneStep_nonneg _ _ _
-  have hτ1 : τ₀ ≤ 1 := coneStep_le_one _ _ _
-  have hs0 : 0 ≤ σ.lensSwitch β β' z := coneStep_nonneg _ _ _
-  have hs1 : σ.lensSwitch β β' z ≤ 1 := coneStep_le_one _ _ _
+  have hτ0 : 0 ≤ τ₀ := (timeCutoff_mem_Icc _ _ _).1
+  have hτ1 : τ₀ ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
+  have hs0 : 0 ≤ σ.lensSwitch β β' z := (timeCutoff_mem_Icc _ _ _).1
+  have hs1 : σ.lensSwitch β β' z ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
   have hD : 0 < (1 - τ₀) * (σ.p₂ * 1) + τ₀ * (((0 - sw') * σ.angleTwoAtTwo z +
       (1 - σ.lensSwitch β β' z) * d₂) + (sw' * σ.angleZeroAtTwo z +
         σ.lensSwitch β β' z * d₀)) := by
@@ -489,12 +489,12 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.det_fderiv_co
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
     (hd : ‖z - σ.vertexTwo‖ ≤ a) (hψ : z = σ.vertexTwo ∨ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     σ.cornerTwo a b β β' z = σ.apexTwo z := by
-  have hτ : timeCutoff a b ‖z - σ.vertexTwo‖ = 0 := coneStep_eq_zero hab hd
+  have hτ : timeCutoff a b ‖z - σ.vertexTwo‖ = 0 := timeCutoff_eq_zero_of_le hab hd
   rcases hψ with h | h
   · subst h
     have hp := σ.one_le_p₂
     simp only [Geometry.Euclidean.EuclidShape.cornerTwo, innerRadial, Geometry.Euclidean.EuclidShape.apexTwo, sub_self, norm_zero, Geometry.Euclidean.EuclidShape.rotTwo_vertexTwo]
-    rw [coneStep_eq_zero hab ha]
+    rw [timeCutoff_eq_zero_of_le hab ha]
     simp [zero_pow (by omega : σ.p₂ ≠ 0)]
   · rw [Geometry.Euclidean.EuclidShape.cornerTwo, Geometry.Euclidean.EuclidShape.angleCornerTwo, innerRadial, hτ, Geometry.Euclidean.EuclidShape.apexTwo, Geometry.Euclidean.EuclidShape.polar_pow h, Geometry.Euclidean.EuclidShape.norm_rotTwo, Geometry.Euclidean.EuclidShape.psiTwo]
     simp only [sub_zero, one_mul, zero_mul, add_zero]
@@ -506,7 +506,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerTwo_eq_
     (hd : b ≤ ‖z - σ.vertexTwo‖) (hs : σ.wallSide 2 z ≤ β) :
     σ.cornerTwo a b β β' z = σ.bridgeTwo z := by
   rw [σ.bridgeTwo_eq_polar_two hz2 hpos2, Geometry.Euclidean.EuclidShape.cornerTwo, Geometry.Euclidean.EuclidShape.angleCornerTwo, innerRadial,
-    coneStep_eq_one hab hd, Geometry.Euclidean.EuclidShape.lensSwitch, coneStep_eq_zero hβ hs, Geometry.Euclidean.EuclidShape.modTwo_eq]
+    timeCutoff_eq_one_of_le hab hd, Geometry.Euclidean.EuclidShape.lensSwitch, timeCutoff_eq_zero_of_le hβ hs, Geometry.Euclidean.EuclidShape.modTwo_eq]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, sub_zero, zero_div]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerTwo_eq_bridgeZero {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
@@ -514,7 +514,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerTwo_eq_
     (hd : b ≤ ‖z - σ.vertexTwo‖) (hs : β' ≤ σ.wallSide 2 z) :
     σ.cornerTwo a b β β' z = σ.bridgeZero z := by
   rw [σ.bridgeZero_eq_polar_two hz0 hpos0, Geometry.Euclidean.EuclidShape.cornerTwo, Geometry.Euclidean.EuclidShape.angleCornerTwo, innerRadial,
-    coneStep_eq_one hab hd, Geometry.Euclidean.EuclidShape.lensSwitch, coneStep_eq_one hβ hs, Geometry.Euclidean.EuclidShape.modTwo_eq]
+    timeCutoff_eq_one_of_le hab hd, Geometry.Euclidean.EuclidShape.lensSwitch, timeCutoff_eq_one_of_le hβ hs, Geometry.Euclidean.EuclidShape.modTwo_eq]
   simp only [sub_self, zero_mul, one_mul, zero_add, zero_div]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerTwo_refl_two (a b β β' : ℝ) {z : ℂ}
@@ -698,10 +698,10 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.exists_hasDer
     convert h using 1
     simp only [circ_zero, Pi.sub_apply, zero_mul, zero_add]
   have hpR : (0 : ℝ) < σ.p₃ := by exact_mod_cast σ.one_le_p₃
-  have hτ0 : 0 ≤ τ₀ := coneStep_nonneg _ _ _
-  have hτ1 : τ₀ ≤ 1 := coneStep_le_one _ _ _
-  have hs0 : 0 ≤ σ.nuThree w δ z := coneStep_nonneg _ _ _
-  have hs1 : σ.nuThree w δ z ≤ 1 := coneStep_le_one _ _ _
+  have hτ0 : 0 ≤ τ₀ := (timeCutoff_mem_Icc _ _ _).1
+  have hτ1 : τ₀ ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
+  have hs0 : 0 ≤ σ.nuThree w δ z := (timeCutoff_mem_Icc _ _ _).1
+  have hs1 : σ.nuThree w δ z ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
   have hD : (1 - τ₀) * (0 - σ.p₃ * 1) + τ₀ * (((0 - ν') * σ.angleZeroAtThree z +
       (1 - σ.nuThree w δ z) * d₀) + (ν' * σ.angleOneAtThree z + σ.nuThree w δ z * d₁)) < 0 := by
     have hb : 0 < (1 - σ.nuThree w δ z) * -d₀ + σ.nuThree w δ z * -d₁ :=
@@ -770,7 +770,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_div_norm
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : ‖z‖ ≤ a)
     (hψ : 0 < ‖z‖ + z.re) : σ.cornerThree a b w δ z = compactOuterGerm σ.p₃ z := by
-  rw [Geometry.Euclidean.EuclidShape.cornerThree, Geometry.Euclidean.EuclidShape.angleCornerThree, outerRadial, coneStep_eq_zero hab hd, compactOuterGerm,
+  rw [Geometry.Euclidean.EuclidShape.cornerThree, Geometry.Euclidean.EuclidShape.angleCornerThree, outerRadial, timeCutoff_eq_zero_of_le hab hd, compactOuterGerm,
     _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rw [show ((Real.pi - σ.p₃ * discAngle z : ℝ) : ℂ) * I =
@@ -784,7 +784,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerThree_e
     (hd : b ≤ ‖z‖) (hν : σ.blendThree w δ z ≤ -w) :
     σ.cornerThree a b w δ z = σ.bridgeZero z := by
   rw [σ.bridgeZero_eq_polar_three hz0 hpos0, Geometry.Euclidean.EuclidShape.cornerThree, Geometry.Euclidean.EuclidShape.angleCornerThree, outerRadial,
-    coneStep_eq_one hab hd, Geometry.Euclidean.EuclidShape.nuThree, coneStep_eq_zero (by linarith) hν, Geometry.Euclidean.EuclidShape.modThree_eq]
+    timeCutoff_eq_one_of_le hab hd, Geometry.Euclidean.EuclidShape.nuThree, timeCutoff_eq_zero_of_le (by linarith) hν, Geometry.Euclidean.EuclidShape.modThree_eq]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, sub_zero]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerThree_eq_bridgeOne {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z : ℂ}
@@ -792,7 +792,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerThree_e
     (hd : b ≤ ‖z‖) (hν : w ≤ σ.blendThree w δ z) :
     σ.cornerThree a b w δ z = σ.bridgeOne z := by
   rw [σ.bridgeOne_eq_polar_three hz1 hpos1, Geometry.Euclidean.EuclidShape.cornerThree, Geometry.Euclidean.EuclidShape.angleCornerThree, outerRadial,
-    coneStep_eq_one hab hd, Geometry.Euclidean.EuclidShape.nuThree, coneStep_eq_one (by linarith) hν, Geometry.Euclidean.EuclidShape.modThree_eq]
+    timeCutoff_eq_one_of_le hab hd, Geometry.Euclidean.EuclidShape.nuThree, timeCutoff_eq_one_of_le (by linarith) hν, Geometry.Euclidean.EuclidShape.modThree_eq]
   simp only [sub_self, zero_mul, one_mul, zero_add]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.cornerThree_refl_zero (a b w δ : ℝ) {z : ℂ}

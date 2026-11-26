@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
@@ -7,6 +8,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldConeAngles
 public import DifferentialGeometry.Analysis.Complex.Circle
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -71,8 +73,8 @@ theorem exists_hasDerivAt_coneRadial {p : ℕ} (hp : 1 ≤ p) {a b y₁ K η : �
   have hG := hasDerivAt_coneProfile hK η
   have h := (((hasDerivAt_const η (1 : ℝ)).sub hτ).mul ((hw.pow p).div_const 2)).add
     (hτ.mul hG)
-  have hτ0 := coneStep_nonneg a b η
-  have hτ1 := coneStep_le_one a b η
+  have hτ0 := (timeCutoff_mem_Icc a b η).1
+  have hτ1 := (timeCutoff_mem_Icc a b η).2
   have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab η
   have h' : HasDerivAt (coneRadial p a b y₁ K)
       (deriv (Analysis.Parabolic.Energy.timeCutoff a b) η * (coneProfile K η - ϖ ^ p / 2) +
@@ -161,7 +163,7 @@ theorem cornerCone_eq_apex {p : ℕ} (hp : 1 ≤ p) {a b φa φb : ℝ} (hab : a
   have hr1 := Geometry.Hyperbolic.norm_coneDisc_lt_one hv hz
   have hϖ : (σ.etaOne z - σ.vertexOne.im) / (σ.etaOne z + σ.vertexOne.im) = ‖σ.discOne z‖ :=
     Geometry.Hyperbolic.cayley_radial_inv hv hr1 (norm_nonneg _)
-  rw [cornerCone, angleCone, coneRadial, coneStep_eq_zero hab hη, hϖ]
+  rw [cornerCone, angleCone, coneRadial, timeCutoff_eq_zero_of_le hab hη, hϖ]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rcases hpos with h | h
   · subst h
@@ -195,8 +197,8 @@ theorem cornerCone_eq_bridgeOne (p : ℕ) {a b φa φb : ℝ} (hab : a < b) (hφ
   have hpos := σ.bridgeOne_cone_pos hz
   rw [sub_neg_eq_add] at hpos
   have hp := negHalfArg_polar hG hpos hsq
-  rw [cornerCone, angleCone, angleConeBlend, coneLambda, coneRadial, coneStep_eq_one hab hη,
-    coneStep_eq_zero hφ hl]
+  rw [cornerCone, angleCone, angleConeBlend, coneLambda, coneRadial, timeCutoff_eq_one_of_le hab hη,
+    timeCutoff_eq_zero_of_le hφ hl]
   simp only [sub_self, zero_mul, one_mul, zero_add, sub_zero, add_zero, zero_div]
   rw [angleOneCone, ← hp]
   apply Complex.ext <;> simp
@@ -215,8 +217,8 @@ theorem cornerCone_eq_bridgeTwo (hθ : σ.θ₂ = 0) (p : ℕ) {a b φa φb : �
   have hpos := σ.bridgeTwo_cone_pos hθ hz
   rw [sub_neg_eq_add] at hpos
   have hp := DifferentialGeometry.Geometry.Euclidean.halfArg_polar hG hpos hsq
-  rw [cornerCone, angleCone, angleConeBlend, coneLambda, coneRadial, coneStep_eq_one hab hη,
-    coneStep_eq_one hφ hl]
+  rw [cornerCone, angleCone, angleConeBlend, coneLambda, coneRadial, timeCutoff_eq_one_of_le hab hη,
+    timeCutoff_eq_one_of_le hφ hl]
   simp only [sub_self, zero_mul, one_mul, zero_add, zero_div]
   rw [angleTwoCone, ← hp]
   apply Complex.ext <;> simp
@@ -275,10 +277,10 @@ theorem exists_hasDerivAt_angleCone (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤ p
   rw [e]
   refine ⟨_, ?_, h⟩
   simp only [h0, Function.comp_apply, Pi.sub_apply, mul_one, zero_sub]
-  have hτ0 : 0 ≤ τ₀ := coneStep_nonneg a b (σ.etaOne z)
-  have hτ1 : τ₀ ≤ 1 := coneStep_le_one a b (σ.etaOne z)
-  have hl0 := coneStep_nonneg φa φb (discAngle (σ.discOne z))
-  have hl1 := coneStep_le_one φa φb (discAngle (σ.discOne z))
+  have hτ0 : 0 ≤ τ₀ := (timeCutoff_mem_Icc a b (σ.etaOne z)).1
+  have hτ1 : τ₀ ≤ 1 := (timeCutoff_mem_Icc a b (σ.etaOne z)).2
+  have hl0 := (timeCutoff_mem_Icc φa φb (discAngle (σ.discOne z))).1
+  have hl1 := (timeCutoff_mem_Icc φa φb (discAngle (σ.discOne z))).2
   have hl' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hφ (discAngle (σ.discOne z))
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hbr : (1 - Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z))) * d₁ +
@@ -369,8 +371,8 @@ theorem det_fderiv_cornerCone_ne_zero (hθ : σ.θ₂ = 0) {p : ℕ} (hp : 1 ≤
       (σ.etaOne u) : ℝ) : ℂ) * exp ((σ.angleCone p a b φa φb u : ℂ) * I)) =
       σ.cornerCone p a b φa φb := rfl
   have hS0 : 0 < coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) := by
-    have hτ0 := coneStep_nonneg a b (σ.etaOne z)
-    have hτ1 := coneStep_le_one a b (σ.etaOne z)
+    have hτ0 := (timeCutoff_mem_Icc a b (σ.etaOne z)).1
+    have hτ1 := (timeCutoff_mem_Icc a b (σ.etaOne z)).2
     have hη' : σ.vertexOne.im < σ.etaOne z := hηgt
     have hϖ : 0 < (σ.etaOne z - σ.vertexOne.im) / (σ.etaOne z + σ.vertexOne.im) :=
       div_pos (by linarith only [hη', hv]) (by linarith only [hη', hv])

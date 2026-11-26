@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Calculus.Inverse.Determinant
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldFermi
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSpec
@@ -118,6 +119,7 @@ public import Mathlib.Topology.Sheaves.EtaleSpace
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -928,7 +930,7 @@ theorem tendsto_outerProfile_atTop {K Y₁ Y₂ : ℝ} (hK : 0 < K) (hY : Y₁ <
   have h2 : Filter.Tendsto (outerReparam K Y₁ Y₂) Filter.atTop (𝓝 (Real.sqrt K)) := by
     refine h1.congr' ?_
     filter_upwards [Filter.eventually_ge_atTop Y₂] with y hy
-    rw [outerReparam, coneStep_eq_one hY hy]
+    rw [outerReparam, timeCutoff_eq_one_of_le hY hy]
     ring
   have h3 := ((contDiff_coneProfile hK).continuous.tendsto (Real.sqrt K)).comp h2
   rw [coneProfile_sqrt hK] at h3

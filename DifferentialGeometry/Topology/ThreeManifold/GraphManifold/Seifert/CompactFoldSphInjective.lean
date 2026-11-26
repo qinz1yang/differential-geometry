@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphValid
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypInjective
@@ -9,6 +10,7 @@ public import DifferentialGeometry.Analysis.Real.TrigBounds
 public import DifferentialGeometry.Analysis.Calculus.Derivative
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -79,17 +81,17 @@ theorem strictAntiOn_sphOuterRadial_sphInj {p : ℕ} (hp : 1 ≤ p) {a b τ : �
 
 theorem sphInnerRadial_zero_sphInj {p : ℕ} (hp : 1 ≤ p) {a b τ : ℝ} (ha : 0 ≤ a) (hab : a < b) :
     sphInnerRadial p a b τ 0 = 0 := by
-  rw [sphInnerRadial, coneStep_eq_zero hab ha, zero_pow (by omega)]
+  rw [sphInnerRadial, timeCutoff_eq_zero_of_le hab ha, zero_pow (by omega)]
   ring
 
 theorem sphInnerRadial_of_ge_sphInj {p : ℕ} {a b τ x : ℝ} (hab : a < b) (hx : b ≤ x) :
     sphInnerRadial p a b τ x = 3 / 2 + compactProfileSlope * sphCanonF τ x := by
-  rw [sphInnerRadial, coneStep_eq_one hab hx]
+  rw [sphInnerRadial, timeCutoff_eq_one_of_le hab hx]
   ring
 
 theorem sphOuterRadial_of_ge_sphInj {p : ℕ} {a b τ x : ℝ} (hab : a < b) (hx : b ≤ x) :
     sphOuterRadial p a b τ x = 3 - compactProfileSlope * sphCanonF τ x := by
-  rw [sphOuterRadial, coneStep_eq_one hab hx]
+  rw [sphOuterRadial, timeCutoff_eq_one_of_le hab hx]
   ring
 
 def sphInjArc (a u : ℂ) (ρ φ : ℝ) : ℂ := sphMoebInv a (u * ((ρ : ℂ) * exp ((φ : ℂ) * I)))
@@ -797,8 +799,8 @@ theorem sphOuter_ge_three_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h : ‖z‖
     unfold sphCanonF
     have : 0 < 1 + ‖z‖ * σ.sphTau 2 := by positivity
     exact div_nonpos_of_nonpos_of_nonneg (by linarith) this.le
-  have hτ0 := coneStep_nonneg σ.sphOuterBlendStart σ.sphOuterBlendEnd ‖z‖
-  have hτ1 := coneStep_le_one σ.sphOuterBlendStart σ.sphOuterBlendEnd ‖z‖
+  have hτ0 := (timeCutoff_mem_Icc σ.sphOuterBlendStart σ.sphOuterBlendEnd ‖z‖).1
+  have hτ1 := (timeCutoff_mem_Icc σ.sphOuterBlendStart σ.sphOuterBlendEnd ‖z‖).2
   unfold sphOuterRadial compactProfileSlope
   nlinarith [mul_nonneg hτ0 (by linarith : (0 : ℝ) ≤ -(2 / 5 * sphCanonF (σ.sphTau 2) ‖z‖)),
     mul_nonneg (by linarith : (0 : ℝ) ≤ 1 - Analysis.Parabolic.Energy.timeCutoff σ.sphOuterBlendStart σ.sphOuterBlendEnd ‖z‖)
@@ -901,7 +903,7 @@ theorem sphPreFold_regionThree_far {z : ℂ} (hz : z ∈ σ.sphRegionThree)
         ℝ) : ℂ) * I) := by
   have hab := (sphParams hs).2.2.2.2.2.2.2.2.2.1
   rw [sphPreFold_regionThree hs hz, sphFoldCornerThree, sphCornerThree, sphAngleCornerThree,
-    sphOuterRadial_of_ge_sphInj hab h, coneStep_eq_one hab h]
+    sphOuterRadial_of_ge_sphInj hab h, timeCutoff_eq_one_of_le hab h]
   simp only [ofReal_zero, zero_add, sub_self, zero_mul, one_mul]
   rfl
 
@@ -930,8 +932,8 @@ theorem image_sphRegionThree {z : ℂ} (hz : z ∈ σ.sphRegionThree) :
   · obtain ⟨d1, d0, -, hp1, hp0, a0, a10, a1π⟩ := sphValidThree_sphInj hs hT h0 h1 h2
     have hM := (sphModThree_mem hs hT).1
     set ν := σ.sphNuThree 1 σ.sphCornerShrink z with hν
-    have hν0 : 0 ≤ ν := coneStep_nonneg _ _ _
-    have hν1 : ν ≤ 1 := coneStep_le_one _ _ _
+    have hν0 : 0 ≤ ν := (timeCutoff_mem_Icc _ _ _).1
+    have hν1 : ν ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
     set Θ := (1 - ν) * σ.sphAngleZeroAtThree z + ν * σ.sphAngleOneAtThree z with hΘ
     have hΘ1 : σ.sphAngleOneAtThree z ≤ Θ := by nlinarith only [hΘ, hν1, a10]
     have hΘ0 : Θ ≤ σ.sphAngleZeroAtThree z := by nlinarith only [hΘ, hν0, a10]
@@ -1038,9 +1040,9 @@ theorem sphAngleCornerOne_mem_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u 
   have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (im_sphBridgeOne_nonneg_sphInj hs hu) hp1
   have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (im_sphBridgeTwo_nonneg_sphInj hs hu) hp2
   obtain ⟨-, ψ0, ψ1⟩ := sphPsiOne_mem_sphInj hs hu h1
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
     (DifferentialGeometry.Geometry.Euclidean.natCast_mul_mem_Icc_pi σ.θ₁_mul_sph ψ0 ψ1)
-    (Analysis.Real.convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    (Analysis.Real.convex_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
       ⟨a1.1, a1.2.le⟩ ⟨a2.1.le, a2.2⟩)
 
 theorem sphAngleCornerTwo_mem_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u ≠ 0)
@@ -1054,9 +1056,9 @@ theorem sphAngleCornerTwo_mem_sphInj {u : ℂ} (hu : u ∈ σ.triangle) (h0 : u 
   have a2' : 0 ≤ σ.sphAngleTwoAtTwo u ∧ σ.sphAngleTwoAtTwo u < Real.pi := a2
   have a0' : 0 < σ.sphAngleZeroAtTwo u ∧ σ.sphAngleZeroAtTwo u ≤ Real.pi := a0
   obtain ⟨-, ψ0, ψ1⟩ := sphPsiTwo_mem_sphInj hs hu h2
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
     (DifferentialGeometry.Geometry.Euclidean.natCast_mul_mem_Icc_pi σ.θ₂_mul_sph ψ0 ψ1)
-    (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+    (Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
       ⟨a2'.1, a2'.2.le⟩ ⟨a0'.1.le, a0'.2⟩)
 
 theorem injOn_sphRegionOne : InjOn σ.sphPreFold σ.sphRegionOne := by
@@ -1262,9 +1264,9 @@ theorem sphAngleCornerThree_mem_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : 
         Real.pi := by
   obtain ⟨-, -, -, -, -, a0, a10, a1π⟩ := sphValidThree_sphInj hs hz h0 h1 h2
   obtain ⟨-, ψ0, ψ1⟩ := discAngle_mem_sphInj hs hz h0
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
     (DifferentialGeometry.Geometry.Euclidean.pi_sub_natCast_mul_mem_Icc σ.θ₃_mul ψ0 ψ1)
-    (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) ⟨by linarith, a1π⟩
+    (Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) ⟨by linarith, a1π⟩
       ⟨a0, by linarith⟩)
 
 theorem continuousAt_sphAngleCornerThree_sphInj {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)

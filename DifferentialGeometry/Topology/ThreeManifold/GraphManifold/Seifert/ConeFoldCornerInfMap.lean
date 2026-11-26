@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInf
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -49,8 +51,8 @@ theorem exists_hasDerivAt_angleInf {x₁ x₂ : ℝ} (hx : x₁ < x₂) {z : ℂ
   refine ⟨_, ?_, h⟩
   have hm1 := σ.angleZeroInf_mem hz.1
   have hm2 := σ.angleOneInf_mem hz
-  have hc := Analysis.Real.convex_comb_pos (coneStep_nonneg x₁ x₂ (z + ((0 : ℝ) : ℂ)).re)
-    (coneStep_le_one x₁ x₂ (z + ((0 : ℝ) : ℂ)).re) ha hb
+  have hc := Analysis.Real.convex_comb_pos ((timeCutoff_mem_Icc x₁ x₂ (z + ((0 : ℝ) : ℂ)).re).1)
+    ((timeCutoff_mem_Icc x₁ x₂ (z + ((0 : ℝ) : ℂ)).re).2) ha hb
   have hd : 0 ≤ deriv (Analysis.Parabolic.Energy.timeCutoff x₁ x₂) z.re * (σ.angleOneInf (z + ((0 : ℝ) : ℂ)) -
       σ.angleZeroInf (z + ((0 : ℝ) : ℂ))) := by
     apply mul_nonneg hN
@@ -127,13 +129,13 @@ theorem det_fderiv_cornerInf_ne_zero (P : InfParams) (hY₂ : P.Y₂ < Real.sqrt
 
 theorem cornerInf_eq_bridgeZero (P : InfParams) {z : ℂ} (hz : 0 < z.im) (hx : z.re ≤ P.x₁)
     (hy : z.im ≤ P.Y₁) : σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z = σ.bridgeZero z := by
-  rw [cornerInf, angleInf, coneStep_eq_zero P.x_lt hx, outerProfile_of_le P.Y_lt hy,
+  rw [cornerInf, angleInf, timeCutoff_eq_zero_of_le P.x_lt hx, outerProfile_of_le P.Y_lt hy,
     σ.bridgeZero_polar hz]
   simp
 
 theorem cornerInf_eq_bridgeOne (P : InfParams) {z : ℂ} (hz : z ∈ σ.domOne) (hx : P.x₂ ≤ z.re)
     (hy : z.im ≤ P.Y₁) : σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z = σ.bridgeOne z := by
-  rw [cornerInf, angleInf, coneStep_eq_one P.x_lt hx, outerProfile_of_le P.Y_lt hy,
+  rw [cornerInf, angleInf, timeCutoff_eq_one_of_le P.x_lt hx, outerProfile_of_le P.Y_lt hy,
     σ.bridgeOne_polar hz]
   simp
 
@@ -153,8 +155,8 @@ theorem cornerInf_refl_zero (P : InfParams) {z : ℂ} (hx : |z.re| ≤ P.x₁) :
   have e3 : (σ.refl 0 z).re = -z.re := by simp [ConeShape.refl]
   have h1 : z.re ≤ P.x₁ := le_trans (le_abs_self _) hx
   have h2 : -z.re ≤ P.x₁ := le_trans (neg_le_abs _) hx
-  rw [cornerInf, cornerInf, angleInf, angleInf, e2, e3, coneStep_eq_zero P.x_lt h1,
-    coneStep_eq_zero P.x_lt h2, angleZeroInf_refl_zero]
+  rw [cornerInf, cornerInf, angleInf, angleInf, e2, e3, timeCutoff_eq_zero_of_le P.x_lt h1,
+    timeCutoff_eq_zero_of_le P.x_lt h2, angleZeroInf_refl_zero]
   simp only [sub_zero, one_mul, zero_mul, add_zero, map_mul, Complex.conj_ofReal]
   rw [← Complex.exp_conj]
   congr 2
@@ -164,8 +166,8 @@ theorem cornerInf_refl_one (P : InfParams) {z : ℂ} (hx1 : P.x₂ ≤ z.re)
     (hx2 : P.x₂ ≤ 2 * σ.width - z.re) :
     σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ (σ.refl 1 z) = conj (σ.cornerInf P.x₁ P.x₂ P.Y₁ P.Y₂ z) := by
   have e3 : (σ.refl 1 z).re = 2 * σ.width - z.re := by simp [ConeShape.refl]
-  rw [cornerInf, cornerInf, angleInf, angleInf, σ.refl_one_im, e3, coneStep_eq_one P.x_lt hx1,
-    coneStep_eq_one P.x_lt hx2, angleOneInf_refl_one]
+  rw [cornerInf, cornerInf, angleInf, angleInf, σ.refl_one_im, e3, timeCutoff_eq_one_of_le P.x_lt hx1,
+    timeCutoff_eq_one_of_le P.x_lt hx2, angleOneInf_refl_one]
   simp only [sub_self, zero_mul, zero_add, one_mul, map_mul, Complex.conj_ofReal]
   rw [Complex.exp_two_pi_sub_mul_I]
 
@@ -205,8 +207,8 @@ theorem angleInf_mem_Icc (P : InfParams) {z : ℂ} (hz : z ∈ σ.domOne) (hx : 
   have h2 := σ.angleOneInf_le_pi hz hw
   have h3 := σ.angleZeroInf_mem hz.1
   have h4 := σ.angleOneInf_mem hz
-  have hν0 := coneStep_nonneg P.x₁ P.x₂ z.re
-  have hν1 := coneStep_le_one P.x₁ P.x₂ z.re
+  have hν0 := (timeCutoff_mem_Icc P.x₁ P.x₂ z.re).1
+  have hν1 := (timeCutoff_mem_Icc P.x₁ P.x₂ z.re).2
   unfold angleInf
   constructor <;> nlinarith [h3.2, h4.1]
 

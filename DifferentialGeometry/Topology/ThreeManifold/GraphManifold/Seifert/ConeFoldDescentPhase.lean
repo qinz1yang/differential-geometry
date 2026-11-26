@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
@@ -10,6 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import DifferentialGeometry.Analysis.Complex.Basic
 
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -99,13 +101,13 @@ theorem isOpen_foldNear : IsOpen σ.foldNear := by
 theorem foldChi_eq_zero {z : ℂ} (hz : z ∈ σ.foldFar) : σ.foldChi z = 0 := by
   have hW := σ.width_pos
   unfold foldChi
-  rw [coneStep_eq_one (by linarith) hz.2.le]
+  rw [timeCutoff_eq_one_of_le (by linarith) hz.2.le]
   ring
 
 theorem foldChi_eq_one {z : ℂ} (hz : z ∈ σ.foldNear) : σ.foldChi z = 1 := by
   have hW := σ.width_pos
   unfold foldChi
-  rw [coneStep_eq_zero (by linarith) hz.2.le]
+  rw [timeCutoff_eq_zero_of_le (by linarith) hz.2.le]
   ring
 
 theorem le_foldSplit_of_le_re {z : ℂ} (hz : 0 < z.im) (hx : σ.width ≤ z.re) :

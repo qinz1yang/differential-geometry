@@ -1,8 +1,10 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeCore
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -502,7 +504,7 @@ theorem foldE_wall_zero_re {p : ℕ} {z : ℂ} (hz : z ∈ σ.triangle) (hx : z.
   have hd : z ∈ σ.domOne := σ.mem_domOne_of_re_ne hz.1 (by rw [hx]; exact σ.width_pos.ne)
   rcases lt_or_ge (Geometry.Hyperbolic.cuspZeroHeight z) σ.foldH with h | h
   · rw [σ.foldE_of_zero h, cornerZero, angleHole,
-      coneStep_eq_one σ.foldA₀_lt_foldB₀ (by rw [horoX_eq, hx]; simp; linarith [σ.foldB₀_neg]),
+      timeCutoff_eq_one_of_le σ.foldA₀_lt_foldB₀ (by rw [horoX_eq, hx]; simp; linarith [σ.foldB₀_neg]),
       angleZeroHole, hbz, halfArg_zero]
     simp only [one_mul, sub_self, zero_mul, add_zero, ofReal_zero, Complex.exp_zero, mul_one]
     rw [add_re, ofReal_re]
@@ -557,7 +559,7 @@ theorem foldE_wall_one_re {p : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.tria
       (σ.coneRadial_lt_foldH hp (Geometry.Hyperbolic.le_coneHeight hv hz.1) h1).1
     have hΘ : σ.angleCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = Real.pi := by
       rw [angleCone, angleConeBlend, coneLambda, hangle,
-        coneStep_eq_zero hφ (σ.foldPhiA_pos h₁ h₂).le, angleOneCone,
+        timeCutoff_eq_zero_of_le hφ (σ.foldPhiA_pos h₁ h₂).le, angleOneCone,
         σ.bridgeOne_im_of_wallOne hwall, negHalfArg_zero]
       ring
     rw [cornerCone, hΘ, Complex.exp_pi_mul_I]
@@ -648,7 +650,7 @@ theorem foldE_wall_two_re {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.p
       coneProfile σ.constK σ.foldH := hS.2
     have hΘ : σ.angleCone p σ.foldA₁ σ.foldB₁ σ.foldPhiA σ.foldPhiB z = 0 := by
       rw [angleCone, angleConeBlend, coneLambda, hφθ,
-        coneStep_eq_one hφ (σ.foldPhiB_lt h₁ h₂).le, angleTwoCone, hbt, halfArg_zero]
+        timeCutoff_eq_one_of_le hφ (σ.foldPhiB_lt h₁ h₂).le, angleTwoCone, hbt, halfArg_zero]
       have : Real.pi - (p : ℝ) * σ.θ₁ = 0 := by rw [mul_comm, hpθ]; ring
       rw [this]
       ring

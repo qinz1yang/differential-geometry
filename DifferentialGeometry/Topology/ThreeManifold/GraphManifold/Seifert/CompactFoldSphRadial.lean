@@ -1,9 +1,11 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldSphAngles
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOuterProfile
 public import DifferentialGeometry.Analysis.Complex.NormSq
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -47,8 +49,8 @@ theorem contDiffAt_sphCanonF {τ x : ℝ} (h : 1 + x * τ ≠ 0) :
 
 theorem sphInnerRadial_pos {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hx : 0 < x) :
     0 < sphInnerRadial p a b τ x := by
-  have hs0 := coneStep_nonneg a b x
-  have hs1 := coneStep_le_one a b x
+  have hs0 := (timeCutoff_mem_Icc a b x).1
+  have hs1 := (timeCutoff_mem_Icc a b x).2
   have hF := sphCanonF_ge hτ0 hτ1 hx.le
   have hR : 0 < 3 / 2 + compactProfileSlope * sphCanonF τ x := by
     unfold compactProfileSlope
@@ -77,8 +79,8 @@ theorem exists_hasDerivAt_sphInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
     · simp only [Pi.sub_apply, Pi.add_apply]
       ring
   refine ⟨_, ?_, h'⟩
-  have hs0 := coneStep_nonneg a b x
-  have hs1 := coneStep_le_one a b x
+  have hs0 := (timeCutoff_mem_Icc a b x).1
+  have hs1 := (timeCutoff_mem_Icc a b x).2
   have hs' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab x
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hFg := sphCanonF_ge hτ0 hτ1 hx.le
@@ -104,14 +106,14 @@ theorem sphOuterRadial_pos {p : ℕ} {a b τ x : ℝ} (hab : a < b) (hb : b ≤ 
     unfold compactProfileSlope
     linarith
   rcases lt_or_ge x b with hxb | hxb
-  · have hs0 := coneStep_nonneg a b x
-    have hs1 := coneStep_le_one a b x
+  · have hs0 := (timeCutoff_mem_Icc a b x).1
+    have hs1 := (timeCutoff_mem_Icc a b x).2
     have hx1 : x ^ p ≤ 1 := pow_le_one₀ hx0 (by linarith)
     have := Analysis.Real.convex_comb_pos hs0 hs1 (by linarith : (0 : ℝ) < 7 / 2 - x ^ p / 2) hR
     unfold sphOuterRadial
     linarith
   · unfold sphOuterRadial
-    rw [coneStep_eq_one hab hxb]
+    rw [timeCutoff_eq_one_of_le hab hxb]
     linarith
 
 theorem exists_hasDerivAt_sphOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : ℝ} (hab : a < b)
@@ -133,8 +135,8 @@ theorem exists_hasDerivAt_sphOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ x : �
     · simp only [Pi.sub_apply]
       ring
   refine ⟨_, ?_, h'⟩
-  have hs0 := coneStep_nonneg a b x
-  have hs1 := coneStep_le_one a b x
+  have hs0 := (timeCutoff_mem_Icc a b x).1
+  have hs1 := (timeCutoff_mem_Icc a b x).2
   have hs' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab x
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hFg := sphCanonF_ge hτ0 hτ1 hx.le

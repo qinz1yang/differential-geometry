@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeImage
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
 
@@ -8,6 +9,7 @@ public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Analysis.Calculus.CircularArc
 public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -114,7 +116,7 @@ theorem coneRadial_vertex (h₁ : Real.cos σ.θ₁ = 0 ∨ 1 / 2 ≤ Real.cos �
     (h₂ : Real.cos σ.θ₂ = 0 ∨ 1 / 2 ≤ Real.cos σ.θ₂) {p : ℕ} (hp : 1 ≤ p) :
     coneRadial p σ.foldA₁ σ.foldB₁ σ.vertexOne.im σ.constK σ.vertexOne.im = 0 := by
   unfold coneRadial
-  rw [coneStep_eq_zero (σ.foldA₁_lt_foldB₁ h₁ h₂) (σ.vertexOne_im_lt_foldA₁ h₁ h₂).le]
+  rw [timeCutoff_eq_zero_of_le (σ.foldA₁_lt_foldB₁ h₁ h₂) (σ.vertexOne_im_lt_foldA₁ h₁ h₂).le]
   simp [zero_pow (by omega : p ≠ 0)]
 
 theorem disc_facts {w : ℂ} (hw : 0 < w.im) {r ψ : ℝ} (hr : 0 < r)

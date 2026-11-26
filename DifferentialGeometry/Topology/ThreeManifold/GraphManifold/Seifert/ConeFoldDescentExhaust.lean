@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldDescentMap
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.AddConstMap.Basic
@@ -114,6 +115,7 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneConeLayout
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -202,7 +204,7 @@ theorem contDiffAt_outerInv (hK : 0 < K) (Y₂ : ℝ) {r : ℝ} (h1 : 2 < r) (h2
 theorem outerProfile_eq_of_le {Y₁ Y₂ : ℝ} (hY : Y₁ < Y₂) {y : ℝ} (hy : Y₂ ≤ y) :
     outerProfile K Y₁ Y₂ y = 3 / 2 + coneProfile K (outerTarget K Y₂ y) := by
   unfold outerProfile outerReparam
-  rw [coneStep_eq_one hY hy]
+  rw [timeCutoff_eq_one_of_le hY hy]
   ring_nf
 
 theorem outerTarget_self (Y₂ : ℝ) (hY₂ : 0 < Y₂) : outerTarget K Y₂ Y₂ = Y₂ := by
@@ -237,15 +239,15 @@ theorem contDiff_rampFn (a : ℝ) : ContDiff ℝ ∞ (rampFn a) :=
   contDiff_id.mul (Analysis.Parabolic.Energy.contDiff_timeCutoff _ _)
 
 theorem rampFn_of_le {a t : ℝ} (h : t ≤ a) : rampFn a t = 0 := by
-  rw [rampFn, coneStep_eq_zero (by linarith) h, mul_zero]
+  rw [rampFn, timeCutoff_eq_zero_of_le (by linarith) h, mul_zero]
 
 theorem rampFn_of_ge {a t : ℝ} (h : a + 1 ≤ t) : rampFn a t = t := by
-  rw [rampFn, coneStep_eq_one (by linarith) h, mul_one]
+  rw [rampFn, timeCutoff_eq_one_of_le (by linarith) h, mul_one]
 
 theorem rampFn_nonneg {a : ℝ} (ha : 0 ≤ a) (t : ℝ) : 0 ≤ rampFn a t := by
   rcases le_or_gt t a with h | h
   · rw [rampFn_of_le h]
-  · exact mul_nonneg (by linarith) (coneStep_nonneg _ _ _)
+  · exact mul_nonneg (by linarith) ((timeCutoff_mem_Icc _ _ _).1)
 
 namespace ConeShape.FoldData
 

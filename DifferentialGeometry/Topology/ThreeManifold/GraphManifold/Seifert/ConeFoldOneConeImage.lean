@@ -1,11 +1,13 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldOneCone
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypCornerWalls
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.Complex.UnitCircle
 public import DifferentialGeometry.Geometry.Euclidean.PolarDistance
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -45,8 +47,8 @@ theorem angleHole_mem (hθ : σ.θ₂ = 0) (a b : ℝ) {z : ℂ} (hz : z ∈ σ.
     (hw : 0 ≤ σ.wallTwo z) : 0 ≤ σ.angleHole a b z ∧ σ.angleHole a b z ≤ Real.pi := by
   have h1 := σ.angleZeroHole_mem hz.1 hx
   have h2 := σ.angleTwoHole_mem hθ hz hw
-  have hw0 := coneStep_nonneg a b (horoX z)
-  have hw1 := coneStep_le_one a b (horoX z)
+  have hw0 := (timeCutoff_mem_Icc a b (horoX z)).1
+  have hw1 := (timeCutoff_mem_Icc a b (horoX z)).2
   unfold angleHole
   constructor <;> nlinarith
 
@@ -68,10 +70,10 @@ theorem angleCone_mem (hθ : σ.θ₂ = 0) {p : ℕ} (hp : σ.θ₁ * p = Real.p
     0 ≤ σ.angleCone p a b φa φb z ∧ σ.angleCone p a b φa φb z ≤ Real.pi := by
   have h1 := σ.angleOneCone_mem hz1 hw1
   have h2 := σ.angleTwoCone_mem hθ hz2 hw2
-  have hl0 := coneStep_nonneg φa φb (discAngle (σ.discOne z))
-  have hl1 := coneStep_le_one φa φb (discAngle (σ.discOne z))
-  have ht0 := coneStep_nonneg a b (σ.etaOne z)
-  have ht1 := coneStep_le_one a b (σ.etaOne z)
+  have hl0 := (timeCutoff_mem_Icc φa φb (discAngle (σ.discOne z))).1
+  have hl1 := (timeCutoff_mem_Icc φa φb (discAngle (σ.discOne z))).2
+  have ht0 := (timeCutoff_mem_Icc a b (σ.etaOne z)).1
+  have ht1 := (timeCutoff_mem_Icc a b (σ.etaOne z)).2
   have hp0 : (0 : ℝ) ≤ p := Nat.cast_nonneg p
   have ha0 : 0 ≤ Real.pi - p * discAngle (σ.discOne z) := by
     have : (p : ℝ) * discAngle (σ.discOne z) ≤ p * σ.θ₁ := mul_le_mul_of_nonneg_left hφ.2 hp0
@@ -180,8 +182,8 @@ theorem coneRadial_lt_foldH {p : ℕ} (hp : 1 ≤ p) {η : ℝ} (hη : σ.vertex
   have hGη : coneProfile σ.constK η < coneProfile σ.constK σ.foldH :=
     (coneProfile_lt_iff σ.constK_pos hη0.le σ.foldH_pos.le).2 hηh
   have hG0 := half_le_coneProfile σ.constK_pos η
-  have ht0 := coneStep_nonneg σ.foldA₁ σ.foldB₁ η
-  have ht1 := coneStep_le_one σ.foldA₁ σ.foldB₁ η
+  have ht0 := (timeCutoff_mem_Icc σ.foldA₁ σ.foldB₁ η).1
+  have ht1 := (timeCutoff_mem_Icc σ.foldA₁ σ.foldB₁ η).2
   unfold coneRadial
   constructor
   · have : 0 ≤ (1 - Analysis.Parabolic.Energy.timeCutoff σ.foldA₁ σ.foldB₁ η) *
@@ -208,7 +210,7 @@ theorem foldE_image_cone {p : ℕ} (hp : 1 ≤ p) (hpθ : σ.θ₁ * p = Real.pi
       rw [σ.etaOne_vertexOne]
       unfold coneRadial
       have h₂ := σ.adm_two_of_cusp hθ
-      rw [coneStep_eq_zero (σ.foldA₁_lt_foldB₁ h₁ h₂) (σ.vertexOne_im_lt_foldA₁ h₁ h₂).le]
+      rw [timeCutoff_eq_zero_of_le (σ.foldA₁_lt_foldB₁ h₁ h₂) (σ.vertexOne_im_lt_foldA₁ h₁ h₂).le]
       simp [zero_pow (by omega : p ≠ 0)]
     rw [this]
     simp

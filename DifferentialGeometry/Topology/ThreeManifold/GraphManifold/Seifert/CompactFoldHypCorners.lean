@@ -22,7 +22,7 @@ noncomputable section
 
 open Complex Set Filter
 open scoped ComplexConjugate ContDiff Topology
-open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff)
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 open DifferentialGeometry.Geometry.Hyperbolic (canonForm)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
@@ -39,8 +39,8 @@ def hypOuterRadial (p : ℕ) (a b τ ϖ : ℝ) : ℝ :=
 
 theorem hypInnerRadial_pos {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 < ϖ)
     (hϖ1 : ϖ < 1) : 0 < hypInnerRadial p a b τ ϖ := by
-  have hτ0' := coneStep_nonneg a b ϖ
-  have hτ1' := coneStep_le_one a b ϖ
+  have hτ0' := (timeCutoff_mem_Icc a b ϖ).1
+  have hτ1' := (timeCutoff_mem_Icc a b ϖ).2
   have hc := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
   have hR : 0 < 3 / 2 + compactProfileSlope * canonForm τ ϖ := by
     unfold compactProfileSlope
@@ -69,8 +69,8 @@ theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     · simp only [Pi.sub_apply, Pi.add_apply]
       ring
   refine ⟨_, ?_, h'⟩
-  have hτ0' := coneStep_nonneg a b ϖ
-  have hτ1' := coneStep_le_one a b ϖ
+  have hτ0' := (timeCutoff_mem_Icc a b ϖ).1
+  have hτ1' := (timeCutoff_mem_Icc a b ϖ).2
   have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab ϖ
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hc1 := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
@@ -90,8 +90,8 @@ theorem exists_hasDerivAt_hypInnerRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
 
 theorem hypOuterRadial_pos {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
     (hϖ1 : ϖ < 1) : 0 < hypOuterRadial p a b τ ϖ := by
-  have hτ0' := coneStep_nonneg a b ϖ
-  have hτ1' := coneStep_le_one a b ϖ
+  have hτ0' := (timeCutoff_mem_Icc a b ϖ).1
+  have hτ1' := (timeCutoff_mem_Icc a b ϖ).2
   have hc := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0 hϖ1)
   have hR : 0 < 3 - compactProfileSlope * canonForm τ ϖ := by
     unfold compactProfileSlope
@@ -120,8 +120,8 @@ theorem exists_hasDerivAt_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : �
     · simp only [Pi.sub_apply]
       ring
   refine ⟨_, ?_, h'⟩
-  have hτ0' := coneStep_nonneg a b ϖ
-  have hτ1' := coneStep_le_one a b ϖ
+  have hτ0' := (timeCutoff_mem_Icc a b ϖ).1
+  have hτ1' := (timeCutoff_mem_Icc a b ϖ).2
   have hτ' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab ϖ
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hc1 := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
@@ -479,10 +479,10 @@ theorem exists_hasDerivAt_angleCornerOne {a b β β' : ℝ} (hβ : β < β') {z 
     · simp only [Function.comp_apply, Pi.mul_apply, Pi.add_apply, Pi.sub_apply,
         hcirc_zero hv1 hz, zero_mul, zero_add, lensSwitch]
   have hpR : (0 : ℝ) < σ.p₁ := by exact_mod_cast one_le_p₁ (σ := σ)
-  have hτ0 : 0 ≤ τ₀ := coneStep_nonneg _ _ _
-  have hτ1 : τ₀ ≤ 1 := coneStep_le_one _ _ _
-  have hs0 : 0 ≤ lensSwitch σ β β' z := coneStep_nonneg _ _ _
-  have hs1 : lensSwitch σ β β' z ≤ 1 := coneStep_le_one _ _ _
+  have hτ0 : 0 ≤ τ₀ := (timeCutoff_mem_Icc _ _ _).1
+  have hτ1 : τ₀ ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
+  have hs0 : 0 ≤ lensSwitch σ β β' z := (timeCutoff_mem_Icc _ _ _).1
+  have hs1 : lensSwitch σ β β' z ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
   have hD : 0 < (1 - τ₀) * (σ.p₁ * 1) + τ₀ * ((sw' * angleOneAtOne σ z +
       lensSwitch σ β β' z * d₁) + ((0 - sw') * angleTwoAtOne σ z +
         (1 - lensSwitch σ β β' z) * d₂)) := by
@@ -549,7 +549,7 @@ theorem norm_rotOne_eq_hd (z : ℂ) : ‖σ.rotOne z‖ = hd σ 0 z := norm_rotO
 theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
     (hd : hd σ 0 z ≤ a) (hψ : z = σ.vertexOne ∨ 0 < ‖σ.rotOne z‖ + (σ.rotOne z).re) :
     cornerOne σ a b β β' z = 3 / 2 + σ.rotOne z ^ σ.p₁ / 2 := by
-  have hτ : timeCutoff a b (HypFold.hd σ 0 z) = 0 := coneStep_eq_zero hab hd
+  have hτ : timeCutoff a b (HypFold.hd σ 0 z) = 0 := timeCutoff_eq_zero_of_le hab hd
   rcases hψ with hz | hz
   · subst hz
     have hp := one_le_p₁ (σ := σ)
@@ -557,7 +557,7 @@ theorem cornerOne_eq_apexOne {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
       change ‖diskMoebius σ.vertexOne σ.vertexOne‖ = 0
       rw [Complex.diskMoebius_self, norm_zero]
     have hr : σ.rotOne σ.vertexOne = 0 := by rw [rotOne_eq_mul_mob h, Complex.diskMoebius_self, mul_zero]
-    rw [cornerOne, hypInnerRadial, h0, coneStep_eq_zero hab ha, hr]
+    rw [cornerOne, hypInnerRadial, h0, timeCutoff_eq_zero_of_le hab ha, hr]
     simp [zero_pow (by omega : σ.p₁ ≠ 0)]
   · rw [cornerOne, angleCornerOne, hypInnerRadial, hτ, Geometry.Euclidean.EuclidShape.polar_pow hz, norm_rotOne_eq_hd h, psiOne]
     simp only [sub_zero, one_mul, zero_mul, add_zero]
@@ -578,8 +578,8 @@ theorem cornerOne_eq_bridgeOne {a b β β' : ℝ} (hab : a < b) (hβ : β < β')
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]
     exact (norm_bridgeOne h hz1).2
   conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_halfArg hS hn hpos1]
-  rw [cornerOne, angleCornerOne, hypInnerRadial, coneStep_eq_one hab hd, lensSwitch,
-    coneStep_eq_one hβ hs, modOne_eq_radial, angleOneAtOne, modOne_eq_radial]
+  rw [cornerOne, angleCornerOne, hypInnerRadial, timeCutoff_eq_one_of_le hab hd, lensSwitch,
+    timeCutoff_eq_one_of_le hβ hs, modOne_eq_radial, angleOneAtOne, modOne_eq_radial]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, zero_div]
 
 theorem cornerOne_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
@@ -592,8 +592,8 @@ theorem cornerOne_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β')
     rw [show ((3 / 2 : ℝ) : ℂ) = 3 / 2 by push_cast; ring]
     exact (norm_bridgeTwo h hz2).1
   conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn hpos2]
-  rw [cornerOne, angleCornerOne, hypInnerRadial, coneStep_eq_one hab hd, lensSwitch,
-    coneStep_eq_zero hβ hs, modOne_eq_radial, angleTwoAtOne, modOne_eq_radial]
+  rw [cornerOne, angleCornerOne, hypInnerRadial, timeCutoff_eq_one_of_le hab hd, lensSwitch,
+    timeCutoff_eq_zero_of_le hβ hs, modOne_eq_radial, angleTwoAtOne, modOne_eq_radial]
   simp only [sub_self, zero_mul, one_mul, zero_add, sub_zero, zero_div]
 
 omit h in
@@ -686,10 +686,10 @@ theorem exists_hasDerivAt_angleCornerTwo {a b β β' : ℝ} (hβ : β < β') {z 
     · simp only [Function.comp_apply, Pi.mul_apply, Pi.add_apply, Pi.sub_apply,
         hcirc_zero hv2 hz, zero_mul, zero_add, lensSwitch]
   have hpR : (0 : ℝ) < σ.p₂ := by exact_mod_cast one_le_p₂ (σ := σ)
-  have hτ0 : 0 ≤ τ₀ := coneStep_nonneg _ _ _
-  have hτ1 : τ₀ ≤ 1 := coneStep_le_one _ _ _
-  have hs0 : 0 ≤ lensSwitch σ β β' z := coneStep_nonneg _ _ _
-  have hs1 : lensSwitch σ β β' z ≤ 1 := coneStep_le_one _ _ _
+  have hτ0 : 0 ≤ τ₀ := (timeCutoff_mem_Icc _ _ _).1
+  have hτ1 : τ₀ ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
+  have hs0 : 0 ≤ lensSwitch σ β β' z := (timeCutoff_mem_Icc _ _ _).1
+  have hs1 : lensSwitch σ β β' z ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
   have hD : 0 < (1 - τ₀) * (σ.p₂ * 1) + τ₀ * (((0 - sw') * angleTwoAtTwo σ z +
         (1 - lensSwitch σ β β' z) * d₂) + (sw' * angleZeroAtTwo σ z +
           lensSwitch σ β β' z * d₀)) := by
@@ -753,7 +753,7 @@ theorem norm_rotTwo_eq_hd (z : ℂ) : ‖σ.rotTwo z‖ = hd σ 1 z := norm_rotT
 theorem cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z : ℂ}
     (hd : hd σ 1 z ≤ a) (hψ : z = σ.vertexTwo ∨ 0 < ‖σ.rotTwo z‖ + (σ.rotTwo z).re) :
     cornerTwo σ a b β β' z = -(3 / 2) + σ.rotTwo z ^ σ.p₂ / 2 := by
-  have hτ : timeCutoff a b (HypFold.hd σ 1 z) = 0 := coneStep_eq_zero hab hd
+  have hτ : timeCutoff a b (HypFold.hd σ 1 z) = 0 := timeCutoff_eq_zero_of_le hab hd
   rcases hψ with hz | hz
   · subst hz
     have hp := one_le_p₂ (σ := σ)
@@ -761,7 +761,7 @@ theorem cornerTwo_eq_apexTwo {a b β β' : ℝ} (hab : a < b) (ha : 0 ≤ a) {z 
       change ‖diskMoebius σ.vertexTwo σ.vertexTwo‖ = 0
       rw [Complex.diskMoebius_self, norm_zero]
     have hr : σ.rotTwo σ.vertexTwo = 0 := DifferentialGeometry.Topology.ThreeManifold.Seifert.HypFold.rotTwo_vertexTwo h
-    rw [cornerTwo, hypInnerRadial, h0, coneStep_eq_zero hab ha, hr]
+    rw [cornerTwo, hypInnerRadial, h0, timeCutoff_eq_zero_of_le hab ha, hr]
     simp [zero_pow (by omega : σ.p₂ ≠ 0)]
   · rw [cornerTwo, angleCornerTwo, hypInnerRadial, hτ, Geometry.Euclidean.EuclidShape.polar_pow hz, norm_rotTwo_eq_hd h,
       psiTwo]
@@ -785,8 +785,8 @@ theorem cornerTwo_eq_bridgeTwo {a b β β' : ℝ} (hab : a < b) (hβ : β < β')
   have hp : 0 < modTwo σ z + ((bridgeTwo σ z).re - -(3 / 2)) := by
     rw [sub_neg_eq_add]; exact hpos2
   conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_halfArg hS hn hp]
-  rw [cornerTwo, angleCornerTwo, hypInnerRadial, coneStep_eq_one hab hd, lensSwitch,
-    coneStep_eq_zero hβ hs, modTwo_eq_radial, angleTwoAtTwo, modTwo_eq_radial, sub_neg_eq_add]
+  rw [cornerTwo, angleCornerTwo, hypInnerRadial, timeCutoff_eq_one_of_le hab hd, lensSwitch,
+    timeCutoff_eq_zero_of_le hβ hs, modTwo_eq_radial, angleTwoAtTwo, modTwo_eq_radial, sub_neg_eq_add]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, sub_zero, zero_div]
 
 theorem cornerTwo_eq_bridgeZero {a b β β' : ℝ} (hab : a < b) (hβ : β < β') {z : ℂ}
@@ -801,8 +801,8 @@ theorem cornerTwo_eq_bridgeZero {a b β β' : ℝ} (hab : a < b) (hβ : β < β'
   have hp : 0 < modTwo σ z - ((bridgeZero σ z).re - -(3 / 2)) := by
     rw [sub_neg_eq_add]; exact hpos0
   conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn hp]
-  rw [cornerTwo, angleCornerTwo, hypInnerRadial, coneStep_eq_one hab hd, lensSwitch,
-    coneStep_eq_one hβ hs, modTwo_eq_radial, angleZeroAtTwo, modTwo_eq_radial, sub_neg_eq_add]
+  rw [cornerTwo, angleCornerTwo, hypInnerRadial, timeCutoff_eq_one_of_le hab hd, lensSwitch,
+    timeCutoff_eq_one_of_le hβ hs, modTwo_eq_radial, angleZeroAtTwo, modTwo_eq_radial, sub_neg_eq_add]
   simp only [sub_self, zero_mul, one_mul, zero_add, zero_div]
 
 omit h in
@@ -926,10 +926,10 @@ theorem exists_hasDerivAt_angleCornerThree {a b w δ : ℝ} (hw : 0 < w) (hδ : 
     convert hh using 1
     simp only [hcirc_zero h00 hz, Pi.sub_apply, zero_mul, zero_add]
   have hpR : (0 : ℝ) < σ.p₃ := by exact_mod_cast one_le_p₃ (σ := σ)
-  have hτ0 : 0 ≤ τ₀ := coneStep_nonneg _ _ _
-  have hτ1 : τ₀ ≤ 1 := coneStep_le_one _ _ _
-  have hn0 : 0 ≤ nuThree σ w δ z := coneStep_nonneg _ _ _
-  have hn1 : nuThree σ w δ z ≤ 1 := coneStep_le_one _ _ _
+  have hτ0 : 0 ≤ τ₀ := (timeCutoff_mem_Icc _ _ _).1
+  have hτ1 : τ₀ ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
+  have hn0 : 0 ≤ nuThree σ w δ z := (timeCutoff_mem_Icc _ _ _).1
+  have hn1 : nuThree σ w δ z ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
   refine ⟨_, ?_, hΘγ⟩
   have hb : 0 < (1 - nuThree σ w δ z) * (-d₀) + nuThree σ w δ z * (-d₁) :=
     Analysis.Real.convex_comb_pos hn0 hn1 (by linarith) (by linarith)
@@ -996,7 +996,7 @@ theorem det_fderiv_cornerThree_pos {a b w δ : ℝ} (hab : a < b) (hb : b ≤ 1 
 omit h in
 theorem cornerThree_eq_outerGerm {a b w δ : ℝ} (hab : a < b) {z : ℂ} (hd : ‖z‖ ≤ a)
     (hψ : 0 < ‖z‖ + z.re) : cornerThree σ a b w δ z = compactOuterGerm σ.p₃ z := by
-  rw [cornerThree, angleCornerThree, hypOuterRadial, coneStep_eq_zero hab hd, compactOuterGerm,
+  rw [cornerThree, angleCornerThree, hypOuterRadial, timeCutoff_eq_zero_of_le hab hd, compactOuterGerm,
     Geometry.Euclidean.EuclidShape.conj_div_norm_eq_exp hψ, ← Complex.exp_nat_mul]
   simp only [sub_zero, one_mul, zero_mul, add_zero]
   rw [show ((Real.pi - σ.p₃ * discAngle z : ℝ) : ℂ) * I =
@@ -1020,8 +1020,8 @@ theorem cornerThree_eq_bridgeZero {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z
     exact (norm_bridgeZero h hz0).1
   have hp : 0 < modThree σ z - ((bridgeZero σ z).re - 0) := by rw [sub_zero]; exact hpos0
   conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_negHalfArg hS hn hp]
-  rw [cornerThree, angleCornerThree, hypOuterRadial, coneStep_eq_one hab hd, nuThree,
-    coneStep_eq_zero (by linarith) hν, modThree_eq_radial, angleZeroAtThree, modThree_eq_radial,
+  rw [cornerThree, angleCornerThree, hypOuterRadial, timeCutoff_eq_one_of_le hab hd, nuThree,
+    timeCutoff_eq_zero_of_le (by linarith) hν, modThree_eq_radial, angleZeroAtThree, modThree_eq_radial,
     sub_zero]
   simp only [sub_self, zero_mul, one_mul, zero_add, add_zero, sub_zero]
 
@@ -1036,8 +1036,8 @@ theorem cornerThree_eq_bridgeOne {a b w δ : ℝ} (hab : a < b) (hw : 0 < w) {z 
     exact (norm_bridgeOne h hz1).1
   have hp : 0 < modThree σ z + ((bridgeOne σ z).re - 0) := by rw [sub_zero]; exact hpos1
   conv_rhs => rw [DifferentialGeometry.Geometry.Euclidean.polar_of_norm_sub_halfArg hS hn hp]
-  rw [cornerThree, angleCornerThree, hypOuterRadial, coneStep_eq_one hab hd, nuThree,
-    coneStep_eq_one (by linarith) hν, modThree_eq_radial, angleOneAtThree, modThree_eq_radial,
+  rw [cornerThree, angleCornerThree, hypOuterRadial, timeCutoff_eq_one_of_le hab hd, nuThree,
+    timeCutoff_eq_one_of_le (by linarith) hν, modThree_eq_radial, angleOneAtThree, modThree_eq_radial,
     sub_zero]
   simp only [sub_self, zero_mul, one_mul, zero_add]
 

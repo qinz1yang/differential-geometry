@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Analysis.Complex.Polar
@@ -18,6 +19,7 @@ public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Complex.Circle
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -258,8 +260,8 @@ theorem discAngle_mem_sector_open {θ : ℝ} (hθ : 0 < θ) (hθ' : θ ≤ Real.
 
 theorem hypInnerRadial_lt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 ≤ ϖ)
     (hϖ1 : ϖ < 1) : hypInnerRadial p a b τ ϖ < 19 / 10 := by
-  have hc0 := coneStep_nonneg a b ϖ
-  have hc1 := coneStep_le_one a b ϖ
+  have hc0 := (timeCutoff_mem_Icc a b ϖ).1
+  have hc1 := (timeCutoff_mem_Icc a b ϖ).2
   have hc := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0 hϖ1)
   have hA : ϖ ^ p / 2 < 19 / 10 := by
     have := pow_le_one₀ hϖ0 hϖ1.le (n := p)
@@ -273,8 +275,8 @@ theorem hypInnerRadial_lt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ
 
 theorem hypOuterRadial_lt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) (hϖ0 : 0 < ϖ)
     (hϖ1 : ϖ < 1) : hypOuterRadial p a b τ ϖ < 7 / 2 := by
-  have hc0 := coneStep_nonneg a b ϖ
-  have hc1 := coneStep_le_one a b ϖ
+  have hc0 := (timeCutoff_mem_Icc a b ϖ).1
+  have hc1 := (timeCutoff_mem_Icc a b ϖ).2
   have hc := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0.le hϖ1)
   have hA : 7 / 2 - ϖ ^ p / 2 < 7 / 2 := by
     have := pow_pos hϖ0 p
@@ -381,10 +383,10 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     (hpos_one_at_one h hz1)
   have hA2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc ((by rw [bridgeTwo, sideTwo, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; exact div_nonneg (mul_nonneg (sector_two h hz).1 (Real.sqrt_nonneg _)) (by positivity)) : 0 ≤ (bridgeTwo σ z).im)
     (hpos_two_at_one h hd12)
-  have hin := Analysis.Real.convex_angle (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
+  have hin := Analysis.Real.convex_angle ((timeCutoff_mem_Icc β β' (lensCoord σ z)).1) ((timeCutoff_mem_Icc β β' _).2)
     ⟨hA1.1, hA1.2.le⟩ ⟨hA2.1.le, hA2.2⟩
   have hΘ : 0 ≤ angleCornerOne σ a b β β' z ∧ angleCornerOne σ a b β β' z ≤ Real.pi :=
-    Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hA0 hin
+    Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hA0 hin
   refine ⟨?_, ?_, fun hpos => ?_⟩
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]
@@ -400,10 +402,10 @@ theorem cornerOne_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     have hB2 : angleTwoAtOne σ z < Real.pi :=
       negHalfArg_lt_pi (hpos_two_at_one h hd12)
         (im_bridgeTwo_pos h hd12 (im_rotTwo_pos h (hpos 2)))
-    have hin' := DifferentialGeometry.Analysis.Real.angle_open_combo_swap (coneStep_nonneg β β' (lensCoord σ z))
-      (coneStep_le_one β β' _) ⟨hB1, hA1.2⟩ ⟨hA2.1, hB2⟩
+    have hin' := DifferentialGeometry.Analysis.Real.angle_open_combo_swap ((timeCutoff_mem_Icc β β' (lensCoord σ z)).1)
+      ((timeCutoff_mem_Icc β β' _).2) ⟨hB1, hA1.2⟩ ⟨hA2.1, hB2⟩
     have hΘ' : 0 < angleCornerOne σ a b β β' z ∧ angleCornerOne σ a b β β' z < Real.pi :=
-      Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
+      Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hB0 hin'
     rw [cornerOne, Complex.im_real_add_polar]
     exact mul_pos hS0 (Real.sin_pos_of_pos_of_lt_pi hΘ'.1 hΘ'.2)
 
@@ -434,10 +436,10 @@ theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     (hpos_two_at_two h hd12)
   have hA0' := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc ((by rw [bridgeZero, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; exact div_nonneg (mul_nonneg (hz.2 0) (Real.sqrt_nonneg _)) (by positivity)) : 0 ≤ (bridgeZero σ z).im)
     (hpos_zero_at_two h hz1)
-  have hin := Analysis.Real.convex_mem_angle (coneStep_nonneg β β' (lensCoord σ z)) (coneStep_le_one β β' _)
+  have hin := Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc β β' (lensCoord σ z)).1) ((timeCutoff_mem_Icc β β' _).2)
     ⟨hA2.1, hA2.2.le⟩ ⟨hA0'.1.le, hA0'.2⟩
   have hΘ : 0 ≤ angleCornerTwo σ a b β β' z ∧ angleCornerTwo σ a b β β' z ≤ Real.pi :=
-    Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hA0 hin
+    Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hA0 hin
   refine ⟨?_, ?_, fun hpos => ?_⟩
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_of_neg (by norm_num : (-(3 / 2) : ℝ) < 0)]
@@ -453,10 +455,10 @@ theorem cornerTwo_image (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
         (im_bridgeTwo_pos h hd12 (im_rotTwo_pos h (hpos 2)))
     have hB3 : angleZeroAtTwo σ z < Real.pi :=
       negHalfArg_lt_pi (hpos_zero_at_two h hz1) (im_bridgeZero_pos h hd03 (hpos 0))
-    have hin' := Analysis.Real.angle_open_combo (coneStep_nonneg β β' (lensCoord σ z))
-      (coneStep_le_one β β' _) ⟨hB2, hA2.2⟩ ⟨hA0'.1, hB3⟩
+    have hin' := Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc β β' (lensCoord σ z)).1)
+      ((timeCutoff_mem_Icc β β' _).2) ⟨hB2, hA2.2⟩ ⟨hA0'.1, hB3⟩
     have hΘ' : 0 < angleCornerTwo σ a b β β' z ∧ angleCornerTwo σ a b β β' z < Real.pi :=
-      Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
+      Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hB0 hin'
     rw [cornerTwo, Complex.im_real_add_polar]
     exact mul_pos hS0 (Real.sin_pos_of_pos_of_lt_pi hΘ'.1 hΘ'.2)
 
@@ -484,10 +486,10 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
     (hpos_zero_at_three h hz1)
   have hO := DifferentialGeometry.Analysis.halfArg_mem_Ico ((by rw [bridgeOne, DifferentialGeometry.Geometry.Euclidean.twoCircle_im]; exact div_nonneg (mul_nonneg (hz.2 1) (Real.sqrt_nonneg _)) (by positivity)) : 0 ≤ (bridgeOne σ z).im)
     (hpos_one_at_three h hz1)
-  have hin := Analysis.Real.convex_mem_angle (coneStep_nonneg (-w) w (blendThree σ w δ z)) (coneStep_le_one _ _ _)
+  have hin := Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc (-w) w (blendThree σ w δ z)).1) ((timeCutoff_mem_Icc _ _ _).2)
     ⟨hZ.1.le, hZ.2⟩ ⟨hO.1, hO.2.le⟩
   have hΘ : 0 ≤ angleCornerThree σ a b w δ z ∧ angleCornerThree σ a b w δ z ≤ Real.pi :=
-    Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hA0 hin
+    Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hA0 hin
   refine ⟨?_, ?_, fun hpos => ?_⟩
   · refine lt_of_le_of_lt (norm_real_add_polar_le _ _ _ hS0.le) ?_
     rw [abs_zero, zero_add]
@@ -505,10 +507,10 @@ theorem cornerThree_image (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h
       negHalfArg_lt_pi (hpos_zero_at_three h hz1) (im_bridgeZero_pos h hd03 (hpos 0))
     have hB1 : 0 < angleOneAtThree σ z :=
       halfArg_pos (hpos_one_at_three h hz1) (im_bridgeOne_pos h hd13 (hpos 1))
-    have hin' := Analysis.Real.angle_open_combo (coneStep_nonneg (-w) w (blendThree σ w δ z))
-      (coneStep_le_one _ _ _) ⟨hZ.1, hB3⟩ ⟨hB1, hO.2⟩
+    have hin' := Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc (-w) w (blendThree σ w δ z)).1)
+      ((timeCutoff_mem_Icc _ _ _).2) ⟨hZ.1, hB3⟩ ⟨hB1, hO.2⟩
     have hΘ' : 0 < angleCornerThree σ a b w δ z ∧ angleCornerThree σ a b w δ z < Real.pi :=
-      Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hB0 hin'
+      Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hB0 hin'
     rw [cornerThree, Complex.im_real_add_polar]
     exact mul_pos hS0 (Real.sin_pos_of_pos_of_lt_pi hΘ'.1 hΘ'.2)
 

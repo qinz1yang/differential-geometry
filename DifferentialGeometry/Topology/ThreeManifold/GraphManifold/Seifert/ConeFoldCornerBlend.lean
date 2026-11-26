@@ -1,9 +1,11 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldCornerInfMap
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ConeFoldSeparation
 public import DifferentialGeometry.Analysis.Calculus.PolarJacobian
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -129,15 +131,15 @@ theorem cornerInfW_refl_one {ν : ℂ → ℝ} (Y₁ Y₂ : ℝ) {z : ℂ} (hν 
   simp only [sub_self, zero_mul, zero_add, one_mul, map_mul, Complex.conj_ofReal]
   rw [Complex.exp_two_pi_sub_mul_I]
 
-theorem blendWeight_nonneg (z : ℂ) : 0 ≤ σ.blendWeight z := coneStep_nonneg _ _ _
+theorem blendWeight_nonneg (z : ℂ) : 0 ≤ σ.blendWeight z := (timeCutoff_mem_Icc _ _ _).1
 
-theorem blendWeight_le_one (z : ℂ) : σ.blendWeight z ≤ 1 := coneStep_le_one _ _ _
+theorem blendWeight_le_one (z : ℂ) : σ.blendWeight z ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
 
 theorem blendWeight_eq_zero {z : ℂ} (h : σ.blendFn z ≤ -1 / 2) : σ.blendWeight z = 0 :=
-  coneStep_eq_zero (by norm_num) h
+  timeCutoff_eq_zero_of_le (by norm_num) h
 
 theorem blendWeight_eq_one {z : ℂ} (h : 1 / 2 ≤ σ.blendFn z) : σ.blendWeight z = 1 :=
-  coneStep_eq_one (by norm_num) h
+  timeCutoff_eq_one_of_le (by norm_num) h
 
 theorem exists_hasDerivAt_etaTwo_nonneg {z : ℂ} (hz : 0 < z.im)
     (h2 : σ.θ₂ ≠ 0 → z ≠ σ.vertexTwo) (hx : 0 ≤ z.re) :

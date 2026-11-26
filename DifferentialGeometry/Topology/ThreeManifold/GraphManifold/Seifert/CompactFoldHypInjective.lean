@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidInjective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldHypLayout
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Basic
@@ -14,6 +15,7 @@ public import Mathlib.RingTheory.TotallySplit
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -51,7 +53,7 @@ theorem strictAntiOn_hypOuterRadial {p : ℕ} (hp : 1 ≤ p) {a b τ : ℝ} (hab
 
 theorem hypInnerRadial_zero {p : ℕ} (hp : 1 ≤ p) {a b τ : ℝ} (ha : 0 ≤ a) (hab : a < b) :
     hypInnerRadial p a b τ 0 = 0 := by
-  rw [hypInnerRadial, coneStep_eq_zero hab ha, zero_pow (by omega)]
+  rw [hypInnerRadial, timeCutoff_eq_zero_of_le hab ha, zero_pow (by omega)]
   ring
 
 theorem hypInnerRadial_nonneg {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : ℝ} (ha : 0 ≤ a) (hab : a < b)
@@ -63,12 +65,12 @@ theorem hypInnerRadial_nonneg {p : ℕ} (hp : 1 ≤ p) {a b τ ϖ : ℝ} (ha : 0
 
 theorem hypInnerRadial_of_ge {p : ℕ} {a b τ ϖ : ℝ} (hab : a < b) (hϖ : b ≤ ϖ) :
     hypInnerRadial p a b τ ϖ = 3 / 2 + compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ := by
-  rw [hypInnerRadial, coneStep_eq_one hab hϖ]
+  rw [hypInnerRadial, timeCutoff_eq_one_of_le hab hϖ]
   ring
 
 theorem hypOuterRadial_of_ge {p : ℕ} {a b τ ϖ : ℝ} (hab : a < b) (hϖ : b ≤ ϖ) :
     hypOuterRadial p a b τ ϖ = 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ := by
-  rw [hypOuterRadial, coneStep_eq_one hab hϖ]
+  rw [hypOuterRadial, timeCutoff_eq_one_of_le hab hϖ]
   ring
 
 theorem hypInnerRadial_lt_of_canonForm {p : ℕ} (hp : 1 ≤ p) {a b τ e ϖ : ℝ} (hab : a < b)
@@ -88,8 +90,8 @@ theorem hypOuterRadial_gt {p : ℕ} {a b τ ϖ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ
     (hϖ1 : ϖ < 1) : 13 / 5 < hypOuterRadial p a b τ ϖ := by
   have hc := abs_lt.1 (Geometry.Hyperbolic.abs_canonForm_lt_one hτ0 hτ1 hϖ0 hϖ1)
   have hϖp : ϖ ^ p ≤ 1 := pow_le_one₀ hϖ0 hϖ1.le
-  have h0 := coneStep_nonneg a b ϖ
-  have h1 := coneStep_le_one a b ϖ
+  have h0 := (timeCutoff_mem_Icc a b ϖ).1
+  have h1 := (timeCutoff_mem_Icc a b ϖ).2
   have hA : 13 / 5 < 7 / 2 - ϖ ^ p / 2 := by linarith only [hϖp]
   have hB : 13 / 5 < 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ := by
     unfold compactProfileSlope
@@ -105,8 +107,8 @@ theorem three_le_hypOuterRadial {p : ℕ} {a b τ ϖ : ℝ} (hτ1 : τ < 1) (hϖ
     (hϖ1 : ϖ < 1) (hϖ : ϖ < τ) : 3 ≤ hypOuterRadial p a b τ ϖ := by
   have hc := Geometry.Hyperbolic.canonForm_neg hτ1 hϖ0 hϖ
   have hϖp : ϖ ^ p ≤ 1 := pow_le_one₀ hϖ0 hϖ1.le
-  have h0 := coneStep_nonneg a b ϖ
-  have h1 := coneStep_le_one a b ϖ
+  have h0 := (timeCutoff_mem_Icc a b ϖ).1
+  have h1 := (timeCutoff_mem_Icc a b ϖ).2
   have hB : 3 ≤ 3 - compactProfileSlope * Geometry.Hyperbolic.canonForm τ ϖ := by
     unfold compactProfileSlope
     linarith only [hc]
@@ -418,9 +420,9 @@ theorem angleCornerOne_mem_of_mem (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hpψ : (σ.p₁ : ℝ) * psiOne σ z ≤ Real.pi := by
     rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₁_mul_sph σ, mul_comm σ.θ₁]
     exact mul_le_mul_of_nonneg_left hψ.2 hp
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    ⟨mul_nonneg hp hψ.1, hpψ⟩ (Analysis.Real.convex_angle (coneStep_nonneg _ _ _)
-      (coneStep_le_one _ _ _) ⟨a1.1, a1.2.le⟩ ⟨a2.1.le, a2.2⟩)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
+    ⟨mul_nonneg hp hψ.1, hpψ⟩ (Analysis.Real.convex_angle ((timeCutoff_mem_Icc _ _ _).1)
+      ((timeCutoff_mem_Icc _ _ _).2) ⟨a1.1, a1.2.le⟩ ⟨a2.1.le, a2.2⟩)
 
 theorem angleCornerTwo_mem_of_mem (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
@@ -437,9 +439,9 @@ theorem angleCornerTwo_mem_of_mem (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hpψ : (σ.p₂ : ℝ) * psiTwo σ z ≤ Real.pi := by
     rw [← DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₂_mul_sph σ, mul_comm σ.θ₂]
     exact mul_le_mul_of_nonneg_left hψ.2 hp
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    ⟨mul_nonneg hp hψ.1, hpψ⟩ (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _)
-      (coneStep_le_one _ _ _) ⟨a2.1, a2.2.le⟩ ⟨a0.1.le, a0.2⟩)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
+    ⟨mul_nonneg hp hψ.1, hpψ⟩ (Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1)
+      ((timeCutoff_mem_Icc _ _ _).2) ⟨a2.1, a2.2.le⟩ ⟨a0.1.le, a0.2⟩)
 
 theorem angleCornerThree_mem_of_mem (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (h0 : z ≠ 0) :
@@ -452,11 +454,11 @@ theorem angleCornerThree_mem_of_mem (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have hpψ : (σ.p₃ : ℝ) * discAngle z ≤ Real.pi := by
     rw [← _root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.θ₃_mul σ, mul_comm σ.θ₃]
     exact mul_le_mul_of_nonneg_left hψ.2 hp
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
     ⟨(by linarith only [hpψ]),
       (by linarith only [mul_nonneg hp hψ.1])⟩
-    (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _)
-      (coneStep_le_one _ _ _) ⟨a0.1.le, a0.2⟩ ⟨a1.1, a1.2.le⟩)
+    (Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1)
+      ((timeCutoff_mem_Icc _ _ _).2) ⟨a0.1.le, a0.2⟩ ⟨a1.1, a1.2.le⟩)
 
 omit h in
 theorem hd_zero_vertexOne' : hd σ 0 σ.vertexOne = 0 := by
@@ -792,8 +794,8 @@ theorem image_hypRegionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :
     have hord := angleOneAtThree_le_angleZeroAtThree h d13 d03 hpos1 hpos0 (hT.2 1) (hT.2 0)
     have hM : 0 < modThree σ z := by linarith only [(modThree_mem h hz1).1]
     set ν := nuThree σ 1 L.e z with hν
-    have hν0 : 0 ≤ ν := coneStep_nonneg _ _ _
-    have hν1 : ν ≤ 1 := coneStep_le_one _ _ _
+    have hν0 : 0 ≤ ν := (timeCutoff_mem_Icc _ _ _).1
+    have hν1 : ν ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
     set Θ := (1 - ν) * angleZeroAtThree σ z + ν * angleOneAtThree σ z with hΘ
     have hΘ1 : angleOneAtThree σ z ≤ Θ := by
       nlinarith only [hΘ, mul_nonneg (sub_nonneg.2 hν1) (sub_nonneg.2 hord)]
@@ -801,7 +803,7 @@ theorem image_hypRegionThree {z : ℂ} (hz : z ∈ hypRegionThree σ L) :
       nlinarith only [hΘ, mul_nonneg hν0 (sub_nonneg.2 hord)]
     have hC : hypPreFold σ L z = (modThree σ z : ℂ) * exp ((Θ : ℂ) * I) := by
       rw [hypPreFold_regionThree h hp hz', cornerThree, angleCornerThree,
-        hypOuterRadial_of_ge hab₃ hge, coneStep_eq_one hab₃ hge, ← modThree_eq_radial]
+        hypOuterRadial_of_ge hab₃ hge, timeCutoff_eq_one_of_le hab₃ hge, ← modThree_eq_radial]
       simp only [ofReal_zero, zero_add, sub_self, zero_mul, one_mul, hΘ, hν]
     have hB1 := bridgeOne_polar h d13
     have hB0 := bridgeZero_polar h d03

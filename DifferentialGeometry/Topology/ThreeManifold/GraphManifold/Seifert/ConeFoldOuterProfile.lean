@@ -13,26 +13,9 @@ noncomputable section
 
 open Filter
 open scoped ContDiff Topology
-open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff)
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
-
-section Step
-
-variable {a b : ℝ}
-
-theorem coneStep_eq_zero (hab : a < b) {t : ℝ} (ht : t ≤ a) : timeCutoff a b t = 0 :=
-  Real.smoothTransition.zero_of_nonpos (div_nonpos_of_nonpos_of_nonneg (by linarith)
-    (by linarith))
-
-theorem coneStep_eq_one (hab : a < b) {t : ℝ} (ht : b ≤ t) : timeCutoff a b t = 1 :=
-  Real.smoothTransition.one_of_one_le (by rw [le_div_iff₀ (by linarith)]; linarith)
-
-theorem coneStep_nonneg (a b t : ℝ) : 0 ≤ timeCutoff a b t := Real.smoothTransition.nonneg _
-
-theorem coneStep_le_one (a b t : ℝ) : timeCutoff a b t ≤ 1 := Real.smoothTransition.le_one _
-
-end Step
 
 def outerTarget (K Y₂ y : ℝ) : ℝ := Real.sqrt K - (Real.sqrt K - Y₂) * (1 + Y₂) / (1 + y)
 
@@ -86,12 +69,12 @@ theorem hasDerivAt_outerTarget (K Y₂ : ℝ) {y : ℝ} (hy : 0 ≤ y) :
   ring
 
 theorem outerReparam_of_le (hY : Y₁ < Y₂) {y : ℝ} (hy : y ≤ Y₁) : outerReparam K Y₁ Y₂ y = y := by
-  rw [outerReparam, coneStep_eq_zero hY hy]
+  rw [outerReparam, timeCutoff_eq_zero_of_le hY hy]
   ring
 
 theorem outerReparam_pos (hK : Real.sqrt K ≤ 1 / 2) (hY₂0 : 0 < Y₂)
     (hY₂ : Y₂ < Real.sqrt K) {y : ℝ} (hy : 0 < y) : 0 < outerReparam K Y₁ Y₂ y :=
-  Analysis.Real.convex_comb_pos (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hy
+  Analysis.Real.convex_comb_pos ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hy
     (outerTarget_pos hK hY₂0 hY₂ hy.le)
 
 theorem outerReparam_lt (hY₁ : 0 ≤ Y₁) (hY : Y₁ < Y₂)
@@ -100,11 +83,11 @@ theorem outerReparam_lt (hY₁ : 0 ≤ Y₁) (hY : Y₁ < Y₂)
   have ht := outerTarget_lt (by linarith) hY₂ hy
   rcases le_or_gt y Y₂ with h | h
   · have hy' : y < Real.sqrt K := by linarith
-    have hc := Analysis.Real.convex_comb_pos (coneStep_nonneg Y₁ Y₂ y) (coneStep_le_one Y₁ Y₂ y)
+    have hc := Analysis.Real.convex_comb_pos ((timeCutoff_mem_Icc Y₁ Y₂ y).1) ((timeCutoff_mem_Icc Y₁ Y₂ y).2)
       (sub_pos.2 hy') (sub_pos.2 ht)
     unfold outerReparam
     linarith
-  · rw [outerReparam, coneStep_eq_one hY h.le]
+  · rw [outerReparam, timeCutoff_eq_one_of_le hY h.le]
     linarith
 
 theorem exists_hasDerivAt_outerReparam (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 ≤ Y₁)
@@ -120,7 +103,7 @@ theorem exists_hasDerivAt_outerReparam (hK : Real.sqrt K ≤ 1 / 2) (hY₁ : 0 �
     apply div_pos _ (by positivity)
     have : 0 < Real.sqrt K - Y₂ := by linarith
     positivity
-  have hc := Analysis.Real.convex_comb_pos (coneStep_nonneg Y₁ Y₂ y) (coneStep_le_one Y₁ Y₂ y)
+  have hc := Analysis.Real.convex_comb_pos ((timeCutoff_mem_Icc Y₁ Y₂ y).1) ((timeCutoff_mem_Icc Y₁ Y₂ y).2)
     (show (0 : ℝ) < 1 by norm_num) ht'
   have hm : 0 ≤ deriv (timeCutoff Y₁ Y₂) y * (outerTarget K Y₂ y - y) := by
     rcases le_or_gt y Y₂ with h | h

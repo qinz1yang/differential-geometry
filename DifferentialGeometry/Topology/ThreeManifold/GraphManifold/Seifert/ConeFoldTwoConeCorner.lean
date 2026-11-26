@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Complex.CircleRotation
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Geometry.Euclidean.CircleAngle
@@ -11,6 +12,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Geometry.Euclidean.EuclideanTriangleGroup
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -200,7 +202,7 @@ theorem contDiffAt_cornerConeC (hθ : 0 < σ.θ₂) (p : ℕ) (a b φa φb : ℝ
 theorem cornerConeC_eq_cornerCone_of_le {p : ℕ} {a b φa φb : ℝ} {z : ℂ}
     (hη : σ.etaOne z ≤ a) (hab : a < b) :
     σ.cornerConeC p a b φa φb z = σ.cornerCone p a b φa φb z := by
-  rw [cornerConeC, cornerCone, angleConeC, angleCone, coneStep_eq_zero hab hη]
+  rw [cornerConeC, cornerCone, angleConeC, angleCone, timeCutoff_eq_zero_of_le hab hη]
   simp
 
 theorem cornerConeC_eq_apex {p : ℕ} (hp : 1 ≤ p) {a b φa φb : ℝ} (hab : a < b) {z : ℂ}
@@ -213,7 +215,7 @@ theorem cornerConeC_eq_bridgeOne (p : ℕ) {a b φa φb : ℝ} (hab : a < b) (h�
     (hz : z ∈ σ.domOne) (hη : b ≤ σ.etaOne z) (hl : discAngle (σ.discOne z) ≤ φa) :
     σ.cornerConeC p a b φa φb z = σ.bridgeOne z := by
   rw [← σ.cornerCone_eq_bridgeOne p hab hφ hz hη hl, cornerConeC, cornerCone, angleConeC,
-    angleCone, angleConeBlendC, angleConeBlend, coneLambda, coneStep_eq_zero hφ hl]
+    angleCone, angleConeBlendC, angleConeBlend, coneLambda, timeCutoff_eq_zero_of_le hφ hl]
   simp
 
 theorem cornerConeC_eq_bridgeTwoC (hθ : 0 < σ.θ₂) (p : ℕ) {a b φa φb : ℝ} (hab : a < b)
@@ -230,8 +232,8 @@ theorem cornerConeC_eq_bridgeTwoC (hθ : 0 < σ.θ₂) (p : ℕ) {a b φa φb : 
   have hpos := σ.bridgeTwoC_cone_pos hθ hz
   rw [sub_neg_eq_add] at hpos
   have hp := DifferentialGeometry.Geometry.Euclidean.halfArg_polar hG hpos hsq
-  rw [cornerConeC, angleConeC, angleConeBlendC, coneLambda, coneRadial, coneStep_eq_one hab hη,
-    coneStep_eq_one hφ hl]
+  rw [cornerConeC, angleConeC, angleConeBlendC, coneLambda, coneRadial, timeCutoff_eq_one_of_le hab hη,
+    timeCutoff_eq_one_of_le hφ hl]
   simp only [sub_self, zero_mul, one_mul, zero_add, zero_div]
   rw [angleTwoConeC, ← hp]
   apply Complex.ext <;> simp
@@ -268,10 +270,10 @@ theorem exists_hasDerivAt_angleConeC (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 ≤ 
   rw [e]
   refine ⟨_, ?_, h⟩
   simp only [h0, Function.comp_apply, Pi.sub_apply, mul_one, zero_sub]
-  have hτ0 : 0 ≤ τ₀ := coneStep_nonneg a b (σ.etaOne z)
-  have hτ1 : τ₀ ≤ 1 := coneStep_le_one a b (σ.etaOne z)
-  have hl0 := coneStep_nonneg φa φb (discAngle (σ.discOne z))
-  have hl1 := coneStep_le_one φa φb (discAngle (σ.discOne z))
+  have hτ0 : 0 ≤ τ₀ := (timeCutoff_mem_Icc a b (σ.etaOne z)).1
+  have hτ1 : τ₀ ≤ 1 := (timeCutoff_mem_Icc a b (σ.etaOne z)).2
+  have hl0 := (timeCutoff_mem_Icc φa φb (discAngle (σ.discOne z))).1
+  have hl1 := (timeCutoff_mem_Icc φa φb (discAngle (σ.discOne z))).2
   have hl' := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hφ (discAngle (σ.discOne z))
   have hpR : (0 : ℝ) < p := by exact_mod_cast hp
   have hbr : (1 - Analysis.Parabolic.Energy.timeCutoff φa φb (discAngle (σ.discOne z))) * d₁ +
@@ -364,8 +366,8 @@ theorem det_fderiv_cornerConeC_ne_zero (hθ : 0 < σ.θ₂) {p : ℕ} (hp : 1 �
   simp only [ContinuousLinearMap.det] at h0' hdet
   rw [h0', zero_mul] at hdet
   have hS0 : 0 < coneRadial p a b σ.vertexOne.im σ.constK (σ.etaOne z) := by
-    have hτ0 := coneStep_nonneg a b (σ.etaOne z)
-    have hτ1 := coneStep_le_one a b (σ.etaOne z)
+    have hτ0 := (timeCutoff_mem_Icc a b (σ.etaOne z)).1
+    have hτ1 := (timeCutoff_mem_Icc a b (σ.etaOne z)).2
     have hη' : σ.vertexOne.im < σ.etaOne z := hηgt
     have hϖ : 0 < (σ.etaOne z - σ.vertexOne.im) / (σ.etaOne z + σ.vertexOne.im) :=
       div_pos (by linarith) (by linarith)
@@ -447,8 +449,8 @@ theorem angleConeC_refl_one (p : ℕ) {a b φa φb : ℝ} (hφ : φa < φb) (z :
   have h1 : discAngle (σ.discOne z) ≤ φa := le_trans (le_abs_self _) hl
   have h2 : -discAngle (σ.discOne z) ≤ φa := le_trans (neg_le_abs _) hl
   rw [angleConeC, angleConeC, angleConeBlendC, angleConeBlendC, coneLambda, coneLambda,
-    σ.etaOne_refl_one, σ.discAngle_discOne_refl_one, coneStep_eq_zero hφ h1,
-    coneStep_eq_zero hφ h2, σ.angleOneCone_refl_one]
+    σ.etaOne_refl_one, σ.discAngle_discOne_refl_one, timeCutoff_eq_zero_of_le hφ h1,
+    timeCutoff_eq_zero_of_le hφ h2, σ.angleOneCone_refl_one]
   ring
 
 theorem cornerConeC_refl_one (p : ℕ) {a b φa φb : ℝ} (hφ : φa < φb) (z : ℂ)
@@ -466,7 +468,7 @@ theorem angleConeC_refl_two {p : ℕ} (hp : σ.θ₁ * p = Real.pi) {a b φa φb
   have hφ0 : 2 * σ.θ₁ - Real.pi < discAngle (σ.discOne z) := by linarith
   have hr := σ.discAngle_discOne_refl_two hz hφ0
   rw [angleConeC, angleConeC, angleConeBlendC, angleConeBlendC, coneLambda, coneLambda,
-    σ.etaOne_refl_two hz.1, hr, coneStep_eq_one hφ hl, coneStep_eq_one hφ hl',
+    σ.etaOne_refl_two hz.1, hr, timeCutoff_eq_one_of_le hφ hl, timeCutoff_eq_one_of_le hφ hl',
     σ.angleTwoConeC_refl_two hz.1]
   have e : (p : ℝ) * (2 * σ.θ₁ - discAngle (σ.discOne z)) =
       2 * Real.pi - p * discAngle (σ.discOne z) := by

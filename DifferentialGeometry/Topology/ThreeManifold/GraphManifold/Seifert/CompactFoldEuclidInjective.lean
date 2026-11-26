@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldEuclidCover
 public import DifferentialGeometry.Analysis.Complex.Polar
 public import DifferentialGeometry.Analysis.Complex.NormSq
@@ -13,6 +14,7 @@ public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.Complex.Circle
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -53,17 +55,17 @@ theorem strictAntiOn_outerRadial {p : ℕ} (hp : 1 ≤ p) {a b r₀ : ℝ} (hab 
 
 theorem innerRadial_zero {p : ℕ} (hp : 1 ≤ p) {a b r₀ : ℝ} (ha : 0 ≤ a) (hab : a < b) :
     innerRadial p a b r₀ 0 = 0 := by
-  rw [innerRadial, coneStep_eq_zero hab ha, zero_pow (by omega)]
+  rw [innerRadial, timeCutoff_eq_zero_of_le hab ha, zero_pow (by omega)]
   ring
 
 theorem innerRadial_of_ge {p : ℕ} {a b r₀ d : ℝ} (hab : a < b) (hd : b ≤ d) :
     innerRadial p a b r₀ d = 3 / 2 + Geometry.Euclidean.EuclidShape.profileSlope * (d - r₀) := by
-  rw [innerRadial, coneStep_eq_one hab hd]
+  rw [innerRadial, timeCutoff_eq_one_of_le hab hd]
   ring
 
 theorem outerRadial_of_ge {p : ℕ} {a b r₀ d : ℝ} (hab : a < b) (hd : b ≤ d) :
     outerRadial p a b r₀ d = 3 - Geometry.Euclidean.EuclidShape.profileSlope * (d - r₀) := by
-  rw [outerRadial, coneStep_eq_one hab hd]
+  rw [outerRadial, timeCutoff_eq_one_of_le hab hd]
   ring
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
@@ -305,8 +307,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.outerRadial_g
   have hB : 3 ≤ 3 - Geometry.Euclidean.EuclidShape.profileSlope * (‖z‖ - σ.radThree) := by
     unfold Geometry.Euclidean.EuclidShape.profileSlope
     linarith [hp.2.2.2.2.2.2.2.2.2.2.2.2.2.1]
-  have hτ0 := coneStep_nonneg σ.outerBlendStart σ.outerBlendEnd ‖z‖
-  have hτ1 := coneStep_le_one σ.outerBlendStart σ.outerBlendEnd ‖z‖
+  have hτ0 := (timeCutoff_mem_Icc σ.outerBlendStart σ.outerBlendEnd ‖z‖).1
+  have hτ1 := (timeCutoff_mem_Icc σ.outerBlendStart σ.outerBlendEnd ‖z‖).2
   unfold outerRadial
   nlinarith only [hA, hB, hτ0, hτ1,
     mul_nonneg hτ0 (by linarith : (0 : ℝ) ≤ 3 - Geometry.Euclidean.EuclidShape.profileSlope * (‖z‖ - σ.radThree) - 3),
@@ -365,7 +367,7 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.preFold_regio
       σ.angleZeroAtThree z + σ.nuThree 1 σ.cornerShrink z * σ.angleOneAtThree z : ℝ) : ℂ) * I) := by
   have hab := σ.params.2.2.2.2.2.2.2.2.1
   rw [σ.preFold_regionThree hz, Geometry.Euclidean.EuclidShape.foldCornerThree, Geometry.Euclidean.EuclidShape.cornerThree, Geometry.Euclidean.EuclidShape.angleCornerThree,
-    outerRadial_of_ge hab h, coneStep_eq_one hab h, ← Geometry.Euclidean.EuclidShape.modThree_eq]
+    outerRadial_of_ge hab h, timeCutoff_eq_one_of_le hab h, ← Geometry.Euclidean.EuclidShape.modThree_eq]
   simp only [ofReal_zero, zero_add, sub_self, zero_mul, one_mul]
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.image_regionThree {z : ℂ} (hz : z ∈ σ.regionThree) :
@@ -396,8 +398,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.image_regionT
     obtain ⟨a0, a10, a1π⟩ := σ.angles_three hT h0 h1 h2
     have hM := σ.modThree_pos d1.2.2
     set ν := σ.nuThree 1 σ.cornerShrink z with hν
-    have hν0 : 0 ≤ ν := coneStep_nonneg _ _ _
-    have hν1 : ν ≤ 1 := coneStep_le_one _ _ _
+    have hν0 : 0 ≤ ν := (timeCutoff_mem_Icc _ _ _).1
+    have hν1 : ν ≤ 1 := (timeCutoff_mem_Icc _ _ _).2
     set Θ := (1 - ν) * σ.angleZeroAtThree z + ν * σ.angleOneAtThree z with hΘ
     have hΘ1 : σ.angleOneAtThree z ≤ Θ := by
       nlinarith only [hΘ, hν, hν0, hν1, a0, a10, a1π]
@@ -507,8 +509,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerOn
   have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ico (σ.im_bridgeOne_nonneg hz) hp1
   have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioc (σ.im_bridgeTwo_nonneg hz) hp2
   have hψ := σ.psiOne_mem hz h0 h1
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    (σ.p₁_mul_le hψ.1 hψ.2) (Analysis.Real.convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
+    (σ.p₁_mul_le hψ.1 hψ.2) (Analysis.Real.convex_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
       ⟨a1.1, a1.2.le⟩ ⟨a2.1.le, a2.2⟩)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTwo_mem {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0) (h1 : z ≠ σ.vertexOne)
@@ -521,8 +523,8 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTw
   have hψ := σ.psiTwo_mem hz h1 h2
   have a2' : 0 ≤ σ.angleTwoAtTwo z ∧ σ.angleTwoAtTwo z < Real.pi := a2
   have a0' : 0 < σ.angleZeroAtTwo z ∧ σ.angleZeroAtTwo z ≤ Real.pi := a0
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    (σ.p₂_mul_le hψ.1 hψ.2) (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
+    (σ.p₂_mul_le hψ.1 hψ.2) (Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
       ⟨a2'.1, a2'.2.le⟩ ⟨a0'.1.le, a0'.2⟩)
 
 def _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.arcOne (d φ : ℝ) : ℂ :=
@@ -947,9 +949,9 @@ theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleCornerTh
   obtain ⟨a0, a10, a1π⟩ := σ.angles_three hz h0 h1 h2
   have hψ := σ.discAngle_mem hz h0
   have hp := σ.p₃_mul_le hψ.1 hψ.2.1
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _)
-    ⟨by linarith, by linarith⟩ (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _)
-      (coneStep_le_one _ _ _) ⟨by linarith, a1π⟩ ⟨a0, by linarith⟩)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2)
+    ⟨by linarith, by linarith⟩ (Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1)
+      ((timeCutoff_mem_Icc _ _ _).2) ⟨by linarith, a1π⟩ ⟨a0, by linarith⟩)
 
 theorem _root_.DifferentialGeometry.Geometry.Euclidean.EuclidShape.angleThree_lt {r ψ ψ' : ℝ} (hr0 : 0 < r) (hr1 : r ≤ 1) (h0 : 0 ≤ ψ) (hψ : ψ < ψ')
     (h1 : ψ' ≤ σ.θ₃)

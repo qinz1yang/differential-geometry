@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Geometry.Hyperbolic.PoincareDisc
 public import DifferentialGeometry.Geometry.Hyperbolic.ConeCoordinates
@@ -10,6 +11,7 @@ public import DifferentialGeometry.Analysis.Complex.NormSq
 public import DifferentialGeometry.Geometry.Euclidean.TwoCircle
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.Calculus.TwoCircleAngle
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -624,8 +626,8 @@ theorem exists_hasDerivAt_angleHole (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < 
   refine ⟨_, ?_, h⟩
   simp only [Function.comp_apply, horoCurve_zero, Pi.sub_apply, mul_one]
   have hn := Analysis.Parabolic.Energy.deriv_timeCutoff_nonneg hab (horoX z)
-  have h0 := coneStep_nonneg a b (horoX z)
-  have h1 := coneStep_le_one a b (horoX z)
+  have h0 := (timeCutoff_mem_Icc a b (horoX z)).1
+  have h1 := (timeCutoff_mem_Icc a b (horoX z)).2
   have hc : Analysis.Parabolic.Energy.timeCutoff a b (horoX z) * d₀ + (1 - Analysis.Parabolic.Energy.timeCutoff a b (horoX z)) * d₂ < 0 := by
     rcases eq_or_lt_of_le h0 with h' | h'
     · rw [← h']
@@ -705,7 +707,7 @@ theorem cornerZero_eq_bridgeZero {a b : ℝ} (hab : a < b) {z : ℂ} (hz : 0 < z
     (hX : b ≤ horoX z) : σ.cornerZero a b z = σ.bridgeZero z := by
   have hp := DifferentialGeometry.Geometry.Euclidean.halfArg_polar (σ.holeModulus_pos z) (σ.three_halves_hole_pos hz)
     (σ.bridgeZero_hole_sq hz)
-  rw [cornerZero, angleHole, coneStep_eq_one hab hX]
+  rw [cornerZero, angleHole, timeCutoff_eq_one_of_le hab hX]
   simp only [one_mul, sub_self, zero_mul, add_zero]
   rw [angleZeroHole, ← hp]
   apply Complex.ext <;> simp
@@ -714,7 +716,7 @@ theorem cornerZero_eq_bridgeTwo (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < b) {
     (hz : z ∈ σ.domTwo) (hX : horoX z ≤ a) : σ.cornerZero a b z = σ.bridgeTwo z := by
   have hp := negHalfArg_polar (σ.holeModulus_pos z) (σ.bridgeTwo_hole_pos hθ hz)
     (σ.bridgeTwo_hole_sq hθ hz)
-  rw [cornerZero, angleHole, coneStep_eq_zero hab hX]
+  rw [cornerZero, angleHole, timeCutoff_eq_zero_of_le hab hX]
   simp only [zero_mul, sub_zero, one_mul, zero_add]
   rw [angleTwoHole, ← hp]
   apply Complex.ext <;> simp
@@ -726,8 +728,8 @@ theorem cornerZero_refl_zero {a b : ℝ} (hab : a < b) {z : ℂ} (hX : b ≤ hor
     simp [Geometry.Hyperbolic.cuspZeroHeight, ConeShape.refl, normSq_apply]
   have hβ : σ.angleZeroHole (σ.refl 0 z) = -σ.angleZeroHole z := by
     rw [angleZeroHole, angleZeroHole, σ.bridgeZero_refl_zero, e1, conj_re, conj_im, halfArg_neg]
-  rw [cornerZero, cornerZero, angleHole, angleHole, coneStep_eq_one hab hX,
-    coneStep_eq_one hab hX', hβ, e1]
+  rw [cornerZero, cornerZero, angleHole, angleHole, timeCutoff_eq_one_of_le hab hX,
+    timeCutoff_eq_one_of_le hab hX', hβ, e1]
   simp only [one_mul, sub_self, zero_mul, add_zero, map_add, map_mul, Complex.conj_ofReal,
     map_div₀, map_ofNat]
   rw [← Complex.exp_conj]
@@ -741,8 +743,8 @@ theorem cornerZero_refl_two (hθ : σ.θ₂ = 0) {a b : ℝ} (hab : a < b) {z : 
   have hγ : σ.angleTwoHole (σ.refl 2 z) = 2 * Real.pi - σ.angleTwoHole z := by
     rw [angleTwoHole, angleTwoHole, σ.bridgeTwo_refl_two hθ hz, e1, conj_re, conj_im,
       negHalfArg_neg]
-  rw [cornerZero, cornerZero, angleHole, angleHole, coneStep_eq_zero hab hX,
-    coneStep_eq_zero hab hX', hγ, e1]
+  rw [cornerZero, cornerZero, angleHole, angleHole, timeCutoff_eq_zero_of_le hab hX,
+    timeCutoff_eq_zero_of_le hab hX', hγ, e1]
   simp only [zero_mul, sub_zero, one_mul, zero_add, map_add, map_mul, Complex.conj_ofReal,
     map_div₀, map_ofNat]
   rw [Complex.exp_two_pi_sub_mul_I]

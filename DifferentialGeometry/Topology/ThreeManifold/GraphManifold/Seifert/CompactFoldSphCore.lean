@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Parabolic.Energy.TimeCutoff
 public import DifferentialGeometry.Analysis.Complex.Ray
 public import DifferentialGeometry.Analysis.Complex.StereographicRotation
 public import DifferentialGeometry.Analysis.Complex.Polar
@@ -15,6 +16,7 @@ public import DifferentialGeometry.Geometry.Euclidean.EuclidShapeFold
 public import DifferentialGeometry.Analysis.Complex.PolarJacobian
 public import DifferentialGeometry.Analysis.Complex.Circle
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
+open DifferentialGeometry.Analysis.Parabolic.Energy (timeCutoff_eq_zero_of_le timeCutoff_eq_one_of_le timeCutoff_mem_Icc)
 
 @[expose] public section
 
@@ -38,8 +40,8 @@ theorem sphCanonF_lt_one {τ x : ℝ} (hτ0 : 0 < τ) (hx0 : 0 ≤ x) (hx : x �
 
 theorem sphInnerRadial_lt_two {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 < τ) (hx0 : 0 ≤ x) (hx : x ≤ 1) :
     sphInnerRadial p a b τ x < 2 := by
-  have hs0 := coneStep_nonneg a b x
-  have hs1 := coneStep_le_one a b x
+  have hs0 := (timeCutoff_mem_Icc a b x).1
+  have hs1 := (timeCutoff_mem_Icc a b x).2
   have hF := sphCanonF_lt_one hτ0 hx0 hx
   have hxp : x ^ p ≤ 1 := pow_le_one₀ hx0 hx
   have hA : 0 < 2 - x ^ p / 2 := by linarith only [hxp]
@@ -52,8 +54,8 @@ theorem sphInnerRadial_lt_two {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 < τ) (hx0 : 
 
 theorem sphOuterRadial_lt_sph {p : ℕ} {a b τ x : ℝ} (hτ0 : 0 ≤ τ) (hτ1 : τ < 1) (hx : 0 < x) :
     sphOuterRadial p a b τ x < 7 / 2 := by
-  have hs0 := coneStep_nonneg a b x
-  have hs1 := coneStep_le_one a b x
+  have hs0 := (timeCutoff_mem_Icc a b x).1
+  have hs1 := (timeCutoff_mem_Icc a b x).2
   have hF := sphCanonF_ge hτ0 hτ1 hx.le
   have hA : 0 < 7 / 2 - (7 / 2 - x ^ p / 2) := by
     have h : 0 < x ^ p := pow_pos hx p
@@ -342,8 +344,8 @@ theorem sphAngleCornerOne_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a1 := DifferentialGeometry.Analysis.halfArg_mem_Icc r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
   have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r2.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
   unfold sphAngleCornerOne sphLensSwitch sphPsiOne sphAngleOneAtOne sphAngleTwoAtOne
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
-    (Analysis.Real.convex_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hb
+    (Analysis.Real.convex_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) a1 a2)
 
 theorem sphAngleCornerOne_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) :
@@ -364,8 +366,8 @@ theorem sphAngleCornerOne_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ioo r1.1 j1
   have a2 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioo r2.2 j2
   unfold sphAngleCornerOne sphLensSwitch sphPsiOne sphAngleOneAtOne sphAngleTwoAtOne
-  exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
-    (DifferentialGeometry.Analysis.Real.angle_open_combo_swap (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a1 a2)
+  exact Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hb
+    (DifferentialGeometry.Analysis.Real.angle_open_combo_swap ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) a1 a2)
 
 theorem sphAngleCornerTwo_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
@@ -380,8 +382,8 @@ theorem sphAngleCornerTwo_mem_Icc (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a2 := DifferentialGeometry.Analysis.halfArg_mem_Icc r2.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeTwo_nonneg_sphInj hs hz)
   have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
   unfold sphAngleCornerTwo sphLensSwitch sphPsiTwo sphAngleTwoAtTwo sphAngleZeroAtTwo
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
-    (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a2 a0)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hb
+    (Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) a2 a0)
 
 theorem sphAngleCornerTwo_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) :
@@ -402,8 +404,8 @@ theorem sphAngleCornerTwo_mem_Ioo (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a2 := DifferentialGeometry.Analysis.halfArg_mem_Ioo r2.1 j2
   have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioo r0.2 j0
   unfold sphAngleCornerTwo sphLensSwitch sphPsiTwo sphAngleTwoAtTwo sphAngleZeroAtTwo
-  exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb
-    (Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a2 a0)
+  exact Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hb
+    (Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) a2 a0)
 
 theorem sphAngleCornerThree_mem_Icc (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
@@ -418,8 +420,8 @@ theorem sphAngleCornerThree_mem_Icc (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Icc r0.2 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeZero_nonneg_sphInj hs hz)
   have a1 := DifferentialGeometry.Analysis.halfArg_mem_Icc r1.1 (_root_.DifferentialGeometry.Topology.ThreeManifold.Seifert.CompactShape.im_sphBridgeOne_nonneg_sphInj hs hz)
   unfold sphAngleCornerThree sphNuThree sphAngleZeroAtThree sphAngleOneAtThree
-  exact Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb'
-    (Analysis.Real.convex_mem_angle (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a0 a1)
+  exact Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hb'
+    (Analysis.Real.convex_mem_angle ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) a0 a1)
 
 theorem sphAngleCornerThree_mem_Ioo (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.triangle)
     (hpos : ∀ i, 0 < σ.wallSide i z) :
@@ -439,8 +441,8 @@ theorem sphAngleCornerThree_mem_Ioo (a b w δ : ℝ) {z : ℂ} (hz : z ∈ σ.tr
   have a0 := DifferentialGeometry.Analysis.negHalfArg_mem_Ioo r0.2 j0
   have a1 := DifferentialGeometry.Analysis.halfArg_mem_Ioo r1.1 j1
   unfold sphAngleCornerThree sphNuThree sphAngleZeroAtThree sphAngleOneAtThree
-  exact Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) hb'
-    (Analysis.Real.angle_open_combo (coneStep_nonneg _ _ _) (coneStep_le_one _ _ _) a0 a1)
+  exact Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) hb'
+    (Analysis.Real.angle_open_combo ((timeCutoff_mem_Icc _ _ _).1) ((timeCutoff_mem_Icc _ _ _).2) a0 a1)
 
 theorem sphCornerOne_bounds (a b β β' : ℝ) {z : ℂ} (hz : z ∈ σ.triangle) (h0 : z ≠ 0)
     (h1 : z ≠ σ.vertexOne) (h2 : z ≠ σ.vertexTwo) :
