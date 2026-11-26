@@ -9112,6 +9112,7 @@ public import DifferentialGeometry.Geometry.Curvature.SmoothRestrictedRoundCylin
 public import DifferentialGeometry.Geometry.Curvature.SmoothRicciEigenpair
 public import DifferentialGeometry.Geometry.Curvature.SmoothRoundCylinderLeastRicci
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
+public import DifferentialGeometry.Geometry.Curvature.Sphere.RoundMetricNonnegative
 public import DifferentialGeometry.Geometry.Curvature.SphericalCover
 public import DifferentialGeometry.Geometry.Curvature.SplittingFactorCurvature
 public import DifferentialGeometry.Geometry.Curvature.Stability.SectionalLowerBound
@@ -12336,7 +12337,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarWindow
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationCriteria
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationFromRecords
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledBallEscape
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledShiEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamImage

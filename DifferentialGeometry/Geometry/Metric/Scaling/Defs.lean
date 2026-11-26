@@ -76,4 +76,10 @@ theorem contMDiff_scaleMetric_inner_section
             rw [smul_smul, inv_mul_cancel₀ (ne_of_gt hc), one_smul]
   contMDiff := contMDiff_scaleMetric_inner_section (I := I) c g
 
+theorem scaleMetric_congr (g : SmoothRiemannianMetric I M) {c d : ℝ}
+    (hc : 0 < c) (hd : 0 < d) (hcd : c = d) :
+    scaleMetric c hc g = scaleMetric d hd g := by
+  subst d
+  rfl
+
 end DifferentialGeometry

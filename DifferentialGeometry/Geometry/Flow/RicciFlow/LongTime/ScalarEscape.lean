@@ -1,6 +1,7 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledBallEscape
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Scaling.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeScalarEscape
 
@@ -166,7 +167,7 @@ theorem exists_guard_scalar_escape
     mul_pos hHbasePos (inv_pos.mpr (sq_pos_of_pos (hsmall (φ i)).1))
   have hmetricSeed (i : ℕ) : scaleMetric (Q i) (hQ i) (metric i) =
       scaleMetric (Qseed i) (hQseed i) (metric i) :=
-    guard_scaleMetric_congr (metric i) (hQ i) (hQseed i) (hscaleSeed i)
+    DifferentialGeometry.scaleMetric_congr (metric i) (hQ i) (hQseed i) (hscaleSeed i)
   have hanchorPrimary (i : ℕ) : metricScalarAt (metric i) (anchor i) = Q i :=
     (hanchorR i).trans (hscaleSeed i).symm
   have hnormPrimary (i : ℕ) :

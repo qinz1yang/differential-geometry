@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.InteriorAtlas
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import DifferentialGeometry.Topology.Embedding.CrossModelHalfSpace
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Order.ZeroLEOne
 import all Mathlib.Algebra.Ring.Defs
@@ -124,6 +125,22 @@ theorem isSmoothEmbedding_interiorAtlas [IsManifold J ∞ N] [BoundarylessManifo
     exact h.codChart.mem_interior_extend_target (h.codChart.map_source h.mem_codChart_source)
       (extend_mem_interior_range_of_mem_maximalAtlas h.codChart_mem_maximalAtlas
         h.mem_codChart_source BoundarylessManifold.isInteriorPoint)
+
+theorem exists_interiorLift_isSmoothEmbedding
+    [IsManifold J ∞ N]
+    {X : Type*} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 2) X]
+    {O : TopologicalSpace.Opens N} [BoundarylessManifold J O]
+    {φ : X → N} (hφ : IsSmoothEmbedding (𝓡∂ 2) J ∞ φ)
+    (hO : ∀ x, φ x ∈ O) :
+    let _ := DifferentialGeometry.Manifold.interiorChartedSpace J ∞ (M := O)
+    ∃ D : X → O, (∀ x, (D x : N) = φ x) ∧
+      IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, F) ∞ D := by
+  have hD1 : IsSmoothEmbedding (𝓡∂ 2) J ∞
+      (fun x => (⟨φ x, hO x⟩ : O)) :=
+    isSmoothEmbedding_intoOpen (𝓡∂ 2) J O _ hφ
+  have hD2 := isSmoothEmbedding_interiorAtlas (J := J) hD1
+  intro _
+  exact ⟨fun x => ⟨φ x, hO x⟩, fun x => rfl, hD2⟩
 
 end InteriorAtlas
 

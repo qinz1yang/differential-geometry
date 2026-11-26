@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTraceDistance
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledBallEscape
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Scaling.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolumeBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointedCompactness
@@ -379,7 +380,14 @@ theorem exists_prepared_time_scalar_escape_bdd
     obtain ⟨W, _hchart, _hgap⟩ := hi
     have hzBall : z ∈ rbq i (anchor i) 1 := hz
     dsimp only [rbq] at hzBall
-    rw [escape_scaled_ball_eq (metric i) (anchor i) (hQbase i) 1] at hzBall
+    have hsqrt : Real.sqrt (Qbase i) * (1 / Real.sqrt (Qbase i)) = 1 := by
+      field_simp [(Real.sqrt_pos.mpr (hQbase i)).ne']
+    have hscaleBall : riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
+        (anchor i) 1 = riemannianBallOf (metric i) (anchor i) (1 / Real.sqrt (Qbase i)) := by
+      simpa only [hsqrt] using
+        (riemannianBallOf_scaleMetric (Qbase i) (hQbase i) (metric i) (anchor i)
+          (1 / Real.sqrt (Qbase i)))
+    rw [hscaleBall] at hzBall
     have hradius : 1 / Real.sqrt (Qbase i) ≤ W.radius := by
       simpa only [hanchorR i, one_div] using W.radius_lower
     have hbz := (W.scalar_bounds z
@@ -440,7 +448,14 @@ theorem exists_prepared_time_scalar_escape_bdd
       intro w hw
       have hwN : w ∈ rbq i (anchor i) Rwide := by
         dsimp only [rbq]
-        rw [escape_scaled_ball_eq (metric i) (anchor i) (hQbase i) Rwide, ← hradius]
+        have hsqrtR : Real.sqrt (Qbase i) * (Rwide / Real.sqrt (Qbase i)) = Rwide := by
+          field_simp [(Real.sqrt_pos.mpr (hQbase i)).ne']
+        have hscaleBall : riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
+            (anchor i) Rwide = riemannianBallOf (metric i) (anchor i) (Rwide / Real.sqrt (Qbase i)) := by
+          simpa only [hsqrtR] using
+            (riemannianBallOf_scaleMetric (Qbase i) (hQbase i) (metric i) (anchor i)
+              (Rwide / Real.sqrt (Qbase i)))
+        rw [hscaleBall, ← hradius]
         exact hw
       have hR : scalarAt i w ≤ B * Qbase i :=
         (div_le_iff₀ (hQbase i)).mp (hi w hwN)
@@ -638,7 +653,7 @@ theorem exists_guard_scalar_escape_bdd
     mul_pos hHbasePos (inv_pos.mpr (sq_pos_of_pos (hsmall (φ i)).1))
   have hmetricSeed (i : ℕ) : (Xall.obj i).metric =
       scaleMetric (Qseed i) (hQseed i) (metric i) :=
-    guard_scaleMetric_congr (metric i) (hQ i) (hQseed i) (hscaleSeed i)
+    DifferentialGeometry.scaleMetric_congr (metric i) (hQ i) (hQseed i) (hscaleSeed i)
   have hanchorPrimary (i : ℕ) : sc i (anchor i) = Q i :=
     (hanchorR i).trans (hscaleSeed i).symm
   have hnormPrimary (i : ℕ) :

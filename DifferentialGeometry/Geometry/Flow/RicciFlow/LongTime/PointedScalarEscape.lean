@@ -2,7 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaledBallEscape
+public import DifferentialGeometry.Geometry.Metric.Distance.Ball
+public import DifferentialGeometry.Geometry.Metric.Scaling.Defs
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolumeBase
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointedCompactness
 
@@ -214,7 +215,14 @@ theorem exists_scalar_escape_of_local_curvature_derivative_bounds
     obtain ⟨W, _hchart, _hgap⟩ := hi
     have hzBall : z ∈ riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
         (anchor i) 1 := hz
-    rw [escape_scaled_ball_eq (metric i) (anchor i) (hQbase i) 1] at hzBall
+    have hsqrt : Real.sqrt (Qbase i) * (1 / Real.sqrt (Qbase i)) = 1 := by
+      field_simp [(Real.sqrt_pos.mpr (hQbase i)).ne']
+    have hscaleBall : riemannianBallOf (scaleMetric (Qbase i) (hQbase i) (metric i))
+        (anchor i) 1 = riemannianBallOf (metric i) (anchor i) (1 / Real.sqrt (Qbase i)) := by
+      simpa only [hsqrt] using
+        (riemannianBallOf_scaleMetric (Qbase i) (hQbase i) (metric i) (anchor i)
+          (1 / Real.sqrt (Qbase i)))
+    rw [hscaleBall] at hzBall
     have hradius : 1 / Real.sqrt (Qbase i) ≤ W.radius := by
       simpa only [hanchorR i, one_div] using W.radius_lower
     have hbz := (W.scalar_bounds z
