@@ -11416,7 +11416,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualWithSlabDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualWithTruncatedDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DuhamelWindow
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmbeddingInverseComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyCoresPost
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EmptyThickCores
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Enhanced
@@ -15376,6 +15375,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalCoordinates
 public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalRadii
 public import DifferentialGeometry.Geometry.Hyperbolic.Circle
 public import DifferentialGeometry.Geometry.Hyperbolic.CkChartError
+public import DifferentialGeometry.Geometry.Hyperbolic.CkEmbeddingComparison
 public import DifferentialGeometry.Geometry.Hyperbolic.CkError
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricImmersion
@@ -25216,6 +25216,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassMinima
 public import DifferentialGeometry.Topology.ThreeManifold.FundamentalClassWellDefined
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.BoundaryTori
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponentCover
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponentOwner
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponents
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CircleFibration

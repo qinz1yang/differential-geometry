@@ -287,12 +287,6 @@ theorem hgrad_of_selection_sameSlab_Cg {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {C
   rw [Real.coe_toNNReal _ hC2]
   exact W.gradient w
 
-theorem hcondC_of_global {P : ℝ → ℝ → ℕ → Prop}
-    (h : ∀ D T : ℝ, 0 < D → 0 < T → ∀ᶠ n in atTop, P D T n) :
-    ∀ φ : ℕ → ℕ, StrictMono φ → ∀ D T : ℝ, 0 < D → 0 < T →
-      ∀ᶠ n in map φ atTop, P D T n :=
-  fun _ hφ D T hD hT => (h D T hD hT).filter_mono hφ.tendsto_atTop
-
 section Seq
 
 variable {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}

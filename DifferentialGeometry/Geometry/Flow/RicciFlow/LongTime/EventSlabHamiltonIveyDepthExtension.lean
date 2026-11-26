@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthHamiltonIveyExtension
+public import DifferentialGeometry.Analysis.Order.EventualBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
 
 @[expose] public section
@@ -160,8 +161,9 @@ theorem exists_subsequence_traced_extension_late_hamilton_ivey
     (hpinch_of_extendAt_win hend hGi hat hts hpinch hT₀ Hs ts ys R hHs hts' hRn)
     hε hεX hεN hqs hwitC (Ctime := 2 * Ctime) (Cq := 2) (qcan := fun n => 2 * qcan n) hqcan2
     (fun φ hφ D T _K hD hT _hK _htr =>
-      hcondC_of_global (hderiv_of_extendAt hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts')
-        φ hφ D T hD hT) hbcadC
+      Filter.eventually_map_of_strictMono
+        (hderiv_of_extendAt hend hGi hat hts hqcan hslab hderG Hs ts ys R hHs hts'
+          D T hD hT) hφ) hbcadC
 
 private theorem scalar_eq_of_eventPrefix_P6CDH (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {T : ℝ} (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)

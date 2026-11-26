@@ -1,18 +1,21 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
+public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
+public import DifferentialGeometry.Geometry.Hyperbolic.CkError
+public import DifferentialGeometry.Geometry.Metric.Convergence.Defs
+public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCross
+public import DifferentialGeometry.Geometry.Metric.Pullback.DerivativeNorm
 public import DifferentialGeometry.Topology.Embedding.InverseLift
 public import DifferentialGeometry.Geometry.Metric.Pullback.EmbeddingPullback
 public import DifferentialGeometry.Geometry.Metric.CkCloseness
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget
+public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingFromOpen
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 
 @[expose] public section
 
 open DifferentialGeometry.Geometry.Metric
-
-set_option autoImplicit false
 
 noncomputable section
 
@@ -20,7 +23,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic
 open DifferentialGeometry.CheegerGromovCompactness TopologicalSpace Set Manifold
 open scoped Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.LongTime
+namespace DifferentialGeometry.Geometry.Hyperbolic
 
 universe u
 
@@ -182,4 +185,4 @@ theorem exists_local_embedding_comparison_of_hyperbolic_models (H : FiniteVolume
   exact (congrArg (fun g => metricDerivNorm j g (H.metric.restrictOpen V)
     (H.metric.restrictOpen V) (⟨p, hp⟩ : V)) (hk _ _)).trans_lt hfinal
 
-end DifferentialGeometry.RicciFlow.LongTime
+end DifferentialGeometry.Geometry.Hyperbolic

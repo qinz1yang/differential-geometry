@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.PlugSideCapping
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutComponents
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveTerminal
+public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.CarrierComponentCover
 
 @[expose] public section
 section
@@ -66,33 +67,6 @@ theorem cross_of_fold_fibre_relation {K W : CompactCarrier.{u}}
   · rintro ⟨a, hx, hy⟩
     rw [hx, hy]
     exact (hrel _ _).mpr (Or.inr ⟨a, Or.inl ⟨rfl, rfl⟩⟩)
-
-theorem cover_of_surjective_components {K W : CompactCarrier.{u}}
-    (D : K.Components) (hD : D.count = 2) (fold : K.Carrier → W.Carrier)
-    (hsurj : Surjective fold) (y : W.Carrier) :
-    (∃ x : D.piece (Fin.cast hD.symm (0 : Fin 2)), fold x = y) ∨
-      ∃ x : D.piece (Fin.cast hD.symm (1 : Fin 2)), fold x = y := by
-  obtain ⟨x, hx⟩ := hsurj y
-  have hm : x ∈ ⋃ i, (D.piece i : Set K.Carrier) := D.covers.symm ▸ mem_univ x
-  obtain ⟨i, hi⟩ := mem_iUnion.mp hm
-  have hi2 : i.val = 0 ∨ i.val = 1 := by
-    have hlt : i.val < 2 := hD ▸ i.isLt
-    omega
-  rcases hi2 with h0 | h1
-  · left
-    have hcast : Fin.cast hD.symm (0 : Fin 2) = i := by
-      apply Fin.ext
-      have hval : (Fin.cast hD.symm (0 : Fin 2)).val = 0 := by
-        simp
-      omega
-    exact ⟨⟨x, hcast ▸ hi⟩, hx⟩
-  · right
-    have hcast : Fin.cast hD.symm (1 : Fin 2) = i := by
-      apply Fin.ext
-      have hval : (Fin.cast hD.symm (1 : Fin 2)).val = 1 := by
-        simp [Fin.cast]
-      omega
-    exact ⟨⟨x, hcast ▸ hi⟩, hx⟩
 
 theorem isOrientedFold_restrict_piece {K W : CompactCarrier.{u}} (D : K.Components)
     (hD : D.count = 2) {F : K.Carrier → W.Carrier}
@@ -306,8 +280,8 @@ end Cross
 theorem plugCutFactor_covers (y : W.Carrier) :
     (∃ x, E.plugCutFactor h hlin d hs heq hc hn 0 x = y) ∨
       ∃ x, E.plugCutFactor h hlin d hs heq hc hn 1 x = y := by
-  rcases cover_of_surjective_components D₀ rfl (sphereCutFold (c₀))
-    (sphereCut_projection_surjective (c₀)) y with ⟨x, hx⟩ | ⟨x, hx⟩
+  rcases CompactCarrier.Components.exists_mem_piece_of_surjective_of_count_eq_two
+    D₀ rfl (sphereCutFold (c₀)) (sphereCut_projection_surjective (c₀)) y with ⟨x, hx⟩ | ⟨x, hx⟩
   · exact Or.inl ⟨x, hx⟩
   · exact Or.inr ⟨x, hx⟩
 

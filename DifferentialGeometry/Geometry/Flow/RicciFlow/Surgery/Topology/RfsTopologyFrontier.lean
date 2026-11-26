@@ -25,16 +25,6 @@ def RfsHurewiczFrontier (M : Type u) [TopologicalSpace M] : Prop :=
     DifferentialGeometry.Topology.SphereHurewiczTwoCanonical M ∧
       DifferentialGeometry.Topology.SphereHurewiczThreeCanonical M
 
-open DifferentialGeometry.Topology in
-theorem squareSphereCollapseIsGenerator_iff_exists_relativeFunctional :
-    SquareSphereCollapseIsGenerator.{u} ↔
-      ∃ ψ : DifferentialGeometry.Topology.integralRelativeHomology 2
-          DifferentialGeometry.Topology.liftedSphereBasepoint.{u} →ₗ[ℤ] ℤ,
-        ψ (DifferentialGeometry.Topology.integralAbsoluteToRelative 2
-          DifferentialGeometry.Topology.liftedSphereBasepoint.{u}
-          DifferentialGeometry.Topology.squareSphereFundamentalClass.{u}) = 1 :=
-  squareSphereFundamentalClass_isSphereHomologyGenerator_iff_exists_relative_functional
-
 theorem exists_isSphereHomologyGenerator_one_liftedHomotopySphere :
     ∃ c : DifferentialGeometry.Topology.integralSingularHomology 2
         (DifferentialGeometry.Topology.liftedHomotopySphere.{u} 1),

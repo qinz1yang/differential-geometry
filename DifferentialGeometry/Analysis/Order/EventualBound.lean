@@ -20,6 +20,11 @@ namespace Filter
 
 universe u v
 
+theorem eventually_map_of_strictMono {P : ℕ → Prop} {φ : ℕ → ℕ}
+    (h : ∀ᶠ n in atTop, P n) (hφ : StrictMono φ) :
+    ∀ᶠ n in map φ atTop, P n :=
+  h.filter_mono hφ.tendsto_atTop
+
 theorem exists_positive_test_bound_of_pointwise_eventual_bounds
     {W : Type u} {I : ℕ → Type v} (S : Set W)
     (f : ∀ n, I n → ℝ) (test : W → ∀ n, I n → Prop)
