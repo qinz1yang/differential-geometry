@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.FirstOrderPairing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundLieCorrectionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.RemainderDifferenceBounds
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
@@ -986,7 +987,7 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_background_pairing_h2_bound
               deTurckLieFirstOrderCoeff (I := I) (M := M) g gU gB)) ≤
         (B0 * D3 + B1 * D2 + B1 * A * D2) ^ 2 := by
   obtain ⟨ρr, R0, R1, hρr, hR0, hR1, hricci⟩ :=
-    exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨ρl, L0, L1, hρl, hL0, hL1, hlie⟩ :=
     exists_deTurckLieFirstOrderCoefficient_backgroundDifference_pairing_secondOrder_bound (I := I) (M := M) hDim g gB
   let ρ : ℝ := min ρr ρl

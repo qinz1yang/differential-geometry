@@ -693,8 +693,10 @@ theorem exists_ricciConnectionDifferenceQuadraticDerivativeCoefficient_pairing_s
         covariantJetNormSq (I := I) (M := M) g 2 Y) ≤
       2 * (x ^ 2 + y ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
-    _ ≤ (2 * (x + y)) ^ 2 :=
-      two_mul_sq_add_sq_le_four_mul_sum_sq x y hx0 hy0
+    _ ≤ (2 * (x + y)) ^ 2 := by
+      simpa only [mul_one] using
+        DifferentialGeometry.Analysis.two_mul_sq_add_sq_le_sq_two_mul_add_of_nonneg
+          hx0 hy0 zero_le_one
     _ ≤ (B R * (1 + A) * D) ^ 2 :=
       pow_le_pow_left₀
         (mul_nonneg (by norm_num) (add_nonneg hx0 hy0)) hlead 2
@@ -729,10 +731,6 @@ open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldApplication_sub_left ccOperatorFieldComp operatorFieldComposition_sub_left ccOperatorFieldComp_sub_right operatorFieldComposition_zero_eq_operatorFieldApply ccOperatorFieldComp metricComparisonEndomorphismField operatorFieldApply)
 
 open DifferentialGeometry.Geometry.Connection (slotInsertEndoCc)
-
-private lemma one_add_square_le_square_one_add (x : ℝ) (hx : 0 ≤ x) :
-    1 + x ^ 2 ≤ (1 + x) ^ 2 := by
-  nlinarith only [hx]
 
 private lemma two_mul_sum_le_four_sq
     (x y z : ℝ) (hx : x ≤ z ^ 2) (hy : y ≤ z ^ 2) :
@@ -862,8 +860,10 @@ theorem exists_ricciConnectionDifferenceDerivativeMetricWeight_pairing_secondOrd
         covariantJetNormSq (I := I) (M := M) g 2 Y) ≤
       2 * (x ^ 2 + y ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
-    _ ≤ (2 * (x + y)) ^ 2 :=
-      two_mul_sq_add_sq_le_four_mul_sum_sq x y hx0 hy0
+    _ ≤ (2 * (x + y)) ^ 2 := by
+      simpa only [mul_one] using
+        DifferentialGeometry.Analysis.two_mul_sq_add_sq_le_sq_two_mul_add_of_nonneg
+          hx0 hy0 zero_le_one
     _ = (B R * D2) ^ 2 := by
       simp only [B, x, y]
       ring
@@ -1119,7 +1119,8 @@ theorem exists_ricciConnectionDerivativeTransposedCoefficient_pairing_secondOrde
     refine hDT0.trans ?_
     rw [mul_pow, hSdsq]
     exact mul_le_mul_of_nonneg_left
-      (one_add_square_le_square_one_add A hA) hKd
+      (by simpa only [one_pow] using
+        DifferentialGeometry.Analysis.sq_add_sq_le_sq_add_of_nonneg zero_le_one hA) hKd
   have hDD :
       covariantJetNormSq (I := I) (M := M) g 2 (DT - DU) ≤
         (Bd R * Q) ^ 2 := by
@@ -1198,8 +1199,10 @@ theorem exists_ricciConnectionDerivativeTransposedCoefficient_pairing_secondOrde
         covariantJetNormSq (I := I) (M := M) g 2 Y) ≤
       2 * (x ^ 2 + y ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
-    _ ≤ (2 * (x + y)) ^ 2 :=
-      two_mul_sq_add_sq_le_four_mul_sum_sq x y hx0 hy0
+    _ ≤ (2 * (x + y)) ^ 2 := by
+      simpa only [mul_one] using
+        DifferentialGeometry.Analysis.two_mul_sq_add_sq_le_sq_two_mul_add_of_nonneg
+          hx0 hy0 zero_le_one
     _ ≤ (B R * (1 + A) * Q) ^ 2 :=
       pow_le_pow_left₀ (mul_nonneg (by norm_num) (add_nonneg hx0 hy0)) hlin 2
 

@@ -1,6 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.FirstOrderLipschitzBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.FirstOrderKernel
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.DeTurckLieFirstOrderBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Grid.ConvexJets
+public import DifferentialGeometry.Analysis.Estimates.ProductBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.CometricRaise
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.MetricComparisonStability
@@ -18,6 +22,7 @@ namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
 
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Analysis
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
 open DifferentialGeometry.Geometry.Connection
@@ -32,11 +37,6 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
-
-lemma two_mul_sq_add_sq_le_four_mul_sum_sq
-    (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
-    2 * (x ^ 2 + y ^ 2) ≤ (2 * (x + y)) ^ 2 := by
-  nlinarith only [sq_nonneg x, sq_nonneg y, mul_nonneg hx hy]
 
 private lemma two_mul_two_sq_add_sq_add_sq_le_four_sum_sq
     (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
@@ -56,38 +56,6 @@ variable
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-omit [I.Boundaryless] in
-private theorem cometricRaiseSlot0Field_sub
-    (g : SmoothRiemannianMetric I M) (s : ℕ)
-    (A B : SmoothCcTensor g 0 (s + 2)) :
-    cometricRaiseSlot0Field (I := I) (M := M) g s (A - B) =
-      cometricRaiseSlot0Field (I := I) (M := M) g s A -
-        cometricRaiseSlot0Field (I := I) (M := M) g s B := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [show
-      (cometricRaiseSlot0Field (I := I) (M := M) g s A -
-        cometricRaiseSlot0Field (I := I) (M := M) g s B).toSection x =
-      (cometricRaiseSlot0Field (I := I) (M := M) g s A).toSection x -
-        (cometricRaiseSlot0Field (I := I) (M := M) g s B).toSection x from by
-    rw [SmoothCcTensor.toSection_sub]
-    rfl]
-  rw [cometricRaiseSlot0Field_toSection,
-    cometricRaiseSlot0Field_toSection,
-    cometricRaiseSlot0Field_toSection]
-  rw [show
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
-        (A - B).toSection x) (unitTensor (I := I) (M := M) x) =
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
-        A.toSection x) (unitTensor (I := I) (M := M) x) -
-      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
-        B.toSection x) (unitTensor (I := I) (M := M) x) from by
-    rw [SmoothCcTensor.toSection_sub]
-    rfl]
-  exact ContinuousLinearMap.map_sub _ _ _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 private theorem deTurckLieFirstOrderBackgroundLoweredConnectionDifference_backgroundDifference
@@ -126,7 +94,7 @@ private theorem deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgro
           (-lieCorrectionZeroKappa (I := I) (M := M) g g gB -
             lieCorrectionZeroPbLow (I := I) (M := M) g T g gB)) := by
   simp only [deTurckLieFirstOrderBackgroundRaisedConnectionDifference]
-  rw [← cometricRaiseSlot0Field_sub, ← domDomCongrSection_sub,
+  rw [← raise_sub, ← domDomCongrSection_sub,
     deTurckLieFirstOrderBackgroundLoweredConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T htie]
 
 private noncomputable def deTurckLieFirstOrderBackgroundCoefficientDifference
@@ -166,7 +134,7 @@ private theorem deTurckLieFirstOrderBackgroundRaisedConnectionDifference_differe
           (-lieCorrectionZeroPbLow (I := I) (M := M) g (T - U) g gB)) := by
   rw [deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T hTtie,
     deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gU gB U hUtie]
-  rw [← cometricRaiseSlot0Field_sub, ← domDomCongrSection_sub]
+  rw [← raise_sub, ← domDomCongrSection_sub]
   congr 2
   rw [pbLow_sub (I := I) (M := M) g T U g gB]
   module
@@ -323,7 +291,8 @@ private theorem exists_deTurckLieFirstOrderBackgroundRaisedConnectionDifference_
       _ ≤ 2 * (F0 ^ 2 + D ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add le_rfl hPbT) (by norm_num)
       _ ≤ L ^ 2 := by
-        simpa only [L] using two_mul_sq_add_sq_le_four_mul_sum_sq F0 D hF0 hD
+        simpa only [L, mul_one] using
+          two_mul_sq_add_sq_le_sq_two_mul_add_of_nonneg hF0 hD zero_le_one
   have hPbD : covariantJetNormSq (I := I) (M := M) g 2
       (lieCorrectionZeroPbLow (I := I) (M := M) g (T - U) g gB) ≤
       (D * N) ^ 2 := by
@@ -412,20 +381,6 @@ private theorem reindexCoefficientInputSlots_add
   intro D
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-private theorem reindexCoefficientInputSlots_sub
-    (g : SmoothRiemannianMetric I M) {r s : ℕ}
-    (P Q : SmoothCcTensor g r s) (σ : Equiv.Perm (Fin r)) :
-    reindexCoefficientInputSlots (I := I) (M := M) g r s (P - Q) σ =
-      reindexCoefficientInputSlots (I := I) (M := M) g r s P σ -
-        reindexCoefficientInputSlots (I := I) (M := M) g r s Q σ := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro D
-  rfl
-
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 private theorem deTurckLieTraceCoeffPiece_add
@@ -450,7 +405,7 @@ private theorem deTurckLieTraceCoeffPiece_sub
         deTurckLieTraceCoeffPiece (I := I) (M := M) g gm σ ρ Q := by
   unfold deTurckLieTraceCoeffPiece
   rw [slotExtend_sub, slotExtend_sub, ccOperatorFieldComp_sub_right,
-    reindexCoefficientInputSlots_sub (I := I) (M := M)]
+    reindex_sub_c1 (I := I) (M := M)]
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
@@ -607,8 +562,9 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
         rw [covariantJetNormSq_neg (I := I) (M := M) g 2 Pb]
       _ ≤ 2 * (Fc ^ 2 + (Bp R) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hCovFix hPb) (by norm_num)
-      _ ≤ (L R) ^ 2 :=
-        two_mul_sq_add_sq_le_four_mul_sum_sq Fc (Bp R) hFc (hBp R hR)
+      _ ≤ (L R) ^ 2 := by
+        simpa only [L, mul_one] using
+          two_mul_sq_add_sq_le_sq_two_mul_add_of_nonneg hFc (hBp R hR) zero_le_one
   have hPsi : covariantJetNormSq (I := I) (M := M) g 2 Psi ≤
       (Ppsi R) ^ 2 := by
     change covariantJetNormSq (I := I) (M := M) g 2
@@ -1013,7 +969,7 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
               pureTrace (I := I) (M := M) g gU 2) σ := by
       rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gT σ,
         deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gU σ,
-        reindexCoefficientInputSlots_sub (I := I) (M := M)]
+        reindex_sub_c1 (I := I) (M := M)]
     rw [heq, covariantJetNormSq_reindexCoefficientInputSlots (I := I) (M := M)]
     simpa only [N] using
       htracePair T U gT gU hTtie hUtie hTHst hUHst
@@ -1217,8 +1173,9 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_pairing_seco
       covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y
     _ ≤ 2 * (S ^ 2 + (C * N) ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
-    _ ≤ (2 * (S + C * N)) ^ 2 :=
-      two_mul_sq_add_sq_le_four_mul_sum_sq S (C * N) hS (mul_nonneg hC hN)
+    _ ≤ (2 * (S + C * N)) ^ 2 := by
+      simpa only [mul_one] using
+        two_mul_sq_add_sq_le_sq_two_mul_add_of_nonneg hS (mul_nonneg hC hN) zero_le_one
     _ ≤ (B0 * D3 + B1 * N + B1 * A * N) ^ 2 :=
       pow_le_pow_left₀
         (mul_nonneg (by norm_num) (add_nonneg hS (mul_nonneg hC hN)))

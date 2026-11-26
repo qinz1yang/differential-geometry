@@ -1,5 +1,12 @@
 module
 
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.CometricRaise
+public import DifferentialGeometry.Geometry.Operator.SymmetricEndomorphism.MetricComparisonStability
+public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.CovariantJetDecomposition.DeTurckLie.FirstOrderCoefficient
+public import DifferentialGeometry.Analysis.Estimates.ProductBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.RadiusFree
+public import DifferentialGeometry.Analysis.FunctionalAnalysis.TensorField.SymmetricPerturbationBound
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.TameEnvelope
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Defs
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.LoweredRepresentation
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.UnitModel
@@ -1140,6 +1147,118 @@ theorem deTurckLieFirstOrderBackgroundLoweredConnectionDifference_eq_neg_lieCorr
       ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)),
     map_neg, neg_apply]
   ring
+section
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+  [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+open DifferentialGeometry.Analysis.Parabolic
+open DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation
+open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
+open DifferentialGeometry.Geometry.Operator
+open DifferentialGeometry.Tensor.RSTensor
+open DifferentialGeometry.Integral.Connection
+open DifferentialGeometry.Integral.DivergenceTheorem
+open DifferentialGeometry.Integral.Measure
+open DifferentialGeometry.RicciFlow
+
+omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+omit [I.Boundaryless] in
+theorem raise_sub
+    (g : SmoothRiemannianMetric I M) (s : ℕ)
+    (A B : SmoothCcTensor g 0 (s + 2)) :
+    cometricRaiseSlot0Field (I := I) (M := M) g s (A - B) =
+      cometricRaiseSlot0Field (I := I) (M := M) g s A -
+        cometricRaiseSlot0Field (I := I) (M := M) g s B := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  rw [show
+      (cometricRaiseSlot0Field (I := I) (M := M) g s A -
+        cometricRaiseSlot0Field (I := I) (M := M) g s B).toSection x =
+      (cometricRaiseSlot0Field (I := I) (M := M) g s A).toSection x -
+        (cometricRaiseSlot0Field (I := I) (M := M) g s B).toSection x from by
+    rw [SmoothCcTensor.toSection_sub]
+    rfl]
+  rw [cometricRaiseSlot0Field_toSection,
+    cometricRaiseSlot0Field_toSection,
+    cometricRaiseSlot0Field_toSection]
+  rw [show
+      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
+        (A - B).toSection x) (unitTensor (I := I) (M := M) x) =
+      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
+        A.toSection x) (unitTensor (I := I) (M := M) x) -
+      (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace (s + 2) I x from
+        B.toSection x) (unitTensor (I := I) (M := M) x) from by
+    rw [SmoothCcTensor.toSection_sub]
+    rfl]
+  exact ContinuousLinearMap.map_sub _ _ _
+
+omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
+theorem reindex_sub_c1
+    (g : SmoothRiemannianMetric I M) (r s : ℕ)
+    (A B : SmoothCcTensor g r s) (ρ : Equiv.Perm (Fin r)) :
+    reindexCoefficientInputSlots (I := I) (M := M) g r s (A - B) ρ =
+      reindexCoefficientInputSlots (I := I) (M := M) g r s A ρ -
+        reindexCoefficientInputSlots (I := I) (M := M) g r s B ρ := by
+  apply SmoothCcTensor.ext
+  apply ContMDiffSection.ext
+  intro x
+  rw [SmoothCcTensor.toSection_sub, ContMDiffSection.coe_sub, Pi.sub_apply,
+    reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlots_toSection,
+    reindexCoefficientInputSlots_toSection, SmoothCcTensor.toSection_sub,
+    ContMDiffSection.coe_sub, Pi.sub_apply]
+  apply ContinuousLinearMap.ext
+  intro D
+  rw [sub_apply, reindexCoefficientInputSlotsFiber_apply,
+    reindexCoefficientInputSlotsFiber_apply, reindexCoefficientInputSlotsFiber_apply,
+    sub_apply]
+
+theorem wXi_h2_low
+    (g : SmoothRiemannianMetric I M)
+    {δ₀ : ℝ} (hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1) :
+    ∃ K : ℝ, 0 ≤ K ∧
+      ∀ (gm : SmoothRiemannianMetric I M)
+        (P : SmoothCcTensor g 0 2)
+        (_hP : ∀ (x : M) (u v : TangentSpace I x),
+          ccTensorBilin (I := I) g P x u v =
+            ccTensorBilin (I := I) g P x v u)
+        (_htie : ∀ (x : M) (u v : TangentSpace I x),
+          gm.inner x u v =
+            g.inner x u v + ccTensorBilinSymm (I := I) g P x u v)
+        {δ : ℝ} (_hδ_le : δ ≤ δ₀) (_hδ0 : 0 ≤ δ)
+        (_hδ : gFibreOpBound (I := I) (M := M) g
+          (ccTensorBilinSymm (I := I) g P) δ),
+      covariantJetNormSq (I := I) (M := M) g 2
+          (metricLoweredConnectionDifference (I := I) (M := M) g gm g) ≤
+        K * (1 + covariantJetNormSq (I := I) (M := M) g 3 P) := by
+  classical
+  let Λ₀ : ℝ := (Module.finrank ℝ E : ℝ) * δ₀
+  have hΛ₀0 : 0 ≤ Λ₀ :=
+    mul_nonneg (Nat.cast_nonneg _) hδ₀0
+  obtain ⟨Flow, hFlow0, hFlow⟩ :=
+    metricLoweredConnectionDifference_lowOrder_iteratedCovGrad_norm_sq_le
+      (I := I) (M := M) g g
+      (2 * Module.finrank ℝ E + 10) hδ₀ hΛ₀0
+  refine ⟨Flow 2, hFlow0 2, ?_⟩
+  intro gm P hP htie δ hδ_le hδ0 hδ
+  have hsymm : ccTensor02Symm (I := I) (M := M) g P = P :=
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g P hP
+  have hsup : ∀ x : M,
+      riemannianFiberNormSq (I := I) (M := M) g 0 2 x
+          (P.toSection x) ≤ Λ₀ ^ 2 := by
+    intro x
+    rw [← hsymm]
+    exact riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall
+      (I := I) (M := M) g hδ₀0 P hδ_le hδ0 hδ x
+  simpa only [covariantJetNormSq, Nat.reduceAdd] using
+    hFlow gm P htie hδ_le hδ0 hδ hsup 2 (by omega)
+
+end
+
 end DifferentialGeometry.Analysis.Sobolev
 
 end
