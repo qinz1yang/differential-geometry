@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Comparison.SectionalLowerBoundScaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
@@ -43,24 +44,6 @@ private theorem forall_pos_iff_of_mul {s : ℝ} (hs : 0 < s) {P Q : ℝ → Prop
     rw [← hr']
     exact (h (r / s) ht).mpr (hQ (r / s) ht)
 
-omit [SigmaCompactSpace M] in
-private theorem sectionalBoundedBelowAt_scaleMetric_iff {c : ℝ} (hc : 0 < c)
-    {g : SmoothRiemannianMetric I M} {x : M} {K : ℝ} :
-    SectionalBoundedBelowAt (scaleMetric c hc g) x K ↔ SectionalBoundedBelowAt g x (K * c) := by
-  constructor
-  · intro h v w
-    have h1 := h v w
-    simp only [scaleMetric_inner,
-      DifferentialGeometry.Geometry.Curvature.metricRmStandard_scale c hc g x v w w v] at h1
-    have heq : K * (c * g.inner x v v * (c * g.inner x w w) - (c * g.inner x v w) ^ 2) =
-        c * (K * c * (g.inner x v v * g.inner x w w - g.inner x v w ^ 2)) := by
-      ring
-    rw [heq] at h1
-    exact le_of_mul_le_mul_left h1 hc
-  · intro h
-    have h1 := DifferentialGeometry.Geometry.Riemannian.SectionalBoundedBelowAt.scaleMetric h c hc
-    rwa [mul_div_cancel_right₀ K hc.ne'] at h1
-
 end ChartSpace
 
 section Rescaled
@@ -80,7 +63,7 @@ theorem radialScaled_sectional_bound (g : SmoothRiemannianMetric I M) {p : M} {R
   intro z hz
   have hRi : 0 < R⁻¹ := inv_pos.mpr hR
   have hz' : R⁻¹ * dist z p < r := hz
-  rw [sectionalBoundedBelowAt_scaleMetric_iff]
+  rw [SectionalBoundedBelowAt.scaleMetric_iff]
   have he : -κ ^ 2 * R⁻¹ ^ 2 = -(κ / R) ^ 2 := by ring
   rw [he]
   apply hsec z
@@ -97,7 +80,7 @@ theorem sectionalBoundedBelowAt_rescaled_ball (g : SmoothRiemannianMetric I M)
     (hy : y ∈ @Metric.ball M (m.rescale ρ⁻¹ (inv_pos.mpr hρ)).toPseudoMetricSpace p L) :
     SectionalBoundedBelowAt (scaleMetric (ρ⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρ) 2) g) y
       (-(L ^ 2)⁻¹) := by
-  rw [sectionalBoundedBelowAt_scaleMetric_iff]
+  rw [SectionalBoundedBelowAt.scaleMetric_iff]
   have hy' : y ∈ riemannianBallOf g p (L * ρ) := by
     rw [@Metric.mem_ball, MetricSpace.rescale_dist] at hy
     change riemannianEDistOf g p y < ENNReal.ofReal (L * ρ)

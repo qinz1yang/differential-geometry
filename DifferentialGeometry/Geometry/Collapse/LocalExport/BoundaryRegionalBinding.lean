@@ -138,7 +138,7 @@ theorem sectional_of_normalized_buffer {p : W.Carrier} {r n L : ℝ} (hr : 0 < r
     rw [normalizedCenterMetric_ball]
     exact riemannianBallOf_mono _ _ (mul_le_mul_of_nonneg_right hLn hr.le) hy
   have h := hsec y hy'
-  rw [normalizedCenterMetric_eq_scaleMetric, sectionalBoundedBelowAt_scaleMetric_iff] at h
+  rw [normalizedCenterMetric_eq_scaleMetric, SectionalBoundedBelowAt.scaleMetric_iff] at h
   refine h.mono ?_
   have hLr : 0 < L * r := mul_pos hL hr
   have hsq : ((n / 4) ^ 2)⁻¹ * r⁻¹ ^ 2 ≤ ((L * r) ^ 2)⁻¹ := by
@@ -182,7 +182,7 @@ theorem regional_point_data
       rw [normalizedCenterMetric_ball]
       exact riemannianBallOf_mono _ _ (mul_le_mul_of_nonneg_right (by linarith) hr.le) hy
     have h := hsecN y hy'
-    rw [normalizedCenterMetric_eq_scaleMetric, sectionalBoundedBelowAt_scaleMetric_iff] at h
+    rw [normalizedCenterMetric_eq_scaleMetric, SectionalBoundedBelowAt.scaleMetric_iff] at h
     refine h.mono ?_
     have hLr : 0 < L * r := mul_pos hL hr
     have hLn : L ≤ n / 4 := by linarith

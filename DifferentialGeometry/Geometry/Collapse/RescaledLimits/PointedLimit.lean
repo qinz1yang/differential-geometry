@@ -1,6 +1,12 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Comparison.BallCurvatureScale
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale

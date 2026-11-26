@@ -250,7 +250,7 @@ theorem slim_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
       rw [inv_mul_lt_iff₀ hri] at hy
       linarith
     have hb := Q.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hLc i y hy'
-    rw [hgR, sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [hgR, SectionalBoundedBelowAt.scaleMetric_iff]
     refine hb.mono ?_
     have hσ2 : σ ^ 2 ≤ σ := by nlinarith
     have he : -((σ⁻¹ * ρ i) ^ 2)⁻¹ = -(σ ^ 2 * (ρ i)⁻¹ ^ 2) := by

@@ -3,7 +3,10 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Covering
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

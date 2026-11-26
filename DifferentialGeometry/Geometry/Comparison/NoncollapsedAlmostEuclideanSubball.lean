@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Comparison.UnitVolumeNoncollapsing
 public import DifferentialGeometry.Geometry.Comparison.AlmostEuclideanSubball
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
@@ -136,7 +137,7 @@ theorem hcore :
       change riemannianEDistOf g p q.val < ENNReal.ofReal r
       change riemannianEDistOf gU pU q < ENNReal.ofReal r at hq
       rwa [riemannianEDistOf_restrictOpen_of_isClosed g U hU] at hq
-    rw [sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [SectionalBoundedBelowAt.scaleMetric_iff]
     have h : SectionalBoundedBelowAt gU q (-(r ^ 2)⁻¹) := by
       intro v w
       have hRm : metricRm04StandardAt (g.restrictOpen U) q v w w v =

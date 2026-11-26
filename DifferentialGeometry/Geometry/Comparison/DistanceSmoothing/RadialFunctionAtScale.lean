@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunction
 
@@ -64,7 +65,7 @@ theorem exists_radialFunction_of_kleinerLottApprox_at_scale (g : SmoothRiemannia
       rw [Metric.mem_ball]
       have := (inv_mul_lt_iff₀ hR).mp hy'
       linarith
-    rw [sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [SectionalBoundedBelowAt.scaleMetric_iff]
     simpa only [neg_mul] using hsec y hyR
   let := m.rescale R⁻¹ hRinv
   let := radialScaledBundle g R⁻¹ hRinv

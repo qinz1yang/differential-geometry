@@ -117,7 +117,7 @@ theorem exists_slimCentre_loop {Δ σs vs : ℝ} {K : ℕ} (hΔ : 1 ≤ Δ) (hσ
     · intro y _
       change SectionalBoundedBelowAt (normalizedCenterMetric (loopMetric3 ℓ) R hR) y _
       unfold normalizedCenterMetric
-      refine (sectionalBoundedBelowAt_scaleMetric_iff _).mpr
+      refine (SectionalBoundedBelowAt.scaleMetric_iff _).mpr
         ((loopMetric3_sectional ℓ y).mono ?_)
       exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr (inv_nonneg.mpr (sq_nonneg _)))
         (inv_nonneg.mpr (sq_nonneg _))

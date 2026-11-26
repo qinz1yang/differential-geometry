@@ -74,7 +74,7 @@ theorem exists_sign_raw_alignment_real {τ ν H : ℝ} (hτ : 0 < τ) (hτ1 : τ
       rw [inv_mul_lt_iff₀ hri] at hy
       linarith
     have hb := hsec y hy'
-    rw [hgR, sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [hgR, SectionalBoundedBelowAt.scaleMetric_iff]
     refine hb.mono ?_
     have hσ2 : σ ^ 2 ≤ σ := by nlinarith
     have he : -((σ⁻¹ * ρ i) ^ 2)⁻¹ = -(σ ^ 2 * (ρ i)⁻¹ ^ 2) := by

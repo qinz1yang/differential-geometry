@@ -76,7 +76,7 @@ theorem completion_original_buffer :
       nlinarith
     exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hlt
   have h := hsec y hy'
-  rw [normalizedCenterMetric_eq_scaleMetric, sectionalBoundedBelowAt_scaleMetric_iff] at h
+  rw [normalizedCenterMetric_eq_scaleMetric, SectionalBoundedBelowAt.scaleMetric_iff] at h
   refine h.mono ?_
   have h60 : 60 * s ≤ n / 4 := by linarith
   have hsq : ((n / 4) ^ 2)⁻¹ ≤ ((60 * s) ^ 2)⁻¹ :=

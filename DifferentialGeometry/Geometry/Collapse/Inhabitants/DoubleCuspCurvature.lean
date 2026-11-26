@@ -115,7 +115,15 @@ public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.OfCompactT2
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.SplitPlane
 public import DifferentialGeometry.Geometry.Curvature.WarpedProduct.SectionalBound
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
+public import Mathlib.Topology.Algebra.Order.LiminfLimsup
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 public import DifferentialGeometry.Geometry.Collapse.VolumeCollapse
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspDerivativeUniform

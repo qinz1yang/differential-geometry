@@ -107,7 +107,7 @@ theorem exists_circleChart_with_tests_at_scale :
       change @dist X mX.toDist y j < β⁻¹ * r
       rw [inv_mul_lt_iff₀ hr] at hy'
       linarith
-    rw [sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [SectionalBoundedBelowAt.scaleMetric_iff]
     simpa only [neg_mul] using hsec1 y hyr
   obtain ⟨ch, hcen, h8, hlipγ, hadapt, htests⟩ := hK2 E3 E3 𝓘(ℝ, E3) X gR hnR Y j a C c
     (Metric.arbitrarily_short_curves_of_metric_segments hCseg) hCdim hCcomp hσ hβ f F hsecR

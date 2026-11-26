@@ -56,17 +56,6 @@ private theorem inducedMetricSpace_segments_of_complete {g : SmoothRiemannianMet
         g (inducedMetricSpace_hmetric g) a b hη)) x y
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
-private theorem sectionalBoundedBelowAt_scaleMetric_iff {c : ℝ} (hc : 0 < c)
-    {g : SmoothRiemannianMetric I M} {x : M} {K : ℝ} :
-    SectionalBoundedBelowAt (scaleMetric c hc g) x K ↔ SectionalBoundedBelowAt g x (K * c) := by
-  constructor
-  · intro h
-    exact h.of_scaleMetric hc
-  · intro h
-    have := h.scaleMetric c hc
-    rwa [mul_div_cancel_right₀ K hc.ne'] at this
-
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] [ConnectedSpace M] in
 private theorem sectionalBoundedBelowAt_scaleMetric_of_riemannianBallOf_four_hundred
     {g : SmoothRiemannianMetric I M} {p q : M}
     (hsec : ∀ y ∈ riemannianBallOf g p 400, SectionalBoundedBelowAt g y (-((1 / 60) ^ 2)))
@@ -83,7 +72,7 @@ private theorem sectionalBoundedBelowAt_scaleMetric_of_riemannianBallOf_four_hun
   have hσlam : 1 ≤ σ * lam := by
     have h := mul_le_mul_of_nonneg_left hσinv hσ.le
     rwa [mul_inv_cancel₀ hσ.ne'] at h
-  exact (sectionalBoundedBelowAt_scaleMetric_iff (pow_pos hlam 2)).mpr
+  exact (SectionalBoundedBelowAt.scaleMetric_iff (pow_pos hlam 2)).mpr
     ((hsec y (hsub y hy')).mono (show (-σ) * lam ^ 2 ≤ -((1 / 60) ^ 2) by
       nlinarith [hσlam, hσinv, hσone, hσ, hlam]))
 

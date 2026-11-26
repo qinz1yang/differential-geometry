@@ -101,7 +101,7 @@ theorem pair {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) {j :
         linarith
       have h3 : σ₀⁻¹ ≤ (min σ₀ (1 / 1000))⁻¹ := inv_anti₀ (lt_min hσ₀ (by norm_num)) hσ
       nlinarith
-    apply (sectionalBoundedBelowAt_scaleMetric_iff (pow_pos (inv_pos.mpr hri) 2)).mpr
+    apply (SectionalBoundedBelowAt.scaleMetric_iff (pow_pos (inv_pos.mpr hri) 2)).mpr
     refine (hsec y hy').mono ?_
     rw [inv_pow]
     have hr2 : 0 < (ri ^ 2)⁻¹ := by positivity

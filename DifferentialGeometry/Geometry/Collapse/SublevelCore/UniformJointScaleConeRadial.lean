@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 public import Mathlib.Order.CompletePartialOrder
@@ -145,7 +146,7 @@ theorem exists_scale_eventually_normalized_cone_radial_witnesses
       have h4 : (r i)⁻¹ * (400 * (R * r i)) = 400 * R := by
         field_simp [(hr i).ne']
       linarith
-    have hb := (sectionalBoundedBelowAt_scaleMetric_iff (pow_pos (inv_pos.mpr (hr i)) 2)).mp (hsec i y hy')
+    have hb := (SectionalBoundedBelowAt.scaleMetric_iff (pow_pos (inv_pos.mpr (hr i)) 2)).mp (hsec i y hy')
     refine hb.mono ?_
     have h60 : 60 * R ≤ Hb i := by linarith
     have h60R : 0 < 60 * R := by positivity

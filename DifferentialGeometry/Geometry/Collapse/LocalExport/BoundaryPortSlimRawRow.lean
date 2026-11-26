@@ -160,7 +160,7 @@ theorem exists_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
       rw [inv_mul_lt_iff₀ hri] at hy
       linarith only [hy]
     have hb := Q.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hLc i (Q.slim.centres_subset hi).1 y hy'
-    rw [hgR, sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [hgR, SectionalBoundedBelowAt.scaleMetric_iff]
     refine hb.mono ?_
     have hσ2 : σ ^ 2 ≤ σ := by nlinarith only [hσ, hσ1]
     have he : -((σ⁻¹ * ρ i) ^ 2)⁻¹ = -(σ ^ 2 * (ρ i)⁻¹ ^ 2) := by

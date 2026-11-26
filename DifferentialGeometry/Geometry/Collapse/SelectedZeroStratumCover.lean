@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
 public import DifferentialGeometry.Geometry.Metric.Approximation.ZeroStratumRiemannian
@@ -111,7 +112,7 @@ theorem selected_center_adapted_coordinate_of_original_buffer {β ζ : ℝ}
       rw [mem_ball]
       have := (inv_mul_lt_iff₀ hr).mp hy'
       linarith
-    rw [sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [SectionalBoundedBelowAt.scaleMetric_iff]
     simpa only [neg_mul] using hsec y hyr
   have hq1' : 1 / 10 ≤ @dist M (m.rescale r⁻¹ hrinv).toDist i q := by
     change 1 / 10 ≤ r⁻¹ * dist i q

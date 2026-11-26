@@ -76,7 +76,7 @@ theorem exists_coisometry_of_no_splitting {k : ℕ} (hk : 1 ≤ k) (hk3 : k ≤ 
       rw [inv_mul_lt_iff₀ hrp] at hy
       linarith
     have hbuf := P.sectional_buffer σ⁻¹ (inv_pos.mpr hσ) hLc p hpU y hy'
-    rw [hgR, sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [hgR, SectionalBoundedBelowAt.scaleMetric_iff]
     refine hbuf.mono ?_
     have hσ2 : σ ^ 2 ≤ σ := by nlinarith
     have he : -((σ⁻¹ * ρ p) ^ 2)⁻¹ = -(σ ^ 2 * (ρ p)⁻¹ ^ 2) := by

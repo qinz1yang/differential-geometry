@@ -6,7 +6,12 @@ public import DifferentialGeometry.Geometry.Comparison.Volume.RiemannianBallVolu
 public import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeComparison
 public import DifferentialGeometry.Topology.Manifold.ClosedOriented
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling

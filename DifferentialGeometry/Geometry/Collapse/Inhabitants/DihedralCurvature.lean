@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Sectional
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullback
@@ -92,7 +93,7 @@ private theorem dihedralThinCylinderMetric_sectional_nonneg
   have hnonneg : SectionalBoundedBelowAt (Diffeomorph.pullbackMetricCross
       (scaleMetric (ε ^ 2) (pow_pos hε 2) slimSphereMetric) Φ) x 0 :=
     Geometry.Riemannian.sectionalBoundedBelowAt_pullbackMetricCross _ Φ x
-      ((sectionalBoundedBelowAt_scaleMetric_iff (pow_pos hε 2)).mpr
+      ((SectionalBoundedBelowAt.scaleMetric_iff (pow_pos hε 2)).mpr
         (by simpa only [zero_mul] using slimSphereMetric_sectional_nonneg (Φ x)))
   exact hmetric ▸ hnonneg
 

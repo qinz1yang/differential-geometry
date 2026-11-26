@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.AnnularCutoffComp
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialFunction
 public import DifferentialGeometry.Geometry.Collapse.GoodAnnulusConeScaleFull
@@ -111,7 +112,7 @@ theorem exists_eventual_annularCutoff (g : ∀ α, SmoothRiemannianMetric I (M �
       have hLpos : 0 < L α * ρ α p :=
         (mul_pos (by norm_num : (0 : ℝ) < 400) hcpos).trans_le h400
       exact (ENNReal.ofReal_lt_ofReal_iff hLpos).mpr hyL
-    rw [sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [SectionalBoundedBelowAt.scaleMetric_iff]
     refine (hsec α p y hmem).mono ?_
     have h60 : 60 * (s * ρ α p) ≤ L α * ρ α p :=
       (mul_le_mul_of_nonneg_right (by norm_num : (60 : ℝ) ≤ 400) hcpos.le).trans h400
@@ -262,7 +263,7 @@ theorem exists_eventual_annularCutoff_of_pointedGHConverges
       have hLpos : 0 < L α * ρ α p :=
         (mul_pos (by norm_num : (0 : ℝ) < 400) hr).trans_le h400
       exact (ENNReal.ofReal_lt_ofReal_iff hLpos).mpr hyL
-    rw [sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [SectionalBoundedBelowAt.scaleMetric_iff]
     refine (hsec α p y hmem).mono ?_
     have h60 : 60 * r ≤ L α * ρ α p :=
       (mul_le_mul_of_nonneg_right (by norm_num : (60 : ℝ) ≤ 400) hr.le).trans h400

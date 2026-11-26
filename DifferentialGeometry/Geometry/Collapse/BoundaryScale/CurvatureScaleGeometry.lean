@@ -1,8 +1,13 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergence
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.NegativePlane
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
+public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
+public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
+public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
@@ -140,6 +145,7 @@ section Curvature
 
 variable [FiniteDimensional ℝ E] [CompleteSpace E] [T2Space M]
 
+omit [CompleteSpace E] in
 theorem normalizedCenterMetric_sectional_buffer (g : SmoothRiemannianMetric I M)
     (p : M) {α u ρ : ℝ} (hα : 0 < α) (hu : 0 < u) (hρ : 0 < ρ)
     (hρu : ρ ≤ 2 * u) (hscale : ENNReal.ofReal (α * u) ≤ curvatureRadius g p) :
@@ -152,7 +158,7 @@ theorem normalizedCenterMetric_sectional_buffer (g : SmoothRiemannianMetric I M)
     ((ENNReal.ofReal_lt_ofReal_iff (mul_pos hα hu)).mpr hstrict).trans_le hscale
   have hsec := sectionalBoundedBelowAt_of_lt_curvatureRadius g hlt hy
   unfold normalizedCenterMetric
-  apply (sectionalBoundedBelowAt_scaleMetric_iff _).mpr
+  apply (SectionalBoundedBelowAt.scaleMetric_iff _).mpr
   have he : -((α / 4) ^ 2)⁻¹ * (ρ ^ 2)⁻¹ = -((α / 4 * ρ) ^ 2)⁻¹ := by
     rw [mul_pow, mul_inv]
     ring

@@ -96,7 +96,7 @@ theorem exists_sign_raw_alignment_real_complete {τ ν H : ℝ} (hτ : 0 < τ) (
       rw [inv_mul_lt_iff₀ hri] at hy
       simpa only [mul_comm] using hy
     have hb := hsec y hy'
-    rw [hgR, sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [hgR, SectionalBoundedBelowAt.scaleMetric_iff]
     refine hb.mono ?_
     have hσ2 : σ ^ 2 ≤ σ := by
       simpa only [pow_two, mul_one] using mul_le_mul_of_nonneg_left hσ1.le hσ.le

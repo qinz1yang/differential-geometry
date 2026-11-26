@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousCircleProduction
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionApplications
@@ -101,7 +102,7 @@ theorem exists_circleFiberBundle_at_scale :
     have hyr : y ∈ ball q (β⁻¹ * r) := by
       rw [mem_ball]
       simpa only [mul_comm] using (inv_mul_lt_iff₀ hr).mp hy'
-    rw [sectionalBoundedBelowAt_scaleMetric_iff]
+    rw [SectionalBoundedBelowAt.scaleMetric_iff]
     simpa only [neg_mul] using hsec y hyr
   let mr : MetricSpace M := m.rescale r⁻¹ hrinv
   let : CompleteSpace M := (m.rescale_completeSpace_iff r⁻¹ hrinv).mpr hM

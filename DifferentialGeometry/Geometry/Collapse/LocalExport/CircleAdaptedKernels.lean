@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RankTwoAdaptedCoordinates
@@ -258,7 +259,7 @@ theorem exists_large_ball_rankTwo_coordinate_with_tests {γ : ℝ}
       rw [he] at hy
       change @dist M m.toDist y q < β⁻¹
       linarith [inv_pos.mpr hβp]
-    apply (sectionalBoundedBelowAt_scaleMetric_iff (by positivity)).mpr
+    apply (SectionalBoundedBelowAt.scaleMetric_iff (by positivity)).mpr
     apply SectionalBoundedBelowAt.mono (hsec y hball)
     dsimp [ν]
     nlinarith [sq_nonneg β]

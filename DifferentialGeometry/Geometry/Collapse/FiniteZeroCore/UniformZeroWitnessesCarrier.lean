@@ -458,7 +458,7 @@ theorem uniform_joint_zero_witnesses_withCarrier
         nlinarith only [hd, hαs, hr]
       exact (ENNReal.ofReal_lt_ofReal_iff (by linarith only [hαs, hs])).mpr hlt
     have h := (hdata.2.2.2 p r hr hrv).2.2.1 y hy'
-    rw [normalizedCenterMetric_eq_scaleMetric, sectionalBoundedBelowAt_scaleMetric_iff] at h
+    rw [normalizedCenterMetric_eq_scaleMetric, SectionalBoundedBelowAt.scaleMetric_iff] at h
     refine h.mono ?_
     have h60 : 60 * s ≤ α i / 4 := by linarith only [hαs, hs]
     have hsq : ((α i / 4) ^ 2)⁻¹ ≤ ((60 * s) ^ 2)⁻¹ :=

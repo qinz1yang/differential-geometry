@@ -31,6 +31,18 @@ theorem SectionalBoundedBelowAt.of_scaleMetric {M : Type*} [TopologicalSpace M]
   have h' := h.scaleMetric c⁻¹ (inv_pos.mpr hc)
   rwa [hinv, div_inv_eq_mul] at h'
 
+theorem SectionalBoundedBelowAt.scaleMetric_iff {M : Type*} [TopologicalSpace M]
+    [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] {c : ℝ} (hc : 0 < c)
+    {g : SmoothRiemannianMetric I M} {x : M} {K : ℝ} :
+    SectionalBoundedBelowAt (DifferentialGeometry.scaleMetric c hc g) x K ↔
+      SectionalBoundedBelowAt g x (K * c) := by
+  constructor
+  · intro h
+    exact SectionalBoundedBelowAt.of_scaleMetric hc h
+  · intro h
+    have h1 := h.scaleMetric c hc
+    rwa [mul_div_cancel_right₀ K hc.ne'] at h1
+
 theorem eventually_sectionalBound_of_sequential_normalized_bound
     {M : ℕ → Type*} [mM : ∀ α, MetricSpace (M α)] [∀ α, ChartedSpace H (M α)]
     [∀ α, IsManifold I ∞ (M α)]

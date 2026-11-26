@@ -5809,7 +5809,6 @@ public import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstru
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomainExit
 public import DifferentialGeometry.Geometry.Collapse.ClosedZeroDomains
 public import DifferentialGeometry.Geometry.Collapse.Comparison
-public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBalls
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleBallsApplications
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCover
 public import DifferentialGeometry.Geometry.Collapse.CurvatureScaleCoverApplications

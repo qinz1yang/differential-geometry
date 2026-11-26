@@ -1,5 +1,6 @@
 module
 
+public import DifferentialGeometry.Geometry.Comparison.CurvatureRescaling
 public import DifferentialGeometry.Geometry.Collapse.OriginalRadialSplitting
 public import DifferentialGeometry.Geometry.Metric.Approximation.OriginalRadialSplitting
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.RadialAdaptedCoordinates
@@ -222,7 +223,7 @@ theorem exists_prescribed_annular_adapted_parameters {β ζ : ℝ}
         have hqp : @dist M m.toDist q p ≤ 10 := by
           exact (@dist_comm M m.toPseudoMetricSpace q p).trans_le hqhi
         linarith only [ht, hqp, hyq]
-      apply (sectionalBoundedBelowAt_scaleMetric_iff (pow_pos hlam 2)).mpr
+      apply (SectionalBoundedBelowAt.scaleMetric_iff (pow_pos hlam 2)).mpr
       apply SectionalBoundedBelowAt.mono (hsec y hyp)
       have hprod : 1 ≤ ν * lam := by
         have hi := mul_le_mul_of_nonneg_left hνlam hν.le
