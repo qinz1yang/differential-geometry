@@ -52,7 +52,7 @@ theorem seedGoodWindow_of_lateGood {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro n H t p r hTt htime hsmall hvol aSeed haT hclock seedTrace v hav hvt hv y hy hR
   have hr : 0 < r := hsmall.1
   obtain ⟨hseedV, hvolV, htimeV⟩ :=
-    hasSmallParabolicCurvature_at_half_depth haT p r A htime hclock hsmall hvol seedTrace v hav hvt hv
+    hasSmallParabolicCurvature.earlier_seed_on_half_depth haT p r A htime hclock hsmall hvol seedTrace v hav hvt hv
   set O := seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)
   set A' : ℝ := 51200 * Real.exp 57 * A with hA'
   have hexp : 1 ≤ Real.exp 57 := Real.one_le_exp (by norm_num)

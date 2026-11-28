@@ -560,7 +560,7 @@ theorem false_of_terminal_counterexamples_guarded
       (2 * A * Real.sqrt K + localPropagationRadius Cgrad) /
         Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hxQ n]
-    exact rebase_lam_bound hA hK1 (hRpos n) (hQy n) (hQK n) hlpr rfl (hNc n)
+    exact Analysis.Estimates.rebase_lam_bound hA hK1 (hRpos n) (hQy n) (hQK n) hlpr rfl (hNc n)
   have hchainUc (n : ℕ) := chain_ball_subset ((G n).flow.base.metric (t n)) (U n) (y n)
     (pc n) (hRpos n) (le_max_right (q n) ((G n).flow.scalar (t n) (y n))) hlpr hlpr' (hpc0 n)
     (hchainc n) (hNc n) hRad2 (hUy n)

@@ -237,31 +237,6 @@ theorem scaled_ball_subset_of_base_ball {P : OrientedThreeStage.{u}} {a s : ℝ}
     exact div_le_div_of_nonneg_right hRad hsR.le
   linarith only [hsum, hle]
 
-theorem rebase_lam_bound {A K Q R r₀ L : ℝ} (hA : 0 < A) (hK : 1 ≤ K) (hR : 0 < R)
-    (hRQ : R ≤ Q) (hQK : Q ≤ K * R) (hL : 0 < L) (hr₀ : r₀ = L / (2 * Real.sqrt (2 * Q)))
-    {N : ℕ} (hN : (N : ℝ) * r₀ ≤ 2 * (A / Real.sqrt R) + 2 * r₀) :
-    (N : ℝ) * r₀ ≤ (2 * A * Real.sqrt K + L) / Real.sqrt Q := by
-  have hQ : 0 < Q := hR.trans_le hRQ
-  have hsQ : 0 < Real.sqrt Q := Real.sqrt_pos.mpr hQ
-  have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
-  have h1 : A / Real.sqrt R ≤ A * Real.sqrt K / Real.sqrt Q := by
-    rw [div_le_div_iff₀ hsR hsQ]
-    have : Real.sqrt Q ≤ Real.sqrt K * Real.sqrt R := by
-      rw [← Real.sqrt_mul (by linarith only [hK])]
-      exact Real.sqrt_le_sqrt hQK
-    exact (mul_le_mul_of_nonneg_left this hA.le).trans_eq
-      (mul_assoc A (Real.sqrt K) (Real.sqrt R)).symm
-  have h2 : 2 * r₀ ≤ L / Real.sqrt Q := by
-    rw [hr₀]
-    have h2Q : Real.sqrt Q ≤ Real.sqrt (2 * Q) :=
-      Real.sqrt_le_sqrt (by linarith only [hQ])
-    rw [show 2 * (L / (2 * Real.sqrt (2 * Q))) = L / Real.sqrt (2 * Q) by field_simp]
-    exact div_le_div_of_nonneg_left hL.le hsQ h2Q
-  calc (N : ℝ) * r₀ ≤ 2 * (A / Real.sqrt R) + 2 * r₀ := hN
-    _ ≤ 2 * (A * Real.sqrt K / Real.sqrt Q) + L / Real.sqrt Q := by
-      linarith only [h1, h2]
-    _ = (2 * A * Real.sqrt K + L) / Real.sqrt Q := by ring
-
 theorem RetainedCoreHistory.chain_traces_of_not_capWindowPoint_of_incomingSlab_late_local
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
@@ -623,7 +598,7 @@ theorem false_of_terminal_counterexamples_window_local {ε : ℝ}
       (2 * A * Real.sqrt K + localPropagationRadius Cgrad) /
         Real.sqrt ((Asl n).flow.scalar (t n) (x n).val) := by
     rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, hxQ n]
-    exact rebase_lam_bound hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
+    exact Analysis.Estimates.rebase_lam_bound hA hK1 (hRpos n) (hQy n) (hQK n) hlp rfl (hNc n)
   have hRad2 : 2 * A + 1 ≤ Rad := by
     have : 0 ≤ 2 * A * Real.sqrt K :=
       mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hA.le) (Real.sqrt_nonneg K)

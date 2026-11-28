@@ -72,7 +72,7 @@ def shiTracedConst (τ C : ℝ) (k : ℕ) : ℝ :=
   shiLocalUniformBound 3 k (C * τ / 2)
       (Real.sqrt C / (8 * Real.exp ((3 : ℝ) ^ 2 * (C * τ / 2)))) * C / Real.sqrt (τ / 2) ^ k
 
-theorem microWholeBall_of_pointwise (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem hMicro_of_pointwise (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hpt : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∃ (b T a τ C : ℝ) (B : ℕ → ℝ),
       0 < b ∧ 0 < a ∧ 0 < τ ∧ 0 < C ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -108,25 +108,5 @@ theorem microWholeBall_of_pointwise (Hp : DifferentialGeometry.RicciFlow.LongTim
       _ ≤ max (shiTracedConst τ C k * (a ^ (k + 2))⁻¹) (B k) * (ρ ^ (k + 2))⁻¹ :=
           mul_le_mul_of_nonneg_right (le_max_left _ _) hpos
   · exact (hcap k).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hpos)
-
-theorem hMicro_of_pointwise (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hpt : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∃ (b T a τ C : ℝ) (B : ℕ → ℝ),
-      0 < b ∧ 0 < a ∧ 0 < τ ∧ 0 < C ∧
-      ∀ s : RegularSlice F.observation, T ≤ s.time →
-      ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ → ρ ≤ b * Real.sqrt s.time →
-        (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
-          (F.tower.history n).time i.succ ∈ Icc (s.time / 2) s.time ∧
-          ρ < Λ * (Hp.records n i).nominalRadius h) →
-        (∃ z ∈ connectedComponent p, ¬ SectionalBoundedBelowAt s.metric z 0) →
-        (∀ q ∈ riemannianBallOf s.metric p ρ,
-          SectionalBoundedBelowAt s.metric q (-(ρ ^ 2)⁻¹)) →
-        ENNReal.ofReal (w * ρ ^ 3) ≤ ballVolume s.metric p ρ →
-        ∀ q ∈ riemannianBallOf s.metric p ρ,
-          (∀ q' : (s.history.stageAt (sliceTop s)).Carrier, HEq q' q →
-            s.history.isTracedRegion (sliceTop s) q' (2 * (a * ρ)) (τ * (a * ρ) ^ 2)
-              (C / (a * ρ) ^ 2)) ∨
-          ∀ k : ℕ, curvatureDerivativeNorm s.metric k q ≤ B k * (ρ ^ (k + 2))⁻¹) :
-    MicroWholeBall Hp :=
-  microWholeBall_of_pointwise Hp hpt
 
 end DifferentialGeometry.RicciFlow.LongTime

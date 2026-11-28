@@ -42,7 +42,7 @@ theorem ballScalar (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     cast (congrArg (fun m => (K.stage m).Carrier) hAτ) z
   have hzz : HEq z z' := (cast_heq _ _).symm
   have hz' := K.mem_riemannianBall_of_heq hfin hT hTs τ τ' hττ p z p' z' hp hzz ρ hz
-  rw [ObservedHistory.metricScalarAt_eq_of_finalExtension K hfin hT hTs τ τ' hττ z z' hzz]
+  rw [ObservedHistory.scalar_eq_on_lastSlab K hfin hT hTs τ τ' hττ z z' hzz]
   exact h z' hz'
 
 theorem traceScalar (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}

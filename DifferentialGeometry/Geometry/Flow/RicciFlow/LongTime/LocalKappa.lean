@@ -145,7 +145,7 @@ theorem localKappaWindow_of_late {P : OrientedThreeStage.{u}} {g : P.Metric}
     hball
   have hr0 : 0 < r := hsmall.1
   obtain ⟨hseedV, hvolV, htimeV⟩ :=
-    hasSmallParabolicCurvature_at_half_depth haT p r A hr hclock hsmall hvol seedTrace v hav hvt hv
+    hasSmallParabolicCurvature.earlier_seed_on_half_depth haT p r A hr hclock hsmall hvol seedTrace v hav hvt hv
   set O := seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)
   have hexp : 1 ≤ Real.exp 57 := Real.one_le_exp (by norm_num)
   have hTv : T' ≤ (v : ℝ) := by nlinarith only [hTt, hv, hr, sq_nonneg r]

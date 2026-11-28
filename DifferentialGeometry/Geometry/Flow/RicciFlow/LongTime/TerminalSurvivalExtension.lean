@@ -531,7 +531,7 @@ theorem finalSurvExt_of_engine
   have hRn : ∀ n, R n =
       (((K n).finalSlab (hfin n)).restrictIncoming le_rfl (hfin n) le_rfl).flow.scalar
         (σ n) (yG n) := fun n =>
-    (hRdef n).trans ((metricScalarAt_eq_of_finalExtension (K n) (hfin n) (hevF n).1 (hevF n).2 (ts n) (σ n)
+    (hRdef n).trans ((scalar_eq_on_lastSlab (K n) (hfin n) (hevF n).1 (hevF n).2 (ts n) (σ n)
       (hσ' n) (ys n) (yK n) (hysK n)).symm.trans (hscalE n))
   have hσ1 : ∀ n, 1 ≤ (σ n : ℝ) := fun n => by
     have := hhalf n; have := h1 n; have := hclock n; linarith

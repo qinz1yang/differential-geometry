@@ -142,7 +142,7 @@ theorem seed_spatial_window_of_regular_supply
   intro n H t p r hTt htime hsmall hvol aSeed haT hclock seedTrace v hav hvt hv hage y hy hR
   have hr : 0 < r := hsmall.1
   obtain ⟨hseedV, hvolV, htimeV⟩ :=
-    hasSmallParabolicCurvature_at_half_depth haT p r A htime hclock hsmall hvol seedTrace v hav hvt hv
+    hasSmallParabolicCurvature.earlier_seed_on_half_depth haT p r A htime hclock hsmall hvol seedTrace v hav hvt hv
   set O := seedTrace.point (H.activeStage v) (H.activeStage_mono hav) (H.activeStage_mono hvt)
   have hexp : 1 ≤ Real.exp 57 := Real.one_le_exp (by norm_num)
   have hTv : TG ≤ (v : ℝ) := by nlinarith [sq_nonneg r]
