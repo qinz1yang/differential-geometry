@@ -157,10 +157,10 @@ structure JunctionFaceFacts (A : SmoothDecompositionGeometry W E) (D : CutChoice
   horizontal_disk : ∀ e, R.edge.disk e.1 ⊆ R.slimPieces.residualSet (horizontal e)
   edge_faces : ∀ F, D.edgeSet ∩ R.slimPieces.residualSet F =
     ⋃ (e : R.edge.EdgeEnd) (_ : horizontal e = F), R.edge.disk e.1
-  frontier_M2 : frontier D.M₂ = R.slimPieces.residualBoundary
+  frontier_M₂_eq_residualBoundary : frontier D.M₂ = R.slimPieces.residualBoundary
   region_boundary : D.M₃ ∩ R.slimPieces.residualBoundary =
     R.slimPieces.residualBoundary \ Topology.relInterior R.slimPieces.residualBoundary R.edge.horizontalDisks
-  slim_M2 : D.slimSet ∩ D.M₂ = ⋃ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1
+  slimSet_inter_M₂_eq_iUnion_endSet : D.slimSet ∩ D.M₂ = ⋃ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1
   shared_removed : ∀ σ : SharedFace R.slimPieces,
     R.slimPieces.endSet σ.1 ⊆ Topology.relInterior (zeroCuspComplement A.zero A.cusp) D.slimSet
 
@@ -481,9 +481,9 @@ structure RowsCircleLink (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
 
 structure RowsRegionLink (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
     (Rw : Rows W E) : Prop where
-  regionM1_eq : zeroCuspComplement Rw.zero Rw.cusp = zeroCuspComplement A.zero A.cusp
-  regionM2_eq : slimExcisedRegion Rw.slim = D.M₂
-  regionM3_eq : edgeExcisedRegion Rw.slim Rw.edge = D.M₃
+  zeroCuspComplement_eq : zeroCuspComplement Rw.zero Rw.cusp = zeroCuspComplement A.zero A.cusp
+  slimExcisedRegion_eq : slimExcisedRegion Rw.slim = D.M₂
+  edgeExcisedRegion_eq : edgeExcisedRegion Rw.slim Rw.edge = D.M₃
   circle_region_eq_edgeExcisedRegion : Rw.circle.region = D.M₃
 
 structure RowsDecompositionLink (A : SmoothDecompositionGeometry W E) (D : CutChoice A)

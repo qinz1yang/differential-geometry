@@ -125,9 +125,9 @@ theorem rowsOfDecompositionGeometry_link (A : SmoothDecompositionGeometry W E) (
         circleBase_cbase A D H.rows.circleFacts⟩
       circle_region := D.region_circleBundleOfCut H.rows.circleFacts }
   regions :=
-    { regionM1_eq := rfl
-      regionM2_eq := H.rows.slimExcisedRegion_eq
-      regionM3_eq := H.rows.edgeExcisedRegion_eq
+    { zeroCuspComplement_eq := rfl
+      slimExcisedRegion_eq := H.rows.slimExcisedRegion_eq
+      edgeExcisedRegion_eq := H.rows.edgeExcisedRegion_eq
       circle_region_eq_edgeExcisedRegion := region_eq_M₃ H }
 
 theorem rows_of_smooth_stage_geometry74 (A : SmoothDecompositionGeometry W E) (D : CutChoice A)

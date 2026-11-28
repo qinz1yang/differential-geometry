@@ -252,7 +252,7 @@ theorem regionsLinkSrc_of_stage {Rw : Rows W E} (L : RowsRegionLink A D Rw)
   have h3 : D.M₃ = M₃c := by
     change D.M₂ \ Topology.relInterior D.M₂ D.edgeSet = _
     rw [h2, hE, hM₃]
-  exact ⟨L.regionM1_eq.trans hM₁, L.regionM2_eq.trans h2, L.regionM3_eq.trans h3,
+  exact ⟨L.zeroCuspComplement_eq.trans hM₁, L.slimExcisedRegion_eq.trans h2, L.edgeExcisedRegion_eq.trans h3,
     L.circle_region_eq_edgeExcisedRegion.trans h3⟩
 
 end CutSets

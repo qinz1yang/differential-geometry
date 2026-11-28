@@ -258,7 +258,7 @@ theorem exists_faceModel [IsEmpty (Fin n)] {A : SmoothDecompositionGeometry W E}
       (∀ x ∈ O, x ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn Fl x) ∧
       ∀ x ∈ O, R.slimPieces.residualFn Fl x = 0 → x ∈ R.slimPieces.residualSet Fl := by
   have hfr : x₀ ∈ frontier D.M₂ := by
-    rw [F.frontier_M2]
+    rw [F.frontier_M₂_eq_residualBoundary]
     exact mem_iUnion.2 ⟨Fl, hx₀⟩
   have hM : x₀ ∈ D.M₂ := (isClosed_M₂ D).frontier_subset hfr
   rcases Fl with ⟨F' | F', hF'⟩ | e

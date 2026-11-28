@@ -261,7 +261,7 @@ theorem regionsLink_of_stage {ι : Type*} (ψ : N ≃ₘ⟮I, W'.model⟯ W'.Car
   have h3 : D.M₃ = ψ '' M₃c := by
     change D.M₂ \ Topology.relInterior D.M₂ D.edgeSet = _
     rw [h2, hE, hM₃, relInterior_image_diffeomorph ψ, ← image_sdiff (f := (ψ : N → W'.Carrier)) ψ.injective]
-  exact ⟨L.regionM1_eq.trans h1, L.regionM2_eq.trans h2, L.regionM3_eq.trans h3⟩
+  exact ⟨L.zeroCuspComplement_eq.trans h1, L.slimExcisedRegion_eq.trans h2, L.edgeExcisedRegion_eq.trans h3⟩
 
 end Regions
 

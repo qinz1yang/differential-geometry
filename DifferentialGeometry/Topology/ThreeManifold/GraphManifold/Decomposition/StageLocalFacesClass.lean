@@ -61,7 +61,7 @@ theorem frontier_classification (F : JunctionFaceFacts A D R)
   obtain ⟨x, hxc, hxi⟩ := R.exists_frontier_fibre_point hc
   have hxM3 : x ∈ D.M₃ := hfibM hxc
   by_cases hfr : x ∈ frontier D.M₂
-  · have hbd : x ∈ R.slimPieces.residualBoundary := by rw [← F.frontier_M2]; exact hfr
+  · have hbd : x ∈ R.slimPieces.residualBoundary := by rw [← F.frontier_M₂_eq_residualBoundary]; exact hfr
     obtain ⟨Fl, hFl⟩ := mem_iUnion.1 hbd
     by_cases hnoE : ∀ y ∈ R.circle.fibre c, y ∉ D.edgeSet
     · exact Or.inr (Or.inr ⟨x, Fl, hxc, hFl, hnoE⟩)

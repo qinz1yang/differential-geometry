@@ -287,9 +287,9 @@ theorem exists_faces (geom : BoundaryGeometricExportsSourceBufferedFive C.toChai
            horizontal_disk := hh
            edge_faces := C.edge_faces_rows P R hrd hrd4 hrdc hprem hθ cov horizontal hh hfr
              hdisj
-           frontier_M2 := hfr
+           frontier_M₂_eq_residualBoundary := hfr
            region_boundary := C.region_boundary_rows P R geom hrd hrd4 hrdc hprem hθ cov hfr
-           slim_M2 := hslim
+           slimSet_inter_M₂_eq_iUnion_endSet := hslim
            shared_removed := C.shared_removed_rows P R geom }⟩
 
 end BoundaryStageChainWithBounds

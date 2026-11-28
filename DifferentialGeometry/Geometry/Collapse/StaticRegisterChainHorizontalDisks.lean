@@ -232,10 +232,10 @@ def junctionFaceFacts_ofPrimitives (A : SmoothStageBases S) (zero : ZeroDomainEx
   horizontal := horizontal
   horizontal_disk := horizontal_disk
   edge_faces := edge_faces
-  frontier_M2 := frontier_M2
+  frontier_M₂_eq_residualBoundary := frontier_M2
   region_boundary :=
     S.region_boundary_eq_frontier_diff_relInt B hT hεr A zero Htail Rw.edgeFacts hNb hcw _ frontier_M2
-  slim_M2 := slim_M2
+  slimSet_inter_M₂_eq_iUnion_endSet := slim_M2
   shared_removed := shared_removed
 
 end At

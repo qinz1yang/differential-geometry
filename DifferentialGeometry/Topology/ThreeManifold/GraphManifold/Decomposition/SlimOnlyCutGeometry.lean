@@ -201,7 +201,7 @@ def CutGeometry.ofSlim (S : SlimCutPieces (SmoothDecompositionGeometry.smoothGeo
     { horizontal := fun e => PEmpty.elim e.1.1
       horizontal_disk := fun e => PEmpty.elim e.1.1
       edge_faces := fun F => (hRes.false F).elim
-      frontier_M2 := by
+      frontier_M₂_eq_residualBoundary := by
         rw [hM2, frontier_empty]
         exact (iUnion_eq_empty.2 fun F => (hRes.false F).elim).symm
       region_boundary := by
@@ -209,7 +209,7 @@ def CutGeometry.ofSlim (S : SlimCutPieces (SmoothDecompositionGeometry.smoothGeo
         change ∅ = S.pieces.residualBoundary \ _
         rw [show S.pieces.residualBoundary = ∅ from iUnion_eq_empty.2 fun F => (hRes.false F).elim,
           empty_sdiff]
-      slim_M2 := by
+      slimSet_inter_M₂_eq_iUnion_endSet := by
         rw [hM2, inter_empty]
         exact (iUnion_eq_empty.2 fun e => (hRes.false (Sum.inr e)).elim).symm
       shared_removed := fun σ => (hSh.false σ).elim }

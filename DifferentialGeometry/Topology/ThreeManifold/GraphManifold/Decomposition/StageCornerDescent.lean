@@ -152,7 +152,7 @@ theorem rim_subset_interior_M₂ (F : JunctionFaceFacts A D R)
     exact ⟨z, ⟨hz1 ▸ hc', hz2.le⟩, rfl⟩
   by_contra hxi
   have hxfr : x ∈ frontier D.M₂ := ⟨subset_closure (hsub hxE), hxi⟩
-  rw [F.frontier_M2] at hxfr
+  rw [F.frontier_M₂_eq_residualBoundary] at hxfr
   obtain ⟨Fl, hFl⟩ := mem_iUnion.1 hxfr
   have hx2 : x ∈ ⋃ (e : R.edge.EdgeEnd) (_ : F.horizontal e = Fl), R.edge.disk e.1 := by
     rw [← F.edge_faces Fl]

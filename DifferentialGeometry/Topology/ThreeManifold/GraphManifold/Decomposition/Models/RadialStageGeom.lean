@@ -78,7 +78,7 @@ def radialCutFaces : JunctionFaceFacts radialStage radialCut radialCutRows where
     exact eq_empty_of_forall_notMem fun x hx => by
       obtain ⟨e, -⟩ := mem_iUnion.1 hx
       exact isEmptyElim e
-  frontier_M2 := by
+  frontier_M₂_eq_residualBoundary := by
     rw [radialCut_slimRegion_eq]
     exact radial_frontier_boundary
   region_boundary := by
@@ -86,7 +86,7 @@ def radialCutFaces : JunctionFaceFacts radialStage radialCut radialCutRows where
     have h := radial_region_boundary
     rw [radial_horizontal_empty] at h
     exact h
-  slim_M2 := by
+  slimSet_inter_M₂_eq_iUnion_endSet := by
     rw [radialCut_slimSet, radialCut_slimRegion_eq]
     exact radial_slim
   shared_removed σ := by

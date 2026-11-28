@@ -485,7 +485,7 @@ def faces : JunctionFaceFacts (stageGeometry ballZeroDomainsL)
         obtain ⟨e, hp⟩ := mem_iUnion.1 hp
         obtain ⟨h, -⟩ := mem_iUnion.1 hp
         exact (ballRes_ne_cuspRes h).elim
-  frontier_M2 := frontier_regionTwo_eq_sphereSecondRe_level_union_height_level.trans slimPieces_boundary_eq.symm
+  frontier_M₂_eq_residualBoundary := frontier_regionTwo_eq_sphereSecondRe_level_union_height_level.trans slimPieces_boundary_eq.symm
   region_boundary := by
     change (cutChoice ballZeroDomainsL).M₃ ∩ slimPieces.residualBoundary =
       slimPieces.residualBoundary \ Topology.relInterior slimPieces.residualBoundary
@@ -507,7 +507,7 @@ def faces : JunctionFaceFacts (stageGeometry ballZeroDomainsL)
       · have hu : sphereSecondRe p < 4 / 5 := uW_lt_kap_of_height hc
         have hh : RadialBand.height p = -(1 / 4 : ℝ) := hc
         exact ⟨hu.le, by rw [hh]; norm_num, hh.le⟩
-  slim_M2 := by
+  slimSet_inter_M₂_eq_iUnion_endSet := by
     rw [slimSet_eq]
     refine (empty_inter _).trans ?_
     symm

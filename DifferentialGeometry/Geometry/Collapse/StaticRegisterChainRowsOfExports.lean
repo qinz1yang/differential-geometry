@@ -65,7 +65,7 @@ theorem exists_rows_link_at_cut_of_geometric_exports_of_stageRowsLink {K : ℕ}
   have hM3 : G.choice.M₃ = S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' G.choice.C₁ := by
     have h1 : M.ψ '' G.choice.M₃ = M.ψ '' (S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' G.choice.C₁) := by
       have hD3 : G.stages.cut.M₃ = M.ψ '' G.choice.M₃ :=
-        L.regions.regionM3_eq.symm.trans hreg.2.2
+        L.regions.edgeExcisedRegion_eq.symm.trans hreg.2.2
       have hcr : G.stages.cut.circleRegion =
           M.ψ '' (S.chain.toStageChainWithPlanes.cutQ 0 ⁻¹' G.choice.C₁) := by
         rw [← G.stages.cut_C₁]

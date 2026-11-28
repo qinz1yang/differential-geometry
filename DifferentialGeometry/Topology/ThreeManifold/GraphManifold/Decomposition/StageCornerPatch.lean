@@ -212,13 +212,13 @@ def junctions_of_decomposition74 (A : SmoothDecompositionGeometry W E) (D : CutC
     rw [H.rows.edgeExcisedRegion_eq, region_eq_M₃ H]
   frontier_slimExcisedRegion_eq_residualBoundary := by
     rw [H.rows.slimExcisedRegion_eq]
-    exact H.faces.frontier_M2
+    exact H.faces.frontier_M₂_eq_residualBoundary
   region_boundary := by
     rw [region_eq_M₃ H]
     exact H.faces.region_boundary
   slim_union_inter_slimExcisedRegion_eq_iUnion_endSet := by
     rw [H.rows.slim.union_eq, H.rows.slimExcisedRegion_eq]
-    exact H.faces.slim_M2
+    exact H.faces.slimSet_inter_M₂_eq_iUnion_endSet
   shared_removed := fun σ => by
     rw [H.rows.slim.union_eq]
     exact H.faces.shared_removed σ
