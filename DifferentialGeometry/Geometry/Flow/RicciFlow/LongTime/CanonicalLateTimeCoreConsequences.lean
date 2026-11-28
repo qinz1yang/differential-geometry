@@ -2,7 +2,11 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSpatialCanonicalControl
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreNormalizedPrefix
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHalfDepth
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTraceVolume
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 
 @[expose] public section
 

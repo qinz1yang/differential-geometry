@@ -12355,7 +12355,6 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondaryTra
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SectionalLowerComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedDistance
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedGeom
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHalfDepth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHyperbolicOnFixedBalls
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedRecordScale
