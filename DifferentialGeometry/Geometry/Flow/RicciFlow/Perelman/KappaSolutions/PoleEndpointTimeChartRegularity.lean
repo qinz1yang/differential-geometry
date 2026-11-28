@@ -38,7 +38,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
   PointedRiemannianManifold.t2TangentBundle
 
-local instance PoleEndpointTimeChartRegularity.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+local instance PoleEndpointTimeChartRegularity.instMeasurableSpaceBorel : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma

@@ -49,13 +49,12 @@ theorem cutoffMin_le_of_noEventWindow {P : OrientedThreeStage.{u}} {g : P.Metric
   obtain ⟨request, -, hSupport⟩ :=
     ObservedHistory.exists_distinct_pole_half_clock_support_with_event_local_cap_requests.{u}
       a₀ params.recenterConstant StandardCap.transitionEnd 0 ha₀ hc le_rfl
-  have hs2 : 0 < Real.sqrt 2 := by positivity
   have hb2 : (r / Real.sqrt 2) ^ 2 = r ^ 2 / 2 := by
     rw [div_pow, Real.sq_sqrt (by norm_num)]
   have hDP := ObservedHistory.distinct_pole_initial_minimum_receives_pole_stage_continuation
     a₀ params.recenterConstant 0 ha₀ request hSupport R.toHistory params records le_rfl
     hstart.1 hstart.2 t p x r A hr hA hT (isParabolicallyRmControlledBall_of_seed hseed)
-    b hbt hb seedTrace ϱ₀ (r / Real.sqrt 2) (div_pos hr hs2) hb2.le (by rw [hb2]; exact hage)
+    b hbt hb seedTrace ϱ₀ (r / Real.sqrt 2) hb2.le (by rw [hb2]; exact hage)
     hball hx
   have hbound : ∀ w ∈ Ioc (0 : ℝ) (r / Real.sqrt 2),
       R.toHistory.tracedPhysicalWeightedMinimum b t hbt p x seedTrace (3 / a₀) r A w ≤

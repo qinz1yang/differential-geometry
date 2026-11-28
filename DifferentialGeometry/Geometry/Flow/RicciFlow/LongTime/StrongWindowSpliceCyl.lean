@@ -52,21 +52,21 @@ theorem cylFam_chartGram_contDiffOn (x : SpatialNeckCylinder)
     (E := EuclideanSpace ℝ (Fin 3)) (show (-3 : ℝ) < 1 by norm_num) le_rfl
   exact hS.smoothMetric.chartGramOnE_contDiffOn (J := Ioo (-3) 1) (fun _ ht => ht) x i j
 
-def s16h_posPart (a : ℝ) : ℝ := if 0 < a then a else 1
+def posOr (a : ℝ) : ℝ := if 0 < a then a else 1
 
-theorem s16h_posPart_pos (a : ℝ) : 0 < s16h_posPart a := by
-  unfold s16h_posPart
+theorem posOr_pos (a : ℝ) : 0 < posOr a := by
+  unfold posOr
   split_ifs with h
   · exact h
   · exact one_pos
 
-private theorem s16h_posPart_of_pos {a : ℝ} (h : 0 < a) : s16h_posPart a = a := by
-  simp [s16h_posPart, h]
+private theorem posOr_of_pos {a : ℝ} (h : 0 < a) : posOr a = a := by
+  simp [posOr, h]
 
 def cyl2 (σ c : ℝ) : SmoothRiemannianMetric SpatialNeckCylinderModel SpatialNeckCylinder :=
-  (scaleMetric (s16h_posPart (2 * (1 - σ))) (s16h_posPart_pos _)
+  (scaleMetric (posOr (2 * (1 - σ))) (posOr_pos _)
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2))).prod
-    (scaleMetric (s16h_posPart c) (s16h_posPart_pos _) (euclideanMetric (E := ℝ)))
+    (scaleMetric (posOr c) (posOr_pos _) (euclideanMetric (E := ℝ)))
 
 theorem cyl2_inner {σ c : ℝ} (hσ : σ < 1) (hc : 0 < c) (x : SpatialNeckCylinder)
     (v w : TangentSpace SpatialNeckCylinderModel x) :
@@ -75,7 +75,7 @@ theorem cyl2_inner {σ c : ℝ} (hσ : σ < 1) (hc : 0 < c) (x : SpatialNeckCyli
         c * (v.2 * w.2) := by
   rw [cyl2, SmoothRiemannianMetric.prod_inner]
   erw [scaleMetric_inner, scaleMetric_inner]
-  rw [s16h_posPart_of_pos (by linarith : (0 : ℝ) < 2 * (1 - σ)), s16h_posPart_of_pos hc]
+  rw [posOr_of_pos (by linarith : (0 : ℝ) < 2 * (1 - σ)), posOr_of_pos hc]
   change _ + c * inner ℝ (v.2 : ℝ) (w.2 : ℝ) = _
   rw [RCLike.inner_apply, conj_trivial]
   ring

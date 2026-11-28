@@ -48,7 +48,7 @@ attribute [local instance] PointedRiemannianManifold.topology
 local notation "U" => poleRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 local notation "Y" => poleEndpointRescaledFlowSeq F hcar hreg b hbmem tau q hsigma
 
-local instance PoleEndpointGradientIntegrability.instMeasurableSpace_differentialGeometry : MeasurableSpace E := borel E
+local instance PoleEndpointGradientIntegrability.instMeasurableSpaceBorel : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 local instance covectorNormedAddCommGroup : NormedAddCommGroup (E →L[ℝ] ℝ) :=

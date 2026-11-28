@@ -20,7 +20,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
-local instance VolumeDistortion.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance VolumeDistortion.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem riemannianVolumeMeasure_le_exp_mul_of_rmNormSq_le

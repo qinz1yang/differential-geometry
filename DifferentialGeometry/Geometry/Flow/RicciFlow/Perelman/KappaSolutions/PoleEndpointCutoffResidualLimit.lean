@@ -476,8 +476,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointWeightedDensityConvergence.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
-local instance PoleEndpointWeightedDensityConvergence.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance PoleEndpointWeightedDensityConvergence.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance PoleEndpointWeightedDensityConvergence.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance PoleEndpointWeightedDensityConvergence.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointWeightedDensityConvergence.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
 local instance PoleEndpointWeightedDensityConvergence.instT2SpaceM_2 : T2Space F.M := F.t2
@@ -642,8 +642,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointSelectedWeightedDensityConvergence.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
-local instance PoleEndpointSelectedWeightedDensityConvergence.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance PoleEndpointSelectedWeightedDensityConvergence.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance PoleEndpointSelectedWeightedDensityConvergence.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance PoleEndpointSelectedWeightedDensityConvergence.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointSelectedWeightedDensityConvergence.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
 local instance PoleEndpointSelectedWeightedDensityConvergence.instT2SpaceM_2 : T2Space F.M := F.t2

@@ -190,7 +190,7 @@ open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Tensor0SBundle
 open scoped _root_.Manifold ContDiff _root_.Topology
 
-def cylinderTimeErrorJet (epsilon c : ℝ) (q : ℕ) (_s : ℝ) :
+def cylinderTimeErrorJet (epsilon c : ℝ) (q : ℕ) :
     Tensor0SField (I := SpatialNeckCylinderModel)
       (M := spatialNeckBuffer epsilon) (n := ∞) 2 :=
   if q = 0 then (c - 1) • metricTensorField (strongNeckBackgroundMetric epsilon 0) else 0
@@ -198,27 +198,27 @@ def cylinderTimeErrorJet (epsilon c : ℝ) (q : ℕ) (_s : ℝ) :
 theorem cylinderTimeErrorJet_zero (epsilon c : ℝ) (hc : 0 < c)
     (s : ℝ) (hs : s ≤ 0) (x : spatialNeckBuffer epsilon)
     (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
-    cylinderTimeErrorJet epsilon c 0 s x v =
+    cylinderTimeErrorJet epsilon c 0 x v =
       (scaleMetric c hc (strongNeckBackgroundMetric epsilon (s / c))).inner x (v 0) (v 1) -
         (strongNeckBackgroundMetric epsilon s).inner x (v 0) (v 1) := by
   rw [strongNeckBackground_scaled_time_error_inner epsilon c hc s hs]
   change (c - 1) * metricTensorField (strongNeckBackgroundMetric epsilon 0) x v = _
   rw [metricTensorField_apply]
 
-private theorem cylinderTimeErrorJet_succ (epsilon c s : ℝ) (q : ℕ) :
-    cylinderTimeErrorJet epsilon c (q + 1) s = 0 := by
+private theorem cylinderTimeErrorJet_succ (epsilon c : ℝ) (q : ℕ) :
+    cylinderTimeErrorJet epsilon c (q + 1) = 0 := by
   simp only [cylinderTimeErrorJet, Nat.add_eq_zero_iff, Nat.one_ne_zero, and_false, ite_false]
 
 theorem cylinderTimeErrorJet_hasDerivWithinAt (epsilon c : ℝ)
     (q : ℕ) (s : ℝ) (times : Set ℝ) (x : spatialNeckBuffer epsilon)
     (v : Fin 2 → TangentSpace SpatialNeckCylinderModel x) :
-    HasDerivWithinAt (fun t => cylinderTimeErrorJet epsilon c q t x v)
-      (cylinderTimeErrorJet epsilon c (q + 1) s x v) times s := by
+    HasDerivWithinAt (fun _ => cylinderTimeErrorJet epsilon c q x v)
+      (cylinderTimeErrorJet epsilon c (q + 1) x v) times s := by
   rw [cylinderTimeErrorJet_succ]
-  exact hasDerivWithinAt_const s times (cylinderTimeErrorJet epsilon c q s x v)
+  exact hasDerivWithinAt_const s times (cylinderTimeErrorJet epsilon c q x v)
 
 private theorem cylinderTimeErrorJet_spatial_succ (epsilon c s : ℝ) (q a : ℕ) :
-    tensor02CovDeriv (cylinderTimeErrorJet epsilon c q s)
+    tensor02CovDeriv (cylinderTimeErrorJet epsilon c q)
       (strongNeckBackgroundMetric epsilon s) (a + 1) = 0 := by
   by_cases hq : q = 0
   · rw [cylinderTimeErrorJet, ite_eq_left hq,
@@ -230,7 +230,7 @@ private theorem cylinderTimeErrorJet_spatial_succ (epsilon c s : ℝ) (q a : ℕ
 
 theorem cylinderTimeErrorJet_covNorm_le (epsilon c s : ℝ)
     (hs : s ∈ Icc (-1 : ℝ) 0) (q a : ℕ) (x : spatialNeckBuffer epsilon) :
-    tensor02CovDerivNormWith a (cylinderTimeErrorJet epsilon c q s)
+    tensor02CovDerivNormWith a (cylinderTimeErrorJet epsilon c q)
         (strongNeckBackgroundMetric epsilon s) (strongNeckBackgroundMetric epsilon s) x ≤
       |c - 1| * (3 * Real.sqrt 3) := by
   cases a with

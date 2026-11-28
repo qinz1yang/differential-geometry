@@ -173,7 +173,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointAsymptoticMass.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointAsymptoticMass.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance instChartedSpacePoleEndpointAsymptoticMass2 : ChartedSpace H F.M := F.charted
 local instance instIsManifoldPoleEndpointAsymptoticMass2 : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointAsymptoticMass.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact

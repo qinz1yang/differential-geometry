@@ -30,7 +30,7 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 section FinalContract
 
-def pickedBallShortWindow_terminal (β Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
+def TerminalPickedBallShortWindow (β Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ)
     (w : (K.stage (Fin.last K.eventCount)).Carrier) : Prop :=
   (∀ x ∈ riemannianBallOf (((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.base.metric v) w
@@ -66,7 +66,7 @@ def pickedBallShortWindow_terminal (β Rad qthr ρ κ ε C1 C2 : ℝ) (Cgrad : �
 theorem pickedBallShortWindow_zero (β qthr ρ κ ε C1 C2 : ℝ) (Cgrad : ℝ≥0)
     (K : RetainedCoreHistory.{u}) (h : K.time (Fin.last K.eventCount) < K.horizon) (v : ℝ)
     (w : (K.stage (Fin.last K.eventCount)).Carrier) :
-    pickedBallShortWindow_terminal β 0 qthr ρ κ ε C1 C2 Cgrad K h v w := by
+    TerminalPickedBallShortWindow β 0 qthr ρ κ ε C1 C2 Cgrad K h v w := by
   refine ⟨fun x hx => ?_, fun x hx => ?_, fun τ _ _ _ _ z hz => ?_⟩
   · simp [riemannianBallOf] at hx
   · simp [riemannianBallOf] at hx
@@ -259,7 +259,7 @@ theorem topAnchorInputs_of_pickedBall {β : ℝ} (hβ : β ≤ 1 / 2)
     (hqthr : ∀ n, 0 < qthr n ∧ qthr n ≤ Cq * (G n).flow.scalar (t n) (yG n))
     (hradii : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop)
     (hpb : ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      pickedBallShortWindow_terminal β Rad (qthr n) (ρnc n) κ ε C1 C2 Cgrad (K n)
+      TerminalPickedBallShortWindow β Rad (qthr n) (ρnc n) κ ε C1 C2 Cgrad (K n)
         ((htl n).trans (htK n)) (t n) (yG n)) :
     TopAnchorInputs β (fun n => (K n).prefixAt (Fin.last (K n).eventCount))
       (fun n => (K n).prefixAt_time_last _) (fun n => (K n).horizon)
@@ -380,7 +380,7 @@ theorem hdistW_finalSlab_of_pickedBall :
       (hradp : Tendsto (fun n => ρp n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop
         atTop) →
       (hpb : ∀ Rad : ℝ, ∀ᶠ n in atTop,
-        pickedBallShortWindow_terminal β Rad (qthr n) (ρp n) κp εp C1p C2p Cgradp (K n)
+        TerminalPickedBallShortWindow β Rad (qthr n) (ρp n) κp εp C1p C2p Cgradp (K n)
           ((htl n).trans (htK n)) (t n) (yG n)) →
       (Kh : ℕ → ObservedHistory.{u}) → (hKh : Kh = fun n => (K n).toHistory) →
       (σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon) → (y : ∀ n, ((Kh n).stageAt (σ n)).Carrier) →
@@ -548,7 +548,7 @@ theorem pickedBallShortWindow_of_hgood {Cg β Rad D T κ : ℝ} {Cgrad : ℝ≥0
             ((K n).toHistory.stageMetric ((K n).toHistory.activeStage v) v)
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) r'') :
-    pickedBallShortWindow_terminal β Rad (Cg * R n) (ρnc n) κ eps C1 C2 Cgrad (K n)
+    TerminalPickedBallShortWindow β Rad (Cg * R n) (ρnc n) κ eps C1 C2 Cgrad (K n)
       ((htl n).trans (htK n)) (t n) (yG n) := by
   have hfin : (K n).time (Fin.last (K n).eventCount) < (K n).horizon := (htl n).trans (htK n)
   have hv1 : (K n).time (Fin.last (K n).eventCount) < σ n := by
@@ -760,7 +760,7 @@ theorem pickedBallShortWindow_seq_of_hgood {Cg β κ : ℝ} {Cgrad : ℝ≥0}
             (tr.point ((K n).toHistory.activeStage v) le_rfl
               ((K n).toHistory.activeStage_mono hvt)) r'') :
     ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      pickedBallShortWindow_terminal β Rad (Cg * R n) (ρnc n) κ eps C1 C2 Cgrad (K n)
+      TerminalPickedBallShortWindow β Rad (Cg * R n) (ρnc n) κ eps C1 C2 Cgrad (K n)
         ((htl n).trans (htK n)) (t n) (yG n) := by
   intro Rad
   filter_upwards [hseedTop Rad, hkappa (max Rad 1) (max β 1) (lt_max_of_lt_right one_pos)

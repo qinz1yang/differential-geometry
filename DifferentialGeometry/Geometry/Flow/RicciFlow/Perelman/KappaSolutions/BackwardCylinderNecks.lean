@@ -273,7 +273,7 @@ private def backwardForwardErrorJet (epsilon c : ℝ)
       (M := spatialNeckBuffer epsilon) (n := ∞) 2) (q : ℕ) (s : ℝ) :
     Tensor0SField (I := SpatialNeckCylinderModel)
       (M := spatialNeckBuffer epsilon) (n := ∞) 2 :=
-  (c * (-c⁻¹) ^ q) • J q (1 - s / c) + cylinderTimeErrorJet epsilon c q s
+  (c * (-c⁻¹) ^ q) • J q (1 - s / c) + cylinderTimeErrorJet epsilon c q
 
 private theorem backwardForwardErrorJet_zero (epsilon c : ℝ) (hc : (1 : ℝ) / 2 ≤ c)
     (G : ℝ → SmoothRiemannianMetric SpatialNeckCylinderModel (spatialNeckBuffer epsilon))
@@ -350,7 +350,7 @@ private theorem backwardForwardErrorJet_covNorm_le
     (1 - s / c) s (backwardForward_time_mapsTo hc hs) hs (J q (1 - s / c)) a x
   have hsum := bufferedJetNorm_smul_add_bound epsilon (strongNeckBackgroundMetric epsilon s)
     (strongNeckBackgroundMetric epsilon s) (J q (1 - s / c))
-    (cylinderTimeErrorJet epsilon c q s) a x (c * (-c⁻¹) ^ q) _ _ hreference hmodel
+    (cylinderTimeErrorJet epsilon c q) a x (c * (-c⁻¹) ^ q) _ _ hreference hmodel
   exact hsum.trans_eq
     (congrArg (fun r : ℝ => r + |c - 1| * (3 * Real.sqrt 3))
       (mul_assoc _ _ _).symm)

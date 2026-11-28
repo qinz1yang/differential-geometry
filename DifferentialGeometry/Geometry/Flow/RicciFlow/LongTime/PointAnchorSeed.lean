@@ -435,7 +435,7 @@ theorem topAnchorInputs_of_pickedBall_no {β : ℝ} (hβ : β ≤ 1 / 2)
     (hqthr : ∀ n, 0 < qthr n ∧ qthr n ≤ Cq * (G n).flow.scalar (t n) (yG n))
     (hradii : Tendsto (fun n => ρnc n * Real.sqrt ((G n).flow.scalar (t n) (yG n))) atTop atTop)
     (hpb : ∀ Rad : ℝ, ∀ᶠ n in atTop,
-      pickedBallShortWindow_terminal β Rad (qthr n) (ρnc n) κ ε C1 C2 Cgrad (K n)
+      TerminalPickedBallShortWindow β Rad (qthr n) (ρnc n) κ ε C1 C2 Cgrad (K n)
         ((htl n).trans (htK n)) (t n) (yG n))
     (hderE : ∀ Rad : ℝ, ∀ᶠ n in atTop,
       ∀ j : Fin ((K n).prefixAt (Fin.last (K n).eventCount)).eventCount,
@@ -1028,10 +1028,10 @@ def PickedBallShortWindowGuarded (β Rad qthr ρ κ ε C1 C2 : ℝ) (Ct Cgrad : 
           (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ)
           (riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage τ) τ) zz b))
 
-theorem pickedBallShortWindow_terminal.guarded {β Rad qthr ρ κ ε C1 C2 : ℝ} (Ct : ℝ≥0)
+theorem TerminalPickedBallShortWindow.guarded {β Rad qthr ρ κ ε C1 C2 : ℝ} (Ct : ℝ≥0)
     {Cgrad : ℝ≥0} {K : RetainedCoreHistory.{u}} {h : K.time (Fin.last K.eventCount) < K.horizon}
     {v : ℝ} {w : (K.stage (Fin.last K.eventCount)).Carrier}
-    (hw : pickedBallShortWindow_terminal β Rad qthr ρ κ ε C1 C2 Cgrad K h v w) :
+    (hw : TerminalPickedBallShortWindow β Rad qthr ρ κ ε C1 C2 Cgrad K h v w) :
     PickedBallShortWindowGuarded β Rad qthr ρ κ ε C1 C2 Ct Cgrad K h v w :=
   ⟨hw.1, fun x hx v' hv' hwin hq _ ξ => hw.2.1 x hx v' hv' hwin hq ξ, hw.2.2⟩
 

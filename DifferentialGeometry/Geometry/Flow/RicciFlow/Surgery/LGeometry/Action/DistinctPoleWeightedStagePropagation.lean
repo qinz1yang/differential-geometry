@@ -983,7 +983,7 @@ theorem distinct_pole_initial_minimum_receives_pole_stage_continuation
     (hSeedClock : (aSeed : ℝ) = t.val - r ^ 2)
     (seedTrace : BackwardPointTrace H (H.activeStage aSeed) (H.activeStage t)
       (H.activeStage_mono hSeedTime) p)
-    (rho b : ℝ) (_hb : 0 < b) (hhalf : b ^ 2 ≤ r ^ 2 / 2)
+    (rho b : ℝ) (hhalf : b ^ 2 ≤ r ^ 2 / 2)
     (hage : H.time (H.activeStage t) < t.val - b ^ 2)
     (htest : H.isParabolicallyRmControlledBall t x rho)
     (hdist : riemannianEDistOf (H.stageMetric (H.activeStage t) t) p x <

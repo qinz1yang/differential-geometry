@@ -27,7 +27,7 @@ variable {M : Type u} [PseudoMetricSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [CompactSpace M]
 variable {D : RealTimeInterval}
 
-local instance FiniteCoverLengthBound.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance FiniteCoverLengthBound.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in

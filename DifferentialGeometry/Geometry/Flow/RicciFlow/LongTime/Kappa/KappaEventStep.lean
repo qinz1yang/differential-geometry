@@ -191,7 +191,7 @@ theorem tracedMin_le_of_stageStart {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hDP := ObservedHistory.distinct_pole_initial_minimum_receives_pole_stage_continuation
     (windowBarrierA₀ P g) parameters.recenterConstant 0 hspec.1 request hSupport H
     parameters records le_rfl hinit.1 hinit.2 t p x r A hr hA hT hseed aSeed hSeedTime
-    hSeedClock seedTrace ϱ₀ c hc0 (DifferentialGeometry.Analysis.sq_le_half_of_le hc0.le hc) hage htest hdist
+    hSeedClock seedTrace ϱ₀ c (DifferentialGeometry.Analysis.sq_le_half_of_le hc0.le hc) hage htest hdist
   intro w hw
   have h1 := hDP.1 w hw
   dsimp only at h1

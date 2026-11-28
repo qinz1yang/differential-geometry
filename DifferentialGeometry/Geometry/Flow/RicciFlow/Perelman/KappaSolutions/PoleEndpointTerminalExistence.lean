@@ -1228,7 +1228,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointTerminalNormalization.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointTerminalNormalization.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance instChartedSpacePoleEndpointTerminalNormalization : ChartedSpace H F.M := F.charted
 local instance instIsManifoldPoleEndpointTerminalNormalization : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointTerminalNormalization.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
@@ -1386,7 +1386,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointAncientTerminalNormalization.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointAncientTerminalNormalization.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance instChartedSpacePoleEndpointAncientTerminalNormalization : ChartedSpace H F.M := F.charted
 local instance instIsManifoldPoleEndpointAncientTerminalNormalization : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointAncientTerminalNormalization.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
@@ -1507,7 +1507,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointTerminalExistence.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointTerminalExistence.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance instChartedSpacePoleEndpointTerminalExistence : ChartedSpace H F.M := F.charted
 local instance instIsManifoldPoleEndpointTerminalExistence : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointTerminalExistence.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact

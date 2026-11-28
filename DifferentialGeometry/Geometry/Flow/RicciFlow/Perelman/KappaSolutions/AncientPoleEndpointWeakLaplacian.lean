@@ -332,8 +332,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointPulledUpperSupport.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
-local instance PoleEndpointPulledUpperSupport.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance PoleEndpointPulledUpperSupport.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance PoleEndpointPulledUpperSupport.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance PoleEndpointPulledUpperSupport.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointPulledUpperSupport.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
 local instance PoleEndpointPulledUpperSupport.instT2SpaceM_2 : T2Space F.M := F.t2
@@ -437,8 +437,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointChartUpperContact.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
-local instance PoleEndpointChartUpperContact.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance PoleEndpointChartUpperContact.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance PoleEndpointChartUpperContact.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance PoleEndpointChartUpperContact.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointChartUpperContact.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
 local instance PoleEndpointChartUpperContact.instT2SpaceM_2 : T2Space F.M := F.t2
@@ -548,8 +548,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointReducedLengthWeakLaplacian.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
-local instance PoleEndpointReducedLengthWeakLaplacian.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance PoleEndpointReducedLengthWeakLaplacian.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance PoleEndpointReducedLengthWeakLaplacian.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance PoleEndpointReducedLengthWeakLaplacian.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointReducedLengthWeakLaplacian.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
 local instance PoleEndpointReducedLengthWeakLaplacian.instT2SpaceM_2 : T2Space F.M := F.t2
@@ -802,8 +802,8 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance AncientPoleEndpointWeakLaplacian.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
-local instance AncientPoleEndpointWeakLaplacian.instChartedSpaceM_3 : ChartedSpace H F.M := F.charted
+local instance AncientPoleEndpointWeakLaplacian.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
+local instance AncientPoleEndpointWeakLaplacian.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance AncientPoleEndpointWeakLaplacian.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2

@@ -24,7 +24,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance instMetricNC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricSpaceNWeakEdgeDensity {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -33,7 +33,7 @@ local instance instMetricNC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3 
       e T V vs ζ Λz) (a : X) : MetricSpace (L.N a) :=
   L.instMetricN a
 
-local instance instChartedNC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instChartedSpaceNWeakEdgeDensity {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -42,7 +42,7 @@ local instance instChartedNC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3
       e T V vs ζ Λz) (a : X) : ChartedSpace E3 (L.N a) :=
   L.instChartedN a
 
-local instance instMetricCC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricSpaceCWeakEdgeDensity {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -51,11 +51,11 @@ local instance instMetricCC14D_BSTG {X : Type} [MetricSpace X] [ChartedSpace E3 
       e T V vs ζ Λz) (a : X) : MetricSpace (L.C a) :=
   L.instMetricC a
 
-attribute [local instance] instMetricNC14D_BSTG
+attribute [local instance] instMetricSpaceNWeakEdgeDensity
 
-attribute [local instance] instChartedNC14D_BSTG
+attribute [local instance] instChartedSpaceNWeakEdgeDensity
 
-attribute [local instance] instMetricCC14D_BSTG
+attribute [local instance] instMetricSpaceCWeakEdgeDensity
 
 theorem exists_circle_centres_overlap_bound (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : LocalChartFamilyTolerances)

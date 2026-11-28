@@ -633,7 +633,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointMassConvergence.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointMassConvergence.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance PoleEndpointMassConvergence.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance PoleEndpointMassConvergence.instIsManifoldM : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointMassConvergence.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
@@ -739,7 +739,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-local instance PoleEndpointSelectedMassConvergence.instTopologicalSpaceM_3 : TopologicalSpace F.M := F.topology
+local instance PoleEndpointSelectedMassConvergence.instTopologicalSpaceM : TopologicalSpace F.M := F.topology
 local instance PoleEndpointSelectedMassConvergence.instChartedSpaceM : ChartedSpace H F.M := F.charted
 local instance PoleEndpointSelectedMassConvergence.instIsManifoldM : IsManifold I ∞ F.M := F.smooth
 local instance PoleEndpointSelectedMassConvergence.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
