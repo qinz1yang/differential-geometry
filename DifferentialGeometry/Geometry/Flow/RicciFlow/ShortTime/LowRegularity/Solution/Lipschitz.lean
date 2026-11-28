@@ -32,6 +32,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckVectorField.CovariantDerivative
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.CovariantJetCancellation
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.VectorFieldBounds
 import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.LinearizedCoreIdentity
 
 @[expose] public section
@@ -1002,18 +1003,6 @@ theorem metricCorrection_pair
       simp only [C]
       ring
 
-omit [CompactSpace M] in
-omit [BoundarylessManifold I M] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-private theorem jet_zero_lip
-    (g : SmoothRiemannianMetric I M) {r s m : ℕ} :
-    covariantJetNormSq (I := I) (M := M) g m
-        (0 : SmoothCcTensor g r s) = 0 := by
-  unfold covariantJetNormSq
-  apply Finset.sum_eq_zero
-  intro q hq
-  rw [ipjb_iteratedCovGrad_zero, norm_zero, zero_pow (by norm_num)]
-
 theorem metricCorrection_pair_h3
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -1096,7 +1085,7 @@ theorem metricCorrection_pair_h3
     hT hZsymm hTtie hZtie
     hδ_le hδ0 hδT hδ_le hδ0 hδZ
   have hwT : WT ≤ Kw * (1 + JT) * JT := by
-    simpa only [WT, JT, metricLoweredConnectionDifference_self, sub_zero, jet_zero_lip,
+    simpa only [WT, JT, metricLoweredConnectionDifference_self, sub_zero, covariantJetNormSq_zero,
       add_zero, one_mul, mul_one] using hwTraw
   have hwD : WD ≤ Kw * (1 + JT) * (1 + JU) * JD := by
     simpa only [WD, JT, JU, JD] using
@@ -1178,107 +1167,6 @@ theorem metricCorrection_pair_h3
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) := by
       simp only [P, JT, JU, JD]
       ring
-
-theorem wXi_self_tame
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ B : ℝ → ℝ,
-      (∀ R : ℝ, 0 ≤ R → 0 ≤ B R) ∧
-      ∀ (gT : SmoothRiemannianMetric I M)
-        (T : SmoothCcTensor g 0 2)
-        (_hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        (_hTtie : ∀ (x : M) (u v : TangentSpace I x),
-          gT.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
-        {δ : ℝ} (_hδ_le : δ ≤ 1 / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g
-            (0 : SmoothCcTensor g 0 2)) δ)
-        (R A : ℝ), 0 ≤ R → 0 ≤ A →
-        covariantJetNormSq (I := I) (M := M) g 2 T ≤ R ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
-      covariantJetNormSq (I := I) (M := M) g 2
-          (metricLoweredConnectionDifference (I := I) (M := M) g gT g) ≤
-        (B R * A) ^ 2 := by
-  obtain ⟨B0, B1, hB0, hB1, hw⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
-      (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
-  let B : ℝ → ℝ := fun R => B0 0 + B1 0 + B1 0 * R
-  refine ⟨B, ?_, ?_⟩
-  · intro R hR
-    exact add_nonneg
-      (add_nonneg (hB0 0 (by norm_num)) (hB1 0 (by norm_num)))
-      (mul_nonneg (hB1 0 (by norm_num)) hR)
-  intro gT T hT hTtie δ hδ_le hδ0 hδT hδZ
-    R A hR hA hT2 hT3
-  let J2 : ℝ := covariantJetNormSq (I := I) (M := M) g 2 T
-  let D2 : ℝ := Real.sqrt J2
-  have hJ2 : 0 ≤ J2 :=
-    covariantJetNormSq_nonneg (I := I) (M := M) g T
-  have hD2 : 0 ≤ D2 := Real.sqrt_nonneg _
-  have hD2sq : D2 ^ 2 = J2 := by
-    simpa only [D2] using Real.sq_sqrt hJ2
-  have hJ23 : J2 ≤ covariantJetNormSq (I := I) (M := M) g 3 T := by
-    simpa only [J2] using
-      covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) T
-  have hD2A : D2 ≤ A := by
-    nlinarith only [hD2sq, hJ23, hT3, hD2, hA]
-  have hD2R : D2 ≤ R := by
-    have : J2 ≤ R ^ 2 := by simpa only [J2] using hT2
-    nlinarith only [hD2sq, this, hD2, hR]
-  have hZsymm : ∀ (x : M) (u v : TangentSpace I x),
-      ccTensorBilin (I := I) g (0 : SmoothCcTensor g 0 2) x u v =
-        ccTensorBilin (I := I) g
-          (0 : SmoothCcTensor g 0 2) x v u := by
-    intro x u v
-    rw [ccTensorBilin_zero, ccTensorBilin_zero]
-  have hZtie : ∀ (x : M) (u v : TangentSpace I x),
-      g.inner x u v =
-        g.inner x u v +
-          ccTensorBilinSymm (I := I) g
-            (0 : SmoothCcTensor g 0 2) x u v := by
-    intro x u v
-    rw [ccTensorBilinSymm_apply, ccTensorBilin_zero,
-      ccTensorBilin_zero]
-    ring
-  have hraw := hw gT g g T (0 : SmoothCcTensor g 0 2)
-    hT hZsymm hTtie hZtie
-    hδ_le hδ0 hδT hδ_le hδ0 hδZ
-    0 A D2 A (by norm_num) hA hD2 hA
-    (by
-      rw [jet_zero_lip]
-      norm_num)
-    hT3
-    (by
-      rw [sub_zero]
-      change J2 ≤ D2 ^ 2
-      rw [hD2sq])
-    (by simpa only [sub_zero] using hT3)
-  have hraw' :
-      covariantJetNormSq (I := I) (M := M) g 2
-          (metricLoweredConnectionDifference (I := I) (M := M) g gT g) ≤
-        (B0 0 * A + B1 0 * D2 + B1 0 * A * D2) ^ 2 := by
-    simpa only [metricLoweredConnectionDifference_self, sub_zero] using hraw
-  have hB00 : 0 ≤ B0 0 := hB0 0 (by norm_num)
-  have hB10 : 0 ≤ B1 0 := hB1 0 (by norm_num)
-  have hmid : B1 0 * D2 ≤ B1 0 * A :=
-    mul_le_mul_of_nonneg_left hD2A hB10
-  have hlast : B1 0 * A * D2 ≤ B1 0 * A * R :=
-    mul_le_mul_of_nonneg_left hD2R (mul_nonneg hB10 hA)
-  have hlin :
-      B0 0 * A + B1 0 * D2 + B1 0 * A * D2 ≤ B R * A := by
-    simp only [B]
-    nlinarith only [hmid, hlast]
-  have hlin0 :
-      0 ≤ B0 0 * A + B1 0 * D2 + B1 0 * A * D2 :=
-    add_nonneg
-      (add_nonneg (mul_nonneg hB00 hA) (mul_nonneg hB10 hD2))
-      (mul_nonneg (mul_nonneg hB10 hA) hD2)
-  exact hraw'.trans (pow_le_pow_left₀ hlin0 hlin 2)
 
 noncomputable def lipOmega
     (g gm : SmoothRiemannianMetric I M) : SmoothCcTensor g 0 3 :=
@@ -1617,7 +1505,7 @@ theorem lieOmega_pair_h1
   obtain ⟨Cr, hCr, hrevB⟩ :=
     DifferentialGeometry.Analysis.Sobolev.reverse_slot_sobolev_two_bound (I := I) (M := M) g
   obtain ⟨Bs, hBs, hwSelf⟩ :=
-    wXi_self_tame (I := I) (M := M) hDim g
+    exists_deTurckLieSelfTerm_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g
   obtain ⟨W0, W1, hW0, hW1, hwDiff⟩ :=
     exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
@@ -2487,7 +2375,7 @@ theorem termU_bdd_h2
             (deTurckLieConnectionDifferenceDerivativeConnTermPt (I := I) (M := M) g gT)) ≤
         (((Module.finrank ℝ E : ℝ)) * B R * A) ^ 2 := by
   obtain ⟨Bs, hBs, hwSelf⟩ :=
-    wXi_self_tame (I := I) (M := M) hDim g
+    exists_deTurckLieSelfTerm_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g
   refine ⟨Bs, hBs, ?_⟩
   intro gT T hT hTtie δ hδ_le hδ0 hδT hδZ R A hR hA hT2 hT3
   have hbase : bilinearSlotInsertionCoefficient (I := I) (M := M) g 0
@@ -2723,7 +2611,7 @@ theorem lieOmega_pair_h2
   obtain ⟨Cr, hCr, hrevB⟩ :=
     DifferentialGeometry.Analysis.Sobolev.reverse_slot_sobolev_two_bound (I := I) (M := M) g
   obtain ⟨Bs, hBs, hwSelf⟩ :=
-    wXi_self_tame (I := I) (M := M) hDim g
+    exists_deTurckLieSelfTerm_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g
   obtain ⟨W0, W1, hW0, hW1, hwDiff⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
@@ -2890,7 +2778,7 @@ theorem lie_omega_sobolev_two_bound
   obtain ⟨Cr, hCr, hrevB⟩ :=
     DifferentialGeometry.Analysis.Sobolev.reverse_slot_sobolev_two_bound (I := I) (M := M) g
   obtain ⟨Bs, hBs, hwSelf⟩ :=
-    wXi_self_tame (I := I) (M := M) hDim g
+    exists_deTurckLieSelfTerm_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g
   let Hc : ℝ := Real.sqrt C
   let B : ℝ → ℝ := fun R =>
     Hc * Cr * (1 + R) * Bs R
@@ -4730,7 +4618,7 @@ private theorem vb_pair_h1
   obtain ⟨W0, W1, hW0, hW1, hwxip⟩ :=
     exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_bound
       (I := I) (M := M) hDim g (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
-  obtain ⟨Bs, hBs, hwxib⟩ := wXi_self_tame (I := I) (M := M) hDim g
+  obtain ⟨Bs, hBs, hwxib⟩ := exists_deTurckLieSelfTerm_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfrdef
   have hfr : 0 ≤ fr := Nat.cast_nonneg _
   set Jp : ℝ := covariantJetNormSq (I := I) (M := M) g 2 (ipLowCoeff (I := I) (M := M) g)
@@ -6038,7 +5926,7 @@ private theorem connSec_bdd_h2
         covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
       covariantJetNormSq (I := I) (M := M) g 2
           (connectionDifferenceSection (I := I) gT g) ≤ (B R * A) ^ 2 := by
-  obtain ⟨Bs, hBs, hw⟩ := wXi_self_tame (I := I) (M := M) hDim g
+  obtain ⟨Bs, hBs, hw⟩ := exists_deTurckLieSelfTerm_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g
   refine ⟨Bs, hBs, ?_⟩
   intro gT T hT hTtie δ hδ_le hδ0 hδT hδZ R A hR hA hT2 hT3
   rw [connectionSecondOrder_covariantJetNormSq_two_bound (I := I) (M := M) g gT]
@@ -8942,7 +8830,7 @@ theorem metricCorrection_tame
   obtain ⟨C, hC, hpair⟩ :=
     metricCorrection_pair (I := I) (M := M) hDim g
   obtain ⟨Bs, hBs, hself⟩ :=
-    wXi_self_tame (I := I) (M := M) hDim g
+    exists_deTurckLieSelfTerm_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g
   obtain ⟨W0, W1, hW0, hW1, hw⟩ :=
     DifferentialGeometry.Analysis.Sobolev.exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
@@ -9083,7 +8971,7 @@ theorem metricCorrection_tame_h1
   obtain ⟨C, hC, hpair⟩ :=
     exists_metricCorrection_pairing_h1_bound (I := I) (M := M) hDim g
   obtain ⟨Bs, hBs, hself⟩ :=
-    wXi_self_tame (I := I) (M := M) hDim g
+    exists_deTurckLieSelfTerm_covariantJetNormSq_two_tame_bound (I := I) (M := M) hDim g
   obtain ⟨W0, W1, hW0, hW1, hw⟩ :=
     exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_bound (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
