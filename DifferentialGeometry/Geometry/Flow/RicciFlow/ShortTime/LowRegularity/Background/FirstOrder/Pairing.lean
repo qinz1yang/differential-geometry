@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.RicciConnectionDifference.FirstOrderPairing
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifferenceFirstDerivativePairingBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifferenceFirstOrderPairingBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.BackgroundLieCorrectionBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.RemainderDifferenceBounds
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Action.Remainder
@@ -333,7 +335,7 @@ theorem bg0_pair_h1
             (lt_of_le_of_lt hδ_le (by norm_num)) hδT hδU hδZ) ≤
         (B0 R A * D2 + B1 A * N) ^ 2 := by
   obtain ⟨ρ, B0, B1, hρ, hB0, hB1, hpair⟩ :=
-    exists_deTurckLieCoefficient_backgroundDifference_pairing_firstOrder_bound (I := I) (M := M) hDim g gB
+    DifferentialGeometry.Analysis.Spectral.exists_deTurckLieCoefficient_backgroundDifference_pairing_firstOrder_bound (I := I) (M := M) hDim g gB
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   refine ⟨ρ, B0, B1, hρ, hB0, hB1, ?_⟩
   intro T U hT hU δ hδ_le hδ0 hδT hδU hδZ
@@ -989,7 +991,7 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_background_pairing_h2_bound
   obtain ⟨ρr, R0, R1, hρr, hR0, hR1, hricci⟩ :=
     DifferentialGeometry.Analysis.Spectral.exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨ρl, L0, L1, hρl, hL0, hL1, hlie⟩ :=
-    exists_deTurckLieFirstOrderCoefficient_backgroundDifference_pairing_secondOrder_bound (I := I) (M := M) hDim g gB
+    DifferentialGeometry.Analysis.Spectral.exists_deTurckLieFirstOrderCoefficient_backgroundDifference_pairing_secondOrder_bound (I := I) (M := M) hDim g gB
   let ρ : ℝ := min ρr ρl
   let B0 : ℝ := 4 * R0 + 2 * L0
   let B1 : ℝ := 4 * R1 + 2 * L1
