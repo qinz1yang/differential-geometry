@@ -61,6 +61,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 
+omit [CompleteSpace E] in
 theorem normalizedCenterMetric_sectional_of_standing (g : SmoothRiemannianMetric I M) (p : M)
     {n w' ρ : ℝ} (hn : 0 < n)
     (hstand : ENNReal.ofReal (2 * n * firstVolumeScale g p n⁻¹) < curvatureRadius g p)
