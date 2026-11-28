@@ -25,7 +25,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-local instance instMetricNZ_TCP02A_KA5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricSpaceNRawAlignmentZeroApplications {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -34,7 +34,7 @@ local instance instMetricNZ_TCP02A_KA5 {X : Type} [MetricSpace X] [ChartedSpace 
       ζ Λz) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNZ_TCP02A_KA5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instChartedSpaceNRawAlignmentZeroApplications {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -43,7 +43,7 @@ local instance instChartedNZ_TCP02A_KA5 {X : Type} [MetricSpace X] [ChartedSpace
       ζ Λz) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCZ_TCP02A_KA5 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricSpaceCRawAlignmentZeroApplications {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}

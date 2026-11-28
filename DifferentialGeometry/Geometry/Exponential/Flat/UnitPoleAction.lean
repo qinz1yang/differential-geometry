@@ -31,7 +31,7 @@ instance instUnitPoleAction (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3)) : MulAction H 
   one_smul := by intro x; apply Subtype.ext; rfl
   mul_smul := by intro g h x; apply Subtype.ext; rfl
 
-def unitPole_fixedByEquiv (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3)) (a : H) (ha : a ≠ 1) :
+def unitPoleFixedByEquiv (H : Subgroup (E3 ≃ₗᵢ[ℝ] E3)) (a : H) (ha : a ≠ 1) :
     MulAction.fixedBy (unitPoleSet H) a ≃ {v : E3 // a.val v = v ∧ ‖v‖ = 1} where
   toFun x := ⟨x.val.val, congrArg Subtype.val x.property, x.val.property.1⟩
   invFun x := ⟨⟨x.val, x.property.2, a, ha, x.property.1⟩, Subtype.ext x.property.1⟩
@@ -58,7 +58,7 @@ theorem affineFree_unitPole_orbits_le_three (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)
       exact hγ.symm.trans he
     have hc := affineFree_unit_fixed_card G b hb hfree γ (hpos γ) hne
     rw [hγ] at hc
-    exact (Nat.card_congr (unitPole_fixedByEquiv H a ha)).trans
+    exact (Nat.card_congr (unitPoleFixedByEquiv H a ha)).trans
       ((Nat.card_coe_set_eq _).trans hc)
   have hnontrivial (x : unitPoleSet H) : ∃ a : H, a ≠ 1 ∧ a • x = x := by
     obtain ⟨hnorm, a, ha, hfix⟩ := x.property

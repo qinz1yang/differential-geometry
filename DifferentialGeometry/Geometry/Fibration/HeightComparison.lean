@@ -169,17 +169,17 @@ theorem EdgeFamily.collar_height
       rw [e1all, e2all] at h1c
       exact h1c
 
-local instance instMetricN_TCP04_KA5
+local instance instMetricSpaceNHeightComparison
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN_TCP04_KA5
+local instance instChartedSpaceNHeightComparison
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC_TCP04_KA5
+local instance instMetricSpaceCHeightComparison
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a

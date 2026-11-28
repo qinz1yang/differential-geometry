@@ -56,7 +56,7 @@ theorem affineFree_unitPole_orbit_data (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
       exact hγ.symm.trans he
     have hc := affineFree_unit_fixed_card G b hb hfree γ (hpos γ) hne
     rw [hγ] at hc
-    exact (Nat.card_congr (unitPole_fixedByEquiv H a ha)).trans
+    exact (Nat.card_congr (unitPoleFixedByEquiv H a ha)).trans
       ((Nat.card_coe_set_eq _).trans hc)
   have hburn := finite_twoFixed_orbit_card_eq H P htwo
   have hsum := finite_orbit_sum_card H P
