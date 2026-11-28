@@ -30,14 +30,6 @@ theorem _root_.DifferentialGeometry.Topology.IsTwoSidedFace.subset_frontier {Nb 
   · exact subset_union_right
   · exact subset_union_left
 
-theorem isTwoSidedFace_of_sections {Nb : Set M} {R : M → M} {O : Set M}
-    (sec : Bool → M → M) (hO : IsPreconnected O) (hcont : ∀ b, ContinuousOn (sec b) O)
-    (hfr : ∀ b, ∀ y ∈ O, sec b y ∈ frontier Nb) (hR : ∀ b, ∀ y ∈ O, R (sec b y) = y)
-    (hdisj : ∀ y ∈ O, ∀ y' ∈ O, sec true y ≠ sec false y')
-    (hcover : frontier Nb ∩ R ⁻¹' O ⊆ sec true '' O ∪ sec false '' O) :
-    IsTwoSidedFace Nb R O (fun b => sec b '' O) := by
-  exact _root_.DifferentialGeometry.Topology.isTwoSidedFace_of_sections sec hO hcont hfr hR hdisj hcover
-
 theorem isTwoSidedFace_congr {Nb : Set M} {R R' : M → M} {O : Set M} {sd : Bool → Set M}
     (hpre : frontier Nb ∩ R ⁻¹' O = frontier Nb ∩ R' ⁻¹' O)
     (hRR : EqOn R R' (frontier Nb ∩ R ⁻¹' O)) (h : IsTwoSidedFace Nb R O sd) :
