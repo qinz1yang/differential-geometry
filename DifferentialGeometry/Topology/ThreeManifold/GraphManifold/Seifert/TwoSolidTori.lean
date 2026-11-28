@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Gluing
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MultiSeamInjective
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Peripheral
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Sphere
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
@@ -125,13 +126,6 @@ section Separation
 theorem continuous_cutMap : Continuous G.cutMap :=
   G.reconstruction.continuous.comp G.pairing.quotientMap.continuous
 
-theorem surjective_cutMap : Function.Surjective G.cutMap := by
-  intro w
-  obtain ⟨x, hx⟩ := Quotient.mk''_surjective (G.reconstruction.symm w)
-  refine ⟨x, ?_⟩
-  change G.reconstruction (Quotient.mk'' x) = w
-  rw [hx, Homeomorph.apply_symm_apply]
-
 theorem cutMap_mem_seamSurface_of_mem_block (hc : G.pairing.count = 1)
     {x : G.cutCarrier.Carrier} {i : Fin G.pairing.count} (hx : x ∈ G.pairing.gluing.block i) :
     G.cutMap x ∈ G.seamSurface j := by
@@ -200,7 +194,7 @@ theorem pathComponentIn_subset_pieceImage (hc : G.pairing.count = 1)
   have hS := G.pieceImage_inter_pieceComplImage_subset j hc i
   have hcover : pathComponentIn (G.seamSurface j)ᶜ p ⊆ G.pieceImage i ∪ G.pieceComplImage i := by
     intro w _
-    obtain ⟨x, rfl⟩ := G.surjective_cutMap w
+    obtain ⟨x, rfl⟩ := G.cutMap_surjective w
     by_cases hx : x ∈ G.components.piece i
     · exact Or.inl ⟨x, hx, rfl⟩
     · exact Or.inr ⟨x, hx, rfl⟩
@@ -412,7 +406,7 @@ theorem exists_regionRetraction (hc : G.pairing.count = 1) (i : Fin G.components
       exact ⟨⟨x, hx⟩, rfl⟩
   have hcover : ∀ w, w ∈ G.pieceImage i ∨ w ∈ G.pieceComplImage i := by
     intro w
-    obtain ⟨x, rfl⟩ := G.surjective_cutMap w
+    obtain ⟨x, rfl⟩ := G.cutMap_surjective w
     by_cases hx : x ∈ G.components.piece i
     · exact Or.inl ⟨x, hx, rfl⟩
     · exact Or.inr ⟨x, hx, rfl⟩

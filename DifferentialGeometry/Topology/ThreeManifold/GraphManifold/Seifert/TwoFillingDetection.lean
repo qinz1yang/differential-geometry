@@ -818,13 +818,13 @@ theorem isPathConnected_pieceImage (i : Fin G.components.count) :
 
 theorem mem_pieceImage_or_mem_pieceComplImage (i : Fin G.components.count) (w : W.Carrier) :
     w ∈ G.pieceImage i ∨ w ∈ G.pieceComplImage i := by
-  obtain ⟨x, rfl⟩ := G.surjective_cutMap w
+  obtain ⟨x, rfl⟩ := G.cutMap_surjective w
   by_cases hx : x ∈ G.components.piece i
   · exact Or.inl ⟨x, hx, rfl⟩
   · exact Or.inr ⟨x, hx, rfl⟩
 
 theorem exists_mem_pieceImage (w : W.Carrier) : ∃ i, w ∈ G.pieceImage i := by
-  obtain ⟨x, rfl⟩ := G.surjective_cutMap w
+  obtain ⟨x, rfl⟩ := G.cutMap_surjective w
   obtain ⟨i, hi⟩ := mem_iUnion.1 (G.components.covers.symm ▸ mem_univ x)
   exact ⟨i, x, hi, rfl⟩
 

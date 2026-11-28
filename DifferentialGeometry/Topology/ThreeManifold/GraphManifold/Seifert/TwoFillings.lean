@@ -233,7 +233,7 @@ theorem pathComponentIn_subset_pieceImage_of_inter {i : Fin G.components.count}
     pathComponentIn (G.seamSurface j)ᶜ p ⊆ G.pieceImage i := by
   have hcover : pathComponentIn (G.seamSurface j)ᶜ p ⊆ G.pieceImage i ∪ G.pieceComplImage i := by
     intro w _
-    obtain ⟨x, rfl⟩ := G.surjective_cutMap w
+    obtain ⟨x, rfl⟩ := G.cutMap_surjective w
     by_cases hx : x ∈ G.components.piece i
     · exact Or.inl ⟨x, hx, rfl⟩
     · exact Or.inr ⟨x, hx, rfl⟩
@@ -283,7 +283,7 @@ theorem connectedSpace (B : SeifertBlock W d) : ConnectedSpace W.Carrier := by
   obtain ⟨w₀, hw₀⟩ := (himage (B.piece none)).nonempty
   have hU : (⋃ o, s o) = Set.univ := by
     refine Set.eq_univ_of_forall fun w => ?_
-    obtain ⟨x, rfl⟩ := B.presentation.surjective_cutMap w
+    obtain ⟨x, rfl⟩ := B.presentation.cutMap_surjective w
     obtain ⟨i, hi⟩ :=
       Set.mem_iUnion.1 (B.presentation.components.covers.symm ▸ Set.mem_univ x)
     refine Set.mem_iUnion.2 ⟨B.piece.symm i, Or.inr ⟨x, ?_, rfl⟩⟩

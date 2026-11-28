@@ -341,7 +341,7 @@ theorem connectedSpace_of_forall_piece (hcover : ∀ i, i = G.leftPiece j ∨ i 
       ⟨_, G.right_owned j (G.pairing.rightParam j _).2, (G.seamTorus_eq_cutMap_right j _).symm⟩⟩
   have hU : G.pieceImage (G.leftPiece j) ∪ G.pieceImage (G.rightPiece j) = univ := by
     refine eq_univ_of_forall fun w => ?_
-    obtain ⟨x, rfl⟩ := G.surjective_cutMap w
+    obtain ⟨x, rfl⟩ := G.cutMap_surjective w
     obtain ⟨i, hi⟩ := mem_iUnion.1 (G.components.covers.symm ▸ mem_univ x)
     rcases hcover i with rfl | rfl
     · exact Or.inl ⟨x, hi, rfl⟩
