@@ -523,7 +523,7 @@ theorem chartDeTurckRHS_partialDeriv_uniform_lipschitz_on_pouAtlas
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) r
           (chartDeTurckVFComp (I := I) (gSeq k₂) gBase α l)) (extChartAt I α b)| ≤ D2V := by
     intro e r l
-    exact DeTurckCoefficients.chartDeTurckVFComp_partialDeriv2_abs_le
+    exact DifferentialGeometry.Geometry.Connection.chartRaisedConnectionDifference_partialDeriv2_abs_le
       (I := I) (M := M) (gSeq k₂) gBase α hy e r l
       hMb.le hD hT hMb₂ hD₂ hT₂
       (fun a c => hΓBackground₂ a c l)
@@ -575,7 +575,7 @@ theorem chartDeTurckRHS_partialDeriv_uniform_lipschitz_on_pouAtlas
           W₂ * DifferentialGeometry.Tensor.Coordinates.chartMetricJet3DiffSum (I := I) (M := M)
             (gSeq k₁) (gSeq k₂) α (extChartAt I α b) := by
     intro e r l
-    exact DeTurckCoefficients.chartDeTurckVFComp_partialDeriv2_sub_abs_le
+    exact DifferentialGeometry.Geometry.Connection.chartRaisedConnectionDifference_partialDeriv2_sub_abs_le
       (I := I) (M := M) (gSeq k₁) (gSeq k₂) gBase α hy e r l
       hMb.le hD hT hCinv.le hCD.le hCT.le hMb₂ hD₂ hT₂
       (fun a c => hΓBackground₁ a c l)
@@ -882,7 +882,7 @@ theorem chartDeTurckRHS_partialDeriv_uniform_bound_on_pouAtlas
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
           (chartDeTurckVFComp (I := I) (gSeq k) gBase α l)) (extChartAt I α b)| ≤ D2V := by
     intro e m l
-    simpa [D2V, n] using DeTurckCoefficients.chartDeTurckVFComp_partialDeriv2_abs_le
+    simpa [D2V, n] using DifferentialGeometry.Geometry.Connection.chartRaisedConnectionDifference_partialDeriv2_abs_le
       (I := I) (M := M) (gSeq k) gBase α hy e m l hMb.le hD hT
       hMbG hDG hTG (fun a c => hΓdiff a c l)
       (fun r a c => hdΓdiff r a c l) (fun q r a c => hd2Γdiff q r a c l)
