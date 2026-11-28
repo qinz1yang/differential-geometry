@@ -61,16 +61,16 @@ private theorem scalar_data_terminal_transport
   rw [hii]
   exact h
 
-theorem hasUniformDistanceScalar_translate_retained_event
+theorem hasUniformDistanceScalar_translateRetainedCoreEvent
     {P Q : OrientedThreeStage.{u}} {a s : ℝ} {C : ℝ≥0}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     (h : E.toMetricCutCapEvent.HasUniformDistanceScalar C) :
-    (translate_retained_event E c).toMetricCutCapEvent.HasUniformDistanceScalar C := by
+    (translateRetainedCoreEvent E c).toMetricCutCapEvent.HasUniformDistanceScalar C := by
   exact scalar_data_terminal_transport E.transition E.incoming.terminalRegularOpen
     (E.incoming.timeTranslate c).terminalRegularOpen
     (translated_terminal_open E.incoming c).symm E.terminal.metric E.outputMetric
-    E.oldTerminal (translate_retained_event E c).oldTerminal
-    E.oldTerminal_eq (translate_retained_event E c).oldTerminal_eq E.oldOutput h
+    E.oldTerminal (translateRetainedCoreEvent E c).oldTerminal
+    E.oldTerminal_eq (translateRetainedCoreEvent E c).oldTerminal_eq E.oldOutput h
 
 private theorem hasUniformDistanceScalar_of_retained_event_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ} {C : ℝ≥0}
@@ -97,7 +97,7 @@ theorem AffineEventPrefix.hasUniformDistanceScalar_event
   exact hasUniformDistanceScalar_of_retained_event_heq
     (A.stage_eq i.castSucc) (A.stage_eq i.succ)
     (A.time_eq i.castSucc) (A.time_eq i.succ) (A.event_heq i)
-    (hasUniformDistanceScalar_translate_retained_event
+    (hasUniformDistanceScalar_translateRetainedCoreEvent
       (K.coreEvent (i.castLE (Nat.le_of_lt_succ n.isLt))) c h)
 
 theorem hasUniformDistanceScalar_at_affine_join

@@ -76,7 +76,7 @@ theorem linkedPackage_of_chain {pB : CutoffParameters} {Γ : ClosedBirthConstant
           (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
         (F.tower.history n).time j.succ ≤ (3 : ℝ) ^ m ∧
         MetricCutCapEvent.SamePresentation
-          (translate_retained_event ((S.state (m + 1)).native.coreEvent i)
+          (translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent
           ((F.tower.history n).toHistory.event j) ∧
         ∀ b' : ((F.tower.history n).toHistory.event j).RetainedBoundaryIndex,
@@ -124,7 +124,7 @@ theorem lateLinked_of_cofinal_request {pB : CutoffParameters} {Γ : ClosedBirthC
           (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
         (F.tower.history n).time j.succ ≤ (3 : ℝ) ^ m ∧
         MetricCutCapEvent.SamePresentation
-          (translate_retained_event ((S.state (m + 1)).native.coreEvent i)
+          (translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent
           ((F.tower.history n).toHistory.event j) ∧
         ∀ b' : ((F.tower.history n).toHistory.event j).RetainedBoundaryIndex,

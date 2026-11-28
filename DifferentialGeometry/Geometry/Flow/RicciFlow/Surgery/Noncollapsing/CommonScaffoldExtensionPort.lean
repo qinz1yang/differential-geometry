@@ -1237,7 +1237,7 @@ theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
         let coarse : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i pC :=
           fun i => (fine i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pH.modelRadius_pos hD hm hacc
-        let q := pH.spliceAfter (translate_cutoff_parameters pC c) H.horizon
+        let q := pH.spliceAfter (translateCutoffParameters pC c) H.horizon
         ∃ (J : RetainedCoreHistory.{u})
           (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount))
           (_I : RawInitialPrefix H J)
@@ -1267,7 +1267,7 @@ theorem exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars :
             HEq (records (A.eventIndex i)).order (fine i).order ∧
             HEq (records (A.eventIndex i)).neck (fine i).neck ∧
             HEq (records (A.eventIndex i)).static
-              (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b)) := by
+              (fun b => translatePresentedStaticCap (K.coreEvent i) c ((coarse i).static b)) := by
   obtain ⟨Cdist, hCdist, fixed, recenter, hrecenter, make⟩ :=
     exists_common_scaffold_noncollapsed_geometric_observation_before_quality_with_radial_coordinates_with_distance_scalars.{u}
   refine ⟨Cdist, hCdist, fixed, recenter, hrecenter, ?_⟩
@@ -1380,7 +1380,7 @@ theorem exists_common_scaffold_extension_with_raw_prefix :
         let coarse : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i pC :=
           fun i => (fine i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pH.modelRadius_pos hD hm hacc
-        let q := pH.spliceAfter (translate_cutoff_parameters pC c) H.horizon
+        let q := pH.spliceAfter (translateCutoffParameters pC c) H.horizon
         ∃ (J : RetainedCoreHistory.{u})
           (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount))
           (_I : RawInitialPrefix H J)
@@ -1410,7 +1410,7 @@ theorem exists_common_scaffold_extension_with_raw_prefix :
             HEq (records (A.eventIndex i)).order (fine i).order ∧
             HEq (records (A.eventIndex i)).neck (fine i).neck ∧
             HEq (records (A.eventIndex i)).static
-              (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b)) := by
+              (fun b => translatePresentedStaticCap (K.coreEvent i) c ((coarse i).static b)) := by
   obtain ⟨_, _, nativeResult⟩ :=
     exists_common_scaffold_extension_with_raw_prefix_with_distance_scalars.{u}
   obtain ⟨fixed, recenter, nativeProjectionh1⟩ := nativeResult
@@ -1487,7 +1487,7 @@ theorem exists_common_scaffold_extension :
         let coarse : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i pC :=
           fun i => (fine i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pH.modelRadius_pos hD hm hacc
-        let q := pH.spliceAfter (translate_cutoff_parameters pC c) H.horizon
+        let q := pH.spliceAfter (translateCutoffParameters pC c) H.horizon
         ∃ (J : RetainedCoreHistory.{u})
           (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount))
           (hn : H.eventCount ≤ J.eventCount)
@@ -1516,7 +1516,7 @@ theorem exists_common_scaffold_extension :
             HEq (records (A.eventIndex i)).order (fine i).order ∧
             HEq (records (A.eventIndex i)).neck (fine i).neck ∧
             HEq (records (A.eventIndex i)).static
-              (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b)) := by
+              (fun b => translatePresentedStaticCap (K.coreEvent i) c ((coarse i).static b)) := by
   obtain ⟨fixed, recenter, hrecenter, extend⟩ :=
     exists_common_scaffold_extension_with_raw_prefix.{u}
   refine ⟨fixed, recenter, hrecenter, ?_⟩

@@ -398,13 +398,13 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
       let coarseK := fun i : Fin L.eventCount =>
         (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pK.modelRadius_pos hDK hmK haccK
-      let qK := pK.spliceAfter (translate_cutoff_parameters pCK a) K.horizon
+      let qK := pK.spliceAfter (translateCutoffParameters pCK a) K.horizon
       let pCH := pF.withModelWindow pH.modelRadius pH.modelOrder pH.modelAccuracy
         pH.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccH)
       let coarseH := fun i : Fin L.eventCount =>
         (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pH.modelRadius_pos hDH hmH haccH
-      let qH := pH.spliceAfter (translate_cutoff_parameters pCH b) H.horizon
+      let qH := pH.spliceAfter (translateCutoffParameters pCH b) H.horizon
       let pReserve := pF.withModelWindow pNew.modelRadius pNew.modelOrder pNew.modelAccuracy
         pNew.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccNew)
       let reserved : ∀ i : Fin L.eventCount, GeometricCutoffRecord L.toHistory i pReserve :=
@@ -460,14 +460,14 @@ private theorem exists_prepared_two_overlap_extension_with_closed_birth_with_nat
           HEq (joinedK (AK.eventIndex i)).order (native i).order ∧
           HEq (joinedK (AK.eventIndex i)).neck (native i).neck ∧
           HEq (joinedK (AK.eventIndex i)).static
-            (fun b => translate_presented_static_cap (L.coreEvent i) a ((coarseK i).static b))) ∧
+            (fun b => translatePresentedStaticCap (L.coreEvent i) a ((coarseK i).static b))) ∧
         (∀ i : Fin L.eventCount,
           HEq (joinedH (AJ.eventIndex i)).nominalRadius (native i).nominalRadius ∧
           HEq (joinedH (AJ.eventIndex i)).delta (native i).delta ∧
           HEq (joinedH (AJ.eventIndex i)).order (native i).order ∧
           HEq (joinedH (AJ.eventIndex i)).neck (native i).neck ∧
           HEq (joinedH (AJ.eventIndex i)).static
-            (fun z => translate_presented_static_cap (L.coreEvent i) b ((coarseH i).static z))) ∧
+            (fun z => translatePresentedStaticCap (L.coreEvent i) b ((coarseH i).static z))) ∧
         (∀ t : Icc (0 : ℝ) L.horizon,
           J.toHistory.stageAt (AJ.shiftTime hJhor t) =
             Kplus.toHistory.stageAt (AK.shiftTime hKhor t) ∧
@@ -723,13 +723,13 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
       let coarseK := fun i : Fin L.eventCount =>
         (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pK.modelRadius_pos hDK hmK haccK
-      let qK := pK.spliceAfter (translate_cutoff_parameters pCK a) K.horizon
+      let qK := pK.spliceAfter (translateCutoffParameters pCK a) K.horizon
       let pCH := pF.withModelWindow pH.modelRadius pH.modelOrder pH.modelAccuracy
         pH.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccH)
       let coarseH := fun i : Fin L.eventCount =>
         (native i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
             pH.modelRadius_pos hDH hmH haccH
-      let qH := pH.spliceAfter (translate_cutoff_parameters pCH b) H.horizon
+      let qH := pH.spliceAfter (translateCutoffParameters pCH b) H.horizon
       let pReserve := pF.withModelWindow pNew.modelRadius pNew.modelOrder pNew.modelAccuracy
         pNew.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccNew)
       let reserved : ∀ i : Fin L.eventCount, GeometricCutoffRecord L.toHistory i pReserve :=
@@ -785,14 +785,14 @@ private theorem exists_prepared_two_overlap_extension_with_closed_seam_with_nati
           HEq (joinedK (AK.eventIndex i)).order (native i).order ∧
           HEq (joinedK (AK.eventIndex i)).neck (native i).neck ∧
           HEq (joinedK (AK.eventIndex i)).static
-            (fun b => translate_presented_static_cap (L.coreEvent i) a ((coarseK i).static b))) ∧
+            (fun b => translatePresentedStaticCap (L.coreEvent i) a ((coarseK i).static b))) ∧
         (∀ i : Fin L.eventCount,
           HEq (joinedH (AJ.eventIndex i)).nominalRadius (native i).nominalRadius ∧
           HEq (joinedH (AJ.eventIndex i)).delta (native i).delta ∧
           HEq (joinedH (AJ.eventIndex i)).order (native i).order ∧
           HEq (joinedH (AJ.eventIndex i)).neck (native i).neck ∧
           HEq (joinedH (AJ.eventIndex i)).static
-            (fun z => translate_presented_static_cap (L.coreEvent i) b ((coarseH i).static z))) ∧
+            (fun z => translatePresentedStaticCap (L.coreEvent i) b ((coarseH i).static z))) ∧
         (∀ t : Icc (0 : ℝ) L.horizon,
           J.toHistory.stageAt (AJ.shiftTime hJhor t) =
             Kplus.toHistory.stageAt (AK.shiftTime hKhor t) ∧

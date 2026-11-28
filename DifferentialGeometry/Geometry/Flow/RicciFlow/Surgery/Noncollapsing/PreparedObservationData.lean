@@ -65,7 +65,7 @@ def PreparedGeometricObservationExtension
         let coarse : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i pC :=
           fun i => (fine i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
               p.modelRadius_pos hD hm hacc
-        let q := p.spliceAfter (translate_cutoff_parameters pC c) H.horizon
+        let q := p.spliceAfter (translateCutoffParameters pC c) H.horizon
         ∃ (J : RetainedCoreHistory.{u})
           (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount))
           (_I : RawInitialPrefix H J)
@@ -97,7 +97,7 @@ def PreparedGeometricObservationExtension
             HEq (records (A.eventIndex i)).order (fine i).order ∧
             HEq (records (A.eventIndex i)).neck (fine i).neck ∧
             HEq (records (A.eventIndex i)).static
-              (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b))
+              (fun b => translatePresentedStaticCap (K.coreEvent i) c ((coarse i).static b))
 
 abbrev NativeEstimates (K : RetainedCoreHistory.{u})
     (ε C1 C2 C1s C2s qcan qs τmin : ℝ) (Ctime Cgrad : ℝ≥0) : Prop :=

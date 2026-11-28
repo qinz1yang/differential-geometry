@@ -124,7 +124,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests
           HEq (records n j).order ((W m).fineRecords i).order ∧
           HEq (records n j).neck ((W m).fineRecords i).neck ∧
           HEq (records n j).static
-            (fun z => translate_presented_static_cap
+            (fun z => translatePresentedStaticCap
               ((S.state (m + 1)).native.coreEvent i) (S.state (m + 1)).shift
               ((((W m).fineRecords i).restrictModelWindow ((W m).fineWindows i)
                 (S.state m).parameters.modelRadius_pos
@@ -150,7 +150,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
             Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translate_retained_event ((S.state (m + 1)).native.coreEvent i)
+          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧
@@ -223,7 +223,7 @@ theorem PreparedSpatialChain.exists_surgery_with_closed_start_physical_requests
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
             Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translate_retained_event ((S.state (m + 1)).native.coreEvent i)
+          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧
@@ -515,7 +515,7 @@ theorem PreparedSpatialChain.exists_surgery_with_event_local_physical_requests
           HEq (records n j).order ((W m).fineRecords i).order ∧
           HEq (records n j).neck ((W m).fineRecords i).neck ∧
           HEq (records n j).static
-            (fun z => translate_presented_static_cap
+            (fun z => translatePresentedStaticCap
               ((S.state (m + 1)).native.coreEvent i) (S.state (m + 1)).shift
               ((((W m).fineRecords i).restrictModelWindow ((W m).fineWindows i)
                 (S.state m).parameters.modelRadius_pos
@@ -541,7 +541,7 @@ theorem PreparedSpatialChain.exists_surgery_with_event_local_physical_requests
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
             Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translate_retained_event ((S.state (m + 1)).native.coreEvent i)
+          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧

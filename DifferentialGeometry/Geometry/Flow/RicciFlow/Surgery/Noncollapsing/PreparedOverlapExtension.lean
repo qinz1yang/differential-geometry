@@ -540,7 +540,7 @@ theorem exists_prepared_extension_with_old_and_tail_nativeEstimates :
   let c := H.time (Fin.last H.eventCount)
   let pC := pF.withModelWindow p.modelRadius p.modelOrder p.modelAccuracy
     p.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccPrefix)
-  let q := p.spliceAfter (translate_cutoff_parameters pC c) H.horizon
+  let q := p.spliceAfter (translateCutoffParameters pC c) H.horizon
   obtain ⟨J, A, I, hn, records, hp, IJ, hIJ, hJB, hcontrolJ, hncJ,
     hclassJ, hncSame, hstaticJ, hmetric, hpast, hwinJ, hOld, hTail⟩ := join
   have hncOld : J.NoncollapsedBefore κOld ε J.horizon := by
@@ -748,7 +748,7 @@ theorem exists_prepared_extension_with_reserved_later_class :
   let c := H.time (Fin.last H.eventCount)
   let pC := pF.withModelWindow p.modelRadius p.modelOrder p.modelAccuracy
     p.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccPrefix)
-  let q := p.spliceAfter (translate_cutoff_parameters pC c) H.horizon
+  let q := p.spliceAfter (translateCutoffParameters pC c) H.horizon
   obtain ⟨J, A, I, hn, records, hp, IJ, hIJ, hJB, hcontrolJ, hncJ,
     hclassJ, hncSame, hstaticJ, hmetric, hpast, hwinJ, hOld, hTail⟩ := join
   have hncOld : J.NoncollapsedBefore κOld ε J.horizon := by

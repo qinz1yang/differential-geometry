@@ -383,11 +383,11 @@ private theorem splice_event_bounds
     (hNew : ∀ i : Fin K.eventCount,
       pK.delta (K.time i.succ) ≤ δb ∧ pK.neckRadius (K.time i.succ) ≤ ρb) :
     let q := p.spliceAfter
-      (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) H.horizon
+      (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) H.horizon
     ∀ j : Fin J.eventCount,
       q.delta (J.time j.succ) ≤ δb ∧ q.neckRadius (J.time j.succ) ≤ ρb := by
   let c := H.time (Fin.last H.eventCount)
-  let pT := translate_cutoff_parameters pK c
+  let pT := translateCutoffParameters pK c
   intro q j
   by_cases hj : J.time j.succ ≤ H.horizon
   · let i : Fin H.eventCount :=
@@ -418,7 +418,7 @@ private theorem splice_event_bounds
       rw [← hi]
       exact A.time_eq i.succ
     have he := p.spliceAfter_eval_of_lt pT (lt_of_not_ge hj)
-    have ht := translate_cutoff_parameters_eval pK c (K.time i.succ)
+    have ht := translateCutoffParameters_eval pK c (K.time i.succ)
       (K.toHistory.time_nonneg _)
     have hδ : q.delta (J.time j.succ) = pK.delta (K.time i.succ) := by
       rw [he.1, htime]
@@ -522,7 +522,7 @@ theorem exists_common_prepared_geometric_observation_extension_before_quality_wi
   let c := H.time (Fin.last H.eventCount)
   let pC := pF.withModelWindow p.modelRadius p.modelOrder p.modelAccuracy
     p.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccOld)
-  let q := p.spliceAfter (translate_cutoff_parameters pC c) H.horizon
+  let q := p.spliceAfter (translateCutoffParameters pC c) H.horizon
   obtain ⟨J, A, I, hn, records, hp, IJ, hIJ, hJB, hcontrolJ, hncJ,
     hstaticJ, hmetric, hpast, hwinJ, hOld, hTail⟩ := join
   have hbudget := splice_event_bounds A I hp p pC δb ρb
@@ -641,7 +641,7 @@ theorem exists_prepared_geometric_observation_extension_before_quality
         let coarse : ∀ i : Fin K.eventCount, GeometricCutoffRecord K.toHistory i pC :=
           fun i => (fine i).restrictModelWindow (fun b => (hwin i b).hasCanonicalWindow)
               p.modelRadius_pos hD hm hacc
-        let q := p.spliceAfter (translate_cutoff_parameters pC c) H.horizon
+        let q := p.spliceAfter (translateCutoffParameters pC c) H.horizon
         ∃ (J : RetainedCoreHistory.{u})
           (A : AffineEventPrefix K J c H.eventCount (Fin.last K.eventCount))
           (_I : RawInitialPrefix H J)
@@ -673,7 +673,7 @@ theorem exists_prepared_geometric_observation_extension_before_quality
             HEq (records (A.eventIndex i)).order (fine i).order ∧
             HEq (records (A.eventIndex i)).neck (fine i).neck ∧
             HEq (records (A.eventIndex i)).static
-              (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b)) := by
+              (fun b => translatePresentedStaticCap (K.coreEvent i) c ((coarse i).static b)) := by
   obtain ⟨fixed, recenter, _, prepare⟩ :=
     exists_common_prepared_geometric_observation_extension_before_quality.{u}
   obtain ⟨ε, κ, hε, hε11, hκ, make⟩ := prepare P g B hB
@@ -745,11 +745,11 @@ theorem exists_geometric_observation_extension_with_fine_quality
   let c := H.time (Fin.last H.eventCount)
   let pC := pF.withModelWindow p.modelRadius p.modelOrder p.modelAccuracy
     p.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccOld)
-  let q := p.spliceAfter (translate_cutoff_parameters pC c) H.horizon
+  let q := p.spliceAfter (translateCutoffParameters pC c) H.horizon
   obtain ⟨J, A, I, hn, records, hp, IJ, hIJ, hJB, hcontrolJ, hncJ,
     hclassJ, hncSame, hstaticJ, hmetric, hpast, hwinJ, hOld, hTail⟩ := join
   have hc : 0 ≤ c := H.toHistory.time_nonneg _
-  let pFine := translate_cutoff_parameters pF c
+  let pFine := translateCutoffParameters pF c
   let fine := fun i : Fin K.eventCount => A.translateRecord hc (native i)
   refine ⟨J, IJ, K, A, I, q, pFine, records, fine,
     hJB, hIJ, hcontrolJ, hclassJ, hncSame, hpast, hOld,
@@ -758,7 +758,7 @@ theorem exists_geometric_observation_extension_with_fine_quality
     exact A.translateRecord_canonical hc (native i) (fun b => (hwin i b).hasCanonicalWindow)
   · intro i
     have ht : J.time (A.eventIndex i).succ = K.time i.succ + c := A.time_eq i.succ
-    have he := translate_cutoff_parameters_eval pF c (K.time i.succ)
+    have he := translateCutoffParameters_eval pF c (K.time i.succ)
       (K.toHistory.time_nonneg _)
     have hδi : pFine.delta (J.time (A.eventIndex i).succ) = pF.delta (K.time i.succ) := by
       rw [ht]

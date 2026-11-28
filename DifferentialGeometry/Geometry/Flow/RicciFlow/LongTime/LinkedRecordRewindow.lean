@@ -185,7 +185,7 @@ private theorem p5l_metric_cast_open_heq {P : OrientedThreeStage.{u}}
 theorem native_tower_components {H K : RetainedCoreHistory.{u}} {j : Fin H.eventCount}
     {i : Fin K.eventCount} {c : ℝ}
     (hsame : MetricCutCapEvent.SamePresentation
-      (DifferentialGeometry.RicciFlow.Surgery.translate_retained_event (K.coreEvent i) c).toMetricCutCapEvent
+      (DifferentialGeometry.RicciFlow.Surgery.translateRetainedCoreEvent (K.coreEvent i) c).toMetricCutCapEvent
       (H.toHistory.event j)) :
     K.stage i.castSucc = H.stage j.castSucc ∧ K.stage i.succ = H.stage j.succ ∧
     (K.toHistory.event i).discarded = (H.toHistory.event j).discarded ∧
@@ -195,7 +195,7 @@ theorem native_tower_components {H K : RetainedCoreHistory.{u}} {j : Fin H.event
       (H.toHistory.event j).incoming.terminalRegularOpen ∧
     HEq (K.toHistory.event i).terminal.metric (H.toHistory.event j).terminal.metric := by
   have hopen := DifferentialGeometry.RicciFlow.Surgery.translated_terminal_open (K.coreEvent i).incoming c
-  have hmetric : HEq (DifferentialGeometry.RicciFlow.Surgery.translate_retained_event (K.coreEvent i) c).terminal.metric
+  have hmetric : HEq (DifferentialGeometry.RicciFlow.Surgery.translateRetainedCoreEvent (K.coreEvent i) c).terminal.metric
       (K.coreEvent i).terminal.metric :=
     p5l_metric_cast_open_heq hopen.symm (K.coreEvent i).terminal.metric
   exact ⟨hsame.incomingStage_eq, hsame.outgoingStage_eq, hsame.discarded_eq, hsame.capped_eq,
@@ -206,7 +206,7 @@ theorem exists_rewindowed_linked_record {H K : RetainedCoreHistory.{u}}
     {j : Fin H.eventCount} {i : Fin K.eventCount} {c : ℝ} {q fp : CutoffParameters}
     (R : GeometricCutoffRecord H.toHistory j q) (FR : GeometricCutoffRecord K.toHistory i fp)
     (hsame : MetricCutCapEvent.SamePresentation
-      (DifferentialGeometry.RicciFlow.Surgery.translate_retained_event (K.coreEvent i) c).toMetricCutCapEvent
+      (DifferentialGeometry.RicciFlow.Surgery.translateRetainedCoreEvent (K.coreEvent i) c).toMetricCutCapEvent
       (H.toHistory.event j))
     (hδ : HEq R.delta FR.delta) (ho : HEq R.order FR.order) (hN : HEq R.neck FR.neck)
     (hfixed : fp.fixed = q.fixed) (hrc : fp.recenterConstant = q.recenterConstant)

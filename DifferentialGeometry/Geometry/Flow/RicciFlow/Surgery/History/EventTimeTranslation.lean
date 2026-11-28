@@ -45,7 +45,7 @@ theorem transfer_old_metric {P Q D N : OrientedThreeStage.{u}}
   cases hUV
   exact ⟨f,hf,heq⟩
 
-def translate_retained_event {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+def translateRetainedCoreEvent {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
     RetainedCoreEvent P Q (a+c) (s+c) := by
   let data := transfer_old_metric E.transition E.incoming.terminalRegularOpen
@@ -69,7 +69,7 @@ def translate_retained_event {P Q : OrientedThreeStage.{u}} {a s : ℝ}
 theorem translated_terminal_metric_heq
     {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
-    HEq (translate_retained_event E c).terminal.metric E.terminal.metric := by
+    HEq (translateRetainedCoreEvent E c).terminal.metric E.terminal.metric := by
   have hcast : ∀ {U V : TopologicalSpace.Opens P.Carrier} (hUV : U = V)
       (g : SmoothRiemannianMetric ThreeModel U), HEq (hUV ▸ g) g := by
     intro U V hUV g
@@ -79,28 +79,28 @@ theorem translated_terminal_metric_heq
 
 @[simp] theorem translated_event_transition {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
-    (translate_retained_event E c).transition = E.transition := rfl
+    (translateRetainedCoreEvent E c).transition = E.transition := rfl
 
 @[simp] theorem translated_event_output {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
-    (translate_retained_event E c).outputMetric = E.outputMetric := rfl
+    (translateRetainedCoreEvent E c).outputMetric = E.outputMetric := rfl
 
 theorem translated_event_initial {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
-    (translate_retained_event E c).incoming.flow.base.metric (a+c) =
+    (translateRetainedCoreEvent E c).incoming.flow.base.metric (a+c) =
       E.incoming.flow.base.metric a :=
   E.incoming.timeTranslate_initial_metric c
 
 theorem translated_event_singular {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) :
-    (translate_retained_event E c).incoming.SingularEndpoint ↔ E.incoming.SingularEndpoint :=
+    (translateRetainedCoreEvent E c).incoming.SingularEndpoint ↔ E.incoming.SingularEndpoint :=
   E.incoming.timeTranslate_singularEndpoint_iff c
 
 theorem translated_event_geometry {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     (hb : E.transition.boundaryFrameReversing)
     (hd : E.toMetricCutCapEvent.poincareStandardDiscarded) :
-    DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (translate_retained_event E c).toMetricCutCapEvent :=
-  DifferentialGeometry.RicciFlow.Surgery.metric_event_geometry (translate_retained_event E c).toMetricCutCapEvent hb hd
+    DifferentialGeometry.RicciFlow.Surgery.MetricEventGeometry (translateRetainedCoreEvent E c).toMetricCutCapEvent :=
+  DifferentialGeometry.RicciFlow.Surgery.metric_event_geometry (translateRetainedCoreEvent E c).toMetricCutCapEvent hb hd
 
 end DifferentialGeometry.RicciFlow.Surgery

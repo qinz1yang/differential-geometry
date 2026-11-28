@@ -55,7 +55,7 @@ structure PreparedSpatialStepRetention
     HEq (R.records (R.affine.eventIndex i)).order (fineRecords i).order ∧
     HEq (R.records (R.affine.eventIndex i)).neck (fineRecords i).neck ∧
     HEq (R.records (R.affine.eventIndex i)).static
-      (fun z => translate_presented_static_cap (R.native.coreEvent i) R.shift
+      (fun z => translatePresentedStaticCap (R.native.coreEvent i) R.shift
         (((fineRecords i).restrictModelWindow (fineWindows i)
           L.parameters.modelRadius_pos full_radius full_order full_accuracy).static z))
   oldNative : RetainedCoreHistory.{u}

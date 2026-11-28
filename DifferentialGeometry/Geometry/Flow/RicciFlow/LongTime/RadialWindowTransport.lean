@@ -97,8 +97,8 @@ theorem translatePresentedStaticCap_radial
     {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b)
     (hS : S.witness.HasRadialCoordinates) :
-    (translate_presented_static_cap E c S).witness.HasRadialCoordinates := by
-  unfold translate_presented_static_cap
+    (translatePresentedStaticCap E c S).witness.HasRadialCoordinates := by
+  unfold translatePresentedStaticCap
   exact TerminalStaticPresentation.castOpen_radial
     (U := E.toMetricCutCapEvent.incoming.terminalRegularOpen)
     (translated_terminal_open E.incoming c).symm
@@ -118,7 +118,7 @@ theorem joined_static_radial
     (hOld : ∀ i : Fin H.eventCount,
       HEq (records (i.castLE I.count_le)).static (old i).static)
     (hTail : ∀ i : Fin K.eventCount, HEq (records (A.eventIndex i)).static
-      (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b)))
+      (fun b => translatePresentedStaticCap (K.coreEvent i) c ((coarse i).static b)))
     (hradOld : RadialWindows H old) (hradCoarse : RadialWindows K coarse) :
     RadialWindows J records := by
   refine cover_events A I.count_le
@@ -140,7 +140,7 @@ theorem joined_static_radial
         (A.stage_eq i.castSucc) (A.stage_eq i.succ)
         (A.time_eq i.castSucc) (A.time_eq i.succ) (A.event_heq i))
       hqC.1 hqC.2.1 hqC.2.2.1 hqC.2.2.2
-      (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b))
+      (fun b => translatePresentedStaticCap (K.coreEvent i) c ((coarse i).static b))
       (records (A.eventIndex i)).static (hTail i)
       (fun b => translatePresentedStaticCap_radial (K.coreEvent i) c
         ((coarse i).static b) (hradCoarse i b))

@@ -72,7 +72,7 @@ private theorem affine_future_delta_budget
     (pH pK : CutoffParameters) {d : ℝ}
     (hcut : ∀ i : Fin K.eventCount, pK.delta (K.time i.succ) ≤ d) :
     let q := pH.spliceAfter
-      (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) H.horizon
+      (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) H.horizon
     ∀ j : Fin J.eventCount, H.horizon < J.time j.succ →
       q.delta (J.time j.succ) ≤ d := by
   dsimp only
@@ -101,9 +101,9 @@ private theorem affine_future_delta_budget
     rw [← he]
     exact A.time_eq i.succ
   rw [(pH.spliceAfter_eval_of_lt
-    (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) hfuture).1,
+    (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) hfuture).1,
     htime]
-  exact ((translate_cutoff_parameters_eval pK (H.time (Fin.last H.eventCount))
+  exact ((translateCutoffParameters_eval pK (H.time (Fin.last H.eventCount))
     (K.time i.succ) (K.toHistory.time_nonneg _)).1).trans_le (hcut i)
 
 theorem exists_prescribed_accuracy_records_at_join
@@ -115,7 +115,7 @@ theorem exists_prescribed_accuracy_records_at_join
     (hjoin : d ≤ pH.delta H.horizon)
     (hcut : ∀ i : Fin K.eventCount, pK.delta (K.time i.succ) ≤ d) :
     let q := pH.spliceAfter
-      (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) H.horizon
+      (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) H.horizon
     let p := q.spliceAfter { q with delta := fun _ => d,
                                     delta_pos := fun _ _ => hd,
                                     delta_lt_one := fun _ _ => hdone } H.horizon
@@ -135,7 +135,7 @@ theorem exists_prescribed_accuracy_records_at_join
   classical
   dsimp only
   let q := pH.spliceAfter
-    (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) H.horizon
+    (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) H.horizon
   let future : CutoffParameters := { q with delta := fun _ => d,
                                             delta_pos := fun _ _ => hd,
                                             delta_lt_one := fun _ _ => hdone }
@@ -148,7 +148,7 @@ theorem exists_prescribed_accuracy_records_at_join
     simp only [p, future, CutoffParameters.spliceAfter, ite_self]
   have hpast := fun t (ht : t ≤ H.horizon) =>
     pH.spliceAfter_eval_of_le
-      (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) ht
+      (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) ht
   have hqanti : AntitoneOn q.delta (Icc 0 H.horizon) := by
     intro s hs t ht hst
     rw [(hpast t ht.2).1, (hpast s hs.2).1]
@@ -203,7 +203,7 @@ private theorem affine_future_neckRadius_budget
     (pH pK : CutoffParameters) {ρ : ℝ}
     (hcut : ∀ i : Fin K.eventCount, pK.neckRadius (K.time i.succ) ≤ ρ) :
     let q := pH.spliceAfter
-      (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) H.horizon
+      (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) H.horizon
     ∀ j : Fin J.eventCount, H.horizon < J.time j.succ →
       q.neckRadius (J.time j.succ) ≤ ρ := by
   dsimp only
@@ -232,9 +232,9 @@ private theorem affine_future_neckRadius_budget
     rw [← he]
     exact A.time_eq i.succ
   rw [(pH.spliceAfter_eval_of_lt
-    (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) hfuture).2.1,
+    (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) hfuture).2.1,
     htime]
-  exact ((translate_cutoff_parameters_eval pK (H.time (Fin.last H.eventCount))
+  exact ((translateCutoffParameters_eval pK (H.time (Fin.last H.eventCount))
     (K.time i.succ) (K.toHistory.time_nonneg _)).2.1).trans_le (hcut i)
 
 theorem exists_canonical_radius_records_at_join
@@ -246,7 +246,7 @@ theorem exists_canonical_radius_records_at_join
     (hjoin : ρ ≤ pH.neckRadius H.horizon)
     (hcut : ∀ i : Fin K.eventCount, pK.neckRadius (K.time i.succ) ≤ ρ) :
     let q := pH.spliceAfter
-      (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) H.horizon
+      (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) H.horizon
     let p := q.spliceAfter
       { q with neckRadius := fun _ => ρ, neckRadius_pos := fun _ _ => hρ } H.horizon
     AntitoneOn p.neckRadius (Ici 0) ∧ p.delta = q.delta ∧
@@ -265,7 +265,7 @@ theorem exists_canonical_radius_records_at_join
   classical
   dsimp only
   let q := pH.spliceAfter
-    (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) H.horizon
+    (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) H.horizon
   let future : CutoffParameters :=
     { q with neckRadius := fun _ => ρ, neckRadius_pos := fun _ _ => hρ }
   let p := q.spliceAfter future H.horizon
@@ -277,7 +277,7 @@ theorem exists_canonical_radius_records_at_join
     simp only [p, future, CutoffParameters.spliceAfter, ite_self]
   have hpast := fun t (ht : t ≤ H.horizon) =>
     pH.spliceAfter_eval_of_le
-      (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) ht
+      (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) ht
   have hqanti : AntitoneOn q.neckRadius (Icc 0 H.horizon) := by
     intro s hs t ht hst
     rw [(hpast t ht.2).2.1, (hpast s hs.2).2.1]

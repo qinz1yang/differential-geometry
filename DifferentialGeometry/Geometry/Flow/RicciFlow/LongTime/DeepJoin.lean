@@ -83,10 +83,10 @@ theorem GeometricCutoffRecord.deepNecks_affineEventPrefix {K J : RetainedCoreHis
     (ho : HEq R.order tail.order) (hN : HEq R.neck tail.neck)
     (h : tail.DeepNecks θ) : R.DeepNecks θ := by
   have hE : HEq (J.toHistory.event (A.eventIndex i))
-      (translate_retained_event (K.coreEvent i) c).toMetricCutCapEvent :=
+      (translateRetainedCoreEvent (K.coreEvent i) c).toMetricCutCapEvent :=
     metricCutCapEvent_heq_of_retainedCoreEvent_heq (A.stage_eq i.castSucc) (A.stage_eq i.succ)
       (A.time_eq i.castSucc) (A.time_eq i.succ) (A.event_heq i)
-  let F : ∀ α, NormalizedNeck (translate_retained_event (K.coreEvent i) c).terminal.metric
+  let F : ∀ α, NormalizedNeck (translateRetainedCoreEvent (K.coreEvent i) c).terminal.metric
       (tail.delta α) (tail.order α) :=
     fun α => translateTerminalNeck (K.coreEvent i) c (tail.neck α)
   have hFK : HEq F tail.neck := by

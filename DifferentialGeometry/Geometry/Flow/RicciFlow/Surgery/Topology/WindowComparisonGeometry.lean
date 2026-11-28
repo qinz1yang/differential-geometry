@@ -181,14 +181,14 @@ private theorem TerminalStaticPresentation.toPresented_linked
       E.terminal.metric E.outputMetric fixed D m ε b) (hS : S.Linked) :
     (TerminalStaticPresentation.toPresented S).hasLinkedCanonicalWindow := hS
 
-theorem translate_presented_static_cap_linked
+theorem translatePresentedStaticCap_linked
     {P Q : OrientedThreeStage.{v}} {a s : ℝ} (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b)
     (hS : S.hasLinkedCanonicalWindow) :
-    (translate_presented_static_cap E c S).hasLinkedCanonicalWindow := by
-  unfold translate_presented_static_cap
+    (translatePresentedStaticCap E c S).hasLinkedCanonicalWindow := by
+  unfold translatePresentedStaticCap
   have h1 := TerminalStaticPresentation.ofPresented_linked S hS
   have h2 := TerminalStaticPresentation.castOpen_linked
     (U := E.toMetricCutCapEvent.incoming.terminalRegularOpen)
@@ -228,7 +228,7 @@ theorem joined_static_linked
     (hOld : ∀ i : Fin H.eventCount,
       HEq (records (i.castLE I.count_le)).static (old i).static)
     (hTail : ∀ i : Fin K.eventCount, HEq (records (A.eventIndex i)).static
-      (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b)))
+      (fun b => translatePresentedStaticCap (K.coreEvent i) c ((coarse i).static b)))
     (hlinkOld : ∀ i b, ((old i).static b).hasLinkedCanonicalWindow)
     (hlinkCoarse : ∀ i b, ((coarse i).static b).hasLinkedCanonicalWindow) :
     ∀ j b, ((records j).static b).hasLinkedCanonicalWindow := by
@@ -251,9 +251,9 @@ theorem joined_static_linked
         (A.stage_eq i.castSucc) (A.stage_eq i.succ)
         (A.time_eq i.castSucc) (A.time_eq i.succ) (A.event_heq i))
       hqC.1 hqC.2.1 hqC.2.2.1 hqC.2.2.2
-      (fun b => translate_presented_static_cap (K.coreEvent i) c ((coarse i).static b))
+      (fun b => translatePresentedStaticCap (K.coreEvent i) c ((coarse i).static b))
       (records (A.eventIndex i)).static (hTail i)
-      (fun b => translate_presented_static_cap_linked (K.coreEvent i) c
+      (fun b => translatePresentedStaticCap_linked (K.coreEvent i) c
         ((coarse i).static b) (hlinkCoarse i b))
 
 end DifferentialGeometry.RicciFlow.Surgery

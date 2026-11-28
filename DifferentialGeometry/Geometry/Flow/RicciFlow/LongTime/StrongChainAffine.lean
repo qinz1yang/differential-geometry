@@ -166,7 +166,7 @@ theorem s16d_shift_core {P P' : OrientedThreeStage.{u}} (hP : P' = P) {O : Opens
 theorem s16d_translated_terminal {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (E : RetainedCoreEvent P Q a s) (c : ℝ) {E' : RetainedCoreEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a + c) (hs : s' = s + c)
-    (hE : HEq E' (DifferentialGeometry.RicciFlow.Surgery.translate_retained_event E c)) (τ : ℝ) :
+    (hE : HEq E' (DifferentialGeometry.RicciFlow.Surgery.translateRetainedCoreEvent E c)) (τ : ℝ) :
     HEq E'.incoming.terminalRegularOpen E.incoming.terminalRegularOpen ∧
       HEq (E'.terminal.extendedMetric τ) (E.terminal.extendedMetric (τ + -c)) := by
   subst hP hQ ha hs

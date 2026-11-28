@@ -35,7 +35,7 @@ private theorem crossing_iff_of_translated_event
     (E : RetainedCoreEvent P Q a s) (c : ℝ)
     {E' : RetainedCoreEvent P' Q' a' s'}
     (hP : P' = P) (hQ : Q' = Q) (ha : a' = a + c) (hs : s' = s + c)
-    (hE : HEq E' (translate_retained_event E c))
+    (hE : HEq E' (translateRetainedCoreEvent E c))
     {x' : P'.Carrier} {y' : Q'.Carrier} {x : P.Carrier} {y : Q.Carrier}
     (hx : HEq x' x) (hy : HEq y' y) :
     E'.toMetricCutCapEvent.RegularCrossing x' y' ↔

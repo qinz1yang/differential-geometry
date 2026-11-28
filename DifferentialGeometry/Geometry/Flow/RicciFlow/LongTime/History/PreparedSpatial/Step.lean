@@ -87,8 +87,8 @@ theorem s16d_retainedEvent_heq {P Q : OrientedThreeStage.{u}} {a s a' s' : ℝ} 
 
 theorem s16d_translate_translate {P Q : OrientedThreeStage.{u}} {a₀ s₀ : ℝ}
     (E : RetainedCoreEvent P Q a₀ s₀) (a c : ℝ) :
-    HEq (translate_retained_event (translate_retained_event E a) c)
-      (translate_retained_event E (a + c)) := by
+    HEq (translateRetainedCoreEvent (translateRetainedCoreEvent E a) c)
+      (translateRetainedCoreEvent E (a + c)) := by
   refine s16d_retainedEvent_heq (add_assoc a₀ a c) (add_assoc s₀ a c) rfl rfl HEq.rfl
     (s16d_incomingSlab_heq (add_assoc a₀ a c) (add_assoc s₀ a c) _ _ fun t => ?_) ?_ rfl HEq.rfl
   · change E.incoming.flow.base.metric (t - c - a) = E.incoming.flow.base.metric (t - (a + c))
@@ -106,7 +106,7 @@ theorem s16d_translate_translate {P Q : OrientedThreeStage.{u}} {a₀ s₀ : ℝ
 theorem s16d_translate_congr {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'} (hP : P' = P)
     (hQ : Q' = Q) (ha : a' = a) (hs : s' = s) (hE : HEq E' E) (c : ℝ) :
-    HEq (translate_retained_event E' c) (translate_retained_event E c) := by
+    HEq (translateRetainedCoreEvent E' c) (translateRetainedCoreEvent E c) := by
   subst hP hQ ha hs
   cases eq_of_heq hE
   rfl
@@ -209,7 +209,7 @@ theorem affineEventPrefix_join {K H N Kp J : RetainedCoreHistory.{u}} {c a b : �
         (AK.time_eq jN.castSucc) (AK.time_eq jN.succ) (AK.event_heq jN) c
       exact (congr_arg_heq J.coreEvent e1).trans ((AJ.event_heq jN).trans
         ((s16d_translate_translate (N.coreEvent (jN.castLE (Nat.le_of_eq rfl))) a c).symm.trans
-          (hK.symm.trans (congr_arg_heq (fun i => translate_retained_event (Kp.coreEvent i) c)
+          (hK.symm.trans (congr_arg_heq (fun i => translateRetainedCoreEvent (Kp.coreEvent i) c)
             e2).symm)))
 
 end StrongChainJoin
@@ -459,7 +459,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
       let pCH := pF.withModelWindow L.parameters.modelRadius L.parameters.modelOrder
         L.parameters.modelAccuracy L.parameters.modelRadius_pos
         (pF.modelAccuracy_pos.trans_le haccH)
-      let q0 := L.parameters.spliceAfter (translate_cutoff_parameters pCH b) H.horizon
+      let q0 := L.parameters.spliceAfter (translateCutoffParameters pCH b) H.horizon
       let qDelta := q0.spliceAfter { q0 with
         delta := fun _ => d,
         delta_pos := fun _ _ => hd, delta_lt_one := fun _ _ => hdone } H.horizon
@@ -650,7 +650,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
               L.nativeParameters.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccK)
             exact DifferentialGeometry.RicciFlow.Surgery.joined_static_radial (pH := L.nativeParameters) (pC := pCK5)
               (q := L.nativeParameters.spliceAfter
-                (translate_cutoff_parameters pCK5 (K.time (Fin.last K.eventCount))) K.horizon)
+                (translateCutoffParameters pCK5 (K.time (Fin.last K.eventCount))) K.horizon)
               IoldK AK ⟨rfl, rfl, rfl, rfl⟩
               ⟨L.nativeClass.1.trans (L.prepared.fixed_eq.trans hfixedFine.symm), rfl, rfl, rfl⟩
               L.nativeRecords
@@ -774,7 +774,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
         oldNative := Kplus
         oldNativeInitial := IKplus
         oldNativeParameters := L.nativeParameters.spliceAfter
-          (translate_cutoff_parameters
+          (translateCutoffParameters
             (pF.withModelWindow L.nativeParameters.modelRadius
               L.nativeParameters.modelOrder L.nativeParameters.modelAccuracy
               L.nativeParameters.modelRadius_pos (pF.modelAccuracy_pos.trans_le haccK)) a)

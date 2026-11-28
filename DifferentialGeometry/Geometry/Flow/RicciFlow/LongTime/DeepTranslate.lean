@@ -143,7 +143,7 @@ def AffineEventPrefix.translateBackwardNeckDeep
     have hstagen : J.stage next.castSucc = K.stage next₀.castSucc :=
       (congrArg (fun l : Fin J.eventCount => J.stage l.castSucc) heqn).symm.trans
         (A.stage_eq next₀.castSucc)
-    have hev : HEq (J.coreEvent j) (translate_retained_event (K.coreEvent j₀) c) :=
+    have hev : HEq (J.coreEvent j) (translateRetainedCoreEvent (K.coreEvent j₀) c) :=
       (congr_arg_heq J.coreEvent heqj).symm.trans (A.event_heq j₀)
     have hstart : J.time j.castSucc = K.time j₀.castSucc + c :=
       (congrArg (fun l : Fin J.eventCount => J.time l.castSucc) heqj).symm.trans
@@ -195,7 +195,7 @@ def AffineEventPrefix.translateBackwardNeckDeep
       (congrArg (fun l : Fin J.eventCount => J.time l.castSucc) hindex).symm.trans
         (A.time_eq j₀.castSucc)
     have hend : J.time j.succ = K.time j₀.succ + c := old_time j hj ha
-    have hev : HEq (J.coreEvent j) (translate_retained_event (K.coreEvent j₀) c) :=
+    have hev : HEq (J.coreEvent j) (translateRetainedCoreEvent (K.coreEvent j₀) c) :=
       (congr_arg_heq J.coreEvent hindex).symm.trans (A.event_heq j₀)
     have hlo₀ : K.time j₀.castSucc ≤ K.time i.succ + r ^ 2 * v := by
       change J.time j.castSucc ≤ J.time (A.eventIndex i).succ + r ^ 2 * v at hlo

@@ -71,19 +71,19 @@ variable {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : RetainedCoreEvent P Q a
   {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
   {b : E.toMetricCutCapEvent.RetainedBoundaryIndex}
 
-theorem translate_presented_static_cap_scale
+theorem translatePresentedStaticCap_scale
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b) :
-    (translate_presented_static_cap E c S).neck.scale = S.neck.scale := by
-  obtain ⟨hδ, hk, hN, -⟩ := translate_presented_static_cap_geometry E c S
+    (translatePresentedStaticCap E c S).neck.scale = S.neck.scale := by
+  obtain ⟨hδ, hk, hN, -⟩ := translatePresentedStaticCap_geometry E c S
   exact normalizedNeck_scale_eq_of_heq (translated_terminal_open E.incoming c)
     (translated_terminal_metric_heq E c) hδ hk hN
 
-theorem translate_presented_static_cap_capPoint
+theorem translatePresentedStaticCap_capPoint
     (S : E.toMetricCutCapEvent.PresentedStaticCap fixed D m ε b) (z : Topology.Manifold.ThreeBall) :
-    (translate_presented_static_cap E c S).inclusion
-        ((translate_presented_static_cap E c S).witness.cap z) =
+    (translatePresentedStaticCap E c S).inclusion
+        ((translatePresentedStaticCap E c S).witness.cap z) =
       S.inclusion (S.witness.cap z) := by
-  obtain ⟨hδ, hk, hN, hw, -, -, hf, -⟩ := translate_presented_static_cap_geometry E c S
+  obtain ⟨hδ, hk, hN, hw, -, -, hf, -⟩ := translatePresentedStaticCap_geometry E c S
   exact capPoint_eq_of_heq (translated_terminal_open E.incoming c)
     (translated_terminal_metric_heq E c) hδ hk hN hw hf z
 
@@ -96,27 +96,27 @@ theorem fineCapRealization_of_retention {pBase : CutoffParameters}
     (W : PreparedSpatialStepRetention L R d eta εcut Dcut mcut) (i : Fin R.native.eventCount)
     (b : (R.native.toHistory.event i).RetainedBoundaryIndex) :
     FineCapRealization
-      (translate_presented_static_cap (R.native.coreEvent i) R.shift
+      (translatePresentedStaticCap (R.native.coreEvent i) R.shift
         (((W.fineRecords i).restrictModelWindow (W.fineWindows i)
           L.parameters.modelRadius_pos W.full_radius W.full_order W.full_accuracy).static b))
       W.fineParameters.modelRadius W.fineParameters.modelOrder
       W.fineParameters.modelAccuracy := by
-  have h1 := translate_presented_static_cap_scale (R.native.coreEvent i) R.shift
+  have h1 := translatePresentedStaticCap_scale (R.native.coreEvent i) R.shift
     (((W.fineRecords i).restrictModelWindow (W.fineWindows i)
       L.parameters.modelRadius_pos W.full_radius W.full_order W.full_accuracy).static b)
-  have h2 := translate_presented_static_cap_scale (R.native.coreEvent i) R.shift
+  have h2 := translatePresentedStaticCap_scale (R.native.coreEvent i) R.shift
     ((W.fineRecords i).static b)
-  have hc1 := translate_presented_static_cap_capPoint (R.native.coreEvent i) R.shift
+  have hc1 := translatePresentedStaticCap_capPoint (R.native.coreEvent i) R.shift
     (((W.fineRecords i).restrictModelWindow (W.fineWindows i)
       L.parameters.modelRadius_pos W.full_radius W.full_order W.full_accuracy).static b)
-  have hc2 := translate_presented_static_cap_capPoint (R.native.coreEvent i) R.shift
+  have hc2 := translatePresentedStaticCap_capPoint (R.native.coreEvent i) R.shift
     ((W.fineRecords i).static b)
   exact DifferentialGeometry.RicciFlow.StandardCap.fineCapRealization_of_sameCap
-    (translate_presented_static_cap (R.native.coreEvent i) R.shift
+    (translatePresentedStaticCap (R.native.coreEvent i) R.shift
       (((W.fineRecords i).restrictModelWindow (W.fineWindows i)
         L.parameters.modelRadius_pos W.full_radius W.full_order W.full_accuracy).static b))
-    (translate_presented_static_cap (R.native.coreEvent i) R.shift ((W.fineRecords i).static b))
-    (translate_presented_static_cap_canonical _ _ _ (W.fineWindows i b)) (h2.trans h1.symm)
+    (translatePresentedStaticCap (R.native.coreEvent i) R.shift ((W.fineRecords i).static b))
+    (translatePresentedStaticCap_canonical _ _ _ (W.fineWindows i b)) (h2.trans h1.symm)
     (fun z => (hc2 z).trans (hc1 z).symm)
 
 section Raw

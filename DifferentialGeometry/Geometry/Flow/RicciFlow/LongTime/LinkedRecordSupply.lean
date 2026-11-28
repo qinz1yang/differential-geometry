@@ -47,7 +47,7 @@ theorem lateLinkedRecordsSupply_of_astra {pBase : CutoffParameters}
           (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
         (F.tower.history n).time j.succ ≤ (3 : ℝ) ^ m ∧
         MetricCutCapEvent.SamePresentation
-          (DifferentialGeometry.RicciFlow.Surgery.translate_retained_event ((S.state (m + 1)).native.coreEvent i)
+          (DifferentialGeometry.RicciFlow.Surgery.translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent
           ((F.tower.history n).toHistory.event j) ∧
         ∀ b' : ((F.tower.history n).toHistory.event j).RetainedBoundaryIndex,
@@ -131,7 +131,7 @@ theorem lateLinkedRecordsSupply_of_outer {pBase : CutoffParameters}
           HEq (records n j).order ((W m).fineRecords i).order ∧
           HEq (records n j).neck ((W m).fineRecords i).neck ∧
           HEq (records n j).static
-            (fun z => translate_presented_static_cap
+            (fun z => translatePresentedStaticCap
               ((S.state (m + 1)).native.coreEvent i) (S.state (m + 1)).shift
               ((((W m).fineRecords i).restrictModelWindow ((W m).fineWindows i)
                 (S.state m).parameters.modelRadius_pos
@@ -146,7 +146,7 @@ theorem lateLinkedRecordsSupply_of_outer {pBase : CutoffParameters}
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
             Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translate_retained_event ((S.state (m + 1)).native.coreEvent i)
+          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧

@@ -30,7 +30,7 @@ structure ConcatenationLayer
   horizon_le : history.horizon ≤ max H.horizon
     (K.time i + H.time (Fin.last H.eventCount))
 
-def concatenation_start
+def concatenationLayerZero
     (H : RetainedCoreHistory.{u}) (K : RetainedCoreHistory.{u})
     (hH : HistoryEventControl H)
     (hs : K.stage 0 = H.stage (Fin.last H.eventCount))
@@ -50,7 +50,7 @@ def concatenationLayerSucc
     (hK : HistoryEventControl K) (i : Fin K.eventCount)
     (L : ConcatenationLayer H K i.castSucc) : ConcatenationLayer H K i.succ := by
   let c := H.time (Fin.last H.eventCount)
-  let E₀ := translate_retained_event (K.coreEvent i) c
+  let E₀ := translateRetainedCoreEvent (K.coreEvent i) c
   let E := RetainedCoreEvent.transport L.stage_eq.symm rfl L.time_eq.symm rfl E₀
   have hinit : E.incoming.flow.base.metric
       (L.history.time (Fin.last L.history.eventCount)) =
@@ -90,7 +90,7 @@ theorem concatenation_layers
     ∀ i : Fin (K.eventCount+1), Nonempty (ConcatenationLayer H K i) := by
   intro i
   induction i using Fin.induction with
-  | zero => exact ⟨concatenation_start H K hH hs hm⟩
+  | zero => exact ⟨concatenationLayerZero H K hH hs hm⟩
   | succ i ih => exact ⟨concatenationLayerSucc hK i (Classical.choice ih)⟩
 
 end DifferentialGeometry.RicciFlow.Surgery

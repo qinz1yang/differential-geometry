@@ -402,7 +402,7 @@ theorem event_control_transport
 
 theorem event_control_translate {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     (E : RetainedCoreEvent P Q a s) (h : SurgeryEventControl E) (c : ℝ) :
-    SurgeryEventControl (translate_retained_event E c) :=
+    SurgeryEventControl (translateRetainedCoreEvent E c) :=
   ⟨(translated_event_singular E c).mpr h.1,h.2⟩
 
 theorem controlled_event_geometry {P Q : OrientedThreeStage.{u}} {a s : ℝ}

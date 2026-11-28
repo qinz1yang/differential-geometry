@@ -131,7 +131,7 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_quality
           HEq (records n j).order ((W m).fineRecords i).order ∧
           HEq (records n j).neck ((W m).fineRecords i).neck ∧
           HEq (records n j).static
-            (fun z => translate_presented_static_cap
+            (fun z => translatePresentedStaticCap
               ((S.state (m + 1)).native.coreEvent i) (S.state (m + 1)).shift
               ((((W m).fineRecords i).restrictModelWindow ((W m).fineWindows i)
                 (S.state m).parameters.modelRadius_pos
@@ -426,7 +426,7 @@ private theorem translated_record_static_centers_and_scales
     (c : ℝ) (pFine pCoarse : CutoffParameters)
     (fine : GeometricCutoffRecord N.toHistory i pFine)
     (coarse : GeometricCutoffRecord H.toHistory j pCoarse)
-    (hPresent : ((translate_retained_event (N.coreEvent i) c).toMetricCutCapEvent).SamePresentation
+    (hPresent : ((translateRetainedCoreEvent (N.coreEvent i) c).toMetricCutCapEvent).SamePresentation
       (H.toHistory.event j))
     (hDelta : HEq coarse.delta fine.delta)
     (hOrder : HEq coarse.order fine.order)
@@ -461,7 +461,7 @@ private theorem exists_raw_cap_of_translated_record_necks
     (coarse : GeometricCutoffRecord H.toHistory j pCoarse)
     (hFine : ∀ b, (fine.static b).hasCanonicalWindow)
     (hfixed : pCoarse.fixed = pFine.fixed)
-    (hPresent : ((translate_retained_event (N.coreEvent i) c).toMetricCutCapEvent).SamePresentation
+    (hPresent : ((translateRetainedCoreEvent (N.coreEvent i) c).toMetricCutCapEvent).SamePresentation
       (H.toHistory.event j))
     (hDelta : HEq coarse.delta fine.delta)
     (hOrder : HEq coarse.order fine.order)
@@ -651,7 +651,7 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_raw_caps
           HEq (records n j).order ((W m).fineRecords i).order ∧
           HEq (records n j).neck ((W m).fineRecords i).neck ∧
           HEq (records n j).static
-            (fun z => translate_presented_static_cap
+            (fun z => translatePresentedStaticCap
               ((S.state (m + 1)).native.coreEvent i) (S.state (m + 1)).shift
               ((((W m).fineRecords i).restrictModelWindow ((W m).fineWindows i)
                 (S.state m).parameters.modelRadius_pos
@@ -677,7 +677,7 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_raw_caps
             (S.state (m + 1)).native.time i.succ + (S.state (m + 1)).shift ∧
           (F.tower.history n).time j.succ ∈
             Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
-          ((translate_retained_event ((S.state (m + 1)).native.coreEvent i)
+          ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
             (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
               ((F.tower.history n).toHistory.event j) ∧
           q.delta ((F.tower.history n).time j.succ) = S.accuracy m ∧

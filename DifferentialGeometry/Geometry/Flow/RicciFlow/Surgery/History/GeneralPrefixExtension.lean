@@ -29,7 +29,7 @@ theorem exists_delayed_canonical_radius_records_at_join
       (Fin.last K.eventCount))
     (pH pK q : CutoffParameters)
     (hqneck : q.neckRadius = (pH.spliceAfter
-      (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) H.horizon).neckRadius)
+      (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) H.horizon).neckRadius)
     {rOld rNew A : ℝ} (hrNew : 0 < rNew) (hrNewOld : rNew ≤ rOld)
     (hanti : AntitoneOn pH.neckRadius (Ici 0))
     (hflat : ∀ t : ℝ, H.horizon ≤ t → pH.neckRadius t = rOld)
@@ -82,7 +82,7 @@ theorem exists_delayed_canonical_radius_records_at_join
     intro t ht
     rw [hqneck]
     exact (pH.spliceAfter_eval_of_le
-      (translate_cutoff_parameters pK (H.time (Fin.last H.eventCount))) ht).2.1
+      (translateCutoffParameters pK (H.time (Fin.last H.eventCount))) ht).2.1
   have hpast : ∀ t : ℝ, t ≤ H.horizon → p.delta t = q.delta t ∧
       p.neckRadius t = q.neckRadius t ∧ p.protectedRadius t = q.protectedRadius t := by
     intro t ht

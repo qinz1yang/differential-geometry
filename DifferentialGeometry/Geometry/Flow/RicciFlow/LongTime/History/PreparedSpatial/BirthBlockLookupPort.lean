@@ -47,7 +47,7 @@ theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
         (F.tower.history n).time j.succ ∈
           Ioc (preparedSpatialHorizon m) ((3 : ℝ) ^ m) ∧
         (F.tower.history n).time j.succ ≤ (n : ℝ) ∧
-        ((translate_retained_event ((S.state (m + 1)).native.coreEvent i)
+        ((translateRetainedCoreEvent ((S.state (m + 1)).native.coreEvent i)
           (S.state (m + 1)).shift).toMetricCutCapEvent).SamePresentation
             ((F.tower.history n).toHistory.event j) := by
   classical
@@ -113,7 +113,7 @@ theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
         exact id
       exact hgen iH jH hindexH hLater
     have hAffine : (R.history.toHistory.event iFull).SamePresentation
-        ((translate_retained_event (R.native.coreEvent i) R.shift).toMetricCutCapEvent) := by
+        ((translateRetainedCoreEvent (R.native.coreEvent i) R.shift).toMetricCutCapEvent) := by
       apply retained_event_samePresentation_of_heq
       · simpa only [AffineEventPrefix.stageIndex_castSucc] using
           R.affine.stageIndex_stage i.castSucc
