@@ -251,7 +251,7 @@ def BoundaryThresholdsWithDetailedErrors.withV {D : BoundaryEarlyData} (U : Boun
     (hVF : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ VF st ci ex er sc b β₁ T₀) : BoundaryThresholdsWithDetailedErrors D :=
   { U with
     interior := fun ϑ sh bc =>
-      { U.interior ϑ sh bc with volumeScale := VF, T₀_le_lpa02V := hVF } }
+      { U.interior ϑ sh bc with volumeScale := VF, T₀_le_volumeScale := hVF } }
 
 namespace BoundaryStrategyRefinesWithVolume
 

@@ -68,7 +68,7 @@ def ClosedStaticThresholds.inf {D : ClosedEarlyData} (U₁ U₂ : ClosedStaticTh
   T₀Low := fun st ci ex er sc b β₁ =>
     max (U₁.T₀Low st ci ex er sc b β₁) (U₂.T₀Low st ci ex er sc b β₁)
   volumeScale := U₁.volumeScale
-  T₀_le_lpa02V := U₁.T₀_le_lpa02V
+  T₀_le_volumeScale := U₁.T₀_le_volumeScale
   LmaxLow := fun st ci ex er sc sp =>
     max (U₁.LmaxLow st ci ex er sc sp) (U₂.LmaxLow st ci ex er sc sp)
   tailLow := fun st ci ex er sc sp Lmax =>
@@ -241,7 +241,7 @@ def staticPartialRowsStrategy (D : ClosedEarlyData) : ClosedStaticThresholds D w
   β₁Up_pos := fun _ _ _ _ _ _ => by simp only [lt_min_iff, posOr_pos, and_self]
   T₀Low := fun _ _ _ _ _ _ _ => 0
   volumeScale := fun _ _ _ _ _ _ _ T₀ => T₀
-  T₀_le_lpa02V := fun _ _ _ _ _ _ _ _ => le_rfl
+  T₀_le_volumeScale := fun _ _ _ _ _ _ _ _ => le_rfl
   LmaxLow := fun st ci ex _ _ _ => max (4 * (10 + 2 * (2000000 * ex.Δ) + ex.Δ / 3))
     (max (circleRawAlignmentBetaTwoScale ci.E (ex.β₃ / 3))⁻¹
     (max (edgeRawSignAlignmentLmaxLowerBound ex.Δ ex.β₂ ci.E)

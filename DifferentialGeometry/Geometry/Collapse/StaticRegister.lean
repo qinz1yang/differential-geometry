@@ -177,7 +177,7 @@ structure ClosedThresholds (D : ClosedEarlyData) where
     ClosedScales → ℝ → ℝ → ℝ
   splittingUpperScale : ClosedStage D → ClosedCircleRequests → ClosedExclusions → ClosedErrors →
     ClosedScales → ℝ → ℝ → ℝ → ℝ
-  T₀_le_lpa02V : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ splittingUpperScale st ci ex er sc b β₁ T₀
+  T₀_le_splittingUpperScale : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ splittingUpperScale st ci ex er sc b β₁ T₀
   tailLow : ClosedStage D → ClosedCircleRequests → ClosedExclusions → ClosedErrors →
     ClosedScales → ClosedSplittings → ℕ
   H : ℕ → ℝ
@@ -506,7 +506,7 @@ theorem longLength_le_T₀ (la : ClosedLater D T st) :
 
 theorem T₀_le_V (la : ClosedLater D T st) : la.split.T₀ ≤ la.split.V := by
   rw [la.V_eq]
-  exact T.T₀_le_lpa02V _ _ _ _ _ _ _ _
+  exact T.T₀_le_splittingUpperScale _ _ _ _ _ _ _ _
 
 theorem w_lt_volume (la : ClosedLater D T st) : la.scale.w < Riemannian.euclideanThreeUnitBallVolume :=
   la.w_lt.trans_le (min_le_right _ _)

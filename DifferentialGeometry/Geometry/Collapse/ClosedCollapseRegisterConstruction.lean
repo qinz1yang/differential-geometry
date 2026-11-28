@@ -88,7 +88,7 @@ structure ClosedCollapseThresholds (D : ClosedEarlyData) where
     ClosedScales → ℝ → ℝ → ℝ
   volumeScale : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
     ClosedScales → ℝ → ℝ → ℝ → ℝ
-  T₀_le_lpa02V : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ volumeScale st ci ex er sc b β₁ T₀
+  T₀_le_volumeScale : ∀ st ci ex er sc b β₁ T₀, T₀ ≤ volumeScale st ci ex er sc b β₁ T₀
   LmaxLow : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
     ClosedScales → ClosedSplittings → ℝ
   tailLow : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
@@ -440,7 +440,7 @@ theorem T₀_pos (la : ClosedRegisterChoices D T st) : 0 < la.split.T₀ := by
 
 theorem T₀_le_V (la : ClosedRegisterChoices D T st) : la.split.T₀ ≤ la.split.V := by
   rw [la.V_eq]
-  exact T.T₀_le_lpa02V _ _ _ _ _ _ _ _
+  exact T.T₀_le_volumeScale _ _ _ _ _ _ _ _
 
 theorem four_hundred_mul_V_lt_Lmax (la : ClosedRegisterChoices D T st) : 400 * la.split.V < la.Lmax :=
   (le_max_left _ _).trans_lt la.Lmax_gt

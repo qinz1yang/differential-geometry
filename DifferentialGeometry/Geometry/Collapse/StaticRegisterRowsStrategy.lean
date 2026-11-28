@@ -234,7 +234,7 @@ def partialRowsStrategy (D : ClosedEarlyData) : ClosedCollapseThresholds D where
   β₁Up_pos := fun _ _ _ _ _ _ => by simp only [lt_min_iff, posOr_pos, and_self]
   T₀Low := fun _ _ _ _ _ _ _ => 0
   volumeScale := fun _ _ _ _ _ _ _ T₀ => T₀
-  T₀_le_lpa02V := fun _ _ _ _ _ _ _ _ => le_rfl
+  T₀_le_volumeScale := fun _ _ _ _ _ _ _ _ => le_rfl
   LmaxLow := fun st ci ex _ _ _ => max (4 * (10 + 2 * (2000000 * ex.Δ) + ex.Δ / 3))
     (max (circleRawAlignmentBetaTwoScale ci.E (ex.β₃ / 3))⁻¹
     (max (edgeRawSignAlignmentLmaxLowerBound ex.Δ ex.β₂ ci.E)

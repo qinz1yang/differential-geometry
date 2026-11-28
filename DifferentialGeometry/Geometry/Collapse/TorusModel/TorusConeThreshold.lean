@@ -99,7 +99,7 @@ def ClosedStaticThresholds.withTorusV {D : ClosedEarlyData} (T : ClosedStaticThr
     ClosedStaticThresholds D :=
   { T with
     volumeScale := fun _ _ ex er sc _ _ T₀ => torusConeScale ex.β₂ sc.w er.co.ε₀ T₀
-    T₀_le_lpa02V := fun _ _ _ _ _ _ _ _ => le_add_of_nonneg_right (abs_nonneg _) }
+    T₀_le_volumeScale := fun _ _ _ _ _ _ _ _ => le_add_of_nonneg_right (abs_nonneg _) }
 
 theorem ClosedStaticThresholds.withTorusV_below {D : ClosedEarlyData}
     {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U) :

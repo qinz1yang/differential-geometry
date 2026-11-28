@@ -322,7 +322,7 @@ theorem exists_boundary_sequence_realization_core (K : ℕ) (hK : 10 ≤ K) (A :
       volumeScale := fun _ ci ex er sc b β₁ T₀ => VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ
           er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedBetaByDimension β₁ ex)
           er.co.ζ er.co.ε₀ T₀ er.co.e₀
-      T₀_le_lpa02V := fun _ ci ex er sc b β₁ T₀ => VV_ge ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe
+      T₀_le_volumeScale := fun _ ci ex er sc b β₁ T₀ => VV_ge ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe
           er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve
           (closedBetaByDimension β₁ ex) er.co.ζ er.co.ε₀ T₀ er.co.e₀
       LmaxLow := (U.interior ϑ sh bc).LmaxLow, tailLow := (U.interior ϑ sh bc).tailLow, H :=

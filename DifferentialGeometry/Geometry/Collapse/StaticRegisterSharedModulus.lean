@@ -208,7 +208,7 @@ def sharedClosedThresholds (K : ℕ) : ClosedStaticThresholds (earlyDataShared K
   β₁Up_pos := fun _ _ _ _ _ _ => one_pos
   T₀Low := fun _ _ _ _ _ _ _ => 0
   volumeScale := fun _ _ _ _ _ _ _ T₀ => T₀
-  T₀_le_lpa02V := fun _ _ _ _ _ _ _ _ => le_rfl
+  T₀_le_volumeScale := fun _ _ _ _ _ _ _ _ => le_rfl
   LmaxLow := fun _ _ _ _ _ _ => 0
   tailLow := fun _ _ _ _ _ _ _ => 0
   H := fun α => (α : ℝ)
