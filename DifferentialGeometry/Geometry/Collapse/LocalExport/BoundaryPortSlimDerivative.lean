@@ -32,7 +32,7 @@ local notation "E1" => EuclideanSpace ℝ (Fin 1)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-local instance instMetricN_BSD_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricSpaceNBoundaryPortSlimDerivative {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -42,7 +42,7 @@ local instance instMetricN_BSD_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN_BSD_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instChartedSpaceNBoundaryPortSlimDerivative {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -52,7 +52,7 @@ local instance instChartedN_BSD_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E
       vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC_BSD_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricSpaceCBoundaryPortSlimDerivative {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

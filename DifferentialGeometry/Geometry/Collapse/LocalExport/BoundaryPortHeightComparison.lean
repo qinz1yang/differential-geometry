@@ -156,19 +156,19 @@ theorem EdgeFamilyOn.collar_height
     rw [e1all, e2all] at h1c
     exact h1c
 
-local instance instMetricN_TCP04_KA5_BAUGP
+local instance instMetricSpaceNBoundaryPortHeightComparison
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN_TCP04_KA5_BAUGP
+local instance instChartedSpaceNBoundaryPortHeightComparison
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC_TCP04_KA5_BAUGP
+local instance instMetricSpaceCBoundaryPortHeightComparison
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=

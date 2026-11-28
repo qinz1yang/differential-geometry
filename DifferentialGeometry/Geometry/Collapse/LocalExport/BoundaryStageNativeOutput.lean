@@ -448,7 +448,7 @@ theorem actualSlots_eq_empty_of_stageCentres {st : Fin 3}
       (actualSlots S).stageEnlargement st = ∅ :=
   markerStageSlotsWithScale_eq_empty_of_stageCentres S h
 
-def actualSlots_inactiveSlot {D : BoundaryAugmentedData S (actualSlots S)}
+def actualSlotsInactiveSlot {D : BoundaryAugmentedData S (actualSlots S)}
     {st : Fin 3} (h : S.stageCentres st = ∅) (Kj : ℕ) (Ξ sg cw : ℝ) :
     BoundaryStageSlot D st Kj Ξ sg cw :=
   .inactive (actualSlots_eq_empty_of_stageCentres S h).1

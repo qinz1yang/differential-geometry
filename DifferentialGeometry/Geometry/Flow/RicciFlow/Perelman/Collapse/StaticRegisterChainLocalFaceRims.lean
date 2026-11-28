@@ -67,7 +67,7 @@ theorem exists_rims_of_faces3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
       exact fun Fl x y hx hy hxy =>
         S.hconstH_atExit3 B hT hεr A hK edge final Fl x y hx hy hxy)
     hprim
-  exact ⟨S.junctionRimFacts_ofPrimitives B hT hεr A (S.zeroDomainExit hεr) hNb hcw Rw
+  exact ⟨S.junctionRimFactsOfPrimitives B hT hεr A (S.zeroDomainExit hεr) hNb hcw Rw
     rimBase hsm hrim hlf⟩
 
 end At

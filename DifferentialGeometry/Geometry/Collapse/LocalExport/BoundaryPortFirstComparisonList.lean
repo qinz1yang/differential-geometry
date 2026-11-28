@@ -31,19 +31,19 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-local instance instMetricNT_C14KA2_BAUGP
+local instance instMetricSpaceNBoundaryPortFirstComparisonList
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNT_C14KA2_BAUGP
+local instance instChartedSpaceNBoundaryPortFirstComparisonList
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCT_C14KA2_BAUGP
+local instance instMetricSpaceCBoundaryPortFirstComparisonList
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=
@@ -170,19 +170,19 @@ theorem active_support_comparison_row
     exact ⟨DifferentialGeometry.Geometry.Metric.ratio_mem_Ioo_of_lipschitz hΛ P.lipschitz_scale hri hd (by nlinarith),
       (P.edgeB.contMDiffOn_coord hj).mono (hsub.trans hsub')⟩
 
-local instance instMetricNR_C14KA2_BAUGP
+local instance instMetricSpaceNZeroCurvatureBoundaryPortFirstComparisonList
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedNR_C14KA2_BAUGP
+local instance instChartedSpaceNZeroCurvatureBoundaryPortFirstComparisonList
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricCR_C14KA2_BAUGP
+local instance instMetricSpaceCZeroCurvatureBoundaryPortFirstComparisonList
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=

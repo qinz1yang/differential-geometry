@@ -19,7 +19,7 @@ attribute [local instance] sphereCompact
   intrinsicMetric intrinsicUniform intrinsicEMetric intrinsicPseudoMetric intrinsicBundle
   cylinderRiemannian cylinderContinuous cylinderComplete
 attribute [local instance] loop
-attribute [local instance] instMetricNC14_FXC2 instChartedNC14_FXC2 instMetricCC14_FXC2
+attribute [local instance] instMetricSpaceNSphereLoopStageSlim instChartedSpaceNSphereLoopStageSlim instMetricSpaceCSphereLoopStageSlim
 
 namespace DifferentialGeometry.Geometry.Collapse
 

@@ -118,7 +118,7 @@ theorem isPreconnected_fibre (WF : BoundaryWholeFiberSpec C Bs) {st : Fin 3} (hs
   · obtain ⟨e⟩ := WF.slim_fibre y hy
     exact DifferentialGeometry.Topology.isPreconnected_of_homeomorph e
 
-def toSat_of_frontier (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiberSpec C Bs)
+def toSatOfFrontier (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiberSpec C Bs)
     (F : Set W.Carrier) (hfr : frontier ((⋃ k, ZC.core k) ∪ C.cuspCores) ⊆ F)
     (hFA : Disjoint F (interior ((⋃ k, ZC.core k) ∪ C.cuspCores)))
     (hFsat : ∀ st : Fin 3, st ≠ 1 → ∀ p ∈ Bs.source st, ∀ q ∈ Bs.source st,
@@ -132,16 +132,16 @@ def toSat_of_frontier (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiber
     rintro ⟨r, ⟨hrX, hr⟩, hrF⟩ x ⟨hxX, hx⟩
     exact hFsat st hst r hrX x hxX (hx.trans hr.symm) hrF
 
-theorem toSat_of_frontier_toSpec (ZC : BoundaryInitialCoresSpec C)
+theorem toSatOfFrontier_toSpec (ZC : BoundaryInitialCoresSpec C)
     (WF : BoundaryWholeFiberSpec C Bs) (F : Set W.Carrier)
     (hfr : frontier ((⋃ k, ZC.core k) ∪ C.cuspCores) ⊆ F)
     (hFA : Disjoint F (interior ((⋃ k, ZC.core k) ∪ C.cuspCores)))
     (hFsat : ∀ st : Fin 3, st ≠ 1 → ∀ p ∈ Bs.source st, ∀ q ∈ Bs.source st,
       C.stageMap st q = C.stageMap st p → p ∈ F → q ∈ F) :
-    (ZC.toSat_of_frontier WF F hfr hFA hFsat).toBoundaryInitialCoresSpec = ZC :=
+    (ZC.toSatOfFrontier WF F hfr hFA hFsat).toBoundaryInitialCoresSpec = ZC :=
   rfl
 
-def toSat_of_faces (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiberSpec C Bs)
+def toSatOfFaces (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiberSpec C Bs)
     (idx : Fin ZC.count → S.ZeroIdx)
     (hZF : ∀ k, frontier (ZC.core k) = C.zeroFace (idx k))
     (hCF : ∀ i, frontier (C.cuspCore i) = C.cuspFront i)
@@ -150,7 +150,7 @@ def toSat_of_faces (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiberSpe
     (hCC : Pairwise (Disjoint on C.cuspCore))
     (htags : ∀ k st, S.zeroTag (idx k) ∈ Φ.stageTags st) :
     BoundaryInitialCoresSpecSat C Bs :=
-  ZC.toSat_of_frontier WF (⋃ j, frontier (Sum.elim ZC.core C.cuspCore j))
+  ZC.toSatOfFrontier WF (⋃ j, frontier (Sum.elim ZC.core C.cuspCore j))
     (by
       have h := DifferentialGeometry.Topology.frontier_iUnion_subset_of_finite (Sum.elim ZC.core C.cuspCore)
       rwa [Set.iUnion_sum] at h)
@@ -184,7 +184,7 @@ def toSat_of_faces (ZC : BoundaryInitialCoresSpec C) (WF : BoundaryWholeFiberSpe
 
 end BoundaryInitialCoresSpec
 
-def BoundaryInitialCoresSpec.toSat_of_faces_actualSlots
+def BoundaryInitialCoresSpec.toSatOfFacesMarkerStageSlotsWithScale
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {D : BoundaryAugmentedData S (markerStageSlotsWithScale S)} {Kj : ℕ}
     {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
@@ -196,7 +196,7 @@ def BoundaryInitialCoresSpec.toSat_of_faces_actualSlots
     (hCcl : ∀ i, IsClosed (C.cuspCore i))
     (hZC : ∀ k i, Disjoint (ZC.core k) (C.cuspCore i))
     (hCC : Pairwise (Disjoint on C.cuspCore)) : BoundaryInitialCoresSpecSat C Bs :=
-  ZC.toSat_of_faces WF idx hZF hCF hCcl hZC hCC fun k st =>
+  ZC.toSatOfFaces WF idx hZF hCF hCcl hZC hCC fun k st =>
     zeroTag_mem_stageTagsWithScale S (idx k) st
 
 end DifferentialGeometry.Geometry.Collapse

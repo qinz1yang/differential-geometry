@@ -258,7 +258,7 @@ theorem markerStageSlotsWithScale_eq_empty_of_stageCentres {st : Fin 3} (h : S.s
   · obtain ⟨m, hmst, -⟩ := Set.mem_iUnion₂.mp hp
     exact hm m hmst
 
-def markerStageSlotsWithScale_inactiveSlot {D : BoundaryAugmentedData S (markerStageSlotsWithScale S)} {st : Fin 3}
+def markerStageSlotsWithScaleInactiveSlot {D : BoundaryAugmentedData S (markerStageSlotsWithScale S)} {st : Fin 3}
     (h : S.stageCentres st = ∅) (Kj : ℕ) (Ξ sg cw : ℝ) : BoundaryStageSlot D st Kj Ξ sg cw :=
   .inactive (markerStageSlotsWithScale_eq_empty_of_stageCentres S h).1
     (markerStageSlotsWithScale_eq_empty_of_stageCentres S h).2

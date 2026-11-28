@@ -47,7 +47,7 @@ attribute [local instance] DifferentialGeometry.FlatTorus.torusMetricSpace
 
 theorem torC1_hβ3 : torBetaC1 3 ≤ 3 / 20 := by simp [torBetaC1]
 
-def torC1_circleFamily :
+def torCircleFamilyC1 :
     CircleFamily 𝓘(ℝ, E3) (DifferentialGeometry.FlatTorus.Tor torPeriodsC1) (fun _ => (1 : ℝ)) (fun _ => one_pos)
       torBetaC1 :=
   torCircleFamily torPeriodsC1 (R := 1) (β := torBetaC1) one_pos
@@ -57,13 +57,13 @@ def torC1_circleFamily :
     80000000 torC1 torus_circle_periods_second_axis_eq_eighty_million torC1_hβ3
 
 theorem torC1_origin_centre :
-    DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 0 0) ∈ torC1_circleFamily.centres :=
+    DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 0 0) ∈ torCircleFamilyC1.centres :=
   ⟨(0, 0), ⟨by simp, by simp⟩, rfl⟩
 
 theorem torC1_origin_cutoff :
-    torC1_circleFamily.cutoff (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 0 0))
+    torCircleFamilyC1.cutoff (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 0 0))
       (DifferentialGeometry.FlatTorus.torPi torPeriodsC1 (FlatTorus.torNode 1 0 0)) = 1 :=
-  torC1_circleFamily.plateau _ torC1_origin_centre _
+  torCircleFamilyC1.plateau _ torC1_origin_centre _
     (mem_ball_self (by norm_num))
 
 theorem torC1_stratum_two (p : DifferentialGeometry.FlatTorus.Tor torPeriodsC1) :

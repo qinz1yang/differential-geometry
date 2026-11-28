@@ -34,7 +34,7 @@ open DifferentialGeometry.Geometry.Riemannian.Exponential
 
 local notation "E1" => EuclideanSpace ℝ (Fin 1)
 
-local instance instMetricN_BPE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricSpaceNBoundaryPortEdgeZeroComparison {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -43,7 +43,7 @@ local instance instMetricN_BPE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN_BPE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instChartedSpaceNBoundaryPortEdgeZeroComparison {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -52,7 +52,7 @@ local instance instChartedN_BPE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC_BPE {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance instMetricSpaceCBoundaryPortEdgeZeroComparison {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

@@ -118,7 +118,7 @@ def doubleCuspEmbeddingOfSlice (a : ℝ) (ha : 0 < a) (K : ℕ) (i : Fin 2) :
     (fun _ hx => cuspTruncationBoundaryComponent_cover.{u} ▸ mem_iUnion.mpr ⟨i, hx⟩)
     (doubleCuspEmbedding.{u} a ha K i).metric_error
 
-def doubleCuspNearlyCuspidalBoundary_of_collars (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
+def doubleCuspNearlyCuspidalBoundaryOfCollars (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
     (hbound : ∀ x y : Topology.Torus, riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) :
     NearlyCuspidalBoundary annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K
       (max 0 (Real.sqrt (1 + 0) * (a * D))) :=
@@ -130,16 +130,16 @@ def doubleCuspNearlyCuspidalBoundary_of_collars (a : ℝ) (ha : 0 < a) (K : ℕ)
         ENNReal.ofReal_mul ha.le]
       exact mul_le_mul' le_rfl (hbound x y))
 
-theorem doubleCuspNearlyCuspidalBoundary_count_of_collars (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
+theorem doubleCuspNearlyCuspidalBoundaryOfCollars_count (a : ℝ) (ha : 0 < a) (K : ℕ) (D : ℝ) (hD : 0 ≤ D)
     (hbound : ∀ x y : Topology.Torus, riemannianEDistOf standardCuspTorusMetric x y ≤ ENNReal.ofReal D) :
-    (DifferentialGeometry.Geometry.Collapse.doubleCuspNearlyCuspidalBoundary_of_collars.{u} a ha K D hD hbound).count = 2 := rfl
+    (DifferentialGeometry.Geometry.Collapse.doubleCuspNearlyCuspidalBoundaryOfCollars.{u} a ha K D hD hbound).count = 2 := rfl
 
 theorem exists_doubleCuspNearlyCuspidalBoundary_of_collars (K : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ (a : ℝ) (ha : 0 < a) (B : NearlyCuspidalBoundary annulusCircleCarrier.{u}
         (doubleCuspMetric.{u} a ha) K δ), B.count = 2 := by
   obtain ⟨D, hD, hb⟩ := exists_standardCuspTorus_diameter
   obtain ⟨a, ha, -, haD⟩ := exists_doubleCuspScale hD hδ
-  refine ⟨a, ha, (DifferentialGeometry.Geometry.Collapse.doubleCuspNearlyCuspidalBoundary_of_collars.{u} a ha K D hD.le hb).weaken ?_, rfl⟩
+  refine ⟨a, ha, (DifferentialGeometry.Geometry.Collapse.doubleCuspNearlyCuspidalBoundaryOfCollars.{u} a ha K D hD.le hb).weaken ?_, rfl⟩
   rw [add_zero, Real.sqrt_one, one_mul]
   exact max_le hδ.le haD
 

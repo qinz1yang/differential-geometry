@@ -125,7 +125,7 @@ theorem cut_edgeSet_inter_M₃_eq_vertical (A : SmoothStageBases S)
     (S.cut_M₃_eq_image B hT hεr A zero hNb hcw)
     (S.goodCut_edgeSet_inter_M₃ B hT hεr A hNb hcw)
 
-def junctionRimFacts_ofPrimitives (A : SmoothStageBases S) (zero : ZeroDomainExit S)
+def junctionRimFactsOfPrimitives (A : SmoothStageBases S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Rw : CutRows (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
