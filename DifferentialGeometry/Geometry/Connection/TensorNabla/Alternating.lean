@@ -29,7 +29,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def alternating (cov : CovariantDerivative I F V) (k : ℕ) :
     CovariantDerivative I (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) where
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) where
   toFun a x := ContinuousMultilinearMap.alternatizationCLM.comp
     ((Bundle.continuousMultilinearMap.fiberContinuousLinearEquiv (F := F) k x).toContinuousLinearMap.comp
       (multilinear cov k (fun y => (a y).toContinuousMultilinearMap) x))
@@ -69,7 +69,7 @@ private theorem multilinear_map_eq_zero_of_eq
     {a : ∀ x, V x [⋀^Fin k]→L[ℝ] ℝ} {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) (v : Fin k → V x) (i j : Fin k)
     (hv : v i = v j) (hij : i ≠ j) :
     multilinear cov k (fun y => (a y).toContinuousMultilinearMap) x X v = 0 := by
@@ -133,7 +133,7 @@ theorem alternating_toMultilinear
     {a : ∀ x, V x [⋀^Fin k]→L[ℝ] ℝ} {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) :
     (alternating cov k a x X).toContinuousMultilinearMap =
       multilinear cov k (fun y => (a y).toContinuousMultilinearMap) x X := by
@@ -148,7 +148,7 @@ theorem alternating_apply_of_mdifferentiableAt
     {a : ∀ x, V x [⋀^Fin k]→L[ℝ] ℝ} (Y : Fin k → ∀ x, V x) {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x)
     (hY : ∀ i, MDifferentiableAt I (I.prod 𝓘(ℝ, F))
       (fun y => (⟨y, Y i y⟩ : TotalSpace F V)) x)
     (X : TangentSpace I x) :
@@ -207,7 +207,7 @@ theorem alternating_pullbackFiberwiseLinearEquiv
     {a : ∀ x, V₂ x [⋀^Fin k]→L[ℝ] ℝ} {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F₂ [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F₂ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₂ V₂ ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V₂ (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) :
     alternating
       (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov) k
@@ -235,7 +235,7 @@ theorem alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv
       (I.prod 𝓘(ℝ, F₂ [⋀^Fin k]→L[ℝ] ℝ)) 2
       (fun y => (⟨y, T y⟩ : TotalSpace
         (F₂ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₂ V₂ ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V₂ (Bundle.Trivial M ℝ)))) x)
     {Y : ∀ y, TangentSpace I y}
     (hY : MDifferentiableAt I (I.prod 𝓘(ℝ, E)) (T% Y) x)
     (X : TangentSpace I x) :
@@ -268,7 +268,7 @@ theorem alternating_secondCovDeriv_pullbackFiberwiseLinearEquiv
   have hleft := hPW.congr_of_eventuallyEq (heq.mono (fun y hy =>
     congrArg (fun v => (⟨y, v⟩ : TotalSpace
       (F₁ [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ)))) hy))
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V₁ (Bundle.Trivial M ℝ)))) hy))
   have houter := D.isCovariantDerivativeOnUniv.congr_of_eventuallyEq
     hleft hPW Filter.univ_mem heq
   change D (fun y => D U y (Y y)) x X - D U x (base Y x X) = _

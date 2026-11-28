@@ -107,7 +107,7 @@ theorem exists_parallel_alternating_transport_on_Icc
       A 0 = a₀ ∧
       MDifferentiableOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ))
         (fun t => (⟨γ t, A t⟩ : TotalSpace (E [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) E (TangentSpace I : M → Type _) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace I : M → Type _)
             (Bundle.Trivial M ℝ)))) (Icc (0 : ℝ) L) ∧
       (∀ t ∈ Icc (0 : ℝ) L,
         (CovariantDerivative.alternating (M := M) (F := E) (V := TangentSpace I) (leviCivitaConnection g) k).derivAlongWithin γ A (Icc (0 : ℝ) L) t = 0) ∧
@@ -143,7 +143,7 @@ theorem parallel_alternating_section_endpoint_eq
     (A : ∀ t, TangentSpace I (γ t) [⋀^Fin k]→L[ℝ] ℝ)
     (hA : MDifferentiableOn 𝓘(ℝ, ℝ) (I.prod 𝓘(ℝ, E [⋀^Fin k]→L[ℝ] ℝ))
       (fun t => (⟨γ t, A t⟩ : TotalSpace (E [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) E (TangentSpace I : M → Type _) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace I : M → Type _)
           (Bundle.Trivial M ℝ)))) (Icc (0 : ℝ) L))
     (hpar : ∀ t ∈ Icc (0 : ℝ) L,
       (CovariantDerivative.alternating (M := M) (F := E) (V := TangentSpace I) (leviCivitaConnection g) k).derivAlongWithin γ A (Icc (0 : ℝ) L) t = 0) :
@@ -172,7 +172,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem map_parallelTransportLinearEquivBetween_alternating
     (k : ℕ)
     (S : ContMDiffVectorSubbundle (I := I) (F := E [⋀^Fin k]→L[ℝ] ℝ)
-      (V := Bundle.continuousAlternatingMap ℝ (Fin k) E (TangentSpace I : M → Type _) ℝ
+      (V := Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace I : M → Type _)
         (Bundle.Trivial M ℝ)) (n := ∞))
     (g : SmoothRiemannianMetric I M)
     (hS : IsCovariantlyInvariantSubmoduleFamily (CovariantDerivative.alternating (leviCivitaConnection g) k) S.fiber)

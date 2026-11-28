@@ -29,14 +29,14 @@ section defs
 variable (𝕜 : Type*) [CommSemiring 𝕜] (ι : Type*) [Fintype ι]
 variable {B : Type*}
 
-protected abbrev Bundle.continuousAlternatingMap (_F₁ : Type*) (E₁ : B → Type*)
+protected abbrev Bundle.continuousAlternatingMap (E₁ : B → Type*)
     [∀ x, AddCommMonoid (E₁ x)] [∀ x, Module 𝕜 (E₁ x)] [∀ x, TopologicalSpace (E₁ x)]
-    (_F₂ : Type*) (E₂ : B → Type*) [∀ x, AddCommMonoid (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
+    (E₂ : B → Type*) [∀ x, AddCommMonoid (E₂ x)] [∀ x, Module 𝕜 (E₂ x)]
     [∀ x, TopologicalSpace (E₂ x)] (x : B) : Type _ :=
   E₁ x [⋀^ι]→L[𝕜] E₂ x
 
-notation3 "⋀^" ι "⟮" 𝕜 "; " F₁ ", " E₁ "; " F₂ ", " E₂ "⟯" =>
-  Bundle.continuousAlternatingMap 𝕜 ι F₁ E₁ F₂ E₂
+notation3 "⋀^" ι "⟮" 𝕜 "; " E₁ "; " E₂ "⟯" =>
+  Bundle.continuousAlternatingMap 𝕜 ι E₁ E₂
 
 end defs
 
@@ -74,7 +74,7 @@ variable {F₃ F₄ : Type*}
   [NormedAddCommGroup F₄] [NormedSpace 𝕜 F₄]
 
 local notation "AE₁E₂" =>
-  Bundle.TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) ⋀^ι⟮𝕜; F₁, E₁; F₂, E₂⟯
+  Bundle.TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) ⋀^ι⟮𝕜; E₁; E₂⟯
 
 omit [∀ x, IsTopologicalAddGroup (E₂ x)] [∀ x, ContinuousSMul 𝕜 (E₂ x)] in
 theorem contMDiffOn_continuousAlternatingMapCoordChange
@@ -127,11 +127,11 @@ instance Bundle.continuousAlternatingMap.vectorPrebundle.isSmooth :
 
 instance SmoothVectorBundle.continuousAlternatingMap :
     ContMDiffVectorBundle n (F₁ [⋀^ι]→L[𝕜] F₂)
-      (Bundle.continuousAlternatingMap 𝕜 ι F₁ E₁ F₂ E₂) IB :=
+      (Bundle.continuousAlternatingMap 𝕜 ι E₁ E₂) IB :=
   (Bundle.ContinuousAlternatingMap.vectorPrebundle 𝕜 ι F₁ E₁ F₂ E₂).contMDiffVectorBundle IB
 
 notation "𝒜⟮" 𝕜 "," ι ";" F₁ "," E₁ ";" F₂ "," E₂ "⟯" =>
-  Bundle.TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) ⋀^ι⟮𝕜; F₁, E₁; F₂, E₂⟯
+  Bundle.TotalSpace (F₁ [⋀^ι]→L[𝕜] F₂) ⋀^ι⟮𝕜; E₁; E₂⟯
 
 end smooth
 
@@ -168,10 +168,10 @@ def normedSpaceTangentSpace (x : M) : NormedSpace ℝ (TangentSpace IM x) :=
 attribute [local instance] normedSpaceTangentSpace
 
 lemma continuousAlternatingMap_trivializationAt_apply (m : ℕ) (x₀ x : M)
-    (L : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+    (L : Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x) :
     (trivializationAt (EM [⋀^Fin m]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀ ⟨x, L⟩).2 =
       L.compContinuousLinearMap ((trivializationAt EM (TangentSpace IM) x₀).symmL ℝ x) := by
   rw [FiberBundle.trivializationAt_continuousAlternatingMap_apply]
@@ -208,10 +208,10 @@ variable [smoothVectorBundle : ContMDiffVectorBundle ∞ F V I]
 
 private theorem trivializationAt_apply
     (m : ℕ) (x₀ x : M)
-    (L : Bundle.continuousAlternatingMap ℝ (Fin m) F V ℝ
+    (L : Bundle.continuousAlternatingMap ℝ (Fin m) V
       (Bundle.Trivial M ℝ) x) :
     (trivializationAt (F [⋀^Fin m]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin m) F V ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin m) V
         (Bundle.Trivial M ℝ)) x₀ ⟨x, L⟩).2 =
       L.compContinuousLinearMap ((trivializationAt F V x₀).symmL ℝ x) := by
   rw [FiberBundle.trivializationAt_continuousAlternatingMap_apply]
@@ -245,7 +245,7 @@ theorem contMDiffOn_curryLeft
   intro x hx
   let e := trivializationAt F V x
   let ea := trivializationAt (F [⋀^Fin m]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin m) F V ℝ
+    (Bundle.continuousAlternatingMap ℝ (Fin m) V
       (Bundle.Trivial M ℝ)) x
   let eh := e.continuousLinearMap (RingHom.id ℝ) ea
   have he : x ∈ e.baseSet := mem_baseSet_trivializationAt F V x
@@ -255,7 +255,7 @@ theorem contMDiffOn_curryLeft
   have heh : x ∈ eh.baseSet := ⟨he, hea⟩
   apply (eh.contMDiffWithinAt_section W heh).mpr
   let ef := trivializationAt (F [⋀^Fin (m + 1)]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin (m + 1)) F V ℝ
+    (Bundle.continuousAlternatingMap ℝ (Fin (m + 1)) V
       (Bundle.Trivial M ℝ)) x
   have hef : x ∈ ef.baseSet := by
     change x ∈ e.baseSet ∩ Set.univ

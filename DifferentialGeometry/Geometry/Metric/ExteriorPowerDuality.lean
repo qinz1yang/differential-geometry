@@ -88,16 +88,16 @@ theorem alternatingRiemannianMetric_musicalEquiv_left (k : ℕ) (x : B)
 theorem hilbertSchmidtInner_musicalEquiv_conjugate (k : ℕ) (x : B) :
     letI : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
     letI : RiemannianBundle
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) :=
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) :=
       ⟨alternatingRiemannianMetric (F := F) V k⟩
     letI alternatingNorm : ∀ y, NormedAddCommGroup (V y [⋀^Fin k]→L[ℝ] ℝ) :=
       fun y => Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
-        (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) y
+        (E := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) y
     letI : ∀ y, SeminormedAddCommGroup (V y [⋀^Fin k]→L[ℝ] ℝ) :=
       fun y => (alternatingNorm y).toSeminormedAddCommGroup
     letI : ∀ y, InnerProductSpace ℝ (V y [⋀^Fin k]→L[ℝ] ℝ) :=
       fun y => Bundle.instInnerProductSpaceReal
-        (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) y
+        (E := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) y
     let e := exteriorPower.musicalEquiv (E := V x) k
     ∀ A C : (⋀[ℝ]^k (V x)) →L[ℝ] ⋀[ℝ]^k (V x),
       @ContinuousLinearMap.hilbertSchmidtInner _ _ (alternatingNorm x) _ _ (alternatingNorm x) _
@@ -106,16 +106,16 @@ theorem hilbertSchmidtInner_musicalEquiv_conjugate (k : ℕ) (x : B) :
         ContinuousLinearMap.hilbertSchmidtInner A C := by
   let : ∀ y, FiniteDimensional ℝ (V y) := fun y => VectorBundle.finiteDimensional ℝ F V y
   let : RiemannianBundle
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) :=
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) :=
     ⟨alternatingRiemannianMetric (F := F) V k⟩
   let alternatingNorm : ∀ y, NormedAddCommGroup (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
-      (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) y
+      (E := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) y
   let : ∀ y, SeminormedAddCommGroup (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => (alternatingNorm y).toSeminormedAddCommGroup
   let : ∀ y, InnerProductSpace ℝ (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => Bundle.instInnerProductSpaceReal
-      (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) y
+      (E := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) y
   let : FiniteDimensional ℝ (V x [⋀^Fin k]→L[ℝ] ℝ) :=
     (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
       (Module.finBasis ℝ (V x))).finiteDimensional_of_finite

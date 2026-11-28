@@ -36,14 +36,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
 theorem ContMDiffWithinAt.alternating_bundle_comp
     (hT : ContMDiffWithinAt J (I.prod 𝓘(𝕜, F₂ [⋀^Fin k]→L[𝕜] 𝕜)) n
       (fun p => (⟨b p, T p⟩ : TotalSpace (F₂ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₂ V₂ 𝕜 (Bundle.Trivial M 𝕜)))) s p₀)
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₂ (Bundle.Trivial M 𝕜)))) s p₀)
     (hA : ContMDiffWithinAt J (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun p => (⟨b p, A p⟩ : TotalSpace (F₁ →L[𝕜] F₂)
         (fun x => V₁ x →L[𝕜] V₂ x))) s p₀) :
     ContMDiffWithinAt J (I.prod 𝓘(𝕜, F₁ [⋀^Fin k]→L[𝕜] 𝕜)) n
       (fun p => (⟨b p, (T p).compContinuousLinearMap (A p)⟩ :
         TotalSpace (F₁ [⋀^Fin k]→L[𝕜] 𝕜)
-          (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₁ V₁ 𝕜 (Bundle.Trivial M 𝕜)))) s p₀ := by
+          (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₁ (Bundle.Trivial M 𝕜)))) s p₀ := by
   have h := (hT.alternating_bundle_toMultilinear.multilinear_bundle_comp
     (fun _ => hA)).multilinear_bundle_alternatization
   simpa only [ContinuousMultilinearMap.alternatizationCLM_compContinuousLinearMap,
@@ -52,40 +52,40 @@ theorem ContMDiffWithinAt.alternating_bundle_comp
 theorem ContMDiffAt.alternating_bundle_comp
     (hT : ContMDiffAt J (I.prod 𝓘(𝕜, F₂ [⋀^Fin k]→L[𝕜] 𝕜)) n
       (fun p => (⟨b p, T p⟩ : TotalSpace (F₂ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₂ V₂ 𝕜 (Bundle.Trivial M 𝕜)))) p₀)
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₂ (Bundle.Trivial M 𝕜)))) p₀)
     (hA : ContMDiffAt J (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun p => (⟨b p, A p⟩ : TotalSpace (F₁ →L[𝕜] F₂)
         (fun x => V₁ x →L[𝕜] V₂ x))) p₀) :
     ContMDiffAt J (I.prod 𝓘(𝕜, F₁ [⋀^Fin k]→L[𝕜] 𝕜)) n
       (fun p => (⟨b p, (T p).compContinuousLinearMap (A p)⟩ :
         TotalSpace (F₁ [⋀^Fin k]→L[𝕜] 𝕜)
-          (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₁ V₁ 𝕜 (Bundle.Trivial M 𝕜)))) p₀ :=
+          (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₁ (Bundle.Trivial M 𝕜)))) p₀ :=
   ContMDiffWithinAt.alternating_bundle_comp hT hA
 
 theorem ContMDiffOn.alternating_bundle_comp
     (hT : ContMDiffOn J (I.prod 𝓘(𝕜, F₂ [⋀^Fin k]→L[𝕜] 𝕜)) n
       (fun p => (⟨b p, T p⟩ : TotalSpace (F₂ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₂ V₂ 𝕜 (Bundle.Trivial M 𝕜)))) s)
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₂ (Bundle.Trivial M 𝕜)))) s)
     (hA : ContMDiffOn J (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun p => (⟨b p, A p⟩ : TotalSpace (F₁ →L[𝕜] F₂)
         (fun x => V₁ x →L[𝕜] V₂ x))) s) :
     ContMDiffOn J (I.prod 𝓘(𝕜, F₁ [⋀^Fin k]→L[𝕜] 𝕜)) n
       (fun p => (⟨b p, (T p).compContinuousLinearMap (A p)⟩ :
         TotalSpace (F₁ [⋀^Fin k]→L[𝕜] 𝕜)
-          (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₁ V₁ 𝕜 (Bundle.Trivial M 𝕜)))) s :=
+          (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₁ (Bundle.Trivial M 𝕜)))) s :=
   fun p hp => (hT p hp).alternating_bundle_comp (hA p hp)
 
 theorem ContMDiff.alternating_bundle_comp
     (hT : ContMDiff J (I.prod 𝓘(𝕜, F₂ [⋀^Fin k]→L[𝕜] 𝕜)) n
       (fun p => (⟨b p, T p⟩ : TotalSpace (F₂ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₂ V₂ 𝕜 (Bundle.Trivial M 𝕜)))))
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₂ (Bundle.Trivial M 𝕜)))))
     (hA : ContMDiff J (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂)) n
       (fun p => (⟨b p, A p⟩ : TotalSpace (F₁ →L[𝕜] F₂)
         (fun x => V₁ x →L[𝕜] V₂ x)))) :
     ContMDiff J (I.prod 𝓘(𝕜, F₁ [⋀^Fin k]→L[𝕜] 𝕜)) n
       (fun p => (⟨b p, (T p).compContinuousLinearMap (A p)⟩ :
         TotalSpace (F₁ [⋀^Fin k]→L[𝕜] 𝕜)
-          (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₁ V₁ 𝕜 (Bundle.Trivial M 𝕜)))) :=
+          (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₁ (Bundle.Trivial M 𝕜)))) :=
   fun p => (hT p).alternating_bundle_comp (hA p)
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F₁]
@@ -115,5 +115,5 @@ theorem ContMDiff.alternating_bundle_congrLeft
       (I.prod 𝓘(𝕜, F₁ [⋀^Fin k]→L[𝕜] 𝕜))
       (I.prod 𝓘(𝕜, F₁ [⋀^Fin k]→L[𝕜] 𝕜)) n
       (fun p : TotalSpace (F₁ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₁ V₁ 𝕜 (Bundle.Trivial M 𝕜)) => p))
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₁ (Bundle.Trivial M 𝕜)) => p))
     |>.alternating_bundle_comp (hφinv.comp (contMDiff_proj _))

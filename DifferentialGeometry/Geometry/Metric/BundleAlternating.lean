@@ -44,7 +44,7 @@ def alternatingToMultilinear (k : ℕ) (x : B) :
     (ContinuousAlternatingMap.toContinuousMultilinearMapCLM ℝ)
 
 def alternatingRiemannianMetric (k : ℕ) :
-    RiemannianMetric (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) where
+    RiemannianMetric (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) where
   inner x := (ContinuousLinearMap.precomp ℝ (alternatingToMultilinear V k x)).comp
     (((multilinearRiemannianMetric V k).inner x).comp (alternatingToMultilinear (F := F) V k x))
   symm x a b := (multilinearRiemannianMetric V k).symm x _ _
@@ -128,15 +128,15 @@ theorem contMDiff_alternatingRiemannianMetric_inner (k : ℕ) :
     (F₄ := F [⋀^Fin k]→L[ℝ] ℝ) (F₅ := F [⋀^Fin k]→L[ℝ] ℝ)
     (U₁ := Bundle.continuousMultilinearMap ℝ k F V)
     (U₂ := Bundle.continuousMultilinearMap ℝ k F V) (U₃ := Bundle.Trivial B ℝ)
-    (U₄ := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ))
-    (U₅ := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) hi hi
+    (U₄ := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ))
+    (U₅ := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) hi hi
   exact h.congr fun x => by
     apply TotalSpace.mk_inj.mpr
     exact ContinuousLinearMap.ext fun a => ContinuousLinearMap.ext fun b => rfl
 
 def alternatingContMDiffRiemannianMetric (k : ℕ) :
     ContMDiffRiemannianMetric IB n (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) where
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) where
   inner := (alternatingRiemannianMetric V k).inner
   symm := (alternatingRiemannianMetric V k).symm
   pos := (alternatingRiemannianMetric V k).pos
@@ -146,6 +146,6 @@ def alternatingContMDiffRiemannianMetric (k : ℕ) :
 @[simp]
 theorem alternatingContMDiffRiemannianMetric_toRiemannianMetric (k : ℕ) :
     (alternatingContMDiffRiemannianMetric (IB := IB) (n := n) (F := F) V k).toRiemannianMetric =
-      alternatingRiemannianMetric V k := rfl
+      alternatingRiemannianMetric (F := F) V k := rfl
 
 end Bundle

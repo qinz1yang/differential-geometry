@@ -52,7 +52,7 @@ theorem alternating_apply_congr
     (k : ℕ) {T : ∀ x, V x [⋀^Fin k]→L[ℝ] ℝ}
     (hT : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, T y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) :
     D.alternating k T x X = C.alternating k T x X := by
   rw [alternating_apply, alternating_apply,
@@ -92,7 +92,7 @@ theorem exteriorPower_apply_congr
   intro a
   obtain ⟨A, hA⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := F [⋀^Fin k]→L[ℝ] ℝ)
-    (V := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+    (V := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
     (n := (⊤ : ℕ∞)) x a
   rw [← hA, exteriorPower_alternatingDualEquiv_apply D k u A x X A.mdifferentiableAt hu,
     exteriorPower_alternatingDualEquiv_apply C k u A x X A.mdifferentiableAt hu,

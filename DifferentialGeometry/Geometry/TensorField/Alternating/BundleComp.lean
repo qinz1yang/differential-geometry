@@ -35,10 +35,10 @@ private theorem alternating_comp_inCoordinates
     (x₀ x : M) (hx : x ∈ (trivializationAt F₂ V₂ x₀).baseSet)
     (T : V₂ x [⋀^Fin k]→L[𝕜] 𝕜) (A : V₁ x →L[𝕜] V₂ x) :
     (trivializationAt (F₁ [⋀^Fin k]→L[𝕜] 𝕜)
-      (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₁ V₁ 𝕜 (Bundle.Trivial M 𝕜)) x₀
+      (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₁ (Bundle.Trivial M 𝕜)) x₀
       ⟨x, T.compContinuousLinearMap A⟩).2 =
       ((trivializationAt (F₂ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₂ V₂ 𝕜 (Bundle.Trivial M 𝕜)) x₀
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₂ (Bundle.Trivial M 𝕜)) x₀
         ⟨x, T⟩).2).compContinuousLinearMap
           (ContinuousLinearMap.inCoordinates F₁ V₁ F₂ V₂ x₀ x x₀ x A) := by
   simp only [FiberBundle.trivializationAt_continuousAlternatingMap_apply]
@@ -57,7 +57,7 @@ theorem MDifferentiableWithinAt.alternating_bundle_comp
       (I.prod 𝓘(𝕜, F₂ [⋀^Fin k]→L[𝕜] 𝕜))
       (fun p => (⟨b p, T p⟩ : TotalSpace
         (F₂ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₂ V₂ 𝕜 (Bundle.Trivial M 𝕜)))) s p₀)
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₂ (Bundle.Trivial M 𝕜)))) s p₀)
     (hA : MDifferentiableWithinAt J (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂))
       (fun p => (⟨b p, A p⟩ : TotalSpace (F₁ →L[𝕜] F₂)
         (fun x => V₁ x →L[𝕜] V₂ x))) s p₀) :
@@ -65,7 +65,7 @@ theorem MDifferentiableWithinAt.alternating_bundle_comp
       (I.prod 𝓘(𝕜, F₁ [⋀^Fin k]→L[𝕜] 𝕜))
       (fun p => (⟨b p, (T p).compContinuousLinearMap (A p)⟩ : TotalSpace
         (F₁ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₁ V₁ 𝕜 (Bundle.Trivial M 𝕜)))) s p₀ := by
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₁ (Bundle.Trivial M 𝕜)))) s p₀ := by
   rw [mdifferentiableWithinAt_totalSpace] at hT ⊢
   refine ⟨hT.1, ?_⟩
   have hAc := ((mdifferentiableWithinAt_hom_bundle _).mp hA).2
@@ -91,7 +91,7 @@ theorem MDifferentiableAt.alternating_bundle_comp
       (I.prod 𝓘(𝕜, F₂ [⋀^Fin k]→L[𝕜] 𝕜))
       (fun p => (⟨b p, T p⟩ : TotalSpace
         (F₂ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₂ V₂ 𝕜 (Bundle.Trivial M 𝕜)))) p₀)
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₂ (Bundle.Trivial M 𝕜)))) p₀)
     (hA : MDifferentiableAt J (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂))
       (fun p => (⟨b p, A p⟩ : TotalSpace (F₁ →L[𝕜] F₂)
         (fun x => V₁ x →L[𝕜] V₂ x))) p₀) :
@@ -99,7 +99,7 @@ theorem MDifferentiableAt.alternating_bundle_comp
       (I.prod 𝓘(𝕜, F₁ [⋀^Fin k]→L[𝕜] 𝕜))
       (fun p => (⟨b p, (T p).compContinuousLinearMap (A p)⟩ : TotalSpace
         (F₁ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₁ V₁ 𝕜 (Bundle.Trivial M 𝕜)))) p₀ :=
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₁ (Bundle.Trivial M 𝕜)))) p₀ :=
   MDifferentiableWithinAt.alternating_bundle_comp hT hA
 
 theorem MDifferentiableOn.alternating_bundle_comp
@@ -107,7 +107,7 @@ theorem MDifferentiableOn.alternating_bundle_comp
       (I.prod 𝓘(𝕜, F₂ [⋀^Fin k]→L[𝕜] 𝕜))
       (fun p => (⟨b p, T p⟩ : TotalSpace
         (F₂ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₂ V₂ 𝕜 (Bundle.Trivial M 𝕜)))) s)
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₂ (Bundle.Trivial M 𝕜)))) s)
     (hA : MDifferentiableOn J (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂))
       (fun p => (⟨b p, A p⟩ : TotalSpace (F₁ →L[𝕜] F₂)
         (fun x => V₁ x →L[𝕜] V₂ x))) s) :
@@ -115,7 +115,7 @@ theorem MDifferentiableOn.alternating_bundle_comp
       (I.prod 𝓘(𝕜, F₁ [⋀^Fin k]→L[𝕜] 𝕜))
       (fun p => (⟨b p, (T p).compContinuousLinearMap (A p)⟩ : TotalSpace
         (F₁ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₁ V₁ 𝕜 (Bundle.Trivial M 𝕜)))) s :=
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₁ (Bundle.Trivial M 𝕜)))) s :=
   fun p hp => (hT p hp).alternating_bundle_comp (hA p hp)
 
 theorem MDifferentiable.alternating_bundle_comp
@@ -123,7 +123,7 @@ theorem MDifferentiable.alternating_bundle_comp
       (I.prod 𝓘(𝕜, F₂ [⋀^Fin k]→L[𝕜] 𝕜))
       (fun p => (⟨b p, T p⟩ : TotalSpace
         (F₂ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₂ V₂ 𝕜 (Bundle.Trivial M 𝕜)))))
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₂ (Bundle.Trivial M 𝕜)))))
     (hA : MDifferentiable J (I.prod 𝓘(𝕜, F₁ →L[𝕜] F₂))
       (fun p => (⟨b p, A p⟩ : TotalSpace (F₁ →L[𝕜] F₂)
         (fun x => V₁ x →L[𝕜] V₂ x)))) :
@@ -131,7 +131,7 @@ theorem MDifferentiable.alternating_bundle_comp
       (I.prod 𝓘(𝕜, F₁ [⋀^Fin k]→L[𝕜] 𝕜))
       (fun p => (⟨b p, (T p).compContinuousLinearMap (A p)⟩ : TotalSpace
         (F₁ [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F₁ V₁ 𝕜 (Bundle.Trivial M 𝕜)))) :=
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V₁ (Bundle.Trivial M 𝕜)))) :=
   fun p => (hT p).alternating_bundle_comp (hA p)
 
 section
@@ -180,7 +180,7 @@ theorem mdifferentiableWithinAt_alternating_congrLeft_of_pointwise
     MDifferentiableWithinAt IP (I.prod 𝓘(𝕜, F [⋀^Fin k]→L[𝕜] 𝕜))
       (fun q => (⟨γ q, (T q).continuousAlternatingMapCongrLeft a⟩ :
         TotalSpace (F [⋀^Fin k]→L[𝕜] 𝕜)
-          (Bundle.continuousAlternatingMap 𝕜 (Fin k) F V 𝕜 (Bundle.Trivial M 𝕜)))) J p := by
+          (Bundle.continuousAlternatingMap 𝕜 (Fin k) V (Bundle.Trivial M 𝕜)))) J p := by
   let e := trivializationAt F V (γ p)
   have he : γ p ∈ e.baseSet := mem_baseSet_trivializationAt F V (γ p)
   let C := (T p).trans (e.continuousLinearEquivAt 𝕜 (γ p) he)
@@ -216,7 +216,7 @@ theorem mdifferentiableWithinAt_alternating_congrLeft_of_pointwise
   have ha := (hcomp _).comp_mdifferentiableWithinAt p hAi
   have hcoord (q : P) (hq : γ q ∈ e.baseSet) :
       (trivializationAt (F [⋀^Fin k]→L[𝕜] 𝕜)
-        (Bundle.continuousAlternatingMap 𝕜 (Fin k) F V 𝕜 (Bundle.Trivial M 𝕜)) (γ p)
+        (Bundle.continuousAlternatingMap 𝕜 (Fin k) V (Bundle.Trivial M 𝕜)) (γ p)
         ⟨γ q, (T q).continuousAlternatingMapCongrLeft a⟩).2 =
       a.compContinuousLinearMap (A q).inverse := by
     let Cq := (T q).trans (e.continuousLinearEquivAt 𝕜 (γ q) hq)

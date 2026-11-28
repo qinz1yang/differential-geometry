@@ -64,7 +64,7 @@ theorem exteriorPower_map
   intro a
   obtain ⟨A, hA⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := F₂ [⋀^Fin k]→L[ℝ] ℝ)
-    (V := Bundle.continuousAlternatingMap ℝ (Fin k) F₂ V₂ ℝ (Bundle.Trivial M ℝ))
+    (V := Bundle.continuousAlternatingMap ℝ (Fin k) V₂ (Bundle.Trivial M ℝ))
     (n := (⊤ : ℕ∞)) x a
   let B := fun y => (A y).compContinuousLinearMap (φ y).toContinuousLinearMap
   have hB := A.mdifferentiableAt.alternating_bundle_comp ((hφ x).mdifferentiableAt one_ne_zero)

@@ -30,13 +30,13 @@ def ofCotangent
       (0 : Fin 1) (theta x), by
     intro x₀
     let ea := trivializationAt (E [⋀^Fin 1]→L[Real] Real)
-      (Bundle.continuousAlternatingMap Real (Fin 1) E (TangentSpace I) Real
+      (Bundle.continuousAlternatingMap Real (Fin 1) (TangentSpace I)
         (Bundle.Trivial M Real)) x₀
     let ec := trivializationAt (E →L[Real] Real)
       (fun x : M => TangentSpace I x →L[Real] Real) x₀
     rw [Bundle.Trivialization.contMDiffAt_section_iff ea
       (mem_baseSet_trivializationAt (E [⋀^Fin 1]→L[Real] Real)
-        (Bundle.continuousAlternatingMap Real (Fin 1) E (TangentSpace I) Real
+        (Bundle.continuousAlternatingMap Real (Fin 1) (TangentSpace I)
           (Bundle.Trivial M Real)) x₀)]
     have hc : ContMDiffAt I 𝓘(Real, E →L[Real] Real) ∞
         (fun x : M => (ec ⟨x, theta x⟩).2) x₀ :=
@@ -52,7 +52,7 @@ def ofCotangent
     refine hcomp.congr_of_eventuallyEq ?_
     filter_upwards [ea.open_baseSet.mem_nhds
         (mem_baseSet_trivializationAt (E [⋀^Fin 1]→L[Real] Real)
-          (Bundle.continuousAlternatingMap Real (Fin 1) E (TangentSpace I) Real
+          (Bundle.continuousAlternatingMap Real (Fin 1) (TangentSpace I)
             (Bundle.Trivial M Real)) x₀),
       ec.open_baseSet.mem_nhds
         (mem_baseSet_trivializationAt (E →L[Real] Real)

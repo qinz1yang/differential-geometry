@@ -495,7 +495,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem isParallelContinuousAlternatingSubmoduleFamily_of_covariantly_invariant
     (S : ContMDiffVectorSubbundle (I := I) (F := E [⋀^Fin 2]→L[ℝ] ℝ)
-      (V := Bundle.continuousAlternatingMap ℝ (Fin 2) E (TangentSpace I : M → Type _) ℝ
+      (V := Bundle.continuousAlternatingMap ℝ (Fin 2) (TangentSpace I : M → Type _)
         (Bundle.Trivial M ℝ)) (n := ∞))
     (g : SmoothRiemannianMetric I M)
     (hS : IsCovariantlyInvariantSubmoduleFamily (CovariantDerivative.alternating (leviCivitaConnection g) 2) S.fiber) :

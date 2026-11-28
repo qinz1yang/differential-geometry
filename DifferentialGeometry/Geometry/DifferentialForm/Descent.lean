@@ -54,11 +54,11 @@ theorem IsLocalDiffeomorph.contMDiff_alternating_of_pullback
     (hα : ContMDiff I (I.prod 𝓘(Real, E [⋀^Fin k]→L[Real] Real)) ∞
       (fun y => (⟨y, (α (f y)).compContinuousLinearMap (mfderiv I J f y)⟩ :
         TotalSpace (E [⋀^Fin k]→L[Real] Real)
-          (Bundle.continuousAlternatingMap Real (Fin k) E (TangentSpace I) Real
+          (Bundle.continuousAlternatingMap Real (Fin k) (TangentSpace I)
             (Bundle.Trivial M Real))))) :
     ContMDiff J (J.prod 𝓘(Real, F [⋀^Fin k]→L[Real] Real)) ∞
       (fun y => (⟨y, α y⟩ : TotalSpace (F [⋀^Fin k]→L[Real] Real)
-        (Bundle.continuousAlternatingMap Real (Fin k) F (TangentSpace J) Real
+        (Bundle.continuousAlternatingMap Real (Fin k) (TangentSpace J)
           (Bundle.Trivial N Real)))) := by
   intro y
   obtain ⟨x, rfl⟩ := hsurj y
@@ -152,7 +152,7 @@ def descend
   refine ⟨descendedForm β hf hsurj, hf.contMDiff_alternating_of_pullback hsurj ?_⟩
   have heq : (fun x => (⟨x, (descendedForm β hf hsurj (f x)).compContinuousLinearMap
       (mfderiv I J f x)⟩ : TotalSpace (E [⋀^Fin k]→L[Real] Real)
-        (Bundle.continuousAlternatingMap Real (Fin k) E (TangentSpace I) Real
+        (Bundle.continuousAlternatingMap Real (Fin k) (TangentSpace I)
           (Bundle.Trivial M Real)))) = fun x => ⟨x, β x⟩ := by
     funext x
     rw [descendedForm_pullback β hf hsurj hβ]

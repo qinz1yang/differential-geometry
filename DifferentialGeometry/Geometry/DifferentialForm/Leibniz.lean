@@ -453,23 +453,23 @@ abbrev ScalarForm (m : ℕ) (x : M) :=
   TangentSpace IM x [⋀^Fin m]→L[ℝ] ℝ
 
 def scalarize (m : ℕ) (x : M)
-    (L : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+    (L : Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x) : ScalarForm (IM := IM) (M := M) m x := by
   letI := normedAddCommGroupTangentSpace (EM := EM) (HM := HM) IM M x
   letI := normedSpaceTangentSpace (EM := EM) (HM := HM) IM M x
   exact (trivialFiberEquiv x).toContinuousLinearMap.compContinuousAlternatingMap L
 
 def modelize (m : ℕ) (x : M)
-    (L : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+    (L : Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x) : EM [⋀^Fin m]→L[ℝ] ℝ :=
   (scalarize m x L).compContinuousLinearMap
     ((trivializationAt EM (TangentSpace IM) x).symmL ℝ x)
 
 private lemma localRepresentation_eq (m : ℕ) (x : M)
-    (L : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+    (L : Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x) :
     (trivializationAt (EM [⋀^Fin m]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x ⟨x, L⟩).2 =
       modelize m x L := by
   rw [continuousAlternatingMap_trivializationAt_apply (m := m) (IM := IM) (M := M)
@@ -493,7 +493,7 @@ private lemma scalarize_reindex {m n : ℕ} (σ : Fin m ≃ Fin n)
 
 omit [IsManifold IM ∞ M] in
 private lemma scalarize_add (m : ℕ) (x : M)
-    (L K : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+    (L K : Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x) :
     scalarize m x (L + K) = scalarize m x L + scalarize m x K := by
   ext v
@@ -501,7 +501,7 @@ private lemma scalarize_add (m : ℕ) (x : M)
 
 omit [IsManifold IM ∞ M] in
 private lemma scalarize_smul (m : ℕ) (x : M) (c : ℝ)
-    (L : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+    (L : Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x) :
     scalarize m x (c • L) = c • scalarize m x L := by
   ext v
@@ -528,7 +528,7 @@ private lemma modelize_reindex {m n : ℕ} (σ : Fin m ≃ Fin n)
     (A := (trivializationAt EM (TangentSpace IM) x).symmL ℝ x)
 
 private lemma modelize_add (m : ℕ) (x : M)
-    (L K : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+    (L K : Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x) :
     modelize m x (L + K) = modelize m x L + modelize m x K := by
   unfold modelize
@@ -536,7 +536,7 @@ private lemma modelize_add (m : ℕ) (x : M)
   exact ContinuousAlternatingMap.compContinuousLinearMap_add _ _ _
 
 private lemma modelize_smul (m : ℕ) (x : M) (c : ℝ)
-    (L : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+    (L : Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x) :
     modelize m x (c • L) = c • modelize m x L := by
   unfold modelize
@@ -546,10 +546,10 @@ private lemma modelize_smul (m : ℕ) (x : M) (c : ℝ)
 private lemma dalpha_eq_extDeriv [BoundarylessManifold IM M] (α : DifferentialForm IM M k)
     (x : M) :
     (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨x, exteriorDerivativeAt α x⟩).2 =
       extDeriv (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2)
         ((extChartAt IM x) x) := by
   rw [exteriorDerivativeAt]
@@ -558,12 +558,12 @@ private lemma dalpha_eq_extDeriv [BoundarylessManifold IM M] (α : DifferentialF
 
 lemma localRepresentation_eq_modelize (α : DifferentialForm IM M k) (x : M) :
     (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2)
       ((extChartAt IM x) x) =
         modelize k x (α x) := by
   change (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x
       ⟨(extChartAt IM x).symm ((extChartAt IM x) x),
         α ((extChartAt IM x).symm ((extChartAt IM x) x))⟩).2 =
@@ -584,23 +584,23 @@ theorem exteriorDerivative_wedge [BoundarylessManifold IM M]
         (-1 : ℝ) ^ k • (α ∧ exteriorDerivative β) x
   let c₀ := extChartAt IM x
   let eKL1 := trivializationAt (EM [⋀^Fin (k + (l + 1))]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin (k + (l + 1))) EM (TangentSpace IM) ℝ
+    (Bundle.continuousAlternatingMap ℝ (Fin (k + (l + 1))) (TangentSpace IM)
       (Bundle.Trivial M ℝ)) x
   let repα : EM → EM [⋀^Fin k]→L[ℝ] ℝ := fun y =>
     (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2
   let repβ : EM → EM [⋀^Fin l]→L[ℝ] ℝ := fun y =>
     (trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin l) (TangentSpace IM)
       (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, β ((extChartAt IM x).symm y)⟩).2
   let _ : VectorBundle ℝ (EM [⋀^Fin (k + (l + 1))]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin (k + (l + 1))) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin (k + (l + 1))) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) := inferInstance
   have : eKL1.IsLinear ℝ := trivialization_linear (R := ℝ) (e := eKL1)
   have hbase : x ∈ eKL1.baseSet := mem_baseSet_trivializationAt
     (EM [⋀^Fin (k + (l + 1))]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin (k + (l + 1))) EM (TangentSpace IM) ℝ
+    (Bundle.continuousAlternatingMap ℝ (Fin (k + (l + 1))) (TangentSpace IM)
       (Bundle.Trivial M ℝ)) x
   have hdWedge : modelize (k + l + 1) x (exteriorDerivativeAt (α ∧ β) x) =
       extDeriv (fun y : EM => repα y ∧[ℝ] repβ y) (c₀ x) := by
@@ -612,14 +612,14 @@ theorem exteriorDerivative_wedge [BoundarylessManifold IM M]
     congr 1
     funext y
     change (trivializationAt (EM [⋀^Fin (k + l)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + l)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + l)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y,
             α ((extChartAt IM x).symm y) ∧[ℝ] β ((extChartAt IM x).symm y)⟩).2 =
       (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2 ∧[ℝ]
         (trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin l) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, β ((extChartAt IM x).symm y)⟩).2
     rw [continuousAlternatingMap_trivializationAt_apply (m := k + l) (IM := IM) (M := M)
       (x₀ := x) (x := (extChartAt IM x).symm y)

@@ -28,14 +28,14 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
 
 abbrev DifferentialForm (k : ℕ) :=
   ContMDiffSection IM (EM [⋀^Fin k]→L[ℝ] ℝ) ∞
-    (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ))
+    (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM) (Bundle.Trivial M ℝ))
 
 namespace DifferentialForm
 
 variable {IM M k}
 
 lemma contMDiff_add_section {s t : (x : M) →
-    Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ) x}
+    Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM) (Bundle.Trivial M ℝ) x}
     (hs : ContMDiff IM (IM.prod 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ)) ∞
       (fun x => TotalSpace.mk' (EM [⋀^Fin k]→L[ℝ] ℝ) x (s x)))
     (ht : ContMDiff IM (IM.prod 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ)) ∞
@@ -44,58 +44,57 @@ lemma contMDiff_add_section {s t : (x : M) →
       (fun x => TotalSpace.mk' (EM [⋀^Fin k]→L[ℝ] ℝ) x (s x + t x)) := by
   intro x₀
   let e := trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM) (Bundle.Trivial M ℝ)) x₀
   rw [Bundle.Trivialization.contMDiffAt_section_iff e
     (mem_baseSet_trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀)]
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM) (Bundle.Trivial M ℝ)) x₀)]
   have hs' : ContMDiffAt IM 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ) ∞ (fun x => (e ⟨x, s x⟩).2) x₀ := by
     exact (Bundle.Trivialization.contMDiffAt_section_iff e
       (mem_baseSet_trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀)).mp
       (hs x₀)
   have ht' : ContMDiffAt IM 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ) ∞ (fun x => (e ⟨x, t x⟩).2) x₀ := by
     exact (Bundle.Trivialization.contMDiffAt_section_iff e
       (mem_baseSet_trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀)).mp
       (ht x₀)
   refine (hs'.add ht').congr_of_eventuallyEq ?_
   exact eventually_of_mem (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt (EM
     [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀))
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM) (Bundle.Trivial M ℝ)) x₀))
     (fun x hx => (e.linear ℝ hx).map_add (s x) (t x))
 
 lemma contMDiff_smul_section (c : ℝ) {s : (x : M) →
-    Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ) x}
+    Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM) (Bundle.Trivial M ℝ) x}
     (hs : ContMDiff IM (IM.prod 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ)) ∞
       (fun x => TotalSpace.mk' (EM [⋀^Fin k]→L[ℝ] ℝ) x (s x))) :
     ContMDiff IM (IM.prod 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ)) ∞
       (fun x => TotalSpace.mk' (EM [⋀^Fin k]→L[ℝ] ℝ) x (c • s x)) := by
   intro x₀
   let e := trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM) (Bundle.Trivial M ℝ)) x₀
   rw [Bundle.Trivialization.contMDiffAt_section_iff e
     (mem_baseSet_trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀)]
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM) (Bundle.Trivial M ℝ)) x₀)]
   have hs' : ContMDiffAt IM 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ) ∞ (fun x => (e ⟨x, s x⟩).2) x₀ := by
     exact (Bundle.Trivialization.contMDiffAt_section_iff e
       (mem_baseSet_trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀)).mp
       (hs x₀)
   refine ((contMDiffAt_const : ContMDiffAt IM 𝓘(ℝ,
     ℝ) ∞ (fun _ : M => c) x₀).smul hs').congr_of_eventuallyEq ?_
   exact eventually_of_mem (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt (EM
     [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ (Bundle.Trivial M ℝ)) x₀))
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM) (Bundle.Trivial M ℝ)) x₀))
     (fun x hx => (e.linear ℝ hx).map_smul c (s x))
 
 lemma contMDiff_zero_section :
     ContMDiff IM (IM.prod 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ)) ∞
       (fun x => TotalSpace.mk' (EM [⋀^Fin k]→L[ℝ] ℝ) x (0 : Bundle.continuousAlternatingMap ℝ
-        (Fin k) EM
-        (TangentSpace IM) ℝ (Bundle.Trivial M ℝ) x)) := by
+        (Fin k) (TangentSpace IM) (Bundle.Trivial M ℝ) x)) := by
   apply Bundle.contMDiff_zeroSection
 
 instance instZero : Zero (DifferentialForm IM M k) :=
@@ -158,33 +157,33 @@ noncomputable def wedge {k l : ℕ} (α : DifferentialForm IM M k)
   ⟨fun x => ContinuousAlternatingMap.wedgeProduct (α x) (β x) (ContinuousLinearMap.mul ℝ ℝ), by
     intro x₀
     let e := trivializationAt (EM [⋀^Fin (k + l)]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin (k + l)) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin (k + l)) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀
     rw [Bundle.Trivialization.contMDiffAt_section_iff e
       (mem_baseSet_trivializationAt (EM [⋀^Fin (k + l)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + l)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + l)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀)]
     have hα : ContMDiffAt IM 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ) ∞ (fun x =>
         (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀ ⟨x, α x⟩).2) x₀ := by
       exact (Bundle.Trivialization.contMDiffAt_section_iff
         (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀)
         (mem_baseSet_trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀)).mp (α.contMDiff_toFun x₀)
     have hβ : ContMDiffAt IM 𝓘(ℝ, EM [⋀^Fin l]→L[ℝ] ℝ) ∞ (fun x =>
         (trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin l) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀ ⟨x, β x⟩).2) x₀ := by
       exact (Bundle.Trivialization.contMDiffAt_section_iff
         (trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin l) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀)
         (mem_baseSet_trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin l) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀)).mp (β.contMDiff_toFun x₀)
     let dNorm : NormedAddCommGroup ((EM [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ]
         (EM [⋀^Fin (k + l)]→L[ℝ] ℝ)) :=
@@ -217,19 +216,19 @@ noncomputable def wedge {k l : ℕ} (α : DifferentialForm IM M k)
     refine ((hW.clm_apply hα).clm_apply hβ).congr_of_eventuallyEq ?_
     exact eventually_of_mem (e.open_baseSet.mem_nhds (mem_baseSet_trivializationAt
         (EM [⋀^Fin (k + l)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + l)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + l)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀))
       (fun x hx => by
         change ((trivializationAt (EM [⋀^Fin (k + l)]→L[ℝ] ℝ)
-            (Bundle.continuousAlternatingMap ℝ (Fin (k + l)) EM (TangentSpace IM) ℝ
+            (Bundle.continuousAlternatingMap ℝ (Fin (k + l)) (TangentSpace IM)
               (Bundle.Trivial M ℝ)) x₀)
             ⟨x, ContinuousAlternatingMap.wedgeProduct (α x) (β x)
               (ContinuousLinearMap.mul ℝ ℝ)⟩).2 =
           W ((trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-              (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+              (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
                 (Bundle.Trivial M ℝ)) x₀) ⟨x, α x⟩).2
             ((trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-              (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
+              (Bundle.continuousAlternatingMap ℝ (Fin l) (TangentSpace IM)
                 (Bundle.Trivial M ℝ)) x₀) ⟨x, β x⟩).2
         rw [continuousAlternatingMap_trivializationAt_apply (m := k + l) (IM := IM) (M := M)
           (x₀ := x₀) (x := x)
@@ -274,40 +273,40 @@ noncomputable def reindex {k l : ℕ} (e : Fin k ≃ Fin l) (α : DifferentialFo
   ⟨fun x => ContinuousAlternatingMap.domDomCongr e (α x), by
     intro x₀
     let e' := trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin l) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀
     rw [Bundle.Trivialization.contMDiffAt_section_iff e'
       (mem_baseSet_trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin l) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀)]
     have hα : ContMDiffAt IM 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ) ∞ (fun x =>
         (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀ ⟨x, α x⟩).2) x₀ := by
       exact (Bundle.Trivialization.contMDiffAt_section_iff
         (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀)
         (mem_baseSet_trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀)).mp (α.contMDiff_toFun x₀)
     have hL : ContMDiffAt IM 𝓘(ℝ, EM [⋀^Fin l]→L[ℝ] ℝ) ∞ (fun x =>
         (domDomCongrL e) ((trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀ ⟨x, α x⟩).2)) x₀ := by
       exact (contMDiffAt_const (c := domDomCongrL e)).clm_apply hα
     refine hL.congr_of_eventuallyEq ?_
     exact eventually_of_mem (e'.open_baseSet.mem_nhds (mem_baseSet_trivializationAt
       (EM [⋀^Fin l]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin l) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀))
       (fun x hx => by
         change (trivializationAt (EM [⋀^Fin l]→L[ℝ] ℝ)
-            (Bundle.continuousAlternatingMap ℝ (Fin l) EM (TangentSpace IM) ℝ
+            (Bundle.continuousAlternatingMap ℝ (Fin l) (TangentSpace IM)
               (Bundle.Trivial M ℝ)) x₀
             ⟨x, ContinuousAlternatingMap.domDomCongr e (α x)⟩).2 =
           (domDomCongrL e) ((trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-            (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+            (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
               (Bundle.Trivial M ℝ)) x₀ ⟨x, α x⟩).2)
         rw [continuousAlternatingMap_trivializationAt_apply (m := l) (IM := IM) (M := M)
           (x₀ := x₀) (x := x)

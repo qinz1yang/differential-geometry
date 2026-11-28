@@ -24,7 +24,7 @@ abbrev AlternatingSection
     (n : WithTop ℕ∞) [hSmooth : ContMDiffVectorBundle n F E IB] (s : ℕ) :=
   let _ := hSmooth
   ContMDiffSection IB (F [⋀^Fin s]→L[𝕜] 𝕜) n
-    (Bundle.continuousAlternatingMap 𝕜 (Fin s) F E 𝕜 (Bundle.Trivial B 𝕜))
+    (Bundle.continuousAlternatingMap 𝕜 (Fin s) E (Bundle.Trivial B 𝕜))
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]

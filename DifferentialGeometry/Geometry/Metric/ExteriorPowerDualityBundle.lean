@@ -22,7 +22,7 @@ omit [FiniteDimensional ℝ F] in
 private theorem alternating_symmL_apply (k : ℕ) (x y : B)
     (hy : y ∈ (trivializationAt F V x).baseSet) (a : F [⋀^Fin k]→L[ℝ] ℝ) :
     (trivializationAt (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial B ℝ)) x).symmL ℝ y a =
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial B ℝ)) x).symmL ℝ y a =
       a.compContinuousLinearMap ((trivializationAt F V x).continuousLinearMapAt ℝ y) := by
   rw [Trivialization.symmL_apply _ (by simpa using hy)]
   change (Pretrivialization.continuousAlternatingMap ℝ (Fin k)

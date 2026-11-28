@@ -52,7 +52,7 @@ theorem IsMetricCompatible.exteriorPower_musicalEquiv
   let a := _root_.exteriorPower.musicalEquiv k w
   obtain ⟨A, hA⟩ := ContMDiffSection.exists_eq_at (I := I)
     (F := F [⋀^Fin k]→L[ℝ] ℝ)
-    (V := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+    (V := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
     (n := (⊤ : ℕ∞)) x a
   have hg := hcov.alternating_mvfderiv_inner k hmu A.mdifferentiableAt X
   have hfun : (fun y => (alternatingRiemannianMetric (F := F) V k).inner y
@@ -106,7 +106,7 @@ theorem IsMetricCompatible.exteriorPower_musicalEquiv_symm
     (a : ∀ x, V x [⋀^Fin k]→L[ℝ] ℝ) (x : M) (X : TangentSpace I x)
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)))) x) :
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)))) x) :
     letI : ∀ x, FiniteDimensional ℝ (V x) := fun x => VectorBundle.finiteDimensional ℝ F V x
     letI := Bundle.ExteriorPower.totalSpaceTopology F V k
     letI := Bundle.ExteriorPower.fiberBundle F V k

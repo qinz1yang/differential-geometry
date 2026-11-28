@@ -160,16 +160,16 @@ def cylinderDifferentialForm {k : Nat} (α : A [⋀^Fin k]→L[Real] Real) :
       (((𝓡 n).prod 𝓘(Real, Real)).prod 𝓘(Real, A [⋀^Fin k]→L[Real] Real)) ∞
       (fun x : Metric.sphere (0 : A) 1 × Real =>
         (⟨x, α⟩ : TotalSpace (A [⋀^Fin k]→L[Real] Real)
-          (Bundle.continuousAlternatingMap Real (Fin k) A
-            (Bundle.Trivial (Metric.sphere (0 : A) 1 × Real) A) Real
+          (Bundle.continuousAlternatingMap Real (Fin k)
+            (Bundle.Trivial (Metric.sphere (0 : A) 1 × Real) A)
               (Bundle.Trivial (Metric.sphere (0 : A) 1 × Real) Real)))) := by
     intro x
     rw [contMDiffAt_totalSpace]
     refine ⟨contMDiffAt_id, ?_⟩
     have heq : (fun y : Metric.sphere (0 : A) 1 × Real =>
         (trivializationAt (A [⋀^Fin k]→L[Real] Real)
-          (Bundle.continuousAlternatingMap Real (Fin k) A
-            (Bundle.Trivial (Metric.sphere (0 : A) 1 × Real) A) Real
+          (Bundle.continuousAlternatingMap Real (Fin k)
+            (Bundle.Trivial (Metric.sphere (0 : A) 1 × Real) A)
               (Bundle.Trivial (Metric.sphere (0 : A) 1 × Real) Real)) x ⟨y, α⟩).2) =
         fun _ => α := by
       funext y

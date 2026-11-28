@@ -52,10 +52,10 @@ private lemma linearMapAt_symmL_eq_tangentCoordChange {x₀ x z : M}
 private lemma localRep_eq_pullback {x₀ x z : M}
     (hx : z ∈ (extChartAt IM x).source) (hx₀ : z ∈ (extChartAt IM x₀).source) (m : ℕ)
     (L : (TangentSpace IM z) [⋀^Fin m]→L[ℝ] (Bundle.Trivial M ℝ z)) :
-    (trivializationAt ((EM [⋀^Fin m]→L[ℝ] ℝ)) ((Bundle.continuousAlternatingMap ℝ (Fin m) EM
-      (TangentSpace IM) ℝ (Bundle.Trivial M ℝ))) x ⟨z, L⟩).2 =
-      ((trivializationAt ((EM [⋀^Fin m]→L[ℝ] ℝ)) ((Bundle.continuousAlternatingMap ℝ (Fin m) EM
-        (TangentSpace IM) ℝ (Bundle.Trivial M ℝ))) x₀ ⟨z, L⟩).2).compContinuousLinearMap
+    (trivializationAt ((EM [⋀^Fin m]→L[ℝ] ℝ)) ((Bundle.continuousAlternatingMap ℝ (Fin m)
+      (TangentSpace IM) (Bundle.Trivial M ℝ))) x ⟨z, L⟩).2 =
+      ((trivializationAt ((EM [⋀^Fin m]→L[ℝ] ℝ)) ((Bundle.continuousAlternatingMap ℝ (Fin m)
+        (TangentSpace IM) (Bundle.Trivial M ℝ))) x₀ ⟨z, L⟩).2).compContinuousLinearMap
         (tangentCoordChange IM x x₀ z) := by
   rw [DifferentialGeometry.continuousAlternatingMap_trivializationAt_apply (m := m) (x₀ := x)
     (x := z) (L := L),
@@ -77,27 +77,27 @@ private lemma localRep_eq_pullback {x₀ x z : M}
 
 lemma localRep_contDiffOn (α : DifferentialForm IM M k) (x₀ : M) :
     ContDiffOn ℝ ∞ (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y, α ((extChartAt IM x₀).symm y)⟩).2)
       ((extChartAt IM x₀).target) := by
   have hsec : ContMDiffOn IM 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ) ∞ (fun z : M =>
       (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀ ⟨z, α z⟩).2) (extChartAt IM x₀).source := by
     intro z hz
     have hz₀ : z ∈ (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀).baseSet := by
       change z ∈ (trivializationAt EM (TangentSpace IM) x₀).baseSet ∩
         (trivializationAt ℝ (Bundle.Trivial M ℝ) x₀).baseSet
       exact ⟨by simpa [extChartAt_source] using hz, trivial⟩
     exact (Bundle.Trivialization.contMDiffAt_section_iff
       (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀) hz₀).mp (α.contMDiff_toFun z) |>.contMDiffWithinAt
   have hcomp : ContMDiffOn (𝓘(ℝ, EM)) 𝓘(ℝ, EM [⋀^Fin k]→L[ℝ] ℝ) ∞
       (fun y => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y, α ((extChartAt IM x₀).symm y)⟩).2)
       ((extChartAt IM x₀).target) := by
     exact hsec.comp (contMDiffOn_extChartAt_symm x₀) (fun y hy => (extChartAt IM x₀).map_target hy)
@@ -127,11 +127,11 @@ private lemma rep_eqOn_pullback (α : DifferentialForm IM M k) {x₀ x : M}
     (hx : x ∈ (extChartAt IM x₀).source) (hxi : ModelWithCorners.IsInteriorPoint IM x) :
     ∀ᶠ y in 𝓝 ((extChartAt IM x₀) x),
       (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y,
               α ((extChartAt IM x₀).symm y)⟩).2) y =
       ((fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2)
         ((extChartAt IM x) ((extChartAt IM x₀).symm y))).compContinuousLinearMap
           (fderiv ℝ ((extChartAt IM x) ∘ (extChartAt IM x₀).symm) y) := by
@@ -189,10 +189,10 @@ private lemma rep_eqOn_pullback (α : DifferentialForm IM M k) {x₀ x : M}
   have hz₀ : (extChartAt IM x₀).symm y = z := rfl
   rw [hz₀]
   change (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀ ⟨z, α z⟩).2 =
     (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm ((extChartAt IM x) z),
           α ((extChartAt IM x).symm ((extChartAt IM x) z))⟩).2.compContinuousLinearMap
           (tangentCoordChange IM x₀ x z)
@@ -202,26 +202,26 @@ private lemma rep_eqOn_pullback (α : DifferentialForm IM M k) {x₀ x : M}
 
 noncomputable def exteriorDerivativeAtRaw (α : DifferentialForm IM M k)
     (x : {x : M // ModelWithCorners.IsInteriorPoint IM x}) :
-    Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+    Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x.1 :=
   (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x.1).symmL ℝ x.1
     (extDeriv (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x.1
           ⟨(extChartAt IM x.1).symm y, α ((extChartAt IM x.1).symm y)⟩).2)
       ((extChartAt IM x.1) x.1))
 
 noncomputable def exteriorDerivativeAtInterior (α : DifferentialForm IM M k) (x : M)
     (hxi : ModelWithCorners.IsInteriorPoint IM x) :
-    Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+    Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x :=
   exteriorDerivativeAtRaw α ⟨x, hxi⟩
 
 noncomputable def exteriorDerivativeAt [BoundarylessManifold IM M]
     (α : DifferentialForm IM M k) (x : M) :
-    Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+    Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x :=
   exteriorDerivativeAtInterior α x
     (BoundarylessManifold.isInteriorPoint (I := IM) (M := M) (x := x))
@@ -230,26 +230,26 @@ theorem exteriorDerivative_localRepresentation
     (α : DifferentialForm IM M k) {x₀ x : M}
     (hx : x ∈ (extChartAt IM x₀).source) (hxi : ModelWithCorners.IsInteriorPoint IM x) :
     (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀ ⟨x, exteriorDerivativeAtInterior α x hxi⟩).2 =
       extDeriv (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y, α ((extChartAt IM x₀).symm y)⟩).2)
         ((extChartAt IM x₀) x) := by
   let c₀ := extChartAt IM x₀
   let c₁ := extChartAt IM x
   let rep₀ : EM → EM [⋀^Fin k]→L[ℝ] ℝ := fun y =>
     (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀ ⟨c₀.symm y, α (c₀.symm y)⟩).2
   let rep₁ : EM → EM [⋀^Fin k]→L[ℝ] ℝ := fun y =>
     (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x ⟨c₁.symm y, α (c₁.symm y)⟩).2
   let ψ : EM → EM := c₁ ∘ c₀.symm
   let R : EM [⋀^Fin (k + 1)]→L[ℝ] ℝ :=
     (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀ ⟨x, exteriorDerivativeAtInterior α x hxi⟩).2
   let S : EM [⋀^Fin (k + 1)]→L[ℝ] ℝ := extDeriv rep₀ (c₀ x)
   let Z := extDeriv rep₁ (c₁ x)
@@ -265,23 +265,23 @@ theorem exteriorDerivative_localRepresentation
   have hD : C ∘L D = ContinuousLinearMap.id ℝ EM := by
     simpa [C, D] using tangentCoordChange_comp_self (IM := IM) hx
   have hX : (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨x,
           (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-            (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+            (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
               (Bundle.Trivial M ℝ)) x).symmL ℝ x Z⟩).2 = Z := by
     let e := trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x
     have hb : x ∈ e.baseSet := mem_baseSet_trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x
     calc
       (e ⟨x, e.symmL ℝ x Z⟩).2 = e.linearMapAt ℝ x (e.symmL ℝ x Z) := by
         rw [Trivialization.coe_linearMapAt_of_mem e hb]
       _ = Z := Trivialization.linearMapAt_symmₗ (R := ℝ) e hb Z
   have hpb : (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨x, exteriorDerivativeAtInterior α x hxi⟩).2 =
       R.compContinuousLinearMap C := by
     simpa [R, C] using localRep_eq_pullback (IM := IM) (M := M) (x₀ := x₀) (x := x) (z := x)
@@ -360,27 +360,27 @@ theorem exteriorDerivative_localRepresentation
 private lemma exteriorDerivative_localRepresentation_contDiff [BoundarylessManifold IM M]
     (α : DifferentialForm IM M k) (x₀ : M) :
     ContDiffOn ℝ ∞ (fun y : EM => (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y,
             exteriorDerivativeAt α ((extChartAt IM x₀).symm y)⟩).2)
       (interior ((extChartAt IM x₀).target)) := by
   have htarget : IsOpen (interior ((extChartAt IM x₀).target)) := isOpen_interior
   have hrep : ContDiffOn ℝ ∞ (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y, α ((extChartAt IM x₀).symm y)⟩).2)
       ((extChartAt IM x₀).target) :=
     localRep_contDiffOn α x₀
   have hdrep : ContDiffOn ℝ ∞ (fun y : EM => extDeriv (fun y : EM =>
       (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y, α ((extChartAt IM x₀).symm y)⟩).2) y)
       (interior ((extChartAt IM x₀).target)) :=
     contDiffOn_extDeriv_infty (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y, α ((extChartAt IM x₀).symm y)⟩).2)
       (hrep.mono interior_subset) htarget
   have hdrep' : ContDiffOn ℝ ∞ (fun y : EM => (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y,
             exteriorDerivativeAt α ((extChartAt IM x₀).symm y)⟩).2)
       (interior ((extChartAt IM x₀).target)) :=
@@ -405,11 +405,11 @@ private lemma exteriorDerivative_localRepresentation_contDiff [BoundarylessManif
         (x₀ := x₀) (x := (extChartAt IM x₀).symm y)
         hx₀source hx₀int
       have hlocal' : (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y,
               exteriorDerivativeAt α ((extChartAt IM x₀).symm y)⟩).2 =
           extDeriv (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-              (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+              (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
                 (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y,
                   α ((extChartAt IM x₀).symm y)⟩).2) y := by
         rw [show (extChartAt IM x₀) ((extChartAt IM x₀).symm y) = y by
@@ -423,11 +423,11 @@ noncomputable def exteriorDerivative [BoundarylessManifold IM M] (α : Different
   ⟨fun x => exteriorDerivativeAt α x, by
     intro x₀
     let e := trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x₀
     rw [Bundle.Trivialization.contMDiffAt_section_iff e
       (mem_baseSet_trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀)]
     have hmap : (extChartAt IM x₀) x₀ ∈ (extChartAt IM x₀).target :=
       (extChartAt IM x₀).map_source (mem_extChartAt_source x₀)
@@ -445,14 +445,14 @@ noncomputable def exteriorDerivative [BoundarylessManifold IM M] (α : Different
           exact ⟨hmap.1, BoundarylessManifold.isInteriorPoint (I := IM) (M := M) (x := x₀)⟩⟩
     have hloc : ContMDiffOn 𝓘(ℝ, EM) 𝓘(ℝ, EM [⋀^Fin (k + 1)]→L[ℝ] ℝ) ∞
         (fun y : EM => (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y,
               exteriorDerivativeAt α ((extChartAt IM x₀).symm y)⟩).2)
         (interior ((extChartAt IM x₀).target)) :=
       contMDiffOn_iff_contDiffOn.mpr (exteriorDerivative_localRepresentation_contDiff α x₀)
     have hsec : ContMDiffOn IM 𝓘(ℝ, EM [⋀^Fin (k + 1)]→L[ℝ] ℝ) ∞
         (fun x : M => (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x₀ ⟨x, exteriorDerivativeAt α x⟩).2)
         ((extChartAt IM x₀).source) :=
       by
@@ -471,7 +471,7 @@ noncomputable def exteriorDerivative [BoundarylessManifold IM M] (α : Different
             subset_rfl, isOpen_interior, hxint⟩
         have hlocAt : ContMDiffAt 𝓘(ℝ, EM) 𝓘(ℝ, EM [⋀^Fin (k + 1)]→L[ℝ] ℝ) ∞
             (fun y : EM => (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-              (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+              (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
                 (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y,
                   exteriorDerivativeAt α ((extChartAt IM x₀).symm y)⟩).2)
             ((extChartAt IM x₀) x) :=
@@ -483,7 +483,7 @@ noncomputable def exteriorDerivative [BoundarylessManifold IM M] (α : Different
             (by simpa [extChartAt_source] using hx)
         have hcomp : ContMDiffWithinAt IM 𝓘(ℝ, EM [⋀^Fin (k + 1)]→L[ℝ] ℝ) ∞
             ((fun y : EM => (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-              (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+              (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
                 (Bundle.Trivial M ℝ)) x₀ ⟨(extChartAt IM x₀).symm y,
                   exteriorDerivativeAt α ((extChartAt IM x₀).symm y)⟩).2) ∘
               (extChartAt IM x₀))
@@ -491,7 +491,7 @@ noncomputable def exteriorDerivative [BoundarylessManifold IM M] (α : Different
           (hlocAt.comp x hchartAt).contMDiffWithinAt
         change ContMDiffWithinAt IM 𝓘(ℝ, EM [⋀^Fin (k + 1)]→L[ℝ] ℝ) ∞
           (fun x : M => (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-            (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+            (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
               (Bundle.Trivial M ℝ)) x₀ ⟨x, exteriorDerivativeAt α x⟩).2)
           ((extChartAt IM x₀).source) x
         exact ContMDiffWithinAt.congr' hcomp
@@ -512,7 +512,7 @@ theorem exteriorDerivative_add [BoundarylessManifold IM M] (α β : Differential
   apply ContMDiffSection.ext
   intro x
   have hα : DifferentiableAt ℝ (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2)
       ((extChartAt IM x) x) := by
     have hmem : (extChartAt IM x) x ∈ interior ((extChartAt IM x).target) :=
@@ -521,7 +521,7 @@ theorem exteriorDerivative_add [BoundarylessManifold IM M] (α β : Differential
     exact ((localRep_contDiffOn α x).contDiffAt
       (mem_interior_iff_mem_nhds.mp hmem)).differentiableAt (by norm_num)
   have hβ : DifferentiableAt ℝ (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, β ((extChartAt IM x).symm y)⟩).2)
       ((extChartAt IM x) x) := by
     have hmem : (extChartAt IM x) x ∈ interior ((extChartAt IM x).target) :=
@@ -534,27 +534,27 @@ theorem exteriorDerivative_add [BoundarylessManifold IM M] (α β : Differential
     exteriorDerivativeAt, exteriorDerivativeAtInterior, exteriorDerivativeAtRaw,
     exteriorDerivativeAt, exteriorDerivativeAtInterior, exteriorDerivativeAtRaw]
   have hsum : (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y,
             (α + β) ((extChartAt IM x).symm y)⟩).2) =
       (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2) +
         (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y,
               β ((extChartAt IM x).symm y)⟩).2) := by
     funext y
     let z : M := (extChartAt IM x).symm y
     rw [show (α + β) z = α z + β z from congrFun (ContMDiffSection.coe_add α β) z]
     change (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨z, α z + β z⟩).2 =
       (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨z, α z⟩).2 +
         (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨z, β z⟩).2
     rw [continuousAlternatingMap_trivializationAt_apply (m := k) (IM := IM) (M := M) (x₀ := x)
       (x := z)
@@ -577,20 +577,20 @@ theorem exteriorDerivative_smul [BoundarylessManifold IM M] (c : ℝ) (α : Diff
   rw [exteriorDerivativeAt, exteriorDerivativeAtInterior, exteriorDerivativeAtRaw,
     exteriorDerivativeAt, exteriorDerivativeAtInterior, exteriorDerivativeAtRaw]
   have hsmul : (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y,
             (c • α) ((extChartAt IM x).symm y)⟩).2) =
       c • (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2) := by
     funext y
     let z : M := (extChartAt IM x).symm y
     rw [show (c • α) z = c • α z from congrFun (ContMDiffSection.coe_smul c α) z]
     change (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨z, c • α z⟩).2 =
       c • (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨z, α z⟩).2
     rw [continuousAlternatingMap_trivializationAt_apply (m := k) (IM := IM) (M := M) (x₀ := x)
       (x := z)
@@ -612,35 +612,35 @@ theorem exteriorDerivative_sq [BoundarylessManifold IM M] (α : DifferentialForm
   apply ContMDiffSection.ext
   intro x
   let e := trivializationAt (EM [⋀^Fin (k + 2)]→L[ℝ] ℝ)
-    (Bundle.continuousAlternatingMap ℝ (Fin (k + 2)) EM (TangentSpace IM) ℝ
+    (Bundle.continuousAlternatingMap ℝ (Fin (k + 2)) (TangentSpace IM)
       (Bundle.Trivial M ℝ)) x
   have hmem : (extChartAt IM x) x ∈ interior ((extChartAt IM x).target) :=
     (ModelWithCorners.isInteriorPoint_iff (I := IM)).1
       (BoundarylessManifold.isInteriorPoint (I := IM) (M := M) (x := x))
   have hrep : ContDiffAt ℝ ∞ (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2)
       ((extChartAt IM x) x) :=
     (localRep_contDiffOn α x).contDiffAt (mem_interior_iff_mem_nhds.mp hmem)
   have hdrep : ContDiffAt ℝ ∞ (fun y : EM => extDeriv (fun y : EM =>
       (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2) y)
       ((extChartAt IM x) x) := by
     have hdOn : ContDiffOn ℝ ∞ (fun y : EM => extDeriv (fun y : EM =>
         (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2) y)
         (interior ((extChartAt IM x).target)) := by
       exact contDiffOn_extDeriv_infty (fun y : EM => (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y, α ((extChartAt IM x).symm y)⟩).2)
         ((localRep_contDiffOn α x).mono (by intro y hy; exact interior_subset hy)) isOpen_interior
     exact hdOn.contDiffAt (mem_interior_iff_mem_nhds.mp
       (mem_interior.mpr ⟨interior ((extChartAt IM x).target),
         subset_rfl, isOpen_interior, hmem⟩))
   have hdd : extDeriv (fun y : EM => (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y,
             exteriorDerivativeAt α ((extChartAt IM x).symm y)⟩).2)
       ((extChartAt IM x) x) = 0 := by
@@ -648,12 +648,12 @@ theorem exteriorDerivative_sq [BoundarylessManifold IM M] (α : DifferentialForm
       (x₀ := x) (x := x) (by simp)
       (BoundarylessManifold.isInteriorPoint (I := IM) (M := M) (x := x))
     have hrepEq : (fun y : EM => (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y,
               exteriorDerivativeAt α ((extChartAt IM x).symm y)⟩).2) =ᶠ[𝓝 ((extChartAt IM x) x)]
         (fun y : EM => extDeriv (fun y : EM =>
           (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-            (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+            (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
               (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y,
                 α ((extChartAt IM x).symm y)⟩).2) y) := by
       filter_upwards [mem_interior_iff_mem_nhds.mp
@@ -685,10 +685,10 @@ theorem exteriorDerivative_sq [BoundarylessManifold IM M] (α : DifferentialForm
   change exteriorDerivativeAt (exteriorDerivative α) x = 0
   have hz : exteriorDerivativeAt (exteriorDerivative α) x = 0 := by
     change (trivializationAt (EM [⋀^Fin ((k + 1) + 1)]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin ((k + 1) + 1)) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin ((k + 1) + 1)) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x).symmL ℝ x
         (extDeriv (fun y : EM => (trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
             (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y,
               exteriorDerivativeAt α ((extChartAt IM x).symm y)⟩).2)
           ((extChartAt IM x) x)) = 0

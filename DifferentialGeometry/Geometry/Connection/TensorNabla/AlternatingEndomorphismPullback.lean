@@ -40,7 +40,7 @@ theorem alternating_congrLeft
     {a : ∀ x, V₁ x [⋀^Fin k]→L[ℝ] ℝ} {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F₁ [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F₁ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V₁ (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) :
     alternating cov k
         (fun y => (φ y).continuousAlternatingMapCongrLeft (ι := Fin k) (a y)) x X =
@@ -72,7 +72,7 @@ theorem alternating_pullback_eq_pullback_congrLeft
     {a : ∀ x, V₁ x [⋀^Fin k]→L[ℝ] ℝ} {x : M}
     (ha : MDifferentiableAt I (I.prod 𝓘(ℝ, F₁ [⋀^Fin k]→L[ℝ] ℝ))
       (fun y => (⟨y, a y⟩ : TotalSpace (F₁ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ)))) x)
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V₁ (Bundle.Trivial M ℝ)))) x)
     (X : TangentSpace I x) :
     alternating
         (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov)
@@ -118,7 +118,7 @@ theorem homBundleCovariantDerivativeGen_alternating_pullback_eq
   ext a
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := F₁ [⋀^Fin k]→L[ℝ] ℝ)
-    (V := Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ))
+    (V := Bundle.continuousAlternatingMap ℝ (Fin k) V₁ (Bundle.Trivial M ℝ))
     (n := (⊤ : ℕ∞)) x a
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X
@@ -151,7 +151,7 @@ theorem homBundleCovariantDerivativeGen_alternating_congrLeft
   intro a
   obtain ⟨Y, hY⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := F₁ [⋀^Fin k]→L[ℝ] ℝ)
-    (V := Bundle.continuousAlternatingMap ℝ (Fin k) F₁ V₁ ℝ (Bundle.Trivial M ℝ))
+    (V := Bundle.continuousAlternatingMap ℝ (Fin k) V₁ (Bundle.Trivial M ℝ))
     (n := (⊤ : ℕ∞)) x a
   obtain ⟨Z, hZ⟩ := ContMDiffSection.exists_eq_at
     (I := I) (F := E) (V := TangentSpace I) (n := (⊤ : ℕ∞)) x X

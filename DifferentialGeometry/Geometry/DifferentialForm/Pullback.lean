@@ -25,11 +25,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace Real E]
 private theorem alternating_pullback_inCoordinates (x₀ y : M)
     (hy : f y ∈ (trivializationAt F (TangentSpace J) (f x₀)).baseSet) :
     (trivializationAt (E [⋀^Fin k]→L[Real] Real)
-      (Bundle.continuousAlternatingMap Real (Fin k) E (TangentSpace I) Real
+      (Bundle.continuousAlternatingMap Real (Fin k) (TangentSpace I)
         (Bundle.Trivial M Real)) x₀
       ⟨y, (α (f y)).compContinuousLinearMap (mfderiv I J f y)⟩).2 =
       ((trivializationAt (F [⋀^Fin k]→L[Real] Real)
-        (Bundle.continuousAlternatingMap Real (Fin k) F (TangentSpace J) Real
+        (Bundle.continuousAlternatingMap Real (Fin k) (TangentSpace J)
           (Bundle.Trivial N Real)) (f x₀) ⟨f y, α (f y)⟩).2).compContinuousLinearMap
         (inTangentCoordinates I J id f (mfderiv I J f) x₀ y) := by
   rw [FiberBundle.trivializationAt_continuousAlternatingMap_apply,
@@ -47,12 +47,12 @@ theorem ContMDiffAt.alternating_pullback
     (hf : ContMDiffAt I J ∞ f x)
     (hα : ContMDiffAt J (J.prod 𝓘(Real, F [⋀^Fin k]→L[Real] Real)) ∞
       (fun y => (⟨y, α y⟩ : TotalSpace (F [⋀^Fin k]→L[Real] Real)
-        (Bundle.continuousAlternatingMap Real (Fin k) F (TangentSpace J) Real
+        (Bundle.continuousAlternatingMap Real (Fin k) (TangentSpace J)
           (Bundle.Trivial N Real)))) (f x)) :
     ContMDiffAt I (I.prod 𝓘(Real, E [⋀^Fin k]→L[Real] Real)) ∞
       (fun y => (⟨y, (α (f y)).compContinuousLinearMap (mfderiv I J f y)⟩ :
         TotalSpace (E [⋀^Fin k]→L[Real] Real)
-          (Bundle.continuousAlternatingMap Real (Fin k) E (TangentSpace I) Real
+          (Bundle.continuousAlternatingMap Real (Fin k) (TangentSpace I)
             (Bundle.Trivial M Real)))) x := by
   rw [contMDiffAt_section] at hα ⊢
   have hAc := hf.mfderiv_const (m := ∞) (by simp)
@@ -89,11 +89,11 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace ℝ EM]
 private lemma pullback_localRep_eq {f : M → N} (η : DifferentialForm IN N k) {x₀ x : M}
     (hx₀ : x ∈ (extChartAt IM x₀).source) (hfx : f x ∈ (extChartAt IN (f x₀)).source) :
     (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀
         ⟨x, (η (f x)).compContinuousLinearMap (mfderiv IM IN f x)⟩).2 =
       ((trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IN)
           (Bundle.Trivial N ℝ)) (f x₀) ⟨f x, η (f x)⟩).2).compContinuousLinearMap
           (inTangentCoordinates IM IN id f
             (fun x : M => tangentLinearMapToModel (mfderiv IM IN f x)) x₀ x) := by
@@ -130,14 +130,14 @@ private lemma pullback_localRep_eq {f : M → N} (η : DifferentialForm IN N k) 
 private lemma contMDiffAt_localRep (η : DifferentialForm IN N k) (y₀ : N) :
     ContMDiffAt IN 𝓘(ℝ, EN [⋀^Fin k]→L[ℝ] ℝ) ∞
       (fun y : N => (trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IN)
           (Bundle.Trivial N ℝ)) y₀ ⟨y, η y⟩).2) y₀ := by
   exact (Bundle.Trivialization.contMDiffAt_section_iff
     (trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IN)
         (Bundle.Trivial N ℝ)) y₀)
     (mem_baseSet_trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IN)
         (Bundle.Trivial N ℝ)) y₀)).mp (η.contMDiff_toFun y₀)
 
 noncomputable def pullback (f : M → N) (hf : ContMDiff IM IN ∞ f)
@@ -322,11 +322,11 @@ private lemma pullback_localRep_fderiv (η : DifferentialForm IN N k) (f : M →
     {x₀ z : M} (hz : z ∈ (extChartAt IM x₀).source)
     (hfz : f z ∈ (extChartAt IN (f x₀)).source) :
     (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x₀
         ⟨z, (η (f z)).compContinuousLinearMap (mfderiv IM IN f z)⟩).2 =
       ((trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IN)
           (Bundle.Trivial N ℝ)) (f x₀) ⟨f z, η (f z)⟩).2).compContinuousLinearMap
           (fderiv ℝ (fun y : EM => (extChartAt IN (f x₀)) (f ((extChartAt IM x₀).symm y)))
             ((extChartAt IM x₀) z)) := by
@@ -335,10 +335,10 @@ private lemma pullback_localRep_fderiv (η : DifferentialForm IN N k) (f : M →
     f hf hz hfz]
 
 private lemma triv_samePoint_fiber_eq_id (m : ℕ) (x : M)
-    (L : Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+    (L : Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
       (Bundle.Trivial M ℝ) x) :
     (trivializationAt (EM [⋀^Fin m]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin m) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin m) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x ⟨x, L⟩).2 = L := by
   rw [continuousAlternatingMap_trivializationAt_apply (m := m) (IM := IM) (M := M) (x₀ := x)
     (x := x) (L := L)]
@@ -363,20 +363,20 @@ theorem exteriorDerivative_pullback [BoundarylessManifold IM M] [BoundarylessMan
   let c₀ := extChartAt IM x
   let c₁ := extChartAt IN (f x)
   let e := trivializationAt (EM [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x
   let eN := trivializationAt (EN [⋀^Fin (k + 1)]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) EN (TangentSpace IN) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin (k + 1)) (TangentSpace IN)
         (Bundle.Trivial N ℝ)) (f x)
   let rep_η : EN → EN [⋀^Fin k]→L[ℝ] ℝ := fun y =>
     (trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IN)
         (Bundle.Trivial N ℝ)) (f x) ⟨(extChartAt IN (f x)).symm y,
           η ((extChartAt IN (f x)).symm y)⟩).2
   let f_local : EM → EN := fun y => (extChartAt IN (f x)) (f ((extChartAt IM x).symm y))
   let rep_pb : EM → EM [⋀^Fin k]→L[ℝ] ℝ := fun y =>
     (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+      (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
         (Bundle.Trivial M ℝ)) x ⟨(extChartAt IM x).symm y,
           (pullback f hf η) ((extChartAt IM x).symm y)⟩).2
   have hx₀ : x ∈ (extChartAt IM x).source := mem_extChartAt_source (H := HM) x
@@ -415,12 +415,12 @@ theorem exteriorDerivative_pullback [BoundarylessManifold IM M] [BoundarylessMan
   have hrep_η : ContDiffAt ℝ ∞ rep_η (c₁ (f x)) := by
     have h₁ : ContMDiffAt IN 𝓘(ℝ, EN [⋀^Fin k]→L[ℝ] ℝ) ∞
         (fun y : N => (trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IN)
             (Bundle.Trivial N ℝ)) (f x) ⟨y, η y⟩).2) (f x) :=
       contMDiffAt_localRep η (f x)
     have h₃ : ContMDiffAt 𝓘(ℝ, EN) 𝓘(ℝ, EN [⋀^Fin k]→L[ℝ] ℝ) ∞
         (fun y : EN => (trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-          (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
+          (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IN)
             (Bundle.Trivial N ℝ)) (f x) ⟨(extChartAt IN (f x)).symm y,
               η ((extChartAt IN (f x)).symm y)⟩).2)
         (c₁ (f x)) :=
@@ -466,11 +466,11 @@ theorem exteriorDerivative_pullback [BoundarylessManifold IM M] [BoundarylessMan
     have hy₂ : f (c₀.symm y) ∈ (extChartAt IN (f x)).source := hy.2
     have hy₁ : c₀.symm y ∈ c₀.source := c₀.map_target hy₀
     change (trivializationAt (EM [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EM (TangentSpace IM) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IM)
           (Bundle.Trivial M ℝ)) x
         ⟨(extChartAt IM x).symm y, (pullback f hf η) ((extChartAt IM x).symm y)⟩).2 =
       ((trivializationAt (EN [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) EN (TangentSpace IN) ℝ
+        (Bundle.continuousAlternatingMap ℝ (Fin k) (TangentSpace IN)
           (Bundle.Trivial N ℝ)) (f x)
         ⟨(extChartAt IN (f x)).symm ((extChartAt IN (f x)) (f ((extChartAt IM x).symm y))),
           η ((extChartAt IN (f x)).symm ((extChartAt IN (f x)) (f

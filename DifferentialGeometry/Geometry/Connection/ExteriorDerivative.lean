@@ -31,7 +31,7 @@ private def cotangentLocalRep
       (fun x : M => TotalSpace.mk' (E →L[Real] Real) x (theta x)))
     (x : M) : E → E [⋀^Fin 1]→L[Real] Real := fun z =>
   (trivializationAt (E [⋀^Fin 1]→L[Real] Real)
-    (Bundle.continuousAlternatingMap Real (Fin 1) E (TangentSpace I) Real
+    (Bundle.continuousAlternatingMap Real (Fin 1) (TangentSpace I)
       (Bundle.Trivial M Real)) x
     ⟨(extChartAt I x).symm z, ofCotangent theta htheta ((extChartAt I x).symm z)⟩).2
 
@@ -84,7 +84,7 @@ private theorem exteriorDerivative_ofCotangent_apply_eq_mvfderiv_sub
   let alpha := ofCotangent theta htheta
   let e := trivializationAt E (TangentSpace I) x
   let ed := trivializationAt (E [⋀^Fin 2]→L[Real] Real)
-    (Bundle.continuousAlternatingMap Real (Fin 2) E (TangentSpace I) Real
+    (Bundle.continuousAlternatingMap Real (Fin 2) (TangentSpace I)
       (Bundle.Trivial M Real)) x
   have he : e.continuousLinearMapAt Real x = ContinuousLinearMap.id Real E := by
     rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core (by simp)]

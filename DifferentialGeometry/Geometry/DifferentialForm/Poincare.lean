@@ -25,7 +25,7 @@ variable {EM : Type*} [NormedAddCommGroup EM] [NormedSpace Real EM]
 private def oneFormLocalRep (alpha : DifferentialForm IM M 1) (x : M) :
     EM → EM [⋀^Fin 1]→L[Real] Real := fun z =>
   (trivializationAt (EM [⋀^Fin 1]→L[Real] Real)
-    (Bundle.continuousAlternatingMap Real (Fin 1) EM (TangentSpace IM) Real
+    (Bundle.continuousAlternatingMap Real (Fin 1) (TangentSpace IM)
       (Bundle.Trivial M Real)) x
     ⟨(extChartAt IM x).symm z, alpha ((extChartAt IM x).symm z)⟩).2
 
@@ -90,7 +90,7 @@ private theorem oneFormLocalCoeff_apply_mvfderiv_extChartAt
   let e := ofSubsingletonLIE (𝕜 := Real) (E := EM) (F := Real) (0 : Fin 1)
   let repY : EM [⋀^Fin 1]→L[Real] Real :=
     (trivializationAt (EM [⋀^Fin 1]→L[Real] Real)
-    (Bundle.continuousAlternatingMap Real (Fin 1) EM (TangentSpace IM) Real
+    (Bundle.continuousAlternatingMap Real (Fin 1) (TangentSpace IM)
       (Bundle.Trivial M Real)) x ⟨y, alpha y⟩).2
   let q : EM := mvfderiv (I := IM) (extChartAt IM x) y v
   change (e (e.symm repY)) (fun _ : Fin 1 => q) = alpha y (fun _ : Fin 1 => v)

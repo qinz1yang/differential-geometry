@@ -34,9 +34,9 @@ theorem IsMetricCompatible.alternating_endomorphism_self_adjoint
         (Module.finBasis ℝ F)).finiteDimensional_of_finite
     let D := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M
       (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
       (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
       (CovariantDerivative.alternating cov k) (CovariantDerivative.alternating cov k)
     (alternatingRiemannianMetric (F := F) V k).inner x (D A x X a) b =
       (alternatingRiemannianMetric (F := F) V k).inner x a (D A x X b) := by
@@ -44,18 +44,18 @@ theorem IsMetricCompatible.alternating_endomorphism_self_adjoint
     (ContinuousAlternatingMap.elementaryCovectorBasis (k := k)
       (Module.finBasis ℝ F)).finiteDimensional_of_finite
   let _ : RiemannianBundle
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) :=
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) :=
     ⟨(alternatingContMDiffRiemannianMetric (IB := I) (n := 1) (F := F) V k).toRiemannianMetric⟩
   let alternatingNorm : ∀ y, NormedAddCommGroup (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
-      (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) y
+      (E := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) y
   let _ : ∀ y, SeminormedAddCommGroup (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => (alternatingNorm y).toSeminormedAddCommGroup
   let _ : ∀ y, InnerProductSpace ℝ (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => Bundle.instInnerProductSpaceReal
-      (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) y
+      (E := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) y
   let _ : IsContMDiffRiemannianBundle I 1 (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) :=
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) :=
     ⟨(alternatingRiemannianMetric (F := F) V k).inner,
       contMDiff_alternatingRiemannianMetric_inner (IB := I) (n := 1) V k,
       fun _ _ _ => rfl⟩
@@ -77,25 +77,25 @@ theorem IsMetricCompatible.alternating_endomorphism_hessian_self_adjoint
     (X Y : TangentSpace I x) (a b : V x [⋀^Fin k]→L[ℝ] ℝ) :
     let D := DifferentialGeometry.HomConnectionGen.homBundleCovariantDerivativeGen I M
       (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
       (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ))
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ))
       (CovariantDerivative.alternating cov k) (CovariantDerivative.alternating cov k)
     (alternatingRiemannianMetric (F := F) V k).inner x (D.hessian base A x X Y a) b =
       (alternatingRiemannianMetric (F := F) V k).inner x a (D.hessian base A x X Y b) := by
   let _ : RiemannianBundle
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) :=
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) :=
     ⟨(alternatingContMDiffRiemannianMetric (IB := I) (n := 1) (F := F) V k).toRiemannianMetric⟩
   let alternatingNorm : ∀ y, NormedAddCommGroup (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
-      (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) y
+      (E := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) y
   let _ : ∀ y, SeminormedAddCommGroup (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => (alternatingNorm y).toSeminormedAddCommGroup
   let _ : ∀ y, InnerProductSpace ℝ (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => Bundle.instInnerProductSpaceReal
-      (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) y
+      (E := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) y
   let _ : IsContMDiffRiemannianBundle I 1 (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) :=
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) :=
     ⟨(alternatingRiemannianMetric (F := F) V k).inner,
       contMDiff_alternatingRiemannianMetric_inner (IB := I) (n := 1) V k,
       fun _ _ _ => rfl⟩
@@ -118,18 +118,18 @@ theorem IsMetricCompatible.alternating_endomorphism_laplacian_self_adjoint
         (DifferentialGeometry.Geometry.Connection.rawBundleEndomorphismConnLap g
           (CovariantDerivative.alternating cov k) A x b) := by
   let _ : RiemannianBundle
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) :=
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) :=
     ⟨(alternatingContMDiffRiemannianMetric (IB := I) (n := 1) (F := F) V k).toRiemannianMetric⟩
   let alternatingNorm : ∀ y, NormedAddCommGroup (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => Bundle.instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal
-      (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) y
+      (E := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) y
   let _ : ∀ y, SeminormedAddCommGroup (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => (alternatingNorm y).toSeminormedAddCommGroup
   let _ : ∀ y, InnerProductSpace ℝ (V y [⋀^Fin k]→L[ℝ] ℝ) :=
     fun y => Bundle.instInnerProductSpaceReal
-      (E := Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) y
+      (E := Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) y
   let _ : IsContMDiffRiemannianBundle I 1 (F [⋀^Fin k]→L[ℝ] ℝ)
-      (Bundle.continuousAlternatingMap ℝ (Fin k) F V ℝ (Bundle.Trivial M ℝ)) :=
+      (Bundle.continuousAlternatingMap ℝ (Fin k) V (Bundle.Trivial M ℝ)) :=
     ⟨(alternatingRiemannianMetric (F := F) V k).inner,
       contMDiff_alternatingRiemannianMetric_inner (IB := I) (n := 1) V k,
       fun _ _ _ => rfl⟩

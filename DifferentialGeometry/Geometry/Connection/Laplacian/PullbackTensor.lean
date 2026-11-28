@@ -69,7 +69,7 @@ theorem rawBundleConnLap_alternating_pullbackFiberwiseLinearEquiv
       (I.prod 𝓘(ℝ, F₂ [⋀^Fin k]→L[ℝ] ℝ)) 2
       (fun y => (⟨y, T y⟩ : TotalSpace
         (F₂ [⋀^Fin k]→L[ℝ] ℝ)
-        (Bundle.continuousAlternatingMap ℝ (Fin k) F₂ V₂ ℝ (Bundle.Trivial M ℝ)))) x) :
+        (Bundle.continuousAlternatingMap ℝ (Fin k) V₂ (Bundle.Trivial M ℝ)))) x) :
     rawBundleConnLap g
       (alternating
         (pullbackFiberwiseLinearEquiv (fun y => (φ y).toLinearEquiv) hφ.clm_bundle_map cov) k)
