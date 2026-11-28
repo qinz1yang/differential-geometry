@@ -95,22 +95,6 @@ theorem dirichletMass_self_le_of_volume
       hCtop hvol (Filter.Eventually.of_forall (fun x ↦ mul_self_nonneg (u.toFun x)))
       (dirichletMass_self_integrable q u)) hC0
 
-theorem dirichletEnergy_self_le_of_metric_and_volume
-    {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
-    (h : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)
-    {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (modelWithCornersEuclideanHalfSpace n) x,
-      Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
-        h.inner x v v ≤ Cg * q.inner x v v)
-    (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) q ≤
-      Cv • riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) h)
-    (u : SmoothScalarDirichlet q) :
-    dirichletEnergy q u u ≤
-      Cv.toReal * Cg * dirichletEnergy h u u := by
-  exact DifferentialGeometry.Analysis.Sobolev.dirichletEnergy_self_le_of_metric_equiv_and_volume_le
-    (q := q) (h := h) hCg hequiv Cv hCv0 hCvtop hvol u
-
 theorem dirichletMass_self_rev
     {q : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M}
     (h : SmoothRiemannianMetric (modelWithCornersEuclideanHalfSpace n) M)

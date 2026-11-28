@@ -278,8 +278,8 @@ private lemma exists_timeL2_trajectory_of_bounds
     intro t ht
     have hm := dirichletMass_self_rev (G.metric t) Cv hCv0 hCvtop
       (hvol t ht).2 (u t)
-    have he := dirichletEnergy_self_le_of_metric_and_volume
-      (G.metric t) hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht).2 (u t)
+    have he := Sobolev.dirichletEnergy_self_le_of_metric_equiv_and_volume_le
+      (h := G.metric t) hCg (hequiv t ht) Cv hCv0 hCvtop (hvol t ht).2 (u t)
     rw [norm_smoothToH1ComplDirichlet_sq]
     linarith
   have hleftcont : ContinuousOn
