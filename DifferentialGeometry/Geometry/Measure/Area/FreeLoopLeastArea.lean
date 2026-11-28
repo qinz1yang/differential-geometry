@@ -213,7 +213,7 @@ theorem competitorAreas_eq_spanningDiskAreas
 
 omit finiteDimensionalE boundarylessI t2Q compactQ in
 theorem leastArea_eq_leastSpanningArea
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace E Q] [IsManifold 𝓘(ℝ, E) ∞ Q]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) Q)
     (γ : ContinuousFreeLoop Q) (hctr : IsContractibleLoop γ) (hlip : IsLipschitzLoop g γ) :

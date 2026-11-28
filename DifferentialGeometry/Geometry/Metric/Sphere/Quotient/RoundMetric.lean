@@ -90,7 +90,7 @@ theorem roundSphereQuotient_metric_eq_of_projection_inner
 theorem roundSphereQuotientOfUniversalCover_metric_eq
     {Q : Type*} [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
     [IsManifold (𝓡 n) ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
-    [BoundarylessManifold (𝓡 n) Q] [ConnectedSpace Q] [LocallyPathConnectedSpace Q]
+    [ConnectedSpace Q] [LocallyPathConnectedSpace Q]
     [SemilocallySimplyConnectedSpace Q] [Inhabited Q]
     (g : SmoothRiemannianMetric (𝓡 n) Q)
     (d : sphere (0 : A) 1 ≃ₘ⟮𝓡 n, 𝓡 n⟯ UniversalCover Q)

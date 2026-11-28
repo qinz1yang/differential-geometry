@@ -28,7 +28,6 @@ noncomputable def roundSphereQuotientOfUniversalCover
     {Q : Type*} [TopologicalSpace Q]
     [ChartedSpace (EuclideanSpace ℝ (Fin n)) Q]
     [IsManifold (𝓡 n) ∞ Q] [T2Space Q] [SigmaCompactSpace Q]
-    [BoundarylessManifold (𝓡 n) Q]
     [ConnectedSpace Q] [LocallyPathConnectedSpace Q]
     [Riemannian.Topology.SemilocallySimplyConnectedSpace Q] [Inhabited Q]
     (g : SmoothRiemannianMetric (𝓡 n) Q)
