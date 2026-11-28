@@ -4302,6 +4302,7 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPri
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Nonlinearity
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.BilinearSlotInsertionBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.CoefficientBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.DerivativePairingBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderDecomposition
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderDecompositionInner
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.AdjointBounds

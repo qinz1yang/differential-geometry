@@ -4,6 +4,12 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 public import DifferentialGeometry.Analysis.Integration.L2.SmoothSections.Defs
 public import DifferentialGeometry.Geometry.Connection.OperatorField.NormalForm
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Basic
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.SecondOrderCoefficientBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.TameEnvelope
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.RicciDeTurck.SectionDifference.KoszulSecondCovariantDerivative
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PureTraceDifference
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.CovariantJet.Naturality
 
 @[expose] public section
 
@@ -106,6 +112,52 @@ theorem exists_operatorFieldComposition_difference_covariantJetNormSq_two_bound
     _ = (C * (FD * WB + FB * WD)) ^ 2 := by
       simp only [C, x, y]
       ring
+
+section
+
+variable
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+      [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
+    {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+    {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
+      [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
+      [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
+open DifferentialGeometry.Analysis.Spectral.MetricRealization
+
+theorem exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound
+    (hDim : Module.finrank ℝ E = 3)
+    (g : SmoothRiemannianMetric I M) :
+    ∃ ρ B : ℝ, 0 < ρ ∧ 0 ≤ B ∧
+      ∀ (P : SmoothCcTensor g 0 2)
+        (gm : SmoothRiemannianMetric I M),
+        (∀ (x : M) (u v : TangentSpace I x),
+          gm.inner x u v =
+            g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) →
+        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ →
+        covariantJetNormSq (I := I) (M := M) g 2
+            (ricciCometricFourTraceCoefficient (I := I) g gm) ≤ B ^ 2 := by
+  obtain ⟨ρ, C, hρ, hC, hbdd⟩ :=
+    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
+  let L : ℝ := 22 * C ^ 2
+  let B : ℝ := Real.sqrt L
+  have hL : 0 ≤ L := mul_nonneg (by norm_num) (sq_nonneg C)
+  refine ⟨ρ, B, hρ, Real.sqrt_nonneg _, ?_⟩
+  intro P gm htie hPn
+  have hF : covariantJetNormSq (I := I) (M := M) g 2
+      (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) ≤ C ^ 2 := by
+    rw [pure_eq]
+    exact hbdd P gm htie hPn
+  rw [ricciCometricFourTraceCoefficient_eq_reindex_combination
+    (I := I) (M := M) g gm]
+  refine (DifferentialGeometry.Analysis.Spectral.covariantJetNormSq_two_fourTrace_le
+    (I := I) (M := M) g _).trans ?_
+  rw [show B ^ 2 = L by simpa only [B] using Real.sq_sqrt hL]
+  simp only [L]
+  exact mul_le_mul_of_nonneg_left hF (by norm_num)
+
+end
 
 end DifferentialGeometry.Analysis.Spectral
 

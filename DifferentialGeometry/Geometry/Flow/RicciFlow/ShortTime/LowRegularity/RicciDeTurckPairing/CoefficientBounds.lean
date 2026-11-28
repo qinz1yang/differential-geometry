@@ -3626,37 +3626,6 @@ theorem exists_ricciQuadraticKernelDerivativeCoefficient_covariantJetNormSq_two_
         congrArg (fun x : ℝ => x * (1 + A) ^ 2) hBR.symm
     _ ≤ (B R * (1 + A)) ^ 2 := le_rfl
 
-theorem exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ ρ B : ℝ, 0 < ρ ∧ 0 ≤ B ∧
-      ∀ (P : SmoothCcTensor g 0 2)
-        (gm : SmoothRiemannianMetric I M),
-        (∀ (x : M) (u v : TangentSpace I x),
-          gm.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g P x u v) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ →
-        covariantJetNormSq (I := I) (M := M) g 2
-            (ricciCometricFourTraceCoefficient (I := I) g gm) ≤ B ^ 2 := by
-  obtain ⟨ρ, C, hρ, hC, hbdd⟩ :=
-    DifferentialGeometry.Analysis.Sobolev.exists_deTurckLieTraceTwo_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
-  let L : ℝ := 22 * C ^ 2
-  let B : ℝ := Real.sqrt L
-  have hL : 0 ≤ L := mul_nonneg (by norm_num) (sq_nonneg C)
-  refine ⟨ρ, B, hρ, Real.sqrt_nonneg _, ?_⟩
-  intro P gm htie hPn
-  have hF : covariantJetNormSq (I := I) (M := M) g 2
-      (cometricDoubleTraceCoefficient (I := I) (M := M) g gm) ≤ C ^ 2 := by
-    rw [pure_eq]
-    exact hbdd P gm htie hPn
-  rw [ricciCometricFourTraceCoefficient_eq_reindex_combination
-    (I := I) (M := M) g gm]
-  refine (DifferentialGeometry.Analysis.Spectral.covariantJetNormSq_two_fourTrace_le
-    (I := I) (M := M) g _).trans ?_
-  rw [show B ^ 2 = L by simpa only [B] using Real.sq_sqrt hL]
-  simp only [L]
-  exact mul_le_mul_of_nonneg_left hF (by norm_num)
-
 theorem exists_ricciConnectionDifferenceQuadraticDerivativeCoefficient_covariantJetNormSq_two_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
@@ -3690,7 +3659,7 @@ theorem exists_ricciConnectionDifferenceQuadraticDerivativeCoefficient_covariant
   obtain ⟨ρk, Bk, hρk, hBk, hker⟩ :=
     exists_ricciQuadraticKernelDerivativeCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρt, Bt, hρt, hBt, htrace⟩ :=
-    exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happ⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 3 4 2
   let ρ : ℝ := min ρk ρt

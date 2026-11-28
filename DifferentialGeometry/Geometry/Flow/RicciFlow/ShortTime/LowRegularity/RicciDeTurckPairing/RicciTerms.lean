@@ -7,6 +7,8 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContractionLinearity
 public import DifferentialGeometry.Analysis.Parabolic.RicciLinearization.ResidualCoefficient.FrameContractionJetBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.OperatorField.Algebra.InputSlotSymmetrization
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.CoefficientBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.DerivativePairingBounds
 
 @[expose] public section
 
@@ -1238,9 +1240,9 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
         (B0 R * (1 + A) * (D3 + D2 + N) +
           B1 R * A4 * (D3 + N)) ^ 2 := by
   obtain ⟨ρb, Fb, hρb, hFb, htraceB⟩ :=
-    RicciDeTurckPairing.exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρd, Fd, hρd, hFd, htraceD⟩ :=
-    RicciDeTurckPairing.exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨Bk, hBk, hkerB⟩ :=
     exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨Bd, hBd, hkerD⟩ :=
@@ -2456,9 +2458,9 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
             ricciConnectionDifferenceQuadraticTerm (I := I) (M := M) g gU) ≤
         (B R * (1 + A) ^ 2 * (D3 + D2 + N)) ^ 2 := by
   obtain ⟨ρb, Fb, hρb, hFb, htraceB⟩ :=
-    RicciDeTurckPairing.exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ricciCometricFourTraceCoefficient_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨ρd, Fd, hρd, hFd, htraceD⟩ :=
-    RicciDeTurckPairing.exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_ricciCometricFourTraceCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨Bk, hBk, hkerB⟩ :=
     exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨Bd, hBd, hkerD⟩ :=
