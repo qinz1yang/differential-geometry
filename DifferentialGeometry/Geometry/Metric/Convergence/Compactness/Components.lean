@@ -829,7 +829,7 @@ private theorem chart_component_precompactness_family
         (Finset.mem_range.2 (Nat.lt_succ_of_le hjr)))
   change ‖iteratedFDeriv Real r (fun x : E => χ x * cr k x) x‖ ≤ _
   simp only [hΦeq]
-  exact norm_iteratedFDeriv_bumpMul_le (χ := χ) (gg := ggk) r hχcd hggcd
+  exact norm_iteratedFDeriv_mul_le_of_tsupport_bound (χ := χ) (gg := ggk) r hχcd hggcd
     hBχ0 (Finset.sum_nonneg (fun j _ => hMr0 j)) hBχ hgbd x
 
 theorem exists_chart_component_precompactness_family_of_indexed_sections

@@ -781,16 +781,6 @@ theorem iteratedFDeriv_comp_le_tower
   refine (hCV A0 y hy).trans (mul_le_mul_of_nonneg_left ?_ hCV0)
   exact Finset.sum_le_sum fun q _ => hb q y hy
 
-omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem norm_iteratedFDeriv_bumpMul_le {χ gg : E → Real} (r : ℕ)
-    (hχ : ContDiff Real (∞ : WithTop ℕ∞) χ) (hgg : ContDiff Real (∞ : WithTop ℕ∞) gg)
-    {Bχ Background : Real} (hBχ0 : 0 ≤ Bχ) (hBackground0 : 0 ≤ Background)
-    (hχbd : ∀ x ∈ tsupport χ, ∀ i : ℕ, i ≤ r → ‖iteratedFDeriv Real i χ x‖ ≤ Bχ)
-    (hgbd : ∀ x ∈ tsupport χ, ∀ j : ℕ, j ≤ r → ‖iteratedFDeriv Real j gg x‖ ≤ Background)
-    (x : E) :
-    ‖iteratedFDeriv Real r (fun y : E => χ y * gg y) x‖ ≤ 2 ^ r * Bχ * Background :=
-  norm_iteratedFDeriv_mul_le_of_tsupport_bound r hχ hgg hBχ0 hBackground0 hχbd hgbd x
-
 omit [IsManifold I 2 M] in
 theorem metricComp_iter_le
     {ι : Type*}
