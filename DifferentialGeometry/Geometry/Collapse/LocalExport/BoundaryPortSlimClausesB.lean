@@ -496,7 +496,7 @@ theorem interiorMapOn_zero_eq_zero (hT : 0 < T) (he : e < 1 / 40) (k : S.ZeroIdx
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   have h := congrArg (fun F => F q (S.zeroTag k)) S.interiorMapOn_eq_cgpGlobalMap
-  exact h.trans (zero_block_eq_zero_of_twenty_radius_lt S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hT he
+  exact h.trans (globalBlockMap_zeroBlock_eq_zero_of_radius_div_lt_rho S.family.toLocalChartFamilyWithRankBoundOn.toLocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn hT he
     k hρq)
 
 theorem not_sgpZeroMeets (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T)

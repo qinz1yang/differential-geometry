@@ -345,10 +345,6 @@ theorem stageProj_inr (st : Fin 3) (v : BA) (i : Fin P.cusp.count) :
     Φ.stageProj st v (Sum.inr i) = v (Sum.inr i) :=
   blockRestrict_disjSum_inr _ v i
 
-theorem starProjection_stageQ (st : Fin 3) :
-    (Φ.stageQ st).starProjection = Φ.stageProj st :=
-  blockRestrict_eq_starProjection _
-
 theorem boundarySubmodule_le_stageQ (st : Fin 3) :
     augmentedBoundarySubmodule ≤ Φ.stageQ st :=
   boundarySubmodule_le_range _
@@ -417,7 +413,7 @@ theorem adjust_contDiffAt {D : AugmentedData P M Bscale F Φ} {st : Fin 3} {Kj :
   have hball : Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) := by
     rw [hr, mem_ball, dist_eq_norm]; exact hz
   refine adjustmentMap_contDiffAt_of_notMem_tsupport_or_contDiffAt _ _ _ (Or.inr ⟨hψ, ?_⟩)
-  rw [stageQ_starProjection]
+  rw [Slots.starProjection_stageQ]
   exact σ.map_contDiffAt hx hball
 
 theorem adjust_contDiffAt_of_notMem (st : Fin 3) (a : BA → BA) {z : BA}

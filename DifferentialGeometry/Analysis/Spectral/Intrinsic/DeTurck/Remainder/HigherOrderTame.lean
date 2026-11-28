@@ -276,7 +276,7 @@ private theorem integral_diagonalProductGrid_cell_le
         rw [hIφp]; exact integral_nonneg (fun x => Real.rpow_nonneg (hSj_nn i x) _)
       have hIψq_nn : 0 ≤ Iψq := by
         rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
-      have hys := DifferentialGeometry.Analysis.Sobolev.Tensor.young_inequality_two_term wi wl (CSf m) (CTf m) ΛS ΛT
+      have hys := DifferentialGeometry.Analysis.Calculus.rpow_mul_le_of_weighted_bounds wi wl (CSf m) (CTf m) ΛS ΛT
         (NS m) (NT m) Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
         (hNS_nn m) (hNT_nn m) hIψq_nn hSe hTe
       have hNS_sum : NS m ^ 2 ≤

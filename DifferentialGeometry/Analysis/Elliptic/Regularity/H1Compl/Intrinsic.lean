@@ -257,7 +257,7 @@ theorem const_smul (g : SmoothRiemannianMetric I M) (c : ℝ)
     refine memLp_g_norm_congr_ae (I := I) (M := M) (g := g) (p := 2) h_smul_G.symm ?_
     have hpt : ∀ x : M, Real.sqrt (g.inner x (c • (G : M → E) x) (c • (G : M → E) x)) =
         |c| * Real.sqrt (g.inner x ((G : M → E) x) ((G : M → E) x)) := fun x =>
-      Sobolev.IntrinsicLp.g_norm_const_smul g x c ((G : M → E) x)
+      sqrt_metric_smul_tangent g x c ((G : M → E) x)
     have hcongr : (fun x : M => Real.sqrt
         (g.inner x ((fun y : M => c • (G : M → E) y) x)
           ((fun y : M => c • (G : M → E) y) x))) =

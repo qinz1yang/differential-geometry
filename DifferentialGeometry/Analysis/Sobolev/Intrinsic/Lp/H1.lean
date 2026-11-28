@@ -251,7 +251,7 @@ theorem const_smul (g : SmoothRiemannianMetric I M) (c : ℝ)
           ((fun y : M => c • (G : M → E) y) x))) =
         (fun x : M => |c| * Real.sqrt (g.inner x ((G : M → E) x) ((G : M → E) x))) := by
       funext x
-      exact IntrinsicLp.g_norm_const_smul g x c ((G : M → E) x)
+      exact sqrt_metric_smul_tangent g x c ((G : M → E) x)
     rw [hcongr]
     exact hG_p.const_mul (|c|)
   · have h_smul_G : (fun x : M => ((c • G : Lp E 2 (riemannianVolumeMeasure I M g)) :

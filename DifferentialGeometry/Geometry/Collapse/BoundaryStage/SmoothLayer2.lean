@@ -159,7 +159,7 @@ theorem scaleMarker_adjust {st : Fin 3}
     simp only [scaleMarker, blockMarkerCLM_apply, Slots.stageProj, blockRestrict_apply, hnot,
       ite_false]
     rfl
-  have hP := stageQ_starProjection (Φ := Φ) st
+  have hP := Slots.starProjection_stageQ (Φ := Φ) st
   simp only [Slots.adjust, adjustmentMap_apply, hP, map_add, map_smul, map_sub, h0, sub_self,
     smul_zero, add_zero]
 
@@ -241,7 +241,7 @@ theorem deriv_step_tube {Γ Sg eg : Fin 3 → ℝ} (DP : AugmentedPlaneModel P M
   have hr := stageRadius_bounds DP hsg.le hcore
   have hρ := Bscale.rho_pos q.val
   have hπy : (Φ.stageQ st).starProjection y = Φ.stageProj st y :=
-    DFunLike.congr_fun (stageQ_starProjection (Φ := Φ) st) y
+    DFunLike.congr_fun (Slots.starProjection_stageQ (Φ := Φ) st) y
   have hwx : ‖(Φ.stageQ st).starProjection y - Φ.stageProj st (Φ.stageMap q.val)‖ ≤
       E * Bscale.rho q.val :=
     (congrArg (fun u => ‖u - Φ.stageProj st (Φ.stageMap q.val)‖) hπy).trans_le

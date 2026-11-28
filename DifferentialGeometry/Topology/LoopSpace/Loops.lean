@@ -16,6 +16,7 @@ public import DifferentialGeometry.Topology.Homotopy.LoopModel
 public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 public import DifferentialGeometry.Geometry.Metric.SmoothLipschitz
 public import DifferentialGeometry.Geometry.Metric.SourceTangent
+public import DifferentialGeometry.Geometry.Metric.NormSmul
 public import DifferentialGeometry.Topology.Homotopy.Map
 public import DifferentialGeometry.Topology.LoopSpace.Lipschitz
 public import DifferentialGeometry.Topology.LoopSpace.SmoothingSuperposition
@@ -1088,15 +1089,6 @@ theorem regularFamily_uniform_bounds
           measurableSet_Icc
         exact fun t ht => hspeed k ⟨t, ht⟩
       _ = V := by simp
-
-omit finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
-theorem sqrt_metric_smul_tangent (g : SmoothRiemannianMetric I Q) (p : Q) (c : ℝ)
-    (v : TangentSpace I p) :
-    Real.sqrt (g.inner p (c • v) (c • v)) = |c| * Real.sqrt (g.inner p v v) := by
-  have h : g.inner p (c • v) (c • v) = c ^ 2 * g.inner p v v := by
-    simp only [map_smul, smul_apply, smul_eq_mul]
-    ring
-  rw [h, Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
 
 omit finiteDimensionalE boundarylessI t2Q compactQ connectedQ in
 private theorem exists_compact_source_metric_mfderiv_bound {F : Type*} [NormedAddCommGroup F]

@@ -66,7 +66,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {F : BoundaryCharts W g M w Λ Bscale β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM}
   {Φ : Slots P M F}
 
-theorem stageQ_starProjection (st : Fin 3) :
+theorem Slots.starProjection_stageQ (st : Fin 3) :
     (Φ.stageQ st).starProjection = Φ.stageProj st :=
   blockRestrict_eq_starProjection _
 
@@ -74,7 +74,7 @@ theorem norm_stageProj_sub_le (st : Fin 3)
     (z z' : BoundaryAmbient (BoundaryIntTag (M := M) (Bscale := Bscale) (F := F))
       (Fin P.cusp.count)) :
     ‖Φ.stageProj st z - Φ.stageProj st z'‖ ≤ ‖z - z'‖ := by
-  rw [← map_sub, ← stageQ_starProjection]
+  rw [← map_sub, ← Slots.starProjection_stageQ]
   exact Submodule.norm_starProjection_apply_le _ _
 
 namespace AugmentedData
@@ -150,7 +150,7 @@ theorem adjust_sub_le {D : AugmentedData P M Bscale F Φ} {st : Fin 3} {Kj : ℕ
     (hψ : Φ.cutoff st z ∈ Icc (0 : ℝ) 1) :
     ‖Φ.adjust st σ.map z - z‖ ≤ Ξ * r + ‖Φ.stageProj st z - x‖ := by
   have hw : (Φ.stageQ st).starProjection z = Φ.stageProj st z := by
-    rw [stageQ_starProjection]
+    rw [Slots.starProjection_stageQ]
   have hball : Φ.stageProj st z ∈ ball x (D.stageRadius st sg x) := by
     rw [hr, mem_ball, dist_eq_norm]; exact hz
   have hval := σ.map_value hx hball

@@ -214,38 +214,4 @@ theorem sgpSlimModelBlock_eq_zero_of_small (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
 
 end Model
 
-section Zero
-
-variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
-  [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
-  {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
-  {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
-  {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
-
-attribute [local instance] LocalChartFamilyWithZeroModelsOn.instMetricN
-  LocalChartFamilyWithZeroModelsOn.instChartedN LocalChartFamilyWithZeroModelsOn.instMetricC
-
-theorem zero_block_eq_zero_of_twenty_radius_lt
-    (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-      ζ Λz U₁ U₂ Ue₁ Ue₂) (hT : 0 < T) (he : e < 1 / 40) (i : P.zero.finite_centres.toFinset)
-    {p : X} (hρp : 20 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) :
-    globalBlockMap P.toLocalChartFamilyWithEdgeFamilyOn P.zero p (.inr (.inr (.inr (.inl i)))) = 0 := by
-  have hi := (Set.Finite.mem_toFinset _).mp i.2
-  have hcut :
-      Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p) = 0 := by
-    by_contra h
-    have hmem : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
-        ((P.zero.zero i.1 hi).radial y)) := subset_tsupport _ h
-    have := rho_le_zero_radius_ratio_of_cutoff_tsupport P hT he hi hmem
-    linarith
-  change WithLp.toLp 2 ((blockRadius P.toLocalChartFamilyWithEdgeFamilyOn P.zero (.inr (.inr (.inr (.inl i)))) p *
-      Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p)) •
-      blockCoord P.toLocalChartFamilyWithEdgeFamilyOn P.zero (.inr (.inr (.inr (.inl i)))) p,
-    blockRadius P.toLocalChartFamilyWithEdgeFamilyOn P.zero (.inr (.inr (.inr (.inl i)))) p *
-      Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p)) = 0
-  rw [hcut, mul_zero, zero_smul]
-  rfl
-
-end Zero
-
 end DifferentialGeometry.Geometry.Collapse

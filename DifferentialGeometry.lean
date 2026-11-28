@@ -17205,6 +17205,7 @@ public import DifferentialGeometry.Geometry.Metric.NearestPoint.NearestPointStat
 public import DifferentialGeometry.Geometry.Metric.NeighborhoodRetraction
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import DifferentialGeometry.Geometry.Metric.Noncollapsing
+public import DifferentialGeometry.Geometry.Metric.NormSmul
 public import DifferentialGeometry.Geometry.Metric.NormalProjection
 public import DifferentialGeometry.Geometry.Metric.NormalizedAxisPerturbation
 public import DifferentialGeometry.Geometry.Metric.NormalizedCenter

@@ -10,6 +10,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Defs
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
+public import DifferentialGeometry.Geometry.Metric.NormSmul
 
 @[expose] public section
 
@@ -102,16 +103,6 @@ lemma inner_smul_add_smul_add
     IntrinsicLp.inner_smul_left g x t v w, IntrinsicLp.inner_smul_right g x w t v]
   have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
   rw [hsymm]; ring
-
-omit [Module.Finite ℝ E] in
-lemma g_norm_const_smul
-    (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
-    Real.sqrt (g.inner x (c • v) (c • v)) =
-      |c| * Real.sqrt (g.inner x v v) := by
-  rw [IntrinsicLp.inner_smul_left g x c v (c • v), IntrinsicLp.inner_smul_right g x v c v]
-  rw [show c * (c * g.inner x v v) = c ^ 2 * g.inner x v v from by ring]
-  rw [Real.sqrt_mul (sq_nonneg c)]
-  rw [Real.sqrt_sq_eq_abs]
 
 omit [Module.Finite ℝ E] in
 lemma sqrt_inner_neg_neg
@@ -466,7 +457,7 @@ theorem MemW1pIntrinsicLp.const_smul
           ((fun y : M => c • G y) x))) =
         (fun x : M => |c| * Real.sqrt (g.inner x (G x) (G x))) := by
       funext x
-      exact g_norm_const_smul g x c (G x)
+      exact sqrt_metric_smul_tangent g x c (G x)
     rw [hcongr]
     exact hG_p.const_mul (|c|)
 

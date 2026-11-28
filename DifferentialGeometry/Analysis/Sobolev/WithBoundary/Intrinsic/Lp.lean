@@ -443,7 +443,7 @@ theorem MemW1pIntrinsicLpWithBoundary.const_smul
           ((fun y : M => c • G y) x))) =
         (fun x : M => |c| * Real.sqrt (g.inner x (G x) (G x))) := by
       funext x
-      exact RicciFlow.Extinction.Width.sqrt_metric_smul_tangent g x c (G x)
+      exact sqrt_metric_smul_tangent g x c (G x)
     rw [hcongr]
     exact hG_p.const_mul (|c|)
 

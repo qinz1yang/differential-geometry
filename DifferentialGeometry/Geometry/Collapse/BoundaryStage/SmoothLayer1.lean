@@ -399,7 +399,7 @@ theorem deriv_step_normal {Γ Sg eg : Fin 3 → ℝ} (DP : AugmentedPlaneModel P
       eg st * Real.sqrt (g.inner q.val v v) := by
   have e1 : (Φ.stageQ st).starProjection (mvfderiv W.model Φ.stageMap q.val v) =
       Φ.stageProj st (mvfderiv W.model Φ.stageMap q.val v) :=
-    DFunLike.congr_fun (stageQ_starProjection (Φ := Φ) st) _
+    DFunLike.congr_fun (Slots.starProjection_stageQ (Φ := Φ) st) _
   exact (congrArg (fun u => ‖(DP.stagePlane st (Φ.stageProj st
     (Φ.stageMap q.val)))ᗮ.starProjection u‖) e1).trans_le
     (BoundaryAugmentedPlaneModel.normal (DP := DP) st _ ⟨q, hcore, rfl⟩ q rfl v)
@@ -409,7 +409,7 @@ theorem scaleMarker_adjust_zero (h0 : Φ.stageTags 0 = Finset.univ) (a : BA → 
       scaleMarker M Bscale F P z + Φ.cutoff 0 z *
         (scaleMarker M Bscale F P (a z) - scaleMarker M Bscale F P z) := by
   have hP : ∀ u, (Φ.stageQ 0).starProjection u = u := fun u =>
-    (DFunLike.congr_fun (stageQ_starProjection (Φ := Φ) 0) u).trans
+    (DFunLike.congr_fun (Slots.starProjection_stageQ (Φ := Φ) 0) u).trans
       (DFunLike.congr_fun (Slots.stageProj_zero h0) u)
   simp only [Slots.adjust, adjustmentMap_apply, hP, map_add, map_smul,
     map_sub, smul_eq_mul]

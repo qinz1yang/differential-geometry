@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.GagliardoNirenberg.FiberNorm.Basic
+public import DifferentialGeometry.Analysis.Calculus.Inequalities
 
 @[expose] public section
 
@@ -113,42 +114,6 @@ private theorem integrable_riemannianFiberNormSq_mul
   exact ((continuous_riemannianFiberNormSq g r₁ s₁ S).mul
     (continuous_riemannianFiberNormSq g r₂ s₂ T)).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
-
-theorem young_inequality_two_term
-    (wi wl CS CT ΛS ΛT NS NT Iφp Iψq : ℝ)
-    (hwi_nn : 0 ≤ wi) (hwl_nn : 0 ≤ wl) (hwsum : wi + wl = 1)
-    (hCS : 0 ≤ CS) (hCT : 0 ≤ CT) (hΛS : 0 ≤ ΛS) (hΛT : 0 ≤ ΛT)
-    (hNS : 0 ≤ NS) (hNT : 0 ≤ NT) (hIψq : 0 ≤ Iψq)
-    (hS : Iφp ^ wi ≤ CS * ΛS ^ (2 * (1 - wi)) * NS ^ (2 * wi))
-    (hT : Iψq ^ wl ≤ CT * ΛT ^ (2 * (1 - wl)) * NT ^ (2 * wl)) :
-    Iφp ^ wi * Iψq ^ wl ≤
-      CS * CT * (wi * (ΛT ^ 2 * NS ^ 2) + wl * (ΛS ^ 2 * NT ^ 2)) := by
-  have hT_nn : 0 ≤ Iψq ^ wl := Real.rpow_nonneg hIψq _
-  have hprod : Iφp ^ wi * Iψq ^ wl ≤
-      (CS * ΛS ^ (2 * (1 - wi)) * NS ^ (2 * wi)) *
-      (CT * ΛT ^ (2 * (1 - wl)) * NT ^ (2 * wl)) :=
-    mul_le_mul hS hT hT_nn (by positivity)
-  have h1wi : (1 : ℝ) - wi = wl := by rw [← hwsum]; ring
-  have h1wl : (1 : ℝ) - wl = wi := by rw [← hwsum]; ring
-  rw [h1wi, h1wl] at hprod
-  have hsq_rpow : ∀ (b : ℝ), 0 ≤ b → ∀ w : ℝ, b ^ (2 * w) = (b ^ 2) ^ w := by
-    intro b hb w
-    rw [Real.rpow_mul hb 2 w, Real.rpow_two]
-  have hregroup :
-      (CS * ΛS ^ (2 * wl) * NS ^ (2 * wi)) * (CT * ΛT ^ (2 * wi) * NT ^ (2 * wl))
-        = CS * CT * ((ΛT ^ 2 * NS ^ 2) ^ wi * (ΛS ^ 2 * NT ^ 2) ^ wl) := by
-    rw [Real.mul_rpow (by positivity) (by positivity),
-      Real.mul_rpow (by positivity) (by positivity),
-      hsq_rpow ΛS hΛS wl, hsq_rpow NS hNS wi, hsq_rpow ΛT hΛT wi, hsq_rpow NT hNT wl]
-    ring
-  rw [hregroup] at hprod
-  have hyoung : (ΛT ^ 2 * NS ^ 2) ^ wi * (ΛS ^ 2 * NT ^ 2) ^ wl ≤
-      wi * (ΛT ^ 2 * NS ^ 2) + wl * (ΛS ^ 2 * NT ^ 2) :=
-    Real.geom_mean_le_arith_mean2_weighted hwi_nn hwl_nn (by positivity) (by positivity) hwsum
-  calc Iφp ^ wi * Iψq ^ wl
-      ≤ CS * CT * ((ΛT ^ 2 * NS ^ 2) ^ wi * (ΛS ^ 2 * NT ^ 2) ^ wl) := hprod
-    _ ≤ CS * CT * (wi * (ΛT ^ 2 * NS ^ 2) + wl * (ΛS ^ 2 * NT ^ 2)) :=
-        mul_le_mul_of_nonneg_left hyoung (by positivity)
 
 omit [BoundarylessManifold I M] in
 theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_le
@@ -410,7 +375,7 @@ theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_le
           rw [hIφp]; exact integral_nonneg (fun x => Real.rpow_nonneg (hSj_nn i x) _)
         have hIψq_nn : 0 ≤ Iψq := by
           rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
-        have hys := young_inequality_two_term wi wl (CSf m) (CTf m) ΛS ΛT
+        have hys := DifferentialGeometry.Analysis.Calculus.rpow_mul_le_of_weighted_bounds wi wl (CSf m) (CTf m) ΛS ΛT
           (NS m) (NT m)
           Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
           (norm_nonneg _) (norm_nonneg _) hIψq_nn hSe hTe
