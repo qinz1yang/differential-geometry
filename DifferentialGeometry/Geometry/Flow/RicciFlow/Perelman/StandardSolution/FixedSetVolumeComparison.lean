@@ -30,7 +30,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 variable {D : RealTimeInterval}
 
-local instance FixedSetVolumeComparison.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance FixedSetVolumeComparison.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem fixed_set_metric_comparison_of_rm

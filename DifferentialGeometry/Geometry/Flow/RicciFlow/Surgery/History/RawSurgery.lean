@@ -41,8 +41,8 @@ namespace RawSurgery
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 def ofInitial (P : OrientedThreeStage.{u}) (g : P.Metric) : RawSurgery P g where
-  tower := DifferentialGeometry.RicciFlow.Surgery.general_retained_core_tower P g
-  event_control := DifferentialGeometry.RicciFlow.Surgery.general_retained_core_tower_control P g
+  tower := DifferentialGeometry.RicciFlow.Surgery.retainedCoreTower P g
+  event_control := DifferentialGeometry.RicciFlow.Surgery.retainedCoreTower_control P g
 
 @[ext] theorem ext {F F' : RawSurgery P g} (h : F.tower = F'.tower) : F = F' := by
   cases F

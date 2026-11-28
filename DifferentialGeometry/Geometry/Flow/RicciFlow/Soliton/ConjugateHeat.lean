@@ -32,7 +32,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [T2Space (TangentBundle I M)]
   [SigmaCompactSpace M] [ConnectedSpace M]
 
-local instance ConjugateHeat.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance ConjugateHeat.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 noncomputable def canonicalConjugateHeatDensity

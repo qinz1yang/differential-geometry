@@ -573,7 +573,7 @@ theorem regularizedDensity_eq_exp_of_cost_eq
     (by simpa using hupper) hscalar p q]
   exact hcost
 
-local instance (j : Fin (H.eventCount + 1)) :
+local instance instMeasurableSpaceCarrierStageBorel (j : Fin (H.eventCount + 1)) :
     MeasurableSpace (H.stage j).Carrier := borel (H.stage j).Carrier
 private local instance (j : Fin (H.eventCount + 1)) :
     BorelSpace (H.stage j).Carrier := ⟨rfl⟩

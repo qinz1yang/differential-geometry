@@ -47,7 +47,7 @@ variable {E H M : Type*}
   [T2Space M] [SigmaCompactSpace M]
   {D : RealTimeInterval}
 
-local instance ReducedVolumeSetLower.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance ReducedVolumeSetLower.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem redVolume_set_lower

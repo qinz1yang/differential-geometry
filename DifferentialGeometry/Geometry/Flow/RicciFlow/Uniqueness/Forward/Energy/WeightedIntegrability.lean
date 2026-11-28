@@ -21,7 +21,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
 
-local instance WeightedIntegrability.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance WeightedIntegrability.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem intervalIntegrable_weighted_forwardUniqueDensity_on_Ioo

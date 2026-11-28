@@ -19,7 +19,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [T2Space M] [SigmaCompactSpace M]
 variable {D : Geometry.Curvature.RealTimeInterval}
 
-local instance Measure.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance Measure.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 def redVolume (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M) (tau : ℝ) :

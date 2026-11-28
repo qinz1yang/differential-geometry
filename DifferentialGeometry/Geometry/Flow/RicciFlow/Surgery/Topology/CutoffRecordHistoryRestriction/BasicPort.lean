@@ -21,7 +21,7 @@ universe u
 namespace RetainedCoreHistory
 variable (H : RetainedCoreHistory.{u})
 
-def incomingBackwardNeck_restrict
+def restrictIncomingBackwardNeck
     (a : Icc (0 : ℝ) H.horizon) {i : Fin (H.restrict a).eventCount}
     {δ r : ℝ} {m : ℕ}
     {neck : NormalizedNeck ((H.restrict a).toHistory.event i).terminal.metric δ m}
@@ -34,7 +34,7 @@ def restrictRecords (a : Icc (0 : ℝ) H.horizon) {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p) :
     ∀ i : Fin (H.restrict a).eventCount, GeometricCutoffRecord (H.restrict a).toHistory i p :=
   fun i => { H.prefixRecords (H.toHistory.activeStage a) records i with
-    backward := fun α => H.incomingBackwardNeck_restrict a
+    backward := fun α => H.restrictIncomingBackwardNeck a
       ((H.prefixRecords (H.toHistory.activeStage a) records i).backward α) }
 
 theorem restrictRecords_preserves (a : Icc (0 : ℝ) H.horizon) {p : CutoffParameters}
