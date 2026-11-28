@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-local instance Manifold.instMeasurableSpace_differentialGeometry_pou : MeasurableSpace M := borel M
+local instance Manifold.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [IsManifold I ∞ M] in

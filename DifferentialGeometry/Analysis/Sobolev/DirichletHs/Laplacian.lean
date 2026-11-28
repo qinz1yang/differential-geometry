@@ -22,23 +22,23 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev Laplacian.I_half (n : ℕ) [NeZero n] :
+abbrev Laplacian.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 
 instance dirichletSobolevWeightPositive
-    (g : SmoothRiemannianMetric (Laplacian.I_half n) M) (σ : ℝ) :
+    (g : SmoothRiemannianMetric (Laplacian.halfSpaceModel n) M) (σ : ℝ) :
     DifferentialGeometry.Analysis.Spectral.PositiveWeights
       (fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i σ) :=
   ⟨fun i => dirichletSobolevWeight_pos i σ⟩
 
-variable {g : SmoothRiemannianMetric (Laplacian.I_half n) M} {σ : ℝ}
+variable {g : SmoothRiemannianMetric (Laplacian.halfSpaceModel n) M} {σ : ℝ}
 
 
 noncomputable def dirichletHsWeightedEquiv
-    (g : SmoothRiemannianMetric (Laplacian.I_half n) M) (σ : ℝ) :
+    (g : SmoothRiemannianMetric (Laplacian.halfSpaceModel n) M) (σ : ℝ) :
     DirichletHs g σ ≃ₗᵢ[ℝ]
       DifferentialGeometry.Analysis.Spectral.WeightedL2
         (fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i σ) where
@@ -95,7 +95,7 @@ local instance laplacianWeightPositiveTwo :
   dirichletSobolevWeightPositive g (σ + 2)
 
 noncomputable def laplacianDiagonalCLM
-    (g : SmoothRiemannianMetric (Laplacian.I_half n) M) (σ : ℝ) :
+    (g : SmoothRiemannianMetric (Laplacian.halfSpaceModel n) M) (σ : ℝ) :
     DifferentialGeometry.Analysis.Spectral.WeightedL2
         (fun i : DirichletLaplacianEigenIndex g => dirichletSobolevWeight i (σ + 2)) →L[ℝ]
       DifferentialGeometry.Analysis.Spectral.WeightedL2
@@ -115,7 +115,7 @@ private theorem laplacianDiagonalCLM_opNorm_le_one :
     (fun i => laplacianDiagonalBound (g := g) (σ := σ) i)
 
 noncomputable def dirichletHsLaplacian
-    (g : SmoothRiemannianMetric (Laplacian.I_half n) M) (σ : ℝ) :
+    (g : SmoothRiemannianMetric (Laplacian.halfSpaceModel n) M) (σ : ℝ) :
     DirichletHs g (σ + 2) →L[ℝ] DirichletHs g σ :=
   ((dirichletHsWeightedEquiv g σ).symm.toContinuousLinearEquiv.toContinuousLinearMap).comp
     ((laplacianDiagonalCLM g σ).comp
@@ -146,7 +146,7 @@ theorem dirichletHsLaplacian_norm_le
     _ = ‖v‖ := one_mul _
 
 def dirichletHsOneSubLaplacian
-    (g : SmoothRiemannianMetric (Laplacian.I_half n) M) (σ : ℝ) :
+    (g : SmoothRiemannianMetric (Laplacian.halfSpaceModel n) M) (σ : ℝ) :
     DirichletHs g (σ + 2) →L[ℝ] DirichletHs g σ :=
   dirichletHsInclusion (by linarith) - dirichletHsLaplacian g σ
 

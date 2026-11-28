@@ -23,8 +23,8 @@ theorem memLp_fderiv_of_locallyLipschitzOn
     (p : ℝ≥0∞) (i : Fin d) :
     MemLp (fun x => fderiv ℝ f x (EuclideanSpace.single i 1)) p
       (volume.restrict Ω) := by
-  simpa only [memW1pWitness_of_locallyLipschitzOn] using
-    (memW1pWitness_of_locallyLipschitzOn hΩ hΩc hf p).weakGrad_component_memLp i
+  simpa only [memW1pWitnessOfLocallyLipschitzOn] using
+    (memW1pWitnessOfLocallyLipschitzOn hΩ hΩc hf p).weakGrad_component_memLp i
 
 private theorem locallyLipschitzOn_exp_neg
     {s : Set E} {f : E → ℝ} (hf : LocallyLipschitzOn s f) :
@@ -59,8 +59,8 @@ theorem hasWeakPartialDeriv_exp_neg_of_locallyLipschitzOn
       (fun x => fderiv ℝ (fun y => Real.exp (-f y)) x
         (EuclideanSpace.single i 1))
       (fun x => Real.exp (-f x)) Ω := by
-    simpa only [memW1pWitness_of_locallyLipschitzOn] using
-      (memW1pWitness_of_locallyLipschitzOn hΩ hΩc
+    simpa only [memW1pWitnessOfLocallyLipschitzOn] using
+      (memW1pWitnessOfLocallyLipschitzOn hΩ hΩc
         (locallyLipschitzOn_exp_neg hf) 2).isWeakGrad i
   exact hweak.congr_ae (Filter.EventuallyEq.rfl)
     (fderiv_exp_neg_ae hΩ (hC.mono subset_closure) i)

@@ -24,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev Defs.I_half (n : ℕ) [NeZero n] :
+abbrev Defs.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -34,17 +34,17 @@ open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-def dirichletSobolevWeight {g : SmoothRiemannianMetric (Defs.I_half n) M}
+def dirichletSobolevWeight {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) (σ : ℝ) : ℝ :=
   (1 + dirichletLaplacianEigenvalue i) ^ σ
 
-lemma one_le_one_add_dirichletLaplacianEigenvalue {g : SmoothRiemannianMetric (Defs.I_half n) M}
+lemma one_le_one_add_dirichletLaplacianEigenvalue {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) :
     (1 : ℝ) ≤ 1 + dirichletLaplacianEigenvalue i := by
   have h := dirichletLaplacianEigenvalue_nonneg i
   linarith
 
-lemma dirichletSobolevWeight_pos {g : SmoothRiemannianMetric (Defs.I_half n) M}
+lemma dirichletSobolevWeight_pos {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) (σ : ℝ) :
     0 < dirichletSobolevWeight i σ := by
   unfold dirichletSobolevWeight
@@ -52,40 +52,40 @@ lemma dirichletSobolevWeight_pos {g : SmoothRiemannianMetric (Defs.I_half n) M}
     one_le_one_add_dirichletLaplacianEigenvalue i
   exact Real.rpow_pos_of_pos (lt_of_lt_of_le one_pos h) σ
 
-lemma dirichletSobolevWeight_nonneg {g : SmoothRiemannianMetric (Defs.I_half n) M}
+lemma dirichletSobolevWeight_nonneg {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) (σ : ℝ) :
     0 ≤ dirichletSobolevWeight i σ :=
   (dirichletSobolevWeight_pos i σ).le
 
-lemma one_le_dirichletSobolevWeight {g : SmoothRiemannianMetric (Defs.I_half n) M}
+lemma one_le_dirichletSobolevWeight {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) {σ : ℝ} (hσ : 0 ≤ σ) :
     1 ≤ dirichletSobolevWeight i σ := by
   unfold dirichletSobolevWeight
   exact Real.one_le_rpow (one_le_one_add_dirichletLaplacianEigenvalue i) hσ
 
-@[simp] lemma dirichletSobolevWeight_zero {g : SmoothRiemannianMetric (Defs.I_half n) M}
+@[simp] lemma dirichletSobolevWeight_zero {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) :
     dirichletSobolevWeight i (0 : ℝ) = 1 := by
   unfold dirichletSobolevWeight
   exact Real.rpow_zero _
 
-lemma sq_sqrt_dirichletSobolevWeight {g : SmoothRiemannianMetric (Defs.I_half n) M}
+lemma sq_sqrt_dirichletSobolevWeight {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) (σ : ℝ) :
     Real.sqrt (dirichletSobolevWeight i σ) ^ 2 =
       dirichletSobolevWeight i σ :=
   Real.sq_sqrt (dirichletSobolevWeight_nonneg i σ)
 
-instance factDirichletSobolevWeight {g : SmoothRiemannianMetric (Defs.I_half n) M} (σ : ℝ) :
+instance factDirichletSobolevWeight {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M} (σ : ℝ) :
     Fact (∀ i : DirichletLaplacianEigenIndex g,
       0 < dirichletSobolevWeight (g := g) i σ) :=
   ⟨fun i => dirichletSobolevWeight_pos (g := g) i σ⟩
 
-def dirichletL2Coeff {g : SmoothRiemannianMetric (Defs.I_half n) M}
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := Defs.I_half n) (M := M) g))
+def dirichletL2Coeff {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M}
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := Defs.halfSpaceModel n) (M := M) g))
     (i : DirichletLaplacianEigenIndex g) : ℝ :=
   (dirichletLaplacianHilbertBasis g).repr u i
 
-structure DirichletHs (g : SmoothRiemannianMetric (Defs.I_half n) M) (σ : ℝ) where
+structure DirichletHs (g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M) (σ : ℝ) where
   coeff : DirichletLaplacianEigenIndex g → ℝ
   weighted_summable :
     Summable (fun i => dirichletSobolevWeight i σ *
@@ -93,7 +93,7 @@ structure DirichletHs (g : SmoothRiemannianMetric (Defs.I_half n) M) (σ : ℝ) 
 
 namespace DirichletHs
 
-variable {g : SmoothRiemannianMetric (Defs.I_half n) M} {σ : ℝ}
+variable {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M} {σ : ℝ}
 
 @[ext] lemma ext {S T : DirichletHs g σ}
     (h : S.coeff = T.coeff) : S = T := by
@@ -430,7 +430,7 @@ end DirichletHs
 
 namespace DirichletHs
 
-variable {g : SmoothRiemannianMetric (Defs.I_half n) M} {σ : ℝ}
+variable {g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M} {σ : ℝ}
 
 lemma rescale_memℓp (T : DirichletHs g σ) :
     Memℓp (fun i : DirichletLaplacianEigenIndex g =>
@@ -616,7 +616,7 @@ instance instCompleteSpace :
 
 end DirichletHs
 
-abbrev DirichletHk (g : SmoothRiemannianMetric (Defs.I_half n) M) (k : ℕ) : Type _ :=
+abbrev DirichletHk (g : SmoothRiemannianMetric (Defs.halfSpaceModel n) M) (k : ℕ) : Type _ :=
   DirichletHs g (k : ℝ)
 
 end Hs

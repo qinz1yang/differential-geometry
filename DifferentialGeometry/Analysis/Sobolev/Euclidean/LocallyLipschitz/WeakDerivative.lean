@@ -51,7 +51,7 @@ theorem memLp_top_fderiv_of_lipschitzOnWith
   exact (memLp_congr_ae (lineDeriv_extension_ae_fderiv hΩ hg hfg i)).mp
     (hg.memLp_lineDeriv (μ := volume.restrict Ω) (EuclideanSpace.single i 1))
 
-noncomputable def memW1pWitness_of_locallyLipschitzOn
+noncomputable def memW1pWitnessOfLocallyLipschitzOn
     {Ω : Set E} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     {f : E → ℝ} (hf : LocallyLipschitzOn (closure Ω) f) (p : ℝ≥0∞) :
     DeGiorgi.MemW1pWitness p f Ω := by
@@ -93,6 +93,6 @@ theorem memW1p_of_locallyLipschitzOn
     {Ω : Set E} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     {f : E → ℝ} (hf : LocallyLipschitzOn (closure Ω) f) (p : ℝ≥0∞) :
     DeGiorgi.MemW1p p f Ω :=
-  (memW1pWitness_of_locallyLipschitzOn hΩ hΩc hf p).memW1p
+  (memW1pWitnessOfLocallyLipschitzOn hΩ hΩc hf p).memW1p
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

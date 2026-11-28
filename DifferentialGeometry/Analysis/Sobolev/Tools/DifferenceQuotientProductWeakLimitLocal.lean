@@ -161,7 +161,7 @@ variable {d : ℕ} {Z : Type*} [MeasurableSpace Z] {μ : Measure Z} [SFinite μ]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "ν" => μ.prod (volume : Measure E)
 
-local instance DifferenceQuotientProductCutoff.instMeasurableSpaceEuclideanSpaceRealFin_differentialGeometry : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
+local instance DifferenceQuotientProductCutoff.euclideanMeasurableSpace : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
 
 private theorem memLp_spatial_diffQuot {w : Z × E → ℝ} (hw : MemLp w 2 ν)
     (k : Fin d) (h : ℝ) :
@@ -440,7 +440,7 @@ variable {d : ℕ} {μ : Measure ℝ} [IsLocallyFiniteMeasure μ]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 local notation "ν" => μ.prod (volume : Measure E)
 
-local instance DifferenceQuotientProductWeakLimitLocal.instMeasurableSpaceEuclideanSpaceRealFin_differentialGeometry : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
+local instance DifferenceQuotientProductWeakLimitLocal.euclideanMeasurableSpace : MeasurableSpace E := WithLp.measurableSpace 2 (Fin d → ℝ)
 
 theorem exists_ae_hasWeakPartialDeriv_of_integral_sq_diffQuot_cutoff_le
     {η : E → ℝ} (hη : ContDiff ℝ 1 η) (hηc : HasCompactSupport η) :

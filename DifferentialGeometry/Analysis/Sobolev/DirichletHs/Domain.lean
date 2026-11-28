@@ -21,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev Domain.I_half (n : ℕ) [NeZero n] :
+abbrev Domain.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -29,14 +29,14 @@ open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Integral.Measure
 
 private theorem dirichletSobolevWeight_one_eq_inv
-    {g : SmoothRiemannianMetric (Domain.I_half n) M}
+    {g : SmoothRiemannianMetric (Domain.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) :
     dirichletSobolevWeight i 1 = i.1.1⁻¹ := by
   rw [dirichletSobolevWeight, Real.rpow_one,
     one_add_dirichletLaplacianEigenvalue_eq_inv]
 
 theorem resolventDirichlet_dirichletHsOneSubLaplacian
-    (g : SmoothRiemannianMetric (Domain.I_half n) M)
+    (g : SmoothRiemannianMetric (Domain.halfSpaceModel n) M)
     (u : DirichletHs g 2) :
     resolventDirichlet g
         (dirichletHsZeroEquivL2 g
@@ -90,7 +90,7 @@ theorem resolventDirichlet_dirichletHsOneSubLaplacian
   rw [Real.sq_sqrt hmu.le]
 
 theorem dirichletHsOneEquivH1Compl_mem_dirichletLaplacianDomain
-    (g : SmoothRiemannianMetric (Domain.I_half n) M)
+    (g : SmoothRiemannianMetric (Domain.halfSpaceModel n) M)
     (u : DirichletHs g 2) :
     dirichletHsOneEquivH1Compl g
         (dirichletHsInclusion (show (1 : ℝ) ≤ 2 by norm_num) u) ∈
@@ -102,7 +102,7 @@ theorem dirichletHsOneEquivH1Compl_mem_dirichletLaplacianDomain
     (resolventDirichlet_dirichletHsOneSubLaplacian g u).symm⟩
 
 def dirichletHsTwoToLaplacianDomain
-    (g : SmoothRiemannianMetric (Domain.I_half n) M) :
+    (g : SmoothRiemannianMetric (Domain.halfSpaceModel n) M) :
     DirichletHs g 2 →L[ℝ] dirichletLaplacianDomain g :=
   ((dirichletHsOneEquivH1Compl g).toLinearIsometry.toContinuousLinearMap.comp
       (dirichletHsInclusion (show (1 : ℝ) ≤ 2 by norm_num))).codRestrict
@@ -110,7 +110,7 @@ def dirichletHsTwoToLaplacianDomain
     (dirichletHsOneEquivH1Compl_mem_dirichletLaplacianDomain g)
 
 @[simp] theorem coe_dirichletHsTwoToLaplacianDomain
-    (g : SmoothRiemannianMetric (Domain.I_half n) M)
+    (g : SmoothRiemannianMetric (Domain.halfSpaceModel n) M)
     (u : DirichletHs g 2) :
     ((dirichletHsTwoToLaplacianDomain g u :
         dirichletLaplacianDomain g) : H1ComplDirichlet g) =
@@ -119,7 +119,7 @@ def dirichletHsTwoToLaplacianDomain
   rfl
 
 theorem dirichletResolventEquiv_symm_dirichletHsTwoToLaplacianDomain
-    (g : SmoothRiemannianMetric (Domain.I_half n) M)
+    (g : SmoothRiemannianMetric (Domain.halfSpaceModel n) M)
     (u : DirichletHs g 2) :
     (dirichletResolventEquiv g).symm
         (dirichletHsTwoToLaplacianDomain g u) =
@@ -132,7 +132,7 @@ theorem dirichletResolventEquiv_symm_dirichletHsTwoToLaplacianDomain
   exact (resolventDirichlet_dirichletHsOneSubLaplacian g u).symm
 
 theorem dirichletLaplacian_dirichletHsTwoToLaplacianDomain
-    (g : SmoothRiemannianMetric (Domain.I_half n) M)
+    (g : SmoothRiemannianMetric (Domain.halfSpaceModel n) M)
     (u : DirichletHs g 2) :
     dirichletLaplacian g (dirichletHsTwoToLaplacianDomain g u) =
       dirichletHsZeroEquivL2 g (dirichletHsLaplacian g 0

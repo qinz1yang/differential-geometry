@@ -564,7 +564,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
-local instance OnManifold.instMeasurableSpace_differentialGeometry_3 : MeasurableSpace M := borel M
+local instance OnManifold.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 variable [T2Space M] [CompactSpace M] [I.Boundaryless]

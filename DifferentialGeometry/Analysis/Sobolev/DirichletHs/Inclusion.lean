@@ -21,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev Inclusion.I_half (n : ℕ) [NeZero n] :
+abbrev Inclusion.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -31,7 +31,7 @@ open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-lemma dirichletSobolevWeight_mono {g : SmoothRiemannianMetric (Inclusion.I_half n) M}
+lemma dirichletSobolevWeight_mono {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) {τ σ : ℝ} (hτσ : τ ≤ σ) :
     dirichletSobolevWeight i τ ≤
       dirichletSobolevWeight i σ := by
@@ -41,7 +41,7 @@ lemma dirichletSobolevWeight_mono {g : SmoothRiemannianMetric (Inclusion.I_half 
 
 namespace DirichletHs
 
-variable {g : SmoothRiemannianMetric (Inclusion.I_half n) M}
+variable {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M}
 
 lemma weighted_summable_of_le {τ σ : ℝ} (hτσ : τ ≤ σ)
     (T : DirichletHs g σ) :
@@ -118,7 +118,7 @@ lemma norm_inclusionFun_le {τ σ : ℝ} (hτσ : τ ≤ σ)
 
 end DirichletHs
 
-def dirichletHsInclusion {g : SmoothRiemannianMetric (Inclusion.I_half n) M} {τ σ : ℝ}
+def dirichletHsInclusion {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M} {τ σ : ℝ}
     (hτσ : τ ≤ σ) :
     DirichletHs g σ →L[ℝ]
       DirichletHs g τ :=
@@ -135,7 +135,7 @@ def dirichletHsInclusion {g : SmoothRiemannianMetric (Inclusion.I_half n) M} {τ
 
 namespace DirichletHs
 
-variable {g : SmoothRiemannianMetric (Inclusion.I_half n) M}
+variable {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M}
 
 @[simp] lemma dirichletHsInclusion_apply {τ σ : ℝ} (hτσ : τ ≤ σ)
     (T : DirichletHs g σ) :
@@ -284,7 +284,7 @@ def toL2Seq {σ : ℝ} (hσ : 0 ≤ σ)
 
 def toL2Fun {σ : ℝ} (hσ : 0 ≤ σ)
     (T : DirichletHs g σ) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.I_half n) (M := M) g) :=
+    Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.halfSpaceModel n) (M := M) g) :=
   (dirichletLaplacianHilbertBasis g).repr.symm
     (toL2Seq hσ T)
 
@@ -331,7 +331,7 @@ lemma toL2Fun_smul {σ : ℝ} (hσ : 0 ≤ σ) (c : ℝ)
   exact (dirichletLaplacianHilbertBasis g).repr.symm.map_smul _ _
 
 private lemma dirichletParseval_norm_sq
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.I_half n) (M := M) g)) :
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.halfSpaceModel n) (M := M) g)) :
     ‖u‖ ^ 2 =
       ∑' i : DirichletLaplacianEigenIndex g,
         ‖⟪dirichletLaplacianHilbertBasis g i,
@@ -364,9 +364,9 @@ lemma norm_toL2Fun_le {σ : ℝ} (hσ : 0 ≤ σ)
 
 end DirichletHs
 
-def dirichletHsToL2 {g : SmoothRiemannianMetric (Inclusion.I_half n) M} {σ : ℝ} (hσ : 0 ≤ σ) :
+def dirichletHsToL2 {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M} {σ : ℝ} (hσ : 0 ≤ σ) :
     DirichletHs g σ →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.I_half n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.halfSpaceModel n) (M := M) g) :=
   LinearMap.mkContinuous
     { toFun := DirichletHs.toL2Fun hσ
       map_add' := DirichletHs.toL2Fun_add hσ
@@ -379,7 +379,7 @@ def dirichletHsToL2 {g : SmoothRiemannianMetric (Inclusion.I_half n) M} {σ : �
 
 namespace DirichletHs
 
-variable {g : SmoothRiemannianMetric (Inclusion.I_half n) M}
+variable {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M}
 
 @[simp] lemma dirichletHsToL2_apply {σ : ℝ} (hσ : 0 ≤ σ)
     (T : DirichletHs g σ) :
@@ -405,16 +405,16 @@ theorem dirichletHsToL2_injective {σ : ℝ} (hσ : 0 ≤ σ) :
 
 end DirichletHs
 
-def dirichletHsZeroEquivL2 (g : SmoothRiemannianMetric (Inclusion.I_half n) M) :
+def dirichletHsZeroEquivL2 (g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M) :
     DirichletHs g 0 ≃ₗᵢ[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.I_half n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.halfSpaceModel n) (M := M) g) :=
   (DirichletHs.rescaleEquivL2
     (g := g) (σ := 0)).trans
     (dirichletLaplacianHilbertBasis g).repr.symm
 
 namespace DirichletHs
 
-variable {g : SmoothRiemannianMetric (Inclusion.I_half n) M}
+variable {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M}
 
 theorem dirichletHsZeroEquivL2_dirichletL2Coeff
     (T : DirichletHs g 0)
@@ -430,7 +430,7 @@ theorem dirichletHsZeroEquivL2_dirichletL2Coeff
   simp only [dirichletSobolevWeight_zero, Real.sqrt_one, one_mul]
 
 @[simp] theorem dirichletHsZeroEquivL2_symm_coeff
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.I_half n) (M := M) g))
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := Inclusion.halfSpaceModel n) (M := M) g))
     (i : DirichletLaplacianEigenIndex g) :
     ((dirichletHsZeroEquivL2 g).symm u).coeff i =
       dirichletL2Coeff u i := by
@@ -442,7 +442,7 @@ theorem dirichletHsZeroEquivL2_dirichletL2Coeff
 end DirichletHs
 
 theorem dirichletHsToL2_comp_dirichletHsInclusion
-    {g : SmoothRiemannianMetric (Inclusion.I_half n) M} {τ σ : ℝ}
+    {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M} {τ σ : ℝ}
     (hτ : 0 ≤ τ) (hτσ : τ ≤ σ) :
     (dirichletHsToL2 (g := g) hτ).comp
         (dirichletHsInclusion (g := g) hτσ) =
@@ -468,7 +468,7 @@ theorem dirichletHsToL2_comp_dirichletHsInclusion
   rw [hlhs, hrhs]
 
 theorem dirichletHsToL2_dirichletHsInclusion
-    {g : SmoothRiemannianMetric (Inclusion.I_half n) M} {τ σ : ℝ}
+    {g : SmoothRiemannianMetric (Inclusion.halfSpaceModel n) M} {τ σ : ℝ}
     (hτ : 0 ≤ τ) (hτσ : τ ≤ σ)
     (T : DirichletHs g σ) :
     dirichletHsToL2 (g := g) hτ

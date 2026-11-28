@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite �
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-local instance WeakGradientLimit.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance WeakGradientLimit.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 private lemma norm_le_mul_sqrt_inner (g : SmoothRiemannianMetric I M) (x : M) :

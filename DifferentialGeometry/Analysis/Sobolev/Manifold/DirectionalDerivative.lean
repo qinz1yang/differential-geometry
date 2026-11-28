@@ -26,7 +26,7 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-abbrev I_half (n : ℕ) [NeZero n] :
+abbrev halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -42,36 +42,36 @@ open DifferentialGeometry.Geometry.Operator.WithBoundary
 open DifferentialGeometry.Integral.Measure
 
 noncomputable def directionalDerivativeSmoothScalar
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯)
     (v : SmoothScalarDirichlet q) : SmoothScalarDirichlet q where
   toFun := fun x : M => q.inner x (Y x)
-    ((gradGWithBoundarySection (I := I_half n) q v.smooth v.interior_support :
-      Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-        (TangentSpace (I_half n) : M → Type _)⟯) x)
-  smooth := contMDiff_g_inner_of_smooth_sections (I := I_half n) q Y
-    (gradGWithBoundarySection (I := I_half n) q v.smooth v.interior_support)
+    ((gradGWithBoundarySection (I := halfSpaceModel n) q v.smooth v.interior_support :
+      Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+        (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x)
+  smooth := contMDiff_g_inner_of_smooth_sections (I := halfSpaceModel n) q Y
+    (gradGWithBoundarySection (I := halfSpaceModel n) q v.smooth v.interior_support)
   interior_support := by
     refine (closure_minimal ?_ (isClosed_tsupport v.toFun)).trans v.interior_support
     intro x hx
     apply support_grad_g_with_boundary_section_subset
-      (I := I_half n) q v.smooth v.interior_support
+      (I := halfSpaceModel n) q v.smooth v.interior_support
     intro hzero
     apply hx
     change q.inner x (Y x)
-      ((gradGWithBoundarySection (I := I_half n) q
+      ((gradGWithBoundarySection (I := halfSpaceModel n) q
         v.smooth v.interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x) = 0
+        Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x) = 0
     rw [hzero]
     exact (q.inner x (Y x)).map_zero
 
 omit [T2Space M] [CompactSpace M] in
 private lemma directionalDerivativeSmoothScalar_add
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯)
     (v w : SmoothScalarDirichlet q) :
     directionalDerivativeSmoothScalar q Y (v + w) =
       directionalDerivativeSmoothScalar q Y v +
@@ -79,60 +79,60 @@ private lemma directionalDerivativeSmoothScalar_add
   apply InteriorSmoothScalar.ext
   funext x
   change q.inner x (Y x)
-      ((gradGWithBoundarySection (I := I_half n) q
+      ((gradGWithBoundarySection (I := halfSpaceModel n) q
         (v + w).smooth (v + w).interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x) = _
+        Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x) = _
   rw [InteriorSmoothScalar.grad_g_with_boundary_section_add_apply]
   exact (q.inner x (Y x)).map_add _ _
 
 omit [T2Space M] [CompactSpace M] in
 private lemma directionalDerivativeSmoothScalar_smul
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯)
     (c : ℝ) (v : SmoothScalarDirichlet q) :
     directionalDerivativeSmoothScalar q Y (c • v) =
       c • directionalDerivativeSmoothScalar q Y v := by
   apply InteriorSmoothScalar.ext
   funext x
   change q.inner x (Y x)
-      ((gradGWithBoundarySection (I := I_half n) q
+      ((gradGWithBoundarySection (I := halfSpaceModel n) q
         (c • v).smooth (c • v).interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x) = _
+        Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x) = _
   rw [InteriorSmoothScalar.grad_g_with_boundary_section_smul_apply]
   exact (q.inner x (Y x)).map_smul c _
 
 noncomputable def directionalDerivativeSmooth
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯)
     (v : SmoothScalarDirichlet q) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
+    Lp ℝ 2 (riemannianVolumeMeasure (I := halfSpaceModel n) (M := M) q) :=
   smoothToLpDirichlet q (directionalDerivativeSmoothScalar q Y v)
 
 theorem directionalDerivativeSmooth_coeFn
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯)
     (v : SmoothScalarDirichlet q) :
     (directionalDerivativeSmooth q Y v : M → ℝ) =ᵐ[
-        riemannianVolumeMeasure (I := I_half n) (M := M) q]
+        riemannianVolumeMeasure (I := halfSpaceModel n) (M := M) q]
       fun x : M => q.inner x (Y x)
-        ((gradGWithBoundarySection (I := I_half n) q
+        ((gradGWithBoundarySection (I := halfSpaceModel n) q
           v.smooth v.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x) :=
+          Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x) :=
   MemLp.coeFn_toLp
     (directionalDerivativeSmoothScalar q Y v).memLp_two
 
 noncomputable def directionalDerivativeSmoothLin
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) :
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯) :
     SmoothScalarDirichlet q →ₗ[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) where
+      Lp ℝ 2 (riemannianVolumeMeasure (I := halfSpaceModel n) (M := M) q) where
   toFun := directionalDerivativeSmooth q Y
   map_add' v w := by
     unfold directionalDerivativeSmooth
@@ -144,71 +144,71 @@ noncomputable def directionalDerivativeSmoothLin
 
 omit [T2Space M] in
 lemma exists_directionalDerivativeBound
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) :
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ x : M, q.inner x (Y x) (Y x) ≤ B := by
   classical
   have hcont : Continuous (fun x : M => q.inner x (Y x) (Y x)) :=
     TangentBundle.continuous_g_inner_of_smooth_sections
-      (I := I_half n) q Y Y
+      (I := halfSpaceModel n) q Y Y
   obtain ⟨B₀, hB₀⟩ := ((isCompact_univ (X := M)).image hcont).bddAbove
   refine ⟨max B₀ 0, le_max_right _ _, fun x => ?_⟩
   exact (hB₀ ⟨x, mem_univ _, rfl⟩).trans (le_max_left _ _)
 
 noncomputable def directionalDerivativeBound
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) : ℝ :=
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯) : ℝ :=
   Classical.choose (exists_directionalDerivativeBound q Y)
 
 omit [T2Space M] in
 lemma directionalDerivativeBound_nonneg
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) :
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯) :
     0 ≤ directionalDerivativeBound q Y :=
   (Classical.choose_spec (exists_directionalDerivativeBound q Y)).1
 
 omit [T2Space M] in
 lemma inner_Y_self_le_directionalDerivativeBound
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) (x : M) :
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯) (x : M) :
     q.inner x (Y x) (Y x) ≤ directionalDerivativeBound q Y :=
   (Classical.choose_spec (exists_directionalDerivativeBound q Y)).2 x
 
 omit [T2Space M] [CompactSpace M] in
 private lemma sq_inner_Y_grad_le
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯)
     {B : ℝ} (hY : ∀ x : M, q.inner x (Y x) (Y x) ≤ B)
     (v : SmoothScalarDirichlet q) (x : M) :
     (q.inner x (Y x)
-      ((gradGWithBoundarySection (I := I_half n) q
+      ((gradGWithBoundarySection (I := halfSpaceModel n) q
         v.smooth v.interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x)) ^ 2 ≤
+        Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x)) ^ 2 ≤
       B * q.inner x
-        ((gradGWithBoundarySection (I := I_half n) q
+        ((gradGWithBoundarySection (I := halfSpaceModel n) q
           v.smooth v.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)
-        ((gradGWithBoundarySection (I := I_half n) q
+          Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x)
+        ((gradGWithBoundarySection (I := halfSpaceModel n) q
           v.smooth v.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x) := by
-  let Z := (gradGWithBoundarySection (I := I_half n) q
+          Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x) := by
+  let Z := (gradGWithBoundarySection (I := halfSpaceModel n) q
     v.smooth v.interior_support :
-    Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) x
+    Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x
   have hY0 : 0 ≤ q.inner x (Y x) (Y x) :=
     SmoothRiemannianMetric_inner_self_nonneg q x _
   have hZ0 : 0 ≤ q.inner x Z Z :=
     SmoothRiemannianMetric_inner_self_nonneg q x _
   have hcs := abs_metric_inner_le_sqrt_metric_quadratic
-    (I := I_half n) (M := M) q x (Y x) Z
+    (I := halfSpaceModel n) (M := M) q x (Y x) Z
   have hsq := mul_self_le_mul_self (abs_nonneg _) hcs
   have habs : |q.inner x (Y x) Z| * |q.inner x (Y x) Z| =
       (q.inner x (Y x) Z) ^ 2 := by rw [← sq, sq_abs]
@@ -226,63 +226,63 @@ private lemma sq_inner_Y_grad_le
   exact hsq.trans (mul_le_mul_of_nonneg_right (hY x) hZ0)
 
 private lemma norm_directionalDerivativeSmooth_sq_le_of_bound
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯)
     {B : ℝ} (hB : 0 ≤ B)
     (hY : ∀ x : M, q.inner x (Y x) (Y x) ≤ B)
     (v : SmoothScalarDirichlet q) :
     ‖directionalDerivativeSmooth q Y v‖ ^ 2 ≤ B * ‖v‖ ^ 2 := by
-  let μ := riemannianVolumeMeasure (I := I_half n) (M := M) q
+  let μ := riemannianVolumeMeasure (I := halfSpaceModel n) (M := M) q
   let D := directionalDerivativeSmoothScalar q Y v
   change ‖smoothToLpLinInterior q D‖ ^ 2 ≤ B * ‖v‖ ^ 2
   rw [InteriorSmoothScalar.norm_smoothToLp_sq]
   have hgrad :
       (∫ x, q.inner x
-          ((gradGWithBoundarySection (I := I_half n) q
+          ((gradGWithBoundarySection (I := halfSpaceModel n) q
             v.smooth v.interior_support :
-            Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-              (TangentSpace (I_half n) : M → Type _)⟯) x)
-          ((gradGWithBoundarySection (I := I_half n) q
+            Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+              (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x)
+          ((gradGWithBoundarySection (I := halfSpaceModel n) q
             v.smooth v.interior_support :
-            Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-              (TangentSpace (I_half n) : M → Type _)⟯) x) ∂μ) ≤ ‖v‖ ^ 2 := by
+            Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+              (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x) ∂μ) ≤ ‖v‖ ^ 2 := by
     rw [InteriorSmoothScalar.norm_sq_eq_inner_self]
     unfold interiorSmoothScalarH1Inner
     linarith [v.integral_mul_self_nonneg]
   have hlhs : Integrable (fun x : M => D.toFun x * D.toFun x) μ :=
     D.integrable_mul D
   have hgrad_int : Integrable (fun x : M => q.inner x
-      ((gradGWithBoundarySection (I := I_half n) q
+      ((gradGWithBoundarySection (I := halfSpaceModel n) q
         v.smooth v.interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x)
-      ((gradGWithBoundarySection (I := I_half n) q
+        Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x)
+      ((gradGWithBoundarySection (I := halfSpaceModel n) q
         v.smooth v.interior_support :
-        Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-          (TangentSpace (I_half n) : M → Type _)⟯) x)) μ :=
+        Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+          (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x)) μ :=
     v.integrable_inner_grad v
   have hmono := integral_mono_ae hlhs (hgrad_int.const_mul B)
     (Filter.Eventually.of_forall fun x => by
       change (q.inner x (Y x)
-        ((gradGWithBoundarySection (I := I_half n) q
+        ((gradGWithBoundarySection (I := halfSpaceModel n) q
           v.smooth v.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)) *
+          Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x)) *
         (q.inner x (Y x)
-        ((gradGWithBoundarySection (I := I_half n) q
+        ((gradGWithBoundarySection (I := halfSpaceModel n) q
           v.smooth v.interior_support :
-          Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-            (TangentSpace (I_half n) : M → Type _)⟯) x)) ≤ _
+          Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+            (TangentSpace (halfSpaceModel n) : M → Type _)⟯) x)) ≤ _
       rw [← sq]
       exact sq_inner_Y_grad_le q Y hY v x)
   rw [integral_const_mul] at hmono
   exact hmono.trans (mul_le_mul_of_nonneg_left hgrad hB)
 
 lemma norm_directionalDerivativeSmooth_le_of_bound
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯)
     {B : ℝ} (hB : 0 ≤ B)
     (hY : ∀ x : M, q.inner x (Y x) (Y x) ≤ B)
     (v : SmoothScalarDirichlet q) :
@@ -292,11 +292,11 @@ lemma norm_directionalDerivativeSmooth_le_of_bound
   exact norm_directionalDerivativeSmooth_sq_le_of_bound q Y hB hY v
 
 noncomputable def directionalDerivativeOnSmooth
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) :
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯) :
     SmoothScalarDirichlet q →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := halfSpaceModel n) (M := M) q) :=
   (directionalDerivativeSmoothLin q Y).mkContinuous
     (Real.sqrt (directionalDerivativeBound q Y))
     (norm_directionalDerivativeSmooth_le_of_bound q Y
@@ -304,19 +304,19 @@ noncomputable def directionalDerivativeOnSmooth
       (inner_Y_self_le_directionalDerivativeBound q Y))
 
 noncomputable def directionalDerivativeCLM
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯) :
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯) :
     H1ComplDirichlet q →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := I_half n) (M := M) q) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := halfSpaceModel n) (M := M) q) :=
   ContinuousLinearMap.extend (directionalDerivativeOnSmooth q Y)
     (UniformSpace.Completion.toComplL :
       SmoothScalarDirichlet q →L[ℝ] H1ComplDirichlet q)
 
 theorem directionalDerivativeCLM_smoothToH1ComplDirichlet
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯)
     (v : SmoothScalarDirichlet q) :
     directionalDerivativeCLM q Y
         (smoothToH1ComplDirichlet q v) =
@@ -328,9 +328,9 @@ theorem directionalDerivativeCLM_smoothToH1ComplDirichlet
     (UniformSpace.Completion.isUniformInducing_coe (SmoothScalarDirichlet q)) v
 
 theorem norm_directionalDerivativeCLM_le
-    (q : SmoothRiemannianMetric (I_half n) M)
-    (Y : Cₛ^∞⟮I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (I_half n) : M → Type _)⟯)
+    (q : SmoothRiemannianMetric (halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (halfSpaceModel n) : M → Type _)⟯)
     {B : ℝ} (hB : 0 ≤ B)
     (hY : ∀ x : M, q.inner x (Y x) (Y x) ≤ B) :
     ‖directionalDerivativeCLM q Y‖ ≤ Real.sqrt B := by

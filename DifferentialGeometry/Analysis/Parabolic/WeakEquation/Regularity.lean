@@ -177,7 +177,7 @@ local notation "W" => EuclideanSpace ℝ (Fin (Module.finrank ℝ V))
 
 attribute [local instance] DifferentialGeometry.Analysis.Laplacian.MetricExtension.ClosedCellCoefficients.instT2SpaceEuclideanSpaceRealFinHAddNatOfNat_differentialGeometry
 
-local instance Regularity.instMeasurableSpaceEuclideanSpaceRealFinFinrankHAddNatOfNat_differentialGeometry : MeasurableSpace W :=
+local instance Regularity.euclideanMeasurableSpace : MeasurableSpace W :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ V)) → ℝ)
 
 theorem contDiffOn_of_continuousOn_weighted_weak_equation

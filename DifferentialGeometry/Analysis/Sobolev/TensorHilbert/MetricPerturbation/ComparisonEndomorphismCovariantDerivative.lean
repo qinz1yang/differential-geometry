@@ -92,7 +92,7 @@ private lemma real_le_of_sq_le_mul_self {N K : ℝ} (hN : 0 ≤ N) (hK : 0 ≤ K
   · rw [← h0]; exact hK
   · nlinarith
 
-local instance ComparisonEndomorphismCovariantDerivative.tensorRSRiemannianNormedAddCommGroup_local
+local instance ComparisonEndomorphismCovariantDerivative.tensorRSRiemannianNormedAddCommGroup
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
@@ -251,7 +251,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance ComparisonEndomorphismCovariantDerivative.tensorRSRiemannianNormedAddCommGroup_local2
+local instance ComparisonEndomorphismCovariantDerivative.tensorRSNormedAddCommGroupOfRiemannianBundle
     (r s : ℕ) [h : Bundle.RiemannianBundle (fun b : M ↦ Tensor0SBundle.TensorRSSpace r s I b)]
     (b : M) : NormedAddCommGroup (Tensor0SBundle.TensorRSSpace r s I b) :=
   (h.g.toCore b).toNormedAddCommGroupOfTopology
