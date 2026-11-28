@@ -4,6 +4,7 @@ public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 public import Mathlib.Topology.Sequences
 public import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteHinge
 public import DifferentialGeometry.Analysis.Calculus.UpperSupport.Monotonicity
+public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.LocalToGlobal
 public import Mathlib.Topology.Compactness.CompactlyGeneratedSpace
 
 public section
@@ -82,14 +83,6 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
-  [IsManifold I ∞ M] [SigmaCompactSpace M] [ConnectedSpace M] [CompleteSpace M]
-  [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)] in
-theorem riemannianEDist_toReal_eq_dist (p q : M) :
-    (riemannianEDist I p q).toReal = dist p q := by
-  rw [← IsRiemannianManifold.out (I := I), edist_dist,
-    ENNReal.toReal_ofReal dist_nonneg]
-
 omit [ConnectedSpace M] in
 theorem soul_unit_minimizing_initial
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
@@ -97,10 +90,11 @@ theorem soul_unit_minimizing_initial
     ∃ u : TangentSpace I p, g.inner p u u = 1 ∧
       intrinsicGeodesic (I := I) g hEnorm p u (dist p q) = q := by
   have hd' : 0 < (riemannianEDist I p q).toReal := by
-    rwa [riemannianEDist_toReal_eq_dist (I := I)]
+    rwa [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   obtain ⟨u, hu, hend⟩ :=
     exists_unit_intrinsic_vector_of_pos_distance (I := I) g hEnorm p q hd'
-  exact ⟨u, hu, by simpa only [riemannianEDist_toReal_eq_dist (I := I)] using hend⟩
+  exact ⟨u, hu, by
+    simpa only [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)] using hend⟩
 
 omit [ConnectedSpace M] in
 theorem soul_isCompact_closedBall
@@ -120,7 +114,8 @@ theorem soul_isCompact_closedBall
   have hn := hEnorm p v
   rw [← ofReal_norm] at hn
   have hn' := (ENNReal.ofReal_eq_ofReal_iff (norm_nonneg v) (Real.sqrt_nonneg _)).mp hn
-  rw [Metric.mem_closedBall, dist_zero_right, hn', hlen, riemannianEDist_toReal_eq_dist (I := I)]
+  rw [Metric.mem_closedBall, dist_zero_right, hn', hlen,
+    Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
   simpa only [Metric.mem_closedBall, dist_comm] using hq
 
 end DifferentialGeometry.Geometry.Topology

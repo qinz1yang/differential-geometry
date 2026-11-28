@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Integration.Measure.Polar.Evaluation
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Domain.NoConjugatePoints
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.VolumePushforward
+public import DifferentialGeometry.Geometry.Exponential.VolumeDensity
 
 @[expose] public section
 
@@ -29,7 +30,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [RiemannianBundle (fun x : M => TangentSpace I x)]
 
 attribute [local instance] DifferentialGeometry.Integral.Measure.borelMeasurableSpace
-local instance Interior.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
+attribute [local instance] VolumeDensity.instBorelSpace_differentialGeometry
 local instance Interior.instMeasTangent (x : M) :
     MeasurableSpace (TangentSpace I x) := borel _
 private local instance instBorelTangent (x : M) :

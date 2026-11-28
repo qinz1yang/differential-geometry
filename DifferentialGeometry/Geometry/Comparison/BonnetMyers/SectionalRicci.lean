@@ -129,7 +129,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [RiemannianBundle (fun (x : M) ↦ TangentSpace I x)]
 
 attribute [local instance] borelMeasurableSpace
-local instance EuclideanStrict.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
+attribute [local instance] VolumeDensity.instBorelSpace_differentialGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

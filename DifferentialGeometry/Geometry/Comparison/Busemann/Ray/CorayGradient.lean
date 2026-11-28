@@ -48,14 +48,14 @@ private theorem gradient_dist_of_minimizing_exp
     smooth_distance_upper_support_of_minimizing_exp (I := I) g hEnorm q v hv
       (by
         simpa only
-          [_root_.DifferentialGeometry.Geometry.Topology.riemannianEDist_toReal_eq_dist (I := I)]
+          [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
           using hmin)
   have heq := gradientFun_eq_of_differentiable_lower_support (I := I) g
     (hρ.mdifferentiableAt (by simp)) hd
     (hmin.symm.trans hcontact.symm)
     (by
       simpa only
-        [_root_.DifferentialGeometry.Geometry.Topology.riemannianEDist_toReal_eq_dist (I := I)]
+        [Collapse.riemannianEDist_toReal_eq_dist_of_isRiemannian (I := I)]
         using hbound)
   exact heq.symm.trans hgrad
 

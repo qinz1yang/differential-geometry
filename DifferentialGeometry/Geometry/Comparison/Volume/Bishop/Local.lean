@@ -28,7 +28,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (∞ : WithTop ℕ∞) M] [T2Space M] [SigmaCompactSpace M]
 
 attribute [local instance] borelMeasurableSpace
-local instance Local.instBorelSpace_differentialGeometry : BorelSpace E := ⟨rfl⟩
+attribute [local instance] VolumeDensity.instBorelSpace_differentialGeometry
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
