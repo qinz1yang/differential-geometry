@@ -143,7 +143,7 @@ theorem capHeight_axis_error (ε : ℝ) (hε : 0 < ε) (p : ℝ × E2) :
         (norm_nonneg p.2) (Real.sq_sqrt (by positivity))
         (capHeight_norm_le ε hε p.2))
 
-def capProduct_toThree_Isometry (ε : ℝ) (hε : 0 < ε) :
+def capProductCoordinatesIsometryEquiv (ε : ℝ) (hε : 0 < ε) :
     let threeMetric := inducedMetricSpace (capThreeMetric ε hε)
     let _ := threeMetric.toPseudoEMetricSpace
     let productMetric := inducedMetricSpace (capProductMetric ε hε)
@@ -191,7 +191,7 @@ theorem capThree_axis_infDist (ε : ℝ) (hε : 0 < ε) (x : E3) :
   let productMetric := inducedMetricSpace (capProductMetric ε hε)
   let _ := productMetric.toPseudoEMetricSpace
   let _ := productMetric.toPseudoMetricSpace
-  let e := capProduct_toThree_Isometry ε hε
+  let e := capProductCoordinatesIsometryEquiv ε hε
   have h := Metric.infDist_image e.isometry
     (x := capProductCoordinates.symm x) (t := capProductAxis)
   have he : (e : (ℝ × E2) → E3) = capProductCoordinates := rfl
