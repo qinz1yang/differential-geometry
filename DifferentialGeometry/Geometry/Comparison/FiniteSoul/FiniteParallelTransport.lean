@@ -546,9 +546,9 @@ theorem inner_eq_of_pvf_univ (hr : 1 ≤ r)
     have hco : IsCoercive (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p σ).proj)) :=
       isCoercive_chartCoeffFinite g hxσ
     have hDsymm := fderiv_apply_symm_of_eventually hbd
-      (Filter.Eventually.of_forall fun z u v => chartCoeffFinite_symm g q z u v)
+      (Filter.Eventually.of_forall fun z u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v)
     have hcompat := raisedKoszulOp_add_raisedKoszulOp_flip hco
-      (fun u v => chartCoeffFinite_symm g q _ u v) _ hDsymm
+      (fun u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q _ u v) _ hDsymm
       (extChartAt I.tangent (⟨q, 0⟩ : TangentBundle I M) (g.geodesicFlow p σ)).2
       (chartRepFinite g p q V σ) (chartRepFinite g p q W σ)
     simp only [parallelCoeffFinite, chartChristoffelFinite, neg_apply, map_neg, add_apply]

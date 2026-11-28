@@ -182,7 +182,7 @@ theorem chartCoeffFinite_data (hr : 1 ≤ r)
   have h2 : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := two_le_coe_add_one hr
   refine ⟨((contDiffOn_chartCoeffFinite g h2 (WithTop.coe_le_coe.mpr le_top) q).contDiffAt
     ((isOpen_extChartAt_target q).mem_nhds hy)), Eventually.of_forall fun z u v =>
-      chartCoeffFinite_symm g q z u v, isCoercive_chartCoeffFinite g hy⟩
+      DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v, isCoercive_chartCoeffFinite g hy⟩
 
 theorem finiteRm04_eq_chart (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) {q y : M}
@@ -201,7 +201,7 @@ theorem finiteRm04_eq_chart (hr : 1 ≤ r)
     exact (extChartAt I q).map_source hz.2
   have h := DifferentialGeometry.Analysis.coefficientRm04_transition (isOpen_transition_source y q)
     (isOpen_extChartAt_target q) ((contDiffOn_chartCoeffFinite g h2 (WithTop.coe_le_coe.mpr le_top) q))
-    (fun z _ u v => chartCoeffFinite_symm g q z u v) (fun z hz => isCoercive_chartCoeffFinite g hz)
+    (fun z _ u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v) (fun z hz => isCoercive_chartCoeffFinite g hz)
     ((contDiffOn_ext_coord_change (I := I) (n := ∞) q y).of_le (m := 3) (by simp)) hmaps
     (fun z hz => isInvertible_fderiv_transition hz)
     (fun z hz u v => chartCoeffFinite_transition g hz u v) hmem
@@ -243,7 +243,7 @@ theorem finiteRm04_le_of_sectional (hr : 1 ≤ r)
   have hXX : g.inner y X X = b x (D X) (D X) := inner_eq_chartCoeffFinite g hyy X X
   have huu : g.inner y u u = b x (D u) (D u) := inner_eq_chartCoeffFinite g hyy u u
   have hgram := DifferentialGeometry.Analysis.bilin_gram_nonneg (B := b x)
-    (fun p q => chartCoeffFinite_symm g y x p q)
+    (fun p q => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g y x p q)
     (fun w => by
       obtain ⟨C, hC, hCw⟩ := hco
       exact (by positivity : (0 : ℝ) ≤ C * ‖w‖ * ‖w‖).trans (hCw w)) (D X) (D u)
@@ -261,7 +261,7 @@ theorem finiteRm04_le_of_sectional (hr : 1 ≤ r)
           (mem_extChartAt_source y) X u
       have hK := e ▸ hsec X u
       have hden := DifferentialGeometry.Analysis.bilin_gram_pos_of_linearIndependent
-        (fun p q => chartCoeffFinite_symm g y x p q) hco hind
+        (fun p q => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g y x p q) hco hind
       rw [DifferentialGeometry.Analysis.coefficientSectional_def] at hK
       have h := mul_le_mul_of_nonneg_right hK hden.le
       rwa [div_mul_cancel₀ _ hden.ne'] at h

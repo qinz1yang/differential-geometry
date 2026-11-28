@@ -217,7 +217,7 @@ theorem transverseSpeedSq_le_one_of_parallel
       have hcoef := continuousAt_coefficientRm04_comp (b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q)
         (isOpen_extChartAt_target q)
         (contDiffOn_chartCoeffFinite g (two_le_coe_add_one hr1) (WithTop.coe_le_coe.mpr le_top) q)
-        (fun y _ u v => chartCoeffFinite_symm g q y u v) (fun y hy => isCoercive_chartCoeffFinite g hy)
+        (fun y _ u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q y u v) (fun y hy => isCoercive_chartCoeffFinite g hy)
         hPosc ((extChartAt I q).map_source (mem_extChartAt_source q)) (hEc k) hVelc hVelc (hEc i)
       refine hcoef.congr ?_
       filter_upwards [hG] with h hh
