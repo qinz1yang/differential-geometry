@@ -40,7 +40,7 @@ lemma antidiagonalTupleGrid_eq_boundedFactorGrid (b : ℕ → ℝ) {K k : ℕ} (
 
 lemma boundedFactorGrid_zero (b : ℕ → ℝ) (K : ℕ) : boundedFactorGrid b K 0 = 1 := by
   rw [← antidiagonalTupleGrid_eq_boundedFactorGrid b (Nat.zero_le K)]
-  exact antidiagonalTupleGrid_zero b
+  exact compositionGrid_zero b
 
 lemma boundedFactorGrid_mono_bound (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {K K' : ℕ}
     (hK : K ≤ K') (k : ℕ) :

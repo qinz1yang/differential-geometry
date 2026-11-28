@@ -858,7 +858,7 @@ theorem deTurckLieConnectionDifferenceDerivCoeffField_covariant_pointwise_tame_b
     have h := hCPT g₁ T htie hδ_le hδ0 hbound 0 x
     rwa [show antidiagonalTupleGridPartialSum b (0 + 1) = 1 from by
           rw [antidiagonalTupleGridPartialSum, Finset.sum_range_one,
-            Combinatorics.antidiagonalTupleGrid_zero],
+            Combinatorics.compositionGrid_zero],
         mul_one] at h
   have hWi : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (6 + i) x
       ((iteratedCovGrad (I := I) g₀ 2 6 i

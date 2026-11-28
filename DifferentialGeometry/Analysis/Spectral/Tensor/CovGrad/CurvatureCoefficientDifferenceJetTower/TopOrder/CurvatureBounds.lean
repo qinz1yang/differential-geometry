@@ -430,7 +430,7 @@ theorem exists_ricEndoBackgroundDifferenceField_top_order_split
     have hsF0 : riemannianFiberNormSq (I := I) (M := M) g₀ 1 1 x (sF.toSection x) ≤ S 0 := by
       have h := hS g₁ T htie hδ_le hδ0 hbound 0 x
       rw [iteratedCovGrad_zero] at h
-      rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
+      rw [Combinatorics.compositionGrid_zero, mul_one] at h
       exact h
     have hb_nn := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
       ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x)
@@ -552,7 +552,7 @@ theorem exists_ricEndoBackgroundDifferenceField_top_order_split
           S 0 := by
         have h := hS g₁ T htie hδ_le hδ0 hbound 0 x
         rw [iteratedCovGrad_zero] at h
-        rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
+        rw [Combinatorics.compositionGrid_zero, mul_one] at h
         exact h
       have hsF_nn := riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 1 x
         (sF.toSection x)
@@ -690,7 +690,7 @@ theorem exists_ricEndoBackgroundDifferenceField_top_order_split
                 (sF.toSection x) ≤ S 0 := by
               have h := hS g₁ T htie hδ_le hδ0 hbound 0 x
               rw [iteratedCovGrad_zero] at h
-              rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
+              rw [Combinatorics.compositionGrid_zero, mul_one] at h
               exact h
             have hIdx := hcId x
             rw [hInsId_def] at *
@@ -1858,7 +1858,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
         CD 0 := by
       have h := hCD g₁ T htie hδ_le hδ0 hbound 0 x
       rw [iteratedCovGrad_zero] at h
-      rw [Finset.sum_range_one, Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
+      rw [Finset.sum_range_one, Combinatorics.compositionGrid_zero, mul_one] at h
       rw [hDpt_def]
       exact h
     have hT1 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x
@@ -2043,7 +2043,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
           CD 0 := by
         have h := hCD g₁ T htie hδ_le hδ0 hbound 0 x
         rw [iteratedCovGrad_zero] at h
-        rw [Finset.sum_range_one, Combinatorics.antidiagonalTupleGrid_zero, mul_one] at h
+        rw [Finset.sum_range_one, Combinatorics.compositionGrid_zero, mul_one] at h
         rw [hDpt_def]
         exact h
       have hpiece1 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 (2 + i) x

@@ -868,7 +868,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_riemannLoweringDifference_diagonal
           ∑ k ∈ Finset.range (i' + 1), Combinatorics.compositionGrid b k := by
       cases i' with
       | zero =>
-          rw [Finset.sum_range_one, Combinatorics.antidiagonalTupleGrid_zero, mul_one,
+          rw [Finset.sum_range_one, Combinatorics.compositionGrid_zero, mul_one,
             iteratedCovGrad_zero]
           refine le_trans
             (riemannianFiberNormSq_ccTensor02Symm_zero_le_of_ball

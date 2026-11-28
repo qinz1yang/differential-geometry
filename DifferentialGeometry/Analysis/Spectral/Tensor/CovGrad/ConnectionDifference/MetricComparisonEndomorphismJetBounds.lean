@@ -1248,7 +1248,7 @@ theorem invDiff_zero_uniform
           ((iteratedCovGrad (I := I) g₀ 0 2 j T).toSection x)) i from rfl]
   rcases i with _ | i'
   · rw [iteratedCovGrad_zero,
-      DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_zero, mul_one]
+      DifferentialGeometry.Combinatorics.compositionGrid_zero, mul_one]
     refine le_trans hE0 ?_
     have hrc : 0 ≤ (DifferentialGeometry.Combinatorics.antidiagonalTupleGridCoefficientSum A B 0).1 :=
       (DifferentialGeometry.Combinatorics.antidiagonalTupleGridCoefficientSum_nonneg A B hA hB 0).1

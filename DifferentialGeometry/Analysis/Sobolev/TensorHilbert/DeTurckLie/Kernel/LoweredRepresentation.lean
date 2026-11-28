@@ -775,7 +775,7 @@ theorem sharpFlatEndoCc_covariant_antidiagonal_bound
     match l with
     | 0 =>
         rw [iteratedCovGrad_zero]
-        rw [Combinatorics.antidiagonalTupleGrid_zero, mul_one]
+        rw [Combinatorics.compositionGrid_zero, mul_one]
         exact hcid x
     | (m + 1) =>
         rw [iteratedCovGrad_slotInsert_self_eq_zero (I := I) (M := M) g₀ m]

@@ -23,11 +23,6 @@ local notation "general_consQ_injective" => consQ_injective
 
 local notation "general_consQ_mem" => consQ_mem
 
-lemma antidiagonalTupleGrid_zero (b : ℕ → ℝ) :
-    compositionGrid b 0 = 1 := by
-  rw [compositionGrid, Finset.sum_range_one,
-    Finset.Nat.antidiagonalTuple_zero_zero, Finset.sum_singleton, Fin.prod_univ_zero]
-
 private def consQ (q n : ℕ) (e : Fin n → ℕ) : Fin (n + 1) → ℕ := Fin.cons q e
 
 private lemma consQ_injective (q n : ℕ) :
@@ -79,7 +74,7 @@ theorem antidiagonalTupleGrid_convolution_bound
   | _ i ih =>
     match i with
     | 0 =>
-      rw [antidiagonalTupleGrid_zero, mul_one]
+      rw [compositionGrid_zero, mul_one]
       change a 0 ≤ (antidiagonalTupleGridCoefficientSum A B 0).1
       rw [antidiagonalTupleGridCoefficientSum]; exact hbase
     | (m + 1) =>
@@ -144,7 +139,7 @@ lemma antidiagonalTupleGrid_le_window (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) 
 
 lemma one_le_antidiagonalTupleGridWindow (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {w : ℕ}
     (hw : 0 < w) : 1 ≤ antidiagonalTupleGridWindow b w := by
-  rw [← antidiagonalTupleGrid_zero b]
+  rw [← compositionGrid_zero b]
   exact antidiagonalTupleGrid_le_window b hb hw
 
 noncomputable def antidiagonalTupleGridWindowMulConst (a c : ℕ) : ℝ :=
@@ -314,7 +309,7 @@ theorem antidiagonalTupleGridWindowShift {b : ℕ → ℝ} (hb : ∀ j, 0 ≤ b 
     mul_nonneg (pow_nonneg hΛ0 m) (compositionGridCount_nonneg m)
   rcases Nat.eq_zero_or_pos m with hm0 | hm1
   · subst hm0
-    rw [antidiagonalTupleGrid_zero, pow_zero, one_mul]
+    rw [compositionGrid_zero, pow_zero, one_mul]
     have hcount : compositionGridCount 0 = 1 := by
       rw [compositionGridCount, Finset.sum_range_one,
         Finset.Nat.antidiagonalTuple_zero_zero]

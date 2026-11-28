@@ -627,7 +627,7 @@ private theorem fullSlot_cap
       Combinatorics.compositionGrid
         (fun j => riemannianFiberNormSq (I := I) (M := M) g 0 (2 + j) x
           ((iteratedCovGrad (I := I) g 0 2 j P).toSection x)) 0 from rfl,
-    DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_zero,
+    DifferentialGeometry.Combinatorics.compositionGrid_zero,
     iteratedCovGrad_zero, mul_one] at hD0
   have hD2 := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
     (I := I) (M := M) g 2
