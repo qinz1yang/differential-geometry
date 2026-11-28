@@ -30,8 +30,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
 attribute [local instance] PointedFlowData.topology
 local instance instChartedSpacePoleEndpointTerminalMass : ChartedSpace H F.M := F.charted
 local instance instIsManifoldPoleEndpointTerminalMass : IsManifold I ∞ F.M := F.smooth
-local instance PoleEndpointTerminalMass.instSigmaCompactSpaceM_2 : SigmaCompactSpace F.M := F.sigmaCompact
-local instance PoleEndpointTerminalMass.instT2SpaceM_2 : T2Space F.M := F.t2
+attribute [local instance] PointedFlowData.sigmaCompact PointedFlowData.t2
 
 attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.charted PointedRiemannianManifold.smooth
