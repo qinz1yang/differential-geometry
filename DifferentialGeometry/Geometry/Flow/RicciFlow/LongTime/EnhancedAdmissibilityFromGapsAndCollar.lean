@@ -85,11 +85,11 @@ theorem enhanced_surgery_full_existence_of_gaps_and_collar (P : OrientedThreeSta
   obtain ⟨εfull, hεfull, hfullp⟩ := hfull_ceiling P g
   have hε₀ := epsilon0_pos.{u} Γf.epsilon (max Γf.C1s Γf.Cbirth)
     (max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ))) P
-  have hεT : 0 < εK_threshold (fun _ => εκ Γf) (fun _ => εsp Γ Γf) (fun _ => εP6 Γ Γf)
+  have hεT : 0 < minAccuracyThreshold (fun _ => εκ Γf) (fun _ => εsp Γ Γf) (fun _ => εP6 Γ Γf)
       (fun _ => εfull Γf) Γ :=
-    εK_threshold_pos (fun _ => hεκ Γf) (fun _ => hεsp Γ Γf) (fun _ => hεP6 Γ Γf)
+    minAccuracyThreshold_pos (fun _ => hεκ Γf) (fun _ => hεsp Γ Γf) (fun _ => hεP6 Γ Γf)
       (fun _ => hεfull Γf) Γ
-  have hεR : 0 < min εProf.{u} (min (εK_threshold (fun _ => εκ Γf)
+  have hεR : 0 < min εProf.{u} (min (minAccuracyThreshold (fun _ => εκ Γf)
       (fun _ => εsp Γ Γf) (fun _ => εP6 Γ Γf) (fun _ => εfull Γf) Γ)
       (epsilon0.{u} Γf.epsilon (max Γf.C1s Γf.Cbirth)
         (max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ))) P)) :=
@@ -97,10 +97,10 @@ theorem enhanced_surgery_full_existence_of_gaps_and_collar (P : OrientedThreeSta
   obtain ⟨pB, prepared, hbase, hdist, hres, hPB, hcollar, hstep⟩ := hmake (Rn Γf) (mn Γf) _ hεR
   obtain ⟨hacc, hradB, hordB⟩ := pBase_bounds_of_reserve hbase hres
   have haccProf : pB.modelAccuracy ≤ εProf.{u} := hacc.trans (min_le_left _ _)
-  have haccT : pB.modelAccuracy ≤ εK_threshold (fun _ => εκ Γf) (fun _ => εsp Γ Γf)
+  have haccT : pB.modelAccuracy ≤ minAccuracyThreshold (fun _ => εκ Γf) (fun _ => εsp Γ Γf)
       (fun _ => εP6 Γ Γf) (fun _ => εfull Γf) Γ :=
     hacc.trans ((min_le_right _ _).trans (min_le_left _ _))
-  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := εK_threshold_le _ _ _ _ Γ haccT
+  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := minAccuracyThreshold_le _ _ _ _ Γ haccT
   have hacc₀ : pB.modelAccuracy ≤ epsilon0.{u} Γf.epsilon (max Γf.C1s Γf.Cbirth)
       (max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ))) P :=
     hacc.trans ((min_le_right _ _).trans (min_le_right _ _))

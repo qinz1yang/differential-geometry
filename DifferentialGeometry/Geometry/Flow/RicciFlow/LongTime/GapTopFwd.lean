@@ -695,14 +695,14 @@ theorem exists_enhancedSurgeryProfileFull_of_small_volume_spine (P : OrientedThr
   obtain ⟨εfull, hεfull, hfullp⟩ := hfull
   obtain ⟨ε₀, hε₀, hS8wire⟩ := s8_of_smallVolSeed.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
     (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) P
-  have hεR : 0 < min εProf.{u} (min (εK_threshold εκ εsp εP6 εfull Γ) ε₀) :=
-    lt_min εProf_pos (lt_min (εK_threshold_pos hεκ hεsp hεP6 hεfull Γ) hε₀)
+  have hεR : 0 < min εProf.{u} (min (minAccuracyThreshold εκ εsp εP6 εfull Γ) ε₀) :=
+    lt_min εProf_pos (lt_min (minAccuracyThreshold_pos hεκ hεsp hεP6 hεfull Γ) hε₀)
   obtain ⟨pB, prepared, hbase, hdist, hres, hcollar, hstep⟩ := hmake _ hεR
   obtain ⟨hacc, hradB, hordB⟩ := pBase_bounds_of_reserve hbase hres
   have haccProf : pB.modelAccuracy ≤ εProf.{u} := hacc.trans (min_le_left _ _)
-  have haccT : pB.modelAccuracy ≤ εK_threshold εκ εsp εP6 εfull Γ :=
+  have haccT : pB.modelAccuracy ≤ minAccuracyThreshold εκ εsp εP6 εfull Γ :=
     hacc.trans ((min_le_right _ _).trans (min_le_left _ _))
-  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := εK_threshold_le εκ εsp εP6 εfull Γ haccT
+  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := minAccuracyThreshold_le εκ εsp εP6 εfull Γ haccT
   have hacc₀ : pB.modelAccuracy ≤ ε₀ := hacc.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hP3 : CollarWindowSupply.{u} pB := ⟨hcollar, hradB⟩
   have hprof : ModelConstraintsSupply pB εProf.{u} := by
@@ -908,14 +908,14 @@ theorem exists_enhancedSurgeryProfileFull_of_spine_and_ceiling_full_neck (P : Or
   obtain ⟨εfull, hεfull, hfullp⟩ := hfull
   obtain ⟨ε₀, hε₀, hS8wire⟩ := s8_of_smallVol.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
     (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) P
-  have hεR : 0 < min εProf.{u} (min (εK_threshold εκ εsp εP6 εfull Γ) ε₀) :=
-    lt_min εProf_pos (lt_min (εK_threshold_pos hεκ hεsp hεP6 hεfull Γ) hε₀)
+  have hεR : 0 < min εProf.{u} (min (minAccuracyThreshold εκ εsp εP6 εfull Γ) ε₀) :=
+    lt_min εProf_pos (lt_min (minAccuracyThreshold_pos hεκ hεsp hεP6 hεfull Γ) hε₀)
   obtain ⟨pB, prepared, hbase, hdist, hres, hcollar, hstep⟩ := hmake _ hεR
   obtain ⟨hacc, hradB, hordB⟩ := pBase_bounds_of_reserve hbase hres
   have haccProf : pB.modelAccuracy ≤ εProf.{u} := hacc.trans (min_le_left _ _)
-  have haccT : pB.modelAccuracy ≤ εK_threshold εκ εsp εP6 εfull Γ :=
+  have haccT : pB.modelAccuracy ≤ minAccuracyThreshold εκ εsp εP6 εfull Γ :=
     hacc.trans ((min_le_right _ _).trans (min_le_left _ _))
-  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := εK_threshold_le εκ εsp εP6 εfull Γ haccT
+  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := minAccuracyThreshold_le εκ εsp εP6 εfull Γ haccT
   have hacc₀ : pB.modelAccuracy ≤ ε₀ := hacc.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hP3 : CollarWindowSupply.{u} pB := ⟨hcollar, hradB⟩
   have hprof : ModelConstraintsSupply pB εProf.{u} := by
@@ -1169,14 +1169,14 @@ theorem enhanced_surgery_full_existence_of_gaps_general (P : OrientedThreeStage.
   obtain ⟨εfull, hεfull, hfullp⟩ := hfull_ceiling P g
   obtain ⟨ε₀, hε₀, hS8wire⟩ := s8_of_smallVolSeed.{u} Γ.epsilon (firstClosedTermCeiling.{u} X1 Γ)
     (secondClosedTermCeiling.{u} X2 Γ) P
-  have hεR : 0 < min εProf.{u} (min (εK_threshold εκ εsp εP6 εfull Γ) ε₀) :=
-    lt_min εProf_pos (lt_min (εK_threshold_pos hεκ hεsp hεP6 hεfull Γ) hε₀)
+  have hεR : 0 < min εProf.{u} (min (minAccuracyThreshold εκ εsp εP6 εfull Γ) ε₀) :=
+    lt_min εProf_pos (lt_min (minAccuracyThreshold_pos hεκ hεsp hεP6 hεfull Γ) hε₀)
   obtain ⟨pB, prepared, hbase, hdist, hres, hcollar, hstep⟩ := hmake _ hεR
   obtain ⟨hacc, hradB, hordB⟩ := pBase_bounds_of_reserve hbase hres
   have haccProf : pB.modelAccuracy ≤ εProf.{u} := hacc.trans (min_le_left _ _)
-  have haccT : pB.modelAccuracy ≤ εK_threshold εκ εsp εP6 εfull Γ :=
+  have haccT : pB.modelAccuracy ≤ minAccuracyThreshold εκ εsp εP6 εfull Γ :=
     hacc.trans ((min_le_right _ _).trans (min_le_left _ _))
-  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := εK_threshold_le εκ εsp εP6 εfull Γ haccT
+  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := minAccuracyThreshold_le εκ εsp εP6 εfull Γ haccT
   have hacc₀ : pB.modelAccuracy ≤ ε₀ := hacc.trans ((min_le_right _ _).trans (min_le_right _ _))
   have hP3 : CollarWindowSupply.{u} pB := ⟨hcollar, hradB⟩
   have hprof : ModelConstraintsSupply pB εProf.{u} := by
@@ -1745,16 +1745,16 @@ theorem enhanced_surgery_full_existence_of_forward_gaps_general (P : OrientedThr
   obtain ⟨εfull, hεfull, hfullp⟩ := hfull_ceiling P g
   have hε₀ := epsilon0_pos.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
     (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) P
-  have hεR : 0 < min εProf.{u} (min (εK_threshold εκ εsp εP6 εfull Γ)
+  have hεR : 0 < min εProf.{u} (min (minAccuracyThreshold εκ εsp εP6 εfull Γ)
       (epsilon0.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
         (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) P)) :=
-    lt_min εProf_pos (lt_min (εK_threshold_pos hεκ hεsp hεP6 hεfull Γ) hε₀)
+    lt_min εProf_pos (lt_min (minAccuracyThreshold_pos hεκ hεsp hεP6 hεfull Γ) hε₀)
   obtain ⟨pB, prepared, hbase, hdist, hres, hcollar, hstep⟩ := hmake _ hεR
   obtain ⟨hacc, hradB, hordB⟩ := pBase_bounds_of_reserve hbase hres
   have haccProf : pB.modelAccuracy ≤ εProf.{u} := hacc.trans (min_le_left _ _)
-  have haccT : pB.modelAccuracy ≤ εK_threshold εκ εsp εP6 εfull Γ :=
+  have haccT : pB.modelAccuracy ≤ minAccuracyThreshold εκ εsp εP6 εfull Γ :=
     hacc.trans ((min_le_right _ _).trans (min_le_left _ _))
-  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := εK_threshold_le εκ εsp εP6 εfull Γ haccT
+  obtain ⟨haccκ, haccsp, haccP6, haccfull⟩ := minAccuracyThreshold_le εκ εsp εP6 εfull Γ haccT
   have hacc₀ : pB.modelAccuracy ≤ epsilon0.{u} Γ.epsilon (max Γ.C1s Γ.Cbirth)
       (max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ))) P :=
     hacc.trans ((min_le_right _ _).trans (min_le_right _ _))
