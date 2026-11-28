@@ -44,11 +44,11 @@ local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] instMetricN_LPA06_LPA02b
+attribute [local instance] LocalChartAtlas.instMetricSpaceNChartFibres
 
-attribute [local instance] instChartedN_LPA06_LPA02b
+attribute [local instance] LocalChartAtlas.instChartedSpaceNChartFibres
 
-attribute [local instance] instMetricC_LPA06_LPA02b
+attribute [local instance] LocalChartAtlas.instMetricSpaceCChartFibres
 theorem simultaneous_finite_local_cover
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) :

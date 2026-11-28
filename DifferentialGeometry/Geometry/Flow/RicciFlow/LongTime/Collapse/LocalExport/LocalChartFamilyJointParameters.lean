@@ -34,11 +34,11 @@ local notation "ℝ¹" => EuclideanSpace ℝ (Fin 1)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] instMetricN_FAM2b
+attribute [local instance] LocalChartAtlas.instMetricSpaceNTolerances
 
-attribute [local instance] instChartedN_FAM2b
+attribute [local instance] LocalChartAtlas.instChartedSpaceNTolerances
 
-attribute [local instance] instMetricC_FAM2b
+attribute [local instance] LocalChartAtlas.instMetricSpaceCTolerances
 
 theorem exists_c14_staged_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : LocalChartFamilyTolerances) :

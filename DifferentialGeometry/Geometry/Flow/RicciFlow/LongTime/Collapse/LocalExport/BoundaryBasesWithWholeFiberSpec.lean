@@ -58,7 +58,7 @@ theorem exists_boundaryBases_with_wholeFiberSpec (hβ2 : β 2 ≤ 1 / 10000000) 
     (C.basesCore hβ2 hγ hσ hb) (fun st _ hp => C.baseSource_plateau st hp)
     C.baseSet_eq_later_native
     (C.basesCore_hemb hβ2 hγ hd hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1)
-    C.edgeParentSet_near_four_delta hU hcut hsub hrk
+    C.edgeParentSetNearFourDelta hU hcut hsub hrk
     (fun _ hy => C.circle_chart hc' hβ2 hγ hd hy)
     (fun _ hy => C.slim_chart hc' hK hy)
     (fun _ hy => C.edge_chart hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1 hy)

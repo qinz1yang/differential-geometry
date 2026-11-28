@@ -114,17 +114,17 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-local instance instMetricN_BPCm
+local instance LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instMetricSpaceNBoundaryCircleModel
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN_BPCm
+local instance LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instChartedSpaceNBoundaryCircleModel
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC_BPCm
+local instance LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instMetricSpaceCBoundaryCircleModel
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a

@@ -90,19 +90,19 @@ variable {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
 
-local instance instMetricN_TCP03E_KA4_BAUGP
+local instance LocalChartFamilyWithEdgeFamilyOn.instMetricSpaceNBoundaryEdgeComparison
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN_TCP03E_KA4_BAUGP
+local instance LocalChartFamilyWithEdgeFamilyOn.instChartedSpaceNBoundaryEdgeComparison
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC_TCP03E_KA4_BAUGP
+local instance LocalChartFamilyWithEdgeFamilyOn.instMetricSpaceCBoundaryEdgeComparison
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=

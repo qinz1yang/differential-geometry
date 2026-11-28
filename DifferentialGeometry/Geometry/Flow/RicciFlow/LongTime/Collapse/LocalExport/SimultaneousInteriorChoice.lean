@@ -34,11 +34,11 @@ local notation "I3" => 𝓘(ℝ, EuclideanSpace ℝ (Fin 3))
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-attribute [local instance] instMetricN_LPA02b
+attribute [local instance] LocalChartAtlas.instMetricSpaceNFamilyFibres
 
-attribute [local instance] instChartedN_LPA02b
+attribute [local instance] LocalChartAtlas.instChartedSpaceNFamilyFibres
 
-attribute [local instance] instMetricC_LPA02b
+attribute [local instance] LocalChartAtlas.instMetricSpaceCFamilyFibres
 
 theorem simultaneous_interior_choice
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)

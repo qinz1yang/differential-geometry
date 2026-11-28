@@ -62,7 +62,7 @@ theorem M₁_saturated (st : Fin 3) (hst : st ≠ 1) :
 
 end BoundaryInitialCoresSpecSat
 
-def BoundaryInitialCoresSpec.toSat_of_source_empty
+def BoundaryInitialCoresSpec.toSatOfSourceEmpty
     {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryStageBases C}
     (ZC : BoundaryInitialCoresSpec C) (h : ∀ st, st ≠ 1 → Bs.source st = ∅) :
     BoundaryInitialCoresSpecSat C Bs where
@@ -71,10 +71,10 @@ def BoundaryInitialCoresSpec.toSat_of_source_empty
     rw [h st hst] at hp
     exact (notMem_empty p hp).elim
 
-theorem BoundaryInitialCoresSpec.toSat_of_source_empty_toSpec
+theorem BoundaryInitialCoresSpec.toSatOfSourceEmpty_toSpec
     {C : BoundaryStageChain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryStageBases C}
     (ZC : BoundaryInitialCoresSpec C) (h : ∀ st, st ≠ 1 → Bs.source st = ∅) :
-    (ZC.toSat_of_source_empty h).toBoundaryInitialCoresSpec = ZC :=
+    (ZC.toSatOfSourceEmpty h).toBoundaryInitialCoresSpec = ZC :=
   rfl
 
 namespace BoundaryStageChain
@@ -90,7 +90,7 @@ variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : 
     S.family.zero.centres = ∅)
 
 def emptyInitialCoresSat : BoundaryInitialCoresSpecSat C (C.emptyBoundaryBases hc hF) :=
-  (C.emptyInitialCores hz0).toSat_of_source_empty fun _ _ => rfl
+  (C.emptyInitialCores hz0).toSatOfSourceEmpty fun _ _ => rfl
 
 theorem emptyInitialCoresSat_toSpec :
     (C.emptyInitialCoresSat hc hF hz0).toBoundaryInitialCoresSpec =

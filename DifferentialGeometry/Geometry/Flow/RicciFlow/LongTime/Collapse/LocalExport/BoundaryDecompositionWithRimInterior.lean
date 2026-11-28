@@ -59,7 +59,7 @@ theorem exists_boundaryBases_with_wholeFiberSpec_and_edgeParent (hβ2 : β 2 ≤
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) :
     ∃ Bs : Bases C.toChain, BoundarySmoothWholeFiberSpec C.toChain Bs ∧
-      Bs.edgeParent = C.edgeParentSet_near_four_delta := by
+      Bs.edgeParent = C.edgeParentSetNearFourDelta := by
   have hσ : σc ≤ 1 / 4 := by linarith
   have hc' : c 2 < 1 / 1000 := by linarith
   obtain ⟨hU, hcut, hsub, hrk⟩ :=
@@ -68,7 +68,7 @@ theorem exists_boundaryBases_with_wholeFiberSpec_and_edgeParent (hβ2 : β 2 ≤
     (C.basesCore hβ2 hγ hσ hb) (fun st _ hp => C.baseSource_plateau st hp)
     C.baseSet_eq_later_native
     (C.basesCore_hemb hβ2 hγ hd hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1)
-    C.edgeParentSet_near_four_delta hU hcut hsub hrk
+    C.edgeParentSetNearFourDelta hU hcut hsub hrk
     (fun _ hy => C.circle_chart hc' hβ2 hγ hd hy)
     (fun _ hy => C.slim_chart hc' hK hy)
     (fun _ hy => C.edge_chart hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1 hy)
@@ -129,7 +129,7 @@ theorem exists_boundaryDecomposition_with_geometricExports_and_edgeParent_in_int
     hτ hσc hn' hT hσs hσs1 hb hs hβ2' hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hγ34 hC her hG6 hG6c, ?_⟩
   change Bs.edgeParent ⊆ _
   rw [hBs]
-  exact C.edgeParentSet_subset_interior C.validity.c_two_lt_one_hundred_thousandth hC
+  exact C.edgeParentSetNearFourDelta_subset_interior C.validity.c_two_lt_one_hundred_thousandth hC
 
 end Producer
 

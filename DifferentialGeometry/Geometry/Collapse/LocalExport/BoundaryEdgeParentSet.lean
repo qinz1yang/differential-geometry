@@ -335,17 +335,17 @@ end BoundaryEdgeFibreLevel
 
 section BoundaryEdgeParentSet
 
-def edgeParentSet_near_four_delta : Set W.Carrier :=
+def edgeParentSetNearFourDelta : Set W.Carrier :=
   {p | C.toChain.stageMap 1 p ∈ S.ratioSet 1 ∧ C.toChain.heightRatio p < 41 / 10 * Δ}
 
 include C in
-theorem isOpen_edgeParentSet_near_four_delta : IsOpen C.edgeParentSet_near_four_delta :=
+theorem isOpen_edgeParentSetNearFourDelta : IsOpen C.edgeParentSetNearFourDelta :=
   ((S.isOpen_ratioSet 1).preimage (C.continuous_stageMap 1)).inter
     (isOpen_lt C.continuous_heightRatio continuous_const)
 
 include C in
-theorem baseSource_one_eq_edgeParentSet_near_four_delta_inter_height_le : C.baseSource 1 =
-    C.edgeParentSet_near_four_delta ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ} := by
+theorem baseSource_one_eq_edgeParentSetNearFourDelta_inter_height_le : C.baseSource 1 =
+    C.edgeParentSetNearFourDelta ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ} := by
   obtain ⟨-, hΔ, -⟩ := C.std
   ext p
   constructor
@@ -356,7 +356,7 @@ theorem baseSource_one_eq_edgeParentSet_near_four_delta_inter_height_le : C.base
 
 include C in
 theorem edgeParent_rank_near_four_delta (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) {p : W.Carrier}
-    (hp : p ∈ C.edgeParentSet_near_four_delta) : C.toChain.stageRank 1 p = 1 := by
+    (hp : p ∈ C.edgeParentSetNearFourDelta) : C.toChain.stageRank 1 p = 1 := by
   obtain ⟨-, hΔ, -⟩ := C.std
   exact C.edgeParent_rank hσ hb ⟨hp.1, by linarith only [hΔ, hp.2]⟩
 
@@ -402,7 +402,7 @@ theorem edgeParent_sub (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) :
-    C.edgeParentSet_near_four_delta ⊆ C.toChain.stageMap 1 ⁻¹' C.baseSet 1 := by
+    C.edgeParentSetNearFourDelta ⊆ C.toChain.stageMap 1 ⁻¹' C.baseSet 1 := by
   obtain ⟨-, hΔ0, -⟩ := C.std
   intro p hp
   by_cases hT4 : C.toChain.heightRatio p ≤ 4 * Δ
@@ -461,13 +461,13 @@ theorem basesCore_edgeParent (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) :
-    IsOpen C.edgeParentSet_near_four_delta ∧
+    IsOpen C.edgeParentSetNearFourDelta ∧
       (C.basesCore hβ2 hγ (by linarith) hb).source 1 =
-        C.edgeParentSet_near_four_delta ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ} ∧
-      C.edgeParentSet_near_four_delta ⊆
+        C.edgeParentSetNearFourDelta ∩ {p | C.toChain.heightRatio p ≤ 4 * Δ} ∧
+      C.edgeParentSetNearFourDelta ⊆
         C.toChain.stageMap 1 ⁻¹' (C.basesCore hβ2 hγ (by linarith) hb).base 1 ∧
-      ∀ p ∈ C.edgeParentSet_near_four_delta, C.toChain.stageRank 1 p = 1 :=
-  ⟨C.isOpen_edgeParentSet_near_four_delta, C.baseSource_one_eq_edgeParentSet_near_four_delta_inter_height_le,
+      ∀ p ∈ C.edgeParentSetNearFourDelta, C.toChain.stageRank 1 p = 1 :=
+  ⟨C.isOpen_edgeParentSetNearFourDelta, C.baseSource_one_eq_edgeParentSetNearFourDelta_inter_height_le,
     C.edgeParent_sub hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1,
     fun _ hp => C.edgeParent_rank_near_four_delta (by linarith) hb hp⟩
 

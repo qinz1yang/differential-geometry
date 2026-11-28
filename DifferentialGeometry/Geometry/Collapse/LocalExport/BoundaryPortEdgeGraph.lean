@@ -26,7 +26,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 
-local instance instMetricN_BPEg {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instMetricSpaceNBoundaryEdgeGraph {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -36,7 +36,7 @@ local instance instMetricN_BPEg {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN_BPEg {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instChartedSpaceNBoundaryEdgeGraph {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -46,7 +46,7 @@ local instance instChartedN_BPEg {X : Type} [MetricSpace X] [ChartedSpace E3 X]
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC_BPEg {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+local instance LocalChartFamilyWithZeroCurvatureAndEdgeSectionsOn.instMetricSpaceCBoundaryEdgeGraph {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X]
     {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}

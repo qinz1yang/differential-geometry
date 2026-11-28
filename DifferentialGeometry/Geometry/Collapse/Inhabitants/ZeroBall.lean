@@ -23,10 +23,10 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance euclideanZero_modelMetric : (b : Unit) → MetricSpace (Function.const Unit E3 b) :=
+local instance euclideanZeroModelMetric : (b : Unit) → MetricSpace (Function.const Unit E3 b) :=
   fun _b => inferInstanceAs (MetricSpace E3)
 
-local instance euclideanZero_modelChart : (b : Unit) → ChartedSpace E3 (Function.const Unit E3 b) :=
+local instance euclideanZeroModelChart : (b : Unit) → ChartedSpace E3 (Function.const Unit E3 b) :=
   fun _b => inferInstanceAs (ChartedSpace E3 E3)
 
 private def euclideanZeroConeMap {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ < 1) :

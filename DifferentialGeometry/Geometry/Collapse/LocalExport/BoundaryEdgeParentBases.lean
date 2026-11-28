@@ -41,9 +41,9 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryStageChainWithBounds DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem edgeParentSet_subset_interior (hc : c 2 < 1 / 100000)
+theorem edgeParentSetNearFourDelta_subset_interior (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000) :
-    C.edgeParentSet_near_four_delta ⊆ (W.interior : Set W.Carrier) := by
+    C.edgeParentSetNearFourDelta ⊆ (W.interior : Set W.Carrier) := by
   intro p hp
   obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hp.1
   obtain ⟨q, hq, -⟩ := C.edge_localization_near_four_delta hc hC j hj hp.2
