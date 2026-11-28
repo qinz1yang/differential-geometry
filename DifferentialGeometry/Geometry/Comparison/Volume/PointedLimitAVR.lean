@@ -465,7 +465,7 @@ theorem eventually_pullback_inner_le_on_compact
     exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne (Module.finrank ℝ E))
   let ε : ℝ := (Q - 1) / n
   have hε : 0 < ε := div_pos (sub_pos.mpr hQ) hn
-  obtain ⟨ksrc, hksrc⟩ := C.eventually_source_contains hK
+  obtain ⟨ksrc, hksrc⟩ := Φ.source_subset hK
   obtain ⟨kconv, hkconv⟩ := C.converges K hK 0 ε hε
   refine ⟨max ksrc kconv, fun k hk ↦ ?_⟩
   have hsrc : K ⊆ Φ.source k :=
@@ -560,7 +560,7 @@ theorem eventually_limit_inner_le_pullback_on_compact
   have hδ : 0 < δ := sub_pos.mpr ((inv_lt_one₀ hQpos).2 hQ)
   let ε : ℝ := δ / n
   have hε : 0 < ε := div_pos hδ hn
-  obtain ⟨ksrc, hksrc⟩ := C.eventually_source_contains hK
+  obtain ⟨ksrc, hksrc⟩ := Φ.source_subset hK
   obtain ⟨kconv, hkconv⟩ := C.converges K hK 0 ε hε
   refine ⟨max ksrc kconv, fun k hk ↦ ?_⟩
   have hsrc : K ⊆ Φ.source k :=

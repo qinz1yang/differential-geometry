@@ -157,18 +157,6 @@ noncomputable def toPointedRiemannianCGConverges
     PointedRiemannianConverges (I := I) X L subseq Φ :=
   PointedRiemannianConverges.ofDerivNormSupOn (I := I) Φ C.converges
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem eventually_source_contains
-    {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
-    {L : PointedRiemannianManifold.{u, uE, uH} (I := I)}
-    {subseq : ℕ → ℕ}
-    {Φ : PointedRiemannianConvergenceMaps (I := I) X L subseq}
-    (_C : CanonicalPointedRiemannianCGConverges (I := I) X L subseq Φ)
-    {K : Set L.M}
-    (hK : letI : TopologicalSpace L.M := L.topology; IsCompact K) :
-    ∃ k0 : ℕ, ∀ k : ℕ, k0 ≤ k → K ⊆ Φ.source k :=
-  Φ.source_subset hK
-
 end CanonicalPointedRiemannianCGConverges
 
 def CapturesSourceBalls
