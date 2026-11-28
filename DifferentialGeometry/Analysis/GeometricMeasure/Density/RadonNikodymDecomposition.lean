@@ -30,7 +30,7 @@ theorem OuterMeasure.IsOpenSigmaFinite.mono {μ ν : OuterMeasure X}
 
 section Borel
 
-local instance : MeasurableSpace X := borel X
+local instance RelativeDensity.instMeasurableSpace : MeasurableSpace X := borel X
 local instance : BorelSpace X := ⟨rfl⟩
 
 private theorem ae_tendsto_setLIntegral_div_of_openSigmaFinite_withDensity
@@ -220,7 +220,7 @@ variable {X : Type*} [MetricSpace X]
 
 section Borel
 
-local instance : MeasurableSpace X := borel X
+local instance LebesgueDecomposition.instMeasurableSpace : MeasurableSpace X := borel X
 local instance : BorelSpace X := ⟨rfl⟩
 
 theorem ae_outerRelativeUpperDensity_eq_rnDeriv

@@ -155,7 +155,7 @@ def generalizedMeanCurvatureScalar (V : Varifold n U)
 def generalizedMeanCurvature (V : Varifold n U)
     (μ : Measure (EuclideanSpace ℝ (Fin N)))
     (ν : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N))
-    (x : EuclideanSpace ℝ (Fin N)) (_hx : V.firstVariationDensity μ x ≠ ∞) :
+    (x : EuclideanSpace ℝ (Fin N)) :
     EuclideanSpace ℝ (Fin N) :=
   (V.firstVariationDensity μ x).toReal • ν x
 

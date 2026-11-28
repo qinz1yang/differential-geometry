@@ -25,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-abbrev DirichletEigenBasis.I_half (n : ℕ) [NeZero n] :
+abbrev DirichletEigenBasis.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -37,7 +37,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 private lemma resolvent_eigenvalues_set_eq_iUnion
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M) :
     { μ : ℝ | Module.End.HasEigenvalue (resolventDirichletL2 g).toLinearMap μ } =
       ⋃ k : ℕ, { μ : ℝ |
         Module.End.HasEigenvalue (resolventDirichletL2 g).toLinearMap μ ∧
@@ -53,7 +53,7 @@ private lemma resolvent_eigenvalues_set_eq_iUnion
     exact heig
 
 theorem resolvent_eigenvalues_countable
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M) :
     Set.Countable { μ : ℝ |
       Module.End.HasEigenvalue (resolventDirichletL2 g).toLinearMap μ } := by
   rw [resolvent_eigenvalues_set_eq_iUnion]
@@ -63,29 +63,29 @@ theorem resolvent_eigenvalues_countable
     (0 : ℝ) < 1 / (k + 1))).countable
 
 instance instCountableResolventEigenvalues
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M) :
     Countable (Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap) :=
   (resolvent_eigenvalues_countable g).to_subtype
 
 noncomputable instance instEncodableResolventEigenvalues
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M) :
     Encodable (Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap) :=
   Encodable.ofCountable _
 
 noncomputable instance instFiniteDimensionalResolventEigenspace
-    {g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M}
     (μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap) :
     FiniteDimensional ℝ (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.1) :=
   resolventEigenspace_finiteDim g (ne_of_gt (resolvent_eigenvalue_pos g μ.property))
 
 abbrev DirichletLaplacianEigenIndex
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M) :=
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M) :=
   Σ μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap,
     Fin (Module.finrank ℝ
       (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.1))
 
 private noncomputable def resolventDirichletEigenspaceONB
-    {g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M}
     (μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap) :
     OrthonormalBasis
       (Fin (Module.finrank ℝ (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.1)))
@@ -93,15 +93,15 @@ private noncomputable def resolventDirichletEigenspaceONB
   stdOrthonormalBasis ℝ (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.1)
 
 private noncomputable def resolventDirichletEigenbasisVec
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletEigenBasis.I_half n) (M := M) g) :=
+    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletEigenBasis.halfSpaceModel n) (M := M) g) :=
   ((resolventDirichletEigenspaceONB i.1 i.2 :
     Module.End.eigenspace (resolventDirichletL2 g).toLinearMap i.1.1) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletEigenBasis.I_half n) (M := M) g))
+    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletEigenBasis.halfSpaceModel n) (M := M) g))
 
 private lemma resolventDirichletEigenbasisVec_mem
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) :
     resolventDirichletEigenbasisVec g i ∈
       Module.End.eigenspace (resolventDirichletL2 g).toLinearMap i.1.1 := by
@@ -109,15 +109,15 @@ private lemma resolventDirichletEigenbasisVec_mem
   exact (resolventDirichletEigenspaceONB i.1 i.2).property
 
 noncomputable def dirichletLaplacianHilbertBasis
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M) :
     HilbertBasis (DirichletLaplacianEigenIndex g) ℝ
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletEigenBasis.I_half n) (M := M) g)) :=
+      (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletEigenBasis.halfSpaceModel n) (M := M) g)) :=
   by
     change HilbertBasis
       (Σ μ : Module.End.Eigenvalues (resolventDirichletL2 g).toLinearMap,
         Fin (Module.finrank ℝ
           (Module.End.eigenspace (resolventDirichletL2 g).toLinearMap μ.val)))
-      ℝ (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletEigenBasis.I_half n) (M := M) g))
+      ℝ (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletEigenBasis.halfSpaceModel n) (M := M) g))
     exact ContinuousLinearMap.eigenvectorHilbertBasisSigma
       (resolventDirichletL2 g)
       (resolventDirichletL2_isCompactOperator g)
@@ -126,7 +126,7 @@ noncomputable def dirichletLaplacianHilbertBasis
       (resolventDirichletL2_injective g)
 
 private lemma dirichletLaplacianHilbertBasis_apply
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) :
     dirichletLaplacianHilbertBasis g i =
       resolventDirichletEigenbasisVec g i := by
@@ -145,7 +145,7 @@ private lemma dirichletLaplacianHilbertBasis_apply
   rfl
 
 theorem resolventDirichletL2_apply_dirichletLaplacianHilbertBasis
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) :
     resolventDirichletL2 g (dirichletLaplacianHilbertBasis g i) =
       i.1.1 • dirichletLaplacianHilbertBasis g i := by
@@ -155,12 +155,12 @@ theorem resolventDirichletL2_apply_dirichletLaplacianHilbertBasis
       (resolventDirichletEigenbasisVec_mem g i)
 
 def dirichletLaplacianEigenvalue
-    {g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) : ℝ :=
   (1 - i.1.1) / i.1.1
 
 theorem dirichletLaplacianEigenvalue_nonneg
-    {g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) :
     0 ≤ dirichletLaplacianEigenvalue i := by
   obtain ⟨u, hu, hune⟩ := Module.End.HasEigenvalue.exists_hasEigenvector i.1.property
@@ -170,7 +170,7 @@ theorem dirichletLaplacianEigenvalue_nonneg
     (resolvent_eigenvalue_pos g i.1.property).le
 
 theorem one_add_dirichletLaplacianEigenvalue_eq_inv
-    {g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M}
     (i : DirichletLaplacianEigenIndex g) :
     1 + dirichletLaplacianEigenvalue i = i.1.1⁻¹ := by
   unfold dirichletLaplacianEigenvalue
@@ -178,7 +178,7 @@ theorem one_add_dirichletLaplacianEigenvalue_eq_inv
   ring
 
 lemma dirichletLaplacianEigenvector_mem
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) :
     i.1.1⁻¹ • resolventDirichlet g (dirichletLaplacianHilbertBasis g i) ∈
       dirichletLaplacianDomain g := by
@@ -187,14 +187,14 @@ lemma dirichletLaplacianEigenvector_mem
   rw [(resolventDirichlet g).map_smul]
 
 noncomputable def dirichletLaplacianEigenvector
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) :
     dirichletLaplacianDomain g :=
   ⟨i.1.1⁻¹ • resolventDirichlet g (dirichletLaplacianHilbertBasis g i),
     dirichletLaplacianEigenvector_mem g i⟩
 
 theorem H1ComplDirichletToLp_dirichletLaplacianEigenvector
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) :
     H1ComplDirichletToLp g
         (dirichletLaplacianEigenvector g i : H1ComplDirichlet g) =
@@ -211,7 +211,7 @@ theorem H1ComplDirichletToLp_dirichletLaplacianEigenvector
     smul_smul, inv_mul_cancel₀ (ne_of_gt (resolvent_eigenvalue_pos g i.1.property)), one_smul]
 
 theorem dirichletLaplacian_dirichletLaplacianEigenvector
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) :
     dirichletLaplacian g (dirichletLaplacianEigenvector g i) =
       -(dirichletLaplacianEigenvalue i) •
@@ -242,15 +242,15 @@ theorem dirichletLaplacian_dirichletLaplacianEigenvector
         dirichletLaplacianHilbertBasis g i := by rw [halg]
 
 theorem integral_dirichletLaplacianHilbertBasis_mul_laplacian
-    (g : SmoothRiemannianMetric (DirichletEigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletEigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) (φ : SmoothScalarDirichlet g) :
     (∫ x, dirichletLaplacianHilbertBasis g i x *
         DifferentialGeometry.Geometry.Operator.WithBoundary.ΔGWithBoundary
-          (I := DirichletEigenBasis.I_half n) g φ.smooth φ.interior_support x
-      ∂(riemannianVolumeMeasure (I := DirichletEigenBasis.I_half n) (M := M) g)) =
+          (I := DirichletEigenBasis.halfSpaceModel n) g φ.smooth φ.interior_support x
+      ∂(riemannianVolumeMeasure (I := DirichletEigenBasis.halfSpaceModel n) (M := M) g)) =
       -dirichletLaplacianEigenvalue i *
         ∫ x, dirichletLaplacianHilbertBasis g i x * φ.toFun x
-          ∂(riemannianVolumeMeasure (I := DirichletEigenBasis.I_half n) (M := M) g) := by
+          ∂(riemannianVolumeMeasure (I := DirichletEigenBasis.halfSpaceModel n) (M := M) g) := by
   have h := integral_dirichletLaplacian_mul_smooth g
     (dirichletLaplacianEigenvector g i) φ
   rw [H1ComplDirichletToLp_dirichletLaplacianEigenvector,

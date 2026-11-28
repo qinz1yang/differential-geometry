@@ -25,14 +25,13 @@ def IsLipschitz [PseudoMetricSpace X] [PseudoMetricSpace Y]
   ∃ K : ℝ≥0, LipschitzWith K f
 
 noncomputable def lipschitzConstant
-    [PseudoMetricSpace X] [PseudoMetricSpace Y] {f : X → Y}
-    (_hf : IsLipschitz f) : ℝ≥0 :=
+    [PseudoMetricSpace X] [PseudoMetricSpace Y] (f : X → Y) : ℝ≥0 :=
   sInf {K : ℝ≥0 | LipschitzWith K f}
 
 theorem lipschitzWith_lipschitzConstant
     [PseudoMetricSpace X] [PseudoMetricSpace Y] {f : X → Y}
     (hf : IsLipschitz f) :
-    LipschitzWith (lipschitzConstant hf) f := by
+    LipschitzWith (lipschitzConstant f) f := by
   have ⟨K, hK⟩ := hf
   apply LipschitzWith.of_dist_le_mul
   intro x y
@@ -47,7 +46,7 @@ theorem lipschitzWith_lipschitzConstant
     apply (div_le_iff₀ hpos).mp
     let q : ℝ≥0 := ⟨dist (f x) (f y) / dist x y,
       div_nonneg dist_nonneg dist_nonneg⟩
-    have hq : q ≤ lipschitzConstant hf := by
+    have hq : q ≤ lipschitzConstant f := by
       apply le_csInf
       · exact ⟨K, hK⟩
       · intro L hL
@@ -57,7 +56,7 @@ theorem lipschitzWith_lipschitzConstant
 
 theorem lipschitzConstant_le_of_lipschitzWith
     [PseudoMetricSpace X] [PseudoMetricSpace Y] {f : X → Y} {K : ℝ≥0}
-    (hf : LipschitzWith K f) : lipschitzConstant ⟨K, hf⟩ ≤ K := by
+    (hf : LipschitzWith K f) : lipschitzConstant f ≤ K := by
   apply csInf_le
   · exact ⟨0, fun _ _ ↦ bot_le⟩
   · exact hf
@@ -126,14 +125,14 @@ theorem mcShaneExtension_spec [PseudoMetricSpace X]
 theorem lipschitz_extension_real_optimal
     [PseudoMetricSpace X] {A : Set X} (hA : A.Nonempty) (f : A → ℝ)
     (hf : IsLipschitz f) :
-    ∃ (F : X → ℝ) (hF : IsLipschitz F),
+    ∃ (F : X → ℝ) (_ : IsLipschitz F),
       (∀ x : A, F x = f x) ∧
-        lipschitzConstant hF = lipschitzConstant hf := by
+        lipschitzConstant F = lipschitzConstant f := by
   have hopt := lipschitzWith_lipschitzConstant hf
   obtain ⟨hF, hEq⟩ := mcShaneExtension_spec hA f hopt
-  have hFLip : IsLipschitz (mcShaneExtension f (lipschitzConstant hf)) :=
-    ⟨lipschitzConstant hf, hF⟩
-  refine ⟨mcShaneExtension f (lipschitzConstant hf), hFLip, hEq,
+  have hFLip : IsLipschitz (mcShaneExtension f (lipschitzConstant f)) :=
+    ⟨lipschitzConstant f, hF⟩
+  refine ⟨mcShaneExtension f (lipschitzConstant f), hFLip, hEq,
     le_antisymm (lipschitzConstant_le_of_lipschitzWith hF) ?_⟩
   have hFopt := lipschitzWith_lipschitzConstant hFLip
   apply lipschitzConstant_le_of_lipschitzWith
@@ -237,9 +236,9 @@ noncomputable def eLipConst {α β : Type*} [PseudoEMetricSpace α] [PseudoEMetr
 theorem eLipConst_eq_lipschitzConstant
     {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β] {f : α → β}
     (hf : IsLipschitz f) :
-    eLipConst f = (lipschitzConstant hf : ℝ≥0∞) := by
+    eLipConst f = (lipschitzConstant f : ℝ≥0∞) := by
   refine le_antisymm ?_ ?_
-  · exact iInf₂_le (lipschitzConstant hf) (lipschitzWith_lipschitzConstant hf)
+  · exact iInf₂_le (lipschitzConstant f) (lipschitzWith_lipschitzConstant hf)
   · unfold eLipConst
     exact le_iInf fun K ↦ le_iInf fun hK ↦ ENNReal.coe_le_coe.mpr
       (lipschitzConstant_le_of_lipschitzWith hK)

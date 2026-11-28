@@ -77,7 +77,7 @@ theorem tangentialDivergence_radialVectorField (ξ y : E)
 
 namespace Grassmannian
 
-def normalizedRadialNormalSq (S : Grassmannian n E) (ξ y : E) (_hy : y ≠ ξ) : ℝ :=
+def normalizedRadialNormalSq (S : Grassmannian n E) (ξ y : E) : ℝ :=
   ‖S.normalProjection (‖y - ξ‖⁻¹ • (y - ξ))‖ ^ 2
 
 omit [MeasurableSpace E] [BorelSpace E] in
@@ -91,7 +91,7 @@ private theorem norm_projection_sq_eq_sub (S : Grassmannian n E) (ξ y : E) :
 
 omit [MeasurableSpace E] [BorelSpace E] in
 theorem norm_normalProjection_radial_sq (S : Grassmannian n E) (ξ y : E) (hy : y ≠ ξ) :
-    ‖S.normalProjection (y - ξ)‖ ^ 2 = ‖y - ξ‖ ^ 2 * S.normalizedRadialNormalSq ξ y hy := by
+    ‖S.normalProjection (y - ξ)‖ ^ 2 = ‖y - ξ‖ ^ 2 * S.normalizedRadialNormalSq ξ y := by
   rw [normalizedRadialNormalSq, Grassmannian.normalProjection, map_smul, norm_smul,
     Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _))]
   have h : ‖y - ξ‖ ≠ 0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr hy)
@@ -100,13 +100,13 @@ theorem norm_normalProjection_radial_sq (S : Grassmannian n E) (ξ y : E) (hy : 
 omit [MeasurableSpace E] [BorelSpace E] in
 theorem norm_project_radial_sq (S : Grassmannian n E) (ξ y : E) (hy : y ≠ ξ) :
     ‖S.starProjection (y - ξ)‖ ^ 2 =
-      ‖y - ξ‖ ^ 2 * (1 - S.normalizedRadialNormalSq ξ y hy) := by
+      ‖y - ξ‖ ^ 2 * (1 - S.normalizedRadialNormalSq ξ y) := by
   rw [norm_projection_sq_eq_sub, S.norm_normalProjection_radial_sq ξ y hy]
   ring
 
 omit [MeasurableSpace E] [BorelSpace E] in
 theorem normalizedRadialNormalSq_eq_ratio (S : Grassmannian n E) (ξ y : E) (hy : y ≠ ξ) :
-    S.normalizedRadialNormalSq ξ y hy = ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2 := by
+    S.normalizedRadialNormalSq ξ y = ‖S.normalProjection (y - ξ)‖ ^ 2 / ‖y - ξ‖ ^ 2 := by
   rw [normalizedRadialNormalSq, Grassmannian.normalProjection, map_smul, norm_smul,
     Real.norm_of_nonneg (inv_nonneg.mpr (norm_nonneg _))]
   have h : ‖y - ξ‖ ≠ 0 := norm_ne_zero_iff.mpr (sub_ne_zero.mpr hy)
@@ -119,7 +119,7 @@ theorem tangentialDivergence_radialVectorField_normal (ξ y : E)
     (S : Grassmannian n E) (hy : y ≠ ξ) {γ : ℝ → ℝ} {γ' : ℝ}
     (hγ : HasDerivAt γ γ' ‖y - ξ‖) :
     tangentialDivergence (radialVectorField ξ γ) y S =
-      n * γ ‖y - ξ‖ + ‖y - ξ‖ * γ' * (1 - S.normalizedRadialNormalSq ξ y hy) := by
+      n * γ ‖y - ξ‖ + ‖y - ξ‖ * γ' * (1 - S.normalizedRadialNormalSq ξ y) := by
   rw [tangentialDivergence_radialVectorField ξ y S hy hγ, S.norm_project_radial_sq ξ y hy]
   field_simp [norm_ne_zero_iff.mpr (sub_ne_zero.mpr hy)]
 

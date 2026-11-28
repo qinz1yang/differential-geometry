@@ -24,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-abbrev DirichletDensity.I_half (n : ℕ) [NeZero n] :
+abbrev DirichletDensity.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -36,31 +36,31 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem denseRange_smoothToLpDirichlet
-    (g : SmoothRiemannianMetric (DirichletDensity.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletDensity.halfSpaceModel n) M) :
     DenseRange (smoothToLpDirichlet g) := by
   classical
-  let μ : Measure M := riemannianVolumeMeasure (I := DirichletDensity.I_half n) (M := M) g
+  let μ : Measure M := riemannianVolumeMeasure (I := DirichletDensity.halfSpaceModel n) (M := M) g
   have : IsFiniteMeasure μ := by
     exact riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace
-      (I := DirichletDensity.I_half n) (M := M) g
+      (I := DirichletDensity.halfSpaceModel n) (M := M) g
   have : IsFiniteMeasureOnCompacts μ := by
     exact riemannianVolumeMeasure_isFiniteMeasureOnCompacts
-      (I := DirichletDensity.I_half n) (M := M) g
+      (I := DirichletDensity.halfSpaceModel n) (M := M) g
   have : IsLocallyFiniteMeasure μ := by
     exact riemannianVolumeMeasure_isLocallyFiniteMeasure
-      (I := DirichletDensity.I_half n) (M := M) g
+      (I := DirichletDensity.halfSpaceModel n) (M := M) g
   have : μ.Regular := by
-    exact riemannianVolumeMeasure_regular (I := DirichletDensity.I_half n) (M := M) g
+    exact riemannianVolumeMeasure_regular (I := DirichletDensity.halfSpaceModel n) (M := M) g
   change Dense (Set.range (smoothToLpDirichlet g))
   rw [Metric.dense_iff]
   intro u r hr
   have hr2 : 0 < r / 2 := by linarith
   obtain ⟨f, hf_compact, huf⟩ :=
     DifferentialGeometry.Integral.L2.compactlySupportedSmoothFunctions_denseRange_in_Lp
-      (I := DirichletDensity.I_half n) (M := M) g (p := 2) (by norm_num) (by norm_num) u hr2
+      (I := DirichletDensity.halfSpaceModel n) (M := M) g (p := 2) (by norm_num) (by norm_num) u hr2
   let fLp : Lp ℝ 2 μ :=
     (DifferentialGeometry.Integral.L2.compactlySupportedSmoothFunctions_memLp
-      (I := DirichletDensity.I_half n) (M := M) (p := 2) g hf_compact).toLp (f : M → ℝ)
+      (I := DirichletDensity.halfSpaceModel n) (M := M) (p := 2) g hf_compact).toLp (f : M → ℝ)
   obtain ⟨C, hC⟩ := f.contMDiff.continuous.bounded_above_of_compact_support hf_compact
   let B : ℝ := max C 0 + 1
   have hB_pos : 0 < B := by
@@ -81,14 +81,14 @@ theorem denseRange_smoothToLpDirichlet
     exact (ENNReal.ofReal_pos.mpr hδ_pos).ne'
   have hq_sq_ne : q ^ (2 : ℝ) ≠ 0 := by
     simp [hq_ne]
-  have hinter_meas : MeasurableSet ((DirichletDensity.I_half n).interior M) :=
-    ((DirichletDensity.I_half n).isOpen_interior (n := ∞) (by simp)).measurableSet
+  have hinter_meas : MeasurableSet ((DirichletDensity.halfSpaceModel n).interior M) :=
+    ((DirichletDensity.halfSpaceModel n).isOpen_interior (n := ∞) (by simp)).measurableSet
   obtain ⟨K, hK_int, hK_compact, hμ_small⟩ :=
     hinter_meas.exists_isCompact_sdiff_lt
-      (measure_ne_top μ ((DirichletDensity.I_half n).interior M)) hq_sq_ne
+      (measure_ne_top μ ((DirichletDensity.halfSpaceModel n).interior M)) hq_sq_ne
   obtain ⟨χ, hχ_smooth, -, hχ_one, hχ_support, hχ_range⟩ :=
-    DifferentialGeometry.Analysis.exists_mfd_bump (I := DirichletDensity.I_half n) (M := M) hK_compact
-      ((DirichletDensity.I_half n).isOpen_interior (n := ∞) (by simp)) hK_int
+    DifferentialGeometry.Analysis.exists_mfd_bump (I := DirichletDensity.halfSpaceModel n) (M := M) hK_compact
+      ((DirichletDensity.halfSpaceModel n).isOpen_interior (n := ∞) (by simp)) hK_int
   let v : SmoothScalarDirichlet g :=
     { toFun := fun x => χ x * (f : M → ℝ) x
       smooth := hχ_smooth.mul f.contMDiff
@@ -98,15 +98,15 @@ theorem denseRange_smoothToLpDirichlet
     exact v.memLp_two
   have hf_memLp : MemLp (f : M → ℝ) 2 μ := by
     exact DifferentialGeometry.Integral.L2.compactlySupportedSmoothFunctions_memLp
-      (I := DirichletDensity.I_half n) (M := M) (p := 2) g hf_compact
-  let S : Set M := (DirichletDensity.I_half n).interior M \ K
+      (I := DirichletDensity.halfSpaceModel n) (M := M) (p := 2) g hf_compact
+  let S : Set M := (DirichletDensity.halfSpaceModel n).interior M \ K
   have hS_meas : MeasurableSet S :=
     hinter_meas.diff hK_compact.isClosed.measurableSet
-  have hboundary_zero : μ ((DirichletDensity.I_half n).boundary M) = 0 := by
-    exact riemannianVolumeMeasure_boundary_eq_zero (I := DirichletDensity.I_half n) g
-  have hae_interior : ∀ᵐ x ∂μ, x ∈ (DirichletDensity.I_half n).interior M := by
+  have hboundary_zero : μ ((DirichletDensity.halfSpaceModel n).boundary M) = 0 := by
+    exact riemannianVolumeMeasure_boundary_eq_zero (I := DirichletDensity.halfSpaceModel n) g
+  have hae_interior : ∀ᵐ x ∂μ, x ∈ (DirichletDensity.halfSpaceModel n).interior M := by
     filter_upwards [measure_eq_zero_iff_ae_notMem.mp hboundary_zero] with x hx
-    rw [← (DirichletDensity.I_half n).compl_boundary]
+    rw [← (DirichletDensity.halfSpaceModel n).compl_boundary]
     exact hx
   have hpoint : ∀ᵐ x ∂μ,
       ‖(f : M → ℝ) x - v.toFun x‖ ≤ ‖S.indicator (fun _ : M => B) x‖ := by
@@ -181,7 +181,7 @@ theorem denseRange_smoothToLpDirichlet
     _ = r := by ring
 
 theorem denseRange
-    (g : SmoothRiemannianMetric (DirichletDensity.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletDensity.halfSpaceModel n) M) :
     DenseRange (H1ComplDirichletToLp g) := by
   apply DenseRange.of_comp (g := smoothToH1ComplDirichlet g)
   convert denseRange_smoothToLpDirichlet g using 1
@@ -189,7 +189,7 @@ theorem denseRange
   exact H1ComplDirichletToLp_smoothToH1ComplDirichlet g f
 
 theorem resolventDirichlet_injective
-    (g : SmoothRiemannianMetric (DirichletDensity.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletDensity.halfSpaceModel n) M) :
     Function.Injective (resolventDirichlet g) := by
   intro f h hfh
   apply sub_eq_zero.mp
@@ -224,7 +224,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-abbrev DirichletVariationalLaplacian.I_half (n : ℕ) [NeZero n] :
+abbrev DirichletVariationalLaplacian.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -234,14 +234,14 @@ open DifferentialGeometry.Integral.Measure
 
 
 def dirichletLaplacianDomain
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M) :
     Submodule ℝ (H1ComplDirichlet g) :=
   LinearMap.range (resolventDirichlet g).toLinearMap
 
 lemma dirichletLaplacianDomain_mem_iff
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M) {u : H1ComplDirichlet g} :
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M) {u : H1ComplDirichlet g} :
     u ∈ dirichletLaplacianDomain g ↔
-      ∃ f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g),
+      ∃ f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g),
         u = resolventDirichlet g f := by
   unfold dirichletLaplacianDomain
   rw [LinearMap.mem_range]
@@ -252,35 +252,35 @@ lemma dirichletLaplacianDomain_mem_iff
     exact ⟨f, hf.symm⟩
 
 def dirichletResolventEquiv
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g) ≃ₗ[ℝ]
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g) ≃ₗ[ℝ]
       dirichletLaplacianDomain g :=
   LinearEquiv.ofInjective (resolventDirichlet g).toLinearMap
     (resolventDirichlet_injective g)
 
 @[simp] theorem dirichletResolventEquiv_apply
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g)) :
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g)) :
     (dirichletResolventEquiv g f : H1ComplDirichlet g) =
       resolventDirichlet g f := rfl
 
 @[simp] theorem resolventDirichlet_dirichletResolventEquiv_symm
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
     (u : dirichletLaplacianDomain g) :
     resolventDirichlet g ((dirichletResolventEquiv g).symm u) =
       (u : H1ComplDirichlet g) :=
   LinearEquiv.ofInjective_symm_apply _ _
 
 def dirichletLaplacian
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M) :
     dirichletLaplacianDomain g →ₗ[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g) :=
   ((H1ComplDirichletToLp g).toLinearMap.comp
     (dirichletLaplacianDomain g).subtype) -
   (dirichletResolventEquiv g).symm.toLinearMap
 
 @[simp] lemma dirichletLaplacian_apply
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
     (u : dirichletLaplacianDomain g) :
     dirichletLaplacian g u =
       H1ComplDirichletToLp g (u : H1ComplDirichlet g) -
@@ -290,8 +290,8 @@ def dirichletLaplacian
   rfl
 
 theorem dirichletLaplacian_resolvent
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g)) :
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g)) :
     dirichletLaplacian g
         ⟨resolventDirichlet g f,
           (dirichletLaplacianDomain_mem_iff g).mpr ⟨f, rfl⟩⟩ =
@@ -306,7 +306,7 @@ theorem dirichletLaplacian_resolvent
   rw [hpreimage]
 
 lemma smoothToH1ComplDirichlet_mem_dirichletLaplacianDomain
-    {g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M}
     (u : SmoothScalarDirichlet g) :
     smoothToH1ComplDirichlet g u ∈ dirichletLaplacianDomain g := by
   rw [dirichletLaplacianDomain_mem_iff]
@@ -314,7 +314,7 @@ lemma smoothToH1ComplDirichlet_mem_dirichletLaplacianDomain
     smoothToH1ComplDirichlet_eq_resolventDirichlet_oneSubLap u⟩
 
 theorem dirichletLaplacian_smoothToH1ComplDirichlet
-    {g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M}
     (u : SmoothScalarDirichlet g) :
     dirichletLaplacian g
         ⟨smoothToH1ComplDirichlet g u,
@@ -333,7 +333,7 @@ theorem dirichletLaplacian_smoothToH1ComplDirichlet
     exact smoothToH1ComplDirichlet_eq_resolventDirichlet_oneSubLap u
 
 private lemma h1Inner_eq_lpInner_with_dirichletPreimage
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
     (u v : dirichletLaplacianDomain g) :
     ⟪(u : H1ComplDirichlet g), (v : H1ComplDirichlet g)⟫_ℝ =
       ⟪H1ComplDirichletToLp g (v : H1ComplDirichlet g),
@@ -346,7 +346,7 @@ private lemma h1Inner_eq_lpInner_with_dirichletPreimage
     ((dirichletResolventEquiv g).symm u) (v : H1ComplDirichlet g)
 
 private lemma lpInner_dirichletPreimage_swap
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
     (u v : dirichletLaplacianDomain g) :
     ⟪H1ComplDirichletToLp g (v : H1ComplDirichlet g),
         (dirichletResolventEquiv g).symm u⟫_ℝ =
@@ -357,7 +357,7 @@ private lemma lpInner_dirichletPreimage_swap
   exact real_inner_comm _ _
 
 theorem dirichletLaplacian_symmetric
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
     (u v : dirichletLaplacianDomain g) :
     ⟪H1ComplDirichletToLp g (u : H1ComplDirichlet g),
         dirichletLaplacian g v⟫_ℝ =
@@ -375,8 +375,8 @@ theorem dirichletLaplacian_symmetric
   linarith [hswap']
 
 theorem inner_resolventDirichlet_oneSubLap
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g))
     (φ : SmoothScalarDirichlet g) :
     ⟪H1ComplDirichletToLp g (resolventDirichlet g f), φ.oneSubLapClassicalLp⟫_ℝ =
       ⟪f, smoothToLpDirichlet g φ⟫_ℝ := by
@@ -386,7 +386,7 @@ theorem inner_resolventDirichlet_oneSubLap
     H1ComplDirichletToLp_smoothToH1ComplDirichlet, real_inner_comm]
 
 theorem dirichletLaplacian_inner_smooth
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
     (u : dirichletLaplacianDomain g) (φ : SmoothScalarDirichlet g) :
     ⟪dirichletLaplacian g u, smoothToLpDirichlet g φ⟫_ℝ =
       ⟪H1ComplDirichletToLp g u,
@@ -404,15 +404,15 @@ theorem dirichletLaplacian_inner_smooth
   exact h.symm
 
 theorem integral_resolventDirichlet_oneSubLap
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g))
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g))
     (φ : SmoothScalarDirichlet g) :
     (∫ x, H1ComplDirichletToLp g (resolventDirichlet g f) x *
         (φ.toFun x - DifferentialGeometry.Geometry.Operator.WithBoundary.ΔGWithBoundary
-          (I := DirichletVariationalLaplacian.I_half n) g φ.smooth φ.interior_support x)
-      ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g)) =
+          (I := DirichletVariationalLaplacian.halfSpaceModel n) g φ.smooth φ.interior_support x)
+      ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g)) =
       ∫ x, f x * φ.toFun x
-        ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g) := by
+        ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g) := by
   have h := inner_resolventDirichlet_oneSubLap g f φ
   simp only [L2.inner_def, RCLike.inner_apply, conj_trivial] at h
   have hφ := MemLp.coeFn_toLp φ.memLp_two
@@ -420,13 +420,13 @@ theorem integral_resolventDirichlet_oneSubLap
   calc
     _ = ∫ x, φ.oneSubLapClassicalLp x *
         H1ComplDirichletToLp g (resolventDirichlet g f) x
-          ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g) := by
+          ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g) := by
       apply integral_congr_ae
       filter_upwards [hΔφ] with x hx
       change (φ.oneSubLapClassicalLp : M → ℝ) x = _ at hx
       rw [hx, mul_comm]
     _ = ∫ x, smoothToLpDirichlet g φ x * f x
-        ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g) := h
+        ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g) := h
     _ = _ := by
       apply integral_congr_ae
       filter_upwards [hφ] with x hx
@@ -434,28 +434,28 @@ theorem integral_resolventDirichlet_oneSubLap
       rw [hx, mul_comm]
 
 theorem integral_dirichletLaplacian_mul_smooth
-    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletVariationalLaplacian.halfSpaceModel n) M)
     (u : dirichletLaplacianDomain g) (φ : SmoothScalarDirichlet g) :
     (∫ x, dirichletLaplacian g u x * φ.toFun x
-      ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g)) =
+      ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g)) =
       ∫ x, H1ComplDirichletToLp g u x *
         DifferentialGeometry.Geometry.Operator.WithBoundary.ΔGWithBoundary
-          (I := DirichletVariationalLaplacian.I_half n) g φ.smooth φ.interior_support x
-        ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g) := by
+          (I := DirichletVariationalLaplacian.halfSpaceModel n) g φ.smooth φ.interior_support x
+        ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g) := by
   have h := dirichletLaplacian_inner_smooth g u φ
   simp only [L2.inner_def, RCLike.inner_apply, conj_trivial] at h
   have hφ := MemLp.coeFn_toLp φ.memLp_two
   have hΔφ := MemLp.coeFn_toLp φ.oneSubLap_memLp
   calc
     _ = ∫ x, smoothToLpDirichlet g φ x * dirichletLaplacian g u x
-        ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g) := by
+        ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g) := by
       apply integral_congr_ae
       filter_upwards [hφ] with x hx
       change smoothToLpDirichlet g φ x = φ.toFun x at hx
       rw [hx, mul_comm]
     _ = ∫ x, (smoothToLpDirichlet g φ - φ.oneSubLapClassicalLp) x *
         H1ComplDirichletToLp g u x
-          ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.I_half n) (M := M) g) := h
+          ∂(riemannianVolumeMeasure (I := DirichletVariationalLaplacian.halfSpaceModel n) (M := M) g) := h
     _ = _ := by
       apply integral_congr_ae
       filter_upwards [Lp.coeFn_sub (smoothToLpDirichlet g φ) φ.oneSubLapClassicalLp,

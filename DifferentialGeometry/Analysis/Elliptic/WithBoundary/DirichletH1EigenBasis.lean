@@ -18,7 +18,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev DirichletH1EigenBasis.I_half (n : ℕ) [NeZero n] :
+abbrev DirichletH1EigenBasis.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -28,7 +28,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem inner_dirichletLaplacianEigenvector
-    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) (v : H1ComplDirichlet g) :
     ⟪(dirichletLaplacianEigenvector g i : H1ComplDirichlet g), v⟫_ℝ =
       i.1.1⁻¹ * ⟪H1ComplDirichletToLp g v,
@@ -39,13 +39,13 @@ theorem inner_dirichletLaplacianEigenvector
     resolventDirichlet_inner_eq_lpFunctional]
 
 noncomputable def dirichletH1Eigenvector
-    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) : H1ComplDirichlet g :=
   Real.sqrt i.1.1 •
     (dirichletLaplacianEigenvector g i : H1ComplDirichlet g)
 
 theorem dirichletH1Eigenvector_orthonormal
-    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.halfSpaceModel n) M) :
     Orthonormal ℝ (dirichletH1Eigenvector g) := by
   classical
   rw [orthonormal_iff_ite]
@@ -72,7 +72,7 @@ theorem dirichletH1Eigenvector_orthonormal
     exact mul_zero _
 
 theorem span_dirichletH1Eigenvector_orthogonal_eq_bot
-    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.halfSpaceModel n) M) :
     ((Submodule.span ℝ (Set.range (dirichletH1Eigenvector g)) :
       Submodule ℝ (H1ComplDirichlet g)))ᗮ = ⊥ := by
   apply le_antisymm
@@ -101,13 +101,13 @@ theorem span_dirichletH1Eigenvector_orthogonal_eq_bot
     have hdense : Dense
         (↑(Submodule.span ℝ
           (Set.range (dirichletLaplacianHilbertBasis g))) : Set
-            (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletH1EigenBasis.I_half n) (M := M) g))) := by
+            (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletH1EigenBasis.halfSpaceModel n) (M := M) g))) := by
       rw [dense_iff_closure_eq]
       change closure (↑(Submodule.span ℝ
           (Set.range (dirichletLaplacianHilbertBasis g))) : Set
-            (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletH1EigenBasis.I_half n) (M := M) g))) =
+            (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletH1EigenBasis.halfSpaceModel n) (M := M) g))) =
         (↑(⊤ : Submodule ℝ
-          (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletH1EigenBasis.I_half n) (M := M) g))) : Set _)
+          (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletH1EigenBasis.halfSpaceModel n) (M := M) g))) : Set _)
       simpa only [Submodule.topologicalClosure_coe] using
         congrArg SetLike.coe (dirichletLaplacianHilbertBasis g).dense_span
     apply hdense.eq_zero_of_inner_right ℝ
@@ -118,7 +118,7 @@ theorem span_dirichletH1Eigenvector_orthogonal_eq_bot
     · rintro y ⟨i, rfl⟩
       exact hcoeff i
     · change ⟪(0 : Lp ℝ 2
-          (riemannianVolumeMeasure (I := DirichletH1EigenBasis.I_half n) (M := M) g)),
+          (riemannianVolumeMeasure (I := DirichletH1EigenBasis.halfSpaceModel n) (M := M) g)),
         H1ComplDirichletToLp g v⟫_ℝ = 0
       exact inner_zero_left _
     · intro y z _ _ hy hz
@@ -128,14 +128,14 @@ theorem span_dirichletH1Eigenvector_orthogonal_eq_bot
   · exact bot_le
 
 noncomputable def dirichletH1HilbertBasis
-    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.halfSpaceModel n) M) :
     HilbertBasis (DirichletLaplacianEigenIndex g) ℝ (H1ComplDirichlet g) :=
   HilbertBasis.mkOfOrthogonalEqBot
     (dirichletH1Eigenvector_orthonormal g)
     (span_dirichletH1Eigenvector_orthogonal_eq_bot g)
 
 @[simp] theorem dirichletH1HilbertBasis_apply
-    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) :
     dirichletH1HilbertBasis g i = Real.sqrt i.1.1 •
       (dirichletLaplacianEigenvector g i : H1ComplDirichlet g) := by
@@ -146,7 +146,7 @@ noncomputable def dirichletH1HilbertBasis
       (span_dirichletH1Eigenvector_orthogonal_eq_bot g)) i
 
 theorem resolventDirichlet_H1ComplDirichletToLp_dirichletH1HilbertBasis
-    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletH1EigenBasis.halfSpaceModel n) M)
     (i : DirichletLaplacianEigenIndex g) :
     resolventDirichlet g
         (H1ComplDirichletToLp g (dirichletH1HilbertBasis g i)) =
@@ -186,7 +186,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev SmoothEmbedding.I_half (n : ℕ) [NeZero n] :
+abbrev SmoothEmbedding.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -197,7 +197,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem dirichletL2Coeff_oneSubLaplacian
-    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.halfSpaceModel n) M}
     (u : SmoothScalarDirichlet g)
     (i : DirichletLaplacianEigenIndex g) :
     dirichletL2Coeff (smoothToLpDirichlet g u.oneSubLaplacian) i =
@@ -238,12 +238,12 @@ theorem dirichletL2Coeff_oneSubLaplacian
           exact real_inner_comm _ _
 
 private def smoothScalarDirichletOneSubLaplacianIterate
-    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.halfSpaceModel n) M}
     (m : ℕ) (u : SmoothScalarDirichlet g) : SmoothScalarDirichlet g :=
   (InteriorSmoothScalar.oneSubLaplacian (g := g))^[m] u
 
 private theorem dirichletL2Coeff_oneSubLaplacianIterate
-    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.halfSpaceModel n) M}
     (m : ℕ) (u : SmoothScalarDirichlet g)
     (i : DirichletLaplacianEigenIndex g) :
     dirichletL2Coeff
@@ -265,7 +265,7 @@ private theorem dirichletL2Coeff_oneSubLaplacianIterate
       ring
 
 private theorem smoothScalarDirichlet_even_weighted_summable
-    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.halfSpaceModel n) M}
     (m : ℕ) (u : SmoothScalarDirichlet g) :
     Summable (fun i : DirichletLaplacianEigenIndex g =>
       dirichletSobolevWeight i ((2 * m : ℕ) : ℝ) *
@@ -290,7 +290,7 @@ private theorem smoothScalarDirichlet_even_weighted_summable
   exact hv
 
 theorem smoothScalarDirichlet_weighted_summable
-    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.halfSpaceModel n) M}
     (σ : ℝ) (u : SmoothScalarDirichlet g) :
     Summable (fun i : DirichletLaplacianEigenIndex g =>
       dirichletSobolevWeight i σ *
@@ -305,20 +305,20 @@ theorem smoothScalarDirichlet_weighted_summable
   exact DirichletHs.weighted_summable_of_le hσm T
 
 def smoothToDirichletHs
-    (g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M) (σ : ℝ)
+    (g : SmoothRiemannianMetric (SmoothEmbedding.halfSpaceModel n) M) (σ : ℝ)
     (u : SmoothScalarDirichlet g) : DirichletHs g σ where
   coeff i := dirichletL2Coeff (smoothToLpDirichlet g u) i
   weighted_summable := smoothScalarDirichlet_weighted_summable σ u
 
 @[simp] theorem smoothToDirichletHs_coeff
-    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.halfSpaceModel n) M}
     (σ : ℝ) (u : SmoothScalarDirichlet g)
     (i : DirichletLaplacianEigenIndex g) :
     (smoothToDirichletHs g σ u).coeff i =
       dirichletL2Coeff (smoothToLpDirichlet g u) i := rfl
 
 theorem dirichletHsInclusion_smoothToDirichletHs
-    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.halfSpaceModel n) M}
     {τ σ : ℝ} (hτσ : τ ≤ σ) (u : SmoothScalarDirichlet g) :
     dirichletHsInclusion (g := g) hτσ (smoothToDirichletHs g σ u) =
       smoothToDirichletHs g τ u := by
@@ -327,7 +327,7 @@ theorem dirichletHsInclusion_smoothToDirichletHs
     smoothToDirichletHs_coeff]
 
 theorem dirichletHsZeroEquivL2_smoothToDirichletHs
-    {g : SmoothRiemannianMetric (SmoothEmbedding.I_half n) M}
+    {g : SmoothRiemannianMetric (SmoothEmbedding.halfSpaceModel n) M}
     (u : SmoothScalarDirichlet g) :
     dirichletHsZeroEquivL2 g (smoothToDirichletHs g 0 u) =
       smoothToLpDirichlet g u := by

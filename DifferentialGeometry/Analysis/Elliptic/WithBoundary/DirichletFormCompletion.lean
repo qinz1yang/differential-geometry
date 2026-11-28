@@ -23,30 +23,30 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev DirichletFormCompletion.I_half (n : ℕ) [NeZero n] :
+abbrev DirichletFormCompletion.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 noncomputable def dirichletMassLp
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     (Cv : ℝ≥0∞) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) →L[ℝ] ℝ :=
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) →L[ℝ]
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) →L[ℝ] ℝ :=
   let L := Lp.LpToLpOfMeasureLeSMul (E := ℝ) (p := 2) hCvtop hvol
   (innerSL ℝ).bilinearComp L L
 
 theorem dirichletMassLp_apply_eq_integral
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     (Cv : ℝ≥0∞) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)
-    (u v : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)
+    (u v : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)) :
     dirichletMassLp h Cv hCvtop hvol u v =
-      ∫ x, u x * v x ∂(riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h) := by
+      ∫ x, u x * v x ∂(riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h) := by
   rw [dirichletMassLp, ContinuousLinearMap.bilinearComp_apply, innerSL_apply_apply,
     L2.inner_def]
   apply integral_congr_ae
@@ -55,35 +55,35 @@ theorem dirichletMassLp_apply_eq_integral
   rw [hu, hv, Real.inner_apply]
 
 theorem dirichletMassLp_apply_smooth
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     (Cv : ℝ≥0∞) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)
     (u v : SmoothScalarDirichlet q) :
     dirichletMassLp h Cv hCvtop hvol
         (smoothToLpDirichlet q u) (smoothToLpDirichlet q v) =
       dirichletMass h u v := by
   rw [dirichletMassLp_apply_eq_integral]
   apply integral_congr_ae
-  have hac : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≪
-      riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q :=
+  have hac : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≪
+      riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q :=
     Measure.absolutelyContinuous_of_le_smul hvol
   have hu : (smoothToLpDirichlet q u : M → ℝ) =ᵐ[
-      riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q] u.toFun :=
+      riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q] u.toFun :=
     MemLp.coeFn_toLp u.memLp_two
   have hv : (smoothToLpDirichlet q v : M → ℝ) =ᵐ[
-      riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q] v.toFun :=
+      riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q] v.toFun :=
     MemLp.coeFn_toLp v.memLp_two
   filter_upwards [hac.ae_eq hu, hac.ae_eq hv] with x hux hvx
   rw [hux, hvx]
 
 theorem dirichletMassLp_self_apply
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
     (Cv : ℝ≥0∞) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)
-    (u v : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)
+    (u v : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)) :
     dirichletMassLp q Cv hCvtop hvol u v = inner ℝ u v := by
   let L := Lp.LpToLpOfMeasureLeSMul (E := ℝ) (p := 2) hCvtop hvol
   change inner ℝ (L u) (L v) = inner ℝ u v
@@ -94,11 +94,11 @@ theorem dirichletMassLp_self_apply
   rw [hu, hv]
 
 theorem dirichletMassLp_self_riesz_eq_resolventDirichlet
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
     (Cv : ℝ≥0∞) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)) :
     (InnerProductSpace.toDual ℝ (H1ComplDirichlet q)).symm
         ((dirichletMassLp q Cv hCvtop hvol u).comp
           (H1ComplDirichletToLp q)) =
@@ -112,14 +112,14 @@ theorem dirichletMassLp_self_riesz_eq_resolventDirichlet
     real_inner_comm u]
 
 noncomputable def dirichletExtend
-    (q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    (q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     (F : SmoothScalarDirichlet q →L[ℝ] SmoothScalarDirichlet q →L[ℝ] ℝ) :
     H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
   DifferentialGeometry.Analysis.bilinearFromCompletion
     (X := SmoothScalarDirichlet q) F
 
 private theorem dirichletExtend_apply_smooth
-    (q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    (q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     (F : SmoothScalarDirichlet q →L[ℝ] SmoothScalarDirichlet q →L[ℝ] ℝ)
     (u v : SmoothScalarDirichlet q) :
     dirichletExtend q F (smoothToH1ComplDirichlet q u)
@@ -131,15 +131,15 @@ private theorem dirichletExtend_apply_smooth
     (X := SmoothScalarDirichlet q) F u v
 
 noncomputable def dirichletMassSmooth
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) :
     SmoothScalarDirichlet q →L[ℝ] SmoothScalarDirichlet q →L[ℝ] ℝ := by
   refine LinearMap.mkContinuous₂
     (LinearMap.mk₂ ℝ
@@ -155,58 +155,58 @@ noncomputable def dirichletMassSmooth
     Cv hCv0 hCvtop hvol u v
 
 theorem dirichletMassSmooth_apply
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)
     (u v : SmoothScalarDirichlet q) :
     dirichletMassSmooth h hCg hequiv Cv hCv0 hCvtop hvol u v =
       dirichletMass h u v := rfl
 
 theorem norm_dirichletMassSmooth_le
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) :
     ‖dirichletMassSmooth h hCg hequiv Cv hCv0 hCvtop hvol‖ ≤
       Cv.toReal * Cg := by
   apply LinearMap.mkContinuous₂_norm_le
   exact mul_nonneg ENNReal.toReal_nonneg (zero_le_one.trans hCg)
 
 noncomputable def dirichletMassCompl
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) :
     H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
   dirichletExtend q
     (dirichletMassSmooth h hCg hequiv Cv hCv0 hCvtop hvol)
 
 theorem dirichletMassCompl_apply_smooth
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)
     (u v : SmoothScalarDirichlet q) :
     dirichletMassCompl h hCg hequiv Cv hCv0 hCvtop hvol
         (smoothToH1ComplDirichlet q u) (smoothToH1ComplDirichlet q v) =
@@ -215,14 +215,14 @@ theorem dirichletMassCompl_apply_smooth
     dirichletMassSmooth_apply]
 
 theorem dirichletMassCompl_self_apply
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ q.inner x v v ∧
         q.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)
     (u v : H1ComplDirichlet q) :
     dirichletMassCompl q hCg hequiv Cv hCv0 hCvtop hvol u v =
       inner ℝ (H1ComplDirichletToLp q u) (H1ComplDirichletToLp q v) := by
@@ -254,14 +254,14 @@ theorem dirichletMassCompl_self_apply
   exact congrFun hall u
 
 theorem dirichletMassCompl_self_riesz_eq_resolventDirichlet
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ q.inner x v v ∧
         q.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)
     (u : H1ComplDirichlet q) :
     (InnerProductSpace.toDual ℝ (H1ComplDirichlet q)).symm
         (dirichletMassCompl q hCg hequiv Cv hCv0 hCvtop hvol u) =
@@ -274,15 +274,15 @@ theorem dirichletMassCompl_self_riesz_eq_resolventDirichlet
     real_inner_comm (H1ComplDirichletToLp q u)]
 
 theorem norm_dirichletMassCompl_le
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) :
     ‖dirichletMassCompl h hCg hequiv Cv hCv0 hCvtop hvol‖ ≤
       Cv.toReal * Cg := by
   rw [dirichletMassCompl, dirichletExtend]
@@ -294,18 +294,18 @@ theorem norm_dirichletMassCompl_le
       Cv hCv0 hCvtop hvol u v
 
 noncomputable def dirichletWeakFormSmooth
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
-    (X : Cₛ^∞⟮DirichletFormCompletion.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DirichletFormCompletion.I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
+    (X : Cₛ^∞⟮DirichletFormCompletion.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletFormCompletion.halfSpaceModel n) : M → Type _)⟯)
     (a B : ℝ) (hX : ∀ x : M, h.inner x (X x) (X x) ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) :
     SmoothScalarDirichlet q →L[ℝ] SmoothScalarDirichlet q →L[ℝ] ℝ := by
   refine LinearMap.mkContinuous₂
     (LinearMap.mk₂ ℝ
@@ -321,35 +321,35 @@ noncomputable def dirichletWeakFormSmooth
     hCg hequiv Cv hCv0 hCvtop hvol u v
 
 theorem dirichletWeakFormSmooth_apply
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
-    (X : Cₛ^∞⟮DirichletFormCompletion.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DirichletFormCompletion.I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
+    (X : Cₛ^∞⟮DirichletFormCompletion.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletFormCompletion.halfSpaceModel n) : M → Type _)⟯)
     (a B : ℝ) (hX : ∀ x : M, h.inner x (X x) (X x) ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)
     (u v : SmoothScalarDirichlet q) :
     dirichletWeakFormSmooth h X a B hX hCg hequiv Cv hCv0 hCvtop hvol u v =
       dirichletWeakForm h X a u v := rfl
 
 theorem norm_dirichletWeakFormSmooth_le
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
-    (X : Cₛ^∞⟮DirichletFormCompletion.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DirichletFormCompletion.I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
+    (X : Cₛ^∞⟮DirichletFormCompletion.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletFormCompletion.halfSpaceModel n) : M → Type _)⟯)
     (a B : ℝ) (hX : ∀ x : M, h.inner x (X x) (X x) ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) :
     ‖dirichletWeakFormSmooth h X a B hX hCg hequiv Cv hCv0 hCvtop hvol‖ ≤
       (1 + Real.sqrt (max B 0) + |a|) * (Cv.toReal * Cg) := by
   apply LinearMap.mkContinuous₂_norm_le
@@ -359,35 +359,35 @@ theorem norm_dirichletWeakFormSmooth_le
     (mul_nonneg ENNReal.toReal_nonneg (zero_le_one.trans hCg))
 
 noncomputable def dirichletWeakFormCompl
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
-    (X : Cₛ^∞⟮DirichletFormCompletion.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DirichletFormCompletion.I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
+    (X : Cₛ^∞⟮DirichletFormCompletion.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletFormCompletion.halfSpaceModel n) : M → Type _)⟯)
     (a B : ℝ) (hX : ∀ x : M, h.inner x (X x) (X x) ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) :
     H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
   dirichletExtend q
     (dirichletWeakFormSmooth h X a B hX hCg hequiv Cv hCv0 hCvtop hvol)
 
 theorem dirichletWeakFormCompl_apply_smooth
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
-    (X : Cₛ^∞⟮DirichletFormCompletion.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DirichletFormCompletion.I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
+    (X : Cₛ^∞⟮DirichletFormCompletion.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletFormCompletion.halfSpaceModel n) : M → Type _)⟯)
     (a B : ℝ) (hX : ∀ x : M, h.inner x (X x) (X x) ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q)
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q)
     (u v : SmoothScalarDirichlet q) :
     dirichletWeakFormCompl h X a B hX hCg hequiv Cv hCv0 hCvtop hvol
         (smoothToH1ComplDirichlet q u) (smoothToH1ComplDirichlet q v) =
@@ -396,18 +396,18 @@ theorem dirichletWeakFormCompl_apply_smooth
     dirichletWeakFormSmooth_apply]
 
 theorem norm_dirichletWeakFormCompl_le
-    {q : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M}
-    (h : SmoothRiemannianMetric (DirichletFormCompletion.I_half n) M)
-    (X : Cₛ^∞⟮DirichletFormCompletion.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DirichletFormCompletion.I_half n) : M → Type _)⟯)
+    {q : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M}
+    (h : SmoothRiemannianMetric (DirichletFormCompletion.halfSpaceModel n) M)
+    (X : Cₛ^∞⟮DirichletFormCompletion.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DirichletFormCompletion.halfSpaceModel n) : M → Type _)⟯)
     (a B : ℝ) (hX : ∀ x : M, h.inner x (X x) (X x) ≤ B)
     {Cg : ℝ} (hCg : 1 ≤ Cg)
-    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.I_half n) x,
+    (hequiv : ∀ x : M, ∀ v : TangentSpace (DirichletFormCompletion.halfSpaceModel n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
     (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
-    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) h ≤
-      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.I_half n) (M := M) q) :
+    (hvol : riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) h ≤
+      Cv • riemannianVolumeMeasure (I := DirichletFormCompletion.halfSpaceModel n) (M := M) q) :
     ‖dirichletWeakFormCompl h X a B hX hCg hequiv Cv hCv0 hCvtop hvol‖ ≤
       (1 + Real.sqrt (max B 0) + |a|) * (Cv.toReal * Cg) := by
   rw [dirichletWeakFormCompl, dirichletExtend]

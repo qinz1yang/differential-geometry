@@ -80,7 +80,7 @@ variable {M : Type*} [TopologicalSpace M]
   [ChartedSpace (EuclideanHalfSpace n) M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
 
-abbrev DirichletSmoothBasis.I_half (n : ℕ) [NeZero n] :
+abbrev DirichletSmoothBasis.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -92,7 +92,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_smoothDirichletH1DenseSeq
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :
     ∃ φ : ℕ → SmoothScalarDirichlet g,
       DenseRange (fun i => smoothToH1ComplDirichlet g (φ i)) := by
   let b := dirichletH1HilbertBasis g
@@ -136,17 +136,17 @@ theorem exists_smoothDirichletH1DenseSeq
   exact htdense
 
 noncomputable def smoothDirichletH1DenseSeq
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :
     ℕ → SmoothScalarDirichlet g :=
   Classical.choose (exists_smoothDirichletH1DenseSeq g)
 
 theorem denseRange_smoothToH1ComplDirichlet_smoothDirichletH1DenseSeq
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :
     DenseRange (fun i => smoothToH1ComplDirichlet g (smoothDirichletH1DenseSeq g i)) :=
   Classical.choose_spec (exists_smoothDirichletH1DenseSeq g)
 
 theorem denseRange_smoothToLpDirichlet_smoothDirichletH1DenseSeq
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :
     DenseRange (fun i => smoothToLpDirichlet g (smoothDirichletH1DenseSeq g i)) := by
   simpa only [Function.comp_def, H1ComplDirichletToLp_smoothToH1ComplDirichlet] using
     (denseRange g).comp
@@ -158,7 +158,7 @@ section OrderedFamily
 variable {ι : Type*} [LinearOrder ι] [LocallyFiniteOrderBot ι] [WellFoundedLT ι]
 
 noncomputable def smoothDirichletL2GramSchmidt
-    {g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M}
     (φ : ι → SmoothScalarDirichlet g) (i : ι) : SmoothScalarDirichlet g :=
   φ i - ∑ j : Finset.Iio i,
     (⟪InnerProductSpace.gramSchmidt ℝ
@@ -171,7 +171,7 @@ termination_by i
 decreasing_by exact Finset.mem_Iio.mp j.2
 
 theorem smoothToLpDirichlet_smoothDirichletL2GramSchmidt
-    {g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M}
     (φ : ι → SmoothScalarDirichlet g) (i : ι) :
     smoothToLpDirichlet g (smoothDirichletL2GramSchmidt φ i) =
       InnerProductSpace.gramSchmidt ℝ
@@ -182,14 +182,14 @@ theorem smoothToLpDirichlet_smoothDirichletL2GramSchmidt
     (fun i => by rw [smoothDirichletL2GramSchmidt]; rfl) i
 
 noncomputable def smoothDirichletL2GramSchmidtNormed
-    {g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M}
     (φ : ι → SmoothScalarDirichlet g) (i : ι) : SmoothScalarDirichlet g :=
   (‖InnerProductSpace.gramSchmidt ℝ
       (fun k => smoothToLpDirichlet g (φ k)) i‖ : ℝ)⁻¹ •
     smoothDirichletL2GramSchmidt φ i
 
 theorem smoothToLpDirichlet_smoothDirichletL2GramSchmidtNormed
-    {g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M}
     (φ : ι → SmoothScalarDirichlet g) (i : ι) :
     smoothToLpDirichlet g (smoothDirichletL2GramSchmidtNormed φ i) =
       InnerProductSpace.gramSchmidtNormed ℝ
@@ -199,7 +199,7 @@ theorem smoothToLpDirichlet_smoothDirichletL2GramSchmidtNormed
   rfl
 
 theorem smoothDirichletL2GramSchmidtNormed_orthonormal
-    {g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M}
     (φ : ι → SmoothScalarDirichlet g) :
     Orthonormal ℝ (fun i : {i : ι |
         InnerProductSpace.gramSchmidtNormed ℝ
@@ -210,7 +210,7 @@ theorem smoothDirichletL2GramSchmidtNormed_orthonormal
       (fun k => smoothToLpDirichlet g (φ k)))
 
 theorem span_smoothToLpDirichlet_smoothDirichletL2GramSchmidtNormed
-    {g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M}
     (φ : ι → SmoothScalarDirichlet g) :
     Submodule.span ℝ (Set.range (fun i =>
         smoothToLpDirichlet g (smoothDirichletL2GramSchmidtNormed φ i))) =
@@ -222,7 +222,7 @@ theorem span_smoothToLpDirichlet_smoothDirichletL2GramSchmidtNormed
       (fun k => smoothToLpDirichlet g (φ k)))
 
 theorem span_smoothToH1ComplDirichlet_smoothDirichletL2GramSchmidtNormed
-    {g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M}
+    {g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M}
     (φ : ι → SmoothScalarDirichlet g) :
     Submodule.span ℝ (Set.range (fun i =>
         smoothToH1ComplDirichlet g (smoothDirichletL2GramSchmidtNormed φ i))) =
@@ -236,17 +236,17 @@ theorem span_smoothToH1ComplDirichlet_smoothDirichletL2GramSchmidtNormed
 end OrderedFamily
 
 abbrev SmoothDirichletBasisIndex
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :=
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :=
   {i : ℕ | InnerProductSpace.gramSchmidtNormed ℝ
     (fun k => smoothToLpDirichlet g (smoothDirichletH1DenseSeq g k)) i ≠ 0}
 
 noncomputable def smoothDirichletBasisFunction
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M)
     (i : SmoothDirichletBasisIndex g) : SmoothScalarDirichlet g :=
   smoothDirichletL2GramSchmidtNormed (smoothDirichletH1DenseSeq g) i
 
 theorem smoothDirichletBasisFunction_orthonormal
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :
     Orthonormal ℝ (fun i =>
       smoothToLpDirichlet g (smoothDirichletBasisFunction g i)) := by
   simpa only [smoothDirichletBasisFunction] using
@@ -254,7 +254,7 @@ theorem smoothDirichletBasisFunction_orthonormal
       (smoothDirichletH1DenseSeq g)
 
 private theorem span_smoothDirichletBasisFunction_eq
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :
     Submodule.span ℝ (Set.range (fun i =>
         smoothToLpDirichlet g (smoothDirichletBasisFunction g i))) =
       Submodule.span ℝ (Set.range (fun i =>
@@ -279,7 +279,7 @@ private theorem span_smoothDirichletBasisFunction_eq
     · exact Submodule.subset_span ⟨⟨i, hi⟩, rfl⟩
 
 theorem dense_span_smoothToH1ComplDirichlet_smoothDirichletBasisFunction
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :
     Dense (Submodule.span ℝ (Set.range (fun i =>
       smoothToH1ComplDirichlet g (smoothDirichletBasisFunction g i))) :
         Set (H1ComplDirichlet g)) := by
@@ -299,7 +299,7 @@ theorem dense_span_smoothToH1ComplDirichlet_smoothDirichletBasisFunction
     Submodule.subset_span
 
 theorem span_smoothDirichletBasisFunction_orthogonal_eq_bot
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :
     (Submodule.span ℝ (Set.range (fun i =>
       smoothToLpDirichlet g (smoothDirichletBasisFunction g i))))ᗮ = ⊥ := by
   rw [span_smoothDirichletBasisFunction_eq]
@@ -315,15 +315,15 @@ theorem span_smoothDirichletBasisFunction_orthogonal_eq_bot
   · exact bot_le
 
 noncomputable def smoothDirichletHilbertBasis
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :
     HilbertBasis (SmoothDirichletBasisIndex g) ℝ
-      (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSmoothBasis.I_half n) (M := M) g)) :=
+      (Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSmoothBasis.halfSpaceModel n) (M := M) g)) :=
   HilbertBasis.mkOfOrthogonalEqBot
     (smoothDirichletBasisFunction_orthonormal g)
     (span_smoothDirichletBasisFunction_orthogonal_eq_bot g)
 
 @[simp] theorem smoothDirichletHilbertBasis_apply
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M)
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M)
     (i : SmoothDirichletBasisIndex g) :
     smoothDirichletHilbertBasis g i =
       smoothToLpDirichlet g (smoothDirichletBasisFunction g i) := by
@@ -334,19 +334,19 @@ noncomputable def smoothDirichletHilbertBasis
       (span_smoothDirichletBasisFunction_orthogonal_eq_bot g)) i
 
 noncomputable def smoothDirichletBasisFinset
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) (m : ℕ) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) (m : ℕ) :
     Finset (SmoothDirichletBasisIndex g) :=
   (Finset.range m).preimage
     ((↑) : SmoothDirichletBasisIndex g → ℕ) Subtype.val_injective.injOn
 
 @[simp] theorem mem_smoothDirichletBasisFinset_iff
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) (m : ℕ)
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) (m : ℕ)
     (i : SmoothDirichletBasisIndex g) :
     i ∈ smoothDirichletBasisFinset g m ↔ i.1 < m := by
   simp only [smoothDirichletBasisFinset, Finset.mem_preimage, Finset.mem_range]
 
 theorem tendsto_smoothDirichletBasisFinset_atTop
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) :
     Tendsto (smoothDirichletBasisFinset g) atTop atTop := by
   unfold smoothDirichletBasisFinset
   exact (tendsto_finset_preimage_atTop_atTop
@@ -355,15 +355,15 @@ theorem tendsto_smoothDirichletBasisFinset_atTop
       Subtype.val_injective).comp tendsto_finset_range
 
 noncomputable def smoothDirichletBasisApproximation
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) (m : ℕ)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSmoothBasis.I_half n) (M := M) g)) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) (m : ℕ)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSmoothBasis.halfSpaceModel n) (M := M) g)) :
     SmoothScalarDirichlet g :=
   ∑ i ∈ smoothDirichletBasisFinset g m,
     (smoothDirichletHilbertBasis g).repr f i • smoothDirichletBasisFunction g i
 
 theorem tendsto_smoothToLpDirichlet_smoothDirichletBasisApproximation
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSmoothBasis.I_half n) (M := M) g)) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSmoothBasis.halfSpaceModel n) (M := M) g)) :
     Tendsto (fun m =>
       smoothToLpDirichlet g (smoothDirichletBasisApproximation g m f))
       atTop (𝓝 f) := by
@@ -375,8 +375,8 @@ theorem tendsto_smoothToLpDirichlet_smoothDirichletBasisApproximation
     map_sum, map_smul, smoothDirichletHilbertBasis_apply]
 
 theorem norm_smoothToLpDirichlet_smoothDirichletBasisApproximation_le
-    (g : SmoothRiemannianMetric (DirichletSmoothBasis.I_half n) M) (m : ℕ)
-    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSmoothBasis.I_half n) (M := M) g)) :
+    (g : SmoothRiemannianMetric (DirichletSmoothBasis.halfSpaceModel n) M) (m : ℕ)
+    (f : Lp ℝ 2 (riemannianVolumeMeasure (I := DirichletSmoothBasis.halfSpaceModel n) (M := M) g)) :
     ‖smoothToLpDirichlet g (smoothDirichletBasisApproximation g m f)‖ ≤ ‖f‖ := by
   let b := smoothDirichletHilbertBasis g
   let s := smoothDirichletBasisFinset g m
