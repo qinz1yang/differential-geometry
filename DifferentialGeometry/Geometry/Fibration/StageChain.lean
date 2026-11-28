@@ -174,17 +174,17 @@ theorem edge_slim_marker_bound_of_cutoff_eq_zero
       |gafSlimMarker P.toLocalChartFamily P.zero j (f p)| ≤ ρ j.1 / 32 :=
   ⟨fun j p h => hZM (.inr (.inr j)) p h, fun j p h => hZM (.inr (.inl j)) p h⟩
 
-local instance instMetricN_GAF7t2
+local instance instMetricSpaceNStageChain
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN_GAF7t2
+local instance instChartedSpaceNStageChain
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC_GAF7t2
+local instance instMetricSpaceCStageChain
     (P : LocalChartAtlas X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a

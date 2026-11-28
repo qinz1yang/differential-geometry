@@ -26,7 +26,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-local instance Estimate.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance instMeasurableSpaceEstimate : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem w_square_form
