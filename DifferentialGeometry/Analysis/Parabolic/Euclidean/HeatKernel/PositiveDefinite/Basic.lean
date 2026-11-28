@@ -124,14 +124,6 @@ theorem spdSqrt_det (A : Matrix n n ℝ) (hA : A.PosDef) :
     _ = (CFC.sqrt A).det := by rw [hlin, LinearMap.toMatrix_toLin]
     _ = Real.sqrt A.det := by simpa using hA.posSemidef.det_sqrt
 
-theorem gaussianIntegral_posDef (A : Matrix n n ℝ) (hA : A.PosDef) :
-    ∫ x : EuclideanSpace ℝ n,
-        Real.exp (-inner ℝ x (Matrix.toEuclideanCLM (n := n) (𝕜 := ℝ) A x)) =
-      (Real.sqrt A.det)⁻¹ *
-        (Real.pi : ℝ) ^ (Fintype.card n / 2 : ℝ) := by
-  simpa using
-    MeasureTheory.integral_exp_neg_quadratic (A := A) hA
-
 theorem spdSqrt_apply_le (A : Matrix n n ℝ) (hA : A.PosDef)
     {ellMax : ℝ} (hMax : 0 ≤ ellMax)
     (hupper : ∀ x : EuclideanSpace ℝ n,

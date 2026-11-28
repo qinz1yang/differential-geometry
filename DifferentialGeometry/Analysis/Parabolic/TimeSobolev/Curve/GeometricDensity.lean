@@ -20,53 +20,6 @@ open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 
 universe u uE uH
 
-theorem exists_mem_Icc_of_monotone
-    {m : Nat} (hm : 0 < m) (t : Fin (m + 1) → Real)
-    (ht : Monotone t) {a b s : Real} (ht0 : t 0 = a)
-    (htlast : t (Fin.last m) = b) (hs : s ∈ Icc a b) :
-    ∃ i : Fin m, s ∈ Icc (t i.castSucc) (t i.succ) := by
-  let P : Nat → Prop := fun k ↦ ∃ hk : k < m + 1, s ≤ t ⟨k, hk⟩
-  have hP : ∃ k, P k := by
-    refine ⟨m, Nat.lt_succ_self m, ?_⟩
-    have hlast : t ⟨m, Nat.lt_succ_self m⟩ = b := by
-      simpa only [Fin.last] using htlast
-    simpa only [hlast] using hs.2
-  let k := Nat.find hP
-  rcases Nat.find_spec hP with ⟨hklt, hks⟩
-  by_cases hk0 : k = 0
-  · let i : Fin m := ⟨0, hm⟩
-    refine ⟨i, ?_⟩
-    have hsa : s = a := by
-      apply le_antisymm
-      · have hidx : (⟨k, hklt⟩ : Fin (m + 1)) = 0 := by
-          ext
-          exact hk0
-        rw [hidx, ht0] at hks
-        exact hks
-      · exact hs.1
-    subst s
-    constructor
-    · have hidx : i.castSucc = (0 : Fin (m + 1)) := by ext; rfl
-      rw [hidx, ht0]
-    · rw [← ht0]
-      exact ht (Fin.zero_le _)
-  · have hkpos : 0 < k := Nat.pos_of_ne_zero hk0
-    have hkle : k ≤ m := Nat.le_of_lt_succ hklt
-    let i : Fin m := ⟨k - 1, by omega⟩
-    have hprev : ¬ P (k - 1) := Nat.find_min hP (by omega)
-    refine ⟨i, ?_⟩
-    constructor
-    · have hnot : ¬ s ≤ t ⟨k - 1, by omega⟩ := by
-        intro hle
-        exact hprev ⟨by omega, hle⟩
-      exact le_of_lt (lt_of_not_ge hnot)
-    · have hidx : i.succ = (⟨k, hklt⟩ : Fin (m + 1)) := by
-        ext
-        change k - 1 + 1 = k
-        omega
-      rw [hidx]
-      exact hks
-
 variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
   [CompleteSpace E]
 variable {H : Type uH} [TopologicalSpace H]
