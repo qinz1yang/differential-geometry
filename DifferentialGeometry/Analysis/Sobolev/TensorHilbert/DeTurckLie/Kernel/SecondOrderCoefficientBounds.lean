@@ -537,7 +537,7 @@ theorem exists_deTurckLieTraceTwoFour_pairing_h2_lipschitz_bound
   · exact pow_le_pow_left₀ (mul_nonneg hK₄ hN)
       (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hK₂) hN) 2
 
-theorem exists_deTurckLiePairTrace_pairing_h2_lipschitz_bound
+theorem exists_deTurckLiePairTrace_pairing_h2_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
@@ -760,7 +760,7 @@ theorem exists_deTurckLiePairTrace_pairing_h2_lipschitz_bound
       dsimp only [C]
       exact DifferentialGeometry.Analysis.two_mul_sq_add_sq_le_sq_two_mul_add_of_nonneg hK₁ hK₂ hN
 
-theorem exists_deTurckLiePairTrace_covariantJetNormSq_two_uniform_bound
+theorem exists_deTurckLiePairTrace_covariantJetNormSq_two_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) :
     ∃ ρ B : ℝ, 0 < ρ ∧ 0 ≤ B ∧
@@ -774,7 +774,7 @@ theorem exists_deTurckLiePairTrace_covariantJetNormSq_two_uniform_bound
         covariantJetNormSq (I := I) (M := M) g 2
             (cometricDoublePairTraceCoefficient (I := I) (M := M) g gT) ≤ B ^ 2 := by
   obtain ⟨ρ, C, hρ, hC, hlip⟩ :=
-    exists_deTurckLiePairTrace_pairing_h2_lipschitz_bound (I := I) (M := M) hDim g
+    exists_deTurckLiePairTrace_pairing_h2_bound (I := I) (M := M) hDim g
   let P : SmoothRiemannianMetric I M → SmoothCcTensor g 6 2 :=
     fun gm => cometricDoublePairTraceCoefficient (I := I) (M := M) g gm
   let J : ℝ := covariantJetNormSq (I := I) (M := M) g 2 (P g)
@@ -842,54 +842,6 @@ theorem exists_deTurckLiePairTrace_covariantJetNormSq_two_uniform_bound
     _ ≤ 2 * ((C * ρ) ^ 2 + J) :=
       mul_le_mul_of_nonneg_left (add_le_add hdiff le_rfl) (by norm_num)
     _ = Z := rfl
-
-theorem exists_deTurckLiePairTrace_pairing_h2_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
-      ∀ (T U : SmoothCcTensor g 0 2)
-        (gT gU : SmoothRiemannianMetric I M),
-        (∀ (y : M) (v w : TangentSpace I y),
-          gT.inner y v w =
-            g.inner y v w +
-              ccTensorBilinSymm (I := I) g T y v w) →
-        (∀ (y : M) (v w : TangentSpace I y),
-          gU.inner y v w =
-            g.inner y v w +
-              ccTensorBilinSymm (I := I) g U y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
-        covariantJetNormSq (I := I) (M := M) g 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g gT -
-              cometricDoublePairTraceCoefficient (I := I) (M := M) g gU) ≤
-          (C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
-            (T - U)‖) ^ 2 := by
-  obtain ⟨ρ, C, hρ, hC, hpair⟩ :=
-    exists_deTurckLiePairTrace_pairing_h2_lipschitz_bound (I := I) (M := M) hDim g
-  refine ⟨ρ, C, hρ, hC, ?_⟩
-  intro T U gT gU hTtie hUtie hT hU
-  simpa only [covariantJetNormSq, Nat.reduceAdd] using
-    hpair T U gT gU hTtie hUtie hT hU
-
-theorem exists_deTurckLiePairTrace_covariantJetNormSq_two_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g : SmoothRiemannianMetric I M) :
-    ∃ ρ B : ℝ, 0 < ρ ∧ 0 ≤ B ∧
-      ∀ (T : SmoothCcTensor g 0 2)
-        (gT : SmoothRiemannianMetric I M),
-        (∀ (y : M) (v w : TangentSpace I y),
-          gT.inner y v w =
-            g.inner y v w +
-              ccTensorBilinSymm (I := I) g T y v w) →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        covariantJetNormSq (I := I) (M := M) g 2
-            (cometricDoublePairTraceCoefficient (I := I) (M := M) g gT) ≤ B ^ 2 := by
-  obtain ⟨ρ, B, hρ, hB, hbdd⟩ :=
-    exists_deTurckLiePairTrace_covariantJetNormSq_two_uniform_bound (I := I) (M := M) hDim g
-  refine ⟨ρ, B, hρ, hB, ?_⟩
-  intro T gT hTtie hT
-  simpa only [covariantJetNormSq, Nat.reduceAdd] using
-    hbdd T gT hTtie hT
 
 private theorem trace1_h2_lip
     (hDim : Module.finrank ℝ E = 3)

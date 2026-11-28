@@ -522,9 +522,9 @@ private theorem curvMono_h2_lip
               ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
                 (T - U)‖ + D)) ^ 2 := by
   obtain ⟨ρ₁, Cp, hρ₁, hCp, hpair⟩ :=
-    exists_deTurckLiePairTrace_pairing_h2_lipschitz_bound (I := I) (M := M) hDim g
+    exists_deTurckLiePairTrace_pairing_h2_bound (I := I) (M := M) hDim g
   obtain ⟨ρ₂, Bp, hρ₂, hBp, hbpair⟩ :=
-    exists_deTurckLiePairTrace_covariantJetNormSq_two_uniform_bound (I := I) (M := M) hDim g
+    exists_deTurckLiePairTrace_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happ⟩ :=
     operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g 4 6 2
   let ρ : ℝ := min ρ₁ ρ₂
