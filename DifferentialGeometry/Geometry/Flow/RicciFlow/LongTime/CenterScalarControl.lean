@@ -119,7 +119,7 @@ theorem residual_of_event_prefix {K : ℕ → RetainedCoreHistory.{u}}
     (R := fun n => (G n).flow.scalar (t n) (yy n)) (hHs := rfl) (hts' := HEq.rfl) (hys := hys)
     (hRn := fun _ => rfl)
   have hRn : ∀ n, R n = (G n).flow.scalar (t n) (yy n) :=
-    fun n => (hRdef n).trans ((ObservedHistory.scalar_eq_of_eventPrefix (K n) (j n) (hjt n)
+    fun n => (hRdef n).trans ((ObservedHistory.metricScalarAt_eventPrefix_eq (K n) (j n) (hjt n)
       (htj n) (ts n) (σ n) (hσ' n) (ys n) (yK n) (hysK n)).symm.trans (hscalE n))
   have hσ1 : ∀ n, 1 ≤ (σ n : ℝ) := fun n => by
     linarith only [hhalf n, h1 n, hclock n]
@@ -277,7 +277,7 @@ theorem block_of_residual {K : ℕ → RetainedCoreHistory.{u}}
         Hs ts ys (fun n => ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n)) rfl
         HEq.rfl hys (fun _ => rfl)
       have hRn : ∀ n, R n = ((K n).toHistory.event (j n)).incoming.flow.scalar (σ n) (yG n) :=
-        fun n => (hRdef n).trans ((ObservedHistory.scalar_eq_of_eventPrefix (K n) (j n) (hjt n)
+        fun n => (hRdef n).trans ((ObservedHistory.metricScalarAt_eventPrefix_eq (K n) (j n) (hjt n)
           (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n) (hysK n)).symm.trans (hscalE n))
       have hsepT_b := ObservedHistory.hsepT_eventPrefix_of_drvSep hr_e
         K j (fun n => (σ n : ℝ)) hjt htj σ R (hRlim.eventually_ge_atTop 1) ts hσ' recK hsep

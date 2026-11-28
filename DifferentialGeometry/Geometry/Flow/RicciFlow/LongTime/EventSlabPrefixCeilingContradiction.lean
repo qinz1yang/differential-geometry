@@ -26,17 +26,6 @@ open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 
 namespace ObservedHistory
 
-theorem scalar_eq_of_eventPrefix (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
-    {T : ℝ} (hjT : K.time j.castSucc < T) (hTj : T < K.time j.succ)
-    (τ : Icc (0 : ℝ) (K.eventPrefix j T hjT hTj).toHistory.horizon)
-    (τ' : Icc (0 : ℝ) K.toHistory.horizon) (hττ : (τ : ℝ) = τ')
-    (p : ((K.eventPrefix j T hjT hTj).toHistory.stageAt τ).Carrier)
-    (p' : (K.toHistory.stageAt τ').Carrier) (hp : HEq p p') :
-    metricScalarAt ((K.eventPrefix j T hjT hTj).toHistory.stageMetric
-        ((K.eventPrefix j T hjT hTj).toHistory.activeStage τ) τ) p =
-      metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage τ') τ') p' := by
-  exact metricScalarAt_eventPrefix_eq K j hjT hTj τ τ' hττ p p' hp
-
 theorem false_of_event_slab_selection_late_hamilton_ivey_prefix_ceiling :
     ∃ epsW : ℝ, 0 < epsW ∧ ∀ ε : ℝ, 0 < ε → ε < 1 / 11 → ε ≤ epsW →
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} →
@@ -315,7 +304,7 @@ theorem false_of_event_slab_selection_late_hamilton_ivey_prefix_ceiling :
     (y := yG) (fun n => (K n).prefixAt_time_last _) (fun n => (K n).event_initial (j n)) hjt htj
     Hs ts ys R rfl HEq.rfl hys hRn
   have hscal := fun n =>
-    (scalar_eq_of_eventPrefix (K n) (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n)
+    (metricScalarAt_eventPrefix_eq (K n) (j n) (hjt n) (htj n) (ts n) (σ n) (hσ' n) (ys n) (y n)
       (hysK n)).symm.trans (hscalE n)
   obtain ⟨-, ψ', hψ', hev⟩ := hB' (fun m => (K (ψ m)).toHistory) (fun m => σ (ψ m))
     (fun m => y (ψ m)) (fun m => R (ψ m)) (fun m => hR (ψ m)) (fun m => hscal (ψ m))

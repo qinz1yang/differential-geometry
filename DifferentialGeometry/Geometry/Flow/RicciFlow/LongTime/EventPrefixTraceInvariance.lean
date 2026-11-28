@@ -41,7 +41,7 @@ theorem ballScalar_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     cast (congrArg (fun m => (K.stage m).Carrier) hl.symm) z
   have hzz : HEq z z' := (cast_heq _ _).symm
   have hz' := K.mem_ball_of_eventPrefix j hjT hTj τ τ' hττ p z p' z' hp hzz ρ hz
-  rw [ObservedHistory.scalar_eq_of_eventPrefix K j hjT hTj τ τ' hττ z z' hzz]
+  rw [ObservedHistory.metricScalarAt_eventPrefix_eq K j hjT hTj τ τ' hττ z z' hzz]
   exact h z' hz'
 
 theorem traceScalar_eventPrefix (j : Fin K.eventCount) {T : ℝ}
