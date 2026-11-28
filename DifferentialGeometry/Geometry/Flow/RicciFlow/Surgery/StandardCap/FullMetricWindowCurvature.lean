@@ -22,8 +22,8 @@ open DifferentialGeometry.Geometry.Riemannian
 open DifferentialGeometry.Geometry.Curvature
 open scoped Manifold ContDiff Topology ENNReal
 namespace DifferentialGeometry.RicciFlow.StandardCap
-abbrev FullMetricWindowCurvature.ModelGE3 := EuclideanSpace ℝ (Fin 3)
-private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricWindowCurvature.ModelGE3 (InsertionQuotient hB) :=
+abbrev FullMetricWindowCurvature.ThreeSpace := EuclideanSpace ℝ (Fin 3)
+private local instance {B : ℝ} {hB : 0 < B} : ChartedSpace FullMetricWindowCurvature.ThreeSpace (InsertionQuotient hB) :=
   radialCapAttachmentChartedSpace transitionEnd_pos hB
 private local instance {B : ℝ} {hB : 0 < B} : IsManifold (𝓡 3) ∞ (InsertionQuotient hB) :=
   radialCapAttachment_isManifold transitionEnd_pos hB
@@ -71,9 +71,9 @@ private theorem exists_normalized_compact_flow_of_scalar_bound_of_fixedHamiltonI
   simpa only [nablaKRm04NormSqIntrinsic, nablaKRm04Field_zero, Nat.add_zero] using hsq
 
 private theorem nablaKRm04NormSqIntrinsic_localPullback
-    {X Y : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ModelGE3 X]
+    {X Y : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ThreeSpace X]
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
-    [TopologicalSpace Y] [ChartedSpace FullMetricWindowCurvature.ModelGE3 Y]
+    [TopologicalSpace Y] [ChartedSpace FullMetricWindowCurvature.ThreeSpace Y]
     [IsManifold (𝓡 3) ∞ Y] [T2Space Y]
     {Δ : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := Y) Δ)
     (p : X → Y) (hp : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ p)
@@ -86,7 +86,7 @@ private theorem nablaKRm04NormSqIntrinsic_localPullback
   exact S.localPullback_curvature_derivative_normSq p hp t j x
 
 private theorem nablaKRm04NormSqIntrinsic_eq_of_metric_eq
-    {X : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ModelGE3 X]
+    {X : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ThreeSpace X]
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
     {Δ Γ : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := X) Δ)
     (L : SolutionOn (I := 𝓡 3) (M := X) Γ) (j : ℕ) (t : ℝ) (x : X)
@@ -95,9 +95,9 @@ private theorem nablaKRm04NormSqIntrinsic_eq_of_metric_eq
   rw [← curvNormSq_eq, ← curvNormSq_eq, hmetric]
 
 private theorem nablaKRm04NormSqIntrinsic_eq_of_pullback_inner
-    {X Y : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ModelGE3 X]
+    {X Y : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ThreeSpace X]
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
-    [TopologicalSpace Y] [ChartedSpace FullMetricWindowCurvature.ModelGE3 Y]
+    [TopologicalSpace Y] [ChartedSpace FullMetricWindowCurvature.ThreeSpace Y]
     [IsManifold (𝓡 3) ∞ Y] [T2Space Y]
     {Δ Γ : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := Y) Δ)
     (L : SolutionOn (I := 𝓡 3) (M := X) Γ)
@@ -115,7 +115,7 @@ private theorem nablaKRm04NormSqIntrinsic_eq_of_pullback_inner
     nablaKRm04NormSqIntrinsic_localPullback]
 
 private theorem initial_nablaKRm04NormSqIntrinsic_le_of_metric_bound
-    {X : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ModelGE3 X]
+    {X : Type*} [TopologicalSpace X] [ChartedSpace FullMetricWindowCurvature.ThreeSpace X]
     [IsManifold (𝓡 3) ∞ X] [T2Space X]
     {Δ : RealTimeInterval} (S : SolutionOn (I := 𝓡 3) (M := X) Δ)
     (g₀ : SmoothRiemannianMetric (𝓡 3) X) (hstart : S.base.metric 0 = g₀)
@@ -155,7 +155,7 @@ private theorem exists_uniform_finiteFullPreparedMetric_flow_curvature_derivativ
       (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
       [SigmaCompactSpace M] (b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}), ε ≤ 1 / 2 → N + 2 ≤ m → ρ < D →
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullMetricWindowCurvature.ModelGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricWindowCurvature.ThreeSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -238,7 +238,7 @@ theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative
       (w : ∀ b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}, CanonicalStaticInsertionWitness (d b) A hA D m ε)
       [SigmaCompactSpace M] (b : {b : ι × Bool // cuttingSphereComponent hδ f hf hdisj b ∈ R}), ε ≤ 1 / 2 → N + 2 ≤ m → ρ < D →
     let : LocallyPathConnectedSpace M := originalModel_locallyPathConnected I Fact.out
-    let : ChartedSpace FullMetricWindowCurvature.ModelGE3 (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
+    let : ChartedSpace FullMetricWindowCurvature.ThreeSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapChartedSpace I Fact.out transitionEnd_pos hδ f hf hdisj
     let : IsManifold (𝓡 3) ∞ (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_isManifold Fact.out transitionEnd_pos hδ f hf hdisj hs
     let : T2Space (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_t2Space transitionEnd_pos hδ f hf hdisj
     let : SigmaCompactSpace (FiniteCapQuotient transitionEnd_pos hδ f (fun i => (hf i).injective) hdisj) := finiteCapQuotient_sigmaCompactSpace transitionEnd_pos hδ f hf hdisj
@@ -258,11 +258,11 @@ theorem exists_uniform_finiteFullPreparedMetric_window_flow_curvature_derivative
             (L.base.metric t).inner x v z = (H.S.base.metric t).inner ((F ∘ (w b).window) x)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x v)
               (mfderiv (𝓡 3) (𝓡 3) (F ∘ (w b).window) x z)) ∧
-          (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ FullMetricWindowCurvature.ModelGE3)),
+          (∀ (p : standardCapWindow D) (i j : Fin (Module.finrank ℝ FullMetricWindowCurvature.ThreeSpace)),
             ContMDiffOn (𝓘(ℝ, ℝ).prod (𝓡 3)) 𝓘(ℝ) ∞
               (fun q : ℝ × standardCapWindow D =>
                 DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (L.base.metric q.1) p q.2 i j)
-              (Icc 0 τ ×ˢ (trivializationAt FullMetricWindowCurvature.ModelGE3 (TangentSpace (𝓡 3)) p).baseSet)) ∧
+              (Icc 0 τ ×ˢ (trivializationAt FullMetricWindowCurvature.ThreeSpace (TangentSpace (𝓡 3)) p).baseSet)) ∧
           (∀ k ≤ N, ∀ t ∈ Icc 0 τ, ∀ x : (finiteCapRetained transitionEnd_pos hδ f hf hdisj R),
             riemannianEDistOf (H.S.base.metric 0) (F ((w b).data.tip)) x ≤
               ENNReal.ofReal (ρ / 8) → nablaKRm04NormSqIntrinsic H.S k t x ≤ C) ∧

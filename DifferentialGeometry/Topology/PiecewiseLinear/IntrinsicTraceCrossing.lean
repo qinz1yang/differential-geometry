@@ -80,7 +80,7 @@ theorem FaceBallInvariants.curve_crossing_trace_circle_in_chart
         (c '' (frontier (⋃ w, vertexBallImage src f₁ w) ∩ c.source))
         (c '' (J ∩ c.source)) (c '' (splitDiskImage srcBd f₁ e ∩ c.source)) (c x) := by
   obtain ⟨ι, hι, F, hF, hdis, htrace, -⟩ :=
-    exists_finite_section34Trace_circles_of_crossings hcut hgraph hinv s
+    FaceBallInvariants.exists_finite_trace_circles_of_crossings hcut hgraph hinv s
   have : Finite ι := hι
   have hloc := eventually_polyhedral_trace_eq_circle hF hdis hJ (hJT.trans htrace.subset) hx.1
   rw [← htrace] at hloc

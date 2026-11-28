@@ -43,10 +43,10 @@ theorem exists_compression_of_vertex_circle_avoiding_split_disks
   apply exists_compression_of_vertex_trace_circle hinv hcut hgraph.2.2.1
     (fun t => ?_) s w hJ hJP hJV hJN hJE
   · intro t hwt hJF hJγ
-    exact exists_section34_vertex_disk_of_disjoint_face_trace hinv hcut hgraph t w hwt
+    exact FaceBallInvariants.exists_vertex_disk_of_disjoint_face_trace hinv hcut hgraph t w hwt
       hJ hJV hJN hJF hJγ
   · obtain ⟨ι, hι, F, hF, hdis, hN, -⟩ :=
-      exists_finite_section34Trace_circles_of_crossings hcut hgraph hinv t
+      FaceBallInvariants.exists_finite_trace_circles_of_crossings hcut hgraph hinv t
     exact ⟨ι, hι, F, hF, hdis, hN⟩
 
 theorem exists_compression_of_vertex_contained_trace

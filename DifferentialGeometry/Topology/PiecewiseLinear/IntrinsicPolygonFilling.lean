@@ -149,7 +149,7 @@ theorem exists_vertex_disk_of_disjoint_face_trace_model
     apply disjoint_left.mp (hDE e he) hz
     exact ⟨u z, hxE, hu.injOn.leftInvOn_invFunOn (hDP hz)⟩
 
-theorem exists_section34_vertex_disk_of_disjoint_face_trace
+theorem FaceBallInvariants.exists_vertex_disk_of_disjoint_face_trace
     (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)
       (splitDiskImage srcBd f₁) fbl fblBd)
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)

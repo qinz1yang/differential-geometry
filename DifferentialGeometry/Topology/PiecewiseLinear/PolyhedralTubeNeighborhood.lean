@@ -28,27 +28,27 @@ structure PolyhedralTubeNeighborhoodData where
   Ec : Finset E3 → Set E3
   Eint : Finset E3 → Set E3
   Ebd : Finset E3 → Set E3
-  XK : Geometry.SimplicialComplex ℝ E3
+  tube : Geometry.SimplicialComplex ℝ E3
 
 namespace PolyhedralTubeNeighborhoodData
 
-def facesFinite (d : PolyhedralTubeNeighborhoodData) : Prop := d.XK.faces.Finite
+def facesFinite (d : PolyhedralTubeNeighborhoodData) : Prop := d.tube.faces.Finite
 
 def isManifold (d : PolyhedralTubeNeighborhoodData) : Prop :=
-  IsCombinatorialManifoldWithBoundary 3 d.XK
+  IsCombinatorialManifoldWithBoundary 3 d.tube
 
 def isNeighborhood (d : PolyhedralTubeNeighborhoodData) : Prop :=
-  d.XK.space ∈ nhdsSet (d.h '' d.K.space)
+  d.tube.space ∈ nhdsSet (d.h '' d.K.space)
 
 def subsetInterior (d : PolyhedralTubeNeighborhoodData) : Prop :=
-  d.XK.space ⊆ interior d.N'
+  d.tube.space ⊆ interior d.N'
 
 def rimDisjoint (d : PolyhedralTubeNeighborhoodData) : Prop :=
-  ∀ e ∈ d.K.faces, e.card = 2 → Disjoint (d.Ebd e) d.XK.space
+  ∀ e ∈ d.K.faces, e.card = 2 → Disjoint (d.Ebd e) d.tube.space
 
 def crossing (d : PolyhedralTubeNeighborhoodData) : Prop :=
-  ∀ e ∈ d.K.faces, e.card = 2 → ∀ x ∈ d.Ec e ∩ frontier d.XK.space,
-    HasPLCrossingAt (d.Eint e) (frontier d.XK.space) x
+  ∀ e ∈ d.K.faces, e.card = 2 → ∀ x ∈ d.Ec e ∩ frontier d.tube.space,
+    HasPLCrossingAt (d.Eint e) (frontier d.tube.space) x
 
 end PolyhedralTubeNeighborhoodData
 
@@ -84,7 +84,7 @@ theorem toIsPolyhedralTubeNeighborhood (d : PolyhedralTubeNeighborhoodData)
     (hfacesFinite : d.facesFinite) (hisManifold : d.isManifold)
     (hisNeighborhood : d.isNeighborhood) (hsubsetInterior : d.subsetInterior)
     (hrimDisjoint : d.rimDisjoint) (hcrossing : d.crossing) :
-    IsPolyhedralTubeNeighborhood d.K d.h d.N' d.Ec d.Eint d.Ebd d.XK :=
+    IsPolyhedralTubeNeighborhood d.K d.h d.N' d.Ec d.Eint d.Ebd d.tube :=
   ⟨hfacesFinite, hisManifold, hisNeighborhood, hsubsetInterior, hrimDisjoint, hcrossing⟩
 
 end PolyhedralTubeNeighborhoodData

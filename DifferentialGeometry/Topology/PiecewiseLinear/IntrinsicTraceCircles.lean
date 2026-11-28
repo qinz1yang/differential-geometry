@@ -138,7 +138,7 @@ theorem exists_finite_trace_model_circles
   exact ⟨ι, hι, J, hJ, hdis, hcover, hactual, hactualdis,
     hSN.symm.trans himagecover, hST.symm.trans himagecover⟩
 
-theorem exists_finite_section34Trace_circles_of_crossings
+theorem FaceBallInvariants.exists_finite_trace_circles_of_crossings
     (hcut : CutFrame U 𝒦 𝒦' src srcBd)
     (hgraph : GraphFrame U W h η H 𝒦 𝒦' src cr f₁)
     (hinv : FaceBallInvariants 𝒦 𝒦' h H (vertexBallImage src f₁)

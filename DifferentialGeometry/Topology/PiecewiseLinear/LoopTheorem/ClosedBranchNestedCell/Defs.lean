@@ -47,7 +47,7 @@ def sphereT {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
     {G : SingularTwoCell M} (d : NestedDiskReplacementCellData hD c G) : Prop :=
   IsPLSphere 1 d.T
 
-def disjointJT {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
+def disjointJAndT {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch}
     {G : SingularTwoCell M} (d : NestedDiskReplacementCellData hD c G) : Prop :=
   Disjoint d.J d.T
 

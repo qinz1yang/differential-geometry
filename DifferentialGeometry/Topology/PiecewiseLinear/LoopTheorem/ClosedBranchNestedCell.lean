@@ -82,7 +82,7 @@ variable {hD : NormalSingularCellData D BdM B} {c : hD.singularSet.Branch} {G : 
 
 theorem toIsNestedDiskReplacementCell (d : NestedDiskReplacementCellData hD c G)
     (hnotBoundaryBranch : notBoundaryBranch hD c)
-    (hsphereJ : d.sphereJ) (hsphereT : d.sphereT) (hdisjointJT : d.disjointJT)
+    (hsphereJ : d.sphereJ) (hsphereT : d.sphereT) (hdisjointJT : d.disjointJAndT)
     (hbranchPreimageEq : d.branchPreimageEq)
     (hballQ : d.ballQ) (hfrontierQ : d.frontierQ) (hcleanQ : d.cleanQ) (hinjOnQ : d.injOnQ)
     (hballE : d.ballE) (hsubsetInteriorE : d.subsetInteriorE) (hfrontierE : d.frontierE)
