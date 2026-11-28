@@ -51,7 +51,7 @@ theorem exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic (Hm : 
     (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (hV : IsOpen V)
     (hD2V : D2 ⊆ V) (k : ℕ) (hk : 1 ≤ k) :
-    withS99% Hm as hE,
+    withHyperbolicModelInstances% Hm as hE,
     ∃ O : Set Hm.Carrier, IsOpen O ∧ D2 ⊆ O ∧ O ⊆ V ∧ ∃ ρ : ℝ, 0 < ρ ∧
       ∀ ε : ℝ, 0 < ε → ∃ ε' : ℝ, 0 < ε' ∧
         ∀ Φ : Hm.Carrier → Hm.Carrier, ContMDiffOn (𝓡 3) (𝓡 3) ∞ Φ O →
@@ -76,7 +76,7 @@ theorem exists_compactly_supported_isotopy_of_ck_close_in_open_hyperbolic (Hm : 
               Hm.metric.inner (Ψ μ 0 p) v v ≤ ε ^ 2) ∧
             (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : Hm.Carrier,
               riemannianEDistOf Hm.metric p (Ψ μ 0 p) ≤ ENNReal.ofReal ε) :=
-  withS99% Hm as hE,
+  withHyperbolicModelInstances% Hm as hE,
     DifferentialGeometry.Geometry.Riemannian.Isotopy.exists_compactly_supported_isotopy_of_ck_close_in_open
       Hm.metric hE A hD1 hD2 hDD1 hD12 hD2A hV hD2V k hk
 

@@ -191,9 +191,9 @@ theorem step_core
   have hDOc : riemannianClosedBallOf H.metric H.basepoint (5 / 2 * R) ⊆
       riemannianBallOf H.metric H.basepoint R₂ :=
     (riemannianClosedBallOf_mono _ _ (by linarith : 5 / 2 * R ≤ 4 * R)).trans (hD'Oc.trans hOcB)
-  have hWid : withS99% H as hE', ∀ (X : ∀ p : H.Carrier, TangentSpace (𝓡 3) p) (t : ℝ)
+  have hWid : withHyperbolicModelInstances% H as hE', ∀ (X : ∀ p : H.Carrier, TangentSpace (𝓡 3) p) (t : ℝ)
       (y : H.Carrier), X y = 0 → scaledExp H.metric hE' X t y = y :=
-    withS99% H as hE', fun X t y hy => scaledExp_zero_field H.metric hE' X t hy
+    withHyperbolicModelInstances% H as hE', fun X t y hy => scaledExp_zero_field H.metric hE' X t hy
   obtain ⟨hEsm, hslice, h00, hsuppB, hck, hend⟩ := hGA Ψ _ C
     (riemannianClosedBallOf H.metric H.basepoint (7 / 2 * R))
     (riemannianClosedBallOf H.metric H.basepoint (5 / 2 * R)) f φ U' e hΨ hid hgrp hCc.isClosed

@@ -224,7 +224,7 @@ theorem exists_CkSmall_transfer_field_with_isotopy_without_speed_finiteVolumeHyp
     (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover)
     (hD2V : D2 ⊆ V) (k : ℕ) (hk : 1 ≤ k) :
-    withS99% Hm as hE,
+    withHyperbolicModelInstances% Hm as hE,
     ∃ O : Set Hm.Carrier, IsOpen O ∧ D2 ⊆ O ∧ ∃ ρ : ℝ, 0 < ρ ∧
       ∀ ε : ℝ, 0 < ε → ∃ ε' : ℝ, 0 < ε' ∧
         ∀ Φ : Hm.Carrier → Hm.Carrier, ContMDiffOn (𝓡 3) (𝓡 3) ∞ Φ O →
@@ -245,7 +245,7 @@ theorem exists_CkSmall_transfer_field_with_isotopy_without_speed_finiteVolumeHyp
             (∀ t ∈ Icc (0 : ℝ) 1, CkCloseInAtlas A D2 k ε (scaledExp Hm.metric hE X t)) ∧
             (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : Hm.Carrier,
               riemannianEDistOf Hm.metric p (Ψ μ 0 p) ≤ ENNReal.ofReal ε) :=
-  withS99% Hm as hE,
+  withHyperbolicModelInstances% Hm as hE,
     exists_CkSmall_transfer_field_with_isotopy_without_speed Hm.metric hE A hD1 hD2 hDD1 hD12 hD2A hD2V k hk
 
 end DifferentialGeometry.Geometry.Riemannian.Exponential

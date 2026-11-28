@@ -98,9 +98,9 @@ theorem step_core_disp
           (∀ μ ∈ Icc (0 : ℝ) 1, ∀ p : H.Carrier,
             riemannianEDistOf H.metric p (E (μ, p)) ≤ ENNReal.ofReal ε) := by
   classical
-  have hWid : withS99% H as hE', ∀ (X : ∀ p : H.Carrier, TangentSpace (𝓡 3) p) (t : ℝ)
+  have hWid : withHyperbolicModelInstances% H as hE', ∀ (X : ∀ p : H.Carrier, TangentSpace (𝓡 3) p) (t : ℝ)
       (y : H.Carrier), X y = 0 → scaledExp H.metric hE' X t y = y :=
-    withS99% H as hE', fun X t y hy => scaledExp_zero_field H.metric hE' X t hy
+    withHyperbolicModelInstances% H as hE', fun X t y hy => scaledExp_zero_field H.metric hE' X t hy
   have hcb : ∀ r : ℝ, IsCompact (riemannianClosedBallOf H.metric H.basepoint r) :=
     fun r => FiniteVolumeHyperbolicModel.isCompact_closedBall H r
   have hbo : ∀ r : ℝ, IsOpen (riemannianBallOf H.metric H.basepoint r) :=

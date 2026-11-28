@@ -23,7 +23,7 @@ section HyperbolicModelInstances
 attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddCommGroup
   DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedSpace
 
-macro "withS99% " Hm:ident " as " hE:ident ", " b:term : term =>
+macro "withHyperbolicModelInstances% " Hm:ident " as " hE:ident ", " b:term : term =>
   `(letI : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
     letI : IsManifold (𝓡 3) 1 ($Hm).Carrier :=
       IsManifold.of_le (I := 𝓡 3) (n := (∞ : ℕ∞ω)) (by decide : (1 : ℕ∞ω) ≤ (∞ : ℕ∞ω))
@@ -48,7 +48,7 @@ private theorem hyperbolicModel_isContinuousRiemannianBundle (Hm : FiniteVolumeH
       ⟨Hm.metric.toRiemannianMetric⟩
     IsContinuousRiemannianBundle (EuclideanSpace ℝ (Fin 3))
       (fun x : Hm.Carrier ↦ TangentSpace (𝓡 3) x) :=
-  withS99% Hm as hE,
+  withHyperbolicModelInstances% Hm as hE,
     ⟨⟨Hm.metric.inner, Hm.metric.contMDiff.continuous, by intro x v w; rfl⟩⟩
 
 section Generic
@@ -143,7 +143,7 @@ theorem transfer_isotopy_of_Ck_close_finiteVolumeHyperbolic (Hm : FiniteVolumeHy
     (A : CkAtlas (𝓡 3) Hm.Carrier) {D D1 D2 : Set Hm.Carrier}
     (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (k : ℕ) (hk : 1 ≤ k) :
-    withS99% Hm as hE,
+    withHyperbolicModelInstances% Hm as hE,
     ∃ O : Set Hm.Carrier, IsOpen O ∧ D2 ⊆ O ∧ ∃ ρ : ℝ, 0 < ρ ∧
       ∀ ε : ℝ, 0 < ε → ∃ ε' : ℝ, 0 < ε' ∧
         ∀ Φ : Hm.Carrier → Hm.Carrier, ContMDiffOn (𝓡 3) (𝓡 3) ∞ Φ O →
@@ -184,7 +184,7 @@ theorem transfer_isotopy_of_Ck_close_finiteVolumeHyperbolic (Hm : FiniteVolumeHy
 theorem transfer_isotopy_of_field_finiteVolumeHyperbolic (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas (𝓡 3) Hm.Carrier) {D : Set Hm.Carrier} (hD : IsCompact D)
     (hDA : D ⊆ A.cover) :
-    withS99% Hm as hE,
+    withHyperbolicModelInstances% Hm as hE,
     ∃ ε : ℝ, 0 < ε ∧ ∀ X : (∀ y : Hm.Carrier, TangentSpace (𝓡 3) y),
       ContMDiff (𝓡 3) (𝓡 3).tangent ∞ (secBundle X) → CkSmall Hm.metric A X 1 ε →
       ∃ (Ψ : ℝ → ℝ → Hm.Carrier → Hm.Carrier) (C : Set Hm.Carrier), IsCompact C ∧
@@ -218,7 +218,7 @@ theorem transfer_isotopy_of_field_finiteVolumeHyperbolic (Hm : FiniteVolumeHyper
 
 theorem transfer_isotopy_Ck_bound_finiteVolumeHyperbolic (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas (𝓡 3) Hm.Carrier) (k : ℕ) :
-    withS99% Hm as hE,
+    withHyperbolicModelInstances% Hm as hE,
     ∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧
       ∀ X : (∀ p : Hm.Carrier, TangentSpace (𝓡 3) p),
         ContMDiff (𝓡 3) (𝓡 3).tangent ∞ (secBundle X) →
@@ -251,7 +251,7 @@ theorem transfer_isotopy_Ck_bound_finiteVolumeHyperbolic (Hm : FiniteVolumeHyper
 theorem exists_CkSmall_transfer_field_finiteVolumeHyperbolic (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas (𝓡 3) Hm.Carrier) {D1 D2 : Set Hm.Carrier} (hD1 : IsCompact D1)
     (hD2 : IsCompact D2) (hD12 : D1 ⊆ interior D2) (k : ℕ) :
-    withS99% Hm as hE,
+    withHyperbolicModelInstances% Hm as hE,
     ∃ O : Set Hm.Carrier, IsOpen O ∧ D2 ⊆ O ∧ ∃ ρ : ℝ, 0 < ρ ∧ ∃ χ : Hm.Carrier → ℝ,
       ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ χ ∧ (∀ p ∈ D1, χ p = 1) ∧
       (∀ p, χ p ∈ Icc (0 : ℝ) 1) ∧ tsupport χ ⊆ interior D2 ∧
