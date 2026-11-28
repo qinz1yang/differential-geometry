@@ -147,13 +147,13 @@ theorem metricComparisonEndomorphism_third_slot_difference_covariantJetNormSq_tw
   calc
     covariantJetNormSq (I := I) (M := M) g 2
         (slotInsertEndoCc (I := I) (M := M) g 3
-          (symmRaiseEndo (I := I) (M := M) g (T - U))) ≤
+          (TensorSpectral.symmRaiseEndo (I := I) (M := M) g (T - U))) ≤
       (Module.finrank ℝ E : ℝ) ^ 3 *
         covariantJetNormSq (I := I) (M := M) g 2
           (slotInsertEndoCc (I := I) (M := M) g 0
-            (symmRaiseEndo (I := I) (M := M) g (T - U))) :=
+            (TensorSpectral.symmRaiseEndo (I := I) (M := M) g (T - U))) :=
       covariantJetNormSq_slotInsertEndoCc_le (I := I) (M := M) g 3 2
-        (symmRaiseEndo (I := I) (M := M) g (T - U))
+        (TensorSpectral.symmRaiseEndo (I := I) (M := M) g (T - U))
     _ = (Module.finrank ℝ E : ℝ) ^ 3 *
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
       rw [insert_symmRaise_eq, covariantJetNormSq_cometricRaiseSlot0Field,
