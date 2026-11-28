@@ -41,7 +41,7 @@ theorem eq_inner [BoundarylessManifold I M]
       g.inner q W
         (riemannOp (leviCivitaConnection (I := I) g) q J V V) := by
   have hcov :=
-    DifferentialGeometry.leviCivita_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
       (I := I) g
   rw [metricRm04StandardAt_apply,
     DifferentialGeometry.metricRm04At_eq_riemannCurvature04At,

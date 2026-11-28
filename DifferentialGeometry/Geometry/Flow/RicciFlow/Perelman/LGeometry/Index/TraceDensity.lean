@@ -118,7 +118,7 @@ private theorem sum_hessian_diag
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
     ∑ i, hessianSec (I := I) (leviCivitaConnection (I := I) g)
-        (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
         f hf x (vec2 (e i) (e i)) =
       laplacian (I := I) (leviCivitaConnection (I := I) g) g f x := by
   have hmc : IsMetricCompatible (I := I) (leviCivitaConnection (I := I) g) g := by
@@ -126,11 +126,11 @@ private theorem sum_hessian_diag
       (leviCivitaConnection_isMetricCompatible (I := I) g)
   have hreal := scalarLap_smooth (I := I) (M := M)
     (leviCivitaConnection (I := I) g)
-    (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
+    (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
     g hmc f hf (x := x)
   exact (sum_diag_eq_trace (I := I) g x e hON
     (hessianSec (I := I) (leviCivitaConnection (I := I) g)
-      (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g) f hf x)).trans
+      (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g) f hf x)).trans
     (ScalarLaplacianRealizesTraceAt.eq_trace
       (I := I) (leviCivitaConnection (I := I) g) g f _ hreal).symm
 
@@ -311,7 +311,7 @@ theorem lRegularizedIndexIntegrand_trace
           (scalarSmoothOfSolution (I := I) S t) x (vec2 (P i s) (P i s)) =
         laplacian (I := I) (leviCivitaConnection (I := I) g) g (S.scalar t) x := by
     change ∑ i, hessianSec (I := I) (leviCivitaConnection (I := I) g)
-        (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g)
         (S.scalar t) (scalarSmoothOfSolution (I := I) S t) x
         (vec2 (P i s) (P i s)) =
       laplacian (I := I) (leviCivitaConnection (I := I) g) g (S.scalar t) x

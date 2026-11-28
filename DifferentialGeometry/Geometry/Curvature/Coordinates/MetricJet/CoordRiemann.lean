@@ -37,7 +37,7 @@ theorem coord_eq
       = ∑ l : Fin (Module.finrank ℝ E),
           chartRiemannTensor (I := I) g x₀ (idx 2) (idx 0) (idx 1) l (extChartAt I x₀ x) *
             DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x₀ x (idx 3) l := by
-  have hcov := leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
+  have hcov := leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
   have hvec : (fun k : Fin 4 => DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx k) x)
       = DifferentialGeometry.Geometry.Curvature.vec4
           (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x₀ (idx 0) x)

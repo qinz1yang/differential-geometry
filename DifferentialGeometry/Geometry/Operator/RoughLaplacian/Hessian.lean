@@ -253,7 +253,7 @@ theorem curvatureAction0SAt_metricRm13_of_finrank_eq_two (hdim : Module.finrank 
   refine Finset.sum_congr rfl fun q _ => ?_
   have hR := riemannOp_eq_scalar_div_two_of_finrank_eq_two g hdim
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
-      (leviCivitaConnection g) ∞ := leviCivita_contMDiffCovariantDerivativeLocally g
+      (leviCivitaConnection g) ∞ := leviCivitaConnection_contMDiffCovariantDerivativeLocally g
   have hRm : metricRm13At g x =
       CovariantDerivative.riemannCurvatureAt (leviCivitaConnection g) hcov x :=
     metricRm13At_eq_riemannCurvatureAt g x

@@ -80,7 +80,7 @@ private theorem lRegularized_curv_pair
   let g := S.base.metric (T - s ^ 2)
   have hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (leviCivitaConnection (I := I) g) ∞ :=
-    leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
   symm
   change metricRm04 (I := I) (M := M) g x (vec4 Y A A W) = _
   rw [metricRm04_apply,
@@ -159,7 +159,7 @@ private theorem lRegularized_du_deriv
           (fun _ : Fin 1 ↦ W u))
       (hessianSec (I := I)
           (leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2)))
-          (leviCivita_contMDiffCovariantDerivativeLocally
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally
             (I := I) (S.base.metric (T - s ^ 2)))
           (S.scalar (T - s ^ 2))
           (scalarSmoothOfSolution (I := I) S (T - s ^ 2)) (beta 0)
@@ -175,7 +175,7 @@ private theorem lRegularized_du_deriv
     beta (fun _ : Fin 1 ↦ W) 0 hbeta (fun _ ↦ hW)
   have hcovNew : CovariantDerivative.ContMDiffCovariantDerivativeLocally
       (leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2))) ∞ :=
-    leviCivita_contMDiffCovariantDerivativeLocally
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally
         (I := I) (S.base.metric (T - s ^ 2))
   convert h using 1
   rw [← hessianSec_apply (cov :=
@@ -664,7 +664,7 @@ theorem lRegularizedEuler_deriv
           (vec2 (lVelocity (I := I) (fun u ↦ f u s) 0) (W 0)) =
         hessianSec (I := I)
           (leviCivitaConnection (I := I) (S.base.metric (T - s ^ 2)))
-          (leviCivita_contMDiffCovariantDerivativeLocally
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally
             (I := I) (S.base.metric (T - s ^ 2)))
           (S.scalar (T - s ^ 2))
           (scalarSmoothOfSolution (I := I) S (T - s ^ 2)) (f 0 s)

@@ -459,99 +459,6 @@ lemma unitModel_eq_ccTensorBilin_pt (g₀ : SmoothRiemannianMetric I M)
   funext k
   fin_cases k <;> rfl
 
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [I.Boundaryless] [SigmaCompactSpace M] in
-lemma slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M)
-    (T : SmoothCcTensor g₀ 0 2) :
-    endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
-        (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T) =
-      cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-        (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
-          (ccTensor02Symm (I := I) (M := M) g₀ T)) := by
-  classical
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  apply ContinuousLinearMap.ext
-  intro om
-  apply Tensor0SSpace.toModel_injective
-  apply ContinuousMultilinearMap.ext
-  intro w
-  have hLHS : Tensor0SSpace.toModel
-      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (slotInsertEndoCc (I := I) (M := M) g₀ 0
-          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T)).toSection x) om) w =
-      ccTensorBilinSymm (I := I) g₀ T x
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
-        (inverseMetricSharpFib (I := I) g₀ x om) := by
-    rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-          (slotInsertEndoCc (I := I) (M := M) g₀ 0
-            (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T)).toSection x) om) =
-        slotInsertEndoFib (I := I) (M := M) 1 0 x
-          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x) om from rfl]
-    rw [slotInsertEndoFib_apply_eval]
-    rw [DifferentialGeometry.Analysis.Sobolev.toModel_om_single_eq_cotangentToDual_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) x om
-      (Function.update w 0
-        (tangentLinearMapToModel
-          (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x) (w 0)))]
-    rw [Function.update_self, tangentLinearMapToModel_apply,
-      ContinuousLinearEquiv.symm_apply_apply]
-    rw [show (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T x) =
-        deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x from rfl]
-    rw [DifferentialGeometry.Analysis.Sobolev.cotangentToDual_eq_inner_sharp_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ x om
-      (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoFib (I := I) (M := M) g₀ T x
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0)))]
-    rw [inner_perturbationSharpEndoFib]
-  rw [hLHS]
-  rw [show ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        (cometricRaiseSlot0Field (I := I) (M := M) g₀ 0
-          (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
-            (ccTensor02Symm (I := I) (M := M) g₀ T))).toSection x) om) =
-      ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
-        cometricRaiseSlot0Fib g₀ 0 x
-          ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-            (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
-              (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x)
-            (unitTensor (I := I) (M := M) x))) om) from rfl]
-  rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ 0 x _ om]
-  rw [DifferentialGeometry.Analysis.Sobolev.interiorProduct_toModel_eval_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) 1 x
-    (inverseMetricSharpFib (I := I) g₀ x om) _ w]
-  rw [show Tensor0SSpace.toModel
-      ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-        (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
-          (ccTensor02Symm (I := I) (M := M) g₀ T)).toSection x)
-        (unitTensor (I := I) (M := M) x)) =
-      unitModel (I := I) (M := M) g₀ 2
-        (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
-          (ccTensor02Symm (I := I) (M := M) g₀ T)) x from rfl]
-  rw [domDomCongrSection_unitModel (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
-    (ccTensor02Symm (I := I) (M := M) g₀ T) x]
-  rw [ContinuousMultilinearMap.domDomCongr_apply]
-  rw [show (fun i : Fin 2 =>
-      (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (inverseMetricSharpFib (I := I) g₀ x om)) w : Fin 2 → E)
-        ((Equiv.swap (0 : Fin 2) 1) i)) =
-      (![w 0, tangentSpaceModelContinuousLinearEquiv (I := I) x
-          (inverseMetricSharpFib (I := I) g₀ x om)] : Fin 2 → E) from by
-    funext i
-    fin_cases i <;> rfl]
-  have hunit : unitModel (I := I) (M := M) g₀ 2
-      (ccTensor02Symm (I := I) (M := M) g₀ T) x
-      (![w 0, tangentSpaceModelContinuousLinearEquiv (I := I) x
-        (inverseMetricSharpFib (I := I) g₀ x om)] : Fin 2 → E) =
-      ccTensorBilin (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T) x
-        ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (w 0))
-        (inverseMetricSharpFib (I := I) g₀ x om) := by
-    rw [ccTensorBilin_apply, ccTensorModel]
-    rw [show ccTensorMultilinear (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T) x =
-        (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
-          (ccTensor02Symm (I := I) (M := M) g₀ T).toSection x)
-          (unitZeroSec (I := I) (M := M) x) from rfl]
-    rw [unitModel]
-    rfl
-  rw [hunit]
-  rw [smoothCcTensorBilinForm_ccTensor02Symm (I := I) (M := M) g₀ T x]
-
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [SigmaCompactSpace M] in
 lemma riemannLoweringDifference_slotInsert_repr (g₀ g₁ : SmoothRiemannianMetric I M)
@@ -795,7 +702,8 @@ lemma riemannianFiberNormSq_iteratedCovGrad_slotInsert3_perturbationSharp_le
   refine le_trans (riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) (M := M) g₀ 3
     (deTurckLieConnectionDifferenceDerivativePerturbSharpEndoField (I := I) (M := M) g₀ T) j x) ?_
   refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-  rw [slotInsert_perturbationSharp_eq_raise_ccTensor02Symm (I := I) (M := M) g₀ T]
+  rw [deTurckLieConnectionDifferenceDerivativeSlotInsert_perturbSharp_eq_raise_ccTensor02Symm
+    (I := I) (M := M) g₀ T]
   rw [riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ 0
     (domDomCongrSection (I := I) g₀ (Equiv.swap (0 : Fin 2) 1)
       (ccTensor02Symm (I := I) (M := M) g₀ T)) j x]

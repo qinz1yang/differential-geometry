@@ -27,12 +27,6 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-omit [SigmaCompactSpace M] [T2Space M] in
-theorem leviCivita_contMDiffCovariantDerivativeLocally (g : SmoothRiemannianMetric I M) :
-    CovariantDerivative.ContMDiffCovariantDerivativeLocally (leviCivitaConnection (I := I) g) ∞ := by
-  simpa [metricCov] using (metricCov_smooth (I := I) g)
-
-omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
 theorem riemannCurvatureAt_lcOfMetric_eq_leviCivita
     (g : SmoothRiemannianMetric I M)
@@ -40,10 +34,10 @@ theorem riemannCurvatureAt_lcOfMetric_eq_leviCivita
     riemannCurvatureAt (leviCivitaConnection (I := I) g)
         (metricCov_smooth (I := I) g) x
       = riemannCurvatureAt (leviCivitaConnection (I := I) g)
-        (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g) x := by
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g) x := by
   classical
   have hcov₁ := metricCov_smooth (I := I) g
-  have hcov₂ := leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
+  have hcov₂ := leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
   apply ContinuousLinearMap.ext
   intro α
   apply ContinuousMultilinearMap.ext
@@ -91,10 +85,10 @@ theorem ricciCurvatureAt_leviCivita_apply_eq_ricciTensor
     (g : SmoothRiemannianMetric I M)
     (x : M) (v w : TangentSpace I x) :
     ricciCurvatureAt (leviCivitaConnection (I := I) g)
-        (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g) x (vec2 v w)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g) x (vec2 v w)
       = ricciTensor (I := I) g x v w := by
   classical
-  have hcov₂ := leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
+  have hcov₂ := leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
   change ricciFromRm13At
       (riemannCurvatureAt (leviCivitaConnection (I := I) g) hcov₂ x) (vec2 v w) =
     ricciTensor (I := I) g x v w
@@ -112,7 +106,7 @@ theorem metricRicciAt_apply_eq_ricciTensor
     (g : SmoothRiemannianMetric I M)
     (x : M) (v w : TangentSpace I x) :
     metricRicciAt (I := I) g x (vec2 v w) = ricciTensor (I := I) g x v w := by
-  have hcov₂ := leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
+  have hcov₂ := leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
   have key : riemannCurvatureAt (metricCov (I := I) g) (metricCov_smooth (I := I) g) x
            = riemannCurvatureAt (leviCivitaConnection (I := I) g) hcov₂ x :=
     riemannCurvatureAt_lcOfMetric_eq_leviCivita (I := I) g x
@@ -152,10 +146,10 @@ theorem metricRm13At_eq_riemannCurvatureAt
     (g : SmoothRiemannianMetric I M) (x : M) :
     metricRm13At (I := I) g x
       = riemannCurvatureAt (leviCivitaConnection (I := I) g)
-          (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g) x := by
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g) x := by
   change riemannCurvatureAt (metricCov (I := I) g) (metricCov_smooth (I := I) g) x
      = riemannCurvatureAt (leviCivitaConnection (I := I) g)
-          (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g) x
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g) x
   exact riemannCurvatureAt_lcOfMetric_eq_leviCivita (I := I) g x
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -164,8 +158,8 @@ theorem metricRm04At_eq_riemannCurvature04At
     (g : SmoothRiemannianMetric I M) (x : M) :
     metricRm04At (I := I) g x
       = riemannCurvature04At (I := I) g (leviCivitaConnection (I := I) g)
-          (leviCivita_contMDiffCovariantDerivativeLocally (I := I) g) x := by
-  have hcov₂ := leviCivita_contMDiffCovariantDerivativeLocally (I := I) g
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g) x := by
+  have hcov₂ := leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g
   have key : riemannCurvatureAt (metricCov (I := I) g) (metricCov_smooth (I := I) g) x
            = riemannCurvatureAt (leviCivitaConnection (I := I) g) hcov₂ x :=
     riemannCurvatureAt_lcOfMetric_eq_leviCivita (I := I) g x

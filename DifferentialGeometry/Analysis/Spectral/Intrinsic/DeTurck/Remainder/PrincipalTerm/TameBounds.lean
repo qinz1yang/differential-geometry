@@ -103,7 +103,7 @@ lemma DeTurckRemainderPrincipalTerm.grid_bound (g₀ : SmoothRiemannianMetric I 
     intro k hk
     have h1 : fT k ≤ fT (a + 2) := hfT_mono hk
     have h2 : fT (a + 2) = ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [h2] at h1
     exact le_trans h1 hball
   let SApred : ℕ → Prop := fun i => dc + i + w + 2 * q + 1 ≤ a + 2
@@ -1181,7 +1181,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_sobo
   have hgap := hCg (2 * p + 1) T₀
   have hc1 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p + 1 : ℕ) : ℝ) + 1) T₀‖ =
       fT (2 * p + 2) :=
-    (smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+    (norm_smoothCc_congr (I := I) (M := M) g₀
       (natCast_two_mul_add_one_add_one p) T₀).trans
         (congrFun hfT_def (2 * p + 2)).symm
   rw [hc1] at hgap
@@ -1377,7 +1377,7 @@ lemma exists_connLapIterate_operatorFieldApplication_sobolevHs_bound (g₀ : Smo
     intro k hk
     refine le_trans (hfT_mono hk) ?_
     have h2 : fT (a + 2) = ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [h2]
     exact hball
   set Φp : SmoothCcTensor g₀ 2 2 := oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p C₀
@@ -1551,7 +1551,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
     intro k hk
     refine le_trans (hfT_mono hk) ?_
     have h2 : fT (a + 2) = ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [h2]
     exact hball
   set Φp : SmoothCcTensor g₀ 2 2 := oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p C₀
@@ -2024,7 +2024,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
     intro k hk
     refine le_trans (hfT_mono hk) ?_
     have h2 : fT (a + 2) = ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [h2]
     exact hball
   set Φp : SmoothCcTensor g₀ 2 2 := oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p C₀
@@ -2237,7 +2237,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
     rw [SmoothCcTensor.norm_toL2] at h
     have hc : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p + 1 : ℕ) : ℝ) + 1) T₀‖ =
         fT (2 * p + 2) :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [hc] at h
     exact h
   have hgap₃ : u₃ ^ 2 ≤ fT (2 * p + 3) ^ 2 + Cq (2 * p + 2) * fT (2 * p + 2) ^ 2 := by
@@ -2245,7 +2245,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_covG
     rw [SmoothCcTensor.norm_toL2] at h
     have hc : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p + 2 : ℕ) : ℝ) + 1) T₀‖ =
         fT (2 * p + 3) :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [hc] at h
     exact h
   have hD_nn : (0 : ℝ) ≤ CCS 0 p * CJ 0 + CCS 1 p * CJ 0 +
@@ -3359,7 +3359,7 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_grid_l2_jetLinear_highOrde
       have hsum := hC2 T₀
       have hcast : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ =
           ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-        smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+        norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
       rw [hcast] at hsum
       have hsumB : ∑ l ∈ Finset.range (a + 2 + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ≤ B := by
@@ -3695,7 +3695,7 @@ theorem exists_deTurckPrincipalCometricCoeff_realize_coeffJetEnvelope_le
       have hsum := hC2 T₀
       have hcast : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ =
           ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-        smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+        norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
       rw [hcast] at hsum
       have hsumB : ∑ l ∈ Finset.range (a + 2 + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ≤ B := by
@@ -4193,7 +4193,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
       have hsum := hC2 T₀
       have hcast : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ =
           ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-        smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+        norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
       rw [hcast] at hsum
       have hsumB : ∑ l ∈ Finset.range (a + 2 + 1),
           ‖iteratedCovGrad (I := I) g₀ 0 2 l T₀‖ ≤ B := by
@@ -5377,7 +5377,7 @@ theorem exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le_
         C2 * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ := hC2 T₀
     have hcast : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [hcast] at hjets
     have hjets2 : ∑ i ∈ Finset.range (a + 2 + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖ ≤
         B := by
@@ -5632,7 +5632,7 @@ theorem exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le_
         C2 * ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ := hC2 T₀
     have hcast : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a + 2 : ℕ) : ℝ) T₀‖ =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + 2) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [hcast] at hjets
     have hjets2 : ∑ i ∈ Finset.range (a + 2 + 1), ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖ ≤
         B := by
@@ -6066,7 +6066,7 @@ theorem exists_smoothCcToTensorHs_coeffAction_fibreSmallCoeff_opNorm_le_zero
     have h3 := smoothCcToTensorHs_rawTensorConnLapSmooth_le (I := I) (M := M) g₀ (0 : ℝ) T₀
     have h4 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 : ℝ) + 2) T₀‖ =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ (2 : ℝ) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by norm_num) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by norm_num) T₀
     rw [h1, h2]
     rw [h4] at h3
     exact h3
@@ -6077,7 +6077,7 @@ theorem exists_smoothCcToTensorHs_coeffAction_fibreSmallCoeff_opNorm_le_zero
     have hsum := hC21 T₀
     have hcast : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T₀‖ =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ (1 : ℝ) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by norm_num) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by norm_num) T₀
     rw [hcast] at hsum
     refine le_trans ?_ hsum
     exact Finset.single_le_sum
@@ -6171,7 +6171,7 @@ theorem exists_smoothCcToTensorHs_coeffAction_fibreSmallCoeff_opNorm_le_succ
       (((m + 1 : ℕ) : ℝ)) T₀
     have h2 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((m + 1 : ℕ) : ℝ) + 2) T₀‖ =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 3) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [h2] at h1
     exact h1
   have hcastL : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m + 1 : ℕ) : ℝ)
@@ -6180,10 +6180,10 @@ theorem exists_smoothCcToTensorHs_coeffAction_fibreSmallCoeff_opNorm_le_succ
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 1)
         (operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2 C₂
           (iteratedCovGrad (I := I) g₀ 0 2 2 T₀))‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) _
+    norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) _
   have hcastQ : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m + 1 + 1 : ℕ) : ℝ) T₀‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((m : ℝ) + 2) T₀‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+    norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
   rw [hcastL, hcastQ] at hbase
   have hfibre1 : (1 : ℝ) ≤ deTurckTermFibreConst (Module.finrank ℝ E) :=
     one_le_de_turck_term_fibre_const (Nat.one_le_iff_ne_zero.mpr (NeZero.ne (Module.finrank ℝ E)))
@@ -6246,25 +6246,25 @@ theorem exists_smoothCcToTensorHs_coeffAction_fibreSmallCoeff_opNorm_le
   · match m with
     | 0 =>
       have hb := h0 C₂ T₀ hball hsup hjets
-      have hnormL := smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+      have hnormL := norm_smoothCc_congr (I := I) (M := M) g₀
         (show ((0 : ℕ) : ℝ) = (0 : ℝ) by norm_num)
         (operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2 C₂
           (iteratedCovGrad (I := I) g₀ 0 2 2 T₀))
-      have hnorm2 := smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+      have hnorm2 := norm_smoothCc_congr (I := I) (M := M) g₀
         (show ((0 : ℕ) : ℝ) + 2 = (2 : ℝ) by norm_num) T₀
-      have hnorm1 := smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+      have hnorm1 := norm_smoothCc_congr (I := I) (M := M) g₀
         (show ((0 : ℕ) : ℝ) + 1 = (1 : ℝ) by norm_num) T₀
       rw [hnormL, hnorm2, hnorm1]
       exact hb
     | (k + 1) =>
       have hb := hs C₂ T₀ hball hsup hjets k
-      have hnormL := smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+      have hnormL := norm_smoothCc_congr (I := I) (M := M) g₀
         (show ((k + 1 : ℕ) : ℝ) = (k : ℝ) + 1 by push_cast; ring)
         (operatorFieldApply (I := I) (M := M) g₀ (2 + 2) 2 C₂
           (iteratedCovGrad (I := I) g₀ 0 2 2 T₀))
-      have hnorm2 := smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+      have hnorm2 := norm_smoothCc_congr (I := I) (M := M) g₀
         (show ((k + 1 : ℕ) : ℝ) + 2 = (k : ℝ) + 3 by push_cast; ring) T₀
-      have hnorm1 := smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+      have hnorm1 := norm_smoothCc_congr (I := I) (M := M) g₀
         (show ((k + 1 : ℕ) : ℝ) + 1 = (k : ℝ) + 2 by push_cast; ring) T₀
       rw [hnormL, hnorm2, hnorm1]
       exact hb
@@ -6570,10 +6570,10 @@ private lemma coeffAction_orderZero_oneMinusConnLapIter_l2_le
   constructor
   · have hgc2 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p : ℕ) : ℝ) + 2) T₀‖ =
         fT (2 * p + 2) :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     have hgc1 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p : ℕ) : ℝ) + 1) T₀‖ =
         fT (2 * p + 1) :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [hgc2, hgc1, hA_eq]
     refine le_trans (norm_add_le _ _) ?_
     have hsum : ‖∑ q ∈ Finset.range p, Zf q‖ ≤ ∑ q ∈ Finset.range p, ‖Zf q‖ :=
@@ -6594,10 +6594,10 @@ private lemma coeffAction_orderZero_oneMinusConnLapIter_l2_le
     nlinarith only [hStop, le_trans hsum hsum2, hKTo_extra, hKZ_extra]
   · have hgc3 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p : ℕ) : ℝ) + 3) T₀‖ =
         fT (2 * p + 3) :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     have hgc2 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p : ℕ) : ℝ) + 2) T₀‖ =
         fT (2 * p + 2) :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [hgc3, hgc2, hA_eq]
     set Xp : SmoothCcTensor g₀ 0 2 := operatorFieldApply (I := I) (M := M) g₀ 2 2
       (oneMinusConnLapSmoothIter (I := I) g₀ 2 2 p C₀) T₀ with hXp_def
@@ -6726,10 +6726,10 @@ private lemma exists_smoothCcToTensorHs_coeffAction_orderZero_opNorm_le_of_dataB
     have h2 := (hlad p).2
     have hc2 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p + 1 : ℕ) : ℝ) + 2) T₀‖ =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p : ℕ) : ℝ) + 3) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     have hc1 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p + 1 : ℕ) : ℝ) + 1) T₀‖ =
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p : ℕ) : ℝ) + 2) T₀‖ :=
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+      norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
     rw [hc2, hc1]
     set R : ℝ := B * εa *
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p : ℕ) : ℝ) + 3) T₀‖ +
@@ -7063,13 +7063,13 @@ theorem deTurckPrincipalCometricTerm_realize_ballUniform_Hs_norm_le
     rw [Nat.cast_add, hs]; ring
   have hσ1 : ((a - 1 + k : ℕ) : ℝ) + 1 = (a : ℝ) + (k : ℝ) := by rw [hσ]; ring
   have hbk := hb (a - 1 + k) T₀ hball
-  have h1 := smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ hσ
+  have h1 := norm_smoothCc_congr (I := I) (M := M) g₀ hσ
     (deTurckPrincipalCometricTerm (I := I) (M := M) g₀
       (tensorSectionRealizeMetric (I := I) g₀ T₀
         (lt_of_le_of_lt hδ_le (by norm_num : (1 : ℝ) / 3 < 1)) (hδ_fibre T₀ hball)) T₀)
-  have h2 := smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ hσ
+  have h2 := norm_smoothCc_congr (I := I) (M := M) g₀ hσ
     (rawTensorConnLapSmooth (I := I) g₀ 0 2 T₀)
-  have h3 := smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ hσ1 T₀
+  have h3 := norm_smoothCc_congr (I := I) (M := M) g₀ hσ1 T₀
   rw [h1, h2, h3] at hbk
   exact hbk
 
@@ -7174,7 +7174,7 @@ theorem deTurckPrincipalCometricTerm_realize_ballUniform_spectralShift_le
     refine le_trans
       (smoothCcToTensorHs_rawTensorConnLapSmooth_le (I := I) (M := M) g₀
         ((a : ℝ) + (k : ℝ) - 1) T₀) ?_
-    exact le_of_eq (smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+    exact le_of_eq (norm_smoothCc_congr (I := I) (M := M) g₀
       (show (a : ℝ) + (k : ℝ) - 1 + 2 = (a : ℝ) + (k : ℝ) + 1 by ring) T₀)
   have htop : deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ)) *
         ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((a : ℝ) + (k : ℝ) - 1)

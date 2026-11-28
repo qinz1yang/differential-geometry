@@ -150,13 +150,6 @@ theorem smoothCcToTensorHs_zero_norm_eq (g₀ : SmoothRiemannianMetric I M)
     (‖smoothCcToTensorHs (I := I) (M := M) g₀ 0 X‖ - ‖SmoothCcTensor.toL2 X‖)]
 
 omit [BoundarylessManifold I M] in
-theorem smoothCcToTensorHs_norm_order_congr (g₀ : SmoothRiemannianMetric I M)
-    {σ σ' : ℝ} (h : σ = σ') (T : SmoothCcTensor g₀ 0 2) :
-    ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ T‖ =
-      ‖smoothCcToTensorHs (I := I) (M := M) g₀ σ' T‖ := by
-  subst h; rfl
-
-omit [BoundarylessManifold I M] in
 theorem smoothCcToTensorHs_inner_order_congr (g₀ : SmoothRiemannianMetric I M)
     {σ σ' : ℝ} (h : σ = σ') (S T : SmoothCcTensor g₀ 0 2) :
     (inner ℝ (smoothCcToTensorHs (I := I) (M := M) g₀ σ S)
@@ -392,11 +385,11 @@ theorem term_realize_Hs_norm_zero_le [Nonempty M]
       ‖iteratedCovGrad (I := I) g₀ 0 2 (1 + 1) T₀‖ := rfl
   have hcast2 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((1 : ℕ) : ℝ) + 1) T₀‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((2 : ℕ) : ℝ) T₀‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+    norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
   have htwo := smoothCcToTensorHs_two_le_connLap_add (I := I) (M := M) g₀ T₀
   have hcast1 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((1 : ℕ) : ℝ) T₀‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((0 : ℝ) + 1) T₀‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
+    norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) T₀
   have hCEκ_nn : 0 ≤ deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ)) :=
     mul_nonneg hCE_nn hκ_nn
   have hjets : ‖iteratedCovGrad (I := I) g₀ 0 2 2 T₀‖ ≤
@@ -573,7 +566,7 @@ lemma iteratedCovGrad_le_connLap_add (g₀ : SmoothRiemannianMetric I M) (k : �
   rw [hJeq, SmoothCcTensor.norm_toL2] at hgapS
   have hcast_succ : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((k + 1 : ℕ) : ℝ) + 1) S‖ =
       ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) S‖ :=
-    smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀ (by push_cast; ring) S
+    norm_smoothCc_congr (I := I) (M := M) g₀ (by push_cast; ring) S
   have hb_nn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 2 : ℕ) : ℝ) S‖ := norm_nonneg _
   have hc_nn : 0 ≤ ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((k + 1 : ℕ) : ℝ) S‖ := norm_nonneg _
   have hjet_two : ‖iteratedCovGrad (I := I) g₀ 0 2 (k + 2) S‖ ≤
@@ -729,7 +722,7 @@ lemma hs_norm_family_shift (g₀ : SmoothRiemannianMetric I M)
           (((σ + 2) + 2 * p : ℕ) : ℝ) T₀‖ := ih (σ + 2)
       _ = ‖smoothCcToTensorHs (I := I) (M := M) g₀
           ((σ + 2 * (p + 1) : ℕ) : ℝ) T₀‖ :=
-        smoothCcToTensorHs_norm_order_congr
+        norm_smoothCc_congr
           (I := I) (M := M) g₀ (by push_cast; ring) T₀
 
 lemma hs_extreme_interp {f : ℕ → ℝ} (hf_nn : ∀ k, 0 ≤ f k)
@@ -769,9 +762,9 @@ lemma hs_logConvex (g₀ : SmoothRiemannianMetric I M) (T₀ : SmoothCcTensor g�
         (show (k : ℝ) + 1 ≤ (k : ℝ) + 2 by linarith) T₀,
       tensorHsInclusion_smoothCcToTensorHs (I := I) (M := M) g₀
         (show (k : ℝ) ≤ (k : ℝ) + 2 by linarith) T₀] at hv
-  rw [smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+  rw [norm_smoothCc_congr (I := I) (M := M) g₀
         (show ((k + 1 : ℕ) : ℝ) = (k : ℝ) + 1 by push_cast; ring) T₀,
-      smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
+      norm_smoothCc_congr (I := I) (M := M) g₀
         (show ((k + 2 : ℕ) : ℝ) = (k : ℝ) + 2 by push_cast; ring) T₀]
   exact hv
 

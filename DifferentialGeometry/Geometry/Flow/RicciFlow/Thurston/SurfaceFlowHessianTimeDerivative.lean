@@ -110,7 +110,7 @@ theorem surfaceFlow_hessFun_hasDerivAt (hdim : Module.finrank ℝ E = 2)
     (fun s y => f s y) (fun r => (f r).contMDiff) ft hft hfj hderiv x (vec2 v w)
   have hcov (g : SmoothRiemannianMetric I M) :
       CovariantDerivative.ContMDiffCovariantDerivativeLocally (leviCivitaConnection g) ∞ :=
-    leviCivita_contMDiffCovariantDerivativeLocally g
+    leviCivitaConnection_contMDiffCovariantDerivativeLocally g
   have hconv : ∀ (g : SmoothRiemannianMetric I M) (u : M → ℝ) (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u),
       hessianSec (leviCivitaConnection g) (hcov g) u hu x
         (vec2 v w) = hessFun g u x v w := fun g u hu =>

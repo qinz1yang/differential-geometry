@@ -111,13 +111,13 @@ theorem hasDerivAt_hessianSec_leviCivita
     (x : M) (slots : Fin 2 → TangentSpace I x) :
     HasDerivAt
       (fun r => hessianSec (I := I) (leviCivitaConnection (g r))
-        (leviCivita_contMDiffCovariantDerivativeLocally (g r)) (f r) (hfs r) x slots)
+        (leviCivitaConnection_contMDiffCovariantDerivativeLocally (g r)) (f r) (hfs r) x slots)
       ((hessianSec (I := I) (leviCivitaConnection (g t))
-          (leviCivita_contMDiffCovariantDerivativeLocally (g t)) ft hft x -
+          (leviCivitaConnection_contMDiffCovariantDerivativeLocally (g t)) ft hft x -
         bilinearCovectorComp (I := I) (leviCivitaVariation g t x)
           (duSec (I := I) (f t) (hfs t) x)) slots) t := by
   let cov := fun r => leviCivitaConnection (I := I) (g r)
-  let hcov := fun r => leviCivita_contMDiffCovariantDerivativeLocally (I := I) (g r)
+  let hcov := fun r => leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) (g r)
   let A := fun r => CovariantDerivative.difference (cov r) (cov t) x
   have hdf : HasDerivAt (fun r => mvfderiv (I := I) (f r) x)
       (mvfderiv (I := I) ft x) t := by

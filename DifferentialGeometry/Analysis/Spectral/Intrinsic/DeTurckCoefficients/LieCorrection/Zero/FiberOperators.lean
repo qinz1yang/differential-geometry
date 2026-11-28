@@ -215,7 +215,7 @@ theorem lieCorrectionZeroRiemLoweredFib_toModel
   conv_lhs => rw [hv]
   let : (DifferentialGeometry.Geometry.Connection.leviCivitaConnection (I := I) g₀).ContMDiffCovariantDerivative ∞ := by
     exact (DifferentialGeometry.Geometry.Connection.leviCivitaConnection_contMDiffCovariantDerivative (I := I) g₀)
-  have hcov := leviCivita_contMDiffCovariantDerivativeLocally (I := I) g₀
+  have hcov := leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := I) g₀
   rw [CovariantDerivative.riemannCurvature04At_apply_const
       (hcov := hcov),
     connectionRiemannCurvatureField_tangentConst_eq_riemannOp (leviCivitaConnection (I := I) g₀) hcov]

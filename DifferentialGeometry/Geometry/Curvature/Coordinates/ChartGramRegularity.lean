@@ -57,7 +57,7 @@ private theorem metricRm04_coord_eq
         chartRiemannTensor (I := 𝓘(ℝ, E)) g x₀ (idx 2) (idx 0) (idx 1) l
             (↑(extChartAt 𝓘(ℝ, E) x₀ x)) *
           chartGramMatrix (I := 𝓘(ℝ, E)) g x₀ x (idx 3) l := by
-  have hcov := leviCivita_contMDiffCovariantDerivativeLocally (I := 𝓘(ℝ, E)) g
+  have hcov := leviCivitaConnection_contMDiffCovariantDerivativeLocally (I := 𝓘(ℝ, E)) g
   have hvec : (fun k : Fin 4 => chartBasisVecFiber (I := 𝓘(ℝ, E)) x₀ (idx k) x) =
       vec4 (chartBasisVecFiber (I := 𝓘(ℝ, E)) x₀ (idx 0) x)
         (chartBasisVecFiber (I := 𝓘(ℝ, E)) x₀ (idx 1) x)
