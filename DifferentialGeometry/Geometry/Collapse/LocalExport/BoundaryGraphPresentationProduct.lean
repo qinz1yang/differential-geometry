@@ -32,22 +32,14 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem boundary_graphPresentation_of_product (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b
-    s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM)
-    (h : S.LabelledWholeProduct) :
-    ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
-      Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
-        ∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i := by
-  obtain ⟨-, -, -, D, -, -⟩ := h
-  exact Decomposition.exists_certificate_of_product_strong S.boundaryCollar.cusp
-    (annulusCircleCarrierDiffeomorphTorusInterval.{0}.trans D)
-
 theorem BoundaryGeometricOutput.graphPresentation_of_product
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM} {cert : S.LabelledWholeProduct} :
     ∃ Et : BoundaryTori W S.boundaryCollar.cusp.count,
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
-        ∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i :=
-  boundary_graphPresentation_of_product S cert
+        ∀ i, range (Et.torusMap i) = S.boundaryCollar.cusp.component i := by
+  obtain ⟨-, -, -, D, -, -⟩ := cert
+  exact Decomposition.exists_certificate_of_product_strong S.boundaryCollar.cusp
+    (annulusCircleCarrierDiffeomorphTorusInterval.{0}.trans D)
 
 end DifferentialGeometry.Geometry.Collapse

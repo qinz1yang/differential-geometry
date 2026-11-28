@@ -598,7 +598,7 @@ theorem sphericalProductStandardConnectedSum :
   obtain ⟨G, ⟨pr⟩, hcls⟩ :=
     exists_classified_presentation_of_universalCover sphericalProductUniversalCover P g hg
   rcases hcls with ⟨A, c, hA, hc, rfl⟩ | ⟨c₁, c₂, hne, rfl⟩
-  · obtain ⟨f⟩ := cyclicCylinderQuotientIsSphereTwoTimesCircle P.Carrier A c hA hc pr
+  · obtain ⟨f⟩ := nonempty_diffeomorph_of_cyclic_presentation A c hA hc pr
     exact isStandardConnectedSum_of_standard_factor P
       (isStandardFactor_of_diffeomorph_sphereTwoTimesCircle P f)
   · obtain ⟨f⟩ := dihedralCylinderQuotientIsProjectiveSum P.Carrier c₁ c₂ hne pr

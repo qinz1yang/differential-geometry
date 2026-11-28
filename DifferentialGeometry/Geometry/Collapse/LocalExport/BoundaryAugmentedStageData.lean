@@ -226,15 +226,6 @@ theorem bm_iteratedFDeriv_two_le {E : Type*} [NormedAddCommGroup E] [NormedSpace
   rw [← norm_iteratedFDeriv_fderiv, norm_iteratedFDeriv_one]
   exact norm_fderiv_fderiv_boundaryModel_le hP2 cb hR hA z₀ u
 
-theorem contDiff_bm {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (cb R : ℝ)
-    (Ar : E →L[ℝ] ℝ) (z₀ : E) : ContDiff ℝ ∞ (boundaryModel cb R Ar z₀) := by
-  have hh : ContDiff ℝ ∞ (boundaryModelHeight cb R Ar z₀) := by
-    unfold boundaryModelHeight
-    exact contDiff_const.add (contDiff_const.mul (Ar.contDiff.comp (contDiff_id.sub contDiff_const)))
-  have hB : ContDiff ℝ ∞ fun z => boundaryBlock (boundaryModelHeight cb R Ar z₀ z) :=
-    contDiff_boundaryBlock.comp hh
-  exact hB.const_smul R⁻¹
-
 theorem augmented_bm_cloud_test {M ι κ E : Type*} [Fintype ι] [Fintype κ] [NormedAddCommGroup E] [NormedSpace ℝ E] {P : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P)
     (hP2 : ∀ t, ‖fderiv ℝ (fderiv ℝ boundaryBlock) t‖ ≤ P)
     (F : M → BlockSpace (fun _ : ι ⊕ κ => ℝ²)) (η : M → E) (D : Set M)
@@ -275,7 +266,7 @@ theorem augmented_bm_cloud_test {M ι κ E : Type*} [Fintype ι] [Fintype κ] [N
     (add_nonneg heint (mul_nonneg zero_le_two (mul_nonneg hP0 hϑ)))
     heΓ hrlo hrhi hΨreg (fun u _ => ?_) hΨ2 (fun u _ => ?_) hlocal hzero hint (fun q hq => ?_) hcover
   · rw [hblk]
-    exact (contDiff_bm _ _ _ _).contDiffAt.of_le (by norm_num)
+    exact (contDiff_boundaryModel _ _ _ _).contDiffAt.of_le (by norm_num)
   · rw [hblk]
     exact bm_iteratedFDeriv_two_le hP2 _ hR hA z₀ u
   · rw [hblk, PiLp.smul_apply, hslotF q hq, ← map_smul]

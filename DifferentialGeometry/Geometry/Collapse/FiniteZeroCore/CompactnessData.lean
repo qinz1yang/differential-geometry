@@ -51,7 +51,7 @@ theorem isCompactNonnegativeType_of_sphericalProduct (P : ConnectedClosedOriente
       DifferentialGeometry.Geometry.SphericalProduct.sphericalProductUniversalCover P G hG
   rcases hcls with ⟨A, c, hA, hc, rfl⟩ | ⟨c₁, c₂, hne, rfl⟩
   · exact Or.inr (Or.inl
-      (DifferentialGeometry.Geometry.SphericalProduct.cyclicCylinderQuotientIsSphereTwoTimesCircle P.Carrier A c hA
+      (DifferentialGeometry.Geometry.SphericalProduct.nonempty_diffeomorph_of_cyclic_presentation A c hA
         hc pr))
   · exact Or.inr (Or.inr (Or.inl
       (DifferentialGeometry.Geometry.SphericalProduct.dihedralCylinderQuotientIsProjectiveSum P.Carrier c₁ c₂ hne

@@ -66,7 +66,8 @@ theorem labelledCertificate_of_product (S : BoundarySupply K A β βd εN Λ w �
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = B.component i := by
   rw [← S.cusp_eq]
-  exact DifferentialGeometry.Geometry.Collapse.boundary_graphPresentation_of_product S h
+  exact DifferentialGeometry.Geometry.Collapse.BoundaryGeometricOutput.graphPresentation_of_product
+    (S := S) (cert := h)
 
 attribute [local instance] BoundaryStandingSequence.conn
 
