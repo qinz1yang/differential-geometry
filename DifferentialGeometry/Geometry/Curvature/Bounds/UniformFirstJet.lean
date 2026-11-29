@@ -5,7 +5,6 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivati
 public import DifferentialGeometry.Geometry.Curvature.Bounds.LowJets
 public import DifferentialGeometry.Geometry.Curvature.Bounds.MetricDerivatives
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.ConnectionDifference.FirstDerivativeDecomposition
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
 import all Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 
 @[expose] public section

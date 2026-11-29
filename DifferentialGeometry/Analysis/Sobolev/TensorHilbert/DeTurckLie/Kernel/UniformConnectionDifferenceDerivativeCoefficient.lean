@@ -1,10 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Kernel.Uniform
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.FixedConnectionSecondOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.UniformSecondOrder
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.GridWindow.Uniform
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
@@ -13,7 +13,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -23,6 +23,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
+open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -61,7 +62,7 @@ theorem exists_uniform_deTurckLieConnectionDifferenceDerivativeCoefficient_covar
             (B0 R + B1 R * A) ^ 2 := by
   classical
   have hΛ0 : 0 ≤ Λ := by linarith
-  obtain ⟨F, hF, hfix⟩ := connFix_grid_uniform
+  obtain ⟨F, hF, hfix⟩ := exists_uniform_connectionDifferenceSection_iteratedCovGrad_fiberNormSq_bound
     (I := I) (M := M) gBase hΛ
   obtain ⟨C, hC, hpt⟩ := exists_deTurckLieConnectionDifferenceDerivativeKernel_gridBound_of_connectionDifference
     (I := I) (M := M) hδ₀ F hF
@@ -78,6 +79,6 @@ theorem exists_uniform_deTurckLieConnectionDifferenceDerivativeCoefficient_covar
     hpt g₀ gBase (hfix g₀ hEq hjet1 hjet2 hjet3)
       g₁ P htie hδ_le hδ_nonneg hbound i hi x
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Sobolev
 
 end

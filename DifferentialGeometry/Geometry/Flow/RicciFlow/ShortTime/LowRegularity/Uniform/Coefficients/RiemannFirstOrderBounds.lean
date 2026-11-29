@@ -1,9 +1,10 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.Coefficient.Decomposition
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.FreeSlotFirstOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.SlotFreeUniformBounds
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHSFirstDerivative
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.UniformFirstDerivative
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
 
 public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
@@ -142,7 +143,7 @@ theorem lieCorrectionZeroRiemann_h1_uniform_bound
   classical
   have hΛ0 : 0 ≤ Λ := le_trans (by norm_num) hΛ
   obtain ⟨Cg, hCg, hsf⟩ :=
-    sfOne_grid_uniform (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_slotFreeOpCc_iteratedCovGrad_fiberNormSq_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldComposition_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 2 4 2
   obtain ⟨Bt, hBt, htrace⟩ :=

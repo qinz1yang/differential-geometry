@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.DeTurck.RHSFirstDerivative
+public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.UniformFirstDerivative
 public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
 
 @[expose] public section
@@ -12,7 +12,7 @@ noncomputable section
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Sobolev
 
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
 open DifferentialGeometry.Geometry.Metric.Volume
@@ -24,6 +24,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -68,7 +69,7 @@ lemma connFixGridC_nonneg (Λ : ℝ) (j : ℕ) :
       positivity
 
 omit [SigmaCompactSpace M] in
-theorem connFix_grid_uniform
+theorem exists_uniform_connectionDifferenceSection_iteratedCovGrad_fiberNormSq_bound
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ) :
     ∃ F : ℕ → ℝ, (∀ j, 0 ≤ F j) ∧
       ∀ g₀ : SmoothRiemannianMetric I M,
@@ -100,7 +101,7 @@ theorem connFix_grid_uniform
   simpa [connFixGridC] using
     (uniformConnectionDifferenceTwo (I := I) (M := M) gBase g₀ hΛ hcomp hjet1 hjet2 hjet3 x)
 
-theorem connFix_h2_uniform
+theorem exists_uniform_connectionDifferenceSection_jet_two_bound
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ) :
     ∃ F : ℝ, 0 ≤ F ∧
@@ -216,6 +217,6 @@ theorem connFix_h2_uniform
       change (C₀ + C₁ + C₂) * V = Real.sqrt ((C₀ + C₁ + C₂) * V) ^ 2
       rw [Real.sq_sqrt (mul_nonneg (add_nonneg (add_nonneg hC₀ hC₁) hC₂) hV)]
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Sobolev
 
 end

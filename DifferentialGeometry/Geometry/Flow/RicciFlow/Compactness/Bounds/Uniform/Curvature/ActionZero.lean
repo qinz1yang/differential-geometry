@@ -1,7 +1,8 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Bounds.UniformBochner
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.FirstJet
+public import DifferentialGeometry.Geometry.Curvature.Bounds.UniformFirstJet
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.CovariantDerivative.Tail
 
 @[expose] public section
 

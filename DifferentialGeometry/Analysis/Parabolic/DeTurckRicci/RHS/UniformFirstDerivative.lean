@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.FirstJet
+public import DifferentialGeometry.Geometry.Curvature.Bounds.UniformFirstJet
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.RHS
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ReverseSecondDerivative
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ThirdCovariantDerivative
@@ -95,7 +95,6 @@ private theorem cometricTrace_eq
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
-set_option backward.isDefEq.respectTransparency false in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private theorem exists_trace31
     (g : SmoothRiemannianMetric I M)

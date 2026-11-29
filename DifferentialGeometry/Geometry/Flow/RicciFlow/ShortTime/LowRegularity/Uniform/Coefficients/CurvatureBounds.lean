@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.SelfBound
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.Symmetry
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.Embedding.H2PointwiseUniform
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantDerivativeSlotBounds
+public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.Curvature.GradientSlotUniformBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantTensorBounds
 
 public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
@@ -52,7 +52,7 @@ theorem phiCurv_jet_uniform
             (metricPrincipalDefectCurvCoeff (I := I) g g)‖ ^ 2) ≤ C ^ 2 := by
   classical
   obtain ⟨Cg, hCg, hgrad⟩ :=
-    gradSlot_grid_uniform (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_gradSlotCurvCoeff_iteratedCovGrad_fiberNormSq_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldComposition_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 2 4 2
   let V : ℝ := volCompareC (E := E) Λ *

@@ -3,7 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.Lowered
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.Coefficient.L2JetBound
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.LowOrderKappaBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.FixedConnectionSecondOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.UniformSecondOrder
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.UniformCoefficientBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.PrincipalOperator.MetricPerturbation.H2
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferenceBounds
@@ -209,30 +210,7 @@ private theorem unit_sub
         rfl]
   rw [Tensor0SSpace.toModel_sub]
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [SigmaCompactSpace M] in
-private theorem conn_self_zero
-    (g : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    RicciFlow.DeTurck.connectionDifference (I := I) g g x u v = 0 := by
-  have h := RicciFlow.DeTurck.connectionDifference_cocycle (I := I) g g g x u v
-  have h' : RicciFlow.DeTurck.connectionDifference (I := I) g g x u v +
-      RicciFlow.DeTurck.connectionDifference (I := I) g g x u v =
-      RicciFlow.DeTurck.connectionDifference (I := I) g g x u v + 0 := by
-    rw [add_zero]
-    exact h.symm
-  exact add_left_cancel h'
 
-omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
-  [SigmaCompactSpace M] in
-private theorem conn_antisymm
-    (gA gB : SmoothRiemannianMetric I M) (x : M)
-    (u v : TangentSpace I x) :
-    RicciFlow.DeTurck.connectionDifference (I := I) gA gB x u v =
-      -RicciFlow.DeTurck.connectionDifference (I := I) gB gA x u v := by
-  have h := RicciFlow.DeTurck.connectionDifference_cocycle (I := I) gB gA gA x u v
-  rw [conn_self_zero (I := I) (M := M) gA x u v] at h
-  exact eq_neg_of_add_eq_zero_left h.symm
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
@@ -263,59 +241,6 @@ private theorem lie_kappa_unit
       (metricConnectionDifferenceLoweredFib (I := I) g₁ gB g₁ x) m = _
   exact metricConnectionDifferenceLoweredFib_toModel (I := I) g₁ gB g₁ x m
 
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem fix_eq_neg
-    (g₀ gB : SmoothRiemannianMetric I M) :
-    lieFirstOrderFixCd (I := I) (M := M) g₀ gB =
-      -(connectionDifferenceSection (I := I) gB g₀) := by
-  apply SmoothCcTensor.ext
-  apply ContMDiffSection.ext
-  intro x
-  rw [SmoothCcTensor.toSection_neg, ContMDiffSection.coe_neg, Pi.neg_apply]
-  change connectionDifferenceFib (I := I) g₀ gB x =
-    -(connectionDifferenceFib (I := I) gB g₀ x)
-  apply ContinuousLinearMap.ext
-  intro om
-  apply ContinuousMultilinearMap.ext
-  intro YZ
-  change Tensor0SSpace.eval
-      ((connectionDifferenceFib (I := I) g₀ gB x) om) YZ =
-    Tensor0SSpace.eval
-      ((-(connectionDifferenceFib (I := I) gB g₀ x) : TensorRSSpace 1 2 I x) om) YZ
-  rw [Tensor0SSpace.eval_eq]
-  rw [connectionDifferenceFib_apply_eval]
-  rw [show (-(connectionDifferenceFib (I := I) gB g₀ x) : TensorRSSpace 1 2 I x) om =
-      -((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
-        connectionDifferenceFib (I := I) gB g₀ x) om) from rfl,
-    Tensor0SSpace.eval_neg, Tensor0SSpace.eval_eq, connectionDifferenceFib_apply_eval,
-    conn_antisymm (I := I) (M := M) g₀ gB x (YZ 0) (YZ 1)]
-  rw [← cotangentToDual_apply (I := I) om
-      (-RicciFlow.DeTurck.connectionDifference (I := I) gB g₀ x (YZ 0) (YZ 1)),
-    ← cotangentToDual_apply (I := I) om
-      (RicciFlow.DeTurck.connectionDifference (I := I) gB g₀ x (YZ 0) (YZ 1)),
-    map_neg]
-
-theorem lieFix_h2_uniform
-    (hDim : Module.finrank ℝ E = 3)
-    (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ) :
-    ∃ F : ℝ, 0 ≤ F ∧
-      ∀ g₀ : SmoothRiemannianMetric I M,
-        MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ →
-        MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ →
-        MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ →
-        MetricCovDerivOrderBoundOn (I := I) Set.univ 3 g₀ gBase Λ →
-        (∑ j ∈ Finset.range 3,
-          ‖iteratedCovGrad (I := I) g₀ 1 2 j
-            (lieFirstOrderFixCd (I := I) (M := M) g₀ gBase)‖ ^ 2) ≤ F ^ 2 := by
-  obtain ⟨F, hF, hfix⟩ :=
-    connFix_h2_uniform (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ
-  refine ⟨F, hF, ?_⟩
-  intro g₀ hEq hjet1 hjet2 hjet3
-  rw [fix_eq_neg (I := I) (M := M) g₀ gBase]
-  simpa only [iteratedCovGrad_neg, norm_neg] using
-    hfix g₀ hEq hjet1 hjet2 hjet3
-
 theorem pbLow_h2_uniform
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ) :
@@ -337,7 +262,7 @@ theorem pbLow_h2_uniform
   obtain ⟨C, hC, hprod⟩ :=
     operatorFieldComposition_h2_h2_to_h2_uniform_bound (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ 1 1 2
   obtain ⟨F, hF, hfix⟩ :=
-    lieFix_h2_uniform (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_lieFirstOrderFixCd_jet_two_bound (I := I) (M := M) hDim gBase hΛ
   let B : ℝ → ℝ := fun R => C * F * R
   refine ⟨B, fun R hR => mul_nonneg (mul_nonneg hC hF) hR, ?_⟩
   intro g₀ hEq hjet1 hjet2 hjet3 P R hR hP
@@ -417,7 +342,7 @@ theorem kappaBackground_h1_uniform
   obtain ⟨BP, _hBP_nn, hBP⟩ :=
     pbLow_h2_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨F, _hF, hfix⟩ :=
-    connFix_h2_uniform (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_connectionDifferenceSection_jet_two_bound (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ
   let Q : ℝ → ℝ := fun R =>
     3 * (16 * R ^ 2 + F ^ 2 + (BP R) ^ 2)
   have hQ : ∀ R : ℝ, 0 ≤ Q R := by
@@ -722,7 +647,7 @@ private theorem psi_h2_uniform
   obtain ⟨C, hC, happ⟩ :=
     operatorFieldComposition_h2_h2_to_h2_uniform_bound (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ 1 1 2
   obtain ⟨Fc, hFc, hfix⟩ :=
-    connFix_h2_uniform (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_connectionDifferenceSection_jet_two_bound (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ
   let K0 : ℝ → ℝ := fun R => 4 * Fc + 2 * BP R
   let K1 : ℝ → ℝ := fun _ => 16
   have hK0 : ∀ R : ℝ, 0 ≤ R → 0 ≤ K0 R := by
@@ -838,61 +763,6 @@ private theorem traceHessian_eq
     ContinuousLinearMap.comp_apply, domDomCongrFib_apply]
   rfl
 
-theorem piece_h2_uniform
-    (hDim : Module.finrank ℝ E = 3)
-    (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ g₀ : SmoothRiemannianMetric I M,
-        MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ →
-        MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ →
-        MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ →
-        ∀ (g₁ : SmoothRiemannianMetric I M)
-          (σ : Equiv.Perm (Fin 4)) (ρ : Equiv.Perm (Fin 3))
-          (Ψ : SmoothCcTensor g₀ 1 2) (T Q : ℝ),
-          0 ≤ T → 0 ≤ Q →
-          (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 4 2 i
-              (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ)‖ ^ 2) ≤
-              T ^ 2 →
-          (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 1 2 i Ψ‖ ^ 2) ≤ Q ^ 2 →
-          (∑ i ∈ Finset.range 3,
-            ‖iteratedCovGrad (I := I) g₀ 3 2 i
-              (deTurckLieTraceCoeffPiece (I := I) (M := M) g₀ g₁ σ ρ Ψ)‖ ^ 2) ≤
-            (C * T *
-              (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 2) * Q)) ^ 2 := by
-  classical
-  obtain ⟨C, hC, happ⟩ :=
-    operatorFieldComposition_h2_h2_to_h2_uniform_bound (E := E) (H := H) (I := I) (M := M) hDim gBase hΛ 3 4 2
-  refine ⟨C, hC, ?_⟩
-  intro g₀ hEq hjet1 hjet2 g₁ σ ρ Ψ T Q hT hQ hTrace hΨ
-  let S : ℝ := Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 2)
-  have hS : 0 ≤ S := Real.sqrt_nonneg _
-  have hSlot : jet (I := I) (M := M) g₀ 3 4 3
-      (slotExtend (I := I) (M := M) g₀ 2 3
-        (slotExtend (I := I) (M := M) g₀ 1 2 Ψ)) ≤
-      (S * Q) ^ 2 := by
-    simpa only [S, slotExtendIter, Nat.reduceAdd] using
-      slotIter_h2b (I := I) (M := M) g₀ 1 2 2 Ψ Q hΨ
-  have hApp := happ g₀ hEq hjet1 hjet2
-    (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ)
-    (slotExtend (I := I) (M := M) g₀ 2 3
-      (slotExtend (I := I) (M := M) g₀ 1 2 Ψ))
-    T (S * Q) hT (mul_nonneg hS hQ) hTrace hSlot
-  calc
-    _ = jet (I := I) (M := M) g₀ 3 2 3
-        (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 2
-          (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ)
-          (slotExtend (I := I) (M := M) g₀ 2 3
-            (slotExtend (I := I) (M := M) g₀ 1 2 Ψ))) := by
-      apply Finset.sum_congr rfl
-      intro i hi
-      rw [deTurckLieTraceCoeffPiece, iteratedCovGrad_reindexCoefficientInputSlots,
-        norm_reindexCoefficientInputSlots_eq]
-    _ ≤ (C * T * (S * Q)) ^ 2 := hApp
-    _ = (C * T *
-        (Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 2) * Q)) ^ 2 := by
-      rfl
 
 theorem deTurckLieFirstOrder_h2_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -931,9 +801,9 @@ theorem deTurckLieFirstOrder_h2_uniform_bound
   obtain ⟨Bp0, Bp1, hBp0, hBp1, hpsi⟩ :=
     psi_h2_uniform (I := I) (M := M) hDim gBase hΛ hδ₀
   obtain ⟨C, hC, hpiece⟩ :=
-    piece_h2_uniform (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_deTurckLieTraceCoeffPiece_jet_two_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨F, hF, hfix⟩ :=
-    lieFix_h2_uniform (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_lieFirstOrderFixCd_jet_two_bound (I := I) (M := M) hDim gBase hΛ
   let S : ℝ := Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 2)
   have hS : 0 ≤ S := Real.sqrt_nonneg _
   let D0 : ℝ → ℝ := fun R => 2 * (Bc0 R + F)

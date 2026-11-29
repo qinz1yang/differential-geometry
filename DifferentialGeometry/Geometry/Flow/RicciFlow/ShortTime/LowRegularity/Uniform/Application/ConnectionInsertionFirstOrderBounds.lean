@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.Expansion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.FixedConnectionSecondOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.UniformSecondOrder
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
@@ -110,7 +110,7 @@ theorem insert_h1_uniform
     (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨CA, hCA, haprod⟩ := operatorFieldComposition_h1_uniform_bound
     (I := I) (M := M) hDim gBase hΛ 0 1 2
-  obtain ⟨F, hF, hfix⟩ := connFix_h2_uniform
+  obtain ⟨F, hF, hfix⟩ := exists_uniform_connectionDifferenceSection_jet_two_bound
     (I := I) (M := M) hDim gBase hΛ
   let BO : ℝ → ℝ := fun R => CO * Bt R * F
   let BA : ℝ → ℝ := fun R => CA * BC R * BO R

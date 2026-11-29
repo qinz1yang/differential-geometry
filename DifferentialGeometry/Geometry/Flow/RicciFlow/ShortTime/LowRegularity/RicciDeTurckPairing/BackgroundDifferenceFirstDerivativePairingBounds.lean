@@ -375,15 +375,15 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
   obtain ⟨Bs, hBs, hsharp⟩ :=
     exists_uniform_metricSharpDifference_h2_bound (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨Fm, hFm, hfix⟩ :=
-    lieFix_h2_uniform (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_lieFirstOrderFixCd_jet_two_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Fc, hFc, hconn⟩ :=
-    connFix_h2_uniform (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_connectionDifferenceSection_jet_two_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Bp, hBp, hpb⟩ :=
     pbLow_h2_uniform (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Ca, hCa, happ⟩ :=
     operatorFieldComposition_h2_h2_to_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 1 1 2
   obtain ⟨Cp, hCp, hpiece⟩ :=
-    piece_h2_uniform (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_deTurckLieTraceCoeffPiece_jet_two_bound (I := I) (M := M) hDim gBase hΛ
   let S : ℝ := Real.sqrt ((Module.finrank ℝ E : ℝ) ^ 2)
   let L : ℝ → ℝ := fun R => 2 * (Fc + Bp R)
   let Ppsi : ℝ → ℝ := fun R => Ca * L R * Bs R

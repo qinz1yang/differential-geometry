@@ -151,7 +151,7 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
     (I := I) (M := M) hDim gBase hΛ0 hδ₀
   obtain ⟨CA, hCA, haprod⟩ := operatorFieldComposition_h1_uniform_bound
     (I := I) (M := M) hDim gBase hΛ 0 1 2
-  obtain ⟨F, hF, hfix⟩ := connFix_h2_uniform
+  obtain ⟨F, hF, hfix⟩ := exists_uniform_connectionDifferenceSection_jet_two_bound
     (I := I) (M := M) hDim gBase hΛ
   let BO : ℝ → ℝ := fun R => CO * Bt R * F
   let BAB : ℝ → ℝ := fun R => CA * BC R * BO R
