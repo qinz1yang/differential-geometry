@@ -189,7 +189,7 @@ theorem eventually_exists_boundaryCollar_and_zeroModelRankTwoLocalChartFamily_wi
                 ((distanceToBoundary (W n) (g n) p).toReal + 3) <
               (distanceToBoundary (W n) (g n) p).toReal / ρ p) ∧
           letI := Collapse.interiorCharted (W n)
-          haveI := interiorManifoldT (W n)
+          haveI := interiorManifold (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),
           ∃ O : Set ((W n).pieceInterior ⊤), IsOpen O ∧

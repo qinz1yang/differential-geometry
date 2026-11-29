@@ -76,7 +76,7 @@ theorem eventually_nonempty_boundaryLocalChartFamily_successor
           (∀ (i : Fin (B n).count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
             ρ (((B n).collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
           letI := Collapse.interiorCharted (W n)
-          haveI := interiorManifoldT (W n)
+          haveI := interiorManifold (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),
           ∃ O : Set ((W n).pieceInterior ⊤), IsOpen O ∧

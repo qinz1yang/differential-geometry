@@ -153,7 +153,7 @@ theorem exists_double_cusp_boundary_with_cusp_adapted_collar_and_localChartFamil
                 ∃ q ∈ cuspDomain, (P.cusp.collar b).toFun q = y ∧ 19 < q.2.val 0 ∧
                   q.2.val 0 < 91 ∧ 19 < P.height b y ∧ P.height b y < 91) ∧
           letI := Collapse.interiorCharted (W n)
-          haveI := interiorManifoldT (W n)
+          haveI := interiorManifold (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),
           ∃ O : Set ((W n).pieceInterior ⊤), IsOpen O ∧
@@ -364,7 +364,7 @@ theorem exists_double_cusp_boundary_with_localChartFamily_rank_le_two
                 ((distanceToBoundary (W n) (g n) p).toReal + 3) <
               (distanceToBoundary (W n) (g n) p).toReal / ρ p) ∧
           letI := Collapse.interiorCharted (W n)
-          haveI := interiorManifoldT (W n)
+          haveI := interiorManifold (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),
           ∃ O : Set ((W n).pieceInterior ⊤), IsOpen O ∧

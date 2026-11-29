@@ -76,7 +76,7 @@ theorem eventually_nonempty_boundaryLocalChartFamily_of_no_uniform_threshold
           (∀ (i : Fin (B n).count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
             ρ (((B n).collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
           letI := Collapse.interiorCharted (W n)
-          haveI := interiorManifoldT (W n)
+          haveI := interiorManifold (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),
           ∃ O : Set ((W n).pieceInterior ⊤), IsOpen O ∧
@@ -195,7 +195,7 @@ theorem eventually_exists_boundaryCollar_with_localChartFamily_of_no_uniform_thr
           (∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
             ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000) ∧
           letI := Collapse.interiorCharted (W n)
-          haveI := interiorManifoldT (W n)
+          haveI := interiorManifold (W n)
           ∃ _ : ConnectedSpace ((W n).pieceInterior ⊤),
           ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) ((W n).pieceInterior ⊤),
           ∃ O : Set ((W n).pieceInterior ⊤), IsOpen O ∧

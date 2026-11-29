@@ -123,7 +123,7 @@ def BoundaryCollarLinearCompletion (W : CompactCarrier.{0}) [ConnectedSpace W.Ca
           ((distanceToBoundary W g p).toReal + 3) <
         (distanceToBoundary W g p).toReal / ρ p) ∧
     letI := Collapse.interiorCharted W
-    haveI := interiorManifoldT W
+    haveI := interiorManifold W
     ∃ _ : ConnectedSpace (W.pieceInterior ⊤),
     ∃ ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤),
     ∃ O : Set (W.pieceInterior ⊤), IsOpen O ∧
