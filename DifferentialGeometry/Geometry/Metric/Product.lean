@@ -121,4 +121,16 @@ theorem SmoothRiemannianMetric.prod_inner_mfderiv
   rw [SmoothRiemannianMetric.prod_inner, mfderiv_fst, mfderiv_snd]
   with_unfolding_all rfl
 
+theorem SmoothRiemannianMetric.eq_prod_of_inner
+    [T2Space M]
+    [T2Space N]
+    (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
+    (ĝ : SmoothRiemannianMetric (I.prod J) (M × N))
+    (hĝ : ∀ (x : M × N) (v w : TangentSpace (I.prod J) x),
+      ĝ.inner x v w = g.inner x.1 v.1 w.1 + h.inner x.2 v.2 w.2) :
+    ĝ = g.prod h := by
+  apply SmoothRiemannianMetric.ext_inner
+  intro x v w
+  rw [hĝ, SmoothRiemannianMetric.prod_inner]
+
 end DifferentialGeometry

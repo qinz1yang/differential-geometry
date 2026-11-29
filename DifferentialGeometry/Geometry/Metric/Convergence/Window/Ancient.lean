@@ -98,3 +98,45 @@ theorem exists_ancient_locally_uniform_subsequence
 
 end CheegerGromovCompactness
 end DifferentialGeometry
+
+namespace DifferentialGeometry
+namespace CheegerGromovCompactness
+
+open Filter
+open DifferentialGeometry.Geometry.Curvature
+open scoped _root_.Manifold ContDiff _root_.Topology
+
+variable {E : Type uE} [NormedAddCommGroup E] [NormedSpace Real E]
+variable [FiniteDimensional Real E] [CompleteSpace E]
+variable {H : Type uH} [TopologicalSpace H]
+variable {I : ModelWithCorners Real E H}
+variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
+variable [T2Space M] [IsManifold I ∞ M]
+
+structure AncientMetricSubsequence
+    (gSeq : Nat → Real → SmoothRiemannianMetric I M)
+    (gRef : SmoothRiemannianMetric I M) where
+  subseq : Nat → Nat
+  strictMono : StrictMono subseq
+  limit : Real → SmoothRiemannianMetric I M
+  converges : ∀ (n : Nat) (K : Set M), IsCompact K → ∀ (p : Nat) (ε : Real), 0 < ε →
+    ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k → ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
+      metricDerivNormSupOn (I := I) K p (gSeq (subseq k) t) (limit t) gRef < ε
+
+namespace AncientMetricSubsequence
+
+noncomputable def comp {gSeq : Nat → Real → SmoothRiemannianMetric I M}
+    {gRef : SmoothRiemannianMetric I M}
+    (h : AncientMetricSubsequence (I := I) gSeq gRef) (ψ : Nat → Nat) (hψ : StrictMono ψ) :
+    AncientMetricSubsequence (I := I) gSeq gRef where
+  subseq := h.subseq ∘ ψ
+  strictMono := h.strictMono.comp hψ
+  limit := h.limit
+  converges := by
+    intro n K hK p ε hε
+    obtain ⟨k0, hk0⟩ := h.converges n K hK p ε hε
+    exact ⟨k0, fun k hk t ht => hk0 (ψ k) (le_trans hk (hψ.id_le k)) t ht⟩
+
+end AncientMetricSubsequence
+end CheegerGromovCompactness
+end DifferentialGeometry

@@ -425,32 +425,6 @@ structure AncientMetricInput
     ∃ c : Real, 0 < c ∧ ∀ (k : Nat) (x : M) (v : TangentSpace I x),
       c * gRef.inner x v v ≤ (gSeq (ρ k) t).inner x v v
 
-structure AncientMetricSubsequence
-    (gSeq : Nat → Real → SmoothRiemannianMetric I M)
-    (gRef : SmoothRiemannianMetric I M) where
-  subseq : Nat → Nat
-  strictMono : StrictMono subseq
-  limit : Real → SmoothRiemannianMetric I M
-  converges : ∀ (n : Nat) (K : Set M), IsCompact K → ∀ (p : Nat) (ε : Real), 0 < ε →
-    ∃ k0 : Nat, ∀ k : Nat, k0 ≤ k → ∀ t : Real, t ∈ Set.Icc (-(n : Real)) 0 →
-      metricDerivNormSupOn (I := I) K p (gSeq (subseq k) t) (limit t) gRef < ε
-
-namespace AncientMetricSubsequence
-
-noncomputable def comp {gSeq : Nat → Real → SmoothRiemannianMetric I M}
-    {gRef : SmoothRiemannianMetric I M}
-    (h : AncientMetricSubsequence (I := I) gSeq gRef) (ψ : Nat → Nat) (hψ : StrictMono ψ) :
-    AncientMetricSubsequence (I := I) gSeq gRef where
-  subseq := h.subseq ∘ ψ
-  strictMono := h.strictMono.comp hψ
-  limit := h.limit
-  converges := by
-    intro n K hK p ε hε
-    obtain ⟨k0, hk0⟩ := h.converges n K hK p ε hε
-    exact ⟨k0, fun k hk t ht => hk0 (ψ k) (le_trans hk (hψ.id_le k)) t ht⟩
-
-end AncientMetricSubsequence
-
 theorem nonempty_ancientMetricSubsequence
     [I.Boundaryless] [IsManifold I 1 M] [SigmaCompactSpace M] [WeaklyLocallyCompactSpace M]
     (gSeq : Nat → Real → SmoothRiemannianMetric I M) (gRef : SmoothRiemannianMetric I M)

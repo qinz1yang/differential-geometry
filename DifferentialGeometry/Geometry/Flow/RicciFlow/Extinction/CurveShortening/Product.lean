@@ -163,17 +163,6 @@ theorem coverProductMetric_inner [T2Space M] (g : SmoothRiemannianMetric I M) (l
     DifferentialGeometry.euclideanMetric_inner, Real.inner_apply]
   ring
 
-omit [CompleteSpace E] in
-theorem coverProductMetric_unique [T2Space M]
-    (g : SmoothRiemannianMetric I M) (lambda : ℝ) (hlambda : 0 < lambda)
-    (ĝ : SmoothRiemannianMetric (I.prod 𝓘(ℝ, ℝ)) (M × ℝ))
-    (hĝ : ∀ (p : M × ℝ) (v w : TangentSpace (I.prod 𝓘(ℝ, ℝ)) p),
-      ĝ.inner p v w = g.inner p.1 v.1 w.1 + lambda ^ 2 * v.2 * w.2) :
-    ĝ = coverProductMetric g lambda hlambda := by
-  apply SmoothRiemannianMetric.ext_inner
-  intro p v w
-  rw [hĝ, coverProductMetric_inner]
-
 private def lineTranslation (c : ℝ) : ℝ ≃ₘ[ℝ] ℝ where
   toFun s := s + c
   invFun s := s - c
