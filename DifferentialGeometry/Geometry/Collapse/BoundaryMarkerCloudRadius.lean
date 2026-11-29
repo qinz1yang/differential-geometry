@@ -72,19 +72,19 @@ theorem slim_cloud_selected_radius_control
   rw [hx', hy']
   exact hd
 
-local instance instMetricN_KA3_BAUGP
+local instance LocalChartFamilyWithEdgeFamilyOn.instMetricSpaceNBoundaryMarkerCloudRadius
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.N a) :=
   P.instMetricN a
 
-local instance instChartedN_KA3_BAUGP
+local instance LocalChartFamilyWithEdgeFamilyOn.instChartedSpaceNBoundaryMarkerCloudRadius
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : ChartedSpace E3 (P.N a) :=
   P.instChartedN a
 
-local instance instMetricC_KA3_BAUGP
+local instance LocalChartFamilyWithEdgeFamilyOn.instMetricSpaceCBoundaryMarkerCloudRadius
     (P : LocalChartFamilyWithEdgeFamilyOn X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (a : X) : MetricSpace (P.C a) :=

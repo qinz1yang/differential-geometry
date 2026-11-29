@@ -38,7 +38,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [T2Space M] [SigmaCompactSpace M]
 
 
-attribute [local instance] FibreBounds.tensorRSRiemannianNormedAddCommGroup_local
+attribute [local instance] FibreBounds.tensorRSRiemannianNormedAddCommGroup
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in

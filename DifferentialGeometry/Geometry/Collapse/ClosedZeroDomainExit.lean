@@ -36,7 +36,7 @@ theorem ClosedChainOrientedRowsSource.zero_eq_ratio {K : ℕ}
   unfold ClosedChainOrientedRowsSource.zero StageChainWithPlanes.E
   rfl
 
-def ClosedChainOrientedRowsSource.zeroDomainExit_of_exits {K : ℕ}
+def ClosedChainOrientedRowsSource.zeroDomainExitOfExits {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {M : Boundary.ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainOrientedRowsSource K R M δ εr Λz)
@@ -88,7 +88,7 @@ theorem ClosedChainOrientedRowsSource.nonempty_zeroDomainExit {K : ℕ}
   obtain ⟨Ψ, F, N, hΨ, hdisj, hN, hFs, hreg, hle, hfr, hzn, hzf, hFN, hFeq⟩ :=
     S.chain.toStageChainWithPlanes.exists_zero_domain_definers hεr
   have hZB := S.chain.toStageChainWithPlanes.zeroDomain_radius_bounds hεr he
-  exact ⟨S.zeroDomainExit_of_exits Q Ψ N F hΨ hdisj hN hFs hreg hle hfr hzn
+  exact ⟨S.zeroDomainExitOfExits Q Ψ N F hΨ hdisj hN hFs hreg hle hfr hzn
     (fun k z hz => (hFeq k z hz).trans (S.zero_eq_ratio k z).symm)
     (fun k => (hZB k).1)
     (fun k => (hZB k).2)⟩

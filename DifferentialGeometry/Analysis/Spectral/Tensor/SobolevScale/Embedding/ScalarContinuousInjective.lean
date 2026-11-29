@@ -59,7 +59,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M]
 
-local instance ScalarContinuousInjective.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance ScalarContinuousInjective.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 local instance ScalarContinuousInjective.instBorelSpace_differentialGeometry : BorelSpace M := ⟨rfl⟩
 
 local instance ScalarContinuousInjective.instIsFiniteMeasureRiemannianVolumeMeasure (g : SmoothRiemannianMetric I M) :

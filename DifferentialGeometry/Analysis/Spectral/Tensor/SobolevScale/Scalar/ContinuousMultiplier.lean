@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (∞ : WithTop ℕ∞) M]
   [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
 
-local instance ContinuousMultiplier.instMeasurableSpace_differentialGeometry : MeasurableSpace M := borel M
+local instance ContinuousMultiplier.instMeasurableSpaceBorel : MeasurableSpace M := borel M
 local instance ContinuousMultiplier.instBorelSpace_differentialGeometry : BorelSpace M := ⟨rfl⟩
 
 local instance ContinuousMultiplier.instIsFiniteMeasureRiemannianVolumeMeasure (g : SmoothRiemannianMetric I M) :
