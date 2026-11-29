@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.MetricCoefficientBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricDifferenceSlotCoefficient
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.ConnectionDifference.ReverseMetricSlot
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.ReindexedPureTraceCovariantJet
@@ -15,12 +15,11 @@ import all DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.Zer
 @[expose] public section
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold MeasureTheory Set Filter DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.Integral.Connection
 open DifferentialGeometry.Integral.L2
@@ -35,15 +34,16 @@ open DifferentialGeometry.Analysis.Sobolev
     domDomCongrSection_sub exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound
     covariantJetNormSq_two_covGrad_le_three reindexCoefficientInputSlots_sub rsDomDomCongrSection
     rsDomDomCongr_sub rsDomDomCongrSection_toSection symmetrizedSlotInsertion)
-open DifferentialGeometry.Analysis.Spectral
-  (ccOperatorFieldComp operatorFieldComposition_sub_left covGrad_sub lieCorrectionZeroInsertion nEndo_diff
-    rsDomDomCongr toModel_rsDomDomCongr_apply)
 open DifferentialGeometry.Analysis.Spectral.LieCorrectionZeroFiberOperators
   (lieCorrectionZeroInsertionFib lieCorrectionZeroInsertionFib_toModel lieCorrectionZeroNEndo)
 open DifferentialGeometry.Geometry.Connection
   (slotInsertEndoCc slotInsertEndoCc_add)
 open DifferentialGeometry.Geometry.Curvature
   (slotInsertEndoFib slotInsertEndoFib_apply_eval)
+open DifferentialGeometry.RicciFlow
+  (deTurckVectorFieldCovariantDerivativeEndomorphismInsert
+    deTurckVectorFieldCovariantDerivativeEndomorphismSection
+    deTurckVectorFieldCovariantDerivativeEndomorphismSection_apply)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
@@ -319,7 +319,7 @@ private theorem exists_deTurckVectorFieldCovector_backgroundDifference_covariant
               deTurckVectorFieldCovector (I := I) (M := M) g gU g)) ≤
         (B R * (D3 + D2 + A * D2)) ^ 2 := by
   obtain ⟨Bt, hBt, htrace⟩ :=
-    RicciDeTurckLowOrder.exists_pureTrace_one_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    exists_pureTrace_one_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
       (by norm_num : 0 ≤ (1 / 3 : ℝ)) (by norm_num : (1 / 3 : ℝ) < 1)
   obtain ⟨Ca, hCa, happ⟩ :=
     exists_covariantJetNormSq_three_operatorFieldComposition_tame_bound (I := I) (M := M) hDim g 0 3 1
@@ -574,4 +574,4 @@ theorem exists_deTurckLieInsertionCorrection_covariantJetNormSq_tame_difference_
             rw [hCsq]
           _ = (C * Ba R * Q) ^ 2 := by ring
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral

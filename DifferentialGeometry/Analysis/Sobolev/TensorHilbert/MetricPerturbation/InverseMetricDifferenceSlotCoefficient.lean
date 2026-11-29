@@ -2,22 +2,20 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.DeTurckLie.FirstOrderTerm.ConnectionDifferencePairingBounds
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.MoserTameBounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoefficientDifferenceJetTower.PureTraceDifference
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SymmetrizedSlotInsertion
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.SlotInsertionJetBound
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.InverseMetricSlotDifferenceFactor
 
-@[expose] public section
+public section
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold DifferentialGeometry.Tensor0SBundle
 open scoped BigOperators Manifold ContDiff
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 
 open DifferentialGeometry.Analysis (sq_add_sq_le_sq_add_of_nonneg)
 open DifferentialGeometry.TensorMetric (riemannianFiberNormSq)
@@ -36,7 +34,6 @@ open DifferentialGeometry.Analysis.Sobolev (metricComparisonDifferenceEndomorphi
   inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc normSq_le_integral_of_pointwise_fiberNormSq_le_rs
   riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
   tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
-open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
 open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp ccOperatorFieldComp_sub_right metricComparisonEndomorphismField inverseMetricDifferenceSlotCoefficient norm_iteratedCovGrad_domDomCongrSection_eq pureTrace pureTrace_split riemannianFiberNormSq_iteratedCovGrad_slotExtend_le riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall slotExtend ccTensor02Symm_eq_self)
 
 open DifferentialGeometry.Geometry.Connection (endoSlotZeroCcTensor slotInsertEndoCc)
@@ -113,7 +110,7 @@ private theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covari
             (metricComparisonEndomorphismField (I := I) (M := M) g gm)) ≤
         K * (1 + covariantJetNormSq (I := I) (M := M) g 3 P) := by
   obtain ⟨Aw, Sw, hwin⟩ :=
-    HasMoserTameBounds.metricComparisonEndomorphismSlot (I := I) (M := M) g 1 hδ₀0 hδ₀
+    RicciFlow.IntrinsicSpectral.HasMoserTameBounds.metricComparisonEndomorphismSlot (I := I) (M := M) g 1 hδ₀0 hδ₀
   let K : ℝ := |Aw 3|
   refine ⟨K, abs_nonneg _, ?_⟩
   intro gm P hP htie δ hδ_le hδ0 hδ
@@ -126,7 +123,7 @@ private theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covari
     rw [← hsymm]
     exact riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall
       (I := I) (M := M) g hδ₀0 P hδ_le hδ0 hδ x
-  have hpert : IsControlledMetricPerturbation (I := I) (M := M) g gm P P δ₀ :=
+  have hpert : RicciFlow.IntrinsicSpectral.IsControlledMetricPerturbation (I := I) (M := M) g gm P P δ₀ :=
     ⟨⟨δ, hδ0, hδ_le, hδ⟩, htie, hsup, fun _ => le_rfl⟩
   have hj := (hwin P gm P hpert).2.2 3
   have hfac : 0 ≤ 1 + covariantJetNormSq (I := I) (M := M) g 3 P := by
@@ -352,8 +349,6 @@ theorem exists_inverseMetricDifferenceSlotCoefficient_covariantJetNormSq_tame_di
     _ = (B R * (D3 + D2 + A * D2)) ^ 2 := by
       rw [mul_pow, hBsq]
 
-namespace RicciDeTurckLowOrder
-
 theorem exists_pureTrace_one_covariantJetNormSq_difference_bound
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M)
@@ -469,6 +464,4 @@ theorem exists_pureTrace_one_covariantJetNormSq_difference_bound
   exact hbound gT gU R A D2 D3 hR hA hD2 hD3 (by
     simpa only [D₂, Λ, Q, Nat.reduceAdd] using hD₂3)
 
-end RicciDeTurckLowOrder
-
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Sobolev.TensorHilbert

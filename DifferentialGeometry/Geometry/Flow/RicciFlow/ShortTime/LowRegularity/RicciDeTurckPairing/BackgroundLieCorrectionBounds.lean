@@ -5,7 +5,9 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.B
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifferenceFirstOrderPairingBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.TameBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.DeTurckLieInsertionCorrection
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.DeTurckLieInsertionCorrection
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Remainder.MoserTameBounds
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.CoefficientBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.BackgroundDifference.SecondOrder
 import all DifferentialGeometry.Analysis.Parabolic.RicciLinearization.PalatiniDecomposition.CovariantDerivativeTerm
 
@@ -1717,7 +1719,7 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_covariantJetNormSq_two
   obtain ⟨ρa, Ba0, Ba1, hρa, hBa0, hBa1, hDLa⟩ :=
     exists_deTurckLieConnectionDifferenceDerivCoeffField_background_difference_jet_two_difference_bound (I := I) (M := M) hDim g gB
   obtain ⟨Bb, hBb, hDLb⟩ :=
-    exists_deTurckLieInsertionCorrection_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g gB
+    DifferentialGeometry.Analysis.Spectral.exists_deTurckLieInsertionCorrection_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g gB
   obtain ⟨ρm, Bm0, Bm1, hρm, hBm0, hBm1, hAMix⟩ :=
     exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJetNormSq_two_bound (I := I) (M := M) hDim g gB
   obtain ⟨C, hC, hcomb⟩ :=
