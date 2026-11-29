@@ -524,7 +524,7 @@ theorem curvatureDecompositionMonomialBiContrFib_eq_fixedFrame_on_neighborhood
     @InnerProductSpace.ofCore ℝ (TangentSpace I y) _ _ _ D.toCore.toCore
   have hg : ∀ v w : TangentSpace I y, g₁.inner y v w = inner ℝ v w := by
     intro v w
-    rw [← Tensor0SBundle.TangentMetricData.inner_eq
+    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
       (Tensor0SBundle.tangentMetricData (I := I) g₁ y) v w]
     change D.inner v w = inner ℝ v w
     exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm

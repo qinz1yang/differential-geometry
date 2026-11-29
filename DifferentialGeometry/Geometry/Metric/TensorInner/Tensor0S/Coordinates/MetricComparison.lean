@@ -578,7 +578,7 @@ theorem exists_diagInv_of_equiv
         Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
       MetricFiberData.toCore_inner D (ob i) (ob j)
     change g.inner x (basis i) (basis j) = if i = j then 1 else 0
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)
       (basis i) (basis j)]
     change D.inner (ob i) (ob j) = if i = j then 1 else 0
     rw [← hinner]
@@ -790,7 +790,7 @@ theorem exists_orthonormal_basis
     MetricFiberData.toCore_inner D (ob i) (ob j)
   change g.inner x (ob.toBasis i) (ob.toBasis j) =
     if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
+  rw [← TangentMetricData.realizes_inner
     (tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
   change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]

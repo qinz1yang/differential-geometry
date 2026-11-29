@@ -41,26 +41,26 @@ theorem inner_self_eq_sq_of_normal (g : SmoothRiemannianMetric I M) (q : M)
   have hL' : ∀ a, a ≠ 0 → 0 < ⟪L a, L a⟫_ℝ := by
     intro a ha
     rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
-      DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq]
+      DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner]
     exact hL a ha
   have hn' : ⟪n, n⟫_ℝ = 1 := by
     rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
-      DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq]
+      DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner]
     exact hn
   have hnL' : ∀ a, ⟪n, L a⟫_ℝ = 0 := by
     intro a
     rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
-      DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq]
+      DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner]
     exact hnL a
   have hDL' : ∀ a, ⟪D, L a⟫_ℝ = 0 := by
     intro a
     rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
-      DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq]
+      DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner]
     exact hDL a
   have h := DifferentialGeometry.Analysis.InnerProductSpace.inner_self_eq_sq_of_normal
     L hL' hdim n D hn' hnL' hDL'
   rw [DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner,
-    DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq] at h
+    DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner] at h
   exact h
 
 end LinearAlgebra
