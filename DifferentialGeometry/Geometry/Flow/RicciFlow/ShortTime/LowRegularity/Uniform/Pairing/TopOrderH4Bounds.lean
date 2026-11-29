@@ -65,7 +65,7 @@ theorem riem_action_h2_split
                 (lieCorrectionZeroRiemann (I := I) (M := M) g gP) W) ≤
             (D * R * A + F * A) ^ 2 := by
   obtain ⟨ρ, Cp, hρ, hCp, hpair⟩ :=
-    exists_lieCorrectionZeroRiemann_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_lieCorrectionZeroRiemann_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happ⟩ :=
     operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g 0 2 2
   let J : ℝ := covariantJetNormSq (I := I) (M := M) g 2

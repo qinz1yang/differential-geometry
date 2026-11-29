@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.LowerOrderTerms
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.LowOrderDifferenceBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.LowOrderVectorBundleBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.MixedConnectionTameBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.RicciDeTurckPairing.RicciTerms
@@ -108,7 +109,7 @@ theorem exists_pathIntegrand_covariantJetNormSq_tame_difference_bound
   obtain ⟨ρa, W0, W1, hρa, hW0, hW1, hamix⟩ :=
     exists_lieCorrectionZeroMixedConnection_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g
   obtain ⟨ρr, C0, C1, hρr, hC0, hC1, hriem⟩ :=
-    RicciDeTurckLowOrder.exists_lieCorrectionZeroRiemann_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_lieCorrectionZeroRiemann_path_covariantJetNormSq_tame_difference_bound (I := I) (M := M) hDim g
   set ρ : ℝ := min (min ρg ρl) (min ρv (min ρa ρr)) with hρdef
   have hρ0 : 0 < ρ :=
     lt_min (lt_min hρg hρl) (lt_min hρv (lt_min hρa hρr))
@@ -371,11 +372,11 @@ private theorem exists_pathIntegrand_covariantJetNormSq_difference_bound
   obtain ⟨ρl, L, hρl, hL, hlie⟩ :=
     RicciDeTurckLowOrder.exists_deTurckLieCovariantDerivative_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   obtain ⟨ρv, V, hρv, hV, hvb⟩ :=
-    RicciDeTurckLowOrder.exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_lieCorrectionZeroVectorBundle_path_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   obtain ⟨ρa, W, hρa, hW, hamix⟩ :=
     exists_lieCorrectionZeroMixedConnection_path_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   obtain ⟨ρr, C, hρr, hC, hriem⟩ :=
-    RicciDeTurckLowOrder.exists_lieCorrectionZeroRiemann_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_lieCorrectionZeroRiemann_path_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   let ρ : ℝ := min (min ρg ρl) (min ρv (min ρa ρr))
   have hρ0 : 0 < ρ :=
     lt_min (lt_min hρg hρl) (lt_min hρv (lt_min hρa hρr))

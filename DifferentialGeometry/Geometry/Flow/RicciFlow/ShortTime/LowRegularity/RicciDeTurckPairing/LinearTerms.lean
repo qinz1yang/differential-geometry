@@ -300,8 +300,8 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_b
         D R * (1 + A) ^ 4 := by
   obtain ⟨Cc, hCc, hcurv⟩ := exists_riemannCurvatureCoefficientField_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨Cq, hCq, hquad⟩ := exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_bound (I := I) (M := M) hDim g
-  obtain ⟨Bs, hBs, harmb⟩ := termU_bdd_h2 (I := I) (M := M) hDim g
-  obtain ⟨Bt, hBt, hhatb⟩ := hat_bdd_h2 (I := I) (M := M) hDim g
+  obtain ⟨Bs, hBs, harmb⟩ := exists_bilinearSlotInsertionCoefficient_deTurckLieConnectionDifferenceDerivativeConnTermPt_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
+  obtain ⟨Bt, hBt, hhatb⟩ := exists_connectionDifferenceMetricLoweredTensor_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfrdef
   let D : ℝ → ℝ := fun R =>
     2 * Cc + 2 * Cq * ((fr * Bs R) ^ 2 * (Bt R) ^ 2)
@@ -471,8 +471,8 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
         C R * ((1 + A) ^ 4 * D3 ^ 2) := by
   obtain ⟨Cc, hCc, hcurv⟩ := exists_riemannCurvatureCoefficientField_covariantJetNormSq_bound (I := I) (M := M) hDim g
   obtain ⟨Cq, hCq, hquadp⟩ := exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
-  obtain ⟨Bs, hBs, harmb⟩ := termU_bdd_h2 (I := I) (M := M) hDim g
-  obtain ⟨Bt, hBt, hhatb⟩ := hat_bdd_h2 (I := I) (M := M) hDim g
+  obtain ⟨Bs, hBs, harmb⟩ := exists_bilinearSlotInsertionCoefficient_deTurckLieConnectionDifferenceDerivativeConnTermPt_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
+  obtain ⟨Bt, hBt, hhatb⟩ := exists_connectionDifferenceMetricLoweredTensor_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨A0, A1, hA0, hA1, harmp⟩ := DifferentialGeometry.Analysis.Spectral.exists_bilinearSlotInsertionCoefficient_connectionDifferenceEndomorphism_jet_two_difference_bound (I := I) (M := M) hDim g
   obtain ⟨W0, W1, hW0, hW1, hhatp⟩ := exists_connectionDifferenceMetricLoweredTensor_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfrdef

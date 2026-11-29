@@ -17,6 +17,7 @@ public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.TopOrder.PathIntegral
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Pairing.CoefficientBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.LieSecondOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.LowOrderDifferenceBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.TameLipschitz.Basic
 
 @[expose] public section
@@ -2361,7 +2362,7 @@ theorem exists_affineLowOrderZeroCoefficientPath_pairing_secondOrder_bound
   obtain ⟨ρc, Bc, hρc, hBc, hcurv⟩ :=
     exists_lieCorrectionCurvatureZeroCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
   obtain ⟨ρr, Cr, hρr, hCr, hriem⟩ :=
-    exists_lieCorrectionZeroRiemann_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
+    DifferentialGeometry.Analysis.Spectral.exists_lieCorrectionZeroRiemann_covariantJetNormSq_difference_bound (I := I) (M := M) hDim g
   let ρ : ℝ := min ρc ρr
   let B : ℝ := 2 * (Bc + Cr)
   have hρ : 0 < ρ := lt_min hρc hρr
