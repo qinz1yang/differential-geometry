@@ -143,8 +143,8 @@ theorem SimplicialComplex.subset_openStar_of_isPreconnected [FiniteDimensional �
     intro z hz
     obtain ⟨t, ht, hzt⟩ := exists_face_mem_openSimplex K z.2
     by_cases hat : a ∈ t
-    · exact ⟨t, ht, hat, openSimplex_subset_convexHull t hzt⟩
-    · exact absurd (mem_iUnion₂.mpr ⟨t, ⟨ht, hat⟩, openSimplex_subset_convexHull t hzt⟩) hz
+    · exact ⟨t, ht, hat, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hzt⟩
+    · exact absurd (mem_iUnion₂.mpr ⟨t, ⟨ht, hat⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hzt⟩) hz
   have hclosure : closure u ∩ Y' ⊆ u := by
     rintro z ⟨hzu, hzY⟩
     by_contra hzn
@@ -166,7 +166,7 @@ theorem SimplicialComplex.subset_openStar_of_isPreconnected [FiniteDimensional �
     have hsK : s ∈ K.faces :=
       K.down_closed hins' (Finset.subset_insert a s) (Finset.card_pos.mp (by omega))
     exact disjoint_left.mp (hYs s hsK hsCard has) hzY
-      (convexHull_mono (Finset.coe_subset.mpr hρs) (openSimplex_subset_convexHull ρ hzρ))
+      (convexHull_mono (Finset.coe_subset.mpr hρs) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull ρ hzρ))
   obtain ⟨y₀, hy₀Y, hy₀K, hy₀A⟩ := hYa
   have hsub := hY'.subset_of_closure_inter_subset hu ⟨⟨y₀, hy₀K⟩, hy₀Y, hy₀A⟩ hclosure
   intro y hy
@@ -184,10 +184,10 @@ theorem mem_openStar_iff (K : Geometry.SimplicialComplex ℝ E) {p : E} (hp : {p
     obtain ⟨u, hu, hxu⟩ := exists_face_mem_openSimplex K hxK
     have hpu : p ∈ u := by
       by_contra hpu
-      exact hxA (mem_iUnion₂.mpr ⟨u, ⟨hu, hpu⟩, openSimplex_subset_convexHull u hxu⟩)
+      exact hxA (mem_iUnion₂.mpr ⟨u, ⟨hu, hpu⟩, DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu⟩)
     have hxins : x ∈ convexHull ℝ ((insert p (u.erase p) : Finset E) : Set E) := by
       rw [Finset.insert_erase hpu]
-      exact openSimplex_subset_convexHull u hxu
+      exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu
     rcases exists_combo_of_mem_convexHull_insert (Finset.notMem_erase p u) hxins with
       hxp | ⟨z, hz, s, hs, hs', hxz⟩
     · exact Or.inl hxp
@@ -256,13 +256,13 @@ theorem openSimplex_eq_openCone {T : Finset E} (hT : AffineIndependent ℝ ((↑
     Analysis.Convex.openSimplex T = {p} ∪ {x | ∃ z ∈ (simplexBoundary T hT).space,
       ∃ s : ℝ, 0 < s ∧ s < 1 ∧ x = p + s • (z - p)} := by
   classical
-  have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
+  have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hp
   have hpos := (mem_openSimplex_self_iff hT hpT).mp hp
   ext x
   rw [simplexBoundary_space T hT hcard]
   constructor
   · intro hx
-    have hxT : x ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hx
+    have hxT : x ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hx
     obtain ⟨v, hv, hxv⟩ := exists_mem_convexHull_insert_erase hT hp hxT
     rcases exists_combo_of_mem_convexHull_insert (notMem_erase_of_mem_openSimplex hT hp hv) hxv
       with hxp | ⟨z, hz, s, hs, hs', hxz⟩

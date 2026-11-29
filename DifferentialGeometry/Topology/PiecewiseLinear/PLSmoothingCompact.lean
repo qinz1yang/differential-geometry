@@ -4214,7 +4214,7 @@ private theorem not_mem_boundaryComplex_unionComplex_of_boundary_mem_nhdsWithin 
     have hp := centroid_mem_openSimplex_of_mem_faces A s (hIA hs)
     exact mem_faces_of_mem_openSimplex_of_mem_space
       (boundaryComplex_faces_subset (n + 1) A) (hIA hs) hp
-      (hi (I.convexHull_subset_space hs (openSimplex_subset_convexHull s hp)))
+      (hi (I.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hp)))
   have hIKface : I.faces ⊆ (boundaryComplex (n + 1) K).faces :=
     hface K (fun _ hs => (hIfaces.mp hs).1) (by rw [hIspace]; exact hIK)
   have hILface : I.faces ⊆ (boundaryComplex (n + 1) L).faces :=

@@ -108,7 +108,7 @@ theorem exists_triangulation_union_with_face_cover_and_halfSpace_faces
   have hcarrier (s : Finset E) (hs : s ∈ R.faces) :
       ∃ j b, convexHull ℝ (s : Set E) ⊆ C (j, b) := by
     have hx := centroid_mem_openSimplex (R.nonempty_of_mem_faces hs)
-    have hxR := R.convexHull_subset_space hs (openSimplex_subset_convexHull s hx)
+    have hxR := R.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     obtain ⟨⟨j, b⟩, hxC⟩ := mem_iUnion.mp (hRspace.subset hxR)
     rw [hcover (j, b)] at hxC
     obtain ⟨t, ⟨ht, htC⟩, hxt⟩ := mem_iUnion₂.mp hxC

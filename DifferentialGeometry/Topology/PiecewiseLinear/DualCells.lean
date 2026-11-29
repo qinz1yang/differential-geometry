@@ -238,7 +238,7 @@ theorem eq_centroid_of_mem_dualCell_of_mem_convexHull (K : Geometry.SimplicialCo
     rw [hte]
     exact mem_singleton _
   simpa only [convexHull_singleton, mem_singleton_iff] using
-    convexHull_mono himg (openSimplex_subset_convexHull _ hxu)
+    convexHull_mono himg (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
 
 open Classical in
 theorem dualCell_space_inter (K L : Geometry.SimplicialComplex ℝ E)
@@ -556,7 +556,7 @@ theorem graphDualCell_space_inter (K L : Geometry.SimplicialComplex ℝ E)
     have huD : u ∈ (splittingDisk K {v, w} (hL he)).faces :=
       hfaces ▸ (show u ∈ (graphDualCell K L v).faces ∩ (graphDualCell K L w).faces from ⟨huv, huw⟩)
     exact (splittingDisk K {v, w} (hL he)).convexHull_subset_space huD
-      (openSimplex_subset_convexHull _ hxu)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxu)
   · intro x hx
     obtain ⟨u, hu, hxu⟩ := (splittingDisk K {v, w} (hL he)).mem_space_iff.mp hx
     have huC : u ∈ (graphDualCell K L v).faces ∩ (graphDualCell K L w).faces := hfaces.symm ▸ hu

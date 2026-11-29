@@ -247,7 +247,7 @@ theorem isPLPseudoIsotopicToId_endMap_of_finrank_eq_three
   obtain ⟨T, -, hTcard, hMT⟩ := exists_affineIndependent_openSimplex_superset 3 hdim
     (isPolyhedron_space M).isCompact.isBounded
   have hor : IsOrientable 3 M := isOrientable_of_space_subset_convexHull M hM T hTcard
-    (hMT.trans (openSimplex_subset_convexHull T))
+    (hMT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T))
   exact hfM.isPLPseudoIsotopicToId_endMap hP M hM hor hu hfu
 
 end IsCylindricalDiagram

@@ -37,11 +37,11 @@ theorem exists_piecewiseAffine_lipschitz_extension_of_eq_zero_on_faces [FiniteDi
     apply (subset_union_right.trans hr).trans
     apply interior_maximal _ isOpen_ball
     rw [hPspace]
-    exact hTP.trans (openSimplex_subset_convexHull T)
+    exact hTP.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T)
   have hKP : K.space ⊆ P.space := by
     apply (subset_union_left.trans hr).trans
     rw [hPspace]
-    exact hTP.trans (openSimplex_subset_convexHull T)
+    exact hTP.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T)
   let Q : K.faces ⊕ Unit → Set E := Sum.elim
     (fun s => convexHull ℝ ((s : Finset E) : Set E)) (fun _ => N)
   have hQ : ∀ i, IsPolyhedron (Q i) := by

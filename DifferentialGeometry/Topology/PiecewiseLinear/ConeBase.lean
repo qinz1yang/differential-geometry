@@ -109,7 +109,7 @@ theorem isConeBase_simplexBoundary {T : Finset E} (hT : AffineIndependent ℝ ((
   indep := by
     classical
     rintro τ ⟨hτT, -, hτ⟩
-    have hpT : p ∈ convexHull ℝ (T : Set E) := openSimplex_subset_convexHull T hp
+    have hpT : p ∈ convexHull ℝ (T : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hp
     have hpos := (mem_openSimplex_self_iff hT hpT).mp hp
     obtain ⟨v, hvT, hvτ⟩ := Finset.exists_of_ssubset (Finset.ssubset_iff_subset_ne.mpr ⟨hτT, hτ⟩)
     have hpτ : p ∉ τ := fun h => notMem_erase_of_mem_openSimplex hT hp hvT

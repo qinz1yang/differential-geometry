@@ -48,7 +48,7 @@ theorem exists_coarse_edge_of_edge (hsub : IsSubdivision 𝒦'.complex 𝒦.comp
   obtain ⟨E, hE, heE⟩ := hg.exists_face_subset ⟨e.2.1, heΓ⟩
   have hne := 𝒦.complex.nonempty_of_mem_faces hE.1
   obtain ⟨t, ht, hEt⟩ := mem_iUnion₂.mp
-    (hE.2 (openSimplex_subset_convexHull E (centroid_mem_openSimplex hne)))
+    (hE.2 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull E (centroid_mem_openSimplex hne)))
   have hEt' := face_subset_of_mem_openSimplex_of_mem_convexHull 𝒦.complex hE.1 ht.1
     (centroid_mem_openSimplex hne) hEt
   have hle := (𝒦'.complex.indep e.2.1).card_le_card_of_subset_affineSpan

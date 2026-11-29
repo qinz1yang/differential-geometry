@@ -788,7 +788,7 @@ theorem IsTube.bettiOne_sdiff_image_eq (ht : IsTube K N C D Dbd h N') [Finite K.
   obtain ⟨T, -, hTcard, hAT⟩ := exists_affineIndependent_openSimplex_superset 3
     finrank_euclideanSpace_fin (isPolyhedron_space A).isCompact.isBounded
   have hAo : IsOrientable 3 A := isOrientable_of_space_subset_convexHull A hA T hTcard
-    (hAT.trans (openSimplex_subset_convexHull T))
+    (hAT.trans (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T))
   obtain ⟨o⟩ : IsOrientable 3 Nc := IsOrientable.derivedNeighborhood hA hAo
   have hBne : BN.space.Nonempty := by
     rw [← hFr]

@@ -25,10 +25,10 @@ include hT hp
 omit hT in
 theorem mem_convexHull_of_mem_openSimplex_erase : p ∈ convexHull ℝ (T : Set E) :=
   convexHull_mono (Finset.coe_subset.mpr (Finset.erase_subset a T))
-    (openSimplex_subset_convexHull _ hp)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp)
 
 theorem weights_pos_of_mem_openSimplex_erase {v : E} (hv : v ∈ T.erase a) : 0 < weights T p v := by
-  have hpF : p ∈ convexHull ℝ ((T.erase a : Finset E) : Set E) := openSimplex_subset_convexHull _ hp
+  have hpF : p ∈ convexHull ℝ ((T.erase a : Finset E) : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp
   have hpos := (mem_openSimplex_self_iff (affineIndependent_of_subset hT (Finset.erase_subset a T))
     hpF).mp hp v hv
   rwa [← weights_eq_of_subset_of_mem hT (Finset.erase_subset a T) hpF hv] at hpos
@@ -36,7 +36,7 @@ theorem weights_pos_of_mem_openSimplex_erase {v : E} (hv : v ∈ T.erase a) : 0 
 include ha in
 theorem weights_apex_eq_zero : weights T p a = 0 :=
   weights_eq_zero_of_subset_of_notMem hT (Finset.erase_subset a T)
-    (openSimplex_subset_convexHull _ hp) ha (Finset.notMem_erase a T)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp) ha (Finset.notMem_erase a T)
 
 theorem notMem_far_of_mem_openSimplex_erase :
     p ∉ ⋃ v ∈ T.erase a, convexHull ℝ ((T.erase v : Finset E) : Set E) := by
@@ -143,7 +143,7 @@ theorem exists_mem_convexHull_insert_erase_far {x : E} (hx : x ∈ convexHull �
     by_contra h
     rw [Finset.not_nonempty_iff_eq_empty] at h
     have hpF : p ∈ convexHull ℝ ((T.erase a : Finset E) : Set E) :=
-      openSimplex_subset_convexHull _ hp
+      DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hp
     rw [h, Finset.coe_empty, convexHull_empty] at hpF
     exact hpF
   obtain ⟨v₀, hv₀, hmin⟩ :=
@@ -499,7 +499,7 @@ theorem exists_facet_convexHull_insert_subset_far (K : Geometry.SimplicialComple
   have hcopen : c ∈ Analysis.Convex.openSimplex (insert p σ) :=
     centroid_mem_openSimplex (Finset.insert_nonempty p σ)
   have hcconv : c ∈ convexHull ℝ ((insert p σ : Finset E) : Set E) :=
-    openSimplex_subset_convexHull _ hcopen
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hcopen
   have hpconv : p ∈ convexHull ℝ ((insert p σ : Finset E) : Set E) :=
     subset_convexHull ℝ _ (Finset.mem_coe.mpr (Finset.mem_insert_self p σ))
   have hsegK : ∀ t : ℝ, 0 ≤ t → t ≤ 1 → p + t • (c - p) ∈ K.space := fun t ht0 ht1 => by

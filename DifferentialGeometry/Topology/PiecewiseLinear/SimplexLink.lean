@@ -66,7 +66,7 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexComplex
   · intro y hy t ht0 ht1
     rw [hspace, add_smul_sub_eq_combo]
     exact (convex_convexHull ℝ _)
-      (convexHull_mono (Finset.coe_subset.mpr hσ₀T) (openSimplex_subset_convexHull _ huσ))
+      (convexHull_mono (Finset.coe_subset.mpr hσ₀T) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ huσ))
       (simplexAvoiding_space_subset T hT _ hy) (by linarith) ht0.le (by ring)
 
 theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexBoundary
@@ -124,7 +124,7 @@ theorem exists_isPLHomeomorphOn_geometricLink_of_isSubdivision_simplexBoundary
     · rw [add_smul_sub_eq_combo]
       exact (convex_convexHull ℝ _)
         (convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_left)
-          (openSimplex_subset_convexHull _ huσ))
+          (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ huσ))
         (convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_right) hys)
         (by linarith) ht0.le (by ring)
 
@@ -181,7 +181,7 @@ theorem isPLBall_geometricLink_iff_of_isSubdivision_simplexComplex {n : ℕ}
     obtain ⟨w, hwT, hwσ⟩ :=
       Finset.exists_of_ssubset (Finset.ssubset_iff_subset_ne.mpr ⟨hσ₀T, hσ₀⟩)
     refine mem_iUnion₂.mpr ⟨w, hwT, convexHull_mono (Finset.coe_subset.mpr fun v hv => ?_)
-      (openSimplex_subset_convexHull _ huσ)⟩
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ huσ)⟩
     exact Finset.mem_erase.mpr ⟨fun h => hwσ (h ▸ hv), hσ₀T hv⟩
 
 theorem isPLSphere_geometricLink_iff_of_isSubdivision_simplexComplex {n : ℕ}

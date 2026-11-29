@@ -52,7 +52,7 @@ theorem subcomplexBarycentricMass_pos_on_affine_lt
     0 < subcomplexBarycentricMass K (restrict K {x | a x < r}) x := by
   classical
   obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex K hx.1
-  have hxc := openSimplex_subset_convexHull s hxs
+  have hxc := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs
   obtain ⟨v, hvs, hvr⟩ : ∃ v ∈ s, a v < r := by
     by_contra h
     push Not at h
@@ -543,7 +543,7 @@ theorem mem_closure_inter_lt_of_notMem_vertices
     have hsub : (s : Set E) ⊆ {v} := fun w hw =>
       hinj (hverts w hw) (hverts v hv) ((hconst w hw).trans (hconst v hv).symm)
     have hxv' : x = v := convexHull_min hsub (convex_singleton v)
-      (openSimplex_subset_convexHull s hxs)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs)
     exact hxv (hxv' ▸ hverts v hv)
   obtain ⟨v, hv, hvlt⟩ : ∃ v ∈ s, ℓ v < ℓ x := by
     by_contra h
@@ -553,7 +553,7 @@ theorem mem_closure_inter_lt_of_notMem_vertices
   have hsegment : openSegment ℝ x v ⊆ K.space ∩ {y | ℓ y < ℓ x} := by
     intro y hy
     refine ⟨K.convexHull_subset_space hs ((convex_convexHull ℝ (s : Set E)).segment_subset
-      (openSimplex_subset_convexHull s hxs) (subset_convexHull ℝ _ hv)
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs) (subset_convexHull ℝ _ hv)
       (openSegment_subset_segment ℝ x v hy)), ?_⟩
     obtain ⟨a, b, ha, hb, hab, rfl⟩ := hy
     change ℓ (a • x + b • v) < ℓ x

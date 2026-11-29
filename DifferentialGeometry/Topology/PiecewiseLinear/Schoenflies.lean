@@ -980,7 +980,7 @@ private theorem IsHPolytope.eventually_mem_iff_sub_smul_of_openSimplex
   obtain ⟨_, ι, hι, l, c, hP_eq⟩ := hP
   let _ : Finite ι := hι
   have hxP : ∀ i, l i x ≤ c i := by
-    have h := hsP (openSimplex_subset_convexHull s hx)
+    have h := hsP (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
     rwa [hP_eq] at h
   have hsbound (i : ι) (w : E) (hw : w ∈ s) : l i w ≤ c i :=
     (hP_eq ▸ hsP (subset_convexHull ℝ _ hw)) i

@@ -467,7 +467,7 @@ theorem exists_triangle_edges_of_isPLBall_boundary_inter
     have hucent : u.centroid ℝ id ∈ Analysis.Convex.openSimplex u :=
       centroid_mem_openSimplex (K.nonempty_of_mem_faces huK)
     have huT : u ⊆ T := face_subset_of_mem_openSimplex_of_mem_convexHull K huK hT
-      hucent (hu.2 (openSimplex_subset_convexHull u hucent))
+      hucent (hu.2 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hucent))
     have hucard := card_le_of_isPLSphere B hBK hu.1
     exact ⟨huT, K.nonempty_of_mem_faces huK, fun heq => by
       rw [heq, hcard] at hucard

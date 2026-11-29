@@ -23,7 +23,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 theorem barycentricCoordinate_pos_of_mem_openSimplex {L : Geometry.SimplicialComplex ℝ E}
     {e : Finset E} (he : e ∈ L.faces) {x : E} (hx : x ∈ Analysis.Convex.openSimplex e) {v : E} (hv : v ∈ e) :
     0 < barycentricCoordinate L v x := by
-  have hxe := openSimplex_subset_convexHull e hx
+  have hxe := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e hx
   rw [barycentricCoordinate_eq L he hxe, ite_eq_left hv]
   exact (mem_openSimplex_self_iff (L.indep he) hxe).mp hx v hv
 
@@ -182,7 +182,7 @@ theorem mem_derivedNeighborhood_of_barycentricCoordinate_le
         barycentricCoordinate (barycentricSubdivision A) v x) :
     x ∈ (derivedNeighborhood A K).space := by
   obtain ⟨e, he, hxo⟩ := exists_face_mem_openSimplex _ hx
-  have hxe := openSimplex_subset_convexHull e hxo
+  have hxe := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e hxo
   obtain ⟨u, hu, humax⟩ := e.exists_max_image (weights e x)
     ((barycentricSubdivision A).nonempty_of_mem_faces he)
   have key : ∃ v' ∈ e.filter (fun w => w ∈ (barycentricSubdivision K).vertices),
@@ -229,7 +229,7 @@ theorem mem_subcomplex_of_barycentricCoordinate_eq_zero {A K : Geometry.Simplici
   rw [hfilter] at hmem
   rw [← (barycentricSubdivision_isSubdivision K).space_eq]
   exact (barycentricSubdivision K).convexHull_subset_space hmem
-    (openSimplex_subset_convexHull e hxo)
+    (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e hxo)
 
 open Classical in
 theorem notMem_interior_derivedNeighborhood_of_barycentricCoordinate_le
@@ -704,7 +704,7 @@ theorem derivedNeighborhood_space_subset_interior [FiniteDimensional ℝ E] {n :
   have hxA := derivedNeighborhood_space_subset A K hx
   have hm := subcomplexBarycentricMass_pos_on_derivedNeighborhood hx
   obtain ⟨e, he, hxo⟩ := exists_face_mem_openSimplex _ hxA'
-  have hxe := openSimplex_subset_convexHull e hxo
+  have hxe := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e hxo
   rw [subcomplexBarycentricMass_eq_sum_filter _ _ he hxe] at hm
   obtain ⟨v, hv, -⟩ := Finset.exists_ne_zero_of_sum_ne_zero hm.ne'
   obtain ⟨hve, hvK⟩ := Finset.mem_filter.mp hv
@@ -725,7 +725,7 @@ theorem derivedNeighborhood_space_subset_interior [FiniteDimensional ℝ E] {n :
     (boundaryComplex_faces_subset (n + 1) A hρB) (hKA hτ) (hρv.trans hτv.symm)
   rw [hρτ] at hρB
   have hc : τ.centroid ℝ id ∈ convexHull ℝ (τ : Set E) :=
-    openSimplex_subset_convexHull τ (centroid_mem_openSimplex_of_mem_faces A τ (hKA hτ))
+    DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ (centroid_mem_openSimplex_of_mem_faces A τ (hKA hτ))
   have hcB : τ.centroid ℝ id ∈ frontier A.space := by
     rw [hfr]
     exact (boundaryComplex (n + 1) A).convexHull_subset_space hρB hc

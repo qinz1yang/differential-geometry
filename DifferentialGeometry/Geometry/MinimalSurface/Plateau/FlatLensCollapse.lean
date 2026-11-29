@@ -272,7 +272,7 @@ theorem not_interior_boundary_edge {e : Finset ℂ} (he : e ∈ triBoundary.face
   have hz := centroid_mem_openSimplex hne
   have hmem : e.centroid ℝ id ∈ frontier {z : ℂ | triGauge z ≤ 1} := by
     rw [← convexHull_triVerts, frontier_triSet]
-    exact triBoundary.convexHull_subset_space he (openSimplex_subset_convexHull e hz)
+    exact triBoundary.convexHull_subset_space he (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull e hz)
   rw [frontier_triSet_eq, mem_ofPred_eq] at hmem
   have h1 := hball (mem_image_of_mem _ hz)
   rw [mem_ball, dist_zero_right, norm_radialGrid, hmem] at h1

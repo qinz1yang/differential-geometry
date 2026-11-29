@@ -59,9 +59,9 @@ theorem mem_openSimplex_of_forall_mem_convexHull_iff
   have ht := carrierFace_mem hy
   have hyt := mem_openSimplex_carrierFace hy
   have hys : y ∈ convexHull ℝ (s : Set E) :=
-    (hfaces s hs).mpr (openSimplex_subset_convexHull s hx)
+    (hfaces s hs).mpr (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx)
   have hxt : x ∈ convexHull ℝ (carrierFace K y : Set E) :=
-    (hfaces _ ht).mp (openSimplex_subset_convexHull _ hyt)
+    (hfaces _ ht).mp (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hyt)
   have heq : s = carrierFace K y := Finset.Subset.antisymm
     (face_subset_of_mem_openSimplex_of_mem_convexHull K hs ht hx hxt)
     (face_subset_of_mem_openSimplex_of_mem_convexHull K ht hs hyt hys)
@@ -80,13 +80,13 @@ theorem openSimplex_inter_fiber_subset_of_mem_levelPolygon [FiniteDimensional �
     have hs_eq := face_eq_of_mem_openSimplex K hs hp hps (mem_openSimplex_singleton p)
     have hqp' : q = p := by
       simpa only [hs_eq, Finset.coe_singleton, convexHull_singleton, mem_singleton_iff] using
-        openSimplex_subset_convexHull s hqs
+        DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hqs
     exact hqp hqp'
   let U := Analysis.Convex.openSimplex s ∩ {x | ℓ x = ℓ p}
   have hU : IsPreconnected U :=
     ((convex_openSimplex s).inter ((convex_singleton (ℓ p)).linear_preimage ℓ)).isPreconnected
   have hUK : U ⊆ K.space ∩ {x | ℓ x = ℓ p} := fun _ hx =>
-    ⟨K.convexHull_subset_space hs (openSimplex_subset_convexHull s hx.1), hx.2⟩
+    ⟨K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hx.1), hx.2⟩
   let _ : PreconnectedSpace U := Subtype.preconnectedSpace hU
   have hclosed : IsClosed (Subtype.val ⁻¹' J : Set U) :=
     hJ.1.isPolyhedron.isClosed.preimage continuous_subtype_val
@@ -553,12 +553,12 @@ theorem exists_pos_height_direction_of_mem_openSimplex
       intro v hv
       exact hunique v (K.down_closed hs (Finset.singleton_subset_iff.mpr hv)
         (Finset.singleton_nonempty v)) (hz v hv)
-    exact hxp (convexHull_min hsub (convex_singleton p) (openSimplex_subset_convexHull _ hx))
+    exact hxp (convexHull_min hsub (convex_singleton p) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx))
   obtain ⟨v, hv, hvheight⟩ := hex
   have hdir : v - x ∈ vectorSpan ℝ (s : Set E) := by
     simpa only [direction_affineSpan, vsub_eq_sub] using
       AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ _ hv)
-        (convexHull_subset_affineSpan _ (openSimplex_subset_convexHull _ hx))
+        (convexHull_subset_affineSpan _ (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx))
   have hnonzero : ℓ (v - x) ≠ 0 := by
     rw [map_sub, hlevel]
     exact sub_ne_zero.mpr hvheight
@@ -691,7 +691,7 @@ theorem eventually_exists_isPLHomeomorphOn_fiber_deleting_levelPolygon_of_upper_
       g '' C ≠ D := by
     rintro D ⟨s, hs, x, hxs, hxQ, hfx, hsD⟩ C hC heq
     have hxsource : x ∈ K.space ∩ {x | f (H x) = f (H p)} :=
-      ⟨K.convexHull_subset_space hs (openSimplex_subset_convexHull s hxs), hfx⟩
+      ⟨K.convexHull_subset_space hs (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull s hxs), hfx⟩
     have hgx := hg.bijOn.mapsTo hxsource
     have hgxs := mem_openSimplex_of_forall_mem_convexHull_iff K hs hxs hgx.1
       (fun t ht => hfaces t ht x hxsource)

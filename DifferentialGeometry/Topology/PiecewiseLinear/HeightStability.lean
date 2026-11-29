@@ -38,7 +38,7 @@ theorem eventually_exists_isPLHomeomorphOn_preserving_sphere_move_vertices_of_un
   obtain ⟨h, hh, hclose, hfix, hfixK, hfixLevel, hlevel, hcarrier, hfaces⟩ := hf
   have hcarL : ∀ v ∈ L.vertices, h v ∈ convexHull ℝ (carrierFace K v : Set E) := by
     intro v hv
-    exact openSimplex_subset_convexHull _ (hcarrier v
+    exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (hcarrier v
       ⟨hLR hv, hLK.space_eq.subset (L.vertices_subset_space hv)⟩)
   have himage : h '' K.space = K.space := image_space_eq_of_mem_carrierFace K L hK hLK
     (hh.isPiecewiseAffineOn.continuousOn.mono (subset_univ _))
