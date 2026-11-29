@@ -449,13 +449,6 @@ theorem ancientMetricInput_const (gRef : SmoothRiemannianMetric I M) :
     intro ρ hρ t ht
     exact ⟨1, one_pos, fun k x v => by rw [one_mul]⟩
 
-theorem nonempty_ancientMetricSubsequence_const (gRef : SmoothRiemannianMetric I M)
-    [I.Boundaryless] [IsManifold I 1 M] [SigmaCompactSpace M] [WeaklyLocallyCompactSpace M]
-    (hne : Nonempty M) :
-    Nonempty (AncientMetricSubsequence (I := I) (fun _ _ => gRef) gRef) :=
-  nonempty_ancientMetricSubsequence (I := I) (fun _ _ => gRef) gRef hne
-    (ancientMetricInput_const (I := I) gRef)
-
 end CheegerGromovCompactness
 end DifferentialGeometry
 

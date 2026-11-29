@@ -28,13 +28,10 @@ universe u
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem exists_smoothing_modulus_five_thirds (k K : ℕ) : ∃ Ξ : ℝ → ℝ, isSmoothingModulus k K (5 / 3) Ξ :=
-  exists_smoothing_modulus k K (5 / 3) (by norm_num)
-
-def smoothingModulus (k K : ℕ) : ℝ → ℝ := Classical.choose (exists_smoothing_modulus_five_thirds k K)
+def smoothingModulus (k K : ℕ) : ℝ → ℝ := Classical.choose (exists_smoothing_modulus k K (5 / 3) (by norm_num))
 
 theorem smoothingModulus_spec (k K : ℕ) : isSmoothingModulus k K (5 / 3) (smoothingModulus k K) :=
-  Classical.choose_spec (exists_smoothing_modulus_five_thirds k K)
+  Classical.choose_spec (exists_smoothing_modulus k K (5 / 3) (by norm_num))
 
 def smoothingModulusRange (k K : ℕ) : ℝ := Classical.choose (smoothingModulus_spec k K)
 
