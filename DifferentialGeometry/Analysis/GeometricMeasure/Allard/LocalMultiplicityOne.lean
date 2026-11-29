@@ -5,6 +5,7 @@ Authors: Zhengyang Zhang
 -/
 module
 
+public import DifferentialGeometry.Analysis.GeometricMeasure.Allard.GraphTangentialEstimate
 public import DifferentialGeometry.Analysis.GeometricMeasure.Monotonicity.LpMonotonicity
 public import Mathlib.MeasureTheory.Covering.Besicovitch
 
@@ -104,18 +105,11 @@ private theorem finAddEquivProd_symm_eq (x : EuclideanSpace ℝ (Fin n))
   ext i
   refine Fin.addCases (fun j => ?_) (fun k => ?_) i <;> simp
 
-theorem norm_finAddEquivProd_symm_sq (x : EuclideanSpace ℝ (Fin n))
-    (y : EuclideanSpace ℝ (Fin ℓ)) :
-    ‖(finAddEquivProd.symm (x, y) : EuclideanSpace ℝ (Fin (n + ℓ)))‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
-  rw [EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq,
-    EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_add]
-  simp
-
 theorem norm_le_norm_finAddEquivProd_symm (x : EuclideanSpace ℝ (Fin n))
     (y : EuclideanSpace ℝ (Fin ℓ)) :
     ‖x‖ ≤ ‖(finAddEquivProd.symm (x, y) : EuclideanSpace ℝ (Fin (n + ℓ)))‖ := by
   refine le_of_pow_le_pow_left₀ two_ne_zero (norm_nonneg _) ?_
-  rw [norm_finAddEquivProd_symm_sq]
+  rw [norm_sq_finAddEquivProd_symm]
   exact le_add_of_nonneg_right (sq_nonneg _)
 
 private theorem euclideanHausdorffMeasure_restrict_submodule_closedBall (hn : 1 ≤ n)
@@ -191,7 +185,7 @@ private theorem graph_measure_closedBall_pinching (hn : 1 ≤ n) {R : ℝ}
     rw [← map_smul, Prod.smul_mk]
   have gp_norm : ∀ (x : EuclideanSpace ℝ (Fin n)) (y : EuclideanSpace ℝ (Fin ℓ)),
       ‖(finAddEquivProd.symm (x, y) : EuclideanSpace ℝ (Fin (n + ℓ)))‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 :=
-    norm_finAddEquivProd_symm_sq
+    norm_sq_finAddEquivProd_symm
   have gp_le : ∀ (x : EuclideanSpace ℝ (Fin n)) (y : EuclideanSpace ℝ (Fin ℓ)),
       ‖x‖ ≤ ‖(finAddEquivProd.symm (x, y) : EuclideanSpace ℝ (Fin (n + ℓ)))‖ :=
     norm_le_norm_finAddEquivProd_symm
