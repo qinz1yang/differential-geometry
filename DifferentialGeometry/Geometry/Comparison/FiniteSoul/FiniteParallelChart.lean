@@ -4,6 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallel
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
 public import DifferentialGeometry.Geometry.Geodesic.Flow.FiniteMetric
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.ExtChartAt
+public import DifferentialGeometry.Geometry.Metric.Approximation.FiniteMetric.Curvature
 
 @[expose] public section
 
@@ -248,21 +249,6 @@ theorem chartCoeffFinite_transition {n : ℕ∞ω}
           (mfderiv 𝓘(ℝ, E) I (extChartAt I q₁).symm y v) := rfl
     _ = _ := inner_eq_chartCoeffFinite g h₂ _ _
 
-theorem isCoercive_chartCoeffFinite {n : ℕ∞ω}
-    (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) {q : M} {y : E}
-    (hy : y ∈ (extChartAt I q).target) : IsCoercive (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q y) := by
-  apply ContinuousLinearMap.isCoercive_of_posDef
-  intro v hv
-  change 0 < g.inner ((extChartAt I q).symm y) (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y v)
-      (mfderiv 𝓘(ℝ, E) I (extChartAt I q).symm y v)
-  apply g.pos
-  intro hzero
-  apply hv
-  have h := DifferentialGeometry.Geometry.Manifold.mfderiv_extChartAt_apply_mfderiv_symm (I := I) hy v
-  rw [← h]
-  exact (congrArg (mfderiv I 𝓘(ℝ, E) (extChartAt I q) ((extChartAt I q).symm y)) hzero).trans
-    (map_zero _)
-
 omit [FiniteDimensional ℝ E] in
 theorem contDiffOn_chartCoeffFinite {n m : ℕ∞ω}
     (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hmn : m ≤ n)
@@ -447,7 +433,7 @@ theorem hasDerivWithinAt_chart_of_chart (hr : 1 ≤ r)
       (Φ := T)
       (contDiffOn_chartCoeffFinite g (m := 1) (by exact_mod_cast le_add_self) (by norm_num) q₂)
       (fun z _ u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q₂ z u v)
-      (fun z hz => isCoercive_chartCoeffFinite g hz)
+      (fun z hz => DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q₂ hz)
       ((contDiffOn_ext_coord_change (I := I) (n := ∞) q₂ q₁).of_le (m := 2)
         (by simp)) hmaps
       (fun y hy => isInvertible_fderiv_transition (I := I) hy)

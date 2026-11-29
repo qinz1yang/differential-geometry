@@ -285,7 +285,7 @@ theorem continuousAt_parallelCoeffFinite (hr : 1 ≤ r)
   have hΓ : ContinuousOn (chartChristoffelFinite g q) (extChartAt I q).target :=
     (MetricKoszul.raisedOp_contDiffOn_succ (n := 0) (isOpen_extChartAt_target q)
       (contDiffOn_chartCoeffFinite g (m := 0 + 1) (by exact_mod_cast le_add_self) (by norm_num) q)
-      (fun y hy => isCoercive_chartCoeffFinite g hy)).continuousOn
+      (fun y hy => DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q hy)).continuousOn
   have hxsrc : (g.geodesicFlow p τ).proj ∈ (extChartAt I q).source := by
     rwa [extChartAt_source]
   have hx : ContinuousAt (fun σ => extChartAt I q (g.geodesicFlow p σ).proj) τ :=
@@ -544,7 +544,7 @@ theorem inner_eq_of_pvf_univ (hr : 1 ≤ r)
       exact inner_eq_chartCoeffFinite g hτ (V τ) (W τ)
     refine (hprod.congr_of_eventuallyEq hev).congr_deriv ?_
     have hco : IsCoercive (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q (extChartAt I q (g.geodesicFlow p σ).proj)) :=
-      isCoercive_chartCoeffFinite g hxσ
+      DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q hxσ
     have hDsymm := fderiv_apply_symm_of_eventually hbd
       (Filter.Eventually.of_forall fun z u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v)
     have hcompat := raisedKoszulOp_add_raisedKoszulOp_flip hco

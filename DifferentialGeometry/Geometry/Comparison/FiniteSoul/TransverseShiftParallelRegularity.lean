@@ -70,7 +70,7 @@ theorem contDiffOn_chartChristoffelFinite
   have hD : ContDiffOn ℝ r (fun y => fderiv ℝ (DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g q) y) (extChartAt I q).target :=
     hb.fderiv_of_isOpen (isOpen_extChartAt_target q) le_rfl
   exact MetricKoszul.raisedKoszulOp_contDiffOn (hb.of_le le_self_add) hD
-    fun y hy => isCoercive_chartCoeffFinite g hy
+    fun y hy => DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q hy
 
 theorem contMDiffAt_parallel_geodesicFlow (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))

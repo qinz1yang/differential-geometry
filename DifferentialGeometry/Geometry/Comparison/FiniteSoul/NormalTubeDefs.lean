@@ -242,7 +242,7 @@ theorem exists_forall_mem_of_mem_nhds_zero {n : ℕ∞ω}
   have h1 : e.symm ⁻¹' O ∈ 𝓝 (e p) := extChartAt_preimage_mem_nhds hO
   obtain ⟨η, hη, hball⟩ := Metric.mem_nhds_iff.mp h1
   set b := DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff g s₀ with hb
-  obtain ⟨c, hc, hcoer⟩ := isCoercive_chartCoeffFinite g (mem_extChartAt_target (I := I) s₀)
+  obtain ⟨c, hc, hcoer⟩ := DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g s₀ (mem_extChartAt_target (I := I) s₀)
   have hbc : ContinuousAt b (φ s₀) :=
     (contDiffOn_chartCoeffFinite g (m := 0) zero_le (by simp) s₀).continuousOn.continuousAt
       ((isOpen_extChartAt_target s₀).mem_nhds (mem_extChartAt_target s₀))

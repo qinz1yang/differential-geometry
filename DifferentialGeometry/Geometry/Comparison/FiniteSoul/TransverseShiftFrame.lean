@@ -182,7 +182,7 @@ theorem chartCoeffFinite_data (hr : 1 ≤ r)
   have h2 : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := two_le_coe_add_one hr
   refine ⟨((contDiffOn_chartCoeffFinite g h2 (WithTop.coe_le_coe.mpr le_top) q).contDiffAt
     ((isOpen_extChartAt_target q).mem_nhds hy)), Eventually.of_forall fun z u v =>
-      DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v, isCoercive_chartCoeffFinite g hy⟩
+      DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v, DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q hy⟩
 
 theorem finiteRm04_eq_chart (hr : 1 ≤ r)
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _)) {q y : M}
@@ -201,7 +201,7 @@ theorem finiteRm04_eq_chart (hr : 1 ≤ r)
     exact (extChartAt I q).map_source hz.2
   have h := DifferentialGeometry.Analysis.coefficientRm04_transition (isOpen_transition_source y q)
     (isOpen_extChartAt_target q) ((contDiffOn_chartCoeffFinite g h2 (WithTop.coe_le_coe.mpr le_top) q))
-    (fun z _ u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v) (fun z hz => isCoercive_chartCoeffFinite g hz)
+    (fun z _ u v => DifferentialGeometry.Geometry.MetricSmoothing.chartCoeff_symm g q z u v) (fun z hz => DifferentialGeometry.Geometry.MetricSmoothing.isCoercive_chartCoeff g q hz)
     ((contDiffOn_ext_coord_change (I := I) (n := ∞) q y).of_le (m := 3) (by simp)) hmaps
     (fun z hz => isInvertible_fderiv_transition hz)
     (fun z hz u v => chartCoeffFinite_transition g hz u v) hmem
