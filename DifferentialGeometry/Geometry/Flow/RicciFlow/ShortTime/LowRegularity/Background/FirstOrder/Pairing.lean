@@ -945,123 +945,6 @@ private theorem firstOrderBackgroundCoefficient_sub
     ContMDiffSection.coe_sub, Pi.sub_apply, hsub]
   rw [intervalIntegral.integral_sub hTint hUint]
 
-theorem ricciDeTurckRemainderFirstOrderCoefficient_background_pairing_h2_bound
-    (hDim : Module.finrank ℝ E = 3)
-    (g gB : SmoothRiemannianMetric I M) :
-    ∃ ρ B0 B1 : ℝ,
-      0 < ρ ∧ 0 ≤ B0 ∧ 0 ≤ B1 ∧
-      ∀ (gT gU : SmoothRiemannianMetric I M)
-        (T U : SmoothCcTensor g 0 2)
-        (_hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        (_hU : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g U x u v =
-            ccTensorBilin (I := I) g U x v u)
-        (_hTtie : ∀ (x : M) (u v : TangentSpace I x),
-          gT.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
-        (_hUtie : ∀ (x : M) (u v : TangentSpace I x),
-          gU.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
-        {δ : ℝ} (_hδ_le : δ ≤ (1 : ℝ) / 3) (_hδ0 : 0 ≤ δ)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δ)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g U) δ)
-        (_hδZ : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g
-            (0 : SmoothCcTensor g 0 2)) δ),
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
-        ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
-        ∀ (A D3 : ℝ), 0 ≤ A → 0 ≤ D3 →
-        covariantJetNormSq (I := I) (M := M) g 3 T ≤ A ^ 2 →
-        covariantJetNormSq (I := I) (M := M) g 3 (T - U) ≤ D3 ^ 2 →
-      let D2 := ‖ccTensorToHs (I := I) (M := M)
-        g 2 (2 : ℝ) (T - U)‖
-      covariantJetNormSq (I := I) (M := M) g 2
-          ((-2 : ℝ) •
-              (linearizedRicciConnectionDifferenceOrder1CoeffField
-                  (I := I) (M := M) g gT -
-                linearizedRicciConnectionDifferenceOrder1CoeffField
-                  (I := I) (M := M) g gU) +
-            (deTurckLieFirstOrderCoeff (I := I) (M := M) g gT gB -
-              deTurckLieFirstOrderCoeff (I := I) (M := M) g gU gB)) ≤
-        (B0 * D3 + B1 * D2 + B1 * A * D2) ^ 2 := by
-  obtain ⟨ρr, R0, R1, hρr, hR0, hR1, hricci⟩ :=
-    DifferentialGeometry.Analysis.Spectral.exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_secondOrder_bound (I := I) (M := M) hDim g
-  obtain ⟨ρl, L0, L1, hρl, hL0, hL1, hlie⟩ :=
-    DifferentialGeometry.Analysis.Spectral.exists_deTurckLieFirstOrderCoefficient_backgroundDifference_pairing_secondOrder_bound (I := I) (M := M) hDim g gB
-  let ρ : ℝ := min ρr ρl
-  let B0 : ℝ := 4 * R0 + 2 * L0
-  let B1 : ℝ := 4 * R1 + 2 * L1
-  have hρ : 0 < ρ := lt_min hρr hρl
-  have hB0 : 0 ≤ B0 :=
-    add_nonneg (mul_nonneg (by norm_num) hR0)
-      (mul_nonneg (by norm_num) hL0)
-  have hB1 : 0 ≤ B1 :=
-    add_nonneg (mul_nonneg (by norm_num) hR1)
-      (mul_nonneg (by norm_num) hL1)
-  refine ⟨ρ, B0, B1, hρ, hB0, hB1, ?_⟩
-  intro gT gU T U hT hU hTtie hUtie
-    δ hδ_le hδ0 hδT hδU hδZ hTHs hUHs
-    A D3 hA hD3 hT3 hTU3
-  dsimp only
-  let N : ℝ :=
-    ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖
-  let XR : ℝ := R0 * D3 + R1 * N + R1 * A * N
-  let XL : ℝ := L0 * D3 + L1 * N + L1 * A * N
-  let VR : SmoothCcTensor g 3 2 :=
-    linearizedRicciConnectionDifferenceOrder1CoeffField
-        (I := I) (M := M) g gT -
-      linearizedRicciConnectionDifferenceOrder1CoeffField
-        (I := I) (M := M) g gU
-  let VL : SmoothCcTensor g 3 2 :=
-    deTurckLieFirstOrderCoeff (I := I) (M := M) g gT gB -
-      deTurckLieFirstOrderCoeff (I := I) (M := M) g gU gB
-  have hN : 0 ≤ N := norm_nonneg _
-  have hXR : 0 ≤ XR :=
-    add_nonneg
-      (add_nonneg (mul_nonneg hR0 hD3) (mul_nonneg hR1 hN))
-      (mul_nonneg (mul_nonneg hR1 hA) hN)
-  have hXL : 0 ≤ XL :=
-    add_nonneg
-      (add_nonneg (mul_nonneg hL0 hD3) (mul_nonneg hL1 hN))
-      (mul_nonneg (mul_nonneg hL1 hA) hN)
-  have hVR : covariantJetNormSq (I := I) (M := M) g 2 VR ≤ XR ^ 2 := by
-    simpa only [VR, XR, N] using
-      hricci gT gU T U hT hU hTtie hUtie
-        hδ_le hδ0 hδT hδU hδZ
-        (hTHs.trans (min_le_left _ _))
-        (hUHs.trans (min_le_left _ _))
-        A D3 hA hD3 hT3 hTU3
-  have hVL : covariantJetNormSq (I := I) (M := M) g 2 VL ≤ XL ^ 2 := by
-    simpa only [VL, XL, N] using
-      hlie gT gU T U hT hU hTtie hUtie
-        hδ_le hδ0 hδT hδU
-        (hTHs.trans (min_le_right _ _))
-        (hUHs.trans (min_le_right _ _))
-        A D3 hA hD3 hT3 hTU3
-  have hRicS :
-      covariantJetNormSq (I := I) (M := M) g 2 ((-2 : ℝ) • VR) ≤
-        (2 * XR) ^ 2 := by
-    rw [covariantJetNormSq_smul]
-    nlinarith
-  change covariantJetNormSq (I := I) (M := M) g 2
-      ((-2 : ℝ) • VR + VL) ≤ _
-  calc
-    covariantJetNormSq (I := I) (M := M) g 2 ((-2 : ℝ) • VR + VL) ≤
-        2 * (covariantJetNormSq (I := I) (M := M) g 2 ((-2 : ℝ) • VR) +
-          covariantJetNormSq (I := I) (M := M) g 2 VL) :=
-      covariantJetNormSq_add_le (I := I) (M := M) g 2 ((-2 : ℝ) • VR) VL
-    _ ≤ 2 * ((2 * XR) ^ 2 + XL ^ 2) :=
-      mul_le_mul_of_nonneg_left (add_le_add hRicS hVL) (by norm_num)
-    _ ≤ (2 * (2 * XR + XL)) ^ 2 := by
-      nlinarith [sq_nonneg XR, sq_nonneg XL, mul_nonneg hXR hXL]
-    _ = (B0 * D3 + B1 * N + B1 * A * N) ^ 2 := by
-      simp only [B0, B1, XR, XL]
-      ring
-
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -1127,7 +1010,7 @@ theorem firstOrderBackgroundCoefficient_pairing_h2_bound
           B1 * A * ‖ccTensorToHs (I := I) (M := M)
             g 2 (2 : ℝ) (T - U)‖) ^ 2 := by
   obtain ⟨ρ, B0, B1, hρ, hB0, hB1, hkernel⟩ :=
-    ricciDeTurckRemainderFirstOrderCoefficient_background_pairing_h2_bound (I := I) (M := M) hDim g gB
+    DifferentialGeometry.Analysis.Spectral.ricciDeTurckRemainderFirstOrderCoefficient_background_pairing_h2_bound (I := I) (M := M) hDim g gB
   refine ⟨ρ, B0, B1, hρ, hB0, hB1, ?_⟩
   intro T U hT hU δ hδ_le hδ0 hδT hδU hδZ
     hTHs hUHs A D3 hA hD3 hT3 hTU3
