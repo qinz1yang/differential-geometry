@@ -151,7 +151,7 @@ private theorem line_unit_initial_between
     exact hlength
   have hpositive : 0 < dist p q := dist_pos.mpr hpq
   have hvv : g.inner p v v = dist p q ^ 2 := by
-    rw [← hlength', Real.sq_sqrt (gInner_self_nonneg g p v)]
+    rw [← hlength', Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g p v)]
   let w : TangentSpace I p := (dist p q)⁻¹ • v
   have hw : g.inner p w w = 1 := by
     dsimp only [w]

@@ -71,7 +71,7 @@ theorem roundSphere_antipodal_distance_ge_pi
   have hrpos : 0 < r := ENNReal.toReal_pos hdne hfin
   obtain ⟨v, hvexp, hvnorm⟩ := minExp_of_ne_top g hEnorm p (-p) hfin
   have hinner_v : g.inner p v v = r ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg g p v), hvnorm]
+    rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g p v), hvnorm]
   let w : TangentSpace (𝓡 2) p := r⁻¹ • v
   have hinner_w : g.inner p w w = 1 := by
     dsimp only [w]

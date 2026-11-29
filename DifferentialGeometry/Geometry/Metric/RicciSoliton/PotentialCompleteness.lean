@@ -51,7 +51,7 @@ theorem gradientRicciSoliton_potential_gradient_linear_growth
   have hinner_nonneg (x : M) :
       0 ≤ g.inner x (gradFun (I := I) g f x)
         (gradFun (I := I) g f x) :=
-    gInner_self_nonneg (I := I) g x (gradFun (I := I) g f x)
+    DifferentialGeometry.metric_inner_self_nonneg (I := I) g x (gradFun (I := I) g f x)
   have hq_identity (x : M) :
       q x = 1 + metricScalarAt (I := I) g x - lower +
         g.inner x (gradFun (I := I) g f x)

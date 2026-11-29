@@ -155,7 +155,7 @@ private theorem initialArc_exists_geodesic
     exact hvnorm
   have hsq : g.inner q v v =
       (riemannianEDistOf (I := I) g q y).toReal ^ 2 := by
-    rw [← hnorm, Real.sq_sqrt (gInner_self_nonneg (I := I) g q v)]
+    rw [← hnorm, Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g q v)]
   refine ⟨beta, hbeta, hstart, hend, ?_⟩
   intro s
   have hvel := initialArc_velocity_affine gamma (b - a)⁻¹ a s

@@ -68,7 +68,7 @@ theorem exists_minimal_displacement_geodesic
   have hscale : L • w = v := by simp [w, smul_smul, ne_of_gt hL]
   have hw : g.inner p w w = 1 := by
     have hvv : g.inner p v v = L ^ 2 := by
-      rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hnorm]
+      rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p v), hnorm]
       rfl
     rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv, ← mul_pow, inv_mul_cancel₀ (ne_of_gt hL), one_pow]
   have hspeed (t : ℝ) : g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)

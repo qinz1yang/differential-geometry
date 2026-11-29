@@ -168,7 +168,7 @@ private theorem ricci_einstein_of_sharp_lower_bound
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hg : ∀ a b : TangentSpace I x, g.inner x a b = Inner.inner ℝ a b := by
     intro a b
-    rw [← Tensor0SBundle.TangentMetricData.inner_eq
+    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
       (Tensor0SBundle.tangentMetricData (I := I) g x) a b]
     change D.inner a b = Inner.inner ℝ a b
     exact (Tensor0SBundle.MetricFiberData.toCore_inner D a b).symm

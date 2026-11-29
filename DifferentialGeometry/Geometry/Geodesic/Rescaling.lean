@@ -126,7 +126,7 @@ theorem exists_unit_speed_geodesic (g : SmoothRiemannianMetric I M)
   rw [hdlen] at hlen
   have hdpos : 0 < @dist M m.toDist x y := dist_pos.mpr hxy
   have hvv : g.inner x v v = (@dist M m.toDist x y) ^ 2 := by
-    rw [← hlen, Real.sq_sqrt (gInner_self_nonneg g x v)]
+    rw [← hlen, Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g x v)]
   let w : TangentSpace I x := (@dist M m.toDist x y)⁻¹ • v
   have hw : g.inner x w w = 1 := by
     rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv]

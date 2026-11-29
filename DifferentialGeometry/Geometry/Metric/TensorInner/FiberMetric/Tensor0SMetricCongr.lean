@@ -66,8 +66,8 @@ theorem inner0S_eq_of_inner_eq (g h : SmoothRiemannianMetric I M) (x : M)
             (tangentMetricData (I := I) h x).metric.flat := by
           refine LinearEquiv.ext fun v => LinearMap.ext fun w => ?_
           rw [← MetricFiberData.inner_apply, ← MetricFiberData.inner_apply,
-            TangentMetricData.inner_eq (tangentMetricData (I := I) g x) v w,
-            TangentMetricData.inner_eq (tangentMetricData (I := I) h x) v w]
+            TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) v w,
+            TangentMetricData.realizes_inner (tangentMetricData (I := I) h x) v w]
           exact hgh v w
         rw [MetricFiberData.sharp, MetricFiberData.sharp, hflat]
       rw [cotangentInner, cotangentInner, cotangentSharpLinear, cotangentSharpLinear, hsharp]
@@ -80,8 +80,8 @@ theorem inner0S_eq_of_inner_eq (g h : SmoothRiemannianMetric I M) (x : M)
           (tangentMetricData (I := I) g x).metric.inner P Q =
             (tangentMetricData (I := I) h x).metric.inner P Q := by
         intro P Q
-        rw [TangentMetricData.inner_eq (tangentMetricData (I := I) g x) P Q,
-          TangentMetricData.inner_eq (tangentMetricData (I := I) h x) P Q]
+        rw [TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) P Q,
+          TangentMetricData.realizes_inner (tangentMetricData (I := I) h x) P Q]
         exact hgh P Q
       simp only [inner0S, tensor0SMetricData, tensor0SMetricStep, MetricFiberData.pullback_inner]
       exact MetricFiberData.homCLM_inner_congr_of_inner_eq _ _ _ _ hDt hD _ _

@@ -375,7 +375,7 @@ theorem exists_distance_parametrized_minimizer_of_isCompact_riemannianClosedBall
     rw [ENNReal.toReal_ofReal (Real.sqrt_nonneg _), ← hdist p q] at h
     exact h
   have hvv : g.inner p v v = L ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg g p v), hvnorm]
+    rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g p v), hvnorm]
   let u : TangentSpace I p := L⁻¹ • v
   have hunit : g.inner p u u = 1 := by
     dsimp only [u]

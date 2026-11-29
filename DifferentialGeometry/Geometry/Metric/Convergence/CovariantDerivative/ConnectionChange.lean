@@ -194,7 +194,7 @@ theorem diffStep_norm_le
     have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
       MetricFiberData.toCore_inner D (ob i) (ob j)
     change g₂.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-    rw [← TangentMetricData.inner_eq
+    rw [← TangentMetricData.realizes_inner
       (tangentMetricData (I := I) g₂ x) (ob.toBasis i) (ob.toBasis j)]
     change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
     rw [← hinner]
@@ -519,7 +519,7 @@ theorem covStepDiff_norm_le
       have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
         MetricFiberData.toCore_inner D (ob i) (ob j)
       change g₂.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-      rw [← TangentMetricData.inner_eq
+      rw [← TangentMetricData.realizes_inner
         (tangentMetricData (I := I) g₂ x) (ob.toBasis i) (ob.toBasis j)]
       change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
       rw [← hinner]

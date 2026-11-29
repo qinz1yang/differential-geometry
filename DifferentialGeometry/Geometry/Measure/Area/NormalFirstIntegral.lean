@@ -61,7 +61,7 @@ private theorem exists_disk_orthonormal_basis
     (inferInstance : FiniteDimensional ℝ ℂ) metricData.metric hdim
   refine ⟨b, ?_⟩
   intro i j
-  exact (TangentMetricData.inner_eq metricData (b i) (b j)).symm.trans (hb i j)
+  exact (TangentMetricData.realizes_inner metricData (b i) (b j)).symm.trans (hb i j)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]

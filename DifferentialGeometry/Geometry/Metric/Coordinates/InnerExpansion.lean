@@ -39,7 +39,7 @@ theorem sqrt_inner_add_le
   have hnorm : ∀ z : TangentSpace I x,
       Real.sqrt (g.inner x z z) = ‖z‖ := by
     intro z
-    rw [← TangentMetricData.inner_eq
+    rw [← TangentMetricData.realizes_inner
       (tangentMetricData (I := I) g x) z z]
     change Real.sqrt (D.inner z z) = ‖z‖
     rw [← MetricFiberData.toCore_inner D z z,
@@ -62,7 +62,7 @@ theorem sqrt_inner_smul
   have hnorm : ∀ z : TangentSpace I x,
       Real.sqrt (g.inner x z z) = ‖z‖ := by
     intro z
-    rw [← TangentMetricData.inner_eq
+    rw [← TangentMetricData.realizes_inner
       (tangentMetricData (I := I) g x) z z]
     change Real.sqrt (D.inner z z) = ‖z‖
     rw [← MetricFiberData.toCore_inner D z z,
@@ -95,13 +95,13 @@ theorem abs_inner_le_sqrt_mul_sqrt
   have hnorm : ∀ z : TangentSpace I x,
       Real.sqrt (g.inner x z z) = ‖z‖ := by
     intro z
-    rw [← TangentMetricData.inner_eq
+    rw [← TangentMetricData.realizes_inner
       (tangentMetricData (I := I) g x) z z]
     change Real.sqrt (D.inner z z) = ‖z‖
     rw [← MetricFiberData.toCore_inner D z z,
       real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm]
   have hinner : g.inner x v w = inner Real v w := by
-    rw [← TangentMetricData.inner_eq
+    rw [← TangentMetricData.realizes_inner
       (tangentMetricData (I := I) g x) v w]
     exact MetricFiberData.toCore_inner D v w
   rw [hinner, hnorm, hnorm]
@@ -145,7 +145,7 @@ theorem expand_orthonormal (g : SmoothRiemannianMetric I M) (x : M)
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hg : ∀ a b : TangentSpace I x, g.inner x a b = Inner.inner ℝ a b := by
     intro a b
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x) a b]
+    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) a b]
     change D.inner a b = Inner.inner ℝ a b
     exact (MetricFiberData.toCore_inner D a b).symm
   have hONi : Orthonormal ℝ v := by

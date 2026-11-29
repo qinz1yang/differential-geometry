@@ -90,7 +90,7 @@ theorem lCost_le_riemannianEDistOf_sq_div_add_of_metric_le
         rw [← intrinsicGeodesic_smul, ← expMapIntrinsic_def, hrw]
         exact hv
       have hvnormSq : g.inner p v v = (riemannianEDistOf (I := I) g p q).toReal ^ 2 := by
-        exact (Real.sq_sqrt (gInner_self_nonneg (I := I) g p v)).symm.trans
+        exact (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p v)).symm.trans
           (congrArg (fun x : ℝ => x ^ 2) hvnorm)
       have hspeed (u : ℝ) :
           g.inner (alpha u) (lVelocity alpha u) (lVelocity alpha u) =

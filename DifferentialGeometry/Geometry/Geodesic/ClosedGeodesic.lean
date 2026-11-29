@@ -1108,10 +1108,10 @@ private theorem terminal_velocity_eq_neg_of_minimal_bigon
     rw [hγv1] at hspeed
     exact hspeed
   have hluSq : lu ^ 2 = gExt.inner x₀ u₀ u₀ := by
-    exact Real.sq_sqrt (gInner_self_nonneg
+    exact Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg
       (I := 𝓘(Real, E)) gExt x₀ u₀)
   have hlvSq : lv ^ 2 = gExt.inner x₀ v₀ v₀ := by
-    exact Real.sq_sqrt (gInner_self_nonneg
+    exact Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg
       (I := 𝓘(Real, E)) gExt x₀ v₀)
   have hUunit :
       gExt.inner y₀ (lu⁻¹ • U) (lu⁻¹ • U) = 1 := by
@@ -1794,7 +1794,7 @@ private theorem short_geodesic_bigons_compact
     have hl := hlower x₀ hxBall w
     change c * ‖w‖ ^ 2 ≤ gExt.inner x₀ w w at hl
     have hinner : 0 ≤ gExt.inner x₀ w w :=
-      gInner_self_nonneg (I := 𝓘(Real, E)) gExt x₀ w
+      DifferentialGeometry.metric_inner_self_nonneg (I := 𝓘(Real, E)) gExt x₀ w
     have hellSq : gExt.inner x₀ w w ≤ L ^ 2 := by
       have hsqrtSq :
           Real.sqrt (gExt.inner x₀ w w) ^ 2 =

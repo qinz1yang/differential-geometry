@@ -453,7 +453,7 @@ private theorem hom_normSq_eq_basis
           (A (basis i)))
         (basis j) =
       D.inner (A (basis i)) (A (basis j))
-  rw [← TangentMetricData.inner_eq (I := I)
+  rw [← TangentMetricData.realizes_inner (I := I)
     (tangentMetricData (I := I) g x)
     ((MetricFiberData.adjoint (tangentMetricData (I := I) g x).metric D A)
       (A (basis i)))
@@ -496,7 +496,7 @@ private theorem hom_inner_eq_basis
           (A (basis i)))
         (basis j) =
       D.inner (A (basis i)) (B (basis j))
-  rw [← TangentMetricData.inner_eq (I := I)
+  rw [← TangentMetricData.realizes_inner (I := I)
     (tangentMetricData (I := I) g x)
     ((MetricFiberData.adjoint (tangentMetricData (I := I) g x).metric D B)
       (A (basis i)))

@@ -26,7 +26,7 @@ theorem unitCylinder_axial_speed_le (q : SpatialNeckCylinder)
     |v.2| ≤ Real.sqrt (unitCylinderMetric.inner q v v) := by
   have hround : 0 ≤ (Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 3))
       (n := 2)).inner q.1 v.1 v.1 :=
-    Geometry.Riemannian.Exponential.gInner_self_nonneg
+    DifferentialGeometry.metric_inner_self_nonneg
       (Geometry.roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) q.1 v.1
   calc
     |v.2| = Real.sqrt (v.2 ^ 2) := (Real.sqrt_sq_eq_abs _).symm

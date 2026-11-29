@@ -111,7 +111,7 @@ private theorem normGradSqFun_eq_on_slab_of_harmonic_of_ricci_nonnegative_zero
       rw [← mul_assoc, he, one_mul] at h
       exact h.trans (mul_le_mul_of_nonneg_right
         (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left ht.2 (by positivity)))
-        (Geometry.Riemannian.Exponential.gInner_self_nonneg (S.base.metric t) x v))
+        (DifferentialGeometry.metric_inner_self_nonneg (S.base.metric t) x v))
     have hn := normSq0S_one_le_of_metric_le (S.base.metric 0) (S.base.metric t) x
       (Real.exp_pos _).le hmetric (differential1FormFun (I := I) f x)
     simpa only [differential_norm, hinitial] using hn

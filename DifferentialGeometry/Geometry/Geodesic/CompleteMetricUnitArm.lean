@@ -84,7 +84,7 @@ theorem completeMetric_exists_unit_arm [I.Boundaryless] [NeZero (Module.finrank 
   have hdpos : 0 < dist x y := dist_pos.mpr hxy
   let u : TangentSpace I x := (dist x y)⁻¹ • v
   have hvinner : g.inner x v v = (dist x y) ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g x v), hvnorm, hdist]
+    rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v), hvnorm, hdist]
   have hu : g.inner x u u = 1 := by
     dsimp only [u]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x (dist x y)⁻¹ v, hvinner,

@@ -879,7 +879,7 @@ private theorem inner_le_sqrt_inner_sub_smul_self_aux
     @InnerProductSpace.ofCore ℝ (TangentSpace 𝓘(ℝ, E) p) _ _ _ D.toCore.toCore
   have hg : ∀ v w : TangentSpace 𝓘(ℝ, E) p, g.inner p v w = Inner.inner ℝ v w := by
     intro v w
-    rw [← DifferentialGeometry.Tensor0SBundle.TangentMetricData.inner_eq
+    rw [← DifferentialGeometry.Tensor0SBundle.TangentMetricData.realizes_inner
       (DifferentialGeometry.Tensor0SBundle.tangentMetricData (I := 𝓘(ℝ, E)) g p) v w]
     change D.inner v w = Inner.inner ℝ v w
     exact (DifferentialGeometry.Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm

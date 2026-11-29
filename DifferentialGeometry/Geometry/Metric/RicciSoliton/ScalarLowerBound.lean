@@ -288,7 +288,7 @@ private theorem exists_log_one_add_sq_distance_base_support
         simp only [branchRadius, energy, branchEnergy]
         rw [Real.sq_sqrt]
         · ring
-        · exact gInner_self_nonneg (I := I) g O _
+        · exact DifferentialGeometry.metric_inner_self_nonneg (I := I) g O _
       rwa [hradiusSq] at hs
     apply Real.log_le_log (by positivity)
     change 1 + (riemannianEDist I O y).toReal ^ 2 ≤ 1 + 2 * energy y
@@ -412,7 +412,7 @@ private theorem exists_local_soliton_control
           ((Module.finrank Real E - 1 : Nat) : Real) * q ^ 2 := by
       dsimp only [q]
       nlinarith
-    have hinner := gInner_self_nonneg (I := I) g y v
+    have hinner := DifferentialGeometry.metric_inner_self_nonneg (I := I) g y v
     have hmul := mul_le_mul_of_nonneg_right hcoef hinner
     apply le_trans _ hlocal
     calc
@@ -479,7 +479,7 @@ private theorem gradientRicciSoliton_weightedMean_antitone
           g.inner tail.splitPoint tail.endpointVector tail.endpointVector := by
         exact intrinsicGeodesic_speedSq_eq (I := I) g hEnorm tail.splitPoint tail.endpointVector t
       _ = ell ^ 2 := (Real.sq_sqrt
-        (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)).symm
+        (DifferentialGeometry.metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)).symm
   have hderiv : ∀ t ∈ Set.Ioo (0 : Real) tail.conjugateScale,
       HasDerivAt z
           (-Matrix.trace ((curveShape (I := I) g γ V t) ^ 2)) t ∧
@@ -1205,7 +1205,7 @@ private theorem exists_metric_onFrame
   have hinner : Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
     MetricFiberData.toCore_inner D (ob i) (ob j)
   change g.inner x (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
+  rw [← TangentMetricData.realizes_inner
     (tangentMetricData (I := I) g x) (ob.toBasis i) (ob.toBasis j)]
   change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]
