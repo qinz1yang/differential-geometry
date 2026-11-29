@@ -28,14 +28,6 @@ universe u
 
 open Perelman.CanonicalNeighborhood
 
-theorem BackwardPointTrace.point_heq {H : ObservedHistory.{u}}
-    {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {endpoint : (H.stage last).Carrier}
-    (tr : BackwardPointTrace H first last hle endpoint) {j k : Fin (H.eventCount + 1)} (h : j = k)
-    (a : first ≤ j) (b : j ≤ last) (c : first ≤ k) (d : k ≤ last) :
-    HEq (tr.point j a b) (tr.point k c d) := by
-  subst h
-  rfl
-
 private theorem six_lt_of_nominal_scale {n : ℕ} (hn : 2 ≤ n) {Q s : ℝ}
     (h : ((n : ℝ) + 1) * max ((n : ℝ) + 1) Q ≤ s) : 6 < s := by
   have hn' : (3 : ℝ) ≤ (n : ℝ) + 1 := by
@@ -65,14 +57,6 @@ private theorem eventually_six_lt_scale {ι : ℕ → Type*} {sc : ∀ n, ι n �
   exact six_lt_of_nominal_scale hn (h n j)
 
 namespace ObservedHistory
-
-theorem activeStage_le_castSucc (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-    (t : Icc (0 : ℝ) H.horizon) (ht : (t : ℝ) < H.time i.succ) :
-    H.activeStage t ≤ i.castSucc := by
-  by_contra hlt
-  have hsk : i.succ ≤ H.activeStage t := Fin.castSucc_lt_iff_succ_le.mp (not_le.mp hlt)
-  exact absurd (lt_of_lt_of_le ht ((H.time_strictMono.monotone hsk).trans
-    (H.activeStage_time_le t))) (lt_irrefl _)
 
 theorem seed_scalar_succ_le (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {Tn aSeed σ : Icc (0 : ℝ) H.horizon} (haT : aSeed ≤ Tn) {pT : (H.stageAt Tn).Carrier}

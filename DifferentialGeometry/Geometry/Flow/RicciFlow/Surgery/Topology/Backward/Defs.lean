@@ -38,4 +38,12 @@ def singleton (H : ObservedHistory.{u}) (j : Fin (H.eventCount + 1))
 
 end BackwardPointTrace
 
+theorem BackwardPointTrace.point_heq {H : ObservedHistory.{u}}
+    {first last : Fin (H.eventCount + 1)} {hle : first ≤ last} {endpoint : (H.stage last).Carrier}
+    (tr : BackwardPointTrace H first last hle endpoint) {j k : Fin (H.eventCount + 1)} (h : j = k)
+    (a : first ≤ j) (b : j ≤ last) (c : first ≤ k) (d : k ≤ last) :
+    HEq (tr.point j a b) (tr.point k c d) := by
+  subst h
+  rfl
+
 end DifferentialGeometry.RicciFlow.Surgery.Topology

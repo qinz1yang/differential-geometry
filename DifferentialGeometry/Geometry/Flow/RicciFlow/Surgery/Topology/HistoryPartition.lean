@@ -56,4 +56,13 @@ theorem pairwise_disjoint_stageDomain :
   exact hij (((H.mem_stageDomain_iff a i).mp hti).symm.trans
     ((H.mem_stageDomain_iff a j).mp htj))
 
+theorem activeStage_eq_castSucc (e : Fin H.eventCount)
+    (τ : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time e.succ) :
+    H.activeStage τ = e.castSucc := by
+  refine H.activeStage_eq_of_maximal τ e.castSucc h1 fun k hk => ?_
+  by_contra hlt
+  have hs : e.succ ≤ k := Fin.castSucc_lt_iff_succ_le.mp (not_le.mp hlt)
+  have := H.time_strictMono.monotone hs
+  linarith
+
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory

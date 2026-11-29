@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Curvature.SectionalLowerBound
 public import DifferentialGeometry.Geometry.Neck.Spatial
+public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
 
 @[expose] public section
 
@@ -204,3 +205,21 @@ def SpatialCanonicalWitness.enlargeConstants (W : SpatialCanonicalWitness g eps 
         (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _))
 
 end DifferentialGeometry.Geometry.Neck
+
+namespace DifferentialGeometry.RicciFlow.Surgery
+
+open DifferentialGeometry.Geometry.Curvature
+open DifferentialGeometry.RicciFlow.Surgery.Topology
+
+universe u
+
+theorem metricScalarAt_eq_of_heq {P Q : OrientedThreeStage.{u}}
+    (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
+    {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y) :
+    metricScalarAt g x = metricScalarAt g' y := by
+  cases h
+  cases eq_of_heq hg
+  cases eq_of_heq hx
+  rfl
+
+end DifferentialGeometry.RicciFlow.Surgery

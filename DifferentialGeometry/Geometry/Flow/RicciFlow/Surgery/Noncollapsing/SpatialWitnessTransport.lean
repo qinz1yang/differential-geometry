@@ -29,16 +29,7 @@ private theorem overlapCastPoint_heq {P Q : OrientedThreeStage.{u}}
   cases h
   exact HEq.rfl
 
-theorem metricScalarAt_eq_of_heq {P Q : OrientedThreeStage.{u}}
-    (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
-    {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y) :
-    metricScalarAt g x = metricScalarAt g' y := by
-  cases h
-  cases eq_of_heq hg
-  cases eq_of_heq hx
-  rfl
-
-private theorem overlap_spatialWitness_transport {P Q : OrientedThreeStage.{u}}
+theorem overlap_spatialWitness_transport {P Q : OrientedThreeStage.{u}}
     (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
     {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y)
     {ε C1 C2 : ℝ} (W : Geometry.Neck.SpatialCanonicalWitness g ε C1 C2 x)

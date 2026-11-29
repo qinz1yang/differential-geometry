@@ -51,15 +51,6 @@ theorem activeStage_eq_of_time_le (H : ObservedHistory.{u}) (τ s : Icc (0 : ℝ
     H.activeStage τ = H.activeStage s :=
   H.activeStage_eq_of_maximal τ _ h1 fun k hk => H.le_activeStage s k (hk.trans h2)
 
-theorem activeStage_eq_castSucc (H : ObservedHistory.{u}) (e : Fin H.eventCount)
-    (τ : Icc (0 : ℝ) H.horizon) (h1 : H.time e.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time e.succ) :
-    H.activeStage τ = e.castSucc := by
-  refine H.activeStage_eq_of_maximal τ e.castSucc h1 fun k hk => ?_
-  by_contra hlt
-  have hs : e.succ ≤ k := Fin.castSucc_lt_iff_succ_le.mp (not_le.mp hlt)
-  have := H.time_strictMono.monotone hs
-  linarith
-
 theorem inFixedHamiltonIveyRegion_stage (H : ObservedHistory.{u}) {a₀ : ℝ}
     (hpin : ∀ (t : Icc (0 : ℝ) H.horizon) (x : (H.stageAt t).Carrier),
       InFixedHamiltonIveyRegion (H.stageMetric (H.activeStage t) t) (a₀ + t) x)

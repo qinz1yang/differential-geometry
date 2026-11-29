@@ -305,6 +305,14 @@ theorem activeStage_eq_of_maximal (t : Icc (0 : ℝ) H.horizon)
 @[simp] theorem restrict_eventCount (t : Icc (0 : ℝ) H.horizon) :
     (H.restrict t).eventCount = (H.activeStage t).val := rfl
 
+theorem activeStage_le_castSucc (i : Fin H.eventCount)
+    (t : Icc (0 : ℝ) H.horizon) (ht : (t : ℝ) < H.time i.succ) :
+    H.activeStage t ≤ i.castSucc := by
+  by_contra hlt
+  have hsk : i.succ ≤ H.activeStage t := Fin.castSucc_lt_iff_succ_le.mp (not_le.mp hlt)
+  exact absurd (lt_of_lt_of_le ht ((H.time_strictMono.monotone hsk).trans
+    (H.activeStage_time_le t))) (lt_irrefl _)
+
 end DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
