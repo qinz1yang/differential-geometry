@@ -25,7 +25,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev Plancherel.I_half (n : ℕ) [NeZero n] :
+abbrev Plancherel.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -34,7 +34,7 @@ open DifferentialGeometry.Analysis.Laplacian.WithBoundary.Dirichlet
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Hs
 
-variable {g : SmoothRiemannianMetric (Plancherel.I_half n) M}
+variable {g : SmoothRiemannianMetric (Plancherel.halfSpaceModel n) M}
 
 private lemma dirichletHsWeightMulCoeffSqLeNormSq {a : ℝ}
     (T : DirichletHs g a)

@@ -34,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev HeatEvolution.I_half (n : ℕ) [NeZero n] :
+abbrev HeatEvolution.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -42,31 +42,31 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 private theorem integral_dirichlet_heat_adjoint
-    (q h : SmoothRiemannianMetric (HeatEvolution.I_half n) M)
-    (Y : Cₛ^∞⟮HeatEvolution.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (HeatEvolution.I_half n) : M → Type _)⟯)
-    (hY : (Y : ∀ x, TangentSpace (HeatEvolution.I_half n) x) =
+    (q h : SmoothRiemannianMetric (HeatEvolution.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮HeatEvolution.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (HeatEvolution.halfSpaceModel n) : M → Type _)⟯)
+    (hY : (Y : ∀ x, TangentSpace (HeatEvolution.halfSpaceModel n) x) =
       gradientFun h (fun x => Real.log (riemannianVolumeDensity q h x)))
-    (a : C^∞⟮HeatEvolution.I_half n, M; ℝ⟯) (U : DirichletHs q 0) (φ : SmoothScalarDirichlet q) :
+    (a : C^∞⟮HeatEvolution.halfSpaceModel n, M; ℝ⟯) (U : DirichletHs q 0) (φ : SmoothScalarDirichlet q) :
     (∫ x, dirichletHsZeroEquivL2 q U x *
       WithBoundary.ΔGWithBoundary q φ.smooth φ.interior_support x
-      ∂riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q) +
+      ∂riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) +
     (∫ x, dirichletHsZeroEquivL2 q U x *
       divergence (leviCivitaConnection q)
         (WithBoundary.gradGWithBoundarySection h φ.smooth φ.interior_support -
           WithBoundary.gradGWithBoundarySection q φ.smooth φ.interior_support) x
-      ∂riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q) -
+      ∂riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) -
     (∫ x, dirichletHsZeroEquivL2 q U x *
       (tangentSectionAction Y φ.toFun x +
         (divergence (leviCivitaConnection q) Y x + a x) * φ.toFun x)
-      ∂riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q) =
+      ∂riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) =
     ∫ x, dirichletHsZeroEquivL2 q U x *
       (riemannianVolumeDensity q h x * laplacian (leviCivitaConnection h) h
         (fun y => φ.toFun y / riemannianVolumeDensity q h y) x - a x * φ.toFun x)
-      ∂riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q := by
-  let μ := riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q
+      ∂riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q := by
+  let μ := riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q
   let _ : IsFiniteMeasure μ :=
-    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := HeatEvolution.I_half n) (M := M) q
+    riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace (I := HeatEvolution.halfSpaceModel n) (M := M) q
   let V := dirichletHsZeroEquivL2 q U
   let Δφ := WithBoundary.ΔGWithBoundary q φ.smooth φ.interior_support
   let Z := WithBoundary.gradGWithBoundarySection h φ.smooth φ.interior_support -
@@ -107,17 +107,17 @@ private theorem integral_dirichlet_heat_adjoint
     change V x * Δφ x + V x * b x - V x * c x = _
     rw [hbase, hb]
     change V x * _ + V x * (_ - _) - V x *
-      (mvfderiv (I := HeatEvolution.I_half n) φ.toFun x (Y x) +
+      (mvfderiv (I := HeatEvolution.halfSpaceModel n) φ.toFun x (Y x) +
         (divergence (leviCivitaConnection q) Y x + a x) * φ.toFun x) = _
     rw [hY]
     ring
 
 theorem exists_local_dirichlet_heat_weak_solution
     {D : RealTimeInterval}
-    {g : ℝ → SmoothRiemannianMetric (HeatEvolution.I_half n) M}
-    (hG : MetricFamilySmoothOn (I := HeatEvolution.I_half n) (M := M) D g)
+    {g : ℝ → SmoothRiemannianMetric (HeatEvolution.halfSpaceModel n) M}
+    (hG : MetricFamilySmoothOn (I := HeatEvolution.halfSpaceModel n) (M := M) D g)
     (h0reg : (0 : ℝ) ∈ D.regular)
-    (a : ℝ → C^∞⟮HeatEvolution.I_half n, M; ℝ⟯)
+    (a : ℝ → C^∞⟮HeatEvolution.halfSpaceModel n, M; ℝ⟯)
     (ha : ContinuousOn (fun p : ℝ × M => a p.1 p.2)
       (D.regular ×ˢ (Set.univ : Set M))) :
     let q := g 0
@@ -137,25 +137,25 @@ theorem exists_local_dirichlet_heat_weak_solution
                   laplacian (leviCivitaConnection (g t)) (g t)
                     (fun y => φ.toFun y / riemannianVolumeDensity q (g t) y) x -
                   a t x * φ.toFun x)
-                ∂riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q) +
+                ∂riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q) +
               dirichletHsNegOneEquivH1Dual q (f₀ t) (smoothToH1ComplDirichlet q φ) := by
   intro q
-  let G : MetricConnectionFamilyOn (I := HeatEvolution.I_half n) (M := M) D :=
+  let G : MetricConnectionFamilyOn (I := HeatEvolution.halfSpaceModel n) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
-  have hlog (t : ℝ) : ContMDiff (HeatEvolution.I_half n) 𝓘(ℝ) ∞
+  have hlog (t : ℝ) : ContMDiff (HeatEvolution.halfSpaceModel n) 𝓘(ℝ) ∞
       (fun x => Real.log (riemannianVolumeDensity q (g t) x)) := by
     intro x
     exact (Real.contDiffAt_log.mpr
       (ne_of_gt (riemannianVolumeDensity_pos q (g t) x))).contMDiffAt.comp x
       (riemannianVolumeDensity_contMDiff q (g t) x)
-  let Y : ℝ → Cₛ^∞⟮HeatEvolution.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (HeatEvolution.I_half n) : M → Type _)⟯ := fun t =>
+  let Y : ℝ → Cₛ^∞⟮HeatEvolution.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (HeatEvolution.halfSpaceModel n) : M → Type _)⟯ := fun t =>
     ⟨gradientFun (g t) (fun x => Real.log (riemannianVolumeDensity q (g t) x)),
       gradientFun_smooth (g t) (hlog t)⟩
   have hρ := riemannianVolumeDensity_contMDiffOn_of_metricFamilySmoothOn (G := G) hG q
-  have hlogJoint : ContMDiffOn (𝓘(ℝ).prod (HeatEvolution.I_half n)) 𝓘(ℝ) ∞
+  have hlogJoint : ContMDiffOn (𝓘(ℝ).prod (HeatEvolution.halfSpaceModel n)) 𝓘(ℝ) ∞
       (fun p : ℝ × M => Real.log (riemannianVolumeDensity q (g p.1) p.2))
       (D.regular ×ˢ (Set.univ : Set M)) := by
     intro p hp
@@ -163,17 +163,17 @@ theorem exists_local_dirichlet_heat_weak_solution
       (ne_of_gt (riemannianVolumeDensity_pos q (g p.1) p.2))).comp_contMDiffWithinAt
       (f := fun r : ℝ × M => riemannianVolumeDensity q (g r.1) r.2) (hρ p hp)
   have hgradJoint := hG.gradient_joint_contMDiffOn hlogJoint
-  have hY : ContMDiffOn (𝓘(ℝ).prod (HeatEvolution.I_half n)) ((HeatEvolution.I_half n).tangent) ∞
-      (fun p : ℝ × M => (⟨p.2, Y p.1 p.2⟩ : TangentBundle (HeatEvolution.I_half n) M))
+  have hY : ContMDiffOn (𝓘(ℝ).prod (HeatEvolution.halfSpaceModel n)) ((HeatEvolution.halfSpaceModel n).tangent) ∞
+      (fun p : ℝ × M => (⟨p.2, Y p.1 p.2⟩ : TangentBundle (HeatEvolution.halfSpaceModel n) M))
       (D.regular ×ˢ (Set.univ : Set M)) := by
     simpa only [Y, ContMDiffSection.coeFn_mk] using hgradJoint
-  have hdiv : ContMDiffOn (𝓘(ℝ).prod (HeatEvolution.I_half n)) 𝓘(ℝ) ∞
+  have hdiv : ContMDiffOn (𝓘(ℝ).prod (HeatEvolution.halfSpaceModel n)) 𝓘(ℝ) ∞
       (fun p : ℝ × M => divergence (leviCivitaConnection q) (Y p.1) p.2)
       (D.regular ×ˢ (Set.univ : Set M)) := by
     intro p hp
     have hYAt := hY.contMDiffAt (x := p)
       ((D.regular_isOpen.prod isOpen_univ).mem_nhds hp)
-    exact (divergence_contMDiffAt_partial (I := HeatEvolution.I_half n) (IP := 𝓘(ℝ))
+    exact (divergence_contMDiffAt_partial (I := HeatEvolution.halfSpaceModel n) (IP := 𝓘(ℝ))
       (X := fun t x => Y t x) (p := p) (m := ⊤) (n := ∞)
       (leviCivitaConnection q)
       (leviCivitaConnection_contMDiffCovariantDerivative q)
@@ -191,27 +191,27 @@ theorem exists_local_dirichlet_heat_weak_solution
 
 theorem exists_local_dirichlet_heat_variational_solution
     {D : RealTimeInterval}
-    {g : ℝ → SmoothRiemannianMetric (HeatEvolution.I_half n) M}
-    (hG : MetricFamilySmoothOn (I := HeatEvolution.I_half n) (M := M) D g)
+    {g : ℝ → SmoothRiemannianMetric (HeatEvolution.halfSpaceModel n) M}
+    (hG : MetricFamilySmoothOn (I := HeatEvolution.halfSpaceModel n) (M := M) D g)
     (h0reg : (0 : ℝ) ∈ D.regular)
-    (a : ℝ → C^∞⟮HeatEvolution.I_half n, M; ℝ⟯)
+    (a : ℝ → C^∞⟮HeatEvolution.halfSpaceModel n, M; ℝ⟯)
     (ha : ContinuousOn (fun p : ℝ × M => a p.1 p.2)
       (D.regular ×ˢ (Set.univ : Set M))) :
     let q := g 0
     ∃ T : ℝ, 0 < T ∧ Icc (0 : ℝ) T ⊆ D.regular ∧
       ∃ Cg : ℝ, ∃ Cv : ℝ≥0∞, ∃ hCg : 1 ≤ Cg,
-      ∃ hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M, ∀ w : TangentSpace (HeatEvolution.I_half n) x,
+      ∃ hequiv : ∀ t ∈ Icc (0 : ℝ) T, ∀ x : M, ∀ w : TangentSpace (HeatEvolution.halfSpaceModel n) x,
         Cg⁻¹ * q.inner x w w ≤ (g t).inner x w w ∧
           (g t).inner x w w ≤ Cg * q.inner x w w,
       ∃ hCv0 : Cv ≠ 0, ∃ hCvtop : Cv ≠ ⊤,
       ∃ hvol : ∀ t ∈ Icc (0 : ℝ) T,
-        riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) (g t) ≤
-          Cv • riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q,
-      ∀ (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q))
+        riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) (g t) ≤
+          Cv • riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q,
+      ∀ (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q))
         (f₀ : timeL2 (H1ComplDirichlet q →L[ℝ] ℝ) T),
         ∃ (w : timeH1 (H1ComplDirichlet q →L[ℝ] ℝ) T)
           (V : timeL2 (H1ComplDirichlet q) T)
-          (U : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := HeatEvolution.I_half n) (M := M) q)),
+          (U : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := HeatEvolution.halfSpaceModel n) (M := M) q)),
           ContinuousOn U (Icc (0 : ℝ) T) ∧ U 0 = u₀ ∧
           (fun t => H1ComplDirichletToLp q (V t)) =ᵐ[timeMeasure T] U ∧
           (∀ t ∈ Icc (0 : ℝ) T, ∀ v : H1ComplDirichlet q,
@@ -227,12 +227,12 @@ theorem exists_local_dirichlet_heat_variational_solution
   obtain ⟨Cg, hCg, hequiv⟩ :=
     exists_metric_equivalence_bound_on_icc_of_metricFamilySmoothOn
       g hG (fun _ ht => D.regular_subset (hreg ht)) q
-  let G : MetricConnectionFamilyOn (I := HeatEvolution.I_half n) (M := M) D :=
+  let G : MetricConnectionFamilyOn (I := HeatEvolution.halfSpaceModel n) (M := M) D :=
     { metric := g
       connection := fun t => leviCivitaConnection (g t)
       metricCompatible := fun t => leviCivitaConnection_isMetricCompatible (g t) }
   obtain ⟨Cv, hCv0, hCvtop, hvolBoth⟩ := volume_uniform_equiv
-    (I := HeatEvolution.I_half n) (M := M) q g isCompact_Icc
+    (I := HeatEvolution.halfSpaceModel n) (M := M) q g isCompact_Icc
     (fun x₀ i j => MetricFamilySmoothOn.chartGramMatrix_continuousOn (G := G) hG hreg x₀ i j)
   let hvol := fun t ht => (hvolBoth t ht).1
   refine ⟨T, hT, hreg, Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, fun u₀ f₀ => ?_⟩

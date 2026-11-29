@@ -31,7 +31,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev CometricDifferenceFamily.I_half (n : ℕ) [NeZero n] :
+abbrev CometricDifferenceFamily.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -39,11 +39,11 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 noncomputable def dirichletCometricDifferenceFormComplOnIcc
-    (q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
-    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
+    (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
+    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     {T delta : ℝ} (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := CometricDifferenceFamily.I_half n) q
+      metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (g t).inner x - q.inner x) delta) :
     ℝ → H1ComplDirichlet q →L[ℝ] H1ComplDirichlet q →L[ℝ] ℝ :=
   fun t => if ht : t ∈ Icc (0 : ℝ) T then
@@ -52,11 +52,11 @@ noncomputable def dirichletCometricDifferenceFormComplOnIcc
   else 0
 
 theorem dirichletCometricDifferenceFormComplOnIcc_apply_smooth
-    (q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
-    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
+    (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
+    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     {T delta : ℝ} (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := CometricDifferenceFamily.I_half n) q
+      metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (g t).inner x - q.inner x) delta)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T)
     (u v : SmoothScalarDirichlet q) :
@@ -68,11 +68,11 @@ theorem dirichletCometricDifferenceFormComplOnIcc_apply_smooth
     dirichletCometricDifferenceFormCompl_apply_smooth]
 
 theorem norm_dirichletCometricDifferenceFormComplOnIcc_le
-    (q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
-    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
+    (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
+    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     {T delta : ℝ} (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := CometricDifferenceFamily.I_half n) q
+      metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (g t).inner x - q.inner x) delta)
     (t : ℝ) :
     ‖dirichletCometricDifferenceFormComplOnIcc q g
@@ -86,13 +86,13 @@ theorem norm_dirichletCometricDifferenceFormComplOnIcc_le
 
 theorem dirichletCometricDifferenceFormComplOnIcc_aestronglyMeasurable
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := CometricDifferenceFamily.I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := CometricDifferenceFamily.I_half n) (M := M) D G.metric)
-    (q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
+    {G : MetricConnectionFamilyOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D G.metric)
+    (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     {T delta : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := CometricDifferenceFamily.I_half n) q
+      metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (G.metric t).inner x - q.inner x) delta)
     (u v : H1ComplDirichlet q) :
     AEStronglyMeasurable
@@ -111,11 +111,11 @@ theorem dirichletCometricDifferenceFormComplOnIcc_aestronglyMeasurable
     hdelta_lt hdelta_nn hdelta ht u₀ v₀).symm
 
 noncomputable def dirichletCometricDifferenceLaplacianOnIcc
-    (q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
-    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
+    (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
+    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     {T delta : ℝ} (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := CometricDifferenceFamily.I_half n) q
+      metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (g t).inner x - q.inner x) delta) :
     ℝ → DirichletHs q 1 →L[ℝ] DirichletHs q (-1) :=
   fun t => dirichletBilinearFormToHs q
@@ -123,11 +123,11 @@ noncomputable def dirichletCometricDifferenceLaplacianOnIcc
       hdelta_lt hdelta_nn hdelta t)
 
 theorem dirichletCometricDifferenceLaplacianOnIcc_eq
-    (q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
-    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
+    (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
+    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     {T delta : ℝ} (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := CometricDifferenceFamily.I_half n) q
+      metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (g t).inner x - q.inner x) delta)
     {t : ℝ} (ht : t ∈ Icc (0 : ℝ) T) :
     dirichletCometricDifferenceLaplacianOnIcc q g
@@ -140,11 +140,11 @@ theorem dirichletCometricDifferenceLaplacianOnIcc_eq
   congr
 
 theorem norm_dirichletCometricDifferenceLaplacianOnIcc_le
-    (q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
-    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
+    (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
+    (g : ℝ → SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     {T delta : ℝ} (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := CometricDifferenceFamily.I_half n) q
+      metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (g t).inner x - q.inner x) delta)
     (t : ℝ) :
     ‖dirichletCometricDifferenceLaplacianOnIcc q g
@@ -165,13 +165,13 @@ theorem norm_dirichletCometricDifferenceLaplacianOnIcc_le
 
 theorem dirichletCometricDifferenceLaplacianOnIcc_apply_aestronglyMeasurable
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := CometricDifferenceFamily.I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := CometricDifferenceFamily.I_half n) (M := M) D G.metric)
-    (q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
+    {G : MetricConnectionFamilyOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D G.metric)
+    (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     {T delta : ℝ} (hreg : Icc (0 : ℝ) T ⊆ D.regular)
     (hdelta_lt : delta < 1) (hdelta_nn : 0 ≤ delta)
     (hdelta : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := CometricDifferenceFamily.I_half n) q
+      metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (G.metric t).inner x - q.inner x) delta)
     (u : DirichletHs q 1) :
     AEStronglyMeasurable
@@ -200,9 +200,9 @@ theorem dirichletCometricDifferenceLaplacianOnIcc_apply_aestronglyMeasurable
 
 theorem exists_dirichletCometricDifferenceLaplacianOnIcc
     {D : RealTimeInterval}
-    {G : MetricConnectionFamilyOn (I := CometricDifferenceFamily.I_half n) (M := M) D}
-    (hG : MetricFamilySmoothOn (I := CometricDifferenceFamily.I_half n) (M := M) D G.metric)
-    (q : SmoothRiemannianMetric (CometricDifferenceFamily.I_half n) M)
+    {G : MetricConnectionFamilyOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D}
+    (hG : MetricFamilySmoothOn (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) D G.metric)
+    (q : SmoothRiemannianMetric (CometricDifferenceFamily.halfSpaceModel n) M)
     (hG0 : G.metric 0 = q) (h0reg : (0 : ℝ) ∈ D.regular)
     {eta : ℝ} (heta : 0 < eta) :
     ∃ (T : ℝ)
@@ -214,12 +214,12 @@ theorem exists_dirichletCometricDifferenceLaplacianOnIcc
           dirichletHsNegOneEquivH1Dual q (A t u) (smoothToH1ComplDirichlet q v) =
             ∫ x, dirichletHsZeroEquivL2 q
                 (dirichletHsInclusion (show (0 : ℝ) ≤ 1 by norm_num) u) x *
-              divergence (I := CometricDifferenceFamily.I_half n) (leviCivitaConnection (I := CometricDifferenceFamily.I_half n) q)
-                (WithBoundary.gradGWithBoundarySection (I := CometricDifferenceFamily.I_half n)
+              divergence (I := CometricDifferenceFamily.halfSpaceModel n) (leviCivitaConnection (I := CometricDifferenceFamily.halfSpaceModel n) q)
+                (WithBoundary.gradGWithBoundarySection (I := CometricDifferenceFamily.halfSpaceModel n)
                     (G.metric t) v.smooth v.interior_support -
-                  WithBoundary.gradGWithBoundarySection (I := CometricDifferenceFamily.I_half n) q
+                  WithBoundary.gradGWithBoundarySection (I := CometricDifferenceFamily.halfSpaceModel n) q
                     v.smooth v.interior_support) x
-              ∂riemannianVolumeMeasure (I := CometricDifferenceFamily.I_half n) (M := M) q := by
+              ∂riemannianVolumeMeasure (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) q := by
   obtain ⟨a, b, h0ab, habreg⟩ := D.exists_Icc_regular h0reg
   have h0b : (0 : ℝ) < b := h0ab.2
   have hIco : Ico (0 : ℝ) b ⊆ D.regular := by
@@ -240,14 +240,14 @@ theorem exists_dirichletCometricDifferenceLaplacianOnIcc
     field_simp
     ring
   obtain ⟨T, hT, hTb, hsmall⟩ := metricDifference_smallC0
-    (I := CometricDifferenceFamily.I_half n) (M := M) G.metric q h0b
+    (I := CometricDifferenceFamily.halfSpaceModel n) (M := M) G.metric q h0b
     (fun x₀ i j => hG.chartGramMatrix_continuousOn hIco x₀ i j)
     hG0 hdelta_pos
   have hreg : Icc (0 : ℝ) T ⊆ D.regular := by
     intro t ht
     exact hIco ⟨ht.1, lt_of_le_of_lt ht.2 (by simpa only [zero_add] using hTb)⟩
   have hmetric : ∀ t ∈ Icc (0 : ℝ) T,
-      metricCauchySchwarzBound (I := CometricDifferenceFamily.I_half n) q
+      metricCauchySchwarzBound (I := CometricDifferenceFamily.halfSpaceModel n) q
         (fun x => (G.metric t).inner x - q.inner x) delta := by
     intro t ht x v w
     simpa only [DifferentialGeometry.Geometry.Metric.metricDifference_ccBilinSymm, sub_apply] using

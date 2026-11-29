@@ -29,54 +29,54 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev DriftSubPotential.I_half (n : ℕ) [NeZero n] :
+abbrev DriftSubPotential.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
 noncomputable def driftSubPotentialAdjointCoefficient
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯) : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯ :=
-  ⟨fun x => divergence (I := DriftSubPotential.I_half n)
-      (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x,
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯) : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯ :=
+  ⟨fun x => divergence (I := DriftSubPotential.halfSpaceModel n)
+      (leviCivitaConnection (I := DriftSubPotential.halfSpaceModel n) q) Y x + a x,
     (leviCivita_divergence_contMDiff q Y).add a.contMDiff⟩
 
 noncomputable def dirichletDriftSubPotentialAdjoint
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯) :
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯) :
     H1ComplDirichlet q →L[ℝ]
-      Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q) :=
+      Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q) :=
   -(dirichletDirectionalDerivativeCLM q Y +
     (smoothMulLp q (driftSubPotentialAdjointCoefficient q Y a)).comp
       (H1ComplDirichletToLp q))
 
 noncomputable def dirichletDriftSubPotentialForm
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯) :
-    Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q) →L[ℝ]
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯) :
+    Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q) →L[ℝ]
       H1ComplDirichlet q →L[ℝ] ℝ :=
   (innerSL ℝ).bilinearComp
     (ContinuousLinearMap.id ℝ _)
     (dirichletDriftSubPotentialAdjoint q Y a)
 
 noncomputable def dirichletDriftSubPotential
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯) :
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯) :
     DirichletHs q 0 →L[ℝ] DirichletHs q (-1) :=
   dirichletL2BilinearFormToHs q (dirichletDriftSubPotentialForm q Y a)
 
 private theorem norm_dirichletDriftSubPotentialAdjoint_le
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯) :
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯) :
     ‖dirichletDriftSubPotentialAdjoint q Y a‖ ≤
       ‖dirichletDirectionalDerivativeCLM q Y‖ +
         ‖smoothMulLp q (driftSubPotentialAdjointCoefficient q Y a)‖ *
@@ -89,10 +89,10 @@ private theorem norm_dirichletDriftSubPotentialAdjoint_le
         (H1ComplDirichletToLp q)))
 
 private theorem norm_dirichletDriftSubPotentialForm_le_adjoint
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯) :
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯) :
     ‖dirichletDriftSubPotentialForm q Y a‖ ≤
       ‖dirichletDriftSubPotentialAdjoint q Y a‖ := by
   apply ContinuousLinearMap.opNorm_le_bound₂ (dirichletDriftSubPotentialForm q Y a)
@@ -113,16 +113,16 @@ private theorem norm_dirichletDriftSubPotentialForm_le_adjoint
     _ = ‖dirichletDriftSubPotentialAdjoint q Y a‖ * ‖u‖ * ‖v‖ := by ring
 
 theorem norm_dirichletDriftSubPotentialForm_le_of_bound
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯)
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
     {B C : ℝ} (hB : 0 ≤ B)
     (hY : ∀ x : M, q.inner x (Y x) (Y x) ≤ B)
     (hC : 0 ≤ C)
     (hcoeff : ∀ x : M,
-      |divergence (I := DriftSubPotential.I_half n)
-          (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x| ≤ C) :
+      |divergence (I := DriftSubPotential.halfSpaceModel n)
+          (leviCivitaConnection (I := DriftSubPotential.halfSpaceModel n) q) Y x + a x| ≤ C) :
     ‖dirichletDriftSubPotentialForm q Y a‖ ≤
       Real.sqrt B + C * ‖H1ComplDirichletToLp q‖ := by
   calc
@@ -141,16 +141,16 @@ theorem norm_dirichletDriftSubPotentialForm_le_of_bound
           (driftSubPotentialAdjointCoefficient q Y a) hC hcoeff
 
 theorem norm_dirichletDriftSubPotential_le_of_bound
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯)
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
     {B C : ℝ} (hB : 0 ≤ B)
     (hY : ∀ x : M, q.inner x (Y x) (Y x) ≤ B)
     (hC : 0 ≤ C)
     (hcoeff : ∀ x : M,
-      |divergence (I := DriftSubPotential.I_half n)
-          (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x| ≤ C) :
+      |divergence (I := DriftSubPotential.halfSpaceModel n)
+          (leviCivitaConnection (I := DriftSubPotential.halfSpaceModel n) q) Y x + a x| ≤ C) :
     ‖dirichletDriftSubPotential q Y a‖ ≤
       Real.sqrt B + C * ‖H1ComplDirichletToLp q‖ := by
   exact (dirichletL2BilinearFormToHs_norm_le q
@@ -158,16 +158,16 @@ theorem norm_dirichletDriftSubPotential_le_of_bound
       (norm_dirichletDriftSubPotentialForm_le_of_bound q Y a hB hY hC hcoeff)
 
 theorem dirichletDriftSubPotentialForm_apply
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯)
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
     (u v : H1ComplDirichlet q) :
     dirichletDriftSubPotentialForm q Y a (H1ComplDirichletToLp q u) v =
       inner ℝ (dirichletDirectionalDerivativeCLM q Y u) (H1ComplDirichletToLp q v) -
         inner ℝ (H1ComplDirichletToLp q u) (smoothMulLp q a (H1ComplDirichletToLp q v)) := by
-  let b : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯ :=
-    ⟨divergence (I := DriftSubPotential.I_half n) (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y,
+  let b : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯ :=
+    ⟨divergence (I := DriftSubPotential.halfSpaceModel n) (leviCivitaConnection (I := DriftSubPotential.halfSpaceModel n) q) Y,
       leviCivita_divergence_contMDiff q Y⟩
   have hsplit : smoothMulLp q (driftSubPotentialAdjointCoefficient q Y a)
       (H1ComplDirichletToLp q v) =
@@ -181,8 +181,8 @@ theorem dirichletDriftSubPotentialForm_apply
       Lp.coeFn_add (smoothMulLp q b (H1ComplDirichletToLp q v))
         (smoothMulLp q a (H1ComplDirichletToLp q v))] with x hcx hbx hax hsx
     rw [hsx, Pi.add_apply, hcx, hbx, hax]
-    change (divergence (I := DriftSubPotential.I_half n)
-      (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x) *
+    change (divergence (I := DriftSubPotential.halfSpaceModel n)
+      (leviCivitaConnection (I := DriftSubPotential.halfSpaceModel n) q) Y x + a x) *
         H1ComplDirichletToLp q v x = _
     exact add_mul _ _ _
   have hgreen := inner_dirichletDirectionalDerivativeCLM_add_inner q Y u v
@@ -196,17 +196,17 @@ theorem dirichletDriftSubPotentialForm_apply
   linarith only [hgreen]
 
 theorem dirichletDriftSubPotentialForm_apply_smooth
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯)
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
     (u v : SmoothScalarDirichlet q) :
     dirichletDriftSubPotentialForm q Y a (smoothToLpDirichlet q u)
         (smoothToH1ComplDirichlet q v) =
-      (∫ x, tangentSectionAction (I := DriftSubPotential.I_half n) Y u.toFun x * v.toFun x
-          ∂(riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q)) -
+      (∫ x, tangentSectionAction (I := DriftSubPotential.halfSpaceModel n) Y u.toFun x * v.toFun x
+          ∂(riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q)) -
         ∫ x, a x * u.toFun x * v.toFun x
-          ∂(riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q) := by
+          ∂(riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q) := by
   rw [← H1ComplDirichletToLp_smoothToH1ComplDirichlet q u,
     dirichletDriftSubPotentialForm_apply q Y a
       (smoothToH1ComplDirichlet q u) (smoothToH1ComplDirichlet q v),
@@ -214,17 +214,17 @@ theorem dirichletDriftSubPotentialForm_apply_smooth
     H1ComplDirichletToLp_smoothToH1ComplDirichlet,
     H1ComplDirichletToLp_smoothToH1ComplDirichlet]
   have hu : (smoothToLpDirichlet q u : M → ℝ) =ᵐ[
-      riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q] u.toFun :=
+      riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q] u.toFun :=
     MemLp.coeFn_toLp u.memLp_two
   have hv : (smoothToLpDirichlet q v : M → ℝ) =ᵐ[
-      riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q] v.toFun :=
+      riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q] v.toFun :=
     MemLp.coeFn_toLp v.memLp_two
   congr 1
   · rw [L2.inner_def]
     apply integral_congr_ae
     filter_upwards [dirichletDirectionalDerivativeSmooth_coeFn q Y u, hv] with x hdx hvx
     rw [hdx, hvx, Real.inner_apply,
-      tangentSectionAction_grad_g_with_boundary_eq_inner (I := DriftSubPotential.I_half n) q
+      tangentSectionAction_grad_g_with_boundary_eq_inner (I := DriftSubPotential.halfSpaceModel n) q
         (f := u.toFun) Y x]
     rfl
   · rw [L2.inner_def]
@@ -235,10 +235,10 @@ theorem dirichletDriftSubPotentialForm_apply_smooth
     ring
 
 theorem dirichletHsNegOneEquivH1Dual_driftSubPotential
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯)
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
     (u : DirichletHs q 0) :
     dirichletHsNegOneEquivH1Dual q (dirichletDriftSubPotential q Y a u) =
       dirichletDriftSubPotentialForm q Y a (dirichletHsZeroEquivL2 q u) := by
@@ -246,19 +246,19 @@ theorem dirichletHsNegOneEquivH1Dual_driftSubPotential
     (dirichletDriftSubPotentialForm q Y a) u
 
 theorem dirichletHsNegOneEquivH1Dual_driftSubPotential_apply_smooth
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯)
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
     (u v : SmoothScalarDirichlet q) :
     dirichletHsNegOneEquivH1Dual q
         (dirichletDriftSubPotential q Y a
           ((dirichletHsZeroEquivL2 q).symm (smoothToLpDirichlet q u)))
         (smoothToH1ComplDirichlet q v) =
-      (∫ x, tangentSectionAction (I := DriftSubPotential.I_half n) Y u.toFun x * v.toFun x
-          ∂(riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q)) -
+      (∫ x, tangentSectionAction (I := DriftSubPotential.halfSpaceModel n) Y u.toFun x * v.toFun x
+          ∂(riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q)) -
         ∫ x, a x * u.toFun x * v.toFun x
-          ∂(riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q) := by
+          ∂(riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q) := by
   rw [DFunLike.congr_fun
     (dirichletHsNegOneEquivH1Dual_driftSubPotential q Y a
       ((dirichletHsZeroEquivL2 q).symm (smoothToLpDirichlet q u)))
@@ -266,16 +266,16 @@ theorem dirichletHsNegOneEquivH1Dual_driftSubPotential_apply_smooth
   exact dirichletDriftSubPotentialForm_apply_smooth q Y a u v
 
 theorem dirichletDriftSubPotentialForm_apply_smooth_right
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯)
-    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q))
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
+    (u : Lp ℝ 2 (riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q))
     (v : SmoothScalarDirichlet q) :
     dirichletDriftSubPotentialForm q Y a u (smoothToH1ComplDirichlet q v) =
-      -∫ x, u x * (tangentSectionAction (I := DriftSubPotential.I_half n) Y v.toFun x +
-        (divergence (I := DriftSubPotential.I_half n) (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x) *
-          v.toFun x) ∂riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q := by
+      -∫ x, u x * (tangentSectionAction (I := DriftSubPotential.halfSpaceModel n) Y v.toFun x +
+        (divergence (I := DriftSubPotential.halfSpaceModel n) (leviCivitaConnection (I := DriftSubPotential.halfSpaceModel n) q) Y x + a x) *
+          v.toFun x) ∂riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q := by
   have hform (w : H1ComplDirichlet q) :
       dirichletDriftSubPotentialForm q Y a u w =
         inner ℝ u (dirichletDriftSubPotentialAdjoint q Y a w) := by
@@ -297,22 +297,22 @@ theorem dirichletDriftSubPotentialForm_apply_smooth_right
     v.memLp_two.coeFn_toLp] with x hs hd hm hv
   change smoothToLpDirichlet q v x = v.toFun x at hv
   rw [Real.inner_apply, hs, Pi.add_apply, hd, hm, hv,
-    tangentSectionAction_grad_g_with_boundary_eq_inner (I := DriftSubPotential.I_half n) q
+    tangentSectionAction_grad_g_with_boundary_eq_inner (I := DriftSubPotential.halfSpaceModel n) q
       (f := v.toFun) Y x]
   rfl
 
 theorem dirichletHsNegOneEquivH1Dual_driftSubPotential_apply_smooth_right
-    (q : SmoothRiemannianMetric (DriftSubPotential.I_half n) M)
-    (Y : Cₛ^∞⟮DriftSubPotential.I_half n; EuclideanSpace ℝ (Fin n),
-      (TangentSpace (DriftSubPotential.I_half n) : M → Type _)⟯)
-    (a : C^∞⟮DriftSubPotential.I_half n, M; ℝ⟯)
+    (q : SmoothRiemannianMetric (DriftSubPotential.halfSpaceModel n) M)
+    (Y : Cₛ^∞⟮DriftSubPotential.halfSpaceModel n; EuclideanSpace ℝ (Fin n),
+      (TangentSpace (DriftSubPotential.halfSpaceModel n) : M → Type _)⟯)
+    (a : C^∞⟮DriftSubPotential.halfSpaceModel n, M; ℝ⟯)
     (u : DirichletHs q 0) (v : SmoothScalarDirichlet q) :
     dirichletHsNegOneEquivH1Dual q (dirichletDriftSubPotential q Y a u)
         (smoothToH1ComplDirichlet q v) =
       -∫ x, dirichletHsZeroEquivL2 q u x *
-        (tangentSectionAction (I := DriftSubPotential.I_half n) Y v.toFun x +
-          (divergence (I := DriftSubPotential.I_half n) (leviCivitaConnection (I := DriftSubPotential.I_half n) q) Y x + a x) *
-            v.toFun x) ∂riemannianVolumeMeasure (I := DriftSubPotential.I_half n) (M := M) q := by
+        (tangentSectionAction (I := DriftSubPotential.halfSpaceModel n) Y v.toFun x +
+          (divergence (I := DriftSubPotential.halfSpaceModel n) (leviCivitaConnection (I := DriftSubPotential.halfSpaceModel n) q) Y x + a x) *
+            v.toFun x) ∂riemannianVolumeMeasure (I := DriftSubPotential.halfSpaceModel n) (M := M) q := by
   rw [dirichletHsNegOneEquivH1Dual_driftSubPotential q Y a u,
     dirichletDriftSubPotentialForm_apply_smooth_right q Y a
       (dirichletHsZeroEquivL2 q u) v]

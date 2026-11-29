@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev Nonautonomous.I_half (n : ℕ) [NeZero n] :
+abbrev Nonautonomous.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -31,7 +31,7 @@ open DifferentialGeometry.Integral.L2
 open DifferentialGeometry.Analysis.Parabolic.TimeSobolev
 open DifferentialGeometry.Analysis.Sobolev.Hs
 
-variable {g : SmoothRiemannianMetric (Nonautonomous.I_half n) M}
+variable {g : SmoothRiemannianMetric (Nonautonomous.halfSpaceModel n) M}
 variable {a T : ℝ}
 
 def nonautonomousMap (a : ℝ) {T : ℝ} (hT : 0 < T)

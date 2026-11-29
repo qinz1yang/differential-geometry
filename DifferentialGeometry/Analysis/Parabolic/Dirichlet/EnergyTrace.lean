@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M]
   [IsManifold (modelWithCornersEuclideanHalfSpace n) ∞ M]
   [T2Space M] [CompactSpace M]
 
-abbrev EnergyTrace.I_half (n : ℕ) [NeZero n] :
+abbrev EnergyTrace.halfSpaceModel (n : ℕ) [NeZero n] :
     ModelWithCorners ℝ (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace n) :=
   modelWithCornersEuclideanHalfSpace n
 
@@ -31,7 +31,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 theorem exists_continuous_dirichletHs_zero_representative
-    (q : SmoothRiemannianMetric (EnergyTrace.I_half n) M)
+    (q : SmoothRiemannianMetric (EnergyTrace.halfSpaceModel n) M)
     {T : ℝ} (hT : 0 < T)
     (u : timeH1 (DirichletHs q (-1)) T)
     (U₁ : timeL2 (DirichletHs q 1) T)
