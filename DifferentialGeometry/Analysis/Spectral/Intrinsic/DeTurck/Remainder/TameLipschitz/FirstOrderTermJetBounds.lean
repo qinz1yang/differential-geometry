@@ -481,7 +481,7 @@ theorem sharpFlatEndoCc_jetL2_sum_le_of_uniform_jet_bound (g₀ : SmoothRiemanni
     endoSlotZeroCcTensor (I := I) (M := M) g₀ 0 (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)
     with hDiffIns_def
   have hdecomp : sharpFlatEndoCc (I := I) g₀ g₁ = DiffIns + IdIns := by
-    rw [sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁,
+    rw [DifferentialGeometry.Analysis.Spectral.sharpFlatEndoCc_eq_endoSlotZeroCcTensor (I := I) (M := M) g₀ g₁,
       CurvatureCoefficientDifferenceJetTower.metricComparisonEndomorphismField_diff_split (I := I) (M := M) g₀ g₁,
       slotInsertEndoCc_add_local (I := I) (M := M) g₀ 0]
   have hterm : ∀ q ∈ Finset.range (l + 1),

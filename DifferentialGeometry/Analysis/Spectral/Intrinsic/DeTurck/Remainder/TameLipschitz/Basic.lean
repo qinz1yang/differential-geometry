@@ -450,7 +450,7 @@ private theorem exists_pureDoubleTraceCoeff_coeffJetEnvelope (g₀ : SmoothRiema
     have h := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) (M := M) g₀ (s + 1)
       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) 0 x
     simp only [iteratedCovGrad_zero] at h
-    rw [← sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁] at h
+    rw [← DifferentialGeometry.Analysis.Spectral.sharpFlatEndoCc_eq_endoSlotZeroCcTensor (I := I) (M := M) g₀ g₁] at h
     rw [← hfr_def] at h
     exact le_trans h (mul_le_mul_of_nonneg_left (hsfsup x) hfrpow_nn)
   have hKW : ∀ q : ℕ, q ≤ i →
@@ -471,7 +471,7 @@ private theorem exists_pureDoubleTraceCoeff_coeffJetEnvelope (g₀ : SmoothRiema
       intro x
       have h := riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo (I := I) (M := M) g₀ (s + 1)
         (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) l x
-      rw [← sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁] at h
+      rw [← DifferentialGeometry.Analysis.Spectral.sharpFlatEndoCc_eq_endoSlotZeroCcTensor (I := I) (M := M) g₀ g₁] at h
       rw [← hfr_def] at h
       exact h
     refine le_trans (Finset.sum_le_sum hterm) ?_

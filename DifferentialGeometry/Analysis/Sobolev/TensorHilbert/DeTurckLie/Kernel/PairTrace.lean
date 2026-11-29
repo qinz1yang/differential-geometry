@@ -319,7 +319,7 @@ private theorem exists_riemannianFiberNormSq_pureDT_tgrid (g₀ : SmoothRiemanni
           (endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
             (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁))).toSection x) ≤
         S l * Combinatorics.compositionGrid b l := by
-      rw [← sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁]
+      rw [← DifferentialGeometry.Analysis.Spectral.sharpFlatEndoCc_eq_endoSlotZeroCcTensor (I := I) (M := M) g₀ g₁]
       exact hS g₁ T htie hδ_le hδ0 hbound l x
     calc fr ^ (s + 1) * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (1 + l) x
           ((iteratedCovGrad (I := I) g₀ 1 1 l

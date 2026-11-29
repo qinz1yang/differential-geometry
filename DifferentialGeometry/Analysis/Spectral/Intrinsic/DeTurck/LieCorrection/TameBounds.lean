@@ -1289,7 +1289,7 @@ theorem lieCorrectionZero_pureDoubleTrace_bounds (g₀ : SmoothRiemannianMetric 
       (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁) l x
     rw [← hfr_def] at h
     refine le_trans h ?_
-    rw [← sharpFlatEndoCc_eq_slotInsert_fullRaised_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ g₁]
+    rw [← DifferentialGeometry.Analysis.Spectral.sharpFlatEndoCc_eq_endoSlotZeroCcTensor (I := I) (M := M) g₀ g₁]
   have hWsup : ∀ x : M,
       riemannianFiberNormSq (I := I) (M := M) g₀ (s + 2) (s + 2) x (W.toSection x) ≤
       fr ^ (s + 1) * Λsf := by
