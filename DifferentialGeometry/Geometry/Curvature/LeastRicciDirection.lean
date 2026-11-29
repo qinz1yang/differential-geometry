@@ -37,7 +37,7 @@ theorem exists_least_ricci_direction_of_axis_error
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hi (a b : TangentSpace I x) : ⟪a, b⟫_ℝ = g.inner x a b := by
     exact (MetricFiberData.toCore_inner D a b).trans
-      (TangentMetricData.inner_eq (tangentMetricData g x) a b)
+      (TangentMetricData.realizes_inner (tangentMetricData g x) a b)
   have hn (a : TangentSpace I x) : ‖a‖ = Real.sqrt (g.inner x a a) := by
     rw [← hi, real_inner_self_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
   let : CompleteSpace (TangentSpace I x) := FiniteDimensional.complete ℝ (TangentSpace I x)

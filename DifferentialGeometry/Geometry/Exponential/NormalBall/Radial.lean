@@ -70,7 +70,7 @@ theorem quadNormal_eq_bump_dist_sq
       rw [hqSymm]
       exact ψ.toPartialEquiv.right_inv hvtgt
     have hquad_nonneg : 0 ≤ Y.metric.inner p v v :=
-      gInner_self_nonneg (I := I) Y.metric p v
+      DifferentialGeometry.metric_inner_self_nonneg (I := I) Y.metric p v
     rw [quadNormal_of_mem Y.metric p f (by simpa only [ψ] using hqsrc)]
     rw [show normalChartAt (I := I) Y.metric p q = v by
       simpa only [ψ] using hchart]
@@ -117,9 +117,9 @@ theorem quadNormal_eq_bump_dist_sq
         simpa only [Function.mem_support] using hfne'
       rw [f.support_eq] at hmem
       rw [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs,
-        abs_of_nonneg (gInner_self_nonneg (I := I) Y.metric p v)] at hmem
+        abs_of_nonneg (DifferentialGeometry.metric_inner_self_nonneg (I := I) Y.metric p v)] at hmem
       have hstrict : Real.sqrt (Y.metric.inner p v v) < Real.sqrt f.rOut :=
-        Real.sqrt_lt_sqrt (gInner_self_nonneg (I := I) Y.metric p v) hmem
+        Real.sqrt_lt_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) Y.metric p v) hmem
       exact hdist (by
         rw [hqexp, properExpDist (I := I) Y P p (hstrict.trans hR)]
         exact hstrict)

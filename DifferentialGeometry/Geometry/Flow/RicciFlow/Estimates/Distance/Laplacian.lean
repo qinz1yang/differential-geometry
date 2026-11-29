@@ -246,7 +246,7 @@ private theorem distance_upper_support_of_tail
   let ρ := fun s y => L₁ s + L₂ s y
   let ρ₀ := fun y => tail.initialLength + branchRadius (I := I) (S.base.metric t) tail.branch y
   have hleft_sq : (S.base.metric t).inner O vLeft vLeft = tail.initialLength ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) (S.base.metric t) O vLeft), hvLeft_norm']
+    rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) (S.base.metric t) O vLeft), hvLeft_norm']
   have heLeft : (S.base.metric t).inner O eLeft eLeft = 1 := by
     dsimp only [eLeft]
     rw [SmoothRiemannianMetric.metric_inner_smul_self, hleft_sq]

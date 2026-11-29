@@ -394,7 +394,7 @@ theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
   obtain ⟨basis, horth⟩ := exists_orthonormalBasis_of_finrank_two (I := I) g x hdim
   have hinner (a b : TangentSpace I x) : inner Real a b = g.inner x a b := by
     change D.inner a b = g.inner x a b
-    exact TangentMetricData.inner_eq (tangentMetricData (I := I) g x) a b
+    exact TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) a b
   have horth' : Orthonormal Real basis := by
     rw [orthonormal_iff_ite]
     intro i j

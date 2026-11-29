@@ -51,7 +51,7 @@ theorem metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnega
       Inner.inner Real u u = D.inner u u :=
         MetricFiberData.toCore_inner D u u
       _ = g.inner x u u :=
-        TangentMetricData.inner_eq
+        TangentMetricData.realizes_inner
           (tangentMetricData (I := I) g x) u u
       _ = 1 := hu
   have huON : Orthonormal Real ((↑) : ({u} : Set (TangentSpace I x)) →
@@ -71,7 +71,7 @@ theorem metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnega
   have hON : ∀ i j, g.inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0 := by
     intro i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)]
+    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)]
     change D.inner (basis i) (basis j) = _
     rw [← MetricFiberData.toCore_inner D]
     exact orthonormal_iff_ite.mp orthBasis.orthonormal i j
@@ -182,7 +182,7 @@ theorem metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnega
     intro i _
     exact hRicBasis i i
   have hInner : D.inner u u = g.inner x u u :=
-    TangentMetricData.inner_eq (tangentMetricData (I := I) g x) u u
+    TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) u u
   have hbounds := algebraic_curvature_operator_ricci_bounds
     D R hRform hnonneg basis hON u
   have hRicU : metricRicciAt (I := I) (M := M) g x (vec2 u u) =
@@ -320,7 +320,7 @@ theorem metricScalarAt_nonnegative_of_curvatureOperator_nonnegative
   have hON : ∀ i j, g.inner x (basis i) (basis j) =
       if i = j then (1 : Real) else 0 := by
     intro i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)]
+    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)]
     change D.inner (orthBasis i) (orthBasis j) = if i = j then (1 : Real) else 0
     rw [← MetricFiberData.toCore_inner D]
     exact orthBasis.inner_eq_ite i j

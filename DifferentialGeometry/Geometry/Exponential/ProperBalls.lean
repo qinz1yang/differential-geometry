@@ -55,7 +55,7 @@ theorem exists_unit_intrinsic_vector_of_pos_distance
   let w : TangentSpace I p := d⁻¹ • v
   have hdpos : 0 < d := hd
   have hvnorm : g.inner p v v = d ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hvlen]
+    rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p v), hvlen]
   have hwunit : g.inner p w w = 1 := by
     dsimp only [w]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p d⁻¹ v, hvnorm, ← mul_pow,

@@ -763,7 +763,7 @@ theorem hamilton_trace_harnack_distance
     calc
       g.inner x v v = Real.sqrt (g.inner x v v) ^ 2 :=
         (Real.sq_sqrt
-          (DifferentialGeometry.Geometry.Riemannian.Exponential.gInner_self_nonneg
+          (DifferentialGeometry.metric_inner_self_nonneg
             (I := I) g x v)).symm
       _ = d ^ 2 := by rw [hvLen']
   let u : TangentSpace I x := delta⁻¹ • v

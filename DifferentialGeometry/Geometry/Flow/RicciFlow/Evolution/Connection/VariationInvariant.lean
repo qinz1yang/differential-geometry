@@ -73,7 +73,7 @@ private theorem exists_metricOrthonormalBasis
   have hinner : Inner.inner Real (ob i) (ob j) = Dat.inner (ob i) (ob j) :=
     MetricFiberData.toCore_inner Dat (ob i) (ob j)
   change g.inner y (ob.toBasis i) (ob.toBasis j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
+  rw [← TangentMetricData.realizes_inner
     (tangentMetricData (I := I) g y) (ob.toBasis i) (ob.toBasis j)]
   change Dat.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]

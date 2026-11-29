@@ -60,7 +60,7 @@ theorem normalBasis_inner (g : SmoothRiemannianMetric I M) (x : M)
     MetricFiberData.toCore_inner D (ob i) (ob j)
   have hob := ob.inner_eq_ite i j
   change g.inner x (ob i) (ob j) = if i = j then (1 : Real) else 0
-  rw [← TangentMetricData.inner_eq
+  rw [← TangentMetricData.realizes_inner
     (tangentMetricData (I := I) g x) (ob i) (ob j)]
   change D.inner (ob i) (ob j) = if i = j then (1 : Real) else 0
   rw [← hinner]

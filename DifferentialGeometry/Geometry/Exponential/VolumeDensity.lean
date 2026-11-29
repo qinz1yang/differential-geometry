@@ -129,7 +129,7 @@ private theorem curveGram_eq_gram
     @InnerProductSpace.ofCore ℝ (TangentSpace I (γ t)) _ _ _ D.toCore.toCore
   ext i j
   change (g.inner (γ t)) (V i t) (V j t) = inner ℝ (V i t) (V j t)
-  rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g (γ t))]
+  rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g (γ t))]
   exact (MetricFiberData.toCore_inner D (V i t) (V j t)).symm
 
 theorem curveGram_det_radialJacobiField_option
@@ -180,7 +180,7 @@ theorem curveGram_det_radialJacobiField_option
     rw [hinner]
     have hD : D.inner v (W i) =
         g.inner (radialCurve (I := I) g p x t) v (W i) :=
-      TangentMetricData.inner_eq (tangentMetricData (I := I) g (radialCurve (I := I) g p x t))
+      TangentMetricData.realizes_inner (tangentMetricData (I := I) g (radialCurve (I := I) g p x t))
         v (W i)
     rw [hD]
     simpa [v, W, Vfun, Wfun, hperp i] using h
@@ -191,7 +191,7 @@ theorem curveGram_det_radialJacobiField_option
     rw [hinner]
     have hD : D.inner v v =
         g.inner (radialCurve (I := I) g p x t) v v :=
-      TangentMetricData.inner_eq (tangentMetricData (I := I) g (radialCurve (I := I) g p x t)) v v
+      TangentMetricData.realizes_inner (tangentMetricData (I := I) g (radialCurve (I := I) g p x t)) v v
     rw [hD]
     simpa [v, Vfun] using inner_radialJacobiField_self (I := I) g p x x ht
   have hmain := Matrix.det_gram_option_of_orthogonal (v := v) (w := W) horth

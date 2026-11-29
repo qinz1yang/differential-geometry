@@ -126,7 +126,7 @@ private theorem hasDerivWithinAt_initialMetric_pairing
   have hcore : ∀ (r : ℝ) (P Q : TangentSpace I x),
       (g r).inner P Q = (S.base.metric r).inner x P Q := by
     intro r P Q
-    exact TangentMetricData.inner_eq
+    exact TangentMetricData.realizes_inner
       (tangentMetricData (I := I) (S.base.metric r) x) P Q
   have hFg : ∀ P : TangentSpace I x,
       HasDerivWithinAt (fun r : ℝ => (g r).inner (V r) P) ((g s).inner Z P) K s := by

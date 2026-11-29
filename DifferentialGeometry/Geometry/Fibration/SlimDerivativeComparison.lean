@@ -506,7 +506,7 @@ theorem derivative (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {θ E δ : �
     rw [hB, hB, g.symm x z z']
   have hpos : ∀ z : E3, 0 ≤ B z z := fun z => by
     rw [hB]
-    exact mul_nonneg (sq_nonneg _) (gInner_self_nonneg g x z)
+    exact mul_nonneg (sq_nonneg _) (DifferentialGeometry.metric_inner_self_nonneg g x z)
   let f : E3 →L[ℝ] ℝ := (ρ j / ρ i) • (mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x : E3 →L[ℝ] ℝ)
   let h : E3 →L[ℝ] ℝ := a • (mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord x : E3 →L[ℝ] ℝ)
   have hfapp : ∀ z : E3, f z = ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x z :=

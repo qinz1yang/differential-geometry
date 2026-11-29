@@ -382,7 +382,7 @@ theorem zero_derivative_comparison
     rw [hB, hB, g.symm x z z']
   have hpos : ∀ z : E3, 0 ≤ B z z := fun z => by
     rw [hB]
-    exact mul_nonneg (by positivity) (gInner_self_nonneg g x z)
+    exact mul_nonneg (by positivity) (DifferentialGeometry.metric_inner_self_nonneg g x z)
   have hR0 : 0 < (P.zero.zero k hk).radius := (P.zero.zero k hk).radius_pos
   let f : E3 →L[ℝ] ℝ := ((P.zero.zero k hk).radius / ρ i) •
     (mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x : E3 →L[ℝ] ℝ)

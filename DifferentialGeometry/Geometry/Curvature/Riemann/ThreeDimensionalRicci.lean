@@ -36,7 +36,7 @@ private theorem exists_orthonormalBasis_fin_three_of_orthonormal_pair
     @InnerProductSpace.ofCore ℝ (TangentSpace 𝓘(ℝ, E) x) _ _ _ D.toCore.toCore
   have hg : ∀ a b : TangentSpace 𝓘(ℝ, E) x, g.inner x a b = Inner.inner ℝ a b := by
     intro a b
-    rw [← Tensor0SBundle.TangentMetricData.inner_eq
+    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
       (Tensor0SBundle.tangentMetricData (I := 𝓘(ℝ, E)) g x) a b]
     change D.inner a b = Inner.inner ℝ a b
     exact (Tensor0SBundle.MetricFiberData.toCore_inner D a b).symm

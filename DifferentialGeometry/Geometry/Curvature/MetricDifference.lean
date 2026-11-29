@@ -64,7 +64,7 @@ private theorem metric_inner_abs_le (g : SmoothRiemannianMetric I M)
   let _ : InnerProductSpace ℝ (TangentSpace I x) :=
     @InnerProductSpace.ofCore ℝ (TangentSpace I x) _ _ _ D.toCore.toCore
   have hi (a b : TangentSpace I x) : g.inner x a b = inner ℝ a b := by
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x) a b]
+    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) a b]
     exact (MetricFiberData.toCore_inner D a b).symm
   have hn (a : TangentSpace I x) : metricVectorNorm g x a = ‖a‖ := by
     rw [metricVectorNorm, hi, real_inner_self_eq_norm_sq, Real.sqrt_sq_eq_abs, abs_norm]

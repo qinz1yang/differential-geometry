@@ -444,7 +444,7 @@ theorem exists_upper_support_riemannianEDistOf_of_two_mul_le
   have hv_len : Real.sqrt (g.inner x v v) = ell := by
     simpa only [v, ell] using minimizingVec_len (I := I) g hEnorm x y
   have hinner_v : g.inner x v v = ell ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g x v), hv_len]
+    rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v), hv_len]
   have hinner_w : g.inner x w w = 1 := by
     dsimp only [w]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x ell⁻¹ v, hinner_v,

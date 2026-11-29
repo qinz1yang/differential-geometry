@@ -118,7 +118,7 @@ theorem NormalBallChart.MetricEquivOn.dist_join_le
       rw [hetaVelocity] at hv
       exact hv
     have hlaunch : g.inner x w w = d ^ 2 := by
-      have hnonneg : 0 ≤ g.inner x w w := gInner_self_nonneg (I := I) g x w
+      have hnonneg : 0 ≤ g.inner x w w := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x w
       calc
         g.inner x w w = (Real.sqrt (g.inner x w w)) ^ 2 :=
           (Real.sq_sqrt hnonneg).symm

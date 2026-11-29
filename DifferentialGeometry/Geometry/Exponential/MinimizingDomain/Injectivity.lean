@@ -96,11 +96,11 @@ theorem injOn_expMap_extendibleMinimizingDomain
   have hLne : L ≠ 0 := hLpos.ne'
   have hvinner : g.inner p (show TangentSpace I p from v)
       (show TangentSpace I p from v) = L ^ 2 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg (I := I) g p v)
+    have hsq := Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p v)
     simpa only [L] using hsq.symm
   have hwinner : g.inner p (show TangentSpace I p from w)
       (show TangentSpace I p from w) = L ^ 2 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg (I := I) g p w)
+    have hsq := Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p w)
     rw [← hlen] at hsq
     exact hsq.symm
   let u : E := L⁻¹ • v

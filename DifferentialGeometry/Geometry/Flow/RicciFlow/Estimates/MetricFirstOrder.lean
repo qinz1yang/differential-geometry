@@ -135,12 +135,12 @@ theorem exists_uniform_metric_first_order_bound_on_slab
               (neg_le_neg (mul_le_mul_of_nonneg_left htime.2
                 (mul_nonneg (by norm_num) hK)))
           exact (mul_le_mul_of_nonneg_right hfactor
-            (Geometry.Riemannian.Exponential.gInner_self_nonneg
+            (DifferentialGeometry.metric_inner_self_nonneg
               (I := I) (S.base.metric alpha) x v)).trans hpair.1
         · exact hpair.2.trans (mul_le_mul_of_nonneg_right
             (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left htime.2
               (mul_nonneg (by norm_num) hK)))
-            (Geometry.Riemannian.Exponential.gInner_self_nonneg
+            (DifferentialGeometry.metric_inner_self_nonneg
               (I := I) (S.base.metric alpha) x v))
       let F : CheegerGromovCompactness.PointedFlowData (I := I) D := {
         M := M

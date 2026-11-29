@@ -280,7 +280,7 @@ theorem orthonormal_basis_bilin_trace
   have hg : ∀ v w : TangentSpace I x,
       g.inner x v w = Inner.inner ℝ v w := by
     intro v w
-    rw [← Tensor0SBundle.TangentMetricData.inner_eq
+    rw [← Tensor0SBundle.TangentMetricData.realizes_inner
       (Tensor0SBundle.tangentMetricData (I := I) g x) v w]
     change D.inner v w = Inner.inner ℝ v w
     exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm
@@ -510,7 +510,7 @@ theorem trace_eq_ortho_sum
     have hg : ∀ v w : TangentSpace I x,
         g.inner x v w = Inner.inner ℝ v w := by
       intro v w
-      rw [← Tensor0SBundle.TangentMetricData.inner_eq
+      rw [← Tensor0SBundle.TangentMetricData.realizes_inner
         (Tensor0SBundle.tangentMetricData (I := I) g x) v w]
       change D.inner v w = Inner.inner ℝ v w
       exact (Tensor0SBundle.MetricFiberData.toCore_inner D v w).symm

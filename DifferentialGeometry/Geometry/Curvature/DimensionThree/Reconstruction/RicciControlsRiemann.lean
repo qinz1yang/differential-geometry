@@ -158,7 +158,7 @@ private theorem ricciEigen3_core
       MetricFiberData.toCore_inner D (ob i) (ob j)
     have hob := ob.inner_eq_ite i j
     change g.inner x (basis i) (basis j) = delta3 i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)
       (basis i) (basis j)]
     change D.inner (basis i) (basis j) = delta3 i j
     change D.inner (ob i) (ob j) = delta3 i j
@@ -190,7 +190,7 @@ private theorem ricciEigen3_core
                       Inner.inner Real (ob i) (ob j) = D.inner (ob i) (ob j) :=
                     MetricFiberData.toCore_inner D (ob i) (ob j)
                   have hob := ob.inner_eq_ite i j
-                  rw [← TangentMetricData.inner_eq
+                  rw [← TangentMetricData.realizes_inner
                     (tangentMetricData (I := I) g x) (ob i) (ob j)]
                   change D.inner (ob i) (ob j) = delta3 i j
                   rw [← hinner]
@@ -291,7 +291,7 @@ theorem metricTrace_eq_ricciEnd
   let b := stdOrthonormalBasis Real (TangentSpace I x)
   have hinner (a c : TangentSpace I x) : inner Real a c = g.inner x a c := by
     change D.inner a c = g.inner x a c
-    exact TangentMetricData.inner_eq (tangentMetricData (I := I) g x) a c
+    exact TangentMetricData.realizes_inner (tangentMetricData (I := I) g x) a c
   have horth : ∀ i j : Fin (Module.finrank Real (TangentSpace I x)),
       g.inner x (b.toBasis i) (b.toBasis j) = if i = j then 1 else 0 := by
     intro i j
