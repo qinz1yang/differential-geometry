@@ -2009,13 +2009,6 @@ theorem exists_outerCapping_annulusProduct :
           outerCappingProductSet.{u}) :=
   ⟨annulusPlanarBase, ⟨outerCappingAnnulusProductDiffeomorph⟩⟩
 
-theorem cappingUnitOf_circle_mul (t : Circle) (z : ℂ) (hz : z ≠ 0) :
-    unitOf ((t : ℂ) * z) = t * unitOf z := by
-  apply Circle.ext
-  rw [coe_unitOf (mul_ne_zero (Circle.coe_ne_zero t) hz), Circle.coe_mul, coe_unitOf hz,
-    norm_mul, Circle.norm_coe, one_mul, Complex.real_smul, Complex.real_smul]
-  ring
-
 def outerCappingCapPhase (q : ℤ) (x : UnitDisc.{u}) : Circle :=
   unitOf (3 - (3 / 2 : ℂ) * x.down.val) ^ (-q)
 
@@ -2061,7 +2054,7 @@ theorem outerCapping_phase_matching (q : ℤ) (t v : Circle) :
       ((t⁻¹ : Circle) : ℂ) * (3 - (3 / 2 : ℂ) * t) := by
     rw [Circle.coe_inv]
     field_simp
-  rw [he, cappingUnitOf_circle_mul (t⁻¹) _ hd, mul_zpow, inv_zpow', neg_neg]
+  rw [he, unitOf_circle_mul (t⁻¹) hd, mul_zpow, inv_zpow', neg_neg]
   calc
     t ^ q * unitOf (3 - (3 / 2 : ℂ) * t) ^ (-q) * (t ^ (-q) * v) =
         (t ^ q * t ^ (-q)) * unitOf (3 - (3 / 2 : ℂ) * t) ^ (-q) * v := by ac_rfl
