@@ -24,6 +24,7 @@ section Translation
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
+omit [FiniteDimensional ℝ E] in
 theorem Rectifiable.hasWeightedApproximateTangentSpaceAt_preimage_add_iff {n : ℕ} {M : Set E}
     {θ : E → ℝ} {x c : E} {P : Submodule ℝ E} :
     HasWeightedApproximateTangentSpaceAt n ((fun y => y + c) ⁻¹' M) (fun y => θ (y + c)) x P ↔
@@ -41,6 +42,7 @@ theorem Rectifiable.hasWeightedApproximateTangentSpaceAt_preimage_add_iff {n : �
   refine and_congr_right fun _ => forall_congr' fun f => tendsto_congr fun r => ?_
   simp only [hset r, add_right_comm x _ c]
 
+omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
 theorem Rectifiable.CountablyRectifiable.preimage_add {n : ℕ} {M : Set E}
     (hM : CountablyRectifiable n M) (c : E) : CountablyRectifiable n ((fun y => y + c) ⁻¹' M) := by
   have hτ : MeasurePreserving (fun y : E => y + c) μHE[n] μHE[n] :=

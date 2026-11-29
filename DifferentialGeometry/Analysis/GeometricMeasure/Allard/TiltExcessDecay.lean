@@ -181,7 +181,7 @@ theorem hasMeanCurvature.translate {V : Varifold n U} {H : E → E} (hH : V.hasM
 
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
 private theorem hasWeightedApproximateTangentSpaceAt_inter_smul_iff [MeasurableSpace E]
-    [BorelSpace E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {M B : Set E} {θ : E → ℝ}
+    [BorelSpace E] [InnerProductSpace ℝ E] {M B : Set E} {θ : E → ℝ}
     (hB : IsOpen B) {c : ℝ} (hc : 0 < c) {x : E} (hx : x ∈ B) {P : Submodule ℝ E} :
     HasWeightedApproximateTangentSpaceAt n (M ∩ B) (fun y => c * θ y) x P ↔
       HasWeightedApproximateTangentSpaceAt n M θ x P := by

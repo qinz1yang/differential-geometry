@@ -305,6 +305,7 @@ section IntegerRectifiable
 variable {F : Type u} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 
+omit [FiniteDimensional ℝ F] in
 theorem IntegerRectifiableCurrent.tangent_dimension {n : ℕ}
     (T : IntegerRectifiableCurrent (F := F) n) :
     ∀ᵐ x ∂(MeasureTheory.Measure.euclideanHausdorffMeasure n).restrict T.carrier,

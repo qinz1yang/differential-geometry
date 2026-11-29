@@ -19,7 +19,7 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Rectifiable
 
 open Classical in
 noncomputable def approxTangentPlane (n : ℕ) {E : Type*} [NormedAddCommGroup E]
-    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+    [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
     (M : Set E) (θ : E → ℝ) (x : E) : Submodule ℝ E :=
   if h : ∃ P : Submodule ℝ E, HasWeightedApproximateTangentSpaceAt n M θ x P then h.choose else ⊥
 

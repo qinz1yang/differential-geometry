@@ -51,6 +51,7 @@ private theorem euclideanHausdorffMeasure_blowUp_image_eq_zero (x : E) {r : ℝ}
   rw [himg, Measure.euclideanHausdorffMeasure_smul₀ n (inv_ne_zero hr),
     (isometry_add_right (-x)).euclideanHausdorffMeasure_image, hN, smul_zero]
 
+omit [FiniteDimensional ℝ E] in
 private theorem hasApproximateTangentSpaceAt_congr {M M' : Set E}
     (h : M =ᵐ[(μHE[n] : Measure E)] M') (x : E) (P : Submodule ℝ E) :
     HasApproximateTangentSpaceAt n M x P ↔ HasApproximateTangentSpaceAt n M' x P := by

@@ -19,7 +19,7 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 noncomputable def areaJacobian
     {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [FiniteDimensional ℝ F] (f : E → F) (y : E) : ℝ :=
+    (f : E → F) (y : E) : ℝ :=
   (fderiv ℝ f y).normDet
 
 end DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula

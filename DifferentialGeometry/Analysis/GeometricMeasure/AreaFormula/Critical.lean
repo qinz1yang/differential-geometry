@@ -57,9 +57,7 @@ section
 
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-  [FiniteDimensional ℝ F]
 
-omit [FiniteDimensional ℝ F] in
 private theorem graphLiftLinear_normDet_zero {L : E →L[ℝ] F} (hL : ¬ Injective L) :
     (graphLiftLinear L 0).normDet = 0 := by
   apply ((graphLiftLinear L 0).toLinearMap.normDet_eq_zero_tfae.out 6 1).mp

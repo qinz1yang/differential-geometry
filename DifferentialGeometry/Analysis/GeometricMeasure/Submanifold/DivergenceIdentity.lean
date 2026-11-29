@@ -76,7 +76,7 @@ private theorem tangentProjection_of_mem {E : Type*} [NormedAddCommGroup E] [Inn
 
 private theorem areaJacobian_eq_normDet {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [FiniteDimensional ℝ F] (ψ : E → F) (x : E) :
+    (ψ : E → F) (x : E) :
     areaJacobian ψ x = (fderiv ℝ ψ x).normDet := rfl
 
 private theorem areaJacobian_sq_eq_det_adjoint_comp {E F : Type*} [NormedAddCommGroup E]

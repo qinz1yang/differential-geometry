@@ -31,15 +31,13 @@ private theorem normDet_real_domain
   nlinarith [L.normDet_nonneg, norm_nonneg (L 1)]
 
 theorem areaJacobian_curve_eq_norm_fderiv_one
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [FiniteDimensional ℝ F] (f : ℝ → F) (t : ℝ) :
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (f : ℝ → F) (t : ℝ) :
     areaJacobian f t = ‖fderiv ℝ f t 1‖ := by
   rw [areaJacobian]
   exact normDet_real_domain (fderiv ℝ f t).toLinearMap
 
 theorem areaJacobian_curve_eq_norm_deriv
-    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [FiniteDimensional ℝ F] (f : ℝ → F) (t : ℝ) :
+    {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] (f : ℝ → F) (t : ℝ) :
     areaJacobian f t = ‖deriv f t‖ := by
   simpa only [fderiv_apply_one_eq_deriv] using
     areaJacobian_curve_eq_norm_fderiv_one f t
@@ -54,7 +52,7 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.AreaFormula
 theorem areaJacobian_eq_sqrt_det_gram
     {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
-    [FiniteDimensional ℝ F] (f : E → F) (y : E)
+    (f : E → F) (y : E)
     (b : OrthonormalBasis (Fin (finrank ℝ E)) ℝ E) :
     areaJacobian f y =
       Real.sqrt ((Matrix.gram ℝ (fderiv ℝ f y <| b ·)).det) := by

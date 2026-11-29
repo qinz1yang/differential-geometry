@@ -23,8 +23,7 @@ universe u
 variable {E : Type u}
 
 def CountablyRectifiable
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     (n : ℕ) (M : Set E) : Prop :=
   ∃ M₀ : Set E, μHE[n] M₀ = 0 ∧
     ∃ F : ℕ → EuclideanSpace ℝ (Fin n) → E,
@@ -36,7 +35,7 @@ noncomputable def blowUp [AddCommGroup E] [Module ℝ E]
   r⁻¹ • (y - x)
 
 def HasApproximateTangentSpaceAt
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E]
     (n : ℕ) (M : Set E) (x : E) (P : Submodule ℝ E) : Prop :=
   finrank ℝ P = n ∧
@@ -47,8 +46,7 @@ def HasApproximateTangentSpaceAt
         (𝓝 (∫ y in (P : Set E), f y ∂μHE[n]))
 
 def IsLocallyIntegrableMultiplicity
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     (n : ℕ) (M : Set E) (θ : E → ℝ) : Prop :=
   NullMeasurableSet M (μHE[n] : Measure E) ∧
     (∀ x ∈ M, 0 < θ x) ∧
@@ -56,7 +54,7 @@ def IsLocallyIntegrableMultiplicity
         ∀ K : Set E, IsCompact K → IntegrableOn θ (M ∩ K) μHE[n]
 
 def HasWeightedApproximateTangentSpaceAt
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E]
     (n : ℕ) (M : Set E) (θ : E → ℝ) (x : E) (P : Submodule ℝ E) : Prop :=
   finrank ℝ P = n ∧
@@ -68,8 +66,7 @@ def HasWeightedApproximateTangentSpaceAt
         (𝓝 (θ x * ∫ y in (P : Set E), f y ∂μHE[n]))
 
 def PurelyUnrectifiable
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     (n : ℕ) (P : Set E) : Prop :=
   ∀ R : Set E, R ⊆ P → CountablyRectifiable n R → μHE[n] R = 0
 

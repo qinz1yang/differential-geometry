@@ -24,20 +24,18 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 abbrev IncreasingMultiIndex (n p : ℕ) := Fin n ↪o Fin p
 
-abbrev NVector (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [FiniteDimensional ℝ E] (n : ℕ) :=
+abbrev NVector (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℕ) :=
   Covector E n →L[ℝ] ℝ
 
-def covectorNVectorPairing {n : ℕ} [FiniteDimensional ℝ E]
+def covectorNVectorPairing {n : ℕ}
     (omega : Covector E n) (w : NVector E n) : ℝ :=
   w omega
 
 def nVectorPushforward {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (n : ℕ) (L : E →L[ℝ] F) (w : NVector E n) : NVector F n :=
   w.comp (ContinuousAlternatingMap.compContinuousLinearMapCLM L)
 
-@[simp] theorem nVectorPushforward_id [FiniteDimensional ℝ E]
+@[simp] theorem nVectorPushforward_id
     (n : ℕ) (w : NVector E n) :
     nVectorPushforward n (ContinuousLinearMap.id ℝ E) w = w := by
   ext omega
@@ -46,7 +44,6 @@ def nVectorPushforward {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
 theorem nVectorPushforward_comp
     {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [FiniteDimensional ℝ G]
     (n : ℕ) (L : E →L[ℝ] F) (K : F →L[ℝ] G) (w : NVector E n) :
     nVectorPushforward n (K.comp L) w =
       nVectorPushforward n K (nVectorPushforward n L w) := by
@@ -55,13 +52,12 @@ theorem nVectorPushforward_comp
 
 @[simp] theorem pairing_pullback_eq_pairing_pushforward
     {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {n : ℕ} (L : E →L[ℝ] F) (omega : Covector F n) (w : NVector E n) :
     covectorNVectorPairing (ContinuousAlternatingMap.compContinuousLinearMapCLM L omega) w =
       covectorNVectorPairing omega (nVectorPushforward n L w) :=
   rfl
 
-def simpleNVector {n : ℕ} [FiniteDimensional ℝ E] (v : Fin n → E) : NVector E n :=
+def simpleNVector {n : ℕ} (v : Fin n → E) : NVector E n :=
   (({
     toFun := fun omega : Covector E n ↦ omega v
     map_add' := by intro; simp
@@ -69,14 +65,13 @@ def simpleNVector {n : ℕ} [FiniteDimensional ℝ E] (v : Fin n → E) : NVecto
   } : Covector E n →ₗ[ℝ] ℝ).mkContinuous (∏ i, ‖v i‖) (fun omega ↦ by
     simpa [mul_comm] using ContinuousAlternatingMap.le_opNorm omega v))
 
-@[simp] theorem simpleNVector_apply {n : ℕ} [FiniteDimensional ℝ E]
+@[simp] theorem simpleNVector_apply {n : ℕ}
     (v : Fin n → E) (omega : Covector E n) :
     simpleNVector v omega = omega v :=
   rfl
 
 theorem nVectorPushforward_simple
     {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {n : ℕ} (L : E →L[ℝ] F) (v : Fin n → E) :
     nVectorPushforward n L (simpleNVector v) = simpleNVector (L ∘ v) := by
   ext omega

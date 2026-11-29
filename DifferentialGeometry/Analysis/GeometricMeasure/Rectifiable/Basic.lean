@@ -25,8 +25,7 @@ universe u
 variable {E : Type u}
 
 theorem countablyRectifiable_of_measure_zero
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {M : Set E} (hM : μHE[n] M = 0) :
     CountablyRectifiable n M := by
   refine ⟨M, hM, fun _ _ ↦ 0, ?_, subset_union_left⟩
@@ -34,16 +33,14 @@ theorem countablyRectifiable_of_measure_zero
   exact ⟨0, LipschitzWith.const 0⟩
 
 theorem CountablyRectifiable.mono
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {M N : Set E} (hM : CountablyRectifiable n M) (hNM : N ⊆ M) :
     CountablyRectifiable n N := by
   obtain ⟨M₀, hM₀, F, hF, hcover⟩ := hM
   exact ⟨M₀, hM₀, F, hF, hNM.trans hcover⟩
 
 theorem countablyRectifiable_range
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {f : EuclideanSpace ℝ (Fin n) → E} {K : ℝ≥0}
     (hf : LipschitzWith K f) : CountablyRectifiable n (range f) := by
   refine ⟨∅, measure_empty, fun _ ↦ f, ?_, ?_⟩
@@ -52,8 +49,7 @@ theorem countablyRectifiable_range
     exact Or.inr (mem_iUnion.2 ⟨0, hx⟩)
 
 theorem countablyRectifiable_iUnion
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} (M : ℕ → Set E) (hM : ∀ i, CountablyRectifiable n (M i)) :
     CountablyRectifiable n (⋃ i, M i) := by
   classical
@@ -71,14 +67,14 @@ theorem countablyRectifiable_iUnion
       simpa only [Nat.unpair_pair] using hj
 
 theorem HasApproximateTangentSpaceAt.finrank_eq
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {M : Set E} {x : E} {P : Submodule ℝ E}
     (h : HasApproximateTangentSpaceAt n M x P) : finrank ℝ P = n :=
   h.1
 
 theorem hasApproximateTangentSpaceAt_submodule
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {P : Submodule ℝ E} (hP : finrank ℝ P = n) {x : E}
     (hx : x ∈ P) : HasApproximateTangentSpaceAt n (P : Set E) x P := by
@@ -216,32 +212,28 @@ theorem aemeasurable_starProjection_of_approximateTangentField
 namespace IsLocallyIntegrableMultiplicity
 
 theorem nullMeasurableSet
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {M : Set E} {θ : E → ℝ}
     (h : IsLocallyIntegrableMultiplicity n M θ) :
     NullMeasurableSet M (μHE[n] : Measure E) :=
   h.1
 
 theorem positive
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {M : Set E} {θ : E → ℝ}
     (h : IsLocallyIntegrableMultiplicity n M θ) {x : E} (hx : x ∈ M) :
     0 < θ x :=
   h.2.1 x hx
 
 theorem aemeasurable
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {M : Set E} {θ : E → ℝ}
     (h : IsLocallyIntegrableMultiplicity n M θ) :
     AEMeasurable θ ((μHE[n] : Measure E).restrict M) :=
   h.2.2.1
 
 theorem integrableOn_inter_compact
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {M : Set E} {θ : E → ℝ}
     (h : IsLocallyIntegrableMultiplicity n M θ) {K : Set E} (hK : IsCompact K) :
     IntegrableOn θ (M ∩ K) μHE[n] :=
@@ -269,16 +261,14 @@ theorem HasWeightedApproximateTangentSpaceAt.unique
     ← support_euclideanHausdorffMeasure_restrict_submodule hQ.1, hmeasure]
 
 theorem PurelyUnrectifiable.mono
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {P Q : Set E} (hP : PurelyUnrectifiable n P) (hQP : Q ⊆ P) :
     PurelyUnrectifiable n Q := by
   intro R hRQ hR
   exact hP R (hRQ.trans hQP) hR
 
 theorem purelyUnrectifiable_of_measure_zero
-    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E]
+    [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
     {n : ℕ} {P : Set E} (hP : μHE[n] P = 0) :
     PurelyUnrectifiable n P := by
   intro R hRP _
@@ -286,8 +276,7 @@ theorem purelyUnrectifiable_of_measure_zero
 
 section Decomposition
 
-variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
-  [MeasurableSpace E] [BorelSpace E]
+variable [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
 
 theorem CountablyRectifiable.exists_measurable_superset {n : ℕ} {M : Set E}
     (hM : CountablyRectifiable n M) :
@@ -351,7 +340,6 @@ theorem exists_measurable_rectifiable_sdiff_purelyUnrectifiable {n : ℕ} {A : S
     fun x hx ↦ ⟨⟨hSB hx, (hSA hx).2⟩, (hSA hx).1⟩
   exact measure_mono_null hsub hnull
 
-omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
 theorem sigmaFinite_restrict_of_hausdorff_finite_cover {n : ℕ} {A : Set E}
     (S : ℕ → Set E) (hcover : A ⊆ ⋃ j, S j) (hfinite : ∀ j, μHE[n] (S j) < ∞) :
     SigmaFinite ((μHE[n] : Measure E).restrict A) := by
