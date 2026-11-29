@@ -89,13 +89,13 @@ theorem coneComplex_std_space :
   constructor
   · rintro (hxp | ⟨z, hz, s, hs, hs', rfl⟩)
     · rw [hxp]
-      exact openSimplex_subset_convexHull _ (stdCenter_mem_openSimplex n)
+      exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (stdCenter_mem_openSimplex n)
     · rw [simplexBoundary_space _ _ (two_le_card_stdVertices n)] at hz
       obtain ⟨v, -, hzv⟩ := mem_iUnion₂.mp hz
       have hzT : z ∈ convexHull ℝ ((stdVertices n : Finset _) : Set _) :=
         convexHull_mono (Finset.coe_subset.mpr (Finset.erase_subset v _)) hzv
       rw [add_smul_sub_eq_combo]
-      exact (convex_convexHull ℝ _) (openSimplex_subset_convexHull _ (stdCenter_mem_openSimplex n))
+      exact (convex_convexHull ℝ _) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (stdCenter_mem_openSimplex n))
         hzT (by linarith) hs.le (by ring)
   · intro hx
     obtain ⟨v, hv, hxv⟩ := exists_mem_convexHull_insert_erase (stdVertices_affineIndependent n)

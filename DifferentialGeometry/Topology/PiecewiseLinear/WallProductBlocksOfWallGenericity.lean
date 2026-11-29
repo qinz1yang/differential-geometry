@@ -329,7 +329,7 @@ theorem exists_boundaryEdgeSheet
   have hhull : ∀ {τ : Finset (EuclideanSpace ℝ (Fin 2))}, τ ∈ R.faces →
       ∀ z ∈ convexHull ℝ (τ : Set (EuclideanSpace ℝ (Fin 2))), z ∈ Rc.space :=
     fun hτ z hz => hsub.space_eq ▸ R.convexHull_subset_space hτ hz
-  have hxh := openSimplex_subset_convexHull σ hx
+  have hxh := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hx
   have hxL : x ∈ Lc.space :=
     convexHull_subset_of_subset_boundaryVertices hsub hBvL hpzero hσ hσB hxh
   have hxfr : x ∈ frontier S := by
@@ -581,8 +581,8 @@ theorem exists_wallProductBlock_of_boundary_crossing {BdM C : Set M} {ι : Type}
   obtain ⟨c₂, A₂, ε₂, hc₂, hτ₂, hA₂, hL₂, hε₂, hS₂, hloc₂, hker₂, hℓc₂⟩ :=
     exists_boundaryEdgeSheet hℓ0 hsub hRsfin hRS hLspace hBvL hpzero hpnn hguard hSball hσ₂ h2₂
       hσ₂B hx₂ hRnb₂ hfree₂
-  have hx₁h := openSimplex_subset_convexHull σ₁ hx₁
-  have hx₂h := openSimplex_subset_convexHull σ₂ hx₂
+  have hx₁h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₁ hx₁
+  have hx₂h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₂ hx₂
   have hx₁τ : x₁ ∈ convexHull ℝ ((insert c₁ σ₁ : Finset _) : Set (EuclideanSpace ℝ (Fin 2))) :=
     convexHull_mono (Finset.coe_subset.mpr (Finset.subset_insert _ _)) hx₁h
   have hx₂τ : x₂ ∈ convexHull ℝ ((insert c₂ σ₂ : Finset _) : Set (EuclideanSpace ℝ (Fin 2))) :=
@@ -1042,8 +1042,8 @@ theorem exists_wallProductBlock_of_edge_crossing {BdM C : Set M} {ι : Type}
     fun σ => (σ.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed
   obtain ⟨A₂, hA₂⟩ := exists_affineMap_eqOn_simplicialMap R φ hσ₂
   have hL₂ := hinjA hσ₂ h3₂ hfr₂ hA₂ hx₂
-  have hx₁h := openSimplex_subset_convexHull σ₁ hx₁
-  have hx₂h := openSimplex_subset_convexHull σ₂ hx₂
+  have hx₁h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₁ hx₁
+  have hx₂h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₂ hx₂
   have hRx₁ : x₁ ∈ Rc.space := hhull hσ₁ x₁ hx₁h
   have hRx₂ : x₂ ∈ Rc.space := hhull hσ₂ x₂ hx₂h
   have hysrc : y ∈ ec.source := hgx₁ ▸ (hgR x₁ hRx₁).1

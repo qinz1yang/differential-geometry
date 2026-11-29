@@ -33,7 +33,7 @@ theorem inter_subset_boundaryComplex_of_isPLBall
       refine ⟨hs.1, ?_⟩
       have hx := centroid_mem_openSimplex (A.nonempty_of_mem_faces hs.1)
       exact mem_faces_of_mem_openSimplex_of_mem_space hBR (hAR hs.1) hx
-        (hs.2 (openSimplex_subset_convexHull _ hx))
+        (hs.2 (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx))
     · rintro ⟨hsA, hsB⟩
       exact ⟨hsA, B.convexHull_subset_space hsB⟩
   have hspace : I.space = A.space ∩ B.space := by
@@ -45,7 +45,7 @@ theorem inter_subset_boundaryComplex_of_isPLBall
       obtain ⟨s, hs, hxs⟩ := exists_face_mem_openSimplex A hxA
       have hsB := mem_faces_of_mem_openSimplex_of_mem_space hBR (hAR hs) hxs hxB
       exact I.convexHull_subset_space ((hfaces s).mpr ⟨hs, hsB⟩)
-        (openSimplex_subset_convexHull _ hxs)
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hxs)
   have hIball : IsPLBall n I.space := hspace.symm ▸ hI
   have hfacet (s : Finset E) (hs : s ∈ I.faces) (hsc : s.card = n + 1) :
       s ∈ (boundaryComplex (n + 1) A).faces := by

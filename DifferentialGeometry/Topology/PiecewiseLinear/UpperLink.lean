@@ -146,7 +146,7 @@ theorem exists_isPLHomeomorphOn_upperLink_of_faces_finite [FiniteDimensional ℝ
           (K.nonempty_of_mem_faces (hd.mem_faces hs)))), ?_⟩
       rw [centroid_add_smul_sub_centroid hene (hlt s hs)]
       refine convexHull_mono (fun q hq => ?_)
-        (openSimplex_subset_convexHull _ (centroid_mem_openSimplex hsne))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ (centroid_mem_openSimplex hsne))
       simp only [Finset.mem_coe, Finset.mem_sdiff] at hq ⊢
       exact ⟨htop s hs hq.1, hq.2⟩
   · intro x hx

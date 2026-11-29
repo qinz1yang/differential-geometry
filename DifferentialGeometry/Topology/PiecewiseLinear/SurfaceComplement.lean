@@ -113,7 +113,7 @@ private theorem singleton_mem_preimage_faces_of_mem_boundary
   obtain ⟨s, hs, t, ht, hsub⟩ := hcarrier u hu
   obtain ⟨b, hb, hxb⟩ := (boundaryComplex (m + 1) K).mem_space_iff.mp hxB
   have hbK := boundaryComplex_faces_subset (m + 1) K hb
-  have hxc := openSimplex_subset_convexHull u hxu
+  have hxc := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull u hxu
   have hxw : x ∈ convexHull ℝ ((s ∩ b : Finset E) : Set E) := by
     simpa only [Finset.coe_inter] using K.inter_subset_convexHull hs hbK ⟨(hsub hxc).1, hxb⟩
   have hwne : (s ∩ b).Nonempty := by
@@ -867,7 +867,7 @@ private theorem not_isPreconnected_compl_of_disk [FiniteDimensional ℝ E] [Fini
     obtain ⟨z, rfl⟩ := Finset.card_eq_one.mp hsone
     have heq : γ u = z := by
       simpa only [Finset.coe_singleton, convexHull_singleton, mem_singleton_iff] using
-        openSimplex_subset_convexHull _ hzs
+        DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hzs
     apply huZ
     change {γ u} ∈ R.faces
     simpa only [heq] using hsR

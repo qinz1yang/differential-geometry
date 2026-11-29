@@ -66,7 +66,7 @@ theorem exists_coarse_edge_at_subdivision_vertex_of_map_eq
       intro h1
       obtain ⟨a, ha⟩ := Finset.card_eq_one.mp h1
       have hva : v = a := by
-        have hvc := openSimplex_subset_convexHull σ hvσ
+        have hvc := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ hvσ
         simpa only [ha, Finset.coe_singleton, convexHull_singleton, mem_singleton_iff] using hvc
       exact hv (by simpa only [ha, hva] using hσ)
     omega

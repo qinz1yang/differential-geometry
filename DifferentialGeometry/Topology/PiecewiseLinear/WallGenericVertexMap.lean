@@ -1928,8 +1928,8 @@ theorem faces_cases_of_simplicialMap_eq_of_guard
     rw [Fintype.card_coe] at h
     rw [finrank_euclideanSpace_fin] at h2
     omega
-  have hx₁h := openSimplex_subset_convexHull σ₁ hx₁
-  have hx₂h := openSimplex_subset_convexHull σ₂ hx₂
+  have hx₁h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₁ hx₁
+  have hx₂h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₂ hx₂
   have key : (σ₁ ∪ σ₂).card ≤ 4 → ((σ₁ ∪ σ₂) ∩ Bv).card ≤ 3 → False := by
     intro h4 h3
     have hsR : ((σ₁ ∪ σ₂ : Finset _) : Set (EuclideanSpace ℝ (Fin 2))) ⊆ R.vertices := by
@@ -2075,8 +2075,8 @@ theorem notMem_wallSystemSkeleton_of_generic (D : SingularTwoCell M) {Eb : Set M
   have hzS : simplicialMap R φ x₁ ∈ S j := by
     rw [← (hgR x₁ hRx₁).2, hgx₁]
     exact hj
-  have hx₁h := openSimplex_subset_convexHull _ hx₁o
-  have hx₂h := openSimplex_subset_convexHull _ hx₂o
+  have hx₁h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx₁o
+  have hx₂h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx₂o
   have hw₁p : ∀ v ∈ carrierFace R x₁, 0 < weights (carrierFace R x₁) x₁ v := fun v hv =>
     ((mem_openSimplex_iff_weights_pos (R.indep hσ₁) subset_rfl hx₁h).mp hx₁o v hv).mpr hv
   have hw₂p : ∀ v ∈ carrierFace R x₂, 0 < weights (carrierFace R x₂) x₂ v := fun v hv =>
@@ -2169,8 +2169,8 @@ theorem notMem_wallSystemCell_of_generic_edge (D : SingularTwoCell M) {BdM Eb : 
     rw [← (hgR x₁ hRx₁).2.2, ← (hgR x₂ hRx₂).2.2, hgx₁, hgx₂]
   have hcases := faces_cases_of_simplicialMap_eq_of_guard hℓ hguard htri hσ₁ hσ₂ hfr₁ hfr₂
     hx₁o hx₂o hne hpeq
-  have hx₁h := openSimplex_subset_convexHull _ hx₁o
-  have hx₂h := openSimplex_subset_convexHull _ hx₂o
+  have hx₁h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx₁o
+  have hx₂h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx₂o
   have hw₁p : ∀ v ∈ carrierFace R x₁, 0 < weights (carrierFace R x₁) x₁ v := fun v hv =>
     ((mem_openSimplex_iff_weights_pos (R.indep hσ₁) subset_rfl hx₁h).mp hx₁o v hv).mpr hv
   have hw₂p : ∀ v ∈ carrierFace R x₂, 0 < weights (carrierFace R x₂) x₂ v := fun v hv =>
@@ -2302,8 +2302,8 @@ theorem exists_wallSystemCells_of_generic_crossing (D : SingularTwoCell M) {BdM 
   have hσne : σ₁ ≠ σ₂ := fun h => by
     rw [h, Finset.inter_self] at hint12
     omega
-  have hx₁h := openSimplex_subset_convexHull _ hx₁o
-  have hx₂h := openSimplex_subset_convexHull _ hx₂o
+  have hx₁h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx₁o
+  have hx₂h := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hx₂o
   have hw₁p : ∀ v ∈ σ₁, 0 < weights σ₁ x₁ v := fun v hv =>
     ((mem_openSimplex_iff_weights_pos (R.indep hσ₁) subset_rfl hx₁h).mp hx₁o v hv).mpr hv
   have hw₂p : ∀ v ∈ σ₂, 0 < weights σ₂ x₂ v := fun v hv =>
@@ -2442,9 +2442,9 @@ theorem exists_wallSystemCells_of_generic_crossing (D : SingularTwoCell M) {BdM 
       exact h₂
     exact Finset.Subset.antisymm
       (face_subset_of_mem_openSimplex_of_mem_convexHull R hσ₁ hσ₂ ho₁
-        (openSimplex_subset_convexHull σ₂ ho₂))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₂ ho₂))
       (face_subset_of_mem_openSimplex_of_mem_convexHull R hσ₂ hσ₁ ho₂
-        (openSimplex_subset_convexHull σ₁ ho₁))
+        (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull σ₁ ho₁))
   have hνz : ν z = 0 := by
     rw [hzy]
     exact (hνw y hyU').mp hyw

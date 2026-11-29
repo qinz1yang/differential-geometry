@@ -181,7 +181,7 @@ theorem stellarComplex_space (hσ' : (σ₀.erase a).Nonempty) :
     · rcases (mem_coneComplex_space_iff _).mp hx with rfl | ⟨z, hz, r, hr0, hr1, rfl⟩
       · refine (simplexBoundary _ hT').convexHull_subset_space
           (mem_simplexBoundary_faces_iff.mpr ⟨hτ₀T', hτ₀ne, fun h => ?_⟩)
-          (openSimplex_subset_convexHull _ hc)
+          (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hc)
         obtain ⟨v, hv⟩ := hσ'
         exact hdisj v hv (h ▸ hσ'T' hv)
       · obtain ⟨σ, ⟨hσne, hσT, hA⟩, hzσ⟩ := (simplexAvoiding _ hT' _).mem_space_iff.mp hz
@@ -199,7 +199,7 @@ theorem stellarComplex_space (hσ' : (σ₀.erase a).Nonempty) :
         · rw [add_smul_sub_eq_combo]
           exact (convex_convexHull ℝ _)
             (convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_left)
-              (openSimplex_subset_convexHull _ hc))
+              (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hc))
             (convexHull_mono (Finset.coe_subset.mpr Finset.subset_union_right) hzσ)
             (by linarith) hr0.le (by ring)
   · intro x hx

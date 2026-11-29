@@ -575,7 +575,7 @@ theorem simplexParam_mapsTo [AddCommGroup E] [Module ℝ E] (r : LinearOrder E) 
 theorem simplexParam_mapsTo_space [AddCommGroup E] [Module ℝ E] (r : LinearOrder E)
     {K : Geometry.SimplicialComplex ℝ E} {S : Finset E} (hSK : S ∈ K.faces) (hS : S.card = 4) :
     MapsTo (simplexParam r hS) openStdSimplex3 K.space := fun _ hy =>
-  K.convexHull_subset_space hSK (openSimplex_subset_convexHull S (simplexParam_mapsTo r hS hy))
+  K.convexHull_subset_space hSK (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull S (simplexParam_mapsTo r hS hy))
 
 theorem continuous_simplexParam [NormedAddCommGroup E] [NormedSpace ℝ E] (r : LinearOrder E)
     {S : Finset E} (hS : S.card = 4) : Continuous (simplexParam r hS) :=
@@ -772,7 +772,7 @@ theorem exists_bipyramid [NormedAddCommGroup E] [NormedSpace ℝ E] (r : LinearO
     have hy : t i ∈ affineSpan ℝ (T : Set E) :=
       mem_affineSpan ℝ (Finset.orderEmbOfFin_mem T hTc i)
     have hxspan : x ∈ affineSpan ℝ (T : Set E) :=
-      convexHull_subset_affineSpan (T : Set E) (openSimplex_subset_convexHull T hx)
+      convexHull_subset_affineSpan (T : Set E) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T hx)
     have h0 : ℓ (t i - x) = 0 := by
       apply hℓT
       simpa only [direction_affineSpan, vsub_eq_sub] using

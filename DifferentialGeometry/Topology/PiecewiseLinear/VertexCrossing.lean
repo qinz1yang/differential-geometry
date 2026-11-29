@@ -72,7 +72,7 @@ theorem hasPLCrossingAt_fiber_of_geometricLink_section
     simplexComplex_space T hT (Finset.card_pos.mp (by omega))
   obtain ⟨M₁, hM₁, hM₁finite, h0M₁⟩ := exists_isSubdivision_singleton_mem M₀ (by
     rw [hM₀space]
-    exact openSimplex_subset_convexHull T h0T')
+    exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull T h0T')
   let _ : Finite M₁.faces := hM₁finite.to_subtype
   obtain ⟨C, hC, -, -, -, hCnhds⟩ :=
     exists_affineIndependent_openSimplex_subset (n := 2) hdimE (0 : E) Filter.univ_mem

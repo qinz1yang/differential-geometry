@@ -134,12 +134,12 @@ theorem exists_geometricLink_pair_openSegment_of_openSimplex_two
   have hpos : ∀ᶠ t : ℝ in 𝓝 0, 0 < t → q + t • d ∈ G.space := by
     filter_upwards [eventually_mem_openSimplex_of_mem_vectorSpan hqs hdspan] with t ht
     intro _
-    exact hsG (openSimplex_subset_convexHull _ ht)
+    exact hsG (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ ht)
   have hneg : ∀ᶠ t : ℝ in 𝓝 0, 0 < t → q + t • (-d) ∈ G.space := by
     filter_upwards [eventually_mem_openSimplex_of_mem_vectorSpan hqs
       (Submodule.neg_mem _ hdspan)] with t ht
     intro _
-    exact hsG (openSimplex_subset_convexHull _ ht)
+    exact hsG (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ ht)
   exact exists_geometricLink_pair_openSegment_of_opposite_rays G hG hq hd hpos hneg
 
 end
@@ -217,7 +217,7 @@ theorem eventually_geometricLink_section_encard_le_two_of_triangle_facet
     hfinjR.mono (insert_subset_insert hlinkV)
   have hfinjT : InjOn f (T : Set E) := hfinj.mono subset_union_right
   have hcap := geometricLink_section_subsingleton_of_simplex_facet
-    T hT hcard ha (openSimplex_subset_convexHull _ hq) N hNspace f hfinjT
+    T hT hcard ha (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _ hq) N hNspace f hfinjT
   exact geometricLink_section_encard_le_two_of_faces_cover R M N hcover f
     (hf hfinjM) hcap
 
@@ -772,7 +772,7 @@ theorem mem_or_exists_mem_openSimplex_erase_of_mem_simplexBoundary_space
   by_cases hscard : s.card = 1
   · obtain ⟨a, rfl⟩ := Finset.card_eq_one.mp hscard
     have hqa : q = a := by
-      have hqconv := openSimplex_subset_convexHull ({a} : Finset E) hqs
+      have hqconv := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull ({a} : Finset E) hqs
       simpa only [Finset.coe_singleton, convexHull_singleton, mem_singleton_iff] using hqconv
     left
     exact hqa ▸ hs.1 (Finset.mem_singleton_self a)

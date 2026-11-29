@@ -1220,7 +1220,7 @@ theorem exists_card_eq_three_inter_ball_subset (L : Geometry.SimplicialComplex �
       ∃ ρ > 0, L.space ∩ ball x ρ ⊆ convexHull ℝ (τ : Set E3) := by
   classical
   obtain ⟨τ, hτ, hxτ⟩ := exists_face_mem_openSimplex L hx
-  have hxτc : x ∈ convexHull ℝ (τ : Set E3) := openSimplex_subset_convexHull τ hxτ
+  have hxτc : x ∈ convexHull ℝ (τ : Set E3) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull τ hxτ
   have hτ3 : τ.card = 3 := by
     have hle := card_le_three_of_interior_eq_empty L hint hτ
     by_contra hne

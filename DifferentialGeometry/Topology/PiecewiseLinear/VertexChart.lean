@@ -51,7 +51,7 @@ theorem starHomeo_spec (hsph : IsPLSphere n (SimplicialComplex.geometricLink K {
 theorem openSimplex_stdVertices_subset_stdSimplex :
     Analysis.Convex.openSimplex (stdVertices n) ⊆ Convexity.StdSimplex.coordinateSet ℝ (Fin (n + 2)) := by
   rw [← convexHull_stdVertices]
-  exact openSimplex_subset_convexHull _
+  exact DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull _
 
 omit [FiniteDimensional ℝ E] [Finite K.faces] in
 theorem apex_mem_space' (hp : {p} ∈ K.faces) : p ∈ K.space :=
