@@ -722,7 +722,7 @@ private lemma partialDeriv_chartDeTurckVFComp_continuous_of_hC2
               (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) (g_DT t) α a b k) y -
                 DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y)) := by
     intro t _
-    exact partialDeriv_chartDeTurckVFComp_eq (I := I) (g_DT t) g_bg α m k hy
+    exact DifferentialGeometry.Geometry.Connection.partialDeriv_chartRaisedConnectionDifference_eq (I := I) (g_DT t) g_bg α m k hy
   refine ContinuousOn.congr ?_ heq
   refine continuousOn_finsetSum _ (fun a _ => ?_)
   refine continuousOn_finsetSum _ (fun b _ => ?_)

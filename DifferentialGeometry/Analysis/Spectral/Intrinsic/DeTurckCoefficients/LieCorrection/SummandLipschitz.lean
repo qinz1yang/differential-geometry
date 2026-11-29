@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.Christoffel.Perturbation
+public import DifferentialGeometry.Geometry.Connection.Coordinates.ConnectionDifference
 public import DifferentialGeometry.Geometry.Metric.DeTurck.Coordinates.Components
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Basic.Real.Basic
@@ -111,73 +112,6 @@ private lemma chartChristoffel_differentiableAt_int
     DifferentiableAt ℝ (chartChristoffel (I := I) g α a b k) y :=
   ((chartChristoffel_contDiffOn_int (I := I) g α a b k).contDiffAt
     (isOpen_interior.mem_nhds hy)).differentiableAt (by simp)
-
-omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
-omit [NeZero (Module.finrank ℝ E)] in
-theorem partialDeriv_chartDeTurckVFComp_eq
-    (g g_bg : SmoothRiemannianMetric I M) (α : M)
-    (m k : Fin (Module.finrank ℝ E)) {y : E}
-    (hy : y ∈ interior (extChartAt I α).target) :
-    DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartDeTurckVFComp (I := I) g g_bg α k) y =
-      ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartInvGramOnE (I := I) g α a b) y *
-            (chartChristoffel (I := I) g α a b k y -
-              chartChristoffel (I := I) g_bg α a b k y)
-          + chartInvGramOnE (I := I) g α a b y *
-            (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g α a b k) y -
-              DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g_bg α a b k) y)) := by
-  classical
-  have heq : chartDeTurckVFComp (I := I) g g_bg α k =
-      fun z : E => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) g α a b z *
-          (chartChristoffel (I := I) g α a b k z -
-            chartChristoffel (I := I) g_bg α a b k z) := by
-    rfl
-  rw [show DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartDeTurckVFComp (I := I) g g_bg α k) y =
-        DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
-          (fun z : E => ∑ a : Fin (Module.finrank ℝ E), ∑ b : Fin (Module.finrank ℝ E),
-            chartInvGramOnE (I := I) g α a b z *
-              (chartChristoffel (I := I) g α a b k z -
-                chartChristoffel (I := I) g_bg α a b k z)) y from by rw [heq]]
-  have hsummand_diff : ∀ a b : Fin (Module.finrank ℝ E),
-      DifferentiableAt ℝ
-        (fun z : E => chartInvGramOnE (I := I) g α a b z *
-          (chartChristoffel (I := I) g α a b k z -
-            chartChristoffel (I := I) g_bg α a b k z)) y := by
-    intro a b
-    exact (RicciFlow.DeTurck.RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g α a b hy).mul
-      ((chartChristoffel_differentiableAt_int (I := I) g α a b k hy).sub
-        (chartChristoffel_differentiableAt_int (I := I) g_bg α a b k hy))
-  have hinner_diff : ∀ a : Fin (Module.finrank ℝ E),
-      DifferentiableAt ℝ
-        (fun z : E => ∑ b : Fin (Module.finrank ℝ E),
-          chartInvGramOnE (I := I) g α a b z *
-            (chartChristoffel (I := I) g α a b k z -
-              chartChristoffel (I := I) g_bg α a b k z)) y :=
-    fun a => DifferentiableAt.fun_sum (fun b _ => hsummand_diff a b)
-  rw [partialDeriv_sum (i := m) Finset.univ
-      (fun a => fun z : E => ∑ b : Fin (Module.finrank ℝ E),
-        chartInvGramOnE (I := I) g α a b z *
-          (chartChristoffel (I := I) g α a b k z -
-            chartChristoffel (I := I) g_bg α a b k z))
-      (fun a _ => hinner_diff a)]
-  refine Finset.sum_congr rfl (fun a _ => ?_)
-  rw [partialDeriv_sum (i := m) Finset.univ
-      (fun b => fun z : E => chartInvGramOnE (I := I) g α a b z *
-        (chartChristoffel (I := I) g α a b k z -
-          chartChristoffel (I := I) g_bg α a b k z))
-      (fun b _ => hsummand_diff a b)]
-  refine Finset.sum_congr rfl (fun b _ => ?_)
-  rw [partialDeriv_mul (i := m) (chartInvGramOnE (I := I) g α a b)
-      (fun z : E => chartChristoffel (I := I) g α a b k z -
-        chartChristoffel (I := I) g_bg α a b k z)
-      (RicciFlow.DeTurck.RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g α a b hy)
-      ((chartChristoffel_differentiableAt_int (I := I) g α a b k hy).sub
-        (chartChristoffel_differentiableAt_int (I := I) g_bg α a b k hy))]
-  rw [partialDeriv_sub (i := m) (chartChristoffel (I := I) g α a b k)
-      (chartChristoffel (I := I) g_bg α a b k)
-      (chartChristoffel_differentiableAt_int (I := I) g α a b k hy)
-      (chartChristoffel_differentiableAt_int (I := I) g_bg α a b k hy)]
 
 omit [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 private lemma exists_chartChristoffel_diff_bound_on_compact
@@ -419,7 +353,7 @@ theorem chartDeTurckVFComp_partialDeriv_abs_le
     |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartDeTurckVFComp (I := I) g g_bg α k) y| ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * (D * P + M_b * R) := by
   classical
-  rw [partialDeriv_chartDeTurckVFComp_eq (I := I) g g_bg α m k hy]
+  rw [DifferentialGeometry.Geometry.Connection.partialDeriv_chartRaisedConnectionDifference_eq (I := I) g g_bg α m k hy]
   calc
     |∑ a : Fin (Module.finrank ℝ E),
         ∑ b : Fin (Module.finrank ℝ E),
@@ -549,8 +483,8 @@ theorem partialDeriv_chartDeTurckVFComp_sub_abs_le
       (Module.finrank ℝ E : ℝ) ^ 2 * (Cd * P + D * CΓ + Cinv * R + M_b * CdΓ) *
         DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y := by
   classical
-  rw [partialDeriv_chartDeTurckVFComp_eq (I := I) g₁ g_bg α m k hy,
-    partialDeriv_chartDeTurckVFComp_eq (I := I) g₂ g_bg α m k hy,
+  rw [DifferentialGeometry.Geometry.Connection.partialDeriv_chartRaisedConnectionDifference_eq (I := I) g₁ g_bg α m k hy,
+    DifferentialGeometry.Geometry.Connection.partialDeriv_chartRaisedConnectionDifference_eq (I := I) g₂ g_bg α m k hy,
     ← Finset.sum_sub_distrib]
   set jet2 : ℝ := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y with hjet2_def
   have hjet2_nn : 0 ≤ jet2 := DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum_nonneg _ _ _ _

@@ -78,8 +78,8 @@ theorem partialDeriv_chartDeTurckVFComp_sub_eq
               (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₁ α a b k) y -
                 DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartChristoffel (I := I) g₂ α a b k) y))) := by
   classical
-  rw [partialDeriv_chartDeTurckVFComp_eq (I := I) g₁ g_bg α m k hy,
-    partialDeriv_chartDeTurckVFComp_eq (I := I) g₂ g_bg α m k hy,
+  rw [DifferentialGeometry.Geometry.Connection.partialDeriv_chartRaisedConnectionDifference_eq (I := I) g₁ g_bg α m k hy,
+    DifferentialGeometry.Geometry.Connection.partialDeriv_chartRaisedConnectionDifference_eq (I := I) g₂ g_bg α m k hy,
     ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl (fun a _ => ?_)
   rw [← Finset.sum_sub_distrib]

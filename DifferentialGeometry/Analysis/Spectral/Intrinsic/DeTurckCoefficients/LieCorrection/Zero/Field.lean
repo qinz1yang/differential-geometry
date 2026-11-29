@@ -1766,7 +1766,7 @@ private lemma lieCorrectionZero_pd_vfcomp_center (gA gB : SmoothRiemannianMetric
   have hy := extChartAt_target_subset_interior_of_boundaryless (I := I) x (mem_extChartAt_target x)
   rw [show (fun y => RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) gA gB x k y) =
     RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I) gA gB x k from rfl,
-    partialDeriv_chartDeTurckVFComp_eq (I := I) gA gB x m k hy]
+    DifferentialGeometry.Geometry.Connection.partialDeriv_chartRaisedConnectionDifference_eq (I := I) gA gB x m k hy]
   exact Finset.sum_congr rfl (fun a _ => Finset.sum_congr rfl (fun b _ => by
     rw [chartInvGramOnE_extChartAt_self (I := I) gA x a b]))
 section LieCorrectionZeroMasterValue

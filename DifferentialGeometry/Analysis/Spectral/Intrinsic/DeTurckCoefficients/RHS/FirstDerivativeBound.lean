@@ -364,7 +364,7 @@ private lemma vfD_diffAt
   have hEq : F =ᶠ[𝓝 y]
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartDeTurckVFComp (I := I) g g_bg α k) := by
     filter_upwards [isOpen_interior.mem_nhds hy] with z hz
-    exact (partialDeriv_chartDeTurckVFComp_eq (I := I) g g_bg α m k hz).symm
+    exact (DifferentialGeometry.Geometry.Connection.partialDeriv_chartRaisedConnectionDifference_eq (I := I) g g_bg α m k hz).symm
   exact hF.congr_of_eventuallyEq hEq.symm
 
 omit [NeZero (Module.finrank ℝ E)] in
