@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedConnectionFirstOrderBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.VectorBundleFirstOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.LieCorrection.UniformFirstOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.RiemannFirstOrderBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.DeTurckLie.CovariantDerivativeInsertionBackgroundDifference
 

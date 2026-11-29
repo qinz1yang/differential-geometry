@@ -2,20 +2,18 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.LieCorrection.ZeroOrder.VectorBundle.Expansion
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.MixedTensorSecondOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
 
-@[expose] public section
+public section
 
 set_option autoImplicit false
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold MeasureTheory Set DifferentialGeometry.Tensor0SBundle
 open scoped Manifold Topology ContDiff ENNReal BigOperators
 
-namespace DifferentialGeometry.RicciFlow.IntrinsicSpectral
+namespace DifferentialGeometry.Analysis.Spectral
 
 open DifferentialGeometry.CheegerGromovCompactness
 open DifferentialGeometry.Integral.L2
@@ -25,10 +23,13 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 open DifferentialGeometry.Analysis.Elliptic
 open DifferentialGeometry.Analysis.Sobolev
 open DifferentialGeometry.Analysis.Spectral
+open DifferentialGeometry.RicciFlow
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurck
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
+open DifferentialGeometry.Geometry.Connection
+open DifferentialGeometry.Geometry.Curvature
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -36,6 +37,41 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
+
+theorem connSec_h1_uniform
+    (hDim : Module.finrank ℝ E = 3)
+    (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 0 ≤ Λ)
+    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
+    ∃ B : ℝ → ℝ,
+      (∀ R : ℝ, 0 ≤ R → 0 ≤ B R) ∧
+      ∀ g₀ : SmoothRiemannianMetric I M,
+        MetricUniformEquivalentOn (I := I) Set.univ gBase g₀ Λ →
+        MetricCovDerivOrderBoundOn (I := I) Set.univ 1 g₀ gBase Λ →
+        MetricCovDerivOrderBoundOn (I := I) Set.univ 2 g₀ gBase Λ →
+        ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2),
+          (∀ (y : M) (v w : TangentSpace I y),
+            g₁.inner y v w = g₀.inner y v w +
+              ccTensorBilinSymm (I := I) g₀ P y v w) →
+          ∀ {δ : ℝ}, δ ≤ δ₀ → 0 ≤ δ →
+          gFibreOpBound (I := I) (M := M) g₀
+              (ccTensorBilinSymm (I := I) g₀ P) δ →
+          ∀ R : ℝ, 0 ≤ R →
+          (∑ j ∈ Finset.range 3,
+            ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) ≤ R ^ 2 →
+          (∑ i ∈ Finset.range 2,
+            ‖iteratedCovGrad (I := I) g₀ 1 2 i
+              (connectionDifferenceSection (I := I) g₁ g₀)‖ ^ 2) ≤ (B R) ^ 2 := by
+  classical
+  obtain ⟨C, hC, hpt⟩ := connectionDifference_grid_uniform (I := I) (M := M) hδ₀
+  obtain ⟨B, hB, hlow⟩ := exists_uniform_lowJetGrid_h1_bound
+    (I := I) (M := M) hDim gBase hΛ (r := 1) (s := 2) C hC
+  refine ⟨B, hB, ?_⟩
+  intro g₀ hEq hjet1 hjet2 g₁ P htie δ hδ_le hδ_nonneg hbound R hR hP
+  refine hlow g₀ hEq hjet1 hjet2 P
+    (connectionDifferenceSection (I := I) g₁ g₀) R hR hP ?_
+  intro i _ x
+  simpa only [lowJetGrid, Combinatorics.compositionGrid] using
+    hpt g₀ g₁ P htie hδ_le hδ_nonneg hbound i x
 
 theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -323,6 +359,6 @@ theorem lieCorrectionZeroVectorBundle_h1_uniform_bound
       dsimp only [B0, B1, F, Ob, Nb, Ib, Sb, Ωb, Cb]
       ring
 
-end DifferentialGeometry.RicciFlow.IntrinsicSpectral
+end DifferentialGeometry.Analysis.Spectral
 
 end
