@@ -7,6 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Application.CovariantTensorBounds
 
 public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
 
 @[expose] public section
 

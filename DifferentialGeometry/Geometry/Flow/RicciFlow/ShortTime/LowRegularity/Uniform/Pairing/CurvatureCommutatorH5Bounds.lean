@@ -3,6 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.SecondDerivativePairing.FirstOrderCoefficient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.TopOrderH3Bounds
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Jet.Order.First
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.OperatorField.UniformProduct
 
 @[expose] public section
 
@@ -27,7 +28,8 @@ open DifferentialGeometry.Analysis.Elliptic
   (exists_iteratedCovGrad_pointwiseTensorCurv_l2Norm_le)
 open DifferentialGeometry.Analysis.Spectral (operatorFieldApply operatorFieldComposition_zero_eq_operatorFieldApply ccTensorToHs cc_h1_jet_sq deTurckMetricPrincipalDefectTotal iteratedCovGrad_comp_norm norm_ccHs_eq_smoothHs oneMinusConnLapSmooth one_minus_connection_laplacian_squared_pairing_h3_h1_bound smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap)
 open DifferentialGeometry.Analysis.Spectral (iteratedCovGrad_sum_le_spectralNorm)
-open DifferentialGeometry.Analysis.Sobolev (h1_norm_sq_jet)
+open DifferentialGeometry.Analysis.Sobolev
+  (h1_norm_sq_jet operatorFieldComposition_h2_uniform_bound)
 
 open DifferentialGeometry.Geometry.Curvature (pointwiseTensorCurv)
 

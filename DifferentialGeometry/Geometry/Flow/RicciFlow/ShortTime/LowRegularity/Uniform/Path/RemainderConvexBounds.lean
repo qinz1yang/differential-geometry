@@ -3,8 +3,8 @@ module
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.DeTurckLieFirstOrderBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurckCoefficients.RHS.ZeroOrderTameBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.FirstOrderBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.LowOrderRicciBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.RicciConnectionDifferenceFirstOrderBounds
+public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.Remainder.UniformCoefficients
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.RicciDeTurck.ConnectionDifference.OrderOne.CoefficientTameEnvelope
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.DeTurckLie.ConnectionDifferenceDerivativeCoefficient
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Remainder.TailFirstOrderBounds
 
@@ -340,7 +340,7 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_h2_uniform_bound
   classical
   obtain ⟨C, hC⟩ := exists_convex_jets (I := I) (M := M) gBase hΛ
   obtain ⟨Br0, Br1, hBr0, hBr1, hric⟩ :=
-    DifferentialGeometry.RicciFlow.exists_uniform_linearizedRicciConnectionDifferenceOrder1CoeffField_jet_two_tame_bound (IU := I) (MU := M) hDim gBase hΛ hδ₀_lt
+    DifferentialGeometry.Analysis.Parabolic.TensorSpectral.exists_uniform_linearizedRicciConnectionDifferenceOrder1CoeffField_jet_two_tame_bound (IU := I) (MU := M) hDim gBase hΛ hδ₀_lt
   obtain ⟨Bl0, Bl1, hBl0, hBl1, hlie⟩ :=
     deTurckLieFirstOrder_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ hδ₀_lt
   let R0 : ℝ → ℝ := fun R => Br0 (C.secondOrder * R)
