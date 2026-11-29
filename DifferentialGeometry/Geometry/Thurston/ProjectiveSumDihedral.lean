@@ -580,7 +580,7 @@ theorem projectiveSumStandardDihedralPresentation :
     projectiveThreeSpaceLift.{u} projectiveThreeSpaceAntipodalPresentation
 
 theorem dihedralCylinderQuotientIsProjectiveSum
-    (Z : Type u) [TopologicalSpace Z] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Z] [IsManifold (𝓡 3) ∞ Z]
+    (Z : Type u) [TopologicalSpace Z] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Z]
     (c₁ c₂ : ℝ) (hne : c₁ ≠ c₂)
     (pr : CylinderQuotientPresentation (dihedralGroup c₁ c₂) Z) :
     Nonempty (Z ≃ₘ⟮𝓡 3, 𝓡 3⟯
