@@ -217,7 +217,7 @@ theorem grad_halfSqDist_min
       rw [riemannianEDist_self, ENNReal.toReal_zero] at hlen
       exact hlen
     have hinner0 : g.inner q v v = 0 := by
-      nlinarith [Real.sq_sqrt (gInner_self_nonneg (I := I) g q v)]
+      nlinarith [Real.sq_sqrt (metric_inner_self_nonneg (I := I) g q v)]
     have hv0 : v = 0 := by
       by_contra hv
       exact absurd hinner0 (ne_of_gt (g.pos q v hv))

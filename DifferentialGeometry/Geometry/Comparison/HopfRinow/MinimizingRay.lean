@@ -198,7 +198,7 @@ theorem exists_minimizing_ray
     have hL_ne : L ≠ 0 := ne_of_gt hL_pos
     let u : TangentSpace I p := L⁻¹ • v
     have hinner_v : g.inner p v v = L ^ 2 := by
-      rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hv_len]
+      rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p v), hv_len]
     have hu : g.inner p u u = 1 := by
       change g.inner p (L⁻¹ • v) (L⁻¹ • v) = 1
       rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L⁻¹ v, hinner_v]

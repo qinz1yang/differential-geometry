@@ -497,7 +497,7 @@ theorem zero_radial_mvfderiv_close_slim_coord
   have hd0 : 0 < d := by rw [hdeq]; positivity
   rw [← hd] at hvv
   exact sgp03_zero_saturation_bound_BAUGP (g.inner x) (g.symm x)
-    (fun z => gInner_self_nonneg g x z)
+    (fun z => metric_inner_self_nonneg g x z)
     (mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x)
     (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x)
     hri hR0 hd0 hr haabs hσε' hζε hε0 hε1 hεθ hF hH v hvv hfw hhw w

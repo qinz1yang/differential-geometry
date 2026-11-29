@@ -502,7 +502,7 @@ private theorem exists_mem_of_acute_unit
     rw [hpoly]
     exact (continuous_const.add ((continuous_const.mul continuous_id).mul continuous_const)).add
       ((continuous_id.pow 2).mul continuous_const)
-  have hQsnonneg : ∀ s : ℝ, 0 ≤ Qs s := fun s => gInner_self_nonneg (I := I) g y (XW s)
+  have hQsnonneg : ∀ s : ℝ, 0 ≤ Qs s := fun s => metric_inner_self_nonneg (I := I) g y (XW s)
   have hQs0 : Qs 0 = r ^ 2 := by
     rw [hQs 0]
     ring
@@ -702,7 +702,7 @@ private theorem exists_mem_of_acute_unit
     have hunit_u : g.inner (cur s) u u = 1 := by
       have hsq : sp s ^ 2 = g.inner (cur s) (Vel s) (Vel s) := by
         rw [hspdef]
-        exact Real.sq_sqrt (gInner_self_nonneg (I := I) g (cur s) (Vel s))
+        exact Real.sq_sqrt (metric_inner_self_nonneg (I := I) g (cur s) (Vel s))
       rw [hudef, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (cur s) (sp s)⁻¹ (Vel s), ← hsq]
       rw [inv_pow, inv_mul_cancel₀ (pow_ne_zero 2 hspne)]
     have hyreach : intrinsicGeodesic (I := I) g hEnorm (cur s) uy ρ = y := by

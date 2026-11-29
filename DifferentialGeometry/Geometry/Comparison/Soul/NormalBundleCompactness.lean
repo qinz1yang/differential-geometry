@@ -64,7 +64,7 @@ theorem exists_tangent_radius_subset_of_isOpen
   have hr : 0 < r := Real.sqrt_pos.2 (g.pos x v hv0)
   have hunit : g.inner x (r⁻¹ • v) (r⁻¹ • v) = 1 := by
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x r⁻¹ v,
-      ← Real.sq_sqrt (gInner_self_nonneg (I := I) g x v), inv_pow,
+      ← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x v), inv_pow,
       inv_mul_cancel₀ (pow_ne_zero 2 hr.ne')]
   let u : MetricUnitTangent g := ⟨⟨x, r⁻¹ • v⟩, hunit⟩
   have hrA : r ∈ A := hεA (by

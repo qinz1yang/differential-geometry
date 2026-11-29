@@ -43,7 +43,7 @@ theorem halfSqDist_eq_half_metric_of_sqrt_inner_eq_edist
     letI : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
     CenterOfMass.halfSqDist pt q = (1 / 2 : ℝ) * g.inner q v v := by
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
-  have hnonneg : 0 ≤ g.inner q v v := gInner_self_nonneg (I := I) g q v
+  have hnonneg : 0 ≤ g.inner q v v := metric_inner_self_nonneg (I := I) g q v
   have hdist : dist q pt = Real.sqrt (g.inner q v v) := by
     rw [HopfRinow.riemMetric_dist_eq (I := I) (M := M) q pt, hlen]
   unfold CenterOfMass.halfSqDist

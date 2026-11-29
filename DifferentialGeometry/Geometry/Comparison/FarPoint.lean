@@ -409,7 +409,7 @@ theorem farPoint_noLocalMin_of_geodesicAt
       dsimp only [L]
       rw [riemannianEDistOf_eq_riemannianEDist (I := I) g hEnorm])
   have hvInner : g.inner q v v = L ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g q v), hvNormL]
+    rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g q v), hvNormL]
   let w : TangentSpace I q := L⁻¹ • v
   have hwUnit : g.inner q w w = 1 := by
     dsimp only [w]

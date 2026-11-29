@@ -368,7 +368,7 @@ theorem exists_nullOrthonormalBasis3At
         Inner.inner Real (e i) (e j) = D.inner (e i) (e j) :=
       MetricFiberData.toCore_inner D (e i) (e j)
     change g.inner x (basis i) (basis j) = DifferentialGeometry.Geometry.Curvature.delta3 i j
-    rw [← TangentMetricData.inner_eq (tangentMetricData (I := I) g x)
+    rw [← TangentMetricData.realizes_inner (tangentMetricData (I := I) g x)
       (basis i) (basis j)]
     change D.inner (e i) (e j) = DifferentialGeometry.Geometry.Curvature.delta3 i j
     rw [← hinner]

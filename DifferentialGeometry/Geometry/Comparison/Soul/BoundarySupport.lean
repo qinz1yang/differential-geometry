@@ -533,7 +533,7 @@ theorem exists_unit_strict_support_relBoundary
   have hr : 0 < r := Real.sqrt_pos.2 (g.pos p u hune)
   refine ⟨r⁻¹ • u, ?_, ?_⟩
   · rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p r⁻¹ u,
-      ← Real.sq_sqrt (gInner_self_nonneg (I := I) g p u), inv_pow,
+      ← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p u), inv_pow,
       inv_mul_cancel₀ (pow_ne_zero 2 hr.ne')]
   · intro v hv
     rw [(g.inner p v).map_smul, smul_eq_mul, g.symm, heval]

@@ -102,7 +102,7 @@ theorem exists_rescaled_minimizing_geodesic (g : SmoothRiemannianMetric 𝓘(ℝ
       rw [← IsRiemannianManifold.out (I := 𝓘(ℝ, E3)), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
     rw [hdlen] at hlen
     refine ⟨v, ?_, fun R hR => ?_⟩
-    · rw [← hlen, Real.sq_sqrt (gInner_self_nonneg g x v)]
+    · rw [← hlen, Real.sq_sqrt (metric_inner_self_nonneg g x v)]
     · intro hMc gR hnR c t hct
       have h1 := intrinsicGeodesic_radialScaled_eq g hEnorm hR x (c • v)
       have h2 := intrinsicGeo_smul_apply g hEnorm x v c t
@@ -381,7 +381,7 @@ theorem coordinate_derivative (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U
     rw [hB, hB, g.symm x z z']
   have hpos : ∀ z : E3, 0 ≤ B z z := fun z => by
     rw [hB]
-    exact mul_nonneg (sq_nonneg _) (gInner_self_nonneg g x z)
+    exact mul_nonneg (sq_nonneg _) (metric_inner_self_nonneg g x z)
   let f : E3 →L[ℝ] ℝ := (ρ j / ρ i) • (mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x : E3 →L[ℝ] ℝ)
   let h : E3 →L[ℝ] ℝ := a • (mvfderiv 𝓘(ℝ, E3) (S.centre i hi).coord x : E3 →L[ℝ] ℝ)
   have hfapp : ∀ z : E3, f z = ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (S.centre j hj).coord x z :=

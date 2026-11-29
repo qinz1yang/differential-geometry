@@ -344,7 +344,7 @@ theorem calabiDist_hess_support_on_of_sectional_lower_bound_lt
     le_antisymm hpx_upper hpx_lower
   have hu_sq : g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
     have hsq := Real.sq_sqrt
-      (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
+      (metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
     rw [tail.endpointVector_norm] at hsq
     exact hsq.symm
   let e : TangentSpace I tail.splitPoint := tail.terminalLength⁻¹ • tail.endpointVector
@@ -442,7 +442,7 @@ theorem calabiDist_hess_support_on_of_sectional_lower_bound_lt
           hessFun (I := I) g (branchRadius (I := I) g tail.branch) x from hhess]
     exact hcomp Y
   refine htail_bound.trans ?_
-  have hnorm : 0 ≤ g.inner x Y Y := gInner_self_nonneg (I := I) g x Y
+  have hnorm : 0 ≤ g.inner x Y Y := metric_inner_self_nonneg (I := I) g x Y
   have hmodel :=
     Geometry.Riemannian.modelRadialLogDeriv_le hK tail.terminalLength_pos
   have hell : 1 / tail.terminalLength ≤ 2 / r := by

@@ -302,7 +302,7 @@ theorem exists_soul_normal_diffeomorph
       have hR : 0 < R := by linarith [hRmem.1]
       let v : normalSpace g S z.proj.1 := R⁻¹ • z.snd
       have hR2 : R ^ 2 = g.inner z.proj.1 z.snd.1 z.snd.1 :=
-        Real.sq_sqrt (gInner_self_nonneg g z.proj.1 z.snd.1)
+        Real.sq_sqrt (metric_inner_self_nonneg g z.proj.1 z.snd.1)
       have hv : g.inner z.proj.1 v.1 v.1 = 1 := by
         change g.inner z.proj.1 (R⁻¹ • z.snd.1) (R⁻¹ • z.snd.1) = 1
         rw [SmoothRiemannianMetric.metric_inner_smul_self, ← hR2]

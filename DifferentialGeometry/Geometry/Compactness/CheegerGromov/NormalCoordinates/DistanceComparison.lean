@@ -390,7 +390,7 @@ theorem NormalBallChart.MetricEquivOn.inv_dist_le
       exact hv
     have hlaunch : Y.metric.inner x w w = d ^ 2 := by
       have hnonneg : 0 ≤ Y.metric.inner x w w :=
-        gInner_self_nonneg (I := J) Y.metric x w
+        metric_inner_self_nonneg (I := J) Y.metric x w
       calc
         Y.metric.inner x w w = (Real.sqrt (Y.metric.inner x w w)) ^ 2 :=
           (Real.sq_sqrt hnonneg).symm
@@ -738,7 +738,7 @@ theorem NormalCoordMetricEquivOn.chart_dist_le
       exact hv
     have hlaunch : Y.metric.inner x w w = d ^ 2 := by
       have hnonneg : 0 ≤ Y.metric.inner x w w :=
-        gInner_self_nonneg (I := I) Y.metric x w
+        metric_inner_self_nonneg (I := I) Y.metric x w
       calc
         Y.metric.inner x w w = (Real.sqrt (Y.metric.inner x w w)) ^ 2 :=
           (Real.sq_sqrt hnonneg).symm

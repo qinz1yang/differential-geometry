@@ -161,7 +161,7 @@ theorem CalabiTail.inner_normalized_tangent
     g.inner tail.splitPoint (tail.terminalLength⁻¹ • tail.endpointVector) (tail.terminalLength⁻¹ • tail.endpointVector) = 1 := by
   have hu_sq : g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
     have hsq := Real.sq_sqrt
-      (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
+      (metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
     rw [tail.endpointVector_norm] at hsq
     exact hsq.symm
   rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g tail.splitPoint, hu_sq]
@@ -684,7 +684,7 @@ theorem CalabiSplitData.calabi_support_of_frame
       g.inner S.splitPoint S.endpointVector S.endpointVector = S.terminalLength ^ 2 := by
     have hsq :=
       Real.sq_sqrt
-        (gInner_self_nonneg (I := I) g S.splitPoint S.endpointVector)
+        (metric_inner_self_nonneg (I := I) g S.splitPoint S.endpointVector)
     rw [S.endpointVector_norm] at hsq
     exact hsq.symm
   have hgrad_norm :

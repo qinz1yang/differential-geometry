@@ -326,7 +326,7 @@ theorem exists_open_smooth_dist_of_minimizing_intrinsic_segment
     rw [dist_comm, hradial_s] at hwlen
     let z : TangentSpace I (gamma s) := s⁻¹ • w
     have hwSq : g.inner (gamma s) w w = s ^ 2 := by
-      rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g (gamma s) w), hwlen]
+      rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g (gamma s) w), hwlen]
     have hzUnit : g.inner (gamma s) z z = 1 := by
       dsimp only [z]
       rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (gamma s), hwSq, ← mul_pow,

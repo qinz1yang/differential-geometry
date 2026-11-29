@@ -107,7 +107,7 @@ theorem calabiDist_hess_support_on
     le_antisymm hpx_upper hpx_lower
   have hu_sq : g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
     have hsq := Real.sq_sqrt
-      (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
+      (metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
     rw [tail.endpointVector_norm] at hsq
     exact hsq.symm
   let e : TangentSpace I tail.splitPoint := tail.terminalLength⁻¹ • tail.endpointVector
@@ -188,7 +188,7 @@ theorem calabiDist_hess_support_on
     exact hcomp Y
   refine htail_bound.trans ?_
   apply (div_le_div_iff₀ tail.terminalLength_pos hr).2
-  have hnorm : 0 ≤ g.inner x Y Y := gInner_self_nonneg (I := I) g x Y
+  have hnorm : 0 ≤ g.inner x Y Y := metric_inner_self_nonneg (I := I) g x Y
   have hrell : r ≤ 2 * tail.terminalLength := by
     linarith [tail.half_le_terminalLength]
   nlinarith [mul_nonneg hnorm (sub_nonneg.mpr hrell)]

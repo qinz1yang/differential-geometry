@@ -234,7 +234,7 @@ theorem exists_halfSqDist_md
         _ = Real.sqrt (g.inner pt (ψ y) (ψ y)) := hdist hsd
     unfold CenterOfMass.halfSqDist
     rw [dist_comm y pt, hdisty,
-      Real.sq_sqrt (gInner_self_nonneg (I := I) g pt (ψ y))]
+      Real.sq_sqrt (metric_inner_self_nonneg (I := I) g pt (ψ y))]
   exact (hquad.congr_of_eventuallyEq heq).mdifferentiableAt one_ne_zero
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup

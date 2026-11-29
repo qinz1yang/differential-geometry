@@ -271,7 +271,7 @@ theorem gInner_unit_sq_le_one (g : SmoothRiemannianMetric I M) {p : M}
     simp only [gInner_sub_left, gInner_sub_right, gInner_smul_left, gInner_smul_right,
       ha, hb, g.symm p b a]
     ring
-  have hnn := gInner_self_nonneg (I := I) g p (b - g.inner p a b • a)
+  have hnn := metric_inner_self_nonneg (I := I) g p (b - g.inner p a b • a)
   rw [hexp] at hnn
   linarith
 
@@ -327,7 +327,7 @@ private theorem infDist_step_of_inner_nonpos
     simp only [hsub₂, hsubr, hsmul₂, hsmulr, he, hu, hue, heu]
     ring
   have hc2 : c ^ 2 ≤ 1 := by
-    have hnn := gInner_self_nonneg (I := I) g x (e - c • u)
+    have hnn := metric_inner_self_nonneg (I := I) g x (e - c • u)
     rw [hw2] at hnn
     linarith
   set n : ℝ := Real.sqrt (1 - c ^ 2) with hndef
@@ -686,7 +686,7 @@ private theorem exists_local_upper_support
     rw [← hγs]; exact hmaps (Ioo_subset_Icc_self hs)
   have hx : σ (s - r) ∈ C \ B := ⟨hxC, hsB'⟩
   rw [hγs]
-  rcases eq_or_lt_of_le (gInner_self_nonneg (I := I) g q v) with hv0 | hvpos
+  rcases eq_or_lt_of_le (metric_inner_self_nonneg (I := I) g q v) with hv0 | hvpos
   · have hveq : v = 0 := by
       by_contra hne
       exact absurd hv0.symm (ne_of_gt (g.pos q v hne))

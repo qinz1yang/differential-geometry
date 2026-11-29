@@ -265,19 +265,19 @@ private theorem gInner_sq_le_mul
   have hcs := InnerProductSpace.Core.inner_mul_inner_self_le
     (𝕜 := Real) (F := TangentSpace I x) v w
   have hvw : Inner.inner Real v w = g.inner x v w := by
-    exact Tensor0SBundle.TangentMetricData.inner_eq
+    exact Tensor0SBundle.TangentMetricData.realizes_inner
       (Tensor0SBundle.tangentMetricData (I := I) g x) v w
   have hwv : Inner.inner Real w v = g.inner x v w := by
     calc
       Inner.inner Real w v = g.inner x w v :=
-        Tensor0SBundle.TangentMetricData.inner_eq
+        Tensor0SBundle.TangentMetricData.realizes_inner
           (Tensor0SBundle.tangentMetricData (I := I) g x) w v
       _ = g.inner x v w := g.symm x w v
   have hvv : Inner.inner Real v v = g.inner x v v := by
-    exact Tensor0SBundle.TangentMetricData.inner_eq
+    exact Tensor0SBundle.TangentMetricData.realizes_inner
       (Tensor0SBundle.tangentMetricData (I := I) g x) v v
   have hww : Inner.inner Real w w = g.inner x w w := by
-    exact Tensor0SBundle.TangentMetricData.inner_eq
+    exact Tensor0SBundle.TangentMetricData.realizes_inner
       (Tensor0SBundle.tangentMetricData (I := I) g x) w w
   rw [hvw, hwv, hvv, hww] at hcs
   simpa [Real.norm_eq_abs, pow_two] using hcs
@@ -594,7 +594,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
       · intro v
         rw [hessFun_const]
         exact mul_nonneg (le_trans (by norm_num) (le_max_left _ _))
-          (Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g O v)
+          (DifferentialGeometry.metric_inner_self_nonneg (I := I) g O v)
     · have hfin :
           riemannianEDistOf (I := I) g O x ≠ (⊤ : ENNReal) := by
         simpa [riemannianEDistOf] using
@@ -686,7 +686,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
             distanceExhaustionProfile_second_deriv_eq_zero_of_lt_one hr]
           simp only [zero_mul, zero_add]
           exact mul_nonneg (le_trans (by norm_num) (le_max_left _ _))
-            (Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g x v)
+            (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v)
         · have hrone : 1 ≤ dist O x := le_of_not_gt hr
           have hrpos : 0 < dist O x := lt_of_lt_of_le (by norm_num) hrone
           have hDnonneg : 0 ≤ D := le_trans (by norm_num) hD
@@ -699,7 +699,7 @@ theorem exists_proper_distance_exhaustion_with_hessian_bound
               deriv (deriv distanceExhaustionProfile) (rho x) ≤ D :=
             (le_abs_self _).trans (hDsecond (rho x))
           have hqnonneg : 0 ≤ g.inner x v v :=
-            Geometry.Riemannian.Exponential.gInner_self_nonneg (I := I) g x v
+            DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v
           have hfrac : 2 * g.inner x v v / dist O x ≤
               2 * g.inner x v v := by
             rw [div_le_iff₀ hrpos]

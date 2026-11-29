@@ -120,7 +120,7 @@ theorem exists_smooth_outward_field_infDist
       simp only [map_add, map_smul, add_apply, _root_.smul_apply, smul_eq_mul,
         map_sub, sub_apply, g.symm q y x]
       ring
-    have hpos := mul_nonneg (mul_nonneg hα hβ) (gInner_self_nonneg g q (x - y))
+    have hpos := mul_nonneg (mul_nonneg hα hβ) (metric_inner_self_nonneg g q (x - y))
     have hbound : α * g.inner q x x + β * g.inner q y y < 4 := by
       by_cases hα0 : α = 0
       · have hβ1 : β = 1 := by linarith
