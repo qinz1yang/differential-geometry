@@ -326,7 +326,7 @@ theorem tail_not_conj_of_min
     rfl
   have hinner : g.inner O v v = r ^ 2 := by
     have hsqrt_sq :=
-      Real.sq_sqrt (gInner_self_nonneg (I := I) g O v)
+      Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g O v)
     rw [hlen] at hsqrt_sq
     simpa only [r] using hsqrt_sq.symm
   have heRev_unit : g.inner z₁.proj eRev eRev = 1 := by
@@ -485,7 +485,7 @@ theorem tail_no_conj
     rfl
   have hinner : g.inner O v v = r ^ 2 := by
     have hsqrt_sq :=
-      Real.sq_sqrt (gInner_self_nonneg (I := I) g O v)
+      Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g O v)
     rw [hlen] at hsqrt_sq
     simpa only [r] using hsqrt_sq.symm
   have heTail_unit : g.inner z.proj eTail eTail = 1 := by

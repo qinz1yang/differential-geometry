@@ -52,7 +52,7 @@ theorem segmentDom_no_conj
     exact Real.sqrt_pos.mpr (g.pos x v hv0)
   have hL_ne : L ≠ 0 := hL_pos.ne'
   have hinner : g.inner x v v = L ^ 2 := by
-    have h := Real.sq_sqrt (gInner_self_nonneg (I := I) g x v)
+    have h := Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v)
     simpa only [L] using h.symm
   have hu_unit : g.inner x u u = 1 := by
     dsimp only [u]

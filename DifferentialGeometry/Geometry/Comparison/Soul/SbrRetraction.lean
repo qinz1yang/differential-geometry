@@ -847,7 +847,7 @@ theorem exists_nearest_superlevel_limit_with_gradient_speed
   obtain ⟨hUnorm, hUvalue, _hUmax, _hUunique⟩ :=
     intrinsicGeneralizedGradient_unit_maximizer g hEnorm hF hconc (eta s) hG
   have hunit : g.inner (eta s) U U = 1 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg g (eta s) U)
+    have hsq := Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g (eta s) U)
     rw [hUnorm, one_pow] at hsq
     exact hsq.symm
   have hvalue : intrinsicRightDerivative g hEnorm F (eta s) U = r := hUvalue

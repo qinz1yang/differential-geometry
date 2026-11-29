@@ -2285,7 +2285,7 @@ private noncomputable def orthonormalBasisGeneralData
   calc
     g.inner x (b.toBasis i) (b.toBasis j) =
         D.metric.inner (b.toBasis i) (b.toBasis j) :=
-      (TangentMetricData.inner_eq D (b.toBasis i) (b.toBasis j)).symm
+      (TangentMetricData.realizes_inner D (b.toBasis i) (b.toBasis j)).symm
     _ = inner ℝ (b.toBasis i) (b.toBasis j) :=
       (MetricFiberData.toCore_inner D.metric (b.toBasis i) (b.toBasis j)).symm
     _ = if i = j then (1 : ℝ) else 0 := b.inner_eq_ite i j

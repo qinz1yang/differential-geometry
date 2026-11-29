@@ -188,10 +188,10 @@ theorem exp_inj_segmentInt [ConnectedSpace M] [PseudoEMetricSpace M]
   let u : TangentSpace I x := L⁻¹ • v
   let z : TangentSpace I x := L⁻¹ • w
   have hvinner : g.inner x v v = L ^ 2 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg (I := I) g x v)
+    have hsq := Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v)
     simpa only [L] using hsq.symm
   have hwinner : g.inner x w w = L ^ 2 := by
-    have hsq := Real.sq_sqrt (gInner_self_nonneg (I := I) g x w)
+    have hsq := Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x w)
     rw [hlen] at hsq
     exact hsq.symm
   have hu_unit : g.inner x u u = 1 := by

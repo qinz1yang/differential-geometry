@@ -306,7 +306,7 @@ theorem segmentDom_not_conj
       exact Real.sqrt_pos.mpr (g.pos x v hv0)
     have hinner : g.inner x v v = ℓ ^ 2 := by
       rw [hℓ_def]
-      exact (Real.sq_sqrt (gInner_self_nonneg (I := I) g x v)).symm
+      exact (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v)).symm
     let u : E := (ℓ⁻¹ • v : E)
     have hunit : g.inner x u u = 1 := by
       dsimp [u]
@@ -1381,7 +1381,7 @@ theorem gBall_model_int
                       (show TangentSpace I x from (r.1 • u.1))) ≤ R
                   have hbval : g.inner x u.1 u.1 =
                       (Real.sqrt (g.inner x u.1 u.1)) ^ 2 :=
-                    (Real.sq_sqrt (gInner_self_nonneg (I := I) g x u.1)).symm
+                    (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x u.1)).symm
                   have hsq : g.inner x (show TangentSpace I x from (r.1 • u.1))
                         (show TangentSpace I x from (r.1 • u.1))
                       = (r.1 * Real.sqrt (g.inner x u.1 u.1)) ^ 2 := by
@@ -1393,7 +1393,7 @@ theorem gBall_model_int
                           = r.1 ^ 2 * g.inner x u.1 u.1 := SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x r.1 u.1
                       _ = (r.1 * Real.sqrt (g.inner x u.1 u.1)) ^ 2 := by
                             rw [mul_pow]
-                            conv_lhs => rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g x u.1)]
+                            conv_lhs => rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x u.1)]
                   rw [hsq]
                   rw [Real.sqrt_sq_eq_abs]
                   rw [abs_of_nonneg (mul_nonneg r.2.le hc.le)]
@@ -1408,7 +1408,7 @@ theorem gBall_model_int
                   intro hmem_ball
                   have hbval : g.inner x u.1 u.1 =
                       (Real.sqrt (g.inner x u.1 u.1)) ^ 2 :=
-                    (Real.sq_sqrt (gInner_self_nonneg (I := I) g x u.1)).symm
+                    (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x u.1)).symm
                   have hsq : Real.sqrt (g.inner x (show TangentSpace I x from (r.1 • u.1))
                         (show TangentSpace I x from (r.1 • u.1)))
                       = r.1 * Real.sqrt (g.inner x u.1 u.1) := by

@@ -169,7 +169,7 @@ theorem complete_equal_arm_norm
     ring
   have hsquare : (a * Real.sqrt (g.inner o (u - v) (u - v))) ^ 2 =
       a ^ 2 + a ^ 2 - 2 * a * a * g.inner o u v := by
-    rw [mul_pow, Real.sq_sqrt (gInner_self_nonneg (I := I) g o (u - v)), hsub]
+    rw [mul_pow, Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g o (u - v)), hsub]
     ring
   rw [← hsquare] at h
   have hnonneg : 0 ≤ a * Real.sqrt (g.inner o (u - v) (u - v)) :=
@@ -193,8 +193,8 @@ theorem complete_equal_arm_angle
     rw [ContinuousLinearMap.map_add₂, map_add, map_add, hu, hv, g.symm o v u]
     ring
   have hc : g.inner o u v ∈ Icc (-1) 1 := by
-    have hplus := gInner_self_nonneg (I := I) g o (u + v)
-    have hminus := gInner_self_nonneg (I := I) g o (u - v)
+    have hplus := DifferentialGeometry.metric_inner_self_nonneg (I := I) g o (u + v)
+    have hminus := DifferentialGeometry.metric_inner_self_nonneg (I := I) g o (u - v)
     rw [hadd] at hplus
     rw [hsub] at hminus
     constructor <;> linarith

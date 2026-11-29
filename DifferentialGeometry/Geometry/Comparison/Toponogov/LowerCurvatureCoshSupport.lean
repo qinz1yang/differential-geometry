@@ -120,7 +120,7 @@ theorem calabiDist_sharp_hess_support_of_sectional_lower_bound_on_minimizing_len
     le_antisymm hpx_upper hpx_lower
   have hu_sq : g.inner tail.splitPoint tail.endpointVector tail.endpointVector = tail.terminalLength ^ 2 := by
     have hsq := Real.sq_sqrt
-      (gInner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
+      (DifferentialGeometry.metric_inner_self_nonneg (I := I) g tail.splitPoint tail.endpointVector)
     rw [tail.endpointVector_norm] at hsq
     exact hsq.symm
   let e : TangentSpace I tail.splitPoint := tail.terminalLength⁻¹ • tail.endpointVector
@@ -349,7 +349,7 @@ omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
 private theorem metric_inner_sq_le_one (g : SmoothRiemannianMetric I M) (x : M)
     (u v : TangentSpace I x) (hu : g.inner x u u = 1) (hv : g.inner x v v = 1) :
     (g.inner x u v) ^ 2 ≤ 1 := by
-  have h := gInner_self_nonneg (I := I) g x (v - (g.inner x u v) • u)
+  have h := DifferentialGeometry.metric_inner_self_nonneg (I := I) g x (v - (g.inner x u v) • u)
   simp only [map_sub, map_smul, sub_apply,
     smul_apply, smul_eq_mul] at h
   rw [hu, hv, g.symm x v u] at h

@@ -93,9 +93,9 @@ theorem expMapIntrinsic_eq_of_left_mem_segInt [ConnectedSpace M]
   let u : TangentSpace I x := L⁻¹ • v
   let z : TangentSpace I x := L⁻¹ • w
   have hvinner : g.inner x v v = L ^ 2 :=
-    (Real.sq_sqrt (gInner_self_nonneg (I := I) g x v)).symm
+    (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x v)).symm
   have hwinner : g.inner x w w = L ^ 2 :=
-    (Real.sq_sqrt (gInner_self_nonneg (I := I) g x w)).symm.trans
+    (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g x w)).symm.trans
       (congrArg (fun r : ℝ => r ^ 2) hlen)
   have hu_unit : g.inner x u u = 1 := by
     dsimp only [u]

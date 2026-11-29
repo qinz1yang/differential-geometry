@@ -188,7 +188,7 @@ theorem exists_unit_geodesic_in_soul_of_pos_dim
     change g.inner x (L⁻¹ • v.1) (L⁻¹ • v.1) = 1
     rw [SmoothRiemannianMetric.metric_inner_smul_self]
     have hsq : g.inner x v.1 v.1 = L ^ 2 :=
-      (Real.sq_sqrt (gInner_self_nonneg g x v.1)).symm
+      (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g x v.1)).symm
     rw [hsq, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
   let γ := intrinsicGeodesic g hEnorm x u.1
   have hγsmooth : ContMDiff 𝓘(ℝ, ℝ) I ∞ γ :=

@@ -67,7 +67,7 @@ private theorem exists_unit_minimizing_initial_vector
   let d : ℝ := (riemannianEDist I p q).toReal
   let u : TangentSpace I p := d⁻¹ • v
   have hsq : g.inner p v v = d ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hlen]
+    rw [← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p v), hlen]
   have hunit : g.inner p u u = 1 := by
     dsimp only [u]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p d⁻¹ v, hsq, ← mul_pow,

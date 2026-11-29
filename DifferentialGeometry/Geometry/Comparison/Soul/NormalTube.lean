@@ -98,7 +98,7 @@ theorem nearest_geodesic_inner_eq_zero
   let v := r⁻¹ • w
   have hv : g.inner p v v = 1 := by
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p r⁻¹ w,
-      ← Real.sq_sqrt (gInner_self_nonneg (I := I) g p w), inv_pow,
+      ← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p w), inv_pow,
       inv_mul_cancel₀ (pow_ne_zero 2 hr.ne')]
   have hvT : v ∈ sliceTangent I S p := (sliceTangent I S p).smul_mem r⁻¹ hw
   have hinner (z : TangentSpace I p) (hz : z ∈ sliceTangent I S p) :

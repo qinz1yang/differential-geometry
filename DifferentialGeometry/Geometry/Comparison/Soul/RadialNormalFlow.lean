@@ -72,7 +72,7 @@ theorem exists_smooth_infDist_tube
     have hr := (hradius (Φ.symm q) (Φ.map_target hq)).trans
       (congrArg (fun x : M => Metric.infDist x S) (Φ.toPartialEquiv.right_inv hq))
     have heq := congrArg (fun r : ℝ => r ^ 2) hr
-    rw [Real.sq_sqrt (gInner_self_nonneg (I := I) g
+    rw [Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g
       (Φ.symm q).proj.1 (Φ.symm q).snd.1)] at heq
     exact heq.symm
   rw [htarget] at hsquare

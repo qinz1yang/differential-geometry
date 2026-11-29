@@ -71,7 +71,7 @@ theorem exists_soul_normal_openDisk_partialDiffeomorph
   obtain ⟨Ψ, hs, ht, hΨ, -⟩ := DifferentialGeometry.VectorBundle.exists_openDisk_partialDiffeomorph
     (fun z : TotalSpace (Fin (Module.finrank ℝ E - maxSliceDim I S) → ℝ)
       (normalBundleFiber g S) => g.inner z.proj.1 z.snd.1 z.snd.1) hQ
-    (fun z => gInner_self_nonneg g z.proj.1 z.snd.1)
+    (fun z => DifferentialGeometry.metric_inner_self_nonneg g z.proj.1 z.snd.1)
     (fun c z => by
       change g.inner z.proj.1 (c • z.snd.1) (c • z.snd.1) = _
       rw [SmoothRiemannianMetric.metric_inner_smul_self])

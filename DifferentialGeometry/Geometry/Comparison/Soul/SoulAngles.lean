@@ -108,7 +108,7 @@ private theorem directions_close_of_remote_hinge
     exact two_hinge_inner_lt ha hb hd heta heta1 hfar hclose htri hfirst hsecond
   have huw := hinner u hu hup
   have hvw := hinner v hv hvp
-  have hpos := gInner_self_nonneg (I := I) g q (u + v + (2 : ℝ) • w)
+  have hpos := DifferentialGeometry.metric_inner_self_nonneg (I := I) g q (u + v + (2 : ℝ) • w)
   simp only [map_add, map_smul, add_apply,
     _root_.smul_apply, smul_eq_mul, hu, hv, hw,
     g.symm q v u, g.symm q w u, g.symm q w v] at hpos
@@ -309,7 +309,7 @@ theorem exists_smooth_outward_field_at_infinity
       simp only [map_add, map_smul, add_apply, _root_.smul_apply, smul_eq_mul,
         map_sub, sub_apply, g.symm q y x]
       ring
-    have hpos := mul_nonneg (mul_nonneg ha hb) (gInner_self_nonneg (I := I) g q (x - y))
+    have hpos := mul_nonneg (mul_nonneg ha hb) (DifferentialGeometry.metric_inner_self_nonneg (I := I) g q (x - y))
     have hbound : a * g.inner q x x + b * g.inner q y y < 4 := by
       by_cases ha0 : a = 0
       · have hb1 : b = 1 := by linarith
@@ -462,7 +462,7 @@ theorem exists_smooth_distance_upper_support_of_dist_pos
     have hh := intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v 1
     rw [hv] at hh
     change g.inner q w w = _ at hh
-    rw [hh, ← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hlen']
+    rw [hh, ← Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg (I := I) g p v), hlen']
   rw [hv, hlen'] at hs
   obtain ⟨ρ, hρ, hval, hupper, hgrad⟩ := hs
   let u : TangentSpace I q := -(dist p q)⁻¹ • w

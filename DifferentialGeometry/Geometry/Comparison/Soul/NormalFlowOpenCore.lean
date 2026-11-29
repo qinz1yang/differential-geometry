@@ -57,7 +57,7 @@ theorem exists_unit_of_inner_neg (g : SmoothRiemannianMetric I M) (q : M)
   have hWW : 0 < g.inner q W W := by
     by_contra hle
     push Not at hle
-    have hnn : 0 ≤ g.inner q u₀ u₀ := gInner_self_nonneg g q u₀
+    have hnn : 0 ≤ g.inner q u₀ u₀ := DifferentialGeometry.metric_inner_self_nonneg g q u₀
     have h0 : g.inner q W W * g.inner q u₀ u₀ ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hle hnn
     nlinarith [sq_pos_of_neg hW]
   refine ⟨(Real.sqrt (g.inner q W W))⁻¹, inv_pos.mpr (Real.sqrt_pos.mpr hWW), ?_⟩
@@ -422,7 +422,7 @@ theorem exists_point_outward_normalFlow_diffeomorph [NoncompactSpace M]
       simp only [map_add, map_smul, add_apply, _root_.smul_apply, smul_eq_mul,
         map_sub, sub_apply, g.symm q (X q) (W₀ q)]
       ring
-    have hpos := mul_nonneg (mul_nonneg h1 h0) (gInner_self_nonneg g q (W₀ q - X q))
+    have hpos := mul_nonneg (mul_nonneg h1 h0) (DifferentialGeometry.metric_inner_self_nonneg g q (W₀ q - X q))
     have hW := mul_le_mul_of_nonneg_left (hW₀bound q) h1
     have hX := mul_le_mul_of_nonneg_left (hXbound q).le h0
     nlinarith
@@ -487,7 +487,7 @@ theorem exists_point_outward_normalFlow_diffeomorph [NoncompactSpace M]
       have hR : 0 < R := by linarith [hRmem.1]
       let v : normalSpace g S z.proj.1 := R⁻¹ • z.snd
       have hR2 : R ^ 2 = g.inner z.proj.1 z.snd.1 z.snd.1 :=
-        Real.sq_sqrt (gInner_self_nonneg g z.proj.1 z.snd.1)
+        Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g z.proj.1 z.snd.1)
       have hv : g.inner z.proj.1 v.1 v.1 = 1 := by
         change g.inner z.proj.1 (R⁻¹ • z.snd.1) (R⁻¹ • z.snd.1) = 1
         rw [SmoothRiemannianMetric.metric_inner_smul_self, ← hR2]
@@ -715,7 +715,7 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
       simp only [map_add, map_smul, add_apply, _root_.smul_apply, smul_eq_mul,
         map_sub, sub_apply, g.symm q (X q) (W₀ q)]
       ring
-    have hpos := mul_nonneg (mul_nonneg h1 h0) (gInner_self_nonneg g q (W₀ q - X q))
+    have hpos := mul_nonneg (mul_nonneg h1 h0) (DifferentialGeometry.metric_inner_self_nonneg g q (W₀ q - X q))
     have hW := mul_le_mul_of_nonneg_left (hW₀bound q) h1
     have hX := mul_le_mul_of_nonneg_left (hXbound q).le h0
     nlinarith
@@ -785,7 +785,7 @@ theorem exists_soul_normalFlow_map_data [NoncompactSpace M]
       have hR : 0 < R := by linarith [hRmem.1]
       let v : normalSpace g S z.proj.1 := R⁻¹ • z.snd
       have hR2 : R ^ 2 = g.inner z.proj.1 z.snd.1 z.snd.1 :=
-        Real.sq_sqrt (gInner_self_nonneg g z.proj.1 z.snd.1)
+        Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g z.proj.1 z.snd.1)
       have hv : g.inner z.proj.1 v.1 v.1 = 1 := by
         change g.inner z.proj.1 (R⁻¹ • z.snd.1) (R⁻¹ • z.snd.1) = 1
         rw [SmoothRiemannianMetric.metric_inner_smul_self, ← hR2]

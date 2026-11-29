@@ -147,7 +147,7 @@ theorem convexOn_busemann_intrinsicGeodesic
   have hu : g.inner q u u = 1 := by
     dsimp only [u]
     rw [SmoothRiemannianMetric.metric_inner_smul_self]
-    have hsq : g.inner q v v = L ^ 2 := (Real.sq_sqrt (gInner_self_nonneg g q v)).symm
+    have hsq : g.inner q v v = L ^ 2 := (Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g q v)).symm
     rw [hsq, ← mul_pow, inv_mul_cancel₀ hL.ne', one_pow]
   have hLu : L • u = v := by simp [u, smul_smul, hL.ne']
   have h := convexOn_busemann_intrinsicGeodesic_unit

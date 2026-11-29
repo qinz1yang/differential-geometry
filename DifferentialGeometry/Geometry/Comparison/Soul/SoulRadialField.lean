@@ -140,7 +140,7 @@ theorem exists_radial_outward_field_patch
         map_sub, sub_apply, g.symm q (W q) (G q)]
       ring
     have hvarpos := mul_nonneg (mul_nonneg hnonneg hrem)
-      (gInner_self_nonneg g q (G q - W q))
+      (DifferentialGeometry.metric_inner_self_nonneg g q (G q - W q))
     calc
       g.inner q (V q) (V q) ≤ χ q * 1 + (1 - χ q) * g.inner q (W q) (W q) := by
         rw [hvariance, hunit]

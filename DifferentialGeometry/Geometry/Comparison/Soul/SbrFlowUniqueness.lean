@@ -433,7 +433,7 @@ theorem inner_normalized_support_nonneg_of_le_intrinsic_level
     div_nonneg (sub_nonneg.mpr hlevel) ht.le
   have hinner : 0 ≤ g.inner p G v := hpos.trans (hsec.trans (hsupport v))
   rw [map_smul, _root_.smul_apply, smul_eq_mul]
-  exact mul_nonneg (inv_nonneg.mpr (gInner_self_nonneg g p G)) hinner
+  exact mul_nonneg (inv_nonneg.mpr (DifferentialGeometry.metric_inner_self_nonneg g p G)) hinner
 
 theorem antitoneOn_dist_of_normalized_gradient_right_derivatives
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm g)

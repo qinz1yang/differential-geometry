@@ -80,7 +80,7 @@ theorem exists_smooth_outward_field_two_targets
       simp only [map_add, map_smul, add_apply, _root_.smul_apply, smul_eq_mul,
         map_sub, sub_apply, g.symm q y x]
       ring
-    have hpos := mul_nonneg (mul_nonneg ha hb) (gInner_self_nonneg (I := I) g q (x - y))
+    have hpos := mul_nonneg (mul_nonneg ha hb) (DifferentialGeometry.metric_inner_self_nonneg (I := I) g q (x - y))
     have hbound : a * g.inner q x x + b * g.inner q y y < 4 := by
       by_cases ha0 : a = 0
       · have hb1 : b = 1 := by linarith
