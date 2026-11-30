@@ -84,7 +84,7 @@ theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.even
     ht1.2.le.trans (K.toHistory.time_le_horizon_at j.succ)
   let t' : Icc (0 : ℝ) K.toHistory.horizon := ⟨t, h0, hH⟩
   have hact : K.toHistory.activeStage t' = j.castSucc :=
-    K.toHistory.activeStage_eq_castSucc_of_mem_slab j t' ht1.1.le ht1.2
+    K.toHistory.activeStage_eq_castSucc j t' ht1.1.le ht1.2
   have hav : aSeed ≤ t' := Subtype.coe_le_coe.mp ht2.1.le
   have hvs : t' ≤ σ := by
     change t ≤ (σ : ℝ)
@@ -136,7 +136,7 @@ theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.even
       _ = _ := by rw [add_assoc, ← ENNReal.ofReal_add hLh hLh, hhalf]
   have hsc : metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage t') t') x'' =
       (K.toHistory.event j).incoming.flow.scalar t x' :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq (congrArg K.toHistory.stage hact)
+    DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq (congrArg K.toHistory.stage hact)
       (ObservedHistory.stageMetric_slab_heq j (t := t') ht1.1.le ht1.2) hxx
   have hgood := hwin t' hav hvs hwinT x'' hdist (by rw [hsc]; exact hq.trans hqx.le)
   exact witness_heq (congrArg K.toHistory.stage hact)

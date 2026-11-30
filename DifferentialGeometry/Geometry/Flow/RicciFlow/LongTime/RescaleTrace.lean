@@ -74,7 +74,7 @@ private theorem rescaleTrace_point_heq {a t : Icc (0 : ℝ) H.toHistory.horizon}
   have hfi : H.toHistory.activeStage a ≤ i := by simpa only [hij] using hf
   have hil : i ≤ H.toHistory.activeStage t := by simpa only [hij] using hl
   rw [H.rescaleTrace_point hc hat A i hfi hil hf' hl']
-  exact backwardPointTrace_point_heq_of_index_eq (H := H.toHistory) A hij hfi hil hf hl
+  exact BackwardPointTrace.point_heq (H := H.toHistory) A hij hfi hil hf hl
 
 theorem rescaleTrace_point_at_time {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}

@@ -210,7 +210,7 @@ theorem hgradL_slot_of_hgood_stay (P : OrientedThreeStage.{u}) (g : P.Metric)
   have hav : aSeed k ≤ vv := show (aSeed k : ℝ) ≤ v' by linarith
   have hvs : vv ≤ σ k := show v' ≤ (σ k : ℝ) by linarith [hv'.2]
   have hact : (Kh k).activeStage vv = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab (i k) vv hv'.1.le hv2
+    (Kh k).activeStage_eq_castSucc (i k) vv hv'.1.le hv2
   obtain ⟨zz, hzz⟩ := exists_heq_stageAt (Kh k) hact z
   have hd := hstt (i k).castSucc le_rfl z hz (BackwardPointTrace.singleton (Kh k) (i k).castSucc z)
     (i k).castSucc le_rfl le_rfl vv hav hvs hwin hv'.2.le hact zz hzz

@@ -182,7 +182,7 @@ theorem hsmall_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
         A'.point (Fin.castLE (Nat.succ_le_succ (Nat.le_of_lt_succ j.castSucc.isLt)) m)
           (hfL m hf) (hlL m hl)
       endpoint_eq := by
-        have e1 := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq A' hidxτ
+        have e1 := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq A' hidxτ
           (hfL _ ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hat)) (hlL _ le_rfl)
           (K.toHistory.activeStage_mono hat') le_rfl
         exact eq_of_heq (e1.trans ((heq_of_eq A'.endpoint_eq).trans hxx.symm))
@@ -207,7 +207,7 @@ theorem hsmall_of_eventPrefix (j : Fin K.eventCount) {T : ℝ}
     have hP := RetainedCoreHistory.pt_index K.toHistory
       (fun m pt => (Real.sqrt 3 * r) ^ 4 * normSq0S (K.toHistory.stageMetric m s) pt 4
         (metricRm04At (K.toHistory.stageMetric m s) pt) ≤ 1) hidx
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq A' hidx
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq A' hidx
         (hfL _ ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono has))
         (hlL _ ((K.eventPrefix j T hjT hTj).toHistory.activeStage_mono hst))
         (K.toHistory.activeStage_mono has') (K.toHistory.activeStage_mono hst'))
@@ -348,7 +348,7 @@ theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
         A'.point (m)
           (hfL m hf) (hlL m hl)
       endpoint_eq := by
-        have e1 := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq A' hidxτ
+        have e1 := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq A' hidxτ
           (hfL _ (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
               ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
               hTs).toHistory.activeStage_mono hat)) (hlL _ le_rfl)
@@ -373,7 +373,7 @@ theorem hsmall (hfin : K.time (Fin.last K.eventCount) < K.horizon)
     have hP := RetainedCoreHistory.pt_index K.toHistory
       (fun m pt => (Real.sqrt 3 * r) ^ 4 * normSq0S (K.toHistory.stageMetric m s) pt 4
         (metricRm04At (K.toHistory.stageMetric m s) pt) ≤ 1) hidx
-      (DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq A' hidx
+      (DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq A' hidx
         (hfL _ (((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
             ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.horizon_slab_initial_metric hfin) hT
             hTs).toHistory.activeStage_mono has))

@@ -78,7 +78,7 @@ theorem seed_closure_of_survival (H : ObservedHistory.{u})
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
   obtain ⟨A', hA'⟩ := exists_trace_of_eq_first H hact.symm hjσ (H.activeStage_mono hvs) A
-  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hpt : HEq (A'.point (H.activeStage τI) le_rfl (H.activeStage_mono hvs)) x :=
     hA'.trans (heq_of_eq hA)

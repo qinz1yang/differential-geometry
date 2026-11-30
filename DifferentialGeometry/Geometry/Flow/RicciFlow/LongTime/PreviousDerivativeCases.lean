@@ -205,9 +205,9 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
   have hav : aSeed ≤ vI := hav'
   have hast : aSeed ≤ tI := hav.trans hvtI
   have hact_t : H.activeStage tI = i₀.castSucc :=
-    H.activeStage_eq_of_mem_slab i₀ tI ht1.le (by rw [← hσ]; exact htσ)
+    H.activeStage_eq_castSucc i₀ tI ht1.le (by rw [← hσ]; exact htσ)
   have hact_v : H.activeStage vI = i'.castSucc :=
-    H.activeStage_eq_of_mem_slab i' vI hv'.1.le hv'.2
+    H.activeStage_eq_castSucc i' vI hv'.1.le hv'.2
   have hσL : (σ : ℝ) - L ^ 2 / R ≤ v' := by
     have e1 : 2 / R ≤ L ^ 2 / R :=
       div_le_div_of_nonneg_right (by nlinarith only [hL2]) hR0.le
@@ -225,7 +225,7 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     have e1 := hA (H.activeStage vI) (hact_v ▸ le_rfl) (hact_v ▸ hij.le)
       (H.activeStage_mono le_rfl) (H.activeStage_mono hvtI)
     rw [e1]
-    exact DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq B hmeq _ _ hf hij.le
+    exact DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq B hmeq _ _ hf hij.le
   have hRz : metricScalarAt (H.stageMetric (H.activeStage tI) tI) z'' =
       (H.event i₀).incoming.flow.scalar t z := by
     rw [ObservedHistory.scalar_transport hact_t (rfl : (tI : ℝ) = t) z'' z hz'',
@@ -284,7 +284,7 @@ theorem prevDeriv_threeCase {eps C1' C2' : ℝ} {Ctime : ℝ≥0} (hC2 : 0 ≤ C
     exact le_top
   have hseedt : HEq (seedTrace.point (H.activeStage tI) (H.activeStage_mono hast)
       (H.activeStage_mono htT)) (seedTrace.point i₀.castSucc h1 h2) :=
-    DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hact_t _ _ h1 h2
+    DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedTrace hact_t _ _ h1 h2
   have hdt_eq : riemannianEDistOf (H.stageMetric (H.activeStage tI) tI)
       (seedTrace.point (H.activeStage tI) (H.activeStage_mono hast) (H.activeStage_mono htT))
       y'' = riemannianEDistOf ((H.event i₀).incoming.flow.base.metric t)

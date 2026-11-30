@@ -576,7 +576,7 @@ theorem hlocH_history (H : ObservedHistory.{u}) {ε C1 C2 : ℝ} {Ctime : ℝ≥
   have hcond : aSeed ≤ tt ∧ tt ≤ Tn := ⟨hta.le, (show tt ≤ σ from ht2'.le).trans hsT⟩
   have hpt : HEq (seedTrace.point (H.activeStage tt) (H.activeStage_mono hcond.1)
       (H.activeStage_mono hcond.2)) o₀ :=
-    (backwardPointTrace_point_heq_of_index_eq seedTrace (httj.trans hσj.symm) _ _ _ _).trans ho
+    (BackwardPointTrace.point_heq seedTrace (httj.trans hσj.symm) _ _ _ _).trans ho
   have hWiff := exists_spatialCanonicalWitness_finalSlab_iff (η := η₁) (C1 := C1₁) (C2 := C2₁) (τ := (tt : ℝ)) hlast
     httj hz
   have hRt := scalar_eq hlast httj (tt : ℝ) hz

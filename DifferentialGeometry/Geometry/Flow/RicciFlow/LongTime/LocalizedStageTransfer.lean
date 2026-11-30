@@ -72,7 +72,7 @@ namespace ObservedHistory
 theorem stageMetric_slab_heq {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     {t : Icc (0 : ℝ) H.horizon} (h0 : H.time i.castSucc ≤ t) (h1 : (t : ℝ) < H.time i.succ) :
     HEq (H.stageMetric (H.activeStage t) t) ((H.event i).incoming.flow.base.metric t) :=
-  (stageMetric_heq_of_idx H (H.activeStage_eq_castSucc_of_mem_slab i t h0 h1) _).trans
+  (stageMetric_heq_of_idx H (H.activeStage_eq_castSucc i t h0 h1) _).trans
     (heq_of_eq (stageMetric_castSucc_apply i _))
 
 end ObservedHistory
@@ -123,7 +123,7 @@ theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
       (Or.inl (H.boundary_of_stageTime i.succ))).mpr
         ((ObservedHistory.spatial_iff_heq hP hg hq).mpr hW))
   have hfreq := MetricCutCapEvent.frequently_not_fineMargin D hle h1 h2 hnot
-  have hRy := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq hP hg hq
+  have hRy := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hP hg hq
   intro δ hδ ε hε
   have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.base.metric (D.v n)) p' /
       metricScalarAt (H.event i).outputMetric q - 1| < ε := by
@@ -136,10 +136,10 @@ theorem stage_class_localizedBad (R : GeometricCutoffRecord H i p)
   have ht0 : H.time i.castSucc ≤ t := (D.v_mem n).1.le
   have ht1 : (t : ℝ) < H.time i.succ := (D.v_mem n).2
   have hPt : H.stageAt t = H.stage i.castSucc :=
-    congrArg H.stage (H.activeStage_eq_castSucc_of_mem_slab i t ht0 ht1)
+    congrArg H.stage (H.activeStage_eq_castSucc i t ht0 ht1)
   obtain ⟨z, hz⟩ : ∃ z : (H.stageAt t).Carrier, HEq z p' :=
     ⟨cast (congrArg OrientedThreeStage.Carrier hPt).symm p', cast_heq _ _⟩
-  have hsc := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq hPt (ObservedHistory.stageMetric_slab_heq i ht0 ht1) hz
+  have hsc := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hPt (ObservedHistory.stageMetric_slab_heq i ht0 ht1) hz
   refine ⟨t, z, hn1, ht1, fun hW => hbad ((ObservedHistory.exists_witness_with_margins_slab_iff i ht0 ht1
     hz).mp hW), ?_, hn3 t z rfl hz⟩
   change |metricScalarAt (H.stageMetric (H.activeStage t) t) z / _ - 1| < ε

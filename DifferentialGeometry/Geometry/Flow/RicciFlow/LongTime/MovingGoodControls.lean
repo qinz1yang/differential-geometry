@@ -70,13 +70,13 @@ theorem ObservedHistory.incoming_controls_of_moving_good (H : ObservedHistory.{u
   have hwT : w ≤ Tn := hw.2.le.trans htT
   let τ : Icc (0 : ℝ) H.horizon := ⟨w, hw0, hwT.trans Tn.2.2⟩
   have hact : H.activeStage τ = j.castSucc :=
-    H.activeStage_eq_of_mem_slab j τ (hja.trans hw.1).le (hw.2.trans htj)
+    H.activeStage_eq_castSucc j τ (hja.trans hw.1).le (hw.2.trans htj)
   let x : (H.stageAt τ).Carrier :=
     cast (congrArg (fun m => (H.stage m).Carrier) hact.symm) y
   have hxy : HEq x y := cast_heq _ _
   have hav : aSeed ≤ τ := hseedA.trans hw.1.le
   have hvT : τ ≤ Tn := hwT
-  have hseed := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
+  have hseed := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono hvT) h1 h2
   have hball : x ∈ riemannianBallOf (H.stageMetric (H.activeStage τ) τ)
       (seedTrace.point (H.activeStage τ) (H.activeStage_mono hav)

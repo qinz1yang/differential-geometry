@@ -165,7 +165,7 @@ theorem derivative_bound_at_traced_event_point {eps C1' C2' : ℝ} {Ctime' : ℝ
   have hactJ : K.toHistory.activeStage vJ = Fin.last K.eventCount :=
     K.toHistory.activeStage_eq_last_of_time_last_le vJ hv1.le
   have hactI : K.toHistory.activeStage vI = i.castSucc :=
-    K.toHistory.activeStage_eq_of_mem_slab i vI hv'.1.le hv'.2
+    K.toHistory.activeStage_eq_castSucc i vI hv'.1.le hv'.2
   let z' : (K.toHistory.stageAt vJ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hactJ.symm) z
   have hz' : HEq z' z := cast_heq _ _
@@ -178,7 +178,7 @@ theorem derivative_bound_at_traced_event_point {eps C1' C2' : ℝ} {Ctime' : ℝ
       (Btr.point i.castSucc hf (Fin.castSucc_lt_last i).le) := by
     have e1 := hA' (K.toHistory.activeStage vI) le_rfl hnl (K.toHistory.activeStage_mono hvIJ)
     rw [e1]
-    exact DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq Btr hactI _ _ _ _
+    exact DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq Btr hactI _ _ _ _
   have hscJ : metricScalarAt (K.toHistory.stageMetric (K.toHistory.activeStage vJ) vJ) z' =
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar v z :=
     K.scalar_stage_eq_last hfin hactJ (vJ : ℝ) z' z hz'
@@ -267,7 +267,7 @@ theorem derivative_bound_at_traced_event_point {eps C1' C2' : ℝ} {Ctime' : ℝ
   let w' : (K.toHistory.stageAt vJ).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hactJ.symm) w
   have hww : HEq w' w := cast_heq _ _
-  have hsJ := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
+  have hsJ := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
     (K.toHistory.activeStage_mono hvJT) h1 h2
   have hwJ : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage vJ) vJ)
         (seedTrace.point (K.toHistory.activeStage vJ)
@@ -333,7 +333,7 @@ theorem derivative_bound_at_traced_event_point {eps C1' C2' : ℝ} {Ctime' : ℝ
   have h1I : K.toHistory.activeStage aSeed ≤ i.castSucc :=
     hactI ▸ K.toHistory.activeStage_mono hvIa
   have h2I : i.castSucc ≤ K.toHistory.activeStage Tn := (Fin.castSucc_lt_last i).le.trans h2
-  have hseedI := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hactI (K.toHistory.activeStage_mono hvIa)
+  have hseedI := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedTrace hactI (K.toHistory.activeStage_mono hvIa)
     (K.toHistory.activeStage_mono (hvIJ.trans hvJT)) h1I h2I
   have e := edist_stage_eq (H := K.toHistory) i hactI (vI : ℝ)
     (seedTrace.point (K.toHistory.activeStage vI) (K.toHistory.activeStage_mono hvIa)
@@ -729,7 +729,7 @@ theorem ObservedHistory.terminal_slab_uniform_variation_control_of_cutoff_record
     let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
       ⟨v', h0, (hv'v.le.trans hvσ).trans (σ n).2.2⟩
     have hact : (K n).toHistory.activeStage vI = i.castSucc :=
-      (K n).toHistory.activeStage_eq_of_mem_slab i vI hv'.1.le hv'.2
+      (K n).toHistory.activeStage_eq_castSucc i vI hv'.1.le hv'.2
     have h1' : (K n).toHistory.activeStage (aSeed n) ≤ i.castSucc := by
       rw [← hact]
       exact (K n).toHistory.activeStage_mono (show aSeed n ≤ vI from ha)
