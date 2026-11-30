@@ -106,7 +106,7 @@ theorem scalar_gt_of_slabs_prefixT (K : RetainedCoreHistory.{u}) {C : ℝ≥0} {
     (by rw [hsc]; exact htime) v' le_rfl hvs
   let e : Fin K.eventCount := Fin.castLE (Nat.le_of_lt_succ j.castSucc.isLt) i
   have hvact : K.toHistory.activeStage v' = e.castSucc :=
-    K.activeStage_eq_of_mem_slab e v' hv1.le hv2
+    ObservedHistory.activeStage_eq_castSucc K.toHistory e v' hv1.le hv2
   have hsc2 := K.scalar_of_incoming e hvact.symm v'
     (Btr.point i.castSucc hf (Fin.le_last _)) _ hAx
   rw [hsc2] at hlow
@@ -265,7 +265,7 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
   have hvIJ : vI ≤ vJ := hv'v.le
   have hvIa : aSeed ≤ vI := ha
   have hactJ : K.toHistory.activeStage vJ = j'.castSucc :=
-    K.toHistory.activeStage_eq_of_mem_slab j' vJ hv1.le hv2
+    K.toHistory.activeStage_eq_castSucc j' vJ hv1.le hv2
   have hik : i.val < (K.prefixAt j'.castSucc).eventCount := Fin.lt_def.mp hij
   let ip : Fin (K.prefixAt j'.castSucc).eventCount := ⟨i.val, hik⟩
   have hfi : first.val < (K.prefixAt j'.castSucc).eventCount + 1 :=
@@ -359,7 +359,7 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
             (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / 2 / Real.sqrt R) := by
-    have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
+    have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
       (K.toHistory.activeStage_mono hvJT) h1 h2
     exact (edist_stage_eq j' hactJ v _ w' _ w hs hww).trans_le hwseed2
   have hc' : 0 ≤ L / 2 / Real.sqrt R :=
@@ -1013,12 +1013,12 @@ theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_local
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=

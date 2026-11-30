@@ -387,7 +387,7 @@ theorem ObservedHistory.terminalSlabUniformVariationControl_of_guardedSelection 
     let vI : Icc (0 : ℝ) (K n).toHistory.horizon :=
       ⟨v', h0, (hv'v.le.trans hvσ).trans (σ n).2.2⟩
     have hact : (K n).toHistory.activeStage vI = i.castSucc :=
-      (K n).toHistory.activeStage_eq_of_mem_slab i vI hv'.1.le hv'.2
+      (K n).toHistory.activeStage_eq_castSucc i vI hv'.1.le hv'.2
     have h1' : (K n).toHistory.activeStage (aSeed n) ≤ i.castSucc := by
       rw [← hact]
       exact (K n).toHistory.activeStage_mono (show aSeed n ≤ vI from ha)
@@ -801,12 +801,12 @@ theorem ObservedHistory.terminalSlabEstimates_of_hamiltonIveyEventSlabs
     have h1 : (K n).toHistory.activeStage (aSeed n) ≤ Fin.last (K n).eventCount := Fin.le_last _
     have h2 : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (Tn n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono (hvt.trans (hsT n)))
-    have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq (seedTrace n) hlastF ((K n).toHistory.activeStage_mono hav)
+    have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq (seedTrace n) hlastF ((K n).toHistory.activeStage_mono hav)
       ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
     have hfn : (K n).toHistory.activeStage v ≤ Fin.last (K n).eventCount := le_of_eq hlastF
     have hjσ : Fin.last (K n).eventCount ≤ (K n).toHistory.activeStage (σ n) :=
       hlastF.symm.le.trans ((K n).toHistory.activeStage_mono hvt)
-    have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
+    have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq tr₁ hlastF le_rfl ((K n).toHistory.activeStage_mono hvt)
       (hfn.trans le_rfl) hjσ
     refine hmainF (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
       (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)
@@ -860,12 +860,12 @@ theorem ObservedHistory.terminalSlabEstimates_of_hamiltonIveyEventSlabs
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   refine hmain (K n) (T₀ n) (recordsK n) (hcanK n) e2 e3 e4 (hpinchK0 n) (recordsF n)
     (1 / ((n : ℝ) + 1)) (hδF n) e1 (max ((n : ℝ) + 1) (Q n)) (a₀ n)

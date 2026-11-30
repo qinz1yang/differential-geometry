@@ -31,7 +31,7 @@ theorem ObservedHistory.metricScalar_le_on_ball_of_isTracedRegion (H : ObservedH
   intro z hz
   let tt : Icc (0 : ℝ) H.horizon := ⟨t, (H.time_nonneg _).trans ht1.le, hth⟩
   have htt : (tt : ℝ) = t := rfl
-  have he : H.activeStage tt = i.castSucc := H.activeStage_eq_of_mem_slab i tt ht1.le ht2
+  have he : H.activeStage tt = i.castSucc := H.activeStage_eq_castSucc i tt ht1.le ht2
   obtain ⟨y', hy'⟩ := H.exists_heq_stageAt he p'
   obtain ⟨z', hz'⟩ := H.exists_heq_stageAt he z
   have hzy : z' ∈ riemannianBallOf (H.stageMetric (H.activeStage tt) tt) y' ρ := by
@@ -66,7 +66,7 @@ theorem ObservedHistory.gridAt_of_isTracedRegion (H : ObservedHistory.{u}) (i : 
           9 * K * R := by
   intro tt htt _ a _ hat hlo z' hP A _ _ w haw hwt _
   have he : H.activeStage tt = i.castSucc :=
-    H.activeStage_eq_of_mem_slab i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact ht2)
+    H.activeStage_eq_castSucc i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact ht2)
   obtain ⟨y', hy'⟩ := H.exists_heq_stageAt he p'
   obtain ⟨zc, hzc⟩ := H.exists_heq_stage he z'
   have hzy : z' ∈ riemannianBallOf (H.stageMetric (H.activeStage tt) tt) y' ρ := by
@@ -251,7 +251,7 @@ theorem hstopE_body_deep_pc :
   have ht1 : H.time i.castSucc < t := lt_of_le_of_lt (le_max_left _ _) hti.1
   have ht2 : (σ : ℝ) - 3 / 4 * (L ^ 2 / R) < t := lt_of_le_of_lt (le_max_right _ _) hti.1
   have he : H.activeStage tt = i.castSucc :=
-    H.activeStage_eq_of_mem_slab i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact hti.2)
+    H.activeStage_eq_castSucc i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact hti.2)
   have haStt : aSeed ≤ tt := haS'.trans hat
   have httT : tt ≤ Tn := htσ.trans hsT
   obtain ⟨y', hy'⟩ := H.exists_heq_stageAt he p'

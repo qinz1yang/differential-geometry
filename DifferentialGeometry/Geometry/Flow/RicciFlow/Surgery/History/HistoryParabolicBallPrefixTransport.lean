@@ -45,7 +45,7 @@ universe u
 open DifferentialGeometry.RicciFlow.Surgery.Topology (cast_point cast_point_heq restricted_controlled_ball)
 open DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage (metricBall_heq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_normSq_eq_of_metric_heq)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (backwardPointTrace_point_heq_of_index_eq)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (BackwardPointTrace.point_heq)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (regularCrossing_iff_of_samePresentation)
 open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_curvature_normSq_eq_of_samePresentation)
 
@@ -113,7 +113,7 @@ private def Topology.ObservedHistory.extendRestrictedBackwardPointTrace (H : Obs
         (H.activeStage (liftRestrictedTime H a t)) le_rfl =
         (H.restrict a).activeStage t :=
       Fin.ext (congrArg Fin.val (H.restrict_activeStage a t)).symm
-    exact eq_of_heq ((backwardPointTrace_point_heq_of_index_eq A hi _ _
+    exact eq_of_heq ((BackwardPointTrace.point_heq A hi _ _
       ((H.restrict a).activeStage_mono hst) le_rfl).trans
       ((heq_of_eq A.endpoint_eq).trans hx))
   · intro i hf hl
@@ -152,7 +152,7 @@ private theorem Topology.ObservedHistory.isRmControlled_extendRestrictedBackward
         (A.point ((H.restrict a).activeStage vR)
           ((H.restrict a).activeStage_mono (by exact hsv))
           ((H.restrict a).activeStage_mono (by exact hvt))) := by
-      exact backwardPointTrace_point_heq_of_index_eq A
+      exact BackwardPointTrace.point_heq A
         (Fin.ext (congrArg Fin.val (H.restrict_activeStage a vR)).symm) _ _ _ _
     have hm := curvature_normSq_eq_of_metric_heq (H.restrict_stageAt a vR)
       ((H.restrict a).stageMetric ((H.restrict a).activeStage vR) v)

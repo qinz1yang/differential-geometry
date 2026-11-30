@@ -182,7 +182,7 @@ theorem hstayΩ_of_hstop {P : OrientedThreeStage.{u}} {g : P.Metric}
   let tt : Icc (0 : ℝ) (Kh k).horizon := ⟨t, ht0, htσ'.trans (σ k).2.2⟩
   have htσ : tt ≤ σ k := htσ'
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab (i k) tt hti.1.le hti.2
+    (Kh k).activeStage_eq_castSucc (i k) tt hti.1.le hti.2
   exact (Kh k).stay_of_hstop_bridge (haT k) (hsT k) (seedTrace k) _ (t - T / R k) htσ he
     (fun z => z ∈ riemannianBallOf (((Kh k).event (i k)).incoming.flow.base.metric t) p'
       (r / Real.sqrt (R k))) (ht tt rfl htσ) hfl z hz B m hf hm v hav hvt hlo hvm zz hzz

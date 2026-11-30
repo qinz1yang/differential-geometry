@@ -908,7 +908,7 @@ theorem hderivL_short_tower :
   let tt : Icc (0 : ℝ) (Kh k).horizon := ⟨t, ht0, hbσ.trans (σ k).2.2⟩
   have htσ : tt ≤ σ k := hbσ
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab (i k) tt ht1.le ht.2
+    (Kh k).activeStage_eq_castSucc (i k) tt ht1.le ht.2
   refine ⟨?_, ?_⟩
   · intro first hfl z hz B i' hf hij v' hv' hwin hRv'
     have hsi : i'.succ ≤ (i k).castSucc := by

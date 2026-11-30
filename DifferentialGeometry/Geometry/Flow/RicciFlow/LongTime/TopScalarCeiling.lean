@@ -172,7 +172,7 @@ theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   rcases Fin.eq_castSucc_or_eq_last k with ⟨e, rfl⟩ | rfl
   · have hte := hnext e rfl
     have hact : KH.toHistory.activeStage tI = e.castSucc :=
-      ObservedHistory.activeStage_eq_of_mem_slab KH.toHistory e tI hkt.le hte
+      ObservedHistory.activeStage_eq_castSucc KH.toHistory e tI hkt.le hte
     have hxR : (KH.toHistory.event e).incoming.flow.scalar t (A.point e.castSucc hka hkσ) ≤
         2 * (Qb * R) := by
       have h := hceilk e.castSucc hact hka hkσ
@@ -360,7 +360,7 @@ theorem hprotC_top_of_ceiling
     · have hlt : KH.toHistory.time e.succ < KH.toHistory.time e2.succ := by
         rw [he2]
         exact KH.toHistory.time_strictMono e2.castSucc_lt_succ
-      exact (ObservedHistory.activeStage_eq_of_mem_slab KH.toHistory e2 τI (by rw [← he2]) hlt).trans he2.symm
+      exact (ObservedHistory.activeStage_eq_castSucc KH.toHistory e2 τI (by rw [← he2]) hlt).trans he2.symm
     · rw [hl]
       exact KH.toHistory.activeStage_eq_last_of_time_last_le τI (by rw [← hl])
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.2 hR

@@ -219,7 +219,7 @@ private theorem pushTracePoint_heq {first last : Fin (K.eventCount + 1)} {hle : 
     HEq (A.pushTracePoint B (A.stageIndex j) hf' hl') (B.point j hf hl) := by
   unfold pushTracePoint
   exact (castPoint_heq _ _).trans
-    (backwardPointTrace_point_heq_of_index_eq B (A.sourceStage_stageIndex j) _ _ hf hl)
+    (BackwardPointTrace.point_heq B (A.sourceStage_stageIndex j) _ _ hf hl)
 
 def pushTrace {first last : Fin (K.eventCount + 1)} (hle : first ≤ last)
     {p : (K.stage last).Carrier} (B : BackwardPointTrace K.toHistory first last hle p) :
@@ -367,7 +367,7 @@ private theorem controlled_of_regular {H : ObservedHistory.{u}}
     DifferentialGeometry.RicciFlow.Surgery.Topology.curvature_normSq_eq_of_metric_heq
       (hP := congrArg H.stage hav)
       (hg := congr_arg_heq (fun j => H.stageMetric j (v : ℝ)) hav)
-      (hx := backwardPointTrace_point_heq_of_index_eq B hav _ _ _ _)
+      (hx := BackwardPointTrace.point_heq B hav _ _ _ _)
   rw [heq] at hb
   have hx := MetricCutCapEvent.RegularCrossing.rmNormSq_eq (H.event i)
     (p := ⟨B.point i.castSucc hf (i.castSucc_lt_succ.le.trans hl),
