@@ -86,12 +86,6 @@ def tangentMetricData (g : SmoothRiemannianMetric I M) (x : M) :
 
 namespace TangentMetricData
 
-theorem inner_eq
-    {g : SmoothRiemannianMetric I M} {x : M} (D : TangentMetricData (I := I) g x)
-    (X Y : TangentSpace I x) :
-    D.metric.inner X Y = g.inner x X Y :=
-  D.realizes_inner X Y
-
 end TangentMetricData
 
 end
