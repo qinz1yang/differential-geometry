@@ -273,7 +273,7 @@ theorem exists_kappa_volume_lower_bound_of_rescaled_curvature :
         ((Kh k).gridAt_of_isTracedRegion (i k) (pm k) hRck hK ht1 ht2 hTRt tt h1 h2 a h3 hat' h4
           z' hP A j hj w haw hwt hw).trans h9)
     have he : (Kh k).activeStage (t k) = (i k).castSucc :=
-      (Kh k).activeStage_eq_of_mem_slab (i k) (t k) ht1.le ht2
+      (Kh k).activeStage_eq_castSucc (i k) (t k) ht1.le ht2
     have hx2 : x ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage (t k)) (t k)) (y' k)
         (2 * D / Real.sqrt (Rc k)) :=
       DifferentialGeometry.riemannianBallOf_mono _ _ (div_le_div_of_nonneg_right (by linarith only [hD]) hsRc.le) hx

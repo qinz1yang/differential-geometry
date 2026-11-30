@@ -40,7 +40,7 @@ theorem activeStage_eq_of_mem_slab (K : RetainedCoreHistory.{u})
     (j : Fin K.eventCount) (τ : Icc (0 : ℝ) K.toHistory.horizon)
     (h1 : K.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < K.time j.succ) :
     K.toHistory.activeStage τ = j.castSucc :=
-  K.toHistory.activeStage_eq_of_mem_slab j τ h1 h2
+  K.toHistory.activeStage_eq_castSucc j τ h1 h2
 
 theorem mem_ball_of_incoming (K : RetainedCoreHistory.{u}) (j : Fin K.eventCount)
     {m : Fin (K.eventCount + 1)} (hm : j.castSucc = m) (v r : ℝ)

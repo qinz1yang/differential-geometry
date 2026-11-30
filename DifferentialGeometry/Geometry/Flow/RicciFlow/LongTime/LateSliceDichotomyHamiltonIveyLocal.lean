@@ -571,12 +571,12 @@ theorem ObservedHistory.slice_scalar_dichotomy_late_hamilton_ivey_core_derivativ
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
@@ -1221,7 +1221,7 @@ theorem ObservedHistory.uniform_volume_control_of_no_canonical_time_control {eps
     have h0 : (0 : ℝ) ≤ v' := ((Kh n).time_nonneg _).trans hv'.1.le
     let vI : Icc (0 : ℝ) (Kh n).horizon := ⟨v', h0, (hv'v.le.trans hvσ).trans (σ n).2.2⟩
     have hact : (Kh n).activeStage vI = i.castSucc :=
-      (Kh n).activeStage_eq_of_mem_slab i vI hv'.1.le hv'.2
+      (Kh n).activeStage_eq_castSucc i vI hv'.1.le hv'.2
     have h1' : (Kh n).activeStage (aSeed n) ≤ i.castSucc := by
       rw [← hact]
       exact (Kh n).activeStage_mono (show aSeed n ≤ vI from ha)

@@ -188,7 +188,7 @@ theorem ObservedHistory.backward_scalar_le_of_slice_dichotomy :
         ((K n).toHistory.activeStage_mono hτIσ)
       have hz' : HEq (tr₁'.point ((K n).toHistory.activeStage τI) le_rfl
           ((K n).toHistory.activeStage_mono hτIσ)) zS :=
-        (DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr₁ (hτact.trans hlF.symm) _ _ le_rfl _).trans hzS
+        (DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq tr₁ (hτact.trans hlF.symm) _ _ le_rfl _).trans hzS
       let xm : ((K n).toHistory.stage ((K n).toHistory.activeStage τI)).Carrier :=
         cast (congrArg (fun m => ((K n).toHistory.stage m).Carrier) hτact.symm) x
       have hxm : HEq xm x := cast_heq _ _
@@ -265,7 +265,7 @@ theorem ObservedHistory.backward_scalar_le_of_slice_dichotomy :
       n).toHistory.activeStage_mono hτIσ)
     have hz' : HEq (tr₁'.point ((K n).toHistory.activeStage τI) le_rfl ((K
       n).toHistory.activeStage_mono hτIσ))
-        zS := (DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr₁ (hτact.trans hi) _ _ le_rfl _).trans hzS
+        zS := (DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq tr₁ (hτact.trans hi) _ _ le_rfl _).trans hzS
     let xm : ((K n).toHistory.stage ((K n).toHistory.activeStage τI)).Carrier :=
       cast (congrArg (fun m => ((K n).toHistory.stage m).Carrier) hτact.symm) x
     have hxm : HEq xm x := cast_heq _ _

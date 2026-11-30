@@ -267,7 +267,7 @@ theorem volume_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
         (tr.point ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v)) le_rfl
           ((K.rescale c hc).toHistory.activeStage_mono hvt')) := by
       rw [K.traceOfRescaleAt_point hc hvt tr _ _ _ h1' h2']
-      exact DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr (K.activeStage_rescaleTime hc v).symm _ _ _ _
+      exact DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq tr (K.activeStage_rescaleTime hc v).symm _ _ _ _
     exact eq_of_heq (h1.symm.trans (K.heq_castRescale hc v _).symm)
   rw [hpt] at hball ⊢
   have hctrl := K.ctrl_of_rescale hc v _ hball

@@ -460,7 +460,7 @@ theorem edist_le_add_one_of_traced_region :
   let tt : Icc (0 : ℝ) (Kh k).horizon := ⟨t, ht0, hth⟩
   have htt : (tt : ℝ) = t := rfl
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab (i k) tt ht1.le hti.2
+    (Kh k).activeStage_eq_castSucc (i k) tt ht1.le hti.2
   have htσ : tt ≤ σ k := by
     change t ≤ (σ k : ℝ)
     exact hti.2.le.trans (le_of_eq hσ'.symm)
@@ -499,7 +499,7 @@ theorem edist_le_add_one_of_traced_region :
     let sI : Icc (0 : ℝ) (Kh k).horizon := ⟨s, hs0, hsh⟩
     have hsI : (sI : ℝ) = s := rfl
     have hes : (Kh k).activeStage sI = (i k).castSucc :=
-      (Kh k).activeStage_eq_of_mem_slab (i k) sI (hτ3.le.trans hs.1)
+      (Kh k).activeStage_eq_castSucc (i k) sI (hτ3.le.trans hs.1)
         (lt_of_le_of_lt hs.2 hti.2)
     have ha₁s : a₁ ≤ sI := by
       change (a₁ : ℝ) ≤ s

@@ -62,7 +62,7 @@ theorem seedTrace_rescale_point {v t : Icc (0 : ℝ) K.toHistory.horizon} (hvt :
     trace_transfer_point (Hh := (K.rescale c hc).toHistory) ha.symm ht.symm
       (K.heq_castRescale hc t x).symm (K.traceToRescale c hc tr) _ le_rfl h2
   rw [hpt]
-  refine eq_of_heq ((DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr ha _ _ le_rfl (K.toHistory.activeStage_mono hvt)).trans
+  refine eq_of_heq ((DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq tr ha _ _ le_rfl (K.toHistory.activeStage_mono hvt)).trans
     (K.heq_castRescale hc v _).symm)
 
 theorem volume_orig_of_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)

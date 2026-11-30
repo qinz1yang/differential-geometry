@@ -437,7 +437,7 @@ theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {ep
     have hvIJ : vI ≤ vJ := hv'v.le
     have hvIa : aSeed n ≤ vI := ha
     have hactJ : (K n).toHistory.activeStage vJ = j'.castSucc :=
-      (K n).toHistory.activeStage_eq_of_mem_slab j' vJ hv1.le hv2
+      (K n).toHistory.activeStage_eq_castSucc j' vJ hv1.le hv2
     have hik : i.val < ((K n).prefixAt j'.castSucc).eventCount := by
       have := Fin.lt_def.mp hij
       simp only [Fin.val_castSucc] at this
@@ -534,7 +534,7 @@ theorem ObservedHistory.has_spatial_canonical_time_control_of_guarded_window {ep
               ((K n).toHistory.activeStage_mono (has n))
               ((K n).toHistory.activeStage_mono (hsT n))) (y n) +
           ENNReal.ofReal (L n / 2 / Real.sqrt (R n)) := by
-      have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq (seedTrace n) hactJ ((K n).toHistory.activeStage_mono hvJa)
+      have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq (seedTrace n) hactJ ((K n).toHistory.activeStage_mono hvJa)
         ((K n).toHistory.activeStage_mono hvJT) h1 h2
       exact (edist_stage_eq j' hactJ v _ w' _ w hs hww).trans_le hwseed2
     have hc' : 0 ≤ L n / 2 / Real.sqrt (R n) :=
