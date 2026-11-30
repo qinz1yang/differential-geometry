@@ -154,7 +154,7 @@ theorem hstopE_body_deep_fixT :
   have hq4 : (L / 2) ^ 2 / R = 1 / 4 * (L ^ 2 / R) := by ring
   intro tt htt htσ a haS' hat hlo z' hP A v hav hvt
   have he : H.activeStage tt = i.castSucc :=
-    H.activeStage_eq_of_mem_slab i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact ht2)
+    H.activeStage_eq_castSucc i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact ht2)
   have haStt : aSeed ≤ tt := haS'.trans hat
   have httT : tt ≤ Tn := htσ.trans hsT
   obtain ⟨y', hy'⟩ := H.exists_heq_stageAt he p'

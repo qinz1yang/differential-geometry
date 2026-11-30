@@ -209,7 +209,7 @@ theorem hstopE_body_of_firstExit :
   have ht1 : H.time i.castSucc < t := lt_of_le_of_lt (le_max_left _ _) hti.1
   have ht2 : (σ : ℝ) - 3 / 4 * (L ^ 2 / R) < t := lt_of_le_of_lt (le_max_right _ _) hti.1
   have he : H.activeStage tt = i.castSucc :=
-    H.activeStage_eq_of_mem_slab i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact hti.2)
+    H.activeStage_eq_castSucc i tt (by rw [htt]; exact ht1.le) (by rw [htt]; exact hti.2)
   have haStt : aSeed ≤ tt := haS'.trans hat
   have httT : tt ≤ Tn := htσ.trans hsT
   obtain ⟨y', hy'⟩ := H.exists_heq_stageAt he p'

@@ -80,11 +80,11 @@ theorem seed_trace_distance_le_of_hamiltonIvey (H : ObservedHistory.{u})
     hK hℓ hrad x₁ hx₁ j.castSucc hjσ tr v hvθ hvσ hdom x hz
   have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
-  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_of_mem_slab j τI hτ1.le hτ2
+  have hact : H.activeStage τI = j.castSucc := H.activeStage_eq_castSucc j τI hτ1.le hτ2
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
   obtain ⟨A', hA'⟩ := exists_trace_of_eq_first H hact.symm hjσ (H.activeStage_mono hvs) A
-  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hpt : HEq (A'.point (H.activeStage τI) le_rfl (H.activeStage_mono hvs)) x :=
     hA'.trans (heq_of_eq hA)

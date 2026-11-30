@@ -129,7 +129,7 @@ theorem stage_localizedBad_trans (Rc : GeometricCutoffRecord H i pp)
       (Or.inl (H.boundary_of_stageTime i.succ))).mpr
         ((ObservedHistory.spatial_iff_heq hP hg hq).mpr hW))
   have hfreq := htrans p' q hcross D hnot
-  have hRy := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq hP hg hq
+  have hRy := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hP hg hq
   intro δ hδ η hη
   have hratio : ∀ᶠ n in atTop, |metricScalarAt ((H.event i).incoming.flow.base.metric (D.v n)) p' /
       metricScalarAt (H.event i).outputMetric q - 1| < η := by
@@ -149,10 +149,10 @@ theorem stage_localizedBad_trans (Rc : GeometricCutoffRecord H i pp)
   have ht0 : H.time i.castSucc ≤ t := (D.v_mem n).1.le
   have ht1 : (t : ℝ) < H.time i.succ := (D.v_mem n).2
   have hPt : H.stageAt t = H.stage i.castSucc :=
-    congrArg H.stage (H.activeStage_eq_castSucc_of_mem_slab i t ht0 ht1)
+    congrArg H.stage (H.activeStage_eq_castSucc i t ht0 ht1)
   obtain ⟨z, hz⟩ : ∃ z : (H.stageAt t).Carrier, HEq z p' :=
     ⟨cast (congrArg OrientedThreeStage.Carrier hPt).symm p', cast_heq _ _⟩
-  have hsc := DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq hPt (ObservedHistory.stageMetric_slab_heq i ht0 ht1) hz
+  have hsc := DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hPt (ObservedHistory.stageMetric_slab_heq i ht0 ht1) hz
   have hav : aSeed ≤ t := Subtype.coe_le_coe.mp hn4.le
   have hσT : H.time i.succ ≤ (Tn : ℝ) := Subtype.coe_le_coe.mpr hsT
   have hvt : t ≤ Tn := Subtype.coe_le_coe.mp (ht1.le.trans hσT)

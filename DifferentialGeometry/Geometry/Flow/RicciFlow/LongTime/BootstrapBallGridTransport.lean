@@ -1188,7 +1188,7 @@ theorem hgridTr_of_tracedRegion {P : OrientedThreeStage.{u}} {g : P.Metric}
   filter_upwards [hk p' q hq hcross, Ioo_mem_nhdsLT hcs] with t ht hti
   intro tt htt _ a _ hat hlo z' hP A _ _ w haw hwt _
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab (i k) tt (by rw [htt]; exact hti.1.le)
+    (Kh k).activeStage_eq_castSucc (i k) tt (by rw [htt]; exact hti.1.le)
       (by rw [htt]; exact hti.2)
   obtain ⟨y', hy'⟩ := (Kh k).exists_heq_stageAt he p'
   obtain ⟨zc, hzc⟩ := (Kh k).exists_heq_stage he z'
@@ -1527,7 +1527,7 @@ theorem hballT_of_tracedRegion {P : OrientedThreeStage.{u}} {g : P.Metric}
   let tt : Icc (0 : ℝ) (Kh k).horizon := ⟨t, ht0, hth⟩
   have htt : (tt : ℝ) = t := rfl
   have he : (Kh k).activeStage tt = (i k).castSucc :=
-    (Kh k).activeStage_eq_of_mem_slab (i k) tt hti.1.le hti.2
+    (Kh k).activeStage_eq_castSucc (i k) tt hti.1.le hti.2
   obtain ⟨y', hy'⟩ := (Kh k).exists_heq_stageAt he p'
   obtain ⟨z', hz'⟩ := (Kh k).exists_heq_stageAt he z
   have hzy : z' ∈ riemannianBallOf ((Kh k).stageMetric ((Kh k).activeStage tt) tt) y'

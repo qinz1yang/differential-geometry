@@ -183,8 +183,8 @@ theorem hcenE_history (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     exact (stageMetric_slab_heq i ht0 ht1).trans (heq_of_eq h2)
   have hot : HEq (seedTrace.point (H.activeStage t) (H.activeStage_mono hav)
       (H.activeStage_mono hvt)) (seedTrace.point i.castSucc hf (hcs.trans hl)) :=
-    seedTrace.point_heq (H.activeStage_eq_castSucc_of_mem_slab i t ht0 ht1) _ _ _ _
-  rw [edist_heq (congrArg H.stage (H.activeStage_eq_castSucc_of_mem_slab i t ht0 ht1)) hmet hot hz,
+    seedTrace.point_heq (H.activeStage_eq_castSucc i t ht0 ht1) _ _ _ _
+  rw [edist_heq (congrArg H.stage (H.activeStage_eq_castSucc i t ht0 ht1)) hmet hot hz,
     hRHS]
   rw [stageMetric_castSucc_apply] at hn
   exact hn

@@ -47,7 +47,7 @@ theorem scalar_congr (H : ObservedHistory.{u}) {m m' : Fin (H.eventCount + 1)}
     metricScalarAt g a = metricScalarAt (H.stageMetric m' w) a' := by
   subst hg
   subst hm
-  exact _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.scalar_congr_heq rfl HEq.rfl ha
+  exact _root_.DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq rfl HEq.rfl ha
 
 variable (K : RetainedCoreHistory.{u})
 
@@ -351,7 +351,7 @@ theorem exists_seed_eventPrefix (j : Fin K.eventCount) {T : ℝ}
         (K.toHistory.activeStage τ').val from by
       rw [hvt]
       exact Fin.le_iff_val_le_val.mp h2)
-  have hm := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedR
+  have hm := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedR
     (Fin.ext (K.eventPrefix_activeStage_val j hjT hTj v v' hvv)) hlow hhigh h1' hvτ
   exact (HEq.rfl).trans (hm.trans (hseedR v' h1' hvτ))
 
@@ -730,7 +730,7 @@ theorem exists_seed (hfin : K.time (Fin.last K.eventCount) < K.horizon)
         hTs).toHistory.activeStage v).val ≤ (K.toHistory.activeStage τ').val from by
       rw [hvt]
       exact Fin.le_iff_val_le_val.mp h2)
-  have hm := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedR (K.activeStage hfin hT hTs v v' hvv)
+  have hm := DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq seedR (K.activeStage hfin hT hTs v v' hvv)
     hlow hhigh h1' hvτ
   exact (HEq.rfl).trans (hm.trans (hseedR v' h1' hvτ))
 

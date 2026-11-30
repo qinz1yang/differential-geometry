@@ -104,7 +104,7 @@ theorem hRicC_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   let tI : Icc (0 : ℝ) H.horizon := ⟨t, ht0, htσ.le.trans σ.2.2⟩
   have hatI : a ≤ tI := hat.le
   have htIσ : tI ≤ σ := htσ.le
-  have hact : H.activeStage tI = e.castSucc := ObservedHistory.activeStage_eq_of_mem_slab H e tI hkt.le hte
+  have hact : H.activeStage tI = e.castSucc := ObservedHistory.activeStage_eq_castSucc H e tI hkt.le hte
   have h1 : H.activeStage aSeed ≤ e.castSucc := (H.activeStage_mono haS).trans hka
   have h2 : e.castSucc ≤ H.activeStage Tn := hkσ.trans (H.activeStage_mono hσT)
   set dσ := riemannianEDistOf (H.stageMetric (H.activeStage σ) σ)
@@ -371,7 +371,7 @@ theorem edist_trace_le_of_firstExit (H : ObservedHistory.{u})
       intro r har her hrs
       have hrσ : r ≤ σ := hrs.trans hs.2
       rw [hfv (mk r har hrσ) har hrσ, hFk (mk r har hrσ) har hrσ e.castSucc
-        (ObservedHistory.activeStage_eq_of_mem_slab H e _ her (hrs.trans_lt hvs)) h1 h2 h3 h4,
+        (ObservedHistory.activeStage_eq_castSucc H e _ her (hrs.trans_lt hvs)) h1 h2 h3 h4,
         stageMetric_castSucc_apply]
     rcases hev.lt_or_eq with hlt | heq
     · let lo := max (a : ℝ) ((H.time e.castSucc + s) / 2)
@@ -443,7 +443,7 @@ theorem edist_trace_le_of_firstExit (H : ObservedHistory.{u})
             ((le_max_right _ _).trans ((le_max_right _ _).trans hs'.1))
         have hs'2 : s' < H.time e'.succ := hτ ▸ hs'lt
         have hk : H.activeStage (mk s' hs'a hs'σ) = e'.castSucc :=
-          ObservedHistory.activeStage_eq_of_mem_slab H e' _ hs'1 hs'2
+          ObservedHistory.activeStage_eq_castSucc H e' _ hs'1 hs'2
         rw [hfv (mk s' hs'a hs'σ) hs'a hs'σ, hFk _ hs'a hs'σ e'.castSucc hk h1'
           (e'.castSucc_lt_succ.le.trans h2') h3' (e'.castSucc_lt_succ.le.trans h4')]
         have hmem : s' ∈ Ioo l (H.time e'.succ) :=

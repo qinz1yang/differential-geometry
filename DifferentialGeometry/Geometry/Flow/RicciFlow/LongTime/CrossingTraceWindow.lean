@@ -1272,7 +1272,7 @@ theorem trace_window_of_crossing_control (P : OrientedThreeStage.{u}) (g : P.Met
     · intro _A v huv hvt
       exact hline1 u hau hut B' v huv hvt
     · exact (heq_of_eq hpoint.symm).trans
-        (DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq Bj hact.symm le_rfl hl _ _)
+        (DifferentialGeometry.RicciFlow.Surgery.Topology.BackwardPointTrace.point_heq Bj hact.symm le_rfl hl _ _)
     · have hRb := B'.scalar_at_stage_time_le_two_mul (s := (u : ℝ)) hut hMpos hqM
         (fun w huw hwt _huwl _hwtl hR =>
           hGood n t p r hTGt htime hsmall hvol' aSeed haT hclock seedTrace w
