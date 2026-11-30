@@ -544,7 +544,6 @@ private theorem three_corner_pair_h5_le
   dsimp only [V, W, z]
   nlinarith
 
-set_option backward.isDefEq.respectTransparency false in
 theorem mixed_derivative_action_h1_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M)
@@ -605,7 +604,7 @@ theorem mixed_derivative_action_h1_uniform_bound
   obtain ⟨rhoB, CB, hrhoB, hCB, hedge⟩ :=
     ricciDeTurckTopOrderCoefficient_h3_uniform_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨rhoTr, _, Cj, hrhoTr, _, hCj, hpure⟩ :=
-    pureTrace_h3_uniform (I := I) (M := M) hDim gBase hΛ
+    DifferentialGeometry.Analysis.Spectral.exists_uniform_pureTrace_metricComparisonEndomorphismField_bound (I := I) (M := M) hDim gBase hΛ
   refine ⟨min rhoB rhoTr, lt_min hrhoB hrhoTr, ?_⟩
   intro g hEq hjet
   obtain ⟨K, hK, hinner⟩ := edge_corner_inner_h1_of_jets_h5

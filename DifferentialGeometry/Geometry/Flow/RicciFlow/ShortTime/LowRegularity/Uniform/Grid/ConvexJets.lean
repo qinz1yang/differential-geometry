@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Normed.Module.Convex
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.UniformActionBounds
+public import DifferentialGeometry.Analysis.Spectral.CurvatureActionBounds
 
 @[expose] public section
 
@@ -32,61 +32,6 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
-
-structure CurvatureActionParameters where
-  rankTwo : ℝ
-  rankThree : ℝ
-
-noncomputable def curvatureActionParameters (d : ℕ) (Λ Kb₀ Kb₁ : ℝ) : CurvatureActionParameters where
-  rankTwo := uniformPtCurvZeroC d Λ Kb₀ Kb₁
-  rankThree := uniformPtCurvThreeC d Λ Kb₀ Kb₁
-
-structure HasUniformCurvatureActionBounds
-    (gBase : SmoothRiemannianMetric I M) (Λ : ℝ) (K : CurvatureActionParameters) : Prop where
-  bounds : ∀ (g : SmoothRiemannianMetric I M),
-    MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
-    (∀ a : ℕ, a ≤ 3 →
-      MetricCovDerivOrderBoundOn (I := I) Set.univ a g gBase Λ) →
-    IsCurvAction0 (I := I) (M := M) g 2 K.rankTwo ∧
-      IsCurvAction0 (I := I) (M := M) g 3 K.rankThree
-
-theorem has_uniform_curvature_action_bounds
-    (gBase : SmoothRiemannianMetric I M) {Λ Kb₀ Kb₁ : ℝ}
-    (hΛ : 1 ≤ Λ)
-    (hKb₀_nonneg : 0 ≤ Kb₀)
-    (hKb₀ : ∀ (x : M) (v w u : TangentSpace I x),
-      gBase.inner x (riemannOp (leviCivitaConnection (I := I) gBase) x v w u)
-          (riemannOp (leviCivitaConnection (I := I) gBase) x v w u) ≤
-        Kb₀ * gBase.inner x v v * gBase.inner x w w * gBase.inner x u u)
-    (hKb₁_nonneg : 0 ≤ Kb₁)
-    (hKb₁ : ∀ x : M,
-      Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
-          (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁) :
-    HasUniformCurvatureActionBounds (I := I) (M := M) gBase Λ
-      (curvatureActionParameters (Module.finrank ℝ E) Λ Kb₀ Kb₁) := by
-  refine ⟨?_⟩
-  intro g hEq hjet
-  simpa only [curvatureActionParameters] using
-    DifferentialGeometry.Geometry.Curvature.uniform_curvature_action_bounds
-      (I := I) (M := M) gBase hΛ hKb₀_nonneg hKb₀ hKb₁_nonneg hKb₁ g hEq hjet
-
-theorem exists_uniform_curvature_action_parameters
-    (gBase : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ) :
-    ∃ K : CurvatureActionParameters, HasUniformCurvatureActionBounds (I := I) (M := M) gBase Λ K := by
-  obtain ⟨Kb₀, hKb₀_nonneg, hKb₀⟩ :=
-    exists_uniform_riemannOp_LeviCivita_gNorm_bound (I := I) (M := M) gBase
-  obtain ⟨Kb₁, hKb₁_nonneg, hKb₁⟩ :=
-    exists_curvJet_sup (I := I) (M := M) gBase 1
-  have hKb₁' : ∀ x : M,
-      Real.sqrt (normSq0S (I := I) gBase x 5
-        (iterCov (I := I) gBase 4
-          (metricRm04 (I := I) (M := M) gBase) 1 x)) ≤ Kb₁ := by
-    intro x
-    simpa using hKb₁ x
-  exact ⟨curvatureActionParameters (Module.finrank ℝ E) Λ Kb₀ Kb₁,
-    has_uniform_curvature_action_bounds (I := I) (M := M) gBase hΛ
-      hKb₀_nonneg hKb₀ hKb₁_nonneg hKb₁'⟩
 
 noncomputable def convexSecondOrderConstant (K : CurvatureActionParameters) : ℝ :=
   h2CovsumC K.rankTwo

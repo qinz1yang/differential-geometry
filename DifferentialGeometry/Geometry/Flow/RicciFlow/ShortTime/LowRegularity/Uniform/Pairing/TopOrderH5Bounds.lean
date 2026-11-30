@@ -160,7 +160,7 @@ theorem ricciDeTurck_low_order_path_action_h3_bound
   obtain ⟨Cm2, hCm2, hmor2⟩ :=
     DifferentialGeometry.Analysis.Sobolev.Tensor.morreyRS_uniform (I := I) (M := M) hDim gBase hLambda 2 2
   obtain ⟨Kcurv, hKcurv⟩ :=
-    exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hLambda
+    DifferentialGeometry.Analysis.Spectral.exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hLambda
   let Ct : ℝ := hs2FibreActionC Cm0 Kcurv.rankTwo
   let Cj : ℝ := h3CovsumC Kcurv.rankTwo Kcurv.rankThree
   have hCt : 0 ≤ Ct := by

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.InverseThirdOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.UniformInverseMetricDifferenceSlotCoefficientBounds
 public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPrincipalDefect.PathBounds
 
 @[expose] public section
@@ -8,7 +8,6 @@ public import DifferentialGeometry.Analysis.Spectral.Intrinsic.DeTurck.MetricPri
 set_option autoImplicit false
 
 noncomputable section
-set_option backward.isDefEq.respectTransparency false
 
 open Bundle Manifold Set Filter Topology DifferentialGeometry.Tensor0SBundle ContinuousLinearMap
 open scoped Manifold Topology ContDiff BigOperators
@@ -70,9 +69,9 @@ theorem phi_dev_h3_uniform
                     ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T'‖)) ^ 2 := by
   obtain ⟨ρ, C, hρ, hC, h⟩ :=
     exists_principalDefect_path_bound (I := I) (M := M) hDim gBase hΛ
-      (exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform
+      (exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
         (I := I) (M := M) hDim gBase hΛ)
-      (inv_coeff_h3_uniform (I := I) (M := M) hDim gBase hΛ)
+      (exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound (I := I) (M := M) hDim gBase hΛ)
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro g hEq hjet T T' δ hδ_lt hδ δ' hδ'_lt hδ' R hR hRρ hT hT' s hs0 hs1
   let g₁ : SmoothRiemannianMetric I M := metricPerturbationPath (I := I) g T T' hδ hδ' s

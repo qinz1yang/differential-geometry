@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.MetricComparisonEndomorphismFieldJetBounds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Coefficients.SecondOrderLipschitzBounds
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegularity.Uniform.Coefficients.AlgebraicThirdOrderBounds
+public import DifferentialGeometry.Analysis.Sobolev.TensorHilbert.MetricPerturbation.UniformInverseMetricDifferenceSlotCoefficientBounds
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.UniformRS
 
 public import DifferentialGeometry.Geometry.Metric.Volume.UniformComparison
@@ -36,12 +36,13 @@ open DifferentialGeometry.Analysis.Sobolev
    normSq_le_integral_of_pointwise_fiberNormSq_le_rs
    norm_le_of_pointwise_fiberNormSq_bound_rs riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
    operatorFieldComposition_h2_h2_to_h2_uniform_bound
-   tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
+   tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
+   exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound)
 open DifferentialGeometry.Analysis.Spectral
   (ccOperatorFieldComp ccTensorToHs metricComparisonEndomorphismField inverseMetricDifferenceSlotCoefficient iteratedCovGrad_add
    iteratedCovGrad_neg)
 open DifferentialGeometry.Analysis.Spectral
-  (h2CovsumC h2CovsumC_nonneg IsCurvAction0 covsum_hs_two)
+  (h2CovsumC h2CovsumC_nonneg IsCurvAction0 covsum_hs_two exists_uniform_curvature_action_parameters)
 open DifferentialGeometry.Analysis.Spectral.CurvatureCoefficientDifferenceJetTower
   (metricComparisonEndomorphismField_diff_split iteratedCovGrad_slotInsert_fullRaised_id_succ_eq_zero
    sharpFlatEndoCc_eq_slotInsert_fullRaised)
@@ -237,7 +238,7 @@ theorem invCoeff_h2_lip_uniform
   obtain ⟨Kcurv, hKcurv⟩ :=
     exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hΛ
   obtain ⟨ρ, Cinv, hρ, hCinv, hinv⟩ :=
-    exists_inverseMetricDifferenceSlotCoefficient_secondOrder_bound_uniform (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨Cmul, hCmul, hmul⟩ :=
     operatorFieldComposition_h2_h2_to_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 2 2 2
   obtain ⟨Cpt, hCpt, hpoint⟩ :=

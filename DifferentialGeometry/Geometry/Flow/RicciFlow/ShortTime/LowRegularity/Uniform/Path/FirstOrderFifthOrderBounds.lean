@@ -139,7 +139,7 @@ theorem low1_path_h3
     ricciDeTurckRemainderFirstOrderPathIntegral_h2_uniform_bound (I := I) (M := M) hDim gBase hLambda
       hdelta0 (lt_of_le_of_lt hdelta_le (by norm_num))
   obtain ⟨Kcurv, hKcurv⟩ :=
-    exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hLambda
+    DifferentialGeometry.Analysis.Spectral.exists_uniform_curvature_action_parameters (I := I) (M := M) gBase hLambda
   let Cj : ℝ := h3CovsumC Kcurv.rankTwo Kcurv.rankThree
   let Ct : ℝ := Cm0 * Cj
   let Ch : ℝ := 2 + 2 * 3 + max 0 Kcurv.rankTwo

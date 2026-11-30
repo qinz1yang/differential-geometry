@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.ShortTime.LowRegulari
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.MorreySecondDerivative
 public import DifferentialGeometry.Geometry.Curvature.Bounds.JetDifference
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Uniform.Curvature.ActionZero
+public import DifferentialGeometry.Analysis.Spectral.CurvatureActionBounds
 
 @[expose] public section
 
@@ -62,7 +62,7 @@ noncomputable def metricPerturbationRealizationParameters
     (gBase : SmoothRiemannianMetric I M) (Λ Kb₀ Kb₁ : ℝ) : MetricPerturbationRealizationParameters where
   threshold := deTurckRemainderContractionThreshold (Module.finrank ℝ E)
   radius := actionRealizationRadius (DifferentialGeometry.Analysis.Sobolev.Tensor.morreyTwoC (I := I) (M := M) gBase Λ)
-    (uniformPtCurvZeroC (Module.finrank ℝ E) Λ Kb₀ Kb₁)
+    (curvatureActionRankTwoConstant (Module.finrank ℝ E) Λ Kb₀ Kb₁)
     (Module.finrank ℝ E)
 
 theorem has_uniform_metric_perturbation_realization
@@ -90,7 +90,7 @@ theorem has_uniform_metric_perturbation_realization
   · exact de_turck_remainder_contraction_threshold_le_third_of_ne_zero (Module.finrank ℝ E)
   · exact de_turck_remainder_contraction_threshold_lt_one_of_ne_zero (Module.finrank ℝ E)
   · exact actionRealizationRadius_pos hCpt
-      (uniformPtCurvZeroC (Module.finrank ℝ E) Λ Kb₀ Kb₁)
+      (curvatureActionRankTwoConstant (Module.finrank ℝ E) Λ Kb₀ Kb₁)
       (Module.finrank ℝ E)
   · intro g hEq hjet T hT
     have hjet1 := hjet 1 (by norm_num)
@@ -100,7 +100,7 @@ theorem has_uniform_metric_perturbation_realization
         Λ⁻¹ * gBase.inner x v v ≤ g.inner x v v ∧
           g.inner x v v ≤ Λ * gBase.inner x v v :=
       fun x v => hEq.2 x (Set.mem_univ x) v
-    have hact := uniformCurvAction0_of (I := I) (M := M) gBase g hΛ
+    have hact := isCurvAction0_rankTwo_of_uniform_metric_bounds (I := I) (M := M) gBase g hΛ
       hKb₀_nonneg hKb₀ hKb₁_nonneg hKb₁ hcomp hjet1 hjet2 hjet3
     have hreal := realize_at_action (I := I) (M := M) hDim g hact hCpt
       (hmorrey g hEq hjet1 hjet2)

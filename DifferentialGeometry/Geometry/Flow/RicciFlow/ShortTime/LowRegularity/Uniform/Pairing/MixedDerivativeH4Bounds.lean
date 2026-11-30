@@ -158,7 +158,6 @@ private theorem inner_fiber_linf22_le
     (I := I) (M := M) g r s Q V rA sA rC sC A C K KA hK hKA hQ hA
   simpa only [real_inner_comm] using h
 
-set_option backward.isDefEq.respectTransparency false in
 theorem mixed_derivative_action_pairing_h4_uniform_bound
     (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M)
@@ -222,7 +221,7 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
   obtain ⟨rhoB, CB, hrhoB, hCB, hedge⟩ :=
     ricciDeTurckTopOrderCoefficient_h3_uniform_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨rhoTr, Cp, Cj, hrhoTr, hCp, hCj, hpure⟩ :=
-    pureTrace_h3_uniform (I := I) (M := M) hDim gBase hΛ
+    exists_uniform_pureTrace_metricComparisonEndomorphismField_bound (I := I) (M := M) hDim gBase hΛ
   obtain ⟨C6B, hC6B, h6B⟩ :=
     h1Lp6RS_uniform (I := I) (M := M) hDim gBase hΛ 4 4
   obtain ⟨C6T, hC6T, h6T⟩ :=

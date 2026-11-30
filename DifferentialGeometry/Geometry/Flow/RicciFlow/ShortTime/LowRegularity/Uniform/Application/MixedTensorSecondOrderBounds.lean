@@ -55,7 +55,7 @@ theorem operatorFieldApplication_h23_h2_uniform
               ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U‖ := by
   classical
   obtain ⟨K, hK⟩ :=
-    DifferentialGeometry.RicciFlow.exists_uniform_curvature_action_parameters
+    DifferentialGeometry.Analysis.Spectral.exists_uniform_curvature_action_parameters
       (I := I) (M := M) gBase hΛ
   obtain ⟨Capp, hCapp, happ⟩ :=
     operatorFieldComposition_h2_h2_to_h2_uniform_bound (I := I) (M := M) hDim gBase hΛ 0 3 2
