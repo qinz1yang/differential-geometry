@@ -66,11 +66,6 @@ theorem mem_of_mem_convexHull_of_affineIndependent {s t : Finset E}
   by_contra hvt
   simp [w', δ, hvt] at hvv
 
-theorem openSimplex_subset_convexHull (s : Finset E) :
-    openSimplex s ⊆ convexHull ℝ (s : Set E) := by
-  rintro x ⟨w, hw₀, hw₁, hwx⟩
-  exact mem_convexHull_iff_exists_weights.mpr ⟨w, fun v hv => (hw₀ v hv).le, hw₁, hwx⟩
-
 theorem subset_convexHull_of_mem_openSimplex {s t u : Finset E}
     (ht : AffineIndependent ℝ ((↑) : t → E)) (hu : u ⊆ t)
     (hs : (s : Set E) ⊆ convexHull ℝ (t : Set E)) {x : E} (hx : x ∈ openSimplex s)
@@ -130,7 +125,7 @@ theorem eq_of_mem_openSimplex_of_mem_openSimplex {s t₁ t₂ : Finset E}
     (hs : AffineIndependent ℝ ((↑) : s → E)) (ht₁ : t₁ ⊆ s) (ht₂ : t₂ ⊆ s) {x : E}
     (hx₁ : x ∈ openSimplex t₁) (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ := by
   have hx : x ∈ convexHull ℝ (s : Set E) :=
-    convexHull_mono (Finset.coe_subset.mpr ht₁) (openSimplex_subset_convexHull t₁ hx₁)
+    convexHull_mono (Finset.coe_subset.mpr ht₁) (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t₁ hx₁)
   obtain ⟨u, -, huniq⟩ :=
     DifferentialGeometry.Analysis.Convex.existsUnique_openSimplex_of_affineIndependent hs hx
   exact (huniq t₁ ⟨ht₁, DifferentialGeometry.Analysis.Convex.openSimplex_nonempty
@@ -152,7 +147,7 @@ theorem face_subset_of_mem_openSimplex_of_mem_convexHull (K : Geometry.Simplicia
   classical
   have hx' : x ∈ convexHull ℝ ((t ∩ s : Finset E) : Set E) := by
     rw [Finset.coe_inter]
-    exact K.inter_subset_convexHull ht hs ⟨openSimplex_subset_convexHull t hx, hxs⟩
+    exact K.inter_subset_convexHull ht hs ⟨DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t hx, hxs⟩
   exact (DifferentialGeometry.Analysis.Convex.subset_of_mem_openSimplex_of_mem_convexHull (K.indep ht) (Finset.Subset.refl t)
     Finset.inter_subset_left hx hx').trans Finset.inter_subset_right
 
@@ -161,8 +156,8 @@ theorem face_eq_of_mem_openSimplex (K : Geometry.SimplicialComplex ℝ E) {t₁ 
     (hx₂ : x ∈ openSimplex t₂) : t₁ = t₂ := by
   have h₂₁ : t₂ ⊆ t₁ :=
     face_subset_of_mem_openSimplex_of_mem_convexHull K h₂ h₁ hx₂
-      (openSimplex_subset_convexHull t₁ hx₁)
-  have hx : x ∈ convexHull ℝ (t₁ : Set E) := openSimplex_subset_convexHull t₁ hx₁
+      (DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t₁ hx₁)
+  have hx : x ∈ convexHull ℝ (t₁ : Set E) := DifferentialGeometry.Analysis.Convex.openSimplex_subset_convexHull t₁ hx₁
   obtain ⟨u, -, huniq⟩ :=
     DifferentialGeometry.Analysis.Convex.existsUnique_openSimplex_of_affineIndependent
       (K.indep h₁) hx
