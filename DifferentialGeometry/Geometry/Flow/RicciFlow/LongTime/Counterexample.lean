@@ -142,12 +142,6 @@ namespace ObservedHistory
 
 universe u
 
-theorem activeStage_le_castSucc_of_lt (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-    {a : Icc (0 : ℝ) H.horizon} (ha : (a : ℝ) < H.time i.succ) :
-    H.activeStage a ≤ i.castSucc := by
-  have h1 : H.time (H.activeStage a) < H.time i.succ := (H.activeStage_time_le a).trans_lt ha
-  exact Fin.le_castSucc_iff.mpr (H.time_strictMono.lt_iff_lt.mp h1)
-
 theorem footprint_of_tracedRegion (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {y : (H.stageAt (H.stageTime i.succ)).Carrier} {ρ τ K : ℝ}
     (h : H.isTracedRegion (H.stageTime i.succ) y ρ τ K) :
@@ -165,7 +159,7 @@ theorem footprint_of_tracedRegion (H : ObservedHistory.{u}) (i : Fin H.eventCoun
     have : ((H.stageTime i.succ : Icc (0 : ℝ) H.horizon) : ℝ) = H.time i.succ := rfl
     rw [ha, this]
     linarith
-  have hf : H.activeStage a ≤ i.castSucc := activeStage_le_castSucc_of_lt H i hlt
+  have hf : H.activeStage a ≤ i.castSucc := H.activeStage_le_castSucc i a hlt
   have hj : H.activeStage (H.stageTime i.succ) = i.succ := H.activeStage_stageTime i.succ
   have hl : i.succ ≤ H.activeStage (H.stageTime i.succ) := hj.symm.le
   have key : ∀ (k : Fin (H.eventCount + 1)) (hk : k = i.succ) (h1 : H.activeStage a ≤ k)
@@ -559,7 +553,7 @@ theorem false_of_forall_not_isTracedRegion :
       div_pos (add_pos_of_nonneg_of_pos (Nat.cast_nonneg m) zero_lt_one) (hRpos m (κ m))
     exact h1.trans_lt (sub_lt_self _ h2)
   have hf : ∀ m, (K m).toHistory.activeStage (aSeed m (κ m)) ≤ (i m (κ m)).castSucc := fun m =>
-    ObservedHistory.activeStage_le_castSucc_of_lt (K m).toHistory (i m (κ m))
+    ObservedHistory.activeStage_le_castSucc (K m).toHistory (i m (κ m)) (aSeed m (κ m))
       ((hasl m).trans_eq (hi m (κ m)))
   have hl : ∀ m, (i m (κ m)).succ ≤ (K m).toHistory.activeStage (Tn m (κ m)) := fun m =>
     (ObservedHistory.activeStage_eq_succ_of_time (K m).toHistory (i m (κ m)) (σ m (κ m)) (hi m (κ m))).symm.le.trans

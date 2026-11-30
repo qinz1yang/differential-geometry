@@ -52,19 +52,6 @@ theorem ObservedHistory.scalar_le_two_mul_of_localDeriv (H : ObservedHistory.{u}
 
 end Worldline
 
-namespace ObservedHistory
-
-theorem deriv_of_stage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-    {m : Fin (H.eventCount + 1)} (hm : i.castSucc = m) (v : ℝ) (Ctime : ℝ≥0)
-    (x : (H.stage i.castSucc).Carrier) (z : (H.stage m).Carrier) (hz : HEq z x)
-    (h : |derivWithin (fun t => metricScalarAt (H.stageMetric m t) z) (Iic v) v| ≤
-      Ctime * metricScalarAt (H.stageMetric m v) z ^ 2) :
-    |derivWithin (fun w => (H.event i).incoming.flow.scalar w x) (Iic v) v| ≤
-      Ctime * (H.event i).incoming.flow.scalar v x ^ 2 :=
-  DifferentialGeometry.RicciFlow.Surgery.Topology.deriv_of_stage H i hm v Ctime x z hz h
-
-end ObservedHistory
-
 section WindowScalLocal
 
 theorem windowScal_of_pickedTop_local {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
