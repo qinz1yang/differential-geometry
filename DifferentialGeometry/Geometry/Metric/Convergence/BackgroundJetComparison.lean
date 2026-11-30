@@ -20,15 +20,6 @@ open DifferentialGeometry.CheegerGromovCompactness DifferentialGeometry.Tensor0S
 open DifferentialGeometry.Tensor.Coordinates
 open DifferentialGeometry.Geometry.Curvature DifferentialGeometry.Geometry.Operator
 
-theorem inner_self_nonneg {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
-    {H' : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'}
-    {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
-    (g : SmoothRiemannianMetric J N) (y : N) (v : TangentSpace J y) :
-    0 ≤ g.inner y v v := by
-  by_cases hv : v = 0
-  · simp [hv]
-  · exact (g.pos y v hv).le
-
 def backgroundJetBudget (E' : Type*) [NormedAddCommGroup E'] [NormedSpace ℝ E'] (order : ℕ) :
     ℝ :=
   Real.sqrt ((3 / 2 : ℝ) ^ (2 + order)) *
@@ -184,7 +175,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
         g₁.inner x v v ≤ (1 + 2 * α) * h.inner x v v := by
     intro x hx v
     obtain ⟨hlo, hhi⟩ := hequiv x hx v
-    have hnn : 0 ≤ h.inner x v v := inner_self_nonneg h x v
+    have hnn : 0 ≤ h.inner x v v := metric_inner_self_nonneg h x v
     have hpos : (0 : ℝ) < 1 + 2 * α := by linarith only [hα]
     constructor
     · have hkey : (1 : ℝ) ≤ (1 - α) * (1 + 2 * α) := by nlinarith only [hαprod]
@@ -288,7 +279,7 @@ theorem tensor02CovDerivNormWith_le_of_metric_close
         h.inner x v v ≤ (1 + ε₂) * g₁.inner x v v := by
     intro x hx v
     obtain ⟨hlo, hhi⟩ := hequiv x hx v
-    have hnn : 0 ≤ h.inner x v v := inner_self_nonneg h x v
+    have hnn : 0 ≤ h.inner x v v := metric_inner_self_nonneg h x v
     have hpos : (0 : ℝ) < 1 + ε₂ := by linarith only [hε₂0]
     constructor
     · have hup : g₁.inner x v v ≤ (1 + ε₂) * h.inner x v v :=

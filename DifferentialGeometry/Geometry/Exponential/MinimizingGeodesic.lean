@@ -52,17 +52,6 @@ lemma sqrt_gInner_smul_self (g : SmoothRiemannianMetric I M) (p : M)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
-    [T2Space (TangentBundle I M)] [SigmaCompactSpace M]
-    [RiemannianBundle (fun x : M => TangentSpace I x)] in
-lemma gInner_self_nonneg (g : SmoothRiemannianMetric I M) (p : M)
-    (v : TangentSpace I p) : 0 ≤ g.inner p v v := by
-  rcases eq_or_ne v 0 with hv | hv
-  · subst hv; simp
-  · exact (g.pos p v hv).le
-
-attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
-  Tensor0SBundle.tangentSpaceNormedSpace in
-omit [Module.Finite ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 lemma continuous_gInner_self (g : SmoothRiemannianMetric I M) (p : M) :
     Continuous (fun v : TangentSpace I p => g.inner p v v) :=
@@ -409,7 +398,7 @@ theorem intrinsicGeodesic_velocity_enorm_le
   have hspeedSq : g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1)
       (mfderiv 𝓘(ℝ, ℝ) I γ t 1) = c ^ 2 := by
     rw [intrinsicGeodesic_speedSq_eq (I := I) g hEnorm p v t, hc_def,
-      Real.sq_sqrt (gInner_self_nonneg (I := I) g p v)]
+      Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p v)]
   rw [hEnorm]
   refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
   calc Real.sqrt (g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t 1) (mfderiv 𝓘(ℝ, ℝ) I γ t 1))
@@ -769,8 +758,8 @@ theorem riemannianEDist_expMapIntrinsic_eq_norm_of_small
   · have hs_eq : s = 0 := hs0.symm
     have hww0 : g.inner p (w : E) (w : E) = 0 := by
       have hsq : Real.sqrt (g.inner p (w : E) (w : E)) = 0 := hs_eq
-      nlinarith [Real.sq_sqrt (gInner_self_nonneg (I := I) g p w), hsq,
-        gInner_self_nonneg (I := I) g p w]
+      nlinarith [Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p w), hsq,
+        metric_inner_self_nonneg (I := I) g p w]
     have hw0 : w = 0 := by
       by_contra hne
       exact absurd hww0 (ne_of_gt (g.pos p w hne))
@@ -781,7 +770,7 @@ theorem riemannianEDist_expMapIntrinsic_eq_norm_of_small
       rw [hu_def, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p s⁻¹ w]
       rw [show (s⁻¹) ^ 2 = (s ^ 2)⁻¹ by rw [inv_pow]]
       rw [show g.inner p (w : E) (w : E) = s ^ 2 from
-        (Real.sq_sqrt (gInner_self_nonneg (I := I) g p w)).symm]
+        (Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p w)).symm]
       exact inv_mul_cancel₀ (by positivity)
     have hw_eq : w = s • u := by
       rw [hu_def, smul_smul, mul_inv_cancel₀ (ne_of_gt hspos), one_smul]
@@ -1170,7 +1159,7 @@ theorem exists_radial_intermediate_point
     set wz : TangentSpace I x := (δ⁻¹ : ℝ) • (show TangentSpace I x from vz) with hwz_def
     have hgvz : g.inner x (show TangentSpace I x from vz)
       (show TangentSpace I x from vz) = δ ^ 2 := by
-      have := Real.sq_sqrt (gInner_self_nonneg (I := I) g x (show TangentSpace I x from vz))
+      have := Real.sq_sqrt (metric_inner_self_nonneg (I := I) g x (show TangentSpace I x from vz))
       rw [hvz_norm] at this; linarith [this]
     have hwz_unit : g.inner x wz wz = 1 := by
       rw [hwz_def, SmoothRiemannianMetric.metric_inner_smul_self (I := I) g x δ⁻¹ (show TangentSpace I x from vz), hgvz,
@@ -2339,7 +2328,7 @@ theorem exists_unit_speed_minimizing_geodesic_between_points
     let w : TangentSpace I p := d⁻¹ • v
     let η : ℝ → M := intrinsicGeodesic (I := I) g hEnorm p w
     have hinner_v : g.inner p v v = d ^ 2 := by
-      rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v)]
+      rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p v)]
       rw [hv_speed]
     have hinner_w : g.inner p w w = 1 := by
       dsimp [w]
@@ -2419,7 +2408,7 @@ theorem exists_smooth_unit_speed_minimizing_geodesic_between_points_of_ne
   let w : TangentSpace I p := L⁻¹ • v
   let gamma : Real → M := intrinsicGeodesic (I := I) g hEnorm p w
   have hv_inner : g.inner p v v = L ^ 2 := by
-    rw [← Real.sq_sqrt (gInner_self_nonneg (I := I) g p v), hv_speed]
+    rw [← Real.sq_sqrt (metric_inner_self_nonneg (I := I) g p v), hv_speed]
   have hw_inner : g.inner p w w = 1 := by
     dsimp only [w]
     rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g p L⁻¹ v, hv_inner]
