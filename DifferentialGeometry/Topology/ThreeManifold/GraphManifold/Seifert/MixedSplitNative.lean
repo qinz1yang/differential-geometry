@@ -150,7 +150,7 @@ theorem passive_mfderiv_bijective (k : {k : Fin σ.toTorus.components.count //
   change Bijective (mfderiv CarrierModel.withBoundary.model (𝓡 3)
     (SplitTube.coreMap K ∘ (capCut D hC).map k.1) q)
   rw [hc, ContinuousLinearMap.coe_comp]
-  exact (DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isLocalDiffeomorphAt hcm).comp
+  exact (DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv hcm).comp
     ((capCut D hC).mfderiv_bijective k.1 q)
 
 theorem capMap_smooth : ∀ i, ContMDiff CarrierModel.withBoundary.model (𝓡 3) ∞ (capMap D hC i)

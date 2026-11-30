@@ -2,6 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.Truncation.LoopCollarModelBasic
 public import DifferentialGeometry.Topology.Manifold.LoopCollarOpen
+public import DifferentialGeometry.Topology.ThreeManifold.StandardSphere.CliffordCoordinates
 
 @[expose] public section
 
@@ -90,7 +91,7 @@ theorem bcFun_injOn : InjOn (bcFun T q) ThreeManifold.signedCollarSource := by
     exact Prod.ext (Prod.mk.inj h3).1 h4
 
 def bicollar : OpenPartialHomeomorph (Torus × ℝ) H.Carrier :=
-  Manifold.ofInjOnTorusLine (bcFun T q) ThreeManifold.signedCollarSource isOpen_bcSource
+  Manifold.ofInjOnTorusLine (bcFun T q) ThreeManifold.signedCollarSource ThreeManifold.isOpen_signedCollarSource
     (continuousOn_bcFun T q) (bcFun_injOn T q)
 
 theorem bicollar_source : (bicollar T q).source = {p | -1 < p.2 ∧ p.2 < 1} := rfl

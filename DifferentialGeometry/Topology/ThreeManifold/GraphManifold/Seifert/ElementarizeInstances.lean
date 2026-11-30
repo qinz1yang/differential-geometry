@@ -83,7 +83,7 @@ def elementaryTrivialPieceSystem (i : Fin E.toTorus.components.count) :
   base j := (E.piece i).base
   map j := (E.piece i).trivialization
   smooth j := (E.piece i).trivialization.contMDiff
-  mfderiv_bijective j q := DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isLocalDiffeomorphAt
+  mfderiv_bijective j q := DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv
     ((E.piece i).trivialization.isLocalDiffeomorph q)
   covers := eq_univ_of_forall fun q =>
     mem_iUnion.2 ⟨⟨0, Nat.one_pos⟩, (E.piece i).trivialization.surjective q⟩

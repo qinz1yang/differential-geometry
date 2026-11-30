@@ -100,12 +100,6 @@ variable {E F H H' M N : Type*}
   [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace N] [ChartedSpace H' N]
 
-theorem bijective_mfderiv_of_isLocalDiffeomorphAt {f : M → N} {x : M}
-    (hf : IsLocalDiffeomorphAt I J ∞ f x) : Bijective (mfderiv I J f x) := by
-  obtain ⟨e, he⟩ := hf.isInvertible_mfderiv (by simp)
-  rw [← he, ContinuousLinearEquiv.coe_coe]
-  exact e.bijective
-
 variable {E' H'' P : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [TopologicalSpace H''] {K : ModelWithCorners ℝ E' H''}
   [TopologicalSpace P] [ChartedSpace H'' P]

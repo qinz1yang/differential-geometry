@@ -1666,7 +1666,7 @@ theorem bijective_mfderiv_cutMap_val (j : Fin T.components.count) (q : T.compone
     T.quotient_smooth.mdifferentiableAt (by simp)
   rw [show (fun x : T.components.piece j => T.cutMap x.val) = T.cutMap ∘ Subtype.val from rfl,
     mfderiv_comp q hc (hval.mdifferentiableAt (by simp)), ContinuousLinearMap.coe_comp]
-  exact (T.bijective_mfderiv_cutMap q.val).comp (DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isLocalDiffeomorphAt hval)
+  exact (T.bijective_mfderiv_cutMap q.val).comp (DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv hval)
 
 theorem covers_cutMap :
     ⋃ j, range (fun x : T.components.piece j => T.cutMap x.val) = univ := by
@@ -1880,7 +1880,7 @@ theorem bijective_mfderiv_pieceMap (j : Fin E.toTorus.components.count)
   rw [mfderiv_comp q (hg.mdifferentiableAt (by simp))
     ((E.piece j).trivialization.contMDiff.mdifferentiableAt (by simp)),
     ContinuousLinearMap.coe_comp]
-  exact hgb.comp (DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isLocalDiffeomorphAt
+  exact hgb.comp (DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv
     ((E.piece j).trivialization.isLocalDiffeomorph q))
 
 theorem covers_pieceMap : ⋃ j, range (E.pieceMap j) = univ := by
@@ -1995,7 +1995,7 @@ def productPieceSystem (k : ℕ) (hk : k = 2 ∨ k = 3) :
   map _ := productDiffeomorph k
   smooth _ := (productDiffeomorph k).contMDiff
   mfderiv_bijective _ q :=
-    DifferentialGeometry.Topology.Manifold.bijective_mfderiv_of_isLocalDiffeomorphAt ((productDiffeomorph k).isLocalDiffeomorph q)
+    DifferentialGeometry.Topology.Manifold.IsLocalDiffeomorphAt.bijective_mfderiv ((productDiffeomorph k).isLocalDiffeomorph q)
   covers := eq_univ_of_forall fun w =>
     mem_iUnion.2 ⟨⟨0, Nat.one_pos⟩, (productDiffeomorph k).surjective w⟩
   seamCount := 0

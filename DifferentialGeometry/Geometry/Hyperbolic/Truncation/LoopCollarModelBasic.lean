@@ -59,9 +59,6 @@ def bcOuter (p : Torus × ℝ) : H.Carrier :=
 def bcFun (p : Torus × ℝ) : H.Carrier :=
   if p.2 ≤ 0 then bcInner T q p else bcOuter T q p
 
-theorem isOpen_bcSource : IsOpen signedCollarSource :=
-  (isOpen_lt continuous_const continuous_snd).inter (isOpen_lt continuous_snd continuous_const)
-
 theorem collar_mem_source {p : Torus × ℝ} (hp : -1 < p.2) :
     (p.1, hpt (-p.2)) ∈ (T.boundary.collar q).source := by
   rw [T.boundary.source_eq]
