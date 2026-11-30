@@ -33,10 +33,6 @@ section Interior
 variable (W : CompactCarrier.{u})
 
 
-theorem interiorManifoldT :
-    letI := interiorCharted W
-    IsManifold 𝓘(ℝ, E3) ∞ (W.pieceInterior ⊤) :=
-  Manifold.interiorIsManifold W.model ∞
 
 end Interior
 
