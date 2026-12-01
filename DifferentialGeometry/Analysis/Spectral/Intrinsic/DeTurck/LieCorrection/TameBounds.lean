@@ -1217,7 +1217,7 @@ lemma lieCorrectionZeroPureDeTurck_eq_trace_fullRaised (g₀ g₁ : SmoothRieman
             (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E)
               (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E) mm)) := by
         refine Finset.sum_congr rfl fun c _ => ?_
-        have hsum := palatiniToModel_cons_cons_sum_smul (E := E) x (Tensor0SSpace.toModel Z)
+        have hsum := palatiniToModel_cons_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
           ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E)
           (Module.finrank ℝ E)
           (fun a => g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
@@ -4481,7 +4481,7 @@ theorem lieCorrectionZeroField_metricPerturbationPath_jetL2_perOrder_ballUniform
   have hδs_raw : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ Pc)
       (|1 - s| * δ' + |s| * δ) := by
     have hseg := (DifferentialGeometry.Geometry.Metric.convexPerturbation_jetBounds
-      (I := I) (M := M) g₀ a T T' hδ_le hδ'_le hδ₀ hδ hδ' hTball hT'ball s hs).1
+      (I := I) (M := M) g₀ a T T' hδ hδ' hTball hT'ball s hs).1
     rw [hPc_def]
     simpa only [abs_of_nonneg h1ms, abs_of_nonneg hs0] using hseg
   set δP : ℝ := max (|1 - s| * δ' + |s| * δ) 0 with hδP_def
@@ -4506,7 +4506,7 @@ theorem lieCorrectionZeroField_metricPerturbationPath_jetL2_perOrder_ballUniform
     intro j hj
     rw [hPc_def]
     exact (DifferentialGeometry.Geometry.Metric.convexPerturbation_jetBounds
-      (I := I) (M := M) g₀ a T T' hδ_le hδ'_le hδ₀ hδ hδ' hTball hT'ball s hs).2 j hj
+      (I := I) (M := M) g₀ a T T' hδ hδ' hTball hT'ball s hs).2 j hj
   obtain ⟨hvb0, hvbL2⟩ := hvb g₁ Pc htie hδP_le hδP_nn hδP_bound hPball
   obtain ⟨ham0, hamL2⟩ := ham g₁ Pc htie hδP_le hδP_nn hδP_bound hPball
   obtain ⟨hri0, hriL2⟩ := hri g₁ Pc htie hδP_le hδP_nn hδP_bound hPball
@@ -4707,7 +4707,7 @@ theorem lieCorrectionZeroField_metricPerturbationPath_riemannianFiberNormSq_orde
   have hδs_raw : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ Pc)
       (|1 - s| * δ' + |s| * δ) := by
     have hseg := (DifferentialGeometry.Geometry.Metric.convexPerturbation_jetBounds
-      (I := I) (M := M) g₀ a T T' hδ_le hδ'_le hδ₀ hδ hδ' hTball hT'ball s hs).1
+      (I := I) (M := M) g₀ a T T' hδ hδ' hTball hT'ball s hs).1
     rw [hPc_def]
     simpa only [abs_of_nonneg h1ms, abs_of_nonneg hs0] using hseg
   set δP : ℝ := max (|1 - s| * δ' + |s| * δ) 0 with hδP_def
@@ -4732,7 +4732,7 @@ theorem lieCorrectionZeroField_metricPerturbationPath_riemannianFiberNormSq_orde
     intro j hj
     rw [hPc_def]
     exact (DifferentialGeometry.Geometry.Metric.convexPerturbation_jetBounds
-      (I := I) (M := M) g₀ a T T' hδ_le hδ'_le hδ₀ hδ hδ' hTball hT'ball s hs).2 j hj
+      (I := I) (M := M) g₀ a T T' hδ hδ' hTball hT'ball s hs).2 j hj
   obtain ⟨hvb0, hvbL2⟩ := hvb g₁ Pc htie hδP_le hδP_nn hδP_bound hPball
   obtain ⟨ham0, hamL2⟩ := ham g₁ Pc htie hδP_le hδP_nn hδP_bound hPball
   obtain ⟨hri0, hriL2⟩ := hri g₁ Pc htie hδP_le hδP_nn hδP_bound hPball

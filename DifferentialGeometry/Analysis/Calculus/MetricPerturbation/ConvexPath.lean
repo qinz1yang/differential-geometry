@@ -26,8 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
 theorem convexPerturbation_jetBounds (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
-    (T T' : SmoothCcTensor g₀ 0 2) {δ δ' R δ₀ : ℝ}
-    (_hδ_le : δ ≤ δ₀) (_hδ'_le : δ' ≤ δ₀) (_hδ₀ : δ₀ < 1)
+    (T T' : SmoothCcTensor g₀ 0 2) {δ δ' R : ℝ}
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T') δ')
     (hT : ∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j T‖ ≤ R)

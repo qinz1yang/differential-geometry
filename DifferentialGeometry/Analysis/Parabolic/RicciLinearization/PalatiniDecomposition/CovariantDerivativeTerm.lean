@@ -98,7 +98,7 @@ private lemma palatiniTermSlotFib_apply_toModel {s : ℕ} {x : M}
 
 omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
-lemma palatiniToModel_cons_cons_sum_smul (_x : M) {n : ℕ}
+lemma palatiniToModel_cons_cons_sum_smul {n : ℕ}
     (Zm : Tensor0SModel (n + 2) ℝ E) (aa : E) (d : ℕ) (t : Fin d → ℝ)
     (u : Fin d → E) (rest : Fin n → E) :
     Zm (Fin.cons aa (Fin.cons (∑ c, t c • u c) rest)) =

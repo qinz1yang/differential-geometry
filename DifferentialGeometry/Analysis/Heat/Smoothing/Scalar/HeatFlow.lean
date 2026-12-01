@@ -3594,7 +3594,7 @@ private lemma forcingCoeff_sq_bdd_of_tensorHsNorm_bdd
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     (F : ℝ → SmoothScalar g) {U : Set ℝ}
     (hfF : ∀ t : ℝ, t ∈ U → smoothToLp (I := I) (M := M) g (F t) = f t)
-    (m q : ℕ) (C : ℝ) (_hC : 0 ≤ C)
+    (m q : ℕ) (C : ℝ)
     {a b : ℝ} (hU : Set.Icc a b ⊆ U) (hbd : ∀ t ∈ Set.Icc a b,
       ‖ccTensorToHs (I := I) (M := M) g 0 (m + q : ℕ) (scalarCcLift g (F t))‖ ≤ C)
     (i : ScalarTensorEigenIdx g) (t : ℝ) (ht : t ∈ Set.Icc a b) :
@@ -3768,7 +3768,7 @@ private lemma uniform_forcing_hspace_of_liftJointSmooth
   refine ⟨fun i => C ^ 2 * (1 + TensorEigenIdx.lambda (I := I) (M := M) i) ^ (-(q : ℝ)),
     htail_q.mul_left (C ^ 2), ?_⟩
   intro i t ht
-  exact forcingCoeff_sq_bdd_of_tensorHsNorm_bdd (I := I) (M := M) g F hfF m q C hC hU hbd i t ht
+  exact forcingCoeff_sq_bdd_of_tensorHsNorm_bdd (I := I) (M := M) g F hfF m q C hU hbd i t ht
 
 end jointSmoothness
 
