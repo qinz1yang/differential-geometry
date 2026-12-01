@@ -40,14 +40,6 @@ namespace ObservedHistory
 
 section Congr
 
-theorem scalar_congr_heq {P Q : OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
-    {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x') :
-    metricScalarAt g x = metricScalarAt g' x' := by
-  subst hPQ
-  cases eq_of_heq hg
-  cases eq_of_heq hx
-  rfl
-
 theorem spatial_iff_heq {P Q : OrientedThreeStage.{u}} (hPQ : P = Q) {g : P.Metric}
     {g' : Q.Metric} (hg : HEq g g') {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x')
     {eps C1 C2 : ℝ} :
@@ -92,7 +84,7 @@ theorem scalar_eq_of_heq (H : ObservedHistory.{u}) (i : Fin H.eventCount)
       (H.event i).outputMetric :=
     (ObservedHistory.stageMetric_heq_of_idx H (H.activeStage_stageTime i.succ) _).trans
       (heq_of_eq ((H.stageMetric_initial i.succ).trans (H.event_output i).symm))
-  exact ObservedHistory.scalar_congr_heq hP hg hq
+  exact DifferentialGeometry.RicciFlow.Surgery.metricScalarAt_eq_of_heq hP hg hq
 
 theorem ext_activeStage_val (R : (K'.restrict a).SamePresentation K)
     (v : Icc (0 : ℝ) K.horizon) (v' : Icc (0 : ℝ) K'.horizon) (hvv : (v' : ℝ) = v) :

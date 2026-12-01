@@ -42,14 +42,6 @@ theorem mem_Icc_of_mem_slab (H : ObservedHistory.{u}) (i : Fin H.eventCount) {t 
   exact DifferentialGeometry.Analysis.Calculus.mem_Icc_of_mem_Ioo_of_strictMono_fin
     H.time_strictMono H.time_zero H.time_le_horizon ht
 
-theorem activeStage_eq_castSucc_of_mem_slab (H : ObservedHistory.{u}) (i : Fin H.eventCount)
-    (t : Icc (0 : ℝ) H.horizon) (h0 : H.time i.castSucc ≤ t) (h1 : (t : ℝ) < H.time i.succ) :
-    H.activeStage t = i.castSucc := by
-  refine H.activeStage_eq_of_maximal t i.castSucc h0 (fun k hk => ?_)
-  by_contra hlt
-  have hsk : i.succ ≤ k := Fin.castSucc_lt_iff_succ_le.mp (not_le.mp hlt)
-  exact absurd (lt_of_lt_of_le h1 ((H.time_strictMono.monotone hsk).trans hk)) (lt_irrefl _)
-
 theorem exists_witness_with_margins_slab_iff {H : ObservedHistory.{u}} (i : Fin H.eventCount)
     {t : Icc (0 : ℝ) H.horizon} (h0 : H.time i.castSucc ≤ t) (h1 : (t : ℝ) < H.time i.succ)
     {z : (H.stageAt t).Carrier} {z' : (H.stage i.castSucc).Carrier} (hz : HEq z z')
@@ -58,7 +50,7 @@ theorem exists_witness_with_margins_slab_iff {H : ObservedHistory.{u}} (i : Fin 
         W.capTubeHasNeckChart eps ∧ W.HasMargins m) ↔
       ∃ W : Geometry.Neck.SpatialCanonicalWitness ((H.event i).incoming.flow.base.metric t) eps C1 C2 z',
         W.capTubeHasNeckChart eps ∧ W.HasMargins m := by
-  have hact := H.activeStage_eq_castSucc_of_mem_slab i t h0 h1
+  have hact := H.activeStage_eq_castSucc i t h0 h1
   have hg : HEq (H.stageMetric (H.activeStage t) t) ((H.event i).incoming.flow.base.metric t) :=
     (stageMetric_heq_of_idx H hact _).trans (heq_of_eq (stageMetric_castSucc_apply i _))
   exact fineMargin_iff_heq (congrArg H.stage hact) hg hz
@@ -116,7 +108,7 @@ theorem exists_left_witness_with_margins_bad_of_not_time_control (R : GeometricC
     let t : Icc (0 : ℝ) H.horizon := ⟨D.v n, hIcc⟩
     have ht0 : H.time i.castSucc ≤ t := (D.v_mem n).1.le
     have ht1 : (t : ℝ) < H.time i.succ := (D.v_mem n).2
-    have hact := H.activeStage_eq_castSucc_of_mem_slab i t ht0 ht1
+    have hact := H.activeStage_eq_castSucc i t ht0 ht1
     have hPt : H.stageAt t = H.stage i.castSucc := congrArg H.stage hact
     obtain ⟨z, hz⟩ : ∃ z : (H.stageAt t).Carrier, HEq z p' :=
       ⟨cast (congrArg OrientedThreeStage.Carrier hPt).symm p', cast_heq _ _⟩

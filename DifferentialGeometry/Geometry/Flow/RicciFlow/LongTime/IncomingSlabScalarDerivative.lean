@@ -50,14 +50,6 @@ theorem deriv_of_stage (H : ObservedHistory.{u}) (i : Fin H.eventCount)
   simp only [ObservedHistory.stageMetric_castSucc_apply] at h
   exact h
 
-theorem ObservedHistory.activeStage_eq_of_mem_slab (H : ObservedHistory.{u})
-    (j : Fin H.eventCount) (τ : Icc (0 : ℝ) H.horizon)
-    (h1 : H.time j.castSucc ≤ τ) (h2 : (τ : ℝ) < H.time j.succ) :
-    H.activeStage τ = j.castSucc :=
-  (H.mem_stageDomain_iff τ j.castSucc).mp (by
-    simpa only [ObservedHistory.stageDomain, Fin.lastCases_castSucc] using
-      (show (τ : ℝ) ∈ Ico (H.time j.castSucc) (H.time j.succ) from ⟨h1, h2⟩))
-
 theorem ObservedHistory.deriv_incoming_of_hgood {eps C1 C2 : ℝ} {Ctime : ℝ≥0}
     (H : ObservedHistory.{u}) (i : Fin H.eventCount) (x : (H.stage i.castSucc).Carrier)
     (v : Icc (0 : ℝ) H.horizon) (hv1 : H.time i.castSucc < v) (hv2 : (v : ℝ) < H.time i.succ)
@@ -67,7 +59,7 @@ theorem ObservedHistory.deriv_incoming_of_hgood {eps C1 C2 : ℝ} {Ctime : ℝ�
       H.HasSpatialCanonicalTimeControl eps C1 C2 Ctime v zz) :
     |derivWithin (fun w => (H.event i).incoming.flow.scalar w x) (Iic (v : ℝ)) v| ≤
       Ctime * (H.event i).incoming.flow.scalar v x ^ 2 := by
-  have hact : H.activeStage v = i.castSucc := H.activeStage_eq_of_mem_slab i v hv1.le hv2
+  have hact : H.activeStage v = i.castSucc := H.activeStage_eq_castSucc i v hv1.le hv2
   obtain ⟨zz, hzz⟩ := exists_heq_of_stage_eq_P6F3 H hact.symm x
   have hsc := scalar_of_stage_P6F3 H i hact.symm (v : ℝ) x zz hzz
   have hctl' := hctl zz hzz (by rw [hsc]; exact hq)
@@ -113,7 +105,7 @@ theorem ObservedHistory.deriv_incoming_of_hgood_stay {eps C1 C2 : ℝ} {Ctime : 
   let v : Icc (0 : ℝ) H.horizon := ⟨v', hv0, hvH⟩
   have hav : aSeed ≤ v := show (aSeed : ℝ) ≤ v' from haS.trans hav'
   have hvs : v ≤ σ := show v' ≤ (σ : ℝ) from hvb.trans hbσ
-  have hact : H.activeStage v = i.castSucc := H.activeStage_eq_of_mem_slab i v hv1.le hv2
+  have hact : H.activeStage v = i.castSucc := H.activeStage_eq_castSucc i v hv1.le hv2
   exact H.deriv_incoming_of_hgood i x v hv1 hv2 hthr.le
     (fun zz hzz hq4 => hgood v hav hvs (haL.trans hav') zz
       (hstay v hav hvs hav' hvb hact zz hzz) hq4)
