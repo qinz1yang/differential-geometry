@@ -894,35 +894,6 @@ def ofShiftN
       (G := fun t : Real => S.base.metric t) (U := Set.Icc 0 T)
       hdelta13 hdim)
 
-def ofShiftNLt
-    {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
-    [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
-    {S : SolutionOn (I := I) (M := M) D} (hS : IsSolutionOn (I := I) S)
-    {T delta : Real}
-    (hdelta13 : delta < (1 : Real) / 3)
-    (hdim : ∀ x : M, Module.finrank Real (TangentSpace I x) = 3)
-    (hTsub : Set.Icc 0 T ⊆ D.carrier)
-    (X : TimeDependentVectorField (I := I) (M := M))
-    (hbar : TensorBarrierRegularityOn (I := I) (M := M)
-      (fun t : Real => S.base.metric t)
-      (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-      X (shiftNRaw (I := I) (M := M) delta) T)
-    (hparabolic :
-      TensorParabolicSupersolutionWithDriftOn (I := I) (M := M)
-        (fun t : Real => S.base.metric t)
-        (twoTensorSecToFamily (I := I) (M := M) (pinchSec (I := I) S delta))
-        X (shiftNRaw (I := I) (M := M) delta)
-        (fun t x => pinchNab2ModelSec (I := I) S delta t x)
-        (fun t x => pinchNablaModel (I := I) S delta t x) T) :
-    RicciPinchingFlowWeakMaximumPrincipleAssumptions (I := I) (M := M) S T delta :=
-  ofSymmNull (I := I) (M := M) hS hTsub X
-    (shiftNRaw (I := I) (M := M) delta) hbar hparabolic
-    (shiftNRaw_symmInputOn (I := I) (M := M)
-      (fun t : Real => S.base.metric t) (Set.Icc 0 T) delta)
-    (shiftNRaw_null_symm_of_lt (I := I) (M := M)
-      (G := fun t : Real => S.base.metric t) (U := Set.Icc 0 T)
-      hdelta13 hdim)
-
 def ofShiftNReact
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] [T2Space M]
