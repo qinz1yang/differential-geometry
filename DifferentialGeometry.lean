@@ -20191,7 +20191,6 @@ public import DifferentialGeometry.Topology.Homology.HurewiczTwoAdditivity
 public import DifferentialGeometry.Topology.Homology.HurewiczTwoMultiplication
 public import DifferentialGeometry.Topology.Homology.InfiniteCyclicDegree
 public import DifferentialGeometry.Topology.Homology.IntegralChainMaps
-public import DifferentialGeometry.Topology.Homology.IntegralCoefficientLinearBridge
 public import DifferentialGeometry.Topology.Homology.IntegralReducedCoefficientBridge
 public import DifferentialGeometry.Topology.Homology.LiftedSphere
 public import DifferentialGeometry.Topology.Homology.LiftedSphereFunctional
@@ -22842,7 +22841,6 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarFiber
 public import DifferentialGeometry.Topology.PiecewiseLinear.ClosedStarNeighborhood
 public import DifferentialGeometry.Topology.PiecewiseLinear.CocycleMonodromy
 public import DifferentialGeometry.Topology.PiecewiseLinear.CofaceSeparation
-public import DifferentialGeometry.Topology.PiecewiseLinear.CollarArcBridge
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarBoundary
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarExtension
 public import DifferentialGeometry.Topology.PiecewiseLinear.CollarGluing
