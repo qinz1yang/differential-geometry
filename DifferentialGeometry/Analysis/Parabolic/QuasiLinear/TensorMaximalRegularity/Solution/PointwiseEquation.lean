@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleClassicalDerivative
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplication
 public import DifferentialGeometry.Analysis.Parabolic.TimeSobolev.H1.Basic

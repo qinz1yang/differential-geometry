@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
 public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.Inner
-public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.TensorInnerNorm
 
 @[expose] public section
 

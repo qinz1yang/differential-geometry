@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.ConformalFactor
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric
 public import DifferentialGeometry.Geometry.Metric.PolarCoordinates
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

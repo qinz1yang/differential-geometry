@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Topology.Manifold.DiskPolarRemodel
 public import DifferentialGeometry.Topology.Manifold.RegularLevel.RegularSublevelBoundaryRegular
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarPolar
 
 @[expose] public section

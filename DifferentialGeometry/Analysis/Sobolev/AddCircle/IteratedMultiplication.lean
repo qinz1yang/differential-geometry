@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.ContinuousMultiplication
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Embedding.ScalarContinuousInjective
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.MultiplicationInclusion
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

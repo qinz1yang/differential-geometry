@@ -26,7 +26,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedCylindricalBuf
 public import DifferentialGeometry.Topology.PiecewiseLinear.MarkedPrismChain
 public import DifferentialGeometry.Topology.PiecewiseLinear.Prism
 public import DifferentialGeometry.Topology.PiecewiseLinear.SphericalDiskExtension
-public import DifferentialGeometry.Topology.PiecewiseLinear.StandardBoxBridge
+public import DifferentialGeometry.Topology.PiecewiseLinear.StandardBoxBridgeDisk
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLImage
 public import DifferentialGeometry.Topology.PiecewiseLinear.StdSimplexCone
 public import Mathlib.RingTheory.Finiteness.Prod

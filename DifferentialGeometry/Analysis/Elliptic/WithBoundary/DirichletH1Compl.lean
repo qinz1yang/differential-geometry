@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothBridge
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Density
 
 @[expose] public section
 

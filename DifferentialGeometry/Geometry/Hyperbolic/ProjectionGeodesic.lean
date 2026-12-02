@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.UpperSheetGeodesic
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Horosphere.SmoothProjection
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient

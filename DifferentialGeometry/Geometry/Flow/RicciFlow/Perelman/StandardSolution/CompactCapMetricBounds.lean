@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCapFlows
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.UniformMetricTimeBounds
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

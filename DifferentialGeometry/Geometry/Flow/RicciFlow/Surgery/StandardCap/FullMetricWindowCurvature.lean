@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.F
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledRestart
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

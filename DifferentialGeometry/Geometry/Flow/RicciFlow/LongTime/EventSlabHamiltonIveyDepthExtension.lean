@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanon
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthHamiltonIveyExtension
 public import DifferentialGeometry.Analysis.Order.EventualBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixEstimates
 
 @[expose] public section
 

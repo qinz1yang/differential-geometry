@@ -11,7 +11,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.GluedDoublePointFace
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLSingularLocalTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.Combinatorial
 public import DifferentialGeometry.Topology.PiecewiseLinear.Approximation.PLApproximationTopology
-public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionTools
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionStability
 
 @[expose] public section
 

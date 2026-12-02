@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 public import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
 public import DifferentialGeometry.Topology.SphereSeparation.BicollarBandExtension
 public import DifferentialGeometry.Topology.VanKampen.SmoothSphereSeparation
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

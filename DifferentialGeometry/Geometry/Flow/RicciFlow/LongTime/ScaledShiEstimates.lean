@@ -3,11 +3,11 @@ module
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalCurvatureDerivativeBound
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CommonFlowGramSmoothness
 public import DifferentialGeometry.Topology.ThreeManifold.TracedRegionShiWholeBall
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

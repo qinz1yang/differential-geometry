@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Geodesic.DistanceBound
 public import DifferentialGeometry.Geometry.Comparison.Soul.InwardMinimizingDirections
 public import DifferentialGeometry.Geometry.Metric.Comparison.BufferedEmbedding
 public import DifferentialGeometry.Geometry.Metric.Euclidean
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs
 import all Mathlib.Algebra.Group.Semigroup

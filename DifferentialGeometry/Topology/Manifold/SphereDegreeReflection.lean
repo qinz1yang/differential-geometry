@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.SphereDiffeomorphDegree
 public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

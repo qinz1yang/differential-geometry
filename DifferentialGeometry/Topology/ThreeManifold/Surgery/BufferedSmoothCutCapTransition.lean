@@ -18,7 +18,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.Fini
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapSelectedOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreSmoothEmbedding
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCappingCompletion
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCutCapTransition
 import all DifferentialGeometry.Topology.Manifold.Attachment.RadialCollarOrientation
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CoreInclusionDifferential
 import all DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CuttingCollarOrientation

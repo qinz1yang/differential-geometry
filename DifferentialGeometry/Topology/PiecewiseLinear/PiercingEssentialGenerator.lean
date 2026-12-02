@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusCircleDichotomy
-public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusGeneratorBridge
+public import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusEmbedding
 public import DifferentialGeometry.Topology.PiecewiseLinear.PiercingEssentialTrace
 
 @[expose] public section

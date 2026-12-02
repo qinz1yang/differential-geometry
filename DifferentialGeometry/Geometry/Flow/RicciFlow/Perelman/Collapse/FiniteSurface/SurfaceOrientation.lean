@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.Fin
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingRegularity
 public import DifferentialGeometry.Topology.Manifold.AmbientHypersurfaceOrientation
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

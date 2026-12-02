@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.ScalarSectional
 public import DifferentialGeometry.Geometry.Curvature.Curvature
 public import DifferentialGeometry.Geometry.Metric.RadialFrame
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

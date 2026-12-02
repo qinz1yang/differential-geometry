@@ -21,7 +21,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.CutBandFrontier
 public import DifferentialGeometry.Geometry.Metric.Distance.Boundary
 public import DifferentialGeometry.Topology.Connected.CoverBySides
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.PuncturedCapClassification
-public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCapping
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CutCapCompletion
 public import Mathlib.Analysis.Convex.PathConnected

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.TensorNorm
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformJets
 public import DifferentialGeometry.Geometry.Metric.CompactChartControl
 public import DifferentialGeometry.Geometry.Metric.Convergence.Naturality.PullbackCrossConvergence
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.WitnessComparisonConstruction
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.GroupWithZero.Defs

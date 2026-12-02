@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionDomination
 public import DifferentialGeometry.Geometry.Measure.ProductLevel
 public import DifferentialGeometry.Geometry.Metric.WeakLength
 public import DifferentialGeometry.Topology.SigmaCompactOpen
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Subtype
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowThreshold
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

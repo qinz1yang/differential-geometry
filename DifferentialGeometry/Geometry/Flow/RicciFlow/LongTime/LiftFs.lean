@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLift
 
 @[expose] public section
 

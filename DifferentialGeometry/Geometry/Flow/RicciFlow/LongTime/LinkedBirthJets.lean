@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindowsWire
 import all DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs

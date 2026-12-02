@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarToCanonical
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTransport
 
 @[expose] public section
 

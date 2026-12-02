@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.SurfaceFactor
 public import DifferentialGeometry.Geometry.Metric.RiemannianManifoldTransport
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceOrientationNoncompact
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
 public import DifferentialGeometry.Geometry.Metric.Splitting.ProductDistance
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingFactor

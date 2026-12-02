@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PostMetricSmooth
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowMetricExtension
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLift
 
 @[expose] public section
 

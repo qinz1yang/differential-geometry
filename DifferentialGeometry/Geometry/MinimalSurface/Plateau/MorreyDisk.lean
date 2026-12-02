@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuo
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 public import Mathlib.MeasureTheory.SpecificCodomains.Pi
 public import DifferentialGeometry.Analysis.Integration.Measure.UniformIntegrability
-public import DifferentialGeometry.Geometry.Measure.Area.AreaBridge
+public import DifferentialGeometry.Geometry.Measure.Area.RiemannianArea
 public import DifferentialGeometry.Geometry.Measure.Area.SpanningArea
 public import DifferentialGeometry.Geometry.Metric.Distance.Basic
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalEnergy

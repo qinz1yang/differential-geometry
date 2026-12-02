@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
-public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.TensorInnerNorm
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Reverse.OrderPeeling
 
 @[expose] public section

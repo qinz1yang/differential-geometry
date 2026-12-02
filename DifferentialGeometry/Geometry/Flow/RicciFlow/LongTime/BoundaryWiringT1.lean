@@ -5,7 +5,7 @@ public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Topology.Order.Interval
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

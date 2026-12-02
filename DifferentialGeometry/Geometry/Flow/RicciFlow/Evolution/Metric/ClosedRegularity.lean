@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.JetPDE
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartMetricJets
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Metric.TerminalJointSpatialJets

@@ -9,7 +9,7 @@ public import Mathlib.Topology.Subpath
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.QuotientTransport
 public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Collar
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

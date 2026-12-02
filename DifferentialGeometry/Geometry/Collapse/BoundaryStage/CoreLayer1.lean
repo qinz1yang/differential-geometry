@@ -17,7 +17,7 @@ public import DifferentialGeometry.Geometry.Collapse.Boundary.Charts
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 public import DifferentialGeometry.Geometry.Collapse.Boundary.BoundaryDataGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInterior
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortInteriorMap
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockProfile
 public import DifferentialGeometry.Analysis.Calculus.Cutoff.BoundaryBlockModel
 public import DifferentialGeometry.Geometry.Fibration.StagePlaneData

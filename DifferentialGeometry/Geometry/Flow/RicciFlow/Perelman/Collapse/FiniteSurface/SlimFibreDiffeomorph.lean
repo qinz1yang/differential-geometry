@@ -23,7 +23,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelProj
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Collapse.FiniteSurface.SlimSurfaceFactorApplications
 public import DifferentialGeometry.Topology.Manifold.InverseFunctionTheorem.BijectiveDiffeomorph
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.SmoothDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimFibreStandardType
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbedding
 

@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelProj
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCoordinates
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeSlabs
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWithUniformScaleThresholds
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

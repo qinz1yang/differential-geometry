@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScal
 public import DifferentialGeometry.Geometry.Metric.ChartDistanceComparison
 public import DifferentialGeometry.Geometry.Measure.RiemannianBallVolume
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianConeScale
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

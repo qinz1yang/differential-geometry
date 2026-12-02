@@ -31,7 +31,7 @@ import all Mathlib.RingTheory.Finiteness.Prod
 import all Mathlib.RingTheory.Flat.TorsionFree
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.Manifold.OpenSubtypeDifferential
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutCoreOrientation

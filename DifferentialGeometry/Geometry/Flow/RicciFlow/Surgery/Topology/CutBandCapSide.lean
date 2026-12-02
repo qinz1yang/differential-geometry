@@ -27,7 +27,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNei
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.MiddleSphereSliceSmoothEmbedding
 public import DifferentialGeometry.Topology.Connected.BoundaryCollarComponent
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
-public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCapping
 public import DifferentialGeometry.Geometry.Neck.SpatialLevelEmbedding
 import all Mathlib.Data.Nat.Find
 

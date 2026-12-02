@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.Cylinde
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeSumDifferentiability
 public import DifferentialGeometry.Geometry.Operator.GradientTouchingSupport
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

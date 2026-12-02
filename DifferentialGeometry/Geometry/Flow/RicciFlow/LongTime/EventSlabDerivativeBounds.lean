@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixEstimates
 
 @[expose] public section
 

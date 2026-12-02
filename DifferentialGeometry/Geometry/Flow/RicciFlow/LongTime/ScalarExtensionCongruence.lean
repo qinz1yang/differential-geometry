@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLastSlabClosedness
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabLateHamiltonIvey
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDepthHamiltonIveyExtension

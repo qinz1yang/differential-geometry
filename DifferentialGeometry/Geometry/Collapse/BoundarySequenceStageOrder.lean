@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.BoundarySequenceValidityBridge
+public import DifferentialGeometry.Geometry.Collapse.BoundaryCollarThresholds
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspPhysical
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeFamilyCentreClosure

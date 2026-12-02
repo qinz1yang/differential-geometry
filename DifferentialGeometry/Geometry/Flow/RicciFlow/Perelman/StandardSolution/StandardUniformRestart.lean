@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardClosedRestart
 public import DifferentialGeometry.Analysis.Calculus.TimeJet.ClosedJetEvolution
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureBounds
 public import DifferentialGeometry.Geometry.Curvature.DerivativeIsometry
 public import DifferentialGeometry.Geometry.Curvature.Family.Regularity

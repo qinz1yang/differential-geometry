@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PhysicalMapImageBallOfUniformDistanceBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndBetaLinked
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HliftBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftInterior
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HpiEtaSupNu
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SingleModelExplicit
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfSupplies

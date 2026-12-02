@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.WorldBridges
 public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 public import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.FullMetricBoundaryCollar
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.PreparedMetricCurvature
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCapExhaustiveness
 import all Mathlib.Algebra.Module.Pi

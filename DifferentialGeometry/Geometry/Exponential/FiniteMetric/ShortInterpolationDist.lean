@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FiniteMetricGeodesicFlow
 
 @[expose] public section
 

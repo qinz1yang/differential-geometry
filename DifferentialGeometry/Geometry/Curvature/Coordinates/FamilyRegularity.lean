@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.CurvatureRegularity
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartMetricJets
 public import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
 
 @[expose] public section

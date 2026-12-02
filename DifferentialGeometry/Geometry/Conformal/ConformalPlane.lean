@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.Gradient
 public import DifferentialGeometry.Analysis.Elliptic.ComplexPlane.GreenIdentity
 public import DifferentialGeometry.Geometry.Connection.ConformalEuclidean
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Measure.Area.Riemannian
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenfunctionComplexNorm
 public import DifferentialGeometry.Geometry.Curvature.IndexFormPointwiseGE

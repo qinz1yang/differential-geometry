@@ -1,7 +1,7 @@
 module
 
 public import Batteries.Tactic.Alias
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
 
 @[expose] public section

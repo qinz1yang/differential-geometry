@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighQuotient
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.Regularity.HigherOrder
 public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Iterated

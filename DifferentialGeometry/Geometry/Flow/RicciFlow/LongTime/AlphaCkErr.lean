@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PartialPullbackComposition
 public import DifferentialGeometry.Geometry.Hyperbolic.CkMetricLocalDiffeomorph
 public import DifferentialGeometry.Geometry.Metric.Convergence.ReferenceChange
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization

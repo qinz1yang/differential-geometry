@@ -5,7 +5,7 @@ public import Mathlib.Topology.Instances.AddCircle.Real
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Topology.Homotopy.Basic
 public import Mathlib.Tactic.CategoryTheory.Map
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 public section
 

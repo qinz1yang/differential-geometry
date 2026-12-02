@@ -12,7 +12,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.CovGrad.CurvatureCoe
 public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Geometry.Metric.Gluing
 public import DifferentialGeometry.Geometry.Hyperbolic.CkError
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLift
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.Injectivity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph

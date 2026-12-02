@@ -25,7 +25,7 @@ public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.LocalIsometry.Geodesic
 public import DifferentialGeometry.Geometry.Metric.FlatTorus.Geodesic
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily

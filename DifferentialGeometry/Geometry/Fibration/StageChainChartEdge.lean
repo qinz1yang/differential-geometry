@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Fibration.StageChainChartTools
+public import DifferentialGeometry.Geometry.Fibration.StageChainChartBound
 public import DifferentialGeometry.Geometry.Fibration.StageChainPatches
 public import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 public import DifferentialGeometry.Geometry.Metric.CloudManifold

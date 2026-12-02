@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedCutCapPresentation
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.CappingReparametrization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCutCapTransition
 public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
 public import DifferentialGeometry.Geometry.Manifold.LocallyPathConnected
 

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciPointwise
 public import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.LocalBallRatio
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
 @[expose] public section

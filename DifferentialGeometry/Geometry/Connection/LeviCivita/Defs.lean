@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.MathlibBridge
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.LeviCivitaAgreement
 
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion

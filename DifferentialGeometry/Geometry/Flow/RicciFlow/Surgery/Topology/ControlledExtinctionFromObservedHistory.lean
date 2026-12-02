@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Convex.Exposed
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ControlledExtinction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurgeryEventRealization
 public import DifferentialGeometry.Topology.Manifold.CollarFamily
 public import DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport
 import all DifferentialGeometry.Topology.Manifold.Orientation.LocalClassTransport

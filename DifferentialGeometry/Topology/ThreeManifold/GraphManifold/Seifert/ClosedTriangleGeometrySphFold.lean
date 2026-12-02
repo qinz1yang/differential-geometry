@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphData
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayoutFacts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SphereLayoutDiscs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphMoves
 import all Mathlib.Algebra.Algebra.Rat
 import all Mathlib.Algebra.Group.Basic

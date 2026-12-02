@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecord
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ProspectiveNeckSurvival
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.EventData
@@ -22,8 +22,8 @@ public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryBallHoles
 public import DifferentialGeometry.Topology.ThreeManifold.SphericalBoundaryProjectiveHoles
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CapTopology.PuncturedCapClassification
-public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCapping
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurgeryEventRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCorePresentation
 public import DifferentialGeometry.Topology.ThreeManifold.ClosedOrientedStage
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.DiscardedModelGeometry

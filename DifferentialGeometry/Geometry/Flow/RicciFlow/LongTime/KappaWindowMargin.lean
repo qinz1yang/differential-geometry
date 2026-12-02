@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappa
 public import DifferentialGeometry.Analysis.Calculus.TendstoAtTop
 
 @[expose] public section

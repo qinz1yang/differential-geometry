@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirection
 public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
-public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDerivativeBridge
+public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDistanceDerivative
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor

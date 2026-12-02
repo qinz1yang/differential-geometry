@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowSequence
 

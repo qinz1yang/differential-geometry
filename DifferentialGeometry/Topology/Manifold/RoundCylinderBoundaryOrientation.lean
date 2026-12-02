@@ -5,7 +5,7 @@ public import DifferentialGeometry.Topology.Manifold.DiffeomorphPullbackOrientat
 public import DifferentialGeometry.Topology.Manifold.RoundCylinderOrientation
 public import DifferentialGeometry.Topology.Manifold.SphereOutwardFrameDictionary
 public import DifferentialGeometry.Topology.Manifold.OrientationNormal
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
 
 @[expose] public section

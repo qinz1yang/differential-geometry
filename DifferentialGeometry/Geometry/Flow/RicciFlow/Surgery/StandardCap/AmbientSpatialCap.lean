@@ -9,7 +9,7 @@ public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Op
 public import DifferentialGeometry.Geometry.Neck.ScalarNormalization
 public import DifferentialGeometry.Geometry.Neck.VolumeComparison
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
-public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
+public import DifferentialGeometry.Geometry.Neck.RetainedNeckSide
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 public import DifferentialGeometry.Geometry.Neck.SpatialIsometry
 import all DifferentialGeometry.Geometry.Metric.Sphere.Isometry.KillingHopf

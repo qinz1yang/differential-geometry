@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Hyperbolic.Truncation
 public import DifferentialGeometry.Topology.Manifold.ComponentLift
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.DecompositionFacts
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusDecomposition
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

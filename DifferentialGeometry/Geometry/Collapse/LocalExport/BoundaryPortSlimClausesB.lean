@@ -1,8 +1,8 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortInteriorMap
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelFacts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelBlocks
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 public import DifferentialGeometry.Geometry.Metric.L2Product
 

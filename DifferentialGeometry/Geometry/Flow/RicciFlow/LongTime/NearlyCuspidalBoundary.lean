@@ -9,7 +9,7 @@ public import DifferentialGeometry.Topology.Manifold.EmbeddingLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricTransfer
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
 public import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarLevelTorus
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.DecompositionFacts
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusDecomposition
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryRightLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryErrDiam
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryOut

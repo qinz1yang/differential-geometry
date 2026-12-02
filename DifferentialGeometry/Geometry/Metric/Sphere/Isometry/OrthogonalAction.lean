@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Metric.Pullback.Basic
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Metric
 public import DifferentialGeometry.Topology.Manifold.SphereOrthogonalAction

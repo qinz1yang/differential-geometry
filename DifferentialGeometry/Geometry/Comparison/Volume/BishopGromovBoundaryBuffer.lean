@@ -30,7 +30,7 @@ public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
 public import Mathlib.Topology.Metrizable.ContinuousMap
 public import Mathlib.Topology.Order.IsLocallyClosed
 public import Mathlib.Topology.UniformSpace.Ascoli
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Integration.Measure.PullbackCross
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree
 public import DifferentialGeometry.Geometry.Metric.Comparison.IsometricBalls

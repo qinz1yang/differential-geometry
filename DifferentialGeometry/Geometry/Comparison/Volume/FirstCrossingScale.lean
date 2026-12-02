@@ -15,7 +15,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergenc
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallBall
 public import DifferentialGeometry.Geometry.Comparison.Volume.SmallRadius
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

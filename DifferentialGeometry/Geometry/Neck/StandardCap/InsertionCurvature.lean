@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.PositiveStability
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionNorm
 public import DifferentialGeometry.Geometry.Neck.StandardCapCurvature
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

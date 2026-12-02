@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScal
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromov
 public import DifferentialGeometry.Geometry.Comparison.Volume.Model
 public import DifferentialGeometry.Geometry.Curvature.SectionalRicciBound
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

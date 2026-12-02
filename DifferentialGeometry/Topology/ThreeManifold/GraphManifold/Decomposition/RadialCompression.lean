@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.SphereDirection
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1StandardFacts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1StandardGeometry
 public import DifferentialGeometry.Topology.Manifold.CollarStretch
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1NeckBox
 public import DifferentialGeometry.Analysis.Asymptotics.LimsupDecay

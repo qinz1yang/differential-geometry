@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Jet
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.Parameter
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.UniformParameter
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartMetricJets
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ScalarTrace
 
 @[expose] public section

@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.Covaria
 public import Mathlib.Basic.Real.Sign
 public import Mathlib.Topology.Homotopy.Lifting
 public import Mathlib.Topology.VectorBundle.ContinuousAlternatingMap
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 public import DifferentialGeometry.Geometry.Metric.Evaluation
 public import DifferentialGeometry.Geometry.Metric.WarpedProduct

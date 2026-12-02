@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCylinderSliceConvergence
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Basic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.FarRegion
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceCyl

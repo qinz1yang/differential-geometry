@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.TerminalCoreTruncation
 public import DifferentialGeometry.Geometry.Neck.StaticCap
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartSideSeparation
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Embedding
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingComposition
 public import DifferentialGeometry.Topology.Connected.FiniteCover

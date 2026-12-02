@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.ODE.ScalarJacobiComparison
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelTransportApplications
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.TransverseShiftFrame

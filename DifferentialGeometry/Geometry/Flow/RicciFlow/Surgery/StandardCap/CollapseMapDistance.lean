@@ -25,7 +25,7 @@ import all Mathlib.Geometry.Manifold.Algebra.Structures
 import all Mathlib.Order.Notation
 import all Mathlib.Topology.Algebra.Ring.Real
 import all Mathlib.Topology.MetricSpace.ProperSpace
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

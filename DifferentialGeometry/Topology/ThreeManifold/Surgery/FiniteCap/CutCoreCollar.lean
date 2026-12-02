@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.CutC
 public import DifferentialGeometry.Topology.Manifold.OneManifold.UnitCircleCompactDomain
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.SphericalCutCore
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.PairedCuttingSphere
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

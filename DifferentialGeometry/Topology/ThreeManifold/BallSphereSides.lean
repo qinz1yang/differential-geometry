@@ -4,7 +4,7 @@ public import DifferentialGeometry.Topology.Embedding.Sphere
 public import DifferentialGeometry.Topology.Manifold.PartialChartEmbedding
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Boundary
 public import DifferentialGeometry.Topology.Manifold.SphereBoundaryDomain
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

@@ -10,7 +10,7 @@ public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LCo
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowSequenceHpreserving
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
 @[expose] public section

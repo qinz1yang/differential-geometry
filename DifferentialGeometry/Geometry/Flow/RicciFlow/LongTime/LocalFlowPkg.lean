@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.OpenRestriction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Solutions.Pullback
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackError
 public import DifferentialGeometry.Topology.Embedding.Diffeomorph
 public import DifferentialGeometry.Topology.Manifold.ImmersionRange
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingOpenTarget

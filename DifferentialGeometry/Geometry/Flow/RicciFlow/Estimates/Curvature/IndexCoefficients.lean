@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.TowerBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature.CurvatureDerivativeNormIdentity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.ScalarHessian
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 

@@ -90,9 +90,9 @@ public import DifferentialGeometry.Topology.Manifold.ImmersionImageNhds
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StaticCapChildGeometry
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarCurvature
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.PoincareStandardGeometry
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SurgeryEventRealization
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
-public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCapping
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CutBandCapSide
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.GeometricCutoff
 

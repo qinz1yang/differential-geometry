@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.Bridge
+public import DifferentialGeometry.Topology.Morse.Cancellation.Setup.CancellationClassFunction
 public import DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange
 public import DifferentialGeometry.Topology.Morse.Strip.StripConnected
 public import DifferentialGeometry.Topology.Order.FinsetBounds

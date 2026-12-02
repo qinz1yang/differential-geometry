@@ -19,7 +19,7 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Analysis.Order.ENatWithTop

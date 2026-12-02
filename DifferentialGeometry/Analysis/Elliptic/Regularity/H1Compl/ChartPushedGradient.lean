@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl.Defs
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1ComplFromDom
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.Defs
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ChartWeightedMeasureLp
 public import DifferentialGeometry.Analysis.Sobolev.Chart.Defs
 
 @[expose] public section

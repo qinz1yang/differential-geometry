@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SmoothCutCapTransition
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCutCapTransition
 
 @[expose] public section
 

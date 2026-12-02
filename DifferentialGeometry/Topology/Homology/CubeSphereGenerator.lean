@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewicz
 public import DifferentialGeometry.Topology.Homology.TwoSetCoverSubdivision
 public import DifferentialGeometry.Topology.Homology.CubeLocalClass
 public import DifferentialGeometry.Topology.Homology.CubeLocalHomology

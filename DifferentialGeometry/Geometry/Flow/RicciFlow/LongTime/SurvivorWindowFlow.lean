@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageMetric
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurvivorFlowIdent
 
 @[expose] public section

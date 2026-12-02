@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Div
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.WeakDerivative.Laplacian
 public import DifferentialGeometry.Geometry.HarmonicMap.ConformalSource
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskDifferential
-public import DifferentialGeometry.Geometry.Analytic.ChristoffelBridge
+public import DifferentialGeometry.Geometry.Analytic.AnalyticChartChristoffel
 public import DifferentialGeometry.Topology.Morse.Strip.Foundations.RelativePerturbation
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.RegularLocalRing.Defs

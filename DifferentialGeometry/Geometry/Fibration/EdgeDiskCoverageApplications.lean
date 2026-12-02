@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollarApplications
 public import DifferentialGeometry.Analysis.LinearAlgebra.Rank
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.Subtype
 public import DifferentialGeometry.Geometry.Collapse.EdgeGeometry
 public import DifferentialGeometry.Geometry.Fibration.LocalCollarGeometry

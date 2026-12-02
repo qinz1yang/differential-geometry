@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StageRowFacts
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StageCutCover
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsNumerics
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.SlimEdgeDecomposition
 

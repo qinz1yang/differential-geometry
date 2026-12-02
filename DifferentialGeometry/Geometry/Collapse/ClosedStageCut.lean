@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChain.CutCore
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
 public import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
-public import DifferentialGeometry.Geometry.Collapse.CutChoiceFacts
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutChoiceGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageProjection
 public import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainExports

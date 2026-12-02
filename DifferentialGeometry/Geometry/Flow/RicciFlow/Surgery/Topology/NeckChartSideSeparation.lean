@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTubeIndexBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckTubeDecomposition
 public import DifferentialGeometry.Geometry.Neck.RecenteringBounds
 public import DifferentialGeometry.Geometry.Neck.ScaleComparison
 public import DifferentialGeometry.Geometry.Neck.StaticCap

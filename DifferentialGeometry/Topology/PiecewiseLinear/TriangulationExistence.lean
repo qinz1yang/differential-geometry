@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.ChartGlue
+public import DifferentialGeometry.Topology.PiecewiseLinear.ChartGluingExistence
 
 @[expose] public section
 

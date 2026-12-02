@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingOrientation
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceCarrier
 public import DifferentialGeometry.Topology.Manifold.Orientation.Cast
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.OrientedSplittingLimitMerge
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Christoffel.Euclidean
 
 @[expose] public section

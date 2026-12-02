@@ -6,7 +6,7 @@ public import Mathlib.Algebra.Homology.EulerCharacteristic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChildCarrierCollaredStarCover
 public import DifferentialGeometry.Topology.Homology.CubeSphereGeneratorComputation
-public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewicz
 public import DifferentialGeometry.Topology.Homology.HurewiczLowDegreeFrontier
 
 @[expose] public section

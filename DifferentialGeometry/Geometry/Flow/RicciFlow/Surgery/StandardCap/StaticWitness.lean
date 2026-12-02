@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.S
 public import DifferentialGeometry.Geometry.Metric.CurveVariation.Basic
 public import DifferentialGeometry.Geometry.Neck.InsertionOrientation
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialWitness
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWitness.Defs
 

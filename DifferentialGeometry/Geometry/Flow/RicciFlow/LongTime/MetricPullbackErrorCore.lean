@@ -1,10 +1,10 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DefectJetTower
 public import DifferentialGeometry.Geometry.Comparison.LandauStep
 public import DifferentialGeometry.Analysis.Calculus.LandauUniform
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

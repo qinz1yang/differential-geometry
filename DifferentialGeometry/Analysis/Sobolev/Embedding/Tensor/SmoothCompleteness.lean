@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.UniformSmoothLimit
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.OrderDropping
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.Representation.TensorL2ChartComponentExt
-public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.NormBridge
+public import DifferentialGeometry.Geometry.Metric.TensorInner.FiberNorm.TensorInnerNorm
 public import DifferentialGeometry.Analysis.Spectral.Tensor.EllipticBridge.EigenvectorWeakSolution.SmoothRepresentative.ChartComponentReconstruction
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Action.Pi

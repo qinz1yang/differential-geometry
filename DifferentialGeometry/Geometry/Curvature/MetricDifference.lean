@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.Convergence.DifferenceDerivativeBound
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 public import DifferentialGeometry.Geometry.Metric.Convergence.Metric.UniformEquivalence
 public import DifferentialGeometry.Geometry.Metric.Coordinates.InnerExpansion

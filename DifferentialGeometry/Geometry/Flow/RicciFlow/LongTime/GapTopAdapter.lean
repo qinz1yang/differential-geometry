@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BoundedCurvatureAtDistanceConstants
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryEventControl
 

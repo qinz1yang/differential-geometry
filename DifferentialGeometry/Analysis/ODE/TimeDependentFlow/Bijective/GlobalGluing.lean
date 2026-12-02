@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.ChartLocalExistence.UniformExistence
-public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ChartBridge
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.FlowDiffeomorphism
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs

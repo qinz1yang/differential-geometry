@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimFibreTypeSequence
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartMetricJets
 public import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.Cross
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalCurvature
 public import DifferentialGeometry.Geometry.Metric.Pullback.Coefficients

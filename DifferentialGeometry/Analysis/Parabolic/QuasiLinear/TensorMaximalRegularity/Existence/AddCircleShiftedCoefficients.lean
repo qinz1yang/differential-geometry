@@ -20,7 +20,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.E
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.AddCircleLaplacian
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Scalar.Multiplication
 public import DifferentialGeometry.Analysis.Integration.Measure.ContinuousRepresentative
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Parabolic.QuasiLinear.TensorMaximalRegularity.Existence.AddCircleShiftedCoefficients.Defs
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Convergence.CoefficientBridge
+public import DifferentialGeometry.Geometry.Metric.Convergence.CoefficientMetricConvergence
 public import DifferentialGeometry.Geometry.Metric.Pullback.Immersion
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Algebra.Ring.Defs

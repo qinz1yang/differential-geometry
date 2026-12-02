@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackError
 
 @[expose] public section
 

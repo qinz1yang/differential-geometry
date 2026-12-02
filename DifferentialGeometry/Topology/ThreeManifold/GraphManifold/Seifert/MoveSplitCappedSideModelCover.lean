@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Complex.Circle
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelCoverPlanar
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModelSolidInj
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCusps

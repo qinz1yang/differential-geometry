@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCanonicalNeckChartAndDerivativeBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ControlledBall
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixEstimates
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDiagonalExtraction
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabCanonicalWitness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchor

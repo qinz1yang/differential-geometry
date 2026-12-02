@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWeightedMin
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappa
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoncollapsedCanonicalHypothesesDefs
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.SmallVolumeWindow
 
 @[expose] public section
 

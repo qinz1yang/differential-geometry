@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Covering
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedTotalVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.History
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridgeScalar

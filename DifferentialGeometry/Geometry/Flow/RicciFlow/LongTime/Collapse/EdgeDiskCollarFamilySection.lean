@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeFullCollarFamilyExisten
 public import DifferentialGeometry.Geometry.Collapse.EdgeCollarGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.EdgeRowCoreSectionThreshold
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

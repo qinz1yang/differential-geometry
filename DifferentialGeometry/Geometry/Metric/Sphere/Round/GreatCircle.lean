@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.ChainRule
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnectionLeviCivita
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

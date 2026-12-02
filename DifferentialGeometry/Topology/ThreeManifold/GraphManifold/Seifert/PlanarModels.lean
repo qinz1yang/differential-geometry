@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Complex.Norm
 public import DifferentialGeometry.Analysis.Complex.NormSq
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Real.NonnegSquare
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.HalfSpacePointLift
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Decomposition

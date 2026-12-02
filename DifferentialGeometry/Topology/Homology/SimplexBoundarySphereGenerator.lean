@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Homology.HurewiczOnePathLoopBridge
+public import DifferentialGeometry.Topology.Homology.HurewiczOnePathLoop
 public import DifferentialGeometry.Topology.Homology.SimplexBoundaryLocalClass
 public import DifferentialGeometry.Topology.Homology.SpherePunctureHomology
 

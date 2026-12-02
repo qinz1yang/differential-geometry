@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Metric.Completeness
 public import DifferentialGeometry.Geometry.Metric.Pullback.PartialDiffeomorph.OpenSubtype
 public import DifferentialGeometry.Geometry.Metric.Restriction
 public import DifferentialGeometry.Analysis.Integration.Measure.OpenSubtypeBall
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormRestriction
 

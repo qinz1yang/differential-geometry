@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Cylinder.ProductMetric
 public import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature
 public import DifferentialGeometry.Geometry.Metric.RoundCylinder
 public import DifferentialGeometry.Geometry.Operator.Cylinder
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

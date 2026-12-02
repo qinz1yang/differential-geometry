@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Geodesic.Convergence.CoarseBorderDir
 public import DifferentialGeometry.Geometry.Comparison.DistanceSmoothing.TangentialGradientPinning
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.FiniteDirectionNeighbourhood
 public import DifferentialGeometry.Geometry.Operator.Gradient.Comparison
-public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDerivativeBridge
+public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDistanceDerivative
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom

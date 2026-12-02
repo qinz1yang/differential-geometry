@@ -46,7 +46,7 @@ import all Mathlib.Topology.Neighborhoods
 import all Mathlib.Topology.Order.OrderClosed
 public import DifferentialGeometry.Topology.Manifold.ClosedBall.InteriorChart
 public import DifferentialGeometry.Topology.Manifold.ClosedThreeBall
-public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalTransitionBridge
+public import DifferentialGeometry.Topology.ThreeManifold.Surgery.SphericalCutCapTransition
 
 @[expose] public section
 

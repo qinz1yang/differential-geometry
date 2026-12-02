@@ -75,7 +75,7 @@ public import Mathlib.Topology.UniformSpace.Dini
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreGeometry
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.ThreeManifold.SmoothUncapping
-public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCapping
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.SlabGluing
 public import DifferentialGeometry.Topology.Manifold.ClosedBall.Extension
 public import DifferentialGeometry.Topology.Covering.ImmersionLift

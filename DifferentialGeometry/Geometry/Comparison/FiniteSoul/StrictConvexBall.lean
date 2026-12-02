@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Convex.Deriv
 public import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SquaredDistanceChart
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FiniteMetricGeodesicFlow
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.ShortInterpolation
 public import Mathlib.RingTheory.Etale.Weakly
 public import Mathlib.RingTheory.TotallySplit

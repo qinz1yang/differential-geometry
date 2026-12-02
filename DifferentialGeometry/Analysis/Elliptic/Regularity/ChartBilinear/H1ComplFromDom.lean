@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Operator.Extend
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
-public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
+public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothH1Density
 public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.Smooth

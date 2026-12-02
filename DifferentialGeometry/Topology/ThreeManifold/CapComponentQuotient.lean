@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Manifold.ClosedBall.BallChart
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Defs
 public import DifferentialGeometry.Topology.ThreeManifold.CutCap
 public import DifferentialGeometry.Topology.ThreeManifold.CapAnnulusInterior
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraph
 public import DifferentialGeometry.Topology.ThreeManifold.PairedBallGluing
 public import DifferentialGeometry.Topology.ThreeManifold.UncappingProjection
 import all Mathlib.Algebra.Group.Basic

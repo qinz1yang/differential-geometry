@@ -24,7 +24,7 @@ public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.EdgeCoreGlobalSmoothingUniform
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowSequence
 import all DifferentialGeometry.Geometry.Exponential.Flat.FlatTorusSmooth

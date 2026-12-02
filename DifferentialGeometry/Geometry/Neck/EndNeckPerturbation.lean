@@ -3,10 +3,10 @@ module
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.OpenEmbedding
 public import DifferentialGeometry.Geometry.Neck.ScalarNormalization
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Neck.CapProfile
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
-public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
+public import DifferentialGeometry.Geometry.Neck.RetainedNeckSide
 public import DifferentialGeometry.Geometry.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Neck.SpatialCapFrontier
 public import DifferentialGeometry.Geometry.Neck.Spatial

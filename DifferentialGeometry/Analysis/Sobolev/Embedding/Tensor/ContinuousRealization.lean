@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Normed.Operator.Extend
 public import Mathlib.Analysis.Normed.Module.Completion
 public import Mathlib.Geometry.Manifold.ContMDiff.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.Tensor.ManifoldC0
-public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormModelComparison
 public import DifferentialGeometry.Analysis.Sobolev.Manifold.Morrey.HigherOrder
 
 @[expose] public section

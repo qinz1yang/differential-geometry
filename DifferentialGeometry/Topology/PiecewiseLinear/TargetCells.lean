@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.PiecewiseLinear.PLBallTopology
 public import DifferentialGeometry.Topology.PiecewiseLinear.ChartImagePLCell
 public import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactVocabulary
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTools
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTrace
 public import DifferentialGeometry.Topology.PiecewiseLinear.SplitDiskIntersection
 
 @[expose] public section

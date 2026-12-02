@@ -2,7 +2,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Commute
 public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelCurvature
 public import DifferentialGeometry.Geometry.Connection.Coordinates.ChristoffelVariation
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Connection.ParallelTransport.Derivative.CovariantDerivativeAlong
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Diagonal
 

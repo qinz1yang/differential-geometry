@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.Derivative.UpperContact
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDiskSmoothness
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonReduction
 public import DifferentialGeometry.Analysis.Order.Approximation
 

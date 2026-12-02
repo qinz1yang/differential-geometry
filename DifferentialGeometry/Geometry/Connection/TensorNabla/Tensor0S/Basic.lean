@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Connection.HomBundle.Basic
-public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
+public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SCurriedSection
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.Multilinear
 
 @[expose] public section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Distance
 public import DifferentialGeometry.Geometry.Metric.Polar
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

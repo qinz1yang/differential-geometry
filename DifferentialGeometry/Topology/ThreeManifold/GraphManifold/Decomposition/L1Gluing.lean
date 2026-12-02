@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Connected.ProductBoundary
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRounding
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycleOfBallAndHandle
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1StandardFacts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1StandardGeometry
 
 @[expose] public section
 

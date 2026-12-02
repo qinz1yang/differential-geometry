@@ -12,7 +12,7 @@ public import DifferentialGeometry.Topology.Manifold.Sum
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPants
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MobiusBlock
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.PantsFoldTopology
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Curvature.Bochner.OrthonormalFrameTrace
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.Sectional
 public import DifferentialGeometry.Geometry.Curvature.Algebraic.TensorMetric
 

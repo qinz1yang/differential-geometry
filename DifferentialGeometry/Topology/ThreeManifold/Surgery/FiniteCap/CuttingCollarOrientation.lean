@@ -24,7 +24,7 @@ import all Mathlib.RingTheory.Finiteness.Prod
 import all Mathlib.RingTheory.Flat.TorsionFree
 import all Mathlib.RingTheory.SimpleRing.Basic
 import all Mathlib.RingTheory.SimpleRing.Principal
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Neck.InsertionInput
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Metric.DistancePullback
 
 @[expose] public section

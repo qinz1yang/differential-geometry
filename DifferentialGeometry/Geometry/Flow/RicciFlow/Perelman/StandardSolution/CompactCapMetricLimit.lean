@@ -8,7 +8,7 @@ public import DifferentialGeometry.Geometry.Metric.CompactDoubleCharts
 public import DifferentialGeometry.Geometry.Metric.Distance
 
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

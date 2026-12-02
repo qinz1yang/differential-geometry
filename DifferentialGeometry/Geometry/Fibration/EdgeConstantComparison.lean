@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottIsometryTransport
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
-public import DifferentialGeometry.Geometry.Fibration.ComparisonTools
+public import DifferentialGeometry.Geometry.Fibration.ComparisonGeometry
 public import DifferentialGeometry.Geometry.Fibration.RawAlignmentApplications
 public import DifferentialGeometry.Analysis.Normed.LinearMap.Bounds
 public import DifferentialGeometry.Analysis.InnerProductSpace.EuclideanProduct

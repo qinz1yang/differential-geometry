@@ -14,7 +14,7 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 public import Mathlib.RingTheory.Derivation.Lie
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.DualMetric
 public import DifferentialGeometry.Geometry.Metric.TensorInner.TensorRS.Basic
-public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
+public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SCurriedSection
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.MetricLowering
 public import DifferentialGeometry.Geometry.Connection.TensorNabla.TensorRS.Basic
 public import DifferentialGeometry.Geometry.Metric.RiemannianMetricTensor

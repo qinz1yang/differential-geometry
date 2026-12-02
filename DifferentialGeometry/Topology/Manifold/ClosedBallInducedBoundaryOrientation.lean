@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Boundary.Model.NonemptyBoundaryH
 public import DifferentialGeometry.Topology.Manifold.ClosedBallBoundaryOrientation
 public import DifferentialGeometry.Topology.Manifold.ClosedBallOrientation
 import all DifferentialGeometry.Topology.Manifold.ClosedBallBoundaryOrientation
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

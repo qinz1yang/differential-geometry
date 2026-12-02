@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.BackwardBarrier
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingScalarEvolutionRate
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialNoncollapsingBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabSpatialNoncollapsing
 
 @[expose] public section
 

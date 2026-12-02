@@ -2,14 +2,14 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTraceVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicSeedVolumePort
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 public import DifferentialGeometry.Topology.ThreeManifold.EventData.BallTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTransport
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvaturePresentation
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvatureRestriction
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThreshold
 
 @[expose] public section
 

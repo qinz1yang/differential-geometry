@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DifferentialGeometry.Geometry.Hyperbolic.ApproximationThickness
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.CoreAvoidance

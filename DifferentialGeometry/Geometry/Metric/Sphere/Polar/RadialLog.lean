@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.FixedBasePartialDiffeomorph
 public import DifferentialGeometry.Geometry.Exponential.DiagonalExponential.LocalInverse
 public import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Basic

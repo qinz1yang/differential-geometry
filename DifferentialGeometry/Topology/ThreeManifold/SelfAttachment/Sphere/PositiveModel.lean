@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.ClosedOrientedPullback
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.AngularTransport
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.Manifold.BallChartAffine
 public import DifferentialGeometry.Topology.Manifold.SphereIsometryOrientation
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereCapFillingIsometry

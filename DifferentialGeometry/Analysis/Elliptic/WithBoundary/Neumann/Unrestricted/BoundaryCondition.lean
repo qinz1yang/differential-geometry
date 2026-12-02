@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.Neumann.Unrestricted.InteriorSupport
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.WithBoundary.BoundaryContribution.GreenBoundaryIntegral
-public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorSmoothBridge
+public import DifferentialGeometry.Analysis.Elliptic.WithBoundary.InteriorH1Density
 public import DifferentialGeometry.Geometry.Boundary.SecondFundamentalForm
 public import DifferentialGeometry.Geometry.Curvature.Riemann.Defs
 

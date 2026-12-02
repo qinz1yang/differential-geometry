@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Neck.StandardCap.CollapseDomination
 public import DifferentialGeometry.Geometry.Metric.DistancePullback
 public import DifferentialGeometry.Geometry.Neck.InsertionChart
 public import DifferentialGeometry.Topology.MetricSpace.Variation
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.NormalizedInsertion
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionVolume
 public import DifferentialGeometry.Geometry.Measure.PullbackOpen

@@ -1,9 +1,9 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousCoordinatesTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousRegularityBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousChartRegularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.MinimizingDiskTransport
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauMorreyInteriorBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.MorreyInteriorRegularity
 public import DifferentialGeometry.Geometry.Metric.Completeness.Transport
 public import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Existence
 public import DifferentialGeometry.Topology.StandardModelChartedSpace

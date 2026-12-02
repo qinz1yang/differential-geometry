@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
 public import DifferentialGeometry.Geometry.Measure.HyperbolicComparison
 public import DifferentialGeometry.Geometry.Measure.UniversalCoverCollapse

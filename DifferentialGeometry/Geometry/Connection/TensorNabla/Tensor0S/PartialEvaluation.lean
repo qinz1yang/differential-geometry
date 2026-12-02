@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SBridge
+public import DifferentialGeometry.Geometry.Connection.Realization.Tensor0SCurriedSection
 public import DifferentialGeometry.Geometry.TensorField.Multilinear.Bundle.Evaluation
 
 @[expose] public section

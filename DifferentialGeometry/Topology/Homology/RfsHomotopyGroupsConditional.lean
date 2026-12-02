@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.Background
-public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewicz
 
 @[expose] public section
 

@@ -6,7 +6,7 @@ public import DifferentialGeometry.Topology.Embedding.Factor
 public import DifferentialGeometry.Topology.Embedding.Sphere
 public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
 public import DifferentialGeometry.Topology.Manifold.SmoothEmbeddingDiffeomorph
-public import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge
+public import DifferentialGeometry.Topology.VanKampen.SmoothCollarRealization
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 
 @[expose] public section

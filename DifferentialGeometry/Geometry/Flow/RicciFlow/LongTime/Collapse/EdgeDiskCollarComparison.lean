@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.Edg
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Comparison.Splitting.ThreeManifold
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LConsMergeNoncompact

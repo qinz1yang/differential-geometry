@@ -32,7 +32,7 @@ public import Mathlib.Tactic
 public import DifferentialGeometry.Topology.Manifold.StereographicAntipodal
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.Collar
 public import Mathlib.Analysis.RCLike.Basic
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.SphereUnitFilling.Defs
 
 @[expose] public section

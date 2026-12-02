@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Thurston.SphericalProductUniversalCo
 public import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CompactnessData
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Metric.Approximation.NonnegativeSectional
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.Thurston.NonnegativeClassificationProof
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

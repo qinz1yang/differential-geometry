@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Exponential.HyperbolicSpaceForm
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Completeness
 public import DifferentialGeometry.Geometry.Metric.UniversalCover.Curvature
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

@@ -1,13 +1,13 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import Mathlib.Topology.Covering.Quotient
 public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Geometry.Geodesic.Naturality.InverseCurve
 public import DifferentialGeometry.Geometry.Hyperbolic.ApproximationPullback
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.SmoothInclusion
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.BusemannGeodesic
-public import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
+public import DifferentialGeometry.Geometry.Metric.Approximation.InverseMetricApproximationBall
 public import DifferentialGeometry.Topology.ContinuousMap.IntervalModification
 
 @[expose] public section

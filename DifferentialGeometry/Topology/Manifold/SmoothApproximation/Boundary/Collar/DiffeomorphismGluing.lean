@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Order.IntermediateValue
 public import DifferentialGeometry.Topology.Manifold.Diffeomorph.OfHomeomorph
-public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Helpers
+public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BoundaryRestriction
 public import DifferentialGeometry.Topology.Manifold.SmoothApproximation.DiffeomorphOpenness
 
 @[expose] public section

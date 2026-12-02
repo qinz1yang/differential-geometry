@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThreshold
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakEvent
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IcoDatum

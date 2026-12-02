@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.RoundCylinder
 public import DifferentialGeometry.Geometry.Metric.DerivativeENorm
 public import DifferentialGeometry.Geometry.Metric.OpenEmbeddingPullback
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum.Defs
 
 @[expose] public section

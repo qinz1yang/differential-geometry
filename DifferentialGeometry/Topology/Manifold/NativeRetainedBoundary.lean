@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Manifold.Attachment.RadialInducedBoundaryOrientation
 public import DifferentialGeometry.Topology.Manifold.ProductHalfSpaceBoundary
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

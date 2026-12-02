@@ -10,7 +10,7 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 public import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 public import Mathlib.Analysis.Normed.Module.Connected
 public import DifferentialGeometry.Analysis.Calculus.Matrix.Continuity
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionAncientLimitData
 

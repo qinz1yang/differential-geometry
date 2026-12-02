@@ -4,7 +4,7 @@ public import Batteries.Tactic.OpenPrivate
 public import DifferentialGeometry.Geometry.Connection.ConnectionForm.Curvature
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChristoffelContraction
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.Pointwise
 import all DifferentialGeometry.Geometry.Connection.LeviCivita.Chart.Koszul
 import all DifferentialGeometry.Geometry.Submanifold.SecondFundamentalForm.MetricCompatibility

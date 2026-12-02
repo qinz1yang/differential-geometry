@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
+public import DifferentialGeometry.Geometry.Curvature.Metric.CurvatureDerivativeNorm
 public import DifferentialGeometry.Topology.Manifold.Background
 public import DifferentialGeometry.Analysis.Real.SqrtBounds
 

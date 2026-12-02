@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionNorm
 public import DifferentialGeometry.Geometry.Measure.MetricComparison
 public import DifferentialGeometry.Geometry.Measure.OpenRestriction
 public import DifferentialGeometry.Geometry.Metric.BilinearPerturbation
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

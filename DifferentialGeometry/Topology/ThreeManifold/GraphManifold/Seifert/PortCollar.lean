@@ -17,7 +17,7 @@ public import DifferentialGeometry.Analysis.Calculus.MeanValue.Arrival
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Contraction
 public import DifferentialGeometry.Topology.Morse.RegularLevel.VectorField
 public import DifferentialGeometry.Topology.Manifold.Immersion.OpenImage
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

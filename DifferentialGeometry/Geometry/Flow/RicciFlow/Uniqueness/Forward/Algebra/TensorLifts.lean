@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Connection.Difference
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Criterion
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.AlgebraicBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Uniqueness.Forward.Curvature.CurvatureCommutator
 public import DifferentialGeometry.Analysis.Calculus.Derivative.TrilinearBasis
 public import DifferentialGeometry.Analysis.Integration.DivergenceTheorem.Green.GradientFormula
 

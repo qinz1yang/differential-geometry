@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickLimitInterface
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VolumeBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedTotalVolume
 
 @[expose] public section
 

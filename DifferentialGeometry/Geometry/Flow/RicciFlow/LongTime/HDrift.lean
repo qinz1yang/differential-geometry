@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Collapse.InducedVolumeComparison
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FlowlineUnique
 public import DifferentialGeometry.Analysis.Calculus.DyadicSmoothing
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorWindowBasic
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLift
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackErrorCore
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIso
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenStep

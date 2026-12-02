@@ -7,7 +7,7 @@ module
 
 public import DifferentialGeometry.Topology.PiecewiseLinear.BridgeDiskLocalChartsComparison
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossHalfPlaneRectangle
-public import DifferentialGeometry.Topology.PiecewiseLinear.StandardBoxBridge
+public import DifferentialGeometry.Topology.PiecewiseLinear.StandardBoxBridgeDisk
 
 @[expose] public section
 

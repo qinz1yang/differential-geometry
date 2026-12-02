@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantSectional
 public import DifferentialGeometry.Geometry.Curvature.Metric.ConstantRicci
 public import DifferentialGeometry.Geometry.Metric.Sphere.Isometry.OrthogonalAction
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Shape
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

@@ -5,7 +5,7 @@ Authors: DifferentialGeometry contributors
 -/
 module
 
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutsideTools
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionOutsideInvariants
 
 @[expose] public section
 

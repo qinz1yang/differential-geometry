@@ -22,7 +22,7 @@ import all Mathlib.Order.BourbakiWitt
 import all Mathlib.Order.Notation
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.LocalMaps
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.StandardModel
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.PositiveModel
 import all Mathlib.Algebra.Module.Defs
 import all Mathlib.Topology.MetricSpace.Basic

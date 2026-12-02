@@ -23,7 +23,7 @@ import all Mathlib.Data.FunLike.Equiv
 import all Mathlib.LinearAlgebra.Ray
 import all Mathlib.Order.Notation
 import all Mathlib.RingTheory.Finiteness.Prod
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

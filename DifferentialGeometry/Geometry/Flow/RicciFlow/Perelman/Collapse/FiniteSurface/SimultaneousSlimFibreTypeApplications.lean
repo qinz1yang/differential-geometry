@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeCollarsWith
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimCover
 public import DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import DifferentialGeometry.Analysis.Sobolev.AddCircle.SupNorm
 import all Mathlib.Algebra.CharZero.Defs

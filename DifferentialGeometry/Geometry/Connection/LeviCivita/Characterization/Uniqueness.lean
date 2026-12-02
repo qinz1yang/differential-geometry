@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.MathlibBridge
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.LeviCivitaAgreement
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Characterization.Torsion
 public import DifferentialGeometry.Geometry.Metric.TensorInner.Cotangent.InverseMetric
 

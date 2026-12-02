@@ -5,7 +5,7 @@ public import DifferentialGeometry.Geometry.Comparison.BonnetMyers.LengthBound
 public import DifferentialGeometry.Geometry.Comparison.Variation.PerpendicularFrame.Basic
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Ball.EuclideanUpper
 public import DifferentialGeometry.Geometry.Comparison.Volume.Segment.Polar.Rigidity
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalCone
 
 @[expose] public section

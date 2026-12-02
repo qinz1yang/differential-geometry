@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Measure.Area.ShortLoopFilling
 public import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 public import DifferentialGeometry.Geometry.Measure.Area.LeastAreaMetric
 public import DifferentialGeometry.Geometry.Measure.Area.FreeLoopLipschitz
-public import DifferentialGeometry.Geometry.Measure.Area.AreaBridge
+public import DifferentialGeometry.Geometry.Measure.Area.RiemannianArea
 public import DifferentialGeometry.Geometry.MinimalSurface.Variation.DiskAreaMetricVariation
 
 @[expose] public section

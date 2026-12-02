@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Piecewise
 public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
 public import DifferentialGeometry.Topology.VanKampen.BoundaryCollarInjection
-public import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge
+public import DifferentialGeometry.Topology.VanKampen.SmoothCollarRealization
 public import DifferentialGeometry.Topology.VanKampen.TwoBoundaryCollars
 
 @[expose] public section

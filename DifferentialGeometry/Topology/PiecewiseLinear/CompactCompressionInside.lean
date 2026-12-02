@@ -8,7 +8,7 @@ module
 public import DifferentialGeometry.Topology.PiecewiseLinear.CrossingTraceCircles
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactCompressionCarrier
 public import DifferentialGeometry.Topology.PiecewiseLinear.CompactTraceHomology
-public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTools
+public import DifferentialGeometry.Topology.PiecewiseLinear.CompressionTrace
 
 @[expose] public section
 

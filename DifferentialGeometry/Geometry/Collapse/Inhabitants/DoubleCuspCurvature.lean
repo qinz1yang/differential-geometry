@@ -123,7 +123,7 @@ public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Collapse.CutPieceBalls
 public import DifferentialGeometry.Geometry.Collapse.VolumeCollapse
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspDerivativeUniform

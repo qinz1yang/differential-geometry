@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.CylinderAxial
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 public import DifferentialGeometry.Geometry.Neck.StaticCap
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

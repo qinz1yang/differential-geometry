@@ -4,7 +4,7 @@ public import Mathlib.Algebra.Category.ModuleCat.Products
 public import Mathlib.Algebra.Homology.Augment
 public import Mathlib.Algebra.Homology.EulerCharacteristic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels
-public import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
+public import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeHomology
 
 @[expose] public section
 

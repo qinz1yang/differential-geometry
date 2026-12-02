@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.Manifold.SmoothBicollar
-public import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge
+public import DifferentialGeometry.Topology.VanKampen.SmoothCollarRealization
 public import DifferentialGeometry.Topology.ThreeManifold.EventData.Defs
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import Mathlib.Geometry.Manifold.Instances.Sphere

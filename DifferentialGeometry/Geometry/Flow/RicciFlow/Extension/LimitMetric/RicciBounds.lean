@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartMetricJets
 public import DifferentialGeometry.Geometry.Metric.Family.UniformEquivalence
 public import DifferentialGeometry.Geometry.Metric.QuadraticBounds.TimeSlab
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extension.Regularity

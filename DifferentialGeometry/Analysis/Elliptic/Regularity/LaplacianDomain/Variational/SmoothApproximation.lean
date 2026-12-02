@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 public import DifferentialGeometry.Analysis.Integration.MeasureComparison
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientChartBridge
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ChartPushedGradient
 
 @[expose] public section
 

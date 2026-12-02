@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Metric.Family.CurvatureCoordinates
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Metric.Family.RiemannTensorTimeDerivative
 
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Curvature.Hamilton

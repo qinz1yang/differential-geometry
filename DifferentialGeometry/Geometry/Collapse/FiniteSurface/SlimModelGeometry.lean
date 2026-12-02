@@ -21,12 +21,12 @@ import all DifferentialGeometry.Geometry.Collapse.SimultaneousAnnularProduction
 import all DifferentialGeometry.Analysis.Calculus.Derivative.ProductTest
 import all DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 import all DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
-import all DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+import all DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 import all DifferentialGeometry.Geometry.Metric.Splitting.CompactCylinder
 import all DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 import all DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelProjectionGeometry
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff
 public import Mathlib.Analysis.Calculus.Taylor

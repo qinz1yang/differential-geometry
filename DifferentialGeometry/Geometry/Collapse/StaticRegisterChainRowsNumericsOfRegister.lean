@@ -8,7 +8,7 @@ public import DifferentialGeometry.Topology.Order.Interval
 public import DifferentialGeometry.Topology.Manifold.OneManifold.AdaptedChart
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Pieces
 public import DifferentialGeometry.Topology.UniformSpace.Periodic
-public import DifferentialGeometry.Geometry.Collapse.CutChoiceFacts
+public import DifferentialGeometry.Geometry.Collapse.ClosedCutChoiceGeometry
 public import DifferentialGeometry.Geometry.Collapse.EdgeStageGeometry
 
 @[expose] public section

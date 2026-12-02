@@ -4,7 +4,7 @@ public import Mathlib.Topology.Homeomorph.Quotient
 public import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.Descent
 public import DifferentialGeometry.Topology.ProjectiveSpace.CylinderQuotientSmoothModels
 public import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardDiscardedModels
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.EigenRegularity
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighQuotient
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighStab
 public import DifferentialGeometry.Analysis.Elliptic.Euclidean.WeakFormulation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.PositivePart

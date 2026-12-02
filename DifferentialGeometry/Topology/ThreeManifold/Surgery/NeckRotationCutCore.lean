@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.BufferedTubeSystem
 public import DifferentialGeometry.Geometry.Neck.NormalizedNeckDatum
 public import DifferentialGeometry.Geometry.Neck.ScalarRetainedCore
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

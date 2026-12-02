@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Convergenc
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.VolumeScale
 public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormScaling
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.BumpFunction.Convolution
@@ -34,7 +34,7 @@ public import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CurvatureScal
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Scaling
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Scaling
-public import DifferentialGeometry.Geometry.Curvature.Metric.DerivativeNormBridge
+public import DifferentialGeometry.Geometry.Curvature.Metric.CurvatureDerivativeNorm
 public import DifferentialGeometry.Geometry.Metric.Scaling.Volume
 public import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 public import DifferentialGeometry.Geometry.Comparison.Volume.BishopGromovSectionalThree

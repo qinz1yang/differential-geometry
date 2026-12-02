@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Parabolic.DeTurckRicci.RHS.Smoothness
-public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormRiemannianBridge
+public import DifferentialGeometry.Analysis.Sobolev.HebeyBlock.FiberNorm.FiberNormModelComparison
 public import DifferentialGeometry.Analysis.Spectral.Tensor.PointwiseBundleInstances
 public import DifferentialGeometry.Analysis.Multilinear.Mixed.Fiber
 

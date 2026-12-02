@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormPushShell
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitTools
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitDecomposition
 public import DifferentialGeometry.Topology.Manifold.ChartRadius
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.PuncturedShellLift
 public import DifferentialGeometry.Topology.Manifold.ChartPartialDiffeomorph

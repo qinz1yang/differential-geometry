@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Hyperbolic.FiniteVolumeModel
-public import DifferentialGeometry.Geometry.Hyperbolic.ModelAtlasBridge
+public import DifferentialGeometry.Geometry.Hyperbolic.CanonicalModelAtlas
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusp.Defs
 public import DifferentialGeometry.Geometry.Hyperbolic.CuspCurvatureFields
 public import DifferentialGeometry.Geometry.Comparison.CurvatureRadius

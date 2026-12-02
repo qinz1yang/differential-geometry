@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.BufferComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Calculus.Threshold
 public import DifferentialGeometry.Geometry.Metric.Approximation.RiemannianHausdorffVolume
 public import DifferentialGeometry.Analysis.Order.ENatWithTop

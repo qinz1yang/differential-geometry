@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 public import DifferentialGeometry.Geometry.Curvature.DiskTraceDensity
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.DiskVariation
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDiskSmoothness
 public import DifferentialGeometry.Geometry.Metric.PointwiseInner.Bounds
 
 @[expose] public section

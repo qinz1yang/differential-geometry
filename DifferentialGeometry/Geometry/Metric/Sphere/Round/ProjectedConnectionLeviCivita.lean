@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.Defs
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.ProjectedConnection
 public import DifferentialGeometry.Analysis.Calculus.InnerProduct
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
-public import DifferentialGeometry.Geometry.Connection.LeviCivita.MathlibBridge
+public import DifferentialGeometry.Geometry.Connection.LeviCivita.LeviCivitaAgreement
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleRow
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelFacts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimModelBlocks
 public import DifferentialGeometry.Geometry.Metric.BlockMap
 
 @[expose] public section

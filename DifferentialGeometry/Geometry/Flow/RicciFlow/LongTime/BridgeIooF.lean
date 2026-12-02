@@ -2,8 +2,8 @@ module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeIoo
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LiftBridge
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLift
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceTransport
 
 @[expose] public section
 

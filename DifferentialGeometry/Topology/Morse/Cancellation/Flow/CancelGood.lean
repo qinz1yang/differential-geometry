@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowTools
+public import DifferentialGeometry.Topology.Morse.Cancellation.Flow.CancelFlowFirstHit
 
 @[expose] public section
 

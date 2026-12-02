@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageGlue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageMetric
 public import DifferentialGeometry.Geometry.Hyperbolic.CkError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeakBootstrap
 public import DifferentialGeometry.Geometry.Curvature.RicciJetContinuity

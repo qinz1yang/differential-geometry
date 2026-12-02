@@ -5,7 +5,7 @@ public import Mathlib.Topology.UniformSpace.Dini
 public import DifferentialGeometry.Geometry.Comparison.Soul.SoulAngles
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.SmoothAgreement
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FiniteMetricGeodesicFlow
 
 @[expose] public section
 

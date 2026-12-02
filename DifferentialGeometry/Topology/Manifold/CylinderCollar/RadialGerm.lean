@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Topology.Diffeomorph.SphereGerm
 public import DifferentialGeometry.Topology.Manifold.CylinderCollar.Coordinates
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

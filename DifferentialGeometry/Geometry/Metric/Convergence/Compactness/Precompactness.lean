@@ -5,7 +5,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Bounds
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.Pi
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.SpaceJets
 public import DifferentialGeometry.Analysis.Calculus.PartialDerivative.Iterated
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartMetricJets
 public import DifferentialGeometry.Geometry.Metric.Convergence.Coordinates.GoodFrame
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Continuity
 public import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.TimeRegularity

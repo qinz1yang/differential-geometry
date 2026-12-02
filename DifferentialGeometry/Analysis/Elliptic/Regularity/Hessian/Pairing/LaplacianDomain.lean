@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ToLpChartBridge
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ChartWeightedMeasureLp
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.Hessian.Lp.Basic
 public import DifferentialGeometry.Analysis.Sobolev.Chart.ChartTransition.MeasurablePullback
 public import DifferentialGeometry.Geometry.Operator.Hessian.Trace.ChartGramRegularity

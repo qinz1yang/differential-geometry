@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.ZeroModel.KleinLens
 public import DifferentialGeometry.Analysis.Complex.Argument
 public import DifferentialGeometry.Topology.VectorBundle.RankOneQuotient.Descend
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

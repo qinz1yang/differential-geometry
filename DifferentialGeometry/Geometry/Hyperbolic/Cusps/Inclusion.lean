@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Hyperbolic.DeckGroup
 public import DifferentialGeometry.Geometry.Hyperbolic.LorentzModel.Cusps.Ends
 public import DifferentialGeometry.Geometry.Hyperbolic.ProjectiveQuotient

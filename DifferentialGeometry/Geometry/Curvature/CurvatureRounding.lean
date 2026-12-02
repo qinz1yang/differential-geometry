@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.ConformalLeastImprovement
 public import DifferentialGeometry.Geometry.Curvature.CompatibleEnd
 public import DifferentialGeometry.Geometry.Neck.ScalarRounding
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

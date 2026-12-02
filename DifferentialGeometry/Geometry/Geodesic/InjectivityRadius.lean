@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.Completeness
-public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FiniteMetricGeodesicFlow
 public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.SmoothSpray
 
 @[expose] public section

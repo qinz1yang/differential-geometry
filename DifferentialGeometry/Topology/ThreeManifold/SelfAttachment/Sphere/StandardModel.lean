@@ -4,7 +4,7 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 public import Mathlib.Order.Interval.Set.IsoIoo
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.RetainedChart
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

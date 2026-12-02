@@ -19,7 +19,7 @@ public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 public import DifferentialGeometry.Geometry.Collapse.Inhabitants.SphereRechart
 import all DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.Pullback
 
 @[expose] public section

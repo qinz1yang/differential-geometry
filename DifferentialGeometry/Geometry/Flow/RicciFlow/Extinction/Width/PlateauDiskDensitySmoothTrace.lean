@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDensityBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauDiskDensity
 public import DifferentialGeometry.Analysis.Calculus.Complex.ChordLength
 
 @[expose] public section

@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderOppositeBusemann
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.OppositeSumDifferentiability
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemann
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUnitSupport
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderMinimizingLine

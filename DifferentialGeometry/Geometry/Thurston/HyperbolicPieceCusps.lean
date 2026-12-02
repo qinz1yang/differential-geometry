@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Topology.Homotopy.Product
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Thurston.HyperbolicPieceCover
 public import DifferentialGeometry.Topology.Algebra.Group.FreelyIndecomposableAction
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.TerminalUnionPrimeRegions

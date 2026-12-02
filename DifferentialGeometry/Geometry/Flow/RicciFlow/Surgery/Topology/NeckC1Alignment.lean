@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Cylinder.CylinderAxialNormalization
 public import DifferentialGeometry.Geometry.Manifold.MFDeriv.Subtype
 public import DifferentialGeometry.Geometry.Neck.ScaleComparison
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ChartTailHornBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckChartSideSeparation
 
 @[expose] public section
 

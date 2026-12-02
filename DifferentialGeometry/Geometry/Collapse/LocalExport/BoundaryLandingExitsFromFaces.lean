@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFacts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryJunctionRimCorners
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageEdgeComponentModels
 

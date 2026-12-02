@@ -5,7 +5,7 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Complete
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.ChartBilinear.H1Compl.Defs
 public import DifferentialGeometry.Analysis.Integration.Measure.Chart.MeasureComparison
 public import DifferentialGeometry.Analysis.Sobolev.H1.Multiplication
-public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.GradientChartBridge
+public import DifferentialGeometry.Analysis.Elliptic.Regularity.H1Compl.ChartPushedGradient
 public import DifferentialGeometry.Topology.Manifold.PartialDiffeomorph.Chart
 
 @[expose] public section

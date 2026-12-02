@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Estimates.ENNReal
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.WindowGlue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.SmallVolumeWindow
 public import DifferentialGeometry.Analysis.Integration.MetricBall
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallVol.BishopGromovVolume
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.HistoryDegreeBound

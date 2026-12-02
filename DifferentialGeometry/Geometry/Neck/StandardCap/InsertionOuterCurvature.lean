@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Curvature.OperatorNaturality
 public import DifferentialGeometry.Geometry.Curvature.CurvatureRounding
 public import DifferentialGeometry.Geometry.Neck.StandardCap.InsertionRoundingTie
 public import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Flat
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

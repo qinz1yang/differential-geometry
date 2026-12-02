@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1StandardFacts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1StandardGeometry
 
 @[expose] public section
 

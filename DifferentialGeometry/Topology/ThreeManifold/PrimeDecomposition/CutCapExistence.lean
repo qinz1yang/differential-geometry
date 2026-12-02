@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.ThreeManifold.PrimeDecomposition.Irr
 public import Mathlib.Topology.OpenPartialHomeomorph.Composition
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoverClassification
 public import DifferentialGeometry.Topology.Connected.BoundaryCollarComponent
-public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCapping
 public import DifferentialGeometry.Topology.ThreeManifold.NestedBallRecapping
 public import DifferentialGeometry.Topology.ThreeManifold.SphereBallAvoidingPoint
 public import DifferentialGeometry.Analysis.Sobolev.Embedding.CovariantDerivative.Pointwise

@@ -14,7 +14,7 @@ public import DifferentialGeometry.Geometry.Metric.TensorInner.ClosedBallTensorN
 public import DifferentialGeometry.Geometry.Curvature.RicciRestriction
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.SigmaCompactOpen
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

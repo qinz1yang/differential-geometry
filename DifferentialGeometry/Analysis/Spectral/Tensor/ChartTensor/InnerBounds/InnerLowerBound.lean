@@ -21,7 +21,7 @@ public import Mathlib.RingTheory.Derivation.Lie
 public import Mathlib.Tactic.Cases
 public import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Basic
 public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.Defs
-public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.InnerBridge
+public import DifferentialGeometry.Analysis.Spectral.Tensor.ChartTensor.Inner.ChartTensorInner
 public import DifferentialGeometry.Analysis.InnerProductSpace.UniformQuadraticForm
 public import DifferentialGeometry.Analysis.Integration.L2.CompactSupport
 public import DifferentialGeometry.Geometry.Connection.ChartBridge.Metric.InverseGram

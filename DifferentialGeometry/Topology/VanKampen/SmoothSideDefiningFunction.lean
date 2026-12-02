@@ -10,7 +10,7 @@ public import DifferentialGeometry.Topology.Handle.Manifold
 public import DifferentialGeometry.Topology.Manifold.OpenSubtype
 public import DifferentialGeometry.Topology.Manifold.RegularSublevelBoundary
 public import DifferentialGeometry.Topology.Manifold.SmoothSignedClamp
-public import DifferentialGeometry.Topology.VanKampen.SmoothTwoSidedCollarBridge
+public import DifferentialGeometry.Topology.VanKampen.SmoothCollarRealization
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Semigroup

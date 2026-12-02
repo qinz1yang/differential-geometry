@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Curvature.OpenEmbeddingPullback
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum.Defs
 public import DifferentialGeometry.Geometry.Neck.ScaleComparison
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section

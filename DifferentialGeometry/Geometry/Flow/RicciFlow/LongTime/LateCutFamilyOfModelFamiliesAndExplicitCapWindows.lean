@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientSlice
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSlicePinching
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickSeedBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickSeed
 
 @[expose] public section
 

@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Metric.ScalarComparison
 public import DifferentialGeometry.Analysis.Calculus.TerminalSlope
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalDerivativeEstimates
 public import DifferentialGeometry.Topology.Manifold.WorldBridges
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Integration.ChangeOfVariables.Quadratic
 
 @[expose] public section

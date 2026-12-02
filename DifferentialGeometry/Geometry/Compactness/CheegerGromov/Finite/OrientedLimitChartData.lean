@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.Calculus.MapConvergence.DeterminantSign
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChartOrientation
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartGlue
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartTransport
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.FiniteMetricCompactness
 public import DifferentialGeometry.Geometry.Exponential.Intrinsic.Framed.OrientedChart
 public import DifferentialGeometry.Topology.Manifold.OrientedChartTransition

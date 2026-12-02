@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
 public import DifferentialGeometry.Geometry.Collapse.SlimFibreChartCore
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
 public import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

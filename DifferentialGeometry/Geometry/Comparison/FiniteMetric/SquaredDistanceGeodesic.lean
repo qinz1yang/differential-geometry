@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Convex.LocalToGlobal
 public import DifferentialGeometry.Geometry.Comparison.FiniteMetric.SquaredDistance
 public import DifferentialGeometry.Geometry.Exponential.FiniteMetric.UniformNormalCharts
-public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FlowLemmas
+public import DifferentialGeometry.Geometry.Geodesic.FiniteMetric.FiniteMetricGeodesicFlow
 public import Mathlib.Order.CompletePartialOrder
 public import Mathlib.Algebra.Order.Archimedean.Real.Hom
 public import Mathlib.Analysis.Calculus.ImplicitContDiff

@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRimShrinkApplications
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitTools
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormSplitDecomposition
 
 @[expose] public section
 

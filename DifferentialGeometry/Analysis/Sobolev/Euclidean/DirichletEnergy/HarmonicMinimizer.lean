@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Topology.Order.IsLUB
-public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighBasics
+public import DifferentialGeometry.Analysis.Elliptic.Euclidean.RayleighQuotient
 public import DifferentialGeometry.Analysis.InnerProductSpace.Variation
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.DirichletEnergy.WeakLowerSemicontinuity
 public import DifferentialGeometry.Analysis.Sobolev.Euclidean.Embedding.Rellich.Affine

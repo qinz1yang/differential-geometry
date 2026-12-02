@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Analysis.Calculus.IteratedDerivative.PiLp
 public import DifferentialGeometry.Analysis.Sobolev.AddCircle.SupNorm
 public import DifferentialGeometry.Topology.LoopSpace.Loops
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic
 import all Mathlib.Algebra.Group.Nat.Defs

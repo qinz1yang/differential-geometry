@@ -6,7 +6,7 @@ public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Applica
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Basic.FractionalPower
 public import DifferentialGeometry.Analysis.Spectral.Tensor.SobolevScale.Parametric.Application
 public import DifferentialGeometry.Topology.Manifold.AddCircle.ParameterDerivative
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 import all Mathlib.Algebra.CharZero.Defs
 import all Mathlib.Algebra.Group.Basic

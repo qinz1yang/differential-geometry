@@ -16,7 +16,7 @@ public import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
 public import DifferentialGeometry.Geometry.Curvature.Riemann.SectionalRestriction
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ModelAtlas
 public import DifferentialGeometry.Geometry.Hyperbolic.ModelChart
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Smooth.CovariantDerivative
 

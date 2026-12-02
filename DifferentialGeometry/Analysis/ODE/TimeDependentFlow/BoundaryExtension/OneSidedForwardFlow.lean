@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.ClosedInterval
 public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.BoundaryExtension.SeeleyTimeExtension
-public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.ChartBridge
+public import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.DiffeomorphismFamily.FlowDiffeomorphism
 public import DifferentialGeometry.Geometry.Metric.LieDerivative.Cartan
 public import DifferentialGeometry.Geometry.Metric.Perturbation.Pointwise
 

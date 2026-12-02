@@ -4,7 +4,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLe
 public import DifferentialGeometry.Topology.Manifold.HalfLine
 public import DifferentialGeometry.Topology.ThreeManifold.Geometrization.NoCuts
 public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.Decomposition
-public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.DecompositionFacts
+public import DifferentialGeometry.Topology.ThreeManifold.TorusCut.TorusDecomposition
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 @[expose] public section

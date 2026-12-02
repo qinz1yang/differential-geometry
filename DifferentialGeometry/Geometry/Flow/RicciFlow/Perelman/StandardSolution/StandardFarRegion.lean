@@ -6,8 +6,8 @@ public import DifferentialGeometry.Geometry.Neck.ScalarNormalization
 public import DifferentialGeometry.Geometry.Metric.RadialDistanceComparison
 public import DifferentialGeometry.Geometry.Neck.VolumeComparison
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
-public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
+public import DifferentialGeometry.Geometry.Neck.RetainedNeckSide
 public import DifferentialGeometry.Geometry.Neck.NormalizedDatum
 
 @[expose] public section

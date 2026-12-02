@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLengthConvergence
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLiftBinding
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.BufferedLimitDomain

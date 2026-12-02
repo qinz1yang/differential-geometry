@@ -19,7 +19,7 @@ public import Mathlib.MeasureTheory.Function.LpSpace.DomAct.Basic
 public import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 public import Mathlib.Topology.Algebra.Order.LiminfLimsup
 public import DifferentialGeometry.Analysis.LinearAlgebra.Splitting
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbedding
 public import DifferentialGeometry.Geometry.Metric.Approximation.SplittingFactorCompactness
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactor

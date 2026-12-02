@@ -19,7 +19,7 @@ public import Mathlib.Topology.Instances.ENat
 public import Mathlib.Topology.LocalAtTarget
 public import Mathlib.Topology.Separation.Connected
 public import DifferentialGeometry.Topology.Order.FinsetBounds
-public import DifferentialGeometry.Topology.PiecewiseLinear.ProtectedSubdivisionTools
+public import DifferentialGeometry.Topology.PiecewiseLinear.SubdivisionStability
 public import DifferentialGeometry.Topology.PiecewiseLinear.StableCrossingBlockPerturbation
 public import DifferentialGeometry.Topology.PiecewiseLinear.WallSystemBlocks
 

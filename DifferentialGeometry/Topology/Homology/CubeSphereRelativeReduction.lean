@@ -1,7 +1,7 @@
 module
 
-public import DifferentialGeometry.Topology.Homology.LowDegreeHurewiczCubeBridge
-public import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeBridge
+public import DifferentialGeometry.Topology.Homology.LowDegreeHurewicz
+public import DifferentialGeometry.Topology.Homology.LiftedSphereRelativeHomology
 
 @[expose] public section
 

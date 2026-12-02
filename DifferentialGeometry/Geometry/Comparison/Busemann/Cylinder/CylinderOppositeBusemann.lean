@@ -8,7 +8,7 @@ public import Mathlib.Tactic.Ring
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Cylinder.CylinderBusemann
 public import DifferentialGeometry.Geometry.Comparison.Busemann.Ray.BusemannUpperSupport
 public import DifferentialGeometry.Geometry.Operator.LocalLaplacian
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

@@ -76,7 +76,7 @@ public import Mathlib.Topology.Subpath
 public import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Topology.UniformSpace.Dini
 public import DifferentialGeometry.Topology.ThreeManifold.CapCoreGeometry
-public import DifferentialGeometry.Topology.ThreeManifold.SphericalCappingBridge
+public import DifferentialGeometry.Topology.ThreeManifold.SphericalCapping
 public import Mathlib.Topology.Order.ProjIcc
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.NeckRegionBall
 public import Mathlib.Analysis.Normed.Module.Connected

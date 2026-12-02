@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothBridge
+public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothH1Density
 public import DifferentialGeometry.Analysis.Elliptic.Operator.SmoothDenseLp
 public import DifferentialGeometry.Analysis.Elliptic.Regularity.GradInner.CLM.Defs
 

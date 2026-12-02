@@ -7,7 +7,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Analysis.Normed.Lp.ProdLp
 public import DifferentialGeometry.Geometry.Metric.BlockMap
-public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDerivativeBridge
+public import DifferentialGeometry.Geometry.Metric.Splitting.VerticalDistanceDerivative
 
 @[expose] public section
 

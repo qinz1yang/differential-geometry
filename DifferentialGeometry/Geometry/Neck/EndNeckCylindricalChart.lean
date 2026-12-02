@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
+public import DifferentialGeometry.Geometry.Neck.RetainedNeckSide
 public import DifferentialGeometry.Geometry.Neck.Chart
 
 public import DifferentialGeometry.Geometry.Neck.NormalizedCylindricalChart

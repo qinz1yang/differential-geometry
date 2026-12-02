@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Metric.Sphere.FreeOrthogonalAction
 public import DifferentialGeometry.Geometry.Metric.Sphere.Quotient.PositiveSpaceForm
 public import DifferentialGeometry.Topology.ProjectiveSpace.Real
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

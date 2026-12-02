@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.CarrierChart
-public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartGlue
+public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Finite.LimitChartTransport
 public import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Limit.SmoothCarrier
 
 @[expose] public section

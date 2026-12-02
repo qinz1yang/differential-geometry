@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEScaleB
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstCloudCoverage
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimMarkers
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleModelFacts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleModel
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleTransport
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimClausesB
 public import DifferentialGeometry.Geometry.Metric.BlockMap

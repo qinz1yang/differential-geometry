@@ -1,9 +1,9 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Hyperbolic.Cusps.ApproximationThinness
 public import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionMembership
-public import DifferentialGeometry.Geometry.Metric.Approximation.InversePortHGI
+public import DifferentialGeometry.Geometry.Metric.Approximation.InverseMetricApproximationBall
 
 @[expose] public section
 

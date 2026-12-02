@@ -2,7 +2,7 @@ module
 
 public import DifferentialGeometry.Analysis.InnerProductSpace.Coisometry
 public import DifferentialGeometry.Analysis.InnerProductSpace.DirectionalComparison
-public import DifferentialGeometry.Geometry.Fibration.ComparisonTools
+public import DifferentialGeometry.Geometry.Fibration.ComparisonGeometry
 public import DifferentialGeometry.Geometry.Fibration.ZeroRawAlignmentApplications
 public import DifferentialGeometry.Geometry.Fibration.ZeroAdaptedPhysicalTest
 

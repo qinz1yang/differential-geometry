@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayout
-public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTriangleGeometrySphLayoutFacts
+public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.SphereLayoutDiscs
 public import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CompactFoldWallSide
 public import DifferentialGeometry.Analysis.Complex.DiskAutomorphism.Distance
 public import DifferentialGeometry.Analysis.Complex.Argument

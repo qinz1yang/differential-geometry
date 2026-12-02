@@ -18,7 +18,7 @@ public import DifferentialGeometry.Geometry.Metric.Distance
 public import DifferentialGeometry.Geometry.Neck.CapProfile
 public import DifferentialGeometry.Geometry.Neck.CompactDomain
 public import DifferentialGeometry.Geometry.Neck.EndNeckDatum
-public import DifferentialGeometry.Geometry.Neck.NeckMarkSideBridge
+public import DifferentialGeometry.Geometry.Neck.RetainedNeckSide
 public import DifferentialGeometry.Geometry.Neck.NormalizedSpatial
 public import DifferentialGeometry.Geometry.Neck.Scalar
 public import DifferentialGeometry.Geometry.Neck.StandardCapMetric

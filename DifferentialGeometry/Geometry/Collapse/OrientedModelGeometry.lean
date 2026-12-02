@@ -11,7 +11,7 @@ public import DifferentialGeometry.Geometry.Metric.Splitting.SplittingRegularity
 public import DifferentialGeometry.Analysis.Calculus.Manifold.GermDerivative
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SurfaceFactorGeometry
 public import DifferentialGeometry.Topology.Manifold.SmoothOrientationPullbackOne
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Analysis.Order.ENatWithTop
 
 @[expose] public section

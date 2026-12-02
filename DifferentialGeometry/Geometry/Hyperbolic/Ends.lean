@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import Mathlib.Topology.DiscreteSubset
 public import DifferentialGeometry.Geometry.Hyperbolic.HaarCovolume
 public import DifferentialGeometry.Geometry.Hyperbolic.Hyperboloid.ProjectiveQuotient

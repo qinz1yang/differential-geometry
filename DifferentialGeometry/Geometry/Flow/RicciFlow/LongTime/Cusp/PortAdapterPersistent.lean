@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspExterior
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortAdapterGlue
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.PortSeamGluing
 
 @[expose] public section
 

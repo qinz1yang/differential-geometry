@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterCurvatureTransfer
 public import DifferentialGeometry.Geometry.Metric.Pullback.Scaling
 public import DifferentialGeometry.Geometry.Collapse.ThinBoundary
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinBoundaryMetricTransfer

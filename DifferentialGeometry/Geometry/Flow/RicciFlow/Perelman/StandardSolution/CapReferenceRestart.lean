@@ -12,7 +12,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Metric.Unif
 public import DifferentialGeometry.Geometry.Metric.CompactDoublePatchCurvature
 public import DifferentialGeometry.Geometry.Metric.MetricTruncationNorm
 public import DifferentialGeometry.Geometry.Curvature.Bounds.ReferenceCurvatureBounds
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

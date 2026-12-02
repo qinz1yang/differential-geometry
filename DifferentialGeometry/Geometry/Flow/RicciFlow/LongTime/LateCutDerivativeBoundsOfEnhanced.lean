@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWindowProperties
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain

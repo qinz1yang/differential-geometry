@@ -25,7 +25,7 @@ public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHyperbol
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientSliceThin
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedScaledTraceRadius
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickSeedBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickSeed
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickVolumeNoncollapsingFamily
 
 @[expose] public section

@@ -19,7 +19,7 @@ public import DifferentialGeometry.Geometry.Collapse.EdgeValueComparison
 public import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalDerivativeBridgeApplications
 public import DifferentialGeometry.Geometry.Geodesic.Convergence.VerticalDirectionLimit
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointModel
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Collapse.EdgeRowHeight
 
 @[expose] public section

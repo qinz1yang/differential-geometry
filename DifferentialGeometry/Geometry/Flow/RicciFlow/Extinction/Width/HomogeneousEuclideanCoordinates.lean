@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousRegularityBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.HomogeneousChartRegularity
 public import DifferentialGeometry.Geometry.Metric.Euclidean
 
 @[expose] public section

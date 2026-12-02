@@ -6,7 +6,7 @@ public import DifferentialGeometry.Geometry.Exponential.NormalBall.Metric
 public import DifferentialGeometry.Geometry.Metric.RoundPolarAlgebra
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.BasisPoints
 public import DifferentialGeometry.Geometry.Metric.Sphere.Round.Intrinsic
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

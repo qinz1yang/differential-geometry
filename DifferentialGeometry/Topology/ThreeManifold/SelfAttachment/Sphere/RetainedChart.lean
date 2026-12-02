@@ -3,7 +3,7 @@ module
 public import DifferentialGeometry.Topology.Manifold.BallChartOpenImage
 public import DifferentialGeometry.Topology.ThreeManifold.SelfAttachment.Sphere.Core
 public import DifferentialGeometry.Topology.ThreeManifold.SphereTwoTimesCircleLift
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

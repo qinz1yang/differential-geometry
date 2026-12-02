@@ -44,7 +44,7 @@ import all Mathlib.Topology.Separation.CompletelyRegular
 import all Mathlib.Topology.Separation.Regular
 import all Mathlib.Topology.UniformSpace.Uniformizable
 import all Mathlib.Topology.VectorBundle.Constructions
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

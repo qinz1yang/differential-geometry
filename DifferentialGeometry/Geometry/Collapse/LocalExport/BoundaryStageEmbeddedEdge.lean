@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutFacts
+public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCutGeometry
 public import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageGeometryEmbedded
 
 @[expose] public section

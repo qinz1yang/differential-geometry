@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Curvature.CurvatureRadius.Balls
 public import DifferentialGeometry.Geometry.Metric.LocalAllOrdersScaled
 public import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Geometry.Metric.Covering.SupportPacking
 public import DifferentialGeometry.Geometry.Metric.Distance.InducedMetricSpaceApplications
 public import Mathlib.Order.CompletePartialOrder

@@ -3,8 +3,8 @@ module
 public import DifferentialGeometry.Analysis.Sobolev.Chart.AtlasNorm.AtlasIndependence
 public import DifferentialGeometry.Analysis.Sobolev.Intrinsic.Equivalence.IntrinsicToChart.ComponentNormBound
 public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.ChartComponent.ComponentSobolevBoundFromH1
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial.ChosenWeakPartialFderivBridge
-public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial.ComponentSobolevBoundDerivBridge
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial.ChosenWeakPartialFderiv
+public import DifferentialGeometry.Analysis.Spectral.Tensor.Estimates.WeakPartial.ComponentDerivativeSobolevBound
 
 @[expose] public section
 

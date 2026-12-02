@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
-public import DifferentialGeometry.Geometry.Curvature.Coordinates.RiemannTensorBridge
+public import DifferentialGeometry.Geometry.Curvature.Coordinates.ChartRiemannTensor
 public import DifferentialGeometry.Geometry.Metric.RadialConnection
 public import DifferentialGeometry.Geometry.Connection.LeviCivita.Metric
 

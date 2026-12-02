@@ -4,7 +4,7 @@ public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Connected.LocallyConnected
 public import DifferentialGeometry.Topology.ThreeManifold.Surgery.FiniteCap.FiniteCoreInteriorChart
 public import Mathlib.RingTheory.Etale.Weakly
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 
 @[expose] public section
 

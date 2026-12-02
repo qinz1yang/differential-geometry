@@ -1,7 +1,7 @@
 module
 
 public import DifferentialGeometry.Analysis.Calculus.RealInequalities
-public import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraphBridge
+public import DifferentialGeometry.Topology.ThreeManifold.CutCapMarkedGraph
 public import DifferentialGeometry.Topology.ThreeManifold.PartialRealizationStepQuotient
 
 @[expose] public section

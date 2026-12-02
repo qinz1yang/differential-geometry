@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankFacts
+public import DifferentialGeometry.Analysis.LinearAlgebra.FinrankIdentities
 public import DifferentialGeometry.Topology.Diffeomorph.Radial
 public import DifferentialGeometry.Topology.Homeomorph.Ball
 public import DifferentialGeometry.Analysis.ODE.Flow.RadialCompression

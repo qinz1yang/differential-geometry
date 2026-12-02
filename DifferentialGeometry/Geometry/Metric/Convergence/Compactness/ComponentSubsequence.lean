@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.Bridge
+public import DifferentialGeometry.Geometry.Metric.Convergence.Compactness.MetricSubsequenceConvergence
 public import DifferentialGeometry.Analysis.Order.DiagonalSubsequence
 
 @[expose] public section

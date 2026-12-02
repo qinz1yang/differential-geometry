@@ -7,7 +7,7 @@ public import DifferentialGeometry.Geometry.Fibration.RawAlignment
 public import DifferentialGeometry.Geometry.Comparison.RiemannianDirectionalComparison
 public import DifferentialGeometry.Geometry.Geodesic.Rescaling
 public import DifferentialGeometry.Geometry.Metric.Approximation.EndpointProductLifts
-public import DifferentialGeometry.Geometry.Fibration.ComparisonTools
+public import DifferentialGeometry.Geometry.Fibration.ComparisonGeometry
 
 @[expose] public section
 

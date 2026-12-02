@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrBridge
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricPullbackError
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 

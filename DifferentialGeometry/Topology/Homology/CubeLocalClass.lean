@@ -1,6 +1,6 @@
 module
 
-public import DifferentialGeometry.Topology.Homology.CubeTetrahedralChainBridge
+public import DifferentialGeometry.Topology.Homology.CubeTetrahedralChain
 
 @[expose] public section
 
