@@ -29,7 +29,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {δ : ℝ → ℝ}
 
 theorem dcapU_pos (m : ℕ) :
-    ∀ _A : ℝ, StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + m := fun _ => by
+    StandardCap.transitionEnd < StandardCap.transitionEnd + 1 + m := by
   have : (0 : ℝ) ≤ m := m.cast_nonneg
   linarith
 
@@ -60,7 +60,7 @@ def capPtU (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile 
             metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y) :
     ℝ → ∀ s : RegularSlice F.observation, s.stage.Carrier → Prop :=
   fun A s y => ∃ m : ℕ,
-    kcapPt Hp hKcap (fun _ => StandardCap.transitionEnd + 1 + m) (dcapU_pos m) A s y
+    kcapPt Hp hKcap (fun _ => StandardCap.transitionEnd + 1 + m) (fun _ => dcapU_pos m) A s y
 
 theorem hcap_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hKcap :
@@ -98,7 +98,7 @@ theorem hcap_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProf
   refine ⟨(hKcap A hA).choose, 1, 0, hspec.1, le_rfl, ?_⟩
   intro s _ y _ _ hc z hz
   obtain ⟨m, hc⟩ := hc
-  have hT' := (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos m A)).choose_spec
+  have hT' := (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos m)).choose_spec
   rw [kcapPt, dite_eq_left hA] at hc
   obtain ⟨T₀, hT₀, hT₀s, p, records, hrec, hcp⟩ := hc
   exact hT' s (hT₀.trans hT₀s) T₀ hT₀ hT₀s p records hrec y hcp z hz
@@ -253,7 +253,7 @@ theorem htrace_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
   choose T5 hT5 using fun m : ℕ =>
     hP5 (32 * (StandardCap.transitionEnd + 1 + m + 1 + 4 * A) + 2) (min (1 / 2) ε₀) 2 hζ
   let T' : ℕ → ℝ := fun m =>
-    (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos m A)).choose
+    (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos m)).choose
   let Thr : ℕ → ℝ := fun m => max (T' m) (T5 m + (hKcap A hA).choose_spec.choose_spec.choose)
   let Pn : ℕ → ℕ → Prop := fun n m => ∀ m' ≤ m, Thr m' ≤ (s n).time
   let mn : ℕ → ℕ := fun n => Nat.findGreatest (Pn n) n

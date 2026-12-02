@@ -104,7 +104,7 @@ theorem sliceBound_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
   choose T5 hT5 using fun m : ℕ =>
     hP5 (32 * (StandardCap.transitionEnd + 1 + m + 1 + 4 * A) + 2) (min (1 / 2) ε₀) 2 hζ
   let T' : ℕ → ℝ := fun m =>
-    (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos m A)).choose
+    (hspec.2.2 (StandardCap.transitionEnd + 1 + m) (dcapU_pos m)).choose
   let Thr : ℕ → ℝ := fun m => max (T' m) (T5 m + (hKcap A hA).choose_spec.choose_spec.choose)
   let Pn : ℕ → ℕ → Prop := fun n m => ∀ m' ≤ m, Thr m' ≤ (s n).time
   let mn : ℕ → ℕ := fun n => Nat.findGreatest (Pn n) n
