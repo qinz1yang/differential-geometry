@@ -62,9 +62,7 @@ theorem covariantJetNormSq_three_component_le
 
 theorem exists_deTurckLieCoefficient_background_difference_covariantJetNormSq_one_tame_bound
     (g gB : SmoothRiemannianMetric I M)
-    {δ₀ : ℝ} (_hδ₀0 : 0 ≤ δ₀) (_hδ₀ : δ₀ < 1)
     (ρ : ℝ) (Ba0 : ℝ → ℝ → ℝ) (Ba1 : ℝ → ℝ) (Cb Cm : ℝ)
-    (_hρ : 0 < ρ)
     (hBa0 : ∀ R A : ℝ, 0 ≤ Ba0 R A)
     (hBa1 : ∀ A : ℝ, 0 ≤ Ba1 A)
     (hCb : 0 ≤ Cb) (hCm : 0 ≤ Cm) :
@@ -72,26 +70,7 @@ theorem exists_deTurckLieCoefficient_background_difference_covariantJetNormSq_on
       (∀ R A : ℝ, 0 ≤ B0 R A) ∧
       (∀ A : ℝ, 0 ≤ B1 A) ∧
       ∀ (gT gU : SmoothRiemannianMetric I M)
-        (T U : SmoothCcTensor g 0 2)
-        (_hT : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g T x u v =
-            ccTensorBilin (I := I) g T x v u)
-        (_hU : ∀ (x : M) (u v : TangentSpace I x),
-          ccTensorBilin (I := I) g U x u v =
-            ccTensorBilin (I := I) g U x v u)
-        (_hTtie : ∀ (x : M) (u v : TangentSpace I x),
-          gT.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g T x u v)
-        (_hUtie : ∀ (x : M) (u v : TangentSpace I x),
-          gU.inner x u v =
-            g.inner x u v + ccTensorBilinSymm (I := I) g U x u v)
-        {δT δU : ℝ}
-        (_hδT_le : δT ≤ δ₀) (_hδT0 : 0 ≤ δT)
-        (_hδT : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g T) δT)
-        (_hδU_le : δU ≤ δ₀) (_hδU0 : 0 ≤ δU)
-        (_hδU : gFibreOpBound (I := I) (M := M) g
-          (ccTensorBilinSymm (I := I) g U) δU),
+        (T U : SmoothCcTensor g 0 2),
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρ →
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ ≤ ρ →
         ∀ (R A D2 : ℝ), 0 ≤ R → 0 ≤ A → 0 ≤ D2 →
@@ -163,8 +142,7 @@ theorem exists_deTurckLieCoefficient_background_difference_covariantJetNormSq_on
   · intro A
     exact mul_nonneg (by norm_num)
       (add_nonneg (add_nonneg (hBa1 A) hCb) hCm)
-  · intro gT gU T U hT hU hTtie hUtie
-      δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU hTHs hUHs
+  · intro gT gU T U hTHs hUHs
       R A D2 hR hA hD2 hU2 hT3 hTU2
     dsimp only
     intro hsplit hX hY hZ

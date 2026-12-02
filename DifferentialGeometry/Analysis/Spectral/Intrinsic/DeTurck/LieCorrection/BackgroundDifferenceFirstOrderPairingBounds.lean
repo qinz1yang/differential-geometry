@@ -2985,7 +2985,7 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_pairing_firstOrder_bou
   have hρ : 0 < ρ := lt_min hρa (lt_min hρb hρm)
   obtain ⟨B0, B1, hB0, hB1, hmain⟩ :=
     DifferentialGeometry.Analysis.Spectral.exists_deTurckLieCoefficient_background_difference_covariantJetNormSq_one_tame_bound
-      (I := I) (M := M) g gB hδ₀0 hδ₀ ρ Ba0 Ba1 Cb Cm hρ hBa0 hBa1 hCb hCm
+      (I := I) (M := M) g gB ρ Ba0 Ba1 Cb Cm hBa0 hBa1 hCb hCm
   refine ⟨ρ, B0, B1, hρ, hB0, hB1, ?_⟩
   intro gT gU T U hT hU hTtie hUtie
     δT δU hδT_le hδT0 hδT hδU_le hδU0 hδU
@@ -3060,8 +3060,7 @@ theorem exists_deTurckLieCoefficient_backgroundDifference_pairing_firstOrder_bou
         (X + Y) + Z := by
     simpa only [X, Y, Z] using
       deTurckLieCoefficient_backgroundDifference_decomposition (I := I) (M := M) g gT gU gB
-  exact hmain gT gU T U hT hU hTtie hUtie
-    hδT_le hδT0 hδT hδU_le hδU0 hδU
+  exact hmain gT gU T U
     hTHs hUHs R A D2 hR hA hD2 hU2 hT3 hTU2 hsplit hX hY hZ
 
 end DifferentialGeometry.Analysis.Spectral
