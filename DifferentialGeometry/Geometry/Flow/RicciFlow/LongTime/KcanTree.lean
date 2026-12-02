@@ -80,7 +80,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
       ((H i).time (Fin.last (H i).eventCount)) (time i))
     (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount))
-    (hs : ∀ i, (H i).horizon < time i) (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
+    (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
     (hderiv : ∀ i (j : Fin (H i).eventCount) (y : ((H i).stage j.castSucc).Carrier),
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ),
         q i < ((H i).toHistory.event j).incoming.flow.scalar t y →
@@ -216,7 +216,7 @@ theorem slab_punctured_cone_end_exclusion_of_trace_chains_kcan
       C, hcenter, r, hr, hcpt, hcap, hdist⟩ :=
     exists_local_backward_limit_at_slab_end_of_eventual_traces_kcan
       H time A
-      hinit hs Ctime q hq hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal hκ ha₀
+      hinit Ctime q hq hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal hκ ha₀
       hKv hvw hW (eps := eps) (C1 := C1) (C2 := C2) hf Pl F M hcanonical W xW' hR₀
       (fun n => (hN' n).1) hQW' hcompactW
       hθ₂ (fun m => htrace (m + N))
@@ -506,7 +506,7 @@ theorem exists_normalized_scalar_bound_of_chain_traces_kcan
       exact (hm₀ (m + m₀) (Nat.le_add_left _ _)).2)
   exact slab_punctured_cone_end_exclusion_of_trace_chains_kcan
     (fun i => H (ind i)) (fun i => time (ind i)) (fun i => A (ind i)) (fun i => hinit (ind i))
-    (fun i => hs (ind i)) Ctime (fun i => q (ind i)) (fun i => hq _) (fun i => hderiv (ind i))
+    Ctime (fun i => q (ind i)) (fun i => hq _) (fun i => hderiv (ind i))
     (fun i => hfinal (ind i)) (fun i => x (ind i)) (fun i => hQ _) (fun i => hqQ _)
     hPhi (fun i => hpinch _)
     (fun i => hpinchFinal _) hκ ha₀ hKv

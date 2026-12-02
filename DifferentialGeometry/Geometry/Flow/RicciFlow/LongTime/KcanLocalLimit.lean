@@ -552,7 +552,6 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan
             (x n) (R + r), Nonempty (BackwardPointTrace (H n).toHistory first
               (Fin.last (H n).eventCount) (Fin.le_last first) z.val)) ∧
           (H n).time first ≤ s n - θ / Q n)
-    (hs : ∀ n, (H n).horizon < s n)
     (hscale : ∀ n, Q n = metricScalarAt
       ((A n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))).metric (x n))
     {κ a₀ : ℝ} (hκ : 0 < κ) (ha₀ : 0 < a₀)
@@ -609,7 +608,7 @@ theorem exists_nonnegative_local_flow_with_comparison_kcan
   let G := fun n => (A n).restrictIncoming le_rfl (A n).lt le_rfl
   let L := fun n => (A n).endpointTerminalLimitMetric ((H n).stage (Fin.last (H n).eventCount))
   have hconv := exists_normalized_terminal_pointed_convergence_kcan
-    Phi hPhi H s G L hinit hs x q Q hscale hq hqQ hQ hderiv hfinal hpinch hpinchFinal one_pos
+    Phi hPhi H s G L hinit x q Q hscale hq hqQ hQ hderiv hfinal hpinch hpinchFinal one_pos
     hbuffer hκ ha₀ hvx
   dsimp only at hconv
   obtain ⟨f₂, hf₂, _, _, _, P₂, F₂, M, hbase₂, hcanonical, hradial, hcompact, _, _⟩ := hconv

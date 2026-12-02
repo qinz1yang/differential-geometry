@@ -35,7 +35,7 @@ theorem exists_local_backward_limit_at_slab_end_of_trace_chains_kcan
       ((H i).time (Fin.last (H i).eventCount)) (time i))
     (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount))
-    (hs : ∀ i, (H i).horizon < time i) (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
+    (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
     (hderiv : ∀ i (j : Fin (H i).eventCount) (y : ((H i).stage j.castSucc).Carrier),
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ),
         q i < ((H i).toHistory.event j).incoming.flow.scalar t y →
@@ -257,7 +257,7 @@ theorem exists_local_backward_limit_at_slab_end_of_trace_chains_kcan
       (fun m => H (f (k m))) (fun m => time (f (k m)))
       (fun m => A (f (k m))) (fun m => hinit _) Ctime (fun m => q (f (k m))) (fun m => hq _)
       (fun m => hderiv _) (fun m => hfinal _) y Q₂ hQ₂ hqQ₂ hQ₂lim hPhi (fun m => hpinch _)
-      (fun m => hpinchFinal _) hbuffer₂ (fun m => hs _) (fun m => rfl) hκ ha₀
+      (fun m => hpinchFinal _) hbuffer₂ (fun m => rfl) hκ ha₀
       hvx₂
       Gcmp xW Fcmp hR₀ (fun m => (hcmp m).2.1) (fun m => rfl) hcapture hBconv
   exact ⟨j, hj, fun n => qk (j n), fun n => lt_of_lt_of_le zero_lt_one (hqk1 (j n)),
@@ -270,7 +270,7 @@ theorem exists_local_backward_limit_at_slab_end_of_eventual_traces_kcan
       ((H i).time (Fin.last (H i).eventCount)) (time i))
     (hinit : ∀ i, (A i).flow.base.metric ((H i).time (Fin.last (H i).eventCount)) =
       (H i).initialMetric (Fin.last (H i).eventCount))
-    (hs : ∀ i, (H i).horizon < time i) (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
+    (Ctime : ℝ≥0) (q : ℕ → ℝ) (hq : ∀ i, 0 < q i)
     (hderiv : ∀ i (j : Fin (H i).eventCount) (y : ((H i).stage j.castSucc).Carrier),
       ∀ t ∈ Ioo ((H i).time j.castSucc) ((H i).time j.succ),
         q i < ((H i).toHistory.event j).incoming.flow.scalar t y →
@@ -388,7 +388,7 @@ theorem exists_local_backward_limit_at_slab_end_of_eventual_traces_kcan
     rw [hcanonical (ψ n)]
     rfl
   exact exists_local_backward_limit_at_slab_end_of_trace_chains_kcan
-    H time A hinit hs Ctime q hq hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal hκ ha₀ hKv
+    H time A hinit Ctime q hq hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal hκ ha₀ hKv
     hvw hW (hf.comp hψ) Pl (F.compSubseq ψ hψ) (M.compSubseq ψ hψ) hcan' W xW hR₀ hQW
     hQWlim hcompactW hθ₂ (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).1)
     (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).2)
