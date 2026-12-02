@@ -27,8 +27,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (hsigma : ∀ i, 0 < tau i + b)
   {P : PointedRiemannianManifold.{u, uE, uH} (I := I)} {phi : ℕ → ℕ}
 
-attribute [local instance] PointedFlowData.topology PointedFlowData.charted
-local instance PoleEndpointScalarConvergence.instIsManifoldRealSomeENatTopM_2 : IsManifold I ∞ F.M := F.smooth
+attribute [local instance] PointedFlowData.topology PointedFlowData.charted PointedFlowData.smooth
 private local instance : SigmaCompactSpace F.M := F.sigmaCompact
 private local instance : T2Space F.M := F.t2
 
