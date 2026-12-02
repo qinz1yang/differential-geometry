@@ -678,8 +678,7 @@ private theorem ae_exists_weighted_tangent
     (hM : CountablyRectifiable n M) (hθ : IsLocallyIntegrableMultiplicity n M θ)
     (hPm : AEMeasurable P ((μHE[n].restrict M).withDensity (fun x ↦ ENNReal.ofReal (θ x))))
     (hPt : ∀ᵐ x ∂(μHE[n].restrict M),
-      HasApproximateTangentSpaceAt n M x (P x).toSubmodule)
-    (hn : 0 < n) :
+      HasApproximateTangentSpaceAt n M x (P x).toSubmodule) :
     ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict M,
       ∃! Q : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ))),
         HasWeightedApproximateTangentSpaceAt n M θ x Q := by
@@ -697,7 +696,7 @@ private theorem ae_exists_weighted_tangent
           (𝓝 (θ x * ∫ y in (LinearMap.range (fderiv ℝ (F i) w).toLinearMap :
             Set (EuclideanSpace ℝ (Fin (n + ℓ)))), f y ∂μHE[n])) :=
     ae_all_iff.2 fun i => RectifiableVarifold.ae_tendsto_rescaled_weight_piece
-      hM hθ hPm hPt (C i) (F i) hn (hpiece i)
+      hM hθ hPm hPt (C i) (F i) (hpiece i)
   filter_upwards [hon, hblow] with x hxon hx
   obtain ⟨hxM, i, w, hw, hFw⟩ := hxon
   refine ⟨LinearMap.range (fderiv ℝ (F i) w).toLinearMap, ?_, ?_⟩
@@ -899,7 +898,7 @@ theorem RectifiableVarifold.weight_tendsto_density
           (𝓝 (θ x * ∫ y in (LinearMap.range (fderiv ℝ (F i) w).toLinearMap :
             Set (EuclideanSpace ℝ (Fin (n + ℓ)))), f y ∂μHE[n])) :=
     ae_all_iff.2 fun i => RectifiableVarifold.ae_tendsto_rescaled_weight_piece
-      hM hθ hPm hPt (C i) (F i) hn (hpiece i)
+      hM hθ hPm hPt (C i) (F i) (hpiece i)
   filter_upwards [hon, hblow, ae_restrict_mem₀ hθ.nullMeasurableSet] with x hxon hx hxM
   obtain ⟨-, i, w, hw, hFw⟩ := hxon
   have hP : Module.finrank ℝ (LinearMap.range (fderiv ℝ (F i) w).toLinearMap) = n :=
@@ -924,7 +923,7 @@ theorem RectifiableVarifold.approxTangentAE
       Tendsto (fun r : ℝ =>
         (ofTangentField hM hθ hPm hPt).weight.real (closedBall x r) /
           (euclideanUnitBallVolume n * r ^ n)) (𝓝[>] 0) (𝓝 (θ x)) := by
-  filter_upwards [ae_exists_weighted_tangent hM hθ hPm hPt hn,
+  filter_upwards [ae_exists_weighted_tangent hM hθ hPm hPt,
     RectifiableVarifold.weight_tendsto_density hM hθ hPm hPt hn] with x h1 h2
   exact ⟨h1, h2⟩
 
@@ -948,13 +947,12 @@ private theorem ae_exists_isApproxTangentAt
     (hM : CountablyRectifiable n M) (hθ : IsLocallyIntegrableMultiplicity n M θ)
     (hPm : AEMeasurable P ((μHE[n].restrict M).withDensity (fun x ↦ ENNReal.ofReal (θ x))))
     (hPt : ∀ᵐ x ∂(μHE[n].restrict M),
-      HasApproximateTangentSpaceAt n M x (P x).toSubmodule)
-    (hn : 0 < n) :
+      HasApproximateTangentSpaceAt n M x (P x).toSubmodule) :
     ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict M,
       ∃ T : Grassmannian n (EuclideanSpace ℝ (Fin (n + ℓ))),
         (ofTangentField hM hθ hPm hPt).toVarifold.isApproxTangentAt x T ∧
           HasWeightedApproximateTangentSpaceAt n M θ x T.toSubmodule := by
-  filter_upwards [ae_exists_weighted_tangent hM hθ hPm hPt hn,
+  filter_upwards [ae_exists_weighted_tangent hM hθ hPm hPt,
     ae_restrict_mem₀ hθ.nullMeasurableSet] with x hx hxM
   obtain ⟨Q, hQ, -⟩ := hx
   exact ⟨⟨Q, hQ.1⟩,
@@ -967,13 +965,12 @@ theorem RectifiableVarifold.ae_hasWeightedApproximateTangentSpaceAt_iff_isApprox
     (hM : CountablyRectifiable n M) (hθ : IsLocallyIntegrableMultiplicity n M θ)
     (hPm : AEMeasurable P ((μHE[n].restrict M).withDensity (fun x ↦ ENNReal.ofReal (θ x))))
     (hPt : ∀ᵐ x ∂(μHE[n].restrict M),
-      HasApproximateTangentSpaceAt n M x (P x).toSubmodule)
-    (hn : 0 < n) :
+      HasApproximateTangentSpaceAt n M x (P x).toSubmodule) :
     ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict M,
       ∀ Q : Grassmannian n (EuclideanSpace ℝ (Fin (n + ℓ))),
         HasWeightedApproximateTangentSpaceAt n M θ x Q.toSubmodule ↔
           (ofTangentField hM hθ hPm hPt).toVarifold.isApproxTangentAt x Q := by
-  filter_upwards [ae_exists_isApproxTangentAt hM hθ hPm hPt hn,
+  filter_upwards [ae_exists_isApproxTangentAt hM hθ hPm hPt,
     ae_restrict_mem₀ hθ.nullMeasurableSet] with x hx hxM Q
   obtain ⟨T, hT, hTw⟩ := hx
   refine ⟨isApproxTangentAt_of_hasWeightedApproximateTangentSpaceAt hM hθ hPm hPt hxM,
@@ -999,7 +996,7 @@ theorem RectifiableVarifold.ae_existsUnique_isApproxTangentAt
       Tendsto (fun r : ℝ =>
         (ofTangentField hM hθ hPm hPt).weight.real (closedBall x r) /
           (euclideanUnitBallVolume n * r ^ n)) (𝓝[>] 0) (𝓝 (θ x)) := by
-  filter_upwards [ae_exists_isApproxTangentAt hM hθ hPm hPt hn,
+  filter_upwards [ae_exists_isApproxTangentAt hM hθ hPm hPt,
     RectifiableVarifold.weight_tendsto_density hM hθ hPm hPt hn] with x hx hd
   obtain ⟨T, hT, hTw⟩ := hx
   have hex : ∃ Q, (ofTangentField hM hθ hPm hPt).toVarifold.isApproxTangentAt x Q := ⟨T, hT⟩
@@ -1010,7 +1007,7 @@ theorem RectifiableVarifold.ae_existsUnique_isApproxTangentAt
   exact hTw
 
 theorem RectifiableVarifold.ae_finrank_approxTangentAt
-    (V : RectifiableVarifold (E := EuclideanSpace ℝ (Fin (n + ℓ))) n) (hn : 0 < n) :
+    (V : RectifiableVarifold (E := EuclideanSpace ℝ (Fin (n + ℓ))) n) :
     ∀ᵐ x ∂V.weight, ∃ h : ∃ Q, V.toVarifold.isApproxTangentAt x Q,
       Module.finrank ℝ (V.toVarifold.approxTangentAt x h).toSubmodule = n := by
   obtain ⟨M, θ, P, hM, hθ, hPm, hPt, hV⟩ := V.isRectifiable
@@ -1019,7 +1016,7 @@ theorem RectifiableVarifold.ae_finrank_approxTangentAt
       (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict M := by
     rw [ofTangentField_weight hM hθ hPm hPt]
     exact withDensity_absolutelyContinuous _ _
-  filter_upwards [hac.ae_le (ae_exists_isApproxTangentAt hM hθ hPm hPt hn)] with x hx
+  filter_upwards [hac.ae_le (ae_exists_isApproxTangentAt hM hθ hPm hPt)] with x hx
   obtain ⟨T, hT, -⟩ := hx
   exact ⟨⟨T, hT⟩, Grassmannian.finrank_eq _⟩
 

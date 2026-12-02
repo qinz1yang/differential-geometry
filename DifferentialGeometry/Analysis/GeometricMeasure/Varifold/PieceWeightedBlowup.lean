@@ -847,7 +847,7 @@ theorem RectifiableVarifold.ae_tendsto_rescaled_weight_piece
     (hPt : ∀ᵐ x ∂(μHE[n].restrict M),
       HasApproximateTangentSpaceAt n M x (P x).toSubmodule)
     (C : Set (EuclideanSpace ℝ (Fin n)))
-    (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + ℓ))) (_hn : 0 < n)
+    (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin (n + ℓ)))
     (hpiece : IsCompact C ∧ (∃ K : NNReal, LipschitzWith K F) ∧
       (∀ w ∈ C, DifferentiableAt ℝ F w ∧ Function.Injective (fderiv ℝ F w)) ∧
       ContinuousOn (fderiv ℝ F) C ∧
