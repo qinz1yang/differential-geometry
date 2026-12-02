@@ -43,10 +43,10 @@ private theorem exists_separated_radial_segments
         min s t * c ≤ dist (gamma s) (mu t) := by
   obtain ⟨y, z, hy, hz, hyz, heq⟩ := nk.exists_distinct_central_sphere_points_same_radius q
   have hLy : 0 < dist (y : UniformSpace.Completion M) q := dist_pos.mpr (fun h => hq ⟨y, h⟩)
-  obtain ⟨gamma, hg0, hgL, hgd⟩ := exists_radial_segment_of_punctured_compact_ball
-    g hmetric hcompact hcover y (by linarith only [hnear y hy, hr])
-  obtain ⟨mu, hm0, hmL, hmd⟩ := exists_radial_segment_of_punctured_compact_ball
-    g hmetric hcompact hcover z (by linarith only [hnear z hz, hr])
+  obtain ⟨gamma, hg0, hgL, hgd⟩ := exists_radial_segment_of_isCompact_closedBall
+    g hmetric hcompact y (by linarith only [hnear y hy, hr])
+  obtain ⟨mu, hm0, hmL, hmd⟩ := exists_radial_segment_of_isCompact_closedBall
+    g hmetric hcompact z (by linarith only [hnear z hz, hr])
   rw [← heq] at hmL hmd
   let L := dist (y : UniformSpace.Completion M) q
   let paths : Bool → ℝ → UniformSpace.Completion M := fun b => if b then gamma else mu

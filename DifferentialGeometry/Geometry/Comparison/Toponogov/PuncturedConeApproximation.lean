@@ -184,7 +184,7 @@ private theorem exists_punctured_annulus_cone_approximation_data
   let P := {x : M // dist (x : UniformSpace.Completion M) q ∈ Ioo 0 (r / 3)}
   let L (x : P) := dist (x.val : UniformSpace.Completion M) q
   change ∃ gamma : P → C(ℝ, UniformSpace.Completion M), _
-  have hseg (x : P) := exists_radial_segment_of_punctured_compact_ball g hmetric hcompact hcover
+  have hseg (x : P) := exists_radial_segment_of_isCompact_closedBall g hmetric hcompact
     x.val (x.property.2.trans (by linarith))
   choose gamma hzero hend hmin using hseg
   have hL (x : P) : 0 < L x := x.property.1

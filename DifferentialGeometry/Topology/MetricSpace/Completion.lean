@@ -88,13 +88,12 @@ theorem exists_sphere_point_near_completion_point
     linarith only [hfin, hright, hAub, hδ, hδdef, he8]
   simpa only [δ] using hbound
 
-theorem exists_completion_segment_of_punctured_compact_ball
+theorem exists_completion_segment_of_isCompact_closedBall
     (hX : ∀ x y : X, ∀ ε > 0, ∃ γ : ℝ → X, Continuous γ ∧ γ 0 = x ∧ γ 1 = y ∧
       ∀ a ∈ Set.Icc (0 : ℝ) 1, ∀ b ∈ Set.Icc (0 : ℝ) 1, a ≤ b →
         dist (γ a) (γ b) ≤ (b - a) * (dist x y + ε))
     {q : UniformSpace.Completion X} {R : ℝ}
     (hcompact : IsCompact (Metric.closedBall q R))
-    (_hcover : Metric.closedBall q R ⊆ insert q (Set.range (fun x : X => (x : UniformSpace.Completion X))))
     (x : X) (hx : dist (x : UniformSpace.Completion X) q < R / 2) :
     ∃ f : C(Icc (0 : ℝ) 1, UniformSpace.Completion X),
       f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = q ∧

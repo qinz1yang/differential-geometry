@@ -623,7 +623,7 @@ private theorem exists_restricted_completion_endpoint
     exact ⟨K, hK, htb⟩
   · intro eps heps
     apply DifferentialGeometry.Toponogov.exists_radial_sphere_nets_of_totallyBounded_limiting_directions
-      (g.restrictOpen W) hmetricW hdelta hcompactBall hcoverBall ?_ heps
+      (g.restrictOpen W) hmetricW hdelta hcompactBall ?_ heps
     intro ι len ray hlen hlenr hzero hmin
     obtain ⟨K, hK, htb, _⟩ := hdir len ray hlen hlenr hzero hmin
     exact ⟨K, hK, htb⟩

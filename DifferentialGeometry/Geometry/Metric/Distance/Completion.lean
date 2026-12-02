@@ -110,12 +110,11 @@ theorem exists_sphere_point_near_completion_point
 variable [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [SigmaCompactSpace M]
 
-theorem exists_completion_segment_of_punctured_compact_ball
+theorem exists_completion_segment_of_isCompact_closedBall
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     {q : UniformSpace.Completion M} {R : ℝ}
     (hcompact : IsCompact (Metric.closedBall q R))
-    (hcover : Metric.closedBall q R ⊆ insert q (range (fun x : M => (x : UniformSpace.Completion M))))
     (x : M) (hx : dist (x : UniformSpace.Completion M) q < R / 2) :
     ∃ f : C(Icc (0 : ℝ) 1, UniformSpace.Completion M),
       f ⟨0, by norm_num⟩ = x ∧ f ⟨1, by norm_num⟩ = q ∧
@@ -125,16 +124,15 @@ theorem exists_completion_segment_of_punctured_compact_ball
   have _ : NeZero (Module.finrank ℝ E) := inferInstance
   have _ : I.Boundaryless := inferInstance
   have _ : SigmaCompactSpace M := inferInstance
-  exact Metric.exists_completion_segment_of_punctured_compact_ball
-    (exists_approximate_geodesic g hmetric) hcompact hcover x hx
+  exact Metric.exists_completion_segment_of_isCompact_closedBall
+    (exists_approximate_geodesic g hmetric) hcompact x hx
 
 
-theorem exists_radial_segment_of_punctured_compact_ball
+theorem exists_radial_segment_of_isCompact_closedBall
     (g : SmoothRiemannianMetric I M)
     (hmetric : ∀ x y : M, edist x y = riemannianEDistOf g x y)
     {q : UniformSpace.Completion M}
     {R : ℝ} (hcompact : IsCompact (Metric.closedBall q R))
-    (hcover : Metric.closedBall q R ⊆ insert q (range (fun x : M => (x : UniformSpace.Completion M))))
     (x : M) (hx : dist (x : UniformSpace.Completion M) q < R / 2) :
     ∃ gamma : C(ℝ, UniformSpace.Completion M),
       gamma 0 = q ∧ gamma (dist (x : UniformSpace.Completion M) q) = x ∧
@@ -142,7 +140,7 @@ theorem exists_radial_segment_of_punctured_compact_ball
         ∀ t ∈ Icc 0 (dist (x : UniformSpace.Completion M) q),
           dist (gamma s) (gamma t) = |s - t| := by
   obtain ⟨f, hf0, hf1, _, hf⟩ :=
-    exists_completion_segment_of_punctured_compact_ball g hmetric hcompact hcover x hx
+    exists_completion_segment_of_isCompact_closedBall g hmetric hcompact x hx
   let L := dist (x : UniformSpace.Completion M) q
   by_cases hz : L = 0
   · have heq : (x : UniformSpace.Completion M) = q := dist_eq_zero.mp hz
@@ -201,10 +199,10 @@ theorem exists_smooth_geodesic_minimizer_of_completion_point_avoidance
     dist_pos.mpr (fun h => hz ⟨p, h⟩)
   have hqz : 0 < dist (q : UniformSpace.Completion M) z :=
     dist_pos.mpr (fun h => hz ⟨q, h⟩)
-  obtain ⟨a, ha0, ha1, _, ha⟩ := exists_completion_segment_of_punctured_compact_ball
-    g hmetric hcompact hcover p (by linarith only [hp, hr])
-  obtain ⟨b, hb0, hb1, _, hb⟩ := exists_completion_segment_of_punctured_compact_ball
-    g hmetric hcompact hcover q (by linarith only [hq, hr])
+  obtain ⟨a, ha0, ha1, _, ha⟩ := exists_completion_segment_of_isCompact_closedBall
+    g hmetric hcompact p (by linarith only [hp, hr])
+  obtain ⟨b, hb0, hb1, _, hb⟩ := exists_completion_segment_of_isCompact_closedBall
+    g hmetric hcompact q (by linarith only [hq, hr])
   have hgap := dist_lt_dist_add_dist_of_geodesic_avoidance hpz hqz
     a b ha0 ha1 hb0 hb1 ha hb havoid
   rw [UniformSpace.Completion.dist_eq, dist_comm z] at hgap
