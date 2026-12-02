@@ -186,7 +186,7 @@ theorem pairTrace_decomposition (g gm : SmoothRiemannianMetric I M) (s : Nat) :
           (Fin.cons ((smoothOrthoFrame (I := I) gm x c x : TangentSpace I x) : E)
             (Fin.cons ((smoothOrthoFrame (I := I) gm x c x : TangentSpace I x) : E) mm)) := by
         refine Finset.sum_congr rfl fun c _ => ?_
-        have hsum := Sobolev.toModel_cons_cons_sum_smul_deTurckLieConnectionDifferenceDerivative (E := E) (Tensor0SSpace.toModel Z)
+        have hsum := Tensor0SModel.apply_cons_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
           ((smoothOrthoFrame (I := I) gm x c x : TangentSpace I x) : E)
           (Module.finrank Real E)
           (fun a => g.inner x (smoothOrthoFrame (I := I) g x a x)

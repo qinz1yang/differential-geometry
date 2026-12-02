@@ -210,32 +210,6 @@ lemma toModel_cons_sum_smul_deTurckLieConnectionDifferenceDerivative {n : ℕ}
   rw [smul_eq_mul]
   rfl
 
-omit [NeZero (Module.finrank ℝ E)] [TopologicalSpace M] [CompactSpace M] [T2Space M]
-    [SigmaCompactSpace M] in
-lemma toModel_cons_cons_sum_smul_deTurckLieConnectionDifferenceDerivative {n : ℕ}
-    (Zm : Tensor0SModel (n + 2) ℝ E) (aa : E) (d : ℕ) (t : Fin d → ℝ)
-    (u : Fin d → E) (rest : Fin n → E) :
-    Zm (Fin.cons aa (Fin.cons (∑ c, t c • u c) rest)) =
-      ∑ c, t c * Zm (Fin.cons aa (Fin.cons (u c) rest)) := by
-  classical
-  have h1 : ∀ v : E, (Fin.cons aa (Fin.cons v rest) : Fin (n + 2) → E) =
-      Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 v := by
-    intro v
-    rw [show (1 : Fin (n + 2)) = Fin.succ 0 from rfl]
-    rw [← Fin.cons_update]
-    rw [Fin.update_cons_zero]
-  rw [h1 (∑ c, t c • u c)]
-  change (Zm.toMultilinearMap : MultilinearMap ℝ (fun _ : Fin (n + 2) => E) ℝ)
-      (Function.update (Fin.cons aa (Fin.cons (0 : E) rest)) 1 (∑ c, t c • u c)) =
-    ∑ c, t c * Zm (Fin.cons aa (Fin.cons (u c) rest))
-  rw [MultilinearMap.map_update_sum (f := Zm.toMultilinearMap) (t := Finset.univ) (i := 1)
-    (g := fun c => t c • u c) (m := Fin.cons aa (Fin.cons (0 : E) rest))]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [MultilinearMap.map_update_smul]
-  rw [← h1 (u c)]
-  rw [smul_eq_mul]
-  rfl
-
 end DeTurckLieConnectionDifferenceDerivativeGridBrick
 
 end DifferentialGeometry.Analysis.Sobolev

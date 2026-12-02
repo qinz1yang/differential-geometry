@@ -1136,7 +1136,7 @@ lemma pureDoubleTraceField_eq_trace_fullRaised (g₀ g₁ : SmoothRiemannianMetr
               (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (smoothOrthoFrame (I := I) g₁ x c x)) mm)) := by
         refine Finset.sum_congr rfl fun c _ => ?_
-        have hsum := DifferentialGeometry.Analysis.Sobolev.toModel_cons_cons_sum_smul_deTurckLieConnectionDifferenceDerivative (E := E) (Tensor0SSpace.toModel Z)
+        have hsum := Tensor0SModel.apply_cons_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
           (tangentSpaceModelContinuousLinearEquiv (I := I) x
             (smoothOrthoFrame (I := I) g₁ x c x))
           (Module.finrank ℝ E)

@@ -1217,7 +1217,7 @@ lemma lieCorrectionZeroPureDeTurck_eq_trace_fullRaised (g₀ g₁ : SmoothRieman
             (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E)
               (Fin.cons ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E) mm)) := by
         refine Finset.sum_congr rfl fun c _ => ?_
-        have hsum := palatiniToModel_cons_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
+        have hsum := Tensor0SModel.apply_cons_cons_sum_smul (E := E) (Tensor0SSpace.toModel Z)
           ((smoothOrthoFrame (I := I) g₁ x c x : TangentSpace I x) : E)
           (Module.finrank ℝ E)
           (fun a => g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
