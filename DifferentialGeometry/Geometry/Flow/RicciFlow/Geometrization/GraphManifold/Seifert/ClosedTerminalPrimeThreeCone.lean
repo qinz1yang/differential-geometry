@@ -39,10 +39,10 @@ theorem zeroSeamBlocked_prime_of_three_cone
       (B : SeifertBlock (NoCuts.carrier Q) d), d.ports = 0 → d.cones.length = 3 →
         d.orbChi ≤ 0 → ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1)
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood)
+    (B : BlockedPresentation (NoCuts.carrier Q))
     (hzero : B.base.pairing.count = 0) : IsPrime Q :=
   zeroSeamBlocked_prime_of_standard hfin hnon
-    isStandardFactor_of_closed_small_of_torus B hB hzero
+    isStandardFactor_of_closed_small_of_torus B hzero
 
 theorem TerminalPresentation.isPrime_of_three_cone
     (hfin : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData),

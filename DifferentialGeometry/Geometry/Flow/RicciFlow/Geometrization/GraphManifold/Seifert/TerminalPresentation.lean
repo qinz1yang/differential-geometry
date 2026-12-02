@@ -29,7 +29,7 @@ theorem SeifertFactor.isPrime_of
   · exact isPrime_of_isStandardFactor Q hs
   · exact closedTerminal_prime_of hfin hnon hsmall Q d B hp
   · rcases Nat.eq_zero_or_pos B.base.pairing.count with hz | hn
-    · exact zeroSeamBlocked_prime_of hfin hnon hsmall B hB hz
+    · exact zeroSeamBlocked_prime_of hfin hnon hsmall B hz
     · exact terminalUnion_prime B hB hn
 
 namespace TerminalPresentation

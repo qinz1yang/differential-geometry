@@ -27,9 +27,9 @@ theorem zeroSeamBlocked_prime_of_nonneg
       (B : SeifertBlock (NoCuts.carrier Q) d), d.ports = 0 → d.cones.length = 3 →
         d.orbChi ≤ 0 → ∃ p : B.presentation.components.piece (B.piece none), B.fibreClass p ≠ 1)
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood)
+    (B : BlockedPresentation (NoCuts.carrier Q))
     (hzero : B.base.pairing.count = 0) : IsPrime Q :=
-  zeroSeamBlocked_prime_of_three_cone closedTriangle_finite_fundamentalGroup hnon B hB hzero
+  zeroSeamBlocked_prime_of_three_cone closedTriangle_finite_fundamentalGroup hnon B hzero
 
 theorem TerminalPresentation.isPrime_of_nonneg
     (hnon : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData)

@@ -19,9 +19,9 @@ theorem closedTerminal_prime (Q : ConnectedClosedOrientedManifold.{u} 3) (d : Se
   closedTerminal_prime_of_nonneg (fun Q d B hclosed hcones _ => closedTriangle_fibre_nontrivial Q d B hclosed hcones) Q d B hclosed
 
 theorem zeroSeamBlocked_prime {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood)
+    (B : BlockedPresentation (NoCuts.carrier Q))
     (hzero : B.base.pairing.count = 0) : IsPrime Q :=
-  zeroSeamBlocked_prime_of_nonneg (fun Q d B hclosed hcones _ => closedTriangle_fibre_nontrivial Q d B hclosed hcones) B hB hzero
+  zeroSeamBlocked_prime_of_nonneg (fun Q d B hclosed hcones _ => closedTriangle_fibre_nontrivial Q d B hclosed hcones) B hzero
 
 theorem TerminalPresentation.isPrime {Q : ConnectedClosedOrientedManifold.{u} 3}
     (T : TerminalPresentation Q) : IsPrime Q :=

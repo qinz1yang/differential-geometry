@@ -73,7 +73,7 @@ theorem zeroSeamBlocked_prime_of
     (hsmall : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData),
       SeifertBlock (NoCuts.carrier Q) d → d.ports = 0 → d.cones.length ≤ 2 → IsPrime Q)
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (B : BlockedPresentation (NoCuts.carrier Q)) (_hB : B.IsGood)
+    (B : BlockedPresentation (NoCuts.carrier Q))
     (hzero : B.base.pairing.count = 0) : IsPrime Q := by
   let i : Fin B.base.components.count := ⟨0, B.base.components.count_pos⟩
   have h := B.ports_eq_zero_of_pairing_count_eq_zero hzero i
@@ -89,9 +89,9 @@ theorem zeroSeamBlocked_prime_of_standard
     (hsmall : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3) (d : SeifertData),
       SeifertBlock (NoCuts.carrier Q) d → d.ports = 0 → d.cones.length ≤ 2 → isStandardFactor Q)
     {Q : ConnectedClosedOrientedManifold.{u} 3}
-    (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood)
+    (B : BlockedPresentation (NoCuts.carrier Q))
     (hzero : B.base.pairing.count = 0) : IsPrime Q :=
   zeroSeamBlocked_prime_of hfin hnon
-    (fun Q d B hp hc => isPrime_of_isStandardFactor Q (hsmall Q d B hp hc)) B hB hzero
+    (fun Q d B hp hc => isPrime_of_isStandardFactor Q (hsmall Q d B hp hc)) B hzero
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert
