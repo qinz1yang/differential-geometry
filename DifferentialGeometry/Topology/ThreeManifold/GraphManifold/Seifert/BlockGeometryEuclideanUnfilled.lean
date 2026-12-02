@@ -50,7 +50,7 @@ def unfilledT2IntervalGeometry (C : SeifertBlockCharts W d)
     exact f
   exact transportInteriorGeometry
     (e.trans annulusCirclePiece.{u}.chartPieceInteriorDiffeomorph)
-    annulusCircleBlock_interiorGeometry.{u}
+    annulusCircleBlockInteriorGeometry.{u}
 
 theorem unfilledT2IntervalGeometry_model (C : SeifertBlockCharts W d)
     (h0 : d.fillingCount = 0) (hk : d.k = 2) :

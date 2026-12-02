@@ -350,7 +350,7 @@ theorem local_gap_estimate_at_four_radius_of_recent_cutoff_supply {P : OrientedT
             ((recordsK n i hi).static b).neck.scale)) ∧
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T)) :
-    hgapJ_loc F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
+    canonicalCutoffGapOnTruncatedEventSlabs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
   have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
@@ -675,7 +675,7 @@ theorem local_gap_estimate_at_four_radius_of_recent_cutoff_supply_and_fresh_kapp
             ((recordsK n i hi).static b).neck.scale)) ∧
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T)) :
-    hgapJ_loc F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
+    canonicalCutoffGapOnTruncatedEventSlabs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
   local_gap_estimate_at_four_radius_of_recent_cutoff_supply Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs hTD ha₀
     hHI hT₀ hpc hδ₀Cb hT₀Λ hJ11
     (ObservedHistory.exists_kappa_volume_lower_bound_of_fresh_window_fourfold Cb Rn ζ δ₀ m₀ hanti hfresh) hOpenJ

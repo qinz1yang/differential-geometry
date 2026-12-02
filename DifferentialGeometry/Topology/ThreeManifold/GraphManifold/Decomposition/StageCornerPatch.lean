@@ -189,7 +189,7 @@ theorem interiors_disjoint : Pairwise fun a a' =>
     · exact (disjoint_edge_interior H hReM3).mono_right interior_subset
     · exact (hne rfl).elim
 
-def junctions_of_decomposition74 (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
+def junctionsOfCutGeometry (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
     (H : CutGeometry A D) :
     Junctions W E A.zero A.cusp H.rows.slimPieces H.rows.edge H.rows.circle where
   cover := cover H
@@ -308,9 +308,9 @@ theorem exists_cornerTubeFields {A : SmoothDecompositionGeometry W E} {D : CutCh
   · intro x hx
     exact (hside x hx).2.2
 
-def labelledCornerTubes_of_decomposition74 (A : SmoothDecompositionGeometry W E)
+def labelledCornerTubesOfCutGeometry (A : SmoothDecompositionGeometry W E)
     (D : CutChoice A) (H : CutGeometry A D) :
-    LabelledCornerTubes (junctions_of_decomposition74 A D H) := by
+    LabelledCornerTubes (junctionsOfCutGeometry A D H) := by
   have hcl := isClosedMap_circleBundle_proj H.rows.circleFacts
   have ex := fun e : H.rows.edge.EdgeEnd =>
     exists_cornerTubeFields (F := H.faces) (G := H.rims) hcl e (H.corners.descent e)

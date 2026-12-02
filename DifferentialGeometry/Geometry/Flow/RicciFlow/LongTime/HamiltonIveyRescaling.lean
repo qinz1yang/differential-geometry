@@ -38,7 +38,7 @@ theorem RetainedCoreHistory.rescale_initial_hamilton_ivey (H : RetainedCoreHisto
     rw [he]
     exact mul_le_mul_of_nonneg_left h2 hc.le
 
-def records_raise {H : ObservedHistory.{u}} {p : CutoffParameters} {T₀ : ℝ} (T₁ : ℝ)
+def recordsRaise {H : ObservedHistory.{u}} {p : CutoffParameters} {T₀ : ℝ} (T₁ : ℝ)
     (records : ∀ i : Fin H.eventCount, T₀ ≤ H.time i.succ → GeometricCutoffRecord H i p) :
     ∀ i : Fin H.eventCount, max T₀ T₁ ≤ H.time i.succ → GeometricCutoffRecord H i p :=
   fun i h => records i ((le_max_left T₀ T₁).trans h)

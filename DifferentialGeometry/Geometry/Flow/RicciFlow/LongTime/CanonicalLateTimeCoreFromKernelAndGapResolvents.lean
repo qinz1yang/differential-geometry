@@ -1956,7 +1956,7 @@ theorem local_gap_with_fourfold_scalar_lower_bound_of_fresh_kappa_windows {P : O
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w)) :
-    hgapJ_loc F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
+    canonicalCutoffGapOnTruncatedEventSlabs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
   parameterized_local_canonical_cutoff_supply_of_late_linked_records Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hP5L hδq records hTD ha₀ hHI hT₀
     hJ11 (ObservedHistory.exists_kappa_volume_lower_bound_of_fresh_window_fourfold Cb Rn ζ δ₀ m₀ hanti hfresh) hOpenJ
 

@@ -382,7 +382,7 @@ theorem canonical_cutoff_gap_of_late_linked_records {P : OrientedThreeStage.{u}}
                     (1 / Real.sqrt (C * ((Kh n).event j').incoming.flow.scalar v w)) →
                 ((Kh n).event j').incoming.flow.scalar s z ≤
                   C * ((Kh n).event j').incoming.flow.scalar v w)) :
-    hgapJ_no F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
+    canonicalCutoffGapOnEventSlabs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
   subst hC₀
   have hpos : (∀ n : ℕ, 0 < Cb Cc.Ctime n ∧ Cb Cc.Ctime n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Cc.Ctime n) ∧ (∀ n, 0 < δ₀ Cc.Ctime n) ∧ 0 < a₀ :=

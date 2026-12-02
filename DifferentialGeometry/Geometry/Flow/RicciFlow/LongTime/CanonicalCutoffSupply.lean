@@ -25,7 +25,7 @@ universe u
 open DifferentialGeometry.Geometry.Neck (SpatialCanonicalWitness)
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
-def hgapJ_no
+def canonicalCutoffGapOnEventSlabs
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0)
     (Ctime₀ : ℝ≥0) (T₀ Qt : ℕ → ℝ) (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ) : Prop :=

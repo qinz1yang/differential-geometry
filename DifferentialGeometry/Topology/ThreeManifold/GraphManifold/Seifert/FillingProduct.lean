@@ -39,7 +39,7 @@ def fillingProductCarrier (E : ElementaryPresentation (NoCuts.carrier Q))
   E.toTorus.restrictAlongCarrier (E.toTorus.seamPair j) {j} (fillingProduct_internal E j)
     (TorusPresentation.externalPiece_not_mem_of_closed _ _)
 
-instance fillingProductCarrier_charts (E : ElementaryPresentation (NoCuts.carrier Q))
+instance fillingProductCarrierCharts (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) :
     ChartedSpace (EuclideanHalfSpace 3) (fillingProductCarrier E j).Carrier :=
   (fillingProductCarrier E j).charts

@@ -49,13 +49,13 @@ theorem isRmControlled_rescale {a t : Icc (0 : ℝ) K.toHistory.horizon} (hat : 
     {x : (K.toHistory.stageAt t).Carrier}
     (tr : BackwardPointTrace K.toHistory (K.toHistory.activeStage a) (K.toHistory.activeStage t)
       (K.toHistory.activeStage_mono hat) x) {ρ : ℝ} (hρ : tr.isRmControlled (hat := hat) ρ) :
-    (K.seedTrace_rescale hc hat tr).isRmControlled (hat := K.rescaleTime_mono hc hat)
+    (K.seedTraceRescale hc hat tr).isRmControlled (hat := K.rescaleTime_mono hc hat)
       (ρ / Real.sqrt c) := by
   have hpt : ∀ (j : Fin (K.eventCount + 1))
       (h1 : (K.rescale c hc).toHistory.activeStage (K.rescaleTime hc a) ≤ j)
       (h2 : j ≤ (K.rescale c hc).toHistory.activeStage (K.rescaleTime hc t))
       (h1' : K.toHistory.activeStage a ≤ j) (h2' : j ≤ K.toHistory.activeStage t),
-      (K.seedTrace_rescale hc hat tr).point j h1 h2 = tr.point j h1' h2' :=
+      (K.seedTraceRescale hc hat tr).point j h1 h2 = tr.point j h1' h2' :=
     fun j h1 h2 _ _ => trace_transfer_point (Hh := (K.rescale c hc).toHistory)
       (K.activeStage_rescaleTime hc a).symm (K.activeStage_rescaleTime hc t).symm
       (K.heq_castRescale hc t x).symm (K.traceToRescale c hc tr) j h1 h2
@@ -126,7 +126,7 @@ theorem hasSmallParabolicCurvature_rescale (t : Icc (0 : ℝ) K.toHistory.horizo
       by_contra hn
       exact absurd h1 (not_lt.mpr (mul_le_mul' le_rfl (not_lt.mp hn)))
     obtain ⟨tr, htr'⟩ := htr x hx
-    refine ⟨K.seedTrace_rescale hc hat tr, ?_⟩
+    refine ⟨K.seedTraceRescale hc hat tr, ?_⟩
     have hc' := K.isRmControlled_rescale hc hat tr htr'
     rwa [mul_div_assoc] at hc'
 
@@ -262,7 +262,7 @@ theorem lateCoreAt_of_normalizedS {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun _ => 1) A (fun _ => one_pos) hA
     (fun k => (F.tower.history (ind k)).rescaleTime (hc k) (aSeed k))
     (fun k => (F.tower.history (ind k)).rescaleTime_mono (hc k) (haT k)) hclock'
-    (fun k => (F.tower.history (ind k)).seedTrace_rescale (hc k) (haT k) (hst k).some)
+    (fun k => (F.tower.history (ind k)).seedTraceRescale (hc k) (haT k) (hst k).some)
     (fun k => (F.tower.history (ind k)).castRescale (hc k) (Tn k) (x k)) hxb
     (fun k => lt_of_lt_of_le (by positivity) (hRx' k))
     (fun k hG => (F.tower.history (ind k)).noWitness_castRescale (hc k) (Tn k) (x k) (hW k)
@@ -285,7 +285,7 @@ theorem lateCoreAt_of_normalizedS {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun k => (F.tower.history (ind k)).rescaleTime (hc k) (aSeed k))
     (fun k => (F.tower.history (ind k)).rescaleTime_mono (hc k) (haT k)) hclock'
     (fun k => ?_) hsmallR
-    (fun k => (F.tower.history (ind k)).seedTrace_rescale (hc k) (haT k) (hst k).some)
+    (fun k => (F.tower.history (ind k)).seedTraceRescale (hc k) (haT k) (hst k).some)
     σ y R hsT has L hRdef hRpos (fun k => (hRx' k).trans (hRle k)) hL hbad hgood hwin hwin' hroom
     hradii
   rw [hclock' k]

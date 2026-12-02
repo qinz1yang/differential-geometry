@@ -18,10 +18,10 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
 def radialCutJunctions :=
-  junctions_of_decomposition74 radialStage radialCut radialCutGeometry
+  junctionsOfCutGeometry radialStage radialCut radialCutGeometry
 
 def radialCutTubes : LabelledCornerTubes radialCutJunctions :=
-  labelledCornerTubes_of_decomposition74 radialStage radialCut radialCutGeometry
+  labelledCornerTubesOfCutGeometry radialStage radialCut radialCutGeometry
 
 theorem radialCutRows_exists :
     ∃ Rw : Rows carrier boundary, RowsDecompositionLink radialStage radialCut Rw :=

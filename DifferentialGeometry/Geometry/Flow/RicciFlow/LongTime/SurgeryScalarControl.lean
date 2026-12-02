@@ -333,7 +333,7 @@ theorem localCanonicalCutoffGap_of_cutoffRecords {P : OrientedThreeStage.{u}} {g
               (recordsK n i hi).nominalRadius h ≤ ε * q.neckRadius τ)) ∧
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T)) :
-    hgapJ_loc F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
+    canonicalCutoffGapOnTruncatedEventSlabs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ := by
   have hpos : (∀ n : ℕ, 0 < Cb Ctime₀ n ∧ Cb Ctime₀ n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
       (∀ n, 0 < ζ Ctime₀ n) ∧ (∀ n, 0 < δ₀ Ctime₀ n) ∧ 0 < a₀ :=
     ⟨fun n => hCb _ n, fun n => hζ _ n, fun n => hδ₀ _ n, ha₀⟩
@@ -603,7 +603,7 @@ theorem localCanonicalCutoffGap_of_freshKappaSeedWindow {P : OrientedThreeStage.
               (recordsK n i hi).nominalRadius h ≤ ε * q.neckRadius τ)) ∧
           (∀ φ : ℕ → ℕ, StrictMono φ → ∃ ψ : ℕ → ℕ, StrictMono ψ ∧
             ∀ T : ℝ, 0 < T → DepthExtendable Kh σ y R (φ ∘ ψ) T)) :
-    hgapJ_loc F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
+    canonicalCutoffGapOnTruncatedEventSlabs F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
   localCanonicalCutoffGap_of_cutoffRecords Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hP5L hδq records hTD ha₀ hHI hT₀
     hJ11 (ObservedHistory.exists_kappa_volume_lower_bound_of_fresh_window_fourfold Cb Rn ζ δ₀ m₀ hanti hfresh) hOpenJ
 

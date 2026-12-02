@@ -199,7 +199,7 @@ theorem connectedComponentIn_eq_of_finite_disjoint_closed_cover {X ι : Type*}
     exact ⟨w, hwi, hwi'⟩)
   exact hmem hii.symm
 
-noncomputable def sigma_connected_components_homeomorph (X : Type*)
+noncomputable def sigmaConnectedComponentsHomeomorph (X : Type*)
     [TopologicalSpace X] [CompactSpace X] [LocallyConnectedSpace X] [T2Space X] :
     (Σ C : ConnectedComponents X, {x : X // ConnectedComponents.mk x = C}) ≃ₜ X := by
   classical

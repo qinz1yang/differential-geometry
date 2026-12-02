@@ -631,7 +631,7 @@ theorem boundaryCapping_reverses
   exact hleft1.symm.trans (hleft0.trans (h.trans
     (congrArg Neg.neg (hright0.symm.trans (hc.trans hright1)))))
 
-def boundaryCappingCorePuncture_of_reverses
+def boundaryCappingCorePunctureOfReverses
     (hrev0 : ReversesBoundaryOrientation (withBoundarySum C1 C2 hC1 hC2)
       (boundaryPortLeftCollar C1 C2 hC1 hC2 E1)
       (fun p => boundaryPortRightCollar C1 C2 hC1 hC2 (boundaryCappingTori C2 B ht) 0

@@ -597,7 +597,7 @@ theorem interiorGeometryOfDiffeomorph_model {N : Type*} [TopologicalSpace N]
     (interiorGeometryOfDiffeomorph G C U f).model = G.model :=
   rfl
 
-def annulusCircleBlock_interiorGeometry :
+def annulusCircleBlockInteriorGeometry :
     annulusCircleBlock.{u}.presentation.cutCarrier.InteriorGeometry
       (annulusCircleBlock.{u}.presentation.components.piece (annulusCircleBlock.{u}.piece none)) :=
   interiorGeometryOfDiffeomorph torusTimesLineGeometry annulusCircleCarrier.{u} ⊤
@@ -612,7 +612,7 @@ theorem annulusCircleBlock_interiorGeometry_model :
       annulusCircleBlock.{u}.presentation.cutCarrier.model ∞
       (M := annulusCircleBlock.{u}.presentation.cutCarrier.pieceInterior
         (annulusCircleBlock.{u}.presentation.components.piece (annulusCircleBlock.{u}.piece none)))
-    annulusCircleBlock_interiorGeometry.{u}.model = ThurstonModel.euclidean :=
+    annulusCircleBlockInteriorGeometry.{u}.model = ThurstonModel.euclidean :=
   rfl
 
 section PieceInterior

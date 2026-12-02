@@ -27,7 +27,7 @@ universe u
 
 open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (DepthExtendable)
 
-def DrvResE_Cg {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+def driverResidualWithCurvatureThreshold {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q) (Cg ε C1 C2 : ℝ)
     (Ctime : ℝ≥0) (εb C1b C2b : ℝ) (Ctimeb : ℝ≥0) (T₀ Qt : ℕ → ℝ) : Prop :=
   ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
@@ -249,7 +249,7 @@ theorem hDrvJ_of_drvRes_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
           GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
-    (hres : DrvResE_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    (hres : driverResidualWithCurvatureThreshold F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
     ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)
@@ -458,7 +458,7 @@ theorem hDext_of_drvRes_Cg {Cg : ℝ} (hCg : 4 ≤ Cg)
           GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
-    (hres : DrvResE_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
+    (hres : driverResidualWithCurvatureThreshold F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt) :
     ∀ A : ℝ, 1 < A → ∀ (ind : ℕ → ℕ),
         let Ho : ℕ → RetainedCoreHistory.{u} := fun k => F.tower.history (ind k)
         ∀ (Tno : ∀ k, Icc (0 : ℝ) (Ho k).toHistory.horizon)

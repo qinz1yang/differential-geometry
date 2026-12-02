@@ -30,17 +30,17 @@ def sphereStrongCertificate : StrongCertificate sphereW (BoundaryTori.empty sphe
 theorem sphereStrongCertificate_handleCount : sphereStrongCertificate.1.handleCount = 2 :=
   rfl
 
-def sphereStrongCertificate_southHandle : Fin sphereStrongCertificate.1.handleCount :=
+def sphereStrongCertificateSouthHandle : Fin sphereStrongCertificate.1.handleCount :=
   (0 : Fin 2)
 
 theorem sphereStrongCertificate_southHandle_eq :
-    sphereStrongCertificate.1.handle sphereStrongCertificate_southHandle = cycleS3Handle false :=
+    sphereStrongCertificate.1.handle sphereStrongCertificateSouthHandle = cycleS3Handle false :=
   rfl
 
 theorem sphereStrongCertificate_rimProductAt (b : Bool) :
-    RimProductAt (sphereStrongCertificate.1.rimChart sphereStrongCertificate_southHandle b)
-      (sphereStrongCertificate.1.handle sphereStrongCertificate_southHandle) b :=
-  sphereStrongCertificate.2 sphereStrongCertificate_southHandle b
+    RimProductAt (sphereStrongCertificate.1.rimChart sphereStrongCertificateSouthHandle b)
+      (sphereStrongCertificate.1.handle sphereStrongCertificateSouthHandle) b :=
+  sphereStrongCertificate.2 sphereStrongCertificateSouthHandle b
 
 theorem sphereStrongCertificate_counts :
     sphereStrongCertificate.1.circ.cornerCount = 4 ∧ sphereStrongCertificate.1.arcFaceCount = 2 ∧

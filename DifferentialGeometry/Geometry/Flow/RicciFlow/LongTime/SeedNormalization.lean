@@ -336,7 +336,7 @@ theorem noWitness_castRescale (v : Icc (0 : ℝ) H.toHistory.horizon)
       W.capTubeHasNeckChart eps)
     (H.activeStage_rescaleTime hc v) (H.heq_castRescale hc v x)).mp h1)
 
-def seedTrace_rescale {a T : Icc (0 : ℝ) H.toHistory.horizon} (haT : a ≤ T)
+def seedTraceRescale {a T : Icc (0 : ℝ) H.toHistory.horizon} (haT : a ≤ T)
     {p : (H.toHistory.stageAt T).Carrier}
     (A : BackwardPointTrace H.toHistory (H.toHistory.activeStage a) (H.toHistory.activeStage T)
       (H.toHistory.activeStage_mono haT) p) :
@@ -481,7 +481,7 @@ theorem lateCoreAt_of_normalized {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun _ => 1) A (fun _ => one_pos) hA
     (fun k => (F.tower.history (ind k)).rescaleTime (hc k) (aSeed k))
     (fun k => (F.tower.history (ind k)).rescaleTime_mono (hc k) (haT k)) hclock'
-    (fun k => (F.tower.history (ind k)).seedTrace_rescale (hc k) (haT k) (hst k).some)
+    (fun k => (F.tower.history (ind k)).seedTraceRescale (hc k) (haT k) (hst k).some)
     (fun k => (F.tower.history (ind k)).castRescale (hc k) (Tn k) (x k)) hxb
     (fun k => lt_of_lt_of_le (by positivity) (hRx' k))
     (fun k hG => (F.tower.history (ind k)).noWitness_castRescale (hc k) (Tn k) (x k) (hW k)
@@ -497,7 +497,7 @@ theorem lateCoreAt_of_normalized {P : OrientedThreeStage.{u}} {g : P.Metric}
     (fun k => (F.tower.history (ind k)).rescaleTime (hc k) (aSeed k))
     (fun k => (F.tower.history (ind k)).rescaleTime_mono (hc k) (haT k)) hclock'
     (fun k => ?_)
-    (fun k => (F.tower.history (ind k)).seedTrace_rescale (hc k) (haT k) (hst k).some)
+    (fun k => (F.tower.history (ind k)).seedTraceRescale (hc k) (haT k) (hst k).some)
     σ y R hsT has L hRdef hRpos (fun k => (hRx' k).trans (hRle k)) hL hbad hgood hwin hwin' hroom
     hradii
   rw [hclock' k]

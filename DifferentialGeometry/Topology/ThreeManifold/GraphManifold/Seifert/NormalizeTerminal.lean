@@ -53,7 +53,7 @@ theorem seifertFactor_of_solidSeam_zero_of_lensCarrier
   have hp := E.lensDistance_eq_one_of_zero_fillingDistance j
     (Nat.eq_zero_of_add_eq_zero_right hz)
   obtain ⟨f⟩ := exists_orientedDiffeomorph_sphere_of_twoSolidTori E.toTorus hc
-    (E.solidPieces_of_solidSides hL hR) j hp
+    (E.solidPiecesOfSolidSides hL hR) j hp
   exact Or.inl (isStandardFactor_of_orientedDiffeomorph f.symm
     isStandardFactor_standardThreeSphereLift)
 

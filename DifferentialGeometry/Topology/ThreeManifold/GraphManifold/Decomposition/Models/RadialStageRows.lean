@@ -96,14 +96,14 @@ theorem radialEdge_cutFacts : EdgeCutFacts radialStage radialCut :=
     radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
 
 def radialCircleFacts : CircleCutFacts radialStage radialCut :=
-  circleCutFacts_ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+  circleCutFactsOfBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
     radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
     (radialCut_thirdRegion_eq_circleRegion.trans radialCut_circleRegion.symm)
 
 def radialEdgeModels :
     EdgeComponentModels (edgeBundleOfCut radialStage radialCut radialEdge_cutFacts) :=
-  edgeModels_ofBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
+  edgeModelsOfBundles radialZeros radialCuspCores radialSlimStage radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialSlimInterval_compact
     radialSlimInterval_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
     radialEdgeComponentModels

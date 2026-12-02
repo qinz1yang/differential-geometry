@@ -150,7 +150,7 @@ theorem solidFibre_range :
 
 variable {W : CompactCarrier.{u}}
 
-def EdgeComponentModels.edgeCirclePiece_of_circleTriv {P : EdgeBundle W}
+def EdgeComponentModels.edgeCirclePieceOfCircleTriv {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount) : EdgeCirclePiece W where
   piece :=
     { Piece := UnitDisc.{u} × Circle
@@ -177,28 +177,28 @@ def EdgeComponentModels.edgeCirclePiece_of_circleTriv {P : EdgeBundle W}
 
 theorem EdgeComponentModels.edgeCirclePiece_map {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount) (q : UnitDisc.{u} × Circle) :
-    (M.edgeCirclePiece_of_circleTriv j).piece.map q = M.circleTriv j (solidChart q) :=
+    (M.edgeCirclePieceOfCircleTriv j).piece.map q = M.circleTriv j (solidChart q) :=
   rfl
 
 theorem EdgeComponentModels.edgeCirclePiece_whole {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount) :
-    range (M.edgeCirclePiece_of_circleTriv j).piece.map =
+    range (M.edgeCirclePieceOfCircleTriv j).piece.map =
       P.wholeComponent (M.componentEquiv (.inr j)) := by
   rw [← M.circleTriv_range j]
   exact solidChart.surjective.range_comp (M.circleTriv j)
 
 theorem EdgeComponentModels.edgeCirclePiece_proj {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount)
-    (q : (M.edgeCirclePiece_of_circleTriv j).piece.Piece) :
-    ∃ hx : (M.edgeCirclePiece_of_circleTriv j).piece.map q ∈ P.source,
-      P.proj ⟨(M.edgeCirclePiece_of_circleTriv j).piece.map q, hx⟩ =
-        M.circleBase j ((M.edgeCirclePiece_of_circleTriv j).proj q) :=
+    (q : (M.edgeCirclePieceOfCircleTriv j).piece.Piece) :
+    ∃ hx : (M.edgeCirclePieceOfCircleTriv j).piece.map q ∈ P.source,
+      P.proj ⟨(M.edgeCirclePieceOfCircleTriv j).piece.map q, hx⟩ =
+        M.circleBase j ((M.edgeCirclePieceOfCircleTriv j).proj q) :=
   M.circleTriv_proj j (solidChart q).1 (solidChart q).2
 
 theorem EdgeComponentModels.edgeCirclePiece_disk {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount) (z : Circle) :
-    (M.edgeCirclePiece_of_circleTriv j).piece.map ''
-        {q | (M.edgeCirclePiece_of_circleTriv j).proj q = z} =
+    (M.edgeCirclePieceOfCircleTriv j).piece.map ''
+        {q | (M.edgeCirclePieceOfCircleTriv j).proj q = z} =
       P.disk (M.circleBase j z) := by
   rw [← M.circleTriv_disk j z]
   ext y
@@ -216,8 +216,8 @@ theorem EdgeComponentModels.edgeCirclePiece_disk {P : EdgeBundle W}
 
 theorem EdgeComponentModels.edgeCirclePiece_rim {P : EdgeBundle W}
     (M : EdgeComponentModels P) (j : Fin M.circleCount) (z : Circle) :
-    (M.edgeCirclePiece_of_circleTriv j).piece.map ''
-        {q | (M.edgeCirclePiece_of_circleTriv j).proj q = z ∧ (𝓡∂ 3).IsBoundaryPoint q} =
+    (M.edgeCirclePieceOfCircleTriv j).piece.map ''
+        {q | (M.edgeCirclePieceOfCircleTriv j).proj q = z ∧ (𝓡∂ 3).IsBoundaryPoint q} =
       P.rim (M.circleBase j z) := by
   rw [← M.circleTriv_rim j z]
   ext y

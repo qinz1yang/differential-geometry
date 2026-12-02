@@ -269,7 +269,7 @@ private theorem lateCoreAt_of_normalized_prefix_P6X3_selection
     (fun _ => 1) A (fun _ => one_pos) hA0
     (fun k => (Ho k).rescaleTime (hc k) (aSeed k))
     (fun k => (Ho k).rescaleTime_mono (hc k) (haT k)) hclock'
-    (fun k => (Ho k).seedTrace_rescale (hc k) (haT k) (hst k).some)
+    (fun k => (Ho k).seedTraceRescale (hc k) (haT k) (hst k).some)
     (fun k => (Ho k).castRescale (hc k) (Tn k) (x k)) hxb hRpos0
     (fun k hG => (Ho k).noWitness_castRescale (hc k) (Tn k) (x k) (hW k) hG.1) hdiv
   obtain ⟨σ, y, R, hsT, has, L, ⟨hRdef, hRpos, hRle, hQρ, hL, hbad, hgood, hwin, hwin', hroomT,
@@ -284,7 +284,7 @@ private theorem lateCoreAt_of_normalized_prefix_P6X3_selection
     (fun k => by
       rw [(Ho k).mul_rescaleTime (hc k), hclock k]
       linarith only [hlateT₀ k, htime k])
-    (fun k => (Ho k).seedTrace_rescale (hc k) (haT k) (hst k).some)
+    (fun k => (Ho k).seedTraceRescale (hc k) (haT k) (hst k).some)
     σ y R hsT has L hRdef hRpos (fun k => (hRx0 k).trans (hRle k))
     (fun k => by
       have := (le_max_right _ _).trans ((hRx' k).trans (hRle k))

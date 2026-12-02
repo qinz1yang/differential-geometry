@@ -37,7 +37,7 @@ def driverResidualWithSlabDerivativeBound
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale) →
-    DrvResE_Cg F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
+    driverResidualWithCurvatureThreshold F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt
 
@@ -83,7 +83,7 @@ def driverResidualWithSpatialWitnessCeilingAndSlabDerivativeBound
             GeometricCutoffRecord (F.tower.history n).toHistory i p,
           (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
           ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale) →
-    DrvResE_Cg F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
+    driverResidualWithCurvatureThreshold F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
       (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)) (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε))
       (LongTime.coarseSpatialWitnessCeiling.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt
 

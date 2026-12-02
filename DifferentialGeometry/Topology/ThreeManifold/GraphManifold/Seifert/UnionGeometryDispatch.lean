@@ -104,7 +104,7 @@ theorem exists_openInteriorGeometry_model_of_torusMappingClassLinear (B : Seifer
   · rcases (d.orbChi_eq_zero_iff_of_open hopen hs).mp he with hn' | ht
     · exact False.elim (hn hn')
     obtain ⟨q₁, q₂, hq⟩ := d.cones_eq_two_two_of_map ht.2
-    refine ⟨B.twistedIBundleInteriorGeometry_of_torusMappingClassLinear hT q₁ q₂ ht.1 hq, ?_⟩
+    refine ⟨B.twistedIBundleInteriorGeometryOfTorusMappingClassLinear hT q₁ q₂ ht.1 hq, ?_⟩
     rw [B.twistedIBundleInteriorGeometry_model_of_torusMappingClassLinear]
     simp only [SeifertData.openGeometryModel, he, or_true, ite_true]
   have hk : d.k = 3 := by

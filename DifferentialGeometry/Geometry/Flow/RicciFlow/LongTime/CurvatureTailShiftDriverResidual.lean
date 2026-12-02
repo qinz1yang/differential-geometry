@@ -398,7 +398,7 @@ theorem driver_residual_of_tail_shift
     {εb C1b C2b : ℝ} {Ctimeb : ℝ≥0} {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (ha₀ : 0 < a₀) (hC2 : 0 ≤ C2)
     (h : TailShiftDriverResidual F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀) :
-    DrvResE_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+    driverResidualWithCurvatureThreshold F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
     hball hdistσ hev hlt

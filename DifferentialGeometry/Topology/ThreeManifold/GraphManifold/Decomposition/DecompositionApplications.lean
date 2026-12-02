@@ -120,7 +120,7 @@ variable {W : CompactCarrier.{u}}
 
 def EdgeComponentModels.edgeLayer {P : EdgeBundle W} (M : EdgeComponentModels P)
     (Hd : Fin M.intervalCount → EdgeHandle W) : EdgeLayer W :=
-  ⟨M.intervalCount, Hd, M.circleCount, M.edgeCirclePiece_of_circleTriv⟩
+  ⟨M.intervalCount, Hd, M.circleCount, M.edgeCirclePieceOfCircleTriv⟩
 
 def EdgeComponentModels.edgeComponentsLink {P : EdgeBundle W} (M : EdgeComponentModels P)
     (Hd : Fin M.intervalCount → EdgeHandle W)
@@ -149,7 +149,7 @@ theorem EdgeComponentModels.exists_edgeComponentsLink {P : EdgeBundle W}
     (hdisk : ∀ i t, range (fun w => (Hd i).map (w, t)) = P.disk (M.intervalBase i t))
     (hrim : ∀ i t, (fun w => (Hd i).map (w, t)) '' diskRim = P.rim (M.intervalBase i t)) :
     ∃ L : EdgeComponentsLink P M
-        ⟨M.intervalCount, Hd, M.circleCount, M.edgeCirclePiece_of_circleTriv⟩,
+        ⟨M.intervalCount, Hd, M.circleCount, M.edgeCirclePieceOfCircleTriv⟩,
       (∀ h, L.handleEquiv h = h) ∧ ∀ j, L.circleEquiv j = j :=
   ⟨M.edgeComponentsLink Hd hwhole hproj hdisk hrim, fun _ => rfl, fun _ => rfl⟩
 

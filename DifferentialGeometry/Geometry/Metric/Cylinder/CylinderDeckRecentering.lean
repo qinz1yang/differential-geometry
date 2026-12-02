@@ -28,7 +28,7 @@ local notation "sphereMetric" => roundMetric (E := SphereAmbient) (n := 2)
 local notation "antipodal" => sphereDiffeo (n := 2)
   (LinearIsometryEquiv.neg ℝ : OrthogonalThree)
 
-def cylinderRecentering_lineTranslation (c : ℝ) : ℝ ≃ₘ[ℝ] ℝ where
+def cylinderRecenteringLineTranslation (c : ℝ) : ℝ ≃ₘ[ℝ] ℝ where
   toFun s := s + c
   invFun s := s - c
   left_inv s := add_sub_cancel_right s c
@@ -38,7 +38,7 @@ def cylinderRecentering_lineTranslation (c : ℝ) : ℝ ≃ₘ[ℝ] ℝ where
 
 def cylinderLineTranslation (c : ℝ) :
     (SphereTwo × ℝ) ≃ₘ⟮((𝓡 2).prod (𝓘(ℝ, ℝ))), ((𝓡 2).prod (𝓘(ℝ, ℝ)))⟯ (SphereTwo × ℝ) :=
-  (Diffeomorph.refl (𝓡 2) SphereTwo ∞).prodCongr (cylinderRecentering_lineTranslation c)
+  (Diffeomorph.refl (𝓡 2) SphereTwo ∞).prodCongr (cylinderRecenteringLineTranslation c)
 
 theorem cylinderLineTranslation_apply (c : ℝ) (p : SphereTwo × ℝ) :
     cylinderLineTranslation c p = (p.1, p.2 + c) := rfl
@@ -47,16 +47,16 @@ theorem mfderiv_cylinderLineTranslation (c : ℝ) (x : SphereTwo) (s : ℝ)
     (v : TangentSpace (𝓡 2) x) (a : ℝ) :
     mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ))) (cylinderLineTranslation c) (x, s) (v, a) =
       (v, a) := by
-  have hline : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (cylinderRecentering_lineTranslation c) s =
+  have hline : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (cylinderRecenteringLineTranslation c) s =
       ContinuousLinearMap.id ℝ ℝ := by
     change mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun r : ℝ => r + c) s = _
     rw [mfderiv_eq_fderiv, fderiv_add_const]
     exact fderiv_id
   change mfderiv ((𝓡 2).prod (𝓘(ℝ, ℝ))) ((𝓡 2).prod (𝓘(ℝ, ℝ)))
-    (Prod.map (id : SphereTwo → SphereTwo) (cylinderRecentering_lineTranslation c))
+    (Prod.map (id : SphereTwo → SphereTwo) (cylinderRecenteringLineTranslation c))
       (x, s) (v, a) = _
   rw [mfderiv_prodMap mdifferentiableAt_id
-    ((cylinderRecentering_lineTranslation c).mdifferentiable (by decide) s),
+    ((cylinderRecenteringLineTranslation c).mdifferentiable (by decide) s),
     mfderiv_id, hline]
   rfl
 

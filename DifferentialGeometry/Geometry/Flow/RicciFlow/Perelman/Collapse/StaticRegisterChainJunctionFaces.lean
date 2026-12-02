@@ -47,7 +47,7 @@ def faces3 (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
     JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
       (S.slimCutExit B hT hεr A (S.zeroDomainExit hεr) (S.slimExitAt3 B hT hεr A hK))
       edge final :=
-  ⟨S.junctionFaceFacts_ofPrimitives B hT hεr A (S.zeroDomainExit hεr) Htail hNb hcw
+  ⟨S.junctionFaceFactsOfPrimitives B hT hεr A (S.zeroDomainExit hεr) Htail hNb hcw
     (S.rows3 B hT hεr A hK edge final)
     (fun e => Classical.choose (S.edge_disk_subset_residual_face B hT hεr A hK edge final Htail hNb hcw e))
     (fun e => Classical.choose_spec (S.edge_disk_subset_residual_face B hT hεr A hK edge final Htail hNb hcw e))

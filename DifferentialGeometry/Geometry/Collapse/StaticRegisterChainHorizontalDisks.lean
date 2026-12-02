@@ -208,7 +208,7 @@ theorem region_boundary_eq_frontier_diff_relInt (A : SmoothStageBases S) (zero :
     (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃ hD hKs hKF hDreg hdD
   exact (inter_comm _ _).trans h
 
-def junctionFaceFacts_ofPrimitives (A : SmoothStageBases S) (zero : ZeroDomainExit S)
+def junctionFaceFactsOfPrimitives (A : SmoothStageBases S) (zero : ZeroDomainExit S)
     (Htail : ClosedCutDecompositionFacts (S.goodCut B hT hεr))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Rw : CutRows (S.closedStagesAt B hT hεr A zero).A

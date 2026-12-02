@@ -278,7 +278,7 @@ theorem lateTimeCoreAt_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.
     (fun _ => 1) A (fun _ => one_pos) hA0
     (fun k => (F.tower.history (ind k)).rescaleTime (hc k) (aSeed k))
     (fun k => (F.tower.history (ind k)).rescaleTime_mono (hc k) (haT k)) hclock'
-    (fun k => (F.tower.history (ind k)).seedTrace_rescale (hc k) (haT k) (hst k).some)
+    (fun k => (F.tower.history (ind k)).seedTraceRescale (hc k) (haT k) (hst k).some)
     (fun k => (F.tower.history (ind k)).castRescale (hc k) (Tn k) (x k)) hxb hRpos0
     (fun k => (F.tower.history (ind k)).noGood_castRescale (hc k) (Tn k) (x k) (hbad0 k))
     hdiv
@@ -305,7 +305,7 @@ theorem lateTimeCoreAt_of_normalized_prefix {P : OrientedThreeStage.{u}} {g : P.
     (fun k => (F.tower.history (ind k)).rescaleTime (hc k) (aSeed k))
     (fun k => (F.tower.history (ind k)).rescaleTime_mono (hc k) (haT k)) hclock'
     (fun k => ?_) hsmallR hT₀l
-    (fun k => (F.tower.history (ind k)).seedTrace_rescale (hc k) (haT k) (hst k).some)
+    (fun k => (F.tower.history (ind k)).seedTraceRescale (hc k) (haT k) (hst k).some)
     σ y R hsT has L hRdef hRpos (fun k => (hRx0 k).trans (hRle k)) hQR hL hbad hgood hwin hwin'
     hroomT hradii hQρ hroom hball hdistσ
   rw [hclock' k]

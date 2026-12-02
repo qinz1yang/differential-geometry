@@ -57,7 +57,7 @@ variable (Z : ZeroDomains W) (C : CuspCores W E) (Sl : SlimSubmersion W)
   (hreq : Sl.slabImage ∪ Sl.facePoints ⊆ interior K₃)
   (hfaces : Disjoint (frontier K₃) Sl.facePoints)
 
-def circleCutFacts_ofBundles
+def circleCutFactsOfBundles
     (hsat : (CutChoice.ofBundles Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).M₃ =
       (CutChoice.ofBundles Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces).circleRegion) :
     CircleCutFacts (SmoothDecompositionGeometry.ofBundles Z C Sl P R)

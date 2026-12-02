@@ -38,7 +38,7 @@ theorem ctrl_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
     have hx : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p b :=
       K.ball_of_castRescale hc t p x hxS
     obtain ⟨tr, htr'⟩ := htr x hx
-    exact ⟨K.seedTrace_rescale hc hat tr, K.isRmControlled_rescale hc hat tr htr'⟩
+    exact ⟨K.seedTraceRescale hc hat tr, K.isRmControlled_rescale hc hat tr htr'⟩
 
 theorem seedTrace_rescale_point {v t : Icc (0 : ℝ) K.toHistory.horizon} (hvt : v ≤ t)
     {x : (K.toHistory.stageAt t).Carrier}
@@ -46,7 +46,7 @@ theorem seedTrace_rescale_point {v t : Icc (0 : ℝ) K.toHistory.horizon} (hvt :
       (K.toHistory.activeStage_mono hvt) x)
     (h2 : (K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v) ≤
       (K.rescale c hc).toHistory.activeStage (K.rescaleTime hc t)) :
-    (K.seedTrace_rescale hc hvt tr).point
+    (K.seedTraceRescale hc hvt tr).point
         ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v)) le_rfl h2 =
       K.castRescale hc v
         (tr.point (K.toHistory.activeStage v) le_rfl (K.toHistory.activeStage_mono hvt)) := by
@@ -56,7 +56,7 @@ theorem seedTrace_rescale_point {v t : Icc (0 : ℝ) K.toHistory.horizon} (hvt :
       (K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v) := ha.ge
   have h2' : (K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v) ≤
       K.toHistory.activeStage t := h2.trans ht.le
-  have hpt : (K.seedTrace_rescale hc hvt tr).point
+  have hpt : (K.seedTraceRescale hc hvt tr).point
       ((K.rescale c hc).toHistory.activeStage (K.rescaleTime hc v)) le_rfl h2 =
       tr.point _ h1' h2' :=
     trace_transfer_point (Hh := (K.rescale c hc).toHistory) ha.symm ht.symm
@@ -117,7 +117,7 @@ theorem volume_orig_of_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
     have e : B / (c * Ro) = B / Ro / c := by rw [div_div, mul_comm]
     rw [e, ← sub_div]
     exact div_le_div_of_nonneg_right hv hc.le
-  set tr' := K.seedTrace_rescale hc hvt tr
+  set tr' := K.seedTraceRescale hc hvt tr
   have hpt := K.seedTrace_rescale_point hc hvt tr
     ((K.rescale c hc).toHistory.activeStage_mono hvt')
   have e2 : ϱ / Real.sqrt Ro / Real.sqrt c = ϱ / Real.sqrt (c * Ro) := by

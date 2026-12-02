@@ -156,7 +156,7 @@ theorem nonempty_seifertBlockCharts_of_ports_eq_zero (B : SeifertBlock W d) (h :
 def twistedIBundleInteriorGeometryOfOnePortTwoCones (B : SeifertBlock W d) (q₁ q₂ : ℤ)
     (hports : d.ports = 1) (hcones : d.cones = [(2, q₁), (2, q₂)]) :
     W.InteriorGeometry ⊤ :=
-  B.twistedIBundleInteriorGeometry_of_torusMappingClassLinear torusMappingClassLinear_holds q₁ q₂ hports hcones
+  B.twistedIBundleInteriorGeometryOfTorusMappingClassLinear torusMappingClassLinear_holds q₁ q₂ hports hcones
 
 theorem twistedIBundleInteriorGeometry_model_eq_euclidean (B : SeifertBlock W d) (q₁ q₂ : ℤ)
     (hports : d.ports = 1) (hcones : d.cones = [(2, q₁), (2, q₂)]) :

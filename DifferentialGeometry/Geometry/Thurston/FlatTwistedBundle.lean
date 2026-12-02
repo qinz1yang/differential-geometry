@@ -1377,7 +1377,7 @@ def mobiusKleinInteriorDiffeo :
       TwistedKleinBundle :=
   kleinInteriorEquiv.symm.trans kleinDiffeo.symm
 
-def mobiusBundle_interiorGeometry : mobiusBundleCarrier.{u}.InteriorGeometry ⊤ :=
+def mobiusBundleInteriorGeometry : mobiusBundleCarrier.{u}.InteriorGeometry ⊤ :=
   interiorGeometryOfDiffeomorph twistedKleinBundleGeometry mobiusBundleCarrier.{u} ⊤
     mobiusKleinInteriorDiffeo
 
@@ -1386,7 +1386,7 @@ theorem mobiusBundle_interiorGeometry_model :
       (M := mobiusBundleCarrier.{u}.pieceInterior ⊤)
     letI := DifferentialGeometry.Manifold.interiorIsManifold mobiusBundleCarrier.{u}.model ∞
       (M := mobiusBundleCarrier.{u}.pieceInterior ⊤)
-    mobiusBundle_interiorGeometry.{u}.model = ThurstonModel.euclidean :=
+    mobiusBundleInteriorGeometry.{u}.model = ThurstonModel.euclidean :=
   rfl
 
 end DifferentialGeometry.Geometry

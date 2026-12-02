@@ -614,7 +614,7 @@ theorem scaled_driver_residual_of_scaled_neck_noncollapsing_residual {εb : ℝ}
       {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}, 0 < a₀ → 0 ≤ C2 →
       Cs ≤ C1b → Cs ≤ C2b → Ctime₀ ≤ Ctimeb →
       scaledNeckNoncollapsingResidual F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt a₀ →
-      DrvResE_Cg F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
+      driverResidualWithCurvatureThreshold F q records Cg ε C1 C2 Ctime εb C1b C2b Ctimeb T₀ Qt := by
   obtain ⟨Ct₀, Cs, hCt₀, hCs, hall⟩ := tail_shift_driver_residual_of_scaled_neck_noncollapsing_residual.{u} hε hε'
   exact ⟨Ct₀, Cs, hCt₀, hCs, fun ha₀ hC2 h1 h2 h3 h =>
     driver_residual_of_tail_shift ha₀ hC2 (hall h1 h2 h3 h)⟩

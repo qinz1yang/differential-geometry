@@ -114,7 +114,7 @@ def rp3Atlas : SmoothBoundaryAtlas (𝓡 3) 3 rp3Set :=
   SmoothBoundaryAtlas.regularSublevel (𝓡 3) (n := 2) (by simp) contMDiff_rp3Defining 0
     rp3Defining_regular
 
-instance rp3Set_charted : ChartedSpace (EuclideanHalfSpace 3) rp3Set :=
+instance rp3SetChartedSpace : ChartedSpace (EuclideanHalfSpace 3) rp3Set :=
   rp3Atlas.toChartedSpace
 
 instance rp3Set_manifold : IsManifold (𝓡∂ 3) ∞ rp3Set := rp3Atlas.isManifold

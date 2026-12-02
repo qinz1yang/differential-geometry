@@ -72,8 +72,8 @@ def rowsOfDecompositionGeometry (A : SmoothDecompositionGeometry W E) (D : CutCh
   edge := H.rows.edge
   edgeModels := H.rows.edgeModels
   circle := H.rows.circle
-  junctions := junctions_of_decomposition74 A D H
-  labelledTubes := labelledCornerTubes_of_decomposition74 A D H
+  junctions := junctionsOfCutGeometry A D H
+  labelledTubes := labelledCornerTubesOfCutGeometry A D H
 
 def edgeBaseDiffeomorph (A : SmoothDecompositionGeometry W E) (D : CutChoice A)
     (F : EdgeCutFacts A D) : (edgeBundleOfCut A D F).Base ≃ₘ⟮𝓡 1, 𝓡 1⟯ D.edgeBaseOpen :=

@@ -658,7 +658,7 @@ theorem local_bounded_curvature_at_distance_of_local_supplies {P : OrientedThree
   have hdk' := hdk p' q hq hcross
   have hgk' := hgk p' q hq hcross
   have hkk' := hkk p' q hq hcross
-  let records' := records_raise (H := Kh k) (p := pp) (T₀ := T₀) (1 / 2) records
+  let records' := recordsRaise (H := Kh k) (p := pp) (T₀ := T₀) (1 / 2) records
   exact hmain Khk (i k) (max T₀ (1 / 2))
     records'
     (fun i' hT b => hcan i' ((le_max_left T₀ (1 / 2)).trans hT) b) hRr' hord hacc

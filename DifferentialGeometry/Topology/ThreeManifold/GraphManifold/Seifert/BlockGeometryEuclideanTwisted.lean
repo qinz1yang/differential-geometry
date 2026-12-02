@@ -854,7 +854,7 @@ def twistedIBundleInteriorGeometry {W : CompactCarrier.{u}} {d : SeifertData}
     (hports : d.ports = 1) (hcones : d.cones = [(2, q₁), (2, q₂)]) :
     W.InteriorGeometry ⊤ :=
   transportInteriorGeometry (twistedIBundleInteriorDiffeomorph C q₁ q₂ hports hcones)
-    DifferentialGeometry.Geometry.mobiusBundle_interiorGeometry.{u}
+    DifferentialGeometry.Geometry.mobiusBundleInteriorGeometry.{u}
 
 theorem twistedIBundleInteriorGeometry_model {W : CompactCarrier.{u}} {d : SeifertData}
     (C : SeifertBlockCharts W d) (q₁ q₂ : ℤ)
@@ -863,7 +863,7 @@ theorem twistedIBundleInteriorGeometry_model {W : CompactCarrier.{u}} {d : Seife
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
     (twistedIBundleInteriorGeometry C q₁ q₂ hports hcones).model = ThurstonModel.euclidean := rfl
 
-def SeifertBlock.twistedIBundleInteriorGeometry_of_torusMappingClassLinear {W : CompactCarrier.{u}} {d : SeifertData}
+def SeifertBlock.twistedIBundleInteriorGeometryOfTorusMappingClassLinear {W : CompactCarrier.{u}} {d : SeifertData}
     (B : SeifertBlock W d) (hT : TorusMappingClassLinear) (q₁ q₂ : ℤ)
     (hports : d.ports = 1) (hcones : d.cones = [(2, q₁), (2, q₂)]) :
     W.InteriorGeometry ⊤ :=
@@ -876,7 +876,7 @@ theorem SeifertBlock.twistedIBundleInteriorGeometry_model_of_torusMappingClassLi
     (hports : d.ports = 1) (hcones : d.cones = [(2, q₁), (2, q₂)]) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
-    (B.twistedIBundleInteriorGeometry_of_torusMappingClassLinear hT q₁ q₂ hports hcones).model =
+    (B.twistedIBundleInteriorGeometryOfTorusMappingClassLinear hT q₁ q₂ hports hcones).model =
       ThurstonModel.euclidean := rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.Seifert

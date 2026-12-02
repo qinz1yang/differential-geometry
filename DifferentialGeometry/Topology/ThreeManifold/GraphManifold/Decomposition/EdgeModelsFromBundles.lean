@@ -154,7 +154,7 @@ theorem fibre_ofBundles
     (c : (⊤ : TopologicalSpace.Opens R.Base)) :
     (circleBundleOfCut (SmoothDecompositionGeometry.ofBundles Z C Sl P R)
       (CutChoice.ofBundles Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces)
-      (circleCutFacts_ofBundles Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces hsat)).fibre c =
+      (circleCutFactsOfBundles Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces hsat)).fibre c =
         R.fibre c.1 := by
   ext z
   constructor
@@ -164,7 +164,7 @@ theorem fibre_ofBundles
     exact ⟨⟨y.1, (SmoothSubmersion.ofCircleBundle R).mem_restrictParent_of y.2
       (TopologicalSpace.Opens.mem_top _)⟩, Subtype.ext hy, rfl⟩
 
-def edgeModels_ofBundles (M : EdgeComponentModels P) :
+def edgeModelsOfBundles (M : EdgeComponentModels P) :
     EdgeComponentModels (edgeBundleOfBundles Z C Sl P R hP K₃ D₃ hK hD hD₃ hreq hfaces) where
   intervalCount := M.intervalCount
   circleCount := M.circleCount

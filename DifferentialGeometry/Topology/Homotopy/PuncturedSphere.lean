@@ -58,7 +58,7 @@ noncomputable def euclideanSpherePunctureHomeomorph (n : ℕ)
         ((Homeomorph.setCongr (stereographic'_target (n := n) p)).trans
           (Homeomorph.Set.univ _)))
 
-noncomputable def twoPointCompl_sphere_homotopyEquiv_sphere (n : ℕ)
+noncomputable def twoPointComplSphereHomotopyEquivSphere (n : ℕ)
     (p q : Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) (hpq : p ≠ q) :
     ContinuousMap.HomotopyEquiv
       ({p, q}ᶜ : Set (Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1))

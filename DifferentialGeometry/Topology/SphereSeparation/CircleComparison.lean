@@ -171,7 +171,7 @@ def twoPointComplHomeomorphNestedCompl
 noncomputable def sphereTwoTwoPointComplHomotopyEquivCircleOne
     (p q : SphereTwo) (hpq : p ≠ q) :
     ContinuousMap.HomotopyEquiv ({p, q}ᶜ : Set SphereTwo) CircleOne :=
-  twoPointCompl_sphere_homotopyEquiv_sphere 2 p q hpq
+  twoPointComplSphereHomotopyEquivSphere 2 p q hpq
 
 noncomputable def singularChainsSphereTwoTwoPointComplHomotopyEquivCircleOne
     (p q : SphereTwo) (hpq : p ≠ q) :

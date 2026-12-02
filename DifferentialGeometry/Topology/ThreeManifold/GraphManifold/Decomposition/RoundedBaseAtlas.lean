@@ -27,7 +27,7 @@ def roundedBaseAtlas : SmoothBoundaryAtlas (𝓡 2) 2 R.roundedBase :=
   SmoothBoundaryAtlas.regularSublevel (𝓡 2) (n := 1) finrank_euclideanSpace_fin
     R.rounding_smooth 0 R.rounding_regular
 
-instance roundedBase_chartedSpace : ChartedSpace (EuclideanHalfSpace 2) R.roundedBase :=
+instance roundedBaseChartedSpace : ChartedSpace (EuclideanHalfSpace 2) R.roundedBase :=
   R.roundedBaseAtlas.toChartedSpace
 
 instance roundedBase_isManifold : IsManifold (𝓡∂ 2) ∞ R.roundedBase :=

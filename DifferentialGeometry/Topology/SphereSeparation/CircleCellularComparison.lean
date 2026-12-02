@@ -247,7 +247,7 @@ noncomputable def euclideanLinePunctureHomotopyEquivCircleZero
 noncomputable def circleOneTwoPointComplHomotopyEquivCircleZero
     (p q : CircleOne) (hpq : p ≠ q) :
     ContinuousMap.HomotopyEquiv ({p, q}ᶜ : Set CircleOne) CircleZero :=
-  twoPointCompl_sphere_homotopyEquiv_sphere 1 p q hpq
+  twoPointComplSphereHomotopyEquivSphere 1 p q hpq
 
 noncomputable def singularChainsCircleOneTwoPointComplHomotopyEquivCircleZero
     (p q : CircleOne) (hpq : p ≠ q) :

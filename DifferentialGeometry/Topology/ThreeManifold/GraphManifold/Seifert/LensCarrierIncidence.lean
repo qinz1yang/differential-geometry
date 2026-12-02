@@ -296,7 +296,7 @@ theorem kind_eq_one_of_solidSides (i : Fin E.toTorus.components.count) : E.kind 
   · exact hL
   · exact hR
 
-def solidPieces_of_solidSides (i : Fin E.toTorus.components.count) : SolidTorusPiece E.toTorus i :=
+def solidPiecesOfSolidSides (i : Fin E.toTorus.components.count) : SolidTorusPiece E.toTorus i :=
   E.pieceOfKind (E.kind_eq_one_of_solidSides hL hR i)
 
 include hL hR in

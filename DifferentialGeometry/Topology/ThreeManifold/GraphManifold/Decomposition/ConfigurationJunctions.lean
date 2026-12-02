@@ -26,18 +26,18 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Configuration
 
 def sphereJunctions :=
-  junctions_of_decomposition74 sphereStageGeometry sphereCutChoice sphereCutGeometry
+  junctionsOfCutGeometry sphereStageGeometry sphereCutChoice sphereCutGeometry
 
 def sphereTubes : LabelledCornerTubes sphereJunctions :=
-  labelledCornerTubes_of_decomposition74 sphereStageGeometry sphereCutChoice
+  labelledCornerTubesOfCutGeometry sphereStageGeometry sphereCutChoice
     sphereCutGeometry
 
 def slimLoopJunctions :=
-  junctions_of_decomposition74 slimLoopDecompositionGeometry slimLoopCutChoice
+  junctionsOfCutGeometry slimLoopDecompositionGeometry slimLoopCutChoice
     slimLoopCutGeometry
 
 def slimLoopTubes : LabelledCornerTubes slimLoopJunctions :=
-  labelledCornerTubes_of_decomposition74 slimLoopDecompositionGeometry slimLoopCutChoice
+  labelledCornerTubesOfCutGeometry slimLoopDecompositionGeometry slimLoopCutChoice
     slimLoopCutGeometry
 
 theorem sphereJunctions_cover : (⋃ a, allPieces sphereCutGeometry.rows.slimPieces
