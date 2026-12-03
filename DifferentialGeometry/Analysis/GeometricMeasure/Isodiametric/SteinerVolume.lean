@@ -36,7 +36,7 @@ theorem volume_le_normalized_diameter_pow_of_neg_mem
     {n : ℕ} (hn : 0 < n) (A : Set (EuclideanSpace ℝ (Fin n)))
     (hneg : ∀ x ∈ A, -x ∈ A) :
     volume A ≤
-      realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * (ediam A / 2) ^ n := by
+      realUnitBallVolume (n : ℝ) * (ediam A / 2) ^ n := by
   by_cases hfin : ediam A = ∞
   · rw [hfin, ENNReal.top_div_of_ne_top (by norm_num : (2 : ℝ≥0∞) ≠ ∞),
       ENNReal.top_pow hn.ne',
@@ -45,7 +45,7 @@ theorem volume_le_normalized_diameter_pow_of_neg_mem
   have hA : Bornology.IsBounded A := isBounded_iff_ediam_ne_top.mpr hfin
   let _ : Nonempty (Fin n) := Fin.pos_iff_nonempty.mp hn
   have hball : volume (closedBall (0 : EuclideanSpace ℝ (Fin n)) (diam A / 2)) =
-      realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal (diam A / 2) ^ n := by
+      realUnitBallVolume (n : ℝ) * ENNReal.ofReal (diam A / 2) ^ n := by
     have hpow : Real.pi ^ ((n : ℝ) / 2) = Real.sqrt Real.pi ^ n := by
       rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul Real.pi_pos.le]
       congr 1
@@ -54,23 +54,23 @@ theorem volume_le_normalized_diameter_pow_of_neg_mem
   calc
     volume A ≤ volume (closedBall 0 (diam A / 2)) :=
       measure_mono (subset_closedBall_half_diam_of_neg_mem hA hneg)
-    _ = realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal (diam A / 2) ^ n :=
+    _ = realUnitBallVolume (n : ℝ) * ENNReal.ofReal (diam A / 2) ^ n :=
       hball
-    _ = realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * (ediam A / 2) ^ n := by
+    _ = realUnitBallVolume (n : ℝ) * (ediam A / 2) ^ n := by
       rw [ENNReal.ofReal_div_of_pos (by norm_num : (0 : ℝ) < 2),
         ENNReal.ofReal_ofNat, diam, ENNReal.ofReal_toReal hfin]
 
 theorem hausdorffContentOuter_euclidean_one_eq_volume
     {δ : ℝ≥0∞} (hδ : 0 < δ) :
-    hausdorffContentOuter (X := EuclideanSpace ℝ (Fin 1)) 1 zero_le_one δ =
+    hausdorffContentOuter (X := EuclideanSpace ℝ (Fin 1)) 1 δ =
       (volume : Measure (EuclideanSpace ℝ (Fin 1))).toOuterMeasure := by
   refine le_antisymm (by
     simpa only [Nat.cast_one] using
       (hausdorffContentOuter_euclidean_le_volume (n := 1) (by decide) hδ)) ?_
-  rw [hausdorffContentOuter, OuterMeasure.smul_boundedBy (realUnitBallVolume_ne_top 1 zero_le_one)]
+  rw [hausdorffContentOuter, OuterMeasure.smul_boundedBy (realUnitBallVolume_ne_top 1)]
   apply OuterMeasure.le_boundedBy.mpr
   intro C
-  change volume C ≤ realUnitBallVolume 1 zero_le_one * hausdorffCoverCost 1 zero_le_one δ C
+  change volume C ≤ realUnitBallVolume 1 * hausdorffCoverCost 1 δ C
   by_cases hC : ediam C < δ
   · rw [hausdorffCoverCost,
       extend_eq (m := fun C (_ : ediam C < δ) => (ediam C / 2) ^ (1 : ℝ)) (s := C) hC]
@@ -94,17 +94,17 @@ theorem volume_euclidean_zero_univ :
     normalizedHausdorffMeasure_zero_singleton]
 
 theorem isodiametric_zero (A : Set (EuclideanSpace ℝ (Fin 0))) :
-    volume A ≤ realUnitBallVolume 0 le_rfl * (ediam A / 2) ^ (0 : ℝ) := by
+    volume A ≤ realUnitBallVolume 0 * (ediam A / 2) ^ (0 : ℝ) := by
   simpa only [realUnitBallVolume_zero, ENNReal.rpow_zero, mul_one,
     volume_euclidean_zero_univ] using
     (measure_mono (μ := (volume : Measure (EuclideanSpace ℝ (Fin 0)))) (subset_univ A))
 
 theorem hausdorffContentOuter_euclidean_zero_eq_volume
     {δ : ℝ≥0∞} (hδ : 0 < δ) :
-    hausdorffContentOuter (X := EuclideanSpace ℝ (Fin 0)) 0 le_rfl δ =
+    hausdorffContentOuter (X := EuclideanSpace ℝ (Fin 0)) 0 δ =
       (volume : Measure (EuclideanSpace ℝ (Fin 0))).toOuterMeasure := by
   have hcost (C : Set (EuclideanSpace ℝ (Fin 0))) :
-      hausdorffCoverCost 0 le_rfl δ C = 1 := by
+      hausdorffCoverCost 0 δ C = 1 := by
     have hC : C.Subsingleton := fun _ _ _ _ => Subsingleton.elim _ _
     simp [hausdorffCoverCost, extend, hC.ediam_eq, hδ]
   rw [hausdorffContentOuter, realUnitBallVolume_zero, one_smul]
@@ -113,7 +113,7 @@ theorem hausdorffContentOuter_euclidean_zero_eq_volume
     rcases C.eq_empty_or_nonempty with rfl | hC
     · simp
     · rw [hC.eq_univ]
-      change OuterMeasure.boundedBy (hausdorffCoverCost 0 le_rfl δ) univ ≤ volume univ
+      change OuterMeasure.boundedBy (hausdorffCoverCost 0 δ) univ ≤ volume univ
       rw [volume_euclidean_zero_univ]
       exact (OuterMeasure.boundedBy_le _).trans_eq (hcost _)
   · apply OuterMeasure.le_boundedBy.mpr
@@ -124,9 +124,9 @@ theorem hausdorffContentOuter_euclidean_zero_eq_volume
 
 theorem hausdorffContent_eq_volume_zero_one {n : ℕ} (hn : n ≤ 1)
     {δ : ℝ≥0∞} (hδ : 0 < δ) (A : Set (EuclideanSpace ℝ (Fin n))) :
-    volume A = hausdorffOuterValue (n : ℝ) (Nat.cast_nonneg n) A ∧
-      hausdorffOuterValue (n : ℝ) (Nat.cast_nonneg n) A =
-        hausdorffContent (n : ℝ) (Nat.cast_nonneg n) δ A := by
+    volume A = hausdorffOuterValue (n : ℝ) A ∧
+      hausdorffOuterValue (n : ℝ) A =
+        hausdorffContent (n : ℝ) δ A := by
   rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hn with rfl | rfl
   · simp [hausdorffOuterValue, hausdorffContent,
       hausdorffOuterMeasure_euclidean_zero_eq_volume,

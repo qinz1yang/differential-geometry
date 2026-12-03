@@ -79,8 +79,8 @@ theorem hasDimensionalDensityAt_of_tendsto_measure_closedBall_div {n : ℕ}
     {μ : Measure E} {x : E}
     {t : ℝ≥0∞} (h : Tendsto (fun r : ℝ ↦ μ (closedBall x r) /
       ENNReal.ofReal (euclideanUnitBallVolume n * r ^ n)) (𝓝[>] 0) (𝓝 t)) :
-    HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x t := by
-  have hvol : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) =
+    HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x t := by
+  have hvol : realUnitBallVolume (n : ℝ) =
       ENNReal.ofReal (euclideanUnitBallVolume n) := by
     rw [realUnitBallVolume_eq, euclideanUnitBallVolume]
     congr 1
@@ -1173,7 +1173,7 @@ theorem local_multiplicity_one_of_density_one {U : Set (EuclideanSpace ℝ (Fin 
     (hp : (n : ℝ) < p) {H : EuclideanSpace ℝ (Fin (n + ℓ)) → EuclideanSpace ℝ (Fin (n + ℓ))}
     (hH : V.hasMeanCurvature H) (hint : ∀ᵐ x ∂V.weight, ∃ k : ℕ, 1 ≤ k ∧ θ x = k)
     {ξ : EuclideanSpace ℝ (Fin (n + ℓ))}
-    (hξ : HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ ξ 1)
+    (hξ : HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ ξ 1)
     {R : ℝ} {Q : EuclideanSpace ℝ (Fin (n + ℓ)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (n + ℓ))}
     {u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin ℓ)} (hR : 0 < R)
     (hBR : closedBall ξ R ⊆ U) (hLp : ∫⁻ x in closedBall ξ R, ‖H x‖ₑ ^ p ∂V.weight < ⊤)
@@ -1187,7 +1187,7 @@ theorem local_multiplicity_one_of_density_one {U : Set (EuclideanSpace ℝ (Fin 
         (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict
           (V.supportInDomain ∩ ball ξ s) ∧
       (∀ y ∈ ball ξ s ∩ V.supportInDomain,
-        HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y 1) ∧
+        HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ y 1) ∧
       ∀ ρ : ℝ, 0 < ρ → ρ ≤ s → (μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ))))
         (symmDiff (Q '' ((fun x => x - ξ) '' M) ∩ ball 0 ρ)
           (graphOver u {x | x ∈ ball (0 : EuclideanSpace ℝ (Fin n)) ρ ∧
@@ -1260,7 +1260,7 @@ theorem local_multiplicity_one_of_density_one {U : Set (EuclideanSpace ℝ (Fin 
     weight_restrict_eq_euclideanHausdorffMeasure_restrict hV (ball ξ s)
       measurableSet_ball hmult1 hsymm
   have hdens1 : ∀ y ∈ ball ξ s ∩ V.supportInDomain,
-      HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y 1 := by
+      HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ y 1 := by
     rintro y ⟨hys, hyS⟩
     have hlim := hdensS y ⟨hyS, ball_subset_ball hsR hys⟩
     have hδ : 0 < s - dist y ξ := sub_pos.2 (mem_ball.1 hys)

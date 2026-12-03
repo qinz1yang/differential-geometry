@@ -135,11 +135,11 @@ theorem weighted_area_formula_lipschitzOn_fiber_sum_hausdorff_weight
     {w : E → ℝ≥0∞}
     (hw : AEMeasurable w
       ((MeasureTheory.normalizedHausdorffMeasureReal (finrank ℝ E : ℝ)
-        (Nat.cast_nonneg _) : Measure E).restrict s)) :
+        : Measure E).restrict s)) :
     (∫⁻ y, weightedFiberSum s f w y
-      ∂MeasureTheory.normalizedHausdorffMeasureReal (finrank ℝ E : ℝ) (Nat.cast_nonneg _)) =
+      ∂MeasureTheory.normalizedHausdorffMeasureReal (finrank ℝ E : ℝ)) =
       ∫⁻ x in s, ENNReal.ofReal (areaJacobianWithin f s x) * w x
-        ∂MeasureTheory.normalizedHausdorffMeasureReal (finrank ℝ E : ℝ) (Nat.cast_nonneg _) := by
+        ∂MeasureTheory.normalizedHausdorffMeasureReal (finrank ℝ E : ℝ) := by
   simp_rw [HausdorffMeasure.normalizedHausdorffMeasureReal_nat_eq_euclideanHausdorffMeasure] at hw ⊢
   rw [InnerProductSpace.euclideanHausdorffMeasure_eq_volume] at hw ⊢
   exact weighted_area_formula_lipschitzOn_fiber_sum hs hL hw

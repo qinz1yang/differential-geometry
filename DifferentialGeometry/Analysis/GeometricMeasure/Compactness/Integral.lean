@@ -157,28 +157,28 @@ private theorem exists_thickening_exhaustion :
       fun p ↦ hrel _ (hTU ⟨p, rfl⟩), hcov⟩
 
 private theorem exists_ball_mass_le_of_hasDensity :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞), HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x θ →
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞), HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x θ →
       θ ≠ ∞ → ∃ C r : ℝ, 0 < r ∧ ∀ ρ : ℝ, 0 < ρ → ρ < r →
         μ (closedBall x ρ) ≤ ENNReal.ofReal (C * ρ ^ n) := by
   intro N n μ x θ hθ hθ_top
-  have hlim : Tendsto (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x)
+  have hlim : Tendsto (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x)
       (𝓝[>] 0) (𝓝 θ) := hθ
-  have hev : ∀ᶠ ρ in 𝓝[>] (0 : ℝ), dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ρ < θ + 1 :=
+  have hev : ∀ᶠ ρ in 𝓝[>] (0 : ℝ), dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x ρ < θ + 1 :=
     hlim.eventually (Iio_mem_nhds (ENNReal.lt_add_right hθ_top one_ne_zero))
   obtain ⟨r, hr, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 hev
-  have hω₀ : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 :=
+  have hω₀ : realUnitBallVolume (n : ℝ) ≠ 0 :=
     (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
-  have hω_top : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ :=
-    realUnitBallVolume_ne_top _ _
-  refine ⟨(θ.toReal + 1) * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal, r, hr, fun ρ hρ hρr ↦ ?_⟩
-  have hρ' : dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ρ < θ + 1 := hsub ⟨hρ, hρr⟩
-  have hD₀ : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n ≠ 0 :=
+  have hω_top : realUnitBallVolume (n : ℝ) ≠ ∞ :=
+    realUnitBallVolume_ne_top _
+  refine ⟨(θ.toReal + 1) * (realUnitBallVolume (n : ℝ)).toReal, r, hr, fun ρ hρ hρr ↦ ?_⟩
+  have hρ' : dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x ρ < θ + 1 := hsub ⟨hρ, hρr⟩
+  have hD₀ : realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n ≠ 0 :=
     mul_ne_zero hω₀ (pow_ne_zero n (ENNReal.ofReal_pos.2 hρ).ne')
-  have hD_top : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n ≠ ∞ :=
+  have hD_top : realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n ≠ ∞ :=
     ENNReal.mul_ne_top hω_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
-  calc μ (closedBall x ρ) ≤ (θ + 1) * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) :=
+  calc μ (closedBall x ρ) ≤ (θ + 1) * (realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n) :=
         (ENNReal.div_le_iff hD₀ hD_top).1 ((densityQuotient_eq n μ x ρ).symm.trans_lt hρ').le
-    _ = ENNReal.ofReal ((θ.toReal + 1) * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * ρ ^ n) := by
+    _ = ENNReal.ofReal ((θ.toReal + 1) * (realUnitBallVolume (n : ℝ)).toReal * ρ ^ n) := by
         rw [ENNReal.ofReal_mul (mul_nonneg (add_nonneg ENNReal.toReal_nonneg zero_le_one)
             ENNReal.toReal_nonneg),
           ENNReal.ofReal_mul (add_nonneg ENNReal.toReal_nonneg zero_le_one),
@@ -189,7 +189,7 @@ private theorem ae_liminf_variation_le :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (μ : Measure (EuclideanSpace ℝ (Fin N)))
       (ν : ℕ → Measure (EuclideanSpace ℝ (Fin N))), IsOpen U → μ Uᶜ = 0 →
       (∀ W : Set (EuclideanSpace ℝ (Fin N)), isRelCompactOpenIn W U → ⨆ i, ν i W ≠ ∞) →
-      (∀ᵐ x ∂μ, ∃ θ : ℝ≥0∞, HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x θ ∧ θ ≠ ∞) →
+      (∀ᵐ x ∂μ, ∃ θ : ℝ≥0∞, HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x θ ∧ θ ≠ ∞) →
       ∀ᵐ x ∂μ, ∃ c r : ℝ, 0 < r ∧ ∀ ρ : ℝ, 0 < ρ → ρ < r →
         liminf (fun i ↦ ν i (closedBall x ρ)) atTop ≤ ENNReal.ofReal (c * ρ ^ n) := by
   intro N n U μ ν hU hUc hν hdens
@@ -1321,7 +1321,7 @@ private theorem exists_integral_blowup :
 private theorem weight_densityFailure_eq_zero {N n : ℕ} {U : Set (EuclideanSpace ℝ (Fin N))}
     {V : Varifold n U} (hV : V.isIntegral) :
     V.weight {x | ¬ ∃ θ : ℝ≥0∞, HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-      (Nat.cast_nonneg n) univ x θ ∧ 1 ≤ θ} = 0 := ae_iff.1 <| by
+      univ x θ ∧ 1 ≤ θ} = 0 := ae_iff.1 <| by
   filter_upwards [integral_density_integer N n U V hV] with x ⟨k, hk, hx⟩
   exact ⟨k, hx, by exact_mod_cast hk⟩
 
@@ -1343,14 +1343,14 @@ theorem isIntegral_of_radonConverges_of_isIntegral :
     le_add_self.trans (le_iSup (fun i ↦ (Vi i).weight W + (Vi i).totalVariationMeasure (hδ i) W) i)
   obtain ⟨hVδ, -, hV1⟩ := Density.density_semicontinuity N n U Vi V
     (fun i ↦ {x | ¬ ∃ θ : ℝ≥0∞, HasDimensionalDensityAt (Vi i).weight.toOuterMeasure (n : ℝ)
-      (Nat.cast_nonneg n) univ x θ ∧ 1 ≤ θ}) hV hδ
+      univ x θ ∧ 1 ≤ θ}) hV hδ
     (fun W hW ↦ ne_top_of_le_ne_top (hbound W hW)
       (liminf_le_of_frequently_le' (Frequently.of_forall fun i ↦ hδle W i)))
     (fun i y hy ↦ not_not.1 hy.2)
     (fun W _ ↦ tendsto_const_nhds.congr fun i ↦
       (measure_mono_null inter_subset_left (weight_densityFailure_eq_zero (hint i))).symm)
   have hpos : ∀ᵐ x ∂V.weight, ∃ θ : ℝ≥0∞, HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-      (Nat.cast_nonneg n) univ x θ ∧ 0 < θ :=
+      univ x θ ∧ 0 < θ :=
     hV1.mono fun x ⟨t, ht, h1t⟩ ↦ ⟨t, ht, zero_lt_one.trans_le h1t⟩
   obtain ⟨θ, hVM, hM, hMnull⟩ := canonical_tangent_representation N n U V hVδ hpos
   obtain ⟨Θ, -, hΘ⟩ := Monotonicity.ae_exists_hasDensity N n U V hVδ
@@ -1395,7 +1395,7 @@ theorem exists_radonConverges_integral_of_uniform_mass :
   intro N n U Vj hint hδ hbound
   obtain ⟨φ, hφ, V, hV, -, hVδ, -, hVlim⟩ := exists_radonConverges_rectifiable_of_uniform_mass N n U
     Vj (fun j ↦ {x | ¬ ∃ θ : ℝ≥0∞, HasDimensionalDensityAt (Vj j).weight.toOuterMeasure (n : ℝ)
-      (Nat.cast_nonneg n) univ x θ ∧ 1 ≤ θ}) hδ (le_of_isIntegral (hint 0)) hbound
+      univ x θ ∧ 1 ≤ θ}) hδ (le_of_isIntegral (hint 0)) hbound
     (fun j x hx ↦ not_not.1 hx.2)
     (fun W _ ↦ tendsto_const_nhds.congr fun j ↦
       (measure_mono_null inter_subset_left (weight_densityFailure_eq_zero (hint j))).symm)

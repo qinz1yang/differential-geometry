@@ -303,8 +303,8 @@ theorem RectifiableVarifold.canonicalCarrier_restrictOpen
   have hω : 0 < euclideanUnitBallVolume n := euclideanUnitBallVolume_pos n
   have hw : ∀ ξ ∈ U,
       dimensionalDensityQuotient (V.restrictOpen hU).weight.toOuterMeasure (n : ℝ)
-          (Nat.cast_nonneg n) univ ξ =ᶠ[𝓝[>] (0 : ℝ)]
-        dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ ξ := by
+          univ ξ =ᶠ[𝓝[>] (0 : ℝ)]
+        dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) univ ξ := by
     intro ξ hξ
     obtain ⟨ε, hε, hεU⟩ := Metric.isOpen_iff.1 hU ξ hξ
     filter_upwards [Ioo_mem_nhdsGT hε] with ρ hρ
@@ -324,7 +324,7 @@ theorem RectifiableVarifold.canonicalCarrier_restrictOpen
       exact ⟨fun h ↦ h.1, fun h ↦ ⟨h, hB h⟩⟩
     simp only [dimensionalDensityQuotient, univ_inter, Measure.toOuterMeasure_apply, hmass]
   have hdens : ∀ x ∈ U, HasDimensionalDensityAt (V.restrictOpen hU).weight.toOuterMeasure
-      (n : ℝ) (Nat.cast_nonneg n) univ x (ENNReal.ofReal (Θ x)) := by
+      (n : ℝ) univ x (ENNReal.ofReal (Θ x)) := by
     intro x hxU
     have hΘ0 : 0 ≤ Θ x := ge_of_tendsto (hΘ x hxU) (by
       filter_upwards [self_mem_nhdsWithin] with ρ (hρ : 0 < ρ)

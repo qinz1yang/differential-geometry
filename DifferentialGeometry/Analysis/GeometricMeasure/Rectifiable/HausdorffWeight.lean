@@ -24,9 +24,9 @@ open DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure
 
 private theorem hasDimensionalDensityAt_iff_tendsto {N : ℕ} (n : ℕ)
     (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞) :
-    HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x θ ↔
+    HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x θ ↔
       Tendsto (fun r ↦ μ (closedBall x r) /
-        (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n)) (𝓝[>] 0) (𝓝 θ) :=
+        (realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ n)) (𝓝[>] 0) (𝓝 θ) :=
   Iff.of_eq (congrArg (fun f ↦ Tendsto f (𝓝[>] 0) (𝓝 θ))
     (funext fun r ↦ densityQuotient_eq n μ x r))
 
@@ -42,7 +42,7 @@ private theorem exists_measurable_density_representative :
     ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) [SFinite μ],
       ∃ g : EuclideanSpace ℝ (Fin N) → ℝ≥0∞, Measurable g ∧
         ∀ (x : EuclideanSpace ℝ (Fin N)) (t : ℝ≥0∞),
-          HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x t →
+          HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x t →
             g x = t := by
   intro N n μ _
   have hball : ∀ r : ℝ, Measurable fun x : EuclideanSpace ℝ (Fin N) ↦ μ (closedBall x r) :=
@@ -50,15 +50,15 @@ private theorem exists_measurable_density_representative :
       (s := {p : EuclideanSpace ℝ (Fin N) × EuclideanSpace ℝ (Fin N) | dist p.2 p.1 ≤ r})
       (isClosed_le (continuous_snd.dist continuous_fst) continuous_const).measurableSet
   have hratio : ∀ r : ℝ, Measurable fun x ↦
-      dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x r := by
+      dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x r := by
     intro r
     have h := (hball r).div_const
-      (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n)
+      (realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ n)
     convert h using 1
     ext x
     rw [densityQuotient_eq]
   refine ⟨fun x ↦ liminf (fun k : ℕ ↦ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ)
-      (Nat.cast_nonneg n) univ x (1 / ((k : ℝ) + 1))) atTop,
+      univ x (1 / ((k : ℝ) + 1))) atTop,
     Measurable.liminf fun k ↦ hratio _, fun x t ht ↦ ?_⟩
   have hρ : Tendsto (fun k : ℕ ↦ 1 / ((k : ℝ) + 1)) atTop (𝓝[>] (0 : ℝ)) :=
     tendsto_nhdsWithin_iff.2 ⟨tendsto_one_div_add_atTop_nhds_zero_nat,
@@ -69,7 +69,7 @@ private theorem mul_hausdorff_le_of_upper_density :
     ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (W A : Set (EuclideanSpace ℝ (Fin N)))
       (t : ℝ≥0∞), IsOpen W → A ⊆ W →
       (∀ x ∈ A, t ≤ limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ)
-        (Nat.cast_nonneg n) univ x) (𝓝[>] 0)) → t * μHE[n] A ≤ μ W := by
+        univ x) (𝓝[>] 0)) → t * μHE[n] A ≤ μ W := by
   intro N n μ W A t hW hAW hden
   have hcar : borel (EuclideanSpace ℝ (Fin N)) ≤ μ.toOuterMeasure.caratheodory := by
     rw [← BorelSpace.measurable_eq]
@@ -85,7 +85,7 @@ private theorem mul_hausdorff_le_of_upper_density :
     normalizedHausdorffMeasureReal_nat_eq_euclideanHausdorffMeasure] at h
 
 private theorem ae_hasDensity_one_of_subset_plane :
-    ∀ (N n : ℕ) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (T : Set (EuclideanSpace ℝ (Fin N))), T ⊆ (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) → ∃ Z : Set (EuclideanSpace ℝ (Fin N)), (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) Z = 0 ∧ ∀ a ∈ T, a ∉ Z → HasDimensionalDensityAt ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict T).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ a 1 := by
+    ∀ (N n : ℕ) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (T : Set (EuclideanSpace ℝ (Fin N))), T ⊆ (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) → ∃ Z : Set (EuclideanSpace ℝ (Fin N)), (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) Z = 0 ∧ ∀ a ∈ T, a ∉ Z → HasDimensionalDensityAt ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict T).toOuterMeasure (n : ℝ) univ a 1 := by
   intro N n P T hT
   obtain ⟨ι, hι, hsurj⟩ : ∃ ι : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N), Isometry ι ∧
       ∀ a ∈ (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), ∃ y, ι y = a := by
@@ -225,12 +225,12 @@ private theorem hausdorffMeasure_lipschitz_graph_compare :
     exact (measure_mono hsubset).trans (hb _)
 
 private theorem ae_density_bounds_of_lipschitz_graph :
-    ∀ (N n : ℕ) (A Γ : Set (EuclideanSpace ℝ (Fin N))) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (L : ℝ), μHE[n] A ≠ ∞ → NullMeasurableSet A μHE[n] → 0 ≤ L → IsClosed Γ → (∀ y ∈ Γ, ∀ z ∈ Γ, ‖(y - z) - P.starProjection (y - z)‖ ≤ L * ‖P.starProjection (y - z)‖) → ∀ᵐ x ∂((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).restrict Γ, (ENNReal.ofReal (Real.sqrt (1 + L ^ 2)) ^ n)⁻¹ ≤ liminf (dimensionalDensityQuotient ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0) ∧ limsup (dimensionalDensityQuotient ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0) ≤ ENNReal.ofReal (Real.sqrt (1 + L ^ 2)) ^ n := by
+    ∀ (N n : ℕ) (A Γ : Set (EuclideanSpace ℝ (Fin N))) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (L : ℝ), μHE[n] A ≠ ∞ → NullMeasurableSet A μHE[n] → 0 ≤ L → IsClosed Γ → (∀ y ∈ Γ, ∀ z ∈ Γ, ‖(y - z) - P.starProjection (y - z)‖ ≤ L * ‖P.starProjection (y - z)‖) → ∀ᵐ x ∂((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).restrict Γ, (ENNReal.ofReal (Real.sqrt (1 + L ^ 2)) ^ n)⁻¹ ≤ liminf (dimensionalDensityQuotient ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0) ∧ limsup (dimensionalDensityQuotient ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0) ≤ ENNReal.ofReal (Real.sqrt (1 + L ^ 2)) ^ n := by
   intro N n A Γ P L hA hAm hL hΓ hgraph
   set H : Measure (EuclideanSpace ℝ (Fin N)) := (μHE[n] : Measure (EuclideanSpace ℝ (Fin N)))
   set β : ℝ := Real.sqrt (1 + L ^ 2)
   set c : ℝ≥0∞ := ENNReal.ofReal β ^ n with hc
-  set ω : ℝ≥0∞ := realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)
+  set ω : ℝ≥0∞ := realUnitBallVolume (n : ℝ)
   set lam : Measure (EuclideanSpace ℝ (Fin N)) := H.restrict A with hlam
   have hβ0 : 0 < β := Real.sqrt_pos.2 (by positivity)
   have hc0 : c ≠ 0 := pow_ne_zero _ (ENNReal.ofReal_pos.2 hβ0).ne'
@@ -259,9 +259,9 @@ private theorem ae_density_bounds_of_lipschitz_graph :
   filter_upwards [hbes, hmem, hnotX] with x hq hxm hxX
   have hxAc : x ∈ Ac := ⟨hxm.2, hxm.1⟩
   set a := P.starProjection x
-  have hg : Tendsto (dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ a) (𝓝[>] 0) (𝓝 1) :=
+  have hg : Tendsto (dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) univ a) (𝓝[>] 0) (𝓝 1) :=
     hZ a ⟨x, hxAc, rfl⟩ fun h ↦ hxX ⟨hxAc, h⟩
-  have hgeq : ∀ s, dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ a s =
+  have hgeq : ∀ s, dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) univ a s =
       H (T ∩ closedBall a s) / (ω * ENNReal.ofReal s ^ n) := by
     intro s
     rw [densityQuotient_eq, Measure.restrict_apply measurableSet_closedBall, inter_comm]
@@ -279,12 +279,12 @@ private theorem ae_density_bounds_of_lipschitz_graph :
         rw [zero_div] at h
         exact h.mono_left nhdsWithin_le_nhds
       · filter_upwards [self_mem_nhdsWithin] with r hr using div_pos hr hβ0
-    have hlim : Tendsto (fun r ↦ c⁻¹ * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ a (r / β)) (𝓝[>] 0)
+    have hlim : Tendsto (fun r ↦ c⁻¹ * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) univ a (r / β)) (𝓝[>] 0)
         (𝓝 (c⁻¹ * 1)) :=
       ENNReal.Tendsto.const_mul (hg.comp hdiv) (Or.inr (ENNReal.inv_ne_top.2 hc0))
     rw [mul_one] at hlim
     have hle : ∀ᶠ r in 𝓝[>] (0 : ℝ),
-        c⁻¹ * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ a (r / β) ≤ dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x r := by
+        c⁻¹ * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) univ a (r / β) ≤ dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) univ x r := by
       filter_upwards [self_mem_nhdsWithin] with r hr
       rw [hgeq]
       have hnorm : ω * ENNReal.ofReal r ^ n = c * (ω * ENNReal.ofReal (r / β) ^ n) := by
@@ -304,16 +304,16 @@ private theorem ae_density_bounds_of_lipschitz_graph :
             ring
         _ = H (T ∩ closedBall a (r / β)) / (ω * ENNReal.ofReal r ^ n) := by rw [hnorm]
         _ ≤ lam (closedBall x r) / (ω * ENNReal.ofReal r ^ n) := by gcongr
-        _ = dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x r :=
+        _ = dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) univ x r :=
           (densityQuotient_eq _ _ _ _).symm
-    calc c⁻¹ = liminf (fun r ↦ c⁻¹ * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ a (r / β)) (𝓝[>] 0) :=
+    calc c⁻¹ = liminf (fun r ↦ c⁻¹ * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) univ a (r / β)) (𝓝[>] 0) :=
           hlim.liminf_eq.symm
-      _ ≤ liminf (dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0) := liminf_le_liminf hle
+      _ ≤ liminf (dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0) := liminf_le_liminf hle
   · have hne : ∀ᶠ r in 𝓝[>] (0 : ℝ), lam (Γ ∩ closedBall x r) / lam (closedBall x r) ≠ 0 :=
       hq.eventually_ne one_ne_zero
-    have hle : ∀ᶠ r in 𝓝[>] (0 : ℝ), dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x r ≤
+    have hle : ∀ᶠ r in 𝓝[>] (0 : ℝ), dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) univ x r ≤
         (lam (Γ ∩ closedBall x r) / lam (closedBall x r))⁻¹ *
-          (c * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ a r) := by
+          (c * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) univ a r) := by
       filter_upwards [hne] with r hr
       have hΓB0 : lam (Γ ∩ closedBall x r) ≠ 0 := by
         intro h
@@ -330,7 +330,7 @@ private theorem ae_density_bounds_of_lipschitz_graph :
           (lam (Γ ∩ closedBall x r) / lam (closedBall x r))⁻¹ * lam (Γ ∩ closedBall x r) := by
         rw [hinv, ENNReal.div_mul_cancel hΓB0 hΓBtop]
       rw [hgeq]
-      calc dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x r = lam (closedBall x r) / (ω * ENNReal.ofReal r ^ n) :=
+      calc dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) univ x r = lam (closedBall x r) / (ω * ENNReal.ofReal r ^ n) :=
           densityQuotient_eq _ _ _ _
         _ = (lam (Γ ∩ closedBall x r) / lam (closedBall x r))⁻¹ * lam (Γ ∩ closedBall x r) /
               (ω * ENNReal.ofReal r ^ n) := by rw [← hBeq]
@@ -341,22 +341,22 @@ private theorem ae_density_bounds_of_lipschitz_graph :
             exact (hball x hxAc r).2
         _ = _ := by rw [mul_div_assoc, mul_div_assoc]
     have hlim : Tendsto (fun r ↦ (lam (Γ ∩ closedBall x r) / lam (closedBall x r))⁻¹ *
-        (c * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ a r)) (𝓝[>] 0) (𝓝 (1⁻¹ * (c * 1))) :=
+        (c * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) univ a r)) (𝓝[>] 0) (𝓝 (1⁻¹ * (c * 1))) :=
       ENNReal.Tendsto.mul (tendsto_inv_iff.2 hq) (Or.inl (by simp))
         (ENNReal.Tendsto.const_mul hg (Or.inl one_ne_zero)) (Or.inl (by simp [hc0]))
     rw [inv_one, mul_one, one_mul] at hlim
-    calc limsup (dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0)
+    calc limsup (dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0)
         ≤ limsup (fun r ↦ (lam (Γ ∩ closedBall x r) / lam (closedBall x r))⁻¹ *
-            (c * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ a r)) (𝓝[>] 0) := limsup_le_limsup hle
+            (c * dimensionalDensityQuotient (H.restrict T).toOuterMeasure (n : ℝ) univ a r)) (𝓝[>] 0) := limsup_le_limsup hle
       _ = c := hlim.limsup_eq
 
 private theorem ae_hasDensity_one_of_flat_covers :
-    ∀ (N n : ℕ) (A : Set (EuclideanSpace ℝ (Fin N))), μHE[n] A ≠ ∞ → NullMeasurableSet A μHE[n] → (∀ L : ℝ, 0 < L → L ≤ 1 → ∃ C : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)) × Set (EuclideanSpace ℝ (Fin N))), C.Countable ∧ (∀ c ∈ C, IsClosed c.2 ∧ ∀ y ∈ c.2, ∀ z ∈ c.2, ‖(y - z) - c.1.starProjection (y - z)‖ ≤ L * ‖c.1.starProjection (y - z)‖) ∧ A ⊆ ⋃ c ∈ C, c.2) → ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A, HasDimensionalDensityAt ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x 1 := by
+    ∀ (N n : ℕ) (A : Set (EuclideanSpace ℝ (Fin N))), μHE[n] A ≠ ∞ → NullMeasurableSet A μHE[n] → (∀ L : ℝ, 0 < L → L ≤ 1 → ∃ C : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)) × Set (EuclideanSpace ℝ (Fin N))), C.Countable ∧ (∀ c ∈ C, IsClosed c.2 ∧ ∀ y ∈ c.2, ∀ z ∈ c.2, ‖(y - z) - c.1.starProjection (y - z)‖ ≤ L * ‖c.1.starProjection (y - z)‖) ∧ A ⊆ ⋃ c ∈ C, c.2) → ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A, HasDimensionalDensityAt ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).toOuterMeasure (n : ℝ) univ x 1 := by
   intro N n A hA hAm hcov
   set lam : Measure (EuclideanSpace ℝ (Fin N)) := (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A
   set c : ℕ → ℝ≥0∞ := fun l ↦ ENNReal.ofReal (Real.sqrt (1 + (1 / ((l : ℝ) + 1)) ^ 2)) ^ n
-  have hstep : ∀ l : ℕ, ∀ᵐ x ∂lam, (c l)⁻¹ ≤ liminf (dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0) ∧
-      limsup (dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0) ≤ c l := by
+  have hstep : ∀ l : ℕ, ∀ᵐ x ∂lam, (c l)⁻¹ ≤ liminf (dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0) ∧
+      limsup (dimensionalDensityQuotient lam.toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0) ≤ c l := by
     intro l
     have hL0 : (0 : ℝ) < 1 / ((l : ℝ) + 1) := by positivity
     have hL1 : 1 / ((l : ℝ) + 1) ≤ 1 :=
@@ -467,30 +467,30 @@ private theorem measure_null_of_hausdorff_null_of_ball_bound :
     simpa using this
 
 private theorem exists_ball_bound_of_hasDensity :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞), θ ≠ ∞ → HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x θ → ∃ K j : ℕ, ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 / ((j : ℝ) + 1) → μ (closedBall x ρ) ≤ (K : ℝ≥0∞) * ENNReal.ofReal ρ ^ n := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞), θ ≠ ∞ → HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x θ → ∃ K j : ℕ, ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 / ((j : ℝ) + 1) → μ (closedBall x ρ) ≤ (K : ℝ≥0∞) * ENNReal.ofReal ρ ^ n := by
   intro N n μ x θ hθ hdens
-  have hω0 : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 :=
-    (realUnitBallVolume_pos _).ne'
-  have hωtop : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ :=
-    realUnitBallVolume_ne_top _ _
+  have hω0 : realUnitBallVolume (n : ℝ) ≠ 0 :=
+    (realUnitBallVolume_pos (by positivity)).ne'
+  have hωtop : realUnitBallVolume (n : ℝ) ≠ ∞ :=
+    realUnitBallVolume_ne_top _
   obtain ⟨m, hm⟩ := ENNReal.exists_nat_gt hθ
   obtain ⟨ε, hε, hεsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 (hdens (Iio_mem_nhds hm))
   obtain ⟨j, hj⟩ := exists_nat_one_div_lt (mem_Ioi.1 hε)
   obtain ⟨K, hK⟩ := ENNReal.exists_nat_gt (ENNReal.mul_ne_top (ENNReal.natCast_ne_top m) hωtop)
   refine ⟨K, j, fun ρ hρ hρj ↦ ?_⟩
-  have hlt : dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ρ < m := hεsub ⟨hρ, hρj.trans_lt hj⟩
+  have hlt : dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x ρ < m := hεsub ⟨hρ, hρj.trans_lt hj⟩
   rw [densityQuotient_eq] at hlt
-  have hD0 : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n ≠ 0 :=
+  have hD0 : realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n ≠ 0 :=
     mul_ne_zero hω0 (pow_ne_zero n (ENNReal.ofReal_pos.2 hρ).ne')
-  have hDtop : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n ≠ ∞ :=
+  have hDtop : realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n ≠ ∞ :=
     ENNReal.mul_ne_top hωtop (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
-  calc μ (closedBall x ρ) ≤ m * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) :=
+  calc μ (closedBall x ρ) ≤ m * (realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n) :=
         ((ENNReal.div_lt_iff (Or.inl hD0) (Or.inl hDtop)).1 hlt).le
-    _ = m * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n := (mul_assoc _ _ _).symm
+    _ = m * realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n := (mul_assoc _ _ _).symm
     _ ≤ K * ENNReal.ofReal ρ ^ n := mul_le_mul_left hK.le _
 
 private theorem weight_null_of_hausdorff_null :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (Z : Set (EuclideanSpace ℝ (Fin N))), μHE[n] Z = 0 → (∀ x ∈ Z, ∃ θ : ℝ≥0∞, θ ≠ ∞ ∧ HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x θ) → μ Z = 0 := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (Z : Set (EuclideanSpace ℝ (Fin N))), μHE[n] Z = 0 → (∀ x ∈ Z, ∃ θ : ℝ≥0∞, θ ≠ ∞ ∧ HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x θ) → μ Z = 0 := by
   intro N n μ Z hZ hdens
   let Zs : ℕ → ℕ → Set (EuclideanSpace ℝ (Fin N)) := fun K j ↦ {x | x ∈ Z ∧ ∀ ρ : ℝ, 0 < ρ →
     ρ ≤ 1 / ((j : ℝ) + 1) → μ (closedBall x ρ) ≤ (K : ℝ≥0∞) * ENNReal.ofReal ρ ^ n}
@@ -551,18 +551,18 @@ private theorem exists_isOpen_superset_measure_lt :
       _ < ζ := hεsum
 
 private theorem hausdorff_null_of_weight_null :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (U Z : Set (EuclideanSpace ℝ (Fin N))), IsOpen U → (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → μ K ≠ ∞) → Z ⊆ U → μ Z = 0 → (∀ x ∈ Z, 0 < limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0)) → μHE[n] Z = 0 := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (U Z : Set (EuclideanSpace ℝ (Fin N))), IsOpen U → (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → μ K ≠ ∞) → Z ⊆ U → μ Z = 0 → (∀ x ∈ Z, 0 < limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0)) → μHE[n] Z = 0 := by
   intro N n μ U Z hU hfin hZU hZ hpos
   have hcomp : ∀ (O A : Set (EuclideanSpace ℝ (Fin N))) (t : ℝ≥0∞), IsOpen O → A ⊆ O →
       (∀ x ∈ A, t ≤ limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ)
-        (Nat.cast_nonneg n) univ x) (𝓝[>] 0)) → t * μHE[n] A ≤ μ O :=
+        univ x) (𝓝[>] 0)) → t * μHE[n] A ≤ μ O :=
     fun O A t hO hAO hA ↦ mul_hausdorff_le_of_upper_density N n μ O A t hO hAO hA
   have hnull : ∀ t : ℝ≥0∞, t ≠ 0 →
-      μHE[n] {x | x ∈ Z ∧ t ≤ limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0)} = 0 := by
+      μHE[n] {x | x ∈ Z ∧ t ≤ limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0)} = 0 := by
     intro t ht
     by_contra hH
     obtain ⟨O, hO, hZO, -, hμO⟩ := exists_isOpen_superset_measure_lt N μ U
-      {x | x ∈ Z ∧ t ≤ limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0)} _ hU hfin
+      {x | x ∈ Z ∧ t ≤ limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0)} _ hU hfin
       ((sep_subset _ _).trans hZU) (measure_mono_null (sep_subset _ _) hZ) (ENNReal.mul_pos ht hH)
     exact (hcomp O _ t hO hZO fun x hx ↦ hx.2).not_gt hμO
   refine measure_mono_null (fun x hx ↦ ?_)
@@ -571,7 +571,7 @@ private theorem hausdorff_null_of_weight_null :
   exact mem_iUnion.2 ⟨m, hx, hm.le⟩
 
 private theorem exists_uniform_densityQuotient_lower :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (t : ℝ≥0∞), 0 < t → HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x t → ∃ m k : ℕ, ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 / ((k : ℝ) + 1) → (2 * ((m : ℝ≥0∞) + 1))⁻¹ ≤ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ρ := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (t : ℝ≥0∞), 0 < t → HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x t → ∃ m k : ℕ, ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 / ((k : ℝ) + 1) → (2 * ((m : ℝ≥0∞) + 1))⁻¹ ≤ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x ρ := by
   intro N n μ x t ht hdens
   obtain ⟨m, hm⟩ := ENNReal.exists_inv_nat_lt ht.ne'
   have hm1 : ((m : ℝ≥0∞) + 1)⁻¹ ≤ t :=
@@ -583,54 +583,54 @@ private theorem exists_uniform_densityQuotient_lower :
     refine lt_of_lt_of_le (ENNReal.inv_lt_inv.2 ?_) hm1
     calc (m : ℝ≥0∞) + 1 = 1 * ((m : ℝ≥0∞) + 1) := (one_mul _).symm
       _ < 2 * ((m : ℝ≥0∞) + 1) := ENNReal.mul_lt_mul_left ha0 hatop ENNReal.one_lt_two
-  have hS : dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ⁻¹' Ioi (2 * ((m : ℝ≥0∞) + 1))⁻¹ ∈ 𝓝[>] (0 : ℝ) :=
+  have hS : dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x ⁻¹' Ioi (2 * ((m : ℝ≥0∞) + 1))⁻¹ ∈ 𝓝[>] (0 : ℝ) :=
     Filter.tendsto_def.1 hdens _ (Ioi_mem_nhds hc)
   obtain ⟨u, hu, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 hS
   obtain ⟨k, hk⟩ := exists_nat_one_div_lt (show (0 : ℝ) < u from hu)
   refine ⟨m, k, fun ρ hρ hρk ↦ ?_⟩
-  have hρS : ρ ∈ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ⁻¹' Ioi (2 * ((m : ℝ≥0∞) + 1))⁻¹ :=
+  have hρS : ρ ∈ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x ⁻¹' Ioi (2 * ((m : ℝ≥0∞) + 1))⁻¹ :=
     hsub ⟨hρ, hρk.trans_lt hk⟩
   exact le_of_lt hρS
 
 private theorem densityQuotient_lower_closure :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (E : Set (EuclideanSpace ℝ (Fin N))) (c : ℝ≥0∞) (δ : ℝ), (∀ x ∈ E, ∀ ρ : ℝ, 0 < ρ → ρ ≤ δ → c ≤ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ρ) → ∀ y ∈ closure E, ∀ ρ : ℝ, 0 < ρ → ρ ≤ δ → c ≤ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y ρ := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (E : Set (EuclideanSpace ℝ (Fin N))) (c : ℝ≥0∞) (δ : ℝ), (∀ x ∈ E, ∀ ρ : ℝ, 0 < ρ → ρ ≤ δ → c ≤ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x ρ) → ∀ y ∈ closure E, ∀ ρ : ℝ, 0 < ρ → ρ ≤ δ → c ≤ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ y ρ := by
   intro N n μ E c δ hE y hy ρ hρ hρδ
-  have hω0 : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 :=
-    (realUnitBallVolume_pos _).ne'
-  have hωtop : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ :=
-    realUnitBallVolume_ne_top _ _
-  have hD0 : ∀ s : ℝ, 0 < s → realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal s ^ n ≠ 0 := fun s hs ↦
+  have hω0 : realUnitBallVolume (n : ℝ) ≠ 0 :=
+    (realUnitBallVolume_pos (by positivity)).ne'
+  have hωtop : realUnitBallVolume (n : ℝ) ≠ ∞ :=
+    realUnitBallVolume_ne_top _
+  have hD0 : ∀ s : ℝ, 0 < s → realUnitBallVolume (n : ℝ) * ENNReal.ofReal s ^ n ≠ 0 := fun s hs ↦
     mul_ne_zero hω0 (pow_ne_zero n (ENNReal.ofReal_pos.2 hs).ne')
-  have hDtop : ∀ s : ℝ, realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal s ^ n ≠ ∞ := fun s ↦
+  have hDtop : ∀ s : ℝ, realUnitBallVolume (n : ℝ) * ENNReal.ofReal s ^ n ≠ ∞ := fun s ↦
     ENNReal.mul_ne_top hωtop (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
-  have hiff : ∀ (z : EuclideanSpace ℝ (Fin N)) (s : ℝ), 0 < s → (c ≤ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ z s ↔
-      c * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal s ^ n) ≤ μ (closedBall z s)) := fun z s hs ↦ by
+  have hiff : ∀ (z : EuclideanSpace ℝ (Fin N)) (s : ℝ), 0 < s → (c ≤ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ z s ↔
+      c * (realUnitBallVolume (n : ℝ) * ENNReal.ofReal s ^ n) ≤ μ (closedBall z s)) := fun z s hs ↦ by
     rw [densityQuotient_eq]
     exact ENNReal.le_div_iff_mul_le (Or.inl (hD0 s hs)) (Or.inl (hDtop s))
   refine (hiff y ρ hρ).2 ?_
   have hbound : ∀ s ∈ Ioo 0 ρ,
-      c * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal s ^ n) ≤ μ (closedBall y ρ) := by
+      c * (realUnitBallVolume (n : ℝ) * ENNReal.ofReal s ^ n) ≤ μ (closedBall y ρ) := by
     rintro s ⟨hs0, hsρ⟩
     obtain ⟨x, hx, hyx⟩ := Metric.mem_closure_iff.1 hy (ρ - s) (sub_pos.2 hsρ)
-    calc c * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal s ^ n) ≤ μ (closedBall x s) :=
+    calc c * (realUnitBallVolume (n : ℝ) * ENNReal.ofReal s ^ n) ≤ μ (closedBall x s) :=
           (hiff x s hs0).1 (hE x hx s hs0 (hsρ.le.trans hρδ))
       _ ≤ μ (closedBall y ρ) :=
           measure_mono (Metric.closedBall_subset_closedBall' (by rw [dist_comm]; linarith))
-  have hlim : Tendsto (fun s : ℝ ↦ c * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal s ^ n)) (𝓝[<] ρ)
-      (𝓝 (c * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n))) :=
+  have hlim : Tendsto (fun s : ℝ ↦ c * (realUnitBallVolume (n : ℝ) * ENNReal.ofReal s ^ n)) (𝓝[<] ρ)
+      (𝓝 (c * (realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n))) :=
     ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul
       ((((ENNReal.continuous_pow n).comp ENNReal.continuous_ofReal).tendsto ρ).mono_left
         nhdsWithin_le_nhds) (Or.inr hωtop)) (Or.inl (hD0 ρ hρ))
   exact le_of_tendsto hlim (mem_of_superset (Ioo_mem_nhdsLT hρ) hbound)
 
 theorem nullMeasurableSet_carrier :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ), M ⊆ U → V.weight Mᶜ = 0 → (∀ x ∈ M, 0 < θ x ∧ HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x (ENNReal.ofReal (θ x))) → NullMeasurableSet M μHE[n] := by
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ), M ⊆ U → V.weight Mᶜ = 0 → (∀ x ∈ M, 0 < θ x ∧ HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ x (ENNReal.ofReal (θ x))) → NullMeasurableSet M μHE[n] := by
   intro N n U V M θ hMU hMc hθ
   have hU : IsOpen U := V.isOpen_domain
   have hfin : ∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → V.weight K ≠ ∞ :=
     V.weight_finite_on_compact
   set F : ℕ → ℕ → Set (EuclideanSpace ℝ (Fin N)) := fun m k ↦ {x | x ∈ M ∧ ∀ ρ : ℝ, 0 < ρ →
-    ρ ≤ 1 / ((k : ℝ) + 1) → (2 * ((m : ℝ≥0∞) + 1))⁻¹ ≤ dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ρ}
+    ρ ≤ 1 / ((k : ℝ) + 1) → (2 * ((m : ℝ≥0∞) + 1))⁻¹ ≤ dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) univ x ρ}
   obtain ⟨C, hCclosed, hCU, hCcover, -⟩ := hU.exists_iUnion_isClosed
   have hpiece : ∀ m k j, NullMeasurableSet (M ∩ closure (F m k ∩ C j)) μHE[n] := by
     intro m k j
@@ -639,7 +639,7 @@ theorem nullMeasurableSet_carrier :
     have hc0 : (0 : ℝ≥0∞) < (2 * ((m : ℝ≥0∞) + 1))⁻¹ :=
       ENNReal.inv_pos.2 (ENNReal.mul_ne_top ENNReal.ofNat_ne_top
         (ENNReal.add_ne_top.2 ⟨ENNReal.natCast_ne_top m, ENNReal.one_ne_top⟩))
-    have hlim : ∀ y ∈ closure (F m k ∩ C j), 0 < limsup (dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y) (𝓝[>] 0) := by
+    have hlim : ∀ y ∈ closure (F m k ∩ C j), 0 < limsup (dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) univ y) (𝓝[>] 0) := by
       intro y hy
       have hlow := densityQuotient_lower_closure N n V.weight (F m k ∩ C j) _ _
         (fun x hx ↦ hx.1.2) y hy
@@ -753,17 +753,17 @@ private theorem nondensity_points_null :
     inter_eq_left.2 (inter_subset_right.trans hrW)]
 
 private theorem restrict_eq_density_of_piece :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (W A : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ), IsOpen W → μ W ≠ ∞ → A ⊆ W → μHE[n] A ≠ ∞ → NullMeasurableSet A μHE[n] → (∀ x ∈ A, 0 < θ x ∧ HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x (ENNReal.ofReal (θ x))) → (∀ Z ⊆ A, μHE[n] Z = 0 → μ Z = 0) → (∀ Z ⊆ A, μ Z = 0 → μHE[n] Z = 0) → (∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A, HasDimensionalDensityAt ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x 1) → ∀ B : Set (EuclideanSpace ℝ (Fin N)), MeasurableSet B → μ (B ∩ A) = ∫⁻ x in B ∩ A, ENNReal.ofReal (θ x) ∂μHE[n] := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (W A : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ), IsOpen W → μ W ≠ ∞ → A ⊆ W → μHE[n] A ≠ ∞ → NullMeasurableSet A μHE[n] → (∀ x ∈ A, 0 < θ x ∧ HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x (ENNReal.ofReal (θ x))) → (∀ Z ⊆ A, μHE[n] Z = 0 → μ Z = 0) → (∀ Z ⊆ A, μ Z = 0 → μHE[n] Z = 0) → (∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A, HasDimensionalDensityAt ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict A).toOuterMeasure (n : ℝ) univ x 1) → ∀ B : Set (EuclideanSpace ℝ (Fin N)), MeasurableSet B → μ (B ∩ A) = ∫⁻ x in B ∩ A, ENNReal.ofReal (θ x) ∂μHE[n] := by
   intro N n μ W A θ hW hμW hAW hHA hAnm hθ hnullμ hnullH hdens B hB
   set H : Measure (EuclideanSpace ℝ (Fin N)) := μHE[n]
   set ρ : Measure (EuclideanSpace ℝ (Fin N)) := μ.restrict A with hρ
   set ν : Measure (EuclideanSpace ℝ (Fin N)) := H.restrict A with hν
-  let c : ℝ → ℝ≥0∞ := fun r ↦ realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n
+  let c : ℝ → ℝ≥0∞ := fun r ↦ realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ n
   have hc0 : ∀ r : ℝ, 0 < r → c r ≠ 0 := fun r hr ↦
-    mul_ne_zero (realUnitBallVolume_pos _).ne'
+    mul_ne_zero (realUnitBallVolume_pos (by positivity)).ne'
       (pow_ne_zero _ (ENNReal.ofReal_pos.2 hr).ne')
   have hctop : ∀ r : ℝ, c r ≠ ∞ := fun r ↦
-    ENNReal.mul_ne_top (realUnitBallVolume_ne_top _ _) (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
+    ENNReal.mul_ne_top (realUnitBallVolume_ne_top _) (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
   have : IsFiniteMeasure ρ :=
     isFiniteMeasure_restrict.2 (ne_top_of_le_ne_top hμW (measure_mono hAW))
   have : IsFiniteMeasure ν := isFiniteMeasure_restrict.2 hHA
@@ -827,7 +827,7 @@ private theorem restrict_eq_density_of_piece :
     _ = ∫⁻ x in B ∩ A, ENNReal.ofReal (θ x) ∂H := by rw [hν, Measure.restrict_restrict hB]
 
 theorem weight_eq_multiplicity_hausdorff :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ), M ⊆ U → V.weight Mᶜ = 0 → (∀ x ∈ M, 0 < θ x ∧ HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x (ENNReal.ofReal (θ x))) → (∀ L : ℝ, 0 < L → L ≤ 1 → ∃ C : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)) × Set (EuclideanSpace ℝ (Fin N))), C.Countable ∧ (∀ c ∈ C, IsClosed c.2 ∧ ∀ y ∈ c.2, ∀ z ∈ c.2, ‖(y - z) - c.1.starProjection (y - z)‖ ≤ L * ‖c.1.starProjection (y - z)‖) ∧ M ⊆ ⋃ c ∈ C, c.2) → (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → IntegrableOn θ (M ∩ K) μHE[n]) ∧ ∀ B : Set (EuclideanSpace ℝ (Fin N)), NullMeasurableSet B V.weight → V.weight B = ∫⁻ x in B ∩ M, ENNReal.ofReal (θ x) ∂μHE[n] := by
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ), M ⊆ U → V.weight Mᶜ = 0 → (∀ x ∈ M, 0 < θ x ∧ HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ x (ENNReal.ofReal (θ x))) → (∀ L : ℝ, 0 < L → L ≤ 1 → ∃ C : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)) × Set (EuclideanSpace ℝ (Fin N))), C.Countable ∧ (∀ c ∈ C, IsClosed c.2 ∧ ∀ y ∈ c.2, ∀ z ∈ c.2, ‖(y - z) - c.1.starProjection (y - z)‖ ≤ L * ‖c.1.starProjection (y - z)‖) ∧ M ⊆ ⋃ c ∈ C, c.2) → (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → IntegrableOn θ (M ∩ K) μHE[n]) ∧ ∀ B : Set (EuclideanSpace ℝ (Fin N)), NullMeasurableSet B V.weight → V.weight B = ∫⁻ x in B ∩ M, ENNReal.ofReal (θ x) ∂μHE[n] := by
   intro N n U V M θ hMU hMc hθ hcov
   have hU : IsOpen U := V.isOpen_domain
   have hfin : ∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → V.weight K ≠ ∞ :=
@@ -880,7 +880,7 @@ theorem weight_eq_multiplicity_hausdorff :
     rw [hp, ENNReal.mul_top (ht0 p)] at hle
     exact hWfin p (top_le_iff.1 hle)
   have hdens : ∀ p, ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict (A p),
-      HasDimensionalDensityAt ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict (A p)).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x 1 := fun p ↦
+      HasDimensionalDensityAt ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict (A p)).toOuterMeasure (n : ℝ) univ x 1 := fun p ↦
     ae_hasDensity_one_of_flat_covers N n (A p) (hAfin p) (hAnm p)
       fun L hL0 hL1 ↦ by
         obtain ⟨C, hCc, hCg, hMC⟩ := hcov L hL0 hL1

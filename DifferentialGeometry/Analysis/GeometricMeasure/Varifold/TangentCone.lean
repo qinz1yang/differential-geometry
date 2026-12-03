@@ -103,15 +103,15 @@ private theorem cylinder_bounds_of_vagueConverges :
     (le_of_tendsto_of_tendsto hLa hFlim (hev.mono fun j hj ↦ hj.1)).trans hμF⟩
 
 private theorem hasDensity_of_closedBall_scaling :
-    ∀ (N n : ℕ) (μ ν : Measure (EuclideanSpace ℝ (Fin N))) (y z : EuclideanSpace ℝ (Fin N)) (t δ : ℝ) (c θ : ℝ≥0∞), 0 < t → 0 < δ → c ≠ ∞ → (∀ ρ : ℝ, 0 < ρ → ρ < δ → ν (closedBall y ρ) = c * (ENNReal.ofReal (t⁻¹ ^ n) * μ (closedBall z (t * ρ)))) → MeasureTheory.HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ z θ → MeasureTheory.HasDimensionalDensityAt ν.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y (c * θ) := by
+    ∀ (N n : ℕ) (μ ν : Measure (EuclideanSpace ℝ (Fin N))) (y z : EuclideanSpace ℝ (Fin N)) (t δ : ℝ) (c θ : ℝ≥0∞), 0 < t → 0 < δ → c ≠ ∞ → (∀ ρ : ℝ, 0 < ρ → ρ < δ → ν (closedBall y ρ) = c * (ENNReal.ofReal (t⁻¹ ^ n) * μ (closedBall z (t * ρ)))) → MeasureTheory.HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) Set.univ z θ → MeasureTheory.HasDimensionalDensityAt ν.toOuterMeasure (n : ℝ) Set.univ y (c * θ) := by
   intro N n μ ν y z t δ c θ ht hδ hc hscale hμ
-  have hω0 : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 :=
+  have hω0 : realUnitBallVolume (n : ℝ) ≠ 0 :=
     (MeasureTheory.realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
-  have hωtop : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := ENNReal.ofReal_ne_top
+  have hωtop : realUnitBallVolume (n : ℝ) ≠ ∞ := ENNReal.ofReal_ne_top
   have hs : Tendsto (fun ρ : ℝ ↦ t * ρ) (𝓝[>] 0) (𝓝[>] 0) :=
     tendsto_nhdsWithin_iff.2 ⟨((continuous_const_mul t).tendsto' 0 0 (mul_zero t)).mono_left
       nhdsWithin_le_nhds, eventually_nhdsWithin_of_forall fun ρ hρ ↦ mul_pos ht hρ⟩
-  have hlim : Tendsto (fun ρ ↦ c * MeasureTheory.dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ z (t * ρ)) (𝓝[>] 0) (𝓝 (c * θ)) :=
+  have hlim : Tendsto (fun ρ ↦ c * MeasureTheory.dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) Set.univ z (t * ρ)) (𝓝[>] 0) (𝓝 (c * θ)) :=
     ENNReal.Tendsto.const_mul (Tendsto.comp hμ hs) (Or.inr hc)
   refine hlim.congr' ?_
   filter_upwards [Ioo_mem_nhdsGT hδ] with ρ hρ
@@ -258,7 +258,7 @@ private theorem restricted_hasDensity :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (t R : ℝ) (_ : 0 < t)
       (c θ : ℝ≥0∞) (W : Varifold n (ball (0 : EuclideanSpace ℝ (Fin N)) R))
       (y : EuclideanSpace ℝ (Fin N)), c ≠ ∞ →
-      W.toMeasure = c • (V.rescaledMeasure x t).restrict (ball (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) → y ∈ ball (0 : EuclideanSpace ℝ (Fin N)) R → MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ (x + t • y) θ → MeasureTheory.HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y (c * θ) := by
+      W.toMeasure = c • (V.rescaledMeasure x t).restrict (ball (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) → y ∈ ball (0 : EuclideanSpace ℝ (Fin N)) R → MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) Set.univ (x + t • y) θ → MeasureTheory.HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) Set.univ y (c * θ) := by
   intro N n U V x t R ht c θ W y hc hW hy hθ
   have hδ : 0 < R - ‖y‖ := sub_pos.2 (mem_ball_zero_iff.1 hy)
   refine hasDensity_of_closedBall_scaling N n V.weight W.weight
@@ -276,7 +276,7 @@ private theorem restricted_hasDensity :
     (rescaledMeasure_prod_univ N n U V x t ht).2 y ρ]
 
 private theorem ae_hasDensity_of_restricted :
-    ∀ (N n : ℕ) (U Ω : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (W : Varifold n Ω) (c : ℝ≥0∞), c ≠ 0 → c ≠ ∞ → W.toMeasure = c • V.toMeasure.restrict (Ω ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) → (∀ᵐ y ∂W.weight, ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y θ ∧ 1 ≤ θ) → ∀ᵐ y ∂V.weight, y ∈ Ω → ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y θ ∧ c⁻¹ ≤ θ := by
+    ∀ (N n : ℕ) (U Ω : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (W : Varifold n Ω) (c : ℝ≥0∞), c ≠ 0 → c ≠ ∞ → W.toMeasure = c • V.toMeasure.restrict (Ω ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) → (∀ᵐ y ∂W.weight, ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) Set.univ y θ ∧ 1 ≤ θ) → ∀ᵐ y ∂V.weight, y ∈ Ω → ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) Set.univ y θ ∧ c⁻¹ ≤ θ := by
   intro N n U Ω V W c hc0 hctop hW hdens
   have hΩ : MeasurableSet Ω := W.isOpen_domain.measurableSet
   have hweight : W.weight = c • V.weight.restrict Ω := by
@@ -417,23 +417,23 @@ private theorem tendsto_rescaledMeasure_closedBall_prod :
     ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U)
       (x : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞) (R : ℝ),
       MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-        (Nat.cast_nonneg n) Set.univ x θ → 0 < R → ∀ (t : ℕ → ℝ) (_ : ∀ j, 0 < t j),
+        Set.univ x θ → 0 < R → ∀ (t : ℕ → ℝ) (_ : ∀ j, 0 < t j),
       Tendsto t atTop (𝓝 0) →
       Tendsto (fun j ↦ (V.rescaledMeasure x (t j))
         (closedBall (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ
           (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))))) atTop
-        (𝓝 (θ * MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+        (𝓝 (θ * MeasureTheory.realUnitBallVolume (n : ℝ) *
           ENNReal.ofReal R ^ n)) := by
   intro N n U V x θ R hθ hR t ht ht0
   have htR : Tendsto (fun j ↦ t j * R) atTop (𝓝[>] (0 : ℝ)) :=
     tendsto_nhdsWithin_iff.2 ⟨by simpa using ht0.mul_const R,
       Eventually.of_forall fun j ↦ mul_pos (ht j) hR⟩
   have hD : Tendsto (fun j ↦ MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure
-      (n : ℝ) (Nat.cast_nonneg n) Set.univ x (t j * R)) atTop (𝓝 θ) := hθ.comp htR
+      (n : ℝ) Set.univ x (t j * R)) atTop (𝓝 θ) := hθ.comp htR
   have hone : ∀ j, ENNReal.ofReal ((t j)⁻¹ ^ n) *
-      (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+      (MeasureTheory.realUnitBallVolume (n : ℝ) *
         ENNReal.ofReal (t j * R) ^ n) =
-      MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal R ^ n := by
+      MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal R ^ n := by
     intro j
     have ht0' : (0 : ℝ) < t j := ht j
     have hpow : ENNReal.ofReal (t j * R) ^ n =
@@ -447,25 +447,25 @@ private theorem tendsto_rescaledMeasure_closedBall_prod :
         (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
     rw [hpow, hinv]
     calc (ENNReal.ofReal (t j) ^ n)⁻¹ *
-          (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+          (MeasureTheory.realUnitBallVolume (n : ℝ) *
             (ENNReal.ofReal (t j) ^ n * ENNReal.ofReal R ^ n))
         = ((ENNReal.ofReal (t j) ^ n)⁻¹ * ENNReal.ofReal (t j) ^ n) *
-            (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+            (MeasureTheory.realUnitBallVolume (n : ℝ) *
               ENNReal.ofReal R ^ n) := by ring
-      _ = MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+      _ = MeasureTheory.realUnitBallVolume (n : ℝ) *
             ENNReal.ofReal R ^ n := by rw [hA, one_mul]
   have hmass : ∀ j, (V.rescaledMeasure x (t j))
       (closedBall (0 : EuclideanSpace ℝ (Fin N)) R ×ˢ
         (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N))))) =
       MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-        (Nat.cast_nonneg n) Set.univ x (t j * R) *
-        (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+        Set.univ x (t j * R) *
+        (MeasureTheory.realUnitBallVolume (n : ℝ) *
           ENNReal.ofReal R ^ n) := by
     intro j
     have hwt : V.weight (closedBall x (t j * R)) =
         MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-          (Nat.cast_nonneg n) Set.univ x (t j * R) *
-          (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+          Set.univ x (t j * R) *
+          (MeasureTheory.realUnitBallVolume (n : ℝ) *
             ENNReal.ofReal (t j * R) ^ n) := by
       rw [MeasureTheory.dimensionalDensityQuotient, Set.univ_inter, Measure.toOuterMeasure_apply,
         ENNReal.rpow_natCast,
@@ -480,34 +480,34 @@ private theorem tendsto_rescaledMeasure_closedBall_prod :
     rw [(rescaledMeasure_prod_univ N n U V x (t j) (ht j)).2 0 R, hx0, hwt]
     calc ENNReal.ofReal ((t j)⁻¹ ^ n) *
           (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-            (Nat.cast_nonneg n) Set.univ x (t j * R) *
-            (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+            Set.univ x (t j * R) *
+            (MeasureTheory.realUnitBallVolume (n : ℝ) *
               ENNReal.ofReal (t j * R) ^ n))
         = (ENNReal.ofReal ((t j)⁻¹ ^ n) *
-            (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+            (MeasureTheory.realUnitBallVolume (n : ℝ) *
               ENNReal.ofReal (t j * R) ^ n)) *
             MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-              (Nat.cast_nonneg n) Set.univ x (t j * R) := by ring
-      _ = (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+              Set.univ x (t j * R) := by ring
+      _ = (MeasureTheory.realUnitBallVolume (n : ℝ) *
             ENNReal.ofReal R ^ n) *
             MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-              (Nat.cast_nonneg n) Set.univ x (t j * R) := by rw [hone j]
+              Set.univ x (t j * R) := by rw [hone j]
       _ = MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-            (Nat.cast_nonneg n) Set.univ x (t j * R) *
-            (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+            Set.univ x (t j * R) *
+            (MeasureTheory.realUnitBallVolume (n : ℝ) *
               ENNReal.ofReal R ^ n) := by ring
-  have hcne : MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+  have hcne : MeasureTheory.realUnitBallVolume (n : ℝ) *
       ENNReal.ofReal R ^ n ≠ ∞ :=
     ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
-  have hlim : Tendsto (fun j ↦ MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+  have hlim : Tendsto (fun j ↦ MeasureTheory.realUnitBallVolume (n : ℝ) *
       ENNReal.ofReal R ^ n * MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure
-        (n : ℝ) (Nat.cast_nonneg n) Set.univ x (t j * R)) atTop
-      (𝓝 ((θ * MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)) *
+        (n : ℝ) Set.univ x (t j * R)) atTop
+      (𝓝 ((θ * MeasureTheory.realUnitBallVolume (n : ℝ)) *
         ENNReal.ofReal R ^ n)) := by
     have h := (ENNReal.continuous_const_mul hcne).continuousAt.tendsto.comp hD
-    have h' : (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
-        ENNReal.ofReal R ^ n) * θ = (θ * MeasureTheory.realUnitBallVolume (n : ℝ)
-          (Nat.cast_nonneg n)) * ENNReal.ofReal R ^ n := by ring
+    have h' : (MeasureTheory.realUnitBallVolume (n : ℝ) *
+        ENNReal.ofReal R ^ n) * θ =
+          (θ * MeasureTheory.realUnitBallVolume (n : ℝ)) * ENNReal.ofReal R ^ n := by ring
     rwa [h'] at h
   refine Tendsto.congr' (Eventually.of_forall fun j ↦ ?_) hlim
   exact ((hmass j).trans (mul_comm _ _)).symm
@@ -561,20 +561,20 @@ theorem ball_mass_of_isVarifoldTangent :
       (x : EuclideanSpace ℝ (Fin N)) (θ₀ : ℝ)
       (C : Varifold n (univ : Set (EuclideanSpace ℝ (Fin N))))
       (_hθ : MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-        (Nat.cast_nonneg n) Set.univ x (ENNReal.ofReal θ₀)),
+        Set.univ x (ENNReal.ofReal θ₀)),
       isVarifoldTangent V x C → ∀ ρ : ℝ, 0 < ρ →
       C.weight (closedBall 0 ρ) = ENNReal.ofReal θ₀ *
-        MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n := by
+        MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n := by
   intro N n U V x θ₀ C hθ hC ρ hρ
   obtain ⟨t, ht_pos, ht_lim, hconv⟩ := hC
   set L : ℝ → ℝ≥0∞ := fun r ↦ ENNReal.ofReal θ₀ *
-    MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n
+    MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ n
   have hmass : ∀ r : ℝ, 0 < r → Tendsto (fun j ↦ (V.rescaledMeasure x (t j))
       (closedBall (0 : EuclideanSpace ℝ (Fin N)) r ×ˢ
         (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))))) atTop (𝓝 (L r)) :=
     fun r hr ↦ tendsto_rescaledMeasure_closedBall_prod N n U V x _ r hθ hr t ht_pos ht_lim
   have hc : ENNReal.ofReal θ₀ *
-      MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ :=
+      MeasureTheory.realUnitBallVolume (n : ℝ) ≠ ∞ :=
     ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top
   have hL : ∀ r, L r ≠ ∞ :=
     fun r ↦ ENNReal.mul_ne_top hc (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
@@ -963,12 +963,12 @@ theorem density_lower_bound_of_isVarifoldTangent :
         ENNReal.ofReal ρ ^ n) (𝓝[>] 0) (𝓝 0) →
       Tendsto (fun ρ : ℝ ↦ V.weight {y | y ∈ closedBall x ρ ∧ ¬ ∃ θ : ℝ≥0∞,
         MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-          (Nat.cast_nonneg n) Set.univ y θ ∧ ENNReal.ofReal τ ≤ θ} /
+          Set.univ y θ ∧ ENNReal.ofReal τ ≤ θ} /
         ENNReal.ofReal ρ ^ n) (𝓝[>] 0) (𝓝 0) →
       ∀ C : Varifold n (univ : Set (EuclideanSpace ℝ (Fin N))), isVarifoldTangent V x C →
         ∀ᵐ y ∂C.weight, ∃ θ : ℝ≥0∞,
           MeasureTheory.HasDimensionalDensityAt C.weight.toOuterMeasure (n : ℝ)
-            (Nat.cast_nonneg n) Set.univ y θ ∧ ENNReal.ofReal τ ≤ θ := by
+            Set.univ y θ ∧ ENNReal.ofReal τ ≤ θ := by
   intro N n U V x τ hV hx hτ hvar hbad C hC
   obtain ⟨t, ht0, ht, hconv⟩ := hC
   obtain ⟨c, hc⟩ : ∃ c : ℝ≥0∞, c = (ENNReal.ofReal τ)⁻¹ := ⟨_, rfl⟩
@@ -981,7 +981,7 @@ theorem density_lower_bound_of_isVarifoldTangent :
   obtain ⟨ε, hε, hεU⟩ := Metric.isOpen_iff.1 V.isOpen_domain x hx
   suffices key : ∀ R : ℝ, 0 < R → ∀ᵐ y ∂C.weight, y ∈ ball (0 : EuclideanSpace ℝ (Fin N)) R →
       ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt C.weight.toOuterMeasure (n : ℝ)
-        (Nat.cast_nonneg n) Set.univ y θ ∧ ENNReal.ofReal τ ≤ θ by
+        Set.univ y θ ∧ ENNReal.ofReal τ ≤ θ by
     filter_upwards [ae_all_iff.2 fun k : ℕ ↦ key ((k : ℝ) + 1) k.cast_add_one_pos] with y hy
     obtain ⟨k, hk⟩ := exists_nat_gt ‖y‖
     exact hy k (mem_ball_zero_iff.2 (hk.trans (lt_add_one _)))
@@ -1046,9 +1046,9 @@ theorem density_lower_bound_of_isVarifoldTangent :
   have hdens : ∀ i : ℕ, ∀ y ∈ ball (0 : EuclideanSpace ℝ (Fin N)) R \ {y |
       x + t (i + j₀) • y ∈ {z | ¬ ∃ θ : ℝ≥0∞,
         MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-          (Nat.cast_nonneg n) Set.univ z θ ∧ ENNReal.ofReal τ ≤ θ}},
+          Set.univ z θ ∧ ENNReal.ofReal τ ≤ θ}},
       ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt (W i).weight.toOuterMeasure (n : ℝ)
-        (Nat.cast_nonneg n) Set.univ y θ ∧ 1 ≤ θ := by
+        Set.univ y θ ∧ 1 ≤ θ := by
     rintro i y ⟨hyR, hyE⟩
     simp only [mem_ofPred_eq, not_not] at hyE
     obtain ⟨θ, hθ, hτθ⟩ := hyE
@@ -1058,7 +1058,7 @@ theorem density_lower_bound_of_isVarifoldTangent :
       isRelCompactOpenIn O (ball (0 : EuclideanSpace ℝ (Fin N)) R) →
       Tendsto (fun i ↦ (W i).weight ({y | x + t (i + j₀) • y ∈
         {z | ¬ ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure
-          (n : ℝ) (Nat.cast_nonneg n) Set.univ z θ ∧ ENNReal.ofReal τ ≤ θ}} ∩ O)) atTop
+          (n : ℝ) Set.univ z θ ∧ ENNReal.ofReal τ ≤ θ}} ∩ O)) atTop
         (𝓝 0) := by
     intro O hO
     have h := ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul
@@ -1072,7 +1072,7 @@ theorem density_lower_bound_of_isVarifoldTangent :
   obtain ⟨-, -, hC'ae⟩ := Density.density_semicontinuity N n (ball (0 : EuclideanSpace ℝ (Fin N)) R)
     W C' (fun i ↦ {y | x + t (i + j₀) • y ∈
       {z | ¬ ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure
-        (n : ℝ) (Nat.cast_nonneg n) Set.univ z θ ∧ ENNReal.ofReal τ ≤ θ}})
+        (n : ℝ) Set.univ z θ ∧ ENNReal.ofReal τ ≤ θ}})
     hRadon hWlb hliminf hdens hbadW
   have h := ae_hasDensity_of_restricted N n univ (ball (0 : EuclideanSpace ℝ (Fin N)) R)
     C C' c hc0 hctop hC' hC'ae
@@ -1257,7 +1257,7 @@ theorem exists_vagueConverges_rescaledMeasure_of_tendsto_variation :
       (x : EuclideanSpace ℝ (Fin N)) (θ₀ : ℝ) (hV : V.hasLocallyBoundedFirstVariation),
       x ∈ U → 0 < θ₀ →
       MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-        (Nat.cast_nonneg n) Set.univ x (ENNReal.ofReal θ₀) →
+        Set.univ x (ENNReal.ofReal θ₀) →
       Tendsto (fun ρ : ℝ ↦ ENNReal.ofReal ρ * V.totalVariationMeasure hV (closedBall x ρ) /
         ENNReal.ofReal ρ ^ n) (𝓝[>] 0) (𝓝 0) →
       ∀ (t : ℕ → ℝ) (_ : ∀ j, 0 < t j), Tendsto t atTop (𝓝 0) →
@@ -1284,7 +1284,7 @@ theorem exists_vagueConverges_rescaledMeasure_of_tendsto_variation :
           _ ≤ dist z.1 z₀ + dist z₀ 0 := dist_triangle _ _ _
           _ ≤ R + ‖z₀‖ := by rw [dist_zero_right]; linarith
           _ ≤ max (R + ‖z₀‖) 1 := le_max_left _ _
-      have hL : ENNReal.ofReal θ₀ * MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
+      have hL : ENNReal.ofReal θ₀ * MeasureTheory.realUnitBallVolume (n : ℝ) *
           ENNReal.ofReal (max (R + ‖z₀‖) 1) ^ n ≠ ∞ :=
         ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)
           (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)

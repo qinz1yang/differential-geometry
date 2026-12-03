@@ -19,12 +19,12 @@ variable {X : Type*} [MetricSpace X]
 
 private theorem hausdorff_upperDensity_superlevel_eq_zero
     {n : ℝ} (hn : 0 ≤ n) {A : Set X}
-    (hA : (hausdorffOuterMeasure n hn).IsCaratheodory A)
-    (hAfin : hausdorffOuterMeasure n hn A < ∞)
+    (hA : (hausdorffOuterMeasure n).IsCaratheodory A)
+    (hAfin : hausdorffOuterMeasure n A < ∞)
     {t : ℝ≥0∞} (ht : 1 < t) :
-    hausdorffOuterMeasure n hn
-      {x | x ∈ A ∧ t ≤ dimensionalUpperDensity (hausdorffOuterMeasure n hn) n hn A x} = 0 := by
-  let H : OuterMeasure X := hausdorffOuterMeasure n hn
+    hausdorffOuterMeasure n
+      {x | x ∈ A ∧ t ≤ dimensionalUpperDensity (hausdorffOuterMeasure n) n A x} = 0 := by
+  let H : OuterMeasure X := hausdorffOuterMeasure n
   have hH : OuterMeasure.IsBorelRegular H := hausdorffOuterMeasure_isBorelRegular hn
   let η := OuterMeasure.restrict A H
   have hη : OuterMeasure.IsBorelRegular η := hH.restrict hA hAfin
@@ -32,7 +32,7 @@ private theorem hausdorff_upperDensity_superlevel_eq_zero
     ⟨fun _ : ℕ => univ, fun _ => ⟨isOpen_univ, by
       simpa only [η, OuterMeasure.restrict_apply, univ_inter] using hAfin⟩,
       iUnion_const univ⟩
-  let E := {x | x ∈ A ∧ t ≤ dimensionalUpperDensity H n hn A x}
+  let E := {x | x ∈ A ∧ t ≤ dimensionalUpperDensity H n A x}
   have hEA : E ⊆ A := fun _ hx => hx.1
   have hηE : η E = H E := by
     rw [OuterMeasure.restrict_apply, inter_eq_left.mpr hEA]
@@ -41,7 +41,7 @@ private theorem hausdorff_upperDensity_superlevel_eq_zero
       refine le_iInf fun U => le_iInf fun hEU => le_iInf fun hU => ?_
       have hcomp := mul_hausdorffOuterMeasure_le_of_le_dimensionalUpperDensity H
         hH.borel_le_caratheodory hn E (A ∩ U) t (fun x hx => by
-          rw [dimensionalUpperDensity_inter_of_mem_nhds H n hn A U x (hU.mem_nhds (hEU hx))]
+          rw [dimensionalUpperDensity_inter_of_mem_nhds H n A U x (hU.mem_nhds (hEU hx))]
           exact hx.2)
       simpa only [η, OuterMeasure.restrict_apply, inter_comm U A] using hcomp
     _ = η E := (hη.measure_eq_iInf_isOpen_of_closedSetsAreGDelta hopen
@@ -55,13 +55,13 @@ private theorem hausdorff_upperDensity_superlevel_eq_zero
 
 theorem hausdorffOuterMeasure_upperDensity_superlevel_eq_zero
     {n : ℝ} (hn : 0 ≤ n) {A : Set X}
-    (hA : (hausdorffOuterMeasure n hn).IsCaratheodory A)
-    (hAfin : hausdorffOuterMeasure n hn A < ∞) :
-    hausdorffOuterMeasure n hn
-      {x | x ∈ A ∧ 1 < dimensionalUpperDensity (hausdorffOuterMeasure n hn) n hn A x} = 0 := by
+    (hA : (hausdorffOuterMeasure n).IsCaratheodory A)
+    (hAfin : hausdorffOuterMeasure n A < ∞) :
+    hausdorffOuterMeasure n
+      {x | x ∈ A ∧ 1 < dimensionalUpperDensity (hausdorffOuterMeasure n) n A x} = 0 := by
   apply measure_mono_null (t := ⋃ (q : ℚ) (_ : 1 < (Real.toNNReal q : ℝ≥0∞)),
     {x | x ∈ A ∧ (Real.toNNReal q : ℝ≥0∞) ≤
-      dimensionalUpperDensity (hausdorffOuterMeasure n hn) n hn A x})
+      dimensionalUpperDensity (hausdorffOuterMeasure n) n A x})
   · intro x hx
     obtain ⟨q, _, hq, hqx⟩ := ENNReal.lt_iff_exists_rat_btwn.mp hx.2
     exact mem_iUnion.mpr ⟨q, mem_iUnion.mpr ⟨hq, hx.1, hqx.le⟩⟩
@@ -74,28 +74,28 @@ variable [MeasurableSpace X] [BorelSpace X]
 
 theorem ae_hausdorff_dimensionalUpperDensity_le_one
     {n : ℝ} (hn : 0 ≤ n) {A : Set X}
-    (hA : (hausdorffOuterMeasure n hn).IsCaratheodory A)
-    (hAfin : hausdorffOuterMeasure n hn A < ∞) :
-    ∀ᵐ x ∂normalizedHausdorffMeasureReal n hn,
-      x ∈ A → dimensionalUpperDensity (hausdorffOuterMeasure n hn) n hn A x ≤ 1 := by
+    (hA : (hausdorffOuterMeasure n).IsCaratheodory A)
+    (hAfin : hausdorffOuterMeasure n A < ∞) :
+    ∀ᵐ x ∂normalizedHausdorffMeasureReal n,
+      x ∈ A → dimensionalUpperDensity (hausdorffOuterMeasure n) n A x ≤ 1 := by
   rw [ae_iff]
-  change (normalizedHausdorffMeasureReal n hn).toOuterMeasure _ = 0
+  change (normalizedHausdorffMeasureReal n).toOuterMeasure _ = 0
   rw [normalizedHausdorffMeasureReal_toOuterMeasure hn]
   simpa only [not_imp, not_le] using hausdorffOuterMeasure_upperDensity_superlevel_eq_zero hn hA hAfin
 
 theorem hausdorffOuterMeasure_upperDensity_bounds
     {n : ℝ} (hn : 0 ≤ n) {A : Set X}
-    (hA : (hausdorffOuterMeasure n hn).IsCaratheodory A)
-    (hAfin : hausdorffOuterMeasure n hn A < ∞) :
-    ∀ᵐ x ∂normalizedHausdorffMeasureReal n hn, x ∈ A →
-      (2 : ℝ≥0∞) ^ (-n) ≤ dimensionalUpperDensity (hausdorffOuterMeasure n hn) n hn A x ∧
-      dimensionalUpperDensity (hausdorffOuterMeasure n hn) n hn A x ≤ 1 := by
-  have hfin : ∀ δ : ℝ, 0 < δ → hausdorffContentOuter n hn (ENNReal.ofReal δ) A < ∞ :=
-    fun δ hδ => (hausdorffContentOuter_le_hausdorffMeasure n hn (ENNReal.ofReal_pos.mpr hδ) A).trans_lt hAfin
+    (hA : (hausdorffOuterMeasure n).IsCaratheodory A)
+    (hAfin : hausdorffOuterMeasure n A < ∞) :
+    ∀ᵐ x ∂normalizedHausdorffMeasureReal n, x ∈ A →
+      (2 : ℝ≥0∞) ^ (-n) ≤ dimensionalUpperDensity (hausdorffOuterMeasure n) n A x ∧
+      dimensionalUpperDensity (hausdorffOuterMeasure n) n A x ≤ 1 := by
+  have hfin : ∀ δ : ℝ, 0 < δ → hausdorffContentOuter n (ENNReal.ofReal δ) A < ∞ :=
+    fun δ hδ => (hausdorffContentOuter_le_hausdorffMeasure n (ENNReal.ofReal_pos.mpr hδ) A).trans_lt hAfin
   filter_upwards [ae_hausdorff_dimensionalUpperDensity_le_one hn hA hAfin,
     ae_hausdorff_content_dimensionalUpperDensity_ge_two_neg hn hfin] with x hxupper hxlower hxA
   exact ⟨(hxlower hxA).trans (limsup_le_limsup (Eventually.of_forall fun r =>
-    ENNReal.div_le_div_right (hausdorffContentOuter_le_hausdorffMeasure n hn (by simp) _) _)),
+    ENNReal.div_le_div_right (hausdorffContentOuter_le_hausdorffMeasure n (by simp) _) _)),
     hxupper hxA⟩
 
 end Borel
@@ -108,20 +108,20 @@ open MeasureTheory
 
 theorem ae_dimensionalUpperDensity_hausdorff_le_one
     {X : Type*} [MetricSpace X] {n : ℝ} (hn : 0 ≤ n) {A : Set X}
-    (hA : (hausdorffOuterMeasure n hn).IsCaratheodory A)
-    (hAfin : hausdorffOuterMeasure n hn A < ∞) :
-    ∀ᵐ x ∂hausdorffOuterMeasure (X := X) n hn,
-      x ∈ A → dimensionalUpperDensity (hausdorffOuterMeasure n hn) n hn A x ≤ 1 := by
+    (hA : (hausdorffOuterMeasure n).IsCaratheodory A)
+    (hAfin : hausdorffOuterMeasure n A < ∞) :
+    ∀ᵐ x ∂hausdorffOuterMeasure (X := X) n,
+      x ∈ A → dimensionalUpperDensity (hausdorffOuterMeasure n) n A x ≤ 1 := by
   rw [ae_iff]
   simpa only [not_imp, not_le] using
     hausdorffOuterMeasure_upperDensity_superlevel_eq_zero hn hA hAfin
 
 theorem ae_two_rpow_neg_le_dimensionalUpperDensity_hausdorffContent
     {X : Type*} [MetricSpace X] {n : ℝ} (hn : 0 ≤ n) {A : Set X}
-    (hfin : ∀ δ : ℝ, 0 < δ → hausdorffContent n hn (ENNReal.ofReal δ) A < ∞) :
-    ∀ᵐ x ∂hausdorffOuterMeasure (X := X) n hn,
+    (hfin : ∀ δ : ℝ, 0 < δ → hausdorffContent n (ENNReal.ofReal δ) A < ∞) :
+    ∀ᵐ x ∂hausdorffOuterMeasure (X := X) n,
       x ∈ A → (2 : ℝ≥0∞) ^ (-n) ≤
-        dimensionalUpperDensity (hausdorffContentOuter n hn ∞) n hn A x := by
+        dimensionalUpperDensity (hausdorffContentOuter n ∞) n A x := by
   rw [ae_iff]
   simpa only [not_imp, not_le] using
     hausdorffOuterMeasure_upperDensity_lt_two_neg_eq_zero hn hfin

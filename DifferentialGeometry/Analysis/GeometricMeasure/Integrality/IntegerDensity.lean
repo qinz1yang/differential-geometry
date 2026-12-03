@@ -784,12 +784,12 @@ private theorem exists_diagonal_weakly_converging_subseq : ∀ (P : ℕ) (μ : �
 
 private theorem ae_closedBall_growth : ∀ (P n : ℕ) (ν : Measure (Eucl P)), ν univ < ∞ → ∀ᵐ x ∂(μHE[n] : Measure (Eucl P)), ∃ C r₀ : ℝ, 0 < r₀ ∧ ∀ r ∈ Ioo (0 : ℝ) r₀, ν (closedBall x r) < ENNReal.ofReal (C * r ^ n) := by
   intro P n ν hν
-  obtain ⟨ω, hω⟩ : ∃ ω, realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) = ω := ⟨_, rfl⟩
+  obtain ⟨ω, hω⟩ : ∃ ω, realUnitBallVolume (n : ℝ) = ω := ⟨_, rfl⟩
   have hω0 : ω ≠ 0 :=
     hω ▸ (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
-  have hωtop : ω ≠ ∞ := hω ▸ realUnitBallVolume_ne_top _ _
+  have hωtop : ω ≠ ∞ := hω ▸ realUnitBallVolume_ne_top _
   obtain ⟨A, hA⟩ : ∃ A : Set (Eucl P),
-      A = {x | ¬dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x < ∞} := ⟨_, rfl⟩
+      A = {x | ¬dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) univ x < ∞} := ⟨_, rfl⟩
   have hH : (μH[(n : ℝ)] : Measure (Eucl P)) A = 0 := by
     by_contra hne
     obtain ⟨M, hM⟩ := ENNReal.exists_nat_mul_gt (mul_ne_zero hω0 hne)
@@ -814,7 +814,7 @@ private theorem ae_closedBall_growth : ∀ (P n : ℕ) (ν : Measure (Eucl P)), 
       (M : ℝ≥0∞) * (ω * ENNReal.ofReal b.2 ^ (n : ℝ)) ≤ ν (closedBall b.1 b.2)}
     have hfine : ∀ x ∈ A, ∃ r, (x, r) ∈ B := by
       intro x hx
-      have hMx : (M : ℝ≥0∞) < dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x := by
+      have hMx : (M : ℝ≥0∞) < dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) univ x := by
         rw [hA, mem_ofPred_eq, not_lt_top_iff] at hx
         rw [hx]
         exact ENNReal.natCast_lt_top M
@@ -893,16 +893,16 @@ private theorem ae_closedBall_growth : ∀ (P n : ℕ) (ν : Measure (Eucl P)), 
   have hHE : (μHE[n] : Measure (Eucl P)) A = 0 := by
     rw [Measure.euclideanHausdorffMeasure_def, Measure.smul_apply, hH, smul_zero]
   have hae : ∀ᵐ x ∂(μHE[n] : Measure (Eucl P)),
-      dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x < ∞ := by
+      dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) univ x < ∞ := by
     rw [ae_iff, ← hA]
     exact hHE
   filter_upwards [hae] with x hx
-  set b : ℝ≥0∞ := dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x + 1 with hb
+  set b : ℝ≥0∞ := dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) univ x + 1 with hb
   have hb_top : b ≠ ∞ := ENNReal.add_ne_top.2 ⟨hx.ne, ENNReal.one_ne_top⟩
-  have hΘb : dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x < b :=
+  have hΘb : dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) univ x < b :=
     ENNReal.lt_add_right hx.ne one_ne_zero
   have hev : ∀ᶠ r in 𝓝[>] (0 : ℝ),
-      dimensionalDensityQuotient ν.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x r
+      dimensionalDensityQuotient ν.toOuterMeasure (n : ℝ) univ x r
         < b :=
     eventually_lt_of_limsup_lt hΘb
   obtain ⟨r₀, hr₀, hsub⟩ := (mem_nhdsGT_iff_exists_Ioo_subset).1 hev

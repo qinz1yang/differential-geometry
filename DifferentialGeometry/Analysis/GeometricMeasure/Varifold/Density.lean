@@ -28,13 +28,13 @@ variable {U : Set E}
 
 def densityAt (μ : Measure E) (n : ℕ) (x : E)
     (hx : ∃ t : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ)
-      (Nat.cast_nonneg n) Set.univ x t ∧ t ≠ ∞) : ℝ :=
+      Set.univ x t ∧ t ≠ ∞) : ℝ :=
   (Classical.choose hx).toReal
 
 def canonicalCarrier (V : Varifold n U) : Set E :=
   {x ∈ U | ∃ θ : ℝ≥0∞, 0 < θ ∧ θ ≠ ∞ ∧
     MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-      (Nat.cast_nonneg n) Set.univ x θ}
+      Set.univ x θ}
 
 def hasMultiplicityGE (V : Varifold n U) (α : ℝ) : Prop :=
   ∃ M θ, V.isVarifoldOf M θ ∧

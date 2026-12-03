@@ -406,7 +406,7 @@ theorem ae_hasDimensionalDensityAt_weight_of_isVarifoldOf {ℓ : ℕ} (hn : 0 < 
     {U : Set (EuclideanSpace ℝ (Fin (n + ℓ)))} {V : Varifold n U}
     {M : Set (EuclideanSpace ℝ (Fin (n + ℓ)))} {θ : EuclideanSpace ℝ (Fin (n + ℓ)) → ℝ}
     (hV : V.isVarifoldOf M θ) :
-    ∀ᵐ x ∂V.weight, HasDimensionalDensityAt V.weight.toOuterMeasure n (Nat.cast_nonneg n) univ x
+    ∀ᵐ x ∂V.weight, HasDimensionalDensityAt V.weight.toOuterMeasure n univ x
       (ENNReal.ofReal (θ x)) := by
   rw [weight_eq_withDensity_of_isVarifoldOf hV]
   exact (withDensity_absolutelyContinuous _ _).ae_le

@@ -82,14 +82,14 @@ theorem density_comparison
     (P n : ℕ) (nu : Measure (EuclideanSpace ℝ (Fin P)))
     (A V : Set (EuclideanSpace ℝ (Fin P))) (t : ℝ≥0∞)
     (hV : IsOpen V) (hAV : A ⊆ V)
-    (hden : ∀ x ∈ A, t ≤ dimensionalUpperDensity nu.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) :
+    (hden : ∀ x ∈ A, t ≤ dimensionalUpperDensity nu.toOuterMeasure (n : ℝ) univ x) :
     t * (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) A ≤ nu V := by
   have hE : (μHE[n] : Measure (EuclideanSpace ℝ (Fin P))) A =
-      hausdorffOuterMeasure (X := EuclideanSpace ℝ (Fin P)) (n : ℝ) (Nat.cast_nonneg n) A := by
+      hausdorffOuterMeasure (X := EuclideanSpace ℝ (Fin P)) (n : ℝ) A := by
     rw [← normalizedHausdorffMeasureReal_nat_eq_euclideanHausdorffMeasure
       (X := EuclideanSpace ℝ (Fin P)) n]
-    change (normalizedHausdorffMeasureReal (X := EuclideanSpace ℝ (Fin P)) (n : ℝ)
-      (Nat.cast_nonneg n)).toOuterMeasure A = _
+    change (normalizedHausdorffMeasureReal (X := EuclideanSpace ℝ (Fin P))
+      (n : ℝ)).toOuterMeasure A = _
     rw [normalizedHausdorffMeasureReal_toOuterMeasure (Nat.cast_nonneg n)]
   rw [hE]
   refine mul_hausdorffOuterMeasure_le_of_le_dimensionalUpperDensity nu.toOuterMeasure
@@ -99,7 +99,7 @@ theorem density_comparison
           ((BorelSpace.measurable_eq (α := EuclideanSpace ℝ (Fin P))).symm ▸ hs)).symm)
     (Nat.cast_nonneg n) A V t fun x hx ↦ ?_
   rw [← univ_inter V, dimensionalUpperDensity_inter_of_mem_nhds nu.toOuterMeasure (n : ℝ)
-    (Nat.cast_nonneg n) univ V x (hV.mem_nhds (hAV hx))]
+    univ V x (hV.mem_nhds (hAV hx))]
   exact hden x hx
 
 private theorem bf_infinite_fibre_null
@@ -1323,7 +1323,7 @@ private theorem bf_cone_ratio_reduction
       dimensionalUpperDensity (Measure.map (fun x : EuclideanSpace ℝ (Fin N) ↦
         (WithLp.toLp 2 (fun i : Fin (m + 1) ↦ inner ℝ (v i) x) :
           EuclideanSpace ℝ (Fin (m + 1)))) mu).toOuterMeasure
-        ((m + 1 : ℕ) : ℝ) (Nat.cast_nonneg _) univ
+        ((m + 1 : ℕ) : ℝ) univ
         (WithLp.toLp 2 (fun i : Fin (m + 1) ↦ inner ℝ (v i) a) :
           EuclideanSpace ℝ (Fin (m + 1))) = ⊤) := by
   set X : ℝ → ℝ → Set (EuclideanSpace ℝ (Fin N)) := fun r s ↦ {x | dist x a < r ∧
@@ -1358,9 +1358,9 @@ private theorem bf_cone_ratio_reduction
       congr 1
       funext i
       simp [inner_sub_right]
-    set omega := realUnitBallVolume ((m + 1 : ℕ) : ℝ) (Nat.cast_nonneg _) with homega
+    set omega := realUnitBallVolume ((m + 1 : ℕ) : ℝ) with homega
     have homega0 : omega ≠ 0 := (realUnitBallVolume_pos (Nat.cast_nonneg _)).ne'
-    have homegat : omega ≠ ⊤ := realUnitBallVolume_ne_top _ (Nat.cast_nonneg _)
+    have homegat : omega ≠ ⊤ := realUnitBallVolume_ne_top _
     have hdelta : 0 < delta := by
       by_contra hdelta
       have hF0 : F = fun _ ↦ 0 := by
@@ -1975,7 +1975,7 @@ theorem besicovitch_federer_trichotomy
           (WithLp.toLp 2 (fun i : Fin (m + 1) ↦ inner ℝ (v i) x) :
             EuclideanSpace ℝ (Fin (m + 1))))
           ((μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin N))).restrict E)).toOuterMeasure
-          ((m + 1 : ℕ) : ℝ) (Nat.cast_nonneg _) univ
+          ((m + 1 : ℕ) : ℝ) univ
           (WithLp.toLp 2 (fun i : Fin (m + 1) ↦ inner ℝ (v i) a) :
             EuclideanSpace ℝ (Fin (m + 1))) = ⊤ ∨
         ∃ x ∈ E, x ≠ a ∧ dist x a < delta ∧
@@ -2121,7 +2121,7 @@ theorem besicovitch_federer_projection_null_ae
     bf_cone_density N m E' v (1 / ((l : ℝ) + 1)) (hPU.mono hE'E) (by positivity)
   set Y2 : Set (EuclideanSpace ℝ (Fin (m + 1))) := {y | dimensionalUpperDensity
     (Measure.map L ((μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin N))).restrict E')).toOuterMeasure
-      ((m + 1 : ℕ) : ℝ) (Nat.cast_nonneg _) univ y = ⊤}
+      ((m + 1 : ℕ) : ℝ) univ y = ⊤}
   have hY2null : (volume : Measure (EuclideanSpace ℝ (Fin (m + 1)))) Y2 = 0 := by
     have h := density_comparison (m + 1) (m + 1)
       (Measure.map L ((μHE[m + 1] : Measure (EuclideanSpace ℝ (Fin N))).restrict E'))

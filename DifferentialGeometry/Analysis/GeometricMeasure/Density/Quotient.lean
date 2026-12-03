@@ -14,9 +14,9 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure
 
 theorem densityQuotient_eq {N : ℕ} (n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N)))
     (x : EuclideanSpace ℝ (Fin N)) (ρ : ℝ) :
-    dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x ρ =
+    dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x ρ =
       μ (closedBall x ρ) /
-        (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) := by
+        (realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n) := by
   rw [dimensionalDensityQuotient, univ_inter, ENNReal.rpow_natCast]
   rfl
 

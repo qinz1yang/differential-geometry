@@ -937,7 +937,7 @@ private theorem positive_density
     (hballSet : ∀ (x : EuclideanSpace ℝ (Fin P)) (r : ℝ),
       {y | y ∈ (univ : Set (EuclideanSpace ℝ (Fin P))) ∧ dist y x < r} = ball x r)
     [IsFiniteMeasure μ] :
-    ∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x := by
+    ∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x := by
   have hcone : ∀ ω : TestFormOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1), ∃ L : ℝ, 0 ≤ L ∧
       ∀ (Z : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)) (x : EuclideanSpace ℝ (Fin P)) (R K : ℝ),
       0 < R → 0 ≤ K → Z.boundary = 0 →
@@ -1056,18 +1056,18 @@ private theorem positive_density
       _ = K * (2 * (N * C₁)) * R := by ring
   set c' : ℝ := κ / (4 * 2 ^ m * ((m : ℝ) + 1)) with hc'
   have hc'pos : 0 < c' := by positivity
-  set ωN : ℝ≥0∞ := MeasureTheory.realUnitBallVolume ((m + 1 : ℕ) : ℝ) (by positivity) with hωN
+  set ωN : ℝ≥0∞ := MeasureTheory.realUnitBallVolume ((m + 1 : ℕ) : ℝ) with hωN
   have hωN0 : ωN ≠ 0 := (MeasureTheory.realUnitBallVolume_pos (by positivity)).ne'
-  have hωNtop : ωN ≠ ∞ := MeasureTheory.realUnitBallVolume_ne_top _ (by positivity)
+  have hωNtop : ωN ≠ ∞ := MeasureTheory.realUnitBallVolume_ne_top _
   set ε₀ : ℝ≥0∞ := ENNReal.ofReal (c' ^ (m + 1)) / ωN with hε₀
   have hε₀pos : 0 < ε₀ := ENNReal.div_pos (ENNReal.ofReal_pos.2 (by positivity)).ne' hωNtop
   set A₀ : Set (EuclideanSpace ℝ (Fin P)) :=
-    {x | dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x < ε₀} with hA₀def
+    {x | dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x < ε₀} with hA₀def
   have hsmallball : ∀ x ∈ A₀, ∀ δ₀ > 0, ∃ δ ∈ Ioo 0 δ₀,
       (μ (ball x δ)).toReal < (κ * δ / (4 * 2 ^ m * ((m : ℝ) + 1))) ^ (m + 1) := by
     intro x hx δ₀ hδ₀
     have hev : ∀ᶠ r in 𝓝[>] (0 : ℝ), MeasureTheory.dimensionalDensityQuotient
-        μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x r < ε₀ :=
+        μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x r < ε₀ :=
       eventually_lt_of_limsup_lt hx (by isBoundedDefault)
     have hev2 : ∀ᶠ r in 𝓝[>] (0 : ℝ), r ∈ Ioo 0 δ₀ := Ioo_mem_nhdsGT hδ₀
     obtain ⟨δ, hδq, hδI⟩ := (hev.and hev2).exists
@@ -1306,13 +1306,13 @@ private theorem positive_density
     exact absurd (hTm.trans_lt (hlt.trans_eq hμuniv)) (lt_irrefl _)
   rw [ae_iff]
   refine measure_mono_null (fun x hx => ?_) hA₀
-  have hx' : ¬ 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x := hx
+  have hx' : ¬ 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x := hx
   rw [not_lt, nonpos_iff_eq_zero] at hx'
   change _ < ε₀
   rw [hx']
   exact hε₀pos
 
-private theorem positive_density_aux : ∀ (P m : ℕ), m + 2 ≤ P → (∀ (Yj : ℕ → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)) (Y : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)), (∀ j, IsIntegerMultiplicity (Yj j).boundary) → (⨆ j, (Yj j).boundary.mass) < ∞ → WeaklyConvergesOn (fun j => (Yj j).boundary) Y.boundary → IsIntegerMultiplicity Y.boundary) → ∀ (Tj : ℕ → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)) (T : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)), (∀ j, IsIntegerMultiplicity (Tj j)) → (∀ j, (Tj j).boundary = 0) → (⨆ j, (Tj j).mass) < ∞ → WeaklyConvergesOn Tj T → ∃ μ : Measure (EuclideanSpace ℝ (Fin P)), IsMassMeasure T μ ∧ ∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x := by
+private theorem positive_density_aux : ∀ (P m : ℕ), m + 2 ≤ P → (∀ (Yj : ℕ → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)) (Y : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)), (∀ j, IsIntegerMultiplicity (Yj j).boundary) → (⨆ j, (Yj j).boundary.mass) < ∞ → WeaklyConvergesOn (fun j => (Yj j).boundary) Y.boundary → IsIntegerMultiplicity Y.boundary) → ∀ (Tj : ℕ → CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)) (T : CurrentOn (univ : Set (EuclideanSpace ℝ (Fin P))) (m + 1)), (∀ j, IsIntegerMultiplicity (Tj j)) → (∀ j, (Tj j).boundary = 0) → (⨆ j, (Tj j).mass) < ∞ → WeaklyConvergesOn Tj T → ∃ μ : Measure (EuclideanSpace ℝ (Fin P)), IsMassMeasure T μ ∧ ∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x := by
   have restriction_weak_limit_apply := DifferentialGeometry.Analysis.GeometricMeasure.Currents.restriction_weak_limit
   have smooth_pushforward_apply := DifferentialGeometry.Analysis.GeometricMeasure.Currents.smooth_pushforward
   have hSlice := slicing_theorem
@@ -2300,7 +2300,7 @@ private theorem boundary_limit_integrality : ∀ (P m : ℕ) (Yj : ℕ → Curre
       simp only [h0, add_zero]
       exact hbd W
 
-theorem exists_isMassMeasure_upperDensity_pos_of_weaklyConvergesOn : ∀ (P m : ℕ), m + 2 ≤ P → ∀ (Tj : ℕ → CurrentOn (univ : Set (Eucl P)) (m + 1)) (T : CurrentOn (univ : Set (Eucl P)) (m + 1)), (∀ j, CurrentOn.IsIntegerMultiplicity (Tj j)) → (∀ j, (Tj j).boundary = 0) → (⨆ j, (Tj j).mass) < ∞ → WeaklyConvergesOn Tj T → ∃ μ : Measure (Eucl P), CurrentOn.IsMassMeasure T μ ∧ ∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x := by
+theorem exists_isMassMeasure_upperDensity_pos_of_weaklyConvergesOn : ∀ (P m : ℕ), m + 2 ≤ P → ∀ (Tj : ℕ → CurrentOn (univ : Set (Eucl P)) (m + 1)) (T : CurrentOn (univ : Set (Eucl P)) (m + 1)), (∀ j, CurrentOn.IsIntegerMultiplicity (Tj j)) → (∀ j, (Tj j).boundary = 0) → (⨆ j, (Tj j).mass) < ∞ → WeaklyConvergesOn Tj T → ∃ μ : Measure (Eucl P), CurrentOn.IsMassMeasure T μ ∧ ∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x := by
   intro P m hmP
   exact positive_density_aux P m hmP (boundary_limit_integrality P m)
 

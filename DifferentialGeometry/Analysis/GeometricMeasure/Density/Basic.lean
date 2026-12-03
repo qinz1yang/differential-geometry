@@ -29,33 +29,33 @@ universe u v
 variable {X : Type u} [PseudoMetricSpace X]
 
 theorem dimensionalDensityQuotient_restrict
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) :
-    dimensionalDensityQuotient (OuterMeasure.restrict A μ) n hn univ x =
-      dimensionalDensityQuotient μ n hn A x := by
+    (μ : OuterMeasure X) (n : ℝ) (A : Set X) (x : X) :
+    dimensionalDensityQuotient (OuterMeasure.restrict A μ) n univ x =
+      dimensionalDensityQuotient μ n A x := by
   funext r
   simp [dimensionalDensityQuotient, OuterMeasure.restrict_apply, inter_comm]
 
 theorem dimensionalUpperDensity_restrict
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) :
-    dimensionalUpperDensity (OuterMeasure.restrict A μ) n hn univ x =
-      dimensionalUpperDensity μ n hn A x := by
+    (μ : OuterMeasure X) (n : ℝ) (A : Set X) (x : X) :
+    dimensionalUpperDensity (OuterMeasure.restrict A μ) n univ x =
+      dimensionalUpperDensity μ n A x := by
   rw [dimensionalUpperDensity, dimensionalDensityQuotient_restrict, dimensionalUpperDensity]
 
 theorem dimensionalLowerDensity_restrict
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) :
-    dimensionalLowerDensity (OuterMeasure.restrict A μ) n hn univ x =
-      dimensionalLowerDensity μ n hn A x := by
+    (μ : OuterMeasure X) (n : ℝ) (A : Set X) (x : X) :
+    dimensionalLowerDensity (OuterMeasure.restrict A μ) n univ x =
+      dimensionalLowerDensity μ n A x := by
   rw [dimensionalLowerDensity, dimensionalDensityQuotient_restrict, dimensionalLowerDensity]
 
 theorem dimensionalLowerDensity_le_upper
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) :
-    dimensionalLowerDensity μ n hn A x ≤ dimensionalUpperDensity μ n hn A x :=
+    (μ : OuterMeasure X) (n : ℝ) (A : Set X) (x : X) :
+    dimensionalLowerDensity μ n A x ≤ dimensionalUpperDensity μ n A x :=
   liminf_le_limsup
 
 theorem hasDimensionalDensityAt_iff
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) (d : ℝ≥0∞) :
-    HasDimensionalDensityAt μ n hn A x d ↔
-      dimensionalLowerDensity μ n hn A x = d ∧ dimensionalUpperDensity μ n hn A x = d := by
+    (μ : OuterMeasure X) (n : ℝ) (A : Set X) (x : X) (d : ℝ≥0∞) :
+    HasDimensionalDensityAt μ n A x d ↔
+      dimensionalLowerDensity μ n A x = d ∧ dimensionalUpperDensity μ n A x = d := by
   constructor
   · intro h
     exact ⟨h.liminf_eq, h.limsup_eq⟩
@@ -237,15 +237,15 @@ theorem tendsto_dimensionalDensityQuotient_right
     (μ : OuterMeasure X) (hμ : borel X ≤ μ.caratheodory)
     (hfinite : ∀ x r, μ (closedBall x r) ≠ ∞)
     {n : ℝ} (hn : 0 ≤ n) (A : Set X) (x : X) {r : ℝ} (hr : 0 < r) :
-    Tendsto (dimensionalDensityQuotient μ n hn A x) (𝓝[>] r)
-      (𝓝 (dimensionalDensityQuotient μ n hn A x r)) := by
+    Tendsto (dimensionalDensityQuotient μ n A x) (𝓝[>] r)
+      (𝓝 (dimensionalDensityQuotient μ n A x r)) := by
   have hp0 : ENNReal.ofReal r ^ n ≠ 0 :=
     (ENNReal.rpow_pos (ENNReal.ofReal_pos.mpr hr) ENNReal.ofReal_ne_top).ne'
-  have hden : Tendsto (fun s : ℝ => realUnitBallVolume n hn * ENNReal.ofReal s ^ n)
-      (𝓝 r) (𝓝 (realUnitBallVolume n hn * ENNReal.ofReal r ^ n)) :=
+  have hden : Tendsto (fun s : ℝ => realUnitBallVolume n * ENNReal.ofReal s ^ n)
+      (𝓝 r) (𝓝 (realUnitBallVolume n * ENNReal.ofReal r ^ n)) :=
     ENNReal.Tendsto.const_mul
       ((ENNReal.continuous_rpow_const.comp ENNReal.continuous_ofReal).tendsto r) (Or.inl hp0)
-  have hden0 : realUnitBallVolume n hn * ENNReal.ofReal r ^ n ≠ 0 :=
+  have hden0 : realUnitBallVolume n * ENNReal.ofReal r ^ n ≠ 0 :=
     mul_ne_zero (realUnitBallVolume_pos hn).ne' hp0
   exact ENNReal.Tendsto.div
     (tendsto_outerMeasure_inter_closedBall_right μ hμ hfinite A x r)
@@ -286,8 +286,8 @@ theorem upperSemicontinuous_dimensionalDensityQuotient
     (μ : OuterMeasure X) (hμ : borel X ≤ μ.caratheodory)
     (hfinite : ∀ x r, μ (closedBall x r) ≠ ∞)
     {n : ℝ} (hn : 0 ≤ n) (A : Set X) {r : ℝ} (hr : 0 < r) :
-    UpperSemicontinuous (fun x => dimensionalDensityQuotient μ n hn A x r) := by
-  have hden0 : realUnitBallVolume n hn * ENNReal.ofReal r ^ n ≠ 0 :=
+    UpperSemicontinuous (fun x => dimensionalDensityQuotient μ n A x r) := by
+  have hden0 : realUnitBallVolume n * ENNReal.ofReal r ^ n ≠ 0 :=
     mul_ne_zero (realUnitBallVolume_pos hn).ne'
       (ENNReal.rpow_pos (ENNReal.ofReal_pos.mpr hr) ENNReal.ofReal_ne_top).ne'
   exact (ENNReal.continuous_div_const _ hden0).comp_upperSemicontinuous
@@ -298,7 +298,7 @@ theorem measurable_dimensionalLowerDensity [MeasurableSpace X] [OpensMeasurableS
     (μ : OuterMeasure X) (hμ : borel X ≤ μ.caratheodory)
     (hfinite : ∀ x r, μ (closedBall x r) ≠ ∞)
     {n : ℝ} (hn : 0 ≤ n) (A : Set X) :
-    Measurable (dimensionalLowerDensity μ n hn A) := by
+    Measurable (dimensionalLowerDensity μ n A) := by
   unfold dimensionalLowerDensity
   simp_rw [nhdsGT_zero_basis_rat.liminf_eq_iSup_iInf]
   apply Measurable.iSup fun q => Measurable.iSup fun _ => ?_
@@ -309,14 +309,14 @@ theorem measurable_dimensionalUpperDensity [MeasurableSpace X] [OpensMeasurableS
     (μ : OuterMeasure X) (hμ : borel X ≤ μ.caratheodory)
     (hfinite : ∀ x r, μ (closedBall x r) ≠ ∞)
     {n : ℝ} (hn : 0 ≤ n) (A : Set X) :
-    Measurable (dimensionalUpperDensity μ n hn A) := by
+    Measurable (dimensionalUpperDensity μ n A) := by
   unfold dimensionalUpperDensity
   simp_rw [nhdsGT_zero_basis_rat.limsup_eq_iInf_iSup]
   apply Measurable.iInf fun q => Measurable.iInf fun _ => ?_
   have heq : (fun x => ⨆ r : ℝ, ⨆ (_ : r ∈ Set.Ioo 0 (q : ℝ)),
-      dimensionalDensityQuotient μ n hn A x r) =
+      dimensionalDensityQuotient μ n A x r) =
       (fun x => ⨆ s : ℚ, ⨆ (_ : (s : ℝ) ∈ Set.Ioo 0 (q : ℝ)),
-        dimensionalDensityQuotient μ n hn A x s) := by
+        dimensionalDensityQuotient μ n A x s) := by
     funext x
     exact (iSup_rat_Ioo_eq_of_tendsto_right _ _ fun r hr =>
       tendsto_dimensionalDensityQuotient_right μ hμ hfinite hn A x hr.1).symm
@@ -328,8 +328,8 @@ theorem borelMeasurable_dimensionalDensities
     (μ : OuterMeasure X) (hμ : borel X ≤ μ.caratheodory)
     (hfinite : ∀ x r, 0 < r → μ (closedBall x r) ≠ ∞)
     {n : ℝ} (hn : 0 ≤ n) (A : Set X) :
-    @Measurable X ℝ≥0∞ (borel X) _ (dimensionalLowerDensity μ n hn A) ∧
-      @Measurable X ℝ≥0∞ (borel X) _ (dimensionalUpperDensity μ n hn A) := by
+    @Measurable X ℝ≥0∞ (borel X) _ (dimensionalLowerDensity μ n A) ∧
+      @Measurable X ℝ≥0∞ (borel X) _ (dimensionalUpperDensity μ n A) := by
   let _ : MeasurableSpace X := borel X
   let _ : BorelSpace X := ⟨rfl⟩
   have hf : ∀ x r, μ (closedBall x r) ≠ ∞ := by
@@ -414,7 +414,7 @@ private theorem ae_tendsto_measure_inter_div_of_nullMeasurableSet
 private theorem volume_closedBall_eq_densityNormalization
     (n : ℕ) (x : EuclideanSpace ℝ (Fin n)) {r : ℝ} (hr : 0 < r) :
     volume (closedBall x r) =
-      realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ (n : ℝ) := by
+      realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ (n : ℝ) := by
   by_cases hn : n = 0
   · subst n
     have hball : closedBall x r = ({x} : Set (EuclideanSpace ℝ (Fin 0))) := by
@@ -435,7 +435,7 @@ theorem ae_hasDimensionalDensityAt_volume
     (n : ℕ) {A : Set (EuclideanSpace ℝ (Fin n))}
     (hA : (volume : Measure (EuclideanSpace ℝ (Fin n))).toOuterMeasure.IsCaratheodory A) :
     ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin n))),
-      HasDimensionalDensityAt volume.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) A x
+      HasDimensionalDensityAt volume.toOuterMeasure (n : ℝ) A x
         (A.indicator 1 x) := by
   have hAnull := nullMeasurableSet_of_isCaratheodory volume hA
   filter_upwards [ae_tendsto_measure_inter_div_of_nullMeasurableSet
@@ -449,18 +449,18 @@ theorem ae_dimensionalDensities_volume
     (n : ℕ) {A : Set (EuclideanSpace ℝ (Fin n))}
     (hA : (volume : Measure (EuclideanSpace ℝ (Fin n))).toOuterMeasure.IsCaratheodory A) :
     ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin n))),
-      dimensionalLowerDensity volume.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) A x =
+      dimensionalLowerDensity volume.toOuterMeasure (n : ℝ) A x =
           A.indicator 1 x ∧
-      dimensionalUpperDensity volume.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) A x =
+      dimensionalUpperDensity volume.toOuterMeasure (n : ℝ) A x =
           A.indicator 1 x := by
   filter_upwards [ae_hasDimensionalDensityAt_volume n hA] with x hx
-  exact (hasDimensionalDensityAt_iff _ _ _ _ _ _).mp hx
+  exact (hasDimensionalDensityAt_iff _ _ _ _ _).mp hx
 
 theorem outerRelativeUpperDensity_volume_eq_dimensional
     (n : ℕ) (μ : OuterMeasure (EuclideanSpace ℝ (Fin n)))
     (x : EuclideanSpace ℝ (Fin n)) :
     outerRelativeUpperDensity μ volume.toOuterMeasure x =
-      dimensionalUpperDensity μ (n : ℝ) (Nat.cast_nonneg n) univ x := by
+      dimensionalUpperDensity μ (n : ℝ) univ x := by
   apply Filter.limsup_congr
   filter_upwards [self_mem_nhdsWithin] with r hr
   simp only [outerRelativeDensityQuotient, dimensionalDensityQuotient,
@@ -471,7 +471,7 @@ theorem outerRelativeLowerDensity_volume_eq_dimensional
     (n : ℕ) (μ : OuterMeasure (EuclideanSpace ℝ (Fin n)))
     (x : EuclideanSpace ℝ (Fin n)) :
     outerRelativeLowerDensity μ volume.toOuterMeasure x =
-      dimensionalLowerDensity μ (n : ℝ) (Nat.cast_nonneg n) univ x := by
+      dimensionalLowerDensity μ (n : ℝ) univ x := by
   apply Filter.liminf_congr
   filter_upwards [self_mem_nhdsWithin] with r hr
   simp only [outerRelativeDensityQuotient, dimensionalDensityQuotient,

@@ -25,20 +25,20 @@ universe u v
 variable {X : Type u} [PseudoMetricSpace X]
 
 noncomputable def dimensionalDensityQuotient
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) (r : ℝ) : ℝ≥0∞ :=
-  μ (A ∩ closedBall x r) / (realUnitBallVolume n hn * ENNReal.ofReal r ^ n)
+    (μ : OuterMeasure X) (n : ℝ) (A : Set X) (x : X) (r : ℝ) : ℝ≥0∞ :=
+  μ (A ∩ closedBall x r) / (realUnitBallVolume n * ENNReal.ofReal r ^ n)
 
 noncomputable def dimensionalUpperDensity
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) : ℝ≥0∞ :=
-  limsup (dimensionalDensityQuotient μ n hn A x) (𝓝[>] (0 : ℝ))
+    (μ : OuterMeasure X) (n : ℝ) (A : Set X) (x : X) : ℝ≥0∞ :=
+  limsup (dimensionalDensityQuotient μ n A x) (𝓝[>] (0 : ℝ))
 
 noncomputable def dimensionalLowerDensity
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) : ℝ≥0∞ :=
-  liminf (dimensionalDensityQuotient μ n hn A x) (𝓝[>] (0 : ℝ))
+    (μ : OuterMeasure X) (n : ℝ) (A : Set X) (x : X) : ℝ≥0∞ :=
+  liminf (dimensionalDensityQuotient μ n A x) (𝓝[>] (0 : ℝ))
 
 def HasDimensionalDensityAt
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) (x : X) (d : ℝ≥0∞) : Prop :=
-  Tendsto (dimensionalDensityQuotient μ n hn A x) (𝓝[>] (0 : ℝ)) (𝓝 d)
+    (μ : OuterMeasure X) (n : ℝ) (A : Set X) (x : X) (d : ℝ≥0∞) : Prop :=
+  Tendsto (dimensionalDensityQuotient μ n A x) (𝓝[>] (0 : ℝ)) (𝓝 d)
 
 def zeroBallRegion (μ : OuterMeasure X) : Set X :=
   {x | ∃ r > 0, μ (closedBall x r) = 0}

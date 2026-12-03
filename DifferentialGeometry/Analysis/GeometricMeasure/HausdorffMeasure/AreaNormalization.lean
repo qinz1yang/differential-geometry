@@ -18,12 +18,12 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure
 section
 
 private theorem realUnitBallVolume_div_eq_addHaarScalarFactor (d : ℕ) :
-    realUnitBallVolume (d : ℝ) (Nat.cast_nonneg d) / (2 : ℝ≥0∞) ^ (d : ℝ) =
+    realUnitBallVolume (d : ℝ) / (2 : ℝ≥0∞) ^ (d : ℝ) =
       (Measure.addHaarScalarFactor
         (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d] : ℝ≥0∞) := by
   have hreal :
       (normalizedHausdorffMeasureReal (X := EuclideanSpace ℝ (Fin d)) (d : ℝ)
-        (Nat.cast_nonneg d) : Measure (EuclideanSpace ℝ (Fin d))) = volume := by
+        : Measure (EuclideanSpace ℝ (Fin d))) = volume := by
     ext s _
     exact congrArg (fun ν : OuterMeasure (EuclideanSpace ℝ (Fin d)) ↦ ν s)
       ((normalizedHausdorffMeasureReal_toOuterMeasure
@@ -35,7 +35,7 @@ private theorem realUnitBallVolume_div_eq_addHaarScalarFactor (d : ℕ) :
         (V := EuclideanSpace ℝ (Fin d)))
   have hball :
       normalizedHausdorffMeasureReal (X := EuclideanSpace ℝ (Fin d)) (d : ℝ)
-        (Nat.cast_nonneg d) (Metric.ball 0 1) =
+        (Metric.ball 0 1) =
         (μHE[d] : Measure (EuclideanSpace ℝ (Fin d))) (Metric.ball 0 1) := by
     rw [hreal, he]
   rw [normalizedHausdorffMeasureReal, Measure.euclideanHausdorffMeasure_def,
@@ -75,7 +75,7 @@ private theorem realUnitBallVolume_div_eq_addHaarScalarFactor (d : ℕ) :
   exact (ENNReal.mul_left_inj hμH_ne_zero hμH_ne_top).mp hball
 
 theorem areaNormalization_eq_one (d : ℕ) :
-    (realUnitBallVolume (d : ℝ) (Nat.cast_nonneg d) / (2 : ℝ≥0∞) ^ (d : ℝ)) /
+    (realUnitBallVolume (d : ℝ) / (2 : ℝ≥0∞) ^ (d : ℝ)) /
       (Measure.addHaarScalarFactor
         (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d] : ℝ≥0∞) = 1 := by
   rw [realUnitBallVolume_div_eq_addHaarScalarFactor]
@@ -89,18 +89,18 @@ theorem areaNormalization_eq_one (d : ℕ) :
 
 theorem normalizedHausdorffMeasureReal_nat_eq_euclideanHausdorffMeasure
     {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] (d : ℕ) :
-    normalizedHausdorffMeasureReal (X := X) (d : ℝ) (Nat.cast_nonneg d) = μHE[d] := by
+    normalizedHausdorffMeasureReal (X := X) (d : ℝ) = μHE[d] := by
   have hc : (Measure.addHaarScalarFactor
       (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d] : ℝ≥0∞) ≠ 0 := by
     exact_mod_cast (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure
       (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d]).ne'
   have hmul :
-      realUnitBallVolume (d : ℝ) (Nat.cast_nonneg d) / (2 : ℝ≥0∞) ^ (d : ℝ) =
+      realUnitBallVolume (d : ℝ) / (2 : ℝ≥0∞) ^ (d : ℝ) =
         (Measure.addHaarScalarFactor
           (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d] : ℝ≥0∞) := by
     calc
-      realUnitBallVolume (d : ℝ) (Nat.cast_nonneg d) / (2 : ℝ≥0∞) ^ (d : ℝ) =
-          ((realUnitBallVolume (d : ℝ) (Nat.cast_nonneg d) / (2 : ℝ≥0∞) ^ (d : ℝ)) /
+      realUnitBallVolume (d : ℝ) / (2 : ℝ≥0∞) ^ (d : ℝ) =
+          ((realUnitBallVolume (d : ℝ) / (2 : ℝ≥0∞) ^ (d : ℝ)) /
             (Measure.addHaarScalarFactor
               (volume : Measure (EuclideanSpace ℝ (Fin d))) μH[d] : ℝ≥0∞)) *
             (Measure.addHaarScalarFactor
@@ -126,7 +126,7 @@ theorem pullback_withDensity_hausdorff_eq
     (hreg : ∀ x ∈ s, Injective (fderiv ℝ f x)) (hinj : InjOn f s)
     (w : F → ℝ≥0∞) :
     (((MeasureTheory.normalizedHausdorffMeasureReal (finrank ℝ E : ℝ)
-        (Nat.cast_nonneg _) : Measure F).withDensity w).comap
+        : Measure F).withDensity w).comap
         (s.domRestrict f)).map (Subtype.val : s → E) =
       (volume.restrict s).withDensity
         (fun x ↦ ENNReal.ofReal (areaJacobian f x) * w (f x)) := by

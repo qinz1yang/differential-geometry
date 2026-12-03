@@ -27,7 +27,7 @@ private theorem starProjection_idem {N n : ℕ} (P : Grassmannian n (EuclideanSp
   P.toSubmodule.starProjection_eq_self_iff.2 (P.toSubmodule.orthogonalProjectionOnto v).2
 
 private theorem density_le_cylinder_ratio :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (y : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞) (ε K : ℝ), 0 ≤ ε → Real.exp ε ≤ 2 → 0 ≤ K → (∀ σ : ℝ, 0 < σ → σ < 1 → θ ≤ ENNReal.ofReal (Real.exp (ε * σ)) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y σ) → (∀ τ σ ρ : ℝ, 0 < τ → τ ≤ 1 → 0 < σ → σ ≤ ρ → ρ < 1 → μ (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < τ}) / ENNReal.ofReal σ ^ n ≤ μ (closedBall y ρ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < 2 * τ}) / ENNReal.ofReal ρ ^ n + ENNReal.ofReal (K * ε * ρ / τ)) → ∀ τ σ : ℝ, 0 < τ → τ ≤ 1 / 4 → 0 < σ → σ < 1 → θ ≤ (ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n) + ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (y : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞) (ε K : ℝ), 0 ≤ ε → Real.exp ε ≤ 2 → 0 ≤ K → (∀ σ : ℝ, 0 < σ → σ < 1 → θ ≤ ENNReal.ofReal (Real.exp (ε * σ)) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ y σ) → (∀ τ σ ρ : ℝ, 0 < τ → τ ≤ 1 → 0 < σ → σ ≤ ρ → ρ < 1 → μ (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < τ}) / ENNReal.ofReal σ ^ n ≤ μ (closedBall y ρ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < 2 * τ}) / ENNReal.ofReal ρ ^ n + ENNReal.ofReal (K * ε * ρ / τ)) → ∀ τ σ : ℝ, 0 < τ → τ ≤ 1 / 4 → 0 < σ → σ < 1 → θ ≤ (ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n) + ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) := by
   intro N n μ P y θ ε K hε hexp hK hD hC τ σ hτ hτ4 hσ hσ1
   have hq : ∀ v : EuclideanSpace ℝ (Fin N), ‖v - P.starProjection v‖ ≤ ‖v‖ := by
     intro v
@@ -53,32 +53,32 @@ private theorem density_le_cylinder_ratio :
       _ ≤ r := mem_closedBall.mp hz
       _ < t := hrt
   have hθ : ∀ r : ℝ, 0 < r → r < 1 → θ ≤ ENNReal.ofReal (Real.exp ε) *
-      (μ (closedBall y r) / ENNReal.ofReal r ^ n) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+      (μ (closedBall y r) / ENNReal.ofReal r ^ n) / realUnitBallVolume (n : ℝ) := by
     intro r hr hr1
     have hrn0 : ENNReal.ofReal r ^ n ≠ 0 := pow_ne_zero _ (ENNReal.ofReal_pos.mpr hr).ne'
     have hrnt : ENNReal.ofReal r ^ n ≠ ∞ := ENNReal.pow_ne_top ENNReal.ofReal_ne_top
-    have hdr : dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y r =
-        μ (closedBall y r) / ENNReal.ofReal r ^ n / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+    have hdr : dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ y r =
+        μ (closedBall y r) / ENNReal.ofReal r ^ n / realUnitBallVolume (n : ℝ) := by
       rw [densityQuotient_eq, div_eq_mul_inv, div_eq_mul_inv, div_eq_mul_inv,
         ENNReal.mul_inv (Or.inr hrnt) (Or.inr hrn0)]
       ring
     have hexp_le : ENNReal.ofReal (Real.exp (ε * r)) ≤ ENNReal.ofReal (Real.exp ε) :=
       ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr (by nlinarith))
-    calc θ ≤ ENNReal.ofReal (Real.exp (ε * r)) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y r := hD r hr hr1
-      _ ≤ ENNReal.ofReal (Real.exp ε) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y r := by gcongr
+    calc θ ≤ ENNReal.ofReal (Real.exp (ε * r)) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ y r := hD r hr hr1
+      _ ≤ ENNReal.ofReal (Real.exp ε) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ y r := by gcongr
       _ = ENNReal.ofReal (Real.exp ε) * (μ (closedBall y r) / ENNReal.ofReal r ^ n) /
-          realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by rw [hdr, mul_div_assoc]
+          realUnitBallVolume (n : ℝ) := by rw [hdr, mul_div_assoc]
   rcases le_or_gt σ τ with hστ | hτσ
   · calc θ ≤ ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ) / ENNReal.ofReal σ ^ n) /
-          realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := hθ σ hσ hσ1
+          realUnitBallVolume (n : ℝ) := hθ σ hσ hσ1
       _ ≤ ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩
             {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n) /
-          realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+          realUnitBallVolume (n : ℝ) := by
         gcongr
         exact hball σ (4 * τ) (by linarith)
       _ ≤ (ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩
             {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n) +
-          ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+          ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) := by
         gcongr
         exact le_self_add
   · have hC' := hC (2 * τ) τ σ (by linarith) (by linarith) hτ hτσ.le hσ1
@@ -91,27 +91,27 @@ private theorem density_le_cylinder_ratio :
       rw [show K * ε * σ / (2 * τ) = K * ε * σ / τ / 2 by rw [div_div, mul_comm τ 2]]
       nlinarith
     calc θ ≤ ENNReal.ofReal (Real.exp ε) * (μ (closedBall y τ) / ENNReal.ofReal τ ^ n) /
-          realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := hθ τ hτ (hτσ.trans hσ1)
+          realUnitBallVolume (n : ℝ) := hθ τ hτ (hτσ.trans hσ1)
       _ ≤ ENNReal.ofReal (Real.exp ε) * (μ (closedBall y τ ∩
             {z | ‖(z - y) - P.starProjection (z - y)‖ < 2 * τ}) / ENNReal.ofReal τ ^ n) /
-          realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+          realUnitBallVolume (n : ℝ) := by
         gcongr
         exact hball τ (2 * τ) (by linarith)
       _ ≤ ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩
             {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n +
-          ENNReal.ofReal (K * ε * σ / (2 * τ))) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+          ENNReal.ofReal (K * ε * σ / (2 * τ))) / realUnitBallVolume (n : ℝ) := by
         gcongr
       _ = (ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩
             {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n) +
           ENNReal.ofReal (Real.exp ε) * ENNReal.ofReal (K * ε * σ / (2 * τ))) /
-          realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by rw [mul_add]
+          realUnitBallVolume (n : ℝ) := by rw [mul_add]
       _ ≤ (ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩
             {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n) +
-          ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+          ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) := by
         gcongr
 
 private theorem density_le_unit_ball_ratio :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x y : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞) (δ ε : ℝ), 0 < δ → δ ≤ 1 / 2 → 2 ^ (n + 2) * δ ≤ 1 → 0 < ε → ε ≤ δ ^ 4 → ‖y - x‖ < ε → (∀ σ : ℝ, 0 < σ → σ < 1 → θ ≤ ENNReal.ofReal (Real.exp (ε * σ)) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y σ) → θ ≤ ENNReal.ofReal (1 + δ) * μ (closedBall x 1) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x y : EuclideanSpace ℝ (Fin N)) (θ : ℝ≥0∞) (δ ε : ℝ), 0 < δ → δ ≤ 1 / 2 → 2 ^ (n + 2) * δ ≤ 1 → 0 < ε → ε ≤ δ ^ 4 → ‖y - x‖ < ε → (∀ σ : ℝ, 0 < σ → σ < 1 → θ ≤ ENNReal.ofReal (Real.exp (ε * σ)) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ y σ) → θ ≤ ENNReal.ofReal (1 + δ) * μ (closedBall x 1) / realUnitBallVolume (n : ℝ) := by
   intro N n μ x y θ δ ε hδ hδ2 hnδ hε hε4 hyx hD
   have hδsq : δ ^ 2 ≤ 1 / 4 := by nlinarith
   have hεδ : ε ≤ δ ^ 2 := hε4.trans (by nlinarith [pow_pos hδ 2])
@@ -160,27 +160,27 @@ private theorem density_le_unit_ball_ratio :
   have hfac : ENNReal.ofReal (Real.exp (ε * (1 - ε))) * (ENNReal.ofReal (1 - ε) ^ n)⁻¹ =
       ENNReal.ofReal (Real.exp (ε * (1 - ε)) / (1 - ε) ^ n) := by
     rw [ENNReal.ofReal_div_of_pos (pow_pos hσ n), ENNReal.ofReal_pow hσ.le, div_eq_mul_inv]
-  calc θ ≤ ENNReal.ofReal (Real.exp (ε * (1 - ε))) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y (1 - ε) :=
+  calc θ ≤ ENNReal.ofReal (Real.exp (ε * (1 - ε))) * dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ y (1 - ε) :=
         hD (1 - ε) hσ (by linarith)
     _ = ENNReal.ofReal (Real.exp (ε * (1 - ε))) * (ENNReal.ofReal (1 - ε) ^ n)⁻¹ *
-          μ (closedBall y (1 - ε)) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+          μ (closedBall y (1 - ε)) / realUnitBallVolume (n : ℝ) := by
       simp only [densityQuotient_eq, div_eq_mul_inv]
       rw [ENNReal.mul_inv (Or.inr hRnt) (Or.inr hRn0)]
       ring
     _ = ENNReal.ofReal (Real.exp (ε * (1 - ε)) / (1 - ε) ^ n) * μ (closedBall y (1 - ε)) /
-          realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by rw [hfac]
-    _ ≤ ENNReal.ofReal (1 + δ) * μ (closedBall x 1) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+          realUnitBallVolume (n : ℝ) := by rw [hfac]
+    _ ≤ ENNReal.ofReal (1 + δ) * μ (closedBall x 1) / realUnitBallVolume (n : ℝ) := by
       gcongr
 
 private theorem sum_density_le_of_separated :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (s : Finset (EuclideanSpace ℝ (Fin N))) (Θ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞) (K c δ ε : ℝ) (M : ℕ), 0 ≤ K → 0 ≤ c → 0 < δ → δ ≤ 1 / 2 → 0 < ε → ε ≤ δ ^ 4 → (2 + 2 * c + 2 * c / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal + 2 * (M : ℝ) * K / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal) * δ ≤ 1 → 2 ≤ s.card → s.card ≤ M → (∀ y ∈ s, ‖y - x‖ < ε ∧ ∀ τ σ : ℝ, 0 < τ → τ ≤ 1 / 4 → 0 < σ → σ < 1 → Θ y ≤ (ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n) + ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)) → (∀ σ τ : ℝ, 0 < σ → σ ≤ δ ^ 2 → 2 * δ ^ 2 * σ ≤ τ → (∀ y ∈ s, ∀ y' ∈ s, y ≠ y' → 4 * τ ≤ ‖y - y'‖) → ∑ y ∈ s, μ (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < τ}) / ENNReal.ofReal σ ^ n ≤ ENNReal.ofReal (1 + c * δ ^ 2) * μ (closedBall x 1) + ENNReal.ofReal (c * δ ^ 2)) → ∑ y ∈ s, Θ y ≤ ENNReal.ofReal (1 + δ) * μ (closedBall x 1) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) + ENNReal.ofReal δ := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (s : Finset (EuclideanSpace ℝ (Fin N))) (Θ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞) (K c δ ε : ℝ) (M : ℕ), 0 ≤ K → 0 ≤ c → 0 < δ → δ ≤ 1 / 2 → 0 < ε → ε ≤ δ ^ 4 → (2 + 2 * c + 2 * c / (realUnitBallVolume (n : ℝ)).toReal + 2 * (M : ℝ) * K / (realUnitBallVolume (n : ℝ)).toReal) * δ ≤ 1 → 2 ≤ s.card → s.card ≤ M → (∀ y ∈ s, ‖y - x‖ < ε ∧ ∀ τ σ : ℝ, 0 < τ → τ ≤ 1 / 4 → 0 < σ → σ < 1 → Θ y ≤ (ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n) + ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ)) → (∀ σ τ : ℝ, 0 < σ → σ ≤ δ ^ 2 → 2 * δ ^ 2 * σ ≤ τ → (∀ y ∈ s, ∀ y' ∈ s, y ≠ y' → 4 * τ ≤ ‖y - y'‖) → ∑ y ∈ s, μ (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < τ}) / ENNReal.ofReal σ ^ n ≤ ENNReal.ofReal (1 + c * δ ^ 2) * μ (closedBall x 1) + ENNReal.ofReal (c * δ ^ 2)) → ∑ y ∈ s, Θ y ≤ ENNReal.ofReal (1 + δ) * μ (closedBall x 1) / realUnitBallVolume (n : ℝ) + ENNReal.ofReal δ := by
   intro N n μ P x s Θ K c δ ε M hK hc hδ hδh hε hεδ hA hs2 hsM hpt hCB
-  have hω0 : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 :=
+  have hω0 : realUnitBallVolume (n : ℝ) ≠ 0 :=
     (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
-  have hωtop : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := realUnitBallVolume_ne_top _ _
-  obtain ⟨ω, hω_def⟩ : ∃ ω, (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal = ω := ⟨_, rfl⟩
+  have hωtop : realUnitBallVolume (n : ℝ) ≠ ∞ := realUnitBallVolume_ne_top _
+  obtain ⟨ω, hω_def⟩ : ∃ ω, (realUnitBallVolume (n : ℝ)).toReal = ω := ⟨_, rfl⟩
   have hω : 0 < ω := hω_def ▸ ENNReal.toReal_pos hω0 hωtop
-  have hωW : ENNReal.ofReal ω = realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := hω_def ▸ ENNReal.ofReal_toReal hωtop
+  have hωW : ENNReal.ofReal ω = realUnitBallVolume (n : ℝ) := hω_def ▸ ENNReal.ofReal_toReal hωtop
   rw [hω_def] at hA
   have hδ0 : δ ≠ 0 := hδ.ne'
   have hδ2pos : 0 < δ ^ 2 := by positivity
@@ -251,7 +251,7 @@ private theorem sum_density_le_of_separated :
   have hCB' := hCB σ (4 * τ) hσ0 hσδ hστ hsep
   have hfin : ENNReal.ofReal (Real.exp ε) * (ENNReal.ofReal (1 + c * δ ^ 2) * μ (closedBall x 1) +
         ENNReal.ofReal (c * δ ^ 2)) + (M : ℝ≥0∞) * ENNReal.ofReal (2 * K * δ ^ 2) ≤
-      ENNReal.ofReal (1 + δ) * μ (closedBall x 1) + ENNReal.ofReal δ * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+      ENNReal.ofReal (1 + δ) * μ (closedBall x 1) + ENNReal.ofReal δ * realUnitBallVolume (n : ℝ) := by
     have e1 : ENNReal.ofReal (Real.exp ε) * ENNReal.ofReal (1 + c * δ ^ 2) ≤
         ENNReal.ofReal (1 + δ) := by
       rw [← ENNReal.ofReal_mul (Real.exp_pos ε).le]
@@ -259,7 +259,7 @@ private theorem sum_density_le_of_separated :
     have h1 : 0 ≤ Real.exp ε * (c * δ ^ 2) := by positivity
     have h2 : 0 ≤ (M : ℝ) * (2 * K * δ ^ 2) := by positivity
     have e2 : ENNReal.ofReal (Real.exp ε) * ENNReal.ofReal (c * δ ^ 2) +
-        (M : ℝ≥0∞) * ENNReal.ofReal (2 * K * δ ^ 2) ≤ ENNReal.ofReal δ * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+        (M : ℝ≥0∞) * ENNReal.ofReal (2 * K * δ ^ 2) ≤ ENNReal.ofReal δ * realUnitBallVolume (n : ℝ) := by
       rw [← hωW, ← ENNReal.ofReal_mul (Real.exp_pos ε).le, ← ENNReal.ofReal_natCast,
         ← ENNReal.ofReal_mul (Nat.cast_nonneg _), ← ENNReal.ofReal_add h1 h2,
         ← ENNReal.ofReal_mul hδ.le]
@@ -271,25 +271,25 @@ private theorem sum_density_le_of_separated :
   calc ∑ y ∈ s, Θ y
       ≤ ∑ y ∈ s, (ENNReal.ofReal (Real.exp ε) * (μ (closedBall y σ ∩
           {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n) +
-          ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) :=
+          ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) :=
         Finset.sum_le_sum fun y hy ↦ (hpt y hy).2 τ σ hτ0 hτ1 hσ0 hσ1
     _ = (ENNReal.ofReal (Real.exp ε) * ∑ y ∈ s, μ (closedBall y σ ∩
           {z | ‖(z - y) - P.starProjection (z - y)‖ < 4 * τ}) / ENNReal.ofReal σ ^ n +
-          (s.card : ℝ≥0∞) * ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+          (s.card : ℝ≥0∞) * ENNReal.ofReal (K * ε * σ / τ)) / realUnitBallVolume (n : ℝ) := by
         rw [← ENNReal.sum_div, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
           nsmul_eq_mul]
     _ ≤ (ENNReal.ofReal (Real.exp ε) * (ENNReal.ofReal (1 + c * δ ^ 2) * μ (closedBall x 1) +
           ENNReal.ofReal (c * δ ^ 2)) + (M : ℝ≥0∞) * ENNReal.ofReal (2 * K * δ ^ 2)) /
-          realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) :=
+          realUnitBallVolume (n : ℝ) :=
         ENNReal.div_le_div_right (add_le_add (mul_le_mul_right hCB' _)
           (mul_le_mul' (by exact_mod_cast hsM) (ENNReal.ofReal_le_ofReal hk))) _
-    _ ≤ (ENNReal.ofReal (1 + δ) * μ (closedBall x 1) + ENNReal.ofReal δ * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)) /
-          realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := ENNReal.div_le_div_right hfin _
-    _ = ENNReal.ofReal (1 + δ) * μ (closedBall x 1) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) + ENNReal.ofReal δ := by
+    _ ≤ (ENNReal.ofReal (1 + δ) * μ (closedBall x 1) + ENNReal.ofReal δ * realUnitBallVolume (n : ℝ)) /
+          realUnitBallVolume (n : ℝ) := ENNReal.div_le_div_right hfin _
+    _ = ENNReal.ofReal (1 + δ) * μ (closedBall x 1) / realUnitBallVolume (n : ℝ) + ENNReal.ofReal δ := by
         rw [ENNReal.add_div, ENNReal.mul_div_cancel_right hω0 hωtop]
 
 theorem good_point_monotonicity :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U) (y : EuclideanSpace ℝ (Fin N)) (ε Λ : ℝ), ∀ hW : W.hasLocallyBoundedFirstVariation, ball y 1 ⊆ U → 0 ≤ ε → W.weight (ball y 1) ≤ ENNReal.ofReal Λ → (∀ ρ : ℝ, 0 < ρ → ρ < 1 → W.totalVariationMeasure hW (closedBall y ρ) ≤ ENNReal.ofReal ε * W.weight (closedBall y ρ)) → MonotoneOn (fun ρ : ℝ ↦ ENNReal.ofReal (Real.exp (ε * ρ)) * W.weight (closedBall y ρ) / ENNReal.ofReal ρ ^ n) (Ioo 0 1) ∧ (∃ θ : ℝ≥0∞, HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y θ ∧ θ ≠ ∞ ∧ ∀ σ : ℝ, 0 < σ → σ < 1 → θ ≤ ENNReal.ofReal (Real.exp (ε * σ)) * dimensionalDensityQuotient W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y σ) ∧ ∀ σ : ℝ, 0 < σ → σ < 1 → W.weight (closedBall y σ) ≤ ENNReal.ofReal (Real.exp ε * Λ * σ ^ n) := by
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U) (y : EuclideanSpace ℝ (Fin N)) (ε Λ : ℝ), ∀ hW : W.hasLocallyBoundedFirstVariation, ball y 1 ⊆ U → 0 ≤ ε → W.weight (ball y 1) ≤ ENNReal.ofReal Λ → (∀ ρ : ℝ, 0 < ρ → ρ < 1 → W.totalVariationMeasure hW (closedBall y ρ) ≤ ENNReal.ofReal ε * W.weight (closedBall y ρ)) → MonotoneOn (fun ρ : ℝ ↦ ENNReal.ofReal (Real.exp (ε * ρ)) * W.weight (closedBall y ρ) / ENNReal.ofReal ρ ^ n) (Ioo 0 1) ∧ (∃ θ : ℝ≥0∞, HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) univ y θ ∧ θ ≠ ∞ ∧ ∀ σ : ℝ, 0 < σ → σ < 1 → θ ≤ ENNReal.ofReal (Real.exp (ε * σ)) * dimensionalDensityQuotient W.weight.toOuterMeasure (n : ℝ) univ y σ) ∧ ∀ σ : ℝ, 0 < σ → σ < 1 → W.weight (closedBall y σ) ≤ ENNReal.ofReal (Real.exp ε * Λ * σ ^ n) := by
   intro N n U W y ε Λ hW hball hε hΛ hratio
   obtain ⟨hmono, θ, hθ, hθfin, hθle⟩ := Monotonicity.monotonicity_formula N n U W y 1 ε hW one_pos hball hε hratio
   refine ⟨hmono, ⟨θ, hθ, hθfin, fun σ hσ0 hσ1 ↦ (hθle σ σ hσ0 le_rfl hσ1).1⟩, ?_⟩
@@ -1544,7 +1544,7 @@ private theorem cylinder_cluster_bound :
           (fun y hy ↦ hpt y (hZs hy)) σ' τ' hσ'0 hσ'le hτ' hsepZ)
 
 theorem fibre_density_sum_bound :
-    ∀ (N n : ℕ) (Λ : ℝ), 1 ≤ Λ → ∀ M : ℕ, ∃ δ' : ℝ, 0 < δ' ∧ ∀ δ ε : ℝ, 0 < δ → δ ≤ δ' → 0 < ε → ε ≤ δ ^ 4 → ∀ (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))), ball (0 : EuclideanSpace ℝ (Fin N)) 3 ⊆ U → ∀ hW : W.hasLocallyBoundedFirstVariation, W.weight (ball (0 : EuclideanSpace ℝ (Fin N)) 3) ≤ ENNReal.ofReal Λ → ∀ (x : EuclideanSpace ℝ (Fin N)) (s : Finset (EuclideanSpace ℝ (Fin N))) (Θ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞), s.card ≤ M → (∀ y ∈ s, P.starProjection y = x ∧ y ∈ closedBall (0 : EuclideanSpace ℝ (Fin N)) 2 ∧ (∀ ρ : ℝ, 0 < ρ → ρ < 1 → W.totalVariationMeasure hW (closedBall y ρ) ≤ ENNReal.ofReal ε * W.weight (closedBall y ρ)) ∧ (∀ ρ : ℝ, 0 < ρ → ρ < 1 → (∫⁻ z in closedBall y ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) ≤ ENNReal.ofReal (ε * ρ ^ n)) ∧ ‖y - P.starProjection y‖ < ε ∧ HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y (Θ y)) → ∑ y ∈ s, Θ y ≤ ENNReal.ofReal (1 + δ) * W.weight (closedBall x 1) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) + ENNReal.ofReal δ := by
+    ∀ (N n : ℕ) (Λ : ℝ), 1 ≤ Λ → ∀ M : ℕ, ∃ δ' : ℝ, 0 < δ' ∧ ∀ δ ε : ℝ, 0 < δ → δ ≤ δ' → 0 < ε → ε ≤ δ ^ 4 → ∀ (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))), ball (0 : EuclideanSpace ℝ (Fin N)) 3 ⊆ U → ∀ hW : W.hasLocallyBoundedFirstVariation, W.weight (ball (0 : EuclideanSpace ℝ (Fin N)) 3) ≤ ENNReal.ofReal Λ → ∀ (x : EuclideanSpace ℝ (Fin N)) (s : Finset (EuclideanSpace ℝ (Fin N))) (Θ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞), s.card ≤ M → (∀ y ∈ s, P.starProjection y = x ∧ y ∈ closedBall (0 : EuclideanSpace ℝ (Fin N)) 2 ∧ (∀ ρ : ℝ, 0 < ρ → ρ < 1 → W.totalVariationMeasure hW (closedBall y ρ) ≤ ENNReal.ofReal ε * W.weight (closedBall y ρ)) ∧ (∀ ρ : ℝ, 0 < ρ → ρ < 1 → (∫⁻ z in closedBall y ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) ≤ ENNReal.ofReal (ε * ρ ^ n)) ∧ ‖y - P.starProjection y‖ < ε ∧ HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) univ y (Θ y)) → ∑ y ∈ s, Θ y ≤ ENNReal.ofReal (1 + δ) * W.weight (closedBall x 1) / realUnitBallVolume (n : ℝ) + ENNReal.ofReal δ := by
   intro N n Λ hΛ M
   have hΛ0 : 0 ≤ Λ := zero_le_one.trans hΛ
   obtain ⟨C, hC0, hcyl⟩ := cylinder_monotonicity N n
@@ -1552,12 +1552,12 @@ theorem fibre_density_sum_bound :
   have hKC0 : 0 ≤ KC :=
     mul_nonneg hC0 (add_nonneg zero_le_one (mul_nonneg (Real.exp_pos 1).le hΛ0))
   obtain ⟨c, δM, hc0, hδM0, hclu⟩ := cylinder_cluster_bound N n KC M hKC0
-  set A : ℝ := 2 + 2 * c + 2 * c / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal +
-    2 * (M : ℝ) * KC / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal
+  set A : ℝ := 2 + 2 * c + 2 * c / (realUnitBallVolume (n : ℝ)).toReal +
+    2 * (M : ℝ) * KC / (realUnitBallVolume (n : ℝ)).toReal
   have hA0 : 0 < A := by
-    have h1 : 0 ≤ 2 * c / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal :=
+    have h1 : 0 ≤ 2 * c / (realUnitBallVolume (n : ℝ)).toReal :=
       div_nonneg (mul_nonneg zero_le_two hc0) ENNReal.toReal_nonneg
-    have h2 : 0 ≤ 2 * (M : ℝ) * KC / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal :=
+    have h2 : 0 ≤ 2 * (M : ℝ) * KC / (realUnitBallVolume (n : ℝ)).toReal :=
       div_nonneg (mul_nonneg (mul_nonneg zero_le_two (Nat.cast_nonneg M)) hKC0)
         ENNReal.toReal_nonneg
     linarith
@@ -1580,7 +1580,7 @@ theorem fibre_density_sum_bound :
       MonotoneOn (fun r : ℝ ↦ ENNReal.ofReal (Real.exp (ε * r)) * W.weight (closedBall y r) /
         ENNReal.ofReal r ^ n) (Ioo 0 1) ∧
       (∀ σ : ℝ, 0 < σ → σ < 1 →
-        Θ y ≤ ENNReal.ofReal (Real.exp (ε * σ)) * dimensionalDensityQuotient W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y σ) ∧
+        Θ y ≤ ENNReal.ofReal (Real.exp (ε * σ)) * dimensionalDensityQuotient W.weight.toOuterMeasure (n : ℝ) univ y σ) ∧
       ∀ τ σ ρ : ℝ, 0 < τ → τ ≤ 1 → 0 < σ → σ ≤ ρ → ρ < 1 →
         W.weight (closedBall y σ ∩ {z | ‖(z - y) - P.starProjection (z - y)‖ < τ}) /
             ENNReal.ofReal σ ^ n ≤

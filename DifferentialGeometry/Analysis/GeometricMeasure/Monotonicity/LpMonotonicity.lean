@@ -1748,10 +1748,10 @@ end Varifold
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [BorelSpace E] in
 theorem tendsto_measure_closedBall_div_of_hasDimensionalDensityAt {n : ℕ}
     {μ : Measure E} {x : E} {t : ℝ≥0∞}
-    (h : HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x t) :
+    (h : HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x t) :
     Tendsto (fun r : ℝ ↦ μ (closedBall x r) / ENNReal.ofReal (euclideanUnitBallVolume n * r ^ n))
       (𝓝[>] 0) (𝓝 t) := by
-  have hvol : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) =
+  have hvol : realUnitBallVolume (n : ℝ) =
       ENNReal.ofReal (euclideanUnitBallVolume n) := by
     rw [realUnitBallVolume_eq, euclideanUnitBallVolume]
     congr 1
@@ -1777,7 +1777,7 @@ theorem isVarifoldOf.ae_hasDimensionalDensityAt {n ℓ : ℕ}
     {M : Set (EuclideanSpace ℝ (Fin (n + ℓ)))} {θ : EuclideanSpace ℝ (Fin (n + ℓ)) → ℝ}
     (hV : V.isVarifoldOf M θ) (hn : 0 < n) :
     ∀ᵐ x ∂((μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict M),
-      HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x
+      HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ x
         (ENNReal.ofReal (θ x)) := by
   rw [hV.weight_eq]
   obtain ⟨-, hθloc, P, -, hPt, -⟩ := hV

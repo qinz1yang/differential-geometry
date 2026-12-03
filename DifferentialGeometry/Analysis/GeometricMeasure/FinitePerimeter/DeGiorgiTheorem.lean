@@ -1267,9 +1267,9 @@ private theorem euclideanHausdorffMeasure_le_of_tendsto_density : ∀ (n N : ℕ
   intro n N μ A hμK hdens
   have : IsFiniteMeasureOnCompacts μ := ⟨hμK⟩
   have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  have hω0 : realUnitBallVolume (n : ℝ) hn ≠ 0 := (realUnitBallVolume_pos hn).ne'
-  have hωt : realUnitBallVolume (n : ℝ) hn ≠ ∞ := realUnitBallVolume_ne_top _ hn
-  have hH : hausdorffOuterMeasure (X := EuclideanSpace ℝ (Fin N)) (n : ℝ) hn A = μHE[n] A := by
+  have hω0 : realUnitBallVolume (n : ℝ) ≠ 0 := (realUnitBallVolume_pos hn).ne'
+  have hωt : realUnitBallVolume (n : ℝ) ≠ ∞ := realUnitBallVolume_ne_top _
+  have hH : hausdorffOuterMeasure (X := EuclideanSpace ℝ (Fin N)) (n : ℝ) A = μHE[n] A := by
     rw [← normalizedHausdorffMeasureReal_toOuterMeasure hn,
       HausdorffMeasure.normalizedHausdorffMeasureReal_nat_eq_euclideanHausdorffMeasure]
     rfl
@@ -1278,9 +1278,9 @@ private theorem euclideanHausdorffMeasure_le_of_tendsto_density : ∀ (n N : ℕ
     exact le_toOuterMeasure_caratheodory μ
   rw [← hH, A.measure_eq_iInf_isOpen μ]
   refine le_iInf₂ fun V hAV ↦ le_iInf fun hV ↦ ?_
-  have hden : ∀ x ∈ A, (1 : ℝ≥0∞) ≤ dimensionalUpperDensity μ.toOuterMeasure n hn V x := by
+  have hden : ∀ x ∈ A, (1 : ℝ≥0∞) ≤ dimensionalUpperDensity μ.toOuterMeasure n V x := by
     intro x hx
-    have hlim : Tendsto (dimensionalDensityQuotient μ.toOuterMeasure n hn V x) (𝓝[>] 0)
+    have hlim : Tendsto (dimensionalDensityQuotient μ.toOuterMeasure n V x) (𝓝[>] 0)
         (𝓝 1) := by
       have h := ENNReal.Tendsto.div_const (hdens x hx) (Or.inr hω0)
       rw [volume_ball_zero_one_eq_realUnitBallVolume, ENNReal.div_self hω0 hωt] at h

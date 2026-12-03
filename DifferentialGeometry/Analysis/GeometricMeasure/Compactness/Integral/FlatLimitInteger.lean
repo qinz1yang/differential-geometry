@@ -29,33 +29,33 @@ private theorem starProjection_idem {N n : ℕ} (P : Grassmannian n (EuclideanSp
   P.toSubmodule.starProjection_eq_self_iff.2 (P.toSubmodule.orthogonalProjectionOnto v).2
 
 private theorem hasDensity_of_ball_mass_bounds :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (a : ℝ≥0∞), (∀ c : ℝ≥0∞, c < a * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) → ∀ᶠ t in 𝓝[>] (0 : ℝ), c * ENNReal.ofReal t ^ n ≤ μ (closedBall x t)) → (∀ c : ℝ≥0∞, a * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) < c → ∀ᶠ t in 𝓝[>] (0 : ℝ), μ (closedBall x t) ≤ c * ENNReal.ofReal t ^ n) → HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x a := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (x : EuclideanSpace ℝ (Fin N)) (a : ℝ≥0∞), (∀ c : ℝ≥0∞, c < a * realUnitBallVolume (n : ℝ) → ∀ᶠ t in 𝓝[>] (0 : ℝ), c * ENNReal.ofReal t ^ n ≤ μ (closedBall x t)) → (∀ c : ℝ≥0∞, a * realUnitBallVolume (n : ℝ) < c → ∀ᶠ t in 𝓝[>] (0 : ℝ), μ (closedBall x t) ≤ c * ENNReal.ofReal t ^ n) → HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x a := by
   intro N n μ x a hlower hupper
-  have hω₀ : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 :=
+  have hω₀ : realUnitBallVolume (n : ℝ) ≠ 0 :=
     (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
-  have hω : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := realUnitBallVolume_ne_top _ _
+  have hω : realUnitBallVolume (n : ℝ) ≠ ∞ := realUnitBallVolume_ne_top _
   rw [HasDimensionalDensityAt, tendsto_order]
   refine ⟨fun b hb ↦ ?_, fun b hb ↦ ?_⟩
   · obtain ⟨b', hbb', hb'a⟩ := exists_between hb
     filter_upwards [hlower _ (ENNReal.mul_lt_mul_left hω₀ hω hb'a), self_mem_nhdsWithin]
       with t hmass ht
-    have hD₀ : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal t ^ n ≠ 0 :=
+    have hD₀ : realUnitBallVolume (n : ℝ) * ENNReal.ofReal t ^ n ≠ 0 :=
       mul_ne_zero hω₀ (pow_ne_zero n (ENNReal.ofReal_pos.mpr ht).ne')
-    have hD : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal t ^ n ≠ ∞ :=
+    have hD : realUnitBallVolume (n : ℝ) * ENNReal.ofReal t ^ n ≠ ∞ :=
       ENNReal.mul_ne_top hω (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
     calc b < b' := hbb'
-      _ ≤ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x t := by
+      _ ≤ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x t := by
         rw [densityQuotient_eq, ENNReal.le_div_iff_mul_le (Or.inl hD₀) (Or.inl hD), ← mul_assoc]
         exact hmass
   · obtain ⟨b', hab', hb'b⟩ := exists_between hb
     filter_upwards [hupper _ (ENNReal.mul_lt_mul_left hω₀ hω hab')] with t hmass
-    calc dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x t ≤ b' := by
+    calc dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x t ≤ b' := by
           rw [densityQuotient_eq]
           exact ENNReal.div_le_of_le_mul (by rwa [← mul_assoc])
       _ < b := hb'b
 
 private theorem plane_measure_ball :
-    ∀ (N n : ℕ) (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (a : EuclideanSpace ℝ (Fin N)) (r : ℝ), a ∈ T.toSubmodule → 0 < r → (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) ((T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) ∩ closedBall a r) = realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n ∧ (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) ((T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) ∩ ball a r) = realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n := by
+    ∀ (N n : ℕ) (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (a : EuclideanSpace ℝ (Fin N)) (r : ℝ), a ∈ T.toSubmodule → 0 < r → (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) ((T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) ∩ closedBall a r) = realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ n ∧ (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) ((T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) ∩ ball a r) = realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ n := by
   intro N n T a r ha hr
   let B : OrthonormalBasis (Fin n) ℝ T.toSubmodule :=
     (stdOrthonormalBasis ℝ T.toSubmodule).reindex (finCongr (T.finrank_eq))
@@ -207,7 +207,7 @@ private theorem ball_sandwich :
   exact ⟨hlow, hup⟩
 
 private theorem exists_plane_cutoff :
-    ∀ (N n : ℕ) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (a R : ℝ), Module.finrank ℝ P = n → 0 < a → a < R → ∃ f : C_c(EuclideanSpace ℝ (Fin N), ℝ), (∀ y, 0 ≤ f y) ∧ (∀ y, f y ≤ 1) ∧ (∀ y, ‖y‖ ≤ a → f y = 1) ∧ (∀ y, R < ‖y‖ → f y = 0) ∧ (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * a ^ n ≤ ∫ y in (P : Set (EuclideanSpace ℝ (Fin N))), f y ∂μHE[n] ∧ ∫ y in (P : Set (EuclideanSpace ℝ (Fin N))), f y ∂μHE[n] ≤ (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * R ^ n := by
+    ∀ (N n : ℕ) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (a R : ℝ), Module.finrank ℝ P = n → 0 < a → a < R → ∃ f : C_c(EuclideanSpace ℝ (Fin N), ℝ), (∀ y, 0 ≤ f y) ∧ (∀ y, f y ≤ 1) ∧ (∀ y, ‖y‖ ≤ a → f y = 1) ∧ (∀ y, R < ‖y‖ → f y = 0) ∧ (realUnitBallVolume (n : ℝ)).toReal * a ^ n ≤ ∫ y in (P : Set (EuclideanSpace ℝ (Fin N))), f y ∂μHE[n] ∧ ∫ y in (P : Set (EuclideanSpace ℝ (Fin N))), f y ∂μHE[n] ≤ (realUnitBallVolume (n : ℝ)).toReal * R ^ n := by
   intro N n P a R hP ha haR
   have hRa : 0 < R - a := sub_pos.mpr haR
   have hR : 0 ≤ R := ha.le.trans haR.le
@@ -235,11 +235,11 @@ private theorem exists_plane_cutoff :
     exact hg_zero y hy.le
   let f : C_c(EuclideanSpace ℝ (Fin N), ℝ) := ⟨⟨g, hg_cont⟩, hg_supp⟩
   have hf : ∀ y, f y = g y := fun y ↦ rfl
-  have hω : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := by
-    exact realUnitBallVolume_ne_top _ _
+  have hω : realUnitBallVolume (n : ℝ) ≠ ∞ := by
+    exact realUnitBallVolume_ne_top _
   have hball : ∀ s : ℝ, 0 ≤ s →
       ((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict (P : Set (EuclideanSpace ℝ (Fin N)))) (closedBall 0 s) =
-        realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal s ^ n := by
+        realUnitBallVolume (n : ℝ) * ENNReal.ofReal s ^ n := by
     intro s hs
     rw [Measure.restrict_apply measurableSet_closedBall, inter_comm]
     exact plane_measure_closedBall N n ⟨P, hP⟩ s hs
@@ -254,7 +254,7 @@ private theorem exists_plane_cutoff :
   have hind_integral : ∀ s : ℝ, 0 ≤ s →
       ∫ y in (P : Set (EuclideanSpace ℝ (Fin N))),
           (closedBall (0 : EuclideanSpace ℝ (Fin N)) s).indicator (1 : EuclideanSpace ℝ (Fin N) → ℝ) y ∂μHE[n] =
-        (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * s ^ n := by
+        (realUnitBallVolume (n : ℝ)).toReal * s ^ n := by
     intro s hs
     rw [integral_indicator_one measurableSet_closedBall, measureReal_def, hball s hs,
       ENNReal.toReal_mul, ENNReal.toReal_pow, ENNReal.toReal_ofReal hs]
@@ -287,11 +287,11 @@ private theorem exists_plane_cutoff :
     exact integral_mono hf_int (hind_int R hR) hup
 
 private theorem eventually_ball_mass_ge :
-    ∀ (N n : ℕ) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (r₀ : ℝ), NullMeasurableSet M (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) → (∀ y ∈ M, 0 ≤ θ y) → 0 < r₀ → IntegrableOn θ (M ∩ closedBall x r₀) μHE[n] → HasWeightedApproximateTangentSpaceAt n M θ x P → ∀ c : ℝ≥0∞, c < ENNReal.ofReal (θ x) * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) → ∀ᶠ t in 𝓝[>] (0 : ℝ), c * ENNReal.ofReal t ^ n ≤ (((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict M).withDensity fun y ↦ ENNReal.ofReal (θ y)) (closedBall x t) := by
+    ∀ (N n : ℕ) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (r₀ : ℝ), NullMeasurableSet M (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) → (∀ y ∈ M, 0 ≤ θ y) → 0 < r₀ → IntegrableOn θ (M ∩ closedBall x r₀) μHE[n] → HasWeightedApproximateTangentSpaceAt n M θ x P → ∀ c : ℝ≥0∞, c < ENNReal.ofReal (θ x) * realUnitBallVolume (n : ℝ) → ∀ᶠ t in 𝓝[>] (0 : ℝ), c * ENNReal.ofReal t ^ n ≤ (((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict M).withDensity fun y ↦ ENNReal.ofReal (θ y)) (closedBall x t) := by
   intro N n M θ x P r₀ hM hθ hr₀ hint hP c hc
-  have hω0 : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 := (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
-  have hωtop : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := realUnitBallVolume_ne_top _ _
-  have hω : 0 < (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal := ENNReal.toReal_pos hω0 hωtop
+  have hω0 : realUnitBallVolume (n : ℝ) ≠ 0 := (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
+  have hωtop : realUnitBallVolume (n : ℝ) ≠ ∞ := realUnitBallVolume_ne_top _
+  have hω : 0 < (realUnitBallVolume (n : ℝ)).toReal := ENNReal.toReal_pos hω0 hωtop
   have hθx : 0 < θ x := by
     by_contra h
     rw [ENNReal.ofReal_of_nonpos (not_lt.1 h), zero_mul] at hc
@@ -301,9 +301,9 @@ private theorem eventually_ball_mass_ge :
     ⟨c.toReal, ENNReal.toReal_nonneg,
       (ENNReal.ofReal_toReal (hc.trans ENNReal.ofReal_lt_top).ne).symm⟩
   rw [ENNReal.ofReal_lt_ofReal_iff (mul_pos hθx hω)] at hc
-  have hcont : Tendsto (fun κ : ℝ ↦ θ x * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * κ ^ n) (𝓝[<] 1)
-      (𝓝 (θ x * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal)) := by
-    have h := ((continuous_pow n).tendsto (1 : ℝ)).const_mul (θ x * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal)
+  have hcont : Tendsto (fun κ : ℝ ↦ θ x * (realUnitBallVolume (n : ℝ)).toReal * κ ^ n) (𝓝[<] 1)
+      (𝓝 (θ x * (realUnitBallVolume (n : ℝ)).toReal)) := by
+    have h := ((continuous_pow n).tendsto (1 : ℝ)).const_mul (θ x * (realUnitBallVolume (n : ℝ)).toReal)
     rw [one_pow, mul_one] at h
     exact h.mono_left nhdsWithin_le_nhds
   obtain ⟨κ, hκ, hκ01⟩ := ((hcont.eventually_const_lt hc).and (Ioo_mem_nhdsLT zero_lt_one)).exists
@@ -323,22 +323,22 @@ private theorem eventually_ball_mass_ge :
     _ ≤ _ := hsand
 
 private theorem eventually_ball_mass_le :
-    ∀ (N n : ℕ) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (r₀ : ℝ), NullMeasurableSet M (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) → (∀ y ∈ M, 0 ≤ θ y) → x ∈ M → 0 < r₀ → IntegrableOn θ (M ∩ closedBall x r₀) μHE[n] → HasWeightedApproximateTangentSpaceAt n M θ x P → ∀ c : ℝ≥0∞, ENNReal.ofReal (θ x) * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) < c → ∀ᶠ t in 𝓝[>] (0 : ℝ), (((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict M).withDensity fun y ↦ ENNReal.ofReal (θ y)) (closedBall x t) ≤ c * ENNReal.ofReal t ^ n := by
+    ∀ (N n : ℕ) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (r₀ : ℝ), NullMeasurableSet M (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) → (∀ y ∈ M, 0 ≤ θ y) → x ∈ M → 0 < r₀ → IntegrableOn θ (M ∩ closedBall x r₀) μHE[n] → HasWeightedApproximateTangentSpaceAt n M θ x P → ∀ c : ℝ≥0∞, ENNReal.ofReal (θ x) * realUnitBallVolume (n : ℝ) < c → ∀ᶠ t in 𝓝[>] (0 : ℝ), (((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict M).withDensity fun y ↦ ENNReal.ofReal (θ y)) (closedBall x t) ≤ c * ENNReal.ofReal t ^ n := by
   intro N n M θ x P r₀ hM hθ hx hr₀ hint hP c hc
-  have hω : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := by
-    exact realUnitBallVolume_ne_top _ _
+  have hω : realUnitBallVolume (n : ℝ) ≠ ∞ := by
+    exact realUnitBallVolume_ne_top _
   have hθx : 0 ≤ θ x := hθ x hx
   by_cases hctop : c = ∞
   · filter_upwards [self_mem_nhdsWithin] with t ht
     rw [hctop, ENNReal.top_mul (pow_ne_zero n (ENNReal.ofReal_pos.2 (mem_Ioi.1 ht)).ne')]
     exact le_top
-  have hc' : θ x * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal < c.toReal := by
+  have hc' : θ x * (realUnitBallVolume (n : ℝ)).toReal < c.toReal := by
     refine (ENNReal.ofReal_lt_ofReal_iff'.1 ?_).1
     rwa [ENNReal.ofReal_mul hθx, ENNReal.ofReal_toReal hω, ENNReal.ofReal_toReal hctop]
-  have hlim : Tendsto (fun κ : ℝ ↦ θ x * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * κ⁻¹ ^ n) (𝓝[<] 1)
-      (𝓝 (θ x * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal)) := by
-    have h : Tendsto (fun κ : ℝ ↦ θ x * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * κ⁻¹ ^ n) (𝓝 1)
-        (𝓝 (θ x * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * (1 : ℝ)⁻¹ ^ n)) :=
+  have hlim : Tendsto (fun κ : ℝ ↦ θ x * (realUnitBallVolume (n : ℝ)).toReal * κ⁻¹ ^ n) (𝓝[<] 1)
+      (𝓝 (θ x * (realUnitBallVolume (n : ℝ)).toReal)) := by
+    have h : Tendsto (fun κ : ℝ ↦ θ x * (realUnitBallVolume (n : ℝ)).toReal * κ⁻¹ ^ n) (𝓝 1)
+        (𝓝 (θ x * (realUnitBallVolume (n : ℝ)).toReal * (1 : ℝ)⁻¹ ^ n)) :=
       tendsto_const_nhds.mul ((tendsto_inv₀ one_ne_zero).pow n)
     rw [inv_one, one_pow, mul_one] at h
     exact h.mono_left nhdsWithin_le_nhds
@@ -363,7 +363,7 @@ private theorem eventually_ball_mass_le :
     ENNReal.ofReal_pow ht.1.le]
 
 private theorem hasDensity_of_hasWeightedApproximateTangentSpaceAt :
-    ∀ (N n : ℕ) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (r₀ : ℝ), NullMeasurableSet M (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) → (∀ y ∈ M, 0 ≤ θ y) → x ∈ M → 0 < r₀ → IntegrableOn θ (M ∩ closedBall x r₀) μHE[n] → HasWeightedApproximateTangentSpaceAt n M θ x P → HasDimensionalDensityAt (((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict M).withDensity fun y ↦ ENNReal.ofReal (θ y)).toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x (ENNReal.ofReal (θ x)) := by
+    ∀ (N n : ℕ) (M : Set (EuclideanSpace ℝ (Fin N))) (θ : EuclideanSpace ℝ (Fin N) → ℝ) (x : EuclideanSpace ℝ (Fin N)) (P : Submodule ℝ (EuclideanSpace ℝ (Fin N))) (r₀ : ℝ), NullMeasurableSet M (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) → (∀ y ∈ M, 0 ≤ θ y) → x ∈ M → 0 < r₀ → IntegrableOn θ (M ∩ closedBall x r₀) μHE[n] → HasWeightedApproximateTangentSpaceAt n M θ x P → HasDimensionalDensityAt (((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict M).withDensity fun y ↦ ENNReal.ofReal (θ y)).toOuterMeasure (n : ℝ) univ x (ENNReal.ofReal (θ x)) := by
   intro N n M θ x P r₀ hM hθ hx hr₀ hint hP
   exact hasDensity_of_ball_mass_bounds N n _ x _
     (eventually_ball_mass_ge N n M θ x P r₀ hM hθ hr₀ hint hP)
@@ -380,13 +380,13 @@ private theorem weight_eq_withDensity {N n : ℕ} {U : Set (EuclideanSpace ℝ (
   exact Measure.map_id
 
 theorem integral_density_integer :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U), V.isIntegral → ∀ᵐ x ∂V.weight, ∃ k : ℕ, 1 ≤ k ∧ HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x (k : ℝ≥0∞) := by
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U), V.isIntegral → ∀ᵐ x ∂V.weight, ∃ k : ℕ, 1 ≤ k ∧ HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ x (k : ℝ≥0∞) := by
   intro N n U V hV
   obtain ⟨M, θ, hVM, hint⟩ := hV
   have hweight := weight_eq_withDensity hVM
   obtain ⟨-, ⟨hMU, hMnull, hθpos, -, hθint⟩, P, -, htan, -⟩ := hVM
   have hkey : ∀ᵐ x ∂((μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict M), ∃ k : ℕ, 1 ≤ k ∧
-      HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x
+      HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ x
         (k : ℝ≥0∞) := by
     filter_upwards [htan, hint, ae_restrict_mem₀ hMnull] with x hS hk hxM
     obtain ⟨k, hk⟩ := hk
@@ -452,20 +452,20 @@ private theorem exists_open_superset_measure_lt :
   rwa [Measure.restrict_apply hO'.measurableSet] at hO'ε
 
 private theorem hausdorff_null_of_weight_null :
-    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (U Z : Set (EuclideanSpace ℝ (Fin N))), IsOpen U → (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → μ K ≠ ∞) → Z ⊆ U → μ Z = 0 → (∀ x ∈ Z, 0 < limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0)) → (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) Z = 0 := by
+    ∀ (N n : ℕ) (μ : Measure (EuclideanSpace ℝ (Fin N))) (U Z : Set (EuclideanSpace ℝ (Fin N))), IsOpen U → (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → μ K ≠ ∞) → Z ⊆ U → μ Z = 0 → (∀ x ∈ Z, 0 < limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0)) → (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) Z = 0 := by
   intro N n μ U Z hU hfin hZU hZ hpos
   have hcar : borel (EuclideanSpace ℝ (Fin N)) ≤ μ.toOuterMeasure.caratheodory := by
     rw [← BorelSpace.measurable_eq]
     exact le_toOuterMeasure_caratheodory μ
   obtain ⟨W, hW, hUW⟩ := exists_open_cover_finite_measure N μ U hU hfin
   have hcover : Z ⊆ ⋃ i, ⋃ k : ℕ,
-      {x | x ∈ Z ∧ x ∈ W i ∧ ((k : ℝ≥0∞) + 1)⁻¹ ≤ limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0)} := by
+      {x | x ∈ Z ∧ x ∈ W i ∧ ((k : ℝ≥0∞) + 1)⁻¹ ≤ limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0)} := by
     intro x hx
     obtain ⟨i, hi⟩ := mem_iUnion.1 (hUW (hZU hx))
     obtain ⟨k, hk⟩ := ENNReal.exists_inv_nat_lt (hpos x hx).ne'
     exact mem_iUnion₂.2 ⟨i, k, hx, hi, (ENNReal.inv_le_inv.2 le_self_add).trans hk.le⟩
   refine measure_mono_null hcover (measure_iUnion_null fun i ↦ measure_iUnion_null fun k ↦ ?_)
-  set A := {x | x ∈ Z ∧ x ∈ W i ∧ ((k : ℝ≥0∞) + 1)⁻¹ ≤ limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x) (𝓝[>] 0)}
+  set A := {x | x ∈ Z ∧ x ∈ W i ∧ ((k : ℝ≥0∞) + 1)⁻¹ ≤ limsup (dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) univ x) (𝓝[>] 0)}
   have key : ∀ ε : ℝ≥0∞, 0 < ε →
       ((k : ℝ≥0∞) + 1)⁻¹ * (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) A < ε := by
     intro ε hε
@@ -473,7 +473,7 @@ private theorem hausdorff_null_of_weight_null :
       (W i) A ε (hW i).1 (hW i).2.2 (fun x hx ↦ hx.2.1)
       ((measure_mono_null (fun x hx ↦ hx.1) hZ).trans_lt hε)
     have hden : ∀ x ∈ A, ((k : ℝ≥0∞) + 1)⁻¹ ≤
-        dimensionalUpperDensity μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) O x := by
+        dimensionalUpperDensity μ.toOuterMeasure (n : ℝ) O x := by
       intro x hx
       obtain ⟨η, hη, hηO⟩ := Metric.isOpen_iff.1 hO x (hAO hx)
       refine hx.2.2.trans_eq (limsup_congr ?_)
@@ -492,7 +492,7 @@ private theorem hausdorff_null_of_weight_null :
   exact (mul_eq_zero.1 h0).resolve_left (ENNReal.inv_ne_zero.2 (by simp))
 
 theorem canonical_tangent_representation :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U), V.hasLocallyBoundedFirstVariation → (∀ᵐ x ∂V.weight, ∃ θ : ℝ≥0∞, HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x θ ∧ 0 < θ) → ∃ θ : EuclideanSpace ℝ (Fin N) → ℝ, ({x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} ⊆ U ∧ NullMeasurableSet {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} μHE[n] ∧ CountablyRectifiable n {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} ∧ (∀ x ∈ {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'}, 0 < θ x) ∧ (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → IntegrableOn θ ({x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} ∩ K) μHE[n]) ∧ ∀ A : Set (EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N))), MeasurableSet A → V.toMeasure A = ∫⁻ x in {x | x ∈ {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} ∧ ∃ S : Grassmannian n (EuclideanSpace ℝ (Fin N)), HasWeightedApproximateTangentSpaceAt n {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} θ x S.toSubmodule ∧ (x, S) ∈ A}, ENNReal.ofReal (θ x) ∂μHE[n]) ∧ (∀ x ∈ {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'}, (∃ T : Grassmannian n (EuclideanSpace ℝ (Fin N)), V.hasTangentPlane x T (θ x)) ∧ HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x (ENNReal.ofReal (θ x))) ∧ ∀ Z ⊆ {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'}, V.weight Z = 0 → (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) Z = 0 := by
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U), V.hasLocallyBoundedFirstVariation → (∀ᵐ x ∂V.weight, ∃ θ : ℝ≥0∞, HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ x θ ∧ 0 < θ) → ∃ θ : EuclideanSpace ℝ (Fin N) → ℝ, ({x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} ⊆ U ∧ NullMeasurableSet {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} μHE[n] ∧ CountablyRectifiable n {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} ∧ (∀ x ∈ {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'}, 0 < θ x) ∧ (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → IntegrableOn θ ({x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} ∩ K) μHE[n]) ∧ ∀ A : Set (EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N))), MeasurableSet A → V.toMeasure A = ∫⁻ x in {x | x ∈ {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} ∧ ∃ S : Grassmannian n (EuclideanSpace ℝ (Fin N)), HasWeightedApproximateTangentSpaceAt n {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'} θ x S.toSubmodule ∧ (x, S) ∈ A}, ENNReal.ofReal (θ x) ∂μHE[n]) ∧ (∀ x ∈ {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'}, (∃ T : Grassmannian n (EuclideanSpace ℝ (Fin N)), V.hasTangentPlane x T (θ x)) ∧ HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ x (ENNReal.ofReal (θ x))) ∧ ∀ Z ⊆ {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), V.hasTangentPlane x T θ'}, V.weight Z = 0 → (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) Z = 0 := by
   intro N n U V hV hdens
   have hae : ∀ᵐ x ∂V.weight, ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ : ℝ),
       V.hasTangentPlane x T θ := by
@@ -507,7 +507,7 @@ theorem canonical_tangent_representation :
       exact eventually_bot
   obtain ⟨θ, hθT, hθM⟩ := Rectifiable.measure_eq_lintegral_of_ae_hasTangentPlane N n U V hae
   have hden : ∀ x ∈ {x | x ∈ V.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ),
-      V.hasTangentPlane x T θ'}, HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x (ENNReal.ofReal (θ x)) := by
+      V.hasTangentPlane x T θ'}, HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ x (ENNReal.ofReal (θ x)) := by
     intro x hx
     obtain ⟨T, hT⟩ := hθT x hx
     exact Rectifiable.hasDensity_of_hasTangentPlane N n U V x T (θ x) hT
@@ -518,10 +518,10 @@ theorem canonical_tangent_representation :
   exact ENNReal.ofReal_pos.2 (hθM.2.2.2.1 x (hZM hx))
 
 private theorem integral_canonical_domination :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U), W.isIntegral → W.hasLocallyBoundedFirstVariation → ∃ θ : EuclideanSpace ℝ (Fin N) → ℝ, ({x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ⊆ U ∧ NullMeasurableSet {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} μHE[n] ∧ CountablyRectifiable n {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ∧ (∀ x ∈ {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'}, 0 < θ x) ∧ (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → IntegrableOn θ ({x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ∩ K) μHE[n]) ∧ ∀ A : Set (EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N))), MeasurableSet A → W.toMeasure A = ∫⁻ x in {x | x ∈ {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ∧ ∃ S : Grassmannian n (EuclideanSpace ℝ (Fin N)), HasWeightedApproximateTangentSpaceAt n {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} θ x S.toSubmodule ∧ (x, S) ∈ A}, ENNReal.ofReal (θ x) ∂μHE[n]) ∧ (∀ x ∈ {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'}, (∃ T : Grassmannian n (EuclideanSpace ℝ (Fin N)), W.hasTangentPlane x T (θ x)) ∧ HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x (ENNReal.ofReal (θ x))) ∧ (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) {x | x ∈ {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ∧ ¬ ∃ m : ℕ, 1 ≤ m ∧ θ x = m} = 0 ∧ ∀ (K : Set (EuclideanSpace ℝ (Fin N))) (u : EuclideanSpace ℝ (Fin N) → ℝ≥0∞), IsCompact K → K ⊆ U → Measurable u → (∀ x, x ∉ K → u x = 0) → ∫⁻ x, u x ∂W.weight ≤ ∫⁻ x in {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ∩ K, u x * ENNReal.ofReal (θ x) ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) := by
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U), W.isIntegral → W.hasLocallyBoundedFirstVariation → ∃ θ : EuclideanSpace ℝ (Fin N) → ℝ, ({x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ⊆ U ∧ NullMeasurableSet {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} μHE[n] ∧ CountablyRectifiable n {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ∧ (∀ x ∈ {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'}, 0 < θ x) ∧ (∀ K : Set (EuclideanSpace ℝ (Fin N)), IsCompact K → K ⊆ U → IntegrableOn θ ({x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ∩ K) μHE[n]) ∧ ∀ A : Set (EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N))), MeasurableSet A → W.toMeasure A = ∫⁻ x in {x | x ∈ {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ∧ ∃ S : Grassmannian n (EuclideanSpace ℝ (Fin N)), HasWeightedApproximateTangentSpaceAt n {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} θ x S.toSubmodule ∧ (x, S) ∈ A}, ENNReal.ofReal (θ x) ∂μHE[n]) ∧ (∀ x ∈ {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'}, (∃ T : Grassmannian n (EuclideanSpace ℝ (Fin N)), W.hasTangentPlane x T (θ x)) ∧ HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) univ x (ENNReal.ofReal (θ x))) ∧ (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) {x | x ∈ {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ∧ ¬ ∃ m : ℕ, 1 ≤ m ∧ θ x = m} = 0 ∧ ∀ (K : Set (EuclideanSpace ℝ (Fin N))) (u : EuclideanSpace ℝ (Fin N) → ℝ≥0∞), IsCompact K → K ⊆ U → Measurable u → (∀ x, x ∉ K → u x = 0) → ∫⁻ x, u x ∂W.weight ≤ ∫⁻ x in {x | x ∈ W.weight.support ∧ ∃ (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ' : ℝ), W.hasTangentPlane x T θ'} ∩ K, u x * ENNReal.ofReal (θ x) ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) := by
   intro N n U W hint hlbfv
   have hdens := integral_density_integer N n U W hint
-  have hpos : ∀ᵐ x ∂W.weight, ∃ θ : ℝ≥0∞, HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x θ ∧ 0 < θ := by
+  have hpos : ∀ᵐ x ∂W.weight, ∃ θ : ℝ≥0∞, HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) univ x θ ∧ 0 < θ := by
     filter_upwards [hdens] with x hx
     obtain ⟨k, hk1, hk⟩ := hx
     exact ⟨k, hk, by exact_mod_cast hk1⟩
@@ -630,15 +630,15 @@ private theorem eventually_weight_lt_of_isCompact :
   exact hev.mono fun k hk ↦ (hKg k).trans_lt hk
 
 private theorem eventually_weight_closedBall_le :
-    ∀ (N n : ℕ) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ₀ : ℝ) (W : ℕ → Varifold n (ball (0 : EuclideanSpace ℝ (Fin N)) 5)), 0 < θ₀ → (∀ f : C_c(EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N)), ℝ), tsupport f ⊆ ball (0 : EuclideanSpace ℝ (Fin N)) 5 ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))) → Tendsto (fun k ↦ ∫ z, f z ∂(W k).toMeasure) atTop (𝓝 (θ₀ * ∫ z, f z ∂(planeVarifoldMeasure P)))) → ∀ η : ℝ, 0 < η → ∀ᶠ k in atTop, ∀ a ∈ (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), ‖a‖ ≤ 1 → (W k).weight (closedBall a 1) ≤ ENNReal.ofReal ((θ₀ + η) * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal) := by
+    ∀ (N n : ℕ) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ₀ : ℝ) (W : ℕ → Varifold n (ball (0 : EuclideanSpace ℝ (Fin N)) 5)), 0 < θ₀ → (∀ f : C_c(EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N)), ℝ), tsupport f ⊆ ball (0 : EuclideanSpace ℝ (Fin N)) 5 ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))) → Tendsto (fun k ↦ ∫ z, f z ∂(W k).toMeasure) atTop (𝓝 (θ₀ * ∫ z, f z ∂(planeVarifoldMeasure P)))) → ∀ η : ℝ, 0 < η → ∀ᶠ k in atTop, ∀ a ∈ (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), ‖a‖ ≤ 1 → (W k).weight (closedBall a 1) ≤ ENNReal.ofReal ((θ₀ + η) * (realUnitBallVolume (n : ℝ)).toReal) := by
   intro N n P θ₀ W hθ₀ hconv η hη
-  have hωne : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := by
-    exact realUnitBallVolume_ne_top _ _
-  have hωpos : 0 < (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal := by
+  have hωne : realUnitBallVolume (n : ℝ) ≠ ∞ := by
+    exact realUnitBallVolume_ne_top _
+  have hωpos : 0 < (realUnitBallVolume (n : ℝ)).toReal := by
     refine ENNReal.toReal_pos ?_ hωne
     exact (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
-  set ω := (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal with hω
-  have hωeq : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) = ENNReal.ofReal ω := (ENNReal.ofReal_toReal hωne).symm
+  set ω := (realUnitBallVolume (n : ℝ)).toReal with hω
+  have hωeq : realUnitBallVolume (n : ℝ) = ENNReal.ofReal ω := (ENNReal.ofReal_toReal hωne).symm
   obtain ⟨η', hη'0, hη'1, hη'b⟩ :
       ∃ η' : ℝ, 0 < η' ∧ η' < 1 ∧ θ₀ * (1 + 2 * η') ^ n < θ₀ + η := by
     have hcont : Continuous fun s : ℝ ↦ θ₀ * (1 + 2 * s) ^ n := by fun_prop
@@ -734,13 +734,13 @@ private theorem eventually_tilt_excess_lt :
     _ ≤ ∫⁻ z, ENNReal.ofReal (f z) ∂(W k).toMeasure := setLIntegral_le_lintegral _ _
 
 private theorem tangent_tilt_le :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U) (P T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (y : EuclideanSpace ℝ (Fin N)) (θ ε : ℝ), W.hasTangentPlane y T θ → 1 ≤ θ → 0 ≤ ε → (∀ ρ : ℝ, 0 < ρ → ρ < 1 → (∫⁻ z in closedBall y ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) ≤ ENNReal.ofReal (ε * ρ ^ n)) → ∀ v : EuclideanSpace ℝ (Fin N), ‖T.starProjection v - P.starProjection v‖ ≤ ε / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * ‖v‖ := by
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U) (P T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (y : EuclideanSpace ℝ (Fin N)) (θ ε : ℝ), W.hasTangentPlane y T θ → 1 ≤ θ → 0 ≤ ε → (∀ ρ : ℝ, 0 < ρ → ρ < 1 → (∫⁻ z in closedBall y ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) ≤ ENNReal.ofReal (ε * ρ ^ n)) → ∀ v : EuclideanSpace ℝ (Fin N), ‖T.starProjection v - P.starProjection v‖ ≤ ε / (realUnitBallVolume (n : ℝ)).toReal * ‖v‖ := by
   intro N n U W P T y θ ε hT hθ1 hε htilt v
-  have hωne : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := by
-    exact realUnitBallVolume_ne_top _ _
-  have hωpos : 0 < (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal := by
-    exact ENNReal.toReal_pos (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne' (realUnitBallVolume_ne_top _ _)
-  set ω := (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal
+  have hωne : realUnitBallVolume (n : ℝ) ≠ ∞ := by
+    exact realUnitBallVolume_ne_top _
+  have hωpos : 0 < (realUnitBallVolume (n : ℝ)).toReal := by
+    exact ENNReal.toReal_pos (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne' (realUnitBallVolume_ne_top _)
+  set ω := (realUnitBallVolume (n : ℝ)).toReal
   set t : Grassmannian n (EuclideanSpace ℝ (Fin N)) → ℝ := fun S ↦ ‖S.starProjection - P.starProjection‖
   have ht0 : ∀ S, 0 ≤ t S := fun S ↦ norm_nonneg _
   have h0T : (0 : EuclideanSpace ℝ (Fin N)) ∈ T.toSubmodule := T.toSubmodule.zero_mem
@@ -1033,16 +1033,16 @@ private theorem bad_set_measure_le :
           ring
 
 theorem integrality_lemma :
-    ∀ (N n : ℕ) (Λ : ℝ), 1 ≤ Λ → ∃ δbar c₀ : ℝ, 0 < δbar ∧ 0 ≤ c₀ ∧ ∀ δ ε : ℝ, 0 < δ → δ ≤ δbar → 0 < ε → ε ≤ δ ^ 4 → ∀ (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))), ball (0 : EuclideanSpace ℝ (Fin N)) 3 ⊆ U → ∀ hW : W.hasLocallyBoundedFirstVariation, W.weight (ball (0 : EuclideanSpace ℝ (Fin N)) 3) ≤ ENNReal.ofReal Λ → W.totalVariationMeasure hW (ball (0 : EuclideanSpace ℝ (Fin N)) 3) < ENNReal.ofReal (ε ^ 2) → (∫⁻ z in ball (0 : EuclideanSpace ℝ (Fin N)) 3 ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) < ENNReal.ofReal (ε ^ 2) → W.weight {y | y ∈ closedBall (0 : EuclideanSpace ℝ (Fin N)) 2 ∧ y ∈ W.weight.support ∧ ¬ ((∀ ρ : ℝ, 0 < ρ → ρ < 1 → W.totalVariationMeasure hW (closedBall y ρ) ≤ ENNReal.ofReal ε * W.weight (closedBall y ρ)) ∧ (∀ ρ : ℝ, 0 < ρ → ρ < 1 → (∫⁻ z in closedBall y ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) ≤ ENNReal.ofReal (ε * ρ ^ n)))} ≤ ENNReal.ofReal (c₀ * ε) ∧ ∀ (x : EuclideanSpace ℝ (Fin N)) (s : Finset (EuclideanSpace ℝ (Fin N))) (Θ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞), x ∈ P.toSubmodule → ‖x‖ < 1 → (∀ y ∈ s, P.starProjection y = x ∧ y ∈ closedBall (0 : EuclideanSpace ℝ (Fin N)) 2 ∧ y ∈ W.weight.support ∧ (∀ ρ : ℝ, 0 < ρ → ρ < 1 → W.totalVariationMeasure hW (closedBall y ρ) ≤ ENNReal.ofReal ε * W.weight (closedBall y ρ)) ∧ (∀ ρ : ℝ, 0 < ρ → ρ < 1 → (∫⁻ z in closedBall y ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) ≤ ENNReal.ofReal (ε * ρ ^ n)) ∧ ‖y - P.starProjection y‖ < ε ∧ HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ y (Θ y) ∧ 1 ≤ Θ y) → ∑ y ∈ s, Θ y ≤ ENNReal.ofReal (1 + δ) * W.weight (closedBall x 1) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) + ENNReal.ofReal δ := by
+    ∀ (N n : ℕ) (Λ : ℝ), 1 ≤ Λ → ∃ δbar c₀ : ℝ, 0 < δbar ∧ 0 ≤ c₀ ∧ ∀ δ ε : ℝ, 0 < δ → δ ≤ δbar → 0 < ε → ε ≤ δ ^ 4 → ∀ (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))), ball (0 : EuclideanSpace ℝ (Fin N)) 3 ⊆ U → ∀ hW : W.hasLocallyBoundedFirstVariation, W.weight (ball (0 : EuclideanSpace ℝ (Fin N)) 3) ≤ ENNReal.ofReal Λ → W.totalVariationMeasure hW (ball (0 : EuclideanSpace ℝ (Fin N)) 3) < ENNReal.ofReal (ε ^ 2) → (∫⁻ z in ball (0 : EuclideanSpace ℝ (Fin N)) 3 ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) < ENNReal.ofReal (ε ^ 2) → W.weight {y | y ∈ closedBall (0 : EuclideanSpace ℝ (Fin N)) 2 ∧ y ∈ W.weight.support ∧ ¬ ((∀ ρ : ℝ, 0 < ρ → ρ < 1 → W.totalVariationMeasure hW (closedBall y ρ) ≤ ENNReal.ofReal ε * W.weight (closedBall y ρ)) ∧ (∀ ρ : ℝ, 0 < ρ → ρ < 1 → (∫⁻ z in closedBall y ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) ≤ ENNReal.ofReal (ε * ρ ^ n)))} ≤ ENNReal.ofReal (c₀ * ε) ∧ ∀ (x : EuclideanSpace ℝ (Fin N)) (s : Finset (EuclideanSpace ℝ (Fin N))) (Θ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞), x ∈ P.toSubmodule → ‖x‖ < 1 → (∀ y ∈ s, P.starProjection y = x ∧ y ∈ closedBall (0 : EuclideanSpace ℝ (Fin N)) 2 ∧ y ∈ W.weight.support ∧ (∀ ρ : ℝ, 0 < ρ → ρ < 1 → W.totalVariationMeasure hW (closedBall y ρ) ≤ ENNReal.ofReal ε * W.weight (closedBall y ρ)) ∧ (∀ ρ : ℝ, 0 < ρ → ρ < 1 → (∫⁻ z in closedBall y ρ ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) ≤ ENNReal.ofReal (ε * ρ ^ n)) ∧ ‖y - P.starProjection y‖ < ε ∧ HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) univ y (Θ y) ∧ 1 ≤ Θ y) → ∑ y ∈ s, Θ y ≤ ENNReal.ofReal (1 + δ) * W.weight (closedBall x 1) / realUnitBallVolume (n : ℝ) + ENNReal.ofReal δ := by
   intro N n Λ hΛ
   have hΛ0 : 0 ≤ Λ := zero_le_one.trans hΛ
   obtain ⟨c₀, hc₀, hbad⟩ := bad_set_measure_le N n Λ hΛ
-  have hω0 : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 :=
+  have hω0 : realUnitBallVolume (n : ℝ) ≠ 0 :=
     (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
-  have hωtop : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := realUnitBallVolume_ne_top _ _
-  obtain ⟨ω, hω_def⟩ : ∃ ω, (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal = ω := ⟨_, rfl⟩
+  have hωtop : realUnitBallVolume (n : ℝ) ≠ ∞ := realUnitBallVolume_ne_top _
+  obtain ⟨ω, hω_def⟩ : ∃ ω, (realUnitBallVolume (n : ℝ)).toReal = ω := ⟨_, rfl⟩
   have hω : 0 < ω := hω_def ▸ ENNReal.toReal_pos hω0 hωtop
-  have hωW : ENNReal.ofReal ω = realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := hω_def ▸ ENNReal.ofReal_toReal hωtop
+  have hωW : ENNReal.ofReal ω = realUnitBallVolume (n : ℝ) := hω_def ▸ ENNReal.ofReal_toReal hωtop
   obtain ⟨m₀, hm₀⟩ : ∃ m₀ : ℕ, ⌈3 / 2 * Λ / ω⌉₊ + 1 = m₀ := ⟨_, rfl⟩
   obtain ⟨δ', hδ'0, hfib⟩ := fibre_density_sum_bound N n Λ hΛ m₀
   refine ⟨min δ' (1 / 2), c₀, lt_min hδ'0 (by norm_num), hc₀, ?_⟩
@@ -1053,17 +1053,17 @@ theorem integrality_lemma :
   refine ⟨hbad ε hε0 hε1 U W P hU hW hWΛ hvar htilt, ?_⟩
   intro x s Θ _ hx hs
   have hsub : ∀ t ⊆ s, t.card ≤ m₀ → ∑ y ∈ t, Θ y ≤
-      ENNReal.ofReal (1 + δ) * W.weight (closedBall x 1) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) + ENNReal.ofReal δ := by
+      ENNReal.ofReal (1 + δ) * W.weight (closedBall x 1) / realUnitBallVolume (n : ℝ) + ENNReal.ofReal δ := by
     intro t hts htm
     refine hfib δ ε hδ0 hδ' hε0 hεδ U W P hU hW hWΛ x t Θ htm fun y hy ↦ ?_
     obtain ⟨h1, h2, -, h4, h5, h6, h7, -⟩ := hs y (hts hy)
     exact ⟨h1, h2, h4, h5, h6, h7⟩
-  have hB : ENNReal.ofReal (1 + δ) * W.weight (closedBall x 1) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) +
+  have hB : ENNReal.ofReal (1 + δ) * W.weight (closedBall x 1) / realUnitBallVolume (n : ℝ) +
       ENNReal.ofReal δ < m₀ := by
     have hμ : W.weight (closedBall x 1) ≤ ENNReal.ofReal Λ :=
       (measure_mono (closedBall_subset_ball' (by rw [dist_zero_right]; linarith))).trans hWΛ
     have hceil : 3 / 2 * Λ / ω ≤ ⌈3 / 2 * Λ / ω⌉₊ := Nat.le_ceil _
-    calc ENNReal.ofReal (1 + δ) * W.weight (closedBall x 1) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) + ENNReal.ofReal δ
+    calc ENNReal.ofReal (1 + δ) * W.weight (closedBall x 1) / realUnitBallVolume (n : ℝ) + ENNReal.ofReal δ
         ≤ ENNReal.ofReal (3 / 2) * ENNReal.ofReal Λ / ENNReal.ofReal ω +
             ENNReal.ofReal (1 / 2) := by
           rw [hωW]
@@ -1350,18 +1350,18 @@ private theorem lintegral_le_fibre_sum_of_graph_cover :
         mul_le_mul_right (lintegral_mono hfib) C
 
 private theorem good_mass_estimate :
-    ∀ (N n : ℕ) (Λ : ℝ), 1 ≤ Λ → ∃ δbar c₀ : ℝ, 0 < δbar ∧ 0 ≤ c₀ ∧ ∀ (δ ε m : ℝ) (k₀ : ℕ), 0 < δ → δ ≤ δbar → 0 < ε → ε ≤ δ ^ 4 → ε ≤ 1 → 4 * ε ≤ (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal → 0 ≤ m → (1 + δ) * m + δ < k₀ + 1 → ∀ (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (g φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞), ball (0 : EuclideanSpace ℝ (Fin N)) 3 ⊆ U → W.isIntegral → ∀ hW : W.hasLocallyBoundedFirstVariation, W.weight (ball (0 : EuclideanSpace ℝ (Fin N)) 3) ≤ ENNReal.ofReal Λ → W.totalVariationMeasure hW (ball (0 : EuclideanSpace ℝ (Fin N)) 3) < ENNReal.ofReal (ε ^ 2) → (∫⁻ z in ball (0 : EuclideanSpace ℝ (Fin N)) 3 ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) < ENNReal.ofReal (ε ^ 2) → (∀ a ∈ (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), ‖a‖ < 1 → W.weight (closedBall a 1) ≤ ENNReal.ofReal (m * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal)) → Measurable g → (∀ y, g y ≤ 1) → (∀ y, g y ≤ φ (P.starProjection y)) → (∀ y, g y ≠ 0 → ‖P.starProjection y‖ < 1 ∧ ‖y - P.starProjection y‖ < ε) → ∫⁻ y, g y ∂W.weight ≤ ENNReal.ofReal (c₀ * ε) + ENNReal.ofReal ((1 + (4 * ε / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal) ^ 2) ^ ((n : ℝ) / 2)) * (k₀ : ℝ≥0∞) * ∫⁻ a in (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), φ a ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) := by
+    ∀ (N n : ℕ) (Λ : ℝ), 1 ≤ Λ → ∃ δbar c₀ : ℝ, 0 < δbar ∧ 0 ≤ c₀ ∧ ∀ (δ ε m : ℝ) (k₀ : ℕ), 0 < δ → δ ≤ δbar → 0 < ε → ε ≤ δ ^ 4 → ε ≤ 1 → 4 * ε ≤ (realUnitBallVolume (n : ℝ)).toReal → 0 ≤ m → (1 + δ) * m + δ < k₀ + 1 → ∀ (U : Set (EuclideanSpace ℝ (Fin N))) (W : Varifold n U) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (g φ : EuclideanSpace ℝ (Fin N) → ℝ≥0∞), ball (0 : EuclideanSpace ℝ (Fin N)) 3 ⊆ U → W.isIntegral → ∀ hW : W.hasLocallyBoundedFirstVariation, W.weight (ball (0 : EuclideanSpace ℝ (Fin N)) 3) ≤ ENNReal.ofReal Λ → W.totalVariationMeasure hW (ball (0 : EuclideanSpace ℝ (Fin N)) 3) < ENNReal.ofReal (ε ^ 2) → (∫⁻ z in ball (0 : EuclideanSpace ℝ (Fin N)) 3 ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))), ENNReal.ofReal ‖z.2.starProjection - P.starProjection‖ ∂W.toMeasure) < ENNReal.ofReal (ε ^ 2) → (∀ a ∈ (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), ‖a‖ < 1 → W.weight (closedBall a 1) ≤ ENNReal.ofReal (m * (realUnitBallVolume (n : ℝ)).toReal)) → Measurable g → (∀ y, g y ≤ 1) → (∀ y, g y ≤ φ (P.starProjection y)) → (∀ y, g y ≠ 0 → ‖P.starProjection y‖ < 1 ∧ ‖y - P.starProjection y‖ < ε) → ∫⁻ y, g y ∂W.weight ≤ ENNReal.ofReal (c₀ * ε) + ENNReal.ofReal ((1 + (4 * ε / (realUnitBallVolume (n : ℝ)).toReal) ^ 2) ^ ((n : ℝ) / 2)) * (k₀ : ℝ≥0∞) * ∫⁻ a in (P.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), φ a ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) := by
   intro N n Λ hΛ
   obtain ⟨δbar, c₀, hδbar, hc₀, hAL⟩ := integrality_lemma N n Λ hΛ
   refine ⟨δbar, c₀, hδbar, hc₀, ?_⟩
   intro δ ε m k₀ hδ hδδ hε hεδ hε1 hω4 hm hk U W P g φ hU hint hlbfv hmass hvar htilt hdisc
     hgm hg1 hgφ hgsupp
-  have hωne : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := by
-    exact realUnitBallVolume_ne_top _ _
-  have hωpos : 0 < (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal := by
-    exact ENNReal.toReal_pos (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne' (realUnitBallVolume_ne_top _ _)
-  set ω := (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal with hω
-  have hωeq : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) = ENNReal.ofReal ω := (ENNReal.ofReal_toReal hωne).symm
+  have hωne : realUnitBallVolume (n : ℝ) ≠ ∞ := by
+    exact realUnitBallVolume_ne_top _
+  have hωpos : 0 < (realUnitBallVolume (n : ℝ)).toReal := by
+    exact ENNReal.toReal_pos (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne' (realUnitBallVolume_ne_top _)
+  set ω := (realUnitBallVolume (n : ℝ)).toReal with hω
+  have hωeq : realUnitBallVolume (n : ℝ) = ENNReal.ofReal ω := (ENNReal.ofReal_toReal hωne).symm
   set L : ℝ := 4 * ε / ω with hLdef
   have hL0 : 0 < L := by positivity
   have hL1 : L ≤ 1 := by rw [hLdef, div_le_one hωpos]; exact hω4
@@ -1428,7 +1428,7 @@ private theorem good_mass_estimate :
     have hθ1 : 1 ≤ θ y := by rw [hθm]; exact_mod_cast hm1
     have htilt_y := tangent_tilt_le N n U W P T y (θ y) ε hT hθ1 hε.le
       hygood.2
-    have hL4 : ε / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal = L / 4 := by rw [hLdef, ← hω]; ring
+    have hL4 : ε / (realUnitBallVolume (n : ℝ)).toReal = L / 4 := by rw [hLdef, ← hω]; ring
     obtain ⟨i, hi⟩ := hΓcover y T (θ y) hT (fun v ↦ by
       have h := htilt_y v
       rw [hL4] at h
@@ -1445,9 +1445,9 @@ private theorem good_mass_estimate :
       exact_mod_cast hm1)
     have hm' : W.weight (closedBall a 1) ≤ ENNReal.ofReal (m * ω) := hdisc a ha ha1
     calc ∑ y ∈ s, ENNReal.ofReal (θ y)
-        ≤ ENNReal.ofReal (1 + δ) * W.weight (closedBall a 1) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)
+        ≤ ENNReal.ofReal (1 + δ) * W.weight (closedBall a 1) / realUnitBallVolume (n : ℝ)
             + ENNReal.ofReal δ := hb
-      _ ≤ ENNReal.ofReal (1 + δ) * ENNReal.ofReal (m * ω) / realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)
+      _ ≤ ENNReal.ofReal (1 + δ) * ENNReal.ofReal (m * ω) / realUnitBallVolume (n : ℝ)
             + ENNReal.ofReal δ := by gcongr
       _ = ENNReal.ofReal ((1 + δ) * m + δ) := by
         rw [hωeq, ← ENNReal.ofReal_mul (by linarith), ← ENNReal.ofReal_div_of_pos hωpos,
@@ -1595,14 +1595,14 @@ private theorem good_mass_estimate :
     _ = _ := by rw [mul_assoc]
 
 private theorem flat_claim :
-    ∀ (N n : ℕ) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ₀ : ℝ) (W : ℕ → Varifold n (ball (0 : EuclideanSpace ℝ (Fin N)) 5)), 0 < θ₀ → (∀ k, (W k).isIntegral) → ∀ hW : (∀ k, (W k).hasLocallyBoundedFirstVariation), Tendsto (fun k ↦ (W k).totalVariationMeasure (hW k) (ball (0 : EuclideanSpace ℝ (Fin N)) 5)) atTop (𝓝 0) → (∀ f : C_c(EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N)), ℝ), tsupport f ⊆ ball (0 : EuclideanSpace ℝ (Fin N)) 5 ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))) → Tendsto (fun k ↦ ∫ z, f z ∂(W k).toMeasure) atTop (𝓝 (θ₀ * ∫ z, f z ∂(planeVarifoldMeasure P)))) → ∃ δbar c₀ I₀ : ℝ, 0 < δbar ∧ 0 ≤ c₀ ∧ 0 < I₀ ∧ ∀ (δ : ℝ) (k₀ : ℕ), 0 < δ → δ ≤ δbar → (1 + δ) * (θ₀ + δ) + δ < k₀ + 1 → 4 * δ ^ 4 ≤ (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal → θ₀ * I₀ ≤ c₀ * δ ^ 4 + (1 + (4 * δ ^ 4 / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal) ^ 2) ^ ((n : ℝ) / 2) * k₀ * I₀ := by
+    ∀ (N n : ℕ) (P : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ₀ : ℝ) (W : ℕ → Varifold n (ball (0 : EuclideanSpace ℝ (Fin N)) 5)), 0 < θ₀ → (∀ k, (W k).isIntegral) → ∀ hW : (∀ k, (W k).hasLocallyBoundedFirstVariation), Tendsto (fun k ↦ (W k).totalVariationMeasure (hW k) (ball (0 : EuclideanSpace ℝ (Fin N)) 5)) atTop (𝓝 0) → (∀ f : C_c(EuclideanSpace ℝ (Fin N) × Grassmannian n (EuclideanSpace ℝ (Fin N)), ℝ), tsupport f ⊆ ball (0 : EuclideanSpace ℝ (Fin N)) 5 ×ˢ (univ : Set (Grassmannian n (EuclideanSpace ℝ (Fin N)))) → Tendsto (fun k ↦ ∫ z, f z ∂(W k).toMeasure) atTop (𝓝 (θ₀ * ∫ z, f z ∂(planeVarifoldMeasure P)))) → ∃ δbar c₀ I₀ : ℝ, 0 < δbar ∧ 0 ≤ c₀ ∧ 0 < I₀ ∧ ∀ (δ : ℝ) (k₀ : ℕ), 0 < δ → δ ≤ δbar → (1 + δ) * (θ₀ + δ) + δ < k₀ + 1 → 4 * δ ^ 4 ≤ (realUnitBallVolume (n : ℝ)).toReal → θ₀ * I₀ ≤ c₀ * δ ^ 4 + (1 + (4 * δ ^ 4 / (realUnitBallVolume (n : ℝ)).toReal) ^ 2) ^ ((n : ℝ) / 2) * k₀ * I₀ := by
   intro N n P θ₀ W hθ₀ hint hlbfv hvar hconv
-  have hωne : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := by
-    exact realUnitBallVolume_ne_top _ _
-  have hωpos : 0 < (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal := by
-    exact ENNReal.toReal_pos (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne' (realUnitBallVolume_ne_top _ _)
-  set ω := (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal with hω
-  have hωeq : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) = ENNReal.ofReal ω := (ENNReal.ofReal_toReal hωne).symm
+  have hωne : realUnitBallVolume (n : ℝ) ≠ ∞ := by
+    exact realUnitBallVolume_ne_top _
+  have hωpos : 0 < (realUnitBallVolume (n : ℝ)).toReal := by
+    exact ENNReal.toReal_pos (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne' (realUnitBallVolume_ne_top _)
+  set ω := (realUnitBallVolume (n : ℝ)).toReal with hω
+  have hωeq : realUnitBallVolume (n : ℝ) = ENNReal.ofReal ω := (ENNReal.ofReal_toReal hωne).symm
   set Λ : ℝ := θ₀ * ω * 3 ^ n + 1 with hΛ
   have hΛ1 : 1 ≤ Λ := by
     have : 0 ≤ θ₀ * ω * 3 ^ n := by positivity
@@ -1812,13 +1812,13 @@ theorem flat_limit_integer_multiplicity :
   refine ⟨⌊θ₀⌋₊, le_antisymm ?_ (Nat.floor_le hθ₀.le)⟩
   set k₀ : ℕ := ⌊θ₀⌋₊
   have hk₀ : θ₀ < k₀ + 1 := Nat.lt_floor_add_one θ₀
-  have hω : 0 < (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal :=
-    ENNReal.toReal_pos (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne' (realUnitBallVolume_ne_top _ _)
+  have hω : 0 < (realUnitBallVolume (n : ℝ)).toReal :=
+    ENNReal.toReal_pos (realUnitBallVolume_pos (Nat.cast_nonneg n)).ne' (realUnitBallVolume_ne_top _)
   have hF : Tendsto (fun δ : ℝ ↦ c₀ * δ ^ 4 +
-      (1 + (4 * δ ^ 4 / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal) ^ 2) ^ ((n : ℝ) / 2) * k₀ * I₀)
+      (1 + (4 * δ ^ 4 / (realUnitBallVolume (n : ℝ)).toReal) ^ 2) ^ ((n : ℝ) / 2) * k₀ * I₀)
       (𝓝[>] 0) (𝓝 (k₀ * I₀)) := by
     have hcont : Continuous fun δ : ℝ ↦ c₀ * δ ^ 4 +
-        (1 + (4 * δ ^ 4 / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal) ^ 2) ^ ((n : ℝ) / 2) * k₀ * I₀ := by
+        (1 + (4 * δ ^ 4 / (realUnitBallVolume (n : ℝ)).toReal) ^ 2) ^ ((n : ℝ) / 2) * k₀ * I₀ := by
       refine (continuous_const.mul (continuous_pow 4)).add
         (((Continuous.rpow_const (by fun_prop) fun _ ↦ Or.inr ?_).mul continuous_const).mul
           continuous_const)
@@ -1831,10 +1831,10 @@ theorem flat_limit_integer_multiplicity :
     have h : Continuous fun δ : ℝ ↦ 4 * δ ^ 4 := by fun_prop
     simpa using h.tendsto 0
   have hev : ∀ᶠ δ in 𝓝[>] (0 : ℝ), θ₀ * I₀ ≤ c₀ * δ ^ 4 +
-      (1 + (4 * δ ^ 4 / (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal) ^ 2) ^ ((n : ℝ) / 2) * k₀ * I₀ := by
+      (1 + (4 * δ ^ 4 / (realUnitBallVolume (n : ℝ)).toReal) ^ 2) ^ ((n : ℝ) / 2) * k₀ * I₀ := by
     have e₁ : ∀ᶠ δ in 𝓝[>] (0 : ℝ), (1 + δ) * (θ₀ + δ) + δ < k₀ + 1 :=
       nhdsWithin_le_nhds (hG.eventually_lt_const hk₀)
-    have e₂ : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 4 * δ ^ 4 < (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal :=
+    have e₂ : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 4 * δ ^ 4 < (realUnitBallVolume (n : ℝ)).toReal :=
       nhdsWithin_le_nhds (h4.eventually_lt_const hω)
     filter_upwards [Ioo_mem_nhdsGT hδbar, e₁, e₂] with δ hδ h₁ h₂
     exact hclaim δ k₀ hδ.1 hδ.2.le h₁ h₂.le

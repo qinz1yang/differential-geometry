@@ -305,18 +305,18 @@ private theorem exists_restrict_smul {V : Varifold n U} {M : Set E} {θ : E → 
 
 private theorem exists_least_nat_density_point {V : Varifold n U} {θ : E → ℝ}
     (hdens : ∀ᵐ x ∂V.weight, HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-      (Nat.cast_nonneg n) univ x (ENNReal.ofReal (θ x)))
+      univ x (ENNReal.ofReal (θ x)))
     (hint : ∀ᵐ x ∂V.weight, ∃ k : ℕ, 1 ≤ k ∧ θ x = k) {ξ : E} (hξ : ξ ∈ V.supportInDomain)
     {r : ℝ} (hr : 0 < r) :
     ∃ (N : ℕ) (x₀ : E), 1 ≤ N ∧ x₀ ∈ ball ξ r ∧
-      HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x₀
+      HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ x₀
         (ENNReal.ofReal (N : ℝ)) ∧
       ∀ᵐ x ∂V.weight, x ∈ ball ξ r → (N : ℝ) ≤ θ x := by
   classical
   have hpos : 0 < V.weight (ball ξ r) :=
     (Measure.mem_support_iff_forall ξ).1 hξ.2 _ (ball_mem_nhds ξ hr)
   have hJ : ∃ k : ℕ, 1 ≤ k ∧ ∃ x ∈ ball ξ r, HasDimensionalDensityAt V.weight.toOuterMeasure
-      (n : ℝ) (Nat.cast_nonneg n) univ x (ENNReal.ofReal (k : ℝ)) := by
+      (n : ℝ) univ x (ENNReal.ofReal (k : ℝ)) := by
     by_contra hJ
     refine hpos.ne' (measure_eq_zero_iff_ae_notMem.2 ?_)
     filter_upwards [hdens, hint] with x hx ⟨k, hk, hxk⟩ hxB
@@ -467,7 +467,7 @@ private theorem exists_allardHypotheses_of_density_one {U : Set (EuclideanSpace 
     (hLp : ∀ K, IsCompact K → K ⊆ U → ∫⁻ x in K, ‖H x‖ₑ ^ p ∂V.weight < ⊤)
     (hθ : ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict M, 1 ≤ θ x)
     (h0U : (0 : EuclideanSpace ℝ (Fin (n + ℓ))) ∈ U)
-    (hdens : HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ 0 1)
+    (hdens : HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ 0 1)
     {δ : ℝ} (hδ : 0 < δ) : ∃ ρ : ℝ, V.allardHypotheses H p δ ρ := by
   have hω := euclideanUnitBallVolume_pos n
   have hpos : ∀ r : ℝ, 0 < r → ENNReal.ofReal (euclideanUnitBallVolume n * r ^ n) ≠ 0 :=
@@ -534,7 +534,7 @@ theorem mem_regularSet_of_density_one_of_allard {p : ℝ} (hp : (n : ℝ) < p)
     (hLp : ∀ K, IsCompact K → K ⊆ U → ∫⁻ x in K, ‖H x‖ₑ ^ p ∂V.weight < ⊤)
     (hθ : ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict M, 1 ≤ θ x)
     {x₀ : EuclideanSpace ℝ (Fin (n + ℓ))} (hx₀ : x₀ ∈ U)
-    (hdens : HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ
+    (hdens : HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ
       x₀ 1) :
     x₀ ∈ V.regularSet := by
   obtain ⟨δ₀, γ, hδ₀, hγ, hallard⟩ := hAllard
@@ -570,7 +570,7 @@ theorem mem_regularSet_of_density_one_of_allard {p : ℝ} (hp : (n : ℝ) < p)
     ext y
     simp [dist_eq_norm, ← sub_eq_add_neg]
   have hWdens : HasDimensionalDensityAt (V.translate (-x₀)).weight.toOuterMeasure (n : ℝ)
-      (Nat.cast_nonneg n) univ 0 1 := by
+      univ 0 1 := by
     refine hasDimensionalDensityAt_of_tendsto_measure_closedBall_div ?_
     simpa only [hball] using tendsto_measure_closedBall_div_of_hasDimensionalDensityAt hdens
   obtain ⟨ρ, hρ⟩ := exists_allardHypotheses_of_density_one hW hWH hp hWLp hWθ h0U' hWdens hδ₀
@@ -614,7 +614,7 @@ theorem regularSet_inter_ball_nonempty_of_allard (hn : 1 ≤ n) {p : ℝ} (hp : 
   have hI : ∀ᵐ x ∂V.weight, ∃ k : ℕ, 1 ≤ k ∧ θ x = k := by
     filter_upwards [hint, hspt_ae] with x hx hxV using hx hxV
   have hdens : ∀ᵐ x ∂V.weight, HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-      (Nat.cast_nonneg n) univ x (ENNReal.ofReal (θ x)) :=
+      univ x (ENNReal.ofReal (θ x)) :=
     hV.ae_of_ae_restrict (hV.ae_hasDimensionalDensityAt (by omega))
   obtain ⟨r₀, hr₀, hr₀U⟩ := Metric.isOpen_iff.1 V.isOpen_domain ξ hξ.1
   obtain ⟨r', hr', hr'r, hBU⟩ : ∃ r' : ℝ, 0 < r' ∧ r' ≤ r ∧ ball ξ r' ⊆ U :=
@@ -644,7 +644,7 @@ theorem regularSet_inter_ball_nonempty_of_allard (hn : 1 ≤ n) {p : ℝ} (hp : 
       (lintegral_mono' (Measure.restrict_mono subset_rfl Measure.restrict_le_self) le_rfl)
       (hLp K hK (hKB.trans hBU)))
   obtain ⟨d, hd, hdB⟩ := Metric.isOpen_iff.1 isOpen_ball x₀ hx₀
-  have hWdens : HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ
+  have hWdens : HasDimensionalDensityAt W.weight.toOuterMeasure (n : ℝ) univ
       x₀ 1 := by
     have hc : ENNReal.ofReal (1 / (N : ℝ)) ≠ ⊤ := ENNReal.ofReal_ne_top
     have hlim := ENNReal.Tendsto.const_mul

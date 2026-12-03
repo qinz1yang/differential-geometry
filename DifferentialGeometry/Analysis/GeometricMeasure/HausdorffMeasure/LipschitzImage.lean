@@ -22,34 +22,34 @@ theorem normalizedHausdorffMeasureReal_image_le
     [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
     (m : ℝ) (hm : 0 ≤ m) (E : Set X) (f : X → Y) (K : ℝ≥0)
     (hf : LipschitzOnWith K f E) :
-    normalizedHausdorffMeasureReal m hm (f '' E) ≤
-      (K : ℝ≥0∞) ^ m * normalizedHausdorffMeasureReal m hm E := by
+    normalizedHausdorffMeasureReal m (f '' E) ≤
+      (K : ℝ≥0∞) ^ m * normalizedHausdorffMeasureReal m E := by
   have h := hf.hausdorffMeasure_image_le hm
   simp only [normalizedHausdorffMeasureReal, Measure.smul_apply, smul_eq_mul]
-  calc realUnitBallVolume m hm / 2 ^ m * μH[m] (f '' E)
-      ≤ realUnitBallVolume m hm / 2 ^ m * ((K : ℝ≥0∞) ^ m * μH[m] E) := by gcongr
-    _ = (K : ℝ≥0∞) ^ m * (realUnitBallVolume m hm / 2 ^ m * μH[m] E) :=
+  calc realUnitBallVolume m / 2 ^ m * μH[m] (f '' E)
+      ≤ realUnitBallVolume m / 2 ^ m * ((K : ℝ≥0∞) ^ m * μH[m] E) := by gcongr
+    _ = (K : ℝ≥0∞) ^ m * (realUnitBallVolume m / 2 ^ m * μH[m] E) :=
       mul_left_comm _ _ _
 
 theorem nullMeasurableSet_image_of_lipschitzOn
     {X Y : Type} [MetricSpace X] [SigmaCompactSpace X] [MeasurableSpace X] [BorelSpace X]
     [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
     (m : ℝ) (hm : 0 ≤ m) (A : Set X) (f : X → Y) (K : ℝ≥0)
-    (hA : NullMeasurableSet A (normalizedHausdorffMeasureReal m hm))
-    (hAfin : normalizedHausdorffMeasureReal m hm A < ⊤)
+    (hA : NullMeasurableSet A (normalizedHausdorffMeasureReal m))
+    (hAfin : normalizedHausdorffMeasureReal m A < ⊤)
     (hf : LipschitzOnWith K f A) :
-    NullMeasurableSet (f '' A) (normalizedHausdorffMeasureReal m hm) := by
+    NullMeasurableSet (f '' A) (normalizedHausdorffMeasureReal m) := by
   have hnull (E : Set X) (hEA : E ⊆ A)
-      (hE : normalizedHausdorffMeasureReal m hm E = 0) :
-      normalizedHausdorffMeasureReal m hm (f '' E) = 0 := by
+      (hE : normalizedHausdorffMeasureReal m E = 0) :
+      normalizedHausdorffMeasureReal m (f '' E) = 0 := by
     have h := normalizedHausdorffMeasureReal_image_le m hm E f K (hf.mono hEA)
     rwa [hE, mul_zero, nonpos_iff_eq_zero] at h
   obtain ⟨B, hBA, hBmeas, hBae⟩ := hA.exists_measurable_subset_ae_eq
-  have hAB : normalizedHausdorffMeasureReal m hm (A \ B) = 0 :=
+  have hAB : normalizedHausdorffMeasureReal m (A \ B) = 0 :=
     ae_le_set.mp hBae.symm.le
-  have hBfin : normalizedHausdorffMeasureReal m hm B ≠ ⊤ :=
+  have hBfin : normalizedHausdorffMeasureReal m B ≠ ⊤ :=
     ne_top_of_le_ne_top hAfin.ne (measure_mono hBA)
-  let ν : Measure X := (normalizedHausdorffMeasureReal m hm).restrict B
+  let ν : Measure X := (normalizedHausdorffMeasureReal m).restrict B
   have : IsFiniteMeasure ν := isFiniteMeasure_restrict.2 hBfin
   have : ν.Regular := inferInstance
   choose C hCB hCc hBC using fun j : ℕ ↦
@@ -58,15 +58,15 @@ theorem nullMeasurableSet_image_of_lipschitzOn
   have hCA (j : ℕ) : C j ⊆ A := (hCB j).trans hBA
   have hBCmeas : MeasurableSet (B \ ⋃ j, C j) :=
     hBmeas.diff (MeasurableSet.iUnion fun j ↦ (hCc j).measurableSet)
-  have hBC0 : normalizedHausdorffMeasureReal m hm (B \ ⋃ j, C j) = 0 := by
+  have hBC0 : normalizedHausdorffMeasureReal m (B \ ⋃ j, C j) = 0 := by
     have h : ν (B \ ⋃ j, C j) = 0 := by
       refine le_antisymm (ge_of_tendsto ENNReal.tendsto_inv_nat_nhds_zero ?_) bot_le
       filter_upwards [] with j
       exact (measure_mono (show B \ ⋃ i, C i ⊆ B \ C j from
         fun x hx ↦ ⟨hx.1, fun hxC ↦ hx.2 (mem_iUnion.2 ⟨j, hxC⟩)⟩)).trans (hBC j).le
-    change (normalizedHausdorffMeasureReal m hm).restrict B (B \ ⋃ j, C j) = 0 at h
+    change (normalizedHausdorffMeasureReal m).restrict B (B \ ⋃ j, C j) = 0 at h
     rwa [Measure.restrict_apply hBCmeas, inter_eq_left.2 sdiff_subset] at h
-  have hD : normalizedHausdorffMeasureReal m hm (A \ ⋃ j, C j) = 0 := by
+  have hD : normalizedHausdorffMeasureReal m (A \ ⋃ j, C j) = 0 := by
     refine measure_mono_null (show A \ ⋃ j, C j ⊆ (A \ B) ∪ (B \ ⋃ j, C j) from
       fun x hx ↦ ?_) (measure_union_null hAB hBC0)
     by_cases hxB : x ∈ B
@@ -244,25 +244,25 @@ theorem aemeasurable_encard_fiber
     {X Y : Type} [MetricSpace X] [SigmaCompactSpace X] [MeasurableSpace X] [BorelSpace X]
     [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
     (m : ℝ) (hm : 0 ≤ m) (A : Set X) (f : X → Y) (K : ℝ≥0)
-    (hA : NullMeasurableSet A (normalizedHausdorffMeasureReal m hm))
-    (hAfin : normalizedHausdorffMeasureReal m hm A < ⊤) (hf : LipschitzOnWith K f A) :
+    (hA : NullMeasurableSet A (normalizedHausdorffMeasureReal m))
+    (hAfin : normalizedHausdorffMeasureReal m A < ⊤) (hf : LipschitzOnWith K f A) :
     AEMeasurable (fun y ↦ ENat.toENNReal (A ∩ f ⁻¹' {y}).encard)
-      (normalizedHausdorffMeasureReal m hm) := by
+      (normalizedHausdorffMeasureReal m) := by
   obtain ⟨P, hPmeas, hPdisj, hPcover, hPdiam, hPnest⟩ := exists_nested_partitions X
   have hcount := iSup_pieceCount_eq_encard X Y A f P hPdisj hPcover hPdiam hPnest
   have hpiece (i j : ℕ) :
-      NullMeasurableSet (A ∩ P i j) (normalizedHausdorffMeasureReal m hm) :=
+      NullMeasurableSet (A ∩ P i j) (normalizedHausdorffMeasureReal m) :=
     hA.inter (hPmeas i j).nullMeasurableSet
   have himage (i j : ℕ) :
-      NullMeasurableSet (f '' (A ∩ P i j)) (normalizedHausdorffMeasureReal m hm) :=
+      NullMeasurableSet (f '' (A ∩ P i j)) (normalizedHausdorffMeasureReal m) :=
     nullMeasurableSet_image_of_lipschitzOn m hm (A ∩ P i j) f K (hpiece i j)
       ((measure_mono Set.inter_subset_left).trans_lt hAfin) (hf.mono Set.inter_subset_left)
   have hind (i j : ℕ) : AEMeasurable ((f '' (A ∩ P i j)).indicator (1 : Y → ℝ≥0∞))
-      (normalizedHausdorffMeasureReal m hm) :=
+      (normalizedHausdorffMeasureReal m) :=
     aemeasurable_one.indicator₀ (himage i j)
   have hN (i : ℕ) :
       AEMeasurable (fun y ↦ ∑' j, (f '' (A ∩ P i j)).indicator (1 : Y → ℝ≥0∞) y)
-        (normalizedHausdorffMeasureReal m hm) :=
+        (normalizedHausdorffMeasureReal m) :=
     AEMeasurable.tsum (hind i)
   have hfib : (fun y ↦ ENat.toENNReal (A ∩ f ⁻¹' {y}).encard) =
       fun y ↦ ⨆ i, ∑' j, (f '' (A ∩ P i j)).indicator (1 : Y → ℝ≥0∞) y :=
@@ -274,47 +274,47 @@ theorem lintegral_encard_fiber_le
     {X Y : Type} [MetricSpace X] [SigmaCompactSpace X] [MeasurableSpace X] [BorelSpace X]
     [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
     (m : ℝ) (hm : 0 ≤ m) (A : Set X) (f : X → Y) (K : ℝ≥0)
-    (hA : NullMeasurableSet A (normalizedHausdorffMeasureReal m hm))
-    (hAfin : normalizedHausdorffMeasureReal m hm A < ⊤) (hf : LipschitzOnWith K f A) :
-    ∫⁻ y, ENat.toENNReal (A ∩ f ⁻¹' {y}).encard ∂normalizedHausdorffMeasureReal m hm ≤
-      (K : ℝ≥0∞) ^ m * normalizedHausdorffMeasureReal m hm A := by
+    (hA : NullMeasurableSet A (normalizedHausdorffMeasureReal m))
+    (hAfin : normalizedHausdorffMeasureReal m A < ⊤) (hf : LipschitzOnWith K f A) :
+    ∫⁻ y, ENat.toENNReal (A ∩ f ⁻¹' {y}).encard ∂normalizedHausdorffMeasureReal m ≤
+      (K : ℝ≥0∞) ^ m * normalizedHausdorffMeasureReal m A := by
   obtain ⟨P, hPmeas, hPdisj, hPcover, hPdiam, hPnest⟩ := exists_nested_partitions X
   have hcount := iSup_pieceCount_eq_encard X Y A f P hPdisj hPcover hPdiam hPnest
   have hpiece (i j : ℕ) :
-      NullMeasurableSet (A ∩ P i j) (normalizedHausdorffMeasureReal m hm) :=
+      NullMeasurableSet (A ∩ P i j) (normalizedHausdorffMeasureReal m) :=
     hA.inter (hPmeas i j).nullMeasurableSet
   have himage (i j : ℕ) :
-      NullMeasurableSet (f '' (A ∩ P i j)) (normalizedHausdorffMeasureReal m hm) :=
+      NullMeasurableSet (f '' (A ∩ P i j)) (normalizedHausdorffMeasureReal m) :=
     nullMeasurableSet_image_of_lipschitzOn m hm (A ∩ P i j) f K (hpiece i j)
       ((measure_mono Set.inter_subset_left).trans_lt hAfin) (hf.mono Set.inter_subset_left)
   have hind (i j : ℕ) : AEMeasurable ((f '' (A ∩ P i j)).indicator (1 : Y → ℝ≥0∞))
-      (normalizedHausdorffMeasureReal m hm) :=
+      (normalizedHausdorffMeasureReal m) :=
     aemeasurable_one.indicator₀ (himage i j)
   have hN (i : ℕ) :
       AEMeasurable (fun y ↦ ∑' j, (f '' (A ∩ P i j)).indicator (1 : Y → ℝ≥0∞) y)
-        (normalizedHausdorffMeasureReal m hm) :=
+        (normalizedHausdorffMeasureReal m) :=
     AEMeasurable.tsum (hind i)
   have hfib : (fun y ↦ ENat.toENNReal (A ∩ f ⁻¹' {y}).encard) =
       fun y ↦ ⨆ i, ∑' j, (f '' (A ∩ P i j)).indicator (1 : Y → ℝ≥0∞) y :=
     funext fun y ↦ (hcount y).2.symm
   calc ∫⁻ y, ENat.toENNReal (A ∩ f ⁻¹' {y}).encard
-        ∂normalizedHausdorffMeasureReal m hm
+        ∂normalizedHausdorffMeasureReal m
       = ⨆ i, ∫⁻ y, ∑' j, (f '' (A ∩ P i j)).indicator (1 : Y → ℝ≥0∞) y
-          ∂normalizedHausdorffMeasureReal m hm := by
+          ∂normalizedHausdorffMeasureReal m := by
         rw [hfib]
         exact lintegral_iSup' hN (ae_of_all _ fun y ↦ (hcount y).1)
-    _ ≤ (K : ℝ≥0∞) ^ m * normalizedHausdorffMeasureReal m hm A := by
+    _ ≤ (K : ℝ≥0∞) ^ m * normalizedHausdorffMeasureReal m A := by
         refine iSup_le fun i ↦ ?_
         calc ∫⁻ y, ∑' j, (f '' (A ∩ P i j)).indicator (1 : Y → ℝ≥0∞) y
-              ∂normalizedHausdorffMeasureReal m hm
-            = ∑' j, normalizedHausdorffMeasureReal m hm (f '' (A ∩ P i j)) := by
+              ∂normalizedHausdorffMeasureReal m
+            = ∑' j, normalizedHausdorffMeasureReal m (f '' (A ∩ P i j)) := by
               rw [lintegral_tsum (hind i)]
               exact tsum_congr fun j ↦ lintegral_indicator_one₀ (himage i j)
           _ ≤ ∑' j, (K : ℝ≥0∞) ^ m *
-                normalizedHausdorffMeasureReal m hm (A ∩ P i j) :=
+                normalizedHausdorffMeasureReal m (A ∩ P i j) :=
               ENNReal.tsum_le_tsum fun j ↦ normalizedHausdorffMeasureReal_image_le m hm
                 (A ∩ P i j) f K (hf.mono Set.inter_subset_left)
-          _ = (K : ℝ≥0∞) ^ m * normalizedHausdorffMeasureReal m hm A := by
+          _ = (K : ℝ≥0∞) ^ m * normalizedHausdorffMeasureReal m A := by
               rw [ENNReal.tsum_mul_left, ← measure_iUnion₀ (f := fun j ↦ A ∩ P i j)
                 (fun j k hjk ↦ ((hPdisj i j k hjk).mono Set.inter_subset_right
                   Set.inter_subset_right).aedisjoint) (hpiece i), ← Set.inter_iUnion, hPcover i,

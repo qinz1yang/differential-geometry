@@ -175,7 +175,7 @@ private theorem outerMeasure_le_of_small_closedBall_le
     _ ≤ ν s + ε := hsum
 
 private theorem realUnitBallVolume_nat_eq (n : ℕ) :
-    realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) =
+    realUnitBallVolume (n : ℝ) =
       ENNReal.ofReal (Real.sqrt Real.pi ^ n / Real.Gamma ((n : ℝ) / 2 + 1)) := by
   have hpow : Real.pi ^ ((n : ℝ) / 2) = Real.sqrt Real.pi ^ n := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul Real.pi_pos.le]
@@ -196,7 +196,7 @@ private theorem ediam_closedBall_le_ofReal_twice
 theorem hausdorffContent_closedBall_le_volume
     {n : ℕ} (hn : 0 < n) {δ : ℝ≥0∞} (x : EuclideanSpace ℝ (Fin n))
     {r : ℝ} (hsmall : ENNReal.ofReal (2 * r) < δ) :
-    hausdorffContentOuter (n : ℝ) (Nat.cast_nonneg n) δ (closedBall x r) ≤
+    hausdorffContentOuter (n : ℝ) δ (closedBall x r) ≤
       volume (closedBall x r) := by
   have hd := ediam_closedBall_le_ofReal_twice x r
   have hrad : ediam (closedBall x r) / 2 ≤ ENNReal.ofReal r := by
@@ -205,7 +205,7 @@ theorem hausdorffContent_closedBall_le_volume
       ediam (closedBall x r) ≤ ENNReal.ofReal (2 * r) := hd
       _ = ENNReal.ofReal r * 2 := by
         rw [ENNReal.ofReal_mul (by norm_num : (0 : ℝ) ≤ 2), ENNReal.ofReal_ofNat, mul_comm]
-  have hcost : hausdorffCoverCost (n : ℝ) (Nat.cast_nonneg n) δ (closedBall x r) =
+  have hcost : hausdorffCoverCost (n : ℝ) δ (closedBall x r) =
       (ediam (closedBall x r) / 2) ^ (n : ℝ) :=
     extend_eq (m := fun C (_ : ediam C < δ) => (ediam C / 2) ^ (n : ℝ))
       (s := closedBall x r) (hd.trans_lt hsmall)
@@ -213,7 +213,7 @@ theorem hausdorffContent_closedBall_le_volume
   rw [hausdorffContentOuter, smul_apply, smul_eq_mul,
     EuclideanSpace.volume_closedBall, Fintype.card_fin, realUnitBallVolume_nat_eq, mul_comm]
   have hle : OuterMeasure.boundedBy
-        (hausdorffCoverCost (n : ℝ) (Nat.cast_nonneg n) δ) (closedBall x r) ≤
+        (hausdorffCoverCost (n : ℝ) δ) (closedBall x r) ≤
       ENNReal.ofReal r ^ n :=
     (OuterMeasure.boundedBy_le _).trans (by
       rw [hcost, ENNReal.rpow_natCast]
@@ -222,7 +222,7 @@ theorem hausdorffContent_closedBall_le_volume
 
 theorem hausdorffContentOuter_euclidean_le_volume
     {n : ℕ} (hn : 0 < n) {δ : ℝ≥0∞} (hδ : 0 < δ) :
-    hausdorffContentOuter (X := EuclideanSpace ℝ (Fin n)) (n : ℝ) (Nat.cast_nonneg n) δ ≤
+    hausdorffContentOuter (X := EuclideanSpace ℝ (Fin n)) (n : ℝ) δ ≤
       (volume : Measure (EuclideanSpace ℝ (Fin n))).toOuterMeasure := by
   obtain ⟨d, _, hd, hdδ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hδ
   have hdpos : 0 < d := ENNReal.ofReal_pos.mp hd
@@ -233,7 +233,7 @@ theorem hausdorffContentOuter_euclidean_le_volume
 
 theorem hausdorffOuterMeasure_euclidean_le_volume
     {n : ℕ} (hn : 0 < n) :
-    hausdorffOuterMeasure (X := EuclideanSpace ℝ (Fin n)) (n : ℝ) (Nat.cast_nonneg n) ≤
+    hausdorffOuterMeasure (X := EuclideanSpace ℝ (Fin n)) (n : ℝ) ≤
       (volume : Measure (EuclideanSpace ℝ (Fin n))).toOuterMeasure := by
   rw [hausdorffOuterMeasure]
   exact iSup_le fun δ => iSup_le fun hδ => hausdorffContentOuter_euclidean_le_volume hn hδ

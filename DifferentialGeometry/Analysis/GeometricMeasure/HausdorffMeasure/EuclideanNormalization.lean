@@ -18,7 +18,7 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Steiner
 
 theorem isodiametric_volume_le (n : ℕ) (A : Set (EuclideanSpace ℝ (Fin n))) :
     volume A ≤
-      realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * (ediam A / 2) ^ (n : ℝ) := by
+      realUnitBallVolume (n : ℝ) * (ediam A / 2) ^ (n : ℝ) := by
   by_cases hn : n = 0
   · subst n
     simpa only [Nat.cast_zero] using isodiametric_zero A
@@ -36,9 +36,9 @@ theorem isodiametric_volume_le (n : ℕ) (A : Set (EuclideanSpace ℝ (Fin n))) 
   calc
     volume A ≤ volume (closure A) := measure_mono subset_closure
     _ ≤ volume K := hvol
-    _ ≤ realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * (ediam K / 2) ^ n :=
+    _ ≤ realUnitBallVolume (n : ℝ) * (ediam K / 2) ^ n :=
       volume_le_normalized_diameter_pow_of_neg_mem hnpos K hsym
-    _ ≤ realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * (ediam A / 2) ^ n := by gcongr
+    _ ≤ realUnitBallVolume (n : ℝ) * (ediam A / 2) ^ n := by gcongr
 
 end DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
 
@@ -48,14 +48,14 @@ open DifferentialGeometry.Analysis.GeometricMeasure.Isodiametric
 
 theorem volume_le_hausdorffContentOuter_euclidean (n : ℕ) (δ : ℝ≥0∞) :
     (volume : Measure (EuclideanSpace ℝ (Fin n))).toOuterMeasure ≤
-      hausdorffContentOuter (n : ℝ) (Nat.cast_nonneg n) δ := by
+      hausdorffContentOuter (n : ℝ) δ := by
   rw [hausdorffContentOuter,
-    OuterMeasure.smul_boundedBy (realUnitBallVolume_ne_top (n : ℝ) (Nat.cast_nonneg n))]
+    OuterMeasure.smul_boundedBy (realUnitBallVolume_ne_top (n : ℝ))]
   apply OuterMeasure.le_boundedBy.mpr
   intro C
   change volume C ≤
-    realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) *
-      hausdorffCoverCost (n : ℝ) (Nat.cast_nonneg n) δ C
+    realUnitBallVolume (n : ℝ) *
+      hausdorffCoverCost (n : ℝ) δ C
   by_cases hC : ediam C < δ
   · rw [hausdorffCoverCost,
       extend_eq (m := fun C (_ : ediam C < δ) => (ediam C / 2) ^ (n : ℝ)) (s := C) hC]
@@ -67,7 +67,7 @@ theorem volume_le_hausdorffContentOuter_euclidean (n : ℕ) (δ : ℝ≥0∞) :
 
 theorem hausdorffContentOuter_euclidean_eq_volume (n : ℕ)
     {δ : ℝ≥0∞} (hδ : 0 < δ) :
-    hausdorffContentOuter (X := EuclideanSpace ℝ (Fin n)) (n : ℝ) (Nat.cast_nonneg n) δ =
+    hausdorffContentOuter (X := EuclideanSpace ℝ (Fin n)) (n : ℝ) δ =
       (volume : Measure (EuclideanSpace ℝ (Fin n))).toOuterMeasure := by
   by_cases hn : n = 0
   · subst n
@@ -76,7 +76,7 @@ theorem hausdorffContentOuter_euclidean_eq_volume (n : ℕ)
     (volume_le_hausdorffContentOuter_euclidean n δ)
 
 theorem hausdorffOuterMeasure_euclidean_eq_volume (n : ℕ) :
-    hausdorffOuterMeasure (X := EuclideanSpace ℝ (Fin n)) (n : ℝ) (Nat.cast_nonneg n) =
+    hausdorffOuterMeasure (X := EuclideanSpace ℝ (Fin n)) (n : ℝ) =
       (volume : Measure (EuclideanSpace ℝ (Fin n))).toOuterMeasure := by
   rw [hausdorffOuterMeasure]
   refine le_antisymm (iSup_le fun δ => iSup_le fun hδ =>
@@ -87,9 +87,9 @@ theorem hausdorffOuterMeasure_euclidean_eq_volume (n : ℕ) :
 
 theorem hausdorffContent_eq_volume (n : ℕ) {δ : ℝ≥0∞} (hδ : 0 < δ)
     (A : Set (EuclideanSpace ℝ (Fin n))) :
-    volume A = hausdorffOuterValue (n : ℝ) (Nat.cast_nonneg n) A ∧
-      hausdorffOuterValue (n : ℝ) (Nat.cast_nonneg n) A =
-        hausdorffContent (n : ℝ) (Nat.cast_nonneg n) δ A := by
+    volume A = hausdorffOuterValue (n : ℝ) A ∧
+      hausdorffOuterValue (n : ℝ) A =
+        hausdorffContent (n : ℝ) δ A := by
   simp [hausdorffOuterValue, hausdorffContent,
     hausdorffOuterMeasure_euclidean_eq_volume,
     hausdorffContentOuter_euclidean_eq_volume n hδ]

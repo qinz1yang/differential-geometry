@@ -81,21 +81,21 @@ private theorem ediam_closedBall_le_twice_ofReal (x : X) (r : ℝ) :
     _ = 2 * ENNReal.ofReal r := by rw [ENNReal.ofReal_mul (by norm_num)]; norm_num
 
 private theorem densityNormalization_ne_zero {n r : ℝ} (hn : 0 ≤ n) (hr : 0 < r) :
-    realUnitBallVolume n hn * ENNReal.ofReal r ^ n ≠ 0 :=
+    realUnitBallVolume n * ENNReal.ofReal r ^ n ≠ 0 :=
   mul_ne_zero (realUnitBallVolume_pos hn).ne'
     (ENNReal.rpow_pos (ENNReal.ofReal_pos.mpr hr) ENNReal.ofReal_ne_top).ne'
 
 private theorem densityNormalization_ne_top {n : ℝ} (hn : 0 ≤ n) (r : ℝ) :
-    realUnitBallVolume n hn * ENNReal.ofReal r ^ n ≠ ∞ :=
-  ENNReal.mul_ne_top (realUnitBallVolume_ne_top n hn)
+    realUnitBallVolume n * ENNReal.ofReal r ^ n ≠ ∞ :=
+  ENNReal.mul_ne_top (realUnitBallVolume_ne_top n)
     (ENNReal.rpow_ne_top_of_nonneg hn ENNReal.ofReal_ne_top)
 
 private theorem exists_small_ball_of_lt_dimensionalUpperDensity
     (μ : OuterMeasure X) {n : ℝ} (hn : 0 ≤ n) (A : Set X) (x : X)
-    {τ : ℝ≥0∞} (hτ : τ < dimensionalUpperDensity μ n hn A x)
+    {τ : ℝ≥0∞} (hτ : τ < dimensionalUpperDensity μ n A x)
     {R : ℝ} (hR : 0 < R) :
     ∃ r ∈ Ioo 0 R,
-      τ * (realUnitBallVolume n hn * ENNReal.ofReal r ^ n) ≤ μ (A ∩ closedBall x r) := by
+      τ * (realUnitBallVolume n * ENNReal.ofReal r ^ n) ≤ μ (A ∩ closedBall x r) := by
   obtain ⟨r, hqr, hr⟩ :=
     ((frequently_lt_of_lt_limsup (by isBoundedDefault) hτ).and_eventually
       (Ioo_mem_nhdsGT hR)).exists
@@ -104,8 +104,8 @@ private theorem exists_small_ball_of_lt_dimensionalUpperDensity
     (Or.inl (densityNormalization_ne_top hn r))).mp hqr).le
 
 theorem dimensionalUpperDensity_inter_of_mem_nhds
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A V : Set X) (x : X) (hV : V ∈ 𝓝 x) :
-    dimensionalUpperDensity μ n hn (A ∩ V) x = dimensionalUpperDensity μ n hn A x := by
+    (μ : OuterMeasure X) (n : ℝ) (A V : Set X) (x : X) (hV : V ∈ 𝓝 x) :
+    dimensionalUpperDensity μ n (A ∩ V) x = dimensionalUpperDensity μ n A x := by
   obtain ⟨R, hR, hRV⟩ := nhds_basis_closedBall.mem_iff.mp hV
   apply Filter.limsup_congr
   filter_upwards [Ioo_mem_nhdsGT hR] with r hr
@@ -116,10 +116,10 @@ theorem dimensionalUpperDensity_inter_of_mem_nhds
   simp only [dimensionalDensityQuotient, hset]
 
 theorem dimensionalUpperDensity_sdiff_of_isClosed
-    (μ : OuterMeasure X) (n : ℝ) (hn : 0 ≤ n) (A : Set X) {C : Set X} (hC : IsClosed C)
+    (μ : OuterMeasure X) (n : ℝ) (A : Set X) {C : Set X} (hC : IsClosed C)
     {x : X} (hx : x ∉ C) :
-    dimensionalUpperDensity μ n hn (A \ C) x = dimensionalUpperDensity μ n hn A x :=
-  dimensionalUpperDensity_inter_of_mem_nhds μ n hn A Cᶜ x (hC.isOpen_compl.mem_nhds hx)
+    dimensionalUpperDensity μ n (A \ C) x = dimensionalUpperDensity μ n A x :=
+  dimensionalUpperDensity_inter_of_mem_nhds μ n A Cᶜ x (hC.isOpen_compl.mem_nhds hx)
 
 section Metric
 
@@ -128,8 +128,8 @@ variable {Y : Type*} [MetricSpace Y]
 private theorem hausdorffPre_closedBall_le {n : ℝ} (hn : 0 ≤ n) (x : Y) (r : ℝ)
     (δ : ℝ≥0∞) (hδ : 2 * ENNReal.ofReal r ≤ δ) :
     OuterMeasure.mkMetric'.pre
-      (fun C : Set Y => realUnitBallVolume n hn * (ediam C / 2) ^ n) δ
-      (closedBall x r) ≤ realUnitBallVolume n hn * ENNReal.ofReal r ^ n := by
+      (fun C : Set Y => realUnitBallVolume n * (ediam C / 2) ^ n) δ
+      (closedBall x r) ≤ realUnitBallVolume n * ENNReal.ofReal r ^ n := by
   apply (OuterMeasure.mkMetric'.pre_le
     ((ediam_closedBall_le_twice_ofReal x r).trans hδ)).trans
   gcongr
@@ -144,12 +144,12 @@ variable [MeasurableSpace Y] [BorelSpace Y]
 theorem hausdorffOuterMeasure_le_measure_univ_of_lt_dimensionalUpperDensity
     (ν : Measure Y) (hν : ν univ ≠ ∞) {n : ℝ} (hn : 0 ≤ n)
     (A : Set Y) {τ : ℝ≥0∞} (hτ0 : 0 < τ) (hτtop : τ ≠ ∞)
-    (hden : ∀ x ∈ A, τ < dimensionalUpperDensity ν.toOuterMeasure n hn univ x) :
-    hausdorffOuterMeasure n hn A ≤ ν univ / τ := by
-  have hcost : hausdorffOuterMeasure (X := Y) n hn =
-      OuterMeasure.mkMetric' (fun C : Set Y => realUnitBallVolume n hn * (ediam C / 2) ^ n) := by
+    (hden : ∀ x ∈ A, τ < dimensionalUpperDensity ν.toOuterMeasure n univ x) :
+    hausdorffOuterMeasure n A ≤ ν univ / τ := by
+  have hcost : hausdorffOuterMeasure (X := Y) n =
+      OuterMeasure.mkMetric' (fun C : Set Y => realUnitBallVolume n * (ediam C / 2) ^ n) := by
     rw [hausdorffOuterMeasure_eq_smul_mkMetric,
-      ← OuterMeasure.mkMetric_smul _ (realUnitBallVolume_ne_top n hn)
+      ← OuterMeasure.mkMetric_smul _ (realUnitBallVolume_ne_top n)
         (realUnitBallVolume_pos hn).ne']
     rfl
   rw [hcost, OuterMeasure.mkMetric', OuterMeasure.iSup_apply]
@@ -159,7 +159,7 @@ theorem hausdorffOuterMeasure_le_measure_univ_of_lt_dimensionalUpperDensity
   obtain ⟨R, _, hR0, hRδ⟩ := ENNReal.lt_iff_exists_real_btwn.mp hδ
   have hR : 0 < R := ENNReal.ofReal_pos.mp hR0
   let B : Set (Y × ℝ) := {b | b.1 ∈ A ∧ 0 < b.2 ∧ b.2 < R / 10 ∧
-    τ * (realUnitBallVolume n hn * ENNReal.ofReal b.2 ^ n) ≤ ν (closedBall b.1 b.2)}
+    τ * (realUnitBallVolume n * ENNReal.ofReal b.2 ^ n) ≤ ν (closedBall b.1 b.2)}
   have hfine : ∀ x ∈ A, ∀ ε > 0, ∃ b ∈ B,
       x ∈ closedBall b.1 b.2 ∧ diam (closedBall b.1 b.2) < ε := by
     intro x hx ε hε
@@ -188,7 +188,7 @@ theorem hausdorffOuterMeasure_le_measure_univ_of_lt_dimensionalUpperDensity
     (ne_top_of_le_ne_top hν (measure_mono (subset_univ _)))
   let _ : Countable D := countable_univ_iff.mp (by
     simpa only [hpos, ofPred_true] using hcount)
-  let w : D → ℝ≥0∞ := fun b => realUnitBallVolume n hn * ENNReal.ofReal b.val.2 ^ n
+  let w : D → ℝ≥0∞ := fun b => realUnitBallVolume n * ENNReal.ofReal b.val.2 ^ n
   have hsum : (∑' b : D, w b) ≤ ν univ / τ := by
     apply (ENNReal.le_div_iff_mul_le (Or.inl hτ0.ne') (Or.inl hτtop)).mpr
     rw [mul_comm, ← ENNReal.tsum_mul_left]
@@ -232,8 +232,8 @@ omit [MeasurableSpace Y] [BorelSpace Y] in
 theorem mul_hausdorffOuterMeasure_le_of_le_dimensionalUpperDensity
     (μ : OuterMeasure Y) (hμ : borel Y ≤ μ.caratheodory)
     {n : ℝ} (hn : 0 ≤ n) (A₁ A₂ : Set Y) (t : ℝ≥0∞)
-    (hden : ∀ x ∈ A₁, t ≤ dimensionalUpperDensity μ n hn A₂ x) :
-    t * hausdorffOuterMeasure n hn A₁ ≤ μ A₂ := by
+    (hden : ∀ x ∈ A₁, t ≤ dimensionalUpperDensity μ n A₂ x) :
+    t * hausdorffOuterMeasure n A₁ ≤ μ A₂ := by
   by_cases hfin : μ A₂ = ∞
   · simp [hfin]
   let _ : MeasurableSpace Y := borel Y
@@ -249,8 +249,8 @@ theorem mul_hausdorffOuterMeasure_le_of_le_dimensionalUpperDensity
     intro x r
     rw [toMeasure_apply θ hθ measurableSet_closedBall]
     simp only [θ, OuterMeasure.restrict_apply, inter_comm]
-  have hνden : ∀ x, dimensionalUpperDensity ν.toOuterMeasure n hn univ x =
-      dimensionalUpperDensity μ n hn A₂ x := by
+  have hνden : ∀ x, dimensionalUpperDensity ν.toOuterMeasure n univ x =
+      dimensionalUpperDensity μ n A₂ x := by
     intro x
     unfold dimensionalUpperDensity
     congr 1
@@ -273,8 +273,8 @@ theorem mul_hausdorffOuterMeasure_le_of_le_dimensionalUpperDensity_of_borelRegul
     (μ : OuterMeasure Y) (hμ : OuterMeasure.IsBorelRegular μ)
     {n : ℝ} (hn : 0 ≤ n) (A₁ A₂ : Set Y)
     {t : ℝ}
-    (hden : ∀ x ∈ A₁, ENNReal.ofReal t ≤ dimensionalUpperDensity μ n hn A₂ x) :
-    ENNReal.ofReal t * hausdorffOuterMeasure n hn A₁ ≤ μ A₂ :=
+    (hden : ∀ x ∈ A₁, ENNReal.ofReal t ≤ dimensionalUpperDensity μ n A₂ x) :
+    ENNReal.ofReal t * hausdorffOuterMeasure n A₁ ≤ μ A₂ :=
   mul_hausdorffOuterMeasure_le_of_le_dimensionalUpperDensity μ hμ.borel_le_caratheodory
     hn A₁ A₂ _ hden
 
@@ -284,10 +284,10 @@ theorem hausdorffOuterMeasure_upperDensity_level_outside_eq_zero
     {n : ℝ} (hn : 0 ≤ n) {A : Set Y}
     (hA : μ.IsCaratheodory A) (hAfin : μ A < ∞)
     {t : ℝ≥0∞} (ht : 0 < t) :
-    hausdorffOuterMeasure n hn
-      {x | x ∉ A ∧ t ≤ dimensionalUpperDensity μ n hn A x} = 0 := by
-  have hmul : t * hausdorffOuterMeasure n hn
-      {x | x ∉ A ∧ t ≤ dimensionalUpperDensity μ n hn A x} = 0 := by
+    hausdorffOuterMeasure n
+      {x | x ∉ A ∧ t ≤ dimensionalUpperDensity μ n A x} = 0 := by
+  have hmul : t * hausdorffOuterMeasure n
+      {x | x ∉ A ∧ t ≤ dimensionalUpperDensity μ n A x} = 0 := by
     apply le_antisymm _ bot_le
     apply le_of_forall_gt_imp_ge_of_dense
     intro ε hε
@@ -295,7 +295,7 @@ theorem hausdorffOuterMeasure_upperDensity_level_outside_eq_zero
       (OuterMeasure.closedSetsAreGDelta_iff.mpr (fun _ h => h.isGδ)) hA hAfin hε.ne'
     apply le_trans (mul_hausdorffOuterMeasure_le_of_le_dimensionalUpperDensity μ
       hμ.borel_le_caratheodory hn _ (A \ C) t (fun x hx => ?_)) hCmass.le
-    rw [dimensionalUpperDensity_sdiff_of_isClosed μ n hn A hCclosed
+    rw [dimensionalUpperDensity_sdiff_of_isClosed μ n A hCclosed
       (fun hxC => hx.1 (hCA hxC))]
     exact hx.2
   exact (mul_eq_zero.mp hmul).resolve_left ht.ne'
@@ -305,10 +305,10 @@ theorem hausdorffOuterMeasure_upperDensity_eq_zero_outside
     (μ : OuterMeasure Y) (hμ : OuterMeasure.IsBorelRegular μ)
     {n : ℝ} (hn : 0 ≤ n) {A : Set Y}
     (hA : μ.IsCaratheodory A) (hAfin : μ A < ∞) :
-    hausdorffOuterMeasure n hn
-      {x | x ∉ A ∧ dimensionalUpperDensity μ n hn A x ≠ 0} = 0 := by
+    hausdorffOuterMeasure n
+      {x | x ∉ A ∧ dimensionalUpperDensity μ n A x ≠ 0} = 0 := by
   apply measure_mono_null (t := ⋃ k : ℕ,
-    {x | x ∉ A ∧ (k : ℝ≥0∞)⁻¹ ≤ dimensionalUpperDensity μ n hn A x})
+    {x | x ∉ A ∧ (k : ℝ≥0∞)⁻¹ ≤ dimensionalUpperDensity μ n A x})
   · intro x hx
     obtain ⟨k, hk⟩ := ENNReal.exists_inv_nat_lt hx.2
     exact mem_iUnion.mpr ⟨k, hx.1, hk.le⟩
@@ -320,21 +320,21 @@ theorem ae_dimensionalUpperDensity_eq_zero_outside
     (μ : OuterMeasure Y) (hμ : OuterMeasure.IsBorelRegular μ)
     {n : ℝ} (hn : 0 ≤ n) {A : Set Y}
     (hA : μ.IsCaratheodory A) (hAfin : μ A < ∞) :
-    ∀ᵐ x ∂normalizedHausdorffMeasureReal n hn,
-      x ∉ A → dimensionalUpperDensity μ n hn A x = 0 := by
+    ∀ᵐ x ∂normalizedHausdorffMeasureReal n,
+      x ∉ A → dimensionalUpperDensity μ n A x = 0 := by
   rw [ae_iff]
-  change (normalizedHausdorffMeasureReal n hn).toOuterMeasure
-    {x | ¬(x ∉ A → dimensionalUpperDensity μ n hn A x = 0)} = 0
+  change (normalizedHausdorffMeasureReal n).toOuterMeasure
+    {x | ¬(x ∉ A → dimensionalUpperDensity μ n A x = 0)} = 0
   rw [normalizedHausdorffMeasureReal_toOuterMeasure hn]
   simpa only [not_imp] using hausdorffOuterMeasure_upperDensity_eq_zero_outside μ hμ hn hA hAfin
 
 omit [MeasurableSpace Y] [BorelSpace Y] in
 theorem hausdorffOuterMeasure_upperDensity_eq_zero_outside_of_finite
     {n : ℝ} (hn : 0 ≤ n) {A : Set Y}
-    (hA : (hausdorffOuterMeasure n hn).IsCaratheodory A)
-    (hAfin : hausdorffOuterMeasure n hn A < ∞) :
-    hausdorffOuterMeasure n hn
-      {x | x ∉ A ∧ dimensionalUpperDensity (hausdorffOuterMeasure n hn) n hn A x ≠ 0} = 0 :=
+    (hA : (hausdorffOuterMeasure n).IsCaratheodory A)
+    (hAfin : hausdorffOuterMeasure n A < ∞) :
+    hausdorffOuterMeasure n
+      {x | x ∉ A ∧ dimensionalUpperDensity (hausdorffOuterMeasure n) n A x ≠ 0} = 0 :=
   hausdorffOuterMeasure_upperDensity_eq_zero_outside _
     (hausdorffOuterMeasure_isBorelRegular hn) hn hA hAfin
 
@@ -343,24 +343,24 @@ theorem hausdorffOuterMeasure_upperDensity_eq_zero_outside_of_openSigmaFinite
     (μ : OuterMeasure Y) (hμ : OuterMeasure.IsBorelRegular μ)
     (hopen : OuterMeasure.IsOpenSigmaFinite μ) {n : ℝ} (hn : 0 ≤ n) {A : Set Y}
     (hA : μ.IsCaratheodory A) :
-    hausdorffOuterMeasure n hn
-      {x | x ∉ A ∧ dimensionalUpperDensity μ n hn A x ≠ 0} = 0 := by
+    hausdorffOuterMeasure n
+      {x | x ∉ A ∧ dimensionalUpperDensity μ n A x ≠ 0} = 0 := by
   let _ : MeasurableSpace Y := borel Y
   let _ : BorelSpace Y := ⟨rfl⟩
   obtain ⟨V, hV, hcover⟩ := (OuterMeasure.isOpenSigmaFinite_iff μ).mp hopen
-  have hlocal : ∀ j : ℕ, hausdorffOuterMeasure n hn
-      {x | x ∉ A ∩ V j ∧ dimensionalUpperDensity μ n hn (A ∩ V j) x ≠ 0} = 0 := by
+  have hlocal : ∀ j : ℕ, hausdorffOuterMeasure n
+      {x | x ∉ A ∩ V j ∧ dimensionalUpperDensity μ n (A ∩ V j) x ≠ 0} = 0 := by
     intro j
     apply hausdorffOuterMeasure_upperDensity_eq_zero_outside μ hμ hn
     · exact μ.isCaratheodory_inter hA (hμ.borel_le_caratheodory _ (hV j).1.measurableSet)
     · exact (μ.mono inter_subset_right).trans_lt (hV j).2
   apply measure_mono_null (t := ⋃ j : ℕ,
-    {x | x ∉ A ∩ V j ∧ dimensionalUpperDensity μ n hn (A ∩ V j) x ≠ 0})
+    {x | x ∉ A ∩ V j ∧ dimensionalUpperDensity μ n (A ∩ V j) x ≠ 0})
   · intro x hx
     have hxV : x ∈ ⋃ j, V j := hcover.symm ▸ mem_univ x
     obtain ⟨j, hxj⟩ := mem_iUnion.mp hxV
     refine mem_iUnion.mpr ⟨j, fun h => hx.1 h.1, ?_⟩
-    rw [dimensionalUpperDensity_inter_of_mem_nhds μ n hn A (V j) x
+    rw [dimensionalUpperDensity_inter_of_mem_nhds μ n A (V j) x
       ((hV j).1.mem_nhds hxj)]
     exact hx.2
   · exact measure_iUnion_null hlocal
@@ -369,11 +369,11 @@ theorem ae_dimensionalUpperDensity_eq_zero_outside_of_openSigmaFinite
     (μ : OuterMeasure Y) (hμ : OuterMeasure.IsBorelRegular μ)
     (hopen : OuterMeasure.IsOpenSigmaFinite μ) {n : ℝ} (hn : 0 ≤ n) {A : Set Y}
     (hA : μ.IsCaratheodory A) :
-    ∀ᵐ x ∂normalizedHausdorffMeasureReal n hn,
-      x ∉ A → dimensionalUpperDensity μ n hn A x = 0 := by
+    ∀ᵐ x ∂normalizedHausdorffMeasureReal n,
+      x ∉ A → dimensionalUpperDensity μ n A x = 0 := by
   rw [ae_iff]
-  change (normalizedHausdorffMeasureReal n hn).toOuterMeasure
-    {x | ¬(x ∉ A → dimensionalUpperDensity μ n hn A x = 0)} = 0
+  change (normalizedHausdorffMeasureReal n).toOuterMeasure
+    {x | ¬(x ∉ A → dimensionalUpperDensity μ n A x = 0)} = 0
   rw [normalizedHausdorffMeasureReal_toOuterMeasure hn]
   simpa only [not_imp] using
     hausdorffOuterMeasure_upperDensity_eq_zero_outside_of_openSigmaFinite μ hμ hopen hn hA
@@ -390,8 +390,8 @@ namespace DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure
 theorem ae_dimensionalUpperDensity_eq_zero_of_notMem
     {X : Type*} [MetricSpace X] (μ : OuterMeasure X) (hμ : OuterMeasure.IsBorelRegular μ)
     (n : ℝ) (hn : 0 ≤ n) (A : Set X) (hA : μ.IsCaratheodory A) (hAfin : μ A < ∞) :
-    ∀ᵐ x ∂hausdorffOuterMeasure (X := X) n hn, x ∉ A →
-      dimensionalUpperDensity μ n hn A x = 0 := by
+    ∀ᵐ x ∂hausdorffOuterMeasure (X := X) n, x ∉ A →
+      dimensionalUpperDensity μ n A x = 0 := by
   rw [ae_iff]
   simpa only [not_imp] using
     hausdorffOuterMeasure_upperDensity_eq_zero_outside μ hμ hn hA hAfin

@@ -367,54 +367,54 @@ private theorem weight_closedBall_lower_bound_of_density_ge_one :
           V.weight (closedBall x ρ) / ENNReal.ofReal ρ ^ n) (Ioo 0 ρ₀) ∧
       ∃ θ : ℝ≥0∞,
         MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-          (Nat.cast_nonneg n) Set.univ x θ ∧ θ ≠ ∞ ∧
+          Set.univ x θ ∧ θ ≠ ∞ ∧
         ∀ σ ρ : ℝ, 0 < σ → σ ≤ ρ → ρ < ρ₀ →
           θ ≤ ENNReal.ofReal (Real.exp (Λ * σ)) *
             MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-              (Nat.cast_nonneg n) Set.univ x σ ∧
+              Set.univ x σ ∧
           ENNReal.ofReal (Real.exp (Λ * σ)) *
               MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-                (Nat.cast_nonneg n) Set.univ x σ +
-            (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹ *
+                Set.univ x σ +
+            (MeasureTheory.realUnitBallVolume (n : ℝ))⁻¹ *
               normalDefect V x (closedBall x ρ \ closedBall x σ) ≤
           ENNReal.ofReal (Real.exp (Λ * ρ)) *
             MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-              (Nat.cast_nonneg n) Set.univ x ρ) → ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U)
+              Set.univ x ρ) → ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U)
       (x : EuclideanSpace ℝ (Fin N)) (ρ₀ Λ : ℝ) (θ : ℝ≥0∞), (hV : V.hasLocallyBoundedFirstVariation) → 0 < ρ₀ →
       ball x ρ₀ ⊆ U → 0 ≤ Λ →
       (∀ ρ : ℝ, 0 < ρ → ρ < ρ₀ →
         V.totalVariationMeasure hV (closedBall x ρ) ≤ ENNReal.ofReal Λ * V.weight (closedBall x ρ)) →
-      MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x θ → 1 ≤ θ → ∀ ρ : ℝ, 0 < ρ → ρ < ρ₀ →
-      ENNReal.ofReal (Real.exp (-(Λ * ρ))) * MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n ≤
+      MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) Set.univ x θ → 1 ≤ θ → ∀ ρ : ℝ, 0 < ρ → ρ < ρ₀ →
+      ENNReal.ofReal (Real.exp (-(Λ * ρ))) * MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n ≤
         V.weight (closedBall x ρ) := by
   intro hMF N n U V x ρ₀ Λ θ hV hρ₀ hU hΛ hδ hθ h1 ρ hρ hρρ₀
   obtain ⟨-, θ', hθ', -, hθ'le⟩ := hMF N n U V x ρ₀ Λ hV hρ₀ hU hΛ hδ
   have hθθ' : θ = θ' := tendsto_nhds_unique hθ hθ'
-  have hle : 1 ≤ ENNReal.ofReal (Real.exp (Λ * ρ)) * MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x ρ :=
+  have hle : 1 ≤ ENNReal.ofReal (Real.exp (Λ * ρ)) * MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) Set.univ x ρ :=
     h1.trans (hθθ' ▸ (hθ'le ρ ρ hρ le_rfl hρρ₀).1)
-  have hω0 : MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 := (MeasureTheory.realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
-  have hωtop : MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := ENNReal.ofReal_ne_top
-  have hD0 : MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n ≠ 0 :=
+  have hω0 : MeasureTheory.realUnitBallVolume (n : ℝ) ≠ 0 := (MeasureTheory.realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
+  have hωtop : MeasureTheory.realUnitBallVolume (n : ℝ) ≠ ∞ := ENNReal.ofReal_ne_top
+  have hD0 : MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n ≠ 0 :=
     mul_ne_zero hω0 (pow_ne_zero _ (ENNReal.ofReal_pos.2 hρ).ne')
-  have hDtop : MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n ≠ ∞ :=
+  have hDtop : MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n ≠ ∞ :=
     ENNReal.mul_ne_top hωtop (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
   have hexp : ENNReal.ofReal (Real.exp (-(Λ * ρ))) * ENNReal.ofReal (Real.exp (Λ * ρ)) = 1 := by
     rw [← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add, neg_add_cancel, Real.exp_zero,
       ENNReal.ofReal_one]
-  calc ENNReal.ofReal (Real.exp (-(Λ * ρ))) * MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n
-      = ENNReal.ofReal (Real.exp (-(Λ * ρ))) * (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) * 1 := by
+  calc ENNReal.ofReal (Real.exp (-(Λ * ρ))) * MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n
+      = ENNReal.ofReal (Real.exp (-(Λ * ρ))) * (MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n) * 1 := by
         rw [mul_one, mul_assoc]
-    _ ≤ ENNReal.ofReal (Real.exp (-(Λ * ρ))) * (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) *
-          (ENNReal.ofReal (Real.exp (Λ * ρ)) * MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x ρ) := by gcongr
+    _ ≤ ENNReal.ofReal (Real.exp (-(Λ * ρ))) * (MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n) *
+          (ENNReal.ofReal (Real.exp (Λ * ρ)) * MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) Set.univ x ρ) := by gcongr
     _ = ENNReal.ofReal (Real.exp (-(Λ * ρ))) * ENNReal.ofReal (Real.exp (Λ * ρ)) *
-          ((MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) * MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x ρ) := by ring
+          ((MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n) * MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) Set.univ x ρ) := by ring
     _ = V.weight (closedBall x ρ) := by
         rw [hexp, one_mul, densityQuotient_eq_inv_mul n V.weight x]
-        calc (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n) *
-              ((MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹ *
+        calc (MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n) *
+              ((MeasureTheory.realUnitBallVolume (n : ℝ))⁻¹ *
                 (V.weight (closedBall x ρ) / ENNReal.ofReal ρ ^ n))
-            = ((MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)) *
-                (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹) *
+            = ((MeasureTheory.realUnitBallVolume (n : ℝ)) *
+                (MeasureTheory.realUnitBallVolume (n : ℝ))⁻¹) *
               (ENNReal.ofReal ρ ^ n * (V.weight (closedBall x ρ) / ENNReal.ofReal ρ ^ n)) := by
               ring
           _ = 1 * V.weight (closedBall x ρ) := by
@@ -429,17 +429,17 @@ theorem lower_density_ge_one_of_nearby_mass_bounds :
       radonConverges Vi V → 0 < ρ₀ → ball x ρ₀ ⊆ U → Tendsto q atTop atTop →
       Tendsto y atTop (𝓝 x) →
       (∀ i, ∀ ρ : ℝ, 0 < ρ → ρ < ρ₀ →
-        ENNReal.ofReal (Real.exp (-(Λ * ρ))) * MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n ≤
+        ENNReal.ofReal (Real.exp (-(Λ * ρ))) * MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n ≤
           (Vi (q i)).weight (closedBall (y i) ρ)) →
       (∀ ρ : ℝ, 0 < ρ → ρ < ρ₀ →
-        ENNReal.ofReal (Real.exp (-(Λ * ρ))) * MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n ≤
+        ENNReal.ofReal (Real.exp (-(Λ * ρ))) * MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n ≤
           V.weight (closedBall x ρ)) ∧
-      1 ≤ liminf (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x) (𝓝[>] 0) := by
+      1 ≤ liminf (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) Set.univ x) (𝓝[>] 0) := by
   intro N n U Vi V x ρ₀ Λ q y hV hρ₀ hU hq hy hmass
-  have hω0 : MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 := (MeasureTheory.realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
-  have hωtop : MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ := ENNReal.ofReal_ne_top
+  have hω0 : MeasureTheory.realUnitBallVolume (n : ℝ) ≠ 0 := (MeasureTheory.realUnitBallVolume_pos (Nat.cast_nonneg n)).ne'
+  have hωtop : MeasureTheory.realUnitBallVolume (n : ℝ) ≠ ∞ := ENNReal.ofReal_ne_top
   set F : ℝ → ℝ≥0∞ := fun r ↦
-    ENNReal.ofReal (Real.exp (-(Λ * r))) * MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n
+    ENNReal.ofReal (Real.exp (-(Λ * r))) * MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ n
   have hE : Continuous fun r : ℝ ↦ ENNReal.ofReal (Real.exp (-(Λ * r))) :=
     ENNReal.continuous_ofReal.comp (by fun_prop)
   have hF : ∀ r : ℝ, Tendsto F (𝓝 r) (𝓝 (F r)) := fun r ↦
@@ -468,7 +468,7 @@ theorem lower_density_ge_one_of_nearby_mass_bounds :
       _ ≤ V.weight (closedBall x ρ) := hP2
   refine ⟨hmassV, ?_⟩
   have hev : ∀ᶠ r in 𝓝[>] (0 : ℝ),
-      ENNReal.ofReal (Real.exp (-(Λ * r))) ≤ MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x r := by
+      ENNReal.ofReal (Real.exp (-(Λ * r))) ≤ MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) Set.univ x r := by
     filter_upwards [Ioo_mem_nhdsGT hρ₀] with r hr
     rw [densityQuotient_eq_inv_mul n V.weight x, ← ENNReal.div_eq_inv_mul,
       ENNReal.le_div_iff_mul_le (Or.inl hω0) (Or.inl hωtop)]
@@ -481,7 +481,7 @@ theorem lower_density_ge_one_of_nearby_mass_bounds :
     rwa [mul_zero, neg_zero, Real.exp_zero, ENNReal.ofReal_one] at h
   calc (1 : ℝ≥0∞) = liminf (fun r : ℝ ↦ ENNReal.ofReal (Real.exp (-(Λ * r)))) (𝓝[>] 0) :=
         hlim.liminf_eq.symm
-    _ ≤ liminf (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ x) (𝓝[>] 0) := liminf_le_liminf hev
+    _ ≤ liminf (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) Set.univ x) (𝓝[>] 0) := liminf_le_liminf hev
 
 private theorem lower_density_ge_one_ae_of_radonConverges :
     (∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N)))
@@ -494,19 +494,19 @@ private theorem lower_density_ge_one_ae_of_radonConverges :
           V.weight (closedBall x ρ) / ENNReal.ofReal ρ ^ n) (Ioo 0 ρ₀) ∧
       ∃ θ : ℝ≥0∞,
         MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-          (Nat.cast_nonneg n) Set.univ x θ ∧ θ ≠ ∞ ∧
+          Set.univ x θ ∧ θ ≠ ∞ ∧
         ∀ σ ρ : ℝ, 0 < σ → σ ≤ ρ → ρ < ρ₀ →
           θ ≤ ENNReal.ofReal (Real.exp (Λ * σ)) *
             MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-              (Nat.cast_nonneg n) Set.univ x σ ∧
+              Set.univ x σ ∧
           ENNReal.ofReal (Real.exp (Λ * σ)) *
               MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-                (Nat.cast_nonneg n) Set.univ x σ +
-            (MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n))⁻¹ *
+                Set.univ x σ +
+            (MeasureTheory.realUnitBallVolume (n : ℝ))⁻¹ *
               normalDefect V x (closedBall x ρ \ closedBall x σ) ≤
           ENNReal.ofReal (Real.exp (Λ * ρ)) *
             MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ)
-              (Nat.cast_nonneg n) Set.univ x ρ) → ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (Vi : ℕ → Varifold n U) (V : Varifold n U) (B : ℕ → Set (EuclideanSpace ℝ (Fin N))), radonConverges Vi V → (hLB : ∀ i, (Vi i).hasLocallyBoundedFirstVariation) → (∀ W, isRelCompactOpenIn W U → liminf (fun i ↦ (Vi i).totalVariationMeasure (hLB i) W) atTop ≠ ∞) → (∀ i, ∀ y ∈ U \ B i, ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt (Vi i).weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y θ ∧ 1 ≤ θ) → (∀ W, isRelCompactOpenIn W U → Tendsto (fun i ↦ (Vi i).weight (B i ∩ W)) atTop (𝓝 0)) → ∀ᵐ y ∂V.weight, 1 ≤ liminf (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y) (𝓝[>] 0) := by
+              Set.univ x ρ) → ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (Vi : ℕ → Varifold n U) (V : Varifold n U) (B : ℕ → Set (EuclideanSpace ℝ (Fin N))), radonConverges Vi V → (hLB : ∀ i, (Vi i).hasLocallyBoundedFirstVariation) → (∀ W, isRelCompactOpenIn W U → liminf (fun i ↦ (Vi i).totalVariationMeasure (hLB i) W) atTop ≠ ∞) → (∀ i, ∀ y ∈ U \ B i, ∃ θ : ℝ≥0∞, MeasureTheory.HasDimensionalDensityAt (Vi i).weight.toOuterMeasure (n : ℝ) Set.univ y θ ∧ 1 ≤ θ) → (∀ W, isRelCompactOpenIn W U → Tendsto (fun i ↦ (Vi i).weight (B i ∩ W)) atTop (𝓝 0)) → ∀ᵐ y ∂V.weight, 1 ≤ liminf (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) Set.univ y) (𝓝[>] 0) := by
   intro hMF N n U Vi V B hconv hLB hbound hdens hsmall
   obtain ⟨C, hC⟩ := besicovitch_ratio_cover_estimate N
   have hP1 := (weight_portmanteau_of_radonConverges N n U Vi V hconv).1
@@ -515,7 +515,7 @@ private theorem lower_density_ge_one_ae_of_radonConverges :
     rw [V.weight_apply hU.measurableSet.compl]
     exact V.supported
   refine ae_of_forall_relCompactOpen_null_exceptional N U V.weight
-    (fun y ↦ 1 ≤ liminf (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y) (𝓝[>] 0)) hU hUc fun W hW ↦ ?_
+    (fun y ↦ 1 ≤ liminf (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) Set.univ y) (𝓝[>] 0)) hU hUc fun W hW ↦ ?_
   obtain ⟨ρ₀, hρ₀, hWt⟩ := exists_thickening_isRelCompactOpenIn N U W hU hW
   have hWU : W ⊆ U := subset_closure.trans hW.2.2
   have hballU : ∀ y ∈ W, ball y ρ₀ ⊆ U := fun y hy ↦
@@ -566,7 +566,7 @@ private theorem lower_density_ge_one_ae_of_radonConverges :
         ENNReal.ofReal k * (Vi (q i)).weight (closedBall (y i) ρ) := fun i ↦
     not_not.1 fun h ↦ (hyq i).2 ⟨(hyq i).1, h⟩
   have hmass : ∀ i, ∀ ρ : ℝ, 0 < ρ → ρ < ρ₀ →
-      ENNReal.ofReal (Real.exp (-((k : ℝ) * ρ))) * MeasureTheory.realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal ρ ^ n ≤
+      ENNReal.ofReal (Real.exp (-((k : ℝ) * ρ))) * MeasureTheory.realUnitBallVolume (n : ℝ) * ENNReal.ofReal ρ ^ n ≤
         (Vi (q i)).weight (closedBall (y i) ρ) := fun i ↦ by
     obtain ⟨θ, hθ, h1θ⟩ := hdens (q i) (y i) ⟨hWU (hyq i).1, (hgood i).1⟩
     exact weight_closedBall_lower_bound_of_density_ge_one hMF N n U (Vi (q i)) (y i) ρ₀
@@ -583,7 +583,7 @@ theorem density_semicontinuity :
         liminf (fun i ↦ (Vi i).totalVariationMeasure (hLB i) W) atTop ≠ ∞) →
       (hdens : ∀ i, ∀ y ∈ U \ B i, ∃ θ : ℝ≥0∞,
         MeasureTheory.HasDimensionalDensityAt (Vi i).weight.toOuterMeasure (n : ℝ)
-          (Nat.cast_nonneg n) Set.univ y θ ∧ 1 ≤ θ) →
+          Set.univ y θ ∧ 1 ≤ θ) →
       (hsmall : ∀ W, isRelCompactOpenIn W U →
         Tendsto (fun i ↦ (Vi i).weight (B i ∩ W)) atTop (𝓝 0)) →
       V.hasLocallyBoundedFirstVariation ∧
@@ -593,7 +593,7 @@ theorem density_semicontinuity :
             liminf (fun i ↦ (Vi i).totalVariationMeasure (hLB i) W) atTop) ∧
       ∀ᵐ y ∂V.weight, ∃ θ : ℝ≥0∞,
         MeasureTheory.HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ)
-          (Nat.cast_nonneg n) Set.univ y θ ∧ 1 ≤ θ := by
+          Set.univ y θ ∧ 1 ≤ θ := by
   intro N n U Vi V B hconv hLB hbound hdens hsmall
   obtain ⟨hV, hle⟩ :=
     variationMeasure_le_liminf_of_radonConverges N n U Vi V hconv hLB hbound
@@ -602,7 +602,7 @@ theorem density_semicontinuity :
   have hlow := lower_density_ge_one_ae_of_radonConverges
     monotonicity_formula N n U Vi V B hconv hLB hbound hdens hsmall
   filter_upwards [hΘ, hlow] with y hy hy'
-  have h : Tendsto (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) Set.univ y) (𝓝[>] 0) (𝓝 (Θ y)) := hy.2
+  have h : Tendsto (MeasureTheory.dimensionalDensityQuotient V.weight.toOuterMeasure (n : ℝ) Set.univ y) (𝓝[>] 0) (𝓝 (Θ y)) := hy.2
   exact ⟨Θ y, hy.2, by rwa [h.liminf_eq] at hy'⟩
 
 end Density

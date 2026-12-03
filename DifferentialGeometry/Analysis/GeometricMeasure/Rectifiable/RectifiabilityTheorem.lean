@@ -79,11 +79,11 @@ private theorem weighted_tangent_ae :
     filter_upwards [h1] with x hx hxS
     have hlim := hx hxS
     have htend : Tendsto (dimensionalDensityQuotient ν.toOuterMeasure
-        ((m + 1 : ℕ) : ℝ) (by positivity) S x) (𝓝[>] 0) (𝓝 0) :=
+        ((m + 1 : ℕ) : ℝ) S x) (𝓝[>] 0) (𝓝 0) :=
       tendsto_of_le_liminf_of_limsup_le bot_le hlim.le
-    set ω := realUnitBallVolume ((m + 1 : ℕ) : ℝ) (by positivity) with hω
+    set ω := realUnitBallVolume ((m + 1 : ℕ) : ℝ) with hω
     have hω0 : ω ≠ 0 := (realUnitBallVolume_pos (Nat.cast_nonneg _)).ne'
-    have hωtop : ω ≠ ∞ := realUnitBallVolume_ne_top _ (by positivity)
+    have hωtop : ω ≠ ∞ := realUnitBallVolume_ne_top _
     have hωreal : ω.toReal ≠ 0 := ENNReal.toReal_ne_zero.2 ⟨hω0, hωtop⟩
     have hreal := (ENNReal.tendsto_toReal ENNReal.zero_ne_top).comp htend
     rw [ENNReal.toReal_zero] at hreal
@@ -853,16 +853,16 @@ private theorem orientation : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → �
     congr 1
     rw [NNReal.coe_pow, coe_nnnorm, Real.norm_eq_abs, abs_inv, abs_of_pos hr, inv_pow]
   have hdens : ∀ (κ : Measure (Eucl P)) (x : Eucl P),
-      dimensionalUpperDensity κ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x < ⊤ →
+      dimensionalUpperDensity κ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x < ⊤ →
       ∃ C : ℝ, 0 ≤ C ∧ ∀ᶠ r in 𝓝[>] (0 : ℝ),
         κ (closedBall x r) ≤ ENNReal.ofReal (C * r ^ (m + 1)) := by
     intro κ x hx
     obtain ⟨c, hc1, hc2⟩ := exists_between hx
-    have hω0 : realUnitBallVolume ((m + 1 : ℕ) : ℝ) (by positivity) ≠ 0 :=
+    have hω0 : realUnitBallVolume ((m + 1 : ℕ) : ℝ) ≠ 0 :=
       (realUnitBallVolume_pos (Nat.cast_nonneg _)).ne'
-    have hωtop : realUnitBallVolume ((m + 1 : ℕ) : ℝ) (by positivity) ≠ ⊤ :=
-      realUnitBallVolume_ne_top _ (by positivity)
-    refine ⟨(c * realUnitBallVolume ((m + 1 : ℕ) : ℝ) (by positivity)).toReal,
+    have hωtop : realUnitBallVolume ((m + 1 : ℕ) : ℝ) ≠ ⊤ :=
+      realUnitBallVolume_ne_top _
+    refine ⟨(c * realUnitBallVolume ((m + 1 : ℕ) : ℝ)).toReal,
       ENNReal.toReal_nonneg, ?_⟩
     filter_upwards [eventually_lt_of_limsup_lt hc1, self_mem_nhdsWithin] with r hr hr0
     have hr0' : (0 : ℝ) < r := hr0
@@ -873,10 +873,10 @@ private theorem orientation : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → �
       (Or.inl (mul_ne_zero hω0 (ENNReal.ofReal_pos.2 (pow_pos hr0' _)).ne'))
       (Or.inl (ENNReal.mul_ne_top hωtop ENNReal.ofReal_ne_top))] at hr
     calc κ (closedBall x r)
-        ≤ c * (realUnitBallVolume ((m + 1 : ℕ) : ℝ) (by positivity) *
+        ≤ c * (realUnitBallVolume ((m + 1 : ℕ) : ℝ) *
             ENNReal.ofReal (r ^ (m + 1))) := hr.le
       _ = ENNReal.ofReal ((c * realUnitBallVolume
-            ((m + 1 : ℕ) : ℝ) (by positivity)).toReal * r ^ (m + 1)) := by
+            ((m + 1 : ℕ) : ℝ)).toReal * r ^ (m + 1)) := by
         rw [ENNReal.ofReal_mul ENNReal.toReal_nonneg,
           ENNReal.ofReal_toReal (ENNReal.mul_ne_top hc2.ne hωtop), mul_assoc]
   intro U hU T hbd M θ ξ hMU hMm hrect hpos hint hξm hξn hT
@@ -931,11 +931,11 @@ private theorem orientation : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → �
       filter_upwards [(Besicovitch.vitaliFamily μq).ae_tendsto_average_norm_sub
         hξq.locallyIntegrable] with x hx
       exact hx.comp (Besicovitch.tendsto_filterAt μq x)
-    have hdμ : ∀ᵐ x ∂μ, dimensionalUpperDensity μq.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x < ⊤ := by
+    have hdμ : ∀ᵐ x ∂μ, dimensionalUpperDensity μq.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x < ⊤ := by
       have h := density_comparison P (m + 1) μq
-        {x | dimensionalUpperDensity μq.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x = ⊤} univ ⊤
+        {x | dimensionalUpperDensity μq.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x = ⊤} univ ⊤
         isOpen_univ (subset_univ _) (fun x hx => le_of_eq hx.symm)
-      have h0 : μ {x | dimensionalUpperDensity μq.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x = ⊤} =
+      have h0 : μ {x | dimensionalUpperDensity μq.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x = ⊤} =
           0 := by
         by_contra hne
         rw [ENNReal.top_mul hne] at h
@@ -943,15 +943,15 @@ private theorem orientation : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → �
       filter_upwards [measure_eq_zero_iff_ae_notMem.1 h0] with x hx
       exact lt_top_iff_ne_top.2 hx
     have hdν : ∀ᵐ x ∂μ, x ∈ V →
-        dimensionalUpperDensity ν.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x < ⊤ := by
+        dimensionalUpperDensity ν.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x < ⊤ := by
       have h := density_comparison P (m + 1) ν
-        {x | x ∈ V ∧ dimensionalUpperDensity ν.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x = ⊤} V ⊤
+        {x | x ∈ V ∧ dimensionalUpperDensity ν.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x = ⊤} V ⊤
         hVo (fun x hx => hx.1) (fun x hx => le_of_eq hx.2.symm)
       have hνV : ν V < ⊤ := by
         rw [hν.2 V (hWcc q)]
         exact hbd V (hWcc q)
       have h0 : μ {x | x ∈ V ∧
-          dimensionalUpperDensity ν.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x = ⊤} = 0 := by
+          dimensionalUpperDensity ν.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x = ⊤} = 0 := by
         by_contra hne
         rw [ENNReal.top_mul hne] at h
         exact hνV.ne (top_le_iff.mp h)
@@ -1258,14 +1258,14 @@ private theorem orientation : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → �
     exact mem_iUnion.2 ⟨i, hx, hi rfl⟩
   exact ae_restrict_of_ae_restrict_of_subset hcov ((ae_restrict_iUnion_iff _ _).2 hloc)
 
-private theorem positive_density_cover_null : ∀ (P n : ℕ) (ν : Measure (Eucl P)) (W : ℕ → Set (Eucl P)) (S : Set (Eucl P)), (∀ q, IsOpen (W q)) → (∀ q, ν (W q) < ∞) → S ⊆ ⋃ q, W q → (∀ x ∈ S, 0 < dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) (by positivity) univ x) → (∃ C : ℕ → Set (Eucl P), S ⊆ ⋃ i, C i ∧ ∀ i, (μHE[n] : Measure (Eucl P)) (C i) < ∞) ∧ (ν S = 0 → (μHE[n] : Measure (Eucl P)) S = 0) := by
+private theorem positive_density_cover_null : ∀ (P n : ℕ) (ν : Measure (Eucl P)) (W : ℕ → Set (Eucl P)) (S : Set (Eucl P)), (∀ q, IsOpen (W q)) → (∀ q, ν (W q) < ∞) → S ⊆ ⋃ q, W q → (∀ x ∈ S, 0 < dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) univ x) → (∃ C : ℕ → Set (Eucl P), S ⊆ ⋃ i, C i ∧ ∀ i, (μHE[n] : Measure (Eucl P)) (C i) < ∞) ∧ (ν S = 0 → (μHE[n] : Measure (Eucl P)) S = 0) := by
   intro P n ν W S hWo hWfin hSW hpos
   obtain ⟨A, hAS, hAW, hAD, hcover⟩ : ∃ A : ℕ → ℕ → Set (Eucl P), (∀ j q, A j q ⊆ S) ∧
       (∀ j q, A j q ⊆ W q) ∧ (∀ j q, ∀ x ∈ A j q,
-        ((j : ℝ≥0∞) + 1)⁻¹ ≤ dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) (by positivity) univ x) ∧
+        ((j : ℝ≥0∞) + 1)⁻¹ ≤ dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) univ x) ∧
       S ⊆ ⋃ j, ⋃ q, A j q := by
     refine ⟨fun j q => {x | x ∈ S ∧ x ∈ W q ∧
-      ((j : ℝ≥0∞) + 1)⁻¹ ≤ dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) (by positivity) univ x},
+      ((j : ℝ≥0∞) + 1)⁻¹ ≤ dimensionalUpperDensity ν.toOuterMeasure (n : ℝ) univ x},
       fun j q x hx => hx.1, fun j q x hx => hx.2.1, fun j q x hx => hx.2.2, ?_⟩
     intro x hx
     obtain ⟨q, hq⟩ := mem_iUnion.1 (hSW hx)
@@ -1838,7 +1838,7 @@ private theorem structure_projection : ∀ (P m : ℕ) (A : Set (Eucl P)), Purel
   rw [hnull, mul_zero] at hle
   exact le_antisymm hle zero_le
 
-private theorem mass_measure_rectifiable : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → ∀ T : CurrentOn U (m + 1), (∀ W, IsCompactlyContainedOpen W U → T.massOn W + T.boundary.massOn W < ∞) → ∀ μ : Measure (Eucl P), CurrentOn.IsMassMeasure T μ → (∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x) → ∃ (M : Set (Eucl P)) (θ : Eucl P → ℝ), M ⊆ U ∧ MeasurableSet M ∧ CountablyRectifiable (m + 1) M ∧ Measurable θ ∧ (∀ x ∈ M, 0 < θ x) ∧ (∀ K : Set (Eucl P), IsCompact K → K ⊆ U → IntegrableOn θ (M ∩ K) (μHE[m + 1] : Measure (Eucl P))) ∧ μ = ((μHE[m + 1] : Measure (Eucl P)).restrict M).withDensity (fun x => ENNReal.ofReal (θ x)) := by
+private theorem mass_measure_rectifiable : ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → ∀ T : CurrentOn U (m + 1), (∀ W, IsCompactlyContainedOpen W U → T.massOn W + T.boundary.massOn W < ∞) → ∀ μ : Measure (Eucl P), CurrentOn.IsMassMeasure T μ → (∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x) → ∃ (M : Set (Eucl P)) (θ : Eucl P → ℝ), M ⊆ U ∧ MeasurableSet M ∧ CountablyRectifiable (m + 1) M ∧ Measurable θ ∧ (∀ x ∈ M, 0 < θ x) ∧ (∀ K : Set (Eucl P), IsCompact K → K ⊆ U → IntegrableOn θ (M ∩ K) (μHE[m + 1] : Measure (Eucl P))) ∧ μ = ((μHE[m + 1] : Measure (Eucl P)).restrict M).withDensity (fun x => ENNReal.ofReal (θ x)) := by
   intro P m U hU T hmass μ hμ hdens
   obtain ⟨W, hWU, hWK⟩ := exists_compactlyContainedOpen_exhaustion P U hU
   have hWo : ∀ i, IsOpen (W i) := fun i => (hWU i).1
@@ -1858,10 +1858,10 @@ private theorem mass_measure_rectifiable : ∀ (P m : ℕ) (U : Set (Eucl P)), I
       · exact mem_iUnion.2 ⟨0, Or.inr hx⟩
   have hac := mass_measure_abs_continuous P m U hU T hmass μ hμ
   obtain ⟨B₀, hB₀m, hB₀U, hB₀D, hμB₀⟩ : ∃ B₀ : Set (Eucl P), MeasurableSet B₀ ∧ B₀ ⊆ U ∧
-      (∀ x ∈ B₀, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x) ∧
+      (∀ x ∈ B₀, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x) ∧
       μ B₀ᶜ = 0 := by
     set Z := toMeasurable μ {x | ¬ 0 < dimensionalUpperDensity μ.toOuterMeasure
-      ((m + 1 : ℕ) : ℝ) (by positivity) univ x} with hZ
+      ((m + 1 : ℕ) : ℝ) univ x} with hZ
     have hZ0 : μ Z = 0 := by
       rw [hZ, measure_toMeasurable]
       exact ae_iff.1 hdens
@@ -1907,7 +1907,7 @@ theorem isRectifiable_of_positive_upperDensity :
   ∀ (P m : ℕ) (U : Set (Eucl P)), IsOpen U → ∀ T : CurrentOn U (m + 1),
     (∀ W, IsCompactlyContainedOpen W U → T.massOn W + T.boundary.massOn W < ∞) →
     (∃ μ : Measure (Eucl P), CurrentOn.IsMassMeasure T μ ∧
-      ∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) (by positivity) univ x) →
+      ∀ᵐ x ∂μ, 0 < dimensionalUpperDensity μ.toOuterMeasure ((m + 1 : ℕ) : ℝ) univ x) →
     CurrentOn.IsRectifiable T := by
   intro P m U hU T hT ⟨μ, hμ, hdens⟩
   obtain ⟨M, θ, hMU, hM, hMrect, hθm, hθpos, hθint, rfl⟩ :=

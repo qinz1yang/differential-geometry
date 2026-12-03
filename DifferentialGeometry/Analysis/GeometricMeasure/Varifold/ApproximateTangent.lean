@@ -839,9 +839,9 @@ theorem hasDimensionalDensityAt_of_hasWeightedApproximateTangentSpaceAt (hn : 0 
     {y : EuclideanSpace ℝ (Fin (n + ℓ))} (hyM : y ∈ M) {P : Submodule ℝ (EuclideanSpace ℝ (Fin (n + ℓ)))}
     (hW : HasWeightedApproximateTangentSpaceAt n M θ y P) :
     HasDimensionalDensityAt (((μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict M).withDensity
-      (fun x => ENNReal.ofReal (θ x))).toOuterMeasure n (Nat.cast_nonneg n) univ y
+      (fun x => ENNReal.ofReal (θ x))).toOuterMeasure n univ y
       (ENNReal.ofReal (θ y)) := by
-  have hvol : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) =
+  have hvol : realUnitBallVolume (n : ℝ) =
       ENNReal.ofReal (euclideanUnitBallVolume n) := by
     rw [realUnitBallVolume_eq, euclideanUnitBallVolume]
     congr 1
@@ -861,7 +861,7 @@ theorem ae_hasDimensionalDensityAt_withDensity (hn : 0 < n)
     (hU : IsOpen U) (hM : CountablyRectifiable n M) (hθ : isLocallyIntegrableMultiplicityOn n U M θ) :
     ∀ᵐ x ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict M,
       HasDimensionalDensityAt (((μHE[n] : Measure (EuclideanSpace ℝ (Fin (n + ℓ)))).restrict M).withDensity
-        (fun x => ENNReal.ofReal (θ x))).toOuterMeasure n (Nat.cast_nonneg n) univ x
+        (fun x => ENNReal.ofReal (θ x))).toOuterMeasure n univ x
         (ENNReal.ofReal (θ x)) := by
   filter_upwards [ae_exists_hasWeightedApproximateTangentSpaceAt hU hM hθ, ae_restrict_mem₀ hθ.2.1]
     with x hx hxM

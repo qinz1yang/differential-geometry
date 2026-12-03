@@ -410,7 +410,7 @@ private theorem exists_density_upperSemicontinuousOn_of_monotone (μ : Measure E
     exact lt_of_mul_lt_mul_left hlt hω.le
 
 private theorem realUnitBallVolume_nat_eq_ofReal (n : ℕ) :
-    realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) =
+    realUnitBallVolume (n : ℝ) =
       ENNReal.ofReal (euclideanUnitBallVolume n) := by
   have hpow : Real.pi ^ ((n : ℝ) / 2) = Real.sqrt Real.pi ^ n := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul Real.pi_pos.le]
@@ -423,10 +423,10 @@ theorem tendsto_ballMassQuotient_iff_hasDimensionalDensityAt (μ : Measure E)
     [IsFiniteMeasureOnCompacts μ] [ProperSpace E] (x : E) {t : ℝ} (ht : 0 ≤ t) :
     Tendsto (fun ρ ↦ μ.real (closedBall x ρ) / (euclideanUnitBallVolume n * ρ ^ n))
         (𝓝[>] 0) (𝓝 t) ↔
-      HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x
+      HasDimensionalDensityAt μ.toOuterMeasure (n : ℝ) univ x
         (ENNReal.ofReal t) := by
   have hω : 0 < euclideanUnitBallVolume n := euclideanUnitBallVolume_pos n
-  have heq : (fun ρ ↦ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n)
+  have heq : (fun ρ ↦ dimensionalDensityQuotient μ.toOuterMeasure (n : ℝ)
       univ x ρ) =ᶠ[𝓝[>] 0] fun ρ ↦ ENNReal.ofReal (μ.real (closedBall x ρ) /
         (euclideanUnitBallVolume n * ρ ^ n)) := by
     filter_upwards [self_mem_nhdsWithin] with ρ (hρ : 0 < ρ)

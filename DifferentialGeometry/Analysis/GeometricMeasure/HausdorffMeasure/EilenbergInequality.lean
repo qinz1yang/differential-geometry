@@ -18,7 +18,7 @@ private theorem volume_closure_image_le_of_lipschitzOn
     {X : Type*} [MetricSpace X] (m : ℕ) (D : Set X)
     (f : X → EuclideanSpace ℝ (Fin m)) {K : ℝ≥0} (hf : LipschitzOnWith K f D) :
     volume (closure (f '' D)) ≤
-      realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * (K : ℝ≥0∞) ^ m * ediam D ^ m /
+      realUnitBallVolume (m : ℝ) * (K : ℝ≥0∞) ^ m * ediam D ^ m /
         (2 : ℝ≥0∞) ^ m := by
   have hfD : ediam (f '' D) ≤ K * ediam D := by
     refine ediam_le ?_
@@ -26,14 +26,14 @@ private theorem volume_closure_image_le_of_lipschitzOn
     calc edist (f x) (f x') ≤ K * edist x x' := hf hx hx'
       _ ≤ K * ediam D := by gcongr; exact edist_le_ediam_of_mem hx hx'
   calc volume (closure (f '' D))
-      ≤ realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) *
+      ≤ realUnitBallVolume (m : ℝ) *
           (ediam (closure (f '' D)) / 2) ^ m :=
         DifferentialGeometry.Analysis.GeometricMeasure.HausdorffMeasure.isodiametric_inequality m _
-    _ = realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * (ediam (f '' D) / 2) ^ m := by
+    _ = realUnitBallVolume (m : ℝ) * (ediam (f '' D) / 2) ^ m := by
         rw [ediam_closure]
-    _ ≤ realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * (K * ediam D / 2) ^ m := by
+    _ ≤ realUnitBallVolume (m : ℝ) * (K * ediam D / 2) ^ m := by
         gcongr
-    _ = realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * (K : ℝ≥0∞) ^ m * ediam D ^ m /
+    _ = realUnitBallVolume (m : ℝ) * (K : ℝ≥0∞) ^ m * ediam D ^ m /
           (2 : ℝ≥0∞) ^ m := by
         rw [div_eq_mul_inv, div_eq_mul_inv, mul_pow, mul_pow, ENNReal.inv_pow]
         ring
@@ -44,11 +44,11 @@ private theorem eilenberg_fixed_scale_majorant
     (r ε : ℝ≥0∞) (hk : 0 < k) (hE : μH[(m : ℝ) + k] E < ⊤) (hf : LipschitzOnWith K f E)
     (hr : 0 < r) (hε : 0 < ε) :
     ∃ g : EuclideanSpace ℝ (Fin m) → ℝ≥0∞, Measurable g ∧
-      (∀ y, realUnitBallVolume k hk.le / (2 : ℝ≥0∞) ^ k *
+      (∀ y, realUnitBallVolume k / (2 : ℝ≥0∞) ^ k *
         (⨅ (t : ℕ → Set X) (_ : E ∩ f ⁻¹' {y} ⊆ ⋃ n, t n) (_ : ∀ n, ediam (t n) ≤ r),
           ∑' n, ⨆ (_ : (t n).Nonempty), ediam (t n) ^ k) ≤ g y) ∧
       ∫⁻ y, g y ∂volume ≤
-        realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * realUnitBallVolume k hk.le *
+        realUnitBallVolume (m : ℝ) * realUnitBallVolume k *
           (K : ℝ≥0∞) ^ m / (2 : ℝ≥0∞) ^ ((m : ℝ) + k) * (μH[(m : ℝ) + k] E + ε) := by
   have hs : 0 < (m : ℝ) + k := add_pos_of_nonneg_of_pos (Nat.cast_nonneg m) hk
   have hpre : (⨅ (t : ℕ → Set X) (_ : E ⊆ ⋃ n, t n) (_ : ∀ n, ediam (t n) ≤ r),
@@ -70,9 +70,9 @@ private theorem eilenberg_fixed_scale_majorant
   have h2m₀ : (2 : ℝ≥0∞) ^ (m : ℝ) ≠ 0 := (ENNReal.rpow_pos (by norm_num) (by norm_num)).ne'
   have h2m : (2 : ℝ≥0∞) ^ (m : ℝ) ≠ ⊤ :=
     ENNReal.rpow_ne_top_of_nonneg (Nat.cast_nonneg m) (by norm_num)
-  have hexp (d : ℝ≥0∞) : realUnitBallVolume k hk.le / 2 ^ k * d ^ k *
-      (realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * (K : ℝ≥0∞) ^ m * d ^ m / 2 ^ m) =
-      realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * realUnitBallVolume k hk.le *
+  have hexp (d : ℝ≥0∞) : realUnitBallVolume k / 2 ^ k * d ^ k *
+      (realUnitBallVolume (m : ℝ) * (K : ℝ≥0∞) ^ m * d ^ m / 2 ^ m) =
+      realUnitBallVolume (m : ℝ) * realUnitBallVolume k *
         (K : ℝ≥0∞) ^ m / (2 : ℝ≥0∞) ^ ((m : ℝ) + k) * d ^ ((m : ℝ) + k) := by
     rw [← ENNReal.rpow_natCast d m, ← ENNReal.rpow_natCast 2 m,
       ENNReal.rpow_add_of_nonneg (x := d) _ _ (Nat.cast_nonneg m) hk.le,
@@ -80,7 +80,7 @@ private theorem eilenberg_fixed_scale_majorant
     simp only [div_eq_mul_inv, ENNReal.mul_inv (Or.inl h2m₀) (Or.inl h2m)]
     ring
   refine ⟨fun y ↦ ∑' l, (closure (f '' (C l ∩ E))).indicator
-      (fun _ ↦ realUnitBallVolume k hk.le / 2 ^ k * ediam (C l ∩ E) ^ k) y,
+      (fun _ ↦ realUnitBallVolume k / 2 ^ k * ediam (C l ∩ E) ^ k) y,
     Measurable.tsum fun l ↦ measurable_const.indicator isClosed_closure.measurableSet,
     fun y ↦ ?_, ?_⟩
   · have hcov : E ∩ f ⁻¹' {y} ⊆ ⋃ l, C l ∩ E ∩ f ⁻¹' {y} := by
@@ -89,11 +89,11 @@ private theorem eilenberg_fixed_scale_majorant
       exact mem_iUnion.2 ⟨l, ⟨hl, hxE⟩, hxy⟩
     have hdiam (l : ℕ) : ediam (C l ∩ E ∩ f ⁻¹' {y}) ≤ r :=
       (Metric.ediam_mono (inter_subset_left.trans inter_subset_left)).trans (hCr l)
-    calc _ ≤ realUnitBallVolume k hk.le / 2 ^ k * ∑' l,
+    calc _ ≤ realUnitBallVolume k / 2 ^ k * ∑' l,
           ⨆ (_ : (C l ∩ E ∩ f ⁻¹' {y}).Nonempty), ediam (C l ∩ E ∩ f ⁻¹' {y}) ^ k := by
-          gcongr realUnitBallVolume k hk.le / 2 ^ k * ?_
+          gcongr realUnitBallVolume k / 2 ^ k * ?_
           exact iInf₂_le_of_le (fun l ↦ C l ∩ E ∩ f ⁻¹' {y}) hcov (iInf_le_of_le hdiam le_rfl)
-      _ = ∑' l, realUnitBallVolume k hk.le / 2 ^ k *
+      _ = ∑' l, realUnitBallVolume k / 2 ^ k *
           ⨆ (_ : (C l ∩ E ∩ f ⁻¹' {y}).Nonempty), ediam (C l ∩ E ∩ f ⁻¹' {y}) ^ k :=
           ENNReal.tsum_mul_left.symm
       _ ≤ _ := ENNReal.tsum_le_tsum fun l ↦ ?_
@@ -103,17 +103,17 @@ private theorem eilenberg_fixed_scale_majorant
         obtain ⟨x, hxD, hxy⟩ := h
         exact subset_closure ⟨x, hxD, hxy⟩
       rw [iSup_pos h, indicator_of_mem hy]
-      gcongr realUnitBallVolume k hk.le / 2 ^ k * ?_
+      gcongr realUnitBallVolume k / 2 ^ k * ?_
       exact ENNReal.rpow_le_rpow (Metric.ediam_mono inter_subset_left) hk.le
   · rw [lintegral_tsum fun l ↦
       (measurable_const.indicator isClosed_closure.measurableSet).aemeasurable]
-    calc _ ≤ ∑' l, realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * realUnitBallVolume k hk.le *
+    calc _ ≤ ∑' l, realUnitBallVolume (m : ℝ) * realUnitBallVolume k *
           (K : ℝ≥0∞) ^ m / (2 : ℝ≥0∞) ^ ((m : ℝ) + k) * ediam (C l ∩ E) ^ ((m : ℝ) + k) := by
           refine ENNReal.tsum_le_tsum fun l ↦ ?_
           rw [lintegral_indicator_const isClosed_closure.measurableSet, ← hexp]
           gcongr
           exact volume_closure_image_le_of_lipschitzOn m (C l ∩ E) f (hf.mono inter_subset_right)
-      _ = realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * realUnitBallVolume k hk.le *
+      _ = realUnitBallVolume (m : ℝ) * realUnitBallVolume k *
           (K : ℝ≥0∞) ^ m / (2 : ℝ≥0∞) ^ ((m : ℝ) + k) *
           ∑' l, ediam (C l ∩ E) ^ ((m : ℝ) + k) := ENNReal.tsum_mul_left
       _ ≤ _ := by gcongr
@@ -284,7 +284,7 @@ theorem measurable_normalizedHausdorffMeasureReal_fiber_of_isCompact
     {X : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X]
     (m : ℕ) {k : ℝ} (hk : 0 < k) {Q : Set X} {f : X → EuclideanSpace ℝ (Fin m)}
     (hQ : IsCompact Q) (hf : ContinuousOn f Q) :
-    Measurable (fun y ↦ normalizedHausdorffMeasureReal k hk.le (Q ∩ f ⁻¹' {y})) := by
+    Measurable (fun y ↦ normalizedHausdorffMeasureReal k (Q ∩ f ⁻¹' {y})) := by
   have hfib (y : EuclideanSpace ℝ (Fin m)) : IsCompact (Q ∩ f ⁻¹' {y}) :=
     hQ.of_isClosed_subset (hf.preimage_isClosed_of_isClosed hQ.isClosed isClosed_singleton)
       inter_subset_left
@@ -327,22 +327,22 @@ private theorem eilenberg_covering_majorant
     (m : ℕ) {k : ℝ} (E : Set X) (f : X → EuclideanSpace ℝ (Fin m)) {K : ℝ≥0}
     (hk : 0 < k)
     (hE : normalizedHausdorffMeasureReal ((m : ℝ) + k)
-      (add_nonneg (Nat.cast_nonneg m) hk.le) E < ⊤)
+      E < ⊤)
     (hf : LipschitzOnWith K f E) :
     ∃ G : EuclideanSpace ℝ (Fin m) → ℝ≥0∞, Measurable G ∧
-      (∀ y, normalizedHausdorffMeasureReal k hk.le (E ∩ f ⁻¹' {y}) ≤ G y) ∧
+      (∀ y, normalizedHausdorffMeasureReal k (E ∩ f ⁻¹' {y}) ≤ G y) ∧
       ∫⁻ y, G y ∂volume ≤
-        realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * realUnitBallVolume k hk.le /
-          realUnitBallVolume ((m : ℝ) + k) (add_nonneg (Nat.cast_nonneg m) hk.le) *
+        realUnitBallVolume (m : ℝ) * realUnitBallVolume k /
+          realUnitBallVolume ((m : ℝ) + k) *
           (K : ℝ≥0∞) ^ m *
           normalizedHausdorffMeasureReal ((m : ℝ) + k)
-            (add_nonneg (Nat.cast_nonneg m) hk.le) E := by
+            E := by
   have hs : (0 : ℝ) ≤ m + k := add_nonneg (Nat.cast_nonneg m) hk.le
-  have hnorm (s : ℝ) (hs' : 0 ≤ s) (S : Set X) : normalizedHausdorffMeasureReal s hs' S =
-      realUnitBallVolume s hs' / 2 ^ s * μH[s] S := by
+  have hnorm (s : ℝ) (S : Set X) : normalizedHausdorffMeasureReal s S =
+      realUnitBallVolume s / 2 ^ s * μH[s] S := by
     rw [normalizedHausdorffMeasureReal, Measure.smul_apply, smul_eq_mul]
-  have hω₀ : realUnitBallVolume (m + k) hs ≠ 0 := (realUnitBallVolume_pos hs).ne'
-  have hω : realUnitBallVolume (m + k) hs ≠ ⊤ := realUnitBallVolume_ne_top _ hs
+  have hω₀ : realUnitBallVolume (m + k) ≠ 0 := (realUnitBallVolume_pos hs).ne'
+  have hω : realUnitBallVolume (m + k) ≠ ⊤ := realUnitBallVolume_ne_top _
   have h2₀ : (2 : ℝ≥0∞) ^ ((m : ℝ) + k) ≠ 0 := (ENNReal.rpow_pos (by norm_num) (by norm_num)).ne'
   have h2 : (2 : ℝ≥0∞) ^ ((m : ℝ) + k) ≠ ⊤ := ENNReal.rpow_ne_top_of_nonneg hs (by norm_num)
   have hM : μH[(m : ℝ) + k] E < ⊤ := by
@@ -356,22 +356,22 @@ private theorem eilenberg_covering_majorant
     simpa using (tendsto_add_atTop_iff_nat 1).2 ENNReal.tendsto_inv_nat_nhds_zero
   choose g hg hgle hgint using fun i ↦ eilenberg_fixed_scale_majorant m E
     f (δ i) (δ i) hk hM hf (hδ₀ i) (hδ₀ i)
-  set a := realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * realUnitBallVolume k hk.le *
+  set a := realUnitBallVolume (m : ℝ) * realUnitBallVolume k *
     (K : ℝ≥0∞) ^ m / (2 : ℝ≥0∞) ^ ((m : ℝ) + k) with ha_def
   have ha : a ≠ ⊤ := ENNReal.div_ne_top (ENNReal.mul_ne_top (ENNReal.mul_ne_top
-    (realUnitBallVolume_ne_top _ (Nat.cast_nonneg m)) (realUnitBallVolume_ne_top _ hk.le))
+    (realUnitBallVolume_ne_top _) (realUnitBallVolume_ne_top _))
     (ENNReal.pow_ne_top ENNReal.coe_ne_top)) h2₀
   have hb : Tendsto (fun i ↦ a * (μH[(m : ℝ) + k] E + δ i)) atTop
       (𝓝 (a * μH[(m : ℝ) + k] E)) := by
     simpa using ENNReal.Tendsto.const_mul (hδ.const_add (μH[(m : ℝ) + k] E)) (Or.inr ha)
   obtain ⟨G, hG, hGle, hGint⟩ := eilenberg_liminf_majorant k
-    (realUnitBallVolume k hk.le / 2 ^ k) (fun y ↦ E ∩ f ⁻¹' {y}) δ g
+    (realUnitBallVolume k / 2 ^ k) (fun y ↦ E ∩ f ⁻¹' {y}) δ g
     (fun i ↦ a * (μH[(m : ℝ) + k] E + δ i)) (a * μH[(m : ℝ) + k] E) hδ hg hgle hgint hb
-  refine ⟨G, hG, fun y ↦ (hnorm k hk.le _).trans_le (hGle y), hGint.trans_eq ?_⟩
+  refine ⟨G, hG, fun y ↦ (hnorm k _).trans_le (hGle y), hGint.trans_eq ?_⟩
   rw [hnorm, ha_def]
-  calc _ = realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * realUnitBallVolume k hk.le *
+  calc _ = realUnitBallVolume (m : ℝ) * realUnitBallVolume k *
         (K : ℝ≥0∞) ^ m / (2 : ℝ≥0∞) ^ ((m : ℝ) + k) * μH[(m : ℝ) + k] E *
-        ((realUnitBallVolume (m + k) hs)⁻¹ * realUnitBallVolume (m + k) hs) := by
+        ((realUnitBallVolume (m + k))⁻¹ * realUnitBallVolume (m + k)) := by
         rw [ENNReal.inv_mul_cancel hω₀ hω, mul_one]
     _ = _ := by
         simp only [div_eq_mul_inv]
@@ -382,20 +382,20 @@ theorem aemeasurable_normalizedHausdorffMeasureReal_fiber
     (m : ℕ) {k : ℝ} {A : Set X} {f : X → EuclideanSpace ℝ (Fin m)} {K : ℝ≥0}
     (hk : 0 < k)
     (hA : NullMeasurableSet A
-      (normalizedHausdorffMeasureReal ((m : ℝ) + k) (add_nonneg (Nat.cast_nonneg m) hk.le)))
+      (normalizedHausdorffMeasureReal ((m : ℝ) + k)))
     (hAfin : normalizedHausdorffMeasureReal ((m : ℝ) + k)
-      (add_nonneg (Nat.cast_nonneg m) hk.le) A < ⊤)
+      A < ⊤)
     (hf : LipschitzOnWith K f A) :
-    AEMeasurable (fun y ↦ normalizedHausdorffMeasureReal k hk.le (A ∩ f ⁻¹' {y})) volume := by
+    AEMeasurable (fun y ↦ normalizedHausdorffMeasureReal k (A ∩ f ⁻¹' {y})) volume := by
   obtain ⟨Q, hQc, hQA, hQmono, hN⟩ := exists_compact_exhaustion_nullMeasurable
-    (normalizedHausdorffMeasureReal ((m : ℝ) + k) (add_nonneg (Nat.cast_nonneg m) hk.le)) hA hAfin
+    (normalizedHausdorffMeasureReal ((m : ℝ) + k)) hA hAfin
   obtain ⟨G₀, hG₀, hG₀le, hG₀int⟩ := eilenberg_covering_majorant m
     (A \ ⋃ j, Q j) f hk (hN.trans_lt ENNReal.zero_lt_top) (hf.mono sdiff_subset)
   rw [hN, mul_zero, nonpos_iff_eq_zero, lintegral_eq_zero_iff hG₀] at hG₀int
   have hmeas : Measurable fun y ↦
-      normalizedHausdorffMeasureReal k hk.le ((⋃ j, Q j) ∩ f ⁻¹' {y}) := by
-    have hsup : (fun y ↦ normalizedHausdorffMeasureReal k hk.le ((⋃ j, Q j) ∩ f ⁻¹' {y})) =
-        fun y ↦ ⨆ j, normalizedHausdorffMeasureReal k hk.le (Q j ∩ f ⁻¹' {y}) := by
+      normalizedHausdorffMeasureReal k ((⋃ j, Q j) ∩ f ⁻¹' {y}) := by
+    have hsup : (fun y ↦ normalizedHausdorffMeasureReal k ((⋃ j, Q j) ∩ f ⁻¹' {y})) =
+        fun y ↦ ⨆ j, normalizedHausdorffMeasureReal k (Q j ∩ f ⁻¹' {y}) := by
       funext y
       rw [iUnion_inter]
       exact Monotone.measure_iUnion fun i j hij ↦ inter_subset_inter_left _ (hQmono hij)
@@ -403,17 +403,17 @@ theorem aemeasurable_normalizedHausdorffMeasureReal_fiber
     exact Measurable.iSup fun j ↦
       measurable_normalizedHausdorffMeasureReal_fiber_of_isCompact m hk (hQc j)
         (hf.mono (hQA j)).continuousOn
-  have hae : (fun y ↦ normalizedHausdorffMeasureReal k hk.le ((⋃ j, Q j) ∩ f ⁻¹' {y})) =ᵐ[volume]
-      fun y ↦ normalizedHausdorffMeasureReal k hk.le (A ∩ f ⁻¹' {y}) := by
+  have hae : (fun y ↦ normalizedHausdorffMeasureReal k ((⋃ j, Q j) ∩ f ⁻¹' {y})) =ᵐ[volume]
+      fun y ↦ normalizedHausdorffMeasureReal k (A ∩ f ⁻¹' {y}) := by
     filter_upwards [hG₀int] with y hy
     refine le_antisymm (measure_mono (inter_subset_inter_left _ (iUnion_subset hQA))) ?_
-    calc normalizedHausdorffMeasureReal k hk.le (A ∩ f ⁻¹' {y})
-        ≤ normalizedHausdorffMeasureReal k hk.le ((⋃ j, Q j) ∩ f ⁻¹' {y}) +
-            normalizedHausdorffMeasureReal k hk.le ((A \ ⋃ j, Q j) ∩ f ⁻¹' {y}) := by
+    calc normalizedHausdorffMeasureReal k (A ∩ f ⁻¹' {y})
+        ≤ normalizedHausdorffMeasureReal k ((⋃ j, Q j) ∩ f ⁻¹' {y}) +
+            normalizedHausdorffMeasureReal k ((A \ ⋃ j, Q j) ∩ f ⁻¹' {y}) := by
           refine (measure_mono fun x hx ↦ ?_).trans (measure_union_le _ _)
           by_cases hxQ : x ∈ ⋃ j, Q j
           exacts [Or.inl ⟨hxQ, hx.2⟩, Or.inr ⟨⟨hx.1, hxQ⟩, hx.2⟩]
-      _ = normalizedHausdorffMeasureReal k hk.le ((⋃ j, Q j) ∩ f ⁻¹' {y}) := by
+      _ = normalizedHausdorffMeasureReal k ((⋃ j, Q j) ∩ f ⁻¹' {y}) := by
           rw [nonpos_iff_eq_zero.1 ((hG₀le y).trans_eq hy), add_zero]
   exact hmeas.aemeasurable.congr hae
 
@@ -422,14 +422,14 @@ theorem eilenberg_inequality
     (m : ℕ) {k : ℝ} {A : Set X} {f : X → EuclideanSpace ℝ (Fin m)} {K : ℝ≥0}
     (hk : 0 < k)
     (hAfin : normalizedHausdorffMeasureReal ((m : ℝ) + k)
-      (add_nonneg (Nat.cast_nonneg m) hk.le) A < ⊤)
+      A < ⊤)
     (hf : LipschitzOnWith K f A) :
-    ∫⁻ y, normalizedHausdorffMeasureReal k hk.le (A ∩ f ⁻¹' {y}) ∂volume ≤
-      realUnitBallVolume (m : ℝ) (Nat.cast_nonneg m) * realUnitBallVolume k hk.le /
-        realUnitBallVolume ((m : ℝ) + k) (add_nonneg (Nat.cast_nonneg m) hk.le) *
+    ∫⁻ y, normalizedHausdorffMeasureReal k (A ∩ f ⁻¹' {y}) ∂volume ≤
+      realUnitBallVolume (m : ℝ) * realUnitBallVolume k /
+        realUnitBallVolume ((m : ℝ) + k) *
         (K : ℝ≥0∞) ^ m *
         normalizedHausdorffMeasureReal ((m : ℝ) + k)
-          (add_nonneg (Nat.cast_nonneg m) hk.le) A := by
+          A := by
   obtain ⟨G, -, hGle, hGint⟩ := eilenberg_covering_majorant m A f hk hAfin hf
   exact (lintegral_mono hGle).trans hGint
 

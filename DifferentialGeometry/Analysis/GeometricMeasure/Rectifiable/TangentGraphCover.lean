@@ -57,7 +57,7 @@ namespace Rectifiable
 
 theorem volume_ball_zero_one_eq_realUnitBallVolume (n : ℕ) :
     volume (ball (0 : EuclideanSpace ℝ (Fin n)) 1) =
-      realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) := by
+      realUnitBallVolume (n : ℝ) := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · have huniv : ∀ s : Set (EuclideanSpace ℝ (Fin 0)), (0 : EuclideanSpace ℝ (Fin 0)) ∈ s →
         s = univ := fun s hs ↦ eq_univ_of_forall fun y ↦ Subsingleton.elim 0 y ▸ hs
@@ -101,7 +101,7 @@ theorem tendsto_weight_blowup_of_hasTangentPlane :
   rfl
 
 theorem plane_measure_closedBall :
-    ∀ (N n : ℕ) (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (r : ℝ), 0 ≤ r → (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) ((T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) ∩ closedBall 0 r) = realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n := by
+    ∀ (N n : ℕ) (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (r : ℝ), 0 ≤ r → (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) ((T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) ∩ closedBall 0 r) = realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ n := by
   intro N n T r hr
   let b : OrthonormalBasis (Fin n) ℝ T.toSubmodule :=
     (stdOrthonormalBasis ℝ T.toSubmodule).reindex (finCongr T.finrank_eq)
@@ -121,18 +121,18 @@ theorem plane_measure_closedBall :
     finrank_euclideanSpace_fin, volume_ball_zero_one_eq_realUnitBallVolume n, ENNReal.ofReal_pow hr, mul_comm]
 
 private theorem eventually_mul_pow_le_weight_closedBall :
-    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ : ℝ), V.hasTangentPlane x T θ → ∀ c : ℝ≥0∞, c < ENNReal.ofReal θ * realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) → ∀ᶠ t in 𝓝[>] (0 : ℝ), c * ENNReal.ofReal t ^ n ≤ V.weight (closedBall x t) := by
+    ∀ (N n : ℕ) (U : Set (EuclideanSpace ℝ (Fin N))) (V : Varifold n U) (x : EuclideanSpace ℝ (Fin N)) (T : Grassmannian n (EuclideanSpace ℝ (Fin N))) (θ : ℝ), V.hasTangentPlane x T θ → ∀ c : ℝ≥0∞, c < ENNReal.ofReal θ * realUnitBallVolume (n : ℝ) → ∀ᶠ t in 𝓝[>] (0 : ℝ), c * ENNReal.ofReal t ^ n ≤ V.weight (closedBall x t) := by
   intro N n U V x T θ hT c hc
   have hθ : 0 < θ := hT.2.1
-  have hω : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ ∞ :=
-    realUnitBallVolume_ne_top _ _
+  have hω : realUnitBallVolume (n : ℝ) ≠ ∞ :=
+    realUnitBallVolume_ne_top _
   have hc_top : c ≠ ∞ := ne_top_of_lt hc
-  have hcr : c.toReal < θ * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal := by
+  have hcr : c.toReal < θ * (realUnitBallVolume (n : ℝ)).toReal := by
     have h := (ENNReal.toReal_lt_toReal hc_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top hω)).2 hc
     rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal hθ.le] at h
-  have hcont : Tendsto (fun κ : ℝ ↦ θ * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * κ ^ n) (𝓝[<] 1)
-      (𝓝 (θ * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal)) := by
-    have h := ((continuous_pow n).tendsto (1 : ℝ)).const_mul (θ * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal)
+  have hcont : Tendsto (fun κ : ℝ ↦ θ * (realUnitBallVolume (n : ℝ)).toReal * κ ^ n) (𝓝[<] 1)
+      (𝓝 (θ * (realUnitBallVolume (n : ℝ)).toReal)) := by
+    have h := ((continuous_pow n).tendsto (1 : ℝ)).const_mul (θ * (realUnitBallVolume (n : ℝ)).toReal)
     rw [one_pow, mul_one] at h
     exact h.mono_left nhdsWithin_le_nhds
   have hκ01 : ∀ᶠ κ in 𝓝[<] (1 : ℝ), κ ∈ Ioo (0 : ℝ) 1 := Ioo_mem_nhdsLT zero_lt_one
@@ -154,7 +154,7 @@ private theorem eventually_mul_pow_le_weight_closedBall :
     have h : 1 ≤ (1 - ‖v‖) / (1 - κ) := (one_le_div h1κ).2 (by linarith)
     rw [hg, max_eq_right (zero_le_one.trans h), min_eq_left h]
   set ν := (μHE[n] : Measure (EuclideanSpace ℝ (Fin N))).restrict (T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))) with hν
-  have hνB : ∀ r : ℝ, 0 ≤ r → ν (closedBall 0 r) = realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) * ENNReal.ofReal r ^ n :=
+  have hνB : ∀ r : ℝ, 0 ≤ r → ν (closedBall 0 r) = realUnitBallVolume (n : ℝ) * ENNReal.ofReal r ^ n :=
     fun r hr ↦ by
       rw [hν, Measure.restrict_apply measurableSet_closedBall, inter_comm]
       exact plane_measure_closedBall N n T r hr
@@ -174,7 +174,7 @@ private theorem eventually_mul_pow_le_weight_closedBall :
     · rw [indicator_of_mem hv, hg_one v (mem_closedBall_zero_iff.1 hv)]
     · rw [indicator_of_notMem hv]
       exact hg_nonneg v
-  have hint : (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * κ ^ n ≤
+  have hint : (realUnitBallVolume (n : ℝ)).toReal * κ ^ n ≤
       ∫ y in (T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), g y ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) := by
     have h := integral_mono hκ_int hg_int hκ_le
     rwa [integral_indicator_const _ measurableSet_closedBall, smul_eq_mul, mul_one,
@@ -182,8 +182,8 @@ private theorem eventually_mul_pow_le_weight_closedBall :
       ENNReal.toReal_ofReal hκ0.le] at h
   have hℓ : c.toReal <
       θ * ∫ y in (T.toSubmodule : Set (EuclideanSpace ℝ (Fin N))), g y ∂(μHE[n] : Measure (EuclideanSpace ℝ (Fin N))) :=
-    calc c.toReal < θ * (realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * κ ^ n := hκc
-      _ = θ * ((realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n)).toReal * κ ^ n) := mul_assoc _ _ _
+    calc c.toReal < θ * (realUnitBallVolume (n : ℝ)).toReal * κ ^ n := hκc
+      _ = θ * ((realUnitBallVolume (n : ℝ)).toReal * κ ^ n) := mul_assoc _ _ _
       _ ≤ _ := mul_le_mul_of_nonneg_left hint hθ.le
   filter_upwards [(tendsto_weight_blowup_of_hasTangentPlane N n U V x T θ hT g).eventually
     (eventually_gt_nhds hℓ), self_mem_nhdsWithin] with t ht ht0
@@ -283,7 +283,7 @@ private theorem eventually_weight_cone_le :
       _ ⊆ closedBall 0 2 := closedBall_subset_closedBall (by linarith)
   have hν2 : ν (closedBall 0 2) ≠ ∞ := by
     rw [hν, Measure.restrict_apply measurableSet_closedBall, inter_comm, hplane 2 zero_le_two]
-    exact ENNReal.mul_ne_top (realUnitBallVolume_ne_top _ _) (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
+    exact ENNReal.mul_ne_top (realUnitBallVolume_ne_top _) (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
   have hν1 : ν (cthickening 1 C) ≠ ∞ :=
     ne_top_of_le_ne_top hν2 (measure_mono (hthick 1 zero_le_one le_rfl))
   have htend : Tendsto (fun r ↦ ν (cthickening r C)) (𝓝 0) (𝓝 0) := by
@@ -401,8 +401,8 @@ private theorem countable_setOf_hasTangentPlane_zero :
     fun y z hyz ↦ Set.disjoint_singleton.2 hyz).mono ?_
   rintro x ⟨T, θ, hx⟩
   change 0 < V.weight {x}
-  have hω : realUnitBallVolume ((0 : ℕ) : ℝ) (Nat.cast_nonneg 0) ≠ 0 :=
-    (realUnitBallVolume_pos _).ne'
+  have hω : realUnitBallVolume ((0 : ℕ) : ℝ) ≠ 0 :=
+    (realUnitBallVolume_pos (by positivity)).ne'
   obtain ⟨c, hc0, hc⟩ := exists_between (ENNReal.mul_pos (ENNReal.ofReal_pos.2 hx.2.1).ne' hω)
   have hlow : ∀ᶠ t in 𝓝[>] (0 : ℝ), c ≤ V.weight (closedBall x t) := by
     filter_upwards [eventually_mul_pow_le_weight_closedBall N 0 U V x T θ hx c hc] with t ht
@@ -623,8 +623,8 @@ theorem tangent_points_lipschitz_graph_cover :
       hL0 hL1 ?_).imp fun Γ ⟨hΓ, hgraph, hcover⟩ ↦
         ⟨hΓ, hgraph, fun x T θ hx hTP ↦ hcover x ⟨T, θ, hx, hTP⟩⟩
     rintro x ⟨T, θ, hx, hTP⟩
-    have hω : realUnitBallVolume (n : ℝ) (Nat.cast_nonneg n) ≠ 0 :=
-      (realUnitBallVolume_pos _).ne'
+    have hω : realUnitBallVolume (n : ℝ) ≠ 0 :=
+      (realUnitBallVolume_pos (by positivity)).ne'
     obtain ⟨c, hc0, hc⟩ := exists_between (ENNReal.mul_pos (ENNReal.ofReal_pos.2 hx.2.1).ne' hω)
     exact ⟨T, hTP, ⟨c, hc0, eventually_mul_pow_le_weight_closedBall N n U V x T θ hx c hc⟩,
       fun ε hε ↦ eventually_weight_cone_le N n U V x T θ hn hx (L / 16)

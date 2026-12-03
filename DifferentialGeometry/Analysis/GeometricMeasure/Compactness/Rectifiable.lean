@@ -23,14 +23,14 @@ theorem exists_radonConverges_rectifiable_of_uniform_mass :
       (∀ W, isRelCompactOpenIn W U →
         ⨆ j, ((Vj j).weight W + (Vj j).totalVariationMeasure (hVj j) W) ≠ ∞) →
       (∀ j, ∀ x ∈ U \ A j, ∃ θ : ℝ≥0∞,
-        HasDimensionalDensityAt (Vj j).weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x θ ∧
+        HasDimensionalDensityAt (Vj j).weight.toOuterMeasure (n : ℝ) univ x θ ∧
           1 ≤ θ) →
       (∀ W, isRelCompactOpenIn W U → Tendsto (fun j ↦ (Vj j).weight (A j ∩ W)) atTop (𝓝 0)) →
       ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ V : Varifold n U,
         radonConverges (fun j ↦ Vj (φ j)) V ∧ V.isRectifiable ∧
         ∃ hV : V.hasLocallyBoundedFirstVariation,
           (∀ᵐ x ∂V.weight, ∃ θ : ℝ≥0∞,
-            HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) (Nat.cast_nonneg n) univ x θ ∧
+            HasDimensionalDensityAt V.weight.toOuterMeasure (n : ℝ) univ x θ ∧
               1 ≤ θ) ∧
           ∀ W, isRelCompactOpenIn W U →
             V.totalVariationMeasure hV W ≤
