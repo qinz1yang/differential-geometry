@@ -2645,7 +2645,7 @@ private lemma b4_amix_antidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianM
 
 private lemma lieCorrectionZeroMixedConnection_perOrder_rf
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (_ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
+    {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :
     ∃ Flow : ℕ → ℝ, (∀ i, 0 ≤ Flow i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -2745,7 +2745,7 @@ private lemma lieCorrectionZeroMixedConnection_perOrder_rf
 
 private lemma lieCorrectionZeroVBAMix_perOrder_rf
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
+    {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :
     ∃ Flow : ℕ → ℝ, (∀ i, 0 ≤ Flow i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -2762,7 +2762,7 @@ private lemma lieCorrectionZeroVBAMix_perOrder_rf
   classical
   obtain ⟨Fvb, hFvb_nn, hvb⟩ := lieCorrectionZeroVB_perOrder_rf (I := I) (M := M) g₀ hδ₀ hΛ₀0
   obtain ⟨Fam, hFam_nn, ham⟩ :=
-    lieCorrectionZeroMixedConnection_perOrder_rf (I := I) (M := M) g₀ g_bg a ha_super hδ₀ hΛ₀0
+    lieCorrectionZeroMixedConnection_perOrder_rf (I := I) (M := M) g₀ g_bg a hδ₀ hΛ₀0
   refine ⟨fun i => Fvb i + Fam i, fun i => add_nonneg (hFvb_nn i) (hFam_nn i), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hsup i hi
   have h1 := hvb g₁ P htie hδ_le hδ0 hδ hsup i
@@ -2778,7 +2778,7 @@ private lemma lieCorrectionZeroVBAMix_perOrder_rf
 
 theorem lieCorrectionZeroField_per_order_l2_radius_free
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
+    {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     {Λ₀ : ℝ} (hΛ₀0 : 0 ≤ Λ₀) :
     ∃ Atop : ℕ → ℝ, (∀ i, 0 ≤ Atop i) ∧ ∃ Alow : ℕ → ℝ, (∀ i, 0 ≤ Alow i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
@@ -2801,7 +2801,7 @@ theorem lieCorrectionZeroField_per_order_l2_radius_free
   obtain ⟨Fd, hFd_nn, hdiff⟩ :=
     lieCorrectionZeroDiff_perOrder_rf (I := I) (M := M) g₀ g_bg hδ₀ hΛ₀0
   obtain ⟨Fvm, hFvm_nn, hvbamix⟩ :=
-    lieCorrectionZeroVBAMix_perOrder_rf (I := I) (M := M) g₀ g_bg a ha_super hδ₀ hΛ₀0
+    lieCorrectionZeroVBAMix_perOrder_rf (I := I) (M := M) g₀ g_bg a hδ₀ hΛ₀0
   obtain ⟨Fr, hFr_nn, hriem⟩ :=
     lieCorrectionZeroRiem_perOrder_rf (I := I) (M := M) g₀ a hδ₀ hΛ₀0
   refine ⟨fun i => 5 * Kb_top + 5 * (Fb i + Fd i + Fvm i + Fr i),
@@ -2926,7 +2926,7 @@ theorem lieCorrectionZeroField_per_order_l2_radius_free
 
 theorem lieCorrectionZeroField_summed_l2_radius_free
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
-    (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
+    {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Klow : ℝ, 0 ≤ Klow ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
         {δ : ℝ} (_hδ_le : δ ≤ δ₀)
@@ -2942,7 +2942,7 @@ theorem lieCorrectionZeroField_summed_l2_radius_free
               ‖iteratedCovGrad (I := I) g₀ 0 2 j (ccTensor02Symm (I := I) (M := M) g₀ T)‖ ^ 2) := by
   classical
   obtain ⟨Atop, hAtop_nn, Alow, hAlow_nn, hper⟩ :=
-    lieCorrectionZeroField_per_order_l2_radius_free (I := I) (M := M) g₀ g_bg a ha_super hδ₀
+    lieCorrectionZeroField_per_order_l2_radius_free (I := I) (M := M) g₀ g_bg a hδ₀
       (Λ₀ := max 0 ((Module.finrank ℝ E : ℝ) * δ₀)) (le_max_left _ _)
   refine ⟨∑ i ∈ Finset.range (a + 1), Atop i,
     Finset.sum_nonneg (fun i _ => hAtop_nn i), ?_⟩

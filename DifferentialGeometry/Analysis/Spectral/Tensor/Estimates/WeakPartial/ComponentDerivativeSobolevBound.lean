@@ -46,9 +46,8 @@ theorem chartPushed_memW1p_two_of_contMDiff
     DeGiorgi.MemW1p (p := (2 : ℝ≥0∞))
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   have h := DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-    (I := I) (M := M) hp hu α
+    (I := I) (M := M) (p := 2) hu α
   rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp.one_iff_memW1p] at h
   exact h
 

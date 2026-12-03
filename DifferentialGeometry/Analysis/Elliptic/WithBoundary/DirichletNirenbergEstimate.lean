@@ -41,7 +41,7 @@ theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
     (hΩ'c : IsCompact (closure Ω')) (hΩ'Ω : closure Ω' ⊆ Ω)
     (hΩ''c : IsCompact (closure Ω''))
     {η : EuStd → ℝ} (hη : Continuous η) (hηc : HasCompactSupport η)
-    (hηs : tsupport η ⊆ Ω'') {r : ℝ} (hr : 0 < r)
+    (hηs : tsupport η ⊆ Ω'') {r : ℝ}
     (hroom : Metric.cthickening r (closure Ω'') ⊆ Ω') :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : Fin (Module.finrank ℝ EuN)) (h : ℝ)
       (_ : |h| ≤ r) (u : H1ComplDirichlet q),
@@ -61,7 +61,7 @@ theorem exists_integral_cutoff_sq_diffQuot_chartInverse_le
   have hd := hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k u
   have hb := integral_cutoff_sq_diffQuot_le_eLpNorm_weakPartial_sq hΩ hΩ' hΩ''
     hΩ'c hΩ'Ω hΩ''c hu (Lp.memLp (D k u)) hη hηc hηs hA
-    (fun x => by simpa only [Real.norm_eq_abs] using hηbound x) k hd hr hroom hh
+    (fun x => by simpa only [Real.norm_eq_abs] using hηbound x) k hd hroom hh
   have hnorm : (eLpNorm (D k u) 2 (volume.restrict Ω')).toReal ≤ K * ‖u‖ := by
     calc
       _ ≤ (eLpNorm (D k u) 2 (volume.restrict Ω)).toReal :=
@@ -167,7 +167,7 @@ theorem exists_integral_sq_weakPartial_diffQuot_chartInverse_le
     rw [Analysis.Integration.integral_sq_eq_l2 hmem]
     have hd := eLpNorm_diffQuot_le_eLpNorm_weakPartial_local hΩ hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c
       hU (Lp.memLp (D k u)) k (hasWeakPartialDeriv_dirichletLocalWeakPartialLp q α hΩ hΩc hΩs k u)
-      hδ hδroom hs
+      hδroom hs
     have hb : (eLpNorm (diffQuot k s U) 2 (volume.restrict K)).toReal ≤ ‖D k‖ * ‖u‖ := by
       calc
         _ ≤ (eLpNorm (D k u) 2 (volume.restrict Ω')).toReal :=

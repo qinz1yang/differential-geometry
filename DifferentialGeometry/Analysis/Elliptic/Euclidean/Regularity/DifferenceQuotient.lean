@@ -228,8 +228,8 @@ theorem exists_eLpNorm_diffQuot_weakGrad_le
     have hsingle :=
       integral_sq_diffQuot_le_integral_sq_weakPartial_meas
         (d := d) hU_l2 (hg_l2 k) k (hU.isWeakGrad k)
-        hOmega'_open.measurableSet (isClosed_tsupport eta).measurableSet
-        htsupp_compact hR₀ hthick hh hh_le
+        (isClosed_tsupport eta).measurableSet
+        htsupp_compact hthick hh hh_le
     have hk_int : Integrable (fun x => (g k x) ^ 2)
         ((volume : Measure E).restrict Omega') :=
       ((hg_l2 k).mono_measure Measure.restrict_le_self).integrable_sq

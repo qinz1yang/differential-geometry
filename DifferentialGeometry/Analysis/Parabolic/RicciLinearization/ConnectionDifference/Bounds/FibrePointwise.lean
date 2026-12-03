@@ -821,7 +821,7 @@ private lemma cometricDoubleTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMet
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
     (hrepr : ∀ v : TangentSpace I x, v = ∑ a : Fin n, g₀.inner x (e a) v • e a)
-    {q : ℝ} (_hq : 0 ≤ q)
+    {q : ℝ}
     (hqb : ∀ b : Fin n,
       Real.sqrt (g₀.inner x
           (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x (e b)))
@@ -989,7 +989,7 @@ lemma fourTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (horth : ∀ a b : Fin n, g₀.inner x (e a) (e b) = if a = b then (1 : ℝ) else 0)
     (hrepr : ∀ v : TangentSpace I x, v = ∑ a : Fin n, g₀.inner x (e a) v • e a)
-    {q : ℝ} (hq : 0 ≤ q)
+    {q : ℝ}
     (hqb : ∀ b : Fin n,
       Real.sqrt (g₀.inner x
           (inverseMetricSharpFib (I := I) g₁ x (g0FlatCLM (I := I) g₀ x (e b)))
@@ -1026,15 +1026,15 @@ lemma fourTrace_toModel_bound (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
   set W : ℝ := Real.sqrt (g₀.inner x (w 0) (w 0)) * Real.sqrt (g₀.inner x (w 1) (w 1)) with hW
   have hW_nn : 0 ≤ W := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   have hb₁ : |t₁| ≤ (n : ℝ) * q * c * W :=
-    cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hq hqb
+    cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hqb
       (fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.fourTraceCyclePerm123 hZ) w
   have hb₂ : |t₂| ≤ (n : ℝ) * q * c * W :=
-    cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hq hqb
+    cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hqb
       (fibPointwiseBound_slotPerm (I := I) g₀ x TensorSpectral.fourTraceSwap13Perm hZ) w
   have hb₃ : |t₃| ≤ (n : ℝ) * q * c * W :=
-    cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hq hqb hZ w
+    cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hqb hZ w
   have hb₄ : |t₄| ≤ (n : ℝ) * q * c * W :=
-    cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hq hqb
+    cometricDoubleTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr hqb
       (fibPointwiseBound_slotPerm (I := I) g₀ x Spectral.ricciQuadraticPermutationSwapBlocks hZ) w
   have htotal : |t₁ + t₂ - t₃ - t₄| ≤ 4 * ((n : ℝ) * q * c * W) := by
     have h12 : |t₁ + t₂| ≤ |t₁| + |t₂| := abs_add_le t₁ t₂

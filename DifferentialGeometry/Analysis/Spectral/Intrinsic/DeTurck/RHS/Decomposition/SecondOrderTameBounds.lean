@@ -1206,13 +1206,12 @@ theorem exists_lieCorrectionZeroCoefficient_secondOrder_tame_bound
                 (B A) ^ 2 := by
   classical
   let aStar : Nat := 2 * Module.finrank Real E + 10
-  have haStar : 2 * Module.finrank Real E + 10 <= aStar := le_rfl
   have hLambda :
       0 <= (Module.finrank Real E : Real) * delta0 :=
     mul_nonneg (Nat.cast_nonneg _) hdelta0_nonneg
   obtain ⟨Atop, hAtop, Alow, hAlow, hper⟩ :=
     lieCorrectionZeroField_per_order_l2_radius_free
-      (I := I) (M := M) g g_bg aStar haStar hdelta0_lt hLambda
+      (I := I) (M := M) g g_bg aStar hdelta0_lt hLambda
   let Kt : Real := ∑ i ∈ Finset.range 3, Atop i
   let Kl : Real := ∑ i ∈ Finset.range 3, Alow i
   have hKt : 0 <= Kt := by

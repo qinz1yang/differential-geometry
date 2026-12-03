@@ -24,7 +24,7 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 omit [NeZero d] in
 private theorem lintegral_sq_diffQuot_le_local
     {v : E → ℝ} (hv : ContDiff ℝ 1 v) (k : Fin d) {h : ℝ} (hh : h ≠ 0)
-    {K : Set E} (_hK : MeasurableSet K) :
+    (K : Set E) :
     ∫⁻ x in K, (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 ∂(volume : Measure E) ≤
       ∫⁻ y in Metric.cthickening |h| K,
         (‖(fderiv ℝ v y) (EuclideanSpace.single k 1)‖ₑ : ℝ≥0∞) ^ 2
@@ -158,7 +158,7 @@ private theorem lintegral_sq_diffQuot_le_local
 omit [NeZero d] in
 theorem integral_sq_diffQuot_le_local
     {v : E → ℝ} (hv : ContDiff ℝ 1 v) (k : Fin d) {h : ℝ} (hh : h ≠ 0)
-    {K : Set E} (hK : MeasurableSet K)
+    {K : Set E}
     (h_thick_int : Integrable
       (fun y : E => ((fderiv ℝ v y) (EuclideanSpace.single k 1)) ^ 2)
       ((volume : Measure E).restrict (Metric.cthickening |h| K))) :
@@ -171,7 +171,7 @@ theorem integral_sq_diffQuot_le_local
     with hfR_def
   have hLHS_nonneg : ∀ x : E, 0 ≤ fL x := fun _ => sq_nonneg _
   have hRHS_nonneg : ∀ y : E, 0 ≤ fR y := fun _ => sq_nonneg _
-  have h_lintegral := lintegral_sq_diffQuot_le_local (d := d) hv k hh hK
+  have h_lintegral := lintegral_sq_diffQuot_le_local (d := d) hv k hh K
   have h_norm_LHS : ∀ x : E,
       (‖diffQuot k h v x‖ₑ : ℝ≥0∞) ^ 2 = ENNReal.ofReal (fL x) := by
     intro x
@@ -256,8 +256,6 @@ private theorem integral_diffQuot_sq_on_tsupport_le
     ∫ x in tsupport η, (diffQuot k h u x)^2 ∂(volume : Measure E) ≤
       ∫ x in Ω', ((fderiv ℝ u x) (EuclideanSpace.single k 1))^2
         ∂(volume : Measure E) := by
-  have h_tsupp_meas : MeasurableSet (tsupport η) :=
-    isClosed_tsupport η |>.measurableSet
   have hu_C1 : ContDiff ℝ 1 u := hu.of_le (by norm_cast)
   have h_deriv_cont : Continuous (fun y : E =>
       ((fderiv ℝ u y) (EuclideanSpace.single k 1))^2) := by
@@ -277,7 +275,7 @@ private theorem integral_diffQuot_sq_on_tsupport_le
     refine ContinuousOn.integrableOn_compact h_thick_compact ?_
     exact h_deriv_cont.continuousOn
   have h_local := integral_sq_diffQuot_le_local (d := d) hu_C1 k hh
-    h_tsupp_meas h_thick_int
+    h_thick_int
   have h_Ω'_meas : MeasurableSet Ω' := hΩ'.measurableSet
   have h_clΩ'_int :
       Integrable (fun y : E =>

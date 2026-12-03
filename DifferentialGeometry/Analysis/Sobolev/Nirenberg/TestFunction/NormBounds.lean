@@ -203,7 +203,7 @@ theorem integral_cutoff_sq_diffQuot_le_eLpNorm_weakPartial_sq
     (hη : Continuous η) (hηc : HasCompactSupport η) (hηs : tsupport η ⊆ Ω'')
     {A : ℝ} (hA : 0 ≤ A) (hηbound : ∀ x, |η x| ≤ A)
     (k : Fin d) (hweak : DeGiorgi.HasWeakPartialDeriv k g u Ω)
-    {r : ℝ} (hr : 0 < r) (hroom : cthickening r (closure Ω'') ⊆ Ω')
+    {r : ℝ} (hroom : cthickening r (closure Ω'') ⊆ Ω')
     {h : ℝ} (hh : |h| ≤ r) :
     (∫ x, η x ^ 2 * (diffQuot k h u x) ^ 2) ≤
       A ^ 2 * (eLpNorm g 2 (volume.restrict Ω')).toReal ^ 2 := by
@@ -212,7 +212,7 @@ theorem integral_cutoff_sq_diffQuot_le_eLpNorm_weakPartial_sq
       (hηs.trans subset_closure)).trans (hroom.trans (subset_closure.trans hΩ'Ω)))
   have hηq := Elliptic.memLp_cutoff_mul_diffQuot hΩ.measurableSet hu hη hηc k h hηroom
   have hdq := eLpNorm_diffQuot_le_eLpNorm_weakPartial_local hΩ hΩ' hΩ'' hΩ'c hΩ'Ω
-    hΩ''c hu hg k hweak hr hroom hh
+    hΩ''c hu hg k hweak hroom hh
   have hnorm : eLpNorm (fun x => η x * diffQuot k h u x) 2 volume ≤
       ENNReal.ofReal A * eLpNorm g 2 (volume.restrict Ω') := by
     calc

@@ -129,7 +129,7 @@ private lemma per_chart_mul_smooth_bound
         (chartPushed (I := I) (M := M)
           (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M) α v) Ω := by
     have h := DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-      (I := I) (M := M) hp_one hv
+      (I := I) (M := M) (p := p) hv
     exact h α
   have h_eucl_bound :=
     hK_bound (u := chartPushed (I := I) (M := M)
@@ -963,10 +963,10 @@ theorem mul_smooth_chart_bound
   set NV : ℝ≥0∞ := wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) v with hNV_def
   have hNU_lt : NU < ⊤ := wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp_enn_one
     (DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-      (I := I) (M := M) hp_enn_one hu)
+      (I := I) (M := M) hu)
   have hNV_lt : NV < ⊤ := wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp_enn_one
     (DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-      (I := I) (M := M) hp_enn_one hv)
+      (I := I) (M := M) hv)
   have hNU_ne_top : NU ≠ ⊤ := hNU_lt.ne
   have hNV_ne_top : NV ≠ ⊤ := hNV_lt.ne
   set uMax : ℝ := M_M * NU.toReal with huMax_def

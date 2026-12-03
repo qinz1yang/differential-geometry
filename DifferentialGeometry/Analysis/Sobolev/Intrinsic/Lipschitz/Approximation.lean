@@ -770,7 +770,7 @@ theorem exists_smooth_support
     linarith
   have hv_chart : MemWkpChart (I := I) (M := M) 1 2 v :=
     DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-      (I := I) (M := M) (by norm_num) hv
+      (I := I) (M := M) hv
   have hdiff_chart : MemWkpChart (I := I) (M := M) 1 2
       (fun x => u x - v x) :=
     DifferentialGeometry.Analysis.Sobolev.Chart.MemWkpChart_sub

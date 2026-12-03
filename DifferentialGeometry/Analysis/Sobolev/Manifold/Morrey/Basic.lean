@@ -993,7 +993,7 @@ private lemma per_chart_smooth_sup_bound
     have hwkp_lt_top : wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u < ⊤ :=
       wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp_enn_one
         (DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-          (I := I) (M := M) hp_enn_one hu)
+          (I := I) (M := M) hu)
     have hwkp_ne_top : wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u ≠ ⊤ :=
       hwkp_lt_top.ne
     set N : ℝ := (wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u).toReal with hN_def
@@ -1340,7 +1340,7 @@ theorem morrey_C0_embedding_of_compact
         ENNReal.ofReal (1 / (n + 1 : ℝ)) := fun n => (h_pick n).choose_spec.2
   have hv_mem : ∀ n, MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p) (v n) := fun n =>
     DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-      (I := I) (M := M) hp_enn_one (hv_smooth n)
+      (I := I) (M := M) (hv_smooth n)
   have hv_sub_u_mem : ∀ n, MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p)
       (fun x => v n x - u x) := fun n =>
     MemWkpChart_sub (I := I) (M := M) hp_enn_one (hv_mem n) hu
@@ -1582,7 +1582,7 @@ private lemma chartSmoothExt_holder_uniform_half_ball
   have hwkp_lt_top : wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u < ⊤ :=
     wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp_enn_one
       (DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-        (I := I) (M := M) hp_enn_one hu)
+        (I := I) (M := M) hu)
   have hwkp_ne_top : wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u ≠ ⊤ :=
     hwkp_lt_top.ne
   set N : ℝ := (wkpNormChart (I := I) (M := M) 1 (ENNReal.ofReal p) u).toReal with hN_def

@@ -314,13 +314,10 @@ theorem H1ComplToLp_isCompactOperator (g : SmoothRiemannianMetric I M) :
     exact h_step
   have h_sn_meas : ∀ n : ℕ, Measurable (s n).toFun := fun n =>
     (s n).smooth.continuous.measurable
-  have h_one_le_ofReal_two : (1 : ℝ≥0∞) ≤ ENNReal.ofReal 2 := by
-    rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 by simp]
-    exact ENNReal.ofReal_le_ofReal (by norm_num)
   have h_sn_memWkp : ∀ n : ℕ, MemWkpChart
       (I := I) (M := M) 1 (ENNReal.ofReal 2) (s n).toFun := fun n =>
     MemWkpChart_of_contMDiff
-      (I := I) (M := M) h_one_le_ofReal_two (s n).smooth
+      (I := I) (M := M) (s n).smooth
   have h_two_eq : ENNReal.ofReal (2 : ℝ) = (2 : ℝ≥0∞) := by
     norm_num
   have h_wkp_bound' : ∀ n : ℕ,

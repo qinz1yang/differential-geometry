@@ -912,9 +912,9 @@ private theorem lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
     (hg_k_l2 : MemLp g_k 2 (volume : Measure EuclN))
     (k : Fin d) (hwp : DeGiorgi.HasWeakPartialDeriv (d := d) k g_k u Set.univ)
     {Ω' Ω'' : Set EuclN}
-    (_hΩ'_meas : MeasurableSet Ω') (hΩ''_meas : MeasurableSet Ω'')
+    (hΩ''_meas : MeasurableSet Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
-    {h₀ : ℝ} (_hh₀_pos : 0 < h₀)
+    {h₀ : ℝ}
     (h_thick : Metric.cthickening h₀ (closure Ω'') ⊆ Ω')
     {h : ℝ} (hh : h ≠ 0) (hh_le : |h| ≤ h₀) :
     ∫⁻ x in Ω'', (‖diffQuot k h u x‖ₑ : ℝ≥0∞) ^ 2
@@ -1189,9 +1189,9 @@ theorem eLpNorm_diffQuot_le_eLpNorm_weakPartial
     (hg_k_l2 : MemLp g_k 2 (volume : Measure EuclN))
     (k : Fin d) (hwp : DeGiorgi.HasWeakPartialDeriv (d := d) k g_k u Set.univ)
     {Ω' Ω'' : Set EuclN}
-    (hΩ'_open : IsOpen Ω') (hΩ''_open : IsOpen Ω'')
+    (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
-    {h₀ : ℝ} (hh₀_pos : 0 < h₀)
+    {h₀ : ℝ}
     (h_thick : Metric.cthickening h₀ (closure Ω'') ⊆ Ω')
     {h : ℝ} (hh : h ≠ 0) (hh_le : |h| ≤ h₀) :
     eLpNorm (diffQuot k h u) 2 ((volume : Measure EuclN).restrict Ω'') ≤
@@ -1199,8 +1199,8 @@ theorem eLpNorm_diffQuot_le_eLpNorm_weakPartial
   classical
   have h_lint :=
     lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
-      hu_l2 hg_k_l2 k hwp hΩ'_open.measurableSet hΩ''_open.measurableSet
-      hΩ''_compact_closure hh₀_pos h_thick hh hh_le
+      hu_l2 hg_k_l2 k hwp hΩ''_open.measurableSet
+      hΩ''_compact_closure h_thick hh hh_le
   have h_LHS_sq : (eLpNorm (diffQuot k h u) 2
       ((volume : Measure EuclN).restrict Ω''))^2 =
         ∫⁻ x in Ω'', (‖diffQuot k h u x‖ₑ : ℝ≥0∞) ^ 2
@@ -1227,9 +1227,9 @@ theorem integral_sq_diffQuot_le_integral_sq_weakPartial_meas
     (hg_k_l2 : MemLp g_k 2 (volume : Measure EuclN))
     (k : Fin d) (hwp : DeGiorgi.HasWeakPartialDeriv (d := d) k g_k u Set.univ)
     {Ω' Ω'' : Set EuclN}
-    (hΩ'_meas : MeasurableSet Ω') (hΩ''_meas : MeasurableSet Ω'')
+    (hΩ''_meas : MeasurableSet Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
-    {h₀ : ℝ} (hh₀_pos : 0 < h₀)
+    {h₀ : ℝ}
     (h_thick : Metric.cthickening h₀ (closure Ω'') ⊆ Ω')
     {h : ℝ} (hh : h ≠ 0) (hh_le : |h| ≤ h₀) :
     ∫ x in Ω'', (diffQuot k h u x)^2 ∂(volume : Measure EuclN) ≤
@@ -1237,8 +1237,8 @@ theorem integral_sq_diffQuot_le_integral_sq_weakPartial_meas
   classical
   have h_lint :=
     lintegral_enorm_sq_diffQuot_le_lintegral_enorm_sq_weakPartial
-      hu_l2 hg_k_l2 k hwp hΩ'_meas hΩ''_meas
-      hΩ''_compact_closure hh₀_pos h_thick hh hh_le
+      hu_l2 hg_k_l2 k hwp hΩ''_meas
+      hΩ''_compact_closure h_thick hh hh_le
   have h_RHS_lint_lt_top :
       ∫⁻ y in Ω', (‖g_k y‖ₑ : ℝ≥0∞) ^ 2 ∂(volume : Measure EuclN) < ∞ := by
     rw [lintegral_enorm_sq_eq_eLpNorm_sq g_k
@@ -1293,16 +1293,16 @@ theorem integral_sq_diffQuot_le_integral_sq_weakPartial
     (hg_k_l2 : MemLp g_k 2 (volume : Measure EuclN))
     (k : Fin d) (hwp : DeGiorgi.HasWeakPartialDeriv (d := d) k g_k u Set.univ)
     {Ω' Ω'' : Set EuclN}
-    (hΩ'_open : IsOpen Ω') (hΩ''_open : IsOpen Ω'')
+    (hΩ''_open : IsOpen Ω'')
     (hΩ''_compact_closure : IsCompact (closure Ω''))
-    {h₀ : ℝ} (hh₀_pos : 0 < h₀)
+    {h₀ : ℝ}
     (h_thick : Metric.cthickening h₀ (closure Ω'') ⊆ Ω')
     {h : ℝ} (hh : h ≠ 0) (hh_le : |h| ≤ h₀) :
     ∫ x in Ω'', (diffQuot k h u x)^2 ∂(volume : Measure EuclN) ≤
       ∫ x in Ω', (g_k x)^2 ∂(volume : Measure EuclN) :=
   integral_sq_diffQuot_le_integral_sq_weakPartial_meas
-    hu_l2 hg_k_l2 k hwp hΩ'_open.measurableSet hΩ''_open.measurableSet
-    hΩ''_compact_closure hh₀_pos h_thick hh hh_le
+    hu_l2 hg_k_l2 k hwp hΩ''_open.measurableSet
+    hΩ''_compact_closure h_thick hh hh_le
 
 end DifferentialGeometry.Analysis.Sobolev
 end

@@ -57,7 +57,7 @@ theorem eLpNorm_subcritical_le_metricL2_smooth [NeZero (Module.finrank ℝ E)]
   refine ⟨ENNReal.ofReal Cs * ENNReal.ofReal Cr * V,
     ENNReal.mul_ne_top (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top) hV,
     fun {u} hu => ?_⟩
-  have hchart := Equivalence.MemWkpChart_of_contMDiff hpE hu
+  have hchart := Equivalence.MemWkpChart_of_contMDiff (p := ENNReal.ofReal p) hu
   have hscalar : eLpNorm u (ENNReal.ofReal p) μ ≤ eLpNorm u 2 μ * V :=
     eLpNorm_le_eLpNorm_mul_rpow_measure_univ hpE2 hu.continuous.aestronglyMeasurable
   have hgradient : eLpNorm (fun x => Real.sqrt (g.inner x (gradFun g u x) (gradFun g u x)))

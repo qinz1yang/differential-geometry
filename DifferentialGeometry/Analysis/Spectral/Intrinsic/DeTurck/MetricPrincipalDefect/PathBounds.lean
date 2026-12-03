@@ -40,9 +40,8 @@ variable
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
 private theorem exists_principalDefect_path_bound_h2
-    (_hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M)
-    {_Λ : ℝ} (_hΛ : 1 ≤ _Λ)
+    {_Λ : ℝ}
     (hinv2 : ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
       ∀ g : SmoothRiemannianMetric I M,
         MetricUniformEquivalentOn (I := I) Set.univ gBase g _Λ →
@@ -422,9 +421,8 @@ private theorem exists_principalDefect_path_bound_h2
       (show Kjet ≤ K from le_add_of_nonneg_left hKpt) (sq_nonneg _))
 
 private theorem exists_principalDefect_path_bound_h3
-    (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M)
-    {Λ : ℝ} (hΛ : 1 ≤ Λ)
+    {Λ : ℝ}
     (hinv2 : ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
       ∀ g : SmoothRiemannianMetric I M,
         MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
@@ -491,7 +489,7 @@ private theorem exists_principalDefect_path_bound_h3
                     ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T'‖)) ^ 2 := by
   classical
   obtain ⟨ρ₂, C₂, hρ₂, hC₂, hphi₂⟩ :=
-    exists_principalDefect_path_bound_h2 (I := I) (M := M) hDim gBase hΛ hinv2
+    exists_principalDefect_path_bound_h2 (I := I) (M := M) gBase hinv2
   obtain ⟨ρ₃, Cinv, hρ₃, hCinv, hinv⟩ := hinv3
   let DTH : ℕ → ℝ := pccJetC (E := E)
   let DR : ℕ → ℝ := ricciJetC (E := E)
@@ -780,9 +778,8 @@ private theorem exists_principalDefect_path_bound_h3
       (mul_le_mul_of_nonneg_right hC₃_le hN) 2)
 
 theorem exists_principalDefect_path_bound
-    (hDim : Module.finrank ℝ E = 3)
     (gBase : SmoothRiemannianMetric I M)
-    {Λ : ℝ} (hΛ : 1 ≤ Λ)
+    {Λ : ℝ}
     (hinv2 : ∃ ρ C : ℝ, 0 < ρ ∧ 0 ≤ C ∧
       ∀ g : SmoothRiemannianMetric I M,
         MetricUniformEquivalentOn (I := I) Set.univ gBase g Λ →
@@ -855,9 +852,9 @@ theorem exists_principalDefect_path_bound
                     ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T'‖)) ^ 2 := by
   classical
   obtain ⟨ρ₂, C₂, hρ₂, hC₂, hφ₂⟩ :=
-    exists_principalDefect_path_bound_h2 (I := I) (M := M) hDim gBase hΛ hinv2
+    exists_principalDefect_path_bound_h2 (I := I) (M := M) gBase hinv2
   obtain ⟨ρ₃, C₃, hρ₃, hC₃, hφ₃⟩ :=
-    exists_principalDefect_path_bound_h3 (I := I) (M := M) hDim gBase hΛ hinv2 hinv3
+    exists_principalDefect_path_bound_h3 (I := I) (M := M) gBase hinv2 hinv3
   refine ⟨min ρ₂ ρ₃, C₂ + C₃, lt_min hρ₂ hρ₃, add_nonneg hC₂ hC₃, ?_⟩
   intro g hEq hjet T T' δ hδ_lt hδ δ' hδ'_lt hδ' R hR hRρ hT hT' s hs0 hs1
   have hR₂ : R ≤ ρ₂ := hRρ.trans (min_le_left ρ₂ ρ₃)

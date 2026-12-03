@@ -68,7 +68,7 @@ theorem phi_dev_h3_uniform
                   (‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ +
                     ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T'‖)) ^ 2 := by
   obtain ⟨ρ, C, hρ, hC, h⟩ :=
-    exists_principalDefect_path_bound (I := I) (M := M) hDim gBase hΛ
+    exists_principalDefect_path_bound (I := I) (M := M) gBase
       (exists_uniform_inverseMetricDifferenceSlotCoefficient_secondOrder_bound
         (I := I) (M := M) hDim gBase hΛ)
       (exists_uniform_inverseMetricDifferenceSlotCoefficient_thirdOrder_bound (I := I) (M := M) hDim gBase hΛ)

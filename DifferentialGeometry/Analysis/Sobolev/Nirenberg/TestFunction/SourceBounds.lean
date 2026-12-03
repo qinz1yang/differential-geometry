@@ -43,9 +43,8 @@ private theorem compact_diffQuot_integral_sq_le
     change diffQuot k h u x ≠ 0 at hx
     exact hx (by simp [diffQuot, hx0, hshift])
   have hbound := integral_sq_diffQuot_le_integral_sq_weakPartial_meas hu hg k hweak
-    MeasurableSet.univ hKc.measurableSet
+    hKc.measurableSet
     (by simpa only [hKc.isClosed.closure_eq] using hKc)
-    (show 0 < |h| + 1 by positivity)
     (subset_univ (cthickening (|h| + 1) (closure K))) hh
     (show |h| ≤ |h| + 1 by linarith)
   rw [Measure.restrict_univ] at hbound

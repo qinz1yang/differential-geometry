@@ -298,7 +298,7 @@ private lemma memW1p_chartPushedExt
     [CompactSpace M] [I.Boundaryless]
     (α : M) (ρ : SmoothPartitionOfUnity M I M Set.univ)
     (hρ : ρ.IsSubordinate (fun β : M => (chartAt H β).source))
-    {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {p : ℝ≥0∞} (_hp : 1 ≤ p) :
+    {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {p : ℝ≥0∞} :
     DeGiorgi.MemW1p p (chartPushedExt (I := I) (M := M) α
         (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x))
       (chartTargetEuclid (I := I) (M := M) α) := by
@@ -326,7 +326,7 @@ private lemma memW1p_chartPushedExt
 
 private theorem memW1p_chartPushed_of_contMDiff
     [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
-    (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {p : ℝ≥0∞} (hp : 1 ≤ p) :
+    (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) {p : ℝ≥0∞} :
     DeGiorgi.MemW1p p
       (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u)
       (chartTargetEuclid (I := I) (M := M) α) := by
@@ -338,7 +338,7 @@ private theorem memW1p_chartPushed_of_contMDiff
       (chartPushedExt (I := I) (M := M) α
         (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    memW1p_chartPushedExt (I := I) (M := M) α ρ hρ_sub hu hp
+    memW1p_chartPushedExt (I := I) (M := M) α ρ hρ_sub hu
   have hae_eq : chartPushedExt (I := I) (M := M) α
       (fun x : M => (ρ α : C^∞⟮I, M; ℝ⟯) x * u x) =ᵐ[volume.restrict
         (chartTargetEuclid (I := I) (M := M) α)]
@@ -356,19 +356,19 @@ private theorem memW1p_chartPushed_of_contMDiff
 theorem MemWkpChart_of_contMDiff
     [CompactSpace M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M]
-    {p : ℝ≥0∞} (hp : 1 ≤ p)
+    {p : ℝ≥0∞}
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
     MemWkpChart (I := I) (M := M) 1 p u := by
   intro α
   rw [show (1 : ℕ) = 0 + 1 from rfl,
     DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_succ]
   refine ⟨?_, ?_⟩
-  · exact memW1p_chartPushed_of_contMDiff (I := I) (M := M) α hu hp
+  · exact memW1p_chartPushed_of_contMDiff (I := I) (M := M) α hu
   · intro i
     have hMW1p : DeGiorgi.MemW1p p
         (chartPushed (I := I) (M := M) (chartAtlasPOU I M) α u)
         (chartTargetEuclid (I := I) (M := M) α) :=
-      memW1p_chartPushed_of_contMDiff (I := I) (M := M) α hu hp
+      memW1p_chartPushed_of_contMDiff (I := I) (M := M) α hu
     rw [DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_zero]
     exact DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_memLp_of_mem
       (d := Module.finrank ℝ E) hMW1p i
@@ -385,14 +385,14 @@ theorem MemW1pIntrinsic_of_contMDiff_explicit
 theorem memWkpChart_iff_memW1pIntrinsic_of_contMDiff
     [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p)
+    {p : ℝ≥0∞}
     {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
     MemWkpChart (I := I) (M := M) 1 p u ↔
       DifferentialGeometry.Analysis.Sobolev.Intrinsic.MemW1pIntrinsic
         (I := I) (M := M) g p u := by
   refine ⟨fun _ => ?_, fun _ => ?_⟩
   · exact MemW1pIntrinsic_of_contMDiff_explicit (I := I) (M := M) g p hu_smooth
-  · exact MemWkpChart_of_contMDiff (I := I) (M := M) hp_one hu_smooth
+  · exact MemWkpChart_of_contMDiff (I := I) (M := M) hu_smooth
 
 theorem wkpNormChart_lt_top_of_contMDiff
     [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
@@ -400,7 +400,7 @@ theorem wkpNormChart_lt_top_of_contMDiff
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u) :
     wkpNormChart (I := I) (M := M) 1 p u < ⊤ :=
   wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp
-    (MemWkpChart_of_contMDiff (I := I) (M := M) hp hu)
+    (MemWkpChart_of_contMDiff (I := I) (M := M) hu)
 
 theorem w1pNormIntrinsic_lt_top_of_contMDiff
     [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]

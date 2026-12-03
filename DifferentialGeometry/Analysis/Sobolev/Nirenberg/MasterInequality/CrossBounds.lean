@@ -1087,7 +1087,7 @@ private theorem nirenbergTestFunction_sq_integral_le
       exact HasCompactSupport.comp_left h_partial_support (by simp : (0 : ℝ)^2 = 0)
     exact (h_partial_sq_cont.integrable_of_hasCompactSupport h_partial_sq_support).integrableOn
   have h_local := integral_sq_diffQuot_le_local (d := d) hg_smooth k hnh
-    MeasurableSet.univ h_thick_int
+    h_thick_int
   have h_v_test_eq : (fun x : E =>
       (DifferentialGeometry.Analysis.Sobolev.NirenbergTestFunction.nirenbergTestFunction
         k h η u x)^2) =

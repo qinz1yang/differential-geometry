@@ -359,7 +359,7 @@ theorem eLpNorm_g_norm_gradFun_chart_local_le_const_mul_wkpNormChart_smooth
     (I := I) (M := M) (p := p) g α hu_smooth
   have hu_chart : MemWkpChart (I := I) (M := M) 1 p u :=
     DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-      (I := I) (M := M) hp_one hu_smooth
+      (I := I) (M := M) hu_smooth
   have h_chart_lt_top : wkpNormChart (I := I) (M := M) 1 p u < ⊤ :=
     wkpNormChart_lt_top_of_memWkpChart (I := I) (M := M) hp_one hu_chart
   have h_chart_ne_top : wkpNormChart (I := I) (M := M) 1 p u ≠ ⊤ := h_chart_lt_top.ne

@@ -1194,12 +1194,12 @@ theorem MemWkpChart_of_MemW1pIntrinsicLp_smooth
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
-    {p : ℝ≥0∞} (hp_one : 1 ≤ p)
+    {p : ℝ≥0∞}
     {u : M → ℝ} (hu_smooth : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     :
     MemWkpChart (I := I) (M := M) 1 p u := by
   exact DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-    (I := I) (M := M) hp_one hu_smooth
+    (I := I) (M := M) hu_smooth
 
 private lemma smooth_u_eq_zero_of_w1pNormIntrinsicLp_zero
     [T2Space M] [SigmaCompactSpace M]

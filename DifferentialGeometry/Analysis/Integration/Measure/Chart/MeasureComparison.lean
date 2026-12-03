@@ -1846,7 +1846,7 @@ private lemma lintegral_chartLocalMeasure_le_lintegral_riemannianVolumeMeasure
 private lemma lintegral_density_chartPushedRaw_pow_le
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M) (α : M)
-    {F : M → ℝ} (hF_meas : Measurable F) {p : ℝ} (_hp_pos : 0 < p) :
+    {F : M → ℝ} (hF_meas : Measurable F) {p : ℝ} :
     (euclideanHaarFactor E : ℝ≥0∞) *
       ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
         ENNReal.ofReal
@@ -1972,7 +1972,6 @@ theorem eLpNorm_chartPushedRaw_le
   rw [h_lint_eq]
   have h_bound :=
     lintegral_density_chartPushedRaw_pow_le (I := I) (M := M) g α (p := 2) hF_meas
-      (by norm_num : (0 : ℝ) < 2)
   rw [← hcE_enn] at h_bound
   have h_div :
       ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,

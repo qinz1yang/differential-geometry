@@ -234,8 +234,8 @@ theorem integral_sq_diffQuot_mul_diffQuot_le
       ∫ x in Ω'', (diffQuot k (-h) F x)^2 ≤
         ∫ x, (G x)^2 := by
     have h_energy := integral_sq_diffQuot_le_integral_sq_weakPartial_meas
-      (d := d) hF_l2 hG_l2 k hF_wp MeasurableSet.univ hΩ_meas hΩ_compact
-      (abs_pos.mpr (neg_ne_zero.mpr hh)) (fun _ _ => trivial)
+      (d := d) hF_l2 hG_l2 k hF_wp hΩ_meas hΩ_compact
+      (Set.subset_univ _)
       (neg_ne_zero.mpr hh) (le_refl |-h|)
     simpa only [Measure.restrict_univ] using h_energy
   have h_test_int : (∫ x, (diffQuot k (-h) F x)^2) =

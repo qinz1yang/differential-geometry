@@ -57,7 +57,7 @@ theorem sobolev_intrinsic
   intro u hu
   have hmem :
       Chart.MemWkpChart (I := I) (M := M) 1 (ENNReal.ofReal p) u :=
-    Equivalence.MemWkpChart_of_contMDiff (I := I) (M := M) hp_enn hu
+    Equivalence.MemWkpChart_of_contMDiff (I := I) (M := M) hu
   calc
     eLpNorm u
           (ENNReal.ofReal

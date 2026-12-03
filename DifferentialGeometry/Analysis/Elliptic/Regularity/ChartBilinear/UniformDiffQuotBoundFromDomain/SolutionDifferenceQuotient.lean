@@ -117,7 +117,6 @@ theorem integral_sq_diffQuot_uChart_le
     cutoff_uChart_hasWeakPartialDeriv_univ (I := I) (M := M) D
       hχ_smooth hχ_cs hχ_tsupp i
   intro k h hh hh_le
-  have hh_abs_pos : 0 < |h| := abs_pos.mpr hh
   have hh_abs_le : |h| ≤ R₀ := hh_le
   set Ω'_fk : Set EuclN := Metric.cthickening |h| (tsupport η) with hΩ'_fk_def
   set Ω''_fk : Set EuclN := tsupport η with hΩ''_fk_def
@@ -140,8 +139,8 @@ theorem integral_sq_diffQuot_uChart_le
       DifferentialGeometry.Analysis.Sobolev.integral_sq_diffQuot_le_integral_sq_weakPartial_meas
         (d := Module.finrank ℝ E)
         hu_g_l2 (hG_l2 k) k (hG_isWP k)
-        hΩ'_fk_meas hΩ''_fk_meas
-        hΩ''_compact_closure hh_abs_pos h_thick hh (le_refl |h|)
+        hΩ''_fk_meas
+        hΩ''_compact_closure h_thick hh (le_refl |h|)
   have hr_ge_R0 : R₀ ≤ r := by rw [hr_def]; linarith
   have h_cthick_h_subset_r :
       Metric.cthickening |h| (tsupport η) ⊆ Metric.cthickening r (tsupport η) :=

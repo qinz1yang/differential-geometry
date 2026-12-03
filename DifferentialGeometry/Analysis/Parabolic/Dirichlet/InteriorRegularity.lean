@@ -567,7 +567,7 @@ theorem exists_uniform_integral_cutoff_volumeDensity_nirenbergTest_le
     (hΩ''c : IsCompact (closure Ω''))
     {η : EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) → ℝ}
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
-    (hηs : tsupport η ⊆ Ω'') {r : ℝ} (hr : 0 < r)
+    (hηs : tsupport η ⊆ Ω'') {r : ℝ}
     (hroom : Metric.cthickening r (closure Ω'') ⊆ Ω')
     (φ : C^∞⟮I_hs, M; ℝ⟯)
     (hφ : ∀ z ∈ Ω, chartDensity (I := I_hs) q α
@@ -603,7 +603,7 @@ theorem exists_uniform_integral_cutoff_volumeDensity_nirenbergTest_le
     (Metric.cthickening_subset_of_subset r (hηs.trans subset_closure)).trans
       (hroom.trans (subset_closure.trans hΩ'Ω))
   obtain ⟨C, hC, hCb⟩ := exists_integral_cutoff_sq_diffQuot_chartInverse_le q α hΩ hΩc hΩs
-    hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη.continuous hηc hηs hr hroom
+    hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη.continuous hηc hηs hroom
   refine ⟨3 * C / 2, div_nonneg (mul_nonneg (by norm_num) hC) (by norm_num), ?_⟩
   intro f₀ u hu
   obtain ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, htest⟩ :=
@@ -676,7 +676,7 @@ theorem IsWeakEvolutionSolution.exists_integral_cutoff_volumeDensity_nirenbergTe
     (hΩ''c : IsCompact (closure Ω''))
     {η : EuclideanSpace ℝ (Fin (Module.finrank ℝ (EuclideanSpace ℝ (Fin n)))) → ℝ}
     (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hηc : HasCompactSupport η)
-    (hηs : tsupport η ⊆ Ω'') {r : ℝ} (hr : 0 < r)
+    (hηs : tsupport η ⊆ Ω'') {r : ℝ}
     (hroom : Metric.cthickening r (closure Ω'') ⊆ Ω')
     (φ : C^∞⟮I_hs, M; ℝ⟯)
     (hφ : ∀ z ∈ Ω, chartDensity (I := I_hs) q α
@@ -708,7 +708,7 @@ theorem IsWeakEvolutionSolution.exists_integral_cutoff_volumeDensity_nirenbergTe
           C * (K : ℝ) * ∫ t, ‖u t‖ ^ 2 ∂timeMeasure T := by
   obtain ⟨C, hC, hbound⟩ := exists_uniform_integral_cutoff_volumeDensity_nirenbergTest_le
     (hG := hG) (hT := hT) (hreg := hreg) (hX := hX) (htrace := htrace)
-    hXcont hacont α hΩ hΩc hΩs hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη hηc hηs hr hroom φ hφ
+    hXcont hacont α hΩ hΩc hΩs hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη hηc hηs hroom φ hφ
   obtain ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, htest⟩ := hbound f₀ u hu
   exact ⟨Cg, Cv, hCg, hequiv, hCv0, hCvtop, hvol, C, hC, htest⟩
 
@@ -842,7 +842,7 @@ theorem exists_uniform_integral_cutoff_diffQuot_weakPartial_le
     exists_uniform_integral_cutoff_volumeDensity_nirenbergTest_le
       (hG := hG) (hT := hT) (hreg := hreg)
       (hX := fun t ht => hX t ⟨ht.1, ht.2.le⟩) (htrace := htrace)
-      hXcont hacont α hΩ hΩc hΩs hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη hηc hηs hr hroom φ hφ
+      hXcont hacont α hΩ hΩc hΩs hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη hηc hηs hroom φ hφ
   let CE := hNirenbergTest.choose
   have hCE : 0 ≤ CE := hNirenbergTest.choose_spec.1
   have hEnergy := hNirenbergTest.choose_spec.2

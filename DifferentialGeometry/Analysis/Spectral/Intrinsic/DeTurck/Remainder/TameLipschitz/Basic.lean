@@ -262,7 +262,7 @@ private lemma l2JetWindow_mono (g₀ : SmoothRiemannianMetric I M) (P : SmoothCc
 
 omit [I.Boundaryless] in
 private theorem operatorFieldComposition_l2JetWindow_le (g₀ : SmoothRiemannianMetric I M)
-    (p a b : ℕ) (i : ℕ) (WinVal : ℝ) (_hWin1 : 1 ≤ WinVal)
+    (p a b : ℕ) (i : ℕ) (WinVal : ℝ)
     (Φ : SmoothCcTensor g₀ a b) (W : SmoothCcTensor g₀ p a)
     (C2 : ℕ → ℝ) (hC2_nn : ∀ k, 0 ≤ C2 k)
     (htwo : ∀ k : ℕ,
@@ -490,7 +490,7 @@ private theorem exists_pureDoubleTraceCoeff_coeffJetEnvelope (g₀ : SmoothRiema
       ccOperatorFieldComp (I := I) (M := M) g₀ (s + 2) (s + 2) s
         (cometricDoubleTraceField (I := I) g₀ s) Wf from
     lieCorrectionZeroPureDeTurck_eq_trace_fullRaised (I := I) (M := M) g₀ g₁ s]
-  exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ (s + 2) (s + 2) s i Win hWin1
+  exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ (s + 2) (s + 2) s i Win
     (cometricDoubleTraceField (I := I) g₀ s) Wf C2 hC2_nn hC2
     (c0 0) (fr ^ (s + 1) * Λsf) FcDT (fun q => fr ^ (s + 1) * Fsfw q)
     (hc0_nn 0) (mul_nonneg hfrpow_nn hΛsf_nn) hΦ0 hWpt0 hFΦ hKW
@@ -534,7 +534,6 @@ private theorem exists_deTurckVectorFieldFlat_coeffJetEnvelope (g₀ gB : Smooth
   intro i
   set Win : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
     ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 with hWin_def
-  have hWin1 : (1 : ℝ) ≤ Win := one_le_l2JetWindow (I := I) (M := M) g₀ P i
   obtain ⟨hdt0, hdtK⟩ := hdt g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hκ0, hκK⟩ := hκ g₁ P htie hδ_le hδ0 hδ hPball
   have hKΦ : ∀ q : ℕ, q ≤ i →
@@ -549,7 +548,7 @@ private theorem exists_deTurckVectorFieldFlat_coeffJetEnvelope (g₀ gB : Smooth
           (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)‖ ^ 2 ≤ Kκ q * Win :=
     fun q hq => le_trans (hκK q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKκ_nn q))
-  exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 0 3 1 i Win hWin1
+  exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 0 3 1 i Win
     (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1) (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB)
     C2 hC2_nn hC2 Λdt Λκ Kdt Kκ hΛdt_nn hΛκ_nn
     (hdt0) (hκ0) hKΦ hKW
@@ -596,7 +595,6 @@ private theorem exists_deTurckVectorFieldInteriorProduct_coeffJetEnvelope
   intro i
   set Win : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
     ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 with hWin_def
-  have hWin1 : (1 : ℝ) ≤ Win := one_le_l2JetWindow (I := I) (M := M) g₀ P i
   obtain ⟨hdt0, hdtK⟩ := hdt g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hvf0, hvfK⟩ := hvf g₁ P htie hδ_le hδ0 hδ hPball
   have hdtWin : ∀ q : ℕ, q ≤ i →
@@ -631,7 +629,7 @@ private theorem exists_deTurckVectorFieldInteriorProduct_coeffJetEnvelope
     intro x
     refine le_trans (hse0 x) (le_of_eq ?_)
     rw [hfr2_def]
-  exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 3 1 i Win hWin1
+  exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 3 1 i Win
     (reindexCoefficientInputSlots (I := I) (M := M) g₀ 3 1
       (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 1) lieCorrectionZeroIVPerm)
     (slotExtendIter (I := I) (M := M) g₀ 0 1 2 (lieCorrectionZeroVFlat (I := I) (M := M) g₀ g₁ gB))
@@ -677,7 +675,6 @@ private theorem exists_connectionDifferenceAppliedToDeTurckVectorField_coeffJetE
   intro i
   set Win : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
     ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 with hWin_def
-  have hWin1 : (1 : ℝ) ≤ Win := one_le_l2JetWindow (I := I) (M := M) g₀ P i
   obtain ⟨hiv0, hivK⟩ := hiv g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hcd0, hcdK⟩ := hcd g₁ P htie hδ_le hδ0 hδ hPball
   have hivWin : ∀ q : ℕ, q ≤ i →
@@ -692,7 +689,7 @@ private theorem exists_connectionDifferenceAppliedToDeTurckVectorField_coeffJetE
           (connectionDifferenceSection (I := I) g₁ g₀)‖ ^ 2 ≤ Kcd q * Win :=
     fun q hq => le_trans (hcdK q) (mul_le_mul_of_nonneg_left
       (l2JetWindow_mono (I := I) (M := M) g₀ P hq) (hKcd_nn q))
-  exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 1 2 1 i Win hWin1
+  exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 1 2 1 i Win
     (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ gB) (connectionDifferenceSection (I := I) g₁ g₀)
     C2 hC2_nn hC2 Λiv Λcd Kiv Kcd hΛiv_nn hΛcd_nn hiv0 hcd0 hivWin hcdWin
 
@@ -763,7 +760,6 @@ private theorem lieCorrectionZeroWindow_vectorBundle_bounds (g₀ : SmoothRieman
   intro g₁ P htie δ hδ_le hδ0 hδ hPball i
   set Win : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
     ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 with hWin_def
-  have hWin1 : (1 : ℝ) ≤ Win := one_le_l2JetWindow (I := I) (M := M) g₀ P i
   obtain ⟨hdt20, hdt2K⟩ := hdt2 g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hκ0, hκK⟩ := hκ g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hiv0, hivK⟩ := hiv g₁ P htie hδ_le hδ0 hδ hPball
@@ -812,7 +808,7 @@ private theorem lieCorrectionZeroWindow_vectorBundle_bounds (g₀ : SmoothRieman
               (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
             (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀))‖ ^ 2 ≤ Kin q * Win := by
     intro q hq
-    refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 1 4 q Win hWin1
+    refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 1 4 q Win
       (slotExtendIter (I := I) (M := M) g₀ 0 3 1 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
       (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀)
       C2i hC2i_nn hC2i ΛK Λiv KK Kiv hΛK_nn hΛiv_nn hK0 hiv0
@@ -852,7 +848,7 @@ private theorem lieCorrectionZeroWindow_vectorBundle_bounds (g₀ : SmoothRieman
                 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
               (lieCorrectionZeroIVField (I := I) (M := M) g₀ g₁ g₀)))‖ ^ 2 ≤ Kout q * Win := by
     intro q hq
-    refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 q Win hWin1
+    refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 q Win
       (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Geometry.Connection.ricciConnectionDifferenceDerivativeCyclicPermutation)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 1 4
         (slotExtendIter (I := I) (M := M) g₀ 0 3 1 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
@@ -949,7 +945,6 @@ private theorem lieCorrectionZeroWindow_mixedConnectionHalf_bounds (g₀ g_bg : 
   intro i
   set Win : ℝ := 1 + ∑ j ∈ Finset.range (i + 2),
     ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2 with hWin_def
-  have hWin1 : (1 : ℝ) ≤ Win := one_le_l2JetWindow (I := I) (M := M) g₀ P i
   obtain ⟨hdt20, hdt2K⟩ := hdt2 g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hdt30, hdt3K⟩ := hdt3 g₁ P htie hδ_le hδ0 hδ hPball
   obtain ⟨hdt40, hdt4K⟩ := hdt4 g₁ P htie hδ_le hδ0 hδ hPball
@@ -1038,7 +1033,7 @@ private theorem lieCorrectionZeroWindow_mixedConnectionHalf_bounds (g₀ g_bg : 
             (slotExtendIter (I := I) (M := M) g₀ 0 3 2
               (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)))‖ ^ 2 ≤ K1 q * Win := by
     intro q hq
-    refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 5 3 q Win hWin1
+    refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 5 3 q Win
       (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
       (slotExtendIter (I := I) (M := M) g₀ 0 3 2 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))
       C2a hC2a_nn hC2a Λdt3 ΛK0 Kdt3 KK0 hΛdt3_nn hΛK0_nn htr30 hK00
@@ -1069,7 +1064,7 @@ private theorem lieCorrectionZeroWindow_mixedConnectionHalf_bounds (g₀ g_bg : 
               (slotExtendIter (I := I) (M := M) g₀ 0 3 2
                 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀))))‖ ^ 2 ≤ K2 q * Win := by
     intro q hq
-    refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 3 6 q Win hWin1
+    refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 3 6 q Win
       (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g_bg))
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 5 3
         (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 3 lieCorrectionZeroMixedConnectionPermutationCycleZeroOneFour)
@@ -1121,7 +1116,7 @@ private theorem lieCorrectionZeroWindow_mixedConnectionHalf_bounds (g₀ g_bg : 
                 (slotExtendIter (I := I) (M := M) g₀ 0 3 2
                   (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g₀)))))‖ ^ 2 ≤ K3 q * Win := by
     intro q hq
-    refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 6 4 q Win hWin1
+    refine le_trans (operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 6 4 q Win
       (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
       (ccOperatorFieldComp (I := I) (M := M) g₀ 2 3 6
         (slotExtendIter (I := I) (M := M) g₀ 0 3 3 (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ g_bg))
@@ -1144,7 +1139,7 @@ private theorem lieCorrectionZeroWindow_mixedConnectionHalf_bounds (g₀ g_bg : 
     fun q hq => (lieCorrectionZero_reindex_bounds (I := I) (M := M) g₀ 4 2
       (cometricDoubleTraceSmoothCcTensor (I := I) (M := M) g₀ g₁ 2) σlast Λdt2
       (fun q' => Kdt2 q' * Win) i hdt20 hdt2Win).2 q hq
-  exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 i Win hWin1
+  exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 i Win
     (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 σlast)
     (ccOperatorFieldComp (I := I) (M := M) g₀ 2 6 4
       (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 4 lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoThreeOne)
@@ -1285,7 +1280,7 @@ private theorem exists_lieDerivativeRiemannCoeff_coeffJetEnvelope (g₀ : Smooth
             (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀))‖ ^ 2 ≤
       (∑ q ∈ Finset.range (i + 1),
         diagonalGridGrowthFactor (E := E) q * (C2 q * (Λrr * Kdt2 q + Λdt2 * Frr q))) * Win :=
-    operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 i Win hWin1
+    operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 i Win
       (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)
       (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
       C2 hC2_nn hC2 Λdt2 Λrr Kdt2 Frr hΛdt2_nn hΛrr_nn htr0 hΛrr htrWin hFrrWin
@@ -1299,7 +1294,7 @@ private theorem exists_lieDerivativeRiemannCoeff_coeffJetEnvelope (g₀ : Smooth
         diagonalGridGrowthFactor (E := E) q' * (C2 q' * (Λrr * Kdt2 q' + Λdt2 * Frr q'))) *
           Win := by
     intro q hq
-    exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 q Win hWin1
+    exact operatorFieldComposition_l2JetWindow_le (I := I) (M := M) g₀ 2 4 2 q Win
       (lieCorrectionZeroTr (I := I) (M := M) g₀ g₁ 2 Spectral.ricciQuadraticPermutationSwapBlocks)
       (lieCorrectionZeroRiemRestField (I := I) (M := M) g₀)
       C2 hC2_nn hC2 Λdt2 Λrr Kdt2 Frr hΛdt2_nn hΛrr_nn htr0 hΛrr

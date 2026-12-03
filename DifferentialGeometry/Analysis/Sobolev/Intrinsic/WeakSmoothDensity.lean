@@ -38,8 +38,8 @@ private lemma chart_norm_sub_le_errors {u : M → ℝ} {f : ℕ → M → ℝ}
       Chart.wkpNormChart (I := I) 1 2 (fun x => u x - f n x) +
       Chart.wkpNormChart (I := I) 1 2 (fun x => u x - f m x) := by
   have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
-  have hfn := Equivalence.MemWkpChart_of_contMDiff hp (hf n)
-  have hfm := Equivalence.MemWkpChart_of_contMDiff hp (hf m)
+  have hfn := Equivalence.MemWkpChart_of_contMDiff (p := 2) (hf n)
+  have hfm := Equivalence.MemWkpChart_of_contMDiff (p := 2) (hf m)
   have hen := Chart.MemWkpChart_sub hp hu hfn
   have hem := Chart.MemWkpChart_sub hp hu hfm
   have hdecomp : (fun x => f n x - f m x) =

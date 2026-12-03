@@ -702,7 +702,7 @@ private theorem young_term_split_scaled
     (wi wl CS CT ΛS ΛT NS NT Iφp Iψq t : ℝ) (k : ℕ)
     (hwi_pos : 0 < wi) (hwl_pos : 0 < wl) (hwsum : wi + wl = 1) (hwk : wi / wl ≤ (k : ℝ))
     (hCS : 0 ≤ CS) (hCT : 0 ≤ CT) (hΛS : 0 ≤ ΛS) (hΛT : 0 ≤ ΛT)
-    (hNS : 0 ≤ NS) (hNT : 0 ≤ NT) (_hIφp : 0 ≤ Iφp) (hIψq : 0 ≤ Iψq)
+    (hNS : 0 ≤ NS) (hNT : 0 ≤ NT) (hIψq : 0 ≤ Iψq)
     (ht0 : 0 < t) (ht1 : t ≤ 1)
     (hS : Iφp ^ wi ≤ CS * ΛS ^ (2 * (1 - wi)) * NS ^ (2 * wi))
     (hT : Iψq ^ wl ≤ CT * ΛT ^ (2 * (1 - wl)) * NT ^ (2 * wl)) :
@@ -989,16 +989,14 @@ theorem exists_integrated_iteratedCovGrad_antiDiagGrid_topTerm_scaled_le
           exact (Integral.L2.SmoothCcTensor.norm_def
             (DifferentialGeometry.Analysis.Sobolev.iteratedCovGrad
               (I := I) g 0 s₂ k T)).symm] at hTe
-      set Iφp : ℝ := ∫ x, Sj i x ^ p ∂μ with hIφp
+      set Iφp : ℝ := ∫ x, Sj i x ^ p ∂μ
       set Iψq : ℝ := ∫ x, Tj l x ^ q ∂μ with hIψq
-      have hIφp_nn : 0 ≤ Iφp := by
-        rw [hIφp]; exact integral_nonneg (fun x => Real.rpow_nonneg (hSj_nn i x) _)
       have hIψq_nn : 0 ≤ Iψq := by
         rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
       have hys := young_term_split_scaled wi wl CS CT ΛS ΛT NS NT Iφp Iψq tt k
         hwi_pos hwl_pos hwsum hwk hCS_nn hCT_nn hΛS hΛT
         (by rw [hNSdef]; exact norm_nonneg _) (by rw [hNTdef]; exact norm_nonneg _)
-        hIφp_nn hIψq_nn htt0 htt1 hSe hTe
+        hIψq_nn htt0 htt1 hSe hTe
       have hCSCT_le : CS * CT ≤ Cbig := by rw [hCbig]; linarith
       have hscaled_nn :
           0 ≤ tt * (ΛT ^ 2 * NS ^ 2) + (1 / tt) ^ k * (ΛS ^ 2 * NT ^ 2) := by

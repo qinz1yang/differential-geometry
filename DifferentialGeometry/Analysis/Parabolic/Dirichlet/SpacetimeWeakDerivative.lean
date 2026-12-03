@@ -56,7 +56,7 @@ theorem eLpNorm_diffQuot_dirichletLocalSpacetimeLp_le
     (hΩ''c : IsCompact (closure Ω''))
     {Z : Type*} [MeasurableSpace Z] (μ : Measure Z)
     (u : Lp (H1ComplDirichlet q) 2 μ) (k : Fin (Module.finrank ℝ EuN))
-    {h0 : ℝ} (hh0 : 0 < h0) (hthick : Metric.cthickening h0 (closure Ω'') ⊆ Ω')
+    {h0 : ℝ} (hthick : Metric.cthickening h0 (closure Ω'') ⊆ Ω')
     {h : ℝ} (hh : |h| ≤ h0) :
     let U := dirichletLocalSpacetimeLp q α hΩ.measurableSet hΩc
       (hΩs.trans (image_mono interior_subset)) μ u
@@ -67,7 +67,6 @@ theorem eLpNorm_diffQuot_dirichletLocalSpacetimeLp_le
   apply Sobolev.eLpNorm_spatial_diffQuot_le_eLpNorm_weakPartial_local hΩ hΩ' hΩ'' hΩ'c
     hΩ'Ω hΩ''c μ
   · exact hasWeakPartialDeriv_dirichletLocalSpacetimeWeakPartialLp q α hΩ hΩc hΩs μ k u
-  · exact hh0
   · exact hthick
   · exact hh
 

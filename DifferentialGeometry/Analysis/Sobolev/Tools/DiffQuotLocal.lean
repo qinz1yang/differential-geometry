@@ -111,7 +111,7 @@ theorem eLpNorm_diffQuot_le_eLpNorm_weakPartial_local
     {u g : E → ℝ} (hu : MemLp u 2 (volume.restrict Ω))
     (hg : MemLp g 2 (volume.restrict Ω))
     (k : Fin d) (hweak : DeGiorgi.HasWeakPartialDeriv k g u Ω)
-    {h0 : ℝ} (hh0 : 0 < h0) (hthick : cthickening h0 (closure Ω'') ⊆ Ω')
+    {h0 : ℝ} (hthick : cthickening h0 (closure Ω'') ⊆ Ω')
     {h : ℝ} (hh : |h| ≤ h0) :
     eLpNorm (diffQuot k h u) 2 (volume.restrict Ω'') ≤
       eLpNorm g 2 (volume.restrict Ω') := by
@@ -156,7 +156,7 @@ theorem eLpNorm_diffQuot_le_eLpNorm_weakPartial_local
         eLpNorm (diffQuot k h v) 2 (volume.restrict Ω'') :=
       eLpNorm_congr_ae ((ae_restrict_mem hΩ''.measurableSet).mono fun x hx => (hdq x hx).symm)
     _ ≤ eLpNorm w 2 (volume.restrict Ω') :=
-      eLpNorm_diffQuot_le_eLpNorm_weakPartial hv hw k hwp hΩ' hΩ'' hΩ''c hh0 hthick hhzero hh
+      eLpNorm_diffQuot_le_eLpNorm_weakPartial hv hw k hwp hΩ'' hΩ''c hthick hhzero hh
     _ = eLpNorm g 2 (volume.restrict Ω') :=
       eLpNorm_congr_ae ((ae_restrict_mem hΩ'.measurableSet).mono hweq)
 

@@ -907,7 +907,7 @@ attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_slotInsertFULL_zero_le
-    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (_hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1)
+    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     (g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (h : ∀ y v w, g₁.inner y v w =
       g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w)
@@ -1003,7 +1003,7 @@ attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
 private lemma riemannianFiberNormSq_slotInsertE_zero_le
-    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (_hδ₀0 : 0 ≤ δ₀) (hδ₀ : δ₀ < 1)
+    (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1)
     (g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (h : ∀ y v w, g₁.inner y v w =
       g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ T y v w)
@@ -1164,7 +1164,7 @@ private theorem
       dsimp only [F]
       rw [iteratedCovGrad_zero]
       exact riemannianFiberNormSq_slotInsertFULL_zero_le (I := I) (M := M) g₀
-        (hδ0.trans hδ_le) hδ₀ g₁ T htie hδ_le hδ0 hbound x
+        hδ₀ g₁ T htie hδ_le hδ0 hbound x
     refine ⟨hbase, ?_⟩
     intro m
     exact (riemannianFiberNormSq_iteratedCovGrad_SI_F_leibniz_grid_bound
@@ -1199,7 +1199,6 @@ theorem invDiff_zero_uniform
       (by positivity), ?_⟩
   intro g₀ g₁ T htie δ hδ_le hδ0 hbound i x
   obtain ⟨hbaseF, hstepF⟩ := hrec g₀ g₁ T htie hδ_le hδ0 hbound x
-  have hδ₀0 : 0 ≤ δ₀ := le_trans hδ0 hδ_le
   have hD₀nn : 0 ≤ (Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2 := by positivity
   have hfullgrid := DifferentialGeometry.Combinatorics.antidiagonalTupleGrid_convolution_bound
     (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
@@ -1236,7 +1235,7 @@ theorem invDiff_zero_uniform
         ((endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁)).toSection x) ≤
       (Module.finrank ℝ E : ℝ) ^ 2 * (1 / (1 - δ₀)) ^ 2 :=
-    riemannianFiberNormSq_slotInsertE_zero_le (I := I) (M := M) g₀ hδ₀0 hδ₀ g₁ T
+    riemannianFiberNormSq_slotInsertE_zero_le (I := I) (M := M) g₀ hδ₀ g₁ T
       (fun y v w => htie y v w) hδ_le hδ0 hbound x
   rw [show (∑ n ∈ Finset.range (i + 1),
         ∑ e ∈ Finset.Nat.antidiagonalTuple n i,

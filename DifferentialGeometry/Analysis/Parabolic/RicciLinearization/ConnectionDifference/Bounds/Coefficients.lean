@@ -343,7 +343,7 @@ theorem exists_uniform_bound_riemannianFiberNormSq_linearizedRicciConnectionDiff
           (linearizedRicciConnectionDifferenceOrder1CLM (I := I) x A) _ e K J
       have hfpb := fibPointwiseBound_order1CLM (I := I) g₀ x e horth hrepr_v A hCA_nn hpwA'
         (fibPointwiseBound_coframe (I := I) g₀ x 3 e horth K)
-      have hb := fourTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr_v hq0 hqb hfpb
+      have hb := fourTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr_v hqb hfpb
         (fun j => e (J j))
       have hJ0 : g₀.inner x (e (J 0)) (e (J 0)) = 1 := by rw [horth (J 0) (J 0)]; simp
       have hJ1 : g₀.inner x (e (J 1)) (e (J 1)) = 1 := by rw [horth (J 1) (J 1)]; simp
@@ -404,7 +404,7 @@ theorem exists_uniform_bound_riemannianFiberNormSq_linearizedRicciConnectionDiff
           (linearizedRicciConnectionDifferenceOrder0CLM (I := I) x A DAv) _ e K J
       have hfpb := fibPointwiseBound_order0CLM (I := I) g₀ x e horth hrepr_v A hCA_nn hpwA'
         DAv hCcd0 hDAf (fibPointwiseBound_coframe (I := I) g₀ x 2 e horth K)
-      have hb := fourTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr_v hq0 hqb hfpb
+      have hb := fourTrace_toModel_bound (I := I) g₀ g₁ x e horth hrepr_v hqb hfpb
         (fun j => e (J j))
       have hJ0 : g₀.inner x (e (J 0)) (e (J 0)) = 1 := by rw [horth (J 0) (J 0)]; simp
       have hJ1 : g₀.inner x (e (J 1)) (e (J 1)) = 1 := by rw [horth (J 1) (J 1)]; simp

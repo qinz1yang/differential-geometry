@@ -122,9 +122,8 @@ theorem tensorChartComponent_memWkpChart_one_two
   have hsmooth :=
     tensorChartComponentScalar_contMDiff (I := I) (M := M)
       g r s S.toCcTensor α Idx Jdx
-  have hp : (1 : ℝ≥0∞) ≤ 2 := by norm_num
   exact DifferentialGeometry.Analysis.Sobolev.Equivalence.MemWkpChart_of_contMDiff
-    (I := I) (M := M) hp hsmooth
+    (I := I) (M := M) hsmooth
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem tensorChartComponentScalar_wkpNormChart_lt_top

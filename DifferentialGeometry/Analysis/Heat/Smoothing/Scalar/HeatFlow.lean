@@ -4156,9 +4156,6 @@ private lemma scalarTimeDerivField_jointContMDiffOn
 
 private noncomputable def forcingCoeffTimeDeriv
     (g : SmoothRiemannianMetric I M) (F : ℝ → SmoothScalar g)
-    {U : Set ℝ} (_hU : IsOpen U)
-    (_hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
-      (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
     (i : ScalarTensorEigenIdx g) (r : ℕ) (t : ℝ) : ℝ :=
   ∫ x : M, (scalarEigenFunction g i).toFun x *
     iteratedDeriv r (fun s : ℝ => (F s).toFun x) t
@@ -4170,11 +4167,11 @@ private lemma forcingCoeffTimeDeriv_eq_inner
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
     (i : ScalarTensorEigenIdx g) (r : ℕ) {t : ℝ} (ht : t ∈ U) :
-    forcingCoeffTimeDeriv g F hU hF i r t =
+    forcingCoeffTimeDeriv g F i r t =
       ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g
         (scalarTimeDerivField g F hU hF r t)⟫_ℝ := by
   calc
-    forcingCoeffTimeDeriv g F hU hF i r t
+    forcingCoeffTimeDeriv g F i r t
         = ∫ x : M, (scalarEigenFunction g i).toFun x *
             iteratedDeriv r (fun s : ℝ => (F s).toFun x) t
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := rfl
@@ -4198,7 +4195,7 @@ private lemma forcingCoeffTimeDeriv_continuousOn
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
     (i : ScalarTensorEigenIdx g) (r : ℕ) :
-    ContinuousOn (fun t : ℝ => forcingCoeffTimeDeriv g F hU hF i r t) U := by
+    ContinuousOn (fun t : ℝ => forcingCoeffTimeDeriv g F i r t) U := by
   classical
   have hjoint := timeDerivField_jointSmooth (I := I) (M := M) g F hU hF r
   have hφc : Continuous (fun p : ℝ × M => (scalarEigenFunction g i).toFun p.2) :=
@@ -4233,8 +4230,8 @@ private lemma forcingCoeffTimeDeriv_hasDerivAt
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
     (i : ScalarTensorEigenIdx g) (r : ℕ) {t : ℝ} (ht : t ∈ U) :
-    HasDerivAt (fun s : ℝ => forcingCoeffTimeDeriv g F hU hF i r s)
-      (forcingCoeffTimeDeriv g F hU hF i (r + 1) t) t := by
+    HasDerivAt (fun s : ℝ => forcingCoeffTimeDeriv g F i r s)
+      (forcingCoeffTimeDeriv g F i (r + 1) t) t := by
   have hder := deriv_integral_timeDerivField (I := I) (M := M) g F hU hF
     (scalarEigenFunction g i) r (t := t) ht
   simpa [forcingCoeffTimeDeriv] using hder
@@ -4245,9 +4242,9 @@ private lemma forcingCoeffTimeDeriv_contDiffOn
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
     (i : ScalarTensorEigenIdx g) (r : ℕ) (N : ℕ) :
-    ContDiffOn ℝ (N : ℕ) (fun t : ℝ => forcingCoeffTimeDeriv g F hU hF i r t) U := by
+    ContDiffOn ℝ (N : ℕ) (fun t : ℝ => forcingCoeffTimeDeriv g F i r t) U := by
   classical
-  let A : ℕ → ℝ → ℝ := fun r t => forcingCoeffTimeDeriv g F hU hF i r t
+  let A : ℕ → ℝ → ℝ := fun r t => forcingCoeffTimeDeriv g F i r t
   have hcontA : ∀ r : ℕ, ContinuousOn (A r) U := by
     intro r
     simpa [A] using forcingCoeffTimeDeriv_continuousOn (I := I) (M := M) g F hU hF i r
@@ -4282,10 +4279,10 @@ private lemma forcingCoeffTimeDeriv_iteratedDeriv_eq
     (hF : ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞
       (fun q : ℝ × M => (F q.1).toFun q.2) (U ×ˢ Set.univ))
     (i : ScalarTensorEigenIdx g) (r : ℕ) {t : ℝ} (ht : t ∈ U) :
-    iteratedDeriv r (fun s : ℝ => forcingCoeffTimeDeriv g F hU hF i 0 s) t =
-      forcingCoeffTimeDeriv g F hU hF i r t := by
+    iteratedDeriv r (fun s : ℝ => forcingCoeffTimeDeriv g F i 0 s) t =
+      forcingCoeffTimeDeriv g F i r t := by
   classical
-  let A : ℕ → ℝ → ℝ := fun r t => forcingCoeffTimeDeriv g F hU hF i r t
+  let A : ℕ → ℝ → ℝ := fun r t => forcingCoeffTimeDeriv g F i r t
   have hmain : ∀ r : ℕ, ∀ s : ℝ, s ∈ U → iteratedDeriv r (A 0) s = A r s := by
     intro r
     induction r with
@@ -5227,7 +5224,7 @@ private lemma scalarForcedCoeff_weighted_deriv_sq_le_of_hspace_on
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (_hεT : ε < T) (hTU : Set.Icc (0 : ℝ) T ⊆ U)
+    {ε T : ℝ} (hε : 0 < ε) (hTU : Set.Icc (0 : ℝ) T ⊆ U)
     (hcf : ∀ i : ScalarTensorEigenIdx g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
       (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
     (hspace : ∀ r m : ℕ, ∃ Cm : ScalarTensorEigenIdx g → ℝ, Summable Cm ∧
@@ -5350,7 +5347,7 @@ private lemma hderiv_of_hspace_on
         (fun m => hspace 0 m) m
   | succ j ih =>
       intro m
-      exact scalarForcedCoeff_weighted_deriv_sq_le_of_hspace_on (I := I) (M := M) g u₀ hU hf hε hεT hTU hcf hspace
+      exact scalarForcedCoeff_weighted_deriv_sq_le_of_hspace_on (I := I) (M := M) g u₀ hU hf hε hTU hcf hspace
         (by omega : 0 < j + 1) (fun m => ih m) m
 
 private lemma forcingCoeff_contDiffOn_of_jointSmoothForcing
@@ -5366,7 +5363,7 @@ private lemma forcingCoeff_contDiffOn_of_jointSmoothForcing
       (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U) := by
   classical
   have hA : ContDiffOn ℝ (N : ℕ)
-      (fun s : ℝ => forcingCoeffTimeDeriv g F hU hF i 0 s) (forcingSmoothDomain U) :=
+      (fun s : ℝ => forcingCoeffTimeDeriv g F i 0 s) (forcingSmoothDomain U) :=
     (forcingCoeffTimeDeriv_contDiffOn (I := I) (M := M) g F hU hF i 0 N).mono forcingSmoothDomain_subset
   refine hA.congr ?_
   intro s hs
@@ -5374,7 +5371,7 @@ private lemma forcingCoeff_contDiffOn_of_jointSmoothForcing
     scalarForcingCoeff (I := I) (M := M) g f i s = ⟪scalarEigenFunctionLp g i, f s⟫_ℝ := rfl
     _ = ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g (F s)⟫_ℝ := by
           rw [hfF s (forcingSmoothDomain_subset hs)]
-    _ = forcingCoeffTimeDeriv g F hU hF i 0 s := by
+    _ = forcingCoeffTimeDeriv g F i 0 s := by
           rw [forcingCoeffTimeDeriv_eq_inner (I := I) (M := M) g F hU hF i 0 (t := s) (forcingSmoothDomain_subset hs)]
           rw [scalarTimeDerivField_zero (I := I) (M := M) g F hU hF (forcingSmoothDomain_subset hs)]
 
@@ -5404,29 +5401,29 @@ private lemma hspace_of_jointSmoothForcing
   refine ⟨Cm, hCm, ?_⟩
   intro i t ht
   have hb' : tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
-      (forcingCoeffTimeDeriv g F hU hF i r t) ^ 2 ≤ Cm i := by
+      (forcingCoeffTimeDeriv g F i r t) ^ 2 ≤ Cm i := by
     have hbrid := forcingCoeffTimeDeriv_eq_inner (I := I) (M := M) g F hU hF i r (t := t) (hTU ht)
     simpa [scalarForcingCoeff, hbrid] using hb i t ht
   have hcf_eq : ∀ s : ℝ, s ∈ U →
-      scalarForcingCoeff (I := I) (M := M) g f i s = forcingCoeffTimeDeriv g F hU hF i 0 s := by
+      scalarForcingCoeff (I := I) (M := M) g f i s = forcingCoeffTimeDeriv g F i 0 s := by
     intro s hs
     calc
       scalarForcingCoeff (I := I) (M := M) g f i s = ⟪scalarEigenFunctionLp g i, f s⟫_ℝ := rfl
       _ = ⟪scalarEigenFunctionLp g i, smoothToLp (I := I) (M := M) g (F s)⟫_ℝ := by rw [hfF s hs]
-      _ = forcingCoeffTimeDeriv g F hU hF i 0 s := by
+      _ = forcingCoeffTimeDeriv g F i 0 s := by
             rw [forcingCoeffTimeDeriv_eq_inner (I := I) (M := M) g F hU hF i 0 (t := s) hs]
             rw [scalarTimeDerivField_zero (I := I) (M := M) g F hU hF hs]
   have hid : iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t =
-      forcingCoeffTimeDeriv g F hU hF i r t := by
+      forcingCoeffTimeDeriv g F i r t := by
     have heq : (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) =ᶠ[𝓝 t]
-        (fun s : ℝ => forcingCoeffTimeDeriv g F hU hF i 0 s) := by
+        (fun s : ℝ => forcingCoeffTimeDeriv g F i 0 s) := by
       filter_upwards [hU.mem_nhds (hTU ht)] with s hs
       exact hcf_eq s hs
     calc
       iteratedDeriv r (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) t
-          = iteratedDeriv r (fun s : ℝ => forcingCoeffTimeDeriv g F hU hF i 0 s) t :=
+          = iteratedDeriv r (fun s : ℝ => forcingCoeffTimeDeriv g F i 0 s) t :=
             heq.iteratedDeriv_eq r
-      _ = forcingCoeffTimeDeriv g F hU hF i r t :=
+      _ = forcingCoeffTimeDeriv g F i r t :=
             forcingCoeffTimeDeriv_iteratedDeriv_eq (I := I) (M := M) g F hU hF i r (t := t) (hTU ht)
   rw [hid]
   exact hb'
@@ -6119,7 +6116,7 @@ private lemma scalarForcedLaplacianCoeff_weighted_deriv_sq_le
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     (hf : ContDiff ℝ ∞ f)
-    {ε T : ℝ} (hε : 0 < ε) (_hεT : ε < T)
+    {ε T : ℝ} (hε : 0 < ε)
     (hderiv : ∀ j m : ℕ, ∃ Cm : ScalarTensorEigenIdx g → ℝ, Summable Cm ∧
       ∀ i t, t ∈ Set.Icc ε T →
         tensorSobolevWeight (I := I) (M := M) i (m : ℝ) *
@@ -6208,7 +6205,7 @@ theorem scalarForcedLaplacianFlow_contMDiffOn_top
           (iteratedDeriv j (fun s : ℝ =>
             -TensorEigenIdx.lambda (I := I) (M := M) i *
               scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i :=
-    scalarForcedLaplacianCoeff_weighted_deriv_sq_le (I := I) (M := M) g u₀ hf hε hεT hderiv j m
+    scalarForcedLaplacianCoeff_weighted_deriv_sq_le (I := I) (M := M) g u₀ hf hε hderiv j m
   exact scalar_path_recon (I := I) (M := M) g
     (scalar_eigen_tail (I := I) (M := M) g) hεT N
     (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
@@ -6289,7 +6286,7 @@ private lemma scalarForcedLaplacianSlice_toL2_coeff_eq
     obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
     let Mc : ℕ := Nat.ceil (σ + p)
     obtain ⟨Cm, hCm, hbm⟩ :=
-      scalarForcedLaplacianCoeff_weighted_deriv_sq_le (I := I) (M := M) g u₀ hf hε hεT hderiv 0 Mc
+      scalarForcedLaplacianCoeff_weighted_deriv_sq_le (I := I) (M := M) g u₀ hf hε hderiv 0 Mc
     have hd : Summable (fun i : ScalarTensorEigenIdx g =>
         tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (c i) ^ 2) := by
       refine Summable.of_nonneg_of_le
@@ -6493,7 +6490,7 @@ private lemma scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on
     (u₀ : Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g))
     {f : ℝ → Lp ℝ 2 (riemannianVolumeMeasure (I := I) (M := M) g)}
     {U : Set ℝ} (hU : IsOpen U) (hf : ContinuousOn f U)
-    {ε T : ℝ} (hε : 0 < ε) (_hεT : ε < T) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
+    {ε T : ℝ} (hε : 0 < ε) (hIcc : Set.Icc (0 : ℝ) T ⊆ U)
     (hcf : ∀ i : ScalarTensorEigenIdx g, ∀ N : ℕ, ContDiffOn ℝ (N : ℕ)
       (fun s : ℝ => scalarForcingCoeff (I := I) (M := M) g f i s) (forcingSmoothDomain U))
     (hderiv : ∀ j m : ℕ, ∃ Cm : ScalarTensorEigenIdx g → ℝ, Summable Cm ∧
@@ -6587,7 +6584,7 @@ private lemma scalarForcedLaplacianFlow_contMDiffOn_top_on
           (iteratedDeriv j (fun s : ℝ =>
             -TensorEigenIdx.lambda (I := I) (M := M) i *
               scalarForcedCoeff (I := I) (M := M) g u₀ f i s) t) ^ 2 ≤ Cm i :=
-    scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv j m
+    scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on (I := I) (M := M) g u₀ hU hf hε hIcc hcf hderiv j m
   exact scalar_path_recon (I := I) (M := M) g
     (scalar_eigen_tail (I := I) (M := M) g) hεT N
     (fun i s => -TensorEigenIdx.lambda (I := I) (M := M) i *
@@ -6672,7 +6669,7 @@ private lemma scalarForcedLaplacianSlice_toL2_coeff_eq_on
     obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
     let Mc : ℕ := Nat.ceil (σ + p)
     obtain ⟨Cm, hCm, hbm⟩ :=
-      scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv 0 Mc
+      scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on (I := I) (M := M) g u₀ hU hf hε hIcc hcf hderiv 0 Mc
     have hd : Summable (fun i : ScalarTensorEigenIdx g =>
         tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) * (c i) ^ 2) := by
       refine Summable.of_nonneg_of_le
@@ -7288,7 +7285,7 @@ private theorem scalarForcedFlow_isHeatForcedOnStationary_of_suppliedForcingOn
       obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
       let Mc : ℕ := Nat.ceil (σ + p)
       obtain ⟨Cm1, hCm1, hbm1⟩ :=
-        scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on (I := I) (M := M) g u₀ hU hf hε hεT hIcc hcf hderiv 0 Mc
+        scalarForcedLaplacianCoeff_weighted_deriv_sq_le_on (I := I) (M := M) g u₀ hU hf hε hIcc hcf hderiv 0 Mc
       obtain ⟨Cm2, hCm2, hbm2⟩ := hspace 0 Mc
       have hd1 : Summable (fun i : ScalarTensorEigenIdx g =>
           tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) *
@@ -7520,7 +7517,7 @@ theorem scalarForcedFlow_isHeatForcedOnStationary_of_weightedCoeffBounds
       obtain ⟨p, hp, htail_p⟩ := scalar_eigen_tail (I := I) (M := M) g
       let Mc : ℕ := Nat.ceil (σ + p)
       obtain ⟨Cm1, hCm1, hbm1⟩ :=
-        scalarForcedLaplacianCoeff_weighted_deriv_sq_le (I := I) (M := M) g u₀ hf hε hεT hderiv 0 Mc
+        scalarForcedLaplacianCoeff_weighted_deriv_sq_le (I := I) (M := M) g u₀ hf hε hderiv 0 Mc
       obtain ⟨Cm2, hCm2, hbm2⟩ := hspace 0 Mc
       have hd1 : Summable (fun i : ScalarTensorEigenIdx g =>
           tensorSobolevWeight (I := I) (M := M) i (Mc : ℝ) *

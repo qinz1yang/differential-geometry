@@ -24,7 +24,7 @@ theorem eLpNorm_spatial_diffQuot_le_eLpNorm_weakPartial_local
     (k : Fin d)
     (hweak : ∀ᵐ t ∂μ, DeGiorgi.HasWeakPartialDeriv k
       (fun x => V (t, x)) (fun x => U (t, x)) Ω)
-    {h0 : ℝ} (hh0 : 0 < h0) (hthick : cthickening h0 (closure Ω'') ⊆ Ω')
+    {h0 : ℝ} (hthick : cthickening h0 (closure Ω'') ⊆ Ω')
     {h : ℝ} (hh : |h| ≤ h0) :
     eLpNorm (fun p : Z × E => diffQuot k h (fun x => U (p.1, x)) p.2)
         2 (μ.prod (volume.restrict Ω'')) ≤
@@ -35,7 +35,7 @@ theorem eLpNorm_spatial_diffQuot_le_eLpNorm_weakPartial_local
     filter_upwards [(Lp.memLp U).prodMk_left (by norm_num),
       (Lp.memLp V).prodMk_left (by norm_num), hweak] with t hU hV ht
     exact eLpNorm_diffQuot_le_eLpNorm_weakPartial_local hΩ hΩ' hΩ'' hΩ'c hΩ'Ω
-      hΩ''c hU hV k ht hh0 hthick hh
+      hΩ''c hU hV k ht hthick hh
   have hDQ : StronglyMeasurable
       (fun p : Z × E => diffQuot k h (fun x => U (p.1, x)) p.2) := by
     by_cases hz : h = 0

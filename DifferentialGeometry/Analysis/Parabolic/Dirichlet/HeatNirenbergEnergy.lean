@@ -373,7 +373,7 @@ private theorem exists_heat_nirenberg_energy_bound
   have hr := hrprod.choose_spec.1
   have hrroom := hrprod.choose_spec.2
   have hCmprod := exists_integral_cutoff_sq_diffQuot_chartInverse_le q α hΩ hΩc hΩs
-    hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη.continuous hηc hηΩ'' hr hrroom
+    hΩ' hΩ'' hΩ'c hΩ'Ω hΩ''c hη.continuous hηc hηΩ'' hrroom
   let Cm := hCmprod.choose
   have hCm := hCmprod.choose_spec.1
   have hmb := hCmprod.choose_spec.2

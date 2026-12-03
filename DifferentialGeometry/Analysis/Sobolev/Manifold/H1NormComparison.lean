@@ -65,7 +65,7 @@ private theorem dirichletEnergy_self_le_aux
     (hequiv : ∀ x : M, ∀ v : TangentSpace (modelWithCornersEuclideanHalfSpace n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
-    (Cv : ℝ≥0∞) (_hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
+    (Cv : ℝ≥0∞) (hCvtop : Cv ≠ ⊤)
     (hvol : riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) q ≤
       Cv • riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) h)
     (u : SmoothScalarDirichlet q) :
@@ -152,7 +152,7 @@ private theorem norm_rebaseSmoothScalarDirichlet_le_aux
     (hequiv : ∀ x : M, ∀ v : TangentSpace (modelWithCornersEuclideanHalfSpace n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
-    (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
+    (Cv : ℝ≥0∞) (hCvtop : Cv ≠ ⊤)
     (hvol : riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) h ≤
       Cv • riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) q)
     (u : SmoothScalarDirichlet q) :
@@ -170,7 +170,7 @@ private theorem norm_rebaseSmoothScalarDirichlet_le_aux
     exact DifferentialGeometry.Tensor0SBundle.metric_equiv_symm
       (I := modelWithCornersEuclideanHalfSpace n) q h x hCg (hequiv x)
   have henergy := dirichletEnergy_self_le_aux
-    (q := h) q hCg hsymm Cv hCv0 hCvtop hvol uh
+    (q := h) q hCg hsymm Cv hCvtop hvol uh
   have hmass' : dirichletMass h uh uh ≤ Cv.toReal * dirichletMass q u u := by
     simpa only [uh, rebaseSmoothScalarDirichlet, dirichletMass] using hmass
   have henergy' : dirichletEnergy h uh uh ≤
@@ -236,14 +236,14 @@ theorem dirichletEnergy_self_le_of_metric_equiv_and_volume_le
     (hequiv : ∀ x : M, ∀ v : TangentSpace (modelWithCornersEuclideanHalfSpace n) x,
       Cg⁻¹ * q.inner x v v ≤ h.inner x v v ∧
         h.inner x v v ≤ Cg * q.inner x v v)
-    (Cv : ℝ≥0∞) (hCv0 : Cv ≠ 0) (hCvtop : Cv ≠ ⊤)
+    (Cv : ℝ≥0∞) (hCvtop : Cv ≠ ⊤)
     (hvol : riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) q ≤
       Cv • riemannianVolumeMeasure (I := modelWithCornersEuclideanHalfSpace n) (M := M) h)
     (u : SmoothScalarDirichlet q) :
     dirichletEnergy q u u ≤
       Cv.toReal * Cg * dirichletEnergy h u u :=
   DifferentialGeometry.Analysis.Parabolic.Dirichlet.dirichletEnergy_self_le_aux
-    h hCg hequiv Cv hCv0 hCvtop hvol u
+    h hCg hequiv Cv hCvtop hvol u
 
 theorem norm_h1_le_of_metric_equiv_and_volume_le
     {n : ℕ} [NeZero n]
@@ -284,7 +284,7 @@ theorem norm_h1_le_of_metric_equiv_and_volume_le
       ext x
       exact congrFun huv x
     have hnorm := DifferentialGeometry.Analysis.Parabolic.Dirichlet.norm_rebaseSmoothScalarDirichlet_le_aux
-      (q := q) h hCg hequiv Cv hCv0 hCvtop hvol u
+      (q := q) h hCg hequiv Cv hCvtop hvol u
     simpa only [uh, huh] using hnorm
 
 end Sobolev
