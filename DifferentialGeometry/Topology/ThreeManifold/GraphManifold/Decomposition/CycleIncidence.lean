@@ -92,11 +92,11 @@ theorem false_of_handle_mem_piece (hdim : Module.finrank ℝ E' = 3)
   · obtain ⟨w, hw1, hw2⟩ := inter_interior_range_nonempty hdim hF hbij isOpen_interior
       ⟨_, (D.handle h).map_mem_interior_range hint, hmem⟩
     exact Set.disjoint_left.mp hHF hw1 hw2
-  · exact D.false_of_vertical_mem_region_of_piece hdim hF hbij h hx ht0 ht1
+  · exact D.false_of_vertical_mem_region_of_piece hF hbij h hx ht0 ht1
       (D.handle_vertical_subset_region h ⟨(x, t), ⟨hx, mem_univ _⟩, rfl⟩) hmem hHF hRF
   · simp only at hb
     subst hb
-    exact D.false_of_endDisk_of_piece hdim hF hbij h hx b hmem hHF (hVF b)
+    exact D.false_of_endDisk_of_piece hF hbij h hx b hmem hHF (hVF b)
   · simp only at hb
     subst hb
     have hT := D.handle_rim_mem_target h b hx
@@ -143,7 +143,7 @@ theorem handle_inter_vertex_image (h : Fin D.handleCount) (v : Fin D.vertexCount
     · have hRF : Disjoint (interior D.circ.region) (interior (range (D.vertex v).piece.map)) := by
         rw [← Vertex.image_eq_range_piece]
         exact D.circ_vertex_disjoint v
-      exact (D.false_of_vertical_mem_region_of_piece finrank_euclideanSpace_fin
+      exact (D.false_of_vertical_mem_region_of_piece
         (D.vertex v).piece.smooth (D.vertex v).piece.mfderiv_bijective h hx ht0 ht1
         (D.handle_vertical_subset_region h ⟨(x, t), ⟨hx, mem_univ _⟩, rfl⟩) hz' hHF hRF).elim
     · simp only at hb
@@ -154,7 +154,7 @@ theorem handle_inter_vertex_image (h : Fin D.handleCount) (v : Fin D.vertexCount
             (interior (range (D.vertex v).piece.map)) := by
           rw [← Vertex.image_eq_range_piece]
           exact D.vertex_disjoint hv
-        exact (D.false_of_endDisk_of_piece finrank_euclideanSpace_fin (D.vertex v).piece.smooth
+        exact (D.false_of_endDisk_of_piece (D.vertex v).piece.smooth
           (D.vertex v).piece.mfderiv_bijective h hx b hz' hHF hVF).elim
     · simp only at hb
       subst hb
@@ -258,7 +258,7 @@ theorem ball_image_disjoint_edgeCircle {k : Fin D.vertexCount} (hk : (D.vertex k
     · obtain ⟨q, hq⟩ := hze
       have hA := Vertex.exists_entering hzB
       rw [← hq] at hA hent
-      exact false_of_two_entering_and_piece finrank_euclideanSpace_fin
+      exact false_of_two_entering_and_piece
         (D.edgeCircle e).piece.smooth (D.edgeCircle e).piece.mfderiv_bijective q hA hent
         (D.circ_vertex_disjoint k).symm (D.edgeCircle_vertex_disjoint e k).symm
         (D.circ_edgeCircle_disjoint e)

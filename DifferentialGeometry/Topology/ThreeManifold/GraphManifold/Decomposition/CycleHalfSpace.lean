@@ -97,7 +97,7 @@ theorem PieceFold.exists_entering (P : PieceFold W) {q : P.Piece}
         ε * ‖y - extChartAt W.model (P.map q) (P.map q)‖ <
             κ (y - extChartAt W.model (P.map q) (P.map q)) →
           (extChartAt W.model (P.map q)).symm y ∈ interior (range P.map) := by
-  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace finrank_euclideanSpace_fin P.smooth P.mfderiv_bijective
+  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace P.smooth P.mfderiv_bijective
     (ℓ := EuclideanSpace.proj (0 : Fin 3))
     (DifferentialGeometry.Analysis.EuclideanSpace.proj_ne_zero 0) isOpen_univ
     (mem_univ _) (DifferentialGeometry.Topology.Manifold.extChartAt_coord_eq_zero_of_isBoundaryPoint hq) ?_
@@ -158,7 +158,7 @@ theorem EdgeHandle.exists_entering_vertical (H : EdgeHandle W) {x : ClosedCell 2
       L (EuclideanSpace.single 0 1, 0)) h
     simp [ℓ₁] at this
   have htint : (𝓡∂ 1).IsInteriorPoint t := Icc_isInteriorPoint_interior ⟨ht0, ht1⟩
-  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne H.smooth H.mfderiv_bijective
+  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace H.smooth H.mfderiv_bijective
     (ℓ := ℓ₁) hℓ₁0 (O := ℓ₂ ⁻¹' Ioi 0) (isOpen_Ioi.preimage ℓ₂.continuous) ?_ ?_ ?_
   · rw [mem_preimage, extChartAt_prod]
     exact DifferentialGeometry.Topology.Manifold.extChartAt_coord_pos_of_isInteriorPoint htint
@@ -192,7 +192,7 @@ theorem EdgeHandle.exists_entering_endDisk (H : EdgeHandle W) {x : ClosedCell 2}
     simp [ℓ₂] at this
   have hxint : (𝓡∂ 2).IsInteriorPoint x :=
     ((𝓡∂ 2).isInteriorPoint_iff_not_isBoundaryPoint x).mpr hx
-  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne H.smooth H.mfderiv_bijective
+  refine DifferentialGeometry.Topology.Manifold.exists_entering_of_halfSpace H.smooth H.mfderiv_bijective
     (ℓ := ℓ₂) hℓ₂0 (O := ℓ₁ ⁻¹' Ioi 0) (isOpen_Ioi.preimage ℓ₁.continuous) ?_ ?_ ?_
   · rw [mem_preimage, extChartAt_prod]
     exact DifferentialGeometry.Topology.Manifold.extChartAt_coord_pos_of_isInteriorPoint hxint

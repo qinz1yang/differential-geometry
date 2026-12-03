@@ -77,7 +77,6 @@ private theorem contractedCurvatureAction_left_eq
       Rm04 t x (DifferentialGeometry.Geometry.Curvature.vec4 W X Y Z) =
         Rm04 t x (DifferentialGeometry.Geometry.Curvature.vec4 Y Z W X))
     (hOutput : DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 t x))
-    (hFirst : DifferentialGeometry.Geometry.Curvature.FirstBianchiAt (I := I) (Rm04 t x))
     (hRic : forall i j : Idx,
       ricciCompInFrame (I := I) S frame t x i j =
         ricciCompInFrame (I := I) S frame t x j i)
@@ -102,7 +101,7 @@ private theorem contractedCurvatureAction_left_eq
   have hmain :=
     DifferentialGeometry.Geometry.Curvature.contracted_curvatureAction0SAt_vec2_eq
       (I := I) g basis gInvAt hinvAt (Rm13 t) (Rm04 t x) (S.ricci t x)
-      hLower hTraceAt hPair hOutput hFirst hRicAt hInvAt i j
+      hLower hTraceAt hPair hOutput hRicAt hInvAt i j
   simpa [DifferentialGeometry.Geometry.Curvature.rm04RicciContractionAt,
     DifferentialGeometry.Geometry.Curvature.raised02CompAt,
     DifferentialGeometry.Geometry.Curvature.ricciQuadraticAt,
@@ -135,7 +134,6 @@ private theorem contractedCurvatureAction_right_eq
       Rm04 t x (DifferentialGeometry.Geometry.Curvature.vec4 W X Y Z) =
         Rm04 t x (DifferentialGeometry.Geometry.Curvature.vec4 Y Z W X))
     (hOutput : DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 t x))
-    (hFirst : DifferentialGeometry.Geometry.Curvature.FirstBianchiAt (I := I) (Rm04 t x))
     (hRic : forall i j : Idx,
       ricciCompInFrame (I := I) S frame t x i j =
         ricciCompInFrame (I := I) S frame t x j i)
@@ -160,7 +158,7 @@ private theorem contractedCurvatureAction_right_eq
   have hmain :=
     DifferentialGeometry.Geometry.Curvature.contracted_curvatureAction0SAt_vec2_eq
       (I := I) g basis gInvAt hinvAt (Rm13 t) (Rm04 t x) (S.ricci t x)
-      hLower hTraceAt hPair hOutput hFirst hRicAt hInvAt j i
+      hLower hTraceAt hPair hOutput hRicAt hInvAt j i
   have hsym :=
     DifferentialGeometry.Geometry.Curvature.curvature_ricci_rhs_symm
       (I := I) basis (Rm04 t x) gInvAt (S.ricci t x)
@@ -235,9 +233,6 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
     (hOutput : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x))
-    (hFirst : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-      (x : M),
-      DifferentialGeometry.Geometry.Curvature.FirstBianchiAt (I := I) (Rm04 (t : Real) x))
     (hRic : RicciSymmetricInFrameOnRegular (I := I) S frame)
     :
     RicciSecondDerivativeCommutatorsInFrame
@@ -424,7 +419,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
       (hframe.toBasisAt (hcover x))
       (fun a b : Idx => gInv (t : Real) x a b) hinvAt
       (t : Real) i j
-      (hLower t x) hTraceAt (hPair t x) (hOutput t x) (hFirst t x) (hRic t x)
+      (hLower t x) hTraceAt (hPair t x) (hOutput t x) (hRic t x)
       hgInvAt hbasis
   have hrightAction :=
     contractedCurvatureAction_right_eq
@@ -432,7 +427,7 @@ theorem ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
       (hframe.toBasisAt (hcover x))
       (fun a b : Idx => gInv (t : Real) x a b) hinvAt
       (t : Real) i j
-      (hLower t x) hTraceAt (hPair t x) (hOutput t x) (hFirst t x) (hRic t x)
+      (hLower t x) hTraceAt (hPair t x) (hOutput t x) (hRic t x)
       hgInvAt hbasis
   constructor
   · calc
@@ -516,9 +511,6 @@ theorem ricciSecCommLocalId
     (hOutput : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x))
-    (hFirst : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-      (x : M),
-      DifferentialGeometry.Geometry.Curvature.FirstBianchiAt (I := I) (Rm04 (t : Real) x))
     (hRic : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (x : M),
       x ∈ u -> forall i j : Idx,
@@ -703,7 +695,7 @@ theorem ricciSecCommLocalId
       (hframe.toBasisAt hx)
       (fun a b : Idx => gInv (t : Real) x a b) hinvAt
       (t : Real) i j
-      (hLower t x) hTraceAt (hPair t x) (hOutput t x) (hFirst t x) (hRic t x hx)
+      (hLower t x) hTraceAt (hPair t x) (hOutput t x) (hRic t x hx)
       hgInvAt hbasis
   have hrightAction :=
     contractedCurvatureAction_right_eq
@@ -711,7 +703,7 @@ theorem ricciSecCommLocalId
       (hframe.toBasisAt hx)
       (fun a b : Idx => gInv (t : Real) x a b) hinvAt
       (t : Real) i j
-      (hLower t x) hTraceAt (hPair t x) (hOutput t x) (hFirst t x) (hRic t x hx)
+      (hLower t x) hTraceAt (hPair t x) (hOutput t x) (hRic t x hx)
       hgInvAt hbasis
   constructor
   · calc
@@ -959,9 +951,6 @@ theorem RicciContractedCommutatorsInFrame_of_differentiatedBianchi_and_tensor0S_
     (hOutput : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
       (x : M),
       DifferentialGeometry.Geometry.Curvature.Rm04OutputSkewAt (I := I) (Rm04 (t : Real) x))
-    (hFirst : forall (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D)
-      (x : M),
-      DifferentialGeometry.Geometry.Curvature.FirstBianchiAt (I := I) (Rm04 (t : Real) x))
     (hRic : RicciSymmetricInFrameOnRegular (I := I) S frame)
     :
     RicciContractedCommutatorsInFrame
@@ -973,7 +962,7 @@ theorem RicciContractedCommutatorsInFrame_of_differentiatedBianchi_and_tensor0S_
       (ricciSecondDerivativeCommutatorsInFrame_of_tensor0S_ricciIdentity
         (I := I) S Rm13 Rm04 gInv frame hframe hcover hinv
         nabla2RicTensor nabla2Ric
-        hNabla2 hRicciId hRicTrace13 hLower hPair hOutput hFirst hRic))
+        hNabla2 hRicciId hRicTrace13 hLower hPair hOutput hRic))
 
 omit [SigmaCompactSpace M] in
 theorem RicciContractedCommutatorsInFrame_of_tensor0S_ricciIdentity_lc
@@ -1016,8 +1005,6 @@ theorem RicciContractedCommutatorsInFrame_of_tensor0S_ricciIdentity_lc
       (I := I) S Rm04 gInv frame nabla2Ric := by
   have hOutput :=
     SolutionOn.rm04_output_skew_regular (I := I) S Rm13 Rm04 hRm13 hLower
-  have hFirst :=
-    SolutionOn.rm04_first_bianchi_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hPair :=
     SolutionOn.rm04_pair_symm_regular (I := I) S Rm13 Rm04 hRm13 hLower
   have hInput :=
@@ -1045,7 +1032,7 @@ theorem RicciContractedCommutatorsInFrame_of_tensor0S_ricciIdentity_lc
     RicciContractedCommutatorsInFrame_of_differentiatedBianchi_and_tensor0S_ricciIdentity
       (I := I) S Rm13 Rm04 gInv frame hframe hcover hinv nabla2RicTensor nabla2Ric
       hbianchi hHessSymm hNabla2 hRicciId hRicTrace13 hLower
-      hPair hOutput hFirst hRic
+      hPair hOutput hRic
 
 omit [TopologicalSpace M] [SigmaCompactSpace M] [T2Space M] [DecidableEq Idx] in
 private theorem ricciVariationExpandedRHSInFrame_eq_decomposed

@@ -25,7 +25,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {W : CompactCarrier.{u}} {F : M → W.Carrier}
 
-theorem false_of_two_entering_and_piece (hdim : Module.finrank ℝ E = 3)
+theorem false_of_two_entering_and_piece
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) (q : M)
     {A B : Set W.Carrier}
     (hA : ∃ κ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ, κ ≠ 0 ∧ ∀ ε : ℝ, 0 < ε →
@@ -44,7 +44,7 @@ theorem false_of_two_entering_and_piece (hdim : Module.finrank ℝ E = 3)
     (SA := (extChartAt W.model (F q)).symm ⁻¹' interior A)
     (SB := (extChartAt W.model (F q)).symm ⁻¹' interior B)
     (SC := (extChartAt W.model (F q)).symm ⁻¹' interior (range F)) hκA hκB hA hB
-    (DifferentialGeometry.Topology.Manifold.exists_frequently_mem_interior_range hdim hF hbij q hκA)
+    (DifferentialGeometry.Topology.Manifold.exists_frequently_mem_interior_range hF hbij q hκA)
     (hAB.preimage _) (hAF.preimage _) (hBF.preimage _)
 
 end Germ

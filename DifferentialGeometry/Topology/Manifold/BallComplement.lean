@@ -966,7 +966,7 @@ theorem exists_isOpen_chart_nhds (hF : Continuous F) (q : M) :
   obtain ⟨V, hV, hqV, hVsub⟩ := mem_nhdsWithin.mp (inter_mem h1 (mem_nhdsWithin_of_mem_nhds h2))
   exact ⟨V, hV, hqV, fun x hx => hVsub hx⟩
 
-private theorem symm_writtenInExtChartAt_mem_interior_range (_hdim : Module.finrank ℝ E = 3)
+private theorem symm_writtenInExtChartAt_mem_interior_range
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
     {x : E} (hxT : x ∈ (extChartAt I q).target)
     (hxS : F ((extChartAt I q).symm x) ∈ (extChartAt W.model (F q)).source)
@@ -993,7 +993,7 @@ private theorem symm_writtenInExtChartAt_mem_interior_range (_hdim : Module.finr
     exact hxT.1
   · exact hxI
 
-theorem exists_entering_of_halfSpace (hdim : Module.finrank ℝ E = 3)
+theorem exists_entering_of_halfSpace
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
     {ℓ : E →L[ℝ] ℝ} (hℓ : ℓ ≠ 0) {O : Set E} (hO : IsOpen O) (hqO : extChartAt I q q ∈ O)
     (hℓq : ℓ (extChartAt I q q) = 0) (hrange : range I ∩ O = {x | 0 ≤ ℓ x} ∩ O) :
@@ -1058,7 +1058,7 @@ theorem exists_entering_of_halfSpace (hdim : Module.finrank ℝ E = 3)
         ((isOpen_lt continuous_const ℓ.continuous).inter hO'o) ⟨hℓx, hxO'⟩
       exact (hmemI z hz.2).mpr hz.1.le
     rw [← hgx]
-    exact symm_writtenInExtChartAt_mem_interior_range hdim hF hbij hxT hxS hxint
+    exact symm_writtenInExtChartAt_mem_interior_range hF hbij hxT hxS hxint
 
 private theorem corner_germ_cone_estimate {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] (μ : G →L[ℝ] ℝ) (u w r : G) {s : ℝ}
@@ -1112,7 +1112,7 @@ private theorem corner_germ_cone_estimate {G : Type*} [NormedAddCommGroup G]
     _ < 3 / 4 * (s * a) := by linarith only [mul_pos hs hapos]
     _ ≤ |μ w| := hμlow
 
-theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
+theorem exists_frequently_mem_interior_range
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) (q : M)
     {μ : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ} (hμ : μ ≠ 0) :
     ∃ ε : ℝ, 0 < ε ∧ ∃ᶠ y in 𝓝 (extChartAt W.model (F q) (F q)),
@@ -1208,7 +1208,7 @@ theorem exists_frequently_mem_interior_range (hdim : Module.finrank ℝ E = 3)
       abel
     exact corner_germ_cone_estimate μ (A v) (g (p s) - y₀) r' hs0 hzμ hsplit hr'δ
   · obtain ⟨hxT, hxS⟩ := hVsub (p s) ⟨hsV, interior_subset (hpint s hs)⟩
-    exact symm_writtenInExtChartAt_mem_interior_range hdim hF hbij hxT hxS (hpint s hs)
+    exact symm_writtenInExtChartAt_mem_interior_range hF hbij hxT hxS (hpint s hs)
 
 end ManifoldChart
 

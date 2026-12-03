@@ -955,8 +955,6 @@ private theorem gradientRicciSoliton_roughRicci_component
     (I := I) g Rm04 hRm04LC (x := x)
   have hOutput := rm04OutputSkewAt_of_leviCivita_realizes
     (I := I) g Rm04 hRm04LC (x := x)
-  have hFirst := firstBianchiAt_of_leviCivita_realizes
-    (I := I) g Rm04 hRm04LC (x := x)
   have hRicSymm : ∀ i j : Idx,
       Ric x (vec2 (I := I) (basis i) (basis j)) =
         Ric x (vec2 (I := I) (basis j) (basis i)) := by
@@ -976,7 +974,7 @@ private theorem gradientRicciSoliton_roughRicci_component
             (identityInvMetric (Idx := Idx)) (Ric x) a b := by
     have ha := contracted_curvatureAction0SAt_vec2_eq
       (I := I) g basis (identityInvMetric (Idx := Idx)) hinv
-        Rm13 (Rm04 x) (Ric x) hLower hTrace hPair hOutput hFirst
+        Rm13 (Rm04 x) (Ric x) hLower hTrace hPair hOutput
           hRicSymm hInvSymm a b
     simpa [identityInvMetric, diagonalInvMetric] using ha
   have hRicTrace :

@@ -639,9 +639,6 @@ theorem coordCommAt
     have hOutput :=
       SolutionOn.rm04_output_skew_regular (I := I) S S.base.rm13 S.base.rm04
         hRm13 hLower
-    have hFirst :=
-      SolutionOn.rm04_first_bianchi_regular (I := I) S S.base.rm13 S.base.rm04
-        hRm13 hLower
     have hRic :
         ∀ (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M),
           x ∈ ({x₀} : Set M) -> ∀ i j : CoordinateIdx (𝕜 := Real) E,
@@ -661,7 +658,7 @@ theorem coordCommAt
     exact
       ricciSecCommLocalId (I := I) S S.base.rm13 S.base.rm04 gInv frame
         hframeSing hinvSing nabla2Tensor nabla2Ric hNabla2 hRicciId
-        hRicTrace13 hLower hPair hOutput hFirst hRic
+        hRicTrace13 hLower hPair hOutput hRic
   exact
     ricciCommLocal (I := I) S S.base.rm04 gInv frame ({x₀} : Set M)
       nabla2Ric hbianchi hHess hsecond

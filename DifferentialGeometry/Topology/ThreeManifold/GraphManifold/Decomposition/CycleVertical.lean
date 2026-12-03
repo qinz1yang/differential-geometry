@@ -51,7 +51,7 @@ theorem not_mem_vertex_of_mem_boundaryImage_two {k₁ k₂ k₃ : Fin D.vertexCo
       (interior (range (D.vertex k₃).piece.map)) := by
     rw [← Vertex.image_eq_range_piece]
     exact D.vertex_disjoint h23
-  exact false_of_two_entering_and_piece finrank_euclideanSpace_fin (D.vertex k₃).piece.smooth
+  exact false_of_two_entering_and_piece (D.vertex k₃).piece.smooth
     (D.vertex k₃).piece.mfderiv_bijective q (Vertex.exists_entering hx1)
     (Vertex.exists_entering hx2) (D.vertex_disjoint h12) hd13 hd23
 
@@ -240,7 +240,7 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Finite
   [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M'] [ChartedSpace H' M']
   [IsManifold I ∞ M'] {F : M' → W.Carrier}
 
-theorem false_of_vertical_mem_region_of_piece (hdim : Module.finrank ℝ E' = 3)
+theorem false_of_vertical_mem_region_of_piece
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q))
     (h : Fin D.handleCount) {x : ClosedCell 2} (hx : x ∈ diskRim) {t : Icc (0 : ℝ) 1}
     (ht0 : 0 < (t : ℝ)) (ht1 : (t : ℝ) < 1) (hR : (D.handle h).map (x, t) ∈ D.circ.region)
@@ -254,7 +254,7 @@ theorem false_of_vertical_mem_region_of_piece (hdim : Module.finrank ℝ E' = 3)
   · obtain ⟨q, hq⟩ := hmem
     have hA := (D.handle h).exists_entering_vertical hx ht0 ht1
     rw [← hq] at hA hent
-    exact false_of_two_entering_and_piece hdim hF hbij q hA hent (D.circ_handle_disjoint h).symm
+    exact false_of_two_entering_and_piece hF hbij q hA hent (D.circ_handle_disjoint h).symm
       hHF hRF
   · by_cases hh : h'' = h
     · subst hh
@@ -263,7 +263,7 @@ theorem false_of_vertical_mem_region_of_piece (hdim : Module.finrank ℝ E' = 3)
     · exact Set.disjoint_left.mp (D.disjoint_handle_rimChart_target h'' b'' h (Ne.symm hh))
         ⟨(x, t), rfl⟩ hT
 
-theorem false_of_endDisk_of_piece (hdim : Module.finrank ℝ E' = 3)
+theorem false_of_endDisk_of_piece
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q))
     (h : Fin D.handleCount) {x : ClosedCell 2} (hx : x ∉ diskRim) (b : Bool)
     (hmem : (D.handle h).map (x, iccEnd b) ∈ range F)
@@ -277,7 +277,7 @@ theorem false_of_endDisk_of_piece (hdim : Module.finrank ℝ E' = 3)
   have hA := (D.handle h).exists_entering_endDisk hx b
   have hB := Vertex.exists_entering hzB
   rw [← hq] at hA hB
-  exact false_of_two_entering_and_piece hdim hF hbij q hA hB
+  exact false_of_two_entering_and_piece hF hbij q hA hB
     (D.vertex_handle_disjoint (D.handleEnd h b) h).symm hHF hVF
 
 end ThirdPiece
@@ -345,14 +345,14 @@ theorem false_of_vertical_mem_otherPieces (h : Fin D.handleCount) {x : ClosedCel
     have hRF : Disjoint (interior D.circ.region) (interior (range (D.vertex k).piece.map)) := by
       rw [← Vertex.image_eq_range_piece]
       exact D.circ_vertex_disjoint k
-    exact D.false_of_vertical_mem_region_of_piece finrank_euclideanSpace_fin
+    exact D.false_of_vertical_mem_region_of_piece
       (D.vertex k).piece.smooth (D.vertex k).piece.mfderiv_bijective h hx ht0 ht1 hR hk hHF hRF
   · obtain ⟨h', hne, hh'⟩ := mem_iUnion₂.mp hh
-    exact D.false_of_vertical_mem_region_of_piece DifferentialGeometry.Analysis.finrank_euclideanTwo_prod_euclideanOne (D.handle h').smooth
+    exact D.false_of_vertical_mem_region_of_piece (D.handle h').smooth
       (D.handle h').mfderiv_bijective h hx ht0 ht1 hR hh' (D.handle_disjoint (Ne.symm hne))
       (D.circ_handle_disjoint h')
   · obtain ⟨e, he⟩ := mem_iUnion.mp he
-    exact D.false_of_vertical_mem_region_of_piece finrank_euclideanSpace_fin
+    exact D.false_of_vertical_mem_region_of_piece
       (D.edgeCircle e).piece.smooth (D.edgeCircle e).piece.mfderiv_bijective h hx ht0 ht1 hR he
       (D.edgeCircle_handle_disjoint e h).symm (D.circ_edgeCircle_disjoint e)
 

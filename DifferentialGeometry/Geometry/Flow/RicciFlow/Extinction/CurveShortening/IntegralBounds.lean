@@ -482,7 +482,7 @@ private theorem sliceMDiff (c : CurveMap M) (hc : c.SmoothOn (I := I) (Icc s u))
 
 omit [SigmaCompactSpace M] hBoundary in
 private theorem curvatureSq_add_period (B : RicciBackground (I := I) (M := M) D a b)
-    (_hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (v : ℝ) (hv : v ∈ Icc s u) (x : ℝ) :
     c.curvatureSq B.family.metric (x + 1) v = c.curvatureSq B.family.metric x v := by
   have hγ := sliceMDiff c hc.smooth v hv
@@ -509,12 +509,12 @@ private theorem curvatureSq_add_period (B : RicciBackground (I := I) (M := M) D 
 
 omit hBoundary [SigmaCompactSpace M] in
 private theorem regularizedCurvature_add_period (B : RicciBackground (I := I) (M := M) D a b)
-    (hwindow : Icc s u ⊆ Icc a b) (c : CurveMap M)
+    (c : CurveMap M)
     (hc : c.IsSolutionOn B.family.metric (Icc s u)) (ε : ℝ) (v : ℝ) (hv : v ∈ Icc s u)
     (x : ℝ) :
     c.regularizedCurvature B.family.metric ε (x + 1) v =
       c.regularizedCurvature B.family.metric ε x v := by
-  have h := curvatureSq_add_period B hwindow c hc v hv x
+  have h := curvatureSq_add_period B c hc v hv x
   simp only [CurveMap.regularizedCurvature, h]
 
 private theorem regularizedCurvature_slice_contDiff (B : RicciBackground (I := I) (M := M) D a b)
@@ -540,7 +540,7 @@ private theorem integral_ds_ds_regularizedCurvature_mul_speed_eq_zero
     regularizedCurvature_slice_contDiff B hsu hwindow c hc ε hε v hv
   have hFper : Function.Periodic
       (fun x : ℝ => c.regularizedCurvature B.family.metric ε x v) 1 :=
-    fun x => regularizedCurvature_add_period B hwindow c hc ε v hv x
+    fun x => regularizedCurvature_add_period B c hc ε v hv x
   have hσsmooth : ContDiff ℝ ∞ (fun x : ℝ => c.speed B.family.metric x v) :=
     c.speed_contDiff B.family.metric (Icc s u) hc.smooth hc.immersed v hv
   have hσpos : ∀ x : ℝ, 0 < c.speed B.family.metric x v :=

@@ -434,7 +434,6 @@ private theorem contracted_slot0_eq_neg_rm04RicciContraction
     (hPair : forall W X Y Z : TangentSpace I x,
       Rm04 (vec4 W X Y Z) = Rm04 (vec4 Y Z W X))
     (hOutput : Rm04OutputSkewAt (I := I) Rm04)
-    (_hFirst : FirstBianchiAt (I := I) Rm04)
     (hA : forall i j : Idx, A (vec2 (basis i) (basis j)) =
       A (vec2 (basis j) (basis i)))
     (a b : Idx) :
@@ -645,7 +644,6 @@ theorem contracted_curvatureAction0SAt_vec2_eq
     (hPair : forall W X Y Z : TangentSpace I x,
       Rm04 (vec4 W X Y Z) = Rm04 (vec4 Y Z W X))
     (hOutput : Rm04OutputSkewAt (I := I) Rm04)
-    (hFirst : FirstBianchiAt (I := I) Rm04)
     (hA : forall i j : Idx, A (vec2 (basis i) (basis j)) =
       A (vec2 (basis j) (basis i)))
     (hInv : forall i j : Idx, gInv i j = gInv j i)
@@ -749,7 +747,7 @@ theorem contracted_curvatureAction0SAt_vec2_eq
         -rm04RicciContractionAt (I := I) basis Rm04 gInv A a b := by
     simp_rw [hslot0]
     exact contracted_slot0_eq_neg_rm04RicciContraction
-      (I := I) basis Rm04 gInv A hPair hOutput hFirst hA a b
+      (I := I) basis Rm04 gInv A hPair hOutput hA a b
   have hslot1_contracted :
       -(∑ k : Idx, ∑ l : Idx,
         gInv k l *

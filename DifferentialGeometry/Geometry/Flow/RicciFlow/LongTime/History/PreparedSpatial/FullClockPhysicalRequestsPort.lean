@@ -71,7 +71,7 @@ private theorem full_clock_physical_request_box_bounds_of_le_start
     (hA : 1 ≤ A) (hAb : A < 12 * (3 : ℝ) ^ m)
     (hr : 0 < r) (hv : 0 ≤ v) (hfull : v ^ 2 ≤ r ^ 2)
     (hsmall : 2 * r ^ 2 < T) (hstart : T - v ^ 2 ≤ s)
-    (_hsT : s ≤ T) (hsB : s ≤ (3 : ℝ) ^ m)
+    (hsB : s ≤ (3 : ℝ) ^ m)
     (hrNext : 0 < rNext) (hreserve : rNext ≤ sigma)
     (htest : sigma / 100 ≤ rhoTest) :
     0 ≤ Real.sqrt ((3 : ℝ) ^ m) ∧
@@ -336,7 +336,7 @@ theorem PreparedSpatialChain.full_clock_physical_requests_of_saved_data
     obtain ⟨hE, hR, hQ, _hRecent', _hTwo', hBand, hClock, _hRadius, hRTest, hFit⟩ :=
       full_clock_physical_request_box_bounds_of_le_start (block n i) A t.val (H.time i.succ) r v
         (rNext (block n i)) (q.neckRadius t.val) rhoTest hA hAb hr hv hfull hsmall
-        hstart hbirth (hBirthBand n i).2 (hrNext (block n i)).1 hReserve hTest
+        hstart (hBirthBand n i).2 (hrNext (block n i)).1 hReserve hTest
     exact ⟨hE, hR, hQ, hBand, hClock, hRTest, hFit⟩
   refine ⟨?_, fun i _hf hl hstart => (hBounds i hl hstart).2.2.2.2.2.2⟩
   intro i _hf hl hstart req

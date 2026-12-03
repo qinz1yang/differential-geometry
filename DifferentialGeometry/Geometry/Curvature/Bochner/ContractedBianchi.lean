@@ -435,10 +435,6 @@ private theorem curvatureAction_sum_eq_ricciSquare_sub_rmRicci
     rm04OutputSkewAt_of_leviCivita_realizes (I := I) g
       (metricRm04 (I := I) (M := M) g)
       (metricCurvatureSections g).rm04Realizes
-  have hFirst : FirstBianchiAt ((metricRm04 (I := I) (M := M) g) x) :=
-    firstBianchiAt_of_leviCivita_realizes (I := I) g
-      (metricRm04 (I := I) (M := M) g)
-      (metricCurvatureSections g).rm04Realizes
   have hInput : ∀ X Y Z W : TangentSpace I x,
       ((metricRm04 (I := I) (M := M) g) x) (vec4 Y X Z W) =
         -(((metricRm04 (I := I) (M := M) g) x) (vec4 X Y Z W)) := by
@@ -458,7 +454,7 @@ private theorem curvatureAction_sum_eq_ricciSquare_sub_rmRicci
     (metricRm13 (I := I) (M := M) g)
     ((metricRm04 (I := I) (M := M) g) x)
     (metricRicciAt (I := I) (M := M) g x)
-    hLower hTrace hPair hOutput hFirst hRicSymm hInv a b
+    hLower hTrace hPair hOutput hRicSymm hInv a b
   have hleft :
       (∑ i : Idx,
         curvatureAction0SAt (I := I) (metricRm13 (I := I) (M := M) g)

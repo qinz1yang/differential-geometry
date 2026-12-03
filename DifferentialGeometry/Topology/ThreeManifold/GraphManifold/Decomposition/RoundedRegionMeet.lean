@@ -69,7 +69,7 @@ theorem false_of_mem_vertex_region_piece (k : Fin D.vertexCount)
     (hxR : x ∈ D.circ.region)
     {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} {M : Type*} [TopologicalSpace M]
-    [ChartedSpace H' M] [IsManifold I ∞ M] (hdim : Module.finrank ℝ E' = 3) {F : M → W.Carrier}
+    [ChartedSpace H' M] [IsManifold I ∞ M] {F : M → W.Carrier}
     (hF : ContMDiff I W.model ∞ F) (hbij : ∀ q, Bijective (mfderiv I W.model F q)) {q : M}
     (hq : F q = x) (hFR : Disjoint (interior D.circ.region) (interior (range F)))
     (hFk : Disjoint (interior (D.vertex k).image) (interior (range F))) : False := by
@@ -94,7 +94,7 @@ theorem false_of_mem_vertex_region_piece (k : Fin D.vertexCount)
         (D.disjoint_vertex_rimChart_target h b k (hk h b).symm) hxk)
   have hxb : F q ∈ (D.vertex k).boundaryImage :=
     mem_boundaryImage_of_not_mem_interior hxk (D.not_mem_interior_vertex_of_mem_roundedLevel k hxZ)
-  exact false_of_two_entering_and_piece hdim hF hbij q hA (Vertex.exists_entering hxb)
+  exact false_of_two_entering_and_piece hF hbij q hA (Vertex.exists_entering hxb)
     (D.circ_vertex_disjoint k) hFR hFk
 
 theorem disjoint_vertex_edgeCircle (hbad : D.badVertexCount = 0) (k : Fin D.vertexCount)
@@ -113,7 +113,7 @@ theorem disjoint_vertex_edgeCircle (hbad : D.badVertexCount = 0) (k : Fin D.vert
       ((𝓡∂ 3).isBoundaryPoint_iff_not_isInteriorPoint q).mpr hq
     have hxR : (D.edgeCircle e).piece.map q ∈ D.circ.region := D.edgeCircle_vertical e ⟨q, hqb, rfl⟩
     exact D.false_of_mem_vertex_region_piece k (D.handleEnd_ne_of_not_isBall hbad hk) hxk hxR
-      finrank_euclideanSpace_fin (D.edgeCircle e).piece.smooth
+      (D.edgeCircle e).piece.smooth
       (D.edgeCircle e).piece.mfderiv_bijective rfl (D.circ_edgeCircle_disjoint e)
       (D.edgeCircle_vertex_disjoint e k).symm
 
